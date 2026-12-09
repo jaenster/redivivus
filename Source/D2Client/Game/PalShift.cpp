@@ -135,7 +135,7 @@ D2PalShiftEntryStrc * __fastcall PALSHIFT_FindPalShiftByToken(int32_t nToken) {
 }
 
 // Remaps the blood-color entries in a monster's palette table to green if the monster uses local blood (MonStats2.byLocalBlood == 2). Copies the base 512-byte palette block to an offset within pPaletteData, then applies the PalShift_GreenBlood lookup table across 8 rows of 256 entries, replacing non-zero mapped indices. No-ops for monsters outside the valid MonStats/MonStatsEx range or without local blood.
-static void PALSHIFT_ApplyGreenBloodPalette(uint8_t * pPaletteData, int32_t nMonsterId) {
+static void PALSHIFT_ApplyGreenBloodPalette(int32_t nMonsterId, uint8_t * pPaletteData) {
     D2MonStats2Txt* pMonStats2Txt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline(nMonsterId);
     if (!pMonStats2Txt || pMonStats2Txt->byLocalBlood != 2) {
       return;
@@ -156,77 +156,57 @@ static void PALSHIFT_ApplyGreenBloodPalette(uint8_t * pPaletteData, int32_t nMon
     }
 }
 
+// Unoptimised in the original, unlike the rest of the file: every value goes through the stack.
+// The nested blocks give the frame its order (the entry and the file handle at the top, the
+// code, the record and the path below them); the code characters are computed as ints.
+D2_VC8_OPTIMIZE("", off)
 // Loads a monster's palshift.dat color-remapping table on demand. Looks up MonStats for nMonsterId, returns early if missing or if a palshift entry already exists. Builds the path Data\\Global\\Monsters\\<2-char monster code>\\Cof\\palshift.dat, opens it if present, allocates a 0x1008-byte client-memory entry, reads the file into it, applies the green-blood palette transform, links it into the global palshift list, and registers it in gpMonsterPalShiftList by monster index. Side effects: client-memory alloc, MPQ file read, mutates global palshift list/array.
 // @sourcefile .\GAME\PalShift.cpp
 // 1.14d mac: 00073f83
 void __fastcall PALSHIFT_LoadMonsterPalShift(int32_t nMonsterId) {
-    char* pPathEnd2;
-    uint32_t iMonIdx;
-    char szFilePath[256];
-    char szMonsterCode[4];
+    D2PalShiftEntryStrc* pPalShiftEntry;
     D2MPQFileStrc* pFileHandle;
-    char cCode0;
-    char cCode1;
-    D2MonStatsTxt* pDVar1 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonsterId);
-    if (!pDVar1) {
+    {
+    char szMonsterCode[4];
+    {
+    D2MonStatsTxt* pMonStatsTxt;
+    char szFilePath[256];
+
+    pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nMonsterId);
+    if (!pMonStatsTxt) {
       return;
     }
-
-    D2PalShiftEntryStrc* pExisting = PALSHIFT_FindPalShiftByToken(nMonsterId);
-    if (pExisting) {
+    if (PALSHIFT_FindPalShiftByToken(nMonsterId)) {
       return;
     }
-    if (pDVar1->Code[0] != ' ') {
-      cCode0 = pDVar1->Code[0];
-    } else {
-      cCode0 = '\0';
-    }
-    if (pDVar1->Code[1] != ' ') {
-      cCode1 = pDVar1->Code[1];
-    } else {
-      cCode1 = '\0';
-    }
-
+    szMonsterCode[0] = pMonStatsTxt->Code[0] != ' ' ? pMonStatsTxt->Code[0] : 0;
+    szMonsterCode[1] = pMonStatsTxt->Code[1] != ' ' ? pMonStatsTxt->Code[1] : 0;
+    szMonsterCode[2] = pMonStatsTxt->Code[2] != ' ' ? pMonStatsTxt->Code[2] : 0;
     szMonsterCode[3] = '\0';
     szMonsterCode[2] = '\0';
     strcpy(szFilePath, "Data\\Global\\Monsters\\");
-    szMonsterCode[1] = cCode1;
-    szMonsterCode[0] = cCode0;
     strcat(szFilePath, szMonsterCode);
-    char* pSrc = (char*)((intptr_t)&szFilePath - 1);
-    do {
-      pPathEnd2 = pSrc;
-      pSrc = pPathEnd2 + 1;
-    } while (pPathEnd2[1] != '\0');
-
-    memcpy(pPathEnd2 + 1, "\\Cof\\palshift.dat", sizeof("\\Cof\\palshift.dat"));
-    BOOL bFileExists = D2Hell::CheckIfFileExists(nullptr, szFilePath, &pFileHandle, 1);
-    if (!bFileExists) {
+    strcat(szFilePath, "\\Cof\\palshift.dat");
+    if (!D2Hell::CheckIfFileExists(nullptr, szFilePath, &pFileHandle, 1)) {
       return;
     }
-
-    D2PalShiftEntryStrc* pPalShiftEntry = D2_NEW_AT(D2PalShiftEntryStrc, ".\\GAME\\PalShift.cpp", 0xf4);
+    pPalShiftEntry = D2_NEW_AT(D2PalShiftEntryStrc, ".\\GAME\\PalShift.cpp", 0xf4);
     memset(pPalShiftEntry, 0, sizeof(*pPalShiftEntry));
     D2Hell::D2FILE_ReadFile(nullptr, pFileHandle, pPalShiftEntry->aPalShifts, 0x800);
     D2Hell::D2FILE_CloseFile(nullptr, pFileHandle);
-    PALSHIFT_ApplyGreenBloodPalette((uint8_t*)pPalShiftEntry, nMonsterId);
+    PALSHIFT_ApplyGreenBloodPalette(nMonsterId, (uint8_t*)pPalShiftEntry);
     pPalShiftEntry->nMonsterId = nMonsterId;
     pPalShiftEntry->pNext = gpPalShiftEntryListHead;
     gpPalShiftEntryListHead = pPalShiftEntry;
-    iMonIdx = 0;
-    while (true) {
-      int32_t nMonStatsCount;
-      nMonStatsCount = SCmd::GetTxtMonStatsSize();
-      if (iMonIdx >= nMonStatsCount) {
-        break;
-      }
+    for (int32_t iMonIdx = 0; iMonIdx < SCmd::GetTxtMonStatsSize(); iMonIdx++) {
       if (pPalShiftEntry->nMonsterId == iMonIdx) {
         gpMonsterPalShiftList[iMonIdx].pPalShift = pPalShiftEntry;
       }
-
-      iMonIdx++;
+    }
+    }
     }
 }
+D2_VC8_OPTIMIZE_END
 
 // @sourcefile .\GAME\PalShift.cpp
 void __stdcall PALSHIFT_InitPalShiftTable() {

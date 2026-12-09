@@ -1803,7 +1803,7 @@ export interface NS_D2Client_GAME_PalShift<T extends Tier> {
     readonly "AllocPalShift_GreenBlood": EngineFunction<(this: void) => void>;
     readonly "FreeGamePalShift": EngineFunction<(this: void) => void>;
     readonly "InitPal": EngineFunction<(this: void) => void>;
-    readonly "PALSHIFT_ApplyGreenBloodPalette": EngineFunction<(this: void, pPaletteData: P<T, "uint8_t"> | undefined, nMonsterId: number) => void>;
+    readonly "PALSHIFT_ApplyGreenBloodPalette": EngineFunction<(this: void, nMonsterId: number, pPaletteData: P<T, "uint8_t"> | undefined) => void>;
     readonly "PALSHIFT_FindPalShiftByToken": EngineFunction<(this: void, nToken: number) => P<T, "D2PalShiftEntryStrc"> | undefined>;
     readonly "PALSHIFT_GenerateShiftDuration": EngineFunction<(this: void, pUnitSeedBase: U<T> | undefined, nSeedInput: number) => number>;
     readonly "PALSHIFT_GetGreenBloodTable": EngineFunction<(this: void) => P<T, "D2GamePalShiftGreenBloodStrc"> | undefined>;
