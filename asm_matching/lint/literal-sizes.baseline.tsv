@@ -5,6 +5,7 @@
 2	Redivivus/Server/test/server_test.c
 1	Redivivus/d2_control.cpp
 1	Redivivus/d2_patch.cpp
+10	Redivivus/tools/difftest/host/difftest.c
 1	Redivivus/x64/test/x64deps_test.cpp
 9	Source/Bnclient/BNNews.cpp
 1	Source/Bnclient/BNetGW.cpp
