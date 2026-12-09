@@ -146,6 +146,8 @@ foreach(list D2_SOURCES D2_HEADERS)
     # TelnetD (the 1.07 beta telnet console DLL) is its own DLL below, never part of the
     # game executable.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/TelnetD/")
+    # D2VideoTest (the 1.13d video test, D2VidTst.exe) is its own executable below.
+    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/D2VideoTest/")
     # The dedicated-server host (Redivivus/Server) is its own executable below.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Server/")
     # Our own tools (Redivivus/tools: scripts, and the difftest host with its trampoline,
@@ -480,6 +482,36 @@ if(D2OPENGL_SOURCES AND (NOT MSVC OR REDIVIVUS_OPENGL))
         target_sources(d2 PRIVATE $<TARGET_OBJECTS:d2opengl_objs>)
         target_link_libraries(d2 PRIVATE opengl32 glu32)
     endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# D2VideoTest: Blizzard's video test, D2VidTst.exe (Source/D2VideoTest), reconstructed
+# from the 1.13d executable. A program of its own, linked against the tree's Fog, Storm
+# and D2Hell; nothing of it is in Game.exe. Not built by default:
+#   cmake --build build --target d2videotest
+# ---------------------------------------------------------------------------
+file(GLOB D2VIDEOTEST_SOURCES CONFIGURE_DEPENDS LIST_DIRECTORIES false
+    "${D2_ROOT}/Source/D2VideoTest/*.cpp")
+list(SORT D2VIDEOTEST_SOURCES)
+if(D2VIDEOTEST_SOURCES AND WIN32 AND REDIVIVUS_MODULE_LIBRARIES AND NOT MSVC
+        AND NOT D2_ARCH_X64 AND NOT REDIVIVUS_SERVER)
+    enable_language(RC)
+    add_executable(d2videotest WIN32 EXCLUDE_FROM_ALL ${D2VIDEOTEST_SOURCES}
+        "${D2_ROOT}/Source/D2VideoTest/D2VideoTest.rc")
+    target_link_libraries(d2videotest PRIVATE d2_flags)
+    target_compile_definitions(d2videotest PRIVATE D2_MODULE_LIBRARIES D2_MODULE_STRICT
+        D2_SEES_Fog D2_SEES_Storm D2_SEES_D2Hell D2_SEES_D2Headers)
+    set_target_properties(d2videotest PROPERTIES OUTPUT_NAME D2VidTst)
+    # The tree's libraries reach each other in both directions; one group, rescanned.
+    set(_d2vt_group Fog Storm crashy D2Lang D2Hell Redivivus d2_root libbacktrace)
+    if(REDIVIVUS_MODS)
+        list(APPEND _d2vt_group luajit)
+    endif()
+    string(JOIN "," _d2vt_group ${_d2vt_group})
+    target_link_libraries(d2videotest PRIVATE "$<LINK_GROUP:RESCAN,${_d2vt_group}>"
+        kernel32 user32 gdi32 advapi32 shell32 ole32 winmm ws2_32 version imagehlp psapi
+        dbghelp crypt32 wintrust ddraw)
+    target_link_options(d2videotest PRIVATE -static -static-libgcc -static-libstdc++)
 endif()
 
 # ---------------------------------------------------------------------------

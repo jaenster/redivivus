@@ -1,0 +1,831 @@
+// D2VideoTest D2VideoTest.rc: the program's resources - four dialogs and the string
+// table in nine languages, and the version block.
+// Reconstructed from the 1.13d D2VidTst.exe (Blizzard's D2VideoTest project); not part
+// of the 1.14d byte match; not linked into Game.exe.
+//
+// Dialog ids: 101 intro, 102 final, 104 running, 105 crash (D2VideoTest.h). Strings are
+// loaded per language by LoadLocalizedString (Localize.cpp); the language order follows
+// the original's resource directory. The dialog templates and string tables compile
+// with windres to the same bytes as the original's resources; controls carry their
+// numeric window classes (0x80 button, 0x82 static) so that they do.
+//
+// Open questions:
+// - The original's icon resources (RT_ICON / RT_GROUP_ICON) are not carried: they are
+//   Blizzard artwork, and no source image is in the tree. The executable has no icon.
+// - The version block compiles 16 bytes longer than the original's (windres lays out
+//   the StringFileInfo values differently from the resource compiler Blizzard used);
+//   every field and value is the same.
+// - Two Polish LANGUAGE blocks: the version block is filed under the last language
+//   the original's resource compiler saw, Polish (0x415), and is kept there.
+
+#include <windows.h>
+
+#pragma code_page(65001)
+
+// Chinese (Traditional)
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_TRADITIONAL
+
+101 DIALOG 0, 0, 300, 130
+STYLE 0x90c00ac2
+CAPTION "Warning Caption."
+FONT 9, "Arial Unicode MS"
+BEGIN
+    CONTROL "執行測試", 1, 0x80, 0x50010001, 56, 106, 49, 17
+    CONTROL "跳過測試", 4, 0x80, 0x50010000, 122, 106, 49, 17
+    CONTROL "取消", 2, 0x80, 0x50010000, 188, 106, 49, 17
+    CONTROL "Warning Text.", 1000, 0x82, 0x50020000, 7, 7, 286, 94
+END
+
+102 DIALOG 0, 0, 319, 224
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 9, "Arial Unicode MS"
+BEGIN
+    CONTROL "好", 1, 0x80, 0x50010001, 59, 207, 50, 14
+    CONTROL "this is where the video card name goes", 1006, 0x80, 0x50002009, 8, 19, 130, 33
+    CONTROL "", 1007, 0x80, 0x50002009, 8, 87, 131, 33
+    CONTROL "", 1008, 0x80, 0x50002009, 8, 155, 130, 33
+    CONTROL "", 1009, 0x80, 0x50002009, 8, 53, 131, 33
+    CONTROL "", 1010, 0x80, 0x50002009, 8, 121, 130, 33
+    CONTROL "info", 1011, 0x82, 0x50020000, 167, 61, 140, 160
+    CONTROL "success or fail message", 1012, 0x82, 0x50020000, 165, 0, 142, 51
+    CONTROL "vid modes or no vid modes", 1021, 0x80, 0x50000007, 0, 0, 144, 202
+END
+
+104 DIALOG 0, 0, 300, 120
+STYLE 0x90c00bd2
+CAPTION "Running Caption."
+FONT 10, "System"
+BEGIN
+    CONTROL "Running Text", 1016, 0x82, 0x5083010c, 26, 16, 243, 89
+END
+
+105 DIALOG 0, 0, 300, 184
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 9, "Arial Unicode MS"
+BEGIN
+    CONTROL "好", 1, 0x80, 0x50010001, 125, 163, 50, 14
+    CONTROL "測試DirectDraw", 1017, 0x80, 0x50010003, 20, 144, 83, 10
+    CONTROL "測試Direct3D", 1018, 0x80, 0x50010003, 111, 144, 83, 10
+    CONTROL "測試Glide", 1019, 0x80, 0x50010003, 202, 144, 83, 10
+    CONTROL "static caption", 1020, 0x82, 0x50020000, 20, 6, 255, 122
+END
+
+STRINGTABLE
+BEGIN
+    3, "影像測試偵測到這台電腦上面有老舊、無法支援的DirectX版本。"
+    4, "影像測試測到這台電腦上面有老舊的DirectX版本。"
+    5, "暗黑破壞神II設定程式現在會檢查你系統上的影像顯示能力，是否和遊戲的須求相容。這個測試大約耗費30秒的時間，在測試進行中，畫面會數次轉為全黑。\n\n如果在30秒之後你還看不到「影像測試完成」的螢幕訊息，請重新啟動你的電腦，然後從選項選單中再次執行測試。\n\n如果你正在執行像是Timbuktu或pcAnyWhere的遙控軟體，你必須在執行測試之前先把它們關掉。"
+    6, "暗黑破壞神II設定程式–影像測試"
+    7, "影像測試\\無法偵測到任使可用的影像模式。"
+    11, "這台電腦可以執行暗黑破壞神II。\n\n我們建議你使用%s的影像模式。\n\n"
+    12, "影像測試完成"
+    13, "這台電腦無法執行暗黑破壞神II！ \n\n%s\n請更新你系統中的下列軟體：\n\n"
+    14, "你的電腦上面安裝了錯誤的微軟DirectX版本。你應該結束這一次的測試，並更新系統中的下列軟體：\n\n%s\n%s\n\n你還想繼續進行這一次的測試嗎？ \n"
+    15, "偵測到舊版的DirectX！"
+    17, "請選擇左側可用影像顯示區中一個可用的模式。如果你沒看到喜歡的影像模式，顯示卡驅動程式必須加以更新的有：\n\n%s\n%s"
+    18, "顏色不足警告！"
+    19, "警告：你的顯示卡目前顯示的顏色低於256色。你至少得在256色的模式下才能正確的執行這個測試程式。你應該取消此次的測試，把顏色改變為更高的顯示模式，重新啟動，然後再重新執行測試程式。你還想繼續進行這一次的測試嗎？"
+    20, "影像測試–執行中"
+    21, "請靜候影像測試執行結束。\n"
+    22, "影像測試目前正在檢視你的硬體。\n"
+    23, "影像測試目前正在測試DirectDraw。\n"
+    24, "影像測試目前正在測試Direct3D。\n"
+    25, "影像測試目前正在測試3dfx Glide。\n"
+    27, "你並沒有存取系統登錄資料的權利。\n導致這種情況最常見的原因，在於你並不是系統的管理者。\n你現在可以選擇先前偵測到的模式（如果有的話）。\n如果你想要測試其他模式，你必須擁有這台機器的管理者權限，包括讀寫系統登錄資料的權利。"
+    28, "影像測試–無法存取系統登錄資料"
+    29, "%s\n%s"
+    30, "影像測試已經在執行中。如果前一次測試當掉，你可能須要重新啟動電腦，才能再次執行。"
+    31, "影像測試已經在執行。"
+    32, "上一次嚐試執行影像測試當機。"
+    33, "上一次嚐試執行影像測試在下列的模式之中當機。請確定你完全按照下列的指示：\n%s\n%s\n如果有的話，你可以檢查一下在影像顯示區中導致當機的模式，然後再測一次；你也可以繼續執行影像測試，而不去測試其他的模式。"
+    34, "在Windows 95、98或2000:\n1)安裝DirectX 6.1a以上版本（在遊戲光碟中提供了DirectX 7a）\n2)安裝符合目前影像驅動程式的DirectX版本。\n"
+    35, "Windows NT4:\n1) 安裝最新的service pack.\n2)安裝最新的影像驅動程式。\n"
+    36, "在各種狀況下，你應該在安裝了新的系統軟體後重新啟動你的電腦。在你完成了這些步驟後，再次執行影像測試（在選項的部份）\n "
+    37, "可用的顯示模式"
+    38, "找不到可用的顯示模式！"
+    39, "\n\n按下 '跳過測試' 以忽略影像測試,並直接選擇可用的影像模式。\n"
+END
+
+// German
+LANGUAGE LANG_GERMAN, SUBLANG_GERMAN
+
+101 DIALOG 0, 0, 300, 148
+STYLE 0x90c00ac2
+CAPTION "Warning Caption."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Test &starten", 1, 0x80, 0x50010001, 31, 123, 70, 17
+    CONTROL "Test &überspringen", 4, 0x80, 0x50010000, 117, 123, 70, 17
+    CONTROL "&Abbrechen", 2, 0x80, 0x50010000, 203, 123, 70, 17
+    CONTROL "Warning Text.", 1000, 0x82, 0x50020000, 7, 7, 286, 111
+END
+
+102 DIALOG 0, 0, 309, 220
+STYLE 0x90c00ac2
+CAPTION "Caption"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 59, 203, 50, 14
+    CONTROL "this is where the video card name goes", 1006, 0x80, 0x50002009, 8, 19, 109, 33
+    CONTROL "", 1007, 0x80, 0x50002009, 8, 87, 109, 33
+    CONTROL "", 1008, 0x80, 0x50002009, 8, 155, 109, 33
+    CONTROL "", 1009, 0x80, 0x50002009, 8, 53, 109, 33
+    CONTROL "", 1010, 0x80, 0x50002009, 8, 121, 109, 33
+    CONTROL "Info", 1011, 0x82, 0x50020000, 130, 57, 170, 160
+    CONTROL "success or fail message", 1012, 0x82, 0x50020000, 130, 0, 170, 51
+    CONTROL "vid modes or no vid modes", 1021, 0x80, 0x50000007, 0, 7, 123, 189
+END
+
+104 DIALOG 0, 0, 300, 120
+STYLE 0x90c00bd2
+CAPTION "Running Caption."
+FONT 10, "System"
+BEGIN
+    CONTROL "Running Text", 1016, 0x82, 0x5083010c, 26, 16, 243, 89
+END
+
+105 DIALOG 0, 0, 300, 184
+STYLE 0x90c00ac2
+CAPTION "Caption"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 125, 163, 50, 14
+    CONTROL "DirectDraw testen", 1017, 0x80, 0x50010003, 20, 144, 83, 10
+    CONTROL "Direct3D testen", 1018, 0x80, 0x50010003, 123, 144, 83, 10
+    CONTROL "Glide testen", 1019, 0x80, 0x50010003, 221, 144, 54, 10
+    CONTROL "static caption", 1020, 0x82, 0x50020000, 20, 6, 255, 122
+END
+
+STRINGTABLE
+BEGIN
+    3, "Beim Grafiktest wurde auf diesem Computer eine veraltete, falsche oder nicht unterstützte Version von DirectX gefunden."
+    4, "Beim Grafiktest wurde auf diesem Computer eine ältere Version von DirectX gefunden."
+    5, "Das DIABLO II-Setup überprüft jetzt, ob Ihr Grafik-System mit DIABLO II kompatibel ist. Dieser Test nimmt etwa 30 Sekunden in Anspruch. Im Verlauf dieses Tests wird Ihr Bildschirm mehrere Male schwarz werden.\n\nFalls nach 30 Sekunden die Meldung 'Grafiktest abgeschlossen' nicht auf Ihrem Bildschirm erscheint, starten Sie bitte Ihren Computer neu und rufen im Optionen-Menü nochmals den Test auf.\n\nFalls Sie eine Steuerungssoftware wie TIMBUKTU oder PCANYWHERE benutzen, müssen Sie diese deaktivieren, bevor Sie diesen Test starten.\n"
+    6, "DIABLO II - Grafiktest"
+    7, "Beim Grafiktest wurden keine benutzbaren Grafikmodi gefunden."
+    11, "DIABLO II kann auf diesem Computer laufen.\n\nWir empfehlen, folgenden Grafikmodus zu benutzen: %s \n\n"
+    12, "Grafiktest abgeschlossen"
+    13, "AUF DIESEM COMPUTER KANN DIABLO II NICHT LAUFEN!\n\nBitte aktualisieren Sie Ihre System-Software folgendermaßen:\n\n"
+    14, "Auf Ihrem Computer scheint eine falsche Version von Microsoft DirectX installiert zu sein. Sie sollten diesen Test beenden und Ihre System-Software folgendermaßen aktualisieren:\n\n%s\n%s\n\nMöchten Sie diesen Test trotzdem weiterführen?"
+    15, "Veraltete DirectX-Version gefunden!"
+    17, "Bitte wählen Sie links im Feld ""Verfügbare Grafikmodi"" einen Grafikmodus an. Falls der von Ihnen gewünschte Grafikmodus fehlt, müssen Sie die Treiber Ihrer Grafikkarte wie folgt aktualisieren:\n\n%s\n%s"
+    18, "Achtung, zu wenig Farben!"
+    19, "Achtung: Ihre Grafikdarstellung scheint mit einem Modus zu laufen, der weniger als 256 Farben benutzt. Sie müssen einen Modus mit mindestens 256 Farben benutzen, damit dieser Test korrekt funktioniert. Brechen Sie diesen Test ab, wechseln Sie in einen höheren Farbmodus, starten Sie das System erneut, und beginnen Sie dann nochmals mit diesem Test. Möchten Sie den Test trotzdem weiterführen?"
+    20, "Grafiktest - in Betrieb"
+    21, "Bitte warten Sie, während der Grafiktest läuft.\n"
+    22, "Beim Grafiktest wird jetzt Ihre Hardware untersucht.\n"
+    23, "Beim Grafiktest wird jetzt DirectDraw getestet.\n"
+    24, "Beim Grafiktest wird jetzt Direct3D getestet.\n"
+    25, "Beim Grafiktest wird jetzt 3dfx Glide getestet.\n"
+    27, "Sie haben keinen Zugriff auf die System-Registry.\nHöchstwahrscheinlich sind Sie nicht der Administrator dieses Systems.\nSie können jetzt unter den (möglicherweise) zuvor gefundenen Modi für dieses System wählen.\nFalls Sie das System auf andere Modi hin testen möchten, müssen Sie für diese Maschine über Administrator-Rechte inklusive einer Schreibberechtigung für die System-Registry verfügen."
+    28, "Grafiktest - Auf die System-Registry kann nicht zugegriffen werden."
+    29, "%s\n%s"
+    30, "Der Grafiktest läuft bereits. Falls er zuvor abgestürzt ist, müssen Sie das System neu hochfahren, bevor Sie den Test erneut starten können."
+    31, "Der Grafiktest läuft bereits."
+    32, "Ein früherer Versuch, den Grafiktest zu benutzen, führte zu einem Absturz."
+    33, "Ein früherer Versuch, den Grafiktest zu benutzen, führte aufgrund der unten aufgeführten Modi zu einem Absturz. Bitte vergewissern Sie sich, dass Sie diese Anweisungen befolgt haben:\n%s\n%s\nFalls ja, können Sie das Feld neben den Modi, die nicht getestet wurden, markieren, um sie nochmals zu testen, oder Sie können den Grafiktest weiterführen, ohne die Grafikmodi zu testen, wenn Sie dies vorziehen."
+    34, "Unter Windows 95, 98 oder 2000:\n1) Installieren Sie DirectX 6.1a oder neuer. (DirectX 7a wird auf dieser CD mitgeliefert.)\n2) Installieren Sie aktuelle Grafiktreiber, die zu der von Ihnen installierten Version von DirectX passen.\n"
+    35, "Windows NT4:\n1) Installieren Sie den neuesten Service Pack.\n2) Installieren Sie aktuelle Grafiktreiber.\n"
+    36, "Starten Sie in jedem Fall Ihren Computer nach der Installation von neuer System-Software erneut. Starten Sie nach Abschluss dieser Schritte den Grafiktest (in den Optionen) erneut.\n"
+    37, "Verfügbare Grafikmodi"
+    38, "Keine Grafikmodi gefunden!"
+    39, "\nKlicken Sie auf 'Test überspringen', um den Grafiktest zu überspringen und direkt zur Auswahl ""Verfügbare Grafikmodi"" zu gelangen."
+END
+
+// English (US)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+101 DIALOG 0, 0, 300, 130
+STYLE 0x90c00ac2
+CAPTION "Warning Caption."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Run Test", 1, 0x80, 0x50010001, 56, 106, 49, 17
+    CONTROL "&Skip Test", 4, 0x80, 0x50010000, 122, 106, 49, 17
+    CONTROL "&Cancel", 2, 0x80, 0x50010000, 188, 106, 49, 17
+    CONTROL "Warning Text.", 1000, 0x82, 0x50020000, 7, 7, 286, 94
+END
+
+102 DIALOG 0, 0, 300, 220
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 59, 203, 50, 14
+    CONTROL "this is where the video card name goes", 1006, 0x80, 0x50002009, 8, 19, 109, 33
+    CONTROL "", 1007, 0x80, 0x50002009, 8, 87, 109, 33
+    CONTROL "", 1008, 0x80, 0x50002009, 8, 155, 109, 33
+    CONTROL "", 1009, 0x80, 0x50002009, 8, 53, 109, 33
+    CONTROL "", 1010, 0x80, 0x50002009, 8, 121, 109, 33
+    CONTROL "info", 1011, 0x82, 0x50020000, 130, 57, 170, 160
+    CONTROL "success or fail message", 1012, 0x82, 0x50020000, 130, 0, 170, 51
+    CONTROL "vid modes or no vid modes", 1021, 0x80, 0x50000007, 0, 7, 123, 189
+END
+
+104 DIALOG 0, 0, 300, 120
+STYLE 0x90c00bd2
+CAPTION "Running Caption."
+FONT 10, "System"
+BEGIN
+    CONTROL "Running Text", 1016, 0x82, 0x5083010c, 26, 16, 243, 89
+END
+
+105 DIALOG 0, 0, 300, 184
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 125, 163, 50, 14
+    CONTROL "Test DirectDraw", 1017, 0x80, 0x50010003, 20, 144, 83, 10
+    CONTROL "Test Direct3D", 1018, 0x80, 0x50010003, 111, 144, 83, 10
+    CONTROL "Test Glide", 1019, 0x80, 0x50010003, 202, 144, 83, 10
+    CONTROL "static caption", 1020, 0x82, 0x50020000, 20, 6, 255, 122
+END
+
+STRINGTABLE
+BEGIN
+    3, "Video Test detected an old,  incorrect, or unsupported version of DirectX on this computer."
+    4, "Video Test detected an older version of DirectX on this computer."
+    5, "Diablo II Setup will now check your video system for compatibility with Diablo II.  This test takes about 30 seconds.  During the test, the screen will go black a few times.\n\nIf after 30 seconds you don't see on your screen the message 'Video Test Completed', please reboot your computer, and run the test again from the options menu.\n\nIf you run any remote control software, such as Timbuktu or pcAnyWhere, you must disable it before running this test.\n"
+    6, "Diablo II Setup - Video Test"
+    7, "Video Test did not detect any useable video modes."
+    11, "This computer can run Diablo II.\n\nWe recommend using the %s video mode.\n\n"
+    12, "Video Test Completed"
+    13, "THIS COMPUTER CANNOT RUN Diablo II !\n\n%s\nPlease update your system software as follows:\n\n"
+    14, "Your computer appears to have the wrong version of Microsoft DirectX installed.  You should end this test and update your system software as follows:\n\n%s\n%s\n\nWould you like to continue this test anyway?\n"
+    15, "Old DirectX Version Detected!"
+    17, "Please select a mode from the Available Video Modes box on the left.  If your preferred video mode is missing, then you must update your video card drivers as follows:\n\n%s\n%s"
+    18, "Low color warning!"
+    19, "Warning: your display appears to be running in less than 256 color mode.  You must run in at least 256 color mode for this test to function correctly.  You should cancel this test, change to a higher color mode, reboot, and then rerun this test.  Would you like to continue with testing anyway?"
+    20, "VideoTest - Running"
+    21, "Please wait while Video Test is running.\n"
+    22, "Video Test is now examining your hardware.\n"
+    23, "Video Test is now testing DirectDraw.\n"
+    24, "Video Test is now testing Direct3D.\n"
+    25, "Video Test is now testing 3dfx Glide.\n"
+    27, "You do not have access to the system registry.\nThe most common cause of this situation is that you are not an administrator for this system.\nYou may now choose from previously detected modes (if any) for this system.\nIf you would like to test for other modes, you must have administrator privileges for this machine, including write permissions for the system registry."
+    28, "Video Test - Unable to access system registry."
+    29, "%s\n%s"
+    30, "The Video Test is already running.  If it previously crashed, you may need to reboot before running it again."
+    31, "Video Test Already Running."
+    32, "A previous attempt to run the Video Test crashed."
+    33, "A previous attempt to run the Video Test crashed due to the mode(s) shown below.  Please make sure you have followed these instructions:\n%s\n%s\nIf you have, you can check the box next to the mode(s) which failed to test them again, or you can continue to run video test without testing the mode(s) if you prefer."
+    34, "On Windows 95, 98 or 2000:\n1) Install DirectX 6.1a or newer (DirectX 7a is included with this CD)\n2) Install current video drivers matching the version of DirectX you have installed.\n"
+    35, "Windows NT4:\n1) Install the latest service pack.\n2) Install current video drivers.\n"
+    36, "In all situations, reboot your computer after installing new system software.  After you have completed these steps, run the Video Test (in the Options section) again.\n "
+    37, "Available Video Modes"
+    38, "No Video Modes Found!"
+    39, "\nClick 'Skip Test' to skip the Video Test, and go directly to the Available Video Modes selection."
+END
+
+// Spanish
+LANGUAGE LANG_SPANISH, SUBLANG_SPANISH
+
+101 DIALOG 0, 0, 300, 145
+STYLE 0x90c00ac2
+CAPTION "Advertencia."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Ejecutar Prueba", 1, 0x80, 0x50010001, 53, 121, 59, 17
+    CONTROL "No &hacer Prueba", 4, 0x80, 0x50010000, 117, 121, 59, 17
+    CONTROL "&Cancelar", 2, 0x80, 0x50010000, 181, 121, 59, 17
+    CONTROL "Advertencia.", 1000, 0x82, 0x50020000, 7, 7, 286, 107
+END
+
+102 DIALOG 0, 0, 300, 220
+STYLE 0x90c00ac2
+CAPTION "título"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Aceptar", 1, 0x80, 0x50010001, 59, 203, 50, 14
+    CONTROL "aquí va el nombre de la tarjeta de vídeo", 1006, 0x80, 0x50002009, 8, 19, 109, 33
+    CONTROL "", 1007, 0x80, 0x50002009, 8, 87, 109, 33
+    CONTROL "", 1008, 0x80, 0x50002009, 8, 155, 109, 33
+    CONTROL "", 1009, 0x80, 0x50002009, 8, 53, 109, 33
+    CONTROL "", 1010, 0x80, 0x50002009, 8, 121, 109, 33
+    CONTROL "información", 1011, 0x82, 0x50020000, 130, 57, 170, 160
+    CONTROL "mensaje de éxito o error", 1012, 0x82, 0x50020000, 130, 0, 170, 51
+    CONTROL "modos vid o sin modos vid ", 1021, 0x80, 0x50000007, 0, 7, 123, 189
+END
+
+104 DIALOG 0, 0, 300, 120
+STYLE 0x90c00bd2
+CAPTION "Título en movimiento."
+FONT 10, "System"
+BEGIN
+    CONTROL "Texto en movimiento", 1016, 0x82, 0x5083010c, 26, 16, 243, 89
+END
+
+105 DIALOG 0, 0, 300, 184
+STYLE 0x90c00ac2
+CAPTION "título"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Aceptar", 1, 0x80, 0x50010001, 125, 163, 50, 14
+    CONTROL "Probar DirectDraw", 1017, 0x80, 0x50010003, 20, 144, 83, 10
+    CONTROL "Probar Direct3D", 1018, 0x80, 0x50010003, 111, 144, 83, 10
+    CONTROL "Probar Glide", 1019, 0x80, 0x50010003, 202, 144, 83, 10
+    CONTROL "título estático", 1020, 0x82, 0x50020000, 20, 6, 255, 122
+END
+
+STRINGTABLE
+BEGIN
+    3, "La Prueba de vídeo ha detectado una versión obsoleta, incorrecta o sin soporte de DirectX en el ordenador."
+    4, "La Prueba de vídeo ha detectado una versión obsoleta de DirectX en el ordenador."
+    5, "El programa de instalación de Diablo II comprobará la compatibilidad gráfica del sistema con Diablo II. La prueba dura unos 30 segundos. Durante la prueba, la pantalla se pondrá negra varias veces.\n\nSi después de 30 segundos no ves en pantalla el mensaje 'Prueba de vídeo completada', reinicia el ordenador y ejecuta otra vez la prueba desde el menú de opciones.\n\nSi tienes instalado algún software de control remoto como Timbuktu o pcAnyWhere, desactívalo antes de ejecutar la prueba.\n"
+    6, "Instalación de Diablo II Setup - Prueba de vídeo"
+    7, "La Prueba de vídeo detectó modos de vídeo utilizables."
+    11, "Se puede ejecutar Diablo II en este ordenador.\n\nSe recomienda que uses el modo de vídeo %s.\n\n"
+    12, "Prueba de vídeo completada"
+    13, "¡NO SE PUEDE EJECUTAR Diablo II EN ESTE ORDENADOR!\n\n%s\nActualiza el software del sistema de la siguiente manera:\n\n"
+    14, "El ordenador tiene instalada una versión incorrecta de Microsoft DirectX. Termina la prueba y actualiza el software del sistema de la siguiente manera:\n\n%s\n%s\n\n¿Quieres continuar con la prueba?\n"
+    15, "¡Detectada una versión obsoleta de DirectX!"
+    17, "Selecciona un modo en el cuadro Modos de vídeo disponibles a la izquierda. Si falta tu modo favorito, actualiza los controladores de la tarjeta de vídeo de la siguiente manera:\n\n%s\n%s"
+    18, "¡Advertencia: color bajo!"
+    19, "Advertencia: el monitor parece estar funcionando en un modo de menos de 256 colores. Debe funcionar con al mendos 256 colores para que la prueba tenga éxito. Cancela la prueba, cambia a un modo con más colores, reinicia el ordenador y vuelve a ejecutar la prueba. ¿Quieres continuar con la prueba de todos modos?"
+    20, "Prueba de vídeo - ejecución"
+    21, "Espera mientras se realiza la Prueba de vídeo.\n"
+    22, "La Prueba de vídeo está analizando el hardware.\n"
+    23, "La Prueba de vídeo está analizando DirectDraw.\n"
+    24, "La Prueba de vídeo está analizando Direct3D.\n"
+    25, "La Prueba de vídeo está analizando 3dfx Glide.\n"
+    27, "No tienes acceso al registro del sistema.\nLa razón más probable es que no eres el administrador del sistema.\nPuedes elegir entre los modos detectados anteriormente (si hay alguno) del sistema.\nSi quieres probar otros modos, tienes que tener privilegios de administrador para este equipo, incluyendo permisos para escribir en el registro del sistema."
+    28, "Prueba de vídeo - imposible acceder al registro del sistema."
+    29, "%s\n%s"
+    30, "Se está ejecutando la Prueba de vídeo. Si se te bloqueó el sistema anteriormente, tendrás que reiniciar el ordenador antes de ejecutarla otra vez."
+    31, "Se está ejecutando la Prueba de vídeo. "
+    32, "Se bloqueó el sistema al intentar ejecutar la Prueba de vídeo con anterioridad."
+    33, "Se bloqueó el sistema al intentar ejecutar la Prueba de vídeo con anterioridad por el modo o modos que se ven a continuación. Asegúrate de seguir estas instrucciones:\n%s\n%s\nSi las sigues, puedes poner una marca junto al modo o modos que fallaron para probarlos otra vez, o puedes continuar la Prueba de vídeo sin probarlos."
+    34, "Con Windows 95, 98 o 2000:\n1) Instalar DirectX 6.1a o una versión posterior (DirectX 7a se incluye en el CD)\n2) Instalar los controladores de vídeo actuales apropiados para la versión instalada de DirectX.\n"
+    35, "Windows NT4:\n1) Instalar el service pack más reciente.\n2) Instalar los controladores de vídeos actuales.\n"
+    36, "En cualquier caso, reinicia siempre el ordenador después de instalar nuevo software del sistema. Cuando hayas completado estas instrucciones, ejecuta la Prueba de vídeo (en la sección Opciones) otra vez.\n "
+    37, "Modos de vídeo disponibles"
+    38, "¡No se encontraron modos de vídeo!"
+    39, "\nHaz clic en 'No hacer Prueba' para no ejecutar la Prueba de vídeo y dirígete a la selección de modos de vídeo disponibles."
+END
+
+// French
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+
+101 DIALOG 0, 0, 300, 130
+STYLE 0x90c00ac2
+CAPTION "Légende d'avertissement."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Lancer le test", 1, 0x80, 0x50010001, 57, 109, 49, 18
+    CONTROL "&Ignorer le test", 4, 0x80, 0x50010000, 122, 109, 49, 17
+    CONTROL "&Annuler", 2, 0x80, 0x50010000, 188, 109, 49, 17
+    CONTROL "Texte d'avertissement.", 1000, 0x82, 0x50020000, 7, 2, 286, 105
+END
+
+102 DIALOG 0, 0, 300, 220
+STYLE 0x90c00ac2
+CAPTION "légende"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 59, 203, 50, 14
+    CONTROL "c'est ici que doit apparaître le nom de la carte vidéo", 1006, 0x80, 0x50002009, 8, 19, 109, 33
+    CONTROL "", 1007, 0x80, 0x50002009, 8, 87, 109, 33
+    CONTROL "", 1008, 0x80, 0x50002009, 8, 155, 109, 33
+    CONTROL "", 1009, 0x80, 0x50002009, 8, 53, 109, 33
+    CONTROL "", 1010, 0x80, 0x50002009, 8, 121, 109, 33
+    CONTROL "info", 1011, 0x82, 0x50020000, 130, 57, 170, 160
+    CONTROL "message de succès ou d'échec", 1012, 0x82, 0x50020000, 130, 0, 170, 51
+    CONTROL "modes vidéo ou pas de modes vidéo", 1021, 0x80, 0x50000007, 0, 7, 123, 189
+END
+
+104 DIALOG 0, 0, 300, 120
+STYLE 0x90c00bd2
+CAPTION "Légende en cours"
+FONT 10, "System"
+BEGIN
+    CONTROL "Texte en cours", 1016, 0x82, 0x5083010c, 26, 16, 243, 89
+END
+
+105 DIALOG 0, 0, 300, 184
+STYLE 0x90c00ac2
+CAPTION "légende"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 125, 163, 50, 14
+    CONTROL "Test DirectDraw", 1017, 0x80, 0x50010003, 20, 144, 83, 10
+    CONTROL "Test Direct3D", 1018, 0x80, 0x50010003, 111, 144, 83, 10
+    CONTROL "Test Glide", 1019, 0x80, 0x50010003, 202, 144, 83, 10
+    CONTROL "légende statique", 1020, 0x82, 0x50020000, 20, 6, 255, 122
+END
+
+STRINGTABLE
+BEGIN
+    3, "Le test vidéo a détecté sur cet ordinateur une version de DirectX ancienne, incorrecte ou non supportée."
+    4, "Le test vidéo a détecté sur cet ordinateur une version plus ancienne de DirectX."
+    5, "Le programme d'installation de Diablo II va maintenant vérifier la compatibilité de votre système vidéo avec Diablo II. Ce test dure 30 secondes, au cours desquelles l'écran va devenir noir plusieurs fois.\n\nSi vous ne voyez pas s'afficher à l'écran le message 'test vidéo terminé' au bout des 30 secondes, redémarrez votre ordinateur et relancez la procédure de test à partir du menu des options.\n\nSi un logiciel de contrôle à distance, tel que Timbuktu ou pcAnyWhere, est en cours d'exécution, vous devez le désactiver avant de lancer ce test.\n"
+    6, "Installation de Diablo II - test vidéo"
+    7, "Le test vidéo n'a détecté aucun mode vidéo utilisable."
+    11, "Cet ordinateur peut exécuter Diablo II.\n\nNous vous recommandons d'utiliser le mode vidéo %s.\n\n"
+    12, "test vidéo terminé"
+    13, "CET ORDINATEUR NE PEUT PAS EXECUTER Diablo II !\n\n%s\nVeuillez mettre à jour votre logiciel système de la manière suivante :\n\n"
+    14, "Il semble qu'une mauvaise version de Microsoft DirectX soit installée sur votre ordinateur. Vous devriez interrompre ce test et mettre à jour votre logiciel système de la manière suivante :\n\n%s\n%s\n\nDésirez-vous toutefois poursuivre ce test ?\n"
+    15, "Ancienne version DirectX détectée !"
+    17, "Veuillez sélectionner un mode Vidéo parmi ceux affichés dans la fenêtre de gauche. Si votre mode Vidéo préféré n'est pas indiqué, vous devriez alors mettre à jour les pilotes de votre carte vidéo de la manière suivante :\n\n%s\n%s"
+    18, "Attention, nombre de couleurs trop faible !"
+    19, "Attention : votre affichage est dans un mode d'affichage inférieur à 256 couleurs. Vous devez définir l'affichage en mode 256 couleurs au moins pour que ce test s'effectue correctement. Vous pouvez annuler le test, passer dans un mode d'affichage supérieur, redémarrer puis relancer ce test. Désirez-vous toutefois poursuivre ce test ?"
+    20, "test vidéo en cours"
+    21, "Veuillez patienter pendant l'exécution du test vidéo.\n"
+    22, "Le test vidéo examine votre matériel.\n"
+    23, "Le test vidéo teste DirectDraw.\n"
+    24, "Le test vidéo teste Direct3D.\n"
+    25, "Le test vidéo teste 3dfx Glide.\n"
+    27, "Vous n'avez pas accès à la base de registres du système.\nCela est probablement dû au fait que vous n'êtes pas l'administrateur de ce système.\nVous pouvez désormais choisir l'un des modes précédemment détectés (s'il y en a eu) sur ce système.\nSi vous désirez tester d'autres modes, vous devez disposer des privilèges d'administrateur pour cet ordinateur, dont l'autorisation d'écriture dans la base de registres du système."
+    28, "test vidéo - Impossible d'accéder à la base de registres du système."
+    29, "%s\n%s"
+    30, "Le test vidéo est déjà en cours d'exécution. S'il s'est interrompu anormalement, vous devez redémarrer votre ordinateur avant de l'exécuter de nouveau."
+    31, "test vidéo déjà en cours d'exécution."
+    32, "Une précédente tentative de test vidéo s'est interrompue anormalement."
+    33, "Une précédente tentative de test vidéo s'est interrompue anormalement avec le(s) mode(s) indiqué(s) ci-dessous. Assurez-vous d'avoir bien respecté les instructions suivantes :\n%s\n%s\nSi oui, vous pouvez cocher la case à côté du (des) mode(s) qui a (ont) provoqué(s) l'erreur pour le(s) tester de nouveau ou poursuivre éventuellement le test vidéo sans tester ce(s) mode(s)."
+    34, "Pour Windows 95, 98 ou 2000 :\n1) Installez DirectX 6.1a ou ultérieur (DirectX 7a est fourni sur ce CD)\n2) Installez les pilotes vidéo correspondant à la version de DirectX que vous avez installée.\n"
+    35, "Windows NT4 :\n1) Installez le dernier service pack.\n2) Installez les pilotes vidéo actuels.\n"
+    36, "Dans tous les cas, redémarrez votre ordinateur après avoir installé un nouveau logiciel système. Une fois ces opérations terminées, exécutez à nouveau le test vidéo (dans la section Options).\n "
+    37, "Modes vidéo disponibles"
+    38, "Aucun mode vidéo trouvé !"
+    39, "\nCliquez sur 'Ignorer le test' pour éviter le test vidéo et passer directement à la sélection des modes Vidéo disponibles."
+END
+
+// Italian
+LANGUAGE LANG_ITALIAN, SUBLANG_ITALIAN
+
+101 DIALOG 0, 0, 300, 130
+STYLE 0x90c00ac2
+CAPTION "Testo di avviso."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Esegui test", 1, 0x80, 0x50010001, 56, 106, 49, 17
+    CONTROL "Annulla &test", 4, 0x80, 0x50010000, 122, 106, 49, 17
+    CONTROL "&Annulla", 2, 0x80, 0x50010000, 188, 106, 49, 17
+    CONTROL "Testo di avviso.", 1000, 0x82, 0x50020000, 7, 7, 286, 94
+END
+
+102 DIALOG 0, 0, 320, 226
+STYLE 0x90c00ac2
+CAPTION "didascalia"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 53, 207, 50, 14
+    CONTROL "qui compare il nome della scheda video", 1006, 0x80, 0x50002009, 8, 19, 131, 33
+    CONTROL "", 1007, 0x80, 0x50002009, 8, 87, 131, 33
+    CONTROL "", 1008, 0x80, 0x50002009, 8, 155, 131, 33
+    CONTROL "", 1009, 0x80, 0x50002009, 8, 53, 131, 33
+    CONTROL "", 1010, 0x80, 0x50002009, 8, 121, 131, 33
+    CONTROL "info", 1011, 0x82, 0x50020000, 155, 59, 159, 158
+    CONTROL "messaggio di successo o fallimento", 1012, 0x82, 0x50020000, 155, 5, 159, 51
+    CONTROL "modalità video o nessuna modalità video", 1021, 0x80, 0x50000007, 5, 10, 144, 186
+END
+
+104 DIALOG 0, 0, 300, 120
+STYLE 0x90c00bd2
+CAPTION "Esecuzione didascalia."
+FONT 10, "System"
+BEGIN
+    CONTROL "Esecuzione testo", 1016, 0x82, 0x5083010c, 26, 16, 243, 89
+END
+
+105 DIALOG 0, 0, 300, 184
+STYLE 0x90c00ac2
+CAPTION "didascalia"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 125, 163, 50, 14
+    CONTROL "Testo DirectDraw", 1017, 0x80, 0x50010003, 20, 144, 83, 10
+    CONTROL "Testo Direct3D", 1018, 0x80, 0x50010003, 111, 144, 83, 10
+    CONTROL "Testo Glide", 1019, 0x80, 0x50010003, 202, 144, 83, 10
+    CONTROL "didascalia statica", 1020, 0x82, 0x50020000, 20, 6, 255, 122
+END
+
+STRINGTABLE
+BEGIN
+    3, "Il test video ha rilevato una versione obsoleta, errata o non supportata di DirectX."
+    4, "Il test video ha rilevato una versione obsoleta di DirectX."
+    5, "Diablo II verificherà ora la compatibilità del tuo sistema video, con un test che richiederà 30 secondi. Durante il test, lo schermo diventerà nero per alcuni secondi.\n\nSe, dopo 30 secondi, sullo schermo non compare il messaggio di completamento del testo, riavvia il computer e rilancia il test dal menu delle opzioni.\n\nSe utilizzi un software di controllo a distanza, come Timbuktu o pcAnyWhere, devi disattivarlo prima del test.\n"
+    6, "Installazione di Diablo II - test video"
+    7, "Il test video non rileverà le modalità video non utilizzabili."
+    11, "Questo computer può eseguire Diablo II.\n\nTi consigliamo di usare la modalità video %s.\n\n"
+    12, "Test video completato"
+    13, "QUESTO COMPUTER NON PUÒ ESEGUIRE Diablo II!\n\n%s\nAggiorna il software di sistema come segue:\n\n"
+    14, "Sembra che sul tuo computer sia presente la versione errata di Microsoft DirectX. Concludi questo test e aggiorna il software di sistema come segue:\n\n%s\n%s\n\nVuoi continuare comunque il test?\n"
+    15, "Rilevata versione obsoleta di DirectX!"
+    17, "Seleziona una modalità video fra quelle disponibili nel riquadro sulla sinistra. Se la tua modalità preferita non è visualizzata, devi aggiornare i driver video come segue:\n\n%s\n%s"
+    18, "Avviso colori scarsi!"
+    19, "Attenzione: sembra che la tua scheda video usi meno di 256 colori. Ti servono almeno 256 colori per verificare correttamente questa funzione. Dovresti annullare il test, impostare una modalità a più colori, riavviare e rilanciare il test. Vuoi proseguire comunque col test?"
+    20, "Test video - esecuzione"
+    21, "Attendi la conclusione del test video.\n"
+    22, "Il test video sta esaminando il tuo computer.\n"
+    23, "Il test video sta verificando DirectDraw.\n"
+    24, "Il test video sta verificando Direct3D.\n"
+    25, "Il test video sta verificando 3Dfx Glide.\n"
+    27, "Non hai accesso al registro di sistema.\nLa causa più comune di questo problema è il non essere amministratore di sistema.\nPuoi scegliere fra le modalità rilevate in precedenza (se presenti) per questo sistema.\nSe vuoi verificare altre modalità, devi disporre dei privilegi di amministratore di sistema, compreso il permesso di scrittura del registro di sistema."
+    28, "Test video - impossibile accedere al registro di sistema."
+    29, "%s\n%s"
+    30, "Il test video è già in esecuzione. Se si è bloccato in precedenza, potresti dover avviare il computer."
+    31, "Test video già in esecuzione."
+    32, "Un precedente tentativo di lanciare il test video è fallito."
+    33, "Un precedente tentativo di lanciare il test video è fallito a causa della modalità riportata di seguito. Verifica di aver seguito queste istruzioni:\n%s\n%s\nDopodiché, puoi attivare il riquadro di fianco alle modalità che hanno provocato il problema per verificarle di nuovo, oppure proseguire nel test video senza verificarle, se preferisci."
+    34, "In ambiente Windows 95, 98 o 2000:\n1) Installa DirectX 6.1a o più recente (DirectX 7.0a è presente sul CD)\n2) Installa una versione aggiornata dei driver video, compatibile con la versione DirectX installata.\n"
+    35, "Windows NT4:\n1) Installa il Service Pack più recente.\n2) Installa i driver video aggiornati.\n"
+    36, "In ogni caso, riavvia il tuo computer dopo aver aggiornato il software di sistema. Dopo aver seguito questa procedura, lancia nuovamente il test video (dalla schermata delle opzioni)."
+    37, "Modalità video disponibili"
+    38, "Nessuna modalità video trovata!"
+    39, "\nClicca su 'Salta test' per andare direttamente alla selezione delle modalità video disponibili."
+END
+
+// Japanese
+LANGUAGE LANG_JAPANESE, SUBLANG_DEFAULT
+
+101 DIALOG 0, 0, 300, 130
+STYLE 0x90c00ac2
+CAPTION "Warning Caption."
+FONT 8, "ＭＳ Ｐ明朝"
+BEGIN
+    CONTROL "テストを実行", 1, 0x80, 0x50010001, 56, 106, 49, 17
+    CONTROL "テストをスキップ", 4, 0x80, 0x50010000, 120, 106, 56, 17
+    CONTROL "キャンセル", 2, 0x80, 0x50010000, 188, 106, 49, 17
+    CONTROL "Warning Text.", 1000, 0x82, 0x50020000, 7, 7, 286, 94
+END
+
+102 DIALOG 0, 0, 345, 264
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 8, "ＭＳ Ｐ明朝"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 59, 247, 50, 14
+    CONTROL "this is where the video card name goes", 1006, 0x80, 0x50002009, 8, 19, 141, 33
+    CONTROL "", 1007, 0x80, 0x50002009, 8, 87, 146, 33
+    CONTROL "", 1008, 0x80, 0x50002009, 8, 155, 147, 33
+    CONTROL "", 1009, 0x80, 0x50002009, 8, 53, 146, 33
+    CONTROL "", 1010, 0x80, 0x50002009, 8, 121, 148, 33
+    CONTROL "info", 1011, 0x82, 0x50020000, 175, 101, 170, 160
+    CONTROL "success or fail message", 1012, 0x82, 0x50020000, 175, 0, 170, 51
+    CONTROL "vid modes or no vid modes", 1021, 0x80, 0x50000007, 0, 7, 161, 189
+END
+
+104 DIALOG 0, 0, 300, 120
+STYLE 0x90c00bd2
+CAPTION "Running Caption."
+FONT 10, "ＭＳ Ｐ明朝"
+BEGIN
+    CONTROL "Running Text", 1016, 0x82, 0x5083010c, 26, 16, 243, 89
+END
+
+105 DIALOG 0, 0, 300, 184
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 8, "ＭＳ Ｐ明朝"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 125, 163, 50, 14
+    CONTROL "DirectDrawをテスト", 1017, 0x80, 0x50010003, 20, 144, 83, 10
+    CONTROL "Direct3Dをテスト", 1018, 0x80, 0x50010003, 111, 144, 83, 10
+    CONTROL "Glideをテス", 1019, 0x80, 0x50010003, 202, 144, 83, 10
+    CONTROL "static caption", 1020, 0x82, 0x50020000, 20, 6, 255, 122
+END
+
+STRINGTABLE
+BEGIN
+    3, "ビデオテストはこのコンピュータに、バージョンが古いか、不適切か、サポートされていない「Direct X」を検出しました。"
+    4, "ビデオテストはこのコンピュータに、バージョンの古い「Direct X」を検出しました。"
+    5, "Diablo IIセットアップは、あなたのビデオシステムがDiablo IIに適合しているかどうかチェックします。テストには30秒程度かかる場合があります。テストの間、画面が真っ黒になることが何度かあります。\n\n30秒あまり経過した後でも「ビデオテスト完了」のメッセージがあらわれない場合、コンピュータを再起動して下さい。その後、オプションメニューから再びビデオテストを実行して下さい。\n\nもし、「Timbuktu」や「pcAnyWhere」などのリモートコントロール・ソフトウエアを使用している場合、テストを実行する前に閉じておいて下さい。"
+    6, "Diablo IIセットアップ　ビデオテスト"
+    7, "ビデオテストは、使用可能なビデオモードを検出できませんでした。"
+    11, "このコンピュータでは、Diablo IIを実行できます。\n\nビデオモードは、「%s」の使用を推奨します。.\n\n"
+    12, "ビデオテスト完了"
+    13, "このコンピュータでは、Diablo IIを実行できません！\n\n%s\nシステム・ソフトウエアを、以下の通りアップデートして下さい:\n\n"
+    14, "あなたのコンピュータには、不適切なバージョンの「Microsoft DirectX」がインストールされています。いったんこのテストを終了し、システム・ソフトウェアを以下の通りアップデートしてください。\n\n%s\n%s\n\nそれでもこのテストを続行しますか？\n"
+    15, "古いバージョンの「Direct X」を検出しました！"
+    17, "左記の、「使用可能なビデオモード」のリストから、希望のモードを選択して下さい。もし希望のモードがリストにない場合、以下の通りビデオカード・ドライバをアップデートして下さい：\n\n%s\n%s"
+    18, "警告：カラー数が不足しています！"
+    19, "警告：あなたのディスプレイは256色未満のモードに設定されています。このテストを正確に実行するには、最低でも256色モードが必要です。いったんこのテストをキャンセルし、高いカラーモードに再設定し、コンピュータを再起動してから、再びこのテストを試みて下さい。それでもこのテストを続行しますか？"
+    20, "ビデオテスト　実行中"
+    21, "ビデオテスト実行中。お待ち下さい。\n"
+    22, "ビデオテストは現在、あなたのハードウエアを検証中。\n"
+    23, "ビデオテストは現在、「DirectDraw」を検証中。\n"
+    24, "ビデオテストは現在、「Direct3D」を検証中。\n"
+    25, "ビデオテストは現在、「3dfx Glide」を検証中。\n"
+    27, "あなたには、システム・レジストリへのアクセス権がありません。\nこれは多くの場合、あなたがこのシステムの管理者ではないことを意味します。\nもし、他にも使用可能なモードが検出されていたなら、改めてそちらを選択することもできます。\nもし他のモードをテストしたいなら、システム・レジストリへの書き込み許可を含む管理者権限を取得して下さい。"
+    28, "ビデオテスト　システム・レジストリにアクセス不能"
+    29, "%s\n%s"
+    30, "すでにビデオテストが実行されています。もし前回異常終了したなら、再度テストを行う前に再起動した方がいいかもしれません。"
+    31, "すでにビデオテストが実行されています。"
+    32, "前回のビデオテストは異常終了しています"
+    33, "前回のビデオテストは、下記のモードのために異常終了しています。以下の案内に正確に従ったかどうか、確認して下さい：\n%s\n%s\nもし確かに従っていたなら、テストに失敗したモードの横のチェックボックスを選択してください。あるいは、これらのモードをテストせずにビデオテストを実行することもできます。"
+    34, "「Windows 95」、「98」または「2000」の場合：\n1)「6.1a」か、それよりも新しいバージョンの「DirectX」をインストールして下さい。（「DirectX 7a」はこのＣＤに含まれています）\n2)インストールした「DirectX」のバージョンに合致した、現行のビデオドライバをインストールして下さい。\n"
+    35, "「Windows NT4」の場合：\n1)最新のサービスパックをインストールして下さい。\n2)現行のビデオドライバをインストールして下さい。\n"
+    36, "新しいシステム・ソフトウエアをインストールした後は、必ずコンピュータを再起動して下さい。これらのステップを完了した後で、再度「オプション」のセクションからビデオテストを実行して下さい。\n "
+    37, "使用可能なビデオモード"
+    38, "ビデオモードが検出できません！"
+    39, "\n「テストをスキップ」をクリックすると、ビデオテストを省略して直接「使用可能なビデオモード」のセクションに行けます。"
+END
+
+// Korean
+LANGUAGE LANG_KOREAN, SUBLANG_DEFAULT
+
+101 DIALOG 0, 0, 300, 130
+STYLE 0x90c00ac2
+CAPTION "Warning Caption."
+FONT 8, "굴림"
+BEGIN
+    CONTROL "테스트 시작", 1, 0x80, 0x50010001, 56, 106, 49, 17
+    CONTROL "테스트 생략", 4, 0x80, 0x50010000, 122, 106, 49, 17
+    CONTROL "취소", 2, 0x80, 0x50010000, 188, 106, 49, 17
+    CONTROL "Warning Text.", 1000, 0x82, 0x50020000, 7, 7, 286, 94
+END
+
+102 DIALOG 0, 0, 300, 220
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 8, "굴림"
+BEGIN
+    CONTROL "확인", 1, 0x80, 0x50010001, 59, 203, 50, 14
+    CONTROL "this is where the video card name goes", 1006, 0x80, 0x50002009, 8, 19, 109, 33
+    CONTROL "", 1007, 0x80, 0x50002009, 8, 87, 109, 33
+    CONTROL "", 1008, 0x80, 0x50002009, 8, 155, 109, 33
+    CONTROL "", 1009, 0x80, 0x50002009, 8, 53, 109, 33
+    CONTROL "", 1010, 0x80, 0x50002009, 8, 121, 109, 33
+    CONTROL "info", 1011, 0x82, 0x50020000, 130, 57, 170, 160
+    CONTROL "success or fail message", 1012, 0x82, 0x50020000, 130, 0, 170, 51
+    CONTROL "vid modes or no vid modes", 1021, 0x80, 0x50000007, 0, 7, 123, 189
+END
+
+104 DIALOG 0, 0, 300, 120
+STYLE 0x90c00bd2
+CAPTION "Running Caption."
+FONT 10, "굴림"
+BEGIN
+    CONTROL "Running Text", 1016, 0x82, 0x5083010c, 26, 16, 243, 89
+END
+
+105 DIALOG 0, 0, 300, 184
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 8, "굴림"
+BEGIN
+    CONTROL "확인", 1, 0x80, 0x50010001, 125, 163, 50, 14
+    CONTROL "DirectDraw 테스트", 1017, 0x80, 0x50010003, 20, 144, 83, 10
+    CONTROL "Direct3D 테스트", 1018, 0x80, 0x50010003, 111, 144, 83, 10
+    CONTROL "Glide 테스트", 1019, 0x80, 0x50010003, 202, 144, 83, 10
+    CONTROL "static caption", 1020, 0x82, 0x50020000, 20, 6, 255, 122
+END
+
+STRINGTABLE
+BEGIN
+    3, "비디오 테스트 결과 이 컴퓨터에는 적합하지 않는 DirectX가 설치되어 있습니다."
+    4, "비디오 테스트 결과 이 컴퓨터에는 구버전의 DirectX가 설치되어 있습니다."
+    5, "Diablo II 설치 시 Diablo II 에 적합한 비디오카드를 체크할 것입니다. 약 30초 정도의 시간이 소요됩니다. 테스트 하는 동안 화면이 어두워질 것입니다. \n\n만약 30초 후에 화면위에 '테스트가 완료되었습니다.'라는 자막이 나타나지 않을 경우 컴퓨터를 다시 켜신 후 옵션메뉴에서 다시 테스트를 실행하십시요.\n\n만약 Timbuktu 나 pcAnyWhere 같이 원거리작동 프로그램이 실행되고 있을 경우 이러한 프로그램을 종료 후 테스트를 실행하십시요."
+    6, "Diablo II Setup - 비디오 테스트"
+    7, "비디오 테스트는 가능한 비디오 모드를 선택할 수 없습니다."
+    11, "Diablo II를 실행할 수 있습니다.\n\n %s video mode를 추천합니다.\n\n"
+    12, "비디오 테스트 종료"
+    13, "이 컴퓨터는 Diablo II를 실행할 수 없습니다.\n\n%s\n 다음과 같이 시스템을 업데이트시키십시요.:\n\n"
+    14, "잘못된 버전의 Microsoft DirectX 가 설치되어 있습니다.  테스트를 멈추고 다음과 같이 업그레이드를 하십시요.:\n\n%s\n%s\n\n그냥 테스트를 진행하시겠습니까?\n"
+    15, "구버전의 DirectX 가 설치되어 있습니다."
+    17, "왼쪽 박스로부터 알맞은 비디오모드를 선택하십시요. 만약 알맞은 비디오모드가 없다면 다음과 같이 비디오 카드 드라이버를 업데이트 해야 합니다.:\n\n%s\n%s"
+    18, "로우 칼라 주의!"
+    19, "주의 : 현재 256 칼라 미만으로 세팅되어 있습니다. 적어도 256 칼라에서 이 테스트를 실행하셔야 합니다. 테스트를 취소하시고 칼라모드를 높여 다시 세팅 후 테스트를 하십시요. 그냥 테스트를 진행하시겠습니까?"
+    20, "비디오 테스트 실행 중"
+    21, "비디오 테스트 실행중입니다. 잠시만 기다려 주십시요.\n"
+    22, "하드웨어를 검색하고 있는 중입니다.\n"
+    23, "DirectDraw를 테스트 중입니다..\n"
+    24, "Direct3D를 테스트 중입니다..\n"
+    25, "3dfx Glide를 테스트 중입니다..\n"
+    27, "레지스트리 등록에 실패했습니다.\n가장 일반적인 원인은 이 시스템에 관리자가 아니기 때문입니다.\n 이미 검색된 모드에서 선택하시기 바랍니다.\n만약 다른 모드를 테스트 하고 싶으시다면 레지스트리를 수정할 수 있는 관리자권한을 가지고 있어야 합니다."
+    28, "비디오테스트 - 시스템 레지스트리를 접근할 수 없습니다."
+    29, "%s\n%s"
+    30, "비디오 테스트를 이미 실행중입니다. 만약 화면이 움직이지 않는다면 컴퓨터를 재부팅 하십시요."
+    31, "비디오 테스트를 이미 실행중입니다."
+    32, "먼저 실행한 비디오테스트에 문제가 생겼습니다."
+    33, "다음과 같은 모드 때문에 먼저 실행한 비디오테스트에 문제가 생겼습니다. 다음과 같이 지시에 따라 설치하셔야 합니다.:\n%s\n%s\n그래도 문제가 생기면 문제가 생긴 모드 다음을 선택하십시요. 아니면 모드테스트 없이 비디오테스트를 실행할 수 있습니다."
+    34, "Windows 95, 98 or 2000:\n1) DirectX 6.1a 나 디아블로2 CD에 있는DirectX 7a 를 설치하십시요.\n2) 설치된 DirectX에 맞는 비디오 드라이버를 설치하십시요.\n"
+    35, "Windows NT4:\n1) 가장 최근의 service pack을 설치하십시요.\n2) 현재의 비디오 드라이버를 설치하십시요.\n"
+    36, "새로운 소프트웨어를 설치 후 컴퓨터를 재부팅하십시요. 이 모든 단계가 끝나면 옵션에서 비디오테스트를 다시 실행하십시요.\n "
+    37, "사용가능한 비디오모드"
+    38, "비디오모드가 없습니다."
+    39, "\n\n'테스트 생략 (테스트 생략) '를 누르시면 비디오 테스트를 생략합니다. 곧장 비디오 모드를 선택할 수 있습니다."
+END
+
+// Polish
+LANGUAGE LANG_POLISH, SUBLANG_DEFAULT
+
+101 DIALOG 0, 0, 300, 130
+STYLE 0x90c00ac2
+CAPTION "Tekst ostrzezenia."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Uruchom test", 1, 0x80, 0x50010001, 30, 108, 70, 17
+    CONTROL "&Pomin test", 4, 0x80, 0x50010000, 115, 108, 70, 17
+    CONTROL "&Anuluj", 2, 0x80, 0x50010000, 201, 108, 70, 17
+    CONTROL "Ostrzezenie.", 1000, 0x82, 0x50020000, 7, 7, 286, 94
+END
+
+102 DIALOG 0, 0, 300, 220
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 59, 203, 50, 14
+    CONTROL "tutaj pojawi sie nazwa karty graficznej", 1006, 0x80, 0x50002009, 8, 19, 109, 33
+    CONTROL "", 1007, 0x80, 0x50002009, 8, 87, 109, 33
+    CONTROL "", 1008, 0x80, 0x50002009, 8, 155, 109, 33
+    CONTROL "", 1009, 0x80, 0x50002009, 8, 53, 109, 33
+    CONTROL "", 1010, 0x80, 0x50002009, 8, 121, 109, 33
+    CONTROL "info", 1011, 0x82, 0x50020000, 130, 57, 170, 160
+    CONTROL "success or fail message", 1012, 0x82, 0x50020000, 130, 0, 170, 51
+    CONTROL "vid modes or no vid modes", 1021, 0x80, 0x50000007, 0, 7, 123, 189
+END
+
+104 DIALOG 0, 0, 300, 120
+STYLE 0x90c00bd2
+CAPTION "Running Caption."
+FONT 10, "System"
+BEGIN
+    CONTROL "Running Text", 1016, 0x82, 0x5083010c, 26, 16, 243, 89
+END
+
+105 DIALOG 0, 0, 300, 184
+STYLE 0x90c00ac2
+CAPTION "caption"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 125, 163, 50, 14
+    CONTROL "Testuj DirectDraw", 1017, 0x80, 0x50010003, 23, 144, 83, 10
+    CONTROL "Testuj Direct3D", 1018, 0x80, 0x50010003, 114, 144, 83, 10
+    CONTROL "Testuj Glide", 1019, 0x80, 0x50010003, 224, 144, 54, 10
+    CONTROL "nieruchomy podpis", 1020, 0x82, 0x50020000, 23, 6, 255, 122
+END
+
+STRINGTABLE
+BEGIN
+    3, "Test grafiki wykryl na tym komputerze stara, niewlasciwa lub niewykorzystywana wersje DirectX."
+    4, "Test grafiki wykryl na tym komputerze starsza wersje DirectX."
+    5, "Program instalacyjny Diablo II prawdzi teraz zgodnosc twojej karty graficznej z gra Diablo II. Test trwa okolo 30 sekund. Podczas niego ekran kilkukrotnie bedzie robil sie czarny.\n\nJesli po 30 sekundach nie zobaczysz na ekranie napisu 'Test grafiki zakonczony', prosze ponownie uruchomic komputer i ponownie przeprowadzic test z menu opcji.\n\nJesli na twoim komputerze uruchomione jest oprogramowanie do zdalengo sterowania, jak na przyklad Timbuktu lub pcAnyWhere, nalezy je wylaczyc przed rozpoczeciem testu.\n"
+    6, "Instalacja Diablo II - test grafiki"
+    7, "Test grafiki nie wykryl zadnych uzytecznych trybów graficznych."
+    11, "Na tym komputerze mozna uruchomic Diablo II.\n\nZalecamy wykorzystanie trybu %s.\n\n"
+    12, "Test grafiki zakonczony"
+    13, "NA TYM KOMPUTERZE NIE MOZNA URUCHOMIC Diablo II !\n\n%s\nProsze uaktualnic nastepujace programy:\n\n"
+    14, "Na twoim komputerze najprawdopodobniej zainstalowana jest niewlasciwa wersja Microsoft DirectX.  Nalezy zakonczyc ten test i uaktualnic nastepujace programy systemowe:\n\n%s\n%s\n\nCzy mimo to chcesz kontynuowac test?\n"
+    15, "Wykryto stara wersje DirectX!"
+    17, "Prosze wybrac jeden z dostepnych trybów graficznych z listy po lewje stronie.  Jesli brakuje tam trybu, którego chcesz uzywac, musisz najpierw uaktualnic sterowniki twojej karty graficznej:\n\n%s\n%s"
+    18, "Ostrzezenie - mala ilosc kolorów!"
+    19, "Ostrzezenie: twoja karta graficzna najprawdopodobniej dziala w trybie wyswietlania mniej niz 256 kolorów. Jesli test ma odpowiednio dzialac, karta musi pracowac w trybie wyswietlania co najmniej 256 kolorów. Nalezy przerwac ten test, zmienic ilosc wyswietlanych kolorów, uruchomic ponownie komputer i jeszcze raz przeprowadzic test. Czy mimo to chcesz kontynuowac testowanie?"
+    20, "Testowanie grafiki"
+    21, "Prosze czekac, trwa test grafiki.\n"
+    22, "Obecnie testowana jest twoja karta graficzna.\n"
+    23, "Obecnie testowany jest DirectDraw.\n"
+    24, "Obecnie testowany jest Direct3D.\n"
+    25, "Obecnie testowany jest 3dfx Glide.\n"
+    27, "Nie masz dostepu do rejestru systemowego.\nNajczesciej wynika to z faktu, ze nie jestes administratorem tego systemu.\nMozesz teraz wybrac poprzednio wykryte tryby graficzne dla tego systemu (jesli takie byly).\nJesli chcesz przetestowac inne tryby, musisz posiadac uprawnienia administratora, wlaczajac w to uprawnienia do zmiany rejestru systemowego."
+    28, "Test nie ma dostepu do rejestru systemowego."
+    29, "%s\n%s"
+    30, "Test grafiki juz trwa. Jesli poprzednio sie zawiesil, trzeba bedzie ponownie uruchomic komputer i jeszcze raz przeprowadzic test."
+    31, "Test grafiki juz trwa."
+    32, "Poprzednia próba przeprowadzenia testu grafiki nie udala sie."
+    33, "Poprzednia próba przeprowadzenia testu grafiki nie udala sie w wypadku ponizszych trybów. Prosze upewnic sie, ze postepowano zgodnie z tymi instrukcjami:\n%s\n%s\nJesli tak bylo, mozesz zaznaczyc tryb, który nie przeszedl testu, aby spróbowac ponownie, lub tez jesli wolisz, kontynuowac nie testujac tych trybów."
+    34, "W przypadku Windows 95, 98 lub 2000:\n1) Zainstaluj DirectX 6.1a lub nowszy (wraz z gra zawarty jest DirectX 7a)\n2) Zainstaluj aktualne sterowniki do karty graficznej, pasujace do posiadanej wersji DirectX.\n"
+    35, "Windows NT4:\n1) Zainstaluj najnowszy service pack.\n2) Zanstaluj aktualne sterowniki do kart graficznej.\n"
+    36, "W kazdej sytuacji nalezy dokonac ponownego uruchomienia komputera, jesli zostalo zainstalowane nowe oprogramowanie. Nastepnie ponownie uruchom test grafiki (w menu opcji).\n "
+    37, "Dostepne tryby graficzne"
+    38, "Nie znaleziono trybów graficznych!"
+    39, "\nKliknij na 'Pomin test', aby go pominac i przejsc bezposrednio do listy wyboru dostepnych trybów graficznych."
+END
+
+LANGUAGE LANG_POLISH, SUBLANG_DEFAULT
+1 VERSIONINFO
+FILEVERSION 1, 0, 11, 1
+PRODUCTVERSION 1, 0, 11, 1
+FILEFLAGSMASK 0x3f
+FILEFLAGS 0x0
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", ""
+            VALUE "CompanyName", "Blizzard North"
+            VALUE "FileDescription", "Diablo II Video Test"
+            VALUE "FileVersion", "1, 0, 11, 1"
+            VALUE "InternalName", "Diablo II Video Test"
+            VALUE "LegalCopyright", "Copyright © 2001-2003"
+            VALUE "LegalTrademarks", ""
+            VALUE "OriginalFilename", "D2VidTst.exe"
+            VALUE "PrivateBuild", ""
+            VALUE "ProductName", "Blizzard North Diablo II Video Test"
+            VALUE "ProductVersion", "1, 0, 11, 1"
+            VALUE "SpecialBuild", ""
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 0x4b0
+    END
+END
