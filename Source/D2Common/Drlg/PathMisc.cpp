@@ -902,19 +902,28 @@ static BOOL __stdcall DRLGPATH_CheckRayCollisionToTarget(D2PathPointStrc tStartC
 uint32_t __fastcall DRLGPATH_ValidateFullPath(D2PathTypeArg * pPathTypeArgs) {
     D2PathPointStrc tPrev = pPathTypeArgs->tStartCoord;
     D2DynamicPathStrc* pDynamicPath = pPathTypeArgs->pDynamicPath;
-    D2RoomStrc* pRoom = pDynamicPath->pRoom;
-    const int nPointCount = pDynamicPath->dwPathPoints;
-    const int nCollisionPattern = pDynamicPath->nCollisionPattern;
-    const int nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
-    for (int nPointIdx = 0; nPointIdx < nPointCount; ++nPointIdx) {
-      const D2PathPointStrc tPoint = pDynamicPath->PathPoints[nPointIdx];
+    // codegen-chosen: the loop state lives in one stack record, laid out as the original's slots
+    struct {
+      int nPointCount;
+      D2RoomStrc* pRoom;
+      int nCollisionPattern;
+      int nCollisionMask;
+      int nPointIdx;
+    } sLoop;
+    sLoop.pRoom = pDynamicPath->pRoom;
+    sLoop.nPointCount = pDynamicPath->dwPathPoints;
+    sLoop.nCollisionPattern = pDynamicPath->nCollisionPattern;
+    sLoop.nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
+    sLoop.nPointIdx = 0;
+    for (; sLoop.nPointIdx < sLoop.nPointCount; ++sLoop.nPointIdx) {
+      const D2PathPointStrc tPoint = pDynamicPath->PathPoints[sLoop.nPointIdx];
       int nDeltaX = tPoint.nX - tPrev.nX;
       if (nDeltaX < 0) {
         nDeltaX = -nDeltaX;
       }
       int nDeltaY;
       if (nDeltaX <= 1 && ((nDeltaY = tPoint.nY - tPrev.nY) < 0 ? -nDeltaY : nDeltaY) <= 1) {
-        if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tPoint.nX, tPoint.nY, nCollisionPattern, nCollisionMask)) {
+        if (Collision::CheckCollision_BlockPlayer_Type(sLoop.pRoom, tPoint.nX, tPoint.nY, sLoop.nCollisionPattern, sLoop.nCollisionMask)) {
           return 0;
         }
       } else if (!DRLGPATH_CheckRayCollisionToTarget(tPrev, tPoint, pDynamicPath)) {
