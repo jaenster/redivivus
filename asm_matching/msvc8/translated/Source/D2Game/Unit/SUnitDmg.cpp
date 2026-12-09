@@ -313,6 +313,16 @@ static void __stdcall DAMAGE_ApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit
     }
 }
 
+// Whether a cold hit may shatter pUnit: a monster whose MonStats2 deadCol flag is clear. Unreferenced in 1.14d;
+// DAMAGE_ApplyCold spells out the same check before setting STATE_shatter.
+static inline BOOL DAMAGE_CanShatter_Unref_0057af00(D2UnitStrc * pUnit) {
+    if (GetTypeInline(pUnit) != UNIT_MONSTER) {
+      return FALSE;
+    }
+
+    return !D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), deadCol);
+}
+
 // 1.14d mac: 0027b58c
 int32_t __fastcall DAMAGE_GetMonsterColdEffect(::SGAMEDATA * pGame, D2UnitStrc * pMonster) {
     if (pMonster && pMonster->eUnitType == UNIT_MONSTER) {
@@ -3354,5 +3364,6 @@ static void * keep_0057a950 = (0 ? (DAMAGE_ApplyLifeDamage(*(D2UnitStrc * *)0, *
 static void * keep_0057b7a0 = (0 ? (DAMAGE_ApplyTargetArmorClassReduction(*(D2UnitStrc * *)0, *(D2UnitStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0057cea0 = (0 ? (DAMAGE_SetDefaultHitClass(*(D2UnitStrc * *)0, *(D2DamageStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0057cec0 = (0 ? (DAMAGE_SetElementalHitClass(*(D2DamageStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0057af00 = (0 ? (DAMAGE_CanShatter_Unref_0057af00(*(D2UnitStrc * *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::UNIT::SUnitDmg

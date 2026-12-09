@@ -4,153 +4,153 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11454 = &AdjustPerspectivePosition_Unref_00646010; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11455 = &AdjustPerspectivePosition_Unref_006460d0; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11456 = &AdjustPerspectivePosition_Unref_006bf250; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11457 = &Initialize; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11458 = &InitPerspective; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11459 = &Release; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11460 = &ClearCaches; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11461 = &RENDERER_WINDOWED_AllocateDIBSection; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11462 = static_cast<BOOL (__fastcall *)(HWND, int)>(&CreateWindow); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11463 = &Unreferenced_006c7c90; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11464 = &BeginCutScene; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11465 = static_cast<void (__fastcall *)(char *, int, void *)>(&PlayCutScene); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11466 = &CheckCutScene; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11467 = &RENDERER_WINDOWED_DestroyWindow; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11468 = static_cast<void (__fastcall *)(HWND, int, int)>(&EndCutScene); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11469 = &BeginScene; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11470 = &EndScene1; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11471 = &EndScene2; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11472 = &GetBackBuffer; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11473 = &GetScreenSize; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11474 = &SetPalette; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11475 = &SetPaletteTable; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11476 = &RENDERER_WINDOWED_GetBitmapHandle; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11477 = static_cast<void (__fastcall *)(int)>(&UpdateScaleFactor); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11478 = static_cast<void (__fastcall *)(int)>(&SetGamma); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11479 = &CheckGamma; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11480 = &SetGlobalLight; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11481 = static_cast<void (__fastcall *)(int, int)>(&SetPerspectiveScale); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11482 = static_cast<void (__fastcall *)(int, int, int, int *, int *)>(&AdjustPerspectivePosition); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11483 = &PerspecitveScalePosition; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11484 = &SetDefaultPerspectiveFactor; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11485 = &ResizeWindow; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11486 = &ActivateWindow; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11487 = static_cast<BOOL (__fastcall *)(int, intptr_t)>(&SetOption); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11488 = &RENDERER_WINDOWED_FindNearestPaletteIndex; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11489 = &GetRendererStatistics; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11490 = &RENDERER_WINDOWED_GetPalette; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11491 = &RENDERER_WINDOWED_GetFramebufferInfo; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11492 = &RENDERER_WINDOWED_GetInitFunctionsStrc; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11493 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, int32_t, int32_t)>(&DrawShadowTile); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11494 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, D2GfxLightStrc *, int, BYTE)>(&DrawTransWallTile); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11495 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, D2GfxLightStrc *, int)>(&DrawWallTile); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11496 = &SetDefaultPerspectiveFactor_Unref_006c95c0; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11497 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, D2GfxLightExStrc *, int, int, int, int, BYTE, int, void *)>(&DrawGroundTile); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11498 = &CloseSmacker; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11499 = &RENDERER_WINDOWED_BlitSmackerFrame; }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11500 = static_cast<void (__fastcall *)(char *, D2SmackerContextStrc *, int)>(&DecodeSmacker); }
-namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11501 = &PlayerSmacker; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11455 = &AdjustPerspectivePosition_Unref_00646010; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11456 = &AdjustPerspectivePosition_Unref_006460d0; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11457 = &AdjustPerspectivePosition_Unref_006bf250; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11458 = &Initialize; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11459 = &InitPerspective; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11460 = &Release; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11461 = &ClearCaches; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11462 = &RENDERER_WINDOWED_AllocateDIBSection; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11463 = static_cast<BOOL (__fastcall *)(HWND, int)>(&CreateWindow); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11464 = &Unreferenced_006c7c90; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11465 = &BeginCutScene; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11466 = static_cast<void (__fastcall *)(char *, int, void *)>(&PlayCutScene); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11467 = &CheckCutScene; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11468 = &RENDERER_WINDOWED_DestroyWindow; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11469 = static_cast<void (__fastcall *)(HWND, int, int)>(&EndCutScene); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11470 = &BeginScene; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11471 = &EndScene1; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11472 = &EndScene2; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11473 = &GetBackBuffer; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11474 = &GetScreenSize; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11475 = &SetPalette; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11476 = &SetPaletteTable; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11477 = &RENDERER_WINDOWED_GetBitmapHandle; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11478 = static_cast<void (__fastcall *)(int)>(&UpdateScaleFactor); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11479 = static_cast<void (__fastcall *)(int)>(&SetGamma); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11480 = &CheckGamma; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11481 = &SetGlobalLight; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11482 = static_cast<void (__fastcall *)(int, int)>(&SetPerspectiveScale); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11483 = static_cast<void (__fastcall *)(int, int, int, int *, int *)>(&AdjustPerspectivePosition); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11484 = &PerspecitveScalePosition; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11485 = &SetDefaultPerspectiveFactor; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11486 = &ResizeWindow; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11487 = &ActivateWindow; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11488 = static_cast<BOOL (__fastcall *)(int, intptr_t)>(&SetOption); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11489 = &RENDERER_WINDOWED_FindNearestPaletteIndex; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11490 = &GetRendererStatistics; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11491 = &RENDERER_WINDOWED_GetPalette; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11492 = &RENDERER_WINDOWED_GetFramebufferInfo; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11493 = &RENDERER_WINDOWED_GetInitFunctionsStrc; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11494 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int32_t, int32_t, int32_t, int32_t)>(&DrawShadowTile); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11495 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, D2GfxLightStrc *, int, BYTE)>(&DrawTransWallTile); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11496 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, int, int, D2GfxLightStrc *, int)>(&DrawWallTile); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11497 = &SetDefaultPerspectiveFactor_Unref_006c95c0; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11498 = static_cast<BOOL (__fastcall *)(D2TileLibraryEntryStrc *, D2GfxLightExStrc *, int, int, int, int, BYTE, int, void *)>(&DrawGroundTile); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11499 = &CloseSmacker; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11500 = &RENDERER_WINDOWED_BlitSmackerFrame; }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11501 = static_cast<void (__fastcall *)(char *, D2SmackerContextStrc *, int)>(&DecodeSmacker); }
+namespace D2Gdi::Renderer::Windowed { constexpr auto d2lua_ov_11502 = &PlayerSmacker; }
 
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_00646010", ::D2Gdi::Renderer::Windowed::d2lua_ov_11454, "vnnnpp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_006460d0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11455, "vnnnpp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_006bf250", ::D2Gdi::Renderer::Windowed::d2lua_ov_11456, "vnnnpp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.Initialize", ::D2Gdi::Renderer::Windowed::d2lua_ov_11457, "np");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.InitPerspective", ::D2Gdi::Renderer::Windowed::d2lua_ov_11458, "npp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.Release", ::D2Gdi::Renderer::Windowed::d2lua_ov_11459, "n");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.ClearCaches", ::D2Gdi::Renderer::Windowed::d2lua_ov_11460, "v");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_AllocateDIBSection", ::D2Gdi::Renderer::Windowed::d2lua_ov_11461, "vn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.CreateWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11462, "npn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.Unreferenced_006c7c90", ::D2Gdi::Renderer::Windowed::d2lua_ov_11463, "v");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.BeginCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11464, "n");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.PlayCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11465, "vpnp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.CheckCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11466, "n");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_DestroyWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11467, "n");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.EndCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11468, "vpnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.BeginScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11469, "nnnnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.EndScene1", ::D2Gdi::Renderer::Windowed::d2lua_ov_11470, "n");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.EndScene2", ::D2Gdi::Renderer::Windowed::d2lua_ov_11471, "n");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.GetBackBuffer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11472, "np");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.GetScreenSize", ::D2Gdi::Renderer::Windowed::d2lua_ov_11473, "npp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetPalette", ::D2Gdi::Renderer::Windowed::d2lua_ov_11474, "vp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetPaletteTable", ::D2Gdi::Renderer::Windowed::d2lua_ov_11475, "vp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetBitmapHandle", ::D2Gdi::Renderer::Windowed::d2lua_ov_11476, "p");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.UpdateScaleFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11477, "vn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetGamma", ::D2Gdi::Renderer::Windowed::d2lua_ov_11478, "vn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.CheckGamma", ::D2Gdi::Renderer::Windowed::d2lua_ov_11479, "n");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetGlobalLight", ::D2Gdi::Renderer::Windowed::d2lua_ov_11480, "vnnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetPerspectiveScale", ::D2Gdi::Renderer::Windowed::d2lua_ov_11481, "vnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.AdjustPerspectivePosition", ::D2Gdi::Renderer::Windowed::d2lua_ov_11482, "vnnnpp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.PerspecitveScalePosition", ::D2Gdi::Renderer::Windowed::d2lua_ov_11483, "vnnnppn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11484, "v");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.ResizeWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11485, "npn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.ActivateWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11486, "n");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetOption", ::D2Gdi::Renderer::Windowed::d2lua_ov_11487, "nnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_FindNearestPaletteIndex", ::D2Gdi::Renderer::Windowed::d2lua_ov_11488, "nnnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.GetRendererStatistics", ::D2Gdi::Renderer::Windowed::d2lua_ov_11489, "p");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetPalette", ::D2Gdi::Renderer::Windowed::d2lua_ov_11490, "vpp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetFramebufferInfo", ::D2Gdi::Renderer::Windowed::d2lua_ov_11491, "vppp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetInitFunctionsStrc", ::D2Gdi::Renderer::Windowed::d2lua_ov_11492, "p");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawShadowTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11493, "npnnnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawTransWallTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11494, "npnnpnn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawWallTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11495, "npnnpn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor_Unref_006c95c0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11496, "v");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawGroundTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11497, "nppnnnnnnp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.CloseSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11498, "vp");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_BlitSmackerFrame", ::D2Gdi::Renderer::Windowed::d2lua_ov_11499, "vnpn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DecodeSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11500, "vppn");
-D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.PlayerSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11501, "vp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_00646010", ::D2Gdi::Renderer::Windowed::d2lua_ov_11455, "vnnnpp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_006460d0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11456, "vnnnpp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_006bf250", ::D2Gdi::Renderer::Windowed::d2lua_ov_11457, "vnnnpp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.Initialize", ::D2Gdi::Renderer::Windowed::d2lua_ov_11458, "np");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.InitPerspective", ::D2Gdi::Renderer::Windowed::d2lua_ov_11459, "npp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.Release", ::D2Gdi::Renderer::Windowed::d2lua_ov_11460, "n");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.ClearCaches", ::D2Gdi::Renderer::Windowed::d2lua_ov_11461, "v");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_AllocateDIBSection", ::D2Gdi::Renderer::Windowed::d2lua_ov_11462, "vn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.CreateWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11463, "npn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.Unreferenced_006c7c90", ::D2Gdi::Renderer::Windowed::d2lua_ov_11464, "v");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.BeginCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11465, "n");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.PlayCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11466, "vpnp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.CheckCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11467, "n");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_DestroyWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11468, "n");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.EndCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11469, "vpnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.BeginScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11470, "nnnnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.EndScene1", ::D2Gdi::Renderer::Windowed::d2lua_ov_11471, "n");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.EndScene2", ::D2Gdi::Renderer::Windowed::d2lua_ov_11472, "n");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.GetBackBuffer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11473, "np");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.GetScreenSize", ::D2Gdi::Renderer::Windowed::d2lua_ov_11474, "npp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetPalette", ::D2Gdi::Renderer::Windowed::d2lua_ov_11475, "vp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetPaletteTable", ::D2Gdi::Renderer::Windowed::d2lua_ov_11476, "vp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetBitmapHandle", ::D2Gdi::Renderer::Windowed::d2lua_ov_11477, "p");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.UpdateScaleFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11478, "vn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetGamma", ::D2Gdi::Renderer::Windowed::d2lua_ov_11479, "vn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.CheckGamma", ::D2Gdi::Renderer::Windowed::d2lua_ov_11480, "n");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetGlobalLight", ::D2Gdi::Renderer::Windowed::d2lua_ov_11481, "vnnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetPerspectiveScale", ::D2Gdi::Renderer::Windowed::d2lua_ov_11482, "vnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.AdjustPerspectivePosition", ::D2Gdi::Renderer::Windowed::d2lua_ov_11483, "vnnnpp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.PerspecitveScalePosition", ::D2Gdi::Renderer::Windowed::d2lua_ov_11484, "vnnnppn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11485, "v");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.ResizeWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11486, "npn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.ActivateWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11487, "n");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetOption", ::D2Gdi::Renderer::Windowed::d2lua_ov_11488, "nnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_FindNearestPaletteIndex", ::D2Gdi::Renderer::Windowed::d2lua_ov_11489, "nnnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.GetRendererStatistics", ::D2Gdi::Renderer::Windowed::d2lua_ov_11490, "p");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetPalette", ::D2Gdi::Renderer::Windowed::d2lua_ov_11491, "vpp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetFramebufferInfo", ::D2Gdi::Renderer::Windowed::d2lua_ov_11492, "vppp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetInitFunctionsStrc", ::D2Gdi::Renderer::Windowed::d2lua_ov_11493, "p");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawShadowTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11494, "npnnnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawTransWallTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11495, "npnnpnn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawWallTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11496, "npnnpn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor_Unref_006c95c0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11497, "v");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DrawGroundTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11498, "nppnnnnnnp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.CloseSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11499, "vp");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_BlitSmackerFrame", ::D2Gdi::Renderer::Windowed::d2lua_ov_11500, "vnpn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.DecodeSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11501, "vppn");
+D2LUA_OV_CHECK("D2Gdi.Renderer.Windowed.PlayerSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11502, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(11454, "D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_00646010", ::D2Gdi::Renderer::Windowed::d2lua_ov_11454, 4, "vnnnpp", "int|int"),
-    D2LUA_OV(11455, "D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_006460d0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11455, 4, "vnnnpp", "int|int"),
-    D2LUA_OV(11456, "D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_006bf250", ::D2Gdi::Renderer::Windowed::d2lua_ov_11456, 4, "vnnnpp", "int|int"),
-    D2LUA_OV(11457, "D2Gdi.Renderer.Windowed.Initialize", ::D2Gdi::Renderer::Windowed::d2lua_ov_11457, 4, "np", "HINSTANCE"),
-    D2LUA_OV(11458, "D2Gdi.Renderer.Windowed.InitPerspective", ::D2Gdi::Renderer::Windowed::d2lua_ov_11458, 4, "npp", "D2GfxSettingsStrc|D2GfxHelperStrc"),
-    D2LUA_OV(11459, "D2Gdi.Renderer.Windowed.Release", ::D2Gdi::Renderer::Windowed::d2lua_ov_11459, 4, "n", ""),
-    D2LUA_OV(11460, "D2Gdi.Renderer.Windowed.ClearCaches", ::D2Gdi::Renderer::Windowed::d2lua_ov_11460, 4, "v", ""),
-    D2LUA_OV(11461, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_AllocateDIBSection", ::D2Gdi::Renderer::Windowed::d2lua_ov_11461, 4, "vn", ""),
-    D2LUA_OV(11462, "D2Gdi.Renderer.Windowed.CreateWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11462, 4, "npn", "HWND"),
-    D2LUA_OV(11463, "D2Gdi.Renderer.Windowed.Unreferenced_006c7c90", ::D2Gdi::Renderer::Windowed::d2lua_ov_11463, 4, "v", ""),
-    D2LUA_OV(11464, "D2Gdi.Renderer.Windowed.BeginCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11464, 4, "n", ""),
-    D2LUA_OV(11465, "D2Gdi.Renderer.Windowed.PlayCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11465, 4, "vpnp", "char|void"),
-    D2LUA_OV(11466, "D2Gdi.Renderer.Windowed.CheckCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11466, 4, "n", ""),
-    D2LUA_OV(11467, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_DestroyWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11467, 4, "n", ""),
-    D2LUA_OV(11468, "D2Gdi.Renderer.Windowed.EndCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11468, 4, "vpnn", "HWND"),
-    D2LUA_OV(11469, "D2Gdi.Renderer.Windowed.BeginScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11469, 4, "nnnnn", ""),
-    D2LUA_OV(11470, "D2Gdi.Renderer.Windowed.EndScene1", ::D2Gdi::Renderer::Windowed::d2lua_ov_11470, 4, "n", ""),
-    D2LUA_OV(11471, "D2Gdi.Renderer.Windowed.EndScene2", ::D2Gdi::Renderer::Windowed::d2lua_ov_11471, 4, "n", ""),
-    D2LUA_OV(11472, "D2Gdi.Renderer.Windowed.GetBackBuffer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11472, 4, "np", "BYTE"),
-    D2LUA_OV(11473, "D2Gdi.Renderer.Windowed.GetScreenSize", ::D2Gdi::Renderer::Windowed::d2lua_ov_11473, 4, "npp", "int|int"),
-    D2LUA_OV(11474, "D2Gdi.Renderer.Windowed.SetPalette", ::D2Gdi::Renderer::Windowed::d2lua_ov_11474, 4, "vp", "LPPALETTEENTRY"),
-    D2LUA_OV(11475, "D2Gdi.Renderer.Windowed.SetPaletteTable", ::D2Gdi::Renderer::Windowed::d2lua_ov_11475, 4, "vp", "BYTE"),
-    D2LUA_OV(11476, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetBitmapHandle", ::D2Gdi::Renderer::Windowed::d2lua_ov_11476, 4, "p", "HBITMAP"),
-    D2LUA_OV(11477, "D2Gdi.Renderer.Windowed.UpdateScaleFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11477, 4, "vn", ""),
-    D2LUA_OV(11478, "D2Gdi.Renderer.Windowed.SetGamma", ::D2Gdi::Renderer::Windowed::d2lua_ov_11478, 4, "vn", ""),
-    D2LUA_OV(11479, "D2Gdi.Renderer.Windowed.CheckGamma", ::D2Gdi::Renderer::Windowed::d2lua_ov_11479, 4, "n", ""),
-    D2LUA_OV(11480, "D2Gdi.Renderer.Windowed.SetGlobalLight", ::D2Gdi::Renderer::Windowed::d2lua_ov_11480, 4, "vnnn", ""),
-    D2LUA_OV(11481, "D2Gdi.Renderer.Windowed.SetPerspectiveScale", ::D2Gdi::Renderer::Windowed::d2lua_ov_11481, 4, "vnn", ""),
-    D2LUA_OV(11482, "D2Gdi.Renderer.Windowed.AdjustPerspectivePosition", ::D2Gdi::Renderer::Windowed::d2lua_ov_11482, 4, "vnnnpp", "int|int"),
-    D2LUA_OV(11483, "D2Gdi.Renderer.Windowed.PerspecitveScalePosition", ::D2Gdi::Renderer::Windowed::d2lua_ov_11483, 4, "vnnnppn", "int|int"),
-    D2LUA_OV(11484, "D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11484, 4, "v", ""),
-    D2LUA_OV(11485, "D2Gdi.Renderer.Windowed.ResizeWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11485, 4, "npn", "HWND"),
-    D2LUA_OV(11486, "D2Gdi.Renderer.Windowed.ActivateWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11486, 4, "n", ""),
-    D2LUA_OV(11487, "D2Gdi.Renderer.Windowed.SetOption", ::D2Gdi::Renderer::Windowed::d2lua_ov_11487, 4, "nnn", ""),
-    D2LUA_OV(11488, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_FindNearestPaletteIndex", ::D2Gdi::Renderer::Windowed::d2lua_ov_11488, 4, "nnnn", ""),
-    D2LUA_OV(11489, "D2Gdi.Renderer.Windowed.GetRendererStatistics", ::D2Gdi::Renderer::Windowed::d2lua_ov_11489, 4, "p", "int"),
-    D2LUA_OV(11490, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetPalette", ::D2Gdi::Renderer::Windowed::d2lua_ov_11490, 4, "vpp", "HPALETTE|RGBQUAD"),
-    D2LUA_OV(11491, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetFramebufferInfo", ::D2Gdi::Renderer::Windowed::d2lua_ov_11491, 4, "vppp", "uint32_t|uint32_t|uint32_t"),
-    D2LUA_OV(11492, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetInitFunctionsStrc", ::D2Gdi::Renderer::Windowed::d2lua_ov_11492, 4, "p", "HBITMAP"),
-    D2LUA_OV(11493, "D2Gdi.Renderer.Windowed.DrawShadowTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11493, 4, "npnnnn", "D2TileLibraryEntryStrc"),
-    D2LUA_OV(11494, "D2Gdi.Renderer.Windowed.DrawTransWallTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11494, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(11495, "D2Gdi.Renderer.Windowed.DrawWallTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11495, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
-    D2LUA_OV(11496, "D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor_Unref_006c95c0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11496, 4, "v", ""),
-    D2LUA_OV(11497, "D2Gdi.Renderer.Windowed.DrawGroundTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11497, 4, "nppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
-    D2LUA_OV(11498, "D2Gdi.Renderer.Windowed.CloseSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11498, 4, "vp", "D2SmackerContextStrc"),
-    D2LUA_OV(11499, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_BlitSmackerFrame", ::D2Gdi::Renderer::Windowed::d2lua_ov_11499, 4, "vnpn", "D2SmackerContextStrc"),
-    D2LUA_OV(11500, "D2Gdi.Renderer.Windowed.DecodeSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11500, 4, "vppn", "char|D2SmackerContextStrc"),
-    D2LUA_OV(11501, "D2Gdi.Renderer.Windowed.PlayerSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11501, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(11455, "D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_00646010", ::D2Gdi::Renderer::Windowed::d2lua_ov_11455, 4, "vnnnpp", "int|int"),
+    D2LUA_OV(11456, "D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_006460d0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11456, 4, "vnnnpp", "int|int"),
+    D2LUA_OV(11457, "D2Gdi.Renderer.Windowed.AdjustPerspectivePosition_Unref_006bf250", ::D2Gdi::Renderer::Windowed::d2lua_ov_11457, 4, "vnnnpp", "int|int"),
+    D2LUA_OV(11458, "D2Gdi.Renderer.Windowed.Initialize", ::D2Gdi::Renderer::Windowed::d2lua_ov_11458, 4, "np", "HINSTANCE"),
+    D2LUA_OV(11459, "D2Gdi.Renderer.Windowed.InitPerspective", ::D2Gdi::Renderer::Windowed::d2lua_ov_11459, 4, "npp", "D2GfxSettingsStrc|D2GfxHelperStrc"),
+    D2LUA_OV(11460, "D2Gdi.Renderer.Windowed.Release", ::D2Gdi::Renderer::Windowed::d2lua_ov_11460, 4, "n", ""),
+    D2LUA_OV(11461, "D2Gdi.Renderer.Windowed.ClearCaches", ::D2Gdi::Renderer::Windowed::d2lua_ov_11461, 4, "v", ""),
+    D2LUA_OV(11462, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_AllocateDIBSection", ::D2Gdi::Renderer::Windowed::d2lua_ov_11462, 4, "vn", ""),
+    D2LUA_OV(11463, "D2Gdi.Renderer.Windowed.CreateWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11463, 4, "npn", "HWND"),
+    D2LUA_OV(11464, "D2Gdi.Renderer.Windowed.Unreferenced_006c7c90", ::D2Gdi::Renderer::Windowed::d2lua_ov_11464, 4, "v", ""),
+    D2LUA_OV(11465, "D2Gdi.Renderer.Windowed.BeginCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11465, 4, "n", ""),
+    D2LUA_OV(11466, "D2Gdi.Renderer.Windowed.PlayCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11466, 4, "vpnp", "char|void"),
+    D2LUA_OV(11467, "D2Gdi.Renderer.Windowed.CheckCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11467, 4, "n", ""),
+    D2LUA_OV(11468, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_DestroyWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11468, 4, "n", ""),
+    D2LUA_OV(11469, "D2Gdi.Renderer.Windowed.EndCutScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11469, 4, "vpnn", "HWND"),
+    D2LUA_OV(11470, "D2Gdi.Renderer.Windowed.BeginScene", ::D2Gdi::Renderer::Windowed::d2lua_ov_11470, 4, "nnnnn", ""),
+    D2LUA_OV(11471, "D2Gdi.Renderer.Windowed.EndScene1", ::D2Gdi::Renderer::Windowed::d2lua_ov_11471, 4, "n", ""),
+    D2LUA_OV(11472, "D2Gdi.Renderer.Windowed.EndScene2", ::D2Gdi::Renderer::Windowed::d2lua_ov_11472, 4, "n", ""),
+    D2LUA_OV(11473, "D2Gdi.Renderer.Windowed.GetBackBuffer", ::D2Gdi::Renderer::Windowed::d2lua_ov_11473, 4, "np", "BYTE"),
+    D2LUA_OV(11474, "D2Gdi.Renderer.Windowed.GetScreenSize", ::D2Gdi::Renderer::Windowed::d2lua_ov_11474, 4, "npp", "int|int"),
+    D2LUA_OV(11475, "D2Gdi.Renderer.Windowed.SetPalette", ::D2Gdi::Renderer::Windowed::d2lua_ov_11475, 4, "vp", "LPPALETTEENTRY"),
+    D2LUA_OV(11476, "D2Gdi.Renderer.Windowed.SetPaletteTable", ::D2Gdi::Renderer::Windowed::d2lua_ov_11476, 4, "vp", "BYTE"),
+    D2LUA_OV(11477, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetBitmapHandle", ::D2Gdi::Renderer::Windowed::d2lua_ov_11477, 4, "p", "HBITMAP"),
+    D2LUA_OV(11478, "D2Gdi.Renderer.Windowed.UpdateScaleFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11478, 4, "vn", ""),
+    D2LUA_OV(11479, "D2Gdi.Renderer.Windowed.SetGamma", ::D2Gdi::Renderer::Windowed::d2lua_ov_11479, 4, "vn", ""),
+    D2LUA_OV(11480, "D2Gdi.Renderer.Windowed.CheckGamma", ::D2Gdi::Renderer::Windowed::d2lua_ov_11480, 4, "n", ""),
+    D2LUA_OV(11481, "D2Gdi.Renderer.Windowed.SetGlobalLight", ::D2Gdi::Renderer::Windowed::d2lua_ov_11481, 4, "vnnn", ""),
+    D2LUA_OV(11482, "D2Gdi.Renderer.Windowed.SetPerspectiveScale", ::D2Gdi::Renderer::Windowed::d2lua_ov_11482, 4, "vnn", ""),
+    D2LUA_OV(11483, "D2Gdi.Renderer.Windowed.AdjustPerspectivePosition", ::D2Gdi::Renderer::Windowed::d2lua_ov_11483, 4, "vnnnpp", "int|int"),
+    D2LUA_OV(11484, "D2Gdi.Renderer.Windowed.PerspecitveScalePosition", ::D2Gdi::Renderer::Windowed::d2lua_ov_11484, 4, "vnnnppn", "int|int"),
+    D2LUA_OV(11485, "D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor", ::D2Gdi::Renderer::Windowed::d2lua_ov_11485, 4, "v", ""),
+    D2LUA_OV(11486, "D2Gdi.Renderer.Windowed.ResizeWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11486, 4, "npn", "HWND"),
+    D2LUA_OV(11487, "D2Gdi.Renderer.Windowed.ActivateWindow", ::D2Gdi::Renderer::Windowed::d2lua_ov_11487, 4, "n", ""),
+    D2LUA_OV(11488, "D2Gdi.Renderer.Windowed.SetOption", ::D2Gdi::Renderer::Windowed::d2lua_ov_11488, 4, "nnn", ""),
+    D2LUA_OV(11489, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_FindNearestPaletteIndex", ::D2Gdi::Renderer::Windowed::d2lua_ov_11489, 4, "nnnn", ""),
+    D2LUA_OV(11490, "D2Gdi.Renderer.Windowed.GetRendererStatistics", ::D2Gdi::Renderer::Windowed::d2lua_ov_11490, 4, "p", "int"),
+    D2LUA_OV(11491, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetPalette", ::D2Gdi::Renderer::Windowed::d2lua_ov_11491, 4, "vpp", "HPALETTE|RGBQUAD"),
+    D2LUA_OV(11492, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetFramebufferInfo", ::D2Gdi::Renderer::Windowed::d2lua_ov_11492, 4, "vppp", "uint32_t|uint32_t|uint32_t"),
+    D2LUA_OV(11493, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_GetInitFunctionsStrc", ::D2Gdi::Renderer::Windowed::d2lua_ov_11493, 4, "p", "HBITMAP"),
+    D2LUA_OV(11494, "D2Gdi.Renderer.Windowed.DrawShadowTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11494, 4, "npnnnn", "D2TileLibraryEntryStrc"),
+    D2LUA_OV(11495, "D2Gdi.Renderer.Windowed.DrawTransWallTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11495, 4, "npnnpnn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(11496, "D2Gdi.Renderer.Windowed.DrawWallTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11496, 4, "npnnpn", "D2TileLibraryEntryStrc|D2GfxLightStrc"),
+    D2LUA_OV(11497, "D2Gdi.Renderer.Windowed.SetDefaultPerspectiveFactor_Unref_006c95c0", ::D2Gdi::Renderer::Windowed::d2lua_ov_11497, 4, "v", ""),
+    D2LUA_OV(11498, "D2Gdi.Renderer.Windowed.DrawGroundTile", ::D2Gdi::Renderer::Windowed::d2lua_ov_11498, 4, "nppnnnnnnp", "D2TileLibraryEntryStrc|D2GfxLightExStrc|void"),
+    D2LUA_OV(11499, "D2Gdi.Renderer.Windowed.CloseSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11499, 4, "vp", "D2SmackerContextStrc"),
+    D2LUA_OV(11500, "D2Gdi.Renderer.Windowed.RENDERER_WINDOWED_BlitSmackerFrame", ::D2Gdi::Renderer::Windowed::d2lua_ov_11500, 4, "vnpn", "D2SmackerContextStrc"),
+    D2LUA_OV(11501, "D2Gdi.Renderer.Windowed.DecodeSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11501, 4, "vppn", "char|D2SmackerContextStrc"),
+    D2LUA_OV(11502, "D2Gdi.Renderer.Windowed.PlayerSmacker", ::D2Gdi::Renderer::Windowed::d2lua_ov_11502, 4, "vp", "D2SmackerContextStrc"),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Gdi_Renderer_Windowed = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

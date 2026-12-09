@@ -12583,6 +12583,7 @@ export interface NS_D2Game_UNIT_SUnitDmg<T extends Tier> {
     readonly "DAMAGE_CalculateOffensiveDamage": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pTarget: U<T> | undefined, pDmgStrc: P<T, "D2DamageStrc"> | undefined, bResetWeaponStats: number, byScale: number) => void>;
     readonly "DAMAGE_CalculatePhysicalDamage": EngineFunction<(this: void, pUnit: U<T> | undefined, bUseWeaponStats: number, pWeapon: U<T> | undefined, nMinDmg: number, nMaxDmg: number, nBonusPercent: number, nFlatDamage: number, byScale: number) => number>;
     readonly "DAMAGE_CalculateResistance": EngineFunction<(this: void, pEntry: P<T, "D2ResistTableEntry"> | undefined, pCtx: P<T, "D2DamageContext"> | undefined) => number>;
+    readonly "DAMAGE_CanShatter_Unref_0057af00": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "DAMAGE_CheckBlockAndEvasion": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pDefUnit: U<T> | undefined, bIsMissile: number, bRollBlock: number) => number>;
     readonly "DAMAGE_CheckDefenseEvasion": EngineFunction<(this: void, bIsMissile: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => number>;
     readonly "DAMAGE_CheckMonsterTypeVsMonsterType": EngineFunction<(this: void, nMonTypeA: number, nMonTypeB: number) => number>;

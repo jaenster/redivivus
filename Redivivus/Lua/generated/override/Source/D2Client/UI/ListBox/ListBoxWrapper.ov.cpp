@@ -61,7 +61,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(3076, "D2Client.UI.ListBox.ListBoxWrapper.Clear", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_3076, 4, "vp", "ListBoxWrapper"),
     D2LUA_OV(3077, "D2Client.UI.ListBox.ListBoxWrapper.OnMouseWheel", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_3077, 4, "npp", "ListBoxWrapper|D2UIMouseMsgStrc"),
     D2LUA_OV(3078, "D2Client.UI.ListBox.ListBoxWrapper.Unreferenced_004bee30", ::D2Client::UI::ListBox::ListBoxWrapper::d2lua_ov_3078, 4, "pp", "uint32_t|uint32_t"),
-    D2LUA_OV_REFUSED(14618, "D2Client.ListBoxWrapperClass.Constructor", nullptr, 4, "vpnnnnnnnpb", 9),
+    D2LUA_OV_REFUSED(14619, "D2Client.ListBoxWrapperClass.Constructor", nullptr, 4, "vpnnnnnnnpb", 9),
     D2LUA_OV_REFUSED(-1, nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_UI_ListBox_ListBoxWrapper = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
