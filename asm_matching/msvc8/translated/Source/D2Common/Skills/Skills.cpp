@@ -143,8 +143,7 @@ static int32_t gnSkillCalcMethodCount = 0x7; D2_STATIC_GUARD(gnSkillCalcMethodCo
 
 namespace D2Common { namespace Skills {
 
-// 1.14d mac: 001860eb
-D2_INLINE int32_t __stdcall D2GetSkillCalc(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
+static D2_FORCEINLINE int32_t __stdcall D2GetSkillCalcInline(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
     D2SkillCalcContextStrc sCalcCtx;
     if (!ITEMS::Items::sgptDataTable->pSkillsCode) {
       return 0;
@@ -157,6 +156,11 @@ D2_INLINE int32_t __stdcall D2GetSkillCalc(D2UnitStrc * pUnit, int32_t calc, eD2
     sCalcCtx.nSkillId = eSkill;
     sCalcCtx.nSkillLevel = nSkillLvl;
     return Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + calc), ITEMS::Items::sgptDataTable->nSkillsCodeSize - calc, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+}
+
+// 1.14d mac: 001860eb
+int32_t __stdcall D2GetSkillCalc(D2UnitStrc * pUnit, int32_t calc, eD2Skills eSkill, int32_t nSkillLvl) {
+    return D2GetSkillCalcInline(pUnit, calc, eSkill, nSkillLvl);
 }
 
 // Calculates a skill parameter value using Param[6] and Param[7] from SkillsTxt. Formula: (level - 1) * Param[7] + Param[6]. Returns 0 if skill ID or level is invalid.
@@ -1293,7 +1297,7 @@ uint32_t __stdcall SKILLS_CalcToHit(D2UnitStrc * pUnit, eD2Skills eSkill, int32_
       return 0;
     }
     if (pSkillTxt->ToHitCalc != -1) {
-      return D2GetSkillCalc(pUnit, pSkillTxt->ToHitCalc, eSkill, nSkillLevel);
+      return D2GetSkillCalcInline(pUnit, pSkillTxt->ToHitCalc, eSkill, nSkillLevel);
     }
 
     return (nSkillLevel - 1) * pSkillTxt->LevToHit + pSkillTxt->ToHit;
@@ -1516,7 +1520,7 @@ int32_t __stdcall SKILLS_GetElementalLength(D2UnitStrc * pUnit, int32_t eSkillId
 
     int32_t nLength = pSkillTxt->ELen + nLevelLength;
     if (pSkillTxt->ELenSymPerCalc != -1) {
-      int32_t nPercent = D2GetSkillCalc(pUnit, pSkillTxt->ELenSymPerCalc, (eD2Skills)eSkillId, nSkillLevel);
+      int32_t nPercent = D2GetSkillCalcInline(pUnit, pSkillTxt->ELenSymPerCalc, (eD2Skills)eSkillId, nSkillLevel);
       if (nPercent) {
         nLength += DATATBLS::DataTbls::D2ApplyPercent(nLength, nPercent, 100);
       }
@@ -2673,61 +2677,61 @@ uint32_t __stdcall SKILLDESC_EvalDescCalcValue(D2UnitStrc * pUnit, uint8_t byCal
         nResult = SERVER_MaxDamage(pUnit, eSkill, nSkillLevel, 1);
         break;
       case 0x36:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLevel);
         break;
       case 0x37:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[0], eSkill, nSkillLevel);
         break;
       case 0x38:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->calc[1], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[1], eSkill, nSkillLevel);
         break;
       case 0x39:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->calc[2], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[2], eSkill, nSkillLevel);
         break;
       case 0x3a:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->calc[3], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->calc[3], eSkill, nSkillLevel);
         break;
       case 0x3b:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurarangecalc, eSkill, nSkillLevel);
         break;
       case 0x3c:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->aurastatcalc[0], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[0], eSkill, nSkillLevel);
         break;
       case 0x3d:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->aurastatcalc[1], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[1], eSkill, nSkillLevel);
         break;
       case 0x3e:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->aurastatcalc[2], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[2], eSkill, nSkillLevel);
         break;
       case 0x3f:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->aurastatcalc[3], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[3], eSkill, nSkillLevel);
         break;
       case 0x40:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->aurastatcalc[4], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[4], eSkill, nSkillLevel);
         break;
       case 0x41:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->aurastatcalc[5], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->aurastatcalc[5], eSkill, nSkillLevel);
         break;
       case 0x42:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[0], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[0], eSkill, nSkillLevel);
         break;
       case 0x43:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[1], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[1], eSkill, nSkillLevel);
         break;
       case 0x44:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[2], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[2], eSkill, nSkillLevel);
         break;
       case 0x45:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[3], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[3], eSkill, nSkillLevel);
         break;
       case 0x46:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->passivecalc[4], eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->passivecalc[4], eSkill, nSkillLevel);
         break;
       case 0x47:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->petmax, eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->petmax, eSkill, nSkillLevel);
         break;
       case 0x48:
-        nResult = D2GetSkillCalc(pUnit, pSkillTxt->skpoints, eSkill, nSkillLevel);
+        nResult = D2GetSkillCalcInline(pUnit, pSkillTxt->skpoints, eSkill, nSkillLevel);
         break;
       default:
         nResult = 0;
@@ -3342,7 +3346,7 @@ int32_t __stdcall SKILLS_CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e9);
       exit(-1);
     }
-    if (!pSkill->pRecord || !(*((uint8_t*)pSkill->pRecord + 0x5) & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!pSkill->pRecord || !(pSkill->pRecord->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
       return 3;
     }
 
@@ -3351,7 +3355,7 @@ int32_t __stdcall SKILLS_CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
       return 7;
     }
 
-    uint32_t dwSkillFlags = (uint32_t)(uint8_t)*((uint8_t*)pSkill->pRecord + 0x4);
+    uint32_t dwSkillFlags = (uint32_t)pSkill->pRecord->aFlagBytes[0];
     if (Fog::BitBuffer::gadwBitMasks[5] & dwSkillFlags) {
       return 6;
     }

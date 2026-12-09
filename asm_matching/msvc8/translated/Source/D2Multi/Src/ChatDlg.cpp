@@ -2275,17 +2275,17 @@ int __stdcall isServerDown() {
     return 0;
 }
 
-static void LAUNCHER_AllocCharSelectComponent(uint8_t * pCharInfo) {
+static void LAUNCHER_AllocCharSelectComponent(D2IniConfigStrc * pCharInfo) {
     int32_t nComponentMode = 5;
-    if (*(uint16_t*)(pCharInfo + 0x3cb) & 4 && !(*(uint16_t*)(pCharInfo + 0x3cb) & 8)) {
+    if (pCharInfo->neD2PlayerStatus & PLAYERSTATUS_Hardcore && !(pCharInfo->neD2PlayerStatus & PLAYERSTATUS_Died)) {
       BOOL bIsExpansion;
       bIsExpansion = Fog::D2CheckExpansionGame();
-      if (bIsExpansion || pCharInfo[0x1ee] < 5) {
+      if (bIsExpansion || pCharInfo->eCTEMP_eD2PlayerClassID < 5) {
         nComponentMode = 1;
       }
     }
 
-    gpChatDlgCharSelCompositeUnit = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)pCharInfo[0x1ee], nComponentMode, pCharInfo + 0x3a1, (char*)(pCharInfo + 0x3b1));
+    gpChatDlgCharSelCompositeUnit = D2Win::Src::D2Comp::AllocCharSelectComponent((uint32_t)pCharInfo->eCTEMP_eD2PlayerClassID, nComponentMode, pCharInfo->abSelCharEquip1, (char*)pCharInfo->abSelCharEquip2);
     if (!gpChatDlgCharSelCompositeUnit) {
       return;
     }
@@ -2397,7 +2397,7 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
     for (int i = 0; i < 10; i++) {
       wszLevel[i] = 0;
     }
-    uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->padding_0x35F[0x62];
+    uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->nSelCharLevel;
     sprintf(szText, " %d ", nLevel ? nLevel : 1);
     D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevel, szText, 9);
     D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLevelLine, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
@@ -2942,7 +2942,7 @@ int __stdcall CHATDLG_UpdateButtonVisibility() {
       D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 1);
       D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyJoinButton->sControl, 1);
     }
-    if (OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
+    if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
       bConfirmJoinVisible = 1;
       D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, bConfirmJoinVisible);
     } else {
@@ -4332,13 +4332,13 @@ void __stdcall OOGUTIL_OpenChannelDialog() {
     D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetChangeCallback(gpCtlChannelNameEditBox, ChatDlg::EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState);
     gpCtlChannelList = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(gaPredefinedForms_b + 0x3e);
     uint8_t* pbChannelList = (uint8_t*)pNetworkUnknown->pfnSendGetChannelList((uint8_t)(char)D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20);
-    if (D2IniData_multiplayer->padding_0x35F[0x22]) {
-      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, (char*)(D2IniData_multiplayer->padding_0x35F + 0x22));
+    if (D2IniData_multiplayer->szFirstChannel[0]) {
+      D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, D2IniData_multiplayer->szFirstChannel);
     }
-    if (D2IniData_multiplayer->padding_0x35F[2]) {
-      nCmpResult = strcmp((char*)(D2IniData_multiplayer->padding_0x35F + 0x22), (char*)(D2IniData_multiplayer->padding_0x35F + 2));
+    if (D2IniData_multiplayer->szChannel[0]) {
+      nCmpResult = strcmp(D2IniData_multiplayer->szFirstChannel, D2IniData_multiplayer->szChannel);
       if (nCmpResult) {
-        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, (char*)(D2IniData_multiplayer->padding_0x35F + 2));
+        D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, D2IniData_multiplayer->szChannel);
       }
     }
 
@@ -4355,7 +4355,7 @@ void __stdcall OOGUTIL_OpenChannelDialog() {
         return;
       }
 
-      pbCmpA = D2IniData_multiplayer->padding_0x35F + 2;
+      pbCmpA = (uint8_t*)D2IniData_multiplayer->szChannel;
       pbCmpB = pbChannelList;
       if (!*pbCmpA || (nCmpResult = strcmp((char*)pbCmpB, (char*)pbCmpA) , nCmpResult != 0)) {
         D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpCtlChannelList, (char*)pbChannelList);
@@ -4847,12 +4847,12 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     IMAGE_LoadPredefinedImagesExEx();
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(gpDC6CursorOpenHand);
     gpChatMessagesTextBox = 0;
-    if (OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
+    if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
       D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(gpDC6BnetBackground);
     } else {
       D2Win::Src::D2WinMain::D2WINMAIN_SetBackgroundDC6(gpDC6WaitingRoomBackground);
     }
-    if (OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
+    if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
       ppFormIter = &gpLobbyForm0;
       pPredefFormIter = OOGUtilities::gaPredefinedForms_b;
       do {
@@ -4865,11 +4865,11 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       BattleNetNews = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x17);
     } else {
       UIMENU_CantTestItBeacuseItCrash();
-      LAUNCHER_AllocCharSelectComponent((uint8_t*)pD2IniConfig);
+      LAUNCHER_AllocCharSelectComponent(pD2IniConfig);
     }
 
     gpChatMessagesTextBox = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x15);
-    if (OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
+    if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
       gpChatDlgInputEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x16);
       D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetFilterCallback(gpChatDlgInputEditBox, (fpD2WinEditBoxFilter)CHATDLG_HandleTabCompletion);
       D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetChangeCallback(gpChatDlgInputEditBox, ComCallback::EDITBOX_Cb_COMCALLBACK_ClearChannelUserList);
@@ -4933,11 +4933,11 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       if (pD2IniConfig->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
         dwFlags = 1;
       }
-      if (OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
+      if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
         dwFlags |= 2;
       }
 
-      pNetworkUnknown->pfnEnterChatAndJoinChannel(pD2IniConfig->szNAME, szRealmAndName, (char*)0x25, (char*)(pD2IniConfig->padding_0x35F + 2), dwFlags);
+      pNetworkUnknown->pfnEnterChatAndJoinChannel(pD2IniConfig->szNAME, szRealmAndName, (char*)0x25, pD2IniConfig->szChannel, dwFlags);
     } else {
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("[D2MULTI]  Could not restore MCP connection.");
       pNetworkUnknown->pfnDisconnect();
@@ -4946,7 +4946,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     if (pNetworkUnknown->pfnIsSocketConnected()) {
       D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0077ae28);
-      if (!OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
+      if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
         // Both callbacks return int here; the news sender takes void-returning ones and ignores the result.
         typedef void (__fastcall *fnNewsEntryCallback)(uint32_t, char *);
         typedef void (__stdcall *fnNewsDoneCallback)();
@@ -4958,7 +4958,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
         D2MCPClient::McpConnect::NET_MCP_CLIENT_Send_0x13_CancelGameCreate();
         D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
       }
-      if (!OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
+      if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
         pNetworkUnknown->pfnNewsShutdown();
       }
 
@@ -5014,7 +5014,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       ppFormIter = (D2LobbyControlsStrc*)&ppFormIter->pLobbyForm1;
     } while ((intptr_t)ppFormIter < (intptr_t)&gpLobbyForm0 + 68);
 
-    if (!OOGUtilities::D2IniData_multiplayer->padding_0x35F[2]) {
+    if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
       pForm = gpCtlLobbyChat;
       do {
         if (*pForm) {

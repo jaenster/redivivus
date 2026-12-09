@@ -2834,8 +2834,10 @@ static BOOL INV_IsMouseOverGoldButton(int32_t nX, int32_t nY) {
 }
 
 // 1.14d mac: 000b442d
-static D2_INLINE BOOL __fastcall INV_IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) {
-    if (nMouseX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && nMouseX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nMouseY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x40 + ScreenSizeY) {
+#define INV_IS_MOUSE_OVER_CLOSE_BUTTON(nMouseX, nMouseY) ((nMouseX) >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && (nMouseX) <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && (nMouseY) >= gnPanelOffsetY - 0x60 + ScreenSizeY && (nMouseY) <= gnPanelOffsetY - 0x40 + ScreenSizeY)
+
+static BOOL __fastcall INV_IsMouseOverCloseButton(int32_t nMouseX, int32_t nMouseY) {
+    if (INV_IS_MOUSE_OVER_CLOSE_BUTTON(nMouseX, nMouseY)) {
       return 1;
     }
 
@@ -2885,7 +2887,7 @@ void __stdcall INV_HandleInventoryRightClick(D2UIMouseMsgStrc * pMsg) {
     D2InventoryStrc* pInventory = pPlayer->pInventory;
     BOOL nResult = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
     if (!nResult) {
-      if (INV_IsMouseOverCloseButton(nX, nY)) {
+      if (INV_IS_MOUSE_OVER_CLOSE_BUTTON(nX, nY)) {
         ui::SetUIFlag(UI_INVENTORY, UI_RESET, 0);
         return;
       }
@@ -4077,8 +4079,7 @@ BOOL __stdcall INV_HandleInventoryLeftClick(D2UIMouseMsgStrc * pMsg) {
     pMsg->dwResult = 0;
     Storm::SMsgBreakHandlerChain(pMsg);
     if (nMouseX >= pInventoryScreenCoordinates.nLeft && nMouseX < pInventoryScreenCoordinates.nRight && nMouseY >= pInventoryScreenCoordinates.nTop && nMouseY <= pInventoryScreenCoordinates.nBottom) {
-      // INV_IsMouseOverCloseButton, expanded in place
-      if (nMouseX >= ui::ScreenSizeX - gnPanelOffsetX - 0x12e && nMouseX <= ui::ScreenSizeX - gnPanelOffsetX - 0x10e && nMouseY >= gnPanelOffsetY - 0x60 + ScreenSizeY && nMouseY <= gnPanelOffsetY - 0x40 + ScreenSizeY && gbInvPanelButtonPressed) {
+      if (INV_IS_MOUSE_OVER_CLOSE_BUTTON(nMouseX, nMouseY) && gbInvPanelButtonPressed) {
         pMsg->bHandled = 1;
         pMsg->dwResult = 0;
         Storm::SMsgBreakHandlerChain(pMsg);
@@ -9001,7 +9002,7 @@ void __stdcall INPUT_StashLeftClick(D2UIMouseMsgStrc * pMsg) {
     const int32_t nX = pMsg->uLParam.sMousePos.nMouseX;
     gnInvMouseX = nX;
     gnInvMouseY = nY;
-    if ((!Panel::PANEL_GetBeltSlotHoverFlag() || !Panel::PANEL_CalculateBeltSlotIndex(pMsg)) && INV_IsMouseOverCloseButton(nX, nY)) {
+    if ((!Panel::PANEL_GetBeltSlotHoverFlag() || !Panel::PANEL_CalculateBeltSlotIndex(pMsg)) && INV_IS_MOUSE_OVER_CLOSE_BUTTON(nX, nY)) {
       gbInvPanelButtonPressed = 1;
       pMsg->bHandled = 1;
       pMsg->dwResult = 0;

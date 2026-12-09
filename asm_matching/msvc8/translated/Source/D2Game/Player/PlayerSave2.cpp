@@ -273,7 +273,7 @@ int32_t __fastcall SaveWaypoints(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_
     int j;
     D2SaveFileWaypointsStrc pSaveWaypoints;
     uint8_t* pDst = *pStartAddress;
-    uint32_t* pEnd = (uint32_t*)(pDst + 0x50);
+    uint32_t* pEnd = (uint32_t*)(pDst + sizeof(D2SaveFileWaypointsStrc));
     if (pEnd > pEndAddress) {
       return 1;
     }
@@ -296,7 +296,7 @@ int32_t __fastcall SaveWaypoints(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_
     }
 
     D2SaveFileWaypointsStrc* pSrc = &pSaveWaypoints;
-    /* Safety checks */ memcpy(pDst, pSrc, 0x50);
+    /* Safety checks */ memcpy(pDst, pSrc, sizeof(*pSrc));
     *pStartAddress = (uint8_t*)pEnd;
     return 0;
 }
@@ -306,7 +306,7 @@ int32_t __fastcall SaveWaypoints(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_
 int32_t __fastcall SaveNPC(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * pStartAddress, uint32_t * pEndAddress) {
     D2SaveFileNpcStrc pSaveNpc;
     uint8_t* pDst = *pStartAddress;
-    uint32_t* pEnd = (uint32_t*)(pDst + 0x34);
+    uint32_t* pEnd = (uint32_t*)(pDst + sizeof(D2SaveFileNpcStrc));
     if (pEnd > pEndAddress) {
       return 1;
     }
@@ -575,8 +575,8 @@ int __fastcall MakeSaveFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * p
                   && !(nResult = SaveGolemItems(pGame, pUnit, (char**)&pSection, pEnd, bUnk2, 0)))) {
             uint32_t nSize = pSection - pSaveBuffer;
             *nStartOffset = nSize;
-            *(uint32_t*)(pSaveBuffer + 8) = nSize;
-            *(DWORD*)(pSaveBuffer + 0xc) = Fog::Save::CalculateChecksum(pSaveBuffer, nSize);
+            ((D2SaveFileHeaderStrc*)pSaveBuffer)->nFileSize = nSize;
+            ((D2SaveFileHeaderStrc*)pSaveBuffer)->dwChecksum = Fog::Save::CalculateChecksum(pSaveBuffer, nSize);
             return 0;
           }
         }
@@ -884,8 +884,8 @@ int __fastcall LoadPlayerIntro(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, shor
 
     D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     for (int nActCount = 0; nActCount < (int)(sizeof(pPlayerData->pInteractedNPCs) / sizeof(pPlayerData->pInteractedNPCs[0])); nActCount++) {
-      PlayerIntro::PLAYERINTRO_CopyIntroData8Bytes(pPlayerData->pInteractedNPCs[nActCount], (uint32_t*)(pBufStart + 2) + nActCount * 2);
-      PlayerIntro::PLAYERINTRO_CopyIntroDataIndirect(pPlayerData->pInteractedNPCs[nActCount], (uint32_t*)(pBufStart + 0xe) + nActCount * 2);
+      PlayerIntro::PLAYERINTRO_CopyIntroData8Bytes(pPlayerData->pInteractedNPCs[nActCount], (uint32_t*)((D2SaveFileNpcStrc*)pBufStart)->pActNpcData[nActCount]);
+      PlayerIntro::PLAYERINTRO_CopyIntroDataIndirect(pPlayerData->pInteractedNPCs[nActCount], (uint32_t*)((D2SaveFileNpcStrc*)pBufStart)->pActNpcBitInfo[nActCount]);
     }
 
     *ppReadPos = pBufStart + 0x1a;

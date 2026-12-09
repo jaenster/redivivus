@@ -1158,13 +1158,14 @@ int32_t __stdcall SFILE_GetFileLocale(D2ArchiveStrc * pArchive) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
-    if (pArchive->nArchiveType != -1) {
+    D2MPQFileStrc* pFile = (D2MPQFileStrc*)pArchive;
+    if (pFile->hFile != INVALID_HANDLE_VALUE) {
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
 
     int32_t nLocale;
-    nLocale = *(int32_t*)(pArchive->pMpqFileRecord->szFileName + 0x10);
+    nLocale = (int32_t)pFile->pBlockEntry->dwCRC32;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
     return nLocale;
 }
@@ -1176,12 +1177,13 @@ int __stdcall SFILE_GetFilePlatform(D2ArchiveStrc * pArchive, uint32_t * pPlatfo
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
-    if (pArchive->nArchiveType != -1) {
+    D2MPQFileStrc* pFile = (D2MPQFileStrc*)pArchive;
+    if (pFile->hFile != INVALID_HANDLE_VALUE) {
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
 
-    uint32_t* pPlatform = (uint32_t*)(pArchive->pMpqFileRecord->szFileName + 0x14);
+    uint32_t* pPlatform = (uint32_t*)pFile->pBlockEntry->abMD5;
     pPlatformInfo[0] = pPlatform[0];
     pPlatformInfo[1] = pPlatform[1];
     pPlatformInfo[2] = pPlatform[2];
@@ -3517,7 +3519,7 @@ D2ArchiveStrc * __fastcall SFILE_FreeArchiveRecord3(D2ArchiveStrc * pArchive, in
     return pArchive;
 }
 
-int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, void * pFileRecord, int nParam, D2ArchiveStrc * * ppArchive) {
+int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPriority, int nParam, D2ArchiveStrc * * ppArchive) {
     StormLinkStrc* pInsertPos;
     uint32_t dwValidMask = -1;
     if (!ppArchive) {
@@ -3549,7 +3551,7 @@ int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, v
     SSTR::SStrCopy(pArchiveRecord->szArchivePath, pArchive->szArchivePath, 0x104);
     pArchiveRecord->hFile = pArchive->hFile;
     pArchiveRecord->pBaseArchive = pArchive;
-    pArchiveRecord->pMpqFileRecord = (D2MPQFileStrc*)pFileRecord;
+    pArchiveRecord->nArchivePriority = nPriority;
     pArchiveRecord->nPriority = 0;
     SSTR::SStrCopy(pArchiveRecord->szInternalPrefix, szText, 0x7fffffff);
     pArchiveRecord->nRefCount = 1;
@@ -3559,16 +3561,9 @@ int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, v
     } else {
       pInsertPos = (StormLinkStrc*)gMpqArchiveList.head.pNext;
       do {
-#if D2_ARCH_X86
-        if (*(int*)(pInsertPos + 0x23) <= (intptr_t)pArchiveRecord->pMpqFileRecord) {
+        if (((D2ArchiveStrc*)pInsertPos)->nArchivePriority <= pArchiveRecord->nArchivePriority) {
           break;
         }
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-        // The x86 body reads the archive priority at +0x118 as 0x23 links; the record's slot is wider on x64.
-        if (*(int*)&((D2ArchiveStrc*)pInsertPos)->pMpqFileRecord <= (intptr_t)pArchiveRecord->pMpqFileRecord) {
-          break;
-        }
-#endif
 
         pInsertPos = (StormLinkStrc*)pInsertPos->pNext;
         if ((intptr_t)pInsertPos <= 0) {
@@ -5049,7 +5044,7 @@ int __fastcall SFILE_s_OpenArchive(D2ArchiveStrc * ppArchive, uint32_t nFlags, i
     D2ArchiveStrc* pInsertBefore;
     for (pInsertBefore = (D2ArchiveStrc*)STORMLIST_GetHead(&gMpqArchiveList); pInsertBefore;
          pInsertBefore = (intptr_t)pInsertBefore->pNext > 0 ? pInsertBefore->pNext : nullptr) {
-      if ((intptr_t)pInsertBefore->pMpqFileRecord <= (intptr_t)ppArchive->pMpqFileRecord) {
+      if (pInsertBefore->nArchivePriority <= ppArchive->nArchivePriority) {
         break;
       }
     }
@@ -5132,7 +5127,7 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
         SSTR::SStrCopy(pArchive->szArchivePath, szFullPath, 0x104);
         pArchive->hFile = hFile;
         pArchive->nArchiveType = bIsCdrom ? 3 : 0;
-        pArchive->pMpqFileRecord = (D2MPQFileStrc*)(uintptr_t)nPriority;
+        pArchive->nArchivePriority = nPriority;
         pArchive->nRefCount = 1;
         if (bIsCdrom) {
           pArchive->nArchiveType = 3;
@@ -5192,7 +5187,7 @@ int __stdcall SFileOpenFileAsArchive(D2ArchiveStrc * pParentArchive, char * szFi
       pArchive->hFile = pFile->pArchive->hFile;
       pArchive->nArchiveType = pFile->pArchive->nArchiveType;
       pArchive->nFlags = (nFlags >> 2) & 1;
-      pArchive->pMpqFileRecord = (D2MPQFileStrc*)(uintptr_t)nPriority;
+      pArchive->nArchivePriority = nPriority;
       pArchive->nPriority = 0;
       pArchive->nRefCount = 1;
       pArchive->bDontCloseHandle = hFile;

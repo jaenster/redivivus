@@ -55,10 +55,10 @@ namespace D2Game { namespace Monster { namespace AI { namespace Baal {
 // Calculate threat/risk score for Baal monster based on target distance, resistances, and skill levels
 // @sourcefile .\Ai\AiBaal.cpp
 // 1.14d mac: 001a125d
-static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTarget, void * pAnchorData) {
+static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTarget, D2MonsterAiCmdStrc * pAnchorData) {
     BOOL bInMeleeRange = D2Common::Units::IsInMeleeRange(pUnit, pTarget, 0);
     int nAnchorBonus = 0;
-    if (pAnchorData && AI_GetWeightedDistanceToPoint(pUnit, *(int32_t*)((char*)pAnchorData + 0xc), *(int32_t*)((char*)pAnchorData + 0x10)) > 0x4b && AI_GetWeightedDistanceToPoint(pTarget, *(int32_t*)((char*)pAnchorData + 0xc), *(int32_t*)((char*)pAnchorData + 0x10)) < 0x4b) {
+    if (pAnchorData && AI_GetWeightedDistanceToPoint(pUnit, pAnchorData->nCmdArg[1], pAnchorData->nCmdArg[2]) > 0x4b && AI_GetWeightedDistanceToPoint(pTarget, pAnchorData->nCmdArg[1], pAnchorData->nCmdArg[2]) < 0x4b) {
       nAnchorBonus = 100;
     }
 
@@ -123,7 +123,7 @@ static int32_t __stdcall RiskAssignmentBaal(D2UnitStrc * pUnit, D2UnitStrc * pTa
 
 // Baal-AI target selector: scans the game's per-act player unit-node lists (pGame->pUnitNodes[0..]) to pick the highest-scoring player target for the Baal monster pUnit2. For the first list it calls an indirect predicate (pUnit, called as code ptr) to gate candidates, skipping dead/dying players, then scores survivors via RiskAssignmentBaal; later lists are filtered by matching act. Tracks a separate best-of-secondary-list candidate and, if it's very close (collision dist <5) and not already in melee range, repaths Baal toward it (SetTarget/PATH_CalculatePath); if no path, that candidate becomes the result. Writes candidate count to *pnParam2 and best score to *pnParam1; returns the chosen target unit. Halts via Fog error if pUnit is null or a node holds a non-player. Custom calling convention (pUnit2 in EBX).
 // 1.14d mac: 0019fb67
-static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, void * pAnchorData, fpAiTargetPredicate pUnit, D2UnitStrc * pUnit2) {
+static D2UnitStrc * __stdcall SelectTargetBaal(::SGAMEDATA * pGame, int * pBestScore, int * pCandidateCount, D2MonsterAiCmdStrc * pAnchorData, fpAiTargetPredicate pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9e);
       exit(-1);

@@ -658,7 +658,7 @@ D2RareAffixTxt * __stdcall TXT_RareAffixes_GetLine(int32_t nIndex) {
 // 1.14d mac: 001432c7
 void __fastcall TXT_AllocTxt_uniqueitems(D2PoolManagerStrc * pMemory) {
     uint16_t* pStringLookup;
-    char* pCurRecord;
+    D2UniqueItemsTxt* pCurRecord;
     D2BinFieldInputStrc uniqueitems[68] = {
       {"index", FIELDTYPE_ASCII, 0x1f, 2, 0},
       {"version", FIELDTYPE_SHORT, 0, 0x24, 0},
@@ -742,13 +742,13 @@ void __fastcall TXT_AllocTxt_uniqueitems(D2PoolManagerStrc * pMemory) {
     }
 
     do {
-      pCurRecord = (char*)&MonsterTbls::sgtDataTable.pTxtUniqueItems[nIdx].wId;
-      *(uint16_t*)pCurRecord = (uint16_t)nIdx;
-      Fog::Src::Excel::FOG_ParseStringField(MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, pCurRecord + 2);
+      pCurRecord = &MonsterTbls::sgtDataTable.pTxtUniqueItems[nIdx];
+      pCurRecord->wId = (int16_t)nIdx;
+      Fog::Src::Excel::FOG_ParseStringField(MonsterTbls::sgtDataTable.pTxtUniqueItemsLink, pCurRecord->index);
       pStringLookup = 0;
-      *(uint16_t*)(pCurRecord + 0x22) = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)(pCurRecord + 2), &pStringLookup);
-      if (!*(short int*)(pCurRecord + 0x22)) {
-        *(short int*)(pCurRecord + 0x22) = 0x1507;
+      pCurRecord->wNameStr = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)pCurRecord->index, &pStringLookup);
+      if (!pCurRecord->wNameStr) {
+        pCurRecord->wNameStr = 0x1507;
       }
 
       nIdx++;

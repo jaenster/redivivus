@@ -2730,18 +2730,18 @@ int32_t __stdcall D2COMP_TruncateStringToFitWidth(uint16_t * wszText, int32_t nM
 }
 
 // 1.14d mac: 000405b0
-void __stdcall D2COMP_AddTextLineToLayout(uint16_t * wszText, uint8_t * pLayoutBase, int * pnLineCount, int * pnMaxWidth, int * pnTotalHeight) {
-    uint16_t* pLineEntry = (uint16_t*)(pLayoutBase + *pnLineCount * 0x208);
+void __stdcall D2COMP_AddTextLineToLayout(uint16_t * wszText, D2CompTextLineStrc * pLines, int * pnLineCount, int * pnMaxWidth, int * pnTotalHeight) {
+    D2CompTextLineStrc* pLineEntry = (D2CompTextLineStrc*)((uint8_t*)pLines + *pnLineCount * sizeof(D2CompTextLineStrc));
     if (*pnLineCount >= 7) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x738);
       exit(-1);
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(pLineEntry, wszText);
-    D2WinFont::TEXT_CalcTextDimensions(pLineEntry, (int*)(pLineEntry + 0x100), (int*)(pLineEntry + 0x102));
-    int nLineWidth = *(int*)(pLineEntry + 0x100);
+    D2Lang::Unicode::UNISYS::STRING_CopyWideString(pLineEntry->wszText, wszText);
+    D2WinFont::TEXT_CalcTextDimensions(pLineEntry->wszText, &pLineEntry->nWidth, &pLineEntry->nHeight);
+    int nLineWidth = pLineEntry->nWidth;
     *pnMaxWidth = *pnMaxWidth > nLineWidth + 6 ? *pnMaxWidth : nLineWidth + 6;
-    *pnTotalHeight += *(int*)(pLineEntry + 0x102);
+    *pnTotalHeight += pLineEntry->nHeight;
     (*pnLineCount)++;
 }
 
@@ -2799,34 +2799,28 @@ static BOOL D2COMP_ValidateAndLoadCOFForUnit(D2CharSelCompStrc * pCompUnit) {
     }
 }
 
-void __fastcall D2COMP_UnlinkCompositeUnit(D2CharSelStrc * pCharSel) {
-#if D2_ARCH_X86
-    D2CharSelCompStrc* nNext = *(D2CharSelCompStrc**)(pCharSel->szCharname + 200); // steer-ok: the other store is in the other D2_ARCH arm
-    D2CharSelCompStrc* nPrev = *(D2CharSelCompStrc**)(pCharSel->szCharname + 0xc4); // steer-ok: the other store is in the other D2_ARCH arm
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-    // pCharSel is the composite unit (D2CharSelCompStrc); the x86 body reads its links at +0xc8/+0xc4.
-    D2CharSelCompStrc* nNext = ((D2CharSelCompStrc*)pCharSel)->pPrev;
-    D2CharSelCompStrc* nPrev = ((D2CharSelCompStrc*)pCharSel)->pNext;
-#endif
-    if (!nNext) {
-      gpCompositeUnitListHead = nPrev;
-      if (nPrev) {
-        nPrev->pPrev = 0;
-        D2_FREE_AT(pCharSel, ".\\Src\\D2Comp.cpp", 0x85a);
+void __fastcall D2COMP_UnlinkCompositeUnit(D2CharSelCompStrc * pCompUnit) {
+    D2CharSelCompStrc* pPrev = pCompUnit->pPrev;
+    D2CharSelCompStrc* pNext = pCompUnit->pNext;
+    if (!pPrev) {
+      gpCompositeUnitListHead = pNext;
+      if (pNext) {
+        pNext->pPrev = 0;
+        D2_FREE_AT(pCompUnit, ".\\Src\\D2Comp.cpp", 0x85a);
         return;
       }
     } else {
-      if (!nPrev) {
-        nNext->pNext = 0;
-        D2_FREE_AT(pCharSel, ".\\Src\\D2Comp.cpp", 0x85a);
+      if (!pNext) {
+        pPrev->pNext = 0;
+        D2_FREE_AT(pCompUnit, ".\\Src\\D2Comp.cpp", 0x85a);
         return;
       }
 
-      nNext->pNext = nPrev;
-      nPrev->pPrev = nNext;
+      pPrev->pNext = pNext;
+      pNext->pPrev = pPrev;
     }
 
-    D2_FREE_AT(pCharSel, ".\\Src\\D2Comp.cpp", 0x85a);
+    D2_FREE_AT(pCompUnit, ".\\Src\\D2Comp.cpp", 0x85a);
 }
 
 // 1.14d mac: 000414bf
@@ -2873,7 +2867,7 @@ void __stdcall D2COMP_DestroyCompositeUnit(D2CharSelCompStrc * pCharSel, int32_t
         return;
       }
 
-      D2COMP_UnlinkCompositeUnit((D2CharSelStrc*)pCharSel);
+      D2COMP_UnlinkCompositeUnit(pCharSel);
       return;
     }
 }
@@ -3895,57 +3889,57 @@ BOOL __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
     int nYBottom = pA3Q6Data->nScreenY - 0x50;
     int nMaxLineWidth = 0;
     int nTotalHeight = 0;
-    uint8_t aLineLayouts[7][520];
-    Fog::File::CONTAINER_InitializeBuffer(aLineLayouts, 0x208, 7, (CONTAINER_TypeInitialValue)D2COMP_ZeroBuffer512);
+    D2CompTextLineStrc aLineLayouts[7];
+    Fog::File::CONTAINER_InitializeBuffer(aLineLayouts, sizeof(aLineLayouts[0]), _countof(aLineLayouts), (CONTAINER_TypeInitialValue)D2COMP_ZeroBuffer512);
     int nLineCount = 0;
     int32_t nTitleColor = 0;
     D2WinFont::SetAndReturnLastFont(1);
 
     if (pA3Q6Data->dwProductCode == 0x44325850) {
       D2Lang::UTF8_ConvertToWideChar(wszLineText, "Expansion", 0x100);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     }
 
     const uint32_t nPlayerClassId = pA3Q6Data->nPlayerClassId;
     if (nPlayerClassId == 0x13) {
       D2Lang::UTF8_ConvertToWideChar(wszLineText, "Moderator", 0x100);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     add_d2_character_lines:
       {
         const int nCharLevel = pA3Q6Data->nD2CharLevel;
         if (nCharLevel > 0) {
           memset(wszLineText, 0, sizeof(wszLineText));
           D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLineText, D2Lang::StrTable::strtable::GetLocaleString(0x1399), nCharLevel);
-          D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+          D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
           if (pA3Q6Data->nFlags & Fog::BitBuffer::gadwBitMasks[5]) {
-            D2COMP_AddTextLineToLayout(D2Lang::StrTable::strtable::GetLocaleString(0x1398), aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+            D2COMP_AddTextLineToLayout(D2Lang::StrTable::strtable::GetLocaleString(0x1398), aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
           }
 
           D2Lang::UTF8_ConvertToWideChar(wszLineText, "Realm: ", 0x100);
           D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineText, pA3Q6Data->wszDisplayString4);
-          D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+          D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
         }
       }
     } else if (nPlayerClassId == 0x14) {
       D2Lang::UTF8_ConvertToWideChar(wszLineText, "Sysop", 0x100);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
       nTitleColor = 3;
     } else if (nPlayerClassId == 0x12) {
       D2Lang::UTF8_ConvertToWideChar(wszLineText, "Blizzard Rep", 0x100);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
       nTitleColor = 3;
     } else if (nPlayerClassId == 0x17) {
       D2Lang::UTF8_ConvertToWideChar(wszLineText, "Speaker", 0x100);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x15) {
       D2Lang::UTF8_ConvertToWideChar(wszLineText, "Referee", 0x100);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x16) {
       D2Lang::UTF8_ConvertToWideChar(wszLineText, "Chat", 0x100);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     } else if (nPlayerClassId == 0x18) {
       D2Lang::UTF8_ConvertToWideChar(wszLineText, "Open Character", 0x100);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     } else {
       const uint32_t dwProductCode = pA3Q6Data->dwProductCode;
       if (dwProductCode == 0x44324456 || dwProductCode == 0x44325850 || dwProductCode == 0x44325354) {
@@ -3986,12 +3980,12 @@ BOOL __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
       }
 
       D2Lang::UTF8_ConvertToWideChar(wszLineText, (char*)szGameTypeName, 0x100);
-      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+      D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
     }
 
     D2Lang::UTF8_ConvertToWideChar(wszLineText, "Account Name: ", 0x100);
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineText, pA3Q6Data->wszDisplayString1);
-    D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts[0], &nLineCount, &nMaxLineWidth, &nTotalHeight);
+    D2COMP_AddTextLineToLayout(wszLineText, aLineLayouts, &nLineCount, &nMaxLineWidth, &nTotalHeight);
 
     const int nBoxHeight = nTotalHeight + 6;
     int nLeft = nXCenter - (nMaxLineWidth >> 1);
@@ -4016,14 +4010,14 @@ BOOL __fastcall DRAW_OOG_ChannelPlayers(D2CharSelCompStrc * pA3Q6Data) {
 
     const int nLines = nLineCount;
     for (int nLineIndex = 0; nLineIndex < nLines; nLineIndex++) {
-      nYPos += *(int*)(aLineLayouts[nLineIndex] + 0x204);
-      uint8_t* pLine = aLineLayouts[nLineIndex];
+      nYPos += aLineLayouts[nLineIndex].nHeight;
+      D2CompTextLineStrc* pLine = &aLineLayouts[nLineIndex];
       int32_t nLineColor = 0;
       if (!nLineIndex) {
         nLineColor = nTitleColor;
       }
 
-      D2WinFont::DRAW_text((uint16_t*)pLine, nXCenter - (*(int*)(pLine + 0x200) >> 1), nYPos, nLineColor, 0);
+      D2WinFont::DRAW_text(pLine->wszText, nXCenter - (pLine->nWidth >> 1), nYPos, nLineColor, 0);
     }
 
     return 1;

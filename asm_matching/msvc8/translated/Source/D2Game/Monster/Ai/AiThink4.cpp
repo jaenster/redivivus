@@ -6642,7 +6642,7 @@ BOOL __fastcall MONSTERAI_HasConflictingStateInGroup(D2UnitStrc * pUnit, eD2Stat
     int nTxtStatesSize;
     int nStateTxtOffset = 0;
     if ((int)eState >= 0) {
-      uint8_t* pStateTxt;
+      D2StatesTxt* pStateTxt;
       nTxtStatesSize = D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize;
       D2StatesTxt* pStatesTxt = (int)eState < nTxtStatesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtStates + eState : nullptr;
       if (pStatesTxt) {
@@ -6657,9 +6657,9 @@ BOOL __fastcall MONSTERAI_HasConflictingStateInGroup(D2UnitStrc * pUnit, eD2Stat
                 if ((int)eState_00 < 0 || (int)eState_00 >= pDataTable->nTxtStatesSize) {
                   pStateTxt = 0;
                 } else {
-                  pStateTxt = (uint8_t*)&pDataTable->pTxtStates[nStateTxtOffset].state;
+                  pStateTxt = &pDataTable->pTxtStates[nStateTxtOffset];
                 }
-                if (*(short int*)(pStateTxt + 0x1e) == nStateGroup) {
+                if (pStateTxt->group == nStateGroup) {
                   eFoundState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState_00);
                   pDataTable = D2Common::ITEMS::Items::sgptDataTable;
                   if (eFoundState) {
