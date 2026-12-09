@@ -1977,7 +1977,10 @@ static void CLIENT_SpawnWorldstoneChipDebris(D2UnitStrc * pUnit) {
     pUnit->sSeed.nSeedLow = sSeed.nSeedLow;
     if ((int)(sSeed.nSeedLow % 100) < 5) {
       sSeed = D2_SEED_NEXT(sSeed);
-      pUnit->sSeed = sSeed;
+      // codegen-chosen: the seed stored through a reference, low word first
+      D2SeedStrc& rSeed = pUnit->sSeed;
+      rSeed.nSeedLow = sSeed.nSeedLow;
+      rSeed.nSeedHigh = sSeed.nSeedHigh;
       nMissileId = (sSeed.nSeedLow & 3) + MISSILE_WorldStoneChip1;
       nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
       nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit) + D2_SeedRoll(&pUnit->sSeed) % 60 - 30;
