@@ -2304,15 +2304,13 @@ void __fastcall AITHINK_Fn1_WillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       }
 
       if (pGame->dwGameFrame % 67) {
-        PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
-        return;
+        goto lIdleFormationTest;
       }
 
       if (pAiGeneral->nArgs[1] < 3) {
         if (!anFormationStrike[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][0] && !anFormationStrike[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][1]) {
           ++pAiGeneral->nArgs[1];
-          PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
-          return;
+          goto lIdleFormationSkip;
         }
 
         int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anFormationStrike[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][0];
@@ -2350,39 +2348,55 @@ void __fastcall AITHINK_Fn1_WillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         return;
       }
 
-      int32_t nX = anCirclePos[pAiGeneral->nArgs[2] - 1][0] + D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-      int32_t nY = anCirclePos[pAiGeneral->nArgs[2] - 1][1] + D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-      if (MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
-        if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 34) {
-          WalkRandomOffset(pGame, pUnit, 4);
+      {
+        int32_t nX = anCirclePos[pAiGeneral->nArgs[2] - 1][0] + D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+        int32_t nY = anCirclePos[pAiGeneral->nArgs[2] - 1][1] + D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+        if (MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
+          if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 34) {
+            WalkRandomOffset(pGame, pUnit, 4);
+            return;
+          }
+
+          MONSTERAI_CommandSkillInPlace(pGame, pUnit, nX, nY, 2);
           return;
         }
-
-        MONSTERAI_CommandSkillInPlace(pGame, pUnit, nX, nY, 2);
-        return;
       }
 
       if (pGame->dwGameFrame % 67) {
-        PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
-        return;
+        goto lIdleCircleTest;
       }
 
       if (pAiGeneral->nArgs[1] < 3) {
         if (!anCircleStrike[pAiGeneral->nArgs[2] - 1][0] && !anCircleStrike[pAiGeneral->nArgs[2] - 1][1]) {
           ++pAiGeneral->nArgs[1];
-          PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
-          return;
+          goto lIdleCircleSkip;
         }
 
-        int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][0];
-        int32_t nStrikeY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][1];
-        MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 7, nStrikeX, nStrikeY);
+        {
+          int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][0];
+          int32_t nStrikeY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][1];
+          MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 7, nStrikeX, nStrikeY);
+        }
         ++pAiGeneral->nArgs[1];
         return;
       }
 
       pAiGeneral->nArgs[0] = 2;
       pAiGeneral->nArgs[2] = pGame->dwGameFrame + 1800;
+      PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
+      return;
+
+      // codegen-chosen: the four idle waits of the formation and circle steps sit at the end of the circle step
+lIdleFormationTest:
+      PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
+      return;
+lIdleFormationSkip:
+      PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
+      return;
+lIdleCircleTest:
+      PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
+      return;
+lIdleCircleSkip:
       PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
       return;
     }
