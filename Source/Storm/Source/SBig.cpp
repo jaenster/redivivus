@@ -2601,16 +2601,16 @@ static void __stdcall BigBuffer_Gcd(BigBuffer * pnA, BigStack * pStack, BigBuffe
     BigBuffer* pnRemainder = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer* pnNext = &pStack->aBuffers[pStack->nUsed++];
     if (BigBuffer_Compare(pnA, pnB) > 0) {
-      BigBuffer_Assign(pnResult, pnA);
-      BigBuffer_Assign(pnNext, pnB);
+      BigBuffer_AssignView(pnResult, pnA);
+      BigBuffer_AssignView(pnNext, pnB);
     } else {
-      BigBuffer_Assign(pnResult, pnB);
-      BigBuffer_Assign(pnNext, pnA);
+      BigBuffer_AssignView(pnResult, pnB);
+      BigBuffer_AssignView(pnNext, pnA);
     }
     while (!BigBuffer_IsZero(pnNext)) {
       BigBuffer_Div(pnResult, pnRemainder, pnNext, pStack, pnResult);
-      BigBuffer_Assign(pnResult, pnNext);
-      BigBuffer_Assign(pnNext, pnRemainder);
+      BigBuffer_AssignView(pnResult, pnNext);
+      BigBuffer_AssignView(pnNext, pnRemainder);
     }
     pStack->nUsed -= 2;
 }
@@ -3300,8 +3300,8 @@ static void __stdcall BigBuffer_InvMod(BigBuffer * pnResult, BigBuffer * pnModul
     BigBuffer* pnDen = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer* pnQuotient = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer* pnRemainder = &pStack->aBuffers[pStack->nUsed++];
-    BigBuffer_Assign(pnNum, pnInput);
-    BigBuffer_Assign(pnDen, pnModulus);
+    BigBuffer_AssignView(pnNum, pnInput);
+    BigBuffer_AssignView(pnDen, pnModulus);
     BigBuffer_SetOne(pnResult);
     BigBuffer_SetZero(pnPrev);
     int nSign = 1;
@@ -3309,10 +3309,10 @@ static void __stdcall BigBuffer_InvMod(BigBuffer * pnResult, BigBuffer * pnModul
       BigBuffer_Div(pnQuotient, pnRemainder, pnDen, pStack, pnNum);
       BigBuffer_Mul(pnQuotient, pnQuotient, pnPrev, pStack);
       BigBuffer_Add(pnResult, pnQuotient, pnQuotient);
-      BigBuffer_Assign(pnResult, pnPrev);
-      BigBuffer_Assign(pnPrev, pnQuotient);
-      BigBuffer_Assign(pnNum, pnDen);
-      BigBuffer_Assign(pnDen, pnRemainder);
+      BigBuffer_AssignView(pnResult, pnPrev);
+      BigBuffer_AssignView(pnPrev, pnQuotient);
+      BigBuffer_AssignView(pnNum, pnDen);
+      BigBuffer_AssignView(pnDen, pnRemainder);
       nSign = -nSign;
     }
     if (nSign < 0) {
@@ -3344,9 +3344,11 @@ static void __stdcall BigBuffer_PowMod(BigBuffer * pnResult, BigBuffer * pnBase,
     if (BigBuffer_Count(pnExponent)) {
       do {
         i--;
+        // codegen-chosen: the limb count read ahead of the digit
+        const uint32_t nEnd = pnExponent->nCount;
         uint32_t dwDigit = BigBuffer_Get(pnExponent, i);
         uint32_t nBits = 32;
-        if (i + 1 == BigBuffer_Count(pnExponent)) {
+        if (i + 1 == nEnd - pnExponent->nStartWord) {
           while (!(dwDigit & 0xC0000000)) {
             dwDigit <<= 2;
             nBits -= 2;
@@ -3365,7 +3367,7 @@ static void __stdcall BigBuffer_PowMod(BigBuffer * pnResult, BigBuffer * pnBase,
       } while (i);
     }
     if (pnResult != pnAcc) {
-      BigBuffer_Assign(pnResult, pnAcc);
+      BigBuffer_AssignView(pnResult, pnAcc);
       pStack->nUsed--;
     }
     pStack->nUsed -= 3;
