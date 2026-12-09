@@ -109,21 +109,32 @@ void __stdcall MONSTERTBLS_AllocateTransformArrays(int32_t nMonStatsSize) {
 
 void __stdcall MONSTERTBLS_FreeTransformArrays() {
     for (short int nMonIdx = 0; nMonIdx < sgtDataTable.nTxtMonStatsSize; nMonIdx++) {
-      D2MonStatsTxt* pMonStats = sgtDataTable.pTxtMonStats;
-      short int nClassMember = pMonStats[nMonIdx].BaseId;
+      // codegen-chosen: the class member is carried zero-extended in a 32-bit temporary
+      uint16_t nNextInClass = sgtDataTable.pTxtMonStats[nMonIdx].BaseId;
       int nChainId = 0;
-      short int nNextInClass;
+      uint32_t nClassMember = nNextInClass;
+#if defined(_MSC_VER)
+      // codegen-chosen: an impossible value excluded so the compare keeps its zero-extension
+      __assume(nClassMember != 0x10000);
+#endif
       do {
-        if (nClassMember == nMonIdx) {
-          pMonStats[nMonIdx].nChainId = (uint8_t)nChainId;
-          pMonStats = sgtDataTable.pTxtMonStats;
+        if ((short int)nClassMember == nMonIdx) {
+          sgtDataTable.pTxtMonStats[nMonIdx].nChainId = (uint8_t)nChainId;
         }
 
-        nNextInClass = pMonStats[nClassMember].NextInClass;
+        nNextInClass = sgtDataTable.pTxtMonStats[(short int)nClassMember].NextInClass;
         nChainId++;
-      } while (nClassMember != nNextInClass && nChainId <= 0xff && (nClassMember = nNextInClass, nNextInClass >= 0));
+        if ((short int)nClassMember == (short int)nNextInClass) {
+          break;
+        }
 
-      pMonStats[nMonIdx].nMaxChainId = (uint8_t)nChainId;
+        nClassMember = nNextInClass;
+        if (nChainId > 0xff) {
+          break;
+        }
+      } while ((short int)nClassMember >= 0);
+
+      sgtDataTable.pTxtMonStats[nMonIdx].nMaxChainId = (uint8_t)nChainId;
     }
 }
 
