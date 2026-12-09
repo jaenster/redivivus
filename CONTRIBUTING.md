@@ -46,6 +46,11 @@ original. The bar:
 - Ordinary C of the period is fine: locals declared at the top of the function with a zero
   initialiser, `static` on a function only its own file calls, `extern "C"` on a C-style API
   group, Storm's `TRY`/`LEAVE`/`FINALLY` for a shared exit where the asm shows one.
+- **`goto` where the control flow proves it.** When the asm jumps into the middle of a loop or
+  back into an earlier block that is not a loop head, no `if`/`while`/`for`/`break` can produce
+  it and VC8 does not invent it, so the original had a `goto`: write one, with a comment naming
+  the jump in the asm. A shared exit or a merged tail alone is not that evidence, because VC8
+  merges tails itself; use `TRY`/`FINALLY` or a plain return there.
 - House getters and the existing `FlagBit_` getters are fine where the original inlined the same
   check; an `inline` on a same-unit callee the original inlined is fine too.
 - **Say when the form was chosen for the bytes.** When nothing but the match supports a choice
