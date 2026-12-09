@@ -3342,7 +3342,7 @@ int32_t __stdcall SKILLS_CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e9);
       exit(-1);
     }
-    if (!pSkill->pRecord || !(*((uint8_t*)pSkill->pRecord + 0x5) & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
+    if (!pSkill->pRecord || !(pSkill->pRecord->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {
       return 3;
     }
 
@@ -3351,7 +3351,7 @@ int32_t __stdcall SKILLS_CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
       return 7;
     }
 
-    uint32_t dwSkillFlags = (uint32_t)(uint8_t)*((uint8_t*)pSkill->pRecord + 0x4);
+    uint32_t dwSkillFlags = (uint32_t)pSkill->pRecord->aFlagBytes[0];
     if (Fog::BitBuffer::gadwBitMasks[5] & dwSkillFlags) {
       return 6;
     }
