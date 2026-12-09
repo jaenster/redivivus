@@ -752,8 +752,9 @@ void __fastcall SavePlayerOnCleanUp(D2ClientStrc * pClient, ::SGAMEDATA * pGame)
       return;
     }
 
-    D2ClientStrc* pClientNext = pGame->pClient;
-    while (pClientLoop = pClientNext) {
+    // codegen-chosen: the next-client link kept in a volatile local
+    D2ClientStrc* volatile pClientNext;
+    for (pClientLoop = pGame->pClient; pClientLoop; pClientLoop = pClientNext) {
       pClientNext = pClientLoop->pNext;
       pPlayer = Clients::CLIENTS_GetControlUnit(pClientLoop, 0);
       if (pPlayer) {
