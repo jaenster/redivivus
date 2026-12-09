@@ -31,7 +31,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ArchiveStrc {
     /* 0x10C */ HANDLE hFile;
     /* 0x110 */ int nArchiveType;
     /* 0x114 */ int nFlags;
-    /* 0x118 */ struct D2MPQFileStrc * pMpqFileRecord; // Pointer to open file record (struct D2MPQFileStrc*); zeroed when file closed
+    /* 0x118 */ int nArchivePriority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
     /* 0x11C */ struct D2MPQFileStrc * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by SFILE_InternalReadAlignedSector (00416ff8), cleared by SFILE_FreeFileRecord (0041908f)
     /* 0x120 */ uint32_t nLastReadOffset; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
     /* 0x124 */ uint32_t nSectorSize;

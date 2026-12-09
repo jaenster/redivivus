@@ -643,7 +643,7 @@ struct StormLinkStrc * __fastcall Unreferenced_00419060(struct StormLinkStrc * p
 // @sourcefile .\SOURCE\SFILE.CPP
 void __fastcall SFILE_FreeFileRecord(struct D2MPQFileStrc * pMPQFile);
 struct D2ArchiveStrc * __thiscall SFILE_FreeArchiveRecord3(struct D2ArchiveStrc * pArchive, uint8_t byFlags);
-int __stdcall SFILE_EnumFilesInternal(struct D2ArchiveStrc * pArchive, char * szText, void * pFileRecord, int nParam, struct D2ArchiveStrc * * ppArchive);
+int __stdcall SFILE_EnumFilesInternal(struct D2ArchiveStrc * pArchive, char * szText, int nPriority, int nParam, struct D2ArchiveStrc * * ppArchive);
 struct D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord3(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
 struct StormEventRecStrc * __thiscall SFILE_RemoveAsyncRequestFromQueue(void * pListContext, struct StormEventRecStrc * pNode);
 struct D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord4(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
