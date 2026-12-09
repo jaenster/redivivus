@@ -1065,9 +1065,16 @@ D2DrlgStrc * __fastcall DRLG_AllocDrlgActMisc(D2DrlgActStrc * pAct, eAct nActNo,
     if (nActNo == ACT_II) {
       uint32_t nStaffLevelOffset;
       uint32_t nBossLevelOffset;
+      uint64_t lSeed; // codegen-chosen: both rolls spelled out on one 64-bit temporary
       do {
-        nStaffLevelOffset = D2_SeedRoll(&pDrlgActMisc->nSeed) % 7;
-        nBossLevelOffset = D2_SeedRoll(&pDrlgActMisc->nSeed) % 7;
+        lSeed = (uint64_t)(uint32_t)pDrlgActMisc->nSeed.nSeedLow * 0x6ac690c5u + (uint32_t)pDrlgActMisc->nSeed.nSeedHigh;
+        pDrlgActMisc->nSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
+        pDrlgActMisc->nSeed.nSeedLow = (uint32_t)lSeed;
+        nStaffLevelOffset = (uint32_t)lSeed % 7;
+        lSeed = (uint64_t)(uint32_t)pDrlgActMisc->nSeed.nSeedLow * 0x6ac690c5u + (uint32_t)pDrlgActMisc->nSeed.nSeedHigh;
+        pDrlgActMisc->nSeed.nSeedHigh = (uint32_t)(lSeed >> 32);
+        pDrlgActMisc->nSeed.nSeedLow = (uint32_t)lSeed;
+        nBossLevelOffset = (uint32_t)lSeed % 7;
       } while (nStaffLevelOffset == nBossLevelOffset);
 
       pDrlgActMisc->nStaffTombLevel = nStaffLevelOffset + 0x42;
@@ -1382,6 +1389,8 @@ static int32_t __stdcall DRLGOUTROOM_SetupRoomCoordsFromTable(D2DrlgCoordsStrc *
 
 // 1.14d mac: 0015c30a
 BOOL __fastcall DRLGPLACE_OrientedFixedOffset(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+    // codegen-chosen: the level data is read through a reference bound before the roll
+    D2DrlgLevelDataList* const& pLevelData = pLevelUnknown->pLevelData;
     uint32_t tNextSeed = D2_SeedRoll(&pLevelUnknown->sSeed);
     uint32_t nOrientation = tNextSeed & 1;
     pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = nOrientation;
@@ -1389,7 +1398,7 @@ BOOL __fastcall DRLGPLACE_OrientedFixedOffset(D2DrlgLevelPlacementStrc * pLevelU
     D2DrlgCoordsStrc* pCurNode = pLevelUnknown->aCoordsAndSize + pLevelUnknown->nCurrentNode;
     DRLGPLACE_SetOrientedSizeInline(pCurNode, nOrientation);
 
-    D2DrlgCoordsStrc* pPrevNode = &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev];
+    D2DrlgCoordsStrc* pPrevNode = &pLevelUnknown->aCoordsAndSize[pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev];
     pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->WorldSize.x;
     pCurNode->WorldPosition.y = pPrevNode->WorldSize.y - pCurNode->WorldSize.y - 0x10 + pPrevNode->WorldPosition.y;
     return 1;
@@ -2058,7 +2067,19 @@ D2DrlgOutRoomPathNodeStrc * __stdcall DRLGOUTROOM_PathSearchStep(D2DrlgOutRoomPa
       }
 
       const int nGCost = pNode->nGCost + DRLGOUTROOM_GetDirectionChangeCost(pNode, nX, nY);
-      const int nHCost = DRLGOUTROOM_EstimatePathDistance(nX, nY, nTargetX, nTargetY);
+      // codegen-chosen: the distance estimate written out with branches at this site
+      const int nRawDx = nX - nTargetX;
+      int nDx = nRawDx < 0 ? -nRawDx : nRawDx;
+      const int nRawDy = nY - nTargetY;
+      int nDy = nRawDy < 0 ? -nRawDy : nRawDy;
+      int nShorter = nDx;
+      if (nDx >= nDy) {
+        nShorter = nDy;
+        if (nDx > nDy) {
+          nDy = nDx;
+        }
+      }
+      const int nHCost = nShorter + 2 * nDy;
       const int nFCost = nHCost + nGCost;
       if (nFCost > nMaxFCost) {
         pNode = DRLGOUTROOM_AdvancePathDirection(ppNodeList, pNode);

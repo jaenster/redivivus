@@ -2524,7 +2524,8 @@ void __stdcall INVENTORY_UpdatePrimaryWeapon(D2InventoryStrc * pInventory, D2Uni
 // 1.14d mac: 001695eb
 void __stdcall INVENTORY_SwapPrimaryWeaponOnRemoval(D2InventoryStrc * pInventory, D2UnitStrc * pUnit) {
     D2UnitStrc* pOtherArmWeapon;
-    if (!pInventory || !pUnit || UnitGetType(pUnit) != UNIT_ITEM || !ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon)) {
+    // codegen-chosen: a volatile read loads the unit type into a register before the compare
+    if (!pInventory || !pUnit || *(volatile int*)&pUnit->eUnitType != UNIT_ITEM || !ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Weapon)) {
       return;
     }
 

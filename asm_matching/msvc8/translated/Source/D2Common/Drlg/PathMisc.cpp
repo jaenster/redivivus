@@ -830,7 +830,7 @@ int32_t __fastcall DRLGPATH_BuildCircularPathPoints(D2DynamicPathStrc * pStaticP
 
 // Builds a set of randomized path waypoints using a seed-based random direction offset. Computes direction triplets and applies random perturbations to create organic-looking movement paths.
 // 1.14d mac: 00182231
-void __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedStrc * pSeed) {
+int __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc, D2SeedStrc * pSeed) {
     int aDirOffsets[32] = {
       -1, 0, 1,
       -1, 0, 1,
@@ -865,6 +865,7 @@ void __fastcall DRLGPATH_BuildRandomizedPathPoints(D2DynamicPathStrc * pPathStrc
     pPathStrc->PathPoints[nPointIndex] = tPoint;
     nPointIndex++;
     pPathStrc->dwPathPoints = nPointIndex;
+    return nPointIndex;
 }
 
 // Scales a direction vector by a velocity factor (fixed-point). Computes a normalized velocity direction and validates the resulting magnitude does not exceed 0x200000.
@@ -902,19 +903,28 @@ static BOOL __stdcall DRLGPATH_CheckRayCollisionToTarget(D2PathPointStrc tStartC
 uint32_t __fastcall DRLGPATH_ValidateFullPath(D2PathTypeArg * pPathTypeArgs) {
     D2PathPointStrc tPrev = pPathTypeArgs->tStartCoord;
     D2DynamicPathStrc* pDynamicPath = pPathTypeArgs->pDynamicPath;
-    D2RoomStrc* pRoom = pDynamicPath->pRoom;
-    const int nPointCount = pDynamicPath->dwPathPoints;
-    const int nCollisionPattern = pDynamicPath->nCollisionPattern;
-    const int nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
-    for (int nPointIdx = 0; nPointIdx < nPointCount; ++nPointIdx) {
-      const D2PathPointStrc tPoint = pDynamicPath->PathPoints[nPointIdx];
+    // codegen-chosen: the loop state lives in one stack record, laid out as the original's slots
+    struct {
+      int nPointCount;
+      D2RoomStrc* pRoom;
+      int nCollisionPattern;
+      int nCollisionMask;
+      int nPointIdx;
+    } sLoop;
+    sLoop.pRoom = pDynamicPath->pRoom;
+    sLoop.nPointCount = pDynamicPath->dwPathPoints;
+    sLoop.nCollisionPattern = pDynamicPath->nCollisionPattern;
+    sLoop.nCollisionMask = pDynamicPath->nMoveTestCollisionMask;
+    sLoop.nPointIdx = 0;
+    for (; sLoop.nPointIdx < sLoop.nPointCount; ++sLoop.nPointIdx) {
+      const D2PathPointStrc tPoint = pDynamicPath->PathPoints[sLoop.nPointIdx];
       int nDeltaX = tPoint.nX - tPrev.nX;
       if (nDeltaX < 0) {
         nDeltaX = -nDeltaX;
       }
       int nDeltaY;
       if (nDeltaX <= 1 && ((nDeltaY = tPoint.nY - tPrev.nY) < 0 ? -nDeltaY : nDeltaY) <= 1) {
-        if (Collision::CheckCollision_BlockPlayer_Type(pRoom, tPoint.nX, tPoint.nY, nCollisionPattern, nCollisionMask)) {
+        if (Collision::CheckCollision_BlockPlayer_Type(sLoop.pRoom, tPoint.nX, tPoint.nY, sLoop.nCollisionPattern, sLoop.nCollisionMask)) {
           return 0;
         }
       } else if (!DRLGPATH_CheckRayCollisionToTarget(tPrev, tPoint, pDynamicPath)) {

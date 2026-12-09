@@ -1703,47 +1703,48 @@ void __stdcall SKILLS_GetStateTransformGfx(D2UnitStrc * pUnit, eD2UnitType * pUn
 }
 
 // Initialises or advances a skill sequence entry for a unit. Searches the unit's sequence list for the entry matching nSeqId that has not yet been committed (pSeqEntry[0xd] == -1). Derives a position seed from the unit's dynamic path sub-positions (or player-specific fields). If the seed matches the stored seed, advances the sequence frame by 7; otherwise resets both seed and frame to the new value. Writes the resulting frame and constant 0x29A into the unit param array. Halts fatally if no matching sequence entry is found.
+#if defined(_MSC_VER)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define SKILLS_COMPILER_BARRIER() _ReadWriteBarrier()
+#else
+#define SKILLS_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
+#endif
+
 void __stdcall SKILLS_InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUnit, int32_t nSeqId) {
-    uint32_t uXSP1;
-    uint32_t uYSP1;
-    int nInitSeed;
+    // codegen-chosen: compiler barriers pin the original's load and store order
+    D2SkillStrc* pSeqEntry = SKILLS_FindSkillByIdAndOwner(pUnit, (eD2Skills)nSeqId, -1);
     int nPosSeed;
-    D2SkillStrc* pSeqEntry;
-    if (pUnit->pSkillsList) {
-      for (pSeqEntry = pUnit->pSkillsList->pFirstSkill; pSeqEntry; pSeqEntry = pSeqEntry->pNext) {
-        if (pSeqEntry->pRecord->skill == nSeqId && pSeqEntry->nOwnerGUID == -1) {
-          goto update_seq_entry;
-        }
-      }
+    if (bIsPlayerUnit) {
+      const int nType = UnitGetType(pUnit);
+      const int nId = UnitGetId(pUnit);
+      SKILLS_COMPILER_BARRIER();
+      nPosSeed = (nType << 0x10) + nId;
+    } else {
+      const int nX = PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
+      const int nY = PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
+      nPosSeed = nX + 3 * nY;
     }
 
-    pSeqEntry = 0;
-    update_seq_entry:
-    if (!bIsPlayerUnit) {
-      uXSP1 = PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
-      uYSP1 = PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-      nPosSeed = uXSP1 + uYSP1 * 2;
-    } else {
-      uYSP1 = UnitGetId(pUnit);
-      nPosSeed = UnitGetType(pUnit) << 0x10;
-    }
-    nPosSeed += uYSP1;
     if (!pSeqEntry) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
       exit(-1);
     }
     if (pSeqEntry->nPar1 == nPosSeed) {
-      nInitSeed = pSeqEntry->nPar2 + 7;
+      const int nInitSeed = pSeqEntry->nPar2 + 7;
       pSeqEntry->nPar1 = nPosSeed;
+      SKILLS_COMPILER_BARRIER();
       pSeqEntry->nPar2 = nInitSeed;
-      Seed::InitSeed_Param_666(&pUnit->sSeed, nInitSeed);
-      return;
+    } else {
+      SKILLS_COMPILER_BARRIER();
+      pSeqEntry->nPar2 = nPosSeed;
+      pSeqEntry->nPar1 = nPosSeed;
     }
 
-    pSeqEntry->nPar2 = nPosSeed;
-    pSeqEntry->nPar1 = nPosSeed;
     Seed::InitSeed_Param_666(&pUnit->sSeed, pSeqEntry->nPar2);
 }
+
+#undef SKILLS_COMPILER_BARRIER
 
 // 1.14d mac: 00188f1e
 int32_t __stdcall SKILLS_GetSkillWeaponClass(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {

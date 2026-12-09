@@ -120,10 +120,24 @@ void __fastcall DRAW_DrawRoomUnits(D2RoomStrc * pRoom) {
         const int nX = D2Common::Units::GetScreenX(pUnit) - MouseXOffset;
         const int nY = D2Common::Units::GetScreenY(pUnit) - MouseYOffset;
         D2gfx::D2GFX::D2GFX_DrawSolidRectEx(nX, nY, nX + 4, nY + 4, 0xff, DRAW_SOLID);
+<<<<<<< HEAD
         if (pUnit && UnitGetType(pUnit) == UNIT_WARP) {
           // The walk reads the dword at 0x20 as the next node, but 0x20..0x27 are the flags of
           // components 16..19 (Gfx.cpp sets 0x14 of them); AllocGfxInfo zeroes them, so the walk
           // stops after the first node. It reads 4 bytes, as the 32-bit pointer did.
+||||||| parent of 06ee53fdc (docs(client): explain why DRAW_DrawRoomUnits never walks its list)
+        if (pUnit && pUnit->eUnitType == UNIT_WARP) {
+          // The walk reads the dword at 0x20 as the next node, but 0x20..0x27 are the flags of
+          // components 16..19 (Gfx.cpp sets 0x14 of them); AllocGfxInfo zeroes them, so the walk
+          // stops after the first node. It reads 4 bytes, as the 32-bit pointer did.
+=======
+        if (pUnit && pUnit->eUnitType == UNIT_WARP) {
+          // The asm walks unit+0x54 as a list of {x at 0x0, y at 0x4, next at 0x20} nodes, a
+          // layout that is not D2GfxInfoStrc (0x00..0x27 are its component flags). The body never
+          // runs in 1.14d: warps never get a pGfxInfo (InitCommonData skips WALL2_InitUnitGfx for
+          // UNIT_WARP and AllocUnit zeroes the unit), and nothing calls this function. The next
+          // link is read as 4 bytes, as the 32-bit pointer was.
+>>>>>>> 06ee53fdc (docs(client): explain why DRAW_DrawRoomUnits never walks its list)
           for (D2GfxInfoStrc* pGfxInfo = pUnit->pGfxInfo; pGfxInfo; pGfxInfo = (D2GfxInfoStrc*)(uintptr_t)*(uint32_t*)(pGfxInfo->nComponentFlags + 0x20)) {
             D2gfx::D2GFX::D2GFX_DrawLine(D2Common::Units::GetScreenX(pUnit) - MouseXOffset, D2Common::Units::GetScreenY(pUnit) - MouseYOffset, *(int*)pGfxInfo->nComponentFlags - MouseXOffset, *(int*)(pGfxInfo->nComponentFlags + 4) - MouseYOffset, 0xff, 0xff);
           }
@@ -374,4 +388,4 @@ void __stdcall DEBUG_DrawLogicalRoomOverlay() {
     DRAW_DrawRoomWallTiles(pRoom);
 }
 
-}}} // namespace D2Client::UI::Path
+} // namespace D2Client::UI::Path

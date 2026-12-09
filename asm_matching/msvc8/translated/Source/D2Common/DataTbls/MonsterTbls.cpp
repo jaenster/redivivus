@@ -109,21 +109,32 @@ void __stdcall MONSTERTBLS_AllocateTransformArrays(int32_t nMonStatsSize) {
 
 void __stdcall MONSTERTBLS_FreeTransformArrays() {
     for (short int nMonIdx = 0; nMonIdx < sgtDataTable.nTxtMonStatsSize; nMonIdx++) {
-      D2MonStatsTxt* pMonStats = sgtDataTable.pTxtMonStats;
-      short int nClassMember = pMonStats[nMonIdx].BaseId;
+      // codegen-chosen: the class member is carried zero-extended in a 32-bit temporary
+      uint16_t nNextInClass = sgtDataTable.pTxtMonStats[nMonIdx].BaseId;
       int nChainId = 0;
-      short int nNextInClass;
+      uint32_t nClassMember = nNextInClass;
+#if defined(_MSC_VER)
+      // codegen-chosen: an impossible value excluded so the compare keeps its zero-extension
+      __assume(nClassMember != 0x10000);
+#endif
       do {
-        if (nClassMember == nMonIdx) {
-          pMonStats[nMonIdx].nChainId = (uint8_t)nChainId;
-          pMonStats = sgtDataTable.pTxtMonStats;
+        if ((short int)nClassMember == nMonIdx) {
+          sgtDataTable.pTxtMonStats[nMonIdx].nChainId = (uint8_t)nChainId;
         }
 
-        nNextInClass = pMonStats[nClassMember].NextInClass;
+        nNextInClass = sgtDataTable.pTxtMonStats[(short int)nClassMember].NextInClass;
         nChainId++;
-      } while (nClassMember != nNextInClass && nChainId <= 0xff && (nClassMember = nNextInClass, nNextInClass >= 0));
+        if ((short int)nClassMember == (short int)nNextInClass) {
+          break;
+        }
 
-      pMonStats[nMonIdx].nMaxChainId = (uint8_t)nChainId;
+        nClassMember = nNextInClass;
+        if (nChainId > 0xff) {
+          break;
+        }
+      } while ((short int)nClassMember >= 0);
+
+      sgtDataTable.pTxtMonStats[nMonIdx].nMaxChainId = (uint8_t)nChainId;
     }
 }
 
@@ -986,22 +997,25 @@ static int32_t __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
       ++pCursor;
     }
 
-    D2ItemsTxt* pItemsTxt = nullptr;
-    int nItemClassId;
+    // codegen-chosen: the item-code arm owns its locals and jumps to the modifiers, as the original's slots show
     if (strlen(szItem) <= 4) {
-      FilterNameString(szItem, (char*)&nItemClassId);
-      pItemsTxt = ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nItemClassId, &nItemClassId);
+      uint32_t dwItemCode;
+      FilterNameString(szItem, (char*)&dwItemCode);
+      int nItemClassId;
+      D2ItemsTxt* pItemsTxt = ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, &nItemClassId);
+      if (pItemsTxt) {
+        pTCEntry = AddOneParsedTCEntry(pParsedTC);
+        pTCEntry->nItemClassId = (int16_t)nItemClassId;
+        if ((uint16_t)pItemsTxt->wVersion >= 100) {
+          pTCEntry->nFlags |= TC_Expansion;
+        }
+
+        AdjustRarities(pParsedTC, pTCEntry, nProb, (uint16_t)pItemsTxt->wVersion >= 100);
+        goto ParseModifiers;
+      }
     }
 
-    if (pItemsTxt) {
-      pTCEntry = AddOneParsedTCEntry(pParsedTC);
-      pTCEntry->nItemClassId = (int16_t)nItemClassId;
-      if ((uint16_t)pItemsTxt->wVersion >= 100) {
-        pTCEntry->nFlags |= TC_Expansion;
-      }
-
-      AdjustRarities(pParsedTC, pTCEntry, nProb, (uint16_t)pItemsTxt->wVersion >= 100);
-    } else {
+    {
       int32_t nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtMonsterTblsLink, szItem, 0);
       if (nNodeId > 0) {
         pTCEntry = AddOneParsedTCEntry(pParsedTC);
@@ -1033,6 +1047,7 @@ static int32_t __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
       }
     }
 
+ParseModifiers:
     while (pCursor) {
       char* szKey = pCursor;
       pCursor = strchr(pCursor, '=');

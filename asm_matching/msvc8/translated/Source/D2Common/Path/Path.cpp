@@ -1816,6 +1816,8 @@ uint32_t __stdcall PATH_CalculatePath(D2DynamicPathStrc * pDynamicPath, D2UnitSt
               }
 
               pDynamicPath->tSavedTargetCoord.nX = sPathTypeArg.tTargetCoord.nX;
+              // codegen-chosen: the original clears the point index twice; the first store is volatile
+              *(volatile int*)&pDynamicPath->nPathPointIndex = 0;
               pDynamicPath->tSavedTargetCoord.nY = sPathTypeArg.tTargetCoord.nY;
               pDynamicPath->dwPathPoints = 0;
               pDynamicPath->nPathPointIndex = 0;
