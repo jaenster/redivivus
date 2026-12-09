@@ -532,3 +532,46 @@ expands the same append). Which ordinary object defined them is not in the binar
 crashy holds an expanded copy of either constructor or the append. Modelling them needs those
 structs' constructors and the append as header inlines and the non-`/GL` translation unit that used
 them; writing such a use without evidence would be steering, so they stay lost. Net +5.
+
+## Per-function settings - DONE: a pragma where one exists, else a file of its own
+
+What VC8 SP1 lets the source say about one function, measured on the bench (`oracle snippet`,
+the function between the pragmas against the same function without them):
+
+|in the source|under VC8 SP1|
+|-|-|
+|`#pragma optimize("y", on)`|works: that function alone without a frame pointer (/Oy)|
+|`#pragma optimize("", off)`|works: that function unoptimised, intrinsics kept (as `/Od /Oi`)|
+|`#pragma optimize("s", on)`, `("t", off)`|works: favour size|
+|`__pragma(...)`|accepted, so the pragma can sit in a macro (`D2_VC8_OPTIMIZE`, d2_platform.h)|
+|`#pragma strict_gs_check(on)`|accepted, but only adds cookies (an int array got one); cannot remove one|
+|`__declspec(safebuffers)`|error C2485: VC8 has no per-function /GS-|
+|`#pragma check_stack(off)`|no effect on the cookie|
+|`#pragma auto_inline(off)`, `inline_depth(0)`|accepted; under /Ob1 nothing is expanded automatically anyway, and neither turns /Ob2 on|
+|/EHa, /EHsc|no pragma|
+
+So `/Oy`, `/Od` and `/O1`'s favour-size go in the source (`D2_VC8_OPTIMIZE(list, on|off)` ...
+`D2_VC8_OPTIMIZE_END`, which only VC8 sees); `/GS-`, `/EH*` and `/Ob*` for one function need a
+file of its own and a `tu` row in flags.tsv. The `tu` row was checked on PALETTE_LoadFromFile
+(006009c0) moved into a file of its own: `/Od` alone is ignored under the precompiled header
+(C4653; the loader now refuses an `/O` row without `/Y-`), `/Y- /Od` calls strcpy/strcat instead
+of expanding them, `/Y- /Od /Oi` matches - the same bytes the pragma gives in place, which is
+what the tree keeps.
+
+Neither a flag nor a unit of its own matches anything by itself on the tree of 2026-12-09
+(14486 MATCH):
+
+* `/GS-` for every TU: 0 gained, 474 lost; the four functions that come closer are crashy's,
+  whose code LTCG decides. The earlier sweep (above) found the same for `/Ob2`, `/EHa`, `/O1`.
+* 36 non-MATCH functions compiled as if alone (their TU with every other non-inline function
+  reduced to a declaration; 20 more use file-local data and cannot be split without sharing
+  it): none changed status.
+* `D2_VC8_OPTIMIZE("y", on)` around crashy's three module walkers (00404ab0, 00404c60,
+  00404dc0, which omit the frame pointer in the original): all three further off under `/GL`.
+
+What did match: the original's unoptimised functions, written out in the form `/Od` keeps -
+PALETTE_LoadFromFile (006009c0) and PALSHIFT_LoadMonsterPalShift (00477170) - and
+TriggerManualStackDump (0040d7d0), whose register capture is inline assembly. Under `/Od` the
+frame order follows the block nesting, not the declaration order (all 24 orders of
+PALSHIFT_LoadMonsterPalShift's four scalars gave the same frame); a static callee's parameter
+order decides which argument is loaded first.

@@ -848,6 +848,20 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #endif
 #endif
 
+// One function's code generation as VC8 built it where its module's flags (the oracle's
+// flags.tsv) do not give it: D2_VC8_OPTIMIZE(list, on|off) ahead of the function and
+// D2_VC8_OPTIMIZE_END after it, as #pragma optimize takes them: "y" frame-pointer omission
+// (/Oy), "s" or "t" favour size or speed, "g" global optimisations, ("", off) none (/Od).
+// A pragma cannot turn off /GS, /EH or /Ob for one function; that needs a file of its own
+// and a `tu` row in flags.tsv. Other compilers: nothing.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#define D2_VC8_OPTIMIZE(list, onoff) __pragma(optimize(list, onoff))
+#define D2_VC8_OPTIMIZE_END __pragma(optimize("", on))
+#else
+#define D2_VC8_OPTIMIZE(list, onoff)
+#define D2_VC8_OPTIMIZE_END
+#endif
+
 // D2_FORCEINLINE for a function other modules call through its export: VC8 expands it at every site
 // in its own file and still emits the out-of-line copy the export needs. Elsewhere a plain function,
 // for the same reason as D2_INLINE.

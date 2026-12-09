@@ -506,9 +506,26 @@ A flag that a module was built with goes into `flags.tsv`, never into the
 defaults: a `module` row (the module, its extra flags, the evidence) applies to
 every TU of that original module, as its project's settings did; a `unit` row
 files a path prefix under another original module than `Source/modules.cmake`
-does (zlib, its own library inside Storm's tree). A flag for one file alone is
-not a module's setting and has no row. Changing a row recompiles exactly the
-TUs it covers.
+does (zlib, its own library inside Storm's tree). Changing a row recompiles
+exactly the TUs it covers.
+
+One function built unlike its module ([evidence/flags.md](evidence/flags.md),
+"Per-function settings") takes, in this order:
+
+1. **A pragma in the source**, where `#pragma optimize` can say it:
+   `D2_VC8_OPTIMIZE("y", on)` ahead of the function and `D2_VC8_OPTIMIZE_END`
+   after it (`Source/D2Headers/d2_platform.h`; `"y"` /Oy, `"s"`/`"t"` favour
+   size/speed, `("", off)` unoptimised). Only VC8 sees it; mingw, clang and the
+   modern MSVC build compile the function as before. The function stays in its file.
+2. **A file of its own with a `tu` row**, for what no pragma reaches (`/GS-`,
+   `/EHa`, `/Ob2`): move the function to `<File>_<Function>.cpp` beside its
+   file, leave its declaration where it was, and add
+   `tu<TAB><path>.cpp<TAB><flags><TAB><evidence>` to `flags.tsv`. Every build
+   compiles that file like any other (CMake globs it, the Lua generator writes
+   its override table); only the oracle adds the row's flags. A row with an `/O`
+   flag needs `/Y-` (under the precompiled header cl ignores it, C4653; the
+   loader refuses such a row), and `/Od` drops the intrinsics `#pragma
+   optimize("", off)` keeps: the pragma's equivalent is `/Y- /Od /Oi`.
 
 A module row with `/GL` compiles its TUs to IL (`<tu>.il.obj`), and the build
 then links every such object `/LTCG` together, as the executable's one link

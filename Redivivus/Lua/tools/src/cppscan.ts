@@ -158,7 +158,9 @@ export function splitParam(text: string): Param {
 // Parse a head "specifiers ret conv name(params) trailing" into a FunctionHead, or null when it is
 // not a function head.
 export function parseHead(head: string): Omit<FunctionHead, "namespace" | "conditions" | "line" | "definition"> | null {
-    let h = head.replace(/\s+/g, " ").trim();
+    // D2_VC8_OPTIMIZE(list, on|off) and D2_VC8_OPTIMIZE_END (d2_platform.h) stand between two
+    // definitions with no semicolon: a pragma for the oracle's compiler, nothing to the head.
+    let h = head.replace(/\bD2_VC8_OPTIMIZE(?:_END\b|\s*\([^()]*\))/g, " ").replace(/\s+/g, " ").trim();
     const special = parseSpecial(h);
     if (special !== undefined) return special;
     const constQualified = /\)\s*const\b[^)]*$/.test(h);
