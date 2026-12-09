@@ -5967,10 +5967,12 @@ void __fastcall MISSILE_CltDoFn21_BrDeathControl(D2UnitStrc * pUnit) {
         sSkillArg.pMissile = pOwner;
         int nOffsetX = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2 * pMissileTxt->CltParam1 + 1) - pMissileTxt->CltParam1;
         sSkillArg.nUnitX = nOffsetX;
-        int nOffsetY = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2 * pMissileTxt->CltParam1 + 1) - pMissileTxt->CltParam1;
+        // codegen-chosen: the range read through a pointer after the first roll
+        const int32_t* pnRange = &pMissileTxt->CltParam1;
+        int nOffsetY = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2 * pMissileTxt->CltParam1 + 1) - *pnRange;
         sSkillArg.nUnitY = nOffsetY;
         if (!nOffsetX && !nOffsetY) {
-          nOffsetX = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, pMissileTxt->CltParam1) + 1;
+          nOffsetX = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, *pnRange) + 1;
           sSkillArg.nUnitX = nOffsetX;
         }
 
