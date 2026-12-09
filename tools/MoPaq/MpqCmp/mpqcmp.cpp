@@ -775,43 +775,43 @@ void MpqCmp::s_ScanListFile (char *listFile, unsigned listFileSize, int source) 
 
           totalCount++;
           if (cmpType == OK)
-            continue;
-
-          diffCount++;
-          if (!didHeader) {
-            changeList.Write("\n== %s: Differences ==\n", s_subMpqName);
-            didHeader = true;
-          }
-          if (cmpType == DIFF) {
-
-
-
-            if (!s_subMpqName && suffix && s_recursive && (!_stricmp(suffix, "MPQ") || !_stricmp(suffix, "W3M") || !_stricmp(suffix, "W3X"))) {
+            ;
+          else {
+            diffCount++;
+            if (!didHeader) {
+              changeList.Write("\n== %s: Differences ==\n", s_subMpqName);
+              didHeader = true;
+            }
+            if (cmpType == DIFF) {
 
 
 
-              subMpqList.Write("%s\r\n", file);
-              if (s_verbose)
-                printf("Will recurse into %s\n", file);
+              if (!s_subMpqName && suffix && s_recursive && (!_stricmp(suffix, "MPQ") || !_stricmp(suffix, "W3M") || !_stricmp(suffix, "W3X"))) {
+
+
+
+                subMpqList.Write("%s\r\n", file);
+                if (s_verbose)
+                  printf("Will recurse into %s\n", file);
+              }
+              else
+                changeList.Write("D %s\n", file);
+
+            }
+            else if (cmpType == FILEFAIL1) {
+              addCount++;
+              changeList.Write("+ %s\n", file);
+            }
+            else if (cmpType == FILEFAIL2) {
+              delCount++;
+              changeList.Write("- %s\n", file);
             }
             else
-              changeList.Write("D %s\n", file);
-
+              changeList.Write("* %s %s\n", file, s_statusMsg[cmpType]);
           }
-          else if (cmpType == FILEFAIL1) {
-            addCount++;
-            changeList.Write("+ %s\n", file);
-          }
-          else if (cmpType == FILEFAIL2) {
-            delCount++;
-            changeList.Write("- %s\n", file);
-          }
-          else
-            changeList.Write("* %s %s\n", file, s_statusMsg[cmpType]);
         }
       }
     }
-
   }
 }
 
