@@ -107,7 +107,7 @@ D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.GFX_InitCelDataCache", ::D2CMP::SRC::Sprit
 D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_Shutdown", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_Shutdown, "vn");
 D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCCAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_LoadDCCAndCache, "npnnpp");
 D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_LoadCelAndCache, "npnnpp");
-D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadSpriteWithConversion", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_LoadSpriteWithConversion, "vppnnpnp");
+D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_LoadSpriteWithConversion", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_LoadSpriteWithConversion, "vnnpnppp");
 D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_GetOrLoadSprite", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_GetOrLoadSprite, "npnn");
 D2LUA_OV_CHECK("D2CMP.SRC.SpriteCache.SPRITECACHE_PrecacheSpriteSync", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_PrecacheSpriteSync, "np");
 
@@ -161,7 +161,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2CMP::SRC::SpriteCache::d2lua_ovid_SPRITECACHE_Shutdown, "D2CMP.SRC.SpriteCache.SPRITECACHE_Shutdown", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_Shutdown, 6, "vn", ""),
     D2LUA_OV(::D2CMP::SRC::SpriteCache::d2lua_ovid_SPRITECACHE_LoadDCCAndCache, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadDCCAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_LoadDCCAndCache, 6, "npnnpp", "D2CelFileCacheEntryStrc|char|D2GfxDataStrc"),
     D2LUA_OV(::D2CMP::SRC::SpriteCache::d2lua_ovid_SPRITECACHE_LoadCelAndCache, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadCelAndCache", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_LoadCelAndCache, 6, "npnnpp", "D2CelFileCacheEntryStrc|char|D2GfxDataStrc"),
-    D2LUA_OV(::D2CMP::SRC::SpriteCache::d2lua_ovid_SPRITECACHE_LoadSpriteWithConversion, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadSpriteWithConversion", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_LoadSpriteWithConversion, 6, "vppnnpnp", "D2CelFileCacheEntryStrc|D2GfxDataStrc|char|LPSTR"),
+    D2LUA_OV(::D2CMP::SRC::SpriteCache::d2lua_ovid_SPRITECACHE_LoadSpriteWithConversion, "D2CMP.SRC.SpriteCache.SPRITECACHE_LoadSpriteWithConversion", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_LoadSpriteWithConversion, 6, "vnnpnppp", "char|D2GfxDataStrc|D2CelFileCacheEntryStrc|LPSTR"),
     D2LUA_OV(::D2CMP::SRC::SpriteCache::d2lua_ovid_SPRITECACHE_GetOrLoadSprite, "D2CMP.SRC.SpriteCache.SPRITECACHE_GetOrLoadSprite", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_GetOrLoadSprite, 6, "npnn", "D2GfxDataStrc"),
     D2LUA_OV(::D2CMP::SRC::SpriteCache::d2lua_ovid_SPRITECACHE_PrecacheSpriteSync, "D2CMP.SRC.SpriteCache.SPRITECACHE_PrecacheSpriteSync", ::D2CMP::SRC::SpriteCache::d2lua_ov_SPRITECACHE_PrecacheSpriteSync, 6, "np", "D2GfxDataStrc"),
     D2LUA_OV_REFUSED(nullptr, nullptr, 0, nullptr, 0),
