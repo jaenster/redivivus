@@ -1,5 +1,5 @@
 # drlg.golden: per seed, each level of the five acts and the FNV-1a 64 hash of its
-# line in the 1.14d engine dump. Written by drlg_golden.py; read by drlg_golden_test.cpp.
+# line in the 1.14d engine dump. Written by drlg_golden.ts; read by drlg_golden_test.cpp.
 seed 305419896
 1 52e4c6186e3d5221
 2 dbae6c3c1e8f79c2

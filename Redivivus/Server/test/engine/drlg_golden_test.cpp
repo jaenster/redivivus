@@ -15,7 +15,7 @@
 // as the same JSON line, byte for byte, and compare.
 //
 //   RD_DRLG_GOLDEN=<file>      drlg.golden: per seed and level, the hash of the engine's line
-//                              (ctest passes it; drlg_golden.py writes it from a dump)
+//                              (ctest passes it; drlg_golden.ts writes it from a dump)
 //   RD_DRLG_JSONL=<file>       compare with an engine dump instead (cross100_roads.jsonl, or the
 //                              decompressed cross1000_roads.jsonl for the long run): every seed
 //                              in it, and a difference is named down to the room and field
@@ -364,7 +364,7 @@ std::vector<GoldenSeed> ReadGolden(const char * szPath, size_t nMaxSeeds) {
     return aSeeds;
 }
 
-// The next seed of an engine dump, as drlg_golden.py reads it: a level line before the first
+// The next seed of an engine dump, as drlg_golden.ts reads it: a level line before the first
 // seed line belongs to that seed, and a seed's first line for a level counts.
 struct DumpReader {
     FILE * f = nullptr;

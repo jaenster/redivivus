@@ -122,7 +122,7 @@ A change that alters the golden file has to show the original rolling the new li
 
 The golden file is only as good as the functions that rolled it. These figures show how much of
 that code is the original's machine code byte for byte (`asm_matching/msvc8/evidence/audit.tsv`).
-`Redivivus/tools/closure-coverage.py` measures it in two ways.
+`asm_matching/msvc8/oracle closure` (oracle-zig's `closure`) measures it in two ways.
 
 - What the cases ran: a build with `-DCMAKE_CXX_FLAGS="-finstrument-functions
   -DD2_ENGINE_TEST_CALLS=1"` records every function entered while the cases run
@@ -132,7 +132,7 @@ that code is the original's machine code byte for byte (`asm_matching/msvc8/evid
 
   ```sh
   RD_TEST_CALLS_OUT=calls.txt wine build-i686-calls/redivivus_engine_test.exe
-  Redivivus/tools/closure-coverage.py --calls calls.txt --binary build-i686-calls/redivivus_engine_test.exe
+  asm_matching/msvc8/oracle closure --calls calls.txt --binary build-i686-calls/redivivus_engine_test.exe
   ```
 
 - What the entry points can reach, from Game.exe alone, with no run: calls, jumps and function
@@ -140,7 +140,7 @@ that code is the original's machine code byte for byte (`asm_matching/msvc8/evid
   the tables out). This over-approximates.
 
   ```sh
-  D2_GAME_EXE=<1.14d Game.exe> Redivivus/tools/closure-coverage.py ITEM_CreateFromTemplate ITEM_CreateItemInstance \
+  D2_GAME_EXE=<1.14d Game.exe> asm_matching/msvc8/oracle closure ITEM_CreateFromTemplate ITEM_CreateItemInstance \
       SERVER_ITEM_RollItemAndGetTreasureClass SerializeItem ITEM_CreateFromSaveData ExtractItemDetails
   ```
 
@@ -240,7 +240,7 @@ the same distance test and bubble pass.
 
 The golden data is the engine's `cross100_roads.jsonl` (101 seeds, 13,737 level lines, 131 MB).
 It is not in the repository: `Redivivus/Server/test/engine/drlg.golden` (279 KB) keeps, per seed
-and level, the FNV-1a 64 hash of the engine's line, written by `drlg_golden.py` from the dump. A
+and level, the FNV-1a 64 hash of the engine's line, written by `drlg_golden.ts` from the dump. A
 hash that differs names the seed and level; to name the room and field, run against the dump
 itself. The seed 305419896 block of the dump holds level 109 twice (the second from the live
 spawn act, room flag 0x40000 set); the first one counts.

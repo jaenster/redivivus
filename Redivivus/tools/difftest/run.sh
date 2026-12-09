@@ -25,7 +25,7 @@ OURS=$(cd "$(dirname "$OURS")" && pwd)/$(basename "$OURS")
 i686-w64-mingw32-gcc -O1 -g -Wall -o "$OUT/difftest.exe" "$HERE/host/difftest.c" "$HERE/host/tramp.S" \
   -Wl,--image-base,0x60000000 -Wl,--disable-dynamicbase -static
 
-python3 -I "$HERE/tools/mkspec.py" --ours "$OURS" --out "$OUT/spec.txt" --pick "$PICKS"
+node "$HERE/tools/mkspec.ts" --ours "$OURS" --out "$OUT/spec.txt" --pick "$PICKS"
 
 # wine wants Windows paths for the images; Z: is the host root
 winpath() { echo "Z:$(echo "$1" | tr / '\\')"; }
@@ -38,7 +38,7 @@ for id in $(awk '$1 == "F" {print $2}' "$OUT/spec.txt"); do
   grep -q "\"id\":$id," "$OUT/results.jsonl" 2>/dev/null || echo "{\"id\":$id,\"name\":\"?\",\"wedged\":true}" >> "$OUT/results.jsonl"
 done
 
-python3 -I "$HERE/tools/report.py" "$OUT/results.jsonl" "$OUT/spec.txt" > "$OUT/summary.md"
+node "$HERE/tools/report.ts" "$OUT/results.jsonl" "$OUT/spec.txt" > "$OUT/summary.md"
 cat "$OUT/summary.md"
 echo
 echo "results: $OUT/results.jsonl"

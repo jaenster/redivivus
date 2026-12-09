@@ -45,6 +45,10 @@
 #                             the summary's byte kinds as evidence/byte-match-{light,dark}.svg
 #   oracle commit [--base B] [--tooling LINE] [-m MESSAGE]
 #                             commit the oracle branch's way (tooling amended into its first commit)
+#   oracle closure [--exe Game.exe] [--no-tables] [--list] ENTRY...
+#   oracle closure --calls CALLS --binary TEST.exe [--list]
+#                             the byte-match status of the functions a test can reach from
+#                             ENTRY in Game.exe ($D2_GAME_EXE), or did run (docs/testing.md)
 #
 # Settings are environment variables (scripts/env.sh): ORACLE_VC (sp1|rtm),
 # ORACLE_CFLAGS, ORACLE_DRIVE, VC8_TOOLCHAIN, ORACLE_CACHE (the shared
@@ -149,6 +153,7 @@ case "$cmd" in
     objdiff) zigtool_noroot objdiff "$@" ;;
     abcompare) zigtool_noroot abcompare "$@" ;;
     commit) zigtool_noroot commit "$@" ;;
+    closure) zigtool closure "$@" ;;
     fix)    echo "oracle fix: removed - the source fixers moved into ghidra-reconstruct (its" >&2
             echo "  generator passes; per-function forms: recon/runs/vc8form-permute.sh)" >&2
             exit 2 ;;

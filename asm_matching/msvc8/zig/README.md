@@ -55,6 +55,8 @@ oracle-zig msi-paths [--cabs] <package.msi>               # msi_paths.py (setup_
 oracle-zig vc8-layout <paths.tsv> <keyed-dir> <dest>      # vc8_layout.py (setup_toolchain.sh)
 oracle-zig psdk-layout <psdk.tsv> <keyed-dir> <dest> <prefix>   # setup_psdk.sh's layout
 oracle-zig project-json <recon/project.json> <out>        # publish-kit public-project-json.py
+oracle-zig closure [--exe Game.exe] [--no-tables] [--list] ENTRY...  # closure-coverage.py
+oracle-zig closure --calls CALLS --binary TEST.exe [--list]
 oracle-zig x64 compile <src> <out> --oracle <dir> [--compat F] [--zs] [--jobs N] [--batch N] [PATTERN ...]
                                                           # x64/count's compiler driver (compile64.py)
 oracle-zig x64 compat <vc8_compat.h> <out>                # x64/count's x64 copy of the compat header
@@ -166,6 +168,7 @@ camelCase, so a port reads side by side with its original.
 |`asmdiff.zig`|`asmdiff.py`|one function side by side (`compare.sideBySide`, `differingLines`), its source lines|
 |`snippet.zig`|`snippet.py`|compile a variant with the tree's response file and a copy of the precompiled header|
 |`tools.zig`|`objdiff.py`, `diffgrams.py`, `sizetrend.py`, `abcompare.py`, `tulayout.py`|the analyses over the audit|
+|`closure.zig`|`closure-coverage.py` (Redivivus/tools)|the byte-match status of what a test reaches in Game.exe or ran; the set order of the Python's references (`PySet`), which decides code or table in `reached`|
 |`aligndump.zig`| |the audit's alignment of every function that does not match, as JSON lines|
 |`soleblock.zig`|`soleblock.py`|the sole-blocker index over aligndump's output: causes per hunk, ranked by the functions each alone blocks|
 |`stamps.zig`|`decode_rich_header.py`, `compid.py`|the Rich header and @comp.id stamps|

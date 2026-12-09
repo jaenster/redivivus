@@ -24,7 +24,8 @@ Redivivus/tools/difftest/run.sh build32/d2.exe auto 200                         
 Redivivus/tools/difftest/run.sh build32/d2.exe Redivivus/tools/difftest/selftest.txt 200   # negative controls
 ```
 
-Needs wine, `i686-w64-mingw32-gcc`, the shipped 1.14d `Game.exe` (`D2_GAME_EXE`) and a
+Needs wine, `i686-w64-mingw32-gcc`, Node 22.18 or newer (it runs `tools/mkspec.ts` and
+`tools/report.ts` directly), the shipped 1.14d `Game.exe` (`D2_GAME_EXE`) and a
 d2fn snapshot of the Ghidra database (`D2FN_SNAPSHOT`, default `~/.cache/d2fn-v2/snapshot`).
 
 `run.sh <ours.exe> [picks|auto] [iters] [seed] [out-dir]` leaves `spec.txt`,
@@ -93,7 +94,7 @@ first 32 bytes behind each pointer argument.
 
 ## The spec
 
-`tools/mkspec.py` joins, on the 1.14d address:
+`tools/mkspec.ts` joins, on the 1.14d address:
 
 - the d2fn snapshot: Ghidra's parameter storage, callees, flags, globals, the asm;
 - the tree: the `.cpp.map` entry (name, namespace, file) and the header declaration

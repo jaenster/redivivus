@@ -675,12 +675,11 @@ if(REDIVIVUS_X64_LOWMEM_SMOKE)
         target_link_options(d2 PRIVATE ${D2_X64_LOWMEM_LINK})
     else()
         # GNU ld has no --disable-large-address-aware for PE32+; the flag is cleared after the link.
-        find_package(Python3 REQUIRED COMPONENTS Interpreter)
         set(D2_X64_LOWMEM_LINK -Wl,--disable-high-entropy-va -Wl,--disable-dynamicbase
             -Wl,--image-base=0x400000)
-        set(D2_X64_LOWMEM_POST "${Python3_EXECUTABLE}" "${D2_ROOT}/cmake/pe-clear-laa.py")
         target_link_options(d2 PRIVATE ${D2_X64_LOWMEM_LINK})
-        add_custom_command(TARGET d2 POST_BUILD COMMAND ${D2_X64_LOWMEM_POST} "$<TARGET_FILE:d2>")
+        add_custom_command(TARGET d2 POST_BUILD
+            COMMAND "${CMAKE_COMMAND}" "-DPE=$<TARGET_FILE:d2>" -P "${D2_ROOT}/cmake/pe-clear-laa.cmake")
     endif()
 endif()
 

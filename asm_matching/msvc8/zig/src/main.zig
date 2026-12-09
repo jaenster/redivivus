@@ -31,6 +31,9 @@
 //!                                                 one hand-written body judged in its TU
 //!   oracle-zig try-serve [--root R] [--idle S] [--max-requests N]
 //!                                                 the queue try-source talks to
+//!   oracle-zig closure [--root R] [--exe Game.exe] [--audit A] [--no-tables] [--list] ENTRY...
+//!   oracle-zig closure [--root R] --calls CALLS --binary TEST.exe [--audit A] [--list]
+//!                                                 the byte-match coverage a test reaches or ran
 //!
 //! The tools around them, each with its script's command line (`--root` optional, cli.root):
 //!   quick, check, diff, snippet, objdiff, diffgrams, sizetrend, abcompare, tulayout, svg,
@@ -69,6 +72,7 @@ const mpq = @import("mpq.zig");
 const layout = @import("layout.zig");
 const commit = @import("commit.zig");
 const x64 = @import("x64.zig");
+const closure = @import("closure.zig");
 
 const USAGE =
     \\usage: oracle-zig carve [Game.exe] [functions.tsv] [confirmed-starts.tsv]
@@ -91,6 +95,8 @@ const USAGE =
     \\       oracle-zig judge --root <asm_matching/msvc8> < requests
     \\       oracle-zig try-source [--root R] <address> <body file> [--helpers FILE] [--expect STATUS] [--context N]
     \\       oracle-zig try-serve [--root R] [--idle SECONDS] [--max-requests N]
+    \\       oracle-zig closure [--root R] [--exe Game.exe] [--audit A] [--no-tables] [--list] ENTRY...
+    \\       oracle-zig closure [--root R] --calls CALLS --binary TEST.exe [--audit A] [--list]
     \\       oracle-zig quick [-j N] [--verify] [--exe-map F]
     \\       oracle-zig all --root <asm_matching/msvc8> [build options]  (Windows host)
     \\       oracle-zig check [--update] [PATTERN ...]
@@ -221,6 +227,7 @@ pub fn main(init: std.process.Init.Minimal) !void {
     if (std.mem.eql(u8, cmd, "psdk-layout")) return layout.psdkLayoutMain(rest);
     if (std.mem.eql(u8, cmd, "commit")) return commit.main(rest);
     if (std.mem.eql(u8, cmd, "x64")) return x64.main(rest);
+    if (std.mem.eql(u8, cmd, "closure")) return closure.main(rest);
     std.debug.print(USAGE, .{});
     std.process.exit(2);
 }
@@ -242,4 +249,5 @@ test {
     _ = @import("flagtable.zig");
     _ = @import("ltcg.zig");
     _ = @import("objfuncs.zig");
+    _ = closure;
 }
