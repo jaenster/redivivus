@@ -4,6 +4,7 @@
 #include "Source/D2Client/Unit/Item.h"
 #include "Source/D2Game/D2QuestDataStrc.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/Storm/Storm.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -583,188 +584,184 @@ int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pb
     D2SkillCalcOperandStackStrc sOpStack;
     sOpStack.nTop = 0;
     sOpStack.nPrecedenceDepth = 0;
-    for (;;) {
-      int nToken;
-      {
-        eD2SkillCalcToken byToken = TOKEN_PAREN_OPEN;
-        szCursor = SKILLS_ParseSkillDescription(&sOpStack, szCursor, &byToken, &nTokenValue, pDescTable, pfnGetLinkerIndex);
-        if (!szCursor) {
-          break;
+    TRY {
+      for (;;) {
+        int nToken;
+        {
+          eD2SkillCalcToken byToken = TOKEN_PAREN_OPEN;
+          szCursor = SKILLS_ParseSkillDescription(&sOpStack, szCursor, &byToken, &nTokenValue, pDescTable, pfnGetLinkerIndex);
+          if (!szCursor) {
+            break;
+          }
+
+          nToken = byToken;
         }
 
-        nToken = byToken;
-      }
-
-      switch (nToken) {
-        case TOKEN_PAREN_OPEN:
-          if (sOpStack.nTop >= 64) {
-            *pbByteCodeOutput = 0;
-            return 0;
-          }
-
-          sOpStack.abTokenTypes[sOpStack.nTop++] = AST_Parenthesis_Open;
-          break;
-        case TOKEN_PAREN_CLOSE: {
-          int nTop = sOpStack.nTop;
-          if (nTop <= 0) {
-            *pbByteCodeOutput = 0;
-            return 0;
-          }
-
-          uint8_t* pTokenTypes = &sOpStack.abTokenTypes[-1];
-          do {
-            eD2SkillCalcOp nOp = pTokenTypes[nTop];
-            if (nOp == AST_Parenthesis_Open) {
-              break;
+        switch (nToken) {
+          case TOKEN_PAREN_OPEN:
+            if (sOpStack.nTop >= 64) {
+              LEAVE;
             }
 
-            uint32_t nFunctionArg = sOpStack.adwTokenValues[nTop - 1];
-            int nOperands = SKILLS_GetOpcodePrecedence(nOp, pOpcodeInfo, nFunctionArg);
-            if (sOpStack.nPrecedenceDepth < nOperands || pbWritePtr - pbByteCodeOutput >= nMaxOutputSize) {
-              *pbByteCodeOutput = 0;
-              return 0;
+            sOpStack.abTokenTypes[sOpStack.nTop++] = AST_Parenthesis_Open;
+            break;
+          case TOKEN_PAREN_CLOSE: {
+            int nTop = sOpStack.nTop;
+            if (nTop <= 0) {
+              LEAVE;
             }
 
-            sOpStack.nPrecedenceDepth = sOpStack.nPrecedenceDepth + 1 - nOperands;
-            *pbWritePtr = nOp;
-            pbWritePtr++;
-            if (nOp == AST_CallbackTable) {
-              if (pbWritePtr - pbByteCodeOutput >= nMaxOutputSize) {
-                *pbByteCodeOutput = 0;
-                return 0;
+            uint8_t* pTokenTypes = &sOpStack.abTokenTypes[-1];
+            do {
+              eD2SkillCalcOp nOp = pTokenTypes[nTop];
+              if (nOp == AST_Parenthesis_Open) {
+                break;
               }
 
-              *pbWritePtr = (uint8_t)nFunctionArg;
+              uint32_t nFunctionArg = sOpStack.adwTokenValues[nTop - 1];
+              int nOperands = SKILLS_GetOpcodePrecedence(nOp, pOpcodeInfo, nFunctionArg);
+              if (sOpStack.nPrecedenceDepth < nOperands || pbWritePtr - pbByteCodeOutput >= nMaxOutputSize) {
+                LEAVE;
+              }
+
+              sOpStack.nPrecedenceDepth = sOpStack.nPrecedenceDepth + 1 - nOperands;
+              *pbWritePtr = nOp;
               pbWritePtr++;
-              break;
+              if (nOp == AST_CallbackTable) {
+                if (pbWritePtr - pbByteCodeOutput >= nMaxOutputSize) {
+                  LEAVE;
+                }
+
+                *pbWritePtr = (uint8_t)nFunctionArg;
+                pbWritePtr++;
+                break;
+              }
+
+              sOpStack.nTop = --nTop;
+            } while (nTop > 0);
+
+            if (nTop <= 0) {
+              LEAVE;
             }
 
-            sOpStack.nTop = --nTop;
-          } while (nTop > 0);
+            {
+              eD2SkillCalcOp nOp = pTokenTypes[nTop];
+              if (nOp == AST_Parenthesis_Open) {
+                --nTop;
+              } else if (nOp == AST_CallbackTable) {
+                --nTop;
+              } else {
+                LEAVE;
+              }
 
-          if (nTop <= 0) {
-            *pbByteCodeOutput = 0;
-            return 0;
+              sOpStack.nTop = nTop;
+            }
+            break;
           }
-
-          {
-            eD2SkillCalcOp nOp = pTokenTypes[nTop];
-            if (nOp == AST_Parenthesis_Open) {
-              --nTop;
-            } else if (nOp == AST_CallbackTable) {
-              --nTop;
-            } else {
+          case TOKEN_CUSTOM_RAW_CONSTANT:
+            pbWritePtr = SKILLS_WriteValueToBuffer(pbWritePtr, pbByteCodeOutput, nMaxOutputSize, &sOpStack, nTokenValue);
+            bLastWasValue = 1;
+            break;
+          case TOKEN_CUSTOM_FUNCTION_PARAMETER_CONSTANT:
+            pbWritePtr = SKILLS_WriteValueToBuffer2(pbWritePtr, pbByteCodeOutput, nMaxOutputSize, &sOpStack, nTokenValue);
+            bLastWasValue = 1;
+            bHasVarRef = 1;
+            break;
+          case TOKEN_CUSTOM_FUNCTION_TABLE:
+            if (sOpStack.nTop >= 64) {
               *pbByteCodeOutput = 0;
-              return 0;
+              pbWritePtr = nullptr;
+            } else {
+              sOpStack.abTokenTypes[sOpStack.nTop] = AST_CallbackTable;
+              sOpStack.adwTokenValues[sOpStack.nTop] = nTokenValue;
+              sOpStack.nTop++;
             }
 
-            sOpStack.nTop = nTop;
-          }
-          break;
+            bLastWasValue = 1;
+            bHasVarRef = 1;
+            break;
+          case TOKEN_PLUS:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Addition, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_MINUS:
+            if (bLastWasValue) {
+              pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Substraction, nullptr, 0);
+            } else {
+              pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Negate, nullptr, 0);
+            }
+
+            bLastWasValue = 0;
+            break;
+          case TOKEN_ASTERISK:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Multiplication, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_SLASH:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Division, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_CIRCUM:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Power, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_LESS:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_LessThan, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_LESS_OR_EQ:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_LessOrEqualThan, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_GREATER_OR_EQ:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_GreaterThan, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_GREATER:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_GreaterOrEqualThan, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_LOGIC_EQUALS:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Equal, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_LOGIC_DIFFERENT:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_NotEqual, nullptr, 0);
+            bLastWasValue = 0;
+            break;
+          case TOKEN_QUESTION_MARK:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Ternary, nullptr, 0);
+            break;
+          case TOKEN_COLON:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Ternary_Colon, nullptr, 0);
+            break;
+          case TOKEN_COMMA:
+            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Callback_Param_Separator, nullptr, 0);
+            break;
+          default:
+            break;
         }
-        case TOKEN_CUSTOM_RAW_CONSTANT:
-          pbWritePtr = SKILLS_WriteValueToBuffer(pbWritePtr, pbByteCodeOutput, nMaxOutputSize, &sOpStack, nTokenValue);
-          bLastWasValue = 1;
-          break;
-        case TOKEN_CUSTOM_FUNCTION_PARAMETER_CONSTANT:
-          pbWritePtr = SKILLS_WriteValueToBuffer2(pbWritePtr, pbByteCodeOutput, nMaxOutputSize, &sOpStack, nTokenValue);
-          bLastWasValue = 1;
-          bHasVarRef = 1;
-          break;
-        case TOKEN_CUSTOM_FUNCTION_TABLE:
-          if (sOpStack.nTop >= 64) {
-            *pbByteCodeOutput = 0;
-            pbWritePtr = nullptr;
-          } else {
-            sOpStack.abTokenTypes[sOpStack.nTop] = AST_CallbackTable;
-            sOpStack.adwTokenValues[sOpStack.nTop] = nTokenValue;
-            sOpStack.nTop++;
-          }
 
-          bLastWasValue = 1;
-          bHasVarRef = 1;
-          break;
-        case TOKEN_PLUS:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Addition, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_MINUS:
-          if (bLastWasValue) {
-            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Substraction, nullptr, 0);
-          } else {
-            pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Negate, nullptr, 0);
-          }
-
-          bLastWasValue = 0;
-          break;
-        case TOKEN_ASTERISK:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Multiplication, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_SLASH:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Division, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_CIRCUM:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Power, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_LESS:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_LessThan, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_LESS_OR_EQ:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_LessOrEqualThan, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_GREATER_OR_EQ:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_GreaterThan, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_GREATER:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_GreaterOrEqualThan, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_LOGIC_EQUALS:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Equal, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_LOGIC_DIFFERENT:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_NotEqual, nullptr, 0);
-          bLastWasValue = 0;
-          break;
-        case TOKEN_QUESTION_MARK:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Ternary, nullptr, 0);
-          break;
-        case TOKEN_COLON:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Ternary_Colon, nullptr, 0);
-          break;
-        case TOKEN_COMMA:
-          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_Callback_Param_Separator, nullptr, 0);
-          break;
-        default:
-          break;
+        if (!pbWritePtr) {
+          LEAVE;
+        }
       }
 
-      if (!pbWritePtr) {
-        *pbByteCodeOutput = 0;
-        return 0;
+      pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_None, nullptr, 0);
+      if (pbWritePtr) {
+        if (!bHasVarRef) {
+          uint32_t nConstValue = FOG_EvaluateCalcExpression((uint32_t*)pbByteCodeOutput, (int)(pbWritePtr - pbByteCodeOutput), nullptr, nullptr, 0, nullptr);
+          pbWritePtr = SKILLS_WriteValueToBuffer(pbByteCodeOutput, pbByteCodeOutput, nMaxOutputSize, &sOpStack, nConstValue);
+          pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_None, nullptr, 0);
+        }
+
+        return (int)(pbWritePtr - pbByteCodeOutput);
       }
     }
-
-    pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_None, nullptr, 0);
-    if (pbWritePtr) {
-      if (!bHasVarRef) {
-        uint32_t nConstValue = FOG_EvaluateCalcExpression((uint32_t*)pbByteCodeOutput, (int)(pbWritePtr - pbByteCodeOutput), nullptr, nullptr, 0, nullptr);
-        pbWritePtr = SKILLS_WriteValueToBuffer(pbByteCodeOutput, pbByteCodeOutput, nMaxOutputSize, &sOpStack, nConstValue);
-        pbWritePtr = SKILLS_EmitFormulaBytecode(pbWritePtr, &sOpStack, pbByteCodeOutput, nMaxOutputSize, AST_None, nullptr, 0);
-      }
-
-      return (int)(pbWritePtr - pbByteCodeOutput);
+    FINALLY {
+      *pbByteCodeOutput = 0;
+      return 0;
     }
-
-    *pbByteCodeOutput = 0;
-    return 0;
 }
 
 } // namespace Fog::Skills
