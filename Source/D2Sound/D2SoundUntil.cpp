@@ -29,6 +29,9 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2SoundListNodeStrc) == 0x8, "D2_NE
 // file's first function, whose assert is at line 213.
 // SOUNDSMP_SetVolume reloads the buffer after SOUNDSMP_ClampVolume, which VC8 does only for a
 // callee outside the caller's object. They keep their D2SoundSmp names.
+// 006deb10, the 100.0f the distance is clamped to (D2SoundSmp.cpp): read from memory, so VC8 does not fold the clamp into the near test
+extern float gnSoundQuality_Low;
+
 namespace D2Sound::Src::D2SoundSmp {
 
 float __stdcall SOUNDSMP_LogVolumeToLinear(float fVolume) {
@@ -161,9 +164,6 @@ int * __fastcall SOUNDSMP_ParseWavHeader(int * pWavData, uint32_t * pDataSize, W
 
     return nullptr;
 }
-
-// 006deb10, the 100.0f the distance is clamped to (D2SoundSmp.cpp): read from memory, so VC8 does not fold the clamp into the near test
-extern float gnSoundQuality_Low;
 
 // codegen-chosen: the distance, attenuation and float math helpers are forced-inline, as the original expands them here
 static D2_FORCEINLINE float SOUNDSMP_SqrtF(float fValue) {
