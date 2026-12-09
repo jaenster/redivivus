@@ -876,6 +876,16 @@ void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dw
     GAME::SCmd::NET_D2GS_SERVER_Send_0x20_STATCHANGE_PLAYER(pClient, ' ', !pUnit ? -1 : UnitGetId(pUnit), nStatId, dwStatValue);
 }
 
+// The health-potion stat list's regen per frame, with the null guard the original's accessor keeps.
+// codegen-chosen: forced-inline null-guarded accessor at the expanded site
+static D2_FORCEINLINE int GetHPRegenPerFrameInline(D2StatListExStrc * pStatList) {
+    if (pStatList) {
+      return D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_hpregen, 0);
+    }
+
+    return 0;
+}
+
 static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
     const int nHP = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     const int nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit) >> 8;
@@ -886,8 +896,10 @@ static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
 
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     const int nFrames = D2Common::Stats::StatsEx::STATLIST_GetFullListPtr(pHpPotStatList) - pGame->dwGameFrame;
-    const uint8_t nPercent = (uint8_t)(((D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pHpPotStatList, UNITSTAT_hpregen, 0) * nFrames + nHP) >> 8) * 100 / nMaxHp);
-    return nPercent > 100 ? 100 : nPercent;
+    const uint8_t nPercent = (uint8_t)(((GetHPRegenPerFrameInline(pHpPotStatList) * nFrames + nHP) >> 8) * 100 / nMaxHp);
+    // codegen-chosen: the clamp through an int temporary
+    const int nClamped = nPercent > 100 ? 100 : nPercent;
+    return (uint8_t)nClamped;
 }
 
 using ::D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLineInline;
