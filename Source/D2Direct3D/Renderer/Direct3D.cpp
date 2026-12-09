@@ -1188,7 +1188,12 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
         pDirectDraw1->Release();
         pDirectDraw1 = 0;
 
-        DDDEVICEIDENTIFIER2 sDeviceIdentifier;
+        // codegen-chosen: the original reserves 0x850 bytes here (two version-1 identifiers); the identifier is the first
+        union {
+            DDDEVICEIDENTIFIER2 sIdentifier;
+            uint8_t abReserved[0x850];
+        } uDeviceIdentifier;
+        DDDEVICEIDENTIFIER2& sDeviceIdentifier = uDeviceIdentifier.sIdentifier;
         hResult = g_pDirectDraw7->GetDeviceIdentifier(&sDeviceIdentifier, 0);
         if (!hResult) {
             strncpy(pDevice->szName, sDeviceIdentifier.szDescription, 0x100);
