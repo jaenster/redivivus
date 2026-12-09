@@ -79,11 +79,15 @@ uint32_t __fastcall FOG_GetMissileField(D2DataArrayStrc * pMissilesTxt) {
 
         pMissilesTxt->nUsedCount++;
         pMissilesTxt->nNextFreeIndex = nSlotIndex + 1;
+        // codegen-chosen: the id load duplicated in both arms, as the original's two copies of it
         if (pMissilesTxt->nHighestUsedIndex < nSlotIndex) {
           pMissilesTxt->nHighestUsedIndex = nSlotIndex;
+          nMissileSlot = *pSlotEntry;
+        } else {
+          nMissileSlot = *pSlotEntry;
         }
 
-        nMissileSlot = *pSlotEntry | nSlotIndex << 16;
+        nMissileSlot |= nSlotIndex << 16;
         break;
       }
 
