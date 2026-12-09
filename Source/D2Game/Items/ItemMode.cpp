@@ -3168,14 +3168,14 @@ BOOL __fastcall ITEMMODE_PutItemOnCursor(::SGAMEDATA * pGameStrc, D2UnitStrc * p
 }
 
 // Randomly selects an item code from a weighted pickup table (pbParam encodes two pools: normal and good), using the unit's seed RNG. For the selected item, checks difficulty-based upgrade odds (UberCode / UltraCode from DifficultyLevels.txt) and potentially promotes the code to its uber or ultra variant. Returns the final item code string pointer.
-uint32_t __fastcall ITEMMODE_HandleItemPickup(::SGAMEDATA * nParam, uint8_t * pItemCodeTable, D2UnitStrc * pUnit, int32_t bPreferGood) {
+uint32_t __fastcall ITEMMODE_HandleItemPickup(::SGAMEDATA * nParam, D2ItemCodeTableStrc * pItemCodeTable, D2UnitStrc * pUnit, int32_t bPreferGood) {
     D2SeedStrc* pSeed = &pUnit->sSeed;
-    int nIndex = D2_SeedRollLimited(pSeed, pItemCodeTable[0] + pItemCodeTable[0x7c]);
+    int nIndex = D2_SeedRollLimited(pSeed, pItemCodeTable->aPools[0].nCount + pItemCodeTable->aPools[1].nCount);
     uint32_t dwItemCode;
-    if (nIndex < pItemCodeTable[0]) {
-      dwItemCode = ((uint32_t*)(pItemCodeTable + 4))[nIndex];
+    if (nIndex < pItemCodeTable->aPools[0].nCount) {
+      dwItemCode = pItemCodeTable->aPools[0].adwCodes[nIndex];
     } else {
-      dwItemCode = ((uint32_t*)(pItemCodeTable + 0x80))[nIndex - pItemCodeTable[0]];
+      dwItemCode = pItemCodeTable->aPools[1].adwCodes[nIndex - pItemCodeTable->aPools[0].nCount];
     }
 
     int nClassId;

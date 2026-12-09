@@ -146,7 +146,18 @@ void __fastcall ITEMMODE_ResetBookScrollSkillQuantity(struct D2UnitStrc * pUnit,
 void __fastcall ITEMMODE_RebuildBookScrollSkillQuantities(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit);
 BOOL __fastcall ITEMMODE_PutItemOnCursor(::SGAMEDATA * pGameStrc, struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem);
 // Randomly selects an item code from a weighted pickup table (pbParam encodes two pools: normal and good), using the unit's seed RNG. For the selected item, checks difficulty-based upgrade odds (UberCode / UltraCode from DifficultyLevels.txt) and potentially promotes the code to its uber or ultra variant. Returns the final item code string pointer.
-uint32_t __fastcall ITEMMODE_HandleItemPickup(::SGAMEDATA * nParam, uint8_t * pItemCodeTable, struct D2UnitStrc * pUnit, int32_t bPreferGood);
+// One weighted pool of ITEMMODE_HandleItemPickup's table: a count byte, then up to 30 item codes.
+struct D2ItemCodePoolStrc {
+    /* 0x00 */ uint8_t nCount;
+    /* 0x01 */ uint8_t pad0x01[3];
+    /* 0x04 */ uint32_t adwCodes[30];
+};
+// The table ITEMMODE_HandleItemPickup rolls from: the normal pool, then the good pool.
+struct D2ItemCodeTableStrc {
+    /* 0x00 */ D2ItemCodePoolStrc aPools[2];
+};
+static_assert(sizeof(void*) != 4 || sizeof(D2ItemCodeTableStrc) == 0xf8, "D2ItemCodeTableStrc is 0xf8 bytes on x86");
+uint32_t __fastcall ITEMMODE_HandleItemPickup(::SGAMEDATA * nParam, D2ItemCodeTableStrc * pItemCodeTable, struct D2UnitStrc * pUnit, int32_t bPreferGood);
 // Iterates all items in a player's inventory; for each item in a body-location grid slot (type 3) or an active-charm slot (type 1), unequips its stats (ITEMMODE_UnequipItemStats), swaps the primary weapon slot if needed, recalculates equipped item states, then frees all recursive inventory children after the loop. Halts with an internal error if the item pointer is inconsistent.
 void __fastcall ITEMMODE_RemoveEquippedItemsAndStats(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 void __fastcall UpdatePlayerItemState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, int32_t connectionIsUp);
