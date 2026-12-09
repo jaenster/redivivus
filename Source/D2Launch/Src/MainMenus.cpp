@@ -8237,7 +8237,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
     uint32_t bBnetIpFlag;
     D2ArchiveStrc* pVideoArchive;
     int32_t nLine; // steer-ok: generated form, kept as emitted
-    if (D2IniData_launcher->padding_0x35F[0]) {
+    if (D2IniData_launcher->bMainMenuEntered) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d4);
       exit(-1);
     }
@@ -8480,8 +8480,8 @@ int32_t __fastcall fAPPMODE_launcher_ReturnAppMode_Caller(D2IniConfigStrc * pD2I
 
     IMAGE_LoadPredefinedImages();
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(DC6_CURSOR_ohand);
-    D2IniData_launcher->padding_0x35F[2] = 0;
-    D2IniData_launcher->padding_0x35F[0x22] = 0;
+    D2IniData_launcher->szChannel[0] = 0;
+    D2IniData_launcher->szFirstChannel[0] = 0;
     D2IniData_launcher->szGAMENAME[0] = '\0';
     D2IniData_launcher->szGamePassword[0] = '\0';
     if (OogCurrentCharSelectionMode != CHAR_SELECTION_TCP_IP) {
@@ -8540,7 +8540,7 @@ int32_t __fastcall fAPPMODE_launcher_ReturnAppMode_Caller(D2IniConfigStrc * pD2I
         int32_t nSkipToOpen = 0;
         Storm::Source::SReg::SRegLoadValue("Diablo II", "Skip To Open", 0, &nSkipToOpen);
         D2IniData_launcher->bSKIPTOBNET = false;
-        D2IniData_launcher->padding_0x35F[0] = 1;
+        D2IniData_launcher->bMainMenuEntered = 1;
         D2Win::D2GFX::D2GFX_SetVideoMode(1);
 #if !D2_MAC_CARBON
         D2gfx::D2GFX::D2GFX_UpdateWindowSize(1);
@@ -8548,14 +8548,14 @@ int32_t __fastcall fAPPMODE_launcher_ReturnAppMode_Caller(D2IniConfigStrc * pD2I
         OogCurrentCharSelectionMode = nSkipToOpen ? CHAR_SELECTION_BNET_OPEN_Unsure : CHAR_SELECTION_BNET;
         UIMENU_MainMenuAgain();
       } else {
-        if (!D2IniData_launcher->padding_0x35F[0]) {
+        if (!D2IniData_launcher->bMainMenuEntered) {
           OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
           D2Win::D2GFX::D2GFX_SetVideoMode(1);
 #if !D2_MAC_CARBON
           D2gfx::D2GFX::D2GFX_UpdateWindowSize(1);
 #endif
           /* Show intro and first screen without menus */ PlaysBlizzardNorthCutScene();
-          D2IniData_launcher->padding_0x35F[0] = 1;
+          D2IniData_launcher->bMainMenuEntered = 1;
         } else {
           OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
           D2Win::D2GFX::D2GFX_SetVideoMode(1);
@@ -8651,9 +8651,9 @@ void __stdcall NET_MCP_CLIENT_HandleCharCreation() {
       if (nJoinResult) {
         nJoinResult = D2MCPClient::McpConnect::HasPeerName();
         if (nJoinResult) {
-          D2IniData_launcher->padding_0x35F[0x62] = 1;
-          Storm::Source::SMem::SMemCopy(D2IniData_launcher->padding_0x35F + 0x42, gaNewCharDefaultEquipTemplate, 0x10);
-          Storm::Source::SMem::SMemZero(D2IniData_launcher->padding_0x35F + 0x52, 0x10);
+          D2IniData_launcher->nSelCharLevel = 1;
+          Storm::Source::SMem::SMemCopy(D2IniData_launcher->abSelCharEquip1, gaNewCharDefaultEquipTemplate, sizeof(D2IniData_launcher->abSelCharEquip1));
+          Storm::Source::SMem::SMemZero(D2IniData_launcher->abSelCharEquip2, sizeof(D2IniData_launcher->abSelCharEquip2));
           D2IniData_launcher->isLadder = (bool)((uint8_t)(char)D2IniData_launcher->eCTEMP_eD2PlayerStatus >> 6 & 1);
           D2IniData_launcher->neD2PlayerStatus = D2IniData_launcher->eCTEMP_eD2PlayerStatus;
           D2MCPClient::McpConnect::MCPCONNECT_SendCharCreate(D2IniData_launcher->szNAME, (uint32_t)D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint32_t)D2IniData_launcher->eCTEMP_eD2PlayerStatus);
@@ -8956,9 +8956,9 @@ void __stdcall UIMENU_ConfirmCreateCharacter() {
       Launcher::LAUNCHER_MarkCharacterHardcore(0);
       Launcher::LAUNCHER_InitNewCharacterSaveFile(D2IniData_launcher->szNAME, D2IniData_launcher->eCTEMP_eD2PlayerClassID, (uint8_t*)&D2IniData_launcher->CharSelSaveDataStrc, D2IniData_launcher->eCTEMP_eD2PlayerStatus);
       Launcher::LAUNCHER_WriteSaveFileToD2s(D2IniData_launcher->szNAME);
-      D2IniData_launcher->padding_0x35F[0x62] = 1;
-      Storm::Source::SMem::SMemCopy(D2IniData_launcher->padding_0x35F + 0x42, gaNewCharDefaultEquipTemplate, 0x10);
-      Storm::Source::SMem::SMemZero(D2IniData_launcher->padding_0x35F + 0x52, 0x10);
+      D2IniData_launcher->nSelCharLevel = 1;
+      Storm::Source::SMem::SMemCopy(D2IniData_launcher->abSelCharEquip1, gaNewCharDefaultEquipTemplate, sizeof(D2IniData_launcher->abSelCharEquip1));
+      Storm::Source::SMem::SMemZero(D2IniData_launcher->abSelCharEquip2, sizeof(D2IniData_launcher->abSelCharEquip2));
       D2IniData_launcher->isLadder = (bool)((uint8_t)(char)D2IniData_launcher->eCTEMP_eD2PlayerStatus >> 6 & 1);
       D2IniData_launcher->neD2PlayerStatus = D2IniData_launcher->eCTEMP_eD2PlayerStatus;
       D2IniData_launcher->nScreenToShow = 4;

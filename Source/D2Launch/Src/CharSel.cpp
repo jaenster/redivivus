@@ -1134,9 +1134,9 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
       }
 
       if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET || MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
-        memcpy(MainMenus::D2IniData_launcher->padding_0x35F + 0x42, pSelectedChar->abEquipSlot1, 0x10);
-        memcpy(MainMenus::D2IniData_launcher->padding_0x35F + 0x52, pSelectedChar->abEquipSlot2, 0x10);
-        MainMenus::D2IniData_launcher->padding_0x35F[0x62] = (uint8_t)pSelectedChar->nLevel;
+        memcpy(MainMenus::D2IniData_launcher->abSelCharEquip1, pSelectedChar->abEquipSlot1, sizeof(MainMenus::D2IniData_launcher->abSelCharEquip1));
+        memcpy(MainMenus::D2IniData_launcher->abSelCharEquip2, pSelectedChar->abEquipSlot2, sizeof(MainMenus::D2IniData_launcher->abSelCharEquip2));
+        MainMenus::D2IniData_launcher->nSelCharLevel = (uint8_t)pSelectedChar->nLevel;
         MainMenus::D2IniData_launcher->isLadder = pSelectedChar->bAct;
         MainMenus::D2IniData_launcher->neD2PlayerStatus = pSelectedChar->nCharacterFlags;
       }

@@ -2170,9 +2170,9 @@ BOOL __fastcall COMCALLBACK_HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCb
     OOGUtilities::OOGUTIL_AppendChatText(wszChannelMsg);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszChannelMsg, 5);
     strcpy((char*)gszCurrentChannelName, szChannelName);
-    strcpy((char*)(OOGUtilities::D2IniData_multiplayer->padding_0x35F + 2), gszCurrentChannelName);
-    if (!OOGUtilities::D2IniData_multiplayer->padding_0x35F[0x22]) {
-      strcpy((char*)(OOGUtilities::D2IniData_multiplayer->padding_0x35F + 0x22), gszCurrentChannelName);
+    strcpy(OOGUtilities::D2IniData_multiplayer->szChannel, gszCurrentChannelName);
+    if (!OOGUtilities::D2IniData_multiplayer->szFirstChannel[0]) {
+      strcpy(OOGUtilities::D2IniData_multiplayer->szFirstChannel, gszCurrentChannelName);
     }
 
     ::D2WinButton** ppChatUserBtn = gaChatUserListButtonArray;

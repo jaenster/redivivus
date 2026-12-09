@@ -158,8 +158,8 @@ void __stdcall LAUNCHER_DisconnectFromBnet() {
     }
 
     nCharacterSelectionIndex = 1;
-    MainMenus::D2IniData_launcher->padding_0x35F[2] = 0;
-    /* LPCSTR lpOutputString for OutputDebugStringA */ MainMenus::D2IniData_launcher->padding_0x35F[0x22] = 0;
+    MainMenus::D2IniData_launcher->szChannel[0] = 0;
+    /* LPCSTR lpOutputString for OutputDebugStringA */ MainMenus::D2IniData_launcher->szFirstChannel[0] = 0;
     OutputDebugStringA("Disconnect from BNET\n");
     D2MCPClient::McpConnect::FreeMCP();
     gpBNetCallbacks->pfnDisconnect();
