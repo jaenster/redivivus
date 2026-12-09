@@ -584,32 +584,19 @@ BOOL __fastcall Q23_PartyMember_PlayCompleteSound(::SGAMEDATA * pGame, D2UnitStr
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q6.cpp
 // 1.14d mac: 00232b87
 void __fastcall Q23_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    BOOL _bQuestState;
-    bool bQuestState;
-    D2ObjectsTxt* pBridgeObjectTxt;
-    D2UnitStrc* pDroppedUnit;
     int32_t nDroppedItemGUID;
-    Q23_Callback08_MonsterKilled_Slotm8 uSlot8;
-    ::SGAMEDATA* pGameInner;
-    int32_t* piParticipantCount;
     QUEST_DebugPrint(pQuestData->pGame, "killed boss for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x26b);
     QUEST_SetStateFlag(pQuestData, 6, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q6.cpp", 0x26c);
-    bool bIsNotIntroduction = (bool)pQuestData->bIsNotIntroduction;
-    D2QuestDataA3Q6Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q6;
     pQuestData->sStateFunctions.fpQuestStateHandler[10] = Q23_Callback10_PlayerLeavesGame;
-    D2QuestDataA3Q6Strc* pQuestSpecificDataSaved = pQuestSpecificData;
-    if (bIsNotIntroduction) {
-      if (pQuestArgs->pPlayer) {
-        _bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Completed);
-        if (!_bQuestState) {
-          QUEST_StubEmpty(pQuestData, pQuestArgs, 0x3e);
-          _bQuestState = D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Step0x11);
-          if (!_bQuestState) {
-            pQuestData->pQuestSpecificData.pA3Q6->nPlayerCount++;
-          }
-
-          Q23_SetGuardianQuestComplete(pQuestArgs->pGame, pQuestArgs->pPlayer, GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer));
+    D2QuestDataA3Q6Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA3Q6;
+    if (pQuestData->bIsNotIntroduction) {
+      if (pQuestArgs->pPlayer && !D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Completed)) {
+        QUEST_StubEmpty(pQuestData, pQuestArgs, 0x3e);
+        if (!D2Common::QuestRecord::GetQuestState(GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer), QUEST_TheGuardian, QUESTSTATE_Step0x11)) {
+          pQuestData->pQuestSpecificData.pA3Q6->nPlayerCount++;
         }
+
+        Q23_SetGuardianQuestComplete(pQuestArgs->pGame, pQuestArgs->pPlayer, GetQuestBitBuffer(pQuestData->pGame, pQuestArgs->pPlayer));
       }
 
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestArgs->pGame, 0, pQuestArgs->pTarget, (::fpExecuteOnUnitFunction)Q23_PlayerCheckDuranceLevel3Complete);
@@ -623,28 +610,23 @@ void __fastcall Q23_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     }
 
     QUEST_SetQuestRecordState(pQuestArgs->pGame, QUEST_TheGuardian, QUESTSTATE_JustCompleted);
-    /* local8 become D2UnitStrc* here */ if (pQuestSpecificData->bBridgeObjectValid) {
-      uSlot8.pBridgeObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pQuestSpecificData->nBridgeObjectGUID);
-      if (uSlot8.pBridgeObject) {
-        D2Common::Units::ChangeAnimMode(uSlot8.pBridgeObject, 1);
-        pBridgeObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(uSlot8.pBridgeObject));
-        GAME::Event::SetEvent(pQuestData->pGame, uSlot8.pBridgeObject, 1, (pBridgeObjectTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
+    if (pQuestSpecificData->bBridgeObjectValid) {
+      D2UnitStrc* pBridgeObject = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pQuestSpecificData->nBridgeObjectGUID);
+      if (pBridgeObject) {
+        D2Common::Units::ChangeAnimMode(pBridgeObject, 1);
+        const int32_t nObjectClassId = UnitGetClass(pBridgeObject);
+        D2ObjectsTxt* pBridgeObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nObjectClassId);
+        GAME::Event::SetEvent(pQuestData->pGame, pBridgeObject, 1, pQuestData->pGame->dwGameFrame + (pBridgeObjectTxt->FrameCnt[1] >> 8), 0, 0);
       }
     }
 
     pQuestSpecificData->nMephistoApproachMode = 2;
     pQuestArgs->pTarget->dwDropItemCode = 0x2073736d;
-    /* local8 become int here */ uSlot8.pBridgeObject = 0;
-    if (pQuestSpecificData->nPlayerCount > 0) {
-      do {
-        pDroppedUnit = ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDroppedItemGUID, nullptr, -1, 0);
-        if (pDroppedUnit) {
-          pQuestSpecificData->nMephistoSoulstoneCount++;
-          pQuestSpecificData->bMephistoSoulstoneDropped = true;
-        }
-
-        uSlot8.pGameDifficulty = (::SGAMEDATA*)((intptr_t)&uSlot8.pBridgeObject->eUnitType + 1);
-      } while ((intptr_t)uSlot8.pBridgeObject < pQuestSpecificData->nPlayerCount);
+    for (int nDrop = 0; nDrop < pQuestSpecificData->nPlayerCount; ++nDrop) {
+      if (ITEMS::Items::Drop::ITEM_RewardItemToDrop(pQuestArgs->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDroppedItemGUID, nullptr, -1, 0)) {
+        pQuestSpecificData->nMephistoSoulstoneCount++;
+        pQuestSpecificData->bMephistoSoulstoneDropped = true;
+      }
     }
 
     A4Q3::Q28_EmptyCallback(pQuestData->pGame, pQuestSpecificData->nMephistoSoulstoneCount);
