@@ -22,7 +22,7 @@ import { blank, type FunctionHead, type Param, scan, type ScanResult, splitScope
 export class OverrideError extends Error {}
 
 // Units the Windows build does not compile (CMakeLists.txt filters the same directories).
-const EXCLUDED = /^Source\/(D2OpenGL|MacSpecific|StormMac|D2Rave|D2Uni|D2Server)\//;
+const EXCLUDED = /^Source\/(D2OpenGL|MacSpecific|StormMac|D2Rave|D2Uni|D2Server|D2VideoTest)\//;
 
 // crashy's one object (3rdparty/crashy/crashyRoot.cpp) also holds Fog's crash, symbol, module and
 // file helpers. Those keep their Fog engine paths; crashy's own report and process calls stay out of
