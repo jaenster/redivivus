@@ -87,6 +87,8 @@ option(REDIVIVUS_MODS
     "Mods: the mod runtime (Redivivus/Lua, on LuaJIT from 3rdparty/luajit) built, every unit compiled with D2_FEATURE_MODS=1." OFF)
 option(REDIVIVUS_TELNETD
     "Build TelnetD.dll, the 1.07 beta telnet console (Source/TelnetD), linked with the tree's Storm. Not part of the 1.14d build." OFF)
+option(REDIVIVUS_TOOLS
+    "Also build Blizzard's MPQ tools (tools/MoPaq: the Mopaq-API library, mopaq, modump, mocheck, moextract, mounpaq, mpqcmp, mpqcrc) and Signature (tools/Signature), linked against the tree's own 1.14d Storm. Nothing of the game build changes either way." OFF)
 if(REDIVIVUS_MODS AND D2_ARCH_X64)
     message(FATAL_ERROR "REDIVIVUS_MODS is 32-bit only: a 64-bit build with mods has never "
         "been verified. Configure it with cmake/mingw-i686.cmake, or turn REDIVIVUS_MODS off.")
@@ -785,4 +787,10 @@ if(REDIVIVUS_SERVER)
             add_custom_command(TARGET d2host POST_BUILD COMMAND ${D2_X64_LOWMEM_POST} "$<TARGET_FILE:d2host>")
         endif()
     endif()
+endif()
+
+# The MPQ tools and Signature (REDIVIVUS_TOOLS). Their own targets only; the game's are untouched.
+if(REDIVIVUS_TOOLS)
+    add_subdirectory(tools/MoPaq)
+    add_subdirectory(tools/Signature)
 endif()
