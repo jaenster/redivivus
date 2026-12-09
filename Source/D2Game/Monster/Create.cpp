@@ -601,300 +601,251 @@ static void MONSTER_SpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitS
     }
 }
 
+static D2_FORCEINLINE D2MonStatsTxt * CreateMonster_GetMonStatsTxt(int nClassId) {
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+    }
+    return nullptr;
+}
+
+static D2_FORCEINLINE D2MonStats2Txt * CreateMonster_GetMonStats2Txt(int nClassId) {
+    if (nClassId < 0 || nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return nullptr;
+    }
+    const int nIndex = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
+    if (nIndex < 0 || nIndex >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
+      return nullptr;
+    }
+    return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx[nIndex];
+}
+
+static D2_FORCEINLINE uint32_t CreateMonster_RollSeed(D2SeedStrc * pSeed) {
+    const uint64_t lSeed = (uint64_t)pSeed->nSeedHigh + (uint64_t)0x6ac690c5 * (uint32_t)pSeed->nSeedLow;
+    pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
+    pSeed->nSeedLow = (uint32_t)lSeed;
+    return (uint32_t)lSeed;
+}
+
 // Server-side monster spawner. Validates classId against MonStats/MonStats2 tables, derives the spawn collision mask from MonStats2.spawnCol, and computes the legal spawn rectangle (from the supplied coord-list rect or the room's own coords, transformed room->world). Searches outward in a spiraling ring (radius step 3, up to nSpawnRadius*3), advancing a walk cursor via the room RNG, testing each candidate with PtInRect, optional grid-zone match, MONSTERAI_CanSpawnMonsterAt and a width collision check; certain class ranges use FindDiagonalNonCollisionCoords instead. On finding a free tile it creates the UNIT_MONSTER (unless flag bit0 set), bumps the region spawn count, assigns AI param, sets alignment from MonStats.Align, applies special umods (unless bit1), attaches quest hooks (MONSTER_OnCreateAttachQuests) and spawns the minion group (unless bit6). Returns the new unit, a sentinel (flag bit0), or NULL on failure.
 // 1.14d mac: 001e103f
 D2UnitStrc * __fastcall CreateMonster(D2UnknownCreateMonsterStrc * pMonsterSpawnData) {
-    int _eCollisionMask;
-    int iVar1;
-    int iVar2;
-    eCollisionFlags eCollisionResult;
-    uint32_t nMaxWalkRadius;
-    int nRingLeftX;
-    int nRingBottomY;
-    BOOL bPtInRect;
-    int32_t nCandidateZoneIdx;
-    uint32_t nFlagsFiltered;
-    uint32_t nAlignPad;
-    int nWalkY;
-    bool bRngOdd;
-    D2DrlgRoomCoordsStrc sRoomCoords;
-    uint32_t nRngCarry1;
-    uint32_t nRngCarry2;
-    uint32_t nRngCarry3;
-    int nWalkXMax;
-    RECT sSpawnRect;
-    int nGridZoneIdx;
-    eCollisionFlags eCollisionMask;
-    uint32_t nOffsetX;
-    uint32_t nDeltaX;
-    uint32_t nOffsetY;
-    uint32_t nDeltaY;
-    uint32_t nRadiusStep;
-    uint8_t* pGameDataBase;
-    int64_t lRngProduct;
-    uint32_t nRngResult;
-    D2SeedStrc sSeedTmp;
-    int nClassId;
-    nClassId = pMonsterSpawnData->nClassId;
-    if (nClassId < 0) {
-      return nullptr;
-    }
-    if (nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return nullptr;
-    }
-
-    D2MonStatsTxt* pMonStatsTxt;
-    pMonStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+    D2MonStatsTxt* pMonStatsTxt = CreateMonster_GetMonStatsTxt(pMonsterSpawnData->nClassId);
     if (!pMonStatsTxt) {
       return nullptr;
     }
-    if (nClassId < 0) {
-      return nullptr;
-    }
-    if (nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-      return nullptr;
-    }
-
-    nClassId = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
-    if (nClassId < 0) {
-      return nullptr;
-    }
-    if (nClassId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-      return nullptr;
-    }
-
-    D2MonStats2Txt* pMonStats2;
-    pMonStats2 = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nClassId;
+    D2MonStats2Txt* pMonStats2 = CreateMonster_GetMonStats2Txt(pMonsterSpawnData->nClassId);
     if (!pMonStats2) {
       return nullptr;
     }
 
-    uint16_t nSpawnFlags;
-    nSpawnFlags = pMonsterSpawnData->nFlags;
-    D2RoomStrc* pWorkingRoom;
-    pWorkingRoom = pMonsterSpawnData->pRoom;
-    switch (pMonStats2->spawnCol) {
-      case '\x01':
-        _eCollisionMask = 0x1c0;
-      break;
-      case '\x02':
-        _eCollisionMask = 0x3f11;
-      break;
-      case '\x03':
-        _eCollisionMask = 0;
-      break;
-      default:
-        _eCollisionMask = 0x3c01;
-      break;
+    const uint16_t nSpawnFlags = pMonsterSpawnData->nFlags;
+    D2RoomStrc* pRoom = pMonsterSpawnData->pRoom;
+    int nCollisionMask;
+    switch ((uint8_t)pMonStats2->spawnCol) {
+      case 1: nCollisionMask = 0x1c0; break;
+      case 2: nCollisionMask = 0x3f11; break;
+      case 3: nCollisionMask = 0; break;
+      case 0: nCollisionMask = 0x3c01; break;
+      default: nCollisionMask = 0x3c01; break;
     }
 
-    D2RoomCoordListStrc* pCoordList;
-    pCoordList = pMonsterSpawnData->pCoordList;
-    D2MonStats2Txt* pMonStats2Saved;
-    pMonStats2Saved = pMonStats2;
-    D2RoomStrc* pRoom;
-    pRoom = pWorkingRoom;
-    if (!pCoordList) {
-      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pWorkingRoom, &sRoomCoords);
-      sSpawnRect.bottom = sRoomCoords.dwYSize + sRoomCoords.dwYStart;
-      sSpawnRect.right = sRoomCoords.dwXSize + sRoomCoords.dwXStart;
+    RECT sSpawnRect;
+    int nGridZoneIdx;
+    int bCheckGridZone;
+    if (!pMonsterSpawnData->pCoordList) {
+      D2DrlgRoomCoordsStrc sRoomCoords;
+      D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoomCoordinates(pRoom, &sRoomCoords);
+      sSpawnRect.bottom = sRoomCoords.dwYStart + sRoomCoords.dwYSize;
       sSpawnRect.left = sRoomCoords.dwXStart;
+      sSpawnRect.right = sRoomCoords.dwXStart + sRoomCoords.dwXSize;
       sSpawnRect.top = sRoomCoords.dwYStart;
       nGridZoneIdx = 0;
+      bCheckGridZone = 0;
     } else {
-      /* RECT * lprcSrc for CopyRect */ /* LPRECT lprcDst for CopyRect */ CopyRect(&sSpawnRect, &pCoordList->pRect);
+      CopyRect(&sSpawnRect, &pMonsterSpawnData->pCoordList->pRect);
       D2Common::Drlg::Transform::CoordsRoomToWorld((int32_t*)&sSpawnRect.left, (int32_t*)&sSpawnRect.top);
       D2Common::Drlg::Transform::CoordsRoomToWorld((int32_t*)&sSpawnRect.right, (int32_t*)&sSpawnRect.bottom);
       nGridZoneIdx = pMonsterSpawnData->pCoordList->nIndex;
+      bCheckGridZone = 1;
     }
-    if (!(pWorkingRoom && pWorkingRoom != (D2RoomStrc*)-108)) {
+    if (!pRoom) {
       return nullptr;
     }
-    if (pMonsterSpawnData->nSpawnRadius < 0) {
-      nClassId = 0;
-      nRadiusStep = 0;
-      nMaxWalkRadius = 0;
-    } else {
-      nClassId = 3;
-      nRadiusStep = 3;
-      nMaxWalkRadius = pMonsterSpawnData->nSpawnRadius * 3;
+    if (!&pRoom->sSeed) {
+      return nullptr;
     }
 
-    int nSpawnY;
-    nSpawnY = 0;
-    int nSpawnX;
-    nSpawnX = 0;
-    if (pMonStats2->spawnCol == '\x01' && (nWalkY = pMonsterSpawnData->nClassId , nWalkY < 0x102 || nWalkY > 0x107) && nWalkY != 0x99) {
-      FindDiagonalNonCollisionCoords(pWorkingRoom, &nSpawnX, &nSpawnY);
-      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pWorkingRoom, nSpawnX, nSpawnY);
+    int nRadius;
+    int nMaxRadius;
+    if (pMonsterSpawnData->nSpawnRadius < 0) {
+      nRadius = 0;
     } else {
-      POINT pt;
-      if (nClassId > (int)nMaxWalkRadius) {
+      nRadius = 3;
+    }
+    if (!nRadius) {
+      nMaxRadius = 0;
+    } else {
+      nMaxRadius = 3 * pMonsterSpawnData->nSpawnRadius;
+    }
+
+    int nSpawnY = 0;
+    int nSpawnX = 0;
+    if (pMonStats2->spawnCol == 1 && !(pMonsterSpawnData->nClassId >= 0x102 && pMonsterSpawnData->nClassId <= 0x107) && pMonsterSpawnData->nClassId != 0x99) {
+      FindDiagonalNonCollisionCoords(pRoom, &nSpawnX, &nSpawnY);
+      pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nSpawnX, nSpawnY);
+    } else {
+      if (nRadius > nMaxRadius) {
         return nullptr;
       }
 
       do {
-        nRngResult = nRadiusStep;
-        nClassId = pMonsterSpawnData->nX;
-        nWalkY = pMonsterSpawnData->nY;
-        nRingBottomY = nRadiusStep * 2;
-        sSeedTmp = D2_SEED_NEXT(pRoom->sSeed);
-        pRoom->sSeed.nSeedHigh = sSeedTmp.nSeedHigh;
-        pRoom->sSeed.nSeedLow = sSeedTmp.nSeedLow;
-        bRngOdd = !(sSeedTmp.nSeedLow & 1);
-        if (!bRngOdd) {
-          nOffsetX = nRadiusStep;
-          nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(&pRoom->sSeed, nRingBottomY >> 1);
+        D2SeedStrc* pSeed = &pRoom->sSeed;
+        int nX = pMonsterSpawnData->nX;
+        int nY = pMonsterSpawnData->nY;
+        const int nDiameter = 2 * nRadius;
+        int nOffsetX;
+        int nOffsetY;
+        int nStepX;
+        int nStepY;
+        // Both arms of each inner test are the same roll; the split only shapes the code.
+        if (CreateMonster_RollSeed(pSeed) & 1) {
+          nOffsetX = nRadius;
+          if (nX) {
+            nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter >> 1);
+          } else {
+            nOffsetY = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter >> 1);
+          }
+          nStepX = 0;
+          nStepY = 1;
         } else {
-          nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(&pRoom->sSeed, nRingBottomY >> 1);
-          nOffsetY = nRadiusStep;
+          if (nX && nRadius) {
+            nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter >> 1);
+          } else {
+            nOffsetX = D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nDiameter >> 1);
+          }
+          nOffsetY = nRadius;
+          nStepX = 1;
+          nStepY = 0;
         }
-
-        nDeltaY = (uint32_t)bRngOdd;
-        nDeltaX = (uint32_t)!bRngOdd;
-        sSeedTmp = D2_SEED_NEXT(pRoom->sSeed);
-        pRoom->sSeed.nSeedHigh = sSeedTmp.nSeedHigh;
-        pRoom->sSeed.nSeedLow = sSeedTmp.nSeedLow;
-        if (sSeedTmp.nSeedLow & 1) {
+        if (CreateMonster_RollSeed(pSeed) & 1) {
           nOffsetX = -nOffsetX;
         }
-
-        lRngProduct = (uint64_t)sSeedTmp.nSeedLow * 0x6ac690c5;
-        nRngCarry3 = (uint32_t)((uint64_t)lRngProduct >> 0x20);
-        sSeedTmp = (D2SeedStrc)(lRngProduct + ((uint64_t)d2_bits_of(sSeedTmp) >> 0x20));
-        pRoom->sSeed = sSeedTmp;
-        if (sSeedTmp.nSeedLow & 1) {
+        if (CreateMonster_RollSeed(pSeed) & 1) {
           nOffsetY = -nOffsetY;
         }
+        nX += nOffsetX;
+        nY += nOffsetY;
 
-        nClassId += nOffsetX;
-        nWalkY += nOffsetY;
-        nRingLeftX = pMonsterSpawnData->nX - nRadiusStep;
-        nWalkXMax = nRingLeftX + nRingBottomY;
-        nOffsetX = pMonsterSpawnData->nY - nRadiusStep;
-        nRingBottomY = nOffsetX + nRingBottomY;
-        nOffsetY = nRngResult * 8;
-        if (nOffsetY) {
-          goto next_ring_step;
+        const int nMinX = pMonsterSpawnData->nX - nRadius;
+        const int nMaxX = nMinX + nDiameter;
+        const int nMinY = pMonsterSpawnData->nY - nRadius;
+        const int nMaxY = nMinY + nDiameter;
+        int nSteps = 4 * nDiameter;
+        if (!nSteps) {
+          nSteps = 1;
+        }
+        while (nSteps > 0) {
+          if (nX == nMinX && nY == nMinY) {
+            nStepX = 1;
+            nStepY = 0;
+          }
+          if (nX == nMaxX) {
+            if (nY == nMinY) {
+              nStepX = 0;
+              nStepY = 1;
+            }
+            if (nY == nMaxY) {
+              nStepX = -1;
+              nStepY = 0;
+            }
+          }
+          if (nX == nMinX) {
+            if (nY == nMaxY) {
+              nStepX = 0;
+              nStepY = -1;
+            }
+            if (nY == nMinY && nX == nMaxX && nY == nMaxY) {
+              nStepX = 0;
+              nStepY = 0;
+            }
+          }
+          nX += nStepX;
+          nY += nStepY;
+
+          POINT pt;
+          pt.x = nX;
+          pt.y = nY;
+          if (PtInRect(&sSpawnRect, pt)
+              && (!bCheckGridZone || D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, nX, nY) == nGridZoneIdx)
+              && AI::MONSTERAI_CanSpawnMonsterAt(pMonsterSpawnData->nClassId, pRoom, nX, nY, 1)
+              && (D2Common::Collision::CheckCollision_BlockAll_Width(pRoom, nX, nY, (int)pMonStats2->SizeX, nCollisionMask) == COLLIDE_NONE || (pMonsterSpawnData->nFlags & 0x80))) {
+            nSpawnX = nX;
+            nSpawnY = nY;
+            nRadius = nMaxRadius;
+            break;
+          }
+          nSteps--;
         }
 
-        nOffsetY = 1;
-        do {
-          if (nClassId == nRingLeftX && nWalkY == nOffsetX) {
-            nDeltaY = 1;
-            nDeltaX = 0;
+        const int nNextRadius = nRadius + 3;
+        *(volatile int*)&nRadius = nNextRadius;
+        // Both arms are the same test; the split only shapes the code.
+        if (nStepX && nStepY && nSpawnFlags) {
+          if (nNextRadius > nMaxRadius) {
+            break;
           }
-          if (nClassId == nWalkXMax) {
-            if (nWalkY == nOffsetX) {
-              nDeltaY = 0;
-              nDeltaX = 1;
-            }
-            if (nWalkY == nRingBottomY) {
-              nDeltaY = -1;
-              nDeltaX = 0;
-            }
+        } else {
+          if (nNextRadius > nMaxRadius) {
+            break;
           }
-          if (nClassId == nRingLeftX) {
-            if (nWalkY == nRingBottomY) {
-              nDeltaY = 0;
-              nDeltaX = -1;
-            }
-            if (nWalkY == nOffsetX && nClassId == nWalkXMax && nWalkY == nRingBottomY) {
-              nDeltaY = 0;
-              nDeltaX = 0;
-            }
-          }
-
-          nWalkY += nDeltaX;
-          nClassId += nDeltaY;
-          /* POINT pt for PtInRect */ pt.y = nWalkY;
-          pt.x = nClassId;
-          /* RECT * lprc for PtInRect */ bPtInRect = PtInRect(&sSpawnRect, pt);
-          pWorkingRoom = pRoom;
-          if (bPtInRect && (!pCoordList || (nCandidateZoneIdx = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, nClassId, nWalkY) , nCandidateZoneIdx == nGridZoneIdx))) {
-            bPtInRect = AI::MONSTERAI_CanSpawnMonsterAt(pMonsterSpawnData->nClassId, pWorkingRoom, nClassId, nWalkY, 1);
-            if (bPtInRect) {
-              eCollisionResult = D2Common::Collision::CheckCollision_BlockAll_Width(pWorkingRoom, nClassId, nWalkY, (int)pMonStats2Saved->SizeX, _eCollisionMask);
-              iVar1 = nClassId;
-              iVar2 = nWalkY;
-              nRngResult = nMaxWalkRadius;
-              if (eCollisionResult == COLLIDE_NONE || pMonsterSpawnData->nFlags & 0x80) {
-                break;
-              }
-            }
-          }
-
-          nOffsetY--;
-          next_ring_step:
-          iVar1 = nSpawnX;
-          iVar2 = nSpawnY;
-          nRngResult = nRadiusStep;
-        } while ((int)nOffsetY > 0);
-
-        nRadiusStep = nRngResult;
-        nSpawnY = iVar2;
-        nSpawnX = iVar1;
-        nRadiusStep += 3;
-      } while ((int)nRadiusStep <= (int)nMaxWalkRadius);
+        }
+      } while (1);
     }
 
-    pWorkingRoom = pRoom;
-    if (!(nSpawnX && nSpawnY)) {
+    if (!nSpawnX || !nSpawnY) {
       return nullptr;
+    }
+    if (nSpawnFlags & 1) {
+      return (D2UnitStrc*)0x1;
     }
 
     int32_t bPlaceInRoom = 1;
-    if (!(nSpawnFlags & 1)) {
-      if (nSpawnFlags & 0x20) {
-        bPlaceInRoom = 3;
-      }
-
-      D2UnitStrc* pUnit = UNIT::SUnit::CreateUnit(UNIT_MONSTER, pMonsterSpawnData->nClassId, nSpawnX, nSpawnY, pMonsterSpawnData->pGame, pRoom, bPlaceInRoom, pMonsterSpawnData->eMode, pMonsterSpawnData->nGUID);
-      if (pUnit) {
-        nFlagsFiltered = nSpawnFlags & 8;
-        if (pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
-          nFlagsFiltered = 1;
-        }
-
-        MonsterRegion::IncreaseMonsterSpawnCount(pMonsterSpawnData->pGame->pMonsterRegion, pWorkingRoom, pUnit, nFlagsFiltered);
-        pCoordList = pMonsterSpawnData->pCoordList;
-        if (!pCoordList) {
-          pCoordList = D2Common::DUNGEON::Dungeon::DRLGROOM_GetCoordListFromSubtilePos(pWorkingRoom, nSpawnX, nSpawnY);
-        }
-
-        Objects::MONSTER_SetSpawnCoordList(pUnit, pCoordList);
-        switch (pMonStatsTxt->Align) {
-          case '\x01':
-            {
-              UNIT::SUnit::SetAlignment(pUnit, '\x02', 1);
-              pUnit->eUnitFlags |= UNITFLAG_NOTC;
-              break;
-            }
-          case '\x02':
-            {
-              UNIT::SUnit::SetAlignment(pUnit, '\x01', 1);
-              break;
-            }
-          default:
-            {
-              UNIT::SUnit::SetAlignment(pUnit, '\0', 1);
-            }
-        }
-
-        if (!(nSpawnFlags & 2)) {
-          MONSTER_ApplySpecialUmods(pUnit, pMonsterSpawnData);
-        }
-
-        MONSTER_OnCreateAttachQuests(pMonsterSpawnData, pUnit);
-        if (!(nSpawnFlags & 0x40)) {
-          MONSTER_SpawnMinionGroup(pMonsterSpawnData, pUnit);
-        }
-      }
-
-      return pUnit;
+    if (nSpawnFlags & 0x20) {
+      bPlaceInRoom = 3;
     }
-
-    return (D2UnitStrc*)0x1;
+    D2UnitStrc* pUnit = UNIT::SUnit::CreateUnit(UNIT_MONSTER, pMonsterSpawnData->nClassId, nSpawnX, nSpawnY, pMonsterSpawnData->pGame, pRoom, bPlaceInRoom, pMonsterSpawnData->eMode, pMonsterSpawnData->nGUID);
+    if (pUnit) {
+      uint32_t bNeverCount = nSpawnFlags & 8;
+      if (pMonStatsTxt->aFlagBytes[2] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
+        bNeverCount = 1;
+      }
+      MonsterRegion::IncreaseMonsterSpawnCount(pMonsterSpawnData->pGame->pMonsterRegion, pRoom, pUnit, bNeverCount);
+      D2RoomCoordListStrc* pCoordList = pMonsterSpawnData->pCoordList;
+      if (!pCoordList) {
+        pCoordList = D2Common::DUNGEON::Dungeon::DRLGROOM_GetCoordListFromSubtilePos(pRoom, nSpawnX, nSpawnY);
+      }
+      Objects::MONSTER_SetSpawnCoordList(pUnit, pCoordList);
+      switch (pMonStatsTxt->Align) {
+        default:
+          UNIT::SUnit::SetAlignment(pUnit, '\0', 1);
+          break;
+        case 2:
+          UNIT::SUnit::SetAlignment(pUnit, '\x01', 1);
+          break;
+        case 1:
+          UNIT::SUnit::SetAlignment(pUnit, '\x02', 1);
+          pUnit->eUnitFlags |= UNITFLAG_NOTC;
+          break;
+      }
+      if (!(nSpawnFlags & 2)) {
+        MONSTER_ApplySpecialUmods(pUnit, pMonsterSpawnData);
+      }
+      MONSTER_OnCreateAttachQuests(pMonsterSpawnData, pUnit);
+      if (!(nSpawnFlags & 0x40)) {
+        MONSTER_SpawnMinionGroup(pMonsterSpawnData, pUnit);
+      }
+    }
+    return pUnit;
 }
 
 // 1.14d mac: 001e2810
