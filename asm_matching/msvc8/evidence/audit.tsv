@@ -5628,7 +5628,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004e49c0	004e4c47	D2Client::UI::SkillDesc::SKILLDESC_BuildStatListDesc	Source/D2Client/UI/mods	sourcemap	178	178	0	1.000	MATCH	3 refs unverified	538	0
 004e4c50	004e4cdd	D2Client::UI::SkillDesc::SKILLDESC_CalcStatGroupValue	Source/D2Client/UI/mods	sourcemap	56	56	0	1.000	MATCH	1 refs unverified	141	0
 004e4ce0	004e4d7e	D2Client::UI::SkillDesc::SKILLDESC_CalcStatGroupMinMax	Source/D2Client/UI/mods	sourcemap	60	60	0	1.000	MATCH	2 refs unverified	158	0
-004e4d80	004e5a10	D2Client::UI::SkillDesc::ItemStatCost_DescFunc_DGrpFunc	Source/D2Client/UI/mods	sourcemap	925	927	0	0.555	OUR+2	29 table entries differ	1710	834
+004e4d80	004e5a10	D2Client::UI::SkillDesc::ItemStatCost_DescFunc_DGrpFunc	Source/D2Client/UI/mods	sourcemap	925	925	0	1.000	MATCH	6 refs unverified	3104	0
 004e5a10	004e5a20	D2Client::UI::SkillDesc::Unreferenced_004e5a10	Source/D2Client/UI/mods	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	16	0
 004e5a20	004e5e8f	D2Client::UI::SkillDesc::SKILLDESC_BuildStatDescription	Source/D2Client/UI/mods	sourcemap	317	317	0	1.000	MATCH		1032	0
 004e5e90	004e609f	D2Client::UI::SkillDesc::SKILLDESC_BuildChargeSkillDesc	Source/D2Client/UI/mods	sourcemap	148	149	0	0.532	OUR+1		291	120
@@ -5758,7 +5758,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004edc40	004edc9b	D2Client::UI::SkillDesc::SKILLDESC_DescLineB_SignedFormat	Source/D2Client/UI/SkillDesc	sourcemap	38	38	0	1.000	MATCH		91	0
 004edca0	004eddc1	D2Client::UI::SkillDesc::SKILLDESC_DescLineE_PerLevelBonus	Source/D2Client/UI/SkillDesc	sourcemap	106	106	0	1.000	MATCH		289	0
 004eddd0	004ede93	D2Client::UI::SkillDesc::SKILLDESC_DescLine30_DamageMinMax	Source/D2Client/UI/SkillDesc	sourcemap	84	84	0	1.000	MATCH		195	0
-004edea0	004eeef4	D2Client::UI::SkillDesc::SKILLDESC_ProcessDescLine	Source/D2Client/UI/SkillDesc	sourcemap	1403	1414	0	0.571	OUR+11	74 table entries differ	2098	518
+004edea0	004eeef4	D2Client::UI::SkillDesc::SKILLDESC_ProcessDescLine	Source/D2Client/UI/SkillDesc	sourcemap	1403	1381	0	0.657	OUR-22	74 table entries differ	2559	565
 004eef00	004ef408	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillTooltip	Source/D2Client/UI/SkillDesc	sourcemap	362	362	0	1.000	MATCH	3 refs unverified	1288	0
 004ef410	004ef98b	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck	Source/D2Client/UI/SkillDesc	sourcemap	384	384	0	1.000	MATCH	4 refs unverified	1403	0
 004ef990	004efc14	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillShortTooltip	Source/D2Client/UI/SkillDesc	sourcemap	182	182	0	1.000	MATCH	3 refs unverified	644	0
@@ -8440,7 +8440,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0055a200	0055a292	D2Game::ITEMS::Items::Drop::ITEM_DropEarOnPvpDeath	Source/D2Game/Items/Items/Drop	sourcemap	67	67	0	1.000	MATCH		146	0
 0055a2a0	0055a54d	D2Game::ITEMS::Items::Drop::ITEM_CloneFromSerializedData	Source/D2Game/Items/Items/Drop	sourcemap	221	221	0	0.995	MATCH	2 refs unverified	685	0
 0055a550	0055a6c6	D2Game::ITEMS::Items::Drop::ITEMGEN_CreateItemFromClassIdAndQuality	Source/D2Game/Items/Items/Drop	sourcemap	125	125	0	1.000	MATCH	1 refs unverified	374	0
-0055a6d0	0055af9d	D2Game::ITEMS::Items::Drop::SERVER_ITEM_RollItemToDrop	Source/D2Game/Items/Items/Drop	sourcemap	607	618	0	0.291	OUR+11		577	853
+0055a6d0	0055af9d	D2Game::ITEMS::Items::Drop::SERVER_ITEM_RollItemToDrop	Source/D2Game/Items/Items/Drop	sourcemap	607	609	0	0.421	OUR+2		879	799
 0055afa0	0055b025	D2Game::ITEMS::Items::Drop::SERVER_ITEM_RollItemAndGetTreasureClass	Source/D2Game/Items/Items/Drop	sourcemap	59	59	0	0.983	MATCH	2 refs unverified	133	0
 0055b030	0055b052	D2Game::ITEMS::Items::Drop::DROP_SpawnGoldOnGround	Source/D2Game/Items/Items/Drop	sourcemap	14	14	0	1.000	MATCH		34	0
 0055b060	0055b102	D2Game::ITEMS::Items::Drop::ITEM_GiveGoldOrDrop	Source/D2Game/Items/Items/Drop	sourcemap	70	70	0	1.000	MATCH		162	0
@@ -8613,7 +8613,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00565aa0	00565aa5	D2Game::PLAYER::PlayerTrade::CUBE_SpecialOutput_Unused3	Source/D2Game/Player/PlayerTrade	sourcemap	1	1	0	1.000	MATCH		5	0
 00565ab0	005665ac	D2Game::PLAYER::PlayerTrade::CUBE_GenerateOutput	Source/D2Game/Player/PlayerTrade	sourcemap	809	809	0	1.000	MATCH	4 refs unverified	2771	0
 005665b0	005665e7	D2Game::PLAYER::PlayerTrade::GetDateUnused	Source/D2Game/Player/PlayerTrade	sourcemap	19	19	0	1.000	MATCH		55	0
-005665f0	00566ae0	D2Game::PLAYER::PlayerTrade::CUBE_MatchAndExecuteRecipe	Source/D2Game/Player/PlayerTrade	sourcemap	348	366	0	0.238	OUR+18	15 table entries differ	236	166
+005665f0	00566ae0	D2Game::PLAYER::PlayerTrade::CUBE_MatchAndExecuteRecipe	Source/D2Game/Player/PlayerTrade	sourcemap	348	348	0	1.000	MATCH	13 refs unverified	1206	0
 00566ae0	00566b2d	D2Game::PLAYER::PlayerTrade::CUBE_HandleTransmuteButtonClick	Source/D2Game/Player/PlayerTrade	sourcemap	35	35	0	1.000	MATCH		77	0
 00566b30	00566be3	D2Game::PLAYER::PlayerTrade::InitCopyInventoryForTrade	Source/D2Game/Player/PlayerTrade	sourcemap	62	62	0	0.984	MATCH	1 refs unverified	179	0
 00566bf0	00566c7b	D2Game::PLAYER::PlayerTrade::PLRTRADE_FreeTradeCopyInventory	Source/D2Game/Player/PlayerTrade	sourcemap	48	48	0	1.000	MATCH		139	0
@@ -10231,7 +10231,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005b2570	005b26ff	D2Game::Monster::Create::SpawnMinions_ByPattern	Source/D2Game/Monster/Create	sourcemap	148	148	0	1.000	MATCH	2 refs unverified	399	0
 005b2700	005b2827	D2Game::Monster::Create::FindDiagonalNonCollisionCoords	Source/D2Game/Monster/Create	sourcemap	117	117	0	0.991	MATCH	2 refs unverified	284	0
 005b2830	005b29fe	D2Game::Monster::Create::MONSTER_SpawnMinionGroup	Source/D2Game/Monster/Create	sourcemap	154	154	0	0.987	MATCH	8 refs unverified	462	0
-005b2a00	005b2f14	D2Game::Monster::Create::CreateMonster	Source/D2Game/Monster/Create	sourcemap	423	432	0	0.299	OUR+9	4 table entries differ	384	512
+005b2a00	005b2f14	D2Game::Monster::Create::CreateMonster	Source/D2Game/Monster/Create	sourcemap	423	423	0	1.000	MATCH	2 refs unverified	1284	0
 005b2f20	005b2f6a	D2Game::Monster::Create::SpawnMonsterAtRoomPos	Source/D2Game/Monster/Create	sourcemap	27	27	0	1.000	MATCH		74	0
 005b2f70	005b303f	D2Game::Monster::Create::SpawnMonsterAtCoordList	Source/D2Game/Monster/Create	sourcemap	83	83	0	1.000	MATCH		207	0
 005b3040	005b308d	D2Game::Monster::Create::SpawnMonsterInRoomCoordList	Source/D2Game/Monster/Create	sourcemap	25	25	0	1.000	MATCH		77	0
@@ -11743,7 +11743,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060bd90	0060bdad	D2CMP::SRC::Codec::CODEC_RemapBytes	Source/D2CMP/Src/Codec	exact	12	12	0	1.000	MATCH		29	0
 0060bdb0	0060bf14	D2CMP::SRC::Codec::CODEC_EncodeRLE	Source/D2CMP/Src/Codec	sourcemap	129	129	0	1.000	MATCH	1 refs unverified	356	0
 0060bf20	0060bfee	D2CMP::SRC::Codec::CODEC_LoadPaletteFromFile	Source/D2CMP/Src/Codec	sourcemap	82	82	0	1.000	MATCH		206	0
-0060bff0	0060cd24	D2CMP::SRC::Codec::CODEC_DecompressAllFrames	Source/D2CMP/Src/Codec	sourcemap	891	880	0	0.180	OUR-11		583	989
+0060bff0	0060cd24	D2CMP::SRC::Codec::CODEC_DecompressAllFrames	Source/D2CMP/Src/Codec	sourcemap	891	890	0	0.989	OUR-1		3343	13
 0060cd30	0060cd4c	D2CMP::SRC::CelCmp::GFX_InitGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	28	0
 0060cd50	0060cd6b	D2CMP::SRC::CelCmp::GFX_DestroyGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 0060cd70	0060cdad	D2CMP::SRC::FindTiles::FINDTILE_ComputeHash	Source/D2CMP/Src/FindTiles	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	61	0
@@ -12438,7 +12438,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00626110	006261a3	D2Common::Stats::StatsEx::STATLIST_CopyStatPairsByStatIndex	Source/D2Common/Stats/StatsEx	sourcemap	59	59	0	1.000	MATCH		147	0
 006261b0	006261ca	D2Common::Stats::StatsEx::STATSEX_CopyStatPairsFromStatList	Source/D2Common/Stats/StatsEx	sourcemap	11	11	0	1.000	MATCH		26	0
 006261d0	00626200	D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues	Source/D2Common/Stats/StatsEx	sourcemap	19	19	0	1.000	MATCH		48	0
-00626200	006266bc	D2Common::Stats::StatsEx::STATLIST_CalcCombinedStatValue	Source/D2Common/Stats/StatsEx	sourcemap	371	379	0	0.328	OUR+8	14 table entries differ	371	359
+00626200	006266bc	D2Common::Stats::StatsEx::STATLIST_CalcCombinedStatValue	Source/D2Common/Stats/StatsEx	sourcemap	371	410	0	0.528	OUR+39	14 table entries differ	661	389
 006266c0	0062691a	D2Common::Stats::StatsEx::STATLIST_ApplyComplexStatFormula	Source/D2Common/Stats/StatsEx	sourcemap	197	197	0	1.000	MATCH	2 refs unverified	562	0
 00626920	006269e2	D2Common::Stats::StatsEx::STATLIST_PropagateStatChange	Source/D2Common/Stats/StatsEx	sourcemap	68	68	0	1.000	MATCH	2 refs unverified	194	0
 006269f0	00626bf1	D2Common::Stats::StatsEx::STATLIST_DetachAndRecalc	Source/D2Common/Stats/StatsEx	sourcemap	174	174	0	1.000	MATCH	4 refs unverified	513	0
@@ -12550,7 +12550,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00628c70	00628cc4	D2Common::ITEMS::Items::IsUnique	Source/D2Common/Items/Items	sourcemap	27	27	0	0.963	MATCH	1 refs unverified	84	0
 00628cd0	00628d24	D2Common::ITEMS::Items::IsQuestItem	Source/D2Common/Items/Items	sourcemap	27	27	0	0.963	MATCH	1 refs unverified	84	0
 00628d30	00628e66	D2Common::ITEMS::Items::ITEMS_CalcChargedSkillPriceModifier	Source/D2Common/Items/Items	sourcemap	96	96	0	1.000	MATCH	2 refs unverified	310	0
-00628e70	006292ec	D2Common::ITEMS::Items::ITEM_AddStatCostsToPrices	Source/D2Common/Items/Items	sourcemap	365	356	0	0.250	OUR-9	5 table entries differ	231	234
+00628e70	006292ec	D2Common::ITEMS::Items::ITEM_AddStatCostsToPrices	Source/D2Common/Items/Items	sourcemap	365	365	0	1.000	MATCH	1 refs unverified	1120	0
 006292f0	0062936d	D2Common::ITEMS::Items::ITEMS_AddInventoryValueToTotal	Source/D2Common/Items/Items	sourcemap	53	53	0	1.000	MATCH		125	0
 00629370	00629564	D2Common::ITEMS::Items::ITEMS_CalculateGamblePrice	Source/D2Common/Items/Items	sourcemap	168	168	0	0.994	MATCH	1 refs unverified	500	0
 00629570	006295a9	D2Common::ITEMS::Items::TXT_Items_GetMaxStack	Source/D2Common/Items/Items	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	57	0
@@ -12621,7 +12621,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0062b450	0062b4c7	D2Common::ITEMS::Items::ITEMS_SumSocketedItemStats	Source/D2Common/Items/Items	sourcemap	48	48	0	1.000	MATCH		119	0
 0062b4d0	0062b55a	D2Common::ITEMS::Items::ITEMS_CheckIfUpgradeable	Source/D2Common/Items/Items	sourcemap	49	49	0	0.980	MATCH	1 refs unverified	138	0
 0062b560	0062b5a2	D2Common::ITEMS::Items::ITEM_ValidateAndGetClass	Source/D2Common/Items/Items	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	66	0
-0062b5b0	0062ba58	D2Common::ITEMS::Items::ITEM_CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	427	0	0.314	OUR+14	6 table entries differ	417	310
+0062b5b0	0062ba58	D2Common::ITEMS::Items::ITEM_CalcRequiredLevel	Source/D2Common/Items/Items	sourcemap	413	409	0	0.397	OUR-4	5 table entries differ	492	193
 0062ba60	0062ba72	D2Common::ITEMS::Items::ITEM_GetRequiredLevel	Source/D2Common/Items/Items	sourcemap	7	7	0	1.000	MATCH		18	0
 0062ba80	0062bac5	D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
 0062bad0	0062bb15	D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_beltable	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
@@ -12665,7 +12665,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0062fdf0	0062fe5f	D2Common::ITEMS::Items::ITEMS_GetRequiredBodyType	Source/D2Common/Items/Items	sourcemap	42	42	0	1.000	MATCH	1 refs unverified	111	0
 0062fe60	0062ff65	D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost	Source/D2Common/Items/Items	sourcemap	104	104	0	1.000	MATCH		257	0
 0062ff70	0062ffeb	D2Common::ITEMS::Items::ITEM_IsActiveCharm	Source/D2Common/Items/Items	sourcemap	53	53	0	1.000	MATCH		123	0
-0062fff0	006312b0	D2Common::ITEMS::Items::SerializeComplexItem	Source/D2Common/Items/Items	sourcemap	1694	1621	0	0.554	OUR-73	19 table entries differ	2917	636
+0062fff0	006312b0	D2Common::ITEMS::Items::SerializeComplexItem	Source/D2Common/Items/Items	sourcemap	1694	1694	223	0.981	INSN_COUNT_MATCH	6 refs differ; 12 refs unverified	4684	17
 006312b0	006313db	D2Common::ITEMS::Items::SerializeItemToBitBuffer	Source/D2Common/Items/Items	sourcemap	110	110	0	0.991	MATCH	1 refs unverified	299	0
 006313e0	0063142b	D2Common::ITEMS::Items::SerializeItem	Source/D2Common/Items/Items	sourcemap	31	31	0	1.000	MATCH		75	0
 00631430	0063148f	D2Common::ITEMTBLS_CalcExpr_ParseTokenType	Source/D2Common/D2CommonRoot	sourcemap	38	38	0	1.000	MATCH		95	0
@@ -13351,7 +13351,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0064ddf0	0064de23	D2Common::Collision::AddCollision_BoundingBox1	Source/D2Common/Collisn/Collisn	sourcemap	19	19	0	1.000	MATCH		51	0
 0064de30	0064de9d	D2Common::Collision::AddCollision_Vector	Source/D2Common/Collisn/Collisn	sourcemap	44	44	0	1.000	MATCH		109	0
 0064dea0	0064e258	D2Common::Collision::GetFreeCoordinates	Source/D2Common/Collisn/Collisn	sourcemap	354	354	0	0.997	MATCH	1 refs unverified	936	0
-0064e260	0064e772	D2Common::Collision::TestCollision	Source/D2Common/Collisn/Collisn	sourcemap	439	451	0	0.369	OUR+12		416	648
+0064e260	0064e772	D2Common::Collision::TestCollision	Source/D2Common/Collisn/Collisn	sourcemap	439	439	0	1.000	MATCH		1298	0
 0064e780	0064e7a9	D2Common::Collision::GetFreeCoordinates_WithMaxDistance	Source/D2Common/Collisn/Collisn	sourcemap	20	20	0	1.000	MATCH		41	0
 0064e7b0	0064e7d7	D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms	Source/D2Common/Collisn/Collisn	sourcemap	19	19	0	1.000	MATCH		39	0
 0064e7e0	0064e807	D2Common::Collision::GetFreeCoordinates_WithIncrementValue	Source/D2Common/Collisn/Collisn	sourcemap	19	19	0	1.000	MATCH		39	0
@@ -15140,7 +15140,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006bd500	006bd593	Fog::Src::Excel::FOG_ParseStringField	Source/Fog/Src/Excel/Excel	sourcemap	51	51	0	0.980	MATCH	1 refs unverified	147	0
 006bd5a0	006bd63a	Fog::Src::Excel::FOG_ParseTxtLink	Source/Fog/Src/Excel/Excel	sourcemap	56	56	0	0.982	MATCH	1 refs unverified	154	0
 006bd640	006bd77d	Fog::Src::Excel::STRUCT_CreateBinFieldExcelAndFillData	Source/Fog/Src/Excel/Excel	sourcemap	124	124	0	0.992	MATCH	1 refs unverified	317	0
-006bd780	006be190	Fog::Src::Excel::TXT_ParseDataAndPutIntoStructure	Source/Fog/Src/Excel/Excel	sourcemap	669	682	0	0.703	OUR+13	49 table entries differ	1571	613
+006bd780	006be190	Fog::Src::Excel::TXT_ParseDataAndPutIntoStructure	Source/Fog/Src/Excel/Excel	sourcemap	669	669	0	0.999	MATCH	2 refs unverified	2274	0
 006be190	006be2f0	Fog::Src::DataArrays::FOG_FillArrayWithRandomInts	Source/Fog/Src/DataArrays	sourcemap	136	136	0	0.993	MATCH	6 refs unverified	352	0
 006be2f0	006be2f1	Fog::Src::_NullSubTrace	Source/Fog/Src/QServer/QServerLog	sourcemap	1	1	0	1.000	MATCH		1	0
 006be300	006be301	Fog::Src::QSERVER_LOG	Source/Fog/Src/QServer/QServerLog	sourcemap	1	1	0	1.000	MATCH		1	0
