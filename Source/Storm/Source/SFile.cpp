@@ -1158,13 +1158,14 @@ int32_t __stdcall SFILE_GetFileLocale(D2ArchiveStrc * pArchive) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
-    if (pArchive->nArchiveType != -1) {
+    D2MPQFileStrc* pFile = (D2MPQFileStrc*)pArchive;
+    if (pFile->hFile != INVALID_HANDLE_VALUE) {
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
 
     int32_t nLocale;
-    nLocale = *(int32_t*)(pArchive->pMpqFileRecord->szFileName + 0x10);
+    nLocale = (int32_t)pFile->pBlockEntry->dwCRC32;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
     return nLocale;
 }
@@ -1176,12 +1177,13 @@ int __stdcall SFILE_GetFilePlatform(D2ArchiveStrc * pArchive, uint32_t * pPlatfo
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
-    if (pArchive->nArchiveType != -1) {
+    D2MPQFileStrc* pFile = (D2MPQFileStrc*)pArchive;
+    if (pFile->hFile != INVALID_HANDLE_VALUE) {
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
 
-    uint32_t* pPlatform = (uint32_t*)(pArchive->pMpqFileRecord->szFileName + 0x14);
+    uint32_t* pPlatform = (uint32_t*)pFile->pBlockEntry->abMD5;
     pPlatformInfo[0] = pPlatform[0];
     pPlatformInfo[1] = pPlatform[1];
     pPlatformInfo[2] = pPlatform[2];
