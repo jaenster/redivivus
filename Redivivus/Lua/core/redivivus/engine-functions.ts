@@ -600,7 +600,7 @@ export interface NS_D2CMP_SRC_CelCmp<T extends Tier> {
     readonly "CELCMP_GetFrameDecodeHandlerForward": EngineFunction<(this: void, nGameDirection: number, nLevelOfRotation: number) => number>;
     readonly "CELCMP_GetFrameDecodeHandlerReverse": EngineFunction<(this: void, nGameDirection: number, nLevelOfRotation: number) => number>;
     readonly "CELCMP_GetPaletteShiftValue": EngineFunction<(this: void, nPaletteIndex: number, nBitsPerPixel: number, nSrcBitsPerPixel: number, bIsHigherPalette: number) => number>;
-    readonly "CELCMP_GetPixelDataFreeCallback": EngineFunction<(this: void) => P<T, "pfnCelPixelDataFree"> | undefined>;
+    readonly "CELCMP_GetPixelDataFreeCallback": EngineFunction<(this: void, pUnusedEcx: P<T, "void"> | undefined) => P<T, "pfnCelPixelDataFree"> | undefined>;
     readonly "CELCMP_InvokeFormatSpecificCleanup": EngineFunction<(this: void, pDC6: P<T, "DC6"> | undefined, pPaletteRemap: P<T, "BYTE"> | undefined) => void>;
     readonly "CELCMP_RoundUpToMultiple": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;
     readonly "CELCMP_RoundUpToMultiple_Unreferenced": EngineFunction<(this: void, nValue: number, nMultiple: number) => number>;

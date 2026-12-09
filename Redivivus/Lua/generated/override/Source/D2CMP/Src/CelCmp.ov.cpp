@@ -78,7 +78,7 @@ D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockDataPointer", ::D2CMP::SRC::C
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6DirectionCount", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_GetDC6DirectionCount, "np");
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.IMAGE_GetFramesCount", ::D2CMP::SRC::CelCmp::d2lua_ov_IMAGE_GetFramesCount, "np");
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_SetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_SetPixelDataFreeCallback, "vp");
-D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_GetPixelDataFreeCallback, "p");
+D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_GetPixelDataFreeCallback, "pp");
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.DeleteCellFile", ::D2CMP::SRC::CelCmp::d2lua_ov_DeleteCellFile, "np");
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockPixelData", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_GetDC6BlockPixelData, "pp");
 D2LUA_OV_CHECK("D2CMP.SRC.CelCmp.Unreferenced_00601b40", ::D2CMP::SRC::CelCmp::d2lua_ov_Unreferenced_00601b40, "v");
@@ -125,7 +125,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2CMP::SRC::CelCmp::d2lua_ovid_CELCMP_GetDC6DirectionCount, "D2CMP.SRC.CelCmp.CELCMP_GetDC6DirectionCount", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_GetDC6DirectionCount, 6, "np", "int"),
     D2LUA_OV(::D2CMP::SRC::CelCmp::d2lua_ovid_IMAGE_GetFramesCount, "D2CMP.SRC.CelCmp.IMAGE_GetFramesCount", ::D2CMP::SRC::CelCmp::d2lua_ov_IMAGE_GetFramesCount, 6, "np", "DC6"),
     D2LUA_OV(::D2CMP::SRC::CelCmp::d2lua_ovid_CELCMP_SetPixelDataFreeCallback, "D2CMP.SRC.CelCmp.CELCMP_SetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_SetPixelDataFreeCallback, 6, "vp", "pfnCelPixelDataFree"),
-    D2LUA_OV(::D2CMP::SRC::CelCmp::d2lua_ovid_CELCMP_GetPixelDataFreeCallback, "D2CMP.SRC.CelCmp.CELCMP_GetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_GetPixelDataFreeCallback, 6, "p", "pfnCelPixelDataFree"),
+    D2LUA_OV(::D2CMP::SRC::CelCmp::d2lua_ovid_CELCMP_GetPixelDataFreeCallback, "D2CMP.SRC.CelCmp.CELCMP_GetPixelDataFreeCallback", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_GetPixelDataFreeCallback, 6, "pp", "pfnCelPixelDataFree|void"),
     D2LUA_OV(::D2CMP::SRC::CelCmp::d2lua_ovid_DeleteCellFile, "D2CMP.SRC.CelCmp.DeleteCellFile", ::D2CMP::SRC::CelCmp::d2lua_ov_DeleteCellFile, 6, "np", "DC6"),
     D2LUA_OV(::D2CMP::SRC::CelCmp::d2lua_ovid_CELCMP_GetDC6BlockPixelData, "D2CMP.SRC.CelCmp.CELCMP_GetDC6BlockPixelData", ::D2CMP::SRC::CelCmp::d2lua_ov_CELCMP_GetDC6BlockPixelData, 6, "pp", "uint8_t|DC6Block"),
     D2LUA_OV(::D2CMP::SRC::CelCmp::d2lua_ovid_Unreferenced_00601b40, "D2CMP.SRC.CelCmp.Unreferenced_00601b40", ::D2CMP::SRC::CelCmp::d2lua_ov_Unreferenced_00601b40, 6, "v", ""),
