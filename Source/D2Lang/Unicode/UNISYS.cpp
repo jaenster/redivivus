@@ -183,77 +183,62 @@ uint16_t * __fastcall STRING_CopyWideString(uint16_t * wDestination, uint16_t * 
 }
 
 uint16_t * __fastcall UNICODE_FindSubstringNoCase(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
-    uint16_t wNeedleMapped;
-    uint16_t wNeedleMapped2;
-    int nMatchOffset;
-    uint16_t wHayMapped;
     if (!pwszHaystack || !pwszNeedle) {
       return nullptr;
     }
 
-    uint16_t wHayCur = *pwszHaystack;
-    uint16_t* pNeedleCur = (uint16_t*)pwszNeedle;
-    while (true) {
-      uint16_t wNeedleCur;
-      wNeedleCur = *pNeedleCur;
-      while (true) {
-        wHayMapped = wHayCur;
-        if ((uint16_t)wHayCur < 0x100) {
-          wHayMapped = CharacterLookupTable[(uint16_t)wHayCur];
-        }
+    // codegen-chosen: the scan characters are held in a one-field struct, so VC8 keeps them as 16-bit values
+    struct WideChar {
+      uint16_t wChar;
+    };
 
-        wNeedleMapped = wNeedleCur;
-        if ((uint16_t)wNeedleCur < 0x100) {
-          wNeedleMapped = CharacterLookupTable[(uint16_t)wNeedleCur];
-        }
+    // the haystack character is carried across passes and not reloaded after a partial match: the original's behaviour
+    WideChar wHayCur = *(WideChar*)pwszHaystack;
+    while (true) {
+      const WideChar wNeedleFirst = *(WideChar*)pwszNeedle;
+      while (true) {
+        const uint16_t wHayMapped = wHayCur.wChar < 0x100 ? CharacterLookupTable[wHayCur.wChar] : wHayCur.wChar;
+        const uint16_t wNeedleMapped = wNeedleFirst.wChar < 0x100 ? CharacterLookupTable[wNeedleFirst.wChar] : wNeedleFirst.wChar;
         if (wHayMapped == wNeedleMapped) {
           break;
         }
 
-        wHayCur = pwszHaystack[1];
-        pwszHaystack++;
-        if (wHayCur == L'\0') {
+        wHayCur = *(WideChar*)++pwszHaystack;
+        if (wHayCur.wChar == L'\0') {
           return nullptr;
         }
       }
 
-      nMatchOffset = 0;
+      int nMatchOffset = 0;
       while (true) {
-        wNeedleCur = *pwszHaystack;
-        wHayMapped = *pNeedleCur;
-        wNeedleMapped = wNeedleCur;
-        if ((uint16_t)wNeedleCur < 0x100) {
-          wNeedleMapped = CharacterLookupTable[(uint16_t)wNeedleCur];
-        }
-
-        wNeedleMapped2 = wHayMapped;
-        if ((uint16_t)wHayMapped < 0x100) {
-          wNeedleMapped2 = CharacterLookupTable[(uint16_t)wHayMapped];
-        }
-        if (wNeedleMapped != wNeedleMapped2 || wNeedleCur == L'\0') {
+        const uint16_t wHay = *pwszHaystack;
+        const uint16_t wNeedle = *pwszNeedle;
+        const uint16_t wHayMapped = wHay < 0x100 ? CharacterLookupTable[wHay] : wHay;
+        const uint16_t wNeedleMapped = wNeedle < 0x100 ? CharacterLookupTable[wNeedle] : wNeedle;
+        if (wHayMapped != wNeedleMapped || wHay == L'\0') {
           break;
         }
-        if (wHayMapped == L'\0') {
-          return pwszHaystack - nMatchOffset;
+        if (wNeedle == L'\0') {
+          // codegen-chosen: the end-of-needle exit shares the return below
+          goto found;
         }
 
-        pNeedleCur++;
         pwszHaystack++;
+        pwszNeedle++;
         nMatchOffset++;
       }
 
-      if (*pNeedleCur == L'\0') {
-        break;
+      if (*pwszNeedle == L'\0') {
+found:
+        return pwszHaystack - nMatchOffset;
       }
       if (*pwszHaystack == L'\0') {
         return nullptr;
       }
 
-      pwszHaystack += 1 - nMatchOffset;
-      pNeedleCur += -nMatchOffset;
+      pwszHaystack = pwszHaystack - nMatchOffset + 1;
+      pwszNeedle -= nMatchOffset;
     }
-
-    return pwszHaystack - nMatchOffset;
 }
 
 // 1.14d mac: 002ba152
