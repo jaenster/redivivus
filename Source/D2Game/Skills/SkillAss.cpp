@@ -733,6 +733,37 @@ static void __fastcall SKILLASS_SpawnMissileRing(uint32_t dwUnused, int32_t pUni
     }
 }
 
+// GetXPosFromDynamicPathUnit as SKILLASS_BuildSpiralMissilePath expands it: the three arms meet in one
+// result that is stored once, where the D2Common twin GetXPosFromDynamicPathUnitInline stores each arm.
+static inline int32_t GetXPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
+    int32_t nXPos;
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      nXPos = pUnit->pPath.pStaticPath->nPosX;
+    } else if (pUnit->pPath.pDynamicPath) {
+      nXPos = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
+    } else {
+      nXPos = 0;
+    }
+
+    return nXPos;
+}
+
+// GetYPosFromDynamicPathUnit in the same one-result form.
+static inline int32_t GetYPosFromDynamicPathUnitOneExit(D2UnitStrc * pUnit) {
+    int32_t nYPos;
+    eD2UnitType eUnitType = pUnit->eUnitType;
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      nYPos = pUnit->pPath.pStaticPath->nPosY;
+    } else if (pUnit->pPath.pDynamicPath) {
+      nYPos = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+    } else {
+      nYPos = 0;
+    }
+
+    return nYPos;
+}
+
 // Builds the spiral flight path for an Assassin missile unit (e.g. trap/blade projectiles). Clamps total frames to 0x4D, seeds the unit's PRNG from nParam (high word 0x29a), sets path type 10, and steps a turning angle around the unit's facing direction: each frame advances the direction by a seed-derived angle step (turn direction flips every gnSpiralMissileBaseOffset frames), looks up per-direction X/Y deltas via gnSkillAssTableIndexBySkill/OffsetBySkill, and writes the accumulated position into the dynamic path's PathPoints. Sets the final point count. Mutates pUnit->sSeed.
 // 1.14d mac: 0024e96a
 void __fastcall SKILLASS_BuildSpiralMissilePath(D2UnitStrc * pUnit, intptr_t nSeed) {
@@ -748,7 +779,6 @@ void __fastcall SKILLASS_BuildSpiralMissilePath(D2UnitStrc * pUnit, intptr_t nSe
     D2PathPointStrc* pPathPoints;
     int32_t nPosY;
     int32_t nPosX;
-    uint64_t qwSeedNext;
     D2SeedStrc sSeedNext;
     if (!pUnit) {
       return;
@@ -762,37 +792,21 @@ void __fastcall SKILLASS_BuildSpiralMissilePath(D2UnitStrc * pUnit, intptr_t nSe
     }
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    D2SeedStrc* pSeed = &pUnit->sSeed;
-    D2Common::Seed::InitSeed_Param_666(pSeed, (int32_t)nSeed);
+    D2Common::Seed::InitSeed_Param_666(&pUnit->sSeed, (int32_t)nSeed);
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 10);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, (uint8_t)nTotalFrames);
     D2Common::PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
-    eD2UnitType eUnitType = UnitGetType(pUnit);
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosX = 0;
-    }
-
-    eUnitType = UnitGetType(pUnit);
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nPosY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nPosY = 0;
-    }
+    nPosX = GetXPosFromDynamicPathUnitOneExit(pUnit);
+    nPosY = GetYPosFromDynamicPathUnitOneExit(pUnit);
 
     uint32_t nDirGfxOffset = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-    uint32_t nDirection = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), nDirGfxOffset);
-    nDirection &= 0xff;
-    qwSeedNext = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-    nSpiralTurnDir = qwSeedNext & 1 ? 0x1 : -0x1;
-    sSeedNext = D2_SEED_NEXT_VAL(qwSeedNext);
-    *pSeed = sSeedNext;
-    nSpiralAngleStep = sSeedNext.nSeedLow % 3 + gnSpiralMissileBaseOffset_b;
+    uint32_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), nDirGfxOffset);
+    D2SeedStrc* pSeed = &pUnit->sSeed;
+    sSeedNext = D2_SEED_NEXT(*pSeed);
+    nSpiralTurnDir = sSeedNext.nSeedLow & 1 ? 0x1 : -0x1;
+    pSeed->nSeedHigh = sSeedNext.nSeedHigh;
+    pSeed->nSeedLow = sSeedNext.nSeedLow;
+    nSpiralAngleStep = D2_SeedRoll(pSeed) % 3 + gnSpiralMissileBaseOffset_b;
     for (nFrameIdx = 0; nFrameIdx < nTotalFrames; nFrameIdx++) {
       uint8_t bVar1;
       nDirection += nSpiralAngleStep * nSpiralTurnDir;
@@ -803,9 +817,7 @@ void __fastcall SKILLASS_BuildSpiralMissilePath(D2UnitStrc * pUnit, intptr_t nSe
       pPathPoints[nFrameIdx].nY = (uint16_t)nPosY;
       if (!(nFrameIdx % gnSpiralMissileBaseOffset)) {
         nSpiralTurnDir = -nSpiralTurnDir;
-        sSeedNext = D2_SEED_NEXT(*pSeed);
-        *pSeed = sSeedNext;
-        nSpiralAngleStep = sSeedNext.nSeedLow % 3 + gnSpiralMissileBaseOffset_b;
+        nSpiralAngleStep = D2_SeedRoll(&pUnit->sSeed) % 3 + gnSpiralMissileBaseOffset_b;
       }
     }
 
