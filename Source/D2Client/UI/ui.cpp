@@ -3631,25 +3631,30 @@ void __stdcall DRAW_UI_DeathMessage() {
       for (int i = 0; i < _countof(wszDeathMessage); i++) {
         wszDeathMessage[i] = 0;
       }
+      // codegen-chosen: one shared draw of the first message, skipped by goto when there is none
       if (ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e8));
-        nY += 0x30;
-        D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-        int nWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDeathMessage);
-        D2Win::Src::D2WinFont::DRAW_text(wszDeathMessage, SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
-      } else if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
+      } else {
+        if (!D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldlost, 0)) {
+          goto difficulty_message;
+        }
         D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszDeathMessage, D2Lang::StrTable::strtable::GetLocaleString(0x13e6), D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_goldlost, 0));
-        nY += 0x30;
-        D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-        int nWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDeathMessage);
+      }
+      nY += 0x30;
+      D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
+      {
+        const int nWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDeathMessage);
         D2Win::Src::D2WinFont::DRAW_text(wszDeathMessage, SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
       }
 
+difficulty_message:
       if (GAME::Game::GetDificulity() > DIFFICULTY_NORMAL && !ClientModeInGame::CLIENTMODE_IsHardcoreCharacter()) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(2);
-        int nWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0x13e7));
+        const int nWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(0x13e7));
+        // codegen-chosen: the column computed before the row advances
+        const int nX = SpellSel::WindowSizeX / 2 - nWidth / 2;
         nY += 0x30;
-        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13e7), SpellSel::WindowSizeX / 2 - nWidth / 2, nY, 1, 1);
+        D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13e7), nX, nY, 1, 1);
       }
     } else {
       gbDeathMessageActive = 0;
