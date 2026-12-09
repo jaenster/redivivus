@@ -136,6 +136,7 @@
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -272,7 +273,7 @@ void __stdcall DRAW_AltItems() {
       if (pItem) {
         for (; pItem; pItem = pItem->pRoomNext , nItemSlotIdx = nDrawCount) {
           nDrawCount = nItemSlotIdx;
-          if (pItem && FlagBit_D2UnitStrc_eUnitFlagsEx_7(pItem) && pItem->eUnitType == UNIT_ITEM && nItemSlotIdx < 0x20) {
+          if (pItem && FlagBit_D2UnitStrc_eUnitFlagsEx_7(pItem) && UnitGetType(pItem) == UNIT_ITEM && nItemSlotIdx < 0x20) {
             gaGroundItemLabels[nItemSlotIdx].pItem = pItem;
             pCurrentItem = pItem;
             if (bPerspectiveActive) {
@@ -412,7 +413,7 @@ void __stdcall DRAW_AltItems() {
                     }
                   }
 
-                  pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pItem->nClassId);
+                  pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pItem));
                   if (pItemTxt->bQuest != '\0' && pItemTxt->dwCode != 0x2067656c) {
                     nColorIdx = 4;
                   }

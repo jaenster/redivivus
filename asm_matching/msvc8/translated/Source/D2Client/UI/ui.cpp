@@ -248,6 +248,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
 #include "Source/D2Launch/Src/MainMenus.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -3168,7 +3169,7 @@ int32_t __fastcall UI_GetMonsterHpBarValue(D2UnitStrc * pUnit) {
         bInteractable = FALSE;
       }
 
-      const int32_t nPetHpPercent = GAME::RosterPets::GetRosterPerHPPercent(pUnit->nUnitGUID);
+      const int32_t nPetHpPercent = GAME::RosterPets::GetRosterPerHPPercent(UnitGetId(pUnit));
       int32_t nBarValue;
       if (!bInteractable && nPetHpPercent > 0) {
         nBarValue = min(max((nPetHpPercent << 7) / 100, 2), 0x80);
@@ -3226,7 +3227,7 @@ static void UI_BuildUberBossImmunityString(D2UnitStrc * pUnit) {
     int nResist;
     uint16_t* pWszFill;
     uint16_t wszBuffer[256];
-    if (!(!pUnit || pUnit->nClassId < 0x2c0 || pUnit->nClassId > 0x2c5)) {
+    if (!(!pUnit || UnitGetClass(pUnit) < 0x2c0 || UnitGetClass(pUnit) > 0x2c5)) {
       return;
     }
 
@@ -3302,7 +3303,7 @@ void __fastcall UI_FormatItemNameWithQuality(D2UnitStrc * pUnit, uint16_t * wszT
         break;
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit));
     if (pItemTxt->bQuest && pItemTxt->dwCode != 0x2067656c) {
       nColor = 4;
     }
@@ -3385,21 +3386,21 @@ static void __stdcall UI_FormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t 
       return;
     }
 
-    nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
     int32_t nHpPercent = GAME::Roster::GetRosterPlayerHpPercent(nUnitGUID);
     *pnHpBarValue = (nHpPercent << 7) / 100;
     *pbIsPartied = 0;
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
 
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayerUnit_lcl) {
       nRoster1GUID = -1;
     } else {
-      nRoster1GUID = pPlayerUnit_lcl->nUnitGUID;
+      nRoster1GUID = UnitGetId(pPlayerUnit_lcl);
     }
 
     nLangCode = GAME::Roster::CheckRostersArePartied(nRoster1GUID, nUnitGUID);
@@ -3438,7 +3439,7 @@ static void __stdcall UI_ShowMonsterNameBar(int32_t bStoreMode, D2UnitStrc * pUn
 
 static uint32_t __stdcall UI_GetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, D2UnitStrc * pPetEntry, int32_t * pbIsPartied) {
     int nRoster1GUID;
-    DWORD nOwnerGUID = !pPetEntry ? -1 : pPetEntry->nUnitGUID;
+    DWORD nOwnerGUID = !pPetEntry ? -1 : UnitGetId(pPetEntry);
     DWORD nRosterGUID = GAME::RosterPets::GetRosterOwnerGUID(nOwnerGUID);
     if (nRosterGUID == -1) {
       return 0;
@@ -3460,7 +3461,7 @@ static uint32_t __stdcall UI_GetRosterPlayerInfoForDisplay(uint16_t * wszText, i
     if (!pPlayerUnit_lcl) {
       nRoster1GUID = -1;
     } else {
-      nRoster1GUID = pPlayerUnit_lcl->nUnitGUID;
+      nRoster1GUID = UnitGetId(pPlayerUnit_lcl);
     }
 
     uint32_t bIsPartied = GAME::Roster::CheckRostersArePartied(nRoster1GUID, nRosterGUID);
@@ -3970,7 +3971,7 @@ static D2_INLINE uint32_t UI_HandleKeyInputAndDismiss(int32_t nKeyAction, int32_
         if (!pPlayerUnit_lcl) {
           return 0;
         }
-        if (pPlayerUnit_lcl->eUnitType == UNIT_PLAYER && pPlayerUnit_lcl->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+        if (UnitGetType(pPlayerUnit_lcl) == UNIT_PLAYER && pPlayerUnit_lcl->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
           UNIT::CUnit::CUNIT_ClearDeadSetAttackable(pPlayerUnit_lcl);
           GAME::Msg::NET_D2GS_CLIENT_Send_CMD(0x41);
           bTextScrolling = ClientModeInGame::CLIENTMODE_IsHardcoreCharacter();
@@ -4088,7 +4089,7 @@ void __stdcall UI_DrawArenaKillCount() {
       return;
     }
 
-    D2RosterStrc* pRoster = GAME::Roster::GetRosterByGUID(pPlayer->nUnitGUID);
+    D2RosterStrc* pRoster = GAME::Roster::GetRosterByGUID(UnitGetId(pPlayer));
     if (!pRoster) {
       return;
     }
@@ -4239,7 +4240,7 @@ void __stdcall UI_DropCursorItemOnGround() {
       return;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, pCursorItem_lcl->nUnitGUID, pCursorItem_lcl->nUnitGUID);
+    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, UnitGetId(pCursorItem_lcl), UnitGetId(pCursorItem_lcl));
 }
 
 void __stdcall UI_CloseCurrentDialog() {
@@ -4353,7 +4354,7 @@ int UI_GoldDialogConfirmCallback() {
       if (!pPlayer) {
         nPlayerGUID = -1;
       } else {
-        nPlayerGUID = pPlayer->nUnitGUID;
+        nPlayerGUID = UnitGetId(pPlayer);
       }
 
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x50, nPlayerGUID, gnGoldDialogTransactionMode);
@@ -4691,7 +4692,7 @@ static void __stdcall DRAW_CenteredText(int32_t nFontId, int32_t nY, DWORD dwCol
 // 1.14d mac: 000f5771
 void __stdcall DRAW_MonsterUnderCursorImmunites() {
     D2UnitStrc* pSelected = GAME::Select::GetSelectedUnit();
-    if (!(pSelected && pSelected->eUnitType == UNIT_MONSTER)) {
+    if (!(pSelected && UnitGetType(pSelected) == UNIT_MONSTER)) {
       return;
     }
 
@@ -4708,7 +4709,7 @@ void __stdcall DRAW_MonsterUnderCursorImmunites() {
 
 void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
     const int32_t nFontId = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    const int nClassId = !pUnit ? -1 : pUnit->nClassId;
+    const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2MonStatsTxt* pMonStats = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
     BOOL bDead = 0;
     D2MonStats2Txt* pMonStats2;
@@ -4717,7 +4718,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
       wszNameBuf[i] = 0;
     }
     if (!(Fog::BitBuffer::gadwBitMasks[1] & pMonStats->aFlagBytes[1]) && (Fog::BitBuffer::gadwBitMasks[7] & pMonStats->aFlagBytes[1]) && pMonStats->NameStr) {
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : pUnit->nClassId);
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
       if (pMonStats2) {
         gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
       }
@@ -4765,7 +4766,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
         const int nX = ((anViewportBounds[2] + anViewportBounds[0]) >> 1) - (D2Win::Src::D2WinFont::DRAW_text0(wszNameBuf) >> 1);
         D2Win::Src::D2WinFont::D2WINFONT_SetTooltipAttributesWithCustomField(wszNameBuf, nX, 0x20, nNameColor, 0, nHpBarValue);
         if (!bDead) {
-          D2MonStatsTxt* pMonStatsLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit ? -1 : pUnit->nClassId);
+          D2MonStatsTxt* pMonStatsLine = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
           uint16_t wMonTypeStrId = 0;
           if (D2Common::Monsters::MONSTERS::IsDemon(pUnit)) {
             wMonTypeStrId = 0x275e;
@@ -4795,7 +4796,7 @@ void __fastcall DRAW_MonsterHealthBar(D2UnitStrc * pUnit) {
       gnMonsterHealthBarValue[0] = 0;
       int nInteractGuid;
       if (!npcmenu::GetInteractedUnitGuid(&nInteractGuid) && !Text::TEXT_IsScrollingTextActive()) {
-        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : pUnit->nClassId);
+        pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(!pUnit ? -1 : UnitGetClass(pUnit));
         if (pMonStats2) {
           gnMercenaryHealthBarScreenY -= pMonStats2->pixHeight;
         }
@@ -4815,7 +4816,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
       return;
     }
 
-    int nUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
+    int nUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
     if (nUnitType == UNIT_WARP && D2Common::Collision::GetCollisionDistance(pUnit, UNIT::Player::GetPlayerUnit_UI()) > 100) {
       return;
     }
@@ -4845,7 +4846,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
       gnMercenaryHealthBarScreenY = D2Common::Units::GetScreenY(pUnit) - Path::DRAW_GetWorldOffsetY();
     }
 
-    switch (pUnit->eUnitType) {
+    switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER: {
         uint16_t wszName[0x80];
         Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
@@ -4863,7 +4864,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         UI_FormatItemNameWithQuality(pUnit, nullptr, 0);
         return;
       case UNIT_MONSTER: {
-        int nClassId = pUnit->nClassId;
+        int nClassId = UnitGetClass(pUnit);
         if (nClassId != 0x1a1 && nClassId != 0x1a2) {
           if (!D2Common::Units::CheckFlags(pUnit, UNITFLAG_ISMERC)) {
             if (nClassId == 0x164) {
@@ -4916,7 +4917,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
         }
 
         uint16_t* pwszName = UNIT::CUnit::GetName(pUnit);
-        int nObjectClassId = pUnit->nClassId;
+        int nObjectClassId = UnitGetClass(pUnit);
         int nNameOffset = D2Common::Units::GetNameOffsetFromObject(pUnit);
         uint8_t nSubClass = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine((uint16_t)nObjectClassId)->SubClass;
         if (nSubClass & 4) {
@@ -4925,7 +4926,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
           D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, CLIENT_GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
           if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
             char szOwner[0x80];
-            char* pszOwnerName = GAME::Roster::GetPortalOwnerName(pUnit->nUnitGUID);
+            char* pszOwnerName = GAME::Roster::GetPortalOwnerName(UnitGetId(pUnit));
             if (pszOwnerName) {
               sprintf(szOwner, " (%s) ", pszOwnerName);
               D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPortalOwner, szOwner, 0x80);
@@ -4964,7 +4965,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
       }
       case UNIT_WARP: {
         D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-        int nWarpClassId = pUnit->nClassId;
+        int nWarpClassId = UnitGetClass(pUnit);
         eD2LevelId eDestLevel = D2Common::DUNGEON::Dungeon::GetWarpDestinationLevel(pRoom, nWarpClassId);
         D2LevelsTxt* pLevelsTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eDestLevel);
         if (!pLevelsTxt) {
@@ -5005,7 +5006,7 @@ void __stdcall DRAW_UnitUModsUnderCursor() {
     }
 
     D2UnitStrc* pUnit = GAME::Select::GetSelectedUnit();
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
 
@@ -5534,7 +5535,7 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
     switch (neD2UIvarsSetType) {
       case UI_SET:
         {
-          if (!pUnit || pUnit->eUnitType == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
+          if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
             (&Draw::GFX_bShowUIFlag.Game)[eUI] = 1;
           }
 
@@ -5548,7 +5549,7 @@ D2_INLINE DWORD __fastcall SetUIFlag(eD2UIvars eUI, eD2UIvarsSetType neD2UIvarsS
       case UI_TOGGLE:
         {
           if (pUnit) {
-            if (pUnit->eUnitType == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
+            if (UnitGetType(pUnit) == UNIT_PLAYER && (iVar1 = UNIT::CUnit::IsActive(pUnit) , !iVar1)) {
               (&Draw::GFX_bShowUIFlag.Game)[eUI] = (uint32_t)!(&Draw::GFX_bShowUIFlag.Game)[eUI];
             } else if (eUI == UI_CHATBOX) {
               Draw::GFX_bShowUIFlag.ChatInput = (BOOL)!Draw::GFX_bShowUIFlag.ChatInput;
@@ -5909,7 +5910,7 @@ void __stdcall UI_ToggleMiniPanel() {
 
     D2UnitStrc* pUnit;
     pUnit = UNIT::Player::GetPlayerUnit_UI();
-    if (!pUnit || pUnit->eUnitType == UNIT_PLAYER && (_bRegistryRead = UNIT::CUnit::IsActive(pUnit) , !_bRegistryRead)) {
+    if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (_bRegistryRead = UNIT::CUnit::IsActive(pUnit) , !_bRegistryRead)) {
       GFX_bShowUIFlag.MiniPanel = (BOOL)!GFX_bShowUIFlag.MiniPanel;
     }
     if (!bWasMiniPanelOpen) {
@@ -6032,7 +6033,7 @@ void __stdcall InitializeUI() {
         }
 
         pPlayer = UNIT::Player::GetPlayerUnit_UI();
-        if (!pPlayer || pPlayer->eUnitType == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , !bIsActive)) {
+        if (!pPlayer || UnitGetType(pPlayer) == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , !bIsActive)) {
           GFX_bShowUIFlag.Game = 1;
         }
         if (GFX_bShowUIFlag.Game) {
@@ -6080,7 +6081,7 @@ void __stdcall InitializeUI() {
           }
 
           pPlayer = UNIT::Player::GetPlayerUnit_UI();
-          if (!pPlayer || pPlayer->eUnitType == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , !bIsActive)) {
+          if (!pPlayer || UnitGetType(pPlayer) == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pPlayer) , !bIsActive)) {
             GFX_bShowUIFlag.HelpScreenRedButton = 1;
           }
           if (!bResult) {
@@ -6374,7 +6375,7 @@ void __fastcall DRAW_UI(D2GameViewStrc * pGameView) {
       } else {
         toggle_help_menu:
         pUnit = UNIT::Player::GetPlayerUnit_UI();
-        if (!pUnit || pUnit->eUnitType == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pUnit) , !bIsActive)) {
+        if (!pUnit || UnitGetType(pUnit) == UNIT_PLAYER && (bIsActive = UNIT::CUnit::IsActive(pUnit) , !bIsActive)) {
           GFX_bShowUIFlag.HelpMenu = (BOOL)!GFX_bShowUIFlag.HelpMenu;
         }
         if (!bWasHelpOpen) {

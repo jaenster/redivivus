@@ -13,6 +13,7 @@
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Game/Event.data.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -186,7 +187,7 @@ static D2TimerStrc * EVENT_AllocTimerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
     UNIT::SUnit::SetTimerListIfUnitExists(pUnit, pTimer);
     eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
 
     pTimer->eUnitType = eUnitType;
@@ -194,7 +195,7 @@ static D2TimerStrc * EVENT_AllocTimerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
 
     pTimer->nFlags &= 0xfffd;
@@ -591,7 +592,7 @@ static void __stdcall EVENT_TriggerTimerInternal(::SGAMEDATA * pGame, D2UnitStrc
     if (!pUnit) {
       eUnitType = UNIT_COUNT;
     } else {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
 
     ppTimerListHead = pGame->pTimerQueue->pTimerListByType + Dispatch::aTimerIndexUnitTypeLookupTable[eUnitType];
@@ -638,7 +639,7 @@ static void __stdcall SetEventInternal(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (nFrame <= pGame->dwGameFrame) {
       nFrame = pGame->dwGameFrame + 1;
     }
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && eTimerType == UNITEVENTCALLBACK_AITHINK) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && eTimerType == UNITEVENTCALLBACK_AITHINK) {
       BOOL eState;
       eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable);
       if (eState) {

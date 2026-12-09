@@ -238,6 +238,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
 #include "Source/D2Game/Monster/Ai/AiTactics.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game { namespace Monster { namespace AI {
 
@@ -270,7 +271,7 @@ D2UnitStrc * __fastcall MONSTERAI_TargetCallback_FindNearbyPlayer(::SGAMEDATA * 
       return nullptr;
     }
 
-    if (!MonStatsFlagBit(!pUnit ? -1 : pUnit->nClassId, interact)) {
+    if (!MonStatsFlagBit(!pUnit ? -1 : UnitGetClass(pUnit), interact)) {
       pSearchData->nBestDistance = nDistance;
       pSearchData->pBestUnit = pPlayerCandidate;
       return pPlayerCandidate;
@@ -391,7 +392,7 @@ D2_INLINE void __fastcall AITACTICS_SetPathOverrides(D2UnitStrc * pUnit, int32_t
       if (nPathType == 1) {
         nPathType = 7;
       }
-      D2UnitDataMonsterStrc* pMonsterData = pUnit && pUnit->eUnitType == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+      D2UnitDataMonsterStrc* pMonsterData = pUnit && UnitGetType(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
       D2MonsterPathParamStrc* pPathParams = pMonsterData ? pMonsterData->pPathParamOrName.pPathParam : nullptr;
       MonsterMode::MONSTERMODE_SetPathOverrides(pPathParams, nPathType, nVelocity, nSteps);
       return;
@@ -406,7 +407,7 @@ D2_INLINE void __fastcall AITACTICS_SetPathOverrides(D2UnitStrc * pUnit, int32_t
 int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t nRadius) {
     int nX;
     int nY;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -415,7 +416,7 @@ int32_t __fastcall WalkRandomOffset(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uin
       nX = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -462,7 +463,7 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, D2UnitStrc * pNpc
         if (!pNpc) {
           nUnitGUIDValue = -1;
         } else {
-          nUnitGUIDValue = pNpc->nUnitGUID;
+          nUnitGUIDValue = UnitGetId(pNpc);
         }
 
         sNpcInfoPacket.nUnitGUID = nUnitGUIDValue;
@@ -616,7 +617,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetAliveKillerUnit(::SGAMEDATA * pGame, D2Unit
       return nullptr;
     }
 
-    switch (pKillerUnit->eUnitType) {
+    switch (UnitGetType(pKillerUnit)) {
       case UNIT_PLAYER:
         {
           if (pKillerUnit->eAnimMode.ePlayerMode != Death && pKillerUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
@@ -647,14 +648,14 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_WithWander(::SGAMEDATA * pGame, D2Un
       return pFoundTarget;
     }
 
-    if (MONSTERAI_IsMonsterAttacking(pUnit) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : pUnit->nClassId, 2)) {
+    if (MONSTERAI_IsMonsterAttacking(pUnit) && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : UnitGetClass(pUnit), 2)) {
       WalkRandomOffset(pGame, pUnit, 5);
       return nullptr;
     }
 
     eD2CollisionShapeType nType = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
     int32_t nY;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -664,7 +665,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_WithWander(::SGAMEDATA * pGame, D2Un
     }
 
     int32_t nX;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -674,7 +675,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_WithWander(::SGAMEDATA * pGame, D2Un
     }
 
     if (D2Common::Collision::CheckCollision_BlockPlayer_Type(D2Common::Units::UNITS_GetRoom(pUnit), nX, nY, nType, 0x40)
-        && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(pUnit->nClassId, 2)) {
+        && D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(UnitGetClass(pUnit), 2)) {
       WalkRandomOffset(pGame, pUnit, 5);
       return nullptr;
     }
@@ -705,7 +706,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_Hidden(::SGAMEDATA * pGame, D2UnitSt
     }
 
     eD2CollisionShapeType nUnitWidth = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -714,7 +715,7 @@ D2UnitStrc * __fastcall MONSTERAI_GetTarget_Hidden(::SGAMEDATA * pGame, D2UnitSt
       nY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -792,7 +793,7 @@ D2_INLINE int32_t __fastcall StartMonsterMove(::SGAMEDATA * pGame, D2UnitStrc * 
     if (nFlags & 4) {
       GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
     }
-    if (nFlags & 1 && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
+    if (nFlags & 1 && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
       D2AiGeneralStrc* pAiGeneral = pUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.pAiGeneral;
       if (pAiGeneral) {
         SetUnsetAiFlag(pAiGeneral, 0x40, 1);
@@ -1178,7 +1179,7 @@ int __fastcall SetCombatStateAndApproachTarget(::SGAMEDATA * pGame, D2UnitStrc *
 void __fastcall MONSTERAI_CastSkillAtRandomOffset(D2UnitStrc * pUnit, int32_t nRange, eD2Skills eSkill, int32_t nSkillMode) {
     uint32_t nRandom;
     int nPos;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1189,7 +1190,7 @@ void __fastcall MONSTERAI_CastSkillAtRandomOffset(D2UnitStrc * pUnit, int32_t nR
 
     uint32_t nDiameter = nRange * 2;
     nRandom = D2_SeedRollLimited(&pUnit->sSeed, nDiameter);
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nTargetX = nRandom - nRange + nPos;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPos = pUnit->pPath.pStaticPath->nPosY;

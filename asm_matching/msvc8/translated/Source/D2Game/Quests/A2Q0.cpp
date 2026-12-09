@@ -5,6 +5,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -36,7 +37,7 @@ void __fastcall Q08_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       }
     } else if (nNPCNo == 0xf4 && nMessageIndex == 0x7d) {
       D2QuestDataA2Q0Strc* pQuestDataEx = pQuestData->pQuestSpecificData.pA2Q0; // steer-ok: the original loads pQuestSpecificData before the GUID null test
-      QUESTGUID_AddPlayerToList(&pQuestDataEx->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+      QUESTGUID_AddPlayerToList(&pQuestDataEx->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
       return;
     }
 }
@@ -50,7 +51,7 @@ void __fastcall Q08_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
@@ -73,7 +74,7 @@ void __fastcall Q08_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
         if (!pQuestArgs->pPlayer) {
           nPlayerGUID = -1;
         } else {
-          nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+          nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
         }
 
         BVar1 = QUESTGUID_SearchForValueInIntArray32(&pA2Q0Data->sQuestGUID, nPlayerGUID);
@@ -110,7 +111,7 @@ bool __fastcall Q08_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 // 1.14d mac: 0022202f
 void __fastcall Q08_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA2Q0Strc* t2_c0 = pQuestData->pQuestSpecificData.pA2Q0;
-    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // A2Q0 QUEST_SpokeToJerhyn — state-handler 0x0d (re-sync on join/refresh). If SpokeToJerhyn is already Completed for this difficulty, re-broadcast JustCompleted so the Warriv->Act3 travel option is (re)opened for the player.

@@ -11,6 +11,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -115,7 +116,7 @@ BOOL __fastcall Q20_PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // target 0xff (Khalim/orb NPC path): consumes the field_0x07 trigger, sets field_0x06 (orb ready).
 // 1.14d mac: 0022f610
 void __fastcall Q20_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    int32_t nTargetClassId = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
+    int32_t nTargetClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     D2QuestDataA2Q3Strc* pA3Q3Data = (D2QuestDataA2Q3Strc*)pQuestData->pQuestSpecificData.pA2Q3;
     if ((short int)nTargetClassId == 0xfd) {
       if (pA3Q3Data->bDarknessTimerArmed == 1) {
@@ -252,10 +253,10 @@ void __fastcall Q20_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nNPCClassId = -1;
     } else {
-      nNPCClassId = pQuestArgs->pTarget->nClassId;
+      nNPCClassId = UnitGetClass(pQuestArgs->pTarget);
     }
     if (bCompleted == 1) {
-      if (QUEST_HasPlayerParticipated(pQuestData, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID)) {
+      if (QUEST_HasPlayerParticipated(pQuestData, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer))) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 4);
       }
       return;
@@ -580,7 +581,7 @@ void __fastcall Q20_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       }
     }
 
-    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, pPlayerData->nUnitGUID);
+    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, UnitGetId(pPlayerData));
 }
 
 // A3Q3 \"Khalim's Will\" — item-acquired callback (slot 4). Fires when the player picks up / transmutes the Khalim's Will item (code 0x20333367 / \"ginbinn\"). During active play: broadcasts quest states 4 then 3 (log steps), latches Step0x09 on first pickup and plays the acquire sound (event 0x41), and sets nStateFlag=4. Always finishes by iterating all players through Q20_PlayerUpdateBladeState to refresh quest-log steps.
@@ -595,7 +596,7 @@ void __fastcall Q20_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2Ques
     if (!pQuestArgs->pTarget) {
       nItemClassId = -1;
     } else {
-      nItemClassId = pQuestArgs->pTarget->nClassId;
+      nItemClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     D2ItemsTxt* pDVar2 = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -807,7 +808,7 @@ static void Q20_SpawnUniqueSerpent(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Qu
     if (pSerpentUnit) {
       pA3Q3Data->bSerpentArrived = false;
       pA3Q3Data->bCanDropBlade = true;
-      pA3Q3Data->nSerpentUnitGUID = pSerpentUnit->nUnitGUID;
+      pA3Q3Data->nSerpentUnitGUID = UnitGetId(pSerpentUnit);
     }
 
     pA3Q3Data->nBladeGivenFlag = '\0';
@@ -990,7 +991,7 @@ void __fastcall Unreferenced_005b9c80(D2QuestDataStrc * pQuestData, D2UnitStrc *
     if (!pUnit) {
       iVar2 = -1;
     } else {
-      iVar2 = pUnit->nUnitGUID;
+      iVar2 = UnitGetId(pUnit);
     }
     if (pDVar1->sQuestGUID.aPlayerGUID[4] != iVar2) {
       return;
@@ -1034,7 +1035,7 @@ void __fastcall Q20_ActivateSerpentObject(::SGAMEDATA * pGame) {
     }
 
     D2Common::Units::ChangeAnimMode(pSerpentObj, 1);
-    int t2_c0 = pSerpentObj->nClassId;
+    int t2_c0 = UnitGetClass(pSerpentObj);
     D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c0);
     GAME::Event::SetEvent(pGame, pSerpentObj, 1, (pObjTxt->FrameCnt[1] >> 8) + 1 + pGame->dwGameFrame, 0, 0);
     pA2Q3Data->nQuestStage = 2;
@@ -1055,7 +1056,7 @@ void __fastcall Objects_InitFn39_GidbinnAltar(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pA1Q1Data->nSerpentObjectGUID = nObjectGUID;

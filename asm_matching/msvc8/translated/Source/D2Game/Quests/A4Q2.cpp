@@ -19,6 +19,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A4Q1.h"
 #include "Source/D2Game/Quests/A4Q3.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -254,7 +255,7 @@ void __fastcall Q27_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     BOOL bStep0x07 = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TerrorsEnd, QUESTSTATE_Step0x07);
@@ -618,7 +619,7 @@ void __fastcall Q27_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
 // [A4Q3 Terror's End] Talk-to-Tyrael handler (callback slot 0x02). When talking to Tyrael (0x16f): if bTyraelTalked, transition quest to RewardAwaits (state 1) via broadcast and clear the flag; in expansion, if bExpansionPortalCheck set and portal not yet spawned, spawn the Pandemonium portal.
 // 1.14d mac: 00236d73
 void __fastcall Q27_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0x16f)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x16f)) {
       return;
     }
 
@@ -808,7 +809,7 @@ static void __stdcall Q27_ActivateAllSealsKillChaos(D2QuestDataA4Q2Strc * pQuest
         pNextUnit = pRoom->pUnitList;
         while (pUnit = pNextUnit) {
           pNextUnit = pUnit->pRoomNext;
-          if (pUnit->eUnitType == UNIT_MONSTER && pUnit->nClassId != 0xf3) {
+          if (UnitGetType(pUnit) == UNIT_MONSTER && UnitGetClass(pUnit) != 0xf3) {
             bMonDead = UNIT::SUnit::CheckForModeZeroDeath(pUnit);
             if (!bMonDead) {
               nMonAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
@@ -952,7 +953,7 @@ void __fastcall Objects_InitFn55_DiabloStartPoint(D2ObjectInitFnArg * pInitArg) 
     if (!pInitArg->pObject) {
       nSealObjectId = -1;
     } else {
-      nSealObjectId = pInitArg->pObject->nUnitGUID;
+      nSealObjectId = UnitGetId(pInitArg->pObject);
     }
 
     pQuestSpecificData->nSealObjectGUID = nSealObjectId;
@@ -999,7 +1000,7 @@ BOOL __fastcall OBJOP_A4Q2_DiabloSealActivateKillChaos(D2ObjectOperateFnArg * pO
       if (pQuestData) {
         pVictim = pOperation->sArg.pVictim;
         D2QuestDataA4Q2Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q2;
-        switch (!pVictim ? -1 : pVictim->nClassId) {
+        switch (!pVictim ? -1 : UnitGetClass(pVictim)) {
           case 0x188:
             pQuestSpecificData->abSealActivated[0] = 1;
           break;

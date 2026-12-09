@@ -24,6 +24,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -354,12 +355,12 @@ BOOL __fastcall Skills_CltStFunc_SetupHolyChargeMovement(D2UnitStrc * pUnit, eD2
     int32_t nVelocity = 0x100;
     D2Common::Skills::SKILL_SetParam4(pSkill, 7);
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
-      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pUnit->nClassId);
+      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pUnit));
       if (pCharStatsTxt) {
         nVelocity = pCharStatsTxt->RunVelocity << 8;
       }
     } else {
-      int32_t nClassId = pUnit->nClassId;
+      int32_t nClassId = UnitGetClass(pUnit);
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
       if (pMonStatsTxt) {
         nVelocity = pMonStatsTxt->Run << 8;
@@ -432,7 +433,7 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Charge(D2UnitStrc * pUnit, eD2Skills eSkill
     }
 
     int32_t nEventFrame = SKILL_GetSequenceEventFrame(pUnit);
-    if (!pUnit || pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER || pUnit->nActionFrame != 3) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER || pUnit->nActionFrame != 3) {
       int32_t pSavedTarget;
       pCurrentTarget = 0;
       eUnitType = D2Common::Skills::SKILL_GetParam1(pSkill);
@@ -463,7 +464,7 @@ BOOL __fastcall Skills_CltDoFunc_Pal_Charge(D2UnitStrc * pUnit, eD2Skills eSkill
           }
 
           D2Common::Skills::SKILL_SetFlags(pSkill, 0);
-          if (pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+          if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
             nFrameRate = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseId(pUnit);
             nFrameRate = D2Common::DATATBLS::MonsterTbls::ValidateClassId(nFrameRate);
             switch (nFrameRate) {

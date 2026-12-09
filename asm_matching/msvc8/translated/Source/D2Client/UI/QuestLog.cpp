@@ -34,6 +34,7 @@
 #include "Source/D2Client/Game/Game.data.h"
 #include "Source/D2Client/UI/QuestLog.data.h"
 #include "Source/D2Client/UI/ui.data.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1840,7 +1841,7 @@ void __fastcall QUESTLOG_SelectQuestByIndex(int32_t nQuestId) {
 
 // 1.14d mac: 000d8b98
 void __fastcall QUESTLOG_ClearMissileFlagCb_Missile146(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->nClassId == 0x92)) {
+    if (!(pUnit && UnitGetClass(pUnit) == 0x92)) {
       return;
     }
 
@@ -1849,7 +1850,7 @@ void __fastcall QUESTLOG_ClearMissileFlagCb_Missile146(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 000d8bb4
 void __fastcall QUESTLOG_ClearMissileFlagCb_Missile527(D2UnitStrc * pUnit) {
-    if (!(pUnit && pUnit->nClassId == 0x20f)) {
+    if (!(pUnit && UnitGetClass(pUnit) == 0x20f)) {
       return;
     }
 
@@ -2130,7 +2131,7 @@ void __fastcall QUESTLOG_SpawnZooDummyMonsters(int32_t nSpawnX, int32_t nSpawnY)
       if (!pMonster) {
         nMonsterGUID = -1;
       } else {
-        nMonsterGUID = pMonster->nUnitGUID;
+        nMonsterGUID = UnitGetId(pMonster);
       }
 
       gQuestLog.nZooMonsterGUID = nMonsterGUID;

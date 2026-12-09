@@ -237,6 +237,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game { namespace Monster { namespace AI {
 
@@ -286,8 +287,8 @@ BOOL __fastcall AI_Monster_FindAndTargetCorpse(::SGAMEDATA * pGame, D2UnitStrc *
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
     if (peUnitType) {
-      *peUnitType = pTargetUnit->eUnitType;
-      *pTargetGUID = pTargetUnit->nUnitGUID;
+      *peUnitType = UnitGetType(pTargetUnit);
+      *pTargetGUID = UnitGetId(pTargetUnit);
     }
 
     return 1;
@@ -342,8 +343,8 @@ int32_t __fastcall AI_Monster_CastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStr
       case 1:
         D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pUnit);
         if (peUnitType) {
-          *peUnitType = pUnit->eUnitType;
-          *pTargetGUID = pUnit->nUnitGUID;
+          *peUnitType = UnitGetType(pUnit);
+          *pTargetGUID = UnitGetId(pUnit);
         }
         break;
       case 2:
@@ -426,8 +427,8 @@ BOOL __fastcall SKILL_CastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int
       }
 
       if (nTarget == UNIT_COUNT) {
-        nPacketUnitType = pTargetUnit->eUnitType;
-        nTargetGUID = pTargetUnit->nUnitGUID;
+        nPacketUnitType = UnitGetType(pTargetUnit);
+        nTargetGUID = UnitGetId(pTargetUnit);
       } else {
         nPacketUnitType = nTarget;
         nTargetGUID = nOutGUID;

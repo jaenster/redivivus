@@ -14,6 +14,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -36,14 +37,14 @@ void __fastcall Q40_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nMonStatsId = ~MonsterUnitSkeleton1;
     } else {
-      nMonStatsId = pQuestArgs->pTarget->nClassId;
+      nMonStatsId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     D2UnitStrc* pUnit = pQuestArgs->pPlayer;
     if (!pUnit) {
       nPlayerClassId = -1;
     } else {
-      nPlayerClassId = pUnit->nClassId;
+      nPlayerClassId = UnitGetClass(pUnit);
     }
 
     int nGossipMsgAlt = 7;
@@ -175,7 +176,7 @@ void __fastcall Objects_InitFn66_DrehyaStartInTown(D2ObjectInitFnArg * pInitArg)
       if (!pInitArg->pObject) {
         nObjectGUID = -1;
       } else {
-        nObjectGUID = pInitArg->pObject->nUnitGUID;
+        nObjectGUID = UnitGetId(pInitArg->pObject);
       }
 
       pQuestSpecificA1Q4->nPresetObjectGUID = nObjectGUID;

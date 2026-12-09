@@ -15,6 +15,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -104,7 +105,7 @@ static uint32_t __stdcall SKILLSNEC_CltSetBoneWallGfx(eD2Skills eSkill, int32_t 
       return 0;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -113,7 +114,7 @@ static uint32_t __stdcall SKILLSNEC_CltSetBoneWallGfx(eD2Skills eSkill, int32_t 
       nPos = 0;
     }
     int nDeltaX = nTargetX - nPos;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPos = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -127,7 +128,7 @@ static uint32_t __stdcall SKILLSNEC_CltSetBoneWallGfx(eD2Skills eSkill, int32_t 
       nDist = 1;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPos = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -136,7 +137,7 @@ static uint32_t __stdcall SKILLSNEC_CltSetBoneWallGfx(eD2Skills eSkill, int32_t 
       nPos = 0;
     }
     int nX = nDeltaX * 2 / nDist + nPos;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nUnitPosY;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPosY = pUnit->pPath.pStaticPath->nPosY;
@@ -261,7 +262,7 @@ BOOL __fastcall Skills_CltStFunc_CheckSelectableCorpseSetParams(D2UnitStrc * pUn
       }
     }
 
-    eD2UnitType eTargetType = pTarget->eUnitType;
+    eD2UnitType eTargetType = UnitGetType(pTarget);
     if (eTargetType == UNIT_OBJECT || (int)eTargetType > 3 && (int)eTargetType <= 5) {
       nTargetPos = pTarget->pPath.pStaticPath->nPosX;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -271,7 +272,7 @@ BOOL __fastcall Skills_CltStFunc_CheckSelectableCorpseSetParams(D2UnitStrc * pUn
     }
 
     D2Common::Skills::SKILL_SetParam1(pSkill, nTargetPos);
-    eTargetType = pTarget->eUnitType;
+    eTargetType = UnitGetType(pTarget);
     if (eTargetType == UNIT_OBJECT || (int)eTargetType > 3 && (int)eTargetType <= 5) {
       nTargetPos = pTarget->pPath.pStaticPath->nPosY;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -489,11 +490,11 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetIsUnclaimedGroundItem(D2UnitStrc * p
     if (!pTargetItem) {
       return 0;
     }
-    if (pTargetItem->eUnitType != UNIT_ITEM) {
+    if (UnitGetType(pTargetItem) != UNIT_ITEM) {
       return 0;
     }
 
-    uint32_t nItemBitField = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(pTargetItem->nClassId);
+    uint32_t nItemBitField = D2Common::ITEMS::Items::TXT_Items_GetBitFieldAnd0x02(UnitGetClass(pTargetItem));
     if (!nItemBitField) {
       return 0;
     }
@@ -520,11 +521,11 @@ D2UnitStrc * __fastcall Unreferenced_004f3fb0(D2UnitStrc * pUnit) {
     if (!pUnit_00) {
       return nullptr;
     }
-    if (pUnit_00->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnit_00) != UNIT_MONSTER) {
       return nullptr;
     }
 
-    BOOL BVar1 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pUnit_00->nClassId, TXTMonStats2Field0x04DWORD_ns::revive);
+    BOOL BVar1 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pUnit_00), TXTMonStats2Field0x04DWORD_ns::revive);
     if (!BVar1) {
       return nullptr;
     }
@@ -547,11 +548,11 @@ BOOL __fastcall Skills_CltStFunc_SelectReviveMissileByMonsterSize(D2UnitStrc * p
     }
 
     D2UnitStrc* pCorpse = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if ((pCorpse ? pCorpse->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pCorpse ? UnitGetType(pCorpse) : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
 
-    BOOL bCanRevive = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pCorpse->nClassId, TXTMonStats2Field0x04DWORD_ns::revive);
+    BOOL bCanRevive = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pCorpse), TXTMonStats2Field0x04DWORD_ns::revive);
     if (!bCanRevive) {
       return 0;
     }
@@ -566,7 +567,7 @@ BOOL __fastcall Skills_CltStFunc_SelectReviveMissileByMonsterSize(D2UnitStrc * p
       return 0;
     }
 
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pCorpse->nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pCorpse));
     if (!pMonStats2) {
       return 0;
     }

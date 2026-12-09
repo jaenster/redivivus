@@ -7,6 +7,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -94,7 +95,7 @@ static bool __stdcall Q34_SpawnNihlathakPortal(D2QuestDataStrc * pQuestData, D2U
       return false;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -103,7 +104,7 @@ static bool __stdcall Q34_SpawnNihlathakPortal(D2QuestDataStrc * pQuestData, D2U
       nPosY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -131,7 +132,7 @@ static bool __stdcall Q34_SpawnNihlathakPortal(D2QuestDataStrc * pQuestData, D2U
 // A5Q4 (Betrayal of Harrogath) quest-state-2 NPC callback. Fires when the target is Nihlathak (classId 0x200). If group0 prisoners are freed: clears eFlags, calls QUEST_SetStateAndBroadcast to state 1 via Q34_NotifyQuestState, clears group0 flag. If group1 freed but group2 not: inlines Q34_SpawnNihlathakPortal — spawns a portal to LEVEL_NihlathaksTemple (objectClass 0x3c) near Nihlathak's position (+10x, +5y), and advances group1->group2 on success.
 // 1.14d mac: 0024029f
 void __fastcall Q34_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if ((uint16_t)(pQuestArgs->pTarget ? pQuestArgs->pTarget->nClassId : -1) != 0x200) {
+    if ((uint16_t)(pQuestArgs->pTarget ? UnitGetClass(pQuestArgs->pTarget) : -1) != 0x200) {
       return;
     }
 
@@ -274,7 +275,7 @@ void __fastcall Q34_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_PrisonOfIce, QUESTSTATE_Completed);
@@ -309,7 +310,7 @@ void __fastcall Q34_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       if (!pQuestArgs->pPlayer) {
         nPlayerGUID = -1;
       } else {
-        nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+        nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
       }
 
       bIsJustCompleted = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
@@ -329,10 +330,10 @@ void __fastcall Q34_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 // Q34_Callback_10 (Betrayal of Harrogath). Player-leave cleanup. Removes the departing player's GUID from both the quest's GUID list and the A5Q4 specific-data GUID list. No QuestRecord access.
 // 1.14d mac: 0023fe1c
 void __fastcall Q34_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
     QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, nPlayerGUID);
     D2QuestDataA5Q4Strc* t2_c0 = pQuestData->pQuestSpecificData.pA5Q4;
-    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // Q34_CheckNearNihlathak (Betrayal of Harrogath). Per-player proximity check: if the player's room (or an adjacent room) is the stored Nihlathak room AND Prison of Ice is done AND Betrayal not yet complete/reward, sets the player's RewardAwaits + JustCompleted bits — i.e. completes the quest when a player is near the dying/dead Nihlathak. Skipped if CannotComplete or already Completed.
@@ -765,7 +766,7 @@ void __fastcall Q34_NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       return;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -774,7 +775,7 @@ void __fastcall Q34_NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       nUnitPosY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {

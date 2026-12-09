@@ -25,6 +25,7 @@
 #include "Source/D2Common/Skills/Skills.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -300,14 +301,14 @@ BOOL __fastcall SKILLAMA_SrvStFn37_MultiStrike(::SGAMEDATA * pGame, D2UnitStrc *
     D2Common::Skills::SKILL_SetParam1(pSkill, nMeleeRangePlusFour);
     eD2UnitType eTargetType = UNIT_COUNT;
     if (pTarget) {
-      eTargetType = pTarget->eUnitType;
+      eTargetType = UnitGetType(pTarget);
     }
 
     D2Common::Skills::SKILL_SetParam2(pSkill, eTargetType);
     if (!pTarget) {
       nStoredGUID = -1;
     } else {
-      nStoredGUID = pTarget->nUnitGUID;
+      nStoredGUID = UnitGetId(pTarget);
     }
 
     D2Common::Skills::SKILL_SetParam3(pSkill, nStoredGUID);
@@ -414,7 +415,7 @@ BOOL __fastcall Skills_SrvDoFunc_007_Jab(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     }
 
     memset(&sDamage, 0, sizeof(sDamage));
-    int nUnitType = !pUnit ? 6 : pUnit->eUnitType;
+    int nUnitType = !pUnit ? 6 : UnitGetType(pUnit);
     uint32_t nToHitBonusExtra = D2Common::Skills::SKILLS_CalcToHit(pUnit, eSkill, nSkillLvl);
     if (nUnitType == 1) {
       Monsters::MONSTER_RecalculateCombatStats(pUnit, eD2MonsterAnimMode_ns::Skill1);
@@ -465,7 +466,7 @@ BOOL __fastcall Skills_SrvDoFunc_008_MultipleShot(::SGAMEDATA * pGame, D2UnitStr
     BOOL bHasTargetPos = SkillsServer::SKILLS_GetTargetOrCursorPos(pGame, pUnit, &nTargetX, &nTargetY);
     if (bHasTargetPos) {
       eD2Skills nArrowSpread = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-      eD2UnitType eUnitType = pUnit->eUnitType;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nDirX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -475,7 +476,7 @@ BOOL __fastcall Skills_SrvDoFunc_008_MultipleShot(::SGAMEDATA * pGame, D2UnitStr
       }
 
       nDirX = nTargetX - nDirX;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nDirY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -803,7 +804,7 @@ BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitS
         if (!pNextTarget) {
           nHitResult = -1;
         } else {
-          nHitResult = pNextTarget->nUnitGUID;
+          nHitResult = UnitGetId(pNextTarget);
         }
 
         pNextTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nHitResult, nullptr);
@@ -838,8 +839,8 @@ BOOL __fastcall Skills_SrvDoFunc_014_LightningStrike(::SGAMEDATA * pGame, D2Unit
 
     UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     int32_t nSearchRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-    uint32_t nAfterGUID = pTarget->nUnitGUID;
-    eD2UnitType eUnitType = pTarget->eUnitType;
+    uint32_t nAfterGUID = UnitGetId(pTarget);
+    eD2UnitType eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetY = pTarget->pPath.pStaticPath->nPosY;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -848,7 +849,7 @@ BOOL __fastcall Skills_SrvDoFunc_014_LightningStrike(::SGAMEDATA * pGame, D2Unit
       nTargetY = 0;
     }
 
-    eUnitType = pTarget->eUnitType;
+    eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetX = pTarget->pPath.pStaticPath->nPosX;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -948,7 +949,7 @@ BOOL __fastcall Skills_SrvDoFunc_016_SummonValkyrie(::SGAMEDATA * pGame, D2UnitS
     if (!pUnit) {
       return 0;
     }
-    if (pUnit->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pUnit) != UNIT_PLAYER) {
       return 0;
     }
 

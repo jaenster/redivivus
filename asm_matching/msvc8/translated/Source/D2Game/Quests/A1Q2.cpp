@@ -7,6 +7,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -112,7 +113,7 @@ BOOL __fastcall Q02_SyncQuestStepToPlayer(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // re-syncs every player's quest step (Q02_SyncQuestStepToPlayer).
 // 1.14d mac: 00218cf3
 void __fastcall Q02_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0x96)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x96)) {
       return;
     }
 
@@ -179,7 +180,7 @@ void __fastcall Q02_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     if (!pQuestArgs->pPlayer) {
       nLine = -1;
     } else {
-      nLine = pQuestArgs->pPlayer->nUnitGUID;
+      nLine = UnitGetId(pQuestArgs->pPlayer);
     }
 
     QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nLine);
@@ -201,7 +202,7 @@ void __fastcall Q02_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     static int32_t gdwQuestCallbackAddressQ38[6] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4 }; D2_STATIC_GUARD(gdwQuestCallbackAddressQ38, "D2Game::Quests::QUESTS::A1Q2::Q02_Callback00_NpcActivate::gdwQuestCallbackAddressQ38");
 
     int32_t nPlayerId;
-    int32_t iTargetId = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
+    int32_t iTargetId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
     BOOL bQuestState0 = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Completed);
@@ -213,7 +214,7 @@ void __fastcall Q02_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pPlayer) {
       nPlayerId = -1;
     } else {
-      nPlayerId = pQuestArgs->pPlayer->nUnitGUID;
+      nPlayerId = UnitGetId(pQuestArgs->pPlayer);
     }
 
     bQuestState1 = QUEST_HasPlayerParticipated(pQuestData, nPlayerId);
@@ -247,7 +248,7 @@ uint8_t __fastcall Q02_TimerNotifyCompletion(::SGAMEDATA * pGame, D2QuestDataStr
 // (QUESTGUID_RemovePlayerFromList); uses -1 when no player unit is present.
 // 1.14d mac: 00218cc4
 void __fastcall Q02_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // A1Q2 reward-eligibility setter (Sisters' Burial Grounds), iterated over players
@@ -442,7 +443,7 @@ void __fastcall Q02_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     if (!pQuestArgs->pTarget) {
       nTargetGUID = -1;
     } else {
-      nTargetGUID = pQuestArgs->pTarget->nUnitGUID;
+      nTargetGUID = UnitGetId(pQuestArgs->pTarget);
     }
 
     pQuestSpecific->nBloodRavenGUID = nTargetGUID;

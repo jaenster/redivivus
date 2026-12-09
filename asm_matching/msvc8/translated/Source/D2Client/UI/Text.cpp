@@ -48,6 +48,7 @@
 #include "Source/MacSpecific/Source/MacShell/MacShell.h"
 #endif
 #include "Source/D2Client/UI/UIWidgetClasses.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -2638,7 +2639,7 @@ void __stdcall TEXT_OnClickCloseNpcDialog(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000ef7e0
 void __fastcall TEXT_SetNpcMenuSelection(D2UnitStrc * pUnit) {
     if (pUnit) {
-      gTextState.nTextNpcMenuIndex = pUnit->nUnitGUID;
+      gTextState.nTextNpcMenuIndex = UnitGetId(pUnit);
       gTextState.bTextNpcMenuSelection = 1;
       return;
     }
@@ -3286,7 +3287,7 @@ static BOOL TEXT_FormatEventMessage(D2Packet0x5aEventStructure * pEventData, uin
     }
 
     if (pPlayer) {
-      int nPlayerGUID = pPlayer->nUnitGUID;
+      int nPlayerGUID = UnitGetId(pPlayer);
       if (UNIT::PlayerList::GetFlag(nPlayerGUID, GAME::Roster::GetRosterGUID(pRoster), 4)) {
         return 0;
       }
@@ -3577,7 +3578,7 @@ void __fastcall TEXT_ProcessChatMessage(MessageStrc * pMessage) {
 
     D2UnitStrc* unit = UNIT::CUnit::UNITS_FindClientSideUnit(pMessage->id, (eD2UnitType)pMessage->entityType);
     memset(szNameBuf, 0, 17 * sizeof(szNameBuf[0]));
-    if (unit && unit->eUnitType == UNIT_PLAYER || pMessage->name[0] != '\0') {
+    if (unit && UnitGetType(unit) == UNIT_PLAYER || pMessage->name[0] != '\0') {
       ::IgnoreList* pIgnoreList;
       nMaxName = 0x11;
       if (unit) {
@@ -6114,7 +6115,7 @@ void __fastcall TEXT_OpenQuestScroll(D2UnitStrc * pUnit, D2ItemsTxt * pTextBlock
       if (!pUnit) {
         nUnitId = -1;
       } else {
-        nUnitId = pUnit->nUnitGUID;
+        nUnitId = UnitGetId(pUnit);
       }
 
       GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x3e, nUnitId);
@@ -6210,7 +6211,7 @@ void __fastcall TEXT_SetUnitOverheadFromSoundTable(D2UnitStrc * pUnitAnim, uint3
     if (!((int)nLanguageCode >= 6 && ((int)nLanguageCode <= 7 || nLanguageCode == 9) && nSoundId - 0xb76 <= 0x6ba)) {
       return;
     }
-    if (pUnitAnim->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnitAnim) == UNIT_PLAYER) {
       uint32_t dwScratch;
       D2SoundStringKeyStrc* pKeys = gnTextAnimState[GetClassIdInline(pUnitAnim)];
       for (nTableIdx = 0; nTableIdx < 0x4a; nTableIdx++) {
@@ -6224,7 +6225,7 @@ void __fastcall TEXT_SetUnitOverheadFromSoundTable(D2UnitStrc * pUnitAnim, uint3
 
       return;
     }
-    if (pUnitAnim->eUnitType != UNIT_MONSTER) {
+    if (UnitGetType(pUnitAnim) != UNIT_MONSTER) {
       return;
     }
 
@@ -6881,7 +6882,7 @@ void __fastcall TEXT_ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId,
       }
 
       gTextState.nTextNpcInteractGuid = 1;
-      gTextState.nTextNpcGuid = pUnit->nUnitGUID;
+      gTextState.nTextNpcGuid = UnitGetId(pUnit);
     }
 
     TEXT_SetTextBoxExclusionRect();

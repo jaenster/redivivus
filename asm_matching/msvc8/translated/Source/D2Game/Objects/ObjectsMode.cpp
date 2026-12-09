@@ -178,6 +178,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Player/PlayerMsg.inline.h"
 #include "Source/D2Game/Objects/ObjectsMode.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -335,7 +336,7 @@ namespace D2Game { namespace Objects { namespace ObjectsMode {
 // 1.14d mac: 001eedfd
 void __fastcall OBJMODE_UpdateDayNightState(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     const uint16_t nAnimMode = (uint16_t)GetAnimModeInline(pUnit);
-    if (pUnit && pUnit->nClassId == 399) {
+    if (pUnit && UnitGetClass(pUnit) == 399) {
       switch (nAnimMode) {
         case eD2ObjectAnimMode_ns::Neutral:
         case Opened:
@@ -411,7 +412,7 @@ void __fastcall OBJMODE_OpenObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+    D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pUnit));
     if (!pObjTxt->Mode[2]) {
       return;
     }
@@ -507,13 +508,13 @@ static void __stdcall OBJMODE_TriggerProximityEffect(::SGAMEDATA * pGame, D2Unit
     if (!pUnit) {
       nClassIdOrDist = -1;
     } else {
-      nClassIdOrDist = pUnit->nClassId;
+      nClassIdOrDist = UnitGetClass(pUnit);
     }
 
     D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassIdOrDist);
     D2Common::Units::GetCoords(pUnit, &ptUnitCoords);
     for (pTarget = pRoom->pUnitList; pTarget; pTarget = pTarget->pRoomNext) {
-      const eD2UnitType eType = pTarget ? pTarget->eUnitType : UNIT_COUNT;
+      const eD2UnitType eType = pTarget ? UnitGetType(pTarget) : UNIT_COUNT;
       const int nMode = pTarget ? (int)pTarget->eAnimMode.ePlayerMode : 0;
       if (eType == UNIT_PLAYER && nMode != eD2PlayerAnimMode_ns::Dead && D2Common::Collision::GetCollisionDistance(pUnit, pTarget) <= pObjTxt->Parm[0] + 1) {
         Monster::AI::MONSTERAI_CalculateCounterAttackDamage(pGame, pUnit, pTarget, 1);
@@ -912,7 +913,7 @@ BOOL __fastcall OBJOP_UseStairway(D2ObjectOperateFnArg * pOperation) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40e);
               exit(-1);
             }
-            if (pWarpUnit->eUnitType == UNIT_WARP) {
+            if (UnitGetType(pWarpUnit) == UNIT_WARP) {
               break;
             }
 
@@ -1280,7 +1281,7 @@ BOOL __fastcall OBJOP_UseObelisk(D2ObjectOperateFnArg * pOperation) {
         if (!pVictimUnit) {
           nCubeUnitGUID = -1;
         } else {
-          nCubeUnitGUID = pVictimUnit->nUnitGUID;
+          nCubeUnitGUID = UnitGetId(pVictimUnit);
         }
 
         UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, nCubeUnitGUID);
@@ -1291,7 +1292,7 @@ BOOL __fastcall OBJOP_UseObelisk(D2ObjectOperateFnArg * pOperation) {
         if (!pVictimUnit) {
           nUnitGUIDValue = -1;
         } else {
-          nUnitGUIDValue = pVictimUnit->nUnitGUID;
+          nUnitGUIDValue = UnitGetId(pVictimUnit);
         }
 
         sPacket.nUnitGUID = nUnitGUIDValue;
@@ -1312,11 +1313,11 @@ uint32_t __fastcall UNIT_IsAlive(D2UnitStrc * pUnit, D2UnitFindArgStrc * pUnitFi
     uint32_t bAlive = 1;
     if (!pUnit) {
       bAlive = 0;
-    } else if (pUnit->eUnitType == UNIT_MONSTER) {
+    } else if (UnitGetType(pUnit) == UNIT_MONSTER) {
       if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit)) {
         bAlive = 0;
       }
-    } else if (pUnit->eUnitType != UNIT_PLAYER || pUnit->eAnimMode.ePlayerMode == Death || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
+    } else if (UnitGetType(pUnit) != UNIT_PLAYER || pUnit->eAnimMode.ePlayerMode == Death || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
       bAlive = 0;
     }
     return bAlive;
@@ -1331,7 +1332,7 @@ uint32_t __fastcall OBJECT_CanTargetMonster(D2UnitStrc * pUnit, D2UnitStrc * pUn
     if (pUnit == pUnit2) {
       return 0;
     }
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1353,7 +1354,7 @@ uint32_t __fastcall OBJECT_CanTargetMonster(D2UnitStrc * pUnit, D2UnitStrc * pUn
       return 0;
     }
 
-    nAlignment = pUnit->nClassId;
+    nAlignment = UnitGetClass(pUnit);
     uint32_t uStatFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nAlignment, 2);
     if (!uStatFlag) {
       return 0;
@@ -1561,7 +1562,7 @@ void __fastcall Shrines_GemShrineFunction(D2ObjectOperateFnArg * pArguments, D2S
         if (bUpgradePerformed) {
           return;
         }
-        pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pGemItem ? -1 : pGemItem->nClassId);
+        pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pGemItem ? -1 : UnitGetClass(pGemItem));
         if (pItemTxt->dwBetterGem != 0x206e6f6e) {
           nItemClassId = D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId(pItemTxt->dwBetterGem);
           if (nItemClassId == -1) {
@@ -1632,7 +1633,7 @@ void __fastcall Shrines_StormShrineFunction(D2ObjectOperateFnArg * pArguments, D
     uSlot8.pTxtShrinesLocal = pTxtShrines;
     uSlotC.pRoom = D2Common::Units::UNITS_GetRoom(pArguments->sArg.pVictim);
     D2UnitStrc* pTargetUnit = pArguments->sArg.pVictim;
-    eD2UnitType eUnitType = pTargetUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pTargetUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitIdx = pTargetUnit->pPath.pStaticPath->nPosX;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -1642,7 +1643,7 @@ void __fastcall Shrines_StormShrineFunction(D2ObjectOperateFnArg * pArguments, D
     }
 
     pTargetUnit = pArguments->sArg.pVictim;
-    eUnitType = pTargetUnit->eUnitType;
+    eUnitType = UnitGetType(pTargetUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pTargetUnit->pPath.pStaticPath->nPosY;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -1660,7 +1661,7 @@ void __fastcall Shrines_StormShrineFunction(D2ObjectOperateFnArg * pArguments, D
     D2Common::Units::UnitFinds::UNITFINDS_FindCullRange(&unitFindData);
     for (nUnitIdx = 0; nUnitIdx < unitFindData.nCountedUnits; nUnitIdx++) {
       pTargetUnit = unitFindData.pUnitsArray->aFoundUnitsList[nUnitIdx];
-      if (pTargetUnit && (pTargetUnit->eUnitType == UNIT_MONSTER || pTargetUnit->eUnitType == UNIT_PLAYER)) {
+      if (pTargetUnit && (UnitGetType(pTargetUnit) == UNIT_MONSTER || UnitGetType(pTargetUnit) == UNIT_PLAYER)) {
         bIsDead = UNIT::SUnit::CheckForModeZeroDeath(pTargetUnit);
         if (!bIsDead) {
           nHpReduction = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTargetUnit, UNITSTAT_hitpoints, 0) >> 8;
@@ -1682,7 +1683,7 @@ void __fastcall Shrines_StormShrineFunction(D2ObjectOperateFnArg * pArguments, D
         memset(&sSkillArg, 0, sizeof(sSkillArg));
         pTargetUnit = pArguments->sArg.pVictim;
         sSkillArg.nFlags = 3;
-        eUnitType = pTargetUnit->eUnitType;
+        eUnitType = UnitGetType(pTargetUnit);
         int nXValue;
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nXValue = pTargetUnit->pPath.pStaticPath->nPosX;
@@ -1694,7 +1695,7 @@ void __fastcall Shrines_StormShrineFunction(D2ObjectOperateFnArg * pArguments, D
 
         sSkillArg.nX = nXValue;
         pTargetUnit = pArguments->sArg.pVictim;
-        eUnitType = pTargetUnit->eUnitType;
+        eUnitType = UnitGetType(pTargetUnit);
         int nYValue;
         if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
           nYValue = pTargetUnit->pPath.pStaticPath->nPosY;
@@ -1744,7 +1745,7 @@ void __fastcall Shrines_WarpingShrineFunction(D2ObjectOperateFnArg * pArguments,
     int nAttackerPosY;
     int32_t nAttackerPosX;
     D2UnitStrc* pUnit = pArguments->pAttacker;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nAttackerPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1754,7 +1755,7 @@ void __fastcall Shrines_WarpingShrineFunction(D2ObjectOperateFnArg * pArguments,
     }
 
     pUnit = pArguments->pAttacker;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nAttackerPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1844,7 +1845,7 @@ void __fastcall Shrines_ExplodingShrineFunction(D2ObjectOperateFnArg * pArgument
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       D2UnitStrc* pUnit = pArguments->sArg.pVictim;
       sSkillArg.nFlags = 0x520;
-      eD2UnitType eUnitType = pUnit->eUnitType;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
       int nX;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nX = pUnit->pPath.pStaticPath->nPosX;
@@ -1856,7 +1857,7 @@ void __fastcall Shrines_ExplodingShrineFunction(D2ObjectOperateFnArg * pArgument
 
       sSkillArg.nX = nX;
       pUnit = pArguments->sArg.pVictim;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nY;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nY = pUnit->pPath.pStaticPath->nPosY;
@@ -1959,7 +1960,7 @@ void __fastcall Shrines_PoisonShrineFunction(D2ObjectOperateFnArg * pArguments, 
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       D2UnitStrc* pUnit = pArguments->sArg.pVictim;
       sSkillArg.nFlags = 0x520;
-      eD2UnitType eUnitType = pUnit->eUnitType;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
       int nX;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nX = pUnit->pPath.pStaticPath->nPosX;
@@ -1971,7 +1972,7 @@ void __fastcall Shrines_PoisonShrineFunction(D2ObjectOperateFnArg * pArguments, 
 
       sSkillArg.nX = nX;
       pUnit = pArguments->sArg.pVictim;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nY;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nY = pUnit->pPath.pStaticPath->nPosY;
@@ -2019,11 +2020,11 @@ static void __stdcall SKILL_GetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillSt
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
     const int nToHit = *pnToHit;
     *pnToHit = nToHit + nToHit * (pSkillsTxt->ToHit + (nSkillLevel - 1) * pSkillsTxt->LevToHit + nBonus) / 100;
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return;
     }
 
-    int nCharClassId = pUnit->nClassId;
+    int nCharClassId = UnitGetClass(pUnit);
     D2CharStatsTxt* pCharStatsTxt = nCharClassId >= 0 && nCharClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nCharClassId : nullptr;
     if (pCharStatsTxt) {
       *pnToHit += pCharStatsTxt->ToHitFactor;
@@ -2182,7 +2183,7 @@ BOOL __fastcall OBJOP_ActivateShrine(D2ObjectOperateFnArg * pOperation) {
     if (!pPlayer) {
       nTmp = -1;
     } else {
-      nTmp = pPlayer->nUnitGUID;
+      nTmp = UnitGetId(pPlayer);
     }
 
     pShrineObject->pUnitData.pUnitDataObject->nActivatingPlayerGUID = nTmp + 1;
@@ -2293,7 +2294,7 @@ BOOL __fastcall OBJOP_TimedDestructible(D2ObjectOperateFnArg * pOperation) {
     if (!pOperation->pAttacker) {
       nUnitId = -1;
     } else {
-      nUnitId = pOperation->pAttacker->nUnitGUID;
+      nUnitId = UnitGetId(pOperation->pAttacker);
     }
 
     OBJECTS_SetUnitIdInTimerArg(pOperation->sArg.pVictim, nUnitId);
@@ -2506,9 +2507,9 @@ BOOL __fastcall OBJOP_OperateFunction11(D2ObjectOperateFnArg * pOperation) {
 BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint16_t nUnitId, DWORD pUId, int * pTxt) {
     *pTxt = 1;
     D2UnitStrc* pUnit_00 = UNIT::SUnit::FindUnitFromTable(pGame, nUnitId, pUId);
-    const int nClassId = !pUnit_00 ? -1 : pUnit_00->nClassId;
+    const int nClassId = !pUnit_00 ? -1 : UnitGetClass(pUnit_00);
     D2ObjectsTxt* pObjTxt = D2Common::Units::GetObjectTxtRecordFromObject(pUnit_00);
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       eD2UnitType eInteractType;
       if (UNIT::SUnit::GetInteractInfo(pUnit, &eInteractType, (uint32_t*)&pUId) || D2Common::Units::GetPlayerData(pUnit)->bCutscenePending) {
         return 0;
@@ -2545,10 +2546,10 @@ BOOL __fastcall InteractWithObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint
       return nullptr;
     }
 
-    int t2_c1 = pObject->nClassId;
+    int t2_c1 = UnitGetClass(pObject);
     if (pUnit) {
       D2ObjectsTxt* pTxtObjects;
-      if (pUnit->eUnitType == UNIT_MONSTER) {
+      if (UnitGetType(pUnit) == UNIT_MONSTER) {
         pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c1);
         if (!pTxtObjects->MonsterOK) {
           return (::SGAMEDATA*)0x1;
@@ -2662,7 +2663,7 @@ BOOL __fastcall Objects_OperateFn46_PortalToAct4(D2ObjectOperateFnArg * pOperati
 
 // 1.14d mac: 001efce0
 D2_INLINE void __fastcall OBJMODE_ClearObjectUnitLink(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pObject) {
-    if (!pObject || pObject->nClassId != 0x151) {
+    if (!pObject || UnitGetClass(pObject) != 0x151) {
       return;
     }
 
@@ -2714,7 +2715,7 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
     }
 
     D2UnitStrc* pPairedPortal = UNIT::SUnit::UNITS_FindPortalOwnerUnit(pOperation->sArg.pGame, pOperation->sArg.pVictim);
-    if (pPairedPortal && pPairedPortal->eUnitType != UNIT_OBJECT) {
+    if (pPairedPortal && UnitGetType(pPairedPortal) != UNIT_OBJECT) {
       pPairedPortal = nullptr;
     }
 
@@ -2787,7 +2788,7 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
     GAME::SCmd::NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY(pClient, 0x0d, GetTypeInline(pOperation->pAttacker), GetGUIDInline(pOperation->pAttacker), 1, (short int)(nDestX + 5), (short int)(nDestY + 5), 0, 0);
     int32_t nPortalClassId = GetClassIdInline(pOperation->sArg.pVictim);
     if (pPairedPortal && (uint16_t)nPortalClassId != 0x3c) {
-      if (PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker) == pPairedPortal->nUnitGUID) {
+      if (PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker) == UnitGetId(pPairedPortal)) {
         D2UnitStrc* pPortal = pOperation->sArg.pVictim;
         pRoom = D2Common::Units::UNITS_GetRoom(pPortal);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, GetGUIDInline(pOperation->sArg.pVictim));
@@ -2795,7 +2796,7 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
         Quests::QUESTS::A5Q5::QUEST_OnPlayerLeaveArreatSummit(pOperation->sArg.pGame, pPairedPortal);
         pRoom = D2Common::Units::UNITS_GetRoom(pPairedPortal);
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, pPairedPortal->nUnitGUID);
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, UnitGetId(pPairedPortal));
         UNIT::SUnit::FreeServerUnit(pOperation->sArg.pGame, pPairedPortal);
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
       }
@@ -2831,7 +2832,7 @@ BOOL __fastcall OBJOP_ActivatePortalObject(D2ObjectOperateFnArg * pOperation) {
     eD2LevelId eLevel = LEVEL_None;
     D2UnitStrc* pVictim = pOperation->sArg.pVictim;
     if (pVictim) {
-      switch (pVictim->nClassId) {
+      switch (UnitGetClass(pVictim)) {
         case 100:
           eLevel = LEVEL_DurielsLair;
           break;
@@ -2958,7 +2959,7 @@ void __fastcall TakeWaypoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nwpI
         if (!pUnit) {
           bWaypointEnabled = -1;
         } else {
-          bWaypointEnabled = pUnit->nUnitGUID;
+          bWaypointEnabled = UnitGetId(pUnit);
         }
 
         D2Common::Units::GetCoords(pUnit, &ptPos);
@@ -3191,7 +3192,7 @@ int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD 
 
           sPacket.nUIType = 5;
           UNIT::SUnit::ClearInteractInfo(pPlayer);
-          if (pObject->nClassId == 0x98) {
+          if (UnitGetClass(pObject) == 0x98) {
             sPacket.nUIState = 1;
           } else {
             sPacket.nUIState = (uint8_t)OBJMODE_DispatchOperateFunction(pGame, (uint8_t)pTxtItem->bSubType, pPlayer);
@@ -3200,8 +3201,8 @@ int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD 
           GAME::SCmd::NET_D2GS_SERVER_Send_0x58_ITEMACCEPT(pClient, &sPacket);
           if (sPacket.nUIState == 1) {
             D2Common::Units::ChangeAnimMode(pObject, 1);
-            D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pObject->nClassId);
-            if (pObject->nClassId == 0x98) {
+            D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pObject));
+            if (UnitGetClass(pObject) == 0x98) {
               D2Common::Units::ChangeAnimMode(pObject, 2);
               Quests::QUESTS::A2Q6::Q14_OnStaffUsedInOrifice(pGame, pPlayer, pObject);
               return 1;
@@ -3229,10 +3230,10 @@ int __fastcall _x44PacketHandler(::SGAMEDATA * pGame, DWORD dwPlayerGUID, DWORD 
 
 void __fastcall OBJMODE_HandleObjectDeactivation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pObject) {
     if (pObject) {
-      int nClassId = pObject->nClassId;
+      int nClassId = UnitGetClass(pObject);
       if ((short)nClassId == 0x50 || (short)nClassId == 0x5a) {
-        DWORD dwObjectGUID = pObject->nUnitGUID; // steer-ok: the original reads the object GUID before testing pUnit
-        _x44PacketHandler(pGame, !pUnit ? -1 : pUnit->nUnitGUID, dwObjectGUID, 0, 2);
+        DWORD dwObjectGUID = UnitGetId(pObject); // steer-ok: the original reads the object GUID before testing pUnit
+        _x44PacketHandler(pGame, !pUnit ? -1 : UnitGetId(pUnit), dwObjectGUID, 0, 2);
       } else if ((short)nClassId == 0x151) {
         OBJMODE_ClearObjectUnitLink(pGame, pUnit, pObject);
       } else if ((short)nClassId == 0x98) {
@@ -3263,7 +3264,7 @@ void __fastcall OBJMODE_FinalizePortalLink(::SGAMEDATA * pGame, D2UnitStrc * pOw
     }
 
     D2UnitStrc* pBluePortal = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwBluePortalGUID);
-    if ((pBluePortal ? pBluePortal->nClassId : -1) != 0x3b) {
+    if ((pBluePortal ? UnitGetClass(pBluePortal) : -1) != 0x3b) {
       return;
     }
 
@@ -3275,7 +3276,7 @@ void __fastcall OBJMODE_FinalizePortalLink(::SGAMEDATA * pGame, D2UnitStrc * pOw
     if (!pUnit) {
       return;
     }
-    if (pUnit->nClassId != 0x3b) {
+    if (UnitGetClass(pUnit) != 0x3b) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11ea);
       exit(-1);
     }
@@ -3290,7 +3291,7 @@ void __fastcall OBJMODE_FinalizePortalLink(::SGAMEDATA * pGame, D2UnitStrc * pOw
     byPortalFlags |= 1;
     D2Common::Units::SetObjectPortalFlags(pBluePortal, byPortalFlags);
     D2Common::Units::ChangeAnimMode(pBluePortal, 3);
-    int nUnitGUID = pUnit->nUnitGUID; // steer-ok: the original reads the GUID before the UNITS_GetRoom call
+    int nUnitGUID = UnitGetId(pUnit); // steer-ok: the original reads the GUID before the UNITS_GetRoom call
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), UNIT_OBJECT, nUnitGUID);
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
     pBluePortal = SKILLS::SkillsServer::LinkPortal(pGame, pOwner, pBluePortal, eLevel, D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pBluePortal)));
@@ -3585,7 +3586,7 @@ void __fastcall KillUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       nClassId = -1;
     } else {
       eObjMode = pUnit->eAnimMode.ePlayerMode;
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     D2ObjectsTxt* pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
@@ -3605,7 +3606,7 @@ void __fastcall KillUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
             sOperation.pAttacker = 0;
             pDVar1 = D2Common::Units::UNITS_GetRoom(pUnit);
             sOperation.pSeed = ObjectsRgn::GetObjectControlSeed(pGame, pDVar1);
-            sOperation.nObjectClassId = pUnit->nClassId;
+            sOperation.nObjectClassId = UnitGetClass(pUnit);
             ppDropResult = RollChestDrops(&sOperation, QUALITY_INVALID);
             if (ppDropResult) {
               D2Common::Units::ChangeAnimMode(pUnit, 3);
@@ -3695,7 +3696,7 @@ BOOL __fastcall OBJOP_OpenSparklyChest(D2ObjectOperateFnArg * pOperation) {
     const uint8_t nShrineId = pOperation->sArg.pVictim->pUnitData.pUnitDataObject->nShrineId;
     if (nShrineId & 0x80) {
       BOOL bUnlocked = 1;
-      if (!pOperation->pAttacker || pOperation->pAttacker->nClassId != CLASS_ASSASSIN) {
+      if (!pOperation->pAttacker || UnitGetClass(pOperation->pAttacker) != CLASS_ASSASSIN) {
         bUnlocked = ITEMS::ItemMode::ITEMMODE_ConsumeKey(pOperation->sArg.pGame, pOperation->pAttacker);
       }
       if (!bUnlocked) {
@@ -4062,7 +4063,7 @@ BOOL __fastcall OBJOP_OpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOperatio
       pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
       pUnit = pOperation->pAttacker;
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
         pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, SKILL_Kick, -1);
         if (pSkill) {
           D2Common::Units::SetTargetUnitForDynamicUnit(pOperation->pAttacker, pOperation->sArg.pVictim);
@@ -4070,7 +4071,7 @@ BOOL __fastcall OBJOP_OpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOperatio
           if (!pUnit) {
             nVictimGUID = -1;
           } else {
-            nVictimGUID = pUnit->nUnitGUID;
+            nVictimGUID = UnitGetId(pUnit);
           }
 
           nSkillParam = 0;
@@ -4119,7 +4120,7 @@ BOOL __fastcall OBJOP_OpenUnlockedChest(D2ObjectOperateFnArg * pOperation) {
       return 0;
     }
 
-    nClassId = !pOperation->sArg.pVictim ? -1 : pOperation->sArg.pVictim->nClassId;
+    nClassId = !pOperation->sArg.pVictim ? -1 : UnitGetClass(pOperation->sArg.pVictim);
     pTxtObjects = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
     D2SeedStrc* pSeedPtr = pOperation->pSeed;
     uint32_t newSeed = D2_SeedRoll(pSeedPtr);

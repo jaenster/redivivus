@@ -9,6 +9,7 @@
 #include "Source/D2Client/Unit/Missile.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Skills/SkillsMon.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -68,7 +69,7 @@ BOOL __fastcall SKILLSDRU_CltCreateElementalMissiles(D2UnitStrc * pUnit, int32_t
     }
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
     int nXValue;
@@ -81,7 +82,7 @@ BOOL __fastcall SKILLSDRU_CltCreateElementalMissiles(D2UnitStrc * pUnit, int32_t
     }
 
     sSkillArg.nX = nXValue;
-    eD2UnitType eUnitTypeTmp = pUnit->eUnitType;
+    eD2UnitType eUnitTypeTmp = UnitGetType(pUnit);
     int nYValue;
     if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;

@@ -23,6 +23,7 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Client/UI/Hireables.data.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -651,7 +652,7 @@ static BOOL __stdcall UI_DrawPartyMembersHirelingIcons(int * pnY, int * pnYOffse
     if (!pUnit) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pUnit->nUnitGUID;
+      nPlayerGUID = UnitGetId(pUnit);
     }
 
     if (nPartyId != 0xffff && !gnHireDisplayMode) {

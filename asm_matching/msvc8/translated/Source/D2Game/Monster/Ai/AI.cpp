@@ -237,6 +237,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game { namespace Monster { namespace AI {
 
@@ -607,7 +608,7 @@ void __fastcall AITHINK_Fn1_Fallen(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 D2UnitStrc * __fastcall MONSTERAI_FindNearestEvilMonster(::SGAMEDATA * dwUnused, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiNearestUnitScanStrc * pOutResult) {
     BOOL BVar1;
     int32_t nDistResult;
-    if (pUnit != pCandidate && pCandidate && pCandidate->eUnitType == UNIT_MONSTER) {
+    if (pUnit != pCandidate && pCandidate && UnitGetType(pCandidate) == UNIT_MONSTER) {
       int32_t nAlignment;
       nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pCandidate);
       if (!nAlignment) {
@@ -1666,7 +1667,7 @@ void __fastcall AITHINK_Fn1_Mummy(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
 // 1.14d mac: 00290a51
 D2UnitStrc * __fastcall MONSTERAI_FindMonsterToResurrect(::SGAMEDATA * dwUnused, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiResurrectScanStrc * pScan) {
     uint32_t bIsUndeadType;
-    if (!((pCandidate ? pCandidate->eUnitType : UNIT_COUNT) == UNIT_MONSTER && pUnit != pCandidate)) {
+    if (!((pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && pUnit != pCandidate)) {
       return 0;
     }
 
@@ -1685,7 +1686,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindMonsterToResurrect(::SGAMEDATA * dwUnused,
       return 0;
     }
 
-    D2MonStatsTxt* pMonStatTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pCandidate->nClassId);
+    D2MonStatsTxt* pMonStatTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pCandidate));
     if (pScan->bUndeadOnly) {
       nAlignmentScratch = D2Common::Monsters::MONSTERS::MONSTER_IsMonsterUndead(pCandidate);
       if (!nAlignmentScratch) {
@@ -1806,7 +1807,7 @@ void __fastcall ClearCollisionAndResetPath(::SGAMEDATA * pGame, D2UnitStrc * pUn
       pUnit->eUnitFlags &= ~(UNITFLAG_ISVALIDTARGET | UNITFLAG_CANBEATTACKED | UNITFLAG_TARGETABLE);
     }
 
-    eD2UnitType eUnitTypeScratch = pUnit->eUnitType;
+    eD2UnitType eUnitTypeScratch = UnitGetType(pUnit);
     if (eUnitTypeScratch == UNIT_OBJECT || (int)eUnitTypeScratch > 3 && (int)eUnitTypeScratch <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1815,7 +1816,7 @@ void __fastcall ClearCollisionAndResetPath(::SGAMEDATA * pGame, D2UnitStrc * pUn
       nPosY = 0;
     }
 
-    eUnitTypeScratch = pUnit->eUnitType;
+    eUnitTypeScratch = UnitGetType(pUnit);
     if (eUnitTypeScratch == UNIT_OBJECT || (int)eUnitTypeScratch > 3 && (int)eUnitTypeScratch <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1825,7 +1826,7 @@ void __fastcall ClearCollisionAndResetPath(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 
     D2Common::Collision::RemoveCollision(D2Common::Units::UNITS_GetRoom(pUnit), nPosX, nPosY, 0x1000);
-    eUnitTypeScratch = pUnit->eUnitType;
+    eUnitTypeScratch = UnitGetType(pUnit);
     if (eUnitTypeScratch == UNIT_OBJECT || (int)eUnitTypeScratch > 3 && (int)eUnitTypeScratch <= 5) {
       nPosY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1834,7 +1835,7 @@ void __fastcall ClearCollisionAndResetPath(::SGAMEDATA * pGame, D2UnitStrc * pUn
       nPosY = 0;
     }
 
-    eUnitTypeScratch = pUnit->eUnitType;
+    eUnitTypeScratch = UnitGetType(pUnit);
     if (eUnitTypeScratch == UNIT_OBJECT || (int)eUnitTypeScratch > 3 && (int)eUnitTypeScratch <= 5) {
       nPosX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1861,7 +1862,7 @@ BOOL __fastcall AI_Monster_ShrinkCollisionSize(::SGAMEDATA * pGame, D2UnitStrc *
 
     int32_t nUnitWidth = D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit);
     if (nUnitWidth != 1) {
-      eD2UnitType eUnitType = pUnit->eUnitType;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1870,7 +1871,7 @@ BOOL __fastcall AI_Monster_ShrinkCollisionSize(::SGAMEDATA * pGame, D2UnitStrc *
         nPosY = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1884,7 +1885,7 @@ BOOL __fastcall AI_Monster_ShrinkCollisionSize(::SGAMEDATA * pGame, D2UnitStrc *
         return 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nUnitWidth = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1893,7 +1894,7 @@ BOOL __fastcall AI_Monster_ShrinkCollisionSize(::SGAMEDATA * pGame, D2UnitStrc *
         nUnitWidth = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX2 = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1919,7 +1920,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindLowHpTarget(::SGAMEDATA * dwUnused, D2Unit
     int32_t nDist;
     int nCurrentHp;
     int32_t nMaxHp;
-    if (pCandidate && (pCandidate->eUnitType == UNIT_MONSTER || pCandidate->eUnitType == UNIT_PLAYER) && pUnit != pCandidate) {
+    if (pCandidate && (UnitGetType(pCandidate) == UNIT_MONSTER || UnitGetType(pCandidate) == UNIT_PLAYER) && pUnit != pCandidate) {
       BOOL bIsDead;
       bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
       if (!bIsDead) {
@@ -2329,7 +2330,7 @@ void __fastcall AITHINK_Fn1_WillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       }
 
       PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
-      if (pTarget && pTarget->eUnitType == UNIT_PLAYER && !UNIT::SUnit::CheckForModeZeroDeath(pTarget)) {
+      if (pTarget && UnitGetType(pTarget) == UNIT_PLAYER && !UNIT::SUnit::CheckForModeZeroDeath(pTarget)) {
         int32_t nExpireFrame = pGame->dwGameFrame + 1728000;
         D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, GetTypeInline(pTarget), GetGUIDInline(pTarget));
         if (pStatList) {
@@ -3053,7 +3054,7 @@ void __fastcall AITHINK_Fn1_HellMeteor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     if (pMonStats->aSkill[0] >= 0 && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
       int nUnitX;
-      eD2UnitType eUnitType = pUnit->eUnitType;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nUnitX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -3064,7 +3065,7 @@ void __fastcall AITHINK_Fn1_HellMeteor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
       int nMeteorPosX = nUnitX - (int)pMonStats->aip[2][pGame->nDifficulty] + D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, pMonStats->aip[2][pGame->nDifficulty] * 2);
       int nUnitY;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nUnitY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -3707,7 +3708,7 @@ void __fastcall AITHINK_Fn1_ZakarumZealot(::SGAMEDATA * pGame, D2UnitStrc * pUni
     D2UnitStrc* pTargetUnit = pTargetRaw;
     if (pTargetRaw) {
       eAct eActNo;
-      if (pTargetRaw->eUnitType == UNIT_MONSTER) {
+      if (UnitGetType(pTargetRaw) == UNIT_MONSTER) {
         uint32_t nOwnerGUID;
         int pOwnerUnit;
         Ai::AiGeneral::AIGENERAL_GetOwnerData(pTargetRaw, &nOwnerGUID, &pOwnerUnit);
@@ -3715,7 +3716,7 @@ void __fastcall AITHINK_Fn1_ZakarumZealot(::SGAMEDATA * pGame, D2UnitStrc * pUni
           pTargetUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
         }
       }
-      if (pTargetUnit && pTargetUnit->eUnitType == UNIT_PLAYER) {
+      if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_PLAYER) {
         pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
         eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
         eActNo = D2Common::Drlg::GetActNoFromLevelNumber(eLevel);
@@ -3749,7 +3750,7 @@ void __fastcall AITHINK_Fn1_ZakarumZealot(::SGAMEDATA * pGame, D2UnitStrc * pUni
         pAiGeneral->nArgs[1] = 5;
       }
 
-      eUnitTypeTmp = pUnit->eUnitType;
+      eUnitTypeTmp = UnitGetType(pUnit);
       if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
         nTargetUnit = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -3758,7 +3759,7 @@ void __fastcall AITHINK_Fn1_ZakarumZealot(::SGAMEDATA * pGame, D2UnitStrc * pUni
         nTargetUnit = 0x0;
       }
 
-      eUnitTypeTmp = pUnit->eUnitType;
+      eUnitTypeTmp = UnitGetType(pUnit);
       if (eUnitTypeTmp == UNIT_OBJECT || (int)eUnitTypeTmp > 3 && (int)eUnitTypeTmp <= 5) {
         bRanAway = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -3828,7 +3829,7 @@ void __fastcall AITHINK_Fn1_ZakarumZealot(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // 1.14d mac: 002966be
 D2UnitStrc * __fastcall AI_ZakarumPriest_FindWoundedAllyCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiWoundedAllyScanStrc * pScan) {
     int32_t nTmpVal;
-    if (pUnit != pCandidate && (pCandidate ? pCandidate->eUnitType : UNIT_COUNT) == UNIT_MONSTER) {
+    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER) {
       BOOL bIsAlly;
       bIsAlly = D2Common::PATH::Path::IsAllyOf(pUnit, pCandidate);
       if (bIsAlly) {
@@ -4005,7 +4006,7 @@ D2UnitStrc * __fastcall CollectMephistoTargetInfo(::SGAMEDATA * pGame, D2UnitStr
               pScan->pWeakestUnit = pTarget;
               pScan->nWeakestLife = nHitpoints;
             }
-            if (nDistance < pScan->nNearestWhenPlayerDistance && pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+            if (nDistance < pScan->nNearestWhenPlayerDistance && pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
               pScan->pNearestWhenPlayer = pTarget;
               pScan->nNearestWhenPlayerDistance = nDistance;
             }
@@ -4189,12 +4190,12 @@ void __fastcall AITHINK_Fn1_Mephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
 
 // Spawns one Uber minion for an Uber boss (Tristram event). Builds a 16-entry table: indices 0-7 map to monster class IDs 0x2D5-0x2DA (Uber minion types), indices 8-15 all map to mode 8. Selects a random index (seed & 7), picks the corresponding class and mode, then calls SpawnMonster. Grants the spawned unit UNITFLAG_NOXP and STATE_uberminion. If no anchor unit is supplied, spawns relative to pUnit itself.
 void __fastcall AI_UberBoss_SpawnMinion(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pSpawnAtUnit) {
-    eD2UnitType eUnitTypeTmp = pUnit->eUnitType;
+    eD2UnitType eUnitTypeTmp = UnitGetType(pUnit);
     if (eUnitTypeTmp != UNIT_OBJECT && ((int)eUnitTypeTmp <= 3 || (int)eUnitTypeTmp > 5) && pUnit->pPath.pDynamicPath) {
       D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
     }
 
-    eUnitTypeTmp = pUnit->eUnitType;
+    eUnitTypeTmp = UnitGetType(pUnit);
     if (eUnitTypeTmp != UNIT_OBJECT && ((int)eUnitTypeTmp <= 3 || (int)eUnitTypeTmp > 5) && pUnit->pPath.pDynamicPath) {
       D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
     }
@@ -4248,13 +4249,13 @@ D2UnitStrc * __fastcall AI_BAAL_FindRandomTargetPlayer(::SGAMEDATA * pGame, D2Un
         if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pPlayer)) == eSelfLevel && !UNIT::SUnit::CheckForModeZeroDeath(pPlayer)) {
           const uint32_t nDistToSelf = GetCollisionDistanceFromXY(pPlayer, nSelfX, nSelfY);
           if (nDistToSelf < 1020) {
-            if (!pPlayer || pPlayer->eUnitType != UNIT_PLAYER) {
+            if (!pPlayer || UnitGetType(pPlayer) != UNIT_PLAYER) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fd);
               exit(-1);
             }
 
             const int32_t aClassWeight[7] = { 35, 40, 30, 20, 0, 25, 10 };
-            const int32_t nClassId = pPlayer->nClassId;
+            const int32_t nClassId = UnitGetClass(pPlayer);
             const uint32_t nRoll = D2_SeedRoll(&pUnit->sSeed);
             if (aClassWeight[nClassId] + (int32_t)(nRoll % 20) > -1) {
               pFoundPlayer = pPlayer;
@@ -4550,7 +4551,7 @@ void __fastcall AI_Fn1_UberIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     D2SeedStrc* pSeed = &pUnit->sSeed;
     int32_t nTargetX;
-    eD2UnitType eUnitType = pTarget->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetX = pTarget->pPath.pStaticPath->nPosX;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -4560,7 +4561,7 @@ void __fastcall AI_Fn1_UberIzual(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPa
     }
 
     int32_t nTargetY;
-    eUnitType = pTarget->eUnitType;
+    eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetY = pTarget->pPath.pStaticPath->nPosY;
     } else if (pTarget->pPath.pDynamicPath) {
@@ -4826,7 +4827,7 @@ void __fastcall AI_Fn1_GargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
     eD2UnitType eUnitType;
-    eUnitType = pTargetUnit->eUnitType;
+    eUnitType = UnitGetType(pTargetUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetX = pTargetUnit->pPath.pStaticPath->nPosX;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -4835,7 +4836,7 @@ void __fastcall AI_Fn1_GargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
       nTargetX = 0;
     }
 
-    eUnitType = pTargetUnit->eUnitType;
+    eUnitType = UnitGetType(pTargetUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetY = pTargetUnit->pPath.pStaticPath->nPosY;
     } else if (pTargetUnit->pPath.pDynamicPath) {
@@ -4844,7 +4845,7 @@ void __fastcall AI_Fn1_GargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
       nTargetY = 0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nAiParam = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -4853,7 +4854,7 @@ void __fastcall AI_Fn1_GargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
       nAiParam = 0x0;
     }
 
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSelfY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -4985,7 +4986,7 @@ void __fastcall FetishShamanAi_ClearInfernoState(::SGAMEDATA * pGame, D2UnitStrc
 D2UnitStrc * __fastcall AI_FetishShaman_FindFetishCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidateUnit, D2AiSummonScanStrc * pScan) {
     D2UnitStrc* pOwnerOrDist;
     uint32_t bIsMonsterType;
-    if (!(pUnit != pCandidateUnit && (pCandidateUnit ? pCandidateUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidateUnit))) {
+    if (!(pUnit != pCandidateUnit && (pCandidateUnit ? UnitGetType(pCandidateUnit) : UNIT_COUNT) == UNIT_MONSTER && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidateUnit))) {
       return 0;
     }
 
@@ -5074,7 +5075,7 @@ void __fastcall AI_Fn1_FetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     if (pSummonTarget && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty] && AI_Monster_ValidateSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[2], DStack_54.pNearestCorpse, 0, 0)) {
       D2MonsterAiCmdStrc aiCmdArgs;
       aiCmdArgs.nCmdArg[0] = 0xe;
-      aiCmdArgs.nCmdArg[1] = pSummonTarget->nUnitGUID;
+      aiCmdArgs.nCmdArg[1] = UnitGetId(pSummonTarget);
       aiCmdArgs.nCmdArg[2] = 1;
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
       if (!((int)DStack_54.nNearestCorpseDistance <= (int)pMonStats->aip[2][pGame->nDifficulty])) {
@@ -5176,7 +5177,7 @@ void __fastcall AI_Fn1_VileMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     if (!pUnit) {
       nAlignment = -1;
     } else {
-      nAlignment = pUnit->nClassId;
+      nAlignment = UnitGetClass(pUnit);
     }
 
     int nDifficulty = D2Common::DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(nAlignment, nullptr, nullptr);
@@ -5363,7 +5364,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindCorpseForRaising(int pGame, D2UnitStrc * p
     int32_t nAlignmentResult;
     BOOL bIsDead;
     uint32_t pDistToUnit;
-    if (pUnit != pCandidate && (pCandidate ? pCandidate->eUnitType : UNIT_COUNT) == UNIT_MONSTER && !FlagBit_D2UnitStrc_eUnitFlags_9(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)) {
+    if (pUnit != pCandidate && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER && !FlagBit_D2UnitStrc_eUnitFlags_9(pCandidate) && FlagBit_D2UnitStrc_eUnitFlags_1(pCandidate)) {
       int bHasPassiveState;
       bIsDead = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pCandidate);
       if (bIsDead) {
@@ -5371,7 +5372,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindCorpseForRaising(int pGame, D2UnitStrc * p
         if (!bHasPassiveState) {
           nAlignmentResult = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pCandidate);
           if (!nAlignmentResult) {
-            bIsDead = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pCandidate->nClassId, TXTMonStats2Field0x04DWORD_ns::soft);
+            bIsDead = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pCandidate), TXTMonStats2Field0x04DWORD_ns::soft);
             if (bIsDead) {
               pDistToUnit = GetDistanceBetween(pUnit, pCandidate);
               if ((int)pDistToUnit <= (int)ppSearchParams->nBestDistance) {
@@ -5608,7 +5609,7 @@ void __fastcall AI_Fn1_AbyssKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
     if (nDistance < pMonStats->aip[4][pGame->nDifficulty] && pAiGeneral->nArgs[0] <= 0) {
       pAiGeneral->nArgs[0] = (int)pMonStats->aip[5][pGame->nDifficulty];
     }
-    if (pMonStats->aSkill[0] >= 0 && !pAiGeneral->nArgs[0] && (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster || pUnit->pUnitData.pUnitDataMonster->Components[10] < 4)) {
+    if (pMonStats->aSkill[0] >= 0 && !pAiGeneral->nArgs[0] && (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster || pUnit->pUnitData.pUnitDataMonster->Components[10] < 4)) {
       SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pAttacker, 0, 0);
       pAiGeneral->nArgs[0] = (int)pMonStats->aip[5][pGame->nDifficulty];
       return;
@@ -5637,7 +5638,7 @@ void __fastcall AI_Fn1_AbyssKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
 // Unit-search callback for Blood Lord (classId 0x136) target selection. Accepts a candidate unit only if it is an alive allied monster with UNITFLAG_NOXP set, neutral alignment, within the search radius, and itself a Blood Lord. Tracks the nearest candidate in ppSearchParams[0/3] and the lowest-HP candidate (below 40% life) in ppSearchParams[1/4] for priority healing/resurrection targeting.
 // 1.14d mac: 0029b0fb
 D2UnitStrc * __fastcall AI_OblivionKnight_ScanCallback(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pCandidate, D2AiBloodLordScanStrc * pScan) {
-    if (!(pCandidate != pUnit && (pCandidate ? pCandidate->eUnitType : UNIT_COUNT) == UNIT_MONSTER)) {
+    if (!(pCandidate != pUnit && (pCandidate ? UnitGetType(pCandidate) : UNIT_COUNT) == UNIT_MONSTER)) {
       return 0;
     }
 
@@ -5752,7 +5753,7 @@ void __fastcall AI_Fn1_OblivionKnight(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
           SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[2], pMonStatsTxt->aSkill[2], pFoundTarget, 0, 0);
           return;
         }
-        if (pMonStatsTxt->aSkill[0] >= 0 && (!pUnit || pUnit->eUnitType != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster || pUnit->pUnitData.pUnitDataMonster->Components[10] < 4)) {
+        if (pMonStatsTxt->aSkill[0] >= 0 && (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER || !pUnit->pUnitData.pUnitDataMonster || pUnit->pUnitData.pUnitDataMonster->Components[10] < 4)) {
           SERVER_UNIT_CastSkill(pGame, pUnit, pMonStatsTxt->aSkMode[0], pMonStatsTxt->aSkill[0], pFoundTarget, 0, 0);
           return;
         }
@@ -5782,7 +5783,7 @@ void __fastcall AI_Fn1_QuillMother(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
       aiCmdArgs.nCmdArg[0] = 1;
       eD2UnitType eTargetType = UNIT_COUNT;
       if (pTarget) {
-        eTargetType = pTarget->eUnitType;
+        eTargetType = UnitGetType(pTarget);
       }
       aiCmdArgs.nCmdArg[1] = eTargetType;
       aiCmdArgs.nCmdArg[2] = D2Common::Units::GetGUIDInline(pTarget);
@@ -5863,7 +5864,7 @@ void __fastcall AI_Fn1_EvilHole(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiPar
           if (pSpawnedUnit) {
             pAiGeneral->nArgs[1]--;
             pSpawnedUnit->eUnitFlags |= UNITFLAG_NOXP | UNITFLAG_NOTC;
-            if (pUnit && pUnit->nClassId == 0x2c7) {
+            if (pUnit && UnitGetClass(pUnit) == 0x2c7) {
               D2Common::DATATBLS::ItemStats::SetState(pSpawnedUnit, STATE_uberminion, 1);
               D2Common::Units::SetOverlay(pSpawnedUnit, 0xca, 0);
             }

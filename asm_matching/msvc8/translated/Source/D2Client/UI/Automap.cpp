@@ -199,6 +199,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1300,7 +1301,7 @@ void __stdcall AUTOMAP_RevealUnitsInRoom(D2RoomStrc * pRoom, D2AutomapCellStrc *
       switch (eUnitType) {
         case UNIT_MONSTER:
           if (pUnit) {
-            int nClassId = pUnit->nClassId;
+            int nClassId = UnitGetClass(pUnit);
             if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
               int nMonStatsEx = (int)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;
               D2MonStats2Txt* pMonStatsExTxt = nMonStatsEx >= 0 && nMonStatsEx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStatsEx : nullptr;
@@ -1942,7 +1943,7 @@ static uint32_t AUTOMAP_GetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
         {
           if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
             D2InventoryStrc* pInventory = pUnit->pInventory;
-            if (!pInventory || D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pInventory) != pUnit->nUnitGUID) {
+            if (!pInventory || D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pInventory) != UnitGetId(pUnit)) {
               return 0;
             }
 
@@ -1976,7 +1977,7 @@ static uint32_t AUTOMAP_GetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
 
           if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(D2Common::Units::GetClassIdInline(pUnit), interact)) {
             if (pUnit) {
-              int nClassId = pUnit->nClassId;
+              int nClassId = UnitGetClass(pUnit);
               if (nClassId == 0x219 || nClassId == 0x21a || nClassId == 0x21b) {
                 return 0;
               }
@@ -2547,7 +2548,7 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
     if (!pUnit) {
       eUnitType = UNIT_COUNT;
     } else {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
 
     uint8_t nColor = 0;
@@ -2607,7 +2608,7 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
           }
 
           D2UnitStrc* pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-          if (!pOwner || pOwner->eUnitType != UNIT_PLAYER) {
+          if (!pOwner || UnitGetType(pOwner) != UNIT_PLAYER) {
             break;
           }
 
@@ -2622,7 +2623,7 @@ static void AUTOMAP_DrawUnitMarker(D2UnitStrc * pUnit) {
       }
 
       case UNIT_OBJECT:
-        if (AutoMapPartyNames && pUnit && pUnit->nClassId == 0x10b) {
+        if (AutoMapPartyNames && pUnit && UnitGetClass(pUnit) == 0x10b) {
           int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
           uint16_t* wszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xcf3);
           D2Win::Src::D2WinFont::DRAW_text(wszLabel, nX - D2Win::Src::D2WinFont::DRAW_text0(wszLabel) / 2, nY - 10, nColor, 0);

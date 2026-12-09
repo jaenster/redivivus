@@ -11,6 +11,7 @@
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -61,7 +62,7 @@ void __fastcall Objects_InitFn49_HratliStart(D2ObjectInitFnArg * pInitArg) {
       return;
     }
 
-    pA1Q3Data->nHratliGUID = pSpawnedMonster->nUnitGUID;
+    pA1Q3Data->nHratliGUID = UnitGetId(pSpawnedMonster);
     pA1Q3Data->bHratliSpawned = true;
 }
 
@@ -257,7 +258,7 @@ void __fastcall Q18_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
     if (bIsCompleted == 1 && !bIsJustCompleted) {
       return;
@@ -273,7 +274,7 @@ void __fastcall Q18_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
         if (!pQuestArgs->pPlayer) {
           nPlayerGUID = -1;
         } else {
-          nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+          nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
         }
 
         bIsCompleted = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
@@ -428,7 +429,7 @@ void __fastcall Q18_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
 
 void __fastcall QUEST_StateHandler_PlayTomeHandInSound(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int nPlayerGUID;
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0xfe)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xfe)) {
       return;
     }
 
@@ -441,12 +442,12 @@ void __fastcall QUEST_StateHandler_PlayTomeHandInSound(D2QuestDataStrc * pQuestD
     if (!pPlayerUnit) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pPlayerUnit->nUnitGUID;
+      nPlayerGUID = UnitGetId(pPlayerUnit);
     }
     if (nPlayerGUID != pA3Q1Data->nTomePickerGUID) {
       return;
     }
-    if (!pPlayerUnit || pPlayerUnit->nClassId != 6 && pPlayerUnit->nClassId != 5) {
+    if (!pPlayerUnit || UnitGetClass(pPlayerUnit) != 6 && UnitGetClass(pPlayerUnit) != 5) {
       UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pQuestArgs->pPlayer, 0x43, pQuestArgs->pPlayer);
     }
 
@@ -488,7 +489,7 @@ void __fastcall Q18_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     if (pTomeItem) {
       QUEST_RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20626262);
       pA3Q1Data->bTomePickedUp = '\x01';
-      pA3Q1Data->nTomePickerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+      pA3Q1Data->nTomePickerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
       pQuestData->sStateFunctions.fpQuestStateHandler[2] = QUEST_StateHandler_PlayTomeHandInSound;
     }
     if (pA3Q1Data->bCanComplete == '\x01') {
@@ -500,7 +501,7 @@ void __fastcall Q18_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
     pQuestData->nQuestPacketFlags = '\0';
     QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 0);
-    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
     /* GetQuestState(LamEsensTome[q0x11], state 0xd=JustCompleted) — only fire
                          sequence if completed self game */ bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_LamEsensTome, QUESTSTATE_JustCompleted);
     /* SetQuestRecordState(0x544720)(game, LamEsensTome, 0xd=JustCompleted) —
@@ -537,7 +538,7 @@ void __fastcall Q18_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2Ques
     pQuestData->nQuestPacketFlags = '\0';
     QUEST_SetStateAndBroadcast(pQuestData, 2, nullptr, (::fpExecuteOnUnitFunction)Q18_PlayerNotifyCompleted, 1);
     QUEST_SetStateFlag(pQuestData, 4, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q1.cpp", 0x26c);
-    QUESTGUID_AddPlayerToList(&pA3Q1Data->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_AddPlayerToList(&pA3Q1Data->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // Q18_Callback_05 — Lam Esen's Tome, state-5 handler (counterpart to _04). Removes the player from the quest GUID sub-list (e.g. tome dropped/left) and, if active, sets live state flag back to 3 (a3q1.cpp:0x281) and broadcasts state 1. No record-bit writes.
@@ -545,7 +546,7 @@ void __fastcall Q18_Callback04_ItemPickedUp(D2QuestDataStrc * pQuestData, D2Ques
 // 1.14d mac: 0022ce0f
 void __fastcall Q18_Callback05_ItemDropped(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestSpecificDataUnion t2_c3 = pQuestData->pQuestSpecificData;
-    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
     QUESTGUID_RemovePlayerFromList(&t2_c3.pA3Q1->sQuestGUID, nPlayerGUID);
     if (pQuestData->bIsNotIntroduction == '\0') {
       return;
@@ -593,7 +594,7 @@ BOOL __fastcall OBJOP_A3Q1_ActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
         if (!pVictim) {
           nVictimGUID = -1;
         } else {
-          nVictimGUID = pVictim->nUnitGUID;
+          nVictimGUID = UnitGetId(pVictim);
         }
 
         pA1Q3Data->nTomeObjectGUID = nVictimGUID;
@@ -669,7 +670,7 @@ void __fastcall Q18_Callback13_PlayerStartedGame(D2QuestDataStrc * pQuestData, D
       pA1Q3Data->nPlayersInArea++;
       pA1Q3Data->nTomeObjectMode = 2;
       pA1Q3Data->bNotifiedPlayers = '\x01';
-      QUESTGUID_AddPlayerToList(&pA1Q3Data->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+      QUESTGUID_AddPlayerToList(&pA1Q3Data->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
       return;
     }
 

@@ -29,6 +29,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include <Carbon/Carbon.h>
 // 1.14d mac: 00035351
@@ -573,7 +574,7 @@ static uint32_t ENGINE_RunDrawModeGameLoopAlt(int32_t nDrawMode, uint32_t dwRetV
 }
 
 void __fastcall CLIENT_SetUnitFlag(D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
     if (bSet) {
@@ -585,7 +586,7 @@ void __fastcall CLIENT_SetUnitFlag(D2UnitStrc * pUnit, uint16_t wFlag, BOOL bSet
 }
 
 void __fastcall Unreferenced_00460760(D2UnitStrc * pUnit, int bPendingInteract) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer)) {
       return;
     }
 
@@ -593,7 +594,7 @@ void __fastcall Unreferenced_00460760(D2UnitStrc * pUnit, int bPendingInteract) 
 }
 
 int __fastcall Unreferenced_004607d0(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId;
     }
 
@@ -601,7 +602,7 @@ int __fastcall Unreferenced_004607d0(D2UnitStrc * pUnit) {
 }
 
 int __fastcall Unreferenced_00480400(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
     }
 
@@ -609,7 +610,7 @@ int __fastcall Unreferenced_00480400(D2UnitStrc * pUnit) {
 }
 
 int __fastcall Unreferenced_004607f0(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType;
     }
 
@@ -617,7 +618,7 @@ int __fastcall Unreferenced_004607f0(D2UnitStrc * pUnit) {
 }
 
 int __fastcall Unreferenced_00460810(D2UnitStrc * pUnit) {
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
       return pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID;
     }
 
@@ -663,7 +664,7 @@ void __fastcall CLIENT_UpdateUnitLightRadius(D2UnitStrc * pUnit, int32_t nRadius
       return;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (!(eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER)) {
       return;
     }
@@ -676,7 +677,7 @@ void __fastcall CLIENT_UpdateUnitLightRadius(D2UnitStrc * pUnit, int32_t nRadius
       nLightRadius = 0xd;
     } else {
       int32_t bVar1;
-      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pUnit->nClassId);
+      pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pUnit));
       if (!pMonStats2) {
         return;
       }
@@ -693,7 +694,7 @@ void __fastcall CLIENT_UpdateUnitLightRadius(D2UnitStrc * pUnit, int32_t nRadius
 }
 
 void __fastcall CLIENT_SetUnitLightColor(D2UnitStrc * pUnit, int32_t dwRGB) {
-    if (!(pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER))) {
+    if (!(pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
 

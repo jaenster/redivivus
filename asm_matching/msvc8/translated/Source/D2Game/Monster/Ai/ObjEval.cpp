@@ -237,6 +237,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game { namespace Monster { namespace AI {
 
@@ -258,7 +259,7 @@ static uint32_t MONSTERAI_CalculateTrapDamage(D2UnitStrc * pUnit, D2UnitStrc * p
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     D2ObjectsTxt* pObjTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);

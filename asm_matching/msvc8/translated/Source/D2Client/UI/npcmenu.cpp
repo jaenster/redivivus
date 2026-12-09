@@ -40,6 +40,7 @@
 #include "Source/D2Client/D2ClientRoot.h"
 #include "Source/D2Client/UI/npcmenu.data.h"
 #include "Source/D2Client/UI/UIWidgetClasses.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -3645,8 +3646,8 @@ D2UnitStrc * __stdcall GetInteractedUnit() {
 static void SetInteractedUnitInfo(D2UnitStrc * pUnit) {
     if (pUnit) {
       gNpcMenuState.bInteractingWithNpc = 1;
-      gNpcMenuState.nCurrentInteractedNpcGUID = pUnit->nUnitGUID;
-      gNpcMenuState.nCurrentInteractedNpcClassId = pUnit->nClassId;
+      gNpcMenuState.nCurrentInteractedNpcGUID = UnitGetId(pUnit);
+      gNpcMenuState.nCurrentInteractedNpcClassId = UnitGetClass(pUnit);
       return;
     }
 
@@ -3663,7 +3664,7 @@ void __stdcall NPCMENU_SelectRandomDialogOption(D2NPCSpeechStrc * pSpeech) {
     int* const pnGossip = &pSpeech->nGossip;
     int nRetryCount = 10;
     D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
-    const int nPlayerClassId = !pPlayerUnit ? -1 : pPlayerUnit->nClassId;
+    const int nPlayerClassId = !pPlayerUnit ? -1 : UnitGetClass(pPlayerUnit);
 
     do {
       --nRetryCount;
@@ -4215,7 +4216,7 @@ void __fastcall NPCMENU_ValidateNpcForShop(D2UnitStrc * pUnit) {
       return;
     }
 
-    if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(pUnit->nClassId), TxtMonStatsField0x0c_ns::npc)) {
+    if (!D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnit)), TxtMonStatsField0x0c_ns::npc)) {
       return;
     }
 
@@ -4529,7 +4530,7 @@ void __fastcall NPCMENU_OnItemInShop(int32_t nUnitGUID) {
     }
 
     D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-    if (!(pNpcUnit && pSelectedUnit->eUnitType == UNIT_ITEM && pSelectedUnit->nUnitGUID == nUnitGUID)) {
+    if (!(pNpcUnit && UnitGetType(pSelectedUnit) == UNIT_ITEM && UnitGetId(pSelectedUnit) == nUnitGUID)) {
       return;
     }
 
@@ -4549,7 +4550,7 @@ BOOL __fastcall NPCMENU_CalculateItemTransactionCost(D2UnitStrc * pUnit, int32_t
 
     uint16_t nStrTableId = 0;
     if (nTransactionMode) {
-      const uint32_t nItemClassId = pUnit->nClassId;
+      const uint32_t nItemClassId = UnitGetClass(pUnit);
       if (!gNpcMenuState.bInteractingWithNpc) {
         return 0;
       }
@@ -4558,7 +4559,7 @@ BOOL __fastcall NPCMENU_CalculateItemTransactionCost(D2UnitStrc * pUnit, int32_t
       }
 
       D2UnitStrc* pNpc = GetInteractedUnit();
-      const uint32_t nNpcClassId = !pNpc ? -1 : pNpc->nClassId;
+      const uint32_t nNpcClassId = !pNpc ? -1 : UnitGetClass(pNpc);
       D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
       switch (nNpcClassId) {
         case 0xf4:
@@ -4587,7 +4588,7 @@ BOOL __fastcall NPCMENU_CalculateItemTransactionCost(D2UnitStrc * pUnit, int32_t
               return 0;
             }
             D2UnitStrc* pVendor = GetInteractedUnit();
-            *pTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pUnit, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, !pVendor ? -1 : pVendor->nClassId, 3);
+            *pTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pUnit, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, !pVendor ? -1 : UnitGetClass(pVendor), 3);
             nStrTableId = 0xd02;
             break;
           }
@@ -4609,7 +4610,7 @@ BOOL __fastcall NPCMENU_CalculateItemTransactionCost(D2UnitStrc * pUnit, int32_t
             return 0;
           }
           D2UnitStrc* pVendor = GetInteractedUnit();
-          *pTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pUnit, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, !pVendor ? -1 : pVendor->nClassId, 1);
+          *pTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pUnit, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, !pVendor ? -1 : UnitGetClass(pVendor), 1);
           nStrTableId = 0xd03;
           break;
         }
@@ -4620,7 +4621,7 @@ BOOL __fastcall NPCMENU_CalculateItemTransactionCost(D2UnitStrc * pUnit, int32_t
         nCostMode = 2;
       }
       D2UnitStrc* pVendor = gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr;
-      const int nVendorId = !pVendor ? -1 : pVendor->nClassId;
+      const int nVendorId = !pVendor ? -1 : UnitGetClass(pVendor);
       *pTransactionCost = D2Common::ITEMS::Items::CalculateTransactionCost_Thunk(UNIT::Player::GetPlayerUnit_Net(), pUnit, GAME::Game::GetDificulity(), gNpcMenuState.pBitBuffer, nVendorId, nCostMode);
       nStrTableId = 0xd01;
     }
@@ -4653,7 +4654,7 @@ static int32_t NPCMENU_FindMenuIndexByNpcId(D2UnitStrc * pNpcUnit) {
       return -1;
     }
 
-    int t2_c0 = pNpcUnit->nClassId;
+    int t2_c0 = UnitGetClass(pNpcUnit);
     int nMenuIndex = 0;
     if (NPC::D2NpcMenuOptionsCount <= 0) {
       return 0;
@@ -4951,7 +4952,7 @@ int __fastcall ShopAction(D2UnitStrc * pUnit, D2UnitStrc * pItem, DWORD dwSell, 
       return 0;
     }
 
-    const int nNpcId = pNpc->nClassId;
+    const int nNpcId = UnitGetClass(pNpc);
     if (_3) {
       switch (nNpcId) {
         case 0x9a:
@@ -5082,7 +5083,7 @@ void __fastcall NPCMENU_CloseNpcInteraction(int32_t nNpcGUID) {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (pPlayer) {
       pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      if (pPlayer && pPlayer->eUnitType == UNIT_PLAYER && pPlayer->pUnitData.pUnitDataPlayer) {
+      if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER && pPlayer->pUnitData.pUnitDataPlayer) {
         pPlayer->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
         pPlayer->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
         pPlayer->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
@@ -5112,7 +5113,7 @@ void __fastcall NPCMENU_CloseNpcInteraction(int32_t nNpcGUID) {
     if (!pPlayer) {
       return;
     }
-    if (pPlayer->eUnitType == UNIT_MONSTER && pPlayer->pUnitData.pUnitDataMonster) {
+    if (UnitGetType(pPlayer) == UNIT_MONSTER && pPlayer->pUnitData.pUnitDataMonster) {
       pPlayer->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags &= 0xfffe;
     }
 
@@ -5163,7 +5164,7 @@ static inline int NPCMENU_FindMenuIndexInline(D2UnitStrc * pNpcUnit) {
       return -1;
     }
 
-    const int nClassId = pNpcUnit->nClassId;
+    const int nClassId = UnitGetClass(pNpcUnit);
     for (int nIndex = 0; nIndex < NPC::D2NpcMenuOptionsCount; ++nIndex) {
       if (NPC::D2NpcMenuOptions[nIndex].nNpcId == nClassId) {
         return nIndex;
@@ -5351,12 +5352,12 @@ int __stdcall NPCMENU_CainIdentifyCallback() {
     if (!pPlayer) {
       nPlayerClass = -1;
     } else {
-      nPlayerClass = pPlayer->nClassId;
+      nPlayerClass = UnitGetClass(pPlayer);
     }
     if (gNpcMenuState.bInteractingWithNpc) {
       pPlayer = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
       if (pPlayer) {
-        switch (pPlayer->nClassId) {
+        switch (UnitGetClass(pPlayer)) {
           case 0x201:
             if (nPlayerClass == 4) {
               NPCMENU_SendCainIdentifyItems('\0', 0xf);
@@ -5462,7 +5463,7 @@ void DRAW_UI_NPC_INTERACTION() {
       pNpcUnit = GetInteractedUnit();
       if (pNpcUnit) {
         pNpcUnit = GetInteractedUnit();
-        if (pNpcUnit && pNpcUnit->nClassId == 0x202 && !gNpcMenuState.nDialogX) {
+        if (pNpcUnit && UnitGetClass(pNpcUnit) == 0x202 && !gNpcMenuState.nDialogX) {
           if (!gNpcMenuState.nDialogY) {
             gNpcMenuState.nDialogY = 1;
             int nDelayMs = (D2Common::Seed::RANDOM_RandomNumberSelector(&UNIT::Player::GetPlayerUnit_UI()->sSeed, 0x1e) + 0x78) * 1000; // steer-ok: the original computes the delay before the GetTickCount call
@@ -5623,7 +5624,7 @@ void __stdcall NPCMENU_OpenInteractionDialog() {
 
     if (gNpcMenuState.nCurrentInteractedNpcClassId == 0xfc || gNpcMenuState.nCurrentInteractedNpcClassId == 0xc6 || gNpcMenuState.nCurrentInteractedNpcClassId == 0x203 || gNpcMenuState.nCurrentInteractedNpcClassId == 0x96) {
       D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 3, gNpcMenuState.nCurrentInteractedNpcGUID, !pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID);
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 3, gNpcMenuState.nCurrentInteractedNpcGUID, !pPlayerUnit ? -1 : UnitGetId(pPlayerUnit));
     }
 
     POINT tDialogPos;
@@ -6165,7 +6166,7 @@ void __stdcall NPCMENU_HandleTradeRejected() {
       D2UnitStrc* pNpcUnit;
       pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
       if (pNpcUnit) {
-        nNpcClass = pNpcUnit->nClassId;
+        nNpcClass = UnitGetClass(pNpcUnit);
         switch (nNpcClass) {
           case 0xf4:
 
@@ -6741,10 +6742,10 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
     }
 
     gNpcMenuState.bInteractingWithNpc = 1;
-    gNpcMenuState.nCurrentInteractedNpcGUID = pUnit->nUnitGUID;
-    gNpcMenuState.nCurrentInteractedNpcClassId = pUnit->nClassId;
+    gNpcMenuState.nCurrentInteractedNpcGUID = UnitGetId(pUnit);
+    gNpcMenuState.nCurrentInteractedNpcClassId = UnitGetClass(pUnit);
     pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-    int nNpcClassId = pUnit->nClassId;
+    int nNpcClassId = UnitGetClass(pUnit);
     NPCMENU_CheckQuestDependentCallbacks(gaNpcMenuQuestCallbackTable, nNpcClassId, gNpcMenuState.pBitBuffer, gNPCMenuSelectionPtrTable);
     if (gNpcMenuState.nNpcSoundIndex) {
       if (gNpcMenuState.nNpcClassId) {
@@ -6754,7 +6755,7 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
       gNpcMenuState.nNpcSoundIndex = 0;
     }
 
-    switch ((uint32_t)pUnit->nClassId) {
+    switch ((uint32_t)UnitGetClass(pUnit)) {
       case 0x96:
         if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_level, 0) >= 8) {
           NPCMENU_EnableKashyaHireOption();
@@ -6780,7 +6781,7 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x30, 1, D2Common::Units::GetGUIDInline(pUnit));
       gNpcMenuState.bInteractingWithNpc = 0;
-      NPCMENU_ClearHireListAndStopNpcSound(pUnit->nUnitGUID);
+      NPCMENU_ClearHireListAndStopNpcSound(UnitGetId(pUnit));
       return;
     }
 
@@ -7003,7 +7004,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
     D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nUnitGUID, (eD2UnitType)nUpdateType);
     if (!pNpcUnit) {
       pNpcUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (pNpcUnit && pNpcUnit->eUnitType == UNIT_PLAYER && pNpcUnit->pUnitData.pUnitDataPlayer) {
+      if (pNpcUnit && UnitGetType(pNpcUnit) == UNIT_PLAYER && pNpcUnit->pUnitData.pUnitDataPlayer) {
         pNpcUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
         pNpcUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0;
         pNpcUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = 0;
@@ -7035,7 +7036,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
     }
 
     nMessage = D2Common::Text::OVERHEAD_GetMessageType0(pOverheadTextPtr, 0);
-    nLine = pNpcUnit->nClassId;
+    nLine = UnitGetClass(pNpcUnit);
     bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(nLine, interact);
     if (bMonInteractFlag && nLine != 0x219 && nLine != 0x21a && nLine != 0x21b && nLine != 0x20f) {
       UNIT::CUnit::FacePlayer(pNpcUnit);
@@ -7046,8 +7047,8 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
     pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(t2_c0);
     if (pPlayerUnit_lcl) {
       gNpcMenuState.bInteractingWithNpc = 1;
-      gNpcMenuState.nCurrentInteractedNpcGUID = pNpcUnit->nUnitGUID;
-      gNpcMenuState.nCurrentInteractedNpcClassId = pNpcUnit->nClassId;
+      gNpcMenuState.nCurrentInteractedNpcGUID = UnitGetId(pNpcUnit);
+      gNpcMenuState.nCurrentInteractedNpcClassId = UnitGetClass(pNpcUnit);
       NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
       ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
       return;
@@ -7060,7 +7061,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
       Text::TEXT_ShowNpcDialog(pNpcUnit, nMessage, 1);
       NPCMENU_AddHandledMessageId(nMessage);
       gNpcMenuState.nTradeActionGold = NPCMENU_FindNextUnhandledMessage(nMessage);
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x31, pNpcUnit->nUnitGUID, (uint32_t)nMessage);
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x31, UnitGetId(pNpcUnit), (uint32_t)nMessage);
       gNpcMenuState.nActiveMode = 1;
       Text::TEXT_SetScrollCompleteCallback((pfnTextScrollComplete)NPCMENU_OnScrollComplete, nullptr);
       SetInteractedUnitInfo(pNpcUnit);
@@ -7069,7 +7070,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
     }
 
     nMsgTypeToFind = D2Common::Text::OVERHEAD_GetMessageType1(pOverheadTextPtr, 0);
-    if (pNpcUnit->nClassId != 0x20f) {
+    if (UnitGetClass(pNpcUnit) != 0x20f) {
       UNIT::CUnit::CLIENT_TurnPlayerToFaceUnit(pNpcUnit);
     }
     if (pNpcUnit->pPath.pDynamicPath) {
@@ -7085,14 +7086,14 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
       return;
     }
 
-    nLine = pNpcUnit->nClassId;
+    nLine = UnitGetClass(pNpcUnit);
     bMonInteractFlag = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(nLine, interact);
     if (bMonInteractFlag) {
       bIsSideNpc = inline_NPC_IsInteractableSideNpc(nLine);
       if (bIsSideNpc) {
         gNpcMenuState.bInteractingWithNpc = 1;
-        gNpcMenuState.nCurrentInteractedNpcGUID = pNpcUnit->nUnitGUID;
-        gNpcMenuState.nCurrentInteractedNpcClassId = pNpcUnit->nClassId;
+        gNpcMenuState.nCurrentInteractedNpcGUID = UnitGetId(pNpcUnit);
+        gNpcMenuState.nCurrentInteractedNpcClassId = UnitGetClass(pNpcUnit);
         NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
         ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
         return;

@@ -9,6 +9,7 @@
 #include "Source/D2Common/Stats/StatsEx.inline.h"
 #include "Source/D2Common/Stats/SkillDesc.inline.h"
 #include "Source/D2Common/Items/Items.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -245,7 +246,7 @@ static int32_t __stdcall STATLIST_LookupBaseStatWithMinAccr(D2StatListExStrc * p
     if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[2] && pStatList->sStatList.nFlags & 0x80000000U) {
       D2UnitStrc* pOwner;
       pOwner = pStatList->pOwner;
-      if ((pOwner && pOwner->eUnitType == UNIT_PLAYER || pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_MONSTER) && nLo < pItemStatCostLine->minaccr) {
+      if ((pOwner && UnitGetType(pOwner) == UNIT_PLAYER || pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_MONSTER) && nLo < pItemStatCostLine->minaccr) {
         nLo = pItemStatCostLine->minaccr << D2_SHIFT_COUNT(pItemStatCostLine->valshift);
       }
     }
@@ -275,7 +276,7 @@ static int32_t __stdcall STATLIST_GetStatValueByKey(D2StatListExStrc * pStatEx, 
     if (pItemStatCostLine && pItemStatCostLine->aItemStatFlags[1] & Fog::BitBuffer::gadwBitMasks[2] && (nListFlags & 0x80000000)) {
       D2UnitStrc* pUnit;
       pUnit = pStatEx->pOwner;
-      if (pUnit && (pUnit->eUnitType == UNIT_PLAYER || pStatEx->pOwner && pStatEx->pOwner->eUnitType == UNIT_MONSTER) && nLo < pItemStatCostLine->minaccr) {
+      if (pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || pStatEx->pOwner && UnitGetType(pStatEx->pOwner) == UNIT_MONSTER) && nLo < pItemStatCostLine->minaccr) {
         nLo = pItemStatCostLine->minaccr << D2_SHIFT_COUNT(pItemStatCostLine->valshift);
       }
     }
@@ -863,7 +864,7 @@ int32_t __stdcall STATSEX_GetAlignment(D2UnitStrc * pUnit) {
     if (!pUnit->pStatsEx) {
       return 0;
     }
-    if (!(pUnit->eUnitType > UNIT_MONSTER)) {
+    if (!(UnitGetType(pUnit) > UNIT_MONSTER)) {
       D2StatListExStrc* pStatsEx = GetStatsByState(pUnit, STATE_alignment);
       if (!pStatsEx) {
         return 0;
@@ -1317,7 +1318,7 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
       switch (pOpRelation->nSourceOp) {
         case 1:
           if (pStatList->pOwner) {
-            if (pStatList->pOwner->eUnitType == UNIT_ITEM) {
+            if (UnitGetType(pStatList->pOwner) == UNIT_ITEM) {
               nOwnerStat = SERVER_GetUnitStat(pStatList->pOwner, nStatId, 0);
             }
 
@@ -1369,7 +1370,7 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
           break;
 
         case 4:
-          if (pStatList->sStatList.pUnitAttached && (pStatList->sStatList.pUnitAttached->eUnitType == UNIT_PLAYER || pStatList->sStatList.pUnitAttached->eUnitType == UNIT_MONSTER)) {
+          if (pStatList->sStatList.pUnitAttached && (UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_PLAYER || UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_MONSTER)) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
             if (wBaseStat != 0xffff) {
               D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
@@ -1389,7 +1390,7 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
           break;
 
         case 5:
-          if (pStatList->sStatList.pUnitAttached && (pStatList->sStatList.pUnitAttached->eUnitType == UNIT_PLAYER || pStatList->sStatList.pUnitAttached->eUnitType == UNIT_MONSTER)) {
+          if (pStatList->sStatList.pUnitAttached && (UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_PLAYER || UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_MONSTER)) {
             const uint16_t wBaseStat = pOpRelation->nOpBaseStat;
             if (wBaseStat != 0xffff) {
               D2ItemStatCostTxt* pBaseStatCostLine = DATATBLS::ItemStats::TXT_ItemStatCost_GetLine((eD2UnitStat)wBaseStat);
@@ -1433,8 +1434,8 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
           break;
 
         case 8:
-          if (pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_PLAYER) {
-            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pStatList->pOwner->nClassId)) {
+          if (pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_PLAYER) {
+            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pStatList->pOwner))) {
               const int32_t nIndex = STATLIST_BinarySearchStatById((uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10, &pStatList->sStatList.sBaseStats);
               D2StatStrc* pBaseStat = nIndex < 0 ? nullptr : &pStatList->sStatList.sBaseStats.pStatInfo[nIndex];
               const int32_t nBaseStatValue = !pBaseStat ? 0 : pBaseStat->nStatValue;
@@ -1448,8 +1449,8 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
           break;
 
         case 9:
-          if (pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_PLAYER) {
-            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pStatList->pOwner->nClassId)) {
+          if (pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_PLAYER) {
+            if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pStatList->pOwner))) {
               const int32_t nIndex = STATLIST_BinarySearchStatById((uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10, &pStatList->sStatList.sBaseStats);
               D2StatStrc* pBaseStat = nIndex < 0 ? nullptr : &pStatList->sStatList.sBaseStats.pStatInfo[nIndex];
               const int32_t nBaseStatValue = !pBaseStat ? 0 : pBaseStat->nStatValue;
@@ -1468,7 +1469,7 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
 
         case 0xb:
           if (nOwnerStat) {
-            if ((pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_PLAYER) || (pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_MONSTER)) {
+            if ((pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_PLAYER) || (pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_MONSTER)) {
               const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
               if (nOpStatValue) {
                 nCombinedValue += DATATBLS::DataTbls::D2ApplyPercent(nOwnerStat, nOpStatValue, 100);
@@ -1478,7 +1479,7 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
           break;
 
         case 0xd:
-          if (pStatList->pOwner && pStatList->pOwner->eUnitType == UNIT_ITEM) {
+          if (pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_ITEM) {
             nOwnerStat = SERVER_GetUnitStat(pStatList->pOwner, nStatId, 0);
             if (nOwnerStat) {
               const int32_t nOpStatValue = STATLIST_CalcCombinedStatValue(pStatList, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
@@ -1541,7 +1542,7 @@ int32_t __fastcall STATLIST_ApplyComplexStatFormula(D2StatListExStrc * pStatList
 
         case STATOP_BY_ATTACHED_STAT:
         case STATOP_BY_ATTACHED_STAT_PERCENT:
-          if (pStatList->sStatList.pUnitAttached && (pStatList->sStatList.pUnitAttached->eUnitType == UNIT_PLAYER || pStatList->sStatList.pUnitAttached->eUnitType == UNIT_MONSTER)) {
+          if (pStatList->sStatList.pUnitAttached && (UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_PLAYER || UnitGetType(pStatList->sStatList.pUnitAttached) == UNIT_MONSTER)) {
             uint16_t wOpBase = pOpRelation->nOpBaseStat;
             if (wOpBase != 0xffff && STATSEX_GetCurrentStat(pStatList->sStatList.pUnitAttached, wOpBase, 0) > 0) {
               bUpdate = FALSE;
@@ -1808,8 +1809,8 @@ D2StatListExStrc * __stdcall AllocStatListEx(D2UnitStrc * pUnit, uint32_t dwFlag
     D2StatListExStrc* pStatsEx = D2_NEW_POOL_AT(pUnit->pMemory, D2StatListExStrc, ".\\Stats\\StatsEx.cpp", 0x586);
     memset(pStatsEx, 0, sizeof(D2StatListExStrc));
     pStatsEx->sStatList.pMemory = pUnit->pMemory;
-    pStatsEx->sStatList.eOwnerType = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
-    pStatsEx->sStatList.nOwnerGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    pStatsEx->sStatList.eOwnerType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
+    pStatsEx->sStatList.nOwnerGUID = !pUnit ? -1 : UnitGetId(pUnit);
     pStatsEx->sStatList.nFlags = dwFlags & 1 | 0x80000000;
     pStatsEx->fpCallback = pfnStatChangeCb;
     pStatsEx->pGame = pGame;
@@ -2049,7 +2050,7 @@ void __stdcall thunk_STATLIST_SetStatValue(D2StatListExStrc * pStatList, eD2Unit
 // 1.14d mac: 0019621d
 void __stdcall STATLIST_SetUnitStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValue, uint16_t nLayer) {
     BOOL bChanged = STATLIST_SetStatValue(pUnit->pStatsEx, eUnitStat, nValue, nLayer);
-    if (!(bChanged && pUnit->eUnitType == UNIT_PLAYER)) {
+    if (!(bChanged && UnitGetType(pUnit) == UNIT_PLAYER)) {
       return;
     }
 
@@ -2262,7 +2263,7 @@ void __stdcall UpdateResourceStats(D2UnitStrc * pUnit) {
 // After a gem/rune is socketed into pUnit2 (worn by pUnit), recalculates all op=6/7 dependent stats on pUnit. Iterates pUnit2's full stat list, finds stats with op-dependent cross-references (opStat1/2/3), recalculates their combined values, and writes them back via STATLIST_SetFullStatValue.
 // 1.14d mac: 001973b3
 void __stdcall ItemUpdateStatsAfterSocketing(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    if (!pUnit || !pUnit2 || !(pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER)) {
+    if (!pUnit || !pUnit2 || !(UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER)) {
       return;
     }
 
@@ -2385,7 +2386,7 @@ void __stdcall STATLIST_SetItemStatActive(D2UnitStrc * pUnit, D2UnitStrc * pItem
     if (!pStatsEx) {
       return;
     }
-    if (pItem->eUnitType == UNIT_ITEM) {
+    if (UnitGetType(pItem) == UNIT_ITEM) {
       eD2BodyLoc eItemBodyLoc;
       eItemBodyLoc = ITEMS::Items::GetBodyLocation(pItem);
       if (eItemBodyLoc == BODYLOC_SWAPPED_R_ARM || eItemBodyLoc == BODYLOC_SWAPPED_L_ARM) {

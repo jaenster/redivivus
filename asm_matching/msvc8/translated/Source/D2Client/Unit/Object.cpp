@@ -24,6 +24,7 @@
 #include "Source/D2Client/Unit/Object.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -377,7 +378,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
       pUnit->eUnitFlags |= UNITFLAG_PREDRAW;
     }
 
-    switch (pUnit->nClassId) {
+    switch (UnitGetClass(pUnit)) {
       case 0x3b:
         {
           eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
@@ -418,7 +419,7 @@ void __fastcall OBJECT_AddVisualOverlay(D2UnitStrc * pUnit) {
       return;
     }
 
-    uint32_t nObjectClassId = pUnit->nClassId;
+    uint32_t nObjectClassId = UnitGetClass(pUnit);
     switch (nObjectClassId) {
       case 0x98:
         Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_horadric_light, 3, 0, 0, 0, 0, 0);
@@ -551,7 +552,7 @@ static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
       }
 
       if (pUnit->nGfxCurrentFrame >= nFrameCnt - 0x100) {
-        if (pUnit->nClassId == 0xbd && (eAnimMode == Opened || eAnimMode == Special1)) {
+        if (UnitGetClass(pUnit) == 0xbd && (eAnimMode == Opened || eAnimMode == Special1)) {
           ++eAnimMode;
           pUnit->eAnimMode.eObjectMode = eAnimMode;
           pUnit->nGfxCurrentFrame = pTxtLine->Start[eAnimMode] << 8;
@@ -581,7 +582,7 @@ static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
         Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
         D2Common::Units::InitAnimMode(pUnit);
         if (pTxtLine->Overlay) {
-          const int nClassId = pUnit->nClassId;
+          const int nClassId = UnitGetClass(pUnit);
           if (nClassId == 0x162 || nClassId == 0x163 || nClassId == 0x18d || nClassId == 0x195 || nClassId == 0x197 || nClassId == 0x196 || nClassId == 0x164) {
             Engine::Gfx::GFX_RemoveOverlayById(pUnit, 0, 0x47);
           }
@@ -596,7 +597,7 @@ static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
       }
     }
 
-    if (pUnit->nClassId == 0xc) {
+    if (UnitGetClass(pUnit) == 0xc) {
       pUnit->nGfxCurrentFrame -= pUnit->nAnimSpeed;
       if (pUnit->nGfxCurrentFrame < 0) {
         pUnit->nGfxCurrentFrame += nFrameCnt;
@@ -604,7 +605,7 @@ static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
       return;
     }
 
-    if (pUnit->nClassId == 0xbd && eAnimMode == Special1) {
+    if (UnitGetClass(pUnit) == 0xbd && eAnimMode == Special1) {
       pUnit->nGfxCurrentFrame -= pUnit->nAnimSpeed;
       if (pUnit->nGfxCurrentFrame >= 0) {
         return;
@@ -688,7 +689,7 @@ static void OBJECT_UpdateModeAndProperties(D2UnitStrc * pUnit, D2ServerMessageHa
       int nObjClassId;
       D2Common::Units::ChangeAnimMode(pUnit, pMessage->nItemId);
       Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
-      if (pDVar1->Overlay && ((nObjClassId = pUnit->nClassId , nObjClassId == 0x162 || nObjClassId == 0x163) || nObjClassId == 0x18d || nObjClassId == 0x195 || nObjClassId == 0x197 || nObjClassId == 0x196 || nObjClassId == 0x164) && pUnit->eAnimMode.ePlayerMode == Death) {
+      if (pDVar1->Overlay && ((nObjClassId = UnitGetClass(pUnit) , nObjClassId == 0x162 || nObjClassId == 0x163) || nObjClassId == 0x18d || nObjClassId == 0x195 || nObjClassId == 0x197 || nObjClassId == 0x196 || nObjClassId == 0x164) && pUnit->eAnimMode.ePlayerMode == Death) {
         Engine::Gfx::GFX_AddOverlayToUnit(pUnit, OVERLAY_multigleam, 3, 0, 0, 0, 0, 0);
       }
       if (pDVar1->Selectable[pUnit->eAnimMode.ePlayerMode]) {
@@ -765,7 +766,7 @@ void __fastcall OBJECT_SpawnExplosivePotionGrid(D2UnitStrc * pUnit, D2UnitStrc *
     for (int i = 0; i < (int)_countof(anXOffsets); i++) {
       int nLevel;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       sSkillArg.nFlags = 0x520;
       int nXValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -777,7 +778,7 @@ void __fastcall OBJECT_SpawnExplosivePotionGrid(D2UnitStrc * pUnit, D2UnitStrc *
       }
 
       sSkillArg.nX = nXValue;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nYValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -817,7 +818,7 @@ void __fastcall OBJECT_SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPla
     do {
       int nLevel;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       sSkillArg.nFlags = 0x520;
       int nXValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -829,7 +830,7 @@ void __fastcall OBJECT_SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPla
       }
 
       sSkillArg.nX = nXValue;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nYValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -917,7 +918,7 @@ static void __stdcall OBJECT_DispatchShrineServerActivate(int * pMessage, D2Unit
       pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
       byShrineCode = pShrinesTxt->nCode;
     } else {
-      int32_t dwUnitClassId = !pUnit ? -1 : pUnit->nClassId;
+      int32_t dwUnitClassId = !pUnit ? -1 : UnitGetClass(pUnit);
       pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(dwUnitClassId);
       byShrineCode = pObjectsTxt->ShrineFunction;
     }
@@ -1210,7 +1211,7 @@ bool __fastcall OBJECT_ClientFn_RemoveWhenPlayerFar(D2UnitStrc * pUnit) {
       pTarget = Player::GetPlayerUnit_UI();
       nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
       if (nDistance > 0x19) {
-        CUnit::UNITS_RemoveFromClientHashTable(pUnit->nUnitGUID, 2);
+        CUnit::UNITS_RemoveFromClientHashTable(UnitGetId(pUnit), 2);
         return false;
       }
     }
@@ -1245,7 +1246,7 @@ bool __fastcall OBJECT_ClientFn_RiteOfPassageAncients(D2UnitStrc * pUnit) {
             D2Common::PATH::DynamicPath::ZeroPathPointsSize(pPlayer->pPath.pDynamicPath);
           }
 
-          UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pPlayer, 2, pUnit->nUnitGUID, 0);
+          UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pPlayer, 2, UnitGetId(pUnit), 0);
           D2Common::Units::ChangeAnimMode(pUnit, 2);
           Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
         }
@@ -1346,7 +1347,7 @@ bool __fastcall OBJECT_ClientFn_Zoo(D2UnitStrc * pUnit) {
       return true;
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSpawnY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1356,7 +1357,7 @@ bool __fastcall OBJECT_ClientFn_Zoo(D2UnitStrc * pUnit) {
     }
 
     int nSpawnX;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nSpawnX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -1372,7 +1373,7 @@ bool __fastcall OBJECT_ClientFn_Zoo(D2UnitStrc * pUnit) {
 // Runs the object's client-side per-frame behaviour: looks up D2ObjectsTxt.ClientFn (+0x1b4) for the unit's class, halts if >= 0x13 (line 0x546), and for a non-zero value tail-calls gpObjectClientFunctionDispatchTable[ClientFn](pUnit), returning its result; ClientFn 0 returns TRUE.
 // Provenance: 1.14d asm 004bdf19-004bdf26 (MOV EAX,[EDX*4+0x7277f0]; MOV ECX,ESI; POP ESI; JMP EAX).
 bool __fastcall OBJECT_ExecuteClientFunction(D2UnitStrc * pUnit) {
-    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(pUnit->nClassId);
+    D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pUnit));
     eD2ObjectClientFn byClientFn = pObjectsTxt->ClientFn;
     if (byClientFn >= sizeof(gpObjectClientFunctionDispatchTable) / sizeof(gpObjectClientFunctionDispatchTable[0])) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x546);
@@ -1397,7 +1398,7 @@ void __fastcall WAYPOINT_HandleActivation(uint8_t * pMessage) {
     if (!pUnit) {
       return;
     }
-    if (pUnit->nClassId != 0x3b && pUnit->nClassId != 0x3c) {
+    if (UnitGetClass(pUnit) != 0x3b && UnitGetClass(pUnit) != 0x3c) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x560);
       exit(-1);
     }

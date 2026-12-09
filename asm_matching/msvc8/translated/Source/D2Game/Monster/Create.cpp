@@ -23,6 +23,7 @@
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -40,7 +41,7 @@ int32_t __fastcall TXT_MonStats_GetBaseId_NoChecks(int32_t nMonsterId) {
 
 int * * __fastcall MONSTER_FindUnitInPartySlot(D2UnitStrc * pUnit, ::SGAMEDATA * pGame) {
     D2UnitNodeStrc* pPartyNode;
-    if (!(pGame && pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER) && pUnit->nNodeTableIndex != 0xb)) {
+    if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER) && pUnit->nNodeTableIndex != 0xb)) {
       return nullptr;
     }
 
@@ -59,9 +60,9 @@ void __fastcall MONSTER_SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUn
     }
 
     int** pPartySlot;
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER) {
       pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
-    } else if (pUnit->eUnitType == UNIT_MONSTER) {
+    } else if (UnitGetType(pUnit) == UNIT_MONSTER) {
       pPartySlot = MONSTER_FindUnitInPartySlot(pUnit, pGame);
     } else {
       return;
@@ -78,7 +79,7 @@ void __fastcall MONSTER_SetClearPartyFlags(::SGAMEDATA * pGame, D2UnitStrc * pUn
 }
 
 static void __fastcall MONSTER_EquipFromClassTable(D2UnitStrc * pUnit) {
-    const int nClassId = !pUnit ? -1 : pUnit->nClassId;
+    const int nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     const int nMonsterLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     const D2MonEquipEntryStrc* pEquipEntry = (const D2MonEquipEntryStrc*)&gaMonsterEquipTable[0][nClassId - 540];
@@ -349,7 +350,7 @@ BOOL __fastcall SpawnMinions_BySlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int
     }
 
     BOOL bSpawnedAny = FALSE;
-    int32_t nUnitGUID = pUnit->nUnitGUID;
+    int32_t nUnitGUID = UnitGetId(pUnit);
     for (int32_t i = 0; i < nMinionCount; i++) {
       D2UnitStrc* pMinion = SpawnMonsterAtUnit(pGame, pUnit, nClassId, eMode, nSpawnRadius, wFlags);
       if (pMinion) {
@@ -425,9 +426,9 @@ BOOL __fastcall SpawnMinions_ByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
     BOOL bSpawnedAny = 0;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    int nSpawnerGUID = pUnit->nUnitGUID;
+    int nSpawnerGUID = UnitGetId(pUnit);
     int nUnitX;
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitX = pUnit->pPath.pStaticPath->nPosX;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -437,7 +438,7 @@ BOOL __fastcall SpawnMinions_ByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     }
 
     int nUnitY;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitY = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -558,7 +559,7 @@ static void MONSTER_SpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitS
       if (!pUnit) {
         nMinionClassId = -1;
       } else {
-        nMinionClassId = pUnit->nUnitGUID;
+        nMinionClassId = UnitGetId(pUnit);
       }
 
       Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]);
@@ -570,7 +571,7 @@ static void MONSTER_SpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitS
       if (!pUnit) {
         nMinionClassId = -1;
       } else {
-        nMinionClassId = pUnit->nUnitGUID;
+        nMinionClassId = UnitGetId(pUnit);
       }
 
       Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]);
@@ -873,7 +874,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, D2RoomCoord
     sSpawnParams.pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     sSpawnParams.nSpawnRadius = nSpawnRadius;
     sSpawnParams.nFlags = nFlags;
-    eD2UnitType eUnitTypeX = pUnit->eUnitType;
+    eD2UnitType eUnitTypeX = UnitGetType(pUnit);
     sSpawnParams.pGame = pGame;
     sSpawnParams.pCoordList = pCoordList;
     int nXValue;
@@ -887,7 +888,7 @@ D2UnitStrc * __fastcall SpawnMonsterAtCoordList(::SGAMEDATA * pGame, D2RoomCoord
 
     sSpawnParams.nX = nXValue;
     int32_t nYValue;
-    eD2UnitType eUnitTypeY = pUnit->eUnitType;
+    eD2UnitType eUnitTypeY = UnitGetType(pUnit);
     if (eUnitTypeY == UNIT_OBJECT || (int)eUnitTypeY > 3 && (int)eUnitTypeY <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;
     } else if (pUnit->pPath.pDynamicPath) {
@@ -984,7 +985,7 @@ BOOL __fastcall SpawnMinions_AtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
     }
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    int nOwnerGUID = pUnit->nUnitGUID;
+    int nOwnerGUID = UnitGetId(pUnit);
     for (int i = 0; i < nMinionCount; i++) {
       D2UnknownCreateMonsterStrc sMonsterSpawnData;
       sMonsterSpawnData.nGUID = 0;
@@ -1131,7 +1132,7 @@ BOOL __fastcall MONSTER_SpawnPredefinedAtUnit(::SGAMEDATA * pGame, D2RoomStrc * 
         return nResult;
       }
 
-      eD2UnitType eUnitType = pUnit->eUnitType;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
@@ -1140,7 +1141,7 @@ BOOL __fastcall MONSTER_SpawnPredefinedAtUnit(::SGAMEDATA * pGame, D2RoomStrc * 
         nPosX = 0;
       }
 
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {

@@ -16,6 +16,7 @@
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Game/Roster.data.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -83,7 +84,7 @@ D2RosterStrc * __stdcall GetPlayerRoster() {
     if (!pPlayer) {
       nGUID = -1;
     } else {
-      nGUID = pPlayer->nUnitGUID;
+      nGUID = UnitGetId(pPlayer);
     }
 
     D2RosterStrc* pRoster = GetRosterPlayerByGUID(nGUID);
@@ -515,7 +516,7 @@ void __stdcall ROSTER_RebuildPlayerParty() {
     if (!pPlayerUnit_lcl) {
       nRosterGUID = -1;
     } else {
-      nRosterGUID = pPlayerUnit_lcl->nUnitGUID;
+      nRosterGUID = UnitGetId(pPlayerUnit_lcl);
     }
 
     D2RosterStrc* pRoster = GetRosterPlayerByGUID(nRosterGUID);
@@ -637,7 +638,7 @@ int16_t __fastcall GetUnitPartyId(D2UnitStrc * pUnit) {
       return -1;
     }
 
-    D2RosterStrc* pRoster = GetRosterPlayerByGUID(pUnit->nUnitGUID);
+    D2RosterStrc* pRoster = GetRosterPlayerByGUID(UnitGetId(pUnit));
     if (pRoster) {
       return pRoster->nPartyId;
     }
@@ -648,7 +649,7 @@ int16_t __fastcall GetUnitPartyId(D2UnitStrc * pUnit) {
 uint32_t __fastcall ROSTER_GetLootFlag(D2RosterStrc * pRoster) {
     if (pRoster) {
       D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      return UNIT::PlayerList::GetFlag(!pPlayer ? -1 : pPlayer->nUnitGUID, pRoster->nRosterGUID, 1);
+      return UNIT::PlayerList::GetFlag(!pPlayer ? -1 : UnitGetId(pPlayer), pRoster->nRosterGUID, 1);
     }
 
     return 0;
@@ -658,7 +659,7 @@ uint32_t __fastcall ROSTER_GetLootFlag(D2RosterStrc * pRoster) {
 uint32_t __fastcall ROSTER_GetListenFlag(D2RosterStrc * pRoster) {
     if (pRoster) {
       D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      return UNIT::PlayerList::GetFlag(!pPlayer ? -1 : pPlayer->nUnitGUID, pRoster->nRosterGUID, 2);
+      return UNIT::PlayerList::GetFlag(!pPlayer ? -1 : UnitGetId(pPlayer), pRoster->nRosterGUID, 2);
     }
 
     return 0;
@@ -668,7 +669,7 @@ uint32_t __fastcall ROSTER_GetListenFlag(D2RosterStrc * pRoster) {
 D2_INLINE uint32_t __fastcall ROSTER_GetMuteFlag(D2RosterStrc * pRoster) {
     if (pRoster) {
       D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      return UNIT::PlayerList::GetFlag(!pPlayer ? -1 : pPlayer->nUnitGUID, pRoster->nRosterGUID, 4);
+      return UNIT::PlayerList::GetFlag(!pPlayer ? -1 : UnitGetId(pPlayer), pRoster->nRosterGUID, 4);
     }
 
     return 0;
@@ -684,7 +685,7 @@ int __fastcall ROSTER_GetHostileFlag(D2RosterStrc * pRoster) {
       if (!pPlayer) {
         nUnitGUID = -1;
       } else {
-        nUnitGUID = pPlayer->nUnitGUID;
+        nUnitGUID = UnitGetId(pPlayer);
       }
 
       bFlag = UNIT::PlayerList::GetFlag(nUnitGUID, pRoster->nRosterGUID, 8);
@@ -711,7 +712,7 @@ static void ROSTER_TogglePlayerFlag(D2RosterStrc * pRoster, int16_t nFlags) {
     if (!pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pPlayer);
     }
     if (!pRoster) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x463);
@@ -736,7 +737,7 @@ void __fastcall ROSTER_ToggleLootAndSend(D2RosterStrc * pRoster) {
     if (!pPlayer) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pPlayer->nUnitGUID;
+      nUnitGUID = UnitGetId(pPlayer);
     }
 
     uint32_t bToggle = UNIT::PlayerList::GetFlag(nUnitGUID, pRoster->nRosterGUID, 1);
@@ -754,7 +755,7 @@ void __fastcall ROSTER_ToggleListenAndSend(D2RosterStrc * pRoster) {
     if (!pPlayer) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pPlayer->nUnitGUID;
+      nUnitGUID = UnitGetId(pPlayer);
     }
 
     uint32_t bToggle = UNIT::PlayerList::GetFlag(nUnitGUID, pRoster->nRosterGUID, 2);
@@ -774,7 +775,7 @@ void __fastcall ROSTER_ToggleMuteAndSend(D2RosterStrc * pRoster) {
     if (!pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pPlayer);
     }
 
     uint32_t bMuteFlag = UNIT::PlayerList::GetFlag(nPlayerGUID, pRoster->nRosterGUID, 4);
@@ -783,7 +784,7 @@ void __fastcall ROSTER_ToggleMuteAndSend(D2RosterStrc * pRoster) {
     if (!pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pPlayer);
     }
 
     bMuteFlag = UNIT::PlayerList::GetFlag(nPlayerGUID, pRoster->nRosterGUID, 4);
@@ -846,7 +847,7 @@ D2RosterStrc * __stdcall ROSTER_LeaveParty() {
     if (!pPlayer) {
       nGUID = -1;
     } else {
-      nGUID = pPlayer->nUnitGUID;
+      nGUID = UnitGetId(pPlayer);
     }
 
     D2RosterStrc* pRoster = GetRosterPlayerByGUID(nGUID);
@@ -875,7 +876,7 @@ void __fastcall ROSTER_ToggleHostileAndSend(D2RosterStrc * pRoster) {
     if (!pPlayerUnit_lcl) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pPlayerUnit_lcl->nUnitGUID;
+      nUnitGUID = UnitGetId(pPlayerUnit_lcl);
     }
     if (!pRoster) {
       return;
@@ -1024,12 +1025,12 @@ char * __fastcall GetPlayerRosterName(D2UnitStrc * pUnit) {
       exit(-1);
     } else {
       D2RosterStrc* pRoster;
-      if (pUnit->eUnitType != UNIT_PLAYER) {
+      if (UnitGetType(pUnit) != UNIT_PLAYER) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5dc);
         exit(-1);
       }
 
-      pRoster = GetRosterPlayerByGUID(pUnit->nUnitGUID);
+      pRoster = GetRosterPlayerByGUID(UnitGetId(pUnit));
       if (!pRoster) {
         pPlayerData = D2Common::Units::GetPlayerData(pUnit);
         if (!pPlayerData) {
@@ -1079,7 +1080,7 @@ BOOL __fastcall CheckIfUnitHasPartiedRosters(D2UnitStrc * pUnit) {
     if (!pUnit) {
       nGUID = -1;
     } else {
-      nGUID = pUnit->nUnitGUID;
+      nGUID = UnitGetId(pUnit);
     }
 
     uint16_t nPartyId = UNIT::CUnit::GetPlayerUnitPartyId(pUnit);
@@ -1143,7 +1144,7 @@ void __fastcall ROSTER_SetPlayerHostileFlag(int32_t nUnitGUID, int32_t nRosterGU
     if (!pPlayerUnit_lcl) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pPlayerUnit_lcl->nUnitGUID;
+      nPlayerGUID = UnitGetId(pPlayerUnit_lcl);
     }
     if (nRosterGUID != nPlayerGUID) {
       return;
@@ -1251,7 +1252,7 @@ BOOL __stdcall ROSTER_CheckAnyPlayerHostileToMe() {
     if (!pPlayerUnit_lcl) {
       nRosterGUID = -1;
     } else {
-      nRosterGUID = pPlayerUnit_lcl->nUnitGUID;
+      nRosterGUID = UnitGetId(pPlayerUnit_lcl);
     }
 
     while (true) {
@@ -1275,7 +1276,7 @@ BOOL __fastcall ROSTER_HasIncomingHostile(D2RosterStrc * pRoster) {
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
     if (pRoster && pPlayerUnit_lcl) {
       uint32_t bHostile;
-      int t2_c0 = pPlayerUnit_lcl->nUnitGUID;
+      int t2_c0 = UnitGetId(pPlayerUnit_lcl);
       bHostile = UNIT::PlayerList::GetFlag(pRoster->nRosterGUID, t2_c0, 8);
       if (bHostile) {
         return 1;
@@ -1290,7 +1291,7 @@ BOOL __fastcall ROSTER_HasOutgoingHostile(D2RosterStrc * pRoster) {
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
     if (pRoster && pPlayerUnit_lcl) {
       uint32_t bHostile;
-      int t2_c0 = pPlayerUnit_lcl->nUnitGUID;
+      int t2_c0 = UnitGetId(pPlayerUnit_lcl);
       bHostile = UNIT::PlayerList::GetFlag(t2_c0, pRoster->nRosterGUID, 8);
       if (bHostile) {
         return 1;
@@ -1305,7 +1306,7 @@ BOOL __fastcall ROSTER_HasIncomingLoot(D2RosterStrc * pRoster) {
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
     if (pRoster && pPlayerUnit_lcl) {
       uint32_t bHasLoot;
-      int t2_c0 = pPlayerUnit_lcl->nUnitGUID;
+      int t2_c0 = UnitGetId(pPlayerUnit_lcl);
       bHasLoot = UNIT::PlayerList::GetFlag(pRoster->nRosterGUID, t2_c0, 1);
       if (bHasLoot) {
         return 1;
@@ -1319,7 +1320,7 @@ BOOL __fastcall ROSTER_HasOutgoingLoot(D2RosterStrc * pRoster) {
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
     if (pRoster && pPlayerUnit_lcl) {
       uint32_t bHasLoot;
-      int t2_c0 = pPlayerUnit_lcl->nUnitGUID;
+      int t2_c0 = UnitGetId(pPlayerUnit_lcl);
       bHasLoot = UNIT::PlayerList::GetFlag(t2_c0, pRoster->nRosterGUID, 1);
       if (bHasLoot) {
         return 1;
@@ -1360,7 +1361,7 @@ int32_t __fastcall GetRosterPlayerHpPercent(int32_t nRosterGUID) {
     if (!pPlayerUnit_lcl) {
       nMyGUID = -1;
     } else {
-      nMyGUID = pPlayerUnit_lcl->nUnitGUID;
+      nMyGUID = UnitGetId(pPlayerUnit_lcl);
     }
     if (nRosterGUID != nMyGUID && pRosterEntry) {
       return pRosterEntry->nHpPercent;

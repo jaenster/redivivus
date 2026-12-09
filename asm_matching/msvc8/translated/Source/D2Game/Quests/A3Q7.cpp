@@ -8,6 +8,7 @@
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A3Q6.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -36,7 +37,7 @@ void __fastcall Objects_InitFn52_NatalyaStart(D2ObjectInitFnArg * pInitArg) {
 
     D2QuestDataStrc* pGuardianUnit = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheGuardian);
     D2QuestDataA3Q6Strc* pQuestSpecific = pGuardianUnit->pQuestSpecificData.pA3Q6;
-    if (!(pQuestSpecific->nDarkWandererMapAiState == '\0' || (pGuardianQuest = UNIT::SUnit::FindUnitFromTable(pInitArg->pGame, UNIT_MONSTER, pQuestSpecific->nDarkWandererGUID) , !pGuardianQuest) || pGuardianQuest->nClassId != 0x129)) {
+    if (!(pQuestSpecific->nDarkWandererMapAiState == '\0' || (pGuardianQuest = UNIT::SUnit::FindUnitFromTable(pInitArg->pGame, UNIT_MONSTER, pQuestSpecific->nDarkWandererGUID) , !pGuardianQuest) || UnitGetClass(pGuardianQuest) != 0x129)) {
       return;
     }
 
@@ -53,7 +54,7 @@ void __fastcall Objects_InitFn52_NatalyaStart(D2ObjectInitFnArg * pInitArg) {
     if (!pGuardianQuest) {
       iVar1 = -1;
     } else {
-      iVar1 = pGuardianQuest->nUnitGUID;
+      iVar1 = UnitGetId(pGuardianQuest);
     }
 
     pQuestSpecific->nDarkWandererGUID = iVar1;
@@ -382,7 +383,7 @@ void __fastcall Q24_StartDarkWandererPortalTimer(::SGAMEDATA * pGame, D2UnitStrc
     }
 
     pA3Q7QuestData->bTimerStarted = true;
-    pA3Q7QuestData->nDarkWandererGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    pA3Q7QuestData->nDarkWandererGUID = !pUnit ? -1 : UnitGetId(pUnit);
     AddQuestTimer(pQuestData, Q24_TimerCallback_SpawnPortals, 2);
 }
 

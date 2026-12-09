@@ -105,6 +105,7 @@
 #include "Source/D2Game/Objects/ObjectsMode.h"
 #include "Source/D2Game/Player/PlayerModes.h"
 #include "Source/D2Game/Unit/Item.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -127,7 +128,7 @@ static void __stdcall DispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pCl
       exit(-1);
     }
 
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     BOOL nIsNew = 0;
     if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
       pPlayerUnit_lcl = Clients::CLIENTS_GetControlUnit(pClient, 0);
@@ -141,7 +142,7 @@ static void __stdcall DispatchUnitUpdate(::SGAMEDATA * pGame, D2ClientStrc * pCl
       }
     }
 
-    switch (pUnit->eUnitType) {
+    switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         PLAYER::PlayerModes::PacketUpdateForClient(pGame, pUnit, pClient, nIsNew);
       return;
@@ -227,8 +228,8 @@ void __fastcall GAME_SendRemoveObjectsForAdjacentRooms(D2RoomStrc * pRoom, D2Cli
         exit(-1);
       }
 
-      ePlayerUnitType = pPlayerUnit_lcl->eUnitType;
-      nPlayerGUID = pPlayerUnit_lcl->nUnitGUID;
+      ePlayerUnitType = UnitGetType(pPlayerUnit_lcl);
+      nPlayerGUID = UnitGetId(pPlayerUnit_lcl);
       for (nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
         for (pDrlgDelete = D2Common::DUNGEON::Dungeon::GetDrlgDeleteFromRoom(ppAdjacentRooms[nRoomIdx]); pDrlgDelete; pDrlgDelete = pDrlgDelete->pNext) {
           if (pDrlgDelete->eUnitType != ePlayerUnitType || pDrlgDelete->nUnitGUID != nPlayerGUID) {
@@ -249,7 +250,7 @@ static inline void LEVEL_RemoveRoomMonsterTimers(::SGAMEDATA * pGame, D2RoomStrc
       if (!pRoomUnit) {
         eUnitType = UNIT_COUNT;
       } else {
-        eUnitType = pRoomUnit->eUnitType;
+        eUnitType = UnitGetType(pRoomUnit);
       }
       switch (eUnitType) {
         case UNIT_MONSTER:
@@ -269,7 +270,7 @@ static D2_FORCEINLINE void LEVEL_RescheduleRoomMonsterThink(::SGAMEDATA * pGame,
       if (!pRoomUnit) {
         eUnitType = UNIT_COUNT;
       } else {
-        eUnitType = pRoomUnit->eUnitType;
+        eUnitType = UnitGetType(pRoomUnit);
       }
       switch (eUnitType) {
         case UNIT_MONSTER:
@@ -428,7 +429,7 @@ void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1af);
         exit(-1);
       }
-      if (!pGameSave->bExpansion && pUnit->eUnitType == UNIT_PLAYER) {
+      if (!pGameSave->bExpansion && UnitGetType(pUnit) == UNIT_PLAYER) {
         PLAYER::PlayerPets::PETS_FreeAllPetsByType(pGameSave, pUnit);
       }
 
@@ -476,7 +477,7 @@ void __fastcall CLIENT_WarpToAct(::SGAMEDATA * pGame, D2ClientStrc * pClient, eD
       pUnit->eUnitFlagsEx |= UNITFLAGEX_TELEPORTED;
       UNIT::SUnit::UNITS_UpdateRoomClientVisibility(pGameSave, pUnit, nullptr);
       D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnit);
-      if (pUnit->eUnitType != UNIT_PLAYER) {
+      if (UnitGetType(pUnit) != UNIT_PLAYER) {
         return;
       }
 

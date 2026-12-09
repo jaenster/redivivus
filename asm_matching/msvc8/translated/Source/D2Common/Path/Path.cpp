@@ -53,6 +53,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 static_assert(sizeof(void*) != 4 || sizeof(D2DynamicPathStrc) == 0x200, "D2DynamicPathStrc is 0x200 bytes on x86");
 
 #ifndef RECON_FPTD_D2PathTypeFunc
@@ -619,7 +620,7 @@ void __stdcall PATH_GetScreenVelocity(D2UnitStrc * pUnit, int * pnVelocityX, int
 namespace D2Common { namespace PATH { namespace DynamicPath {
 
 static uint32_t PATH_CanMonsterPathInArea(D2UnitStrc * pUnit, uint16_t * pPathData) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       return 1;
     }
     if (Monsters::MONSTERS::MONSTER_CanBeInTown(pUnit)) {
@@ -648,7 +649,7 @@ void __stdcall STRUCT_FreePath(D2PoolManagerStrc * pMemory, void * pPath) {
 static int32_t PATH_GetMoveTestCollisionMaskFromMonStats(D2UnitStrc * pUnit) {
     D2MonStatsTxt* pMonStatsTxt;
     int nMonStatsIdx;
-    if (!pUnit || (nMonStatsIdx = pUnit->nClassId , nMonStatsIdx < 0) || nMonStatsIdx >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+    if (!pUnit || (nMonStatsIdx = UnitGetClass(pUnit) , nMonStatsIdx < 0) || nMonStatsIdx >= ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
       pMonStatsTxt = 0;
     } else {
       pMonStatsTxt = ITEMS::Items::sgptDataTable->pTxtMonStats + nMonStatsIdx;
@@ -695,7 +696,7 @@ int32_t __stdcall GetInteractSize(D2UnitStrc * pUnit, int32_t nSizeX) {
     int nSize;
     if ((uint32_t)nSizeX <= 3) {
       nSize = gaUnitTypeInteractSizes[nSizeX];
-      if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) == UNIT_MONSTER && Monsters::MONSTERS::MONSTER_CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(pUnit->nClassId, interact)) {
+      if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) == UNIT_MONSTER && Monsters::MONSTERS::MONSTER_CanBeInTown(pUnit) && !DATATBLS::MonsterTbls::TXT_MonStats_GetFlagsByBitOffset(UnitGetClass(pUnit), interact)) {
         switch (nSize) {
           case 1:
             nSize = 3;
@@ -719,7 +720,7 @@ void __fastcall PATH_SetDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bRaw
     if (!pDynamicPath->pOwner) {
       eUnitType = UNIT_COUNT;
     } else {
-      eUnitType = pDynamicPath->pOwner->eUnitType;
+      eUnitType = UnitGetType(pDynamicPath->pOwner);
     }
 
     switch (eUnitType) {
@@ -867,7 +868,7 @@ void __stdcall PATH_SetNewDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bR
     if (!pDynamicPath->pOwner) {
       eUnitType = UNIT_COUNT;
     } else {
-      eUnitType = pDynamicPath->pOwner->eUnitType;
+      eUnitType = UnitGetType(pDynamicPath->pOwner);
     }
 
     switch (eUnitType) {
@@ -1079,8 +1080,8 @@ void __stdcall SetTarget(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit) {
       return;
     }
 
-    pDynamicPath->eTargetType = pUnit->eUnitType;
-    pDynamicPath->nTargetGUID = pUnit->nUnitGUID;
+    pDynamicPath->eTargetType = UnitGetType(pUnit);
+    pDynamicPath->nTargetGUID = UnitGetId(pUnit);
 }
 
 // 1.14d mac: 00180efa
@@ -1124,7 +1125,7 @@ void __stdcall PATH_ChangeCollisionType(D2DynamicPathStrc * pDynamicPath, int32_
     tCurrentPos.nX = pDynamicPath->Coords.tSubtile.nPosX;
     tCurrentPos.nY = pDynamicPath->Coords.tSubtile.nPosY;
     if (pRoom) {
-      if (!pDynamicPath->pOwner || pDynamicPath->pOwner->eUnitType != UNIT_MISSILE) {
+      if (!pDynamicPath->pOwner || UnitGetType(pDynamicPath->pOwner) != UNIT_MISSILE) {
         Collision::RemoveCollision_Type(pRoom, (uint32_t)tCurrentPos.nX, (uint32_t)tCurrentPos.nY, pDynamicPath->nCollisionPattern, pDynamicPath->nCollisionFlag);
       } else {
         Collision::RemoveCollision_Width(pRoom, (uint32_t)tCurrentPos.nX, (uint32_t)tCurrentPos.nY, pDynamicPath->nUnitSize, pDynamicPath->nCollisionFlag);
@@ -1136,7 +1137,7 @@ void __stdcall PATH_ChangeCollisionType(D2DynamicPathStrc * pDynamicPath, int32_
     if (!pRoom) {
       return;
     }
-    if (pDynamicPath->pOwner && pDynamicPath->pOwner->eUnitType == UNIT_MISSILE) {
+    if (pDynamicPath->pOwner && UnitGetType(pDynamicPath->pOwner) == UNIT_MISSILE) {
       Collision::AddCollision_Width(pRoom, (uint32_t)tCurrentPos.nX, (uint32_t)tCurrentPos.nY, pDynamicPath->nUnitSize, eCollisionFlag);
       return;
     }
@@ -1199,7 +1200,7 @@ void __stdcall PATH_SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType)
     0x0
 }; D2_STATIC_GUARD(PATHTYPEFLAGS, "D2Common::PATH::DynamicPath::PATH_SetPathType::PATHTYPEFLAGS");
 
-    if (!(!pDynamicPath->pOwner || pDynamicPath->pOwner->eUnitType != UNIT_PLAYER || ePathType != 2)) {
+    if (!(!pDynamicPath->pOwner || UnitGetType(pDynamicPath->pOwner) != UNIT_PLAYER || ePathType != 2)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x861);
       exit(-1);
     }
@@ -1243,7 +1244,7 @@ void __stdcall PATH_RestoreVelocityAndPathType(D2DynamicPathStrc * pDynamicPath)
     if (pDynamicPath->nFlags & 0x8000U) {
       pDynamicPath->dwVelocity = pDynamicPath->nCurrentVelocity;
     }
-    if (pDynamicPath->pOwner->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pDynamicPath->pOwner) == UNIT_PLAYER) {
       PATH_SetPathType(pDynamicPath, 7);
       return;
     }
@@ -1557,7 +1558,7 @@ static uint32_t PATH_BuildDirectPathToTarget(D2DynamicPathStrc * pDynamicPath) {
 // 1.14d mac: 0017f104
 void __stdcall PATH_AddUnitCollision(D2UnitStrc * pUnit) {
     if (pUnit) {
-      switch ((int)pUnit->eUnitType) {
+      switch ((int)UnitGetType(pUnit)) {
         case UNIT_PLAYER:
         case UNIT_MONSTER: {
           int32_t nUnitWidth = pUnit->pPath.pDynamicPath->nCollisionPattern;
@@ -1587,7 +1588,7 @@ BOOL __stdcall PATH_RemoveUnitCollision(D2UnitStrc * pUnit, int32_t bForce) {
     int32_t nUnitWidth;
     eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
 
     switch (eUnitType) {
@@ -1711,7 +1712,7 @@ static uint8_t PATH_ResolveTargetPosition(D2PathTypeArg * pPathTypeArg, int32_t 
       return 0;
     }
 
-    switch (pTargetUnit->eUnitType) {
+    switch (UnitGetType(pTargetUnit)) {
       case UNIT_ITEM:
         return 2;
 
@@ -1915,7 +1916,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, D2RoomStrc * pRoom,
     pDynamicPath->SaveCoords[0].nX = nX;
     pDynamicPath->SaveCoords[0].nY = nY;
 
-    switch (pUnit->eUnitType) {
+    switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
         pDynamicPath->nCollisionFlag = COLLIDE_PLAYER;
         pDynamicPath->nMoveTestCollisionMask = PLAYER_COLLISION_DEFAULT;
@@ -1926,7 +1927,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, D2RoomStrc * pRoom,
 
       case UNIT_MONSTER: {
         pDynamicPath->nCollisionFlag = COLLIDE_MONSTER;
-        if (pDynamicPath->pOwner && pDynamicPath->pOwner->eUnitType == UNIT_PLAYER) {
+        if (pDynamicPath->pOwner && UnitGetType(pDynamicPath->pOwner) == UNIT_PLAYER) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x861);
           exit(-1);
         }
@@ -2019,7 +2020,7 @@ void __stdcall PATH_RemoveCollision(D2UnitStrc * pUnit) {
 // 1.14d mac: 00180905
 void __stdcall PATH_SetCorpseCollision(D2UnitStrc * pUnit, int32_t bServer) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
-    if (!bServer && pUnit->eUnitType == UNIT_MONSTER) {
+    if (!bServer && UnitGetType(pUnit) == UNIT_MONSTER) {
       PATH_RemoveUnitCollision(pUnit, 1);
       pUnit->pPath.pDynamicPath->nCollisionPattern = COLLISION_PATTERN_SMALL_NO_PRESENCE;
       PATH_ChangeCollisionType(pDynamicPath, 0x8000);
@@ -2041,7 +2042,7 @@ void __stdcall PATH_RestoreMonsterCollision(D2UnitStrc * pUnit, int32_t bSkip) {
     if (bSkip) {
       return;
     }
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x542);
       exit(-1);
     }

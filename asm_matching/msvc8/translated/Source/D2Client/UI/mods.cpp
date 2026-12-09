@@ -20,6 +20,7 @@
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
 #include "Source/D2Common/Items/Items.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -972,7 +973,7 @@ static int32_t __stdcall SKILLDESC_CalcStatGroupValue(int32_t nStatValue, D2Item
     }
 
     nStatValue >>= D2_SHIFT_COUNT(pItemStatCostTxt->valshift);
-    if (eStat == UNITSTAT_item_undeaddamage_percent && pUnit && pUnit->eUnitType == UNIT_ITEM && D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Blunt)) {
+    if (eStat == UNITSTAT_item_undeaddamage_percent && pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Blunt)) {
       nStatValue += 0x32;
     }
 
@@ -1492,11 +1493,11 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
         }
 
         D2UnitStrc* pPlayer = pUnit;
-        if (!pPlayer || pPlayer->eUnitType != UNIT_PLAYER) {
+        if (!pPlayer || UnitGetType(pPlayer) != UNIT_PLAYER) {
           pPlayer = UNIT::Player::GetPlayerUnit_UI();
         }
 
-        const int nPlayerClass = !pPlayer ? -1 : pPlayer->nClassId;
+        const int nPlayerClass = !pPlayer ? -1 : UnitGetClass(pPlayer);
         if (uSkillSlot.pSkillsTxt->charclass == nPlayerClass && nGroupValue > 3) {
           nGroupValue = 3;
         }
@@ -1827,8 +1828,8 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
       eUnitType = UNIT_COUNT;
       pMemory = 0;
     } else {
-      nStatBonusCount = pUnit->nUnitGUID;
-      eUnitType = pUnit->eUnitType;
+      nStatBonusCount = UnitGetId(pUnit);
+      eUnitType = UnitGetType(pUnit);
       pMemory = pUnit->pMemory;
     }
 
@@ -1841,7 +1842,7 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
         D2Common::Stats::StatsEx::STATLIST_MergeBaseStats(pStatListNew, pStatListEx);
       }
     }
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM && pUnit->pInventory) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pInventory) {
       D2UnitStrc* pInvItem;
       pInvItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
       while (true) {
@@ -1944,8 +1945,8 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
         eState2 += STATE_freeze;
       } while ((int)eState2 < pDataTable->nItemStatCostDescPrioritySize);
     }
-    if (pUnit && pUnit->eUnitType == UNIT_ITEM) {
-      pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit->nClassId);
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
+      pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit));
       if (pItemsTxtLine->bNoDurability == '\0' && pItemsTxtLine->bDurability != '\0') {
         nStatBonusCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0);
         if (nStatBonusCount <= 0) {
@@ -2022,7 +2023,7 @@ void __fastcall SKILLDESC_AppendItemBuffText(D2UnitStrc * pUnit, D2UnitStrc * pI
     uint32_t nEquippedSetMask;
     int32_t iVar1;
     int nSetStateIndex;
-    if (!(pItem && pItem->eUnitType == UNIT_ITEM)) {
+    if (!(pItem && UnitGetType(pItem) == UNIT_ITEM)) {
       return;
     }
 
@@ -2177,7 +2178,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
       if (!pUnit) {
         bIsSocketFiller = -1;
       } else {
-        bIsSocketFiller = pUnit->nClassId;
+        bIsSocketFiller = UnitGetClass(pUnit);
       }
 
       pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(bIsSocketFiller);

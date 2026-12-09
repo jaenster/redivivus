@@ -7,6 +7,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 static_assert(sizeof(void*) != 4 || sizeof(D2QuestDataCallbacksStrc) == 0x3c, "Q09_InitData clears 0x3c bytes of state callbacks");
 
@@ -84,7 +85,7 @@ void __fastcall Q09_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2
 // A2Q1 callback[2]: Radament-proximity retrigger. When the event target is Atma (class 0xb0) and the quest-specific field_0x08 flag (A2Q1 bSpokeToAtma-area marker) == 1, advances quest to state 1 and broadcasts via QUEST_SetStateAndBroadcast (notify fn = Q09_NotifyRadamentComplete), clears the marker, and unhooks itself (state-handler[2]=null) so it runs once.
 // 1.14d mac: 002229eb
 void __fastcall Q09_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0xb0)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xb0)) {
       return;
     }
 
@@ -204,7 +205,7 @@ void __fastcall Q09_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       if (!pQuestArgs->pPlayer) {
         nErrorLine = -1;
       } else {
-        nErrorLine = pQuestArgs->pPlayer->nUnitGUID;
+        nErrorLine = UnitGetId(pQuestArgs->pPlayer);
       }
 
       QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nErrorLine);
@@ -219,7 +220,7 @@ void __fastcall Q09_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     static int32_t gdwQ09QuestStateMessages[7] = { -0x1, 0x0, 0x1, 0x2, 0x3, 0x4, 0x0 }; D2_STATIC_GUARD(gdwQ09QuestStateMessages, "D2Game::Quests::QUESTS::A2Q1::Q09_Callback00_NpcActivate::gdwQ09QuestStateMessages");
 
     int32_t nPlayerGUID;
-    int32_t nTargetClassIdLocal = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
+    int32_t nTargetClassIdLocal = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pBitBuffer = GetQuestBitBuffer(pGame, pQuestArgs->pPlayer);
     BOOL bIsJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_JustCompleted);
@@ -232,7 +233,7 @@ void __fastcall Q09_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
     }
 
     bRewardAwaits = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);

@@ -97,6 +97,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -541,7 +542,7 @@ static void __stdcall MONSTER_SendNpcEnchantsToClient(D2ClientStrc * pClient, D2
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
 
     GAME::SCmd::NET_D2GS_SERVER_Send_0x57_CHANGEMONSTERUNIT(pClient, nUnitGUID, '\x01', wNameSeed, wEnchant1, wEnchant2, wIsChampion);

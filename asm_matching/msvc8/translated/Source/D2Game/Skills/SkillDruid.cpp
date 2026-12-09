@@ -18,6 +18,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Skills/SkillSor.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -140,7 +141,7 @@ int32_t __fastcall SKILLDRUID_GetTransformGfx(D2UnitStrc * pUnit, int32_t nDefau
     int32_t nGfxId = nDefaultGfx;
     int nTypeValue;
     if (pUnit) {
-      nTypeValue = pUnit->eUnitType;
+      nTypeValue = UnitGetType(pUnit);
       if (nTypeValue == UNIT_PLAYER) {
         return nDefaultGfx;
       }
@@ -149,7 +150,7 @@ int32_t __fastcall SKILLDRUID_GetTransformGfx(D2UnitStrc * pUnit, int32_t nDefau
     }
 
     nUnitType = nTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->nClassId;
+    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
     nMonClassId = nClassValue;
     D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, (eD2UnitType*)&nUnitType, &nMonClassId, &nGfxId, ".\\SKILLS\\SkillDruid.cpp", 0x9c);
     return nGfxId;
@@ -262,7 +263,7 @@ BOOL __fastcall Skills_SrvDoFunc_116_Werewolf(::SGAMEDATA * pGame, D2UnitStrc * 
       nAuraLen = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->auralencalc, eSkill, nSkillLvl);
       pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
       if (!pStatList) {
-        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pGame->dwGameFrame + nAuraLen, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+        pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, pGame->dwGameFrame + nAuraLen, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
         if (pStatList) {
           D2Common::Stats::StatsEx::SetState(pStatList, (int)pSkillTxt->aurastate);
           D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatList, SKILLDRUID_OnShapeshiftExpire);
@@ -300,7 +301,7 @@ BOOL __fastcall SKILLDRUID_CastMultiMissile(::SGAMEDATA * pGame, D2UnitStrc * pU
     }
 
     memset(&sSkillArg, 0, sizeof(sSkillArg));
-    eD2UnitType eUnitType = pUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit);
     sSkillArg.nFlags = 0x21;
     sSkillArg.pOwner = pUnit;
     int nXValue;
@@ -313,7 +314,7 @@ BOOL __fastcall SKILLDRUID_CastMultiMissile(::SGAMEDATA * pGame, D2UnitStrc * pU
     }
 
     sSkillArg.nX = nXValue;
-    eUnitType = pUnit->eUnitType;
+    eUnitType = UnitGetType(pUnit);
     int nYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -378,7 +379,7 @@ BOOL __fastcall Skills_SrvDoFunc_117_Firestorm(::SGAMEDATA * pGame, D2UnitStrc *
       }
 
       memset(&sSkillArg, 0, sizeof(sSkillArg));
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       sSkillArg.nFlags = 0x21;
       sSkillArg.pOwner = pUnit;
       int nXValue;
@@ -391,7 +392,7 @@ BOOL __fastcall Skills_SrvDoFunc_117_Firestorm(::SGAMEDATA * pGame, D2UnitStrc *
       }
 
       sSkillArg.nX = nXValue;
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
       int nYValue;
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nYValue = pUnit->pPath.pStaticPath->nPosY;
@@ -633,7 +634,7 @@ BOOL __fastcall Skills_SrvDoFunc_120_FeralRage(::SGAMEDATA * pGame, D2UnitStrc *
     int nExpireFrame = pGame->dwGameFrame + nDuration;
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
     if (!pStatsEx) {
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatsEx) {
         return 1;
       }
@@ -710,8 +711,8 @@ BOOL __stdcall SKILLDRUID_ApplyTimedAuraBuff(::SGAMEDATA * pGame, D2UnitStrc * p
       return 0;
     }
 
-    const uint32_t nUnitGUID = !pUnit2 ? -1 : pUnit2->nUnitGUID;
-    const int nUnitType = !pUnit2 ? UNIT_COUNT : pUnit2->eUnitType;
+    const uint32_t nUnitGUID = !pUnit2 ? -1 : UnitGetId(pUnit2);
+    const int nUnitType = !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2);
     D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, nUnitType, nUnitGUID);
     if (!pStatList) {
       return 0;
@@ -777,11 +778,11 @@ static void __stdcall SKILLDRUID_CreateAuraMissile(::SGAMEDATA * pGame, D2UnitSt
 
     eD2UnitType eOwnerType = UNIT_COUNT;
     if (pUnit) {
-      eOwnerType = pUnit->eUnitType;
+      eOwnerType = UnitGetType(pUnit);
     }
 
     D2Common::Units::Missile::SetTargetX(pMissile, eOwnerType);
-    D2Common::Units::Missile::SetTargetY(pMissile, !pUnit ? -1 : pUnit->nUnitGUID);
+    D2Common::Units::Missile::SetTargetY(pMissile, !pUnit ? -1 : UnitGetId(pUnit));
 }
 
 // 1.14d mac: 00254226
@@ -953,7 +954,7 @@ BOOL __fastcall Skills_SrvDoFunc_124_Armageddon(::SGAMEDATA * pGame, D2UnitStrc 
     int nEndFrame = pGame->dwGameFrame + nDuration;
     D2StatListExStrc* pStatsEx = D2Common::Stats::StatsEx::GetStatsByState(pUnit, (int)pSkillTxt->aurastate);
     if (!pStatsEx) {
-      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : pUnit->eUnitType, !pUnit ? -1 : pUnit->nUnitGUID);
+      pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatsEx) {
         return 0;
       }

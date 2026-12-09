@@ -5,6 +5,7 @@
 #include "Source/D2Common/D2UnitStrc.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -28,7 +29,7 @@ namespace D2Game { namespace GAME { namespace Targets {
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b483f
 void __fastcall TARGETS_AddTargetToTrackingList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pNodeUnknown) {
-    if (!(pGame && pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->nNodeTableIndex == 0xb)) {
+    if (!(pGame && pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->nNodeTableIndex == 0xb)) {
       return;
     }
 
@@ -62,7 +63,7 @@ void __fastcall TARGETS_AddTargetToTrackingList(::SGAMEDATA * pGame, D2UnitStrc 
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4900
 void __fastcall CreateUnitNode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pUnknown, int32_t nTableIndex) {
-    if (!(pGame && pUnit && pUnit->nNodeTableIndex == 0xb && nTableIndex < 8 && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER))) {
+    if (!(pGame && pUnit && pUnit->nNodeTableIndex == 0xb && nTableIndex < 8 && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
 
@@ -92,7 +93,7 @@ void __fastcall CreateUnitNode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUn
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b49d2
 void __fastcall AddNodeToTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUnkownStrc * pNodeUnknown, int32_t nNodeTableIndex) {
-    if (!(pGame && pUnit && pUnit->nNodeTableIndex == 0xb && nNodeTableIndex - 8U <= 1 && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER))) {
+    if (!(pGame && pUnit && pUnit->nNodeTableIndex == 0xb && nNodeTableIndex - 8U <= 1 && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
 
@@ -117,7 +118,7 @@ void __fastcall AddNodeToTable(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2NodeUn
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4a91
 void __fastcall UNIT_FreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (!(pGame && pUnit && (pUnit->eUnitType == UNIT_PLAYER || pUnit->eUnitType == UNIT_MONSTER))) {
+    if (!(pGame && pUnit && (UnitGetType(pUnit) == UNIT_PLAYER || UnitGetType(pUnit) == UNIT_MONSTER))) {
       return;
     }
 
@@ -145,7 +146,7 @@ void __fastcall UNIT_FreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 // @sourcefile .\GAME\Targets.cpp
 // 1.14d mac: 001b4b24
 void __fastcall MONSTER_FreeUnitNodes(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
-    if (!pGame || !pUnit || pUnit->eUnitType != UNIT_PLAYER && pUnit->eUnitType != UNIT_MONSTER) {
+    if (!pGame || !pUnit || UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
       return;
     }
 

@@ -22,6 +22,7 @@
 #include "Source/D2Client/Unit/UnitSnd.data.h"
 #include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -2508,10 +2509,10 @@ static DWORD GetSndUnitClassId(D2UnitStrc * pUnit) {
     int32_t nAnimMode;
     eD2UnitType eTypeValue = UNIT_COUNT;
     if (pUnit) {
-      eTypeValue = pUnit->eUnitType;
+      eTypeValue = UnitGetType(pUnit);
     }
     eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->nClassId;
+    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
     nClassId = nClassValue;
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (!eUnitType) {
@@ -2527,10 +2528,10 @@ static eD2UnitType GetSndUnitType(D2UnitStrc * pUnit) {
     int32_t nAnimMode;
     eD2UnitType eTypeValue = UNIT_COUNT;
     if (pUnit) {
-      eTypeValue = pUnit->eUnitType;
+      eTypeValue = UnitGetType(pUnit);
     }
     eUnitType = eTypeValue;
-    const int nClassValue = !pUnit ? -1 : pUnit->nClassId;
+    const int nClassValue = !pUnit ? -1 : UnitGetClass(pUnit);
     nClassId = nClassValue;
     nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
     if (!eUnitType) {
@@ -2581,7 +2582,7 @@ static D2MonSoundsTxt * TxtGetSoundIdLineFromUnit(D2UnitStrc * pUnit) {
       return pMonSoundsResult;
     } else {
       int nBossId;
-      if (pUnit->eUnitType == UNIT_MONSTER) {
+      if (UnitGetType(pUnit) == UNIT_MONSTER) {
         BVar1 = Monster::IsMonsterSuperUnique(pUnit);
         if (BVar1) {
           nBossId = MonUnique::GetBossId(pUnit);
@@ -4062,7 +4063,7 @@ void __fastcall UNITSND_PlaySoundForMercenary(int32_t nUnitGUID, uint8_t eUnitTy
         return;
     }
 
-    if (pMercUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pMercUnit) == UNIT_PLAYER) {
       UNITSND_PlayPlayerSound(pMercUnit, (uint16_t)nSoundCmd);
     }
 }

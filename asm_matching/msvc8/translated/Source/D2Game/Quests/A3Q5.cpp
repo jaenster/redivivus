@@ -12,6 +12,7 @@
 #include "Source/D2Game/Quests/A3Q4.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetGUIDInline;
 
@@ -52,7 +53,7 @@ BOOL __fastcall Q21_CheckGoldenBirdDropConditions(D2QuestDataStrc * pQuestData, 
     pQuestData->sStateFunctions.fpQuestStateHandler[8] = A3Q4::Q21_Callback08_MonsterKilled;
     pQuestSpecificData->bCanDropBird = '\0';
     pQuestSpecificData->bBossKillTracking = true;
-    pQuestSpecificData->nBirdKillerGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    pQuestSpecificData->nBirdKillerGUID = !pUnit ? -1 : UnitGetId(pUnit);
     return 1;
 }
 
@@ -64,7 +65,7 @@ void __fastcall Q22_OnCouncilMemberKilled(D2QuestDataStrc * pQuestData, D2UnitSt
       return;
     }
 
-    if (pQuestSpecificData->nBirdKillerGUID != (!pKillerUnit ? -1 : pKillerUnit->nUnitGUID)) {
+    if (pQuestSpecificData->nBirdKillerGUID != (!pKillerUnit ? -1 : UnitGetId(pKillerUnit))) {
       return;
     }
 
@@ -268,7 +269,7 @@ void __fastcall Q22_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nNPCClassId = -1;
     } else {
-      nNPCClassId = pQuestArgs->pTarget->nClassId;
+      nNPCClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x04);
@@ -285,7 +286,7 @@ void __fastcall Q22_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
         if (!pQuestArgs->pPlayer) {
           nPlayerGUID = -1;
         } else {
-          nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+          nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
         }
 
         bAtStep04 = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
@@ -320,7 +321,7 @@ void __fastcall Q22_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 // Q22_Callback_02 (BLACKENED TEMPLE) — quest-state[2] handler. When the target is the special 0xff actor and the in-memory bTaintedSunStartedFailed flag is set, broadcasts live state 2 (via QUEST_SetStateAndBroadcast + Q22_PlayerNotifyCompleted), clears the failed flag, detaches handler[2], and re-syncs all players' quest logs (IteratePlayerOrMonsterUnits -> Q22_PlayerUpdateBlackenedTempleState). No direct quest-record state calls.
 // 1.14d mac: 0023438b
 void __fastcall Q22_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0xff)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xff)) {
       return;
     }
 
@@ -448,7 +449,7 @@ void __fastcall Q22_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     pQuestData->fpSequenceFilter(pQuestData);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04);
-    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
     QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
 }
 
@@ -795,7 +796,7 @@ BOOL __fastcall OBJOP_A3Q5_SmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
           }
 
           D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 1);
-          D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pOperation->sArg.pVictim ? -1 : pOperation->sArg.pVictim->nClassId);
+          D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pOperation->sArg.pVictim ? -1 : UnitGetClass(pOperation->sArg.pVictim));
           ::SGAMEDATA* pGame = pOperation->sArg.pGame;
           GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
           pA3Q5Data->bJerhynAiActive = true;
@@ -848,7 +849,7 @@ void __fastcall Objects_InitFn60_CompellingOrb(D2ObjectInitFnArg * pInitArg) {
     }
 
     nSpawnedMonsterPtr->eUnitFlags |= UNITFLAG_NOTC;
-    pQuestSpecificData->nAssembledByPlayerGUID = nSpawnedMonsterPtr->nUnitGUID;
+    pQuestSpecificData->nAssembledByPlayerGUID = UnitGetId(nSpawnedMonsterPtr);
     pQuestSpecificData->bHasViperAmulet = true;
 }
 
@@ -868,7 +869,7 @@ void __fastcall Q22_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     QUEST_DebugPrint(pQuestData->pGame, "killed boss for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x391);
     D2UnitStrc* pTargetUnit = pQuestArgs->pTarget;
     D2QuestDataA3Q5Strc* pDVar1 = pQuestData->pQuestSpecificData.pA3Q5;
-    if (!pTargetUnit || pTargetUnit->nClassId != 0x16e) {
+    if (!pTargetUnit || UnitGetClass(pTargetUnit) != 0x16e) {
       D2QuestDataStrc* pQuestDataKhalimsWill;
       if (!pDVar1->bFirstFlailDropped || !pDVar1->bBoxDropped) {
         pDVar1->nFlailDropPlayerCount = 0;
@@ -913,7 +914,7 @@ void __fastcall Q22_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
           if (!pQuestArgs->pTarget) {
             nTargetGUID = -1;
           } else {
-            nTargetGUID = pQuestArgs->pTarget->nUnitGUID;
+            nTargetGUID = UnitGetId(pQuestArgs->pTarget);
           }
 
           pDVar1->nLastKilledCouncilGUID = nTargetGUID;

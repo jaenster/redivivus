@@ -237,6 +237,7 @@ typedef int (__fastcall *UNITFINDTEST)(D2UnitStrc * pUnit, D2UnitFindArgStrc * p
 #endif
 
 #include "Source/D2Game/Monster/Ai/AI.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Game { namespace Monster { namespace AI {
 
@@ -429,7 +430,7 @@ uint32_t __fastcall AI_Monster_ValidateSkillAtPosition(::SGAMEDATA * pGame, D2Un
 uint32_t __fastcall MONSTERAI_GetResurrectMode(D2UnitStrc * pUnit, int32_t bUseResurrectConfig) {
     if (bUseResurrectConfig) {
       if (pUnit) {
-        int nClassId = pUnit->nClassId;
+        int nClassId = UnitGetClass(pUnit);
         D2MonStats2Txt* pMonStatsEx = nullptr;
         if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
           int nMonStatsEx = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].MonStatsEx;

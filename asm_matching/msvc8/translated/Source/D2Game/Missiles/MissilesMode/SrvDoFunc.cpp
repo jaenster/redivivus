@@ -86,6 +86,7 @@
 #include "Source/Storm/StormRoot.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -143,7 +144,7 @@ static BOOL __stdcall fpMissileDoSrvFuncHandler(::SGAMEDATA * pGame, D2UnitStrc 
 
 // 1.14d mac: 001cc4b4
 int32_t __fastcall fpMissileSrvDoFuncData_MonsterOnly(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
-    if (pCtx && pCtx->pMissileTxt && pUnit && pUnit->eUnitType == UNIT_MONSTER) {
+    if (pCtx && pCtx->pMissileTxt && pUnit && UnitGetType(pUnit) == UNIT_MONSTER) {
       BOOL nResult;
       nResult = fpMissileDoSrvFuncHandler(pCtx->pGame, pCtx->pMissile, pCtx->pOwner, pCtx->pMissileTxt, pUnit);
       return (uint32_t)(nResult != 0);
@@ -160,7 +161,7 @@ int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrAllyMonster(D2UnitStrc * pUnit
 
     eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
-      eUnitType = pUnit->eUnitType;
+      eUnitType = UnitGetType(pUnit);
     }
 
     switch (eUnitType) {
@@ -180,7 +181,7 @@ int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrAllyMonster(D2UnitStrc * pUnit
 
 // 1.14d mac: 001cc501
 int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrMonster(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
-    if (pCtx && pCtx->pMissileTxt && pUnit && (int)pUnit->eUnitType >= 0 && (int)pUnit->eUnitType <= 1) {
+    if (pCtx && pCtx->pMissileTxt && pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 1) {
       BOOL nHitResult;
       nHitResult = fpMissileDoSrvFuncHandler(pCtx->pGame, pCtx->pMissile, pCtx->pOwner, pCtx->pMissileTxt, pUnit);
       return (uint32_t)(nHitResult != 0);
@@ -191,9 +192,9 @@ int32_t __fastcall fpMissileSrvDoFuncData_PlayerOrMonster(D2UnitStrc * pUnit, D2
 
 // 1.14d mac: 001cc54e
 int32_t __fastcall fpMissileSrvDoFuncData_MissileFlagCheck(D2UnitStrc * pUnit, D2MissileSrvCollideCtxStrc * pCtx) {
-    if (pUnit && pUnit->eUnitType == UNIT_MISSILE) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MISSILE) {
       int nClassId;
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
       D2MissilesTxt* pMissilesTxt;
       if ((pMissilesTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nClassId : nullptr) && pMissilesTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[4]) {
         return 1;

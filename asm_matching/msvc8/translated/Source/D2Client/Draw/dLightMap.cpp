@@ -145,6 +145,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -244,14 +245,14 @@ D2LightMapStrc * __fastcall AllocLightMap(D2UnitStrc * pUnit, int32_t nLightType
       D2LightMapStrc* pLightMap = D2_NEW_AT(D2LightMapStrc, ".\\DRAW\\dLightMap.cpp", 0xff);
       eD2UnitType eUnitType = UNIT_COUNT;
       if (pUnit) {
-        eUnitType = pUnit->eUnitType;
+        eUnitType = UnitGetType(pUnit);
       }
 
       pLightMap->eUnitType = eUnitType;
       if (!pUnit) {
         nUnitGUID = -1;
       } else {
-        nUnitGUID = pUnit->nUnitGUID;
+        nUnitGUID = UnitGetId(pUnit);
       }
 
       pLightMap->nUnitGUID = nUnitGUID;
@@ -1122,7 +1123,7 @@ void __stdcall dLightMapUpdate() {
     int nPlayerX;
     int nQualityLevel;
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-    eD2UnitType eUnitType = pPlayerUnit_lcl->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pPlayerUnit_lcl);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPlayerX = pPlayerUnit_lcl->pPath.pStaticPath->nPosX;
     } else if (pPlayerUnit_lcl->pPath.pDynamicPath) {
@@ -1131,7 +1132,7 @@ void __stdcall dLightMapUpdate() {
       nPlayerX = 0;
     }
 
-    eUnitType = pPlayerUnit_lcl->eUnitType;
+    eUnitType = UnitGetType(pPlayerUnit_lcl);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nQualityLevel = pPlayerUnit_lcl->pPath.pStaticPath->nPosY;
     } else if (pPlayerUnit_lcl->pPath.pDynamicPath) {

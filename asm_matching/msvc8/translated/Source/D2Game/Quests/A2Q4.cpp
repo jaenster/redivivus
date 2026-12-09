@@ -17,6 +17,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/A2Q7.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -147,7 +148,7 @@ BOOL __fastcall Q12_UpdateQuestRecord(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 // A2Q4 - Callback_02 (quest state 2 handler). Fires when target is Drognan (classId 177) and the Tainted-Sun-failed flag is set: clears flags, broadcasts quest state 2 via QUEST_SetStateAndBroadcast(NotifyArcaneComplete), clears the failed flag, detaches the state-2 handler, then iterates players running UpdateQuestRecord to persist step bits.
 // 1.14d mac: 0022650d
 void __fastcall Q12_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 177)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 177)) {
       return;
     }
 
@@ -227,7 +228,7 @@ void __fastcall Q12_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       QUEST_SendNpcGossipPacket(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits)) {
         D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
-        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArg->pPlayer ? -1 : pQuestArg->pPlayer->nUnitGUID);
+        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArg->pPlayer ? -1 : UnitGetId(pQuestArg->pPlayer));
       }
     }
 
@@ -282,7 +283,7 @@ void __fastcall Q12_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       nTargetClassId = -1;
     } else {
       D2SeedStrc* pA2Q4Specific;
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
       if (nTargetClassId == 0x14b) {
         pA2Q4Specific = GetQuestControlSeed(pQuestData->pGame);
         if (pQuestData->pQuestSpecificData.pA2Q4->bDrognanSummonerHint) {
@@ -304,7 +305,7 @@ void __fastcall Q12_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       if (!pQuestArgs->pPlayer) {
         nPlayerGUID = -1;
       } else {
-        nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+        nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
       }
 
       bQuestState = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
@@ -609,7 +610,7 @@ void __fastcall Objects_InitFn30_HaremBlocker(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pDVar1->nJerhynObjectGUID = nObjectGUID;
@@ -639,7 +640,7 @@ BOOL __fastcall Q12_CheckDistanceToHaremBlocker(::SGAMEDATA * pGame, D2UnitStrc 
     uint32_t nDist = Monster::AI::MONSTERAI_GetDistanceToCoords(pUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY);
     if (nDist <= 0x1e) {
       pA2Q4Data->bPlayerNearHaremBlocker = 1;
-      pA2Q4Data->nPlayerNearHaremBlockerGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+      pA2Q4Data->nPlayerNearHaremBlockerGUID = !pUnit ? -1 : UnitGetId(pUnit);
       return 1;
     }
 
@@ -744,7 +745,7 @@ void __fastcall Objects_InitFn29_ArcaneSanctuaryPortal(D2ObjectInitFnArg * pInit
       }
 
       pA1Q4Data->nObjectOperateState1 = 2;
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pInitArg->pObject ? -1 : pInitArg->pObject->nClassId);
+      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pInitArg->pObject ? -1 : UnitGetClass(pInitArg->pObject));
       GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + 1 + pInitArg->pGame->dwGameFrame, 0, 0);
     } else {
       if (eLevelId != LEVEL_PalaceCellarLevel3) {
@@ -757,7 +758,7 @@ void __fastcall Objects_InitFn29_ArcaneSanctuaryPortal(D2ObjectInitFnArg * pInit
       }
 
       pA1Q4Data->nObjectOperateState2 = 2;
-      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pInitArg->pObject ? -1 : pInitArg->pObject->nClassId);
+      pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pInitArg->pObject ? -1 : UnitGetClass(pInitArg->pObject));
       GAME::Event::SetEvent(pInitArg->pGame, pInitArg->pObject, 1, (pObjectsTxt->FrameCnt[1] >> 8) + 1 + pInitArg->pGame->dwGameFrame, 0, 0);
     }
 
@@ -800,7 +801,7 @@ static void __stdcall ReplaceJerhyn(D2QuestDataStrc * pQuestData, D2RoomStrc * p
       D2MonsterAiStrc* pMonsterAi;
       pSevenTombsData = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pQuestSpecificData->nJerhynMonsterGUID);
       if (pSevenTombsData) {
-        if (pSevenTombsData->eUnitType == UNIT_MONSTER && pSevenTombsData->pUnitData.pUnitDataMonster) {
+        if (UnitGetType(pSevenTombsData) == UNIT_MONSTER && pSevenTombsData->pUnitData.pUnitDataMonster) {
           pMonsterAi = pSevenTombsData->pUnitData.pUnitDataMonster->pMonsterAi;
         } else {
           pMonsterAi = 0;
@@ -885,7 +886,7 @@ void __fastcall Q12_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
         pA2Q4->bJerhynAiActive = '\0';
       } else {
         D2MonsterAiStrc* pMonsterAi;
-        if (pJerhyn->eUnitType == UNIT_MONSTER && pJerhyn->pUnitData.pUnitDataMonster) {
+        if (UnitGetType(pJerhyn) == UNIT_MONSTER && pJerhyn->pUnitData.pUnitDataMonster) {
           pMonsterAi = pJerhyn->pUnitData.pUnitDataMonster->pMonsterAi;
         } else {
           pMonsterAi = 0;
@@ -987,7 +988,7 @@ void __fastcall PlaceJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pO
     }
 
     pA2Q4Data->bJerhynAiActive = '\x01';
-    pA2Q4Data->nJerhynMonsterGUID = pSevenTombsData->nUnitGUID;
+    pA2Q4Data->nJerhynMonsterGUID = UnitGetId(pSevenTombsData);
 }
 
 // 1.14d mac: 00226934

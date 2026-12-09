@@ -12,6 +12,7 @@
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/Game/Sound.data.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -825,7 +826,7 @@ static D2NpcGreetingSoundsStrc gaNpcGreetingSounds[29] = {
       return nullptr;
     }
 
-    uint32_t nClassId = pUnit->nClassId;
+    uint32_t nClassId = UnitGetClass(pUnit);
     switch (nClassId) {
       case 0x94:
         return gaNpcGreetingSounds;

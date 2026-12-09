@@ -244,6 +244,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Lang/Unicode/UNISYS.inline.h"
 #include "Source/D2Launch/Src/MainMenus.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -490,9 +491,9 @@ static void __fastcall DRAW_UI_StatWindow_III(int32_t nX, int32_t nY, int32_t nV
 }
 
 static int32_t __stdcall CHAR_AddClassToHitFactor(D2UnitStrc * pUnit, int32_t nValue) {
-    if (pUnit && pUnit->eUnitType == UNIT_PLAYER) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER) {
       int nCharClassId;
-      nCharClassId = pUnit->nClassId;
+      nCharClassId = UnitGetClass(pUnit);
       D2CharStatsTxt* pCharStatsTxt = nCharClassId >= 0 && nCharClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nCharClassId : nullptr;
       if (pCharStatsTxt) {
         nValue += pCharStatsTxt->ToHitFactor;
@@ -1096,8 +1097,8 @@ void __stdcall DRAW_UI_StatWindow_I() {
       wszText[i] = L'\0';
     }
 
-    if (pPlayer && pPlayer->eUnitType == UNIT_PLAYER) {
-      int nClassId = pPlayer->nClassId;
+    if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER) {
+      int nClassId = UnitGetClass(pPlayer);
       D2CharStatsTxt* pCharStatsTxt;
       if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize) {
         pCharStatsTxt = D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nClassId;
@@ -1141,7 +1142,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
         case UNITSTAT_hitpoints: {
           nValue >>= 8;
           D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-          if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && (uint32_t)nValue <= 1) {
+          if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && (uint32_t)nValue <= 1) {
             nValue = 1;
           }
 

@@ -15,6 +15,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A2Q5.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -223,7 +224,7 @@ void __fastcall Q14_PlayCompletionSoundAll(::SGAMEDATA * pGame) {
 // 1.14d mac: 002292ed
 void __fastcall Q14_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame;
-    int32_t nNpcClassId = !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId;
+    int32_t nNpcClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
     D2QuestDataA2Q6Strc* pDVar1 = pQuestData->pQuestSpecificData.pA2Q6;
     if ((short int)nNpcClassId == 0xfb) {
       if (pDVar1->bTyraelPortalFlag == 1) {
@@ -532,7 +533,7 @@ void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         QUEST_SendQuestInfoToUnit(pQuestData->pGame, pQuestArgs->pPlayer);
         /* UnsetQuestState(TheSevenTombs, 4=Step0x04) — clear in-progress bit now that
                          quest is Completed */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
-        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
         return;
       }
     }
@@ -715,7 +716,7 @@ void __fastcall Q14_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
       pUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pDurielRoom->nTyraelObjectGUID);
       if (pUnit) {
         D2Common::Units::ChangeAnimMode(pUnit, 1);
-        int t2_c13 = pUnit->nClassId;
+        int t2_c13 = UnitGetClass(pUnit);
         pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c13);
         GAME::Event::SetEvent(pQuestData->pGame, pUnit, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pQuestData->pGame->dwGameFrame, 0, 0);
       }
@@ -1099,7 +1100,7 @@ void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
     D2UnitStrc* pObject;
     D2RoomStrc* pDVar1 = D2Common::Units::UNITS_GetRoom(pOperateArg->sArg.pVictim);
     for (pObject = pDVar1->pUnitList; pObject; pObject = pObject->pRoomNext) {
-      if (pObject->eUnitType == UNIT_WARP) {
+      if (UnitGetType(pObject) == UNIT_WARP) {
         UNIT::SUnit::TakeStairs(pOperateArg->sArg.pGame, pOperateArg->pAttacker, pObject);
       }
     }
@@ -1128,7 +1129,7 @@ void __fastcall Objects_InitFn37(D2ObjectInitFnArg * pInitArg) {
     if (pQuestData) {
       D2QuestDataA2Q6Strc* pA2Q6Data = pQuestData->pQuestSpecificData.pA2Q6;
       pA2Q6Data->bChamberObjectPresent = 1;
-      pA2Q6Data->nChamberObjectGUID = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+      pA2Q6Data->nChamberObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
       if (!pQuestData->bIsNotIntroduction) {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
       } else if (pA2Q6Data->bPortalCreated == 1) {
@@ -1157,7 +1158,7 @@ void __fastcall Objects_InitFn38_TyraelsDoor(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pDVar1->nTyraelObjectGUID = nObjectGUID;
@@ -1194,7 +1195,7 @@ void __fastcall Objects_InitFn21_HoradricOrifice(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nStaffUsedFlag = -1;
     } else {
-      nStaffUsedFlag = pInitArg->pObject->nUnitGUID;
+      nStaffUsedFlag = UnitGetId(pInitArg->pObject);
     }
 
     pQuestSpecificData->nOrificeObjectGUID = nStaffUsedFlag;
@@ -1296,7 +1297,7 @@ BOOL __fastcall OBJOP_A2Q6_UseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     if (!pInteractedNpc) {
       nOrificeGUID = -1;
     } else {
-      nOrificeGUID = pInteractedNpc->nUnitGUID;
+      nOrificeGUID = UnitGetId(pInteractedNpc);
     }
 
     UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, nOrificeGUID);
@@ -1307,7 +1308,7 @@ BOOL __fastcall OBJOP_A2Q6_UseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     if (!pInteractedNpc) {
       nUnitGUIDValue = -1;
     } else {
-      nUnitGUIDValue = pInteractedNpc->nUnitGUID;
+      nUnitGUIDValue = UnitGetId(pInteractedNpc);
     }
 
     sPacket.nUnitGUID = nUnitGUIDValue;
@@ -1358,7 +1359,7 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       exit(-1);
     }
 
-    eD2UnitType eUnitType = pUnit2->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pUnit2);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosY = pUnit2->pPath.pStaticPath->nPosY;
     } else if (pUnit2->pPath.pDynamicPath) {
@@ -1367,7 +1368,7 @@ void __fastcall Q14_OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       nPosY = 0;
     }
 
-    eUnitType = pUnit2->eUnitType;
+    eUnitType = UnitGetType(pUnit2);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nPosX = pUnit2->pPath.pStaticPath->nPosX;
     } else if (pUnit2->pPath.pDynamicPath) {

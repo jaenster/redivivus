@@ -37,6 +37,7 @@
 #include "Source/D2Client/UI/Party.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -473,7 +474,7 @@ void __stdcall PANEL_DrawHealthOrb() {
     int nPercentHideFromBottom = nLife * 0x50 / nMaxLife;
     if (nPercentHideFromBottom >= 0x1 && nPercentHideFromBottom <= 0x2) {
       pUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
         nPercentHideFromBottom = 2;
       }
     }
@@ -870,7 +871,7 @@ void __stdcall PANEL_DrawExperienceBar() {
     if (!gpPanelBeltHoverItem) {
       nItemClassId = -1;
     } else {
-      nItemClassId = gpPanelBeltHoverItem->nClassId;
+      nItemClassId = UnitGetClass(gpPanelBeltHoverItem);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -1082,7 +1083,7 @@ void __stdcall DRAW_EquipmentNeedArrows() {
                         if (!pUnit) {
                           nItemClassId = -1;
                         } else {
-                          nItemClassId = pUnit->nClassId;
+                          nItemClassId = UnitGetClass(pUnit);
                         }
 
                         pOtherItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -1186,7 +1187,7 @@ void __stdcall PANEL_DrawPanelLayout() {
       int nLife = PANEL_GetSmoothedStatValue(UNITSTAT_hitpoints) >> 8;
       int nMaxLife = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pPlayer) >> 8;
       D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-      if (pUnit && pUnit->eUnitType == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && nLife >= 0 && nLife <= 1) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead && nLife >= 0 && nLife <= 1) {
         nLife = 1;
       }
 
@@ -1369,11 +1370,11 @@ static void __stdcall ClickBelt(D2InventoryStrc * pInventory, int32_t nMouseX, i
       BOOL bUninterruptable = UNIT::PlayerIsUnInterruptable(pCursorItem);
       if (pBeltItem) {
         if (!bUninterruptable) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x25, pCursorItem->nUnitGUID, D2Common::Units::GetGUIDInline(pBeltItem));
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x25, UnitGetId(pCursorItem), D2Common::Units::GetGUIDInline(pBeltItem));
           UNIT::ITEM_RemoveClientSide(pCursorItem);
         }
       } else if (!bUninterruptable) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x23, pCursorItem->nUnitGUID, (uint16_t)nBeltSlot);
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x23, UnitGetId(pCursorItem), (uint16_t)nBeltSlot);
         UNIT::ITEM_RemoveClientSide(pCursorItem);
       }
 
@@ -1478,7 +1479,7 @@ static void __stdcall ClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2I
       return;
     }
 
-    const int nClassId = pItem->nClassId;
+    const int nClassId = UnitGetClass(pItem);
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
     if (!pItemTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa64);
@@ -1491,7 +1492,7 @@ static void __stdcall ClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2I
       return;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x26, pItem->nUnitGUID, bToMercenary, 0);
+    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x26, UnitGetId(pItem), bToMercenary, 0);
     UNIT::ITEM_RemoveClientSide(pItem);
     if (bToMercenary) {
       const int nPetGUID = GAME::RosterPets::GetRosterPetGUID(pUnit, 7, 0);
@@ -1636,7 +1637,7 @@ void __stdcall PANEL_DrawGoldAmount() {
     uint32_t nExpIntoLevel;
     int32_t nClassId;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
-    nClassId = !pUnit ? -1 : pUnit->nClassId;
+    nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     int32_t ePlayerClass = nClassId;
     int32_t nCurrentLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     int32_t nCurrentExp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_experience, 0);
@@ -1783,7 +1784,7 @@ void __stdcall PANEL_DrawBottomPanel() {
 
         pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemInBeltSlot(pInventory, nSlotIndex);
         if (pItem) {
-          eUnitType = pItem->eUnitType;
+          eUnitType = UnitGetType(pItem);
           if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
             nBeltState = pItem->pPath.pStaticPath->nPosX;
           } else if (pItem->pPath.pDynamicPath) {

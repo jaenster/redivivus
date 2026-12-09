@@ -15,6 +15,7 @@
 #include "Source/globals/globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -105,7 +106,7 @@ void __fastcall PARTYSCREEN_SetCorpseLootPermission(::SGAMEDATA * pGame, D2UnitS
     }
 
     SendPlayerInfo(1, bNewState, pUnit, pGame, pTarget);
-    if (!pUnit || (uint32_t)pUnit->nClassId > 1 && pUnit->nClassId != 6) {
+    if (!pUnit || (uint32_t)UnitGetClass(pUnit) > 1 && UnitGetClass(pUnit) != 6) {
       nPartyEventCode = bNewState ? 0x1 : 0xa;
     } else {
       nPartyEventCode = bNewState ? 0x2 : 0xb;
@@ -113,7 +114,7 @@ void __fastcall PARTYSCREEN_SetCorpseLootPermission(::SGAMEDATA * pGame, D2UnitS
     if (!pUnit) {
       bIsConnected = -1;
     } else {
-      bIsConnected = pUnit->nUnitGUID;
+      bIsConnected = UnitGetId(pUnit);
     }
 
     vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x65), bIsConnected, nPartyEventCode);
@@ -148,11 +149,11 @@ void __fastcall PARTYSCREEN_UpdateSquelchRelation(::SGAMEDATA * pGame, D2UnitStr
 // 1.14d mac: 001f6be0
 static void RefreshPlayerStatus(D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
     int nUnit2GUID;
-    int nUnit1GUID = !pUnit1 ? -1 : pUnit1->nUnitGUID;
+    int nUnit1GUID = !pUnit1 ? -1 : UnitGetId(pUnit1);
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
-      nUnit2GUID = pUnit2->nUnitGUID;
+      nUnit2GUID = UnitGetId(pUnit2);
     }
     if (nUnit1GUID == nUnit2GUID) {
       return;
@@ -193,7 +194,7 @@ void __fastcall AssignPlayerToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2P
         if (!pOtherUnit) {
           pUnitGid = -1;
         } else {
-          pUnitGid = pOtherUnit->nUnitGUID;
+          pUnitGid = UnitGetId(pOtherUnit);
         }
 
         vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xb7), pUnitGid, '\a');
@@ -234,7 +235,7 @@ void __fastcall PARTYSCREEN_AcceptPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     UNIT::PlayerList::PARTY_RefreshPlayerListRelationships(pGame, pUnit);
-    vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xe9), !pInvitee ? -1 : pInvitee->nUnitGUID, '\b');
+    vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xe9), !pInvitee ? -1 : UnitGetId(pInvitee), '\b');
     __frame0_t __frame0;
     memset(&__frame0, 0, sizeof(__frame0));
     __frame0.nPartyId = nPartyId;
@@ -274,7 +275,7 @@ void __fastcall PARTYSCREEN_CancelPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * 
       if (!pUnit) {
         nInviterGUID = -1;
       } else {
-        nInviterGUID = pUnit->nUnitGUID;
+        nInviterGUID = UnitGetId(pUnit);
       }
 
       vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pInvitee, ".\\PLAYER\\PartyScreen.cpp", 0x112), nInviterGUID, '\x06');
@@ -303,7 +304,7 @@ void __fastcall PARTYSCREEN_SendPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * pU
       if (!pUnit) {
         nInviterGUID = -1;
       } else {
-        nInviterGUID = pUnit->nUnitGUID;
+        nInviterGUID = UnitGetId(pUnit);
       }
 
       vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x132), nInviterGUID, '\x05');
@@ -322,7 +323,7 @@ void __fastcall PARTY_SendPlayerLeftEvent(::SGAMEDATA * dwUnused, D2UnitStrc * p
     if (!pOther) {
       nOtherGUID = -1;
     } else {
-      nOtherGUID = pOther->nUnitGUID;
+      nOtherGUID = UnitGetId(pOther);
     }
 
     vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x143), nOtherGUID, '\t');
@@ -374,7 +375,7 @@ void __fastcall PARTYSCREEN_SetHostileForPlayer(::SGAMEDATA * pGame, D2UnitStrc 
     if (!pTarget) {
       nTargetGUID = -1;
     } else {
-      nTargetGUID = pTarget->nUnitGUID;
+      nTargetGUID = UnitGetId(pTarget);
     }
 
     vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x187), nTargetGUID, '\x03');
@@ -390,7 +391,7 @@ static void __stdcall PARTYSCREEN_SetHostileWithParty(::SGAMEDATA * pGame, D2Uni
       if (!pUnit2) {
         nUnitGUID = -1;
       } else {
-        nUnitGUID = pUnit2->nUnitGUID;
+        nUnitGUID = UnitGetId(pUnit2);
       }
 
       vc8_thiscall(SendPlayerEvent)(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x19c), nUnitGUID, '\x03');
@@ -491,7 +492,7 @@ eD2ServerIncomingStatus __fastcall PARTYSCREEN_DispatchAction(::SGAMEDATA * pGam
 
 // 1.14d mac: 00276564
 int __fastcall PARTYSCREEN_ClearHostileRelation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    if ((pUnit && pUnit->eUnitType == UNIT_PLAYER) == 0) {
+    if ((pUnit && UnitGetType(pUnit) == UNIT_PLAYER) == 0) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15);
       exit(-1);
     } else {
@@ -503,7 +504,7 @@ int __fastcall PARTYSCREEN_ClearHostileRelation(::SGAMEDATA * pGame, D2UnitStrc 
 
 // 1.14d mac: 002765e1
 void __fastcall PARTYSCREEN_SetHostileRelation(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    if ((pUnit ? pUnit->eUnitType : UNIT_COUNT) != UNIT_PLAYER) {
+    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24);
       exit(-1);
     }
@@ -517,7 +518,7 @@ uint32_t __fastcall PLAYERSCREEN_CheckUnitsCanSeeEachOther(uint32_t dwUnused, D2
     uint32_t nFlags;
     eD2UnitType eUnitTypeA = UNIT_COUNT;
     if (pUnit) {
-      eUnitTypeA = pUnit->eUnitType;
+      eUnitTypeA = UnitGetType(pUnit);
     }
 
     D2UnitStrc* pUnitA = pUnit;
@@ -532,7 +533,7 @@ uint32_t __fastcall PLAYERSCREEN_CheckUnitsCanSeeEachOther(uint32_t dwUnused, D2
         {
           eUnitTypeA = UNIT_COUNT;
           if (pOtherUnit) {
-            eUnitTypeA = pOtherUnit->eUnitType;
+            eUnitTypeA = UnitGetType(pOtherUnit);
           }
 
           pUnitA = pOtherUnit;

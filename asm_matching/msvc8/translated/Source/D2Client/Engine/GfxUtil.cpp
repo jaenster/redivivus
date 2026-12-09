@@ -186,6 +186,7 @@ static int gArmTypeTokens[3] = {0}; D2_STATIC_GUARD(gArmTypeTokens, "gArmTypeTok
 // The shared unit getters, included beside their only users: the header's own note explains why
 // its unused statics stay out of the rest of the TU.
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Client { namespace Engine { namespace GfxUtil {
 
@@ -224,7 +225,7 @@ static void GFXUTIL_PadTokenString(char * szText1, char * szText2) {
 }
 
 uint8_t __fastcall GFXUTIL_GetCompositePaletteIndex(D2UnitStrc * pUnit, uint8_t byComponent) {
-    if (pUnit && pUnit->eUnitType == UNIT_MONSTER && byComponent < 0x10 && pUnit->pUnitData.pUnitDataMonster) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && byComponent < 0x10 && pUnit->pUnitData.pUnitDataMonster) {
       return pUnit->pUnitData.pUnitDataMonster->Components[byComponent];
     }
 
@@ -306,7 +307,7 @@ void __stdcall InitializeModeTokens() {
 
 static void __stdcall GFXUTIL_SetMissileCelFile(D2GfxDataStrc * pGfxData, D2UnitStrc * pMissile) {
     int nMissileTxtIdx;
-    D2MissilesTxt* pMissilesTxt = pMissile && (nMissileTxtIdx = pMissile->nClassId) >= 0 && nMissileTxtIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileTxtIdx : nullptr;
+    D2MissilesTxt* pMissilesTxt = pMissile && (nMissileTxtIdx = UnitGetClass(pMissile)) >= 0 && nMissileTxtIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + nMissileTxtIdx : nullptr;
     if (!pMissilesTxt) {
       return;
     }
@@ -434,7 +435,7 @@ void __fastcall GFXUTIL_GetArmorAppearanceFromTorso(D2UnitStrc * pUnitStrc, D2In
       if (!pTorsoItem) {
         nItemClassId = -1;
       } else {
-        nItemClassId = pTorsoItem->nClassId;
+        nItemClassId = UnitGetClass(pTorsoItem);
       }
 
       pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
@@ -644,7 +645,7 @@ static int32_t GFXUTIL_GetBodyLocWeaponToken(int32_t nBodyLoc, D2UnitStrc * pUni
 
       pQuiverItem = D2Common::INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, 5);
       if (pQuiverItem) {
-        int t2_c0 = pQuiverItem->nClassId;
+        int t2_c0 = UnitGetClass(pQuiverItem);
         pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(t2_c0);
         if (pItemsTxt) {
           if (pItemsTxt->dwAlternateGfx) {
@@ -850,7 +851,7 @@ uint32_t __fastcall GFXUTIL_GetCofDrawOrder(uint8_t * pbCof, uint32_t nComponent
 
 // 1.14d mac: 0006af54
 int __fastcall GFXUTIL_IsValidUnitType(D2UnitStrc * pUnit) {
-    if (pUnit && (int)pUnit->eUnitType >= 0 && (int)pUnit->eUnitType <= 2) {
+    if (pUnit && (int)UnitGetType(pUnit) >= 0 && (int)UnitGetType(pUnit) <= 2) {
       return 1;
     }
 
@@ -1229,8 +1230,8 @@ static BOOL __stdcall GFXUTIL_BuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc *
     eD2UnitType eEffectiveUnitType;
     eEffectiveUnitType = UNIT_COUNT;
     if (pUnit) {
-      eEffectiveUnitType = pUnit->eUnitType;
-      uSlotC.nEffectiveClassId = pUnit->nClassId;
+      eEffectiveUnitType = UnitGetType(pUnit);
+      uSlotC.nEffectiveClassId = UnitGetClass(pUnit);
       nEffectiveMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
       D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eEffectiveUnitType, &uSlotC.nEffectiveClassId, &nEffectiveMode, ".\\ENGINE\\GfxUtil.cpp", 0x2f0);
       pGfxData->eUnitType = eEffectiveUnitType;

@@ -140,6 +140,7 @@
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/Fog/Src/Safesock.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -606,7 +607,7 @@ void __fastcall OBJECT_InitializeObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     pUnit->pUnitData.pUnitDataObject->nShrineId = 0;
-    const int32_t nClassId = pUnit->nClassId;
+    const int32_t nClassId = UnitGetClass(pUnit);
     GAME::Event::EVENT_ClearTimerList(pGame, pUnit);
     if ((uint16_t)nClassId >= 0x23d) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x260);
@@ -1599,7 +1600,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn8(::SGAMEDATA * pGame, D2RoomStrc * pR
         pSpawnedUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
       }
 
-      eUnitType = pSpawnedUnit->eUnitType;
+      eUnitType = UnitGetType(pSpawnedUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nY = pSpawnedUnit->pPath.pStaticPath->nPosY;
       } else if (pSpawnedUnit->pPath.pDynamicPath) {
@@ -1608,7 +1609,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn8(::SGAMEDATA * pGame, D2RoomStrc * pR
         nY = 0;
       }
 
-      eUnitType = pSpawnedUnit->eUnitType;
+      eUnitType = UnitGetType(pSpawnedUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nX = pSpawnedUnit->pPath.pStaticPath->nPosX;
       } else if (pSpawnedUnit->pPath.pDynamicPath) {
@@ -2208,7 +2209,7 @@ uint8_t __stdcall OBJECT_GetDefaultSize() {
 }
 
 static void OBJECT_RemapClassIdFromParm(D2UnitStrc * pUnit) {
-    int32_t nClassId = !pUnit ? -1 : pUnit->nClassId;
+    int32_t nClassId = !pUnit ? -1 : UnitGetClass(pUnit);
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
     int nParmClassId = pObjectsTxt->Parm[1];
     int nNewClassId = 0x54;
@@ -2301,7 +2302,7 @@ D2UnitStrc * __fastcall Objects_PopulateFn2_WaypointShrine(::SGAMEDATA * pGame, 
 // Stores pCoordList (the spawn room's D2RoomCoordListStrc) at monster data +0x50 when pUnit is a monster with unit data.
 // Provenance: asm 00552d64..00552d70 (unit type 1, [unit+0x14]+0x50 = EDX); only caller CreateMonster (005b2e8f) passes the coord list from DRLGROOM_GetCoordListFromSubtilePos.
 void __fastcall MONSTER_SetSpawnCoordList(D2UnitStrc * pUnit, D2RoomCoordListStrc * pCoordList) {
-    if (!(pUnit && pUnit->eUnitType == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
+    if (!(pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster)) {
       return;
     }
 

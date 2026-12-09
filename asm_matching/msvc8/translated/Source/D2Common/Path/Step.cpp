@@ -43,6 +43,7 @@
 #include "Source/Storm/H/stpl.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Drlg/D2DrlgRoomCoordsStrc.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 static uint32_t gnPathCalcDirectionVectorX_Pad0 = 0x0; D2_STATIC_GUARD(gnPathCalcDirectionVectorX_Pad0, "gnPathCalcDirectionVectorX_Pad0");
@@ -662,7 +663,7 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     D2PathPointStrc tTarget;
     Drlg::Path::DRLGPATH_GetMissileTargetPosition(&tTarget, pDynamicPath);
     pTargetUnit = pDynamicPath->pTargetUnit;
-    if (pTargetUnit && (int)pTargetUnit->eUnitType >= 0 && (int)pTargetUnit->eUnitType <= 1) {
+    if (pTargetUnit && (int)UnitGetType(pTargetUnit) >= 0 && (int)UnitGetType(pTargetUnit) <= 1) {
       int nDeltaX = pDynamicPath->tPrevTargetCoord.nX - tTarget.nX;
       int nDeltaY = pDynamicPath->tPrevTargetCoord.nY - tTarget.nY;
       if (nDeltaX < 0) {
@@ -689,7 +690,7 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
 BOOL __fastcall PATH_CheckPathCollision(D2UnitStrc * pUnit, D2DynamicPathStrc * pDynamicPath) {
     eD2UnitType eOwnerType = UNIT_COUNT;
     if (pUnit) {
-      eOwnerType = pUnit->eUnitType;
+      eOwnerType = UnitGetType(pUnit);
     }
 
     switch (eOwnerType) {
@@ -787,7 +788,7 @@ static BOOL __stdcall PATH_ComputeMovementStep(POINT * pNewPos, uint32_t * pnSte
     pSkillsTxt->eCollisionFlag = 0;
     *pnSteps = 0;
 
-    const BOOL bRecalcOnCollision = pUnit && pUnit->eUnitType == UNIT_MONSTER && (pSkillsTxt->nFlags & 0x10);
+    const BOOL bRecalcOnCollision = pUnit && UnitGetType(pUnit) == UNIT_MONSTER && (pSkillsTxt->nFlags & 0x10);
     if (!pSkillsTxt->nVelocityX && !pSkillsTxt->nVelocityY) {
       pSkillsTxt->dwPathPoints = 0;
       pSkillsTxt->nPathPointIndex = 0;
@@ -902,7 +903,7 @@ BOOL __stdcall PATH_AdvanceUnitAlongPath(D2UnitStrc * pUnit, int pExternalPath) 
 static BOOL __stdcall PATH_MoveUnitToPosition(D2RoomStrc * pRoom, D2PathPointStrc tTargetPos, D2DynamicPathStrc * pPath) {
     eCollisionFlags eNewCollision;
     D2PathPointStrc tOldPos;
-    if (!pPath->pOwner || pPath->pOwner->eUnitType != UNIT_MISSILE) {
+    if (!pPath->pOwner || UnitGetType(pPath->pOwner) != UNIT_MISSILE) {
       tOldPos.nX = pPath->Coords.tSubtile.nPosX;
       tOldPos.nY = pPath->Coords.tSubtile.nPosY;
       if (tTargetPos.nX || tTargetPos.nY) {
@@ -951,7 +952,7 @@ static int __stdcall PATH_MoveObjectToPosition(D2RoomStrc * pRoom, D2PathPointSt
     D2PathPointStrc tCurPos;
     tCurPos.nX = pPath->Coords.tSubtile.nPosX;
     tCurPos.nY = pPath->Coords.tSubtile.nPosY;
-    if (!pPath->pOwner || pPath->pOwner->eUnitType != UNIT_MISSILE) {
+    if (!pPath->pOwner || UnitGetType(pPath->pOwner) != UNIT_MISSILE) {
       if (tTargetPos.nX || tTargetPos.nY) {
         Collision::UpdateCollision_Type(pPath->pRoom, tCurPos.nX, tCurPos.nY, pRoom, tTargetPos.nX, tTargetPos.nY, pPath->nCollisionPattern, pPath->nCollisionFlag);
       } else {
@@ -1017,7 +1018,7 @@ BOOL __stdcall PATH_MoveUnitToRoomPosition(D2DynamicPathStrc * pDynamicPath, D2U
 
 BOOL __stdcall PATH_TestLineOfSight(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t nTargetX, int32_t nTargetY) {
     D2RoomStrc* pBetterRoom;
-    const eD2UnitType eUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
+    const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
     if (!(eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
       exit(-1);

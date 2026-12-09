@@ -10,6 +10,7 @@
 #include "Source/D2Game/Unit/SUnit.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -43,7 +44,7 @@ static DWORD * PLAYERLIST_FindEntry(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit2) {
       nTargetGUID = -1;
     } else {
-      nTargetGUID = pUnit2->nUnitGUID;
+      nTargetGUID = UnitGetId(pUnit2);
     }
     if (pUnit == pUnit2) {
       return nullptr;
@@ -90,7 +91,7 @@ void __fastcall PLAYERLIST_AddPlayerEntry(::SGAMEDATA * pGame, D2UnitStrc * pUni
     if (!pUnit2) {
       nTargetGUID = -1;
     } else {
-      nTargetGUID = pUnit2->nUnitGUID;
+      nTargetGUID = UnitGetId(pUnit2);
     }
 
     pNewEntry->nUnitGUID = nTargetGUID;
@@ -110,7 +111,7 @@ void __fastcall PLAYERLIST_RemoveFromList(::SGAMEDATA * pGame, D2UnitStrc * pUni
     if (!pOtherPlayer) {
       nOtherGUID = -1;
     } else {
-      nOtherGUID = pOtherPlayer->nUnitGUID;
+      nOtherGUID = UnitGetId(pOtherPlayer);
     }
     if (pUnit == pOtherPlayer) {
       return;
@@ -153,7 +154,7 @@ void __fastcall SendRelationshipStatus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (!pTargetUnit) {
       nOtherGUID = -1;
     } else {
-      nOtherGUID = pTargetUnit->nUnitGUID;
+      nOtherGUID = UnitGetId(pTargetUnit);
     }
     if (pUnit != pTargetUnit) {
       for (pListEntry = pPlayerData->pPlayerList; pListEntry; pListEntry = pListEntry->pNext) {
@@ -174,9 +175,9 @@ void __fastcall SendRelationshipStatus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
       if (!pTargetUnit) {
         nOtherUnitGUID = -1;
       } else {
-        nOtherUnitGUID = pTargetUnit->nUnitGUID;
+        nOtherUnitGUID = UnitGetId(pTargetUnit);
       }
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x8C_RelationshipUpdate_Sender(pGame, !pUnit ? -1 : pUnit->nUnitGUID, nOtherUnitGUID, (uint16_t)pListEntry->nRelationshipFlags);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x8C_RelationshipUpdate_Sender(pGame, !pUnit ? -1 : UnitGetId(pUnit), nOtherUnitGUID, (uint16_t)pListEntry->nRelationshipFlags);
     }
 }
 
@@ -189,7 +190,7 @@ uint32_t __fastcall PLAYERLIST_GetFlagsMasked(D2UnitStrc * pUnit, D2UnitStrc * p
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
-      nUnit2GUID = pUnit2->nUnitGUID;
+      nUnit2GUID = UnitGetId(pUnit2);
     }
     if (pUnit != pUnit2) {
       for (pListEntry = pPlayerData->pPlayerList; pListEntry; pListEntry = pListEntry->pNext) {
@@ -215,7 +216,7 @@ uint16_t __fastcall PLAYERLIST_GetFlags(D2UnitStrc * pUnit, D2UnitStrc * pUnit2)
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
-      nUnit2GUID = pUnit2->nUnitGUID;
+      nUnit2GUID = UnitGetId(pUnit2);
     }
     if (pUnit != pUnit2) {
       for (pListEntry = pPlayerData->pPlayerList; pListEntry; pListEntry = pListEntry->pNext) {
@@ -246,7 +247,7 @@ void __fastcall SetPlayerRelationship(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, i
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
-      nUnit2GUID = pUnit2->nUnitGUID;
+      nUnit2GUID = UnitGetId(pUnit2);
     }
     if (pUnit != pUnit2) {
       for (pListEntry = pPlayerData->pPlayerList; pListEntry; pListEntry = pListEntry->pNext) {
@@ -273,7 +274,7 @@ uint16_t __fastcall PLAYERLIST_IsPartied(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
-      nUnit2GUID = pUnit2->nUnitGUID;
+      nUnit2GUID = UnitGetId(pUnit2);
     }
     if (pUnit != pUnit2) {
       for (pListEntry = pPlayerData->pPlayerList; pListEntry; pListEntry = pListEntry->pNext) {
@@ -308,7 +309,7 @@ void __fastcall Send0x8bRelationshipStatus(D2UnitStrc * pUnit, D2UnitStrc * pUni
     if (!pUnit2) {
       nOtherGUID = -1;
     } else {
-      nOtherGUID = pUnit2->nUnitGUID;
+      nOtherGUID = UnitGetId(pUnit2);
     }
     if (pUnit != pUnit2) {
       for (pListEntry = pPlayerData->pPlayerList; pListEntry; pListEntry = pListEntry->pNext) {
@@ -323,12 +324,12 @@ void __fastcall Send0x8bRelationshipStatus(D2UnitStrc * pUnit, D2UnitStrc * pUni
     if (!pUnit) {
       nOtherGUID = -1;
     } else {
-      nOtherGUID = pUnit->nUnitGUID;
+      nOtherGUID = UnitGetId(pUnit);
     }
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
-      nUnit2GUID = pUnit2->nUnitGUID;
+      nUnit2GUID = UnitGetId(pUnit2);
     }
     if (!(nOtherGUID != nUnit2GUID && pListEntry)) {
       return;
@@ -336,7 +337,7 @@ void __fastcall Send0x8bRelationshipStatus(D2UnitStrc * pUnit, D2UnitStrc * pUni
     if (!pUnit2) {
       dwTargetArg = -1;
     } else {
-      dwTargetArg = pUnit2->nUnitGUID;
+      dwTargetArg = UnitGetId(pUnit2);
     }
 
     GAME::SCmd::NET_D2GS_SERVER_Send_0x8B_PlayerRelationship(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\PlayerList.cpp", 0x10b), dwTargetArg, (uint8_t)pListEntry->bIsPartied);
@@ -351,7 +352,7 @@ void __fastcall PARTY_SendRelationshipForPlayer(::SGAMEDATA * pGame, D2UnitStrc 
     if (!pOtherUnit) {
       nOtherGUID = -1;
     } else {
-      nOtherGUID = pOtherUnit->nUnitGUID;
+      nOtherGUID = UnitGetId(pOtherUnit);
     }
     if (pUnit == pOtherUnit) {
       return;
@@ -372,10 +373,10 @@ void __fastcall PARTY_SendRelationshipForPlayer(::SGAMEDATA * pGame, D2UnitStrc 
     if (!pOtherUnit) {
       nOtherUnitGUID = -1;
     } else {
-      nOtherUnitGUID = pOtherUnit->nUnitGUID;
+      nOtherUnitGUID = UnitGetId(pOtherUnit);
     }
 
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x8C_RelationshipUpdate_Sender(pGame, !pUnit ? -1 : pUnit->nUnitGUID, nOtherUnitGUID, (uint16_t)pListEntry->nRelationshipFlags);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x8C_RelationshipUpdate_Sender(pGame, !pUnit ? -1 : UnitGetId(pUnit), nOtherUnitGUID, (uint16_t)pListEntry->nRelationshipFlags);
 }
 
 // Establishes a bidirectional player-list relationship between pUnit and pOtherPlayer: allocates entries for both directions, sends packet 0x8D (AssignPlayerToParty), clears bIsPartied flags, updates party membership based on current party ID, and broadcasts the full relationship table of pUnit to pOtherPlayer via 0x8C packets.
@@ -384,7 +385,7 @@ void __fastcall PLAYERLIST_AddBothWays(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2UnitPlayerListStrc* pListEntry;
     int nOtherGUID;
     uint32_t nUnitGUID;
-    nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
     PLAYERLIST_AddPlayerEntry(pGame, pUnit, pOtherPlayer);
     PLAYERLIST_AddPlayerEntry(pGame, pOtherPlayer, pUnit);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY(pOtherPlayer, pUnit);
@@ -393,7 +394,7 @@ void __fastcall PLAYERLIST_AddBothWays(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (!pOtherPlayer) {
       nOtherGUID = -1;
     } else {
-      nOtherGUID = pOtherPlayer->nUnitGUID;
+      nOtherGUID = UnitGetId(pOtherPlayer);
     }
     if (pUnit != pOtherPlayer) {
       for (pListEntry = pPlayerData->pPlayerList; pListEntry; pListEntry = pListEntry->pNext) {
@@ -467,7 +468,7 @@ DWORD __fastcall GetHostileDelay(D2UnitStrc * pUnit, D2UnitStrc * pPlayer) {
     if (!pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pPlayer);
     }
     if (pUnit == pPlayer) {
       return 0;
@@ -489,7 +490,7 @@ void __fastcall PLAYERLIST_SetHostileDelay(D2UnitStrc * pUnit, D2UnitStrc * pUni
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
-      nUnit2GUID = pUnit2->nUnitGUID;
+      nUnit2GUID = UnitGetId(pUnit2);
     }
     if (pUnit != pUnit2) {
       D2UnitPlayerListStrc* pListEntry;

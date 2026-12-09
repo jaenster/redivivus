@@ -4,6 +4,7 @@
 #include "Source/D2Game/D2Game.globals.h"
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -24,7 +25,7 @@ void __fastcall Q25_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
 
 // Q25_Callback_00 (state-0 handler) — on interaction with Tyrael (pTarget->nClassId==0x16f): if QUEST_SpokeToTyrael not yet Completed, queue the gossip/quest dialog on the monster (AddGossipMessageOnMonster). No state change here; completion happens in Q25_Callback_11 when the player selects the dialog option.
 void __fastcall Q25_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && pQuestArgs->pTarget->nClassId == 0x16f)) {
+    if (!(pQuestArgs->pTarget && UnitGetClass(pQuestArgs->pTarget) == 0x16f)) {
       return;
     }
 
@@ -36,7 +37,7 @@ void __fastcall Q25_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
 
-    AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, !pQuestArgs->pTarget ? -1 : pQuestArgs->pTarget->nClassId, 0);
+    AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget), 0);
 }
 
 // Q25_StatusFilter — stub: always returns false. QUEST_SpokeToTyrael has no status-bar/visibility logic of its own.

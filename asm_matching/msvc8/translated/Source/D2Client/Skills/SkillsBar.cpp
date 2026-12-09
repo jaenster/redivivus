@@ -21,6 +21,7 @@
 #include "Source/D2Common/DataTbls/MonsterTbls.twin.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Common/Units/Units.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -87,7 +88,7 @@ BOOL __fastcall Skills_CltDoFunc_Bar_DoubleSwing_Sound(D2UnitStrc * pUnit, eD2Sk
       pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
       nExcludeGUID = -1;
       if (pConfirmedTarget) {
-        nExcludeGUID = pConfirmedTarget->nUnitGUID;
+        nExcludeGUID = UnitGetId(pConfirmedTarget);
       }
 
       pConfirmedTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, 3, 0, nExcludeGUID, nullptr);
@@ -209,12 +210,12 @@ BOOL __fastcall Skills_CltDoFunc_Bar_GrimWard(D2UnitStrc * pUnit, eD2Skills eSki
     }
 
     pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &nFreeCoordTmp, 2, 0x1000, 1);
-    if (!(pRoom && pTarget->eUnitType == UNIT_MONSTER)) {
+    if (!(pRoom && UnitGetType(pTarget) == UNIT_MONSTER)) {
       return 0;
     }
 
     eMissilesId eCorpseMissile = (eMissilesId)pSkillTxt->cltmissile[1];
-    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(pTarget->nClassId);
+    D2MonStats2Txt* pMonStats2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2(UnitGetClass(pTarget));
     if (!pMonStats2) {
       return 0;
     }
@@ -299,7 +300,7 @@ static BOOL __stdcall SKILL_ValidateTeleportDestination(D2UnitStrc * pUnit, int3
       }
     }
 
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER) {
       UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
     }
 
@@ -424,8 +425,8 @@ int32_t __fastcall SKILL_SetupLeapPath(D2UnitStrc * pUnit, D2SkillStrc * pSkill)
     D2Common::PATH::DynamicPath::PATH_ChangeCollisionType(pDynamicPath, 0);
     D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nDestX, nDestY);
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 9);
-    const int nUnitType = pUnit ? pUnit->eUnitType : UNIT_COUNT;
-    const int nClassId = pUnit->nClassId;
+    const int nUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
+    const int nClassId = UnitGetClass(pUnit);
     int nVelocity;
     if (nUnitType == UNIT_MONSTER) {
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
@@ -537,7 +538,7 @@ static void __stdcall CLIENT_UpdateSkillMissilePosition(D2SkillStrc * pSkill, in
 // Teleport/leap landing fixup: removes stale collision at the target tile and resets the unit's dynamic-path collision type, pattern and path type.
 // 1.14d mac: 00088993
 static void __stdcall PATH_ResetCollisionOnLanding(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
-    eD2UnitType eUnitTypeLocal = !pUnit ? UNIT_COUNT : pUnit->eUnitType;
+    eD2UnitType eUnitTypeLocal = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2RoomStrc* pRoom2 = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!(pDynamicPath && pRoom2)) {
@@ -720,7 +721,7 @@ BOOL __fastcall Skills_CltStFunc_FindTeleportPositionForTarget(D2UnitStrc * pUni
           return bInMeleeRange;
         }
       }
-      if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+      if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
         UNIT::UnitSnd::UNITSND_PlayPlayerSound(pUnit, 0x13);
       }
     } else {
@@ -888,12 +889,12 @@ BOOL __fastcall Skills_CltStFunc_CalcWhirlwindDestViaPathfind(D2UnitStrc * pUnit
     }
 
     if (bIsPlayer) {
-      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(pUnit->nClassId);
+      D2CharStatsTxt* pCharStatsTxt = D2Common::DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pUnit));
       if (pCharStatsTxt) {
         D2Common::PATH::DynamicPath::SetVelocities(pPath, pCharStatsTxt->WalkVelocity << 8, ".\\SKILLS\\SkillsBar.cpp", 0x499);
       }
     } else {
-      D2Common::PATH::DynamicPath::SetVelocities(pPath, D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(pUnit->nClassId)->Velocity << 8, ".\\SKILLS\\SkillsBar.cpp", 0x49f);
+      D2Common::PATH::DynamicPath::SetVelocities(pPath, D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit))->Velocity << 8, ".\\SKILLS\\SkillsBar.cpp", 0x49f);
     }
 
     D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pPath, 0x401);

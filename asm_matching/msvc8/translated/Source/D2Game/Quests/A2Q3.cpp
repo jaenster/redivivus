@@ -12,6 +12,7 @@
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -65,7 +66,7 @@ BOOL __fastcall Q11_NotifyTaintedSunComplete(::SGAMEDATA * pGame, D2UnitStrc * p
 void __fastcall Q11_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     SetRewardAndFinishFlags(pQuestData, pQuestArgs);
     D2QuestDataA2Q3Strc* t2_c0 = pQuestData->pQuestSpecificData.pA2Q3;
-    QUESTGUID_RemovePlayerFromList(&t2_c0->sPlayerGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&t2_c0->sPlayerGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // A2Q3 - per-unit iterator cb (Q11_SetCannotComplete): if a player has NOT finished the Tainted Sun
@@ -194,7 +195,7 @@ void __fastcall Q11_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pTarget) {
       nTargetClassId = -1;
     } else {
-      nTargetClassId = pQuestArgs->pTarget->nClassId;
+      nTargetClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheTaintedSun, QUESTSTATE_RewardAwaits);
@@ -211,7 +212,7 @@ void __fastcall Q11_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
     }
 
     bQuestState = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
@@ -295,7 +296,7 @@ void __fastcall Q11_OnViperAmuletInit(D2QuestDataStrc * pQuestData, D2ObjectInit
     if (!pInitArg->pObject) {
       nViperAmuletGUID = -1;
     } else {
-      nViperAmuletGUID = pInitArg->pObject->nUnitGUID;
+      nViperAmuletGUID = UnitGetId(pInitArg->pObject);
     }
 
     pA2Q3Data->nViperAmuletUnitGUID = nViperAmuletGUID;

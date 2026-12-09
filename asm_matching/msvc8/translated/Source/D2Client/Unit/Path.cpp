@@ -151,6 +151,7 @@
 #include "Source/D2Common/Unit.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -269,7 +270,7 @@ void __fastcall PATH_MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t n
             }
           } else {
             nArriveThreshold = 0xf;
-            if (pUnit->eUnitType == UNIT_MONSTER) {
+            if (UnitGetType(pUnit) == UNIT_MONSTER) {
               switch (pUnit->eAnimMode.ePlayerMode) {
                 case eD2PlayerAnimMode_ns::Run:
 
@@ -332,7 +333,7 @@ void __fastcall PATH_MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t n
       GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT(0x5f, (int16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nSendY);
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER) {
       Player::CLIENT_WarpPlayerAndContinueMove(pUnit, pRoom, nX, (uint16_t)nClickYSaved);
       return;
     }
@@ -410,13 +411,13 @@ void __fastcall CLIENT_UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
         eUnitType = UNIT_COUNT;
         bIsServerSide = 0;
       } else {
-        eUnitType = pDynamicPath->eUnitType;
-        nUnitGUID = pDynamicPath->nUnitGUID;
+        eUnitType = UnitGetType(pDynamicPath);
+        nUnitGUID = UnitGetId(pDynamicPath);
         bIsServerSide = pDynamicPath->eUnitFlags >> 0x15 & 1;
       }
 
       Engine::Gfx::GFX_UpdateOverlayAnimations(pDynamicPath);
-      switch (pDynamicPath->eUnitType) {
+      switch (UnitGetType(pDynamicPath)) {
         case UNIT_PLAYER:
           Player::PLAYER_ProcessPlayerModeSimulation(pDynamicPath);
         break;
@@ -443,12 +444,12 @@ void __fastcall CLIENT_UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
       }
     } else {
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_5(pDynamicPath)) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x4b, !pDynamicPath ? UNIT_COUNT : pDynamicPath->eUnitType, !pDynamicPath ? -1 : pDynamicPath->nUnitGUID);
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x4b, !pDynamicPath ? UNIT_COUNT : UnitGetType(pDynamicPath), !pDynamicPath ? -1 : UnitGetId(pDynamicPath));
         pDynamicPath->eUnitFlags &= -8388609;
         pDynamicPath->eUnitFlagsEx &= -33;
       }
       if (FlagBit_D2UnitStrc_eUnitFlags_21(pDynamicPath)) {
-        CUnit::UNITS_RemoveFromClientHashTable(pDynamicPath->nUnitGUID, pDynamicPath->eUnitType);
+        CUnit::UNITS_RemoveFromClientHashTable(UnitGetId(pDynamicPath), UnitGetType(pDynamicPath));
         return;
       }
     }

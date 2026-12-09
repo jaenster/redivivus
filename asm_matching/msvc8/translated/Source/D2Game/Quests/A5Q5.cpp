@@ -14,6 +14,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Quests/QUESTS.inline.h"
 #include "Source/D2Game/Quests/A2Q6.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -55,7 +56,7 @@ uint8_t __fastcall Q35_ResetAncientsStatues(::SGAMEDATA * pGame, D2QuestDataStrc
           pAncient = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pAncientMode[-7]);
           if (pAncient) {
             D2Common::Units::ChangeAnimMode(pAncient, 1);
-            int t2_c6 = pAncient->nClassId;
+            int t2_c6 = UnitGetClass(pAncient);
             pObjectTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(t2_c6);
             GAME::Event::SetEvent(pGame, pAncient, 1, (pObjectTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
             *pAncientAliveFlag = 0;
@@ -102,7 +103,7 @@ BOOL __fastcall Q35_NotifyQuestState(::SGAMEDATA * pGame, D2UnitStrc * pUnit, vo
 // [A5Q5 = Rite of Passage] Q35_Callback_02 (quest sub-handler idx 2): on interaction with the Ancients altar (classId 0x203) once bQuestCompleted is latched, broadcasts state via QUEST_SetStateAndBroadcast(1=RewardAwaits, Q35_NotifyQuestState) and clears the completed flag. Drives the "go claim reward" transition.
 // 1.14d mac: 00241a9c
 void __fastcall Q35_Callback02_NpcDeactivate(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    if (!(pQuestArgs->pTarget && (short int)pQuestArgs->pTarget->nClassId == 0x203)) {
+    if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x203)) {
       return;
     }
 
@@ -244,7 +245,7 @@ void __fastcall Q35_SpawnAncientTimer(D2QuestDataStrc * pQuestData, D2UnitStrc *
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     switch (nClassId) {
@@ -524,7 +525,7 @@ static void __stdcall RewardExperienceFromAncients(::SGAMEDATA * pQuestData, D2U
     if (!pUnit) {
       ePlayerClassId = -1;
     } else {
-      ePlayerClassId = pUnit->nClassId;
+      ePlayerClassId = UnitGetClass(pUnit);
     }
 
     int32_t pExpTxt = D2Common::DATATBLS::DataTbls::TXT_Experience_GetMaxLevel(ePlayerClassId);
@@ -601,7 +602,7 @@ void __fastcall Q35_SetCompleteForPartyMember(::SGAMEDATA * pGame, D2UnitStrc * 
 // Evidence: Q35_InitData stores it at sStateFunctions slot 10 (+0xc8); the slot is a QUESTCALLBACK (fastcall ECX=pQuestData, EDX=pQuestArgs). Was the label SERVER_QUEST_Q35_Callback_10 (kept as a secondary label).
 // 1.14d mac: 00241145
 void __fastcall Q35_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // [A5Q5 = Rite of Passage] Q35_SetCannotComplete: per-player callback run after the Ancients die. If a player is NOT Completed and NOT JustCompleted (e.g. under the level gate, so they missed credit), marks RiteOfPassage CannotCompleteQuestInGame and sends packet 0x23 — they must re-fight in a new game.
@@ -682,7 +683,7 @@ static void __stdcall Q35_FireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2
     sSkillArg.nMissileTxtNo = MISSILE_AncientDeathCenter;
     sSkillArg.pOwner = pQuestArg->pTarget;
     sSkillArg.pMissile = sSkillArg.pOwner;
-    eD2UnitType eUnitType = pAncientUnit->eUnitType;
+    eD2UnitType eUnitType = UnitGetType(pAncientUnit);
     int nUnitXValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitXValue = pAncientUnit->pPath.pStaticPath->nPosX;
@@ -693,7 +694,7 @@ static void __stdcall Q35_FireAncientDeathMissile(D2QuestArgStrc * pQuestArg, D2
     }
 
     sSkillArg.nUnitX = nUnitXValue;
-    eUnitType = pAncientUnit->eUnitType;
+    eUnitType = UnitGetType(pAncientUnit);
     int nUnitYValue;
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nUnitYValue = pAncientUnit->pPath.pStaticPath->nPosY;
@@ -732,7 +733,7 @@ void __fastcall Q35_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     if (!pQuestArgs->pTarget) {
       nKilledClassId = -1;
     } else {
-      nKilledClassId = pQuestArgs->pTarget->nClassId;
+      nKilledClassId = UnitGetClass(pQuestArgs->pTarget);
     }
 
     switch (nKilledClassId) {
@@ -1053,7 +1054,7 @@ D2UnitStrc * __fastcall Q35_FindAncientByClassId(::SGAMEDATA * pGame, int32_t nC
       if (!pAncient) {
         nAncientClassId = -1;
       } else {
-        nAncientClassId = pAncient->nClassId;
+        nAncientClassId = UnitGetClass(pAncient);
       }
       if (nAncientClassId == nClassId) {
         return pAncient;
@@ -1081,7 +1082,7 @@ static void Q35_SetStatueAnimMode(D2QuestDataA5Q5Strc * pQuestData, D2ObjectInit
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     int nStatue;
@@ -1107,7 +1108,7 @@ static void Q35_SetStatueAnimMode(D2QuestDataA5Q5Strc * pQuestData, D2ObjectInit
 void __fastcall Objects_InitFn65_AncientStatue2(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
-    pQuestSpecificData->anStatueObjectGUID[0] = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+    pQuestSpecificData->anStatueObjectGUID[0] = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
     Q35_SetStatueAnimMode(pQuestSpecificData, pInitArg);
 }
 
@@ -1116,7 +1117,7 @@ void __fastcall Objects_InitFn65_AncientStatue2(D2ObjectInitFnArg * pInitArg) {
 void __fastcall Objects_InitFn63_AncientStatue3(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
-    pQuestSpecificData->anStatueObjectGUID[1] = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+    pQuestSpecificData->anStatueObjectGUID[1] = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
     Q35_SetStatueAnimMode(pQuestSpecificData, pInitArg);
 }
 
@@ -1125,7 +1126,7 @@ void __fastcall Objects_InitFn63_AncientStatue3(D2ObjectInitFnArg * pInitArg) {
 void __fastcall Objects_InitFn64_AncientStatue1(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
     D2QuestDataA5Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA5Q5;
-    pQuestSpecificData->anStatueObjectGUID[2] = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+    pQuestSpecificData->anStatueObjectGUID[2] = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
     Q35_SetStatueAnimMode(pQuestSpecificData, pInitArg);
 }
 
@@ -1166,7 +1167,7 @@ void __fastcall Objects_InitFn72_AncientsAltar(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pInitArg->pObject->nUnitGUID;
+      nUnitGUID = UnitGetId(pInitArg->pObject);
     }
 
     pQuestData->pQuestSpecificData.pA5Q5->nAltarGUID = nUnitGUID;
@@ -1391,7 +1392,7 @@ void __fastcall Objects_InitFn76_SummitDoor(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pInitArg->pObject->nUnitGUID;
+      nUnitGUID = UnitGetId(pInitArg->pObject);
     }
 
     pA5Q5QuestSpecificData->nSummitDoorGUID = nUnitGUID;

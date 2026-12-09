@@ -39,6 +39,7 @@
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Objects/Objects.data.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -761,7 +762,7 @@ void __fastcall SavePlayerOnCleanUp(D2ClientStrc * pClient, ::SGAMEDATA * pGame)
         }
         if (BattleNetServerService && BattleNetServerService->fpUpdateCharacterLadder && pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
           Clients::GetGuildInfo(pClientLoop, &nGuildRank, &nGuildEmblem, &nGuildUnknown);
-          nClassId = pPlayer->nClassId;
+          nClassId = UnitGetClass(pPlayer);
           ppfpUpdateLadder = &BattleNetServerService->fpUpdateCharacterLadder;
           (*ppfpUpdateLadder)(Clients::GetCharName(pClientLoop), (uint16_t)nClassId, D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_level, 0), (uint32_t)D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_experience, 0), (uint16_t)Clients::GetCharacterStatus(pClientLoop), &pClientLoop->ftFileTime);
         }
@@ -787,7 +788,7 @@ void __fastcall SaveAllPlayers(::SGAMEDATA * pGame) {
         PLAYER::PlayerSave::SaveGameAllGameTypes(pGame, pPlayerUnit_lcl, Clients::GetCharName(pClient), 0);
         if (BattleNetServerService && BattleNetServerService->fpUpdateCharacterLadder && pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
           Clients::GetGuildInfo(pClient, &nGuildRank, &nGuildEmblem, &nGuildUnknown);
-          nClassId = pPlayerUnit_lcl->nClassId; // steer-ok: the original reads the class id before the argument calls GetCharName and SERVER_GetUnitStat; the order of call arguments is unspecified
+          nClassId = UnitGetClass(pPlayerUnit_lcl); // steer-ok: the original reads the class id before the argument calls GetCharName and SERVER_GetUnitStat; the order of call arguments is unspecified
           pfpUpdateLadder = &BattleNetServerService->fpUpdateCharacterLadder;
           (*pfpUpdateLadder)(Clients::GetCharName(pClient), (uint16_t)nClassId, D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerUnit_lcl, UNITSTAT_level, 0), (uint32_t)D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayerUnit_lcl, UNITSTAT_experience, 0), (uint16_t)Clients::GetCharacterStatus(pClient), &pClient->ftFileTime);
         }
@@ -1187,7 +1188,7 @@ static void UpdateClients(::SGAMEDATA * pGame) {
               if (BattleNetServerService) {
                 pPlayer = Clients::CLIENTS_GetControlUnit(pClient, 0);
                 if (pPlayer && BattleNetServerService->fpEnterGame) {
-                  int nClassId = pPlayer->nClassId;
+                  int nClassId = UnitGetClass(pPlayer);
                   BattleNetServerService->fpEnterGame(pGame->nServerToken, pClient->szCharName, nClassId, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, UNITSTAT_level, 0), pClient->nCharacterStatus);
                 }
               }
@@ -1360,7 +1361,7 @@ static void __stdcall GAME_SendPlayerVitalStats(D2ClientStrc * pClient) {
     if (pClient->dwRoomTicker >= 0x14) {
       bForceUpdate = 1;
     }
-    if (pPlayerUnit_lcl->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pPlayerUnit_lcl) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf05);
       exit(-1);
     }
@@ -1385,7 +1386,7 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
     if (!pPlayerUnit_lcl || pClient->dwRoomTicker < 10) {
       return;
     }
-    if (pPlayerUnit_lcl->eUnitType != UNIT_PLAYER) {
+    if (UnitGetType(pPlayerUnit_lcl) != UNIT_PLAYER) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf19);
       exit(-1);
     }
@@ -2291,7 +2292,7 @@ static void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af *
     int nBucketIdx = 0;
     do {
       for (pUnit = ppUnitArray[nBucketIdx]; pUnit; pUnit = UNIT::SUnit::GetNextUnit(pUnit)) {
-        GAME_TrackGameStatistics(pStatRoot, 1, pUnit->nClassId);
+        GAME_TrackGameStatistics(pStatRoot, 1, UnitGetClass(pUnit));
       }
 
       nBucketIdx++;
@@ -2338,7 +2339,7 @@ int32_t __stdcall QSERVER_FindUnitsAndExportByServerId(uint16_t nServerId, int32
             exit(-1);
           }
 
-          (*PFN_UnitTypeCallbackTable[pClassIds[i]])(pUnitTypes[nFound].szCharName, pUnit->nClassId);
+          (*PFN_UnitTypeCallbackTable[pClassIds[i]])(pUnitTypes[nFound].szCharName, UnitGetClass(pUnit));
         }
 
         nFound++;
@@ -3276,7 +3277,7 @@ void __fastcall SetStat(D2UnitStrc * pUnit, eD2UnitStat eUnitStat, int32_t nValu
       D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, eUnitStat, 0, 0);
       return;
     }
-    if (pUnit->eUnitType == UNIT_PLAYER) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER) {
       uint32_t nGoldLimit;
       switch (eUnitStat) {
         case UNITSTAT_gold:

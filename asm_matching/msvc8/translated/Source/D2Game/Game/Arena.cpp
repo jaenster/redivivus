@@ -10,6 +10,7 @@
 #include "Source/D2Game/Game/SCmd.h"
 #include "Source/Fog/Fog.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -208,7 +209,7 @@ void __fastcall SERVER_ARENA_KillHandler(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
 // Clears bScoreDirty flag on player's D2UnitDataPlayerArenaStrc. Halts if unit is null, not player type, or has no arena data.
 void __fastcall ARENA_ClearScoreDirty(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit) {
-    if ((!pUnit || pUnit->eUnitType != UNIT_PLAYER) != 0) {
+    if ((!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) != 0) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc5);
       exit(-1);
     } else {
@@ -252,7 +253,7 @@ static void __stdcall UpdatePlayerKillCount(D2ClientStrc * pClient, D2UnitStrc *
       exit(-1);
     }
 
-    SCmd::NET_D2GS_SERVER_Send_0x65_SCORE_UPDATE(pClient, !pUnit ? -1 : pUnit->nUnitGUID, (uint16_t)pArenaData->nScore);
+    SCmd::NET_D2GS_SERVER_Send_0x65_SCORE_UPDATE(pClient, !pUnit ? -1 : UnitGetId(pUnit), (uint16_t)pArenaData->nScore);
 }
 
 // 1.14d mac: 001a75b8

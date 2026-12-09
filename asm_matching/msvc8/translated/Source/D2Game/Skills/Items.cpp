@@ -12,6 +12,7 @@
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/D2Game/Skills/Items.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetClassIdInline;
 
@@ -910,7 +911,7 @@ static BOOL __stdcall ITEMMOD_GenerateSetItem(D2ItemGenContextStrc * pItemGenCon
     int nTotalWeight = 0;
     int nCandidateCount = 0;
     int nForcedSetItemIdx = -1;
-    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit ? pUnit->nClassId : -1);
+    D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(pUnit ? UnitGetClass(pUnit) : -1);
     if (!pItemsTxt) {
       return 0;
     }
@@ -1127,7 +1128,7 @@ BOOL __fastcall ITEMMOD_ApplyCrudeQuality(D2UnitStrc * pUnit, D2ItemGenContextSt
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
@@ -1148,7 +1149,7 @@ BOOL __fastcall ITEMMOD_ApplyCrudeQuality(D2UnitStrc * pUnit, D2ItemGenContextSt
       if (!pUnit) {
         nClassId = -1;
       } else {
-        nClassId = pUnit->nClassId;
+        nClassId = UnitGetClass(pUnit);
       }
 
       pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
@@ -1237,7 +1238,7 @@ BOOL __fastcall ITEMMOD_ApplyCrudeQualityClassic(D2UnitStrc * pUnit, D2ItemGenCo
     if (!pUnit) {
       nClassId = -1;
     } else {
-      nClassId = pUnit->nClassId;
+      nClassId = UnitGetClass(pUnit);
     }
 
     D2ItemsTxt* pItemsTxt;
@@ -1261,7 +1262,7 @@ BOOL __fastcall ITEMMOD_ApplyCrudeQualityClassic(D2UnitStrc * pUnit, D2ItemGenCo
       if (!pUnit) {
         nClassId = -1;
       } else {
-        nClassId = pUnit->nClassId;
+        nClassId = UnitGetClass(pUnit);
       }
 
       pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
