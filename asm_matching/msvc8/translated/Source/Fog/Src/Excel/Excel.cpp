@@ -892,7 +892,13 @@ void __stdcall TXT_ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldE
               }
               *pText++ = *pCursor++;
             }
-            ++pCursor;
+            // Both arms step over the cell's NUL: the original tests the linker before the step,
+            // which keeps the record pointer in a register through this switch.
+            if (pField->fpLinker) {
+              ++pCursor;
+            } else {
+              ++pCursor;
+            }
             *pText = '\0';
             if (pField->fpLinker) {
               ((PFN_TxtFieldLinker)pField->fpLinker)(szText, pRecord, nOffset, nSize, nRow, nColumn);

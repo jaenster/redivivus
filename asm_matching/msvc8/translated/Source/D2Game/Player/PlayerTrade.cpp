@@ -1073,277 +1073,198 @@ static void __stdcall CUBE_MatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
     // Static local variables (originally global data)
     static BOOL gbCubeAllowDisabledRecipes; D2_STATIC_GUARD_BSS(gbCubeAllowDisabledRecipes, "D2Game::PLAYER::PlayerTrade::CUBE_MatchAndExecuteRecipe::gbCubeAllowDisabledRecipes");
 
-    BOOL _bValidInputs;
-    bool bValidInputs;
-    D2CubeMainTxt* pRecipe;
-    uint32_t nClassId;
-    int nStatValue;
-    D2ItemStatCostTxt* pStatCostTxt;
-    int nOperand;
-    int nThreshold;
-    bool bConditionMet;
-    D2CubeSetupStrc sMatchedItems;
-    _SYSTEMTIME sLocalTime;
-    uint8_t byBitShift;
-    eD2UnitStat eStatId;
     if (!pPlayer) {
       return;
     }
 
-    int32_t nScratch;
-    nScratch = D2Common::Txt::Cube::CUBE_GetRecipeCount();
-    int32_t nTotalRecipes;
-    nTotalRecipes = nScratch;
-    uint32_t nCubeItemCount;
-    nCubeItemCount = CUBE_CountCubeItems(pPlayer->pInventory);
-    if ((int)nCubeItemCount <= 0) {
+    const int nTotalRecipes = D2Common::Txt::Cube::CUBE_GetRecipeCount();
+    const int nCubeItemCount = CUBE_CountCubeItems(pPlayer->pInventory);
+    if (nCubeItemCount <= 0) {
       return;
     }
 
-    /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&sLocalTime);
-    int32_t iRecipe;
-    iRecipe = 0;
-    if (nScratch <= 0) {
-      return;
-    }
-
-    for (; iRecipe < nTotalRecipes; iRecipe++) {
-      pRecipe = D2Common::Txt::Cube::CUBE_GetRecipeByIndex(iRecipe);
+    _SYSTEMTIME sLocalTime;
+    GetLocalTime(&sLocalTime);
+    // Laid out like the date GetDateUnused fills (day of week + 1, month, day, year); only the day of week is read.
+    int aDate[4];
+    aDate[0] = sLocalTime.wDayOfWeek + 1;
+    for (int iRecipe = 0; iRecipe < nTotalRecipes; iRecipe++) {
+      D2CubeMainTxt* pRecipe = D2Common::Txt::Cube::CUBE_GetRecipeByIndex(iRecipe);
       if (!pRecipe) {
-        break;
+        return;
       }
-      if ((pRecipe->nEnabled || gbCubeAllowDisabledRecipes) && (pGame->bExpansion || pRecipe->wVersion < 100) && (pGame->nGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER || !pRecipe->nLadder) && pRecipe->nMinDiff <= pGame->nDifficulty && (pRecipe->nClass == 0xff || (nClassId = D2Common::Units::GetClassId(pPlayer) , pRecipe->nClass == nClassId)) && pRecipe->nNumInputs == nCubeItemCount) {
+
+      if ((pRecipe->nEnabled || gbCubeAllowDisabledRecipes)
+          && (pGame->bExpansion || pRecipe->wVersion < 100)
+          && (pGame->nGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER || !pRecipe->nLadder)
+          && pRecipe->nMinDiff <= pGame->nDifficulty
+          && (pRecipe->nClass == 0xff || pRecipe->nClass == D2Common::Units::GetClassId(pPlayer))
+          && pRecipe->nNumInputs == nCubeItemCount) {
         switch (pRecipe->nOp) {
           case 1:
-            if (pRecipe->nParam > (int)(uint32_t)sLocalTime.wDay || pRecipe->nValue < (int)(uint32_t)sLocalTime.wDay) {
+            if (pRecipe->nParam > sLocalTime.wDay) {
               continue;
             }
-          break;
-          case 2:
-            bConditionMet = false;
-          if (pRecipe->nValue == sLocalTime.wDayOfWeek + 1) {
-            bConditionMet = true;
-          }
-          if (!bConditionMet) {
-            continue;
-          }
-
-          break;
-          case 3:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
+            if (pRecipe->nValue < sLocalTime.wDay) {
               continue;
             }
-
-            byBitShift = pStatCostTxt->valshift;
-            nOperand = pRecipe->nValue;
-            nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0);
-            if (nStatValue < nOperand >> D2_SHIFT_COUNT(byBitShift)) {
-              continue;
-            }
-          }
-
-          break;
-          case 4:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
-              continue;
-            }
-
-            byBitShift = pStatCostTxt->valshift;
-            nOperand = pRecipe->nValue;
-            nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0);
-            if (nStatValue > nOperand >> D2_SHIFT_COUNT(byBitShift)) {
-              continue;
-            }
-          }
-
-          break;
-          case 5:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
-              continue;
-            }
-
-            byBitShift = pStatCostTxt->valshift;
-            nOperand = pRecipe->nValue;
-            nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0);
-            if (nStatValue == nOperand >> D2_SHIFT_COUNT(byBitShift)) {
-              continue;
-            }
-          }
-
-          break;
-          case 6:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
-              continue;
-            }
-
-            nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-            nOperand = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0);
-            require_stat_equal:
-            bConditionMet = false;
-            if (nOperand == nThreshold) {
-              bConditionMet = true;
-            }
-            if (!bConditionMet) {
-              continue;
-            }
-
             break;
-          }
-
-          break;
+          case 2:
+            if (pRecipe->nValue != aDate[0]) {
+              continue;
+            }
+            break;
+          case 3:
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0) < nThreshold) {
+                continue;
+              }
+            }
+            break;
+          case 4:
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0) > nThreshold) {
+                continue;
+              }
+            }
+            break;
+          case 5:
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0) == nThreshold) {
+                continue;
+              }
+            }
+            break;
+          case 6:
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pPlayer, pRecipe->nParam, 0) != nThreshold) {
+                continue;
+              }
+            }
+            break;
           case 7:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
-              continue;
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0) < nThreshold) {
+                continue;
+              }
             }
-
-            byBitShift = pStatCostTxt->valshift;
-            nOperand = pRecipe->nValue;
-            nScratch = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0);
-            if (nScratch < nOperand >> D2_SHIFT_COUNT(byBitShift)) {
-              continue;
-            }
-          }
-
-          break;
+            break;
           case 8:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
-              continue;
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0) > nThreshold) {
+                continue;
+              }
             }
-
-            byBitShift = pStatCostTxt->valshift;
-            nOperand = pRecipe->nValue;
-            nScratch = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0);
-            if (nScratch > nOperand >> D2_SHIFT_COUNT(byBitShift)) {
-              continue;
-            }
-          }
-
-          break;
+            break;
           case 9:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
-              continue;
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0) == nThreshold) {
+                continue;
+              }
             }
-
-            byBitShift = pStatCostTxt->valshift;
-            nOperand = pRecipe->nValue;
-            nScratch = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0);
-            if (nScratch == nOperand >> D2_SHIFT_COUNT(byBitShift)) {
-              continue;
-            }
-          }
-
-          break;
+            break;
           case 10:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (pStatCostTxt) {
-              nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              nOperand = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0);
-              goto require_stat_equal;
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, pRecipe->nParam, 0) != nThreshold) {
+                continue;
+              }
             }
-
-            continue;
-          }
-
-          break;
-          case 0xb:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
-              continue;
+            break;
+          case 11:
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) < nThreshold) {
+                continue;
+              }
             }
-
-            byBitShift = pStatCostTxt->valshift;
-            nOperand = pRecipe->nValue;
-            nScratch = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0);
-            if (nScratch < nOperand >> D2_SHIFT_COUNT(byBitShift)) {
-              continue;
+            break;
+          case 12:
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) > nThreshold) {
+                continue;
+              }
             }
-          }
-
-          break;
-          case 0xc:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
-              continue;
+            break;
+          case 13:
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) == nThreshold) {
+                continue;
+              }
             }
-
-            byBitShift = pStatCostTxt->valshift;
-            nOperand = pRecipe->nValue;
-            nScratch = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0);
-            if (nScratch > nOperand >> D2_SHIFT_COUNT(byBitShift)) {
-              continue;
+            break;
+          case 14:
+            if (pRecipe->nParam >= 0 && pRecipe->nParam <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+              D2ItemStatCostTxt* pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(pRecipe->nParam);
+              if (!pStatCostTxt) {
+                continue;
+              }
+              const int nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
+              if (D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0) != nThreshold) {
+                continue;
+              }
             }
-          }
-
-          break;
-          case 0xd:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (!pStatCostTxt) {
-              continue;
-            }
-
-            byBitShift = pStatCostTxt->valshift;
-            nOperand = pRecipe->nValue;
-            nScratch = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0);
-            if (nScratch == nOperand >> D2_SHIFT_COUNT(byBitShift)) {
-              continue;
-            }
-          }
-
-          break;
-          case 0xe:
-            eStatId = pRecipe->nParam;
-          if ((int)eStatId >= 0 && (int)eStatId <= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pStatCostTxt = D2Common::DATATBLS::ItemStats::TXT_ItemStatCost_GetLine(eStatId);
-            if (pStatCostTxt) {
-              nThreshold = pRecipe->nValue >> D2_SHIFT_COUNT(pStatCostTxt->valshift);
-              nOperand = D2Common::Stats::StatsEx::STATLIST_GetStatBonusFromLists(pPlayer, pRecipe->nParam, 0);
-              goto require_stat_equal;
-            }
-
-            continue;
-          }
+            break;
+          default:
+            break;
         }
 
-        sMatchedItems.entry[0].pUnit1 = 0;
-        sMatchedItems.entry[0].nClassId = 0;
-        sMatchedItems.entry[0].nItemLevel = 0;
-        sMatchedItems.entry[1].pUnit1 = 0;
-        sMatchedItems.entry[1].nClassId = 0;
-        sMatchedItems.entry[1].nItemLevel = 0;
-        sMatchedItems.entry[2].pUnit1 = 0;
-        sMatchedItems.entry[2].nClassId = 0;
-        sMatchedItems.entry[2].nItemLevel = 0;
-        _bValidInputs = CUBE_ValidateRecipeInputs(pGame, &sMatchedItems, pRecipe, pPlayer->pInventory);
-        if (_bValidInputs) {
+        D2CubeSetupStrc sMatchedItems;
+        memset(&sMatchedItems, 0, sizeof(sMatchedItems));
+        if (CUBE_ValidateRecipeInputs(pGame, &sMatchedItems, pRecipe, pPlayer->pInventory)) {
           CUBE_GenerateOutput(pGame, pPlayer, pRecipe, &sMatchedItems, 1);
           return;
         }
