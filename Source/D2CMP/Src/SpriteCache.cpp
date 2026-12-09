@@ -1928,8 +1928,12 @@ BOOL __stdcall SPRITECACHE_PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
       return 1;
     }
     if (nDirections > 1 && (uint32_t)nFrames > 0 && !(pCodecHeader->byCacheFlags & 1)) {
+      // codegen-chosen: the direction product, the flag and the shift as separate statements ahead of the call
       const uint32_t nFileDirections = pCodecHeader->nDirections;
-      nPaletteShift = CelCmp::CELCMP_GetPaletteShiftValue(pGfxData->nDirection * nFileDirections >> 6, nFileDirections, nDirections, pGfxData->dwFlags & 4);
+      uint32_t nFileDirection = (uint32_t)pGfxData->nDirection * nFileDirections;
+      const int nDirectionFlag = *(uint8_t*)&pGfxData->dwFlags & 4;
+      nFileDirection >>= 6;
+      nPaletteShift = CelCmp::CELCMP_GetPaletteShiftValue(nFileDirection, nFileDirections, nDirections, nDirectionFlag);
       if (pCodecHeader->nDirections > 1) {
         nDirection = (nPaletteShift << 6) / pCodecHeader->nDirections;
       } else {
