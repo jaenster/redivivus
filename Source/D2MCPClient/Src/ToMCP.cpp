@@ -575,10 +575,12 @@ BOOL __fastcall NET_MCP_CLIENT_Incoming0x11(char * pBytes, uint32_t nSize) {
       return FALSE;
     }
 
+    // codegen-chosen: the header read through one word pointer
     uint8_t nListFlag = pBytes[1];
-    uint16_t wChunkLen = *(uint16_t*)(pBytes + 4);
-    uint16_t wTotalSize = *(uint16_t*)(pBytes + 2);
-    uint16_t wChunkOffset = *(uint16_t*)(pBytes + 6);
+    const uint16_t* pWords = (const uint16_t*)pBytes;
+    uint16_t wChunkLen = pWords[2];
+    uint16_t wTotalSize = pWords[1];
+    uint16_t wChunkOffset = pWords[3];
     if (!wTotalSize && !wChunkLen && !wChunkOffset) {
       g_pfnMCPGameListCallback(0, 0, 0, 0, nullptr);
       gnMCPGameListBufferSize = 0;
