@@ -1,0 +1,102 @@
+// DiabInst DIIUnin.rc: the uninstaller's resources - three dialogs, the string table and the
+// version block, reproduced from the 1.00 DIIUnin.exe. Controls carry their numeric window
+// classes (0x80 button, 0x82 static) and their styles as numbers, as the original has them.
+//
+// Notes:
+// - The original's icon (RT_ICON 1, RT_GROUP_ICON 100) is not carried: it is Blizzard artwork.
+//   The executable has no icon.
+// - The uninstall dialog has controls for two of the eight options (2100/2101 and the sizes
+//   2200/2201), and all four are created hidden and disabled; the dialog code still walks eight.
+// - Dialog 1002 and strings 101, 203, 204, 300, 302, 303 and 403 are not used by the uninstaller's
+//   code. String 303 keeps the original's spelling.
+// - The copyright sign is written as the octal escape of its Windows-1252 byte.
+
+#include <windows.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+1000 DIALOG 0, 0, 200, 127
+STYLE 0x80c000c0
+CAPTION "Diablo II - uninstall"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Cancel", 2, 0x80, 0x50010001, 108, 100, 50, 14
+    CONTROL "This will remove all Diablo II program files from your system.\nAll character save games will be retained for future use.\nAre you sure you want to uninstall Diablo II?", -1, 0x82, 0x50020000, 7, 7, 186, 49
+    CONTROL "also delete c&haracter profiles", 2100, 0x80, 0x48010003, 7, 68, 119, 10
+    CONTROL "also delete &saved games", 2101, 0x80, 0x48010003, 7, 84, 119, 10
+    CONTROL "&Uninstall", 1, 0x80, 0x50010000, 42, 100, 50, 14
+    CONTROL "? Kb", 2200, 0x82, 0x48020002, 126, 68, 67, 8
+    CONTROL "? Kb", 2201, 0x82, 0x48020002, 126, 84, 67, 8
+END
+
+1001 DIALOG 0, 0, 207, 106
+STYLE 0x80c800c2
+CAPTION "Error"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, 0x80, 0x50010001, 150, 85, 50, 14
+    CONTROL "Error:", -1, 0x82, 0x50020000, 7, 7, 193, 8
+    CONTROL "tag", 2002, 0x82, 0x50020000, 20, 20, 180, 60
+END
+
+1002 DIALOG 0, 0, 250, 114
+STYLE 0x80c800c2
+CAPTION "Uninstall Error"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, 0x80, 0x50010001, 193, 93, 50, 14
+    CONTROL "Uninstall could not delete the following file.\nYou may have to remove this file manually after uninstall has finished.", -1, 0x82, 0x50020000, 7, 7, 236, 18
+    CONTROL "tag", 2002, 0x82, 0x50020000, 20, 28, 223, 60
+END
+
+STRINGTABLE
+BEGIN
+    101, "DiabloIISetupEvent"
+    202, "Insufficient Parameters."
+    203, "Unable to remove directory %s.\nYou may have to remove this directory manually after uninstall has finished."
+    204, "Unable to move file %s to %s.\nYou may have to move this file manually after uninstall has finished."
+    300, "This will remove all Diablo II files from your system.\nAre you sure you want to uninstall Diablo II?"
+    301, "File %s not found"
+    302, "The specified path is too long."
+    303, "Fatal error: No windows system folder dound."
+    400, "Success"
+    401, "Uninstallation successful."
+    402, "Uninstallation failed."
+    403, "Aborted"
+    404, "Error"
+    500, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\DelOpt%d"
+    501, "00000000"
+END
+
+1 VERSIONINFO
+FILEVERSION 1, 0, 0, 5
+PRODUCTVERSION 1, 0, 0, 5
+FILEFLAGSMASK 0x3f
+FILEFLAGS 0x0
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "Blizzard Entertainment\0"
+            VALUE "FileDescription", "Diablo II Uninstaller\0"
+            VALUE "FileVersion", "1, 0, 0, 5\0"
+            VALUE "InternalName", "Diablo II Unin\0"
+            VALUE "LegalCopyright", "Copyright \251 1998\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "Diablo II Unin.exe\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "Diablo II Uninstaller\0"
+            VALUE "ProductVersion", "Version 1.05\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

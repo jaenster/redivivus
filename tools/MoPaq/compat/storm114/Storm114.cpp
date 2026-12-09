@@ -76,6 +76,10 @@ uint32_t ErrGetLastError() {
     return dwLastErrorCode;
 }
 
+int ErrGetErrorStr(uint32_t code, char *buffer, uint32_t size) {
+    return SErr::SErrGetErrorStr(code, buffer, size);
+}
+
 // What the 1.14d SErrDisplayAppFatal does after formatting (SErr.cpp), with the caller's file and
 // line as the error context: the Storm error box, then exit code 1.
 void ErrDisplayAppFatal(const char *file, int line, const char *text) {

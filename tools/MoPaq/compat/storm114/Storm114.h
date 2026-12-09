@@ -23,6 +23,7 @@ void *MemReAlloc(void *ptr, uint32_t size, const char *file, int line, uint32_t 
 // SErr
 void ErrSetLastError(uint32_t code);
 uint32_t ErrGetLastError();
+int ErrGetErrorStr(uint32_t code, char *buffer, uint32_t size);
 void ErrDisplayAppFatal(const char *file, int line, const char *text);
 
 // SStr
