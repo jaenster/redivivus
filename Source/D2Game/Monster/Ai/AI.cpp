@@ -4082,14 +4082,21 @@ void __fastcall AITHINK_Fn1_Mephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       }
     } else if (nDistanceToTarget > 20) {
       nState = 4;
-    } else if (!nState) {
-      if (nLifePct <= 20 && nDistanceToTarget < 5 && (int32_t)(D2_SeedRoll(pSeed) % 100) < 40) {
-        nState = 1;
-      } else if ((int32_t)(D2_SeedRoll(pSeed) % 100) < nInjury + 50) {
-        nState = 2;
-        pAiGeneral->nArgs[0] = D2_SeedRoll(pSeed) % 3 + 3;
-      } else {
-        goto approach_or_idle;
+    } else {
+      // codegen-chosen: a dead re-test of the state loops back to the idle choice, as the original's block order shows
+pick_idle_state:
+      if (!nState) {
+        if (nLifePct <= 20 && nDistanceToTarget < 5 && (int32_t)(D2_SeedRoll(pSeed) % 100) < 40) {
+          nState = 1;
+        } else if ((int32_t)(D2_SeedRoll(pSeed) % 100) < nInjury + 50) {
+          nState = 2;
+          pAiGeneral->nArgs[0] = D2_SeedRoll(pSeed) % 3 + 3;
+        } else {
+          if (nState) {
+            goto pick_idle_state;
+          }
+          goto approach_or_idle;
+        }
       }
     }
 
@@ -4117,8 +4124,10 @@ void __fastcall AITHINK_Fn1_Mephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
           ++pAiGeneral->nArgs[1];
           pTarget = DecideMephistoAlternateTarget(pGame, pUnit, pMonStats, pTarget);
           int32_t nSkillCount = 0;
+          // codegen-chosen: the index is declared ahead of the skill cursor
+          int32_t i = 0;
           short* pSkill = pMonStats->aSkill;
-          for (int32_t i = 0; i < 8; ++i) {
+          for (; i < 8; ++i) {
             if (*pSkill < 0) {
               break;
             }
