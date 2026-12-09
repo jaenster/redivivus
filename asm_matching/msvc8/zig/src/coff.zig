@@ -148,7 +148,9 @@ pub const Object = struct {
 
     /// Every function defined here; the end is the next function symbol in the same section,
     /// or the section end. labels: also the public labels of a code section with no function
-    /// symbol at all (an assembler object), aliases at one address once.
+    /// symbol at all (an assembler object), aliases at one address once. A catch block
+    /// (`__catch$<function>$<n>`) is part of the function whose section holds it, as in the
+    /// original's extent, so it neither starts a function nor ends one.
     pub fn functions(o: *const Object, labels: bool) ![]FuncRange {
         // Section number (negative: a labels-only section) -> symbols, in first-seen order.
         var by_sec: std.AutoArrayHashMapUnmanaged(i32, std.ArrayList(*const Symbol)) = .empty;
@@ -156,6 +158,7 @@ pub const Object = struct {
             const s = &(sp.* orelse continue);
             if (s.section <= 0 or !s.isFunction()) continue;
             if (s.storage != C_EXTERNAL and s.storage != C_STATIC) continue;
+            if (std.mem.startsWith(u8, s.name, "__catch$")) continue;
             const g = try by_sec.getOrPut(gpa, s.section);
             if (!g.found_existing) g.value_ptr.* = .empty;
             try g.value_ptr.append(gpa, s);
