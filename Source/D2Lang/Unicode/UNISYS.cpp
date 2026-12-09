@@ -281,25 +281,28 @@ uint16_t * __fastcall UNICODE_FindSubstring(uint16_t * pwszHaystack, uint16_t * 
     }
 }
 
+// codegen-chosen: forced-inline wide length and copy, which the original expands at each conversion
+static D2_FORCEINLINE int UNICODE_WideLenInl(const uint16_t * pwszText) {
+    int nLen = 0;
+    if (pwszText) {
+      while (*pwszText) {
+        ++pwszText;
+        ++nLen;
+      }
+    }
+    return nLen;
+}
+
+static D2_FORCEINLINE void UNICODE_WideCopyInl(uint16_t * pwszDest, const uint16_t * pwszSource) {
+    do {
+      *pwszDest++ = *pwszSource;
+    } while (*pwszSource++);
+}
+
 // 1.14d mac: 002ba1dc
 void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
     va_list __va;
     va_start(__va, wszFmt);
-    uint16_t* pFmtSpec;
-    uint16_t* pArgCur;
-    // Distances between the destination and a source string (the copies below reach one from the
-    // other by it): pointer-wide, since on a 64-bit target the two may lie more than 2^31 apart.
-    intptr_t nCopyLen;
-    intptr_t nDstOffset;
-    int nCharCount;
-    uint16_t** ppArgCur;
-    uint16_t* pFmtSpecPos;
-    uint16_t* pArgSave;
-    uint16_t wszFmtBuf[4];
-    char szNumBuf[16];
-    uint16_t wszNumBuf[16];
-    uint16_t wChar;
-    uint16_t wFmtChar;
 #if !defined(_WIN32) && D2_OS_LINUX
     // The walk below reads the variable arguments as the array of pointer-sized slots a va_list
     // points at on Windows and the Mac. Linux's va_list (arm64, x86-64) is a record, not a pointer
@@ -315,150 +318,124 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
       }
     }
 #endif
-    if (wszFmt) {
-      *wszDst = L'\0';
-#if !defined(_WIN32) && D2_OS_LINUX
-      pArgSave = *apVarArgs;
-#else
-      pArgSave = *(uint16_t**)__va;
-#endif
-      pFmtSpecPos = 0;
-      if (*wszFmt != L'\0') {
-#if !defined(_WIN32) && D2_OS_LINUX
-        ppArgCur = apVarArgs;
-#else
-        ppArgCur = (uint16_t**)__va;
-#endif
-        wszFmtBuf[0] = L'%';
-        wszFmtBuf[1] = 0;
-        nCharCount = 0;
-        do {
-          wszFmtBuf[2] = L'\0';
-          pFmtSpec = (uint16_t*)UNICODE_FindSubstring((uint16_t*)wszFmt, (uint16_t*)wszFmtBuf);
-          if (pFmtSpec) {
-            wszFmtBuf[2] = pFmtSpec[1];
-            pFmtSpecPos = pFmtSpec;
-          }
-
-          for (; wszFmt != pFmtSpecPos && *wszFmt != L'\0'; wszFmt++) {
-            if (nCharCount >= nMaxChars) {
-              goto truncate_output;
-            }
-
-            *wszDst = *wszFmt;
-            wszDst++;
-            nCharCount++;
-          }
-
-          if (nCharCount >= nMaxChars) {
-            truncate_output:
-            wszDst[-1] = L'\0';
-            break;
-          }
-          if (*wszFmt == L'\0') {
-            *wszDst = L'\0';
-            return;
-          }
-          if (!pFmtSpecPos) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
-            exit(-1);
-          }
-
-          switch (wszFmtBuf[2]) {
-            case L'd':
-
-            case L'u':
-              wszNumBuf[0] = L'\0';
-            memset(wszNumBuf + 1, 0, sizeof(wszNumBuf) - 2 * sizeof(wszNumBuf[0]));
-            if (wszFmtBuf[2] == L'd') {
-              _itoa((int)(intptr_t)pArgSave, szNumBuf, 10); // the vararg slot holds an int for %d: its low 32 bits on x64
-            } else {
-              _ultoa((uint32_t)(uintptr_t)pArgSave, szNumBuf, 10);
-            }
-
-            UTF8_ConvertToWideChar(wszNumBuf, szNumBuf, 0xf);
-            nDstOffset = 0;
-            pFmtSpec = wszNumBuf;
-            wFmtChar = wszNumBuf[0];
-            while (wFmtChar != L'\0') {
-              pFmtSpec++;
-              nDstOffset++;
-              wFmtChar = *pFmtSpec;
-            }
-
-            if (nDstOffset + 1 + nCharCount >= nMaxChars) {
-              return;
-            }
-
-            pFmtSpec = wszNumBuf;
-            nCopyLen = (intptr_t)wszDst - (intptr_t)pFmtSpec;
-            do {
-              wFmtChar = *pFmtSpec;
-              *(uint16_t*)(nCopyLen + (char*)pFmtSpec) = wFmtChar;
-              pFmtSpec++;
-            } while (wFmtChar != L'\0');
-
-            nCharCount += nDstOffset;
-            wszDst += nDstOffset;
-            break;
-            case L's':
-              if (!pArgSave || (pArgCur = pArgSave , nDstOffset = 0 , !*pArgSave)) {
-                UNICODE_AppendWideStringN((uint16_t*)wszDst, pArgSave, nMaxChars - nCharCount - 1);
-                return;
-              }
-            do {
-              nCopyLen = nDstOffset;
-              pArgCur++;
-              nDstOffset = nCopyLen + 1;
-            } while (*pArgCur);
-
-            if (!nDstOffset || nCopyLen + 2 + nCharCount >= nMaxChars) {
-              UNICODE_AppendWideStringN((uint16_t*)wszDst, pArgSave, nMaxChars - nCharCount - 1);
-              return;
-            }
-
-            nCopyLen = (intptr_t)wszDst - (intptr_t)pArgSave;
-            do {
-              *(uint16_t*)(nCopyLen + (char*)pArgSave) = *pArgSave;
-              wChar = *pArgSave;
-              pArgSave++;
-            } while (wChar);
-
-            wszDst += nDstOffset;
-            nCharCount += nDstOffset;
-            break;
-            case L'%':
-              nCharCount++;
-            if (nCharCount >= nMaxChars) {
-              return;
-            }
-
-            pFmtSpec = wszFmtBuf;
-            nDstOffset = (intptr_t)wszDst - (intptr_t)pFmtSpec;
-            do {
-              wFmtChar = *pFmtSpec;
-              *(uint16_t*)(nDstOffset + (char*)pFmtSpec) = wFmtChar;
-              pFmtSpec++;
-            } while (wFmtChar != L'\0');
-
-            wszDst++;
-            break;
-            case L'\0':
-              STRING_CopyWideString(wszDst, wszFmtBuf);
-            return;
-            default:
-              {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
-                exit(-1);
-              }
-          }
-
-          wszFmt += 2;
-          ppArgCur++;
-          pArgSave = *ppArgCur;
-        } while (*wszFmt != L'\0');
-      }
+    if (!wszFmt) {
+      return;
     }
+
+    // the argument slot as an integer: a number for %d and %u, a string pointer for %s
+#if !defined(_WIN32) && D2_OS_LINUX
+    intptr_t nArg = (intptr_t)apVarArgs[0];
+#else
+    intptr_t nArg = *(intptr_t*)__va;
+#endif
+    *wszDst = L'\0';
+    int nCharCount = 0;
+    uint16_t* pFmtSpecPos = nullptr;
+    if (*wszFmt == L'\0') {
+      return;
+    }
+
+    // codegen-chosen: the conversion character in a one-field struct, so VC8 keeps it as a 16-bit value
+    struct WideChar {
+      uint16_t wChar;
+    };
+
+    uint16_t wszPercent[2];
+    wszPercent[0] = L'%';
+    wszPercent[1] = L'\0';
+    WideChar wSpec;
+#if !defined(_WIN32) && D2_OS_LINUX
+    intptr_t* pnArgCur = (intptr_t*)apVarArgs;
+#else
+    intptr_t* pnArgCur = (intptr_t*)__va;
+#endif
+    do {
+      wSpec.wChar = L'\0';
+      uint16_t* pNext = UNICODE_FindSubstring(wszFmt, wszPercent);
+      if (pNext) {
+        pFmtSpecPos = pNext;
+        wSpec = *(WideChar*)&pNext[1];
+      }
+
+      while (wszFmt != pFmtSpecPos && *wszFmt != L'\0') {
+        if (nCharCount >= nMaxChars) {
+          wszDst[-1] = L'\0';
+          return;
+        }
+        *wszDst++ = *wszFmt++;
+        ++nCharCount;
+      }
+
+      if (nCharCount >= nMaxChars) {
+        wszDst[-1] = L'\0';
+        return;
+      }
+      if (*wszFmt == L'\0') {
+        *wszDst = L'\0';
+        return;
+      }
+      if (!pFmtSpecPos) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
+        exit(-1);
+      }
+
+      switch (wSpec.wChar) {
+        case L'd':
+        case L'u': {
+          uint16_t wszNumBuf[15];
+          char szNumBuf[16];
+          memset(wszNumBuf, 0, sizeof(wszNumBuf));
+          if (wSpec.wChar == L'd') {
+            _itoa((int)nArg, szNumBuf, 10); // the vararg slot holds an int for %d: its low 32 bits on x64
+          } else {
+            _ultoa((uint32_t)nArg, szNumBuf, 10);
+          }
+          UTF8_ConvertToWideChar(wszNumBuf, szNumBuf, 0xf);
+          const int nLen = UNICODE_WideLenInl(wszNumBuf);
+          if (nLen + nCharCount + 1 >= nMaxChars) {
+            return;
+          }
+          UNICODE_WideCopyInl(wszDst, wszNumBuf);
+          nCharCount += nLen;
+          wszDst += nLen;
+          break;
+        }
+
+        case L's': {
+          const uint16_t* pwszArg = (const uint16_t*)nArg;
+          const int nLen = UNICODE_WideLenInl(pwszArg);
+          if (!nLen || nLen + nCharCount + 1 >= nMaxChars) {
+            UNICODE_AppendWideStringN(wszDst, (uint16_t*)pwszArg, nMaxChars - nCharCount - 1);
+            return;
+          }
+          UNICODE_WideCopyInl(wszDst, pwszArg);
+          wszDst += nLen;
+          nCharCount += nLen;
+          break;
+        }
+
+        case L'%':
+          if (nCharCount + 1 >= nMaxChars) {
+            return;
+          }
+          UNICODE_WideCopyInl(wszDst, wszPercent);
+          ++wszDst;
+          ++nCharCount;
+          break;
+
+        case L'\0':
+          STRING_CopyWideString(wszDst, wszPercent);
+          return;
+
+        default:
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
+          exit(-1);
+      }
+
+      wszFmt += 2;
+      ++pnArgCur;
+      nArg = *pnArgCur;
+    } while (*wszFmt != L'\0');
 }
 
 int __fastcall Unreferenced_00526d00(uint16_t * pChar) {
