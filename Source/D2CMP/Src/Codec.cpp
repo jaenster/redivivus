@@ -802,8 +802,9 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
 
     *pnSize = 0;
     const int nEndFrame = nStartFrame + nFrameCount;
+    const uint8_t* pDirData = (const uint8_t*)pdwCompressedData;
     for (int i = nStartFrame; i < nEndFrame; ++i) {
-      const uint32_t nDirSize = *(uint32_t*)((uint8_t*)pdwCompressedData + (pCelEntry->adwDirectionOffsets[i] - pCelEntry->adwDirectionOffsets[nStartFrame]));
+      const uint32_t nDirSize = *(const uint32_t*)(pDirData + (pCelEntry->adwDirectionOffsets[i] - pCelEntry->adwDirectionOffsets[nStartFrame]));
       pDecodeState->aDirOffsets[i] = (int32_t)*pnSize;
 #if D2_ARCH_X86
       *pnSize += nDirSize;
