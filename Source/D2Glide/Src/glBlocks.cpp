@@ -320,77 +320,88 @@ void __fastcall GLBLOCKS_PlayBinkVideo(char * szFileName, int32_t nAudioChannel,
 
     HANDLE hFile;
     Storm::Source::SFile::SFileOpenFileEx(nullptr, szFileName, dwFileOpenFlags, &hFile);
-    if (hFile) {
-      uint32_t dwBinkOpenFlags = 0x800000;
-      switch (nAudioChannel) {
-        case 1:
-          dwBinkOpenFlags = 0x30800000;
-          break;
-        case 2:
-          dwBinkOpenFlags = 0x10800000;
-          break;
-        case 3:
-          dwBinkOpenFlags = 0x40800000;
-          break;
-      }
+    // codegen-chosen: the failed-open cleanup reached by goto from the missing file, placed in the failed-Bink branch
+    if (!hFile) {
+      goto open_failed;
+    }
 
-      gpBinkVideoGlide = (BINK*)BinkOpen(hFile, dwBinkOpenFlags);
-      if (!gpBinkVideoGlide) {
-        CloseHandle(hFile);
-      } else {
-        gnBinkGlideXOffset = RENDERER_nWindowWidth - gpBinkVideoGlide->Width >> 1;
-        if (gnBinkGlideXOffset & 3) {
-          gnBinkGlideXOffset = (gnBinkGlideXOffset | 3) + 1;
-        }
+    uint32_t dwBinkOpenFlags;
+    dwBinkOpenFlags = 0x800000;
+    switch (nAudioChannel) {
+      case 1:
+        dwBinkOpenFlags = 0x30800000;
+        break;
+      case 2:
+        dwBinkOpenFlags = 0x10800000;
+        break;
+      case 3:
+        dwBinkOpenFlags = 0x40800000;
+        break;
+    }
 
-        gnBinkGlideYOffset = RENDERER_nWindowHeight - gpBinkVideoGlide->Height >> 1;
-        DWORD dwEndTick = GetTickCount() + 500;
-        while ((!g_bGlideBinkVideoQuitRequested || GetTickCount() < dwEndTick) && !gnRenderState) {
-          if (pfnCallback) {
-            (*pfnCallback)();
-          }
-          if (bMouseClicked) {
-            break;
-          }
-
-          tagMSG msg;
-          if (PeekMessageA(&msg, (HWND)0x0, 0, 0, 1)) {
-            switch (msg.message) {
-              case WM_QUIT:
-                g_bGlideBinkVideoQuitRequested = 1;
-                break;
-              case WM_CHAR:
-              case WM_LBUTTONDOWN:
-              case WM_RBUTTONDOWN:
-              case WM_MBUTTONDOWN:
-                bMouseClicked = 1;
-                gdwGlideBinkClickTimestamp = GetTickCount();
-                break;
-            }
-
-            TranslateMessage(&msg);
-            DispatchMessageA(&msg);
-          } else if (!BinkWait(gpBinkVideoGlide)) {
-            GLBLOCKS_RenderBinkVideoFrame();
-          } else {
-            Sleep(1);
-          }
-        }
-
-        if (!gpBinkVideoGlide) {
-          return;
-        }
-
-        D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0);
+    gpBinkVideoGlide = (BINK*)BinkOpen(hFile, dwBinkOpenFlags);
+    if (!gpBinkVideoGlide) {
+      CloseHandle(hFile);
+open_failed:
+      if (gpBinkVideoGlide) {
         BinkClose(gpBinkVideoGlide);
-        CloseHandle(hFile);
-        D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
         gpBinkVideoGlide = 0;
-        return;
+      }
+      return;
+    }
+
+    gnBinkGlideXOffset = RENDERER_nWindowWidth - gpBinkVideoGlide->Width >> 1;
+    if (gnBinkGlideXOffset & 3) {
+      gnBinkGlideXOffset = (gnBinkGlideXOffset | 3) + 1;
+    }
+
+    gnBinkGlideYOffset = RENDERER_nWindowHeight - gpBinkVideoGlide->Height >> 1;
+    {
+      const DWORD dwEndTick = GetTickCount() + 500;
+      for (;;) {
+        if (g_bGlideBinkVideoQuitRequested && GetTickCount() >= dwEndTick) {
+          break;
+        }
+        if (gnRenderState) {
+          break;
+        }
+        if (pfnCallback) {
+          (*pfnCallback)();
+        }
+        if (bMouseClicked) {
+          break;
+        }
+
+        tagMSG msg;
+        if (PeekMessageA(&msg, (HWND)0x0, 0, 0, 1)) {
+          switch (msg.message) {
+            case WM_QUIT:
+              g_bGlideBinkVideoQuitRequested = 1;
+              break;
+            case WM_CHAR:
+            case WM_LBUTTONDOWN:
+            case WM_RBUTTONDOWN:
+            case WM_MBUTTONDOWN:
+              bMouseClicked = 1;
+              gdwGlideBinkClickTimestamp = GetTickCount();
+              break;
+          }
+
+          TranslateMessage(&msg);
+          DispatchMessageA(&msg);
+        } else if (!BinkWait(gpBinkVideoGlide)) {
+          GLBLOCKS_RenderBinkVideoFrame();
+        } else {
+          Sleep(1);
+        }
       }
     }
+
     if (gpBinkVideoGlide) {
+      D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0);
       BinkClose(gpBinkVideoGlide);
+      CloseHandle(hFile);
+      D2Sound::Src::D2SoundSmp::SOUNDSMP_SetGlobalVolume(0xff);
       gpBinkVideoGlide = 0;
     }
 }
