@@ -19,23 +19,33 @@ static uint8_t gaItemPaletteData[241920] = { 0 }; D2_STATIC_GUARD(gaItemPaletteD
 
 namespace D2CMP { namespace Pallete {
 
+// Unoptimised in the original, the only such function of the file: every value goes through
+// the stack and the path literal is copied with REP MOVSD. The buffer is block-scoped, which
+// puts the cookie below the two scalars, and the assertion's constant condition survives.
+D2_VC8_OPTIMIZE("", off)
 // 1.14d mac: 001320db
 void __fastcall PALETTE_LoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
-    char szPath[260];
     D2MPQFileStrc* pArchive;
-    strcpy(szPath, "Data\\Global\\Items\\Palette\\");
-    strcat(szPath, szPaletteName);
-    strcat(szPath, ".dat");
-    uint32_t nPaletteDataSize = 0x1500;
-    if (!D2Hell::CheckIfFileExists(nullptr, szPath, &pArchive, 1)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39);
-      exit(-1);
-      memset(gaItemPaletteData + nPaletteSet * 0x6900, 0, nPaletteDataSize);
-    } else {
-      D2Hell::D2FILE_ReadFile(nullptr, pArchive, gaItemPaletteData + nPaletteSet * 0x6900, nPaletteDataSize);
-      D2Hell::D2FILE_CloseFile(nullptr, pArchive);
+    uint32_t nPaletteDataSize;
+    {
+      char szPath[256];
+      strcpy(szPath, "Data\\Global\\Items\\Palette\\");
+      strcat(szPath, szPaletteName);
+      strcat(szPath, ".dat");
+      nPaletteDataSize = 0x1500;
+      if (!D2Hell::CheckIfFileExists(nullptr, szPath, &pArchive, 1)) {
+        if (!false) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39);
+          exit(-1);
+        }
+        memset(gaItemPaletteData + nPaletteSet * 0x6900, 0, nPaletteDataSize);
+      } else {
+        D2Hell::D2FILE_ReadFile(nullptr, pArchive, gaItemPaletteData + nPaletteSet * 0x6900, nPaletteDataSize);
+        D2Hell::D2FILE_CloseFile(nullptr, pArchive);
+      }
     }
 }
+D2_VC8_OPTIMIZE_END
 
 // 1.14d mac: 0013204b
 void __stdcall PALETTE_InitItemPalettes() {

@@ -183,77 +183,62 @@ uint16_t * __fastcall STRING_CopyWideString(uint16_t * wDestination, uint16_t * 
 }
 
 uint16_t * __fastcall UNICODE_FindSubstringNoCase(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
-    uint16_t wNeedleMapped;
-    uint16_t wNeedleMapped2;
-    int nMatchOffset;
-    uint16_t wHayMapped;
     if (!pwszHaystack || !pwszNeedle) {
       return nullptr;
     }
 
-    uint16_t wHayCur = *pwszHaystack;
-    uint16_t* pNeedleCur = (uint16_t*)pwszNeedle;
-    while (true) {
-      uint16_t wNeedleCur;
-      wNeedleCur = *pNeedleCur;
-      while (true) {
-        wHayMapped = wHayCur;
-        if ((uint16_t)wHayCur < 0x100) {
-          wHayMapped = CharacterLookupTable[(uint16_t)wHayCur];
-        }
+    // codegen-chosen: the scan characters are held in a one-field struct, so VC8 keeps them as 16-bit values
+    struct WideChar {
+      uint16_t wChar;
+    };
 
-        wNeedleMapped = wNeedleCur;
-        if ((uint16_t)wNeedleCur < 0x100) {
-          wNeedleMapped = CharacterLookupTable[(uint16_t)wNeedleCur];
-        }
+    // the haystack character is carried across passes and not reloaded after a partial match: the original's behaviour
+    WideChar wHayCur = *(WideChar*)pwszHaystack;
+    while (true) {
+      const WideChar wNeedleFirst = *(WideChar*)pwszNeedle;
+      while (true) {
+        const uint16_t wHayMapped = wHayCur.wChar < 0x100 ? CharacterLookupTable[wHayCur.wChar] : wHayCur.wChar;
+        const uint16_t wNeedleMapped = wNeedleFirst.wChar < 0x100 ? CharacterLookupTable[wNeedleFirst.wChar] : wNeedleFirst.wChar;
         if (wHayMapped == wNeedleMapped) {
           break;
         }
 
-        wHayCur = pwszHaystack[1];
-        pwszHaystack++;
-        if (wHayCur == L'\0') {
+        wHayCur = *(WideChar*)++pwszHaystack;
+        if (wHayCur.wChar == L'\0') {
           return nullptr;
         }
       }
 
-      nMatchOffset = 0;
+      int nMatchOffset = 0;
       while (true) {
-        wNeedleCur = *pwszHaystack;
-        wHayMapped = *pNeedleCur;
-        wNeedleMapped = wNeedleCur;
-        if ((uint16_t)wNeedleCur < 0x100) {
-          wNeedleMapped = CharacterLookupTable[(uint16_t)wNeedleCur];
-        }
-
-        wNeedleMapped2 = wHayMapped;
-        if ((uint16_t)wHayMapped < 0x100) {
-          wNeedleMapped2 = CharacterLookupTable[(uint16_t)wHayMapped];
-        }
-        if (wNeedleMapped != wNeedleMapped2 || wNeedleCur == L'\0') {
+        const uint16_t wHay = *pwszHaystack;
+        const uint16_t wNeedle = *pwszNeedle;
+        const uint16_t wHayMapped = wHay < 0x100 ? CharacterLookupTable[wHay] : wHay;
+        const uint16_t wNeedleMapped = wNeedle < 0x100 ? CharacterLookupTable[wNeedle] : wNeedle;
+        if (wHayMapped != wNeedleMapped || wHay == L'\0') {
           break;
         }
-        if (wHayMapped == L'\0') {
-          return pwszHaystack - nMatchOffset;
+        if (wNeedle == L'\0') {
+          // codegen-chosen: the end-of-needle exit shares the return below
+          goto found;
         }
 
-        pNeedleCur++;
         pwszHaystack++;
+        pwszNeedle++;
         nMatchOffset++;
       }
 
-      if (*pNeedleCur == L'\0') {
-        break;
+      if (*pwszNeedle == L'\0') {
+found:
+        return pwszHaystack - nMatchOffset;
       }
       if (*pwszHaystack == L'\0') {
         return nullptr;
       }
 
-      pwszHaystack += 1 - nMatchOffset;
-      pNeedleCur += -nMatchOffset;
+      pwszHaystack = pwszHaystack - nMatchOffset + 1;
+      pwszNeedle -= nMatchOffset;
     }
-
-    return pwszHaystack - nMatchOffset;
 }
 
 // 1.14d mac: 002ba152
@@ -296,25 +281,28 @@ uint16_t * __fastcall UNICODE_FindSubstring(uint16_t * pwszHaystack, uint16_t * 
     }
 }
 
+// codegen-chosen: forced-inline wide length and copy, which the original expands at each conversion
+static D2_FORCEINLINE int UNICODE_WideLenInl(const uint16_t * pwszText) {
+    int nLen = 0;
+    if (pwszText) {
+      while (*pwszText) {
+        ++pwszText;
+        ++nLen;
+      }
+    }
+    return nLen;
+}
+
+static D2_FORCEINLINE void UNICODE_WideCopyInl(uint16_t * pwszDest, const uint16_t * pwszSource) {
+    do {
+      *pwszDest++ = *pwszSource;
+    } while (*pwszSource++);
+}
+
 // 1.14d mac: 002ba1dc
 void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
     va_list __va;
     va_start(__va, wszFmt);
-    uint16_t* pFmtSpec;
-    uint16_t* pArgCur;
-    // Distances between the destination and a source string (the copies below reach one from the
-    // other by it): pointer-wide, since on a 64-bit target the two may lie more than 2^31 apart.
-    intptr_t nCopyLen;
-    intptr_t nDstOffset;
-    int nCharCount;
-    uint16_t** ppArgCur;
-    uint16_t* pFmtSpecPos;
-    uint16_t* pArgSave;
-    uint16_t wszFmtBuf[4];
-    char szNumBuf[16];
-    uint16_t wszNumBuf[16];
-    uint16_t wChar;
-    uint16_t wFmtChar;
 #if !defined(_WIN32) && D2_OS_LINUX
     // The walk below reads the variable arguments as the array of pointer-sized slots a va_list
     // points at on Windows and the Mac. Linux's va_list (arm64, x86-64) is a record, not a pointer
@@ -330,150 +318,124 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
       }
     }
 #endif
-    if (wszFmt) {
-      *wszDst = L'\0';
-#if !defined(_WIN32) && D2_OS_LINUX
-      pArgSave = *apVarArgs;
-#else
-      pArgSave = *(uint16_t**)__va;
-#endif
-      pFmtSpecPos = 0;
-      if (*wszFmt != L'\0') {
-#if !defined(_WIN32) && D2_OS_LINUX
-        ppArgCur = apVarArgs;
-#else
-        ppArgCur = (uint16_t**)__va;
-#endif
-        wszFmtBuf[0] = L'%';
-        wszFmtBuf[1] = 0;
-        nCharCount = 0;
-        do {
-          wszFmtBuf[2] = L'\0';
-          pFmtSpec = (uint16_t*)UNICODE_FindSubstring((uint16_t*)wszFmt, (uint16_t*)wszFmtBuf);
-          if (pFmtSpec) {
-            wszFmtBuf[2] = pFmtSpec[1];
-            pFmtSpecPos = pFmtSpec;
-          }
-
-          for (; wszFmt != pFmtSpecPos && *wszFmt != L'\0'; wszFmt++) {
-            if (nCharCount >= nMaxChars) {
-              goto truncate_output;
-            }
-
-            *wszDst = *wszFmt;
-            wszDst++;
-            nCharCount++;
-          }
-
-          if (nCharCount >= nMaxChars) {
-            truncate_output:
-            wszDst[-1] = L'\0';
-            break;
-          }
-          if (*wszFmt == L'\0') {
-            *wszDst = L'\0';
-            return;
-          }
-          if (!pFmtSpecPos) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
-            exit(-1);
-          }
-
-          switch (wszFmtBuf[2]) {
-            case L'd':
-
-            case L'u':
-              wszNumBuf[0] = L'\0';
-            memset(wszNumBuf + 1, 0, sizeof(wszNumBuf) - 2 * sizeof(wszNumBuf[0]));
-            if (wszFmtBuf[2] == L'd') {
-              _itoa((int)(intptr_t)pArgSave, szNumBuf, 10); // the vararg slot holds an int for %d: its low 32 bits on x64
-            } else {
-              _ultoa((uint32_t)(uintptr_t)pArgSave, szNumBuf, 10);
-            }
-
-            UTF8_ConvertToWideChar(wszNumBuf, szNumBuf, 0xf);
-            nDstOffset = 0;
-            pFmtSpec = wszNumBuf;
-            wFmtChar = wszNumBuf[0];
-            while (wFmtChar != L'\0') {
-              pFmtSpec++;
-              nDstOffset++;
-              wFmtChar = *pFmtSpec;
-            }
-
-            if (nDstOffset + 1 + nCharCount >= nMaxChars) {
-              return;
-            }
-
-            pFmtSpec = wszNumBuf;
-            nCopyLen = (intptr_t)wszDst - (intptr_t)pFmtSpec;
-            do {
-              wFmtChar = *pFmtSpec;
-              *(uint16_t*)(nCopyLen + (char*)pFmtSpec) = wFmtChar;
-              pFmtSpec++;
-            } while (wFmtChar != L'\0');
-
-            nCharCount += nDstOffset;
-            wszDst += nDstOffset;
-            break;
-            case L's':
-              if (!pArgSave || (pArgCur = pArgSave , nDstOffset = 0 , !*pArgSave)) {
-                UNICODE_AppendWideStringN((uint16_t*)wszDst, pArgSave, nMaxChars - nCharCount - 1);
-                return;
-              }
-            do {
-              nCopyLen = nDstOffset;
-              pArgCur++;
-              nDstOffset = nCopyLen + 1;
-            } while (*pArgCur);
-
-            if (!nDstOffset || nCopyLen + 2 + nCharCount >= nMaxChars) {
-              UNICODE_AppendWideStringN((uint16_t*)wszDst, pArgSave, nMaxChars - nCharCount - 1);
-              return;
-            }
-
-            nCopyLen = (intptr_t)wszDst - (intptr_t)pArgSave;
-            do {
-              *(uint16_t*)(nCopyLen + (char*)pArgSave) = *pArgSave;
-              wChar = *pArgSave;
-              pArgSave++;
-            } while (wChar);
-
-            wszDst += nDstOffset;
-            nCharCount += nDstOffset;
-            break;
-            case L'%':
-              nCharCount++;
-            if (nCharCount >= nMaxChars) {
-              return;
-            }
-
-            pFmtSpec = wszFmtBuf;
-            nDstOffset = (intptr_t)wszDst - (intptr_t)pFmtSpec;
-            do {
-              wFmtChar = *pFmtSpec;
-              *(uint16_t*)(nDstOffset + (char*)pFmtSpec) = wFmtChar;
-              pFmtSpec++;
-            } while (wFmtChar != L'\0');
-
-            wszDst++;
-            break;
-            case L'\0':
-              STRING_CopyWideString(wszDst, wszFmtBuf);
-            return;
-            default:
-              {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
-                exit(-1);
-              }
-          }
-
-          wszFmt += 2;
-          ppArgCur++;
-          pArgSave = *ppArgCur;
-        } while (*wszFmt != L'\0');
-      }
+    if (!wszFmt) {
+      return;
     }
+
+    // the argument slot as an integer: a number for %d and %u, a string pointer for %s
+#if !defined(_WIN32) && D2_OS_LINUX
+    intptr_t nArg = (intptr_t)apVarArgs[0];
+#else
+    intptr_t nArg = *(intptr_t*)__va;
+#endif
+    *wszDst = L'\0';
+    int nCharCount = 0;
+    uint16_t* pFmtSpecPos = nullptr;
+    if (*wszFmt == L'\0') {
+      return;
+    }
+
+    // codegen-chosen: the conversion character in a one-field struct, so VC8 keeps it as a 16-bit value
+    struct WideChar {
+      uint16_t wChar;
+    };
+
+    uint16_t wszPercent[2];
+    wszPercent[0] = L'%';
+    wszPercent[1] = L'\0';
+    WideChar wSpec;
+#if !defined(_WIN32) && D2_OS_LINUX
+    intptr_t* pnArgCur = (intptr_t*)apVarArgs;
+#else
+    intptr_t* pnArgCur = (intptr_t*)__va;
+#endif
+    do {
+      wSpec.wChar = L'\0';
+      uint16_t* pNext = UNICODE_FindSubstring(wszFmt, wszPercent);
+      if (pNext) {
+        pFmtSpecPos = pNext;
+        wSpec = *(WideChar*)&pNext[1];
+      }
+
+      while (wszFmt != pFmtSpecPos && *wszFmt != L'\0') {
+        if (nCharCount >= nMaxChars) {
+          wszDst[-1] = L'\0';
+          return;
+        }
+        *wszDst++ = *wszFmt++;
+        ++nCharCount;
+      }
+
+      if (nCharCount >= nMaxChars) {
+        wszDst[-1] = L'\0';
+        return;
+      }
+      if (*wszFmt == L'\0') {
+        *wszDst = L'\0';
+        return;
+      }
+      if (!pFmtSpecPos) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
+        exit(-1);
+      }
+
+      switch (wSpec.wChar) {
+        case L'd':
+        case L'u': {
+          uint16_t wszNumBuf[15];
+          char szNumBuf[16];
+          memset(wszNumBuf, 0, sizeof(wszNumBuf));
+          if (wSpec.wChar == L'd') {
+            _itoa((int)nArg, szNumBuf, 10); // the vararg slot holds an int for %d: its low 32 bits on x64
+          } else {
+            _ultoa((uint32_t)nArg, szNumBuf, 10);
+          }
+          UTF8_ConvertToWideChar(wszNumBuf, szNumBuf, 0xf);
+          const int nLen = UNICODE_WideLenInl(wszNumBuf);
+          if (nLen + nCharCount + 1 >= nMaxChars) {
+            return;
+          }
+          UNICODE_WideCopyInl(wszDst, wszNumBuf);
+          nCharCount += nLen;
+          wszDst += nLen;
+          break;
+        }
+
+        case L's': {
+          const uint16_t* pwszArg = (const uint16_t*)nArg;
+          const int nLen = UNICODE_WideLenInl(pwszArg);
+          if (!nLen || nLen + nCharCount + 1 >= nMaxChars) {
+            UNICODE_AppendWideStringN(wszDst, (uint16_t*)pwszArg, nMaxChars - nCharCount - 1);
+            return;
+          }
+          UNICODE_WideCopyInl(wszDst, pwszArg);
+          wszDst += nLen;
+          nCharCount += nLen;
+          break;
+        }
+
+        case L'%':
+          if (nCharCount + 1 >= nMaxChars) {
+            return;
+          }
+          UNICODE_WideCopyInl(wszDst, wszPercent);
+          ++wszDst;
+          ++nCharCount;
+          break;
+
+        case L'\0':
+          STRING_CopyWideString(wszDst, wszPercent);
+          return;
+
+        default:
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
+          exit(-1);
+      }
+
+      wszFmt += 2;
+      ++pnArgCur;
+      nArg = *pnArgCur;
+    } while (*wszFmt != L'\0');
 }
 
 int __fastcall Unreferenced_00526d00(uint16_t * pChar) {
@@ -681,189 +643,133 @@ static bool UNICODE_CheckLeadingPunctuation(char * pszTable, uint16_t * wszText)
     return false;
 }
 
+// codegen-chosen: a forced-inline copy of the ASCII-to-wide copy for the default joiner, which the original expands
+static D2_FORCEINLINE void UNICODE_WidenAsciiInl(uint16_t * pwszDest, const char * szSource, int32_t nMax) {
+    int i;
+    for (i = 0; i < nMax && szSource[i] != '\0'; ++i) {
+      pwszDest[i] = (uint8_t)szSource[i];
+    }
+    if (szSource[i] != '\0') {
+      pwszDest[i - 1] = L'\0';
+    } else {
+      pwszDest[i] = L'\0';
+    }
+}
+
 // 1.14d mac: 002b7b38
 void __fastcall UNICODE_FormatPossessiveName(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang) {
-    // Static local variables (originally global data)
-
-    char* pszSuffix;
-    int nCharIdx;
-    uint16_t* pWszSuffix;
-    uint16_t* pwszText;
-    uint16_t wszScratch[14];
-    char szSuffix[12];
-    uint8_t bTmp;
-    char cTmp;
-    int32_t nLen2;
-    nLen2 = STRING_GetWideStringLength(wszText2);
-    int32_t i;
-    i = STRING_GetWideStringLength(wszSuffix);
-    if (i + 5 + nLen2 > nMaxChars) {
-      if (i < nMaxChars) {
+    const int32_t nOwnerLen = STRING_GetWideStringLength(wszText2);
+    const int32_t nItemLen = STRING_GetWideStringLength(wszSuffix);
+    if (nItemLen + nOwnerLen + 5 > nMaxChars) {
+      if (nItemLen < nMaxChars) {
         STRING_CopyWideString(wszText1, wszSuffix);
-        return;
       }
-    } else {
-      bool bIsPunct;
-      wszScratch[4] = L'\0';
-      wszScratch[5] = L'\0';
-      wszScratch[6] = L'\0';
-      wszScratch[7] = L'\0';
-      wszScratch[8] = L'\0';
-      wszScratch[9] = L'\0';
-      wszScratch[10] = L'\0';
-      wszScratch[0xb] = L'\0';
-      wszScratch[0xc] = L'\0';
-      wszScratch[0xd] = L'\0';
-      if (false) {
-        default_case:
-        wszScratch[0] = L'\0';
-        wszScratch[1] = L'\0';
-        wszScratch[2] = L'(';
-        nCharIdx = 0;
-        do {
-          bTmp = *(uint8_t*)((char*)wszScratch + (nCharIdx + 4));
-          if (!bTmp) {
-            break;
-          }
+      return;
+    }
 
-          wszScratch[nCharIdx] = (uint16_t)bTmp;
-          nCharIdx++;
-        } while (nCharIdx < 2);
-
-        if (*(char*)((char*)wszScratch + (nCharIdx + 4)) != '\0') {
-          wszScratch[nCharIdx - 1] = L'\0';
+    // the joiner is cleared one character at a time, as the original's element constructor does
+    uint16_t wszJoiner[10];
+    wszJoiner[0] = L'\0';
+    wszJoiner[1] = L'\0';
+    wszJoiner[2] = L'\0';
+    wszJoiner[3] = L'\0';
+    wszJoiner[4] = L'\0';
+    wszJoiner[5] = L'\0';
+    wszJoiner[6] = L'\0';
+    wszJoiner[7] = L'\0';
+    wszJoiner[8] = L'\0';
+    wszJoiner[9] = L'\0';
+    char szJoiner[10];
+    switch (nLang) {
+      case 0:
+      case 0xc:
+        STRING_CopyWideString(wszText1, wszText2);
+        if (UNICODE_CheckLeadingPunctuation("s", wszText2)) {
+          strcpy(szJoiner, "' ");
         } else {
-          wszScratch[nCharIdx] = L'\0';
+          strcpy(szJoiner, "'s ");
         }
-
-        STRING_CopyWideString(wszText1, wszScratch);
-        AppendToBuffer(wszText1, wszText2);
-        wszScratch[2] = L')';
-        nCharIdx = 0;
-        do {
-          bTmp = *(uint8_t*)((char*)wszScratch + (nCharIdx + 4));
-          if (!bTmp) {
-            break;
-          }
-
-          wszScratch[nCharIdx] = (uint16_t)bTmp;
-          nCharIdx++;
-        } while (nCharIdx < 2);
-
-        if (*(char*)((char*)wszScratch + (nCharIdx + 4)) != '\0') {
-          wszScratch[nCharIdx - 1] = L'\0';
-        } else {
-          wszScratch[nCharIdx] = L'\0';
-        }
-
-        AppendToBuffer(wszText1, wszScratch);
-        wszScratch[2] = L' ';
-        nCharIdx = 0;
-        do {
-          bTmp = *(uint8_t*)((char*)wszScratch + (nCharIdx + 4));
-          if (!bTmp) {
-            break;
-          }
-
-          wszScratch[nCharIdx] = (uint16_t)bTmp;
-          nCharIdx++;
-        } while (nCharIdx < 2);
-
-        if (*(char*)((char*)wszScratch + (nCharIdx + 4)) != '\0') {
-          wszScratch[nCharIdx - 1] = L'\0';
-        } else {
-          wszScratch[nCharIdx] = L'\0';
-        }
-
-        pWszSuffix = wszScratch;
-        goto append_joiner;
-      }
-
-      switch (nLang) {
-        case 0:
-
-        case 0xc:
-          STRING_CopyWideString(wszText1, wszText2);
-        bIsPunct = UNICODE_CheckLeadingPunctuation("s", wszText2);
-        if (bIsPunct) {
-          szSuffix[0] = '\'';
-          szSuffix[1] = ' ';
-          szSuffix[2] = '\0';
-        } else {
-          memcpy(szSuffix, "\'s ", sizeof("\'s "));
-        }
-
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
-        goto append_possessive_suffix;
-        case 1:
-          STRING_CopyWideString(wszText1, wszSuffix);
-        memcpy(szSuffix, " de ", sizeof(" de "));
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
+        AppendToBuffer(wszText1, wszSuffix);
         break;
-        case 2:
-          STRING_CopyWideString(wszText1, wszText2);
-        bIsPunct = UNICODE_CheckLeadingPunctuation("sz", wszText2);
-        if (bIsPunct) {
-          szSuffix[0] = '\'';
-          szSuffix[1] = ' ';
-          szSuffix[2] = '\0';
-        } else {
-          szSuffix[0] = 's';
-          szSuffix[1] = ' ';
-          szSuffix[2] = '\0';
-        }
 
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
-        append_possessive_suffix:
-        STRING_CopyCharToWCharWithSetMaxSize(wszScratch + 4, szSuffix, (int32_t)((intptr_t)pszSuffix - (intptr_t)(szSuffix + 1)));
-        pWszSuffix = wszScratch + 4;
-        append_joiner:
-        AppendToBuffer(wszText1, pWszSuffix);
-        goto append_last_part;
-        case 3:
-          STRING_CopyWideString(wszText1, wszSuffix);
-        bIsPunct = vc8_thiscall(UNICODE_CheckTrailingPunctuation)("aeiou", (uint16_t*)wszText2);
-        if (bIsPunct) {
-          memcpy(szSuffix, " d\'", sizeof(" d\'"));
-        } else {
-          memcpy(szSuffix, " de ", sizeof(" de "));
-        }
-
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
-        break;
-        default:
-          goto default_case;
-        case 5:
-          STRING_CopyWideString(wszText1, wszSuffix);
-        memcpy(szSuffix, " di ", sizeof(" di "));
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
-        break;
-        case 10:
-          Fog::File::CONTAINER_InitializeBuffer(wszScratch, 2, 2, STRING_ZeroOneWCHAR);
+      case 1:
         STRING_CopyWideString(wszText1, wszSuffix);
-        wszScratch[2] = L'(';
-        STRING_CopyCharToWCharWithSetMaxSize(wszScratch, (char*)(wszScratch + 2), 2);
-        AppendToBuffer(wszText1, wszScratch);
+        strcpy(szJoiner, " de ");
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
         AppendToBuffer(wszText1, wszText2);
-        wszScratch[2] = L')';
-        STRING_CopyCharToWCharWithSetMaxSize(wszScratch, (char*)(wszScratch + 2), 2);
-        AppendToBuffer(wszText1, wszScratch);
-        wszScratch[2] = L' ';
-        STRING_CopyCharToWCharWithSetMaxSize(wszScratch, (char*)(wszScratch + 2), 2);
-        wszSuffix = wszScratch;
-        goto append_last_part;
+        break;
+
+      case 2:
+        STRING_CopyWideString(wszText1, wszText2);
+        if (UNICODE_CheckLeadingPunctuation("sz", wszText2)) {
+          strcpy(szJoiner, "' ");
+        } else {
+          strcpy(szJoiner, "s ");
+        }
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
+        AppendToBuffer(wszText1, wszSuffix);
+        break;
+
+      case 3:
+        STRING_CopyWideString(wszText1, wszSuffix);
+        if (vc8_thiscall(UNICODE_CheckTrailingPunctuation)("aeiou", wszText2)) {
+          strcpy(szJoiner, " d'");
+        } else {
+          strcpy(szJoiner, " de ");
+        }
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
+        AppendToBuffer(wszText1, wszText2);
+        break;
+
+      case 5:
+        STRING_CopyWideString(wszText1, wszSuffix);
+        strcpy(szJoiner, " di ");
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
+        AppendToBuffer(wszText1, wszText2);
+        break;
+
+      case 10: {
+        uint16_t wszChar[2];
+        char szChar[2];
+        Fog::File::CONTAINER_InitializeBuffer(wszChar, 2, 2, STRING_ZeroOneWCHAR);
+        STRING_CopyWideString(wszText1, wszSuffix);
+        strcpy(szChar, "(");
+        STRING_CopyCharToWCharWithSetMaxSize(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        AppendToBuffer(wszText1, wszText2);
+        strcpy(szChar, ")");
+        STRING_CopyCharToWCharWithSetMaxSize(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        strcpy(szChar, " ");
+        STRING_CopyCharToWCharWithSetMaxSize(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        break;
       }
 
-      STRING_CopyCharToWCharWithSetMaxSize(wszScratch + 4, szSuffix, (int32_t)((intptr_t)pszSuffix - (intptr_t)(szSuffix + 1)));
-      AppendToBuffer(wszText1, wszScratch + 4);
-      wszSuffix = wszText2;
-      append_last_part:
-      AppendToBuffer(wszText1, wszSuffix);
+      default: {
+        uint16_t wszChar[2];
+        wszChar[0] = L'\0';
+        wszChar[1] = L'\0';
+        char szChar[2];
+        strcpy(szChar, "(");
+        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        STRING_CopyWideString(wszText1, wszChar);
+        AppendToBuffer(wszText1, wszText2);
+        strcpy(szChar, ")");
+        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        strcpy(szChar, " ");
+        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        AppendToBuffer(wszText1, wszSuffix);
+        break;
+      }
     }
 }
 
@@ -924,101 +830,106 @@ void __stdcall UNICODE_FreeKamapTables() {
     gpUnicodeCodeToMapTable = 0;
 }
 
+// D2Lang's operator new[] is SMemAlloc with "new[]" (UNICODE_AllocBuffer). The tables below are
+// written `new (D2LANG_NEW_ARRAY) T[n]` so VC8 emits the checked count multiply (mul/seto/or) the
+// original's array news have.
+}}} // namespace D2Lang::Unicode::UNISYS
+
+namespace {
+enum D2LangNewArray { D2LANG_NEW_ARRAY };
+}
+inline void * operator new[](size_t nSize, D2LangNewArray) {
+    return Storm::Source::SMem::SMemAlloc((uint32_t)nSize, "new[]", -1, 0);
+}
+
+namespace D2Lang { namespace Unicode { namespace UNISYS {
+
 // @sourcefile .\Unicode\UNISYS.CPP
 // 1.14d mac: 002b804a
 BOOL __fastcall UNICODE_LoadKamapFile(D2PoolManagerStrc * pMemory, char * szFilename) {
     // Static local variables (originally global data)
     static uint8_t szUnicodeKamapVersion[40] = {0}; D2_STATIC_GUARD(szUnicodeKamapVersion, "D2Lang::Unicode::UNISYS::UNICODE_LoadKamapFile::szUnicodeKamapVersion");
 
-    uint8_t szVersionBuf[40];
-    uint8_t cTmp;
-    char* pFileData = (char*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilename, nullptr, ".\\Unicode\\UNISYS.CPP", 0x61);
-    int nOffset = strncmp(pFileData, "KAMAP\n", 5);
-    if (nOffset) {
+    char szVersionBuf[40];
+    uint8_t* pFileData = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilename, nullptr, ".\\Unicode\\UNISYS.CPP", 0x61);
+    if (strncmp((char*)pFileData, "KAMAP\n", 5)) {
       D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0x65);
       return 0;
     }
 
-    nOffset = 0;
+    // codegen-chosen: one cursor walks the file, and the tables are array news
+    uint8_t* pCursor = pFileData + 6;
+    int nVersionLen = 0;
     BOOL bFoundMarker = FALSE;
     do {
-      if ((pFileData + 6)[nOffset] != '\x1a') {
-        nOffset++;
+      if (pCursor[nVersionLen] != '\x1a') {
+        nVersionLen++;
       } else {
         bFoundMarker = TRUE;
       }
-      if (nOffset >= 0x28) {
+      if (nVersionLen >= 0x28) {
         D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0x79);
         return 0;
       }
     } while (!bFoundMarker);
 
-    strncpy((char*)szVersionBuf, pFileData + 6, nOffset + 1);
-    szVersionBuf[nOffset + 1] = 0;
-    strtok((char*)szVersionBuf, "\n");
-    uint8_t* pFilePtr = (uint8_t*)(pFileData + (nOffset + 0xb));
-    uint8_t* pGroupCount = pFilePtr + 2;
+    strncpy(szVersionBuf, (char*)pCursor, nVersionLen + 1);
+    szVersionBuf[nVersionLen + 1] = '\0';
+    strtok(szVersionBuf, "\n");
+
+    pCursor += nVersionLen + 5;
+    uint16_t* pnEntryCount = (uint16_t*)pCursor;
+    pCursor += 2;
+    uint8_t* pnGroupCount = pCursor;
+    pCursor += 1;
+
     if (g_pUnicodeKamapTable) {
       Storm::Source::SMem::SMemFree(g_pUnicodeKamapTable, "delete[]", -1, 0);
     }
-
-    g_pUnicodeKamapTable = (D2UnicodeKamapRangeStrc*)Storm::Source::SMem::SMemAlloc(sizeof(D2UnicodeKamapRangeStrc) * *pGroupCount, "new[]", -1, 0);
-    if (!g_pUnicodeKamapTable) {
+    D2UnicodeKamapRangeStrc* pRanges = new (D2LANG_NEW_ARRAY) D2UnicodeKamapRangeStrc[*pnGroupCount];
+    g_pUnicodeKamapTable = pRanges;
+    if (!pRanges) {
       D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0x91);
       return 0;
     }
 
-    memcpy(g_pUnicodeKamapTable, pFilePtr + 3, sizeof(D2UnicodeKamapRangeStrc) * *pGroupCount);
-    uint16_t* pEntryData = (uint16_t*)(pFilePtr + 3 + sizeof(D2UnicodeKamapRangeStrc) * *pGroupCount);
+    memcpy(pRanges, pCursor, *pnGroupCount * sizeof(D2UnicodeKamapRangeStrc));
+    pCursor += *pnGroupCount * sizeof(D2UnicodeKamapRangeStrc);
+
     if (gpUnicodeKamapToCodeTable) {
       Storm::Source::SMem::SMemFree(gpUnicodeKamapToCodeTable, "delete[]", -1, 0);
     }
-
-    D2UnicodeKamapEntryStrc* pAllocBuf = (D2UnicodeKamapEntryStrc*)Storm::Source::SMem::SMemAlloc(sizeof(D2UnicodeKamapEntryStrc) * *(uint16_t*)pFilePtr, "new[]", -1, 0);
-    gpUnicodeKamapToCodeTable = pAllocBuf;
-    if (!pAllocBuf) {
+    D2UnicodeKamapEntryStrc* pEntries = new (D2LANG_NEW_ARRAY) D2UnicodeKamapEntryStrc[*pnEntryCount];
+    gpUnicodeKamapToCodeTable = pEntries;
+    if (!pEntries) {
       D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0x9e);
       return 0;
     }
 
-    nOffset = 0;
-    if ((uint16_t)*(short int*)pFilePtr > 0) {
-      do {
-        pAllocBuf[nOffset].wCode = (uint16_t)(uint8_t)*pEntryData;
-        pAllocBuf[nOffset].wUnicode = (uint16_t)(uint8_t)pEntryData[1];
-        nOffset++;
-        pEntryData += 2;
-      } while (nOffset < (int)(uint32_t)*(uint16_t*)pFilePtr);
+    for (int i = 0; i < *pnEntryCount; ++i) {
+      pEntries[i].wCode = pCursor[0];
+      pEntries[i].wUnicode = pCursor[2];
+      pCursor += 4;
     }
+
     if (gpUnicodeCodeToMapTable) {
       Storm::Source::SMem::SMemFree(gpUnicodeCodeToMapTable, "delete[]", -1, 0);
     }
-
-    uint16_t* pwCodeToMapTable = (uint16_t*)Storm::Source::SMem::SMemAlloc(sizeof(uint16_t) * *(uint16_t*)pFilePtr, "new[]", -1, 0);
+    uint16_t* pwCodeToMapTable = new (D2LANG_NEW_ARRAY) uint16_t[*pnEntryCount];
     gpUnicodeCodeToMapTable = pwCodeToMapTable;
     if (!pwCodeToMapTable) {
       D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0xb0);
       return 0;
     }
 
-    nOffset = 0;
-    if ((uint16_t)*(short int*)pFilePtr > 0) {
-      do {
-        pwCodeToMapTable[nOffset] = *pEntryData;
-        nOffset++;
-        pEntryData++;
-      } while (nOffset < (int)(uint32_t)*(uint16_t*)pFilePtr);
+    for (int i = 0; i < *pnEntryCount; ++i) {
+      pwCodeToMapTable[i] = *(uint16_t*)pCursor;
+      pCursor += 2;
     }
 
-    gnUnicodeKamapEntryCount = *(uint16_t*)pFilePtr;
-    gnUnicodeKamapGroupCount = *pGroupCount;
-    nOffset = 0;
-    do {
-      cTmp = szVersionBuf[nOffset];
-      szUnicodeKamapVersion[nOffset] = cTmp;
-      nOffset++;
-    } while (cTmp);
-
+    gnUnicodeKamapEntryCount = *pnEntryCount;
+    gnUnicodeKamapGroupCount = *pnGroupCount;
+    strcpy((char*)szUnicodeKamapVersion, szVersionBuf);
     D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0xbe);
     return 1;
 }

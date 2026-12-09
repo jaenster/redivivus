@@ -1310,7 +1310,37 @@ BOOL __stdcall DEBUG_LoadStackCrawlDbgHelp() {
 #endif
 
 #if defined(_WIN32)
+// The original captures EIP, ESP and EBP with inline assembly (CALL to the next instruction, POP),
+// which keeps every local in the frame. The blocks give the frame its order: the thread handle
+// above the cookie, the context below it, the three registers below the context.
 void __fastcall TriggerManualStackDump(char * szCategory) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    HANDLE hThread;
+    {
+    CONTEXT context;
+    {
+    DWORD dwEbp;
+    DWORD dwEip;
+    DWORD dwEsp;
+    memset(&context, 0, sizeof(context));
+    context.ContextFlags = CONTEXT_FULL;
+    __asm {
+      call next
+    next:
+      pop dwEip
+      push esp
+      pop dwEsp
+      push ebp
+      pop dwEbp
+    }
+    context.Eip = dwEip;
+    context.Esp = dwEsp;
+    context.Ebp = dwEbp;
+    hThread = GetCurrentThread();
+    QuickStackWalkWithSymbols(szCategory, hThread, &context);
+    }
+    }
+#else
     // Frame slots -748..-16 are ONE object: &szCategorySpill is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
     struct __frame0_t {
@@ -1333,6 +1363,7 @@ void __fastcall TriggerManualStackDump(char * szCategory) {
     D2_CONTEXT_FIELD(__frame0.context, Ebp) = (uintptr_t)__builtin_frame_address(0);
     HANDLE hThread = GetCurrentThread();
     QuickStackWalkWithSymbols(__frame0.szCategorySpill, hThread, &__frame0.context);
+#endif
 }
 #endif
 

@@ -662,50 +662,40 @@ static uint8_t __stdcall SYSTEM_GetStackRegion(LPCVOID * ppStackBase, LPCVOID pA
 
 // NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
 static char __stdcall SYSTEM_CaptureThreadContext(LPCVOID * pnStackTop, DWORD dwThreadId, int * pStackSize, LPCVOID * ppEsp) {
-    uint8_t bVar1;
-    BOOL bHaveContext;
-    LPCVOID pStackTop;
-    LPCVOID pStackBase;
     CONTEXT ctx;
-    int* pnStackSize;
-    pnStackSize = pStackSize;
-    HANDLE hThread;
-    hThread = (HANDLE)0x0;
+    HANDLE hThread = (HANDLE)0x0;
     ctx.ContextFlags = 0x10001;
-    DWORD dwCurThreadId;
-    dwCurThreadId = GetCurrentThreadId();
-    if (dwCurThreadId == dwThreadId) {
+    if (GetCurrentThreadId() == dwThreadId) {
       RtlCaptureContext(&ctx);
-      read_stack_region:
-      *ppEsp = (LPCVOID)D2_CONTEXT_FIELD(ctx, Esp);
-      bVar1 = SYSTEM_GetStackRegion(&pStackBase, (LPCVOID)D2_CONTEXT_FIELD(ctx, Esp), &pStackTop);
-      if (bVar1) {
-        *pnStackTop = pStackTop;
-        *pnStackSize = (int)((intptr_t)pStackTop - (intptr_t)pStackBase);
+    } else {
+      hThread = OpenThread(0x4a, 0, dwThreadId);
+      if (!hThread) {
+        return '\0';
       }
-      if (hThread) {
-        /* HANDLE hThread for ResumeThread */ ResumeThread(hThread);
-        /* HANDLE hObject for CloseHandle */ CloseHandle(hThread);
+      if (SuspendThread(hThread) == (DWORD)-1) {
+        return '\0';
       }
-
-      return bVar1;
+      if (!GetThreadContext(hThread, &ctx)) {
+        ResumeThread(hThread);
+        CloseHandle(hThread);
+        return '\0';
+      }
     }
 
-    /* DWORD dwThreadId for OpenThread */ /* BOOL bInheritHandle for OpenThread */ /* DWORD dwDesiredAccess for OpenThread */ hThread = OpenThread(0x4a, 0, dwThreadId);
+    *ppEsp = (LPCVOID)D2_CONTEXT_FIELD(ctx, Esp);
+    LPCVOID pStackBase;
+    LPCVOID pStackTop;
+    const uint8_t bResult = SYSTEM_GetStackRegion(&pStackBase, (LPCVOID)D2_CONTEXT_FIELD(ctx, Esp), &pStackTop);
+    if (bResult) {
+      *pnStackTop = pStackTop;
+      *pStackSize = (int)((intptr_t)pStackTop - (intptr_t)pStackBase);
+    }
     if (hThread) {
-      /* HANDLE hThread for SuspendThread */ dwCurThreadId = SuspendThread(hThread);
-      if (dwCurThreadId != -1) {
-        /* LPCONTEXT lpContext for GetThreadContext */ /* HANDLE hThread for GetThreadContext */ bHaveContext = GetThreadContext(hThread, &ctx);
-        if (bHaveContext) {
-          goto read_stack_region;
-        }
-
-        /* HANDLE hThread for ResumeThread */ ResumeThread(hThread);
-        /* HANDLE hObject for CloseHandle */ CloseHandle(hThread);
-      }
+      ResumeThread(hThread);
+      CloseHandle(hThread);
     }
 
-    return '\0';
+    return bResult;
 }
 
 static bool __stdcall SYSTEM_GetThreadName(int32_t wThreadId, char * pBuffer) {
@@ -781,93 +771,69 @@ void __fastcall SYSTEM_SetGlobalString(char * szText) {
 }
 
 bool __fastcall ErrorReportingLaunch(char * szText, D2BlizzardErrorArgument * pArg) {
-    bool bExists;
-    uint32_t nAttach;
-    char** ppAttachment;
-    char szCmdLine[4096];
+    // codegen-chosen: the bounded copy of the error directory written out, with its length taken from the source cursor
     char szExePath[1024];
-    char cCh;
-    char* pDst;
-    pDst = szExePath;
-    char* pSrcCur;
-    pSrcCur = gszSystemGlobalString;
-    int nRemaining;
-    nRemaining = 0x3ff;
-    do {
-      cCh = *pSrcCur;
-      *pDst = cCh;
-      pDst++;
-      pSrcCur++;
-      if (cCh == '\0') {
-        if (nRemaining) {
-          goto launch_error_reporter;
+    char* pDst = szExePath;
+    const char* pSrc = gszSystemGlobalString;
+    size_t nLeft = 0x400;
+    if (nLeft != 0 && --nLeft != 0) {
+      do {
+        if ((*pDst++ = *pSrc++) == '\0') {
+          break;
         }
-
-        break;
-      }
-
-      nRemaining--;
-    } while (nRemaining);
-
-    *pDst = '\0';
-    pSrcCur = pSrcCur + strlen(pSrcCur) + 1;
-    launch_error_reporter:
-    if ((char*)(pSrcCur - ((char*)&gszSystemGlobalString + 1)) < (char*)0x400) {
-      if ((szCmdLine + 0xfff)[(intptr_t)(char*)(pSrcCur - ((char*)&gszSystemGlobalString + 1))] != '/' && (szCmdLine + 0xfff)[(intptr_t)(char*)(pSrcCur - ((char*)&gszSystemGlobalString + 1))] != '\\') {
-        File::STRING_AppendStringToString(szExePath, 0x400, "\\");
-      }
-
-      File::STRING_AppendStringToString(szExePath, 0x400, "BlizzardError.exe");
-      bExists = File::FILETOOLS_CheckIfFileExists_UTF8(szExePath);
-      if (bExists) {
-        szCmdLine[0] = '\0';
-        memset(szCmdLine + 1, 0, 0xfff);
-        if (pArg->nFlags & FLAGS_auto) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -auto");
-        }
-        if (pArg->nFlags & FLAGS_nocancel) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -nocancel");
-        }
-        if (pArg->nFlags & FLAGS_simple) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -simple");
-        }
-        if (pArg->szFrom) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -from ");
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szFrom);
-        }
-        if (pArg->szLocale) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -locale ");
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szLocale);
-        }
-        if (pArg->szProduct) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -product \"");
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szProduct);
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
-        }
-
-        nAttach = 0;
-        if ((uint32_t)pArg->nAttachmentCount > 0) {
-          ppAttachment = pArg->szAttachment;
-          do {
-            if (*ppAttachment && **ppAttachment != '\0') {
-              File::STRING_AppendStringToString(szCmdLine, 0x1000, " -attachment \"");
-              File::STRING_AppendStringToString(szCmdLine, 0x1000, *ppAttachment);
-              File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
-            }
-
-            nAttach++;
-            ppAttachment++;
-          } while (nAttach < (uint32_t)pArg->nAttachmentCount);
-        }
-
-        File::STRING_AppendStringToString(szCmdLine, 0x1000, " \"");
-        File::STRING_AppendStringToString(szCmdLine, 0x1000, szText);
-        File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
-        bExists = File::FILETOOLS_StartApplicationWithCommandLine_UTF8(szExePath, szCmdLine);
-        return bExists;
+      } while (--nLeft != 0);
+    }
+    if (nLeft == 0) {
+      *pDst = '\0';
+      while (*pSrc++) {
       }
     }
-    return false;
+    const size_t nLength = pSrc - gszSystemGlobalString - 1;
+    if (nLength >= 0x400) {
+      return false;
+    }
+    if (szExePath[nLength - 1] != '/' && szExePath[nLength - 1] != '\\') {
+      File::STRING_AppendStringToString(szExePath, 0x400, "\\");
+    }
+    File::STRING_AppendStringToString(szExePath, 0x400, "BlizzardError.exe");
+    if (!File::FILETOOLS_CheckIfFileExists_UTF8(szExePath)) {
+      return false;
+    }
+
+    char szCmdLine[4096] = "";
+    if (pArg->nFlags & FLAGS_auto) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -auto");
+    }
+    if (pArg->nFlags & FLAGS_nocancel) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -nocancel");
+    }
+    if (pArg->nFlags & FLAGS_simple) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -simple");
+    }
+    if (pArg->szFrom) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -from ");
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szFrom);
+    }
+    if (pArg->szLocale) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -locale ");
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szLocale);
+    }
+    if (pArg->szProduct) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -product \"");
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szProduct);
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
+    }
+    for (uint32_t i = 0; i < (uint32_t)pArg->nAttachmentCount; i++) {
+      if (pArg->szAttachment[i] && *pArg->szAttachment[i] != '\0') {
+        File::STRING_AppendStringToString(szCmdLine, 0x1000, " -attachment \"");
+        File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szAttachment[i]);
+        File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
+      }
+    }
+    File::STRING_AppendStringToString(szCmdLine, 0x1000, " \"");
+    File::STRING_AppendStringToString(szCmdLine, 0x1000, szText);
+    File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
+    return File::FILETOOLS_StartApplicationWithCommandLine_UTF8(szExePath, szCmdLine);
 }
 
 // 00401a30 is not a crashy function: it is <string.h>'s inline C++ overload
@@ -1204,7 +1170,6 @@ static bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFi
       BOOL bGotLine;
       IMAGEHLP_LINE64 sLineInfo;
       memset(&sLineInfo, 0, sizeof(sLineInfo));
-      sLineInfo.Address = 0;
       sLineInfo.SizeOfStruct = sizeof(sLineInfo);
       bGotLine = (*pSymGetLineFromAddr64)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwQueryAddr, 0), &dwDisplacement, &sLineInfo);
       if (bGotLine) {
@@ -1511,12 +1476,7 @@ bool __stdcall DEBUG_GetDbgHelpModuleRange(LPVOID * ppBaseOfDll, DWORD * pdwSize
       return false;
     }
 
-    DWORD cb = 0xc;
-    _MODULEINFO* pModuleInfo = &moduleInfo;
-    HMODULE hModule = hDbgHelpDll;
-    HANDLE hProcess = GetCurrentProcess();
-    BOOL bGotInfo = GetModuleInformation(hProcess, hModule, pModuleInfo, cb);
-    if (!bGotInfo) {
+    if (!GetModuleInformation(GetCurrentProcess(), hDbgHelpDll, &moduleInfo, sizeof(moduleInfo))) {
       return false;
     }
 
@@ -1622,7 +1582,7 @@ static void FormatModuleDebugString(char * szText, D2FogDebugModuleEntryStrc * p
 
 void __fastcall FormatAddressDebugString(D2CrashFrameStrc * pAddrInfo, D2FogAddressInfoStrc * pSymInfo, char * szOutput) {
     int nWritten;
-    char szParamDetail[84];
+    char szParamDetail[80];
     *szOutput = '\0';
     szParamDetail[0] = '\0';
     if (pAddrInfo->b10 != '\0') {
@@ -1639,13 +1599,13 @@ void __fastcall FormatAddressDebugString(D2CrashFrameStrc * pAddrInfo, D2FogAddr
       nOffset += nWritten;
     }
     if (pSymInfo->szSymbol[0] != '\0' || pSymInfo->dwSymbolDisplacement > 0) {
-      nWritten = __snprintf_s(szOutput + nOffset, 0x400 - nOffset, -1, " %s+%llu", pSymInfo->szSymbol, FOG_PRINTF_U64(pSymInfo->dwSymbolDisplacement));
+      nWritten = __snprintf_s(szOutput + nOffset, 0x400 - nOffset, -1, " %s+%llu", pSymInfo->szSymbol, (unsigned long long)pSymInfo->dwSymbolDisplacement); // codegen-chosen: a 64-bit argument, which reserves the original's 8-byte-aligned frame
       nOffset += nWritten;
     }
 
-    nWritten = __snprintf_s(szOutput + nOffset, 0x400 - nOffset, -1, "%s", szParamDetail);
+    nOffset += __snprintf_s(szOutput + nOffset, 0x400 - nOffset, -1, "%s", szParamDetail);
     if (pSymInfo->szSourceFile[0] != '\0' || pSymInfo->nSourceLine > 0) {
-      __snprintf_s(szOutput + (nOffset + nWritten), 0x400 - (nOffset + nWritten), -1, " (%s,%u)", pSymInfo->szSourceFile, pSymInfo->nSourceLine);
+      __snprintf_s(szOutput + nOffset, 0x400 - nOffset, -1, " (%s,%u)", pSymInfo->szSourceFile, pSymInfo->nSourceLine);
     }
 }
 
