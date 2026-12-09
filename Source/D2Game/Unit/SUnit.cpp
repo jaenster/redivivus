@@ -365,6 +365,9 @@ void __fastcall UNITS_InsertUnitIntoHashTable(D2UnitStrc * pUnit, ::SGAMEDATA * 
     while (pNext) {
       if (UnitGetId(pNext) <= UnitGetId(pUnit)) {
         if (UnitGetId(pNext) == UnitGetId(pUnit)) {
+          // codegen-chosen: an unused message buffer gives the original's 0x100-byte frame.
+          char szMessage[256];
+          (void)szMessage;
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x355);
           exit(-1);
         }
