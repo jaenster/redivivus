@@ -460,6 +460,22 @@ void __fastcall AddMinionToList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
     pAiGeneral->pMinionList = pNewNode;
 }
 
+// The monster's AI block, read the way the minion-list functions expand it: type test first, then the
+// monster data's null test.
+// codegen-chosen: forced-inline accessor copy at the expanded sites
+static D2_FORCEINLINE D2AiGeneralStrc * GetAiGeneralFromMonsterInline(D2UnitStrc * pUnit) {
+    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
+      return nullptr;
+    }
+
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    if (!pMonsterData) {
+      return nullptr;
+    }
+
+    return pMonsterData->pAiGeneralOrClientFlags.pAiGeneral;
+}
+
 // Removes pUnit from its owner monster's minion list and clears pUnit's owner reference (sets nOwnerGUIDEx=-1). Walks the owner's pMinionList, finds the entry matching pUnit's GUID, resets the found minion's AiGeneral owner fields, unlinks the list node, and frees its memory. Safe variant: aborts if owner lookup fails.
 // @sourcefile .\Ai\AiGeneral.cpp
 // 1.14d mac: 001a1d9c
@@ -469,15 +485,17 @@ void __fastcall FreeAiOfMinions(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2AiGeneralStrc* pOwnerAi = GetAiGeneralFromUnitInline(pOwner);
-    ::SGAMEDATA* pGame = pOwnerAi->pGame;
-    const int32_t nUnitGUID = UnitGetId(pUnit);
+    // codegen-chosen: the AI blocks through the type-first accessor, the list head read before the GUID
+    D2AiGeneralStrc* pOwnerAi = GetAiGeneralFromMonsterInline(pOwner);
+    D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList;
     D2MonsterDataMinionList* pPrevNode = nullptr;
-    for (D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList; pMinionNode; pMinionNode = pMinionNode->pNext) {
+    const int32_t nUnitGUID = pUnit->nUnitGUID;
+    ::SGAMEDATA* pGame = pOwnerAi->pGame;
+    for (; pMinionNode; pMinionNode = pMinionNode->pNext) {
       if (pMinionNode->nMinionGUID == nUnitGUID) {
         D2UnitStrc* pMinion = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
         if (D2Common::Units::GetTypeInline(pMinion) == UNIT_MONSTER) {
-          D2AiGeneralStrc* pMinionAi = GetAiGeneralFromUnitInline(pMinion);
+          D2AiGeneralStrc* pMinionAi = GetAiGeneralFromMonsterInline(pMinion);
           pMinionAi->nOwnerGUIDEx = -1;
           pMinionAi->eOwnerTypeEx = UNIT_MONSTER;
           pMinionAi->pGame = pGame;
@@ -507,14 +525,14 @@ void __fastcall FreeAiOfMinionsLessSafe(D2UnitStrc * pUnit) {
       return;
     }
 
-    D2AiGeneralStrc* pOwnerAi = GetAiGeneralFromUnitInline(pOwner);
+    D2AiGeneralStrc* pOwnerAi = GetAiGeneralFromMonsterInline(pOwner);
     D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList;
     ::SGAMEDATA* pGame = pOwnerAi->pGame;
     while (pMinionNode) {
       pNext = pMinionNode->pNext;
       D2UnitStrc* pMinion = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pMinionNode->nMinionGUID);
       if (D2Common::Units::GetTypeInline(pMinion) == UNIT_MONSTER) {
-        D2AiGeneralStrc* pMinionAi = GetAiGeneralFromUnitInline(pMinion);
+        D2AiGeneralStrc* pMinionAi = GetAiGeneralFromMonsterInline(pMinion);
         pMinionAi->nOwnerGUIDEx = -1;
         pMinionAi->eOwnerTypeEx = UNIT_MONSTER;
         pMinionAi->pGame = pGame;
@@ -594,22 +612,6 @@ void __fastcall GetAndRemoveMinionList(D2UnitStrc * pUnit, int * pOwnerId, eD2Un
     *pMinionList = pAiGeneral->pMinionList;
     pAiGeneral->nOwnerGUIDEx = -1;
     pAiGeneral->pMinionList = 0;
-}
-
-// The monster's AI block, read the way ReplaceMinionList expands it: type test first, then the
-// monster data's null test.
-// codegen-chosen: forced-inline accessor copy at the expanded site
-static D2_FORCEINLINE D2AiGeneralStrc * GetAiGeneralFromMonsterInline(D2UnitStrc * pUnit) {
-    if (!pUnit || pUnit->eUnitType != UNIT_MONSTER) {
-      return nullptr;
-    }
-
-    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
-    if (!pMonsterData) {
-      return nullptr;
-    }
-
-    return pMonsterData->pAiGeneralOrClientFlags.pAiGeneral;
 }
 
 // 1.14d mac: 001a208c
