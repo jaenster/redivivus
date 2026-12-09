@@ -89,7 +89,7 @@
 14	Source/D2Game/Player/PlayerSave.cpp
 8	Source/D2Game/Player/PlayerSave2.cpp
 1	Source/D2Game/Player/PlayerTrade.cpp
-8	Source/D2Game/Quests/A1Q4.cpp
+7	Source/D2Game/Quests/A1Q4.cpp
 1	Source/D2Game/Quests/A1Q5.cpp
 1	Source/D2Game/Quests/A2Q2.cpp
 1	Source/D2Game/Quests/QUESTS.cpp
@@ -153,7 +153,7 @@
 1	Source/Storm/Source/SEVT.cpp
 6	Source/Storm/Source/SFile.cpp
 1	Source/Storm/Source/SMem.cpp
-1	Source/Storm/Source/SSTR.cpp
+7	Source/Storm/Source/SSTR.cpp
 1	Source/StormMac/Win32Mac/Source/Win32/Win32_Process.cpp
 1	Source/StormMac/Win32Mac/Source/Win32/Win32_Resource.cpp
 1	Source/StormMac/Win32Mac/Source/Win32/Win32_utils.cpp
