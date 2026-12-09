@@ -2288,8 +2288,8 @@ bool __stdcall FILETOOLS_CheckIfFileExists_UTF8(LPCSTR lpMultiByteStr) {
 #if defined(_WIN32)
 bool __stdcall FILETOOLS_CheckIfFileExists_UTF8(LPCSTR lpMultiByteStr) {
     _WIN32_FIND_DATAW findData;
-    uint16_t wszPath[262];
-    int nConverted = MultiByteToWideChar(0xfde9, 0, lpMultiByteStr, -1, (LPWSTR)wszPath, 0x104);
+    uint16_t wszPath[MAX_PATH];
+    int nConverted = MultiByteToWideChar(0xfde9, 0, lpMultiByteStr, -1, (LPWSTR)wszPath, MAX_PATH);
     if (!nConverted) {
       return false;
     }

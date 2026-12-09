@@ -83,8 +83,6 @@ BOOL __fastcall SKILLASS_SrvStFn23_MartialArtsCharge(::SGAMEDATA * pGame, struct
 BOOL __fastcall Skills_SrvDoFunc_034_ChargeUpStackMelee(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 // Dragon Claw skill SrvDoFunc. Checks that the unit has two distinct non-broken weapons in both arm slots; if so, clears UNITFLAG_SKSRVDOFUNC and delegates to the ChargeUp/StackMelee handler. On odd animation frames with no valid dual-wield it sets the flag to suppress further processing. Returns 1 always.
 BOOL __fastcall Skills_SrvDoFunc_035_ElementalChargeRelease(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
-// Charge-up leech range accumulator (prgdam==2). Reads the skill id/level and charge count from pStatList; calls TXT_Skills_GetSkillRange, then adds the result to pDamage->dwLifeLeech (charge 1+) and pDamage->dwManaLeech (charge 2 or 3, doubled at 3).
-void __stdcall SKILLASS_AddChargeUpDamageRange(struct D2UnitStrc * pUnit, struct D2StatListExStrc * pStatList, struct D2DamageStrc * pDamage);
 // Charge-up on-event damage applier (prgdam==3). Reads skill/level/charge-count from pStatList, calls SetDamageOnEvent to stamp elemental damage onto pDamage, and for Cold-type skills at charge 2-3 adds a freeze duration bonus (cold length / SkilParam1). Sets result flag 0x4000.
 void __stdcall SKILLASS_ApplyChargeUpDamage(struct D2UnitStrc * pUnit, struct D2StatListExStrc * pStatList, struct D2DamageStrc * pDamage);
 void __fastcall SKILLASS_ApplyProgressiveDamageToTarget(struct D2UnitStrc * pUnit, struct D2DamageStrc * pDamage);
@@ -101,12 +99,8 @@ BOOL __fastcall Skills_SrvDoFunc_038_ChargeRelease_AreaExplosion(::SGAMEDATA * p
 // Server skill handler for Assassin charge-release skills (e.g. Dragon Tail / Tiger Strike release). Advances the unit RNG seed, resolves the accumulated charge-up missile id and radius (aurarangecalc fallback), then scatters radius^2 missiles randomly within a circle of that radius around the skill target using rejection sampling. Each candidate point is validated against the nearby room before spawning. Returns TRUE on success.
 BOOL __fastcall Skills_SrvDoFunc_039_ChargeRelease_CircleSpawn(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 void __fastcall SKILLASS_SetupMissilePath(struct D2UnitStrc * pUnit, intptr_t nInitSeed);
-// Spawns a ring of missiles; skill-agnostic.
-void __fastcall SKILLASS_SpawnMissileRing(uint32_t dwUnused, int32_t pUnit, ::SGAMEDATA * pGame, struct D2UnitStrc * pTarget, eMissilesId eMissileId, int32_t nTargetX, int32_t nTargetY, eD2Skills eSkill, int32_t nSkillLvl, int32_t nMissileStride);
 // Builds the spiral flight path for an Assassin missile unit (e.g. trap/blade projectiles). Clamps total frames to 0x4D, seeds the unit's PRNG from nParam (high word 0x29a), sets path type 10, and steps a turning angle around the unit's facing direction: each frame advances the direction by a seed-derived angle step (turn direction flips every gnSpiralMissileBaseOffset frames), looks up per-direction X/Y deltas via gnSkillAssTableIndexBySkill/OffsetBySkill, and writes the accumulated position into the dynamic path's PathPoints. Sets the final point count. Mutates pUnit->sSeed.
 void __fastcall SKILLASS_BuildSpiralMissilePath(struct D2UnitStrc * pUnit, intptr_t nSeed);
-// Spawns a spiral ring of missiles; skill-agnostic.
-void __fastcall SKILLASS_SpawnSpiralMissileRing(uint32_t dwParam, int32_t pUnit, ::SGAMEDATA * pGame, struct D2UnitStrc * pTarget, eMissilesId eMissileId, int32_t nTargetX, int32_t nTargetY, eD2Skills eSkill, int32_t nSkillLvl, int32_t nMissileStride);
 BOOL __fastcall Skills_SrvDoFunc_036_ChargeRelease_MissileRing(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall Skills_SrvDoFunc_037_ChargeRelease_MultiElementScatter(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);
 BOOL __fastcall Skills_SrvDoFunc_143_ChargeRelease_GroundStrike(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl);

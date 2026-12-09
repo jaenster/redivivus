@@ -216,7 +216,7 @@ void __stdcall WEATHER_InitializeRngParams() {
 }
 
 // 1.14d mac: 0006c673
-int __stdcall WEATHER_UpdateStateAct5(int bForceDisable) {
+static int __stdcall WEATHER_UpdateStateAct5(int bForceDisable) {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
       return 0;

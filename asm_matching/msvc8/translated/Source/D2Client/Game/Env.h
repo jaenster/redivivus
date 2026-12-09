@@ -75,7 +75,6 @@ void __stdcall LoadCustomSettingsPerAreaAct5();
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall WEATHER_ResetEnvironmentParticles();
 void __stdcall WEATHER_InitializeRngParams();
-int __stdcall WEATHER_UpdateStateAct5(int bForceDisable);
 void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel);
 void __stdcall WEATHER_FreeDC6Graphics();
 void __fastcall WEATHER_ClearParticleArrays(int bUpdateAct5);

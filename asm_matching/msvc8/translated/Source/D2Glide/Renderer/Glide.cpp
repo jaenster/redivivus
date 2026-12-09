@@ -1344,7 +1344,10 @@ BOOL __fastcall RENDERER_GLIDE_DrawShadowTilePerspective(D2TileLibraryEntryStrc 
         Glide::AdjustPerspectivePosition(nWorldXFixed + 0x10000 + nCornerFixedX, nCornerFixedY - 0x10000 + nSubtileRow, 0, &nAdjX, &nScreenPanels);
         gaGlidePerspectiveVertices[2].fX = (float)nAdjX;
         gaGlidePerspectiveVertices[2].fY = (float)nScreenPanels;
-        if (fBoundsLeft < gaGlidePerspectiveVertices[0].fX != (fBoundsLeft == gaGlidePerspectiveVertices[0].fX) && gaGlidePerspectiveVertices[0].fX < (float)nScreenXMax.right && (float)nScreenXMax.top < gaGlidePerspectiveVertices[0].fY != ((float)nScreenXMax.top == gaGlidePerspectiveVertices[0].fY) && gaGlidePerspectiveVertices[0].fY < (float)nScreenXMax.bottom || fBoundsLeft <= gaGlidePerspectiveVertices[0xc].fX && gaGlidePerspectiveVertices[0xc].fX < (float)nScreenXMax.right && (float)nScreenXMax.top < gaGlidePerspectiveVertices[0xc].fY != ((float)nScreenXMax.top == gaGlidePerspectiveVertices[0xc].fY) && gaGlidePerspectiveVertices[0xc].fY < (float)nScreenXMax.bottom || fBoundsLeft <= gaGlidePerspectiveVertices[0xe].fX && gaGlidePerspectiveVertices[0xe].fX < (float)nScreenXMax.right && (float)nScreenXMax.top < gaGlidePerspectiveVertices[0xe].fY != ((float)nScreenXMax.top == gaGlidePerspectiveVertices[0xe].fY) && gaGlidePerspectiveVertices[0xe].fY < (float)nScreenXMax.bottom || fBoundsLeft <= gaGlidePerspectiveVertices[2].fX && gaGlidePerspectiveVertices[2].fX < (float)nScreenXMax.right && (float)nScreenXMax.top < gaGlidePerspectiveVertices[2].fY != ((float)nScreenXMax.top == gaGlidePerspectiveVertices[2].fY) && gaGlidePerspectiveVertices[2].fY < (float)nScreenXMax.bottom) {
+        if ((gaGlidePerspectiveVertices[0].fX >= fBoundsLeft && gaGlidePerspectiveVertices[0].fX < (float)nScreenXMax.right && gaGlidePerspectiveVertices[0].fY >= (float)nScreenXMax.top && gaGlidePerspectiveVertices[0].fY < (float)nScreenXMax.bottom)
+            || (gaGlidePerspectiveVertices[0xc].fX >= fBoundsLeft && gaGlidePerspectiveVertices[0xc].fX < (float)nScreenXMax.right && gaGlidePerspectiveVertices[0xc].fY >= (float)nScreenXMax.top && gaGlidePerspectiveVertices[0xc].fY < (float)nScreenXMax.bottom)
+            || (gaGlidePerspectiveVertices[0xe].fX >= fBoundsLeft && gaGlidePerspectiveVertices[0xe].fX < (float)nScreenXMax.right && gaGlidePerspectiveVertices[0xe].fY >= (float)nScreenXMax.top && gaGlidePerspectiveVertices[0xe].fY < (float)nScreenXMax.bottom)
+            || (gaGlidePerspectiveVertices[2].fX >= fBoundsLeft && gaGlidePerspectiveVertices[2].fX < (float)nScreenXMax.right && gaGlidePerspectiveVertices[2].fY >= (float)nScreenXMax.top && gaGlidePerspectiveVertices[2].fY < (float)nScreenXMax.bottom)) {
           glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTileStrc->pSubTiles[nSubtileIdx]);
           fScreenXOffset = (float)nScreenXOffset;
           pfVertexSlot = gaGlidePerspectiveVertices;
@@ -1403,7 +1406,7 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
     return bResult;
 }
 
-BOOL __fastcall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, int, D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pColorTable) {
+static BOOL __fastcall RENDERER_GLIDE_DrawWallTileSimple(int32_t nScreenPanels, int, D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pColorTable) {
     BOOL bDrawn = 0;
     RECT tBounds;
     RENDERER_GLIDE_CalculateScreenBounds(0, nScreenPanels, &tBounds, nullptr);
@@ -1547,7 +1550,7 @@ static BOOL __stdcall RENDERER_GLIDE_DrawTransparentWallTile(int32_t nPosX, int3
       if (RENDERER_GLIDE_IsPerspectiveEnabled()) {
         bResult = RENDERER_GLIDE_DrawWallTilePerspective(pTileLibraryEntry, nPosX, nPosY, pLight, nScreenPanels);
       } else {
-        bResult = vc8_thiscall(RENDERER_GLIDE_DrawWallTileSimple)(nScreenPanels, pTileLibraryEntry, nPosX, nPosY, pLight);
+        bResult = RENDERER_GLIDE_DrawWallTileSimple(nScreenPanels, 0, pTileLibraryEntry, nPosX, nPosY, pLight);
       }
     }
 
@@ -1568,7 +1571,7 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int3
       if (RENDERER_GLIDE_IsPerspectiveEnabled()) {
         bResult = RENDERER_GLIDE_DrawWallTilePerspective(pTile, nPosX, nPosY, pLight, nScreenPanels);
       } else {
-        bResult = vc8_thiscall(RENDERER_GLIDE_DrawWallTileSimple)(nScreenPanels, pTile, nPosX, nPosY, pLight);
+        bResult = RENDERER_GLIDE_DrawWallTileSimple(nScreenPanels, 0, pTile, nPosX, nPosY, pLight);
       }
     }
 

@@ -1453,7 +1453,7 @@ Cleanup:
 
 
 
-int __stdcall BootDirect3d(HINSTANCE hInstance) {
+static int __stdcall BootDirect3d(HINSTANCE hInstance) {
     try {
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("Detecting boards which support Direct3D...");
       WNDCLASSA wndclass;

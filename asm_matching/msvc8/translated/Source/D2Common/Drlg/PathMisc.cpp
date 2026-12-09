@@ -769,14 +769,16 @@ int32_t __fastcall PATH_FindPathForceMove(D2PathTypeArg * pPathTypeArg) {
 // 1.14d mac: 00181ca4
 int32_t __fastcall PATH_FindPathKnockback(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
+    int nDeltaX = 0;
+    int nDeltaY = 0;
     const int nKnockDist = (pDynamicPath->nDist >> 1) + 1;
     D2PathPointStrc tFinal;
     if (pDynamicPath->pTargetUnit) {
       tFinal = pPathTypeArg->tStartCoord;
       const int nTargetX = Units::GetXPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
       const int nTargetY = Units::GetYPosFromDynamicPathUnitInline(pDynamicPath->pTargetUnit);
-      int nDeltaX = pPathTypeArg->tStartCoord.nX - nTargetX;
-      int nDeltaY = pPathTypeArg->tStartCoord.nY - nTargetY;
+      nDeltaX = pPathTypeArg->tStartCoord.nX - nTargetX;
+      nDeltaY = pPathTypeArg->tStartCoord.nY - nTargetY;
       if (const int nMax = (nDeltaX < 0 ? -nDeltaX : nDeltaX) > (nDeltaY < 0 ? -nDeltaY : nDeltaY) ? (nDeltaX < 0 ? -nDeltaX : nDeltaX) : (nDeltaY < 0 ? -nDeltaY : nDeltaY)) {
         nDeltaX = nKnockDist * nDeltaX / nMax;
         nDeltaY = nKnockDist * nDeltaY / nMax;
