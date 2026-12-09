@@ -797,6 +797,14 @@ static inline intptr_t D2_StormNextLink(const void* pLink, intptr_t nLinkOffset)
 #else
 #define D2_CHECKS_ASSUME_(c) ((void)0)
 #endif
+
+// A value-range fact for the optimiser, where VC8 needs it to lay a function out as the original.
+// Other compilers need no assumption.
+#if defined(_MSC_VER)
+#define D2_ASSUME(c) __assume(c)
+#else
+#define D2_ASSUME(c) ((void)0)
+#endif
 #define D2_CHECKS_BEGIN do { int d2Checks_ = -1
 #define D2_CHECK(c) d2Checks_ &= (c) ? -1 : 0
 #define D2_CHECKS_END(fail, r) if (!d2Checks_) { fail; return r; } D2_CHECKS_ASSUME_(d2Checks_); } while (0)

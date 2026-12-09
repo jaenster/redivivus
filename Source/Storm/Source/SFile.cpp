@@ -452,45 +452,44 @@ static int32_t SFILE_GetStreamPosition(D2StormAudioStreamRec * pStream) {
 }
 
 static void SFILE_HandleAsyncReadError(D2StormAsyncOpStrc * pAsyncOp) {
-    uint32_t nCopyBytes;
-    uint32_t nBytesRead;
-    D2StormAudioStreamRec* pParentStream;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    void** ppLockedBuffer = &pAsyncOp->pChunkWritePtr;
-    HRESULT nResult = pAsyncOp->pStream->Lock(pAsyncOp->nStreamPos, gnSFileWaveStreamBufferSize, ppLockedBuffer, (DWORD*)&nBytesRead, nullptr, nullptr, 0);
-    if (nResult >= 0 && nBytesRead == gnSFileWaveStreamBufferSize) {
-      IDirectSoundBuffer* This;
-      nCopyBytes = nBytesRead;
-      if (pAsyncOp->nChunkBytesRead < nBytesRead) {
-        nCopyBytes = pAsyncOp->nChunkBytesRead;
-      }
+    // codegen-chosen: assumed range facts the original's code relies on, and an early leave on a failed lock
+    D2_ASSUME(pAsyncOp->pParentStream->nBufferSize - pAsyncOp->nStreamPos >= gnSFileWaveStreamBufferSize);
+    DWORD nBytesRead;
+    void** const ppLockedBuffer = &pAsyncOp->pChunkWritePtr;
+    if (pAsyncOp->pStream->Lock(pAsyncOp->nStreamPos, gnSFileWaveStreamBufferSize, ppLockedBuffer, &nBytesRead, nullptr, nullptr, 0) < 0
+        || nBytesRead != gnSFileWaveStreamBufferSize) {
+      LeaveCriticalSection(&lpCriticalSection_00779068);
+      return;
+    }
 
-      SMem::SMemCopy(*ppLockedBuffer, ghAsyncIOCompletionPort, nCopyBytes);
-      if (nCopyBytes < nBytesRead) {
-        SMem::SMemFill((void*)((char*)*ppLockedBuffer + nCopyBytes), nBytesRead - nCopyBytes, pAsyncOp->pParentStream->bIs16Bit);
-      }
+    uint32_t nCopyBytes = nBytesRead;
+    if (pAsyncOp->nChunkBytesRead < nCopyBytes) {
+      nCopyBytes = pAsyncOp->nChunkBytesRead;
+    }
 
-      pAsyncOp->pStream->Unlock(*ppLockedBuffer, nBytesRead, nullptr, 0);
-      pAsyncOp->pParentStream->nBytePos = nBytesRead - pAsyncOp->pParentStream->nDataChunkOffset + pAsyncOp->nFilePos;
-      pParentStream = pAsyncOp->pParentStream;
-      if (pParentStream->nBytePos > pParentStream->nDataChunkSize) {
-        pParentStream->nBytesPastEnd = pParentStream->nBytePos - pParentStream->nDataChunkSize;
-      }
+    SMem::SMemCopy(*ppLockedBuffer, ghAsyncIOCompletionPort, nCopyBytes);
+    if (nCopyBytes < nBytesRead) {
+      SMem::SMemFill((void*)((char*)*ppLockedBuffer + nCopyBytes), nBytesRead - nCopyBytes, pAsyncOp->pParentStream->bIs16Bit);
+    }
 
-      pParentStream = pAsyncOp->pParentStream;
-      if (pParentStream->nStreamType == 1) {
-        nCopyBytes = 0x10000;
-        if (pParentStream->nDataChunkSize <= 0x10000) {
-          nCopyBytes = pParentStream->nDataChunkSize;
-        }
-        if (nCopyBytes >= pParentStream->nBufferSize) {
-          nCopyBytes = pParentStream->nBufferSize;
-        }
-        if (pAsyncOp->nBytesToRead - pParentStream->nDataChunkOffset + pAsyncOp->nFilePos >= nCopyBytes) {
-          This = pAsyncOp->pParentStream->pStream;
-          This->Play(0, 0, 1);
-          pAsyncOp->pParentStream->nStreamType = 2;
-        }
+    pAsyncOp->pStream->Unlock(*ppLockedBuffer, nBytesRead, nullptr, 0);
+    D2_ASSUME(pAsyncOp->nFilePos - pAsyncOp->pParentStream->nDataChunkOffset == 0 || pAsyncOp->pParentStream->nBytePos <= pAsyncOp->nFilePos - pAsyncOp->pParentStream->nDataChunkOffset + nBytesRead);
+    pAsyncOp->pParentStream->nBytePos = pAsyncOp->nFilePos - pAsyncOp->pParentStream->nDataChunkOffset + nBytesRead;
+    if (pAsyncOp->pParentStream->nBytePos > pAsyncOp->pParentStream->nDataChunkSize) {
+      pAsyncOp->pParentStream->nBytesPastEnd = pAsyncOp->pParentStream->nBytePos - pAsyncOp->pParentStream->nDataChunkSize;
+    }
+
+    D2StormAudioStreamRec* pParentStream = pAsyncOp->pParentStream;
+    if (pParentStream->nStreamType == 1) {
+      const uint32_t nQueued = pAsyncOp->nBytesToRead - pAsyncOp->pParentStream->nDataChunkOffset + pAsyncOp->nFilePos;
+      uint32_t nNeeded = pAsyncOp->pParentStream->nDataChunkSize > 0x10000 ? 0x10000 : pParentStream->nDataChunkSize;
+      if (nNeeded >= pParentStream->nBufferSize) {
+        nNeeded = pParentStream->nBufferSize;
+      }
+      if (nQueued >= nNeeded) {
+        pAsyncOp->pParentStream->pStream->Play(0, 0, 1);
+        pAsyncOp->pParentStream->nStreamType = 2;
       }
     }
 
