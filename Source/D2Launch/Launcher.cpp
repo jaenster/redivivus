@@ -805,55 +805,60 @@ uint32_t __fastcall LAUNCHER_LoadCharacterAppearanceFromD2s(char * szCharacterNa
     D2SaveFileBufferStrc sSaveFile;
     size_t nBytesRead = fread(&sSaveFile, 1, sizeof(sSaveFile), pSaveFile);
     if (nBytesRead >= 8 && sSaveFile.sHeader.dwHeader == 0xaa55aa55) {
-      uint8_t nPlayerClass;
+      const uint32_t nVersion = sSaveFile.sHeader.dwFileVersion;
+      uint8_t* pEquipment;
       uint8_t nLevel;
       uint32_t nStatus;
-      uint8_t* pEquipment = nullptr;
+      uint8_t nPlayerClass;
       uint8_t* pVisual;
-      if (sSaveFile.sHeader.dwFileVersion <= 0x5b) {
-        if (nBytesRead >= 0x82 && sSaveFile.sHeader.dwFileVersion >= 0x47) {
-          D2SaveFileHeaderV47Strc* pOldHeader = (D2SaveFileHeaderV47Strc*)&sSaveFile.sHeader;
-          nPlayerClass = pOldHeader->nPlayerClassId;
-          nLevel = pOldHeader->nCharacterLevel;
-          nStatus = pOldHeader->wCharacterStatus;
-          pEquipment = pOldHeader->abAppearance1;
-          pVisual = pOldHeader->abAppearance2;
+      // codegen-chosen: an unreadable header leaves through a goto to the close, not through a null pEquipment
+      if (nVersion <= 0x5b) {
+        if (nBytesRead < 0x82 || nVersion < 0x47) {
+          goto close_file;
         }
-      } else if (nBytesRead >= sizeof(sSaveFile.sHeader) && sSaveFile.sHeader.dwFileVersion <= 0x60) {
+        D2SaveFileHeaderV47Strc* pOldHeader = (D2SaveFileHeaderV47Strc*)&sSaveFile.sHeader;
+        pEquipment = pOldHeader->abAppearance1;
+        pVisual = pOldHeader->abAppearance2;
+        nPlayerClass = pOldHeader->nPlayerClassId;
+        nLevel = pOldHeader->nCharacterLevel;
+        nStatus = pOldHeader->wCharacterStatus;
+      } else {
+        if (nBytesRead < sizeof(sSaveFile.sHeader) || nVersion > 0x60) {
+          goto close_file;
+        }
+        pEquipment = (uint8_t*)sSaveFile.sHeader.pAppearance1;
+        pVisual = (uint8_t*)sSaveFile.sHeader.pAppearance2;
         nPlayerClass = sSaveFile.sHeader.nPlayerClassId;
         nLevel = sSaveFile.sHeader.bCharacterLevel;
         nStatus = (uint16_t)sSaveFile.sHeader.dwCharacterStatus;
-        pEquipment = (uint8_t*)sSaveFile.sHeader.pAppearance1;
-        pVisual = (uint8_t*)sSaveFile.sHeader.pAppearance2;
       }
 
-      if (pEquipment) {
-        Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0xe);
-        pOutputBuffer += 2;
-        if (!*pEquipment) {
-          for (int i = 0; i < SAVE_PREVIEW_APPEARANCE_LEN; ++i) {
-            *pOutputBuffer++ = gaNewCharDefaultAppearance[i];
-          }
-        } else {
-          memcpy(pOutputBuffer, pEquipment, SAVE_PREVIEW_APPEARANCE_LEN);
-          pOutputBuffer += SAVE_PREVIEW_APPEARANCE_LEN;
+      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0xe);
+      pOutputBuffer += 2;
+      if (!*pEquipment) {
+        for (int i = 0; i < SAVE_PREVIEW_APPEARANCE_LEN; ++i) {
+          *pOutputBuffer++ = gaNewCharDefaultAppearance[i];
         }
-        *pOutputBuffer++ = nPlayerClass + 1;
-        memcpy(pOutputBuffer, pVisual, SAVE_PREVIEW_APPEARANCE_LEN);
+      } else {
+        memcpy(pOutputBuffer, pEquipment, SAVE_PREVIEW_APPEARANCE_LEN);
         pOutputBuffer += SAVE_PREVIEW_APPEARANCE_LEN;
-        *pOutputBuffer++ = nLevel;
-        Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, nStatus);
-        pOutputBuffer += 2;
-        Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0);
-        pOutputBuffer += 2;
-        *pOutputBuffer++ = 0xff;
-        *pOutputBuffer++ = 0xff;
-        *pOutputBuffer = 0xff;
-        pOutputBuffer[1] = 0;
-        nResult = 1;
       }
+      *pOutputBuffer++ = nPlayerClass + 1;
+      memcpy(pOutputBuffer, pVisual, SAVE_PREVIEW_APPEARANCE_LEN);
+      pOutputBuffer += SAVE_PREVIEW_APPEARANCE_LEN;
+      *pOutputBuffer++ = nLevel;
+      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, nStatus);
+      pOutputBuffer += 2;
+      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0);
+      pOutputBuffer += 2;
+      *pOutputBuffer++ = 0xff;
+      *pOutputBuffer++ = 0xff;
+      *pOutputBuffer = 0xff;
+      pOutputBuffer[1] = 0;
+      nResult = 1;
     }
 
+close_file:
     fclose(pSaveFile);
     return nResult;
 }
