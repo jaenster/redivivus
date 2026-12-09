@@ -806,7 +806,8 @@ int32_t __stdcall IITEM_GetItemsTxt_dwNormCode(D2UnitStrc * pUnit) {
 static inline int __stdcall ITEMS_AccumulateAffixLevelRequirement(int nMaxLvlReq, D2MagicAffixTxt * pAffixTxt, D2UnitStrc * pPlayer) {
     if (pAffixTxt) {
       int nLevelReq;
-      if (pAffixTxt->class_ != 0xff && pPlayer && pAffixTxt->class_ == UnitGetClass(pPlayer)) {
+      // codegen-chosen: a volatile read of the class, which the original loads into a saved register
+      if (pAffixTxt->class_ != 0xff && pPlayer && pAffixTxt->class_ == *(volatile int*)&UnitGetClass(pPlayer)) {
         nLevelReq = pAffixTxt->classlevelreq;
       } else {
         nLevelReq = pAffixTxt->levelreq;
