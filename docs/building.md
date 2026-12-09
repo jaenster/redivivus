@@ -87,6 +87,16 @@ cmake --build build-server --target d2host
 Run it from the Diablo II folder (it opens the data archives there); `-exitafter <seconds>`
 stops it after that long.
 
+`-DREDIVIVUS_TELNETD=ON` adds `TelnetD.dll`, the game server's telnet console reconstructed
+from the LoD 1.07 beta (`Source/TelnetD`, see its README). It links the tree's Storm instead
+of the debug `Stormd.dll` the original imported, and keeps the original's exports and
+ordinals. It is off by default and does not change `d2.exe`:
+
+```sh
+cmake -S . -B build-telnetd -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TELNETD=ON
+cmake --build build-telnetd --target TelnetD
+```
+
 The module table is `project.json` (`modules`): each module's directory, kind, dependencies
 with their evidence, documented exceptions, link order and strictness. `Source/modules.cmake` is
 generated from it, and the configure step fails when the two disagree, so a change to the table

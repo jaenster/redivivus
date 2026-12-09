@@ -1,0 +1,6 @@
+; TelnetD.dll's exports, by the names and ordinals of the 1.07 beta export table.
+LIBRARY TelnetD.dll
+EXPORTS
+    TelnetSendString = @TelnetSendString@4 @1
+    TelnetStart = @TelnetStart@12 @2
+    TelnetStop @3

@@ -9,6 +9,7 @@ source paths show where the binaries record them (for example `D2Game/Quests/`, 
 |`Source/<module>/`|Blizzard's modules, one directory each, generated|
 |`Source/Storm/`|Storm, Blizzard's own library, generated|
 |`Source/StormMac/`|Storm's Mac layer, built only for the Mac comparison (`cmake/mac.cmake`)|
+|`Source/TelnetD/`|the 1.07 beta telnet console DLL, reconstructed by hand, built with `-DREDIVIVUS_TELNETD=ON` (`Source/TelnetD/README.md`)|
 |`Source/D2Headers/`|the shared headers `d2_platform.h` and `d2_enums.h`|
 |`Source/globals/`|the game's global data, generated|
 |`3rdparty/crashy/`|the crash-report library, generated|

@@ -85,6 +85,8 @@ option(REDIVIVUS_SERVER
     "Build the dedicated server (d2host.exe) from the server modules, every unit compiled with D2_TARGET_SERVER=1. The game executable leaves the default target in such a build directory." OFF)
 option(REDIVIVUS_MODS
     "Mods: the mod runtime (Redivivus/Lua, on LuaJIT from 3rdparty/luajit) built, every unit compiled with D2_FEATURE_MODS=1." OFF)
+option(REDIVIVUS_TELNETD
+    "Build TelnetD.dll, the 1.07 beta telnet console (Source/TelnetD), linked with the tree's Storm. Not part of the 1.14d build." OFF)
 if(REDIVIVUS_MODS AND D2_ARCH_X64)
     message(FATAL_ERROR "REDIVIVUS_MODS is 32-bit only: a 64-bit build with mods has never "
         "been verified. Configure it with cmake/mingw-i686.cmake, or turn REDIVIVUS_MODS off.")
@@ -139,6 +141,9 @@ foreach(list D2_SOURCES D2_HEADERS)
     # D2Server (the 1.00 game-server host) is its own object library below, never part
     # of the game executable.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/D2Server/")
+    # TelnetD (the 1.07 beta telnet console DLL) is its own DLL below, never part of the
+    # game executable.
+    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/TelnetD/")
     # The dedicated-server host (Redivivus/Server) is its own executable below.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Server/")
     # Our own tools (Redivivus/tools: scripts, and the difftest host with its trampoline,
@@ -422,6 +427,32 @@ list(SORT D2SERVER_SOURCES)
 if(D2SERVER_SOURCES)
     add_library(d2server_objs OBJECT EXCLUDE_FROM_ALL ${D2SERVER_SOURCES})
     target_link_libraries(d2server_objs PRIVATE d2_flags)
+endif()
+
+# ---------------------------------------------------------------------------
+# TelnetD: the game server's telnet console (Source/TelnetD), reconstructed from the LoD
+# 1.07 beta TelnetD.dll. A DLL of its own with the original's exports and ordinals
+# (TelnetD.def), its Storm calls bound to the tree's Storm library. Not part of Game.exe;
+# built only with -DREDIVIVUS_TELNETD=ON:
+#   cmake --build build --target TelnetD
+# ---------------------------------------------------------------------------
+if(REDIVIVUS_TELNETD)
+    if(NOT TARGET Storm OR NOT TARGET d2_root OR NOT TARGET Redivivus OR MSVC OR D2_ARCH_X64)
+        message(FATAL_ERROR "REDIVIVUS_TELNETD needs the 32-bit mingw build with module "
+            "libraries (cmake/mingw-i686.cmake, REDIVIVUS_MODULE_LIBRARIES=ON).")
+    endif()
+    add_library(TelnetD SHARED
+        "${D2_ROOT}/Source/TelnetD/telnetd.cpp"
+        "${D2_ROOT}/Source/TelnetD/stpl_CONNREC.cpp"
+        "${D2_ROOT}/Source/TelnetD/TND_IO.cpp"
+        "${D2_ROOT}/Source/TelnetD/Log.cpp"
+        "${D2_ROOT}/Source/TelnetD/Session.cpp"
+        "${D2_ROOT}/Source/TelnetD/TelnetD.def")
+    # Storm's string and table data lives in Source/globals (d2_root), and the MSVC runtime
+    # helpers its code calls (_eh_vector_*_iterator_) in Redivivus/d2_crt_impl.cpp.
+    target_link_libraries(TelnetD PRIVATE d2_flags Storm d2_root Redivivus ws2_32 mswsock advapi32)
+    set_target_properties(TelnetD PROPERTIES PREFIX "" OUTPUT_NAME "TelnetD")
+    target_link_options(TelnetD PRIVATE -static -Wl,--gc-sections)
 endif()
 
 # ---------------------------------------------------------------------------
