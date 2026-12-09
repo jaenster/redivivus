@@ -221,7 +221,7 @@ int __fastcall ConsoleCmd_LocalMem(HWND hDlg, char * pszSubCmd) {
         WinMain::PostStatusMessage(0, (char *)"ERROR: No game selected to memory dump.");
         return 0;
     }
-    int nPool = *(int32_t *)((uint8_t *)pGame + 0x8C);
+    int nPool = pGame->nMemPool;
     switch (*pszSubCmd) {
     case 'c':
         FOG_GetSavePath(nPool, 2);

@@ -149,7 +149,8 @@ struct GameInfoNode {
     uint16_t wGameId;               // 0x00
     uint8_t unk0x02[98];            // 0x02
     char szGameName[24];            // 0x64
-    uint8_t unk0x7C[20];            // 0x7C
+    uint8_t unk0x7C[16];            // 0x7C
+    int32_t nMemPool;               // 0x8C the game's memory pool (ConsoleCmd_LocalMem dumps it)
     int32_t bActive;                // 0x90 0 = marked for removal
     GameInfoNode * pNext;           // 0x94
 };
