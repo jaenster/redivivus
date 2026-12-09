@@ -997,22 +997,25 @@ static int32_t __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
       ++pCursor;
     }
 
-    D2ItemsTxt* pItemsTxt = nullptr;
-    int nItemClassId;
+    // codegen-chosen: the item-code arm owns its locals and jumps to the modifiers, as the original's slots show
     if (strlen(szItem) <= 4) {
-      FilterNameString(szItem, (char*)&nItemClassId);
-      pItemsTxt = ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(nItemClassId, &nItemClassId);
+      uint32_t dwItemCode;
+      FilterNameString(szItem, (char*)&dwItemCode);
+      int nItemClassId;
+      D2ItemsTxt* pItemsTxt = ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(dwItemCode, &nItemClassId);
+      if (pItemsTxt) {
+        pTCEntry = AddOneParsedTCEntry(pParsedTC);
+        pTCEntry->nItemClassId = (int16_t)nItemClassId;
+        if ((uint16_t)pItemsTxt->wVersion >= 100) {
+          pTCEntry->nFlags |= TC_Expansion;
+        }
+
+        AdjustRarities(pParsedTC, pTCEntry, nProb, (uint16_t)pItemsTxt->wVersion >= 100);
+        goto ParseModifiers;
+      }
     }
 
-    if (pItemsTxt) {
-      pTCEntry = AddOneParsedTCEntry(pParsedTC);
-      pTCEntry->nItemClassId = (int16_t)nItemClassId;
-      if ((uint16_t)pItemsTxt->wVersion >= 100) {
-        pTCEntry->nFlags |= TC_Expansion;
-      }
-
-      AdjustRarities(pParsedTC, pTCEntry, nProb, (uint16_t)pItemsTxt->wVersion >= 100);
-    } else {
+    {
       int32_t nNodeId = Fog::Src::Excel::GetLinkNodeIndex(sgtDataTable.pTxtMonsterTblsLink, szItem, 0);
       if (nNodeId > 0) {
         pTCEntry = AddOneParsedTCEntry(pParsedTC);
@@ -1044,6 +1047,7 @@ static int32_t __stdcall TC_ParseTreasureClassEntry(D2ParsedTreasureClassStrc * 
       }
     }
 
+ParseModifiers:
     while (pCursor) {
       char* szKey = pCursor;
       pCursor = strchr(pCursor, '=');
