@@ -168,8 +168,11 @@ Not verified by running:
 ## Open questions
 
 `telnetd.cpp`
-- Who loads TelnetD.dll, and with which port? No caller has been identified, and the host's
-  command set is not in this DLL.
+- Who loads TelnetD.dll, and with which port? No shipped binary does. None of the Windows
+  builds, betas, D2Server builds or Mac PowerPC and Intel builds searched contains its export
+  names, its window class or its log strings, apart from TelnetD.dll itself. No counterpart of
+  its code was found either, so no name here comes from a pairing. The host's command set is not
+  in this DLL.
 
 `TND_IO.cpp`
 - The struct and global names are ours. The TelnetD Ghidra program types the 0x20C session
