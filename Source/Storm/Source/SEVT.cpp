@@ -307,10 +307,13 @@ static inline uint32_t SEVT_ComputeNewTableSize(uint32_t nCurrent) {
 // Registers an event handler: allocates a handler node keyed by dwKey and links it into the handler table for (dwEventId, dwSubId); pfnHandler must be non-NULL and dwReserved zero. SEvtDispatch matches its key argument against the stored key.
 // Storm export SEvtRegisterHandler (export name list and Mac PPC 1.10b traceback).
 int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKey, int dwReserved, pfnSEvtHandler pfnHandler) {
-    D2_CHECKS_BEGIN;
-    D2_CHECK(pfnHandler);
-    D2_CHECK(!dwReserved);
-    D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
+    // codegen-chosen: the check mask kept live to the return, seeded from the handler through a 64-bit test
+    int nValid = (int64_t)(uintptr_t)pfnHandler ? -1 : 0;
+    nValid &= !dwReserved ? -1 : 0;
+    if (!nValid) {
+      SErr::SErrSetLastError(0x57);
+      return 0;
+    }
     EnterCriticalSection(&lpCriticalSection_0077930c);
     D2SevtTypeEntryStrc* pEvent = SEVT_FindTypeHashEntry(dwEventId, dwSubId);
     if (!pEvent) {
@@ -349,7 +352,10 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
 
     // Grow the event's handler table when it is half full; rehashing keeps each chain's order.
     if (pEvent->pHandlerTable->nHandlerCount >= pEvent->pHandlerTable->nBucketCount >> 1) {
-      uint32_t nNewSize = SEVT_ComputeNewTableSize(pEvent->pHandlerTable->nBucketCount);
+      // codegen-chosen: the doubling loop written out here, sized from twice the count plus two
+      uint32_t nNewSize;
+      for (nNewSize = 1; nNewSize <= pEvent->pHandlerTable->nBucketCount * 2 + 2; nNewSize *= 2) {
+      }
       D2SevtHandlerNodeStrc** pNewBuckets = (D2SevtHandlerNodeStrc**)SMem::SMemAlloc(nNewSize * sizeof(D2SevtHandlerNodeStrc*), ".\\SOURCE\\SEVT.CPP", 0x16e, 8);
       D2SevtHandlerNodeStrc*** pNewTails = (D2SevtHandlerNodeStrc***)SMem::SMemAlloc(nNewSize * sizeof(D2SevtHandlerNodeStrc**), ".\\SOURCE\\SEVT.CPP", 0x16f, 8);
       for (uint32_t nBucket = 0; nBucket < nNewSize; ++nBucket) {
@@ -387,7 +393,7 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
     ++pEvent->pHandlerTable->nHandlerCount;
     gnSevtSnapshotActive = 1;
     LeaveCriticalSection(&lpCriticalSection_0077930c);
-    return 1;
+    return nValid ? 1 : 0;
 }
 
 // Removes one registered handler from an event type.
