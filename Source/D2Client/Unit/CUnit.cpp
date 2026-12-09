@@ -251,7 +251,7 @@ static D2_INLINE D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable,
       if (!pCurUnit) {
         return nullptr;
       }
-      if (pCurUnit->nUnitGUID == nUnitGUID) {
+      if (UnitGetId(pCurUnit) == nUnitGUID) {
         break;
       }
 
@@ -322,27 +322,27 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
 // Inserts pUnit into the appropriate global unit hash table (server-side or client-side, selected by UNITFLAG bit 0x21). Computes bucket from nUnitGUID &amp; 0x7f and inserts in ascending GUID order. Halts (ERROR_UnrecoverableInternalError_Halt) if the unit already exists in the table. Returns 1 on successful insert, 0 if the unit was already present (duplicate path).
 static uint32_t InsertIntoHashTable(D2UnitStrc * pUnit) {
     if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
-      if (FindUnit(ClientSideUnitHashTables[UnitGetType(pUnit)], pUnit->nUnitGUID & 0x7f, UnitGetType(pUnit), pUnit->nUnitGUID)) {
+      if (FindUnit(ClientSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit))) {
         return 0;
       }
 
-      if (FindUnit(ClientSideUnitHashTables[UnitGetType(pUnit)], pUnit->nUnitGUID & 0x7f, UnitGetType(pUnit), pUnit->nUnitGUID)) {
+      if (FindUnit(ClientSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit))) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c);
         exit(-1);
       }
     } else {
-      if (FindUnit(ServerSideUnitHashTables[UnitGetType(pUnit)], pUnit->nUnitGUID & 0x7f, UnitGetType(pUnit), pUnit->nUnitGUID)) {
+      if (FindUnit(ServerSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit))) {
         return 0;
       }
 
-      if (FindUnit(ServerSideUnitHashTables[UnitGetType(pUnit)], pUnit->nUnitGUID & 0x7f, UnitGetType(pUnit), pUnit->nUnitGUID)) {
+      if (FindUnit(ServerSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit))) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
         exit(-1);
       }
     }
 
     UnitSnd::MuteOrUnmuteUnitSounds(pUnit, 1);
-    uint32_t nUnitGUID = pUnit->nUnitGUID;
+    uint32_t nUnitGUID = UnitGetId(pUnit);
     eD2UnitType eUnitType = UnitGetType(pUnit);
     D2UnitStrc** ppHashTable;
     uint32_t nHashBucket;
@@ -362,7 +362,7 @@ static uint32_t InsertIntoHashTable(D2UnitStrc * pUnit) {
         break;
       }
 
-      if ((uint32_t)pNextUnit->nUnitGUID <= nUnitGUID) {
+      if ((uint32_t)UnitGetId(pNextUnit) <= nUnitGUID) {
         pUnit->pListNext = pNextUnit;
         break;
       }
@@ -1341,7 +1341,7 @@ uint32_t __fastcall SKILL_IsTargetAlliedUnit(D2UnitStrc * pUnit, int * pnSkillPa
       }
     }
 
-    BOOL bSameParty = GAME::Roster::ROSTER_CheckPlayersInSameParty(pUnit->nUnitGUID, nRosterGUID);
+    BOOL bSameParty = GAME::Roster::ROSTER_CheckPlayersInSameParty(UnitGetId(pUnit), nRosterGUID);
     return (uint32_t)(bSameParty != 0);
 }
 
@@ -1354,7 +1354,7 @@ void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pUnit) {
     }
 
     eD2UnitType eUnitType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
-    DWORD nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    DWORD nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
     D2UnitStrc* pServerUnit = D2Game::QSERVER_FindUnitInFirstActiveGame(eUnitType, nUnitGUID);
     if (!pServerUnit) {
       return;
@@ -1965,11 +1965,11 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       nUnitGUID1 = -1;
     } else {
       eUnitType1 = UnitGetType(pUnit);
-      nUnitGUID1 = pUnit->nUnitGUID;
+      nUnitGUID1 = UnitGetId(pUnit);
     }
     if (pUnit2) {
       eUnitType2 = UnitGetType(pUnit2);
-      nUnitGUID2 = pUnit2->nUnitGUID;
+      nUnitGUID2 = UnitGetId(pUnit2);
     } else {
       nUnitGUID2 = -1;
     }
@@ -2009,7 +2009,7 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
         if (pUnit2 && UnitGetType(pUnit2) == UNIT_PLAYER) {
           bIsActive = IsActive(pUnit2);
           if (bIsActive) {
-            bCheckResult = GAME::Roster::ROSTER_CheckPlayerCanLoot(nUnitGUID1, pUnit2->nUnitGUID);
+            bCheckResult = GAME::Roster::ROSTER_CheckPlayerCanLoot(nUnitGUID1, UnitGetId(pUnit2));
             if (bCheckResult) {
               return 1;
             }
@@ -2071,14 +2071,14 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
         }
       }
 
-      bCheckResult = GAME::Roster::ROSTER_CheckPlayerCanLoot(nUnitGUID1, pUnit2->nUnitGUID);
+      bCheckResult = GAME::Roster::ROSTER_CheckPlayerCanLoot(nUnitGUID1, UnitGetId(pUnit2));
       if (!bCheckResult) {
         return 0;
       }
     }
 
     check_foreign_pet:
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && (nUnitGUID2 = GAME::RosterPets::GetRosterOwnerGUID(pUnit2->nUnitGUID) , nUnitGUID2 != -1) && (nPartyFlag = SKILL_IsTargetOwnedPet(pUnit, (int*)pUnit2) , !nPartyFlag)) {
+    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && (nUnitGUID2 = GAME::RosterPets::GetRosterOwnerGUID(UnitGetId(pUnit2)) , nUnitGUID2 != -1) && (nPartyFlag = SKILL_IsTargetOwnedPet(pUnit, (int*)pUnit2) , !nPartyFlag)) {
       return 0;
     }
     return 1;
@@ -2092,7 +2092,7 @@ static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, D2UnitStrc * 
       return;
     }
 
-    while (pUnit->nUnitGUID != nUnitGUID || UnitGetType(pUnit) != eUnitType) {
+    while (UnitGetId(pUnit) != nUnitGUID || UnitGetType(pUnit) != eUnitType) {
       D2UnitStrc** ppDVar1;
       ppDVar1 = &pUnit->pListNext;
       pPrevUnit = pUnit;
@@ -2128,16 +2128,16 @@ D2_INLINE void __fastcall UNITS_RemoveFromClientHashTable(uint32_t dwUnitGUID, i
 // 1.14d mac: 000fd97e
 static D2UnitStrc * FinalizeCreation(D2UnitStrc * pUnit) {
     if (!InsertIntoHashTable(pUnit)) {
-      D2UnitStrc* pExisting = FindUnit(ServerSideUnitHashTables[UnitGetType(pUnit)], pUnit->nUnitGUID & 0x7f, UnitGetType(pUnit), pUnit->nUnitGUID);
+      D2UnitStrc* pExisting = FindUnit(ServerSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit));
       if (pExisting == pUnit) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
         exit(-1);
       }
       if (pExisting) {
         if (FlagBit_D2UnitStrc_eUnitFlags_21(pExisting)) {
-          UNITS_RemoveFromClientHashTable(pExisting->nUnitGUID, UnitGetType(pExisting));
+          UNITS_RemoveFromClientHashTable(UnitGetId(pExisting), UnitGetType(pExisting));
         } else {
-          RemoveObjectFromServerObjectTable(pExisting->nUnitGUID, UnitGetType(pExisting));
+          RemoveObjectFromServerObjectTable(UnitGetId(pExisting), UnitGetType(pExisting));
         }
 
         if (InsertIntoHashTable(pUnit)) {
@@ -2429,8 +2429,8 @@ D2UnitStrc * __fastcall UNIT_CreateMonster(D2CreateMonsterUnitStrc * pCreateData
     Engine::Gfx::GFX_SetCofDataFlags(pUnit->pGfxInfo, nPalShiftIdx);
     Engine::Gfx::GFX_SetPalShiftIndex(pUnit->pGfxInfo, nPalShiftIdx);
     pUnit = FinalizeCreation(pUnit);
-    if (GAME::RosterPets::GetSkillId(pUnit->nUnitGUID) == 7) {
-      D2RosterPetSeedStrc* pMercSeed = GAME::RosterPets::GetSeed(pUnit->nUnitGUID);
+    if (GAME::RosterPets::GetSkillId(UnitGetId(pUnit)) == 7) {
+      D2RosterPetSeedStrc* pMercSeed = GAME::RosterPets::GetSeed(UnitGetId(pUnit));
       if (pMercSeed) {
         D2MercInitArgStrc sMercInit;
         sMercInit.nSeed = pMercSeed->sSeed.nSeedLow;
@@ -2702,7 +2702,7 @@ void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
             exit(-1);
           }
 
-          CUnit::RemoveObject(pItem->nUnitGUID, UnitGetType(pItem), ServerSideUnitHashTables[UnitGetType(pItem)], pItem->nUnitGUID & 0x7f);
+          CUnit::RemoveObject(UnitGetId(pItem), UnitGetType(pItem), ServerSideUnitHashTables[UnitGetType(pItem)], UnitGetId(pItem) & 0x7f);
         } else {
           if (!D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem)) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa96);
@@ -2796,7 +2796,7 @@ void __stdcall CUNIT_UpdateClientFramesAndAI(D2UnitStrc * * pUnitHashTable) {
       D2UnitStrc* pCurUnit = pUnitHashTable[nBucketIdx];
       while (pCurUnit) {
         D2UnitStrc* pNextUnit = pCurUnit->pListNext; // steer-ok: next link saved before the frame update and AI dispatch can touch the node
-        uint32_t nUnitGUID = pCurUnit->nUnitGUID;
+        uint32_t nUnitGUID = UnitGetId(pCurUnit);
         eD2UnitType eCurUnitType = UnitGetType(pCurUnit);
         Path::CLIENT_UpdateUnitFrame(pCurUnit);
         D2UnitStrc* pUnit = CUnit::FindUnit(CUnit::ClientSideUnitHashTables[eCurUnitType], nUnitGUID & 0x7f, eCurUnitType, nUnitGUID);

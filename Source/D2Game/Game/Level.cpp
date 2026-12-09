@@ -229,7 +229,7 @@ void __fastcall GAME_SendRemoveObjectsForAdjacentRooms(D2RoomStrc * pRoom, D2Cli
       }
 
       ePlayerUnitType = UnitGetType(pPlayerUnit_lcl);
-      nPlayerGUID = pPlayerUnit_lcl->nUnitGUID;
+      nPlayerGUID = UnitGetId(pPlayerUnit_lcl);
       for (nRoomIdx = 0; nRoomIdx < nRoomCount; nRoomIdx++) {
         for (pDrlgDelete = D2Common::DUNGEON::Dungeon::GetDrlgDeleteFromRoom(ppAdjacentRooms[nRoomIdx]); pDrlgDelete; pDrlgDelete = pDrlgDelete->pNext) {
           if (pDrlgDelete->eUnitType != ePlayerUnitType || pDrlgDelete->nUnitGUID != nPlayerGUID) {

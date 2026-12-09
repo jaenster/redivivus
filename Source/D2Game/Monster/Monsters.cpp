@@ -1173,7 +1173,7 @@ static D2UnitStrc * __stdcall SERVER_SpawnMonsterInternal(int32_t nClassId, ::SG
     }
 
     Quests::QUESTS::QUEST_CheckGoldenBirdDrop(pGame, pMonster);
-    Ai::AiGeneral::AssignMinionOwner(pGame, pMonster, !pMonster ? -1 : pMonster->nUnitGUID, UNIT_MONSTER, 1, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pMonster, !pMonster ? -1 : UnitGetId(pMonster), UNIT_MONSTER, 1, 0);
     return pMonster;
 }
 
@@ -2848,7 +2848,7 @@ void __fastcall MONSTER_MissileSplitOnHit(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
     D2Common::Seed::SEED_InitDefault(&sSeed);
     D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
-    sSeed.nSeedHigh = pOwnerUnit->nUnitGUID;
+    sSeed.nSeedHigh = UnitGetId(pOwnerUnit);
     int32_t nMissileLevel = D2Common::Units::GetXPosFromDynamicPathUnit(pOwnerUnit);
     int nOwnerDirSignX = nMissileLevel - nTargetX;
     nMissileLevel = D2Common::Units::GetYPosFromDynamicPathUnit(pOwnerUnit);
@@ -3015,7 +3015,7 @@ void __fastcall MONSTER_HandleMinionDeath(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
     D2UnitStrc* pUnit_00 = Ai::AiGeneral::GetOwnerUnit(pUnit);
     if (pUnit_00 && UnitGetType(pUnit_00) == UNIT_PLAYER) {
-      PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit_00, !pUnit ? -1 : pUnit->nUnitGUID, 1);
+      PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit_00, !pUnit ? -1 : UnitGetId(pUnit), 1);
       return;
     }
 

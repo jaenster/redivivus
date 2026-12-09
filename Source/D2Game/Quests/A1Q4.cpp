@@ -296,13 +296,13 @@ void __fastcall Q04_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 
     BOOL bRewardAwaits = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_RewardAwaits);
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
-    if (nTargetClassId == 0x109 && !QUESTGUID_SearchForValueInIntArray32(&pA1Q4Data->sQuestGUID2, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID) && bJustCompleted) {
+    if (nTargetClassId == 0x109 && !QUESTGUID_SearchForValueInIntArray32(&pA1Q4Data->sQuestGUID2, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer)) && bJustCompleted) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x109, 5);
       return;
     }
     if (bRewardAwaits) {
       if (nTargetClassId == 0x109) {
-        if (QUESTGUID_SearchForValueInIntArray32(&pA1Q4Data->sQuestGUID2, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID)) {
+        if (QUESTGUID_SearchForValueInIntArray32(&pA1Q4Data->sQuestGUID2, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer))) {
           AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x109, 7);
           return;
         }
@@ -314,15 +314,15 @@ void __fastcall Q04_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 5);
       return;
     }
-    if (QUESTGUID_SearchForValueInIntArray32(&pA1Q4Data->sQuestGUID1, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID) == 1) {
+    if (QUESTGUID_SearchForValueInIntArray32(&pA1Q4Data->sQuestGUID1, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer)) == 1) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 6);
       return;
     }
-    if (QUEST_HasPlayerParticipated(pQuestData, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID) == 1 && nTargetClassId == 0x109 && !QUESTGUID_SearchForValueInIntArray32(&pA1Q4Data->sQuestGUID2, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID)) {
+    if (QUEST_HasPlayerParticipated(pQuestData, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer)) == 1 && nTargetClassId == 0x109 && !QUESTGUID_SearchForValueInIntArray32(&pA1Q4Data->sQuestGUID2, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer))) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 5);
       return;
     }
-    if (QUEST_HasPlayerParticipated(pQuestData, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID) == 1) {
+    if (QUEST_HasPlayerParticipated(pQuestData, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer)) == 1) {
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_CannotCompleteQuestInGame)) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 8);
         return;
@@ -533,7 +533,7 @@ BOOL __fastcall Q04_MarkCannotComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheSearchForCain, QUESTSTATE_CannotCompleteQuestInGame);
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
     D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4; // steer-ok: the original loads pA1Q4 before the pUnit test of the GUID argument
-    QUESTGUID_AddPlayerToList(&pA1Q4Data->sQuestGUID1, !pUnit ? -1 : pUnit->nUnitGUID);
+    QUESTGUID_AddPlayerToList(&pA1Q4Data->sQuestGUID1, !pUnit ? -1 : UnitGetId(pUnit));
     return 0;
 }
 
@@ -622,11 +622,11 @@ void __fastcall Q04_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2
     if (!pQuestArgs->pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
     }
 
     QUESTGUID_RemovePlayerFromList(&pDVar1->sQuestGUID1, nPlayerGUID);
-    QUESTGUID_RemovePlayerFromList(&pDVar1->sQuestGUID2, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&pDVar1->sQuestGUID2, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // A1Q4 — Q04_SpawnTristramPortal: opens the red Tristram portal at the Cairn Stones.
@@ -748,7 +748,7 @@ void __fastcall RollStonesOrder(D2QuestDataA1Q4Strc * pQuestSpecificData) {
 void __fastcall Q04_SetRescueTrigger(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     D2QuestDataA1Q4Strc* pA1Q4Data = pQuestData->pQuestSpecificData.pA1Q4;
     pA1Q4Data->sSub.bRescueArmed = true;
-    pA1Q4Data->sSub.nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    pA1Q4Data->sSub.nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
 }
 
 // A1Q4 — Q04_ActiveFilter (fpActiveFilter): decides whether an NPC shows the quest
@@ -795,7 +795,7 @@ bool __fastcall Q04_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
         if (!pUnit) {
           nPlayerGUID = -1;
         } else {
-          nPlayerGUID = pUnit->nUnitGUID;
+          nPlayerGUID = UnitGetId(pUnit);
         }
 
         bCompleted = QUESTGUID_SearchForValueInIntArray32(&pA1Q4Data->sQuestGUID1, nPlayerGUID);
@@ -805,7 +805,7 @@ bool __fastcall Q04_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
         if (!pUnit) {
           iValue = -1;
         } else {
-          iValue = pUnit->nUnitGUID;
+          iValue = UnitGetId(pUnit);
         }
 
         /* Check if the character GUID is in the specific Q data buffer with an offset
@@ -1043,7 +1043,7 @@ BOOL __fastcall OBJOP_A1Q4_OpenCainGibbet(D2ObjectOperateFnArg * pOperation) {
           if (!pOperation->pAttacker) {
             nAttackerGUID = -1;
           } else {
-            nAttackerGUID = pOperation->pAttacker->nUnitGUID;
+            nAttackerGUID = UnitGetId(pOperation->pAttacker);
           }
 
           pA1Q4Data->sSub.nPlayerGUID = nAttackerGUID;
@@ -1269,7 +1269,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
     if (!pRoomListEnd) {
       nStoneIdx = -1;
     } else {
-      nStoneIdx = pRoomListEnd->nUnitGUID;
+      nStoneIdx = UnitGetId(pRoomListEnd);
     }
 
     *(int32_t*)(pSubData->aStones + ((uint32_t)pSubData->nStoneIndex * 2 + 8)) = nStoneIdx;
@@ -1644,7 +1644,7 @@ void __fastcall Q04_InitializeCainGibbetObject(D2QuestDataStrc * pQuestData, D2O
     D2QuestDataA1Q4Strc* nQuestSpecific = pQuestData->pQuestSpecificData.pA1Q4;
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, nQuestSpecific->sSub.nCairnAnimState);
     nQuestSpecific->sSub.bCairnStonesObjectSaved = '\x01';
-    nQuestSpecific->sSub.nCairnStonesObjectGUID = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+    nQuestSpecific->sSub.nCairnStonesObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
 }
 
 // A1Q4 — Q04_RemovePlayerFromList (per-player iterate callback): removes a player
@@ -1653,7 +1653,7 @@ void __fastcall Q04_InitializeCainGibbetObject(D2QuestDataStrc * pQuestData, D2O
 void __fastcall Q04_RemovePlayerFromList(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
     D2QuestDataA1Q4Strc* t2_c0 = pQuestData->pQuestSpecificData.pA1Q4;
-    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID1, !pUnit ? -1 : pUnit->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID1, !pUnit ? -1 : UnitGetId(pUnit));
 }
 
 // A1Q4 — Objects_InitFn54: init callback for the Cain-cage object. Records its GUID
@@ -1672,7 +1672,7 @@ void __fastcall Objects_InitFn54_CainStartPosition(D2ObjectInitFnArg * pInitArg)
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pQuestData->sSub.nCainSpawnObjectGUID = nObjectGUID;
@@ -1856,7 +1856,7 @@ BOOL __fastcall Q04_SpawnCainCage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2UnitStrc* pCageUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pDVar2->ptCainPos.x, pDVar2->ptCainPos.y, pGame, pSpawnRoom, 1, 1, 0);
     if (pCageUnit) {
       *(uint8_t*)((intptr_t)&pDVar2->sSub.field_0x7C + 1) = 1;
-      pDVar2->nCainPortalGUID = pCageUnit->nUnitGUID;
+      pDVar2->nCainPortalGUID = UnitGetId(pCageUnit);
     }
 
     return 1;
@@ -1954,7 +1954,7 @@ void __fastcall Q04_InitializeTristramObjects(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     *(uint8_t*)((intptr_t)&pDVar1->sSub.field_0x7C + 2) = 1;
-    pDVar1->nCageObjectGUID = pFoundUnit->nUnitGUID;
+    pDVar1->nCageObjectGUID = UnitGetId(pFoundUnit);
 }
 
 // A1Q4 — Q04_SetTristramActiveFlag: sets the quest sub-struct "Tristram active"
@@ -2135,7 +2135,7 @@ void __fastcall Q04_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       if (!pQuestArgs->pPlayer) {
         nPlayerGUID = -1;
       } else {
-        nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+        nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
       }
 
       QUESTGUID_RemovePlayerFromList(&pA1Q4Sub->sQuestGUID1, nPlayerGUID);

@@ -199,7 +199,7 @@ BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUn
     }
 
     eState = gaSetItemBonusStates[nFreeSlot];
-    pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(pUnit->pMemory, 0, 0, UnitGetType(pUnit2), pUnit2->nUnitGUID);
+    pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(pUnit->pMemory, 0, 0, UnitGetType(pUnit2), UnitGetId(pUnit2));
     Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatList, 1);
     Stats::StatsEx::SetState(pStatList, eState);
     apply_or_remove_set_bonus:

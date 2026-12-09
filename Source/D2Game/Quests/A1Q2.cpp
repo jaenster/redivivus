@@ -180,7 +180,7 @@ void __fastcall Q02_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     if (!pQuestArgs->pPlayer) {
       nLine = -1;
     } else {
-      nLine = pQuestArgs->pPlayer->nUnitGUID;
+      nLine = UnitGetId(pQuestArgs->pPlayer);
     }
 
     QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nLine);
@@ -214,7 +214,7 @@ void __fastcall Q02_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pPlayer) {
       nPlayerId = -1;
     } else {
-      nPlayerId = pQuestArgs->pPlayer->nUnitGUID;
+      nPlayerId = UnitGetId(pQuestArgs->pPlayer);
     }
 
     bQuestState1 = QUEST_HasPlayerParticipated(pQuestData, nPlayerId);
@@ -248,7 +248,7 @@ uint8_t __fastcall Q02_TimerNotifyCompletion(::SGAMEDATA * pGame, D2QuestDataStr
 // (QUESTGUID_RemovePlayerFromList); uses -1 when no player unit is present.
 // 1.14d mac: 00218cc4
 void __fastcall Q02_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // A1Q2 reward-eligibility setter (Sisters' Burial Grounds), iterated over players
@@ -443,7 +443,7 @@ void __fastcall Q02_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     if (!pQuestArgs->pTarget) {
       nTargetGUID = -1;
     } else {
-      nTargetGUID = pQuestArgs->pTarget->nUnitGUID;
+      nTargetGUID = UnitGetId(pQuestArgs->pTarget);
     }
 
     pQuestSpecific->nBloodRavenGUID = nTargetGUID;

@@ -783,7 +783,7 @@ int32_t __fastcall MISSILE_CltHitFn40_HealingBolt(D2UnitStrc * pUnit, D2UnitStrc
       return 0;
     }
 
-    DWORD nRosterOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(pTarget->nUnitGUID);
+    DWORD nRosterOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(UnitGetId(pTarget));
     return nRosterOwnerGUID == GetGUIDInline(pOwner);
 }
 
@@ -885,11 +885,11 @@ void __fastcall MISSILE_RemoveClientSide(D2UnitStrc * pUnit) {
       Draw::LightMap::LIGHTMAP_ValidateAndReset(pLightMap);
     }
     if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
-      CUnit::UNITS_RemoveFromClientHashTable(pUnit->nUnitGUID, UnitGetType(pUnit));
+      CUnit::UNITS_RemoveFromClientHashTable(UnitGetId(pUnit), UnitGetType(pUnit));
       return;
     }
 
-    CUnit::RemoveObjectFromServerObjectTable(pUnit->nUnitGUID, UnitGetType(pUnit));
+    CUnit::RemoveObjectFromServerObjectTable(UnitGetId(pUnit), UnitGetType(pUnit));
 }
 
 // Computes and stores the pierce count for missile pUnit against target pUnit2 (player or monster only). Checks MissilesTxt pierce flag (bit 2); if set, sums UNITSTAT_skill_pierce + UNITSTAT_item_pierce on the target, then runs a seeded RNG loop (up to 4 iterations) comparing random%100 against pierce chance to count successful pierces. Writes the result to missile's UNITSTAT_pierce_idx stat. Uses UNITSTAT_pierce_idx on the target as the RNG seed index for non-local players.
@@ -1092,7 +1092,7 @@ D2UnitStrc * __fastcall MakeMissile(D2SkillArgStrc * pSkillArg) {
 
     D2DynamicPathStrc* pDynamicPath = pMissile->pPath.pDynamicPath;
     if (!pDynamicPath) {
-      CUnit::UNITS_RemoveFromClientHashTable(pMissile->nUnitGUID, UnitGetType(pMissile));
+      CUnit::UNITS_RemoveFromClientHashTable(UnitGetId(pMissile), UnitGetType(pMissile));
       return nullptr;
     }
 
@@ -4821,7 +4821,7 @@ D2UnitStrc * __fastcall MISSILE_ClientHitExplode(D2UnitStrc * pUnit, D2UnitStrc 
       if (nPierceResult & 1) {
         const uint32_t bClientOnly = FlagBit_D2UnitStrc_eUnitFlags_21(pUnit); // steer-ok: the original reads the flag before the type and GUID
         const eD2UnitType eUnitType = UnitGetType(pUnit);
-        const uint32_t nUnitGUID = pUnit->nUnitGUID;
+        const uint32_t nUnitGUID = UnitGetId(pUnit);
         if (bClientOnly) {
           CUnit::UNITS_RemoveFromClientHashTable(nUnitGUID, eUnitType);
         } else {
@@ -6431,7 +6431,7 @@ void __fastcall MISSILE_CltDoFn44_Distraction(D2UnitStrc * pUnit) {
       }
     }
 
-    CUnit::UNITS_RemoveFromClientHashTable(!pUnit ? -1 : pUnit->nUnitGUID, !pUnit ? UNIT_COUNT : UnitGetType(pUnit));
+    CUnit::UNITS_RemoveFromClientHashTable(!pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit));
 }
 
 // 1.14d mac: 0010c876
@@ -6501,7 +6501,7 @@ void __fastcall MISSILE_CltDoFn46_LightningTrailingJavelin(D2UnitStrc * pUnit) {
       }
     }
 
-    CUnit::UNITS_RemoveFromClientHashTable(!pUnit ? -1 : pUnit->nUnitGUID, !pUnit ? UNIT_COUNT : UnitGetType(pUnit));
+    CUnit::UNITS_RemoveFromClientHashTable(!pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit));
 }
 
 // 1.14d mac: 0010cae5
@@ -7855,7 +7855,7 @@ void __fastcall MISSILE_CltDoFn65_BaalFxSpirit(D2UnitStrc * pUnit) {
       } else if (nState == 1) {
         int nDeltaX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit) - D2Common::Units::GetXPosFromDynamicPathUnit(pTargetMissile);
         int nDeltaY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit) - D2Common::Units::GetYPosFromDynamicPathUnit(pTargetMissile);
-        if (pUnit->nUnitGUID & 2) {
+        if (UnitGetId(pUnit) & 2) {
           nDeltaX = -nDeltaX;
           nDeltaY = -nDeltaY;
         }

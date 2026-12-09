@@ -887,7 +887,7 @@ void __stdcall MONSTER_SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId 
     D2SeedStrc sSeed;
     D2Common::Seed::SEED_InitDefault(&sSeed);
     D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
-    sSeed.nSeedHigh = pUnit->nUnitGUID;
+    sSeed.nSeedHigh = UnitGetId(pUnit);
     for (int nCount = pMonStatsTxt->aip[2][GAME::Game::GetDificulity()]; nCount > 0; nCount--) {
       if (D2_SeedRoll(&sSeed) & 1) {
         nOffsetX = -nOffsetX;

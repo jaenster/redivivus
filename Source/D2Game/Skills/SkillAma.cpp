@@ -308,7 +308,7 @@ BOOL __fastcall SKILLAMA_SrvStFn37_MultiStrike(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pTarget) {
       nStoredGUID = -1;
     } else {
-      nStoredGUID = pTarget->nUnitGUID;
+      nStoredGUID = UnitGetId(pTarget);
     }
 
     D2Common::Skills::SKILL_SetParam3(pSkill, nStoredGUID);
@@ -804,7 +804,7 @@ BOOL __fastcall Skills_SrvDoFunc_013_MultiHitAttack(::SGAMEDATA * pGame, D2UnitS
         if (!pNextTarget) {
           nHitResult = -1;
         } else {
-          nHitResult = pNextTarget->nUnitGUID;
+          nHitResult = UnitGetId(pNextTarget);
         }
 
         pNextTarget = SkillsServer::SKILLS_FindNextUnitInAreaByGUID(pGame, pUnit, 0, 0, nMeleeSearchRange, 0x20003, nHitResult, nullptr);
@@ -839,7 +839,7 @@ BOOL __fastcall Skills_SrvDoFunc_014_LightningStrike(::SGAMEDATA * pGame, D2Unit
 
     UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
     int32_t nSearchRadius = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-    uint32_t nAfterGUID = pTarget->nUnitGUID;
+    uint32_t nAfterGUID = UnitGetId(pTarget);
     eD2UnitType eUnitType = UnitGetType(pTarget);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
       nTargetY = pTarget->pPath.pStaticPath->nPosY;

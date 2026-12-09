@@ -114,7 +114,7 @@ void __fastcall PARTYSCREEN_SetCorpseLootPermission(::SGAMEDATA * pGame, D2UnitS
     if (!pUnit) {
       bIsConnected = -1;
     } else {
-      bIsConnected = pUnit->nUnitGUID;
+      bIsConnected = UnitGetId(pUnit);
     }
 
     SendPlayerEvent(UNIT::SUnit::SUNIT_GetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x65), bIsConnected, nPartyEventCode);
@@ -149,11 +149,11 @@ void __fastcall PARTYSCREEN_UpdateSquelchRelation(::SGAMEDATA * pGame, D2UnitStr
 // 1.14d mac: 001f6be0
 static void RefreshPlayerStatus(D2UnitStrc * pUnit1, D2UnitStrc * pUnit2) {
     int nUnit2GUID;
-    int nUnit1GUID = !pUnit1 ? -1 : pUnit1->nUnitGUID;
+    int nUnit1GUID = !pUnit1 ? -1 : UnitGetId(pUnit1);
     if (!pUnit2) {
       nUnit2GUID = -1;
     } else {
-      nUnit2GUID = pUnit2->nUnitGUID;
+      nUnit2GUID = UnitGetId(pUnit2);
     }
     if (nUnit1GUID == nUnit2GUID) {
       return;
@@ -194,7 +194,7 @@ void __fastcall AssignPlayerToParty(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2P
         if (!pOtherUnit) {
           pUnitGid = -1;
         } else {
-          pUnitGid = pOtherUnit->nUnitGUID;
+          pUnitGid = UnitGetId(pOtherUnit);
         }
 
         SendPlayerEvent(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xb7), pUnitGid, '\a');
@@ -235,7 +235,7 @@ void __fastcall PARTYSCREEN_AcceptPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     UNIT::PlayerList::PARTY_RefreshPlayerListRelationships(pGame, pUnit);
-    SendPlayerEvent(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xe9), !pInvitee ? -1 : pInvitee->nUnitGUID, '\b');
+    SendPlayerEvent(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0xe9), !pInvitee ? -1 : UnitGetId(pInvitee), '\b');
     __frame0_t __frame0;
     memset(&__frame0, 0, sizeof(__frame0));
     __frame0.nPartyId = nPartyId;
@@ -275,7 +275,7 @@ void __fastcall PARTYSCREEN_CancelPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * 
       if (!pUnit) {
         nInviterGUID = -1;
       } else {
-        nInviterGUID = pUnit->nUnitGUID;
+        nInviterGUID = UnitGetId(pUnit);
       }
 
       SendPlayerEvent(UNIT::SUnit::SUNIT_GetClient(pInvitee, ".\\PLAYER\\PartyScreen.cpp", 0x112), nInviterGUID, '\x06');
@@ -304,7 +304,7 @@ void __fastcall PARTYSCREEN_SendPartyInvite(::SGAMEDATA * pGame, D2UnitStrc * pU
       if (!pUnit) {
         nInviterGUID = -1;
       } else {
-        nInviterGUID = pUnit->nUnitGUID;
+        nInviterGUID = UnitGetId(pUnit);
       }
 
       SendPlayerEvent(UNIT::SUnit::SUNIT_GetClient(pTarget, ".\\PLAYER\\PartyScreen.cpp", 0x132), nInviterGUID, '\x05');
@@ -323,7 +323,7 @@ void __fastcall PARTY_SendPlayerLeftEvent(::SGAMEDATA * dwUnused, D2UnitStrc * p
     if (!pOther) {
       nOtherGUID = -1;
     } else {
-      nOtherGUID = pOther->nUnitGUID;
+      nOtherGUID = UnitGetId(pOther);
     }
 
     SendPlayerEvent(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x143), nOtherGUID, '\t');
@@ -375,7 +375,7 @@ void __fastcall PARTYSCREEN_SetHostileForPlayer(::SGAMEDATA * pGame, D2UnitStrc 
     if (!pTarget) {
       nTargetGUID = -1;
     } else {
-      nTargetGUID = pTarget->nUnitGUID;
+      nTargetGUID = UnitGetId(pTarget);
     }
 
     SendPlayerEvent(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x187), nTargetGUID, '\x03');
@@ -391,7 +391,7 @@ static void __stdcall PARTYSCREEN_SetHostileWithParty(::SGAMEDATA * pGame, D2Uni
       if (!pUnit2) {
         nUnitGUID = -1;
       } else {
-        nUnitGUID = pUnit2->nUnitGUID;
+        nUnitGUID = UnitGetId(pUnit2);
       }
 
       SendPlayerEvent(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PartyScreen.cpp", 0x19c), nUnitGUID, '\x03');

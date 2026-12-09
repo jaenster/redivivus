@@ -3169,7 +3169,7 @@ int32_t __fastcall UI_GetMonsterHpBarValue(D2UnitStrc * pUnit) {
         bInteractable = FALSE;
       }
 
-      const int32_t nPetHpPercent = GAME::RosterPets::GetRosterPerHPPercent(pUnit->nUnitGUID);
+      const int32_t nPetHpPercent = GAME::RosterPets::GetRosterPerHPPercent(UnitGetId(pUnit));
       int32_t nBarValue;
       if (!bInteractable && nPetHpPercent > 0) {
         nBarValue = min(max((nPetHpPercent << 7) / 100, 2), 0x80);
@@ -3386,21 +3386,21 @@ static void __stdcall UI_FormatPlayerNameAndStatus(D2UnitStrc * pUnit, uint16_t 
       return;
     }
 
-    nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
     int32_t nHpPercent = GAME::Roster::GetRosterPlayerHpPercent(nUnitGUID);
     *pnHpBarValue = (nHpPercent << 7) / 100;
     *pbIsPartied = 0;
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
 
     D2UnitStrc* pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayerUnit_lcl) {
       nRoster1GUID = -1;
     } else {
-      nRoster1GUID = pPlayerUnit_lcl->nUnitGUID;
+      nRoster1GUID = UnitGetId(pPlayerUnit_lcl);
     }
 
     nLangCode = GAME::Roster::CheckRostersArePartied(nRoster1GUID, nUnitGUID);
@@ -3439,7 +3439,7 @@ static void __stdcall UI_ShowMonsterNameBar(int32_t bStoreMode, D2UnitStrc * pUn
 
 static uint32_t __stdcall UI_GetRosterPlayerInfoForDisplay(uint16_t * wszText, int * pnHpBarValue, D2UnitStrc * pPetEntry, int32_t * pbIsPartied) {
     int nRoster1GUID;
-    DWORD nOwnerGUID = !pPetEntry ? -1 : pPetEntry->nUnitGUID;
+    DWORD nOwnerGUID = !pPetEntry ? -1 : UnitGetId(pPetEntry);
     DWORD nRosterGUID = GAME::RosterPets::GetRosterOwnerGUID(nOwnerGUID);
     if (nRosterGUID == -1) {
       return 0;
@@ -3461,7 +3461,7 @@ static uint32_t __stdcall UI_GetRosterPlayerInfoForDisplay(uint16_t * wszText, i
     if (!pPlayerUnit_lcl) {
       nRoster1GUID = -1;
     } else {
-      nRoster1GUID = pPlayerUnit_lcl->nUnitGUID;
+      nRoster1GUID = UnitGetId(pPlayerUnit_lcl);
     }
 
     uint32_t bIsPartied = GAME::Roster::CheckRostersArePartied(nRoster1GUID, nRosterGUID);
@@ -4089,7 +4089,7 @@ void __stdcall UI_DrawArenaKillCount() {
       return;
     }
 
-    D2RosterStrc* pRoster = GAME::Roster::GetRosterByGUID(pPlayer->nUnitGUID);
+    D2RosterStrc* pRoster = GAME::Roster::GetRosterByGUID(UnitGetId(pPlayer));
     if (!pRoster) {
       return;
     }
@@ -4240,7 +4240,7 @@ void __stdcall UI_DropCursorItemOnGround() {
       return;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, pCursorItem_lcl->nUnitGUID, pCursorItem_lcl->nUnitGUID);
+    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x27, UnitGetId(pCursorItem_lcl), UnitGetId(pCursorItem_lcl));
 }
 
 void __stdcall UI_CloseCurrentDialog() {
@@ -4354,7 +4354,7 @@ int UI_GoldDialogConfirmCallback() {
       if (!pPlayer) {
         nPlayerGUID = -1;
       } else {
-        nPlayerGUID = pPlayer->nUnitGUID;
+        nPlayerGUID = UnitGetId(pPlayer);
       }
 
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x50, nPlayerGUID, gnGoldDialogTransactionMode);
@@ -4926,7 +4926,7 @@ void __fastcall DRAW_UnitUnderMouse(D2UnitStrc * pUnit) {
           D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, CLIENT_GetLevelNameByLevelId((eD2LevelId)pUnit->pUnitData.pUnitDataObject->nShrineId));
           if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER && eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER_UNCAPPED) {
             char szOwner[0x80];
-            char* pszOwnerName = GAME::Roster::GetPortalOwnerName(pUnit->nUnitGUID);
+            char* pszOwnerName = GAME::Roster::GetPortalOwnerName(UnitGetId(pUnit));
             if (pszOwnerName) {
               sprintf(szOwner, " (%s) ", pszOwnerName);
               D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszPortalOwner, szOwner, 0x80);

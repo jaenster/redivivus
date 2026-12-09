@@ -943,7 +943,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x21_SETSKILLLEVEL(D2ClientStrc * pClient, 
     packet.bRemove = bRemove;
     packet.skill = (uint16_t)eSkill;
     packet.packetId = 0x21;
-    packet.unitId = pUnit->nUnitGUID;
+    packet.unitId = UnitGetId(pUnit);
     packet.nBaseAmount = nBaseAmount;
     int32_t nLevelBonus = D2Common::Skills::GetSkillBonus(pUnit, (uint16_t)eSkill);
     packet.nLevelBonus = (uint8_t)nLevelBonus;
@@ -1131,7 +1131,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x5B_PlayerJoin(D2ClientStrc * pClient, D2U
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
 
     packet.nPlayerGUID = nUnitGUID;
@@ -1347,7 +1347,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo(D2
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
       tPacket7F.nUnitType = 1;
     }
-    tPacket7F.nUnitGUID = pUnit->nUnitGUID;
+    tPacket7F.nUnitGUID = UnitGetId(pUnit);
     tPacket7F.nUnitLife = (uint16_t)nLifePercentage;
     if (nLifePercentage >= 0xffff) {
       tPacket7F.nUnitLife = 0xffff;
@@ -1366,7 +1366,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo(D2
       D2GSPacketSrv0x90 tPacket90;
       memset(&tPacket90, 0, sizeof(tPacket90));
       tPacket90.nPacketId = 0x90;
-      tPacket90.nPlayerGUID = pUnit->nUnitGUID;
+      tPacket90.nPlayerGUID = UnitGetId(pUnit);
       tPacket90.nPlayerX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       tPacket90.nPlayerY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       SCMD_QueuePacketForClient(pClient, (uint8_t*)&tPacket90, sizeof(tPacket90));
@@ -1385,7 +1385,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX(D2ClientStrc * pClient, D2U
     if (!pItem) {
       nItemGUIDValue = -1;
     } else {
-      nItemGUIDValue = pItem->nUnitGUID;
+      nItemGUIDValue = UnitGetId(pItem);
     }
 
     sPacket.nItemGUID = nItemGUIDValue;
@@ -1399,7 +1399,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x9D_ITEMUNITEX(D2ClientStrc * pClient, D2U
     if (!pUnit) {
       nOwnerGUID = -1;
     } else {
-      nOwnerGUID = pUnit->nUnitGUID;
+      nOwnerGUID = UnitGetId(pUnit);
     }
 
     sPacket.nOwnerGUID = nOwnerGUID;
@@ -1474,7 +1474,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(D2ClientStrc * pClient
     if (!pUnit) {
       dwUnitGUID = -1;
     } else {
-      dwUnitGUID = pUnit->nUnitGUID;
+      dwUnitGUID = UnitGetId(pUnit);
     }
 
     Server::ServerCmd::WriteValueBySize(&bitBuf, dwUnitGUID);
@@ -1503,11 +1503,11 @@ void __fastcall NET_D2GS_SERVER_Send_0x3F_SETSPELLICON(D2ClientStrc * pClient, D
     tPacket.nPacketId = 0x3f;
     if (bUseUnitGUID) {
       tPacket.nItemSlot = 0xff;
-      tPacket.nUnitGUID = pUnit ? pUnit->nUnitGUID : 0;
+      tPacket.nUnitGUID = pUnit ? UnitGetId(pUnit) : 0;
     } else {
       tPacket.nItemSlot = nItemSlot;
       if (pUnit) {
-        tPacket.nUnitGUID = pUnit->nUnitGUID;
+        tPacket.nUnitGUID = UnitGetId(pUnit);
       }
     }
 
@@ -1523,7 +1523,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x40_ITEMSETFLAG(D2ClientStrc * pClient, D2
     if (!pTargetUnit) {
       dwItemGUID = -1;
     } else {
-      dwItemGUID = pTargetUnit->nUnitGUID;
+      dwItemGUID = UnitGetId(pTargetUnit);
     }
 
     sPacket.dwItemGUID = dwItemGUID;
@@ -1551,7 +1551,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM(D2ClientStrc * pClient
     if (!pUnit) {
       nGuid = -1;
     } else {
-      nGuid = pUnit->nUnitGUID;
+      nGuid = UnitGetId(pUnit);
     }
     aPacket.dwUnitGUID = nGuid;
 
@@ -1581,7 +1581,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x47_ITEMUPDATEMODIFIERS(D2ClientStrc * pCl
     if (!pUnit) {
       nGuid = -1;
     } else {
-      nGuid = pUnit->nUnitGUID;
+      nGuid = UnitGetId(pUnit);
     }
     sPacket.nUnitGUID = nGuid;
 
@@ -1604,7 +1604,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x48_ITEMUPDATEREQUIREMENTSMET(D2ClientStrc
     if (!pUnit) {
       nGuid = -1;
     } else {
-      nGuid = pUnit->nUnitGUID;
+      nGuid = UnitGetId(pUnit);
     }
     sPacket.nUnitGUID = nGuid;
 
@@ -1628,14 +1628,14 @@ void __fastcall NET_D2GS_SERVER_Send_0x7D_SETITEMBROKEN(D2ClientStrc * pClient, 
     if (!pUnit) {
       dwOwnerGUID = -1;
     } else {
-      dwOwnerGUID = pUnit->nUnitGUID;
+      dwOwnerGUID = UnitGetId(pUnit);
     }
     aPacket.dwOwnerGUID = dwOwnerGUID;
     uint32_t dwItemGUID;
     if (!pItemUnit) {
       dwItemGUID = -1;
     } else {
-      dwItemGUID = pItemUnit->nUnitGUID;
+      dwItemGUID = UnitGetId(pItemUnit);
     }
     aPacket.dwItemGUID = dwItemGUID;
     aPacket.dwItemState = dwFlags;
@@ -1837,7 +1837,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x60_SETWARPDEST(D2ClientStrc * pClient, D2
     aPacket.nPacketId = '`';
     aPacket.nPortalFlags = D2Common::Units::GetObjectPortalFlags(pUnit);
     aPacket.nParam2 = pUnit->pUnitData.pUnitDataObject->nShrineId;
-    aPacket.dwUnitGUID = pUnit->nUnitGUID;
+    aPacket.dwUnitGUID = UnitGetId(pUnit);
     SCMD_QueuePacketForClient(pClient, &aPacket.nPacketId, 7);
 }
 
@@ -1890,7 +1890,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY(D2ClientStrc * pClient, 
     if (!pOwnerUnit) {
       dwPlayerGUIDValue = -1;
     } else {
-      dwPlayerGUIDValue = pOwnerUnit->nUnitGUID;
+      dwPlayerGUIDValue = UnitGetId(pOwnerUnit);
     }
 
     aPacket.dwPlayerGUID = dwPlayerGUIDValue;
@@ -1898,7 +1898,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY(D2ClientStrc * pClient, 
     if (!pCorpseUnit) {
       dwCorpseGUIDValue = -1;
     } else {
-      dwCorpseGUIDValue = pCorpseUnit->nUnitGUID;
+      dwCorpseGUIDValue = UnitGetId(pCorpseUnit);
     }
 
     aPacket.dwCorpseGUID = dwCorpseGUIDValue;
@@ -1916,7 +1916,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x75_UPDATEROSTER(D2UnitStrc * pUnit, D2Uni
     if (!pTargetUnit) {
       nGUID = -1;
     } else {
-      nGUID = pTargetUnit->nUnitGUID;
+      nGUID = UnitGetId(pTargetUnit);
     }
 
     aPacket.dwUnitGUID = nGUID;
@@ -1958,7 +1958,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x82_PortalOwnership(::SGAMEDATA * pGame, D
       pUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, nOwnerGUID);
       if (pUnit) {
         Storm::Source::SSTR::SStrCopy((char*)(aPacket + 5), D2Common::Units::GetPlayerData(pUnit)->szCharName, 0x10);
-        *(uint32_t*)((char*)&aPacket + 1) = pUnit->nUnitGUID;
+        *(uint32_t*)((char*)&aPacket + 1) = UnitGetId(pUnit);
         *(uint32_t*)((char*)&aPacket + 21) = dwPortalObjGUID;
         *(uint32_t*)((char*)&aPacket + 25) = dwPortalGUIDArg;
         SCMD_QueuePacketForClient(pClient, aPacket, 0x1d);
@@ -2050,7 +2050,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x8D_AssignPlayerToParty_Sender(::SGAMEDATA
     if (!pUnit) {
       nUnitGUIDValue = -1;
     } else {
-      nUnitGUIDValue = pUnit->nUnitGUID;
+      nUnitGUIDValue = UnitGetId(pUnit);
     }
 
     sPacket.nUnitGUID = nUnitGUIDValue;
@@ -2067,7 +2067,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY(D2UnitStrc * pUnit, D2Unit
     if (!pUnit2) {
       nUnitGUIDValue = -1;
     } else {
-      nUnitGUIDValue = pUnit2->nUnitGUID;
+      nUnitGUIDValue = UnitGetId(pUnit2);
     }
 
     aPacket.nUnitGUID = nUnitGUIDValue;
@@ -2262,7 +2262,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
 
     D2GSPacketSrv0xAC tPacket;
     tPacket.nPacketId = 0xac;
-    tPacket.nUnitGUID = pUnit->nUnitGUID;
+    tPacket.nUnitGUID = UnitGetId(pUnit);
     tPacket.nClassId = (uint16_t)D2Common::Units::GetClassIdInline(pUnit);
     int nPosX;
     switch ((int)UnitGetType(pUnit)) {
@@ -2351,7 +2351,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
       D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
       if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER && PLAYER::PlayerPets::GetOwnersPetType(pOwner, tPacket.nUnitGUID) == 7) {
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, pOwner->nUnitGUID, 32);
+        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, UnitGetId(pOwner), 32);
       } else {
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
       }
@@ -2540,7 +2540,7 @@ void __fastcall NET_D2GS_SERVER_Send_0x9C_ITEMEX(D2ClientStrc * pClient, D2UnitS
       if (!pUnit) {
         nItemGUIDValue = -1;
       } else {
-        nItemGUIDValue = pUnit->nUnitGUID;
+        nItemGUIDValue = UnitGetId(pUnit);
       }
 
       sPacket.nItemGUID = nItemGUIDValue;

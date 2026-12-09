@@ -1211,7 +1211,7 @@ bool __fastcall OBJECT_ClientFn_RemoveWhenPlayerFar(D2UnitStrc * pUnit) {
       pTarget = Player::GetPlayerUnit_UI();
       nDistance = D2Common::Collision::GetCollisionDistance(pUnit, pTarget);
       if (nDistance > 0x19) {
-        CUnit::UNITS_RemoveFromClientHashTable(pUnit->nUnitGUID, 2);
+        CUnit::UNITS_RemoveFromClientHashTable(UnitGetId(pUnit), 2);
         return false;
       }
     }
@@ -1246,7 +1246,7 @@ bool __fastcall OBJECT_ClientFn_RiteOfPassageAncients(D2UnitStrc * pUnit) {
             D2Common::PATH::DynamicPath::ZeroPathPointsSize(pPlayer->pPath.pDynamicPath);
           }
 
-          UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pPlayer, 2, pUnit->nUnitGUID, 0);
+          UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pPlayer, 2, UnitGetId(pUnit), 0);
           D2Common::Units::ChangeAnimMode(pUnit, 2);
           Engine::Gfx::GFX_LoadUnitModeCof(pUnit, 0);
         }

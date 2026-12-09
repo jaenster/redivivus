@@ -302,7 +302,7 @@ void __fastcall Q10_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       case 0x153:
         D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_RewardAwaits);
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Step0x03);
-        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Step0x10);
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Step0x04);
         D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Step0x06);
@@ -344,7 +344,7 @@ void __fastcall Q10_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
         if (!pQuestArgs->pPlayer) {
           nPlayerGUID = -1;
         } else {
-          nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+          nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
         }
 
         bIsCompleted = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
@@ -688,7 +688,7 @@ void __fastcall Q10_OnStaffAssembledViaCube(::SGAMEDATA * pGame, D2UnitStrc * pU
       int32_t nAssemblerGUID;
       pA2Q2Data = pPlayerData->pQuestSpecificData.pA2Q2;
       pA2Q2Data->bStaffAssembled = true;
-      nAssemblerGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+      nAssemblerGUID = !pUnit ? -1 : UnitGetId(pUnit);
 
       pA2Q2Data->nMsfCount--;
       pA2Q2Data->nVipCount--;

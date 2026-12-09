@@ -186,7 +186,7 @@ void __fastcall Q01_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     D2Common::QuestRecord::SetQuestState(pBitBuffer, pQuestData->nSubQuestId, QUESTSTATE_RewardAwaits);
     D2Common::QuestRecord::UnsetQuestStepStates(pBitBuffer, pQuestData->nQuestIdReal);
     D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pQuestArgs->pPlayer, UNITSTAT_newskills, 1, 0);
-    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
     QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
 }
 
@@ -215,7 +215,7 @@ void __fastcall Q01_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       nMessageIndex = 3;
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, iTargetClassId, nMessageIndex);
     } else {
-      int32_t nPlayerId = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+      int32_t nPlayerId = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
       bRewardAwaits = QUEST_HasPlayerParticipated(pQuestData, nPlayerId);
       if (bRewardAwaits == 1) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, iTargetClassId, 4);
@@ -333,10 +333,10 @@ uint32_t __fastcall GetDenMonstersLeftToKillCount(D2QuestDataStrc * pQuestData) 
 // A1Q1 (Den of Evil) state-0x0a callback (Q01_Callback_10) -- player-left / cleanup. Removes the player's GUID from both the quest-data participant list (sQuestGUID) and the A1Q1-specific participant list, so a departing player no longer counts toward quest tracking. With no player (broadcast) it removes the -1 sentinel.
 // 1.14d mac: 002179d7
 void __fastcall Q01_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
     QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, nPlayerGUID);
     D2QuestDataA1Q1Strc* t2_c0 = pQuestData->pQuestSpecificData.pA1Q1;
-    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // A1Q1 (Den of Evil) -- deferred-completion timer callback (Q01_TimerNotifyCompletion), armed by Q01_Callback_08 after the Den is cleared. When it fires, if the server quest flag is still 4 ("just cleared"), it broadcasts the final completion state 5 via QUEST_SetStateAndBroadcast(MarkCompleteQuest). Clears bNotifiedCompletion and returns 1 (timer done).
@@ -372,7 +372,7 @@ void __fastcall Q01_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 
     pQuestGUID->nDenMonstersLeftToKillCount = pMonsterRegion->dwMonSpawnCount - pMonsterRegion->dwMonKillCount;
     if (pQuestArgs->pPlayer) {
-      nPopulatedRooms = pQuestArgs->pPlayer->nUnitGUID;
+      nPopulatedRooms = UnitGetId(pQuestArgs->pPlayer);
       BVar1 = QUESTGUID_SearchForValueInIntArray32(&pQuestGUID->sQuestGUID, nPopulatedRooms);
       if (!BVar1) {
         QUESTGUID_AddPlayerToList(&pQuestGUID->sQuestGUID, nPopulatedRooms);

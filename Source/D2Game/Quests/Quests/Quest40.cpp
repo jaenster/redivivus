@@ -176,7 +176,7 @@ void __fastcall Objects_InitFn66_DrehyaStartInTown(D2ObjectInitFnArg * pInitArg)
       if (!pInitArg->pObject) {
         nObjectGUID = -1;
       } else {
-        nObjectGUID = pInitArg->pObject->nUnitGUID;
+        nObjectGUID = UnitGetId(pInitArg->pObject);
       }
 
       pQuestSpecificA1Q4->nPresetObjectGUID = nObjectGUID;

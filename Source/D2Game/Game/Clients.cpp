@@ -267,7 +267,7 @@ void __fastcall SERVER_LinkServerPlayerUnitToClient(D2ClientStrc * pClient, D2Un
     }
     if (pUnit) {
       pClient->nPlayerType = UnitGetType(pUnit);
-      pClient->dwPlayerGUID = pUnit->nUnitGUID;
+      pClient->dwPlayerGUID = UnitGetId(pUnit);
       pClient->pPlayer = pUnit;
       return;
     }
@@ -551,7 +551,7 @@ static void __stdcall CLIENT_PopulateVisibilityPacketBuffer(D2UnitProximityNodeS
       if (!ppnSlotCursor->pUnit) {
         nCoord = -1;
       } else {
-        nCoord = ppnSlotCursor->pUnit->nUnitGUID;
+        nCoord = UnitGetId(ppnSlotCursor->pUnit);
       }
 
       pClient->nPacketBuffer.aEntries[pClient->nPacketBuffer.nCount].nUnitGUID = nCoord;
@@ -1617,7 +1617,7 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
     CLIENT_SetRoom(pClient, pRoom);
     UNIT::SUnit::UNITS_PlaceUnitInRoom(pUnit, nSpawnX, nSpawnY, pGame, pRoom, 0);
     pClient->fClientFlags &= -2;
-    const uint32_t nUnitGUID = pUnit->nUnitGUID;
+    const uint32_t nUnitGUID = UnitGetId(pUnit);
     const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
     SCmd::NET_D2GS_SERVER_Send_0x15_WarpXY(pClient, '\x15', eUnitType, nUnitGUID, (uint16_t)nSpawnX, (uint16_t)nSpawnY, '\x01');
     SCmd::NET_D2GS_SERVER_Send_0x7E_LoadMonsterCof(pClient, pGame->dwMonSeed);
@@ -1768,11 +1768,11 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
 
       pPlayerData = D2Common::Units::GetPlayerData(pPlayerUnitOut);
       if (pPlayerData) {
-        uPortalFlags = !pPlayerUnitOut ? -1 : pPlayerUnitOut->nUnitGUID;
+        uPortalFlags = !pPlayerUnitOut ? -1 : UnitGetId(pPlayerUnitOut);
         byUnitType = !pPlayerUnitOut ? '\x06' : UnitGetType(pPlayerUnitOut);
 
         SCmd::NET_D2GS_SERVER_Send_0x23_SetSkill(pClient, byUnitType, uPortalFlags, '\x01', (short int)pPlayerData->eLeftSkillId, pPlayerData->nLeftSkillOwnerGUID);
-        uPortalFlags = !pPlayerUnitOut ? -1 : pPlayerUnitOut->nUnitGUID;
+        uPortalFlags = !pPlayerUnitOut ? -1 : UnitGetId(pPlayerUnitOut);
         byUnitType = !pPlayerUnitOut ? '\x06' : UnitGetType(pPlayerUnitOut);
 
         SCmd::NET_D2GS_SERVER_Send_0x23_SetSkill(pClient, byUnitType, uPortalFlags, '\0', (short int)pPlayerData->eRightSkillId, pPlayerData->nRightSkillOwnerGUID);
@@ -2037,7 +2037,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
       D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       if (pRoom) {
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pUnit), pUnit->nUnitGUID);
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pUnit), UnitGetId(pUnit));
       }
 
       UNIT::SUnit::FreeServerUnit(pClient->pGame, pUnit);
@@ -2141,7 +2141,7 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
       nSpawnY = 0;
     }
 
-    nOldUnitGUID = pUnit->nUnitGUID;
+    nOldUnitGUID = UnitGetId(pUnit);
     eUnitType = UnitGetType(pUnit);
     pGame = pClient->pGame;
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nOldUnitGUID);

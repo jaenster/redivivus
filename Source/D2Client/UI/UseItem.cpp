@@ -32,6 +32,7 @@
 #include "Source/D2Client/UI/UseItem.data.h"
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Headers/D2UnitAccess.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -82,7 +83,7 @@ static void ITEM_ToggleHandState(D2UnitStrc * pUnit) {
       ui::gnPlayerCashDisplay = 2;
       Cursor::ITEM_SetItemOnHand(nullptr);
       if (pUnit) {
-        gnCursorItemUnitId = pUnit->nUnitGUID;
+        gnCursorItemUnitId = UnitGetId(pUnit);
         Sound::SOUND_PlaySound(UNIT::SOUND_GetIdFromUnit(pUnit), nullptr, 0, 0, 0);
         return;
       }
@@ -106,7 +107,7 @@ BOOL __stdcall TEXT_HandleMouseMove() {
     ui::gnPlayerCashDisplay = 3;
     if (!nHoradricCubeUIState) {
       D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
-      int nPlayerGUID = !pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID;
+      int nPlayerGUID = !pPlayerUnit ? -1 : UnitGetId(pPlayerUnit);
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x44, nPlayerGUID, ui::gnNpcShopActiveTab, gnCursorItemUnitId, 3);
     } else {
       npcmenu::SubmitItem(gnCursorItemUnitId);
@@ -360,7 +361,7 @@ void __stdcall PACKET_SendUnitInteraction0x44(D2UIMouseMsgStrc * pMsg) {
 
     if (!UseItem::nHoradricCubeUIState) {
       D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
-      const int nUnitGUID = !pPlayer ? -1 : pPlayer->nUnitGUID;
+      const int nUnitGUID = !pPlayer ? -1 : UnitGetId(pPlayer);
       const int nTab = gnNpcShopActiveTab;
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x44, nUnitGUID, nTab, 0, 2);
       UseItem::UI_CloseHoradricCubeWindow();
@@ -449,7 +450,7 @@ BOOL __stdcall NPCSHOP_IsRepairTabActive() {
       if (!pDVar1) {
         nUnitType = -1;
       } else {
-        nUnitType = pDVar1->nUnitGUID;
+        nUnitType = UnitGetId(pDVar1);
       }
 
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x44, nUnitType, gnNpcShopActiveTab, 0, 2);
@@ -477,7 +478,7 @@ void __stdcall UI_ShowHoradricCubeTransmuteDialog() {
         if (!pPlayerUnit_lcl) {
           nUnitType = -1;
         } else {
-          nUnitType = pPlayerUnit_lcl->nUnitGUID;
+          nUnitType = UnitGetId(pPlayerUnit_lcl);
         }
 
         GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x44, nUnitType, gnNpcShopActiveTab, 0, 2);

@@ -195,7 +195,7 @@ static inline D2StatListExStrc * __stdcall SKILLS_GetOrAllocStateStatList(int32_
     D2StatListExStrc* pStateStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
     if (bAlloc) {
       if (!pStateStatList) {
-        pStateStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+        pStateStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
         Stats::StatsEx::SetState(pStateStatList, eState);
         Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStateStatList, 1);
       }
@@ -1724,7 +1724,7 @@ void __stdcall SKILLS_InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUni
       uYSP1 = PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
       nPosSeed = uXSP1 + uYSP1 * 2;
     } else {
-      uYSP1 = pUnit->nUnitGUID;
+      uYSP1 = UnitGetId(pUnit);
       nPosSeed = UnitGetType(pUnit) << 0x10;
     }
     nPosSeed += uYSP1;
@@ -3313,7 +3313,7 @@ static uint32_t SKILLS_CheckItemChargesRemaining(D2UnitStrc * pUnit, D2SkillStrc
     int nSkillLayer = (D2Common::Skills::GetSkillLevel(pUnit, pSkillStrc, 0) & 0x3f) + (nSkillId << 6);
     for (D2UnitStrc* pItem = INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pItem; pItem = INVENTORY::Inventory::INVENTORY_GetNextItem(pItem)) {
       D2UnitStrc* pCarriedItem = INVENTORY::Inventory::GetCarriedItem(pItem);
-      if (pCarriedItem && pCarriedItem->nUnitGUID == pSkillStrc->nOwnerGUID) {
+      if (pCarriedItem && UnitGetId(pCarriedItem) == pSkillStrc->nOwnerGUID) {
         return (int)(Stats::StatsEx::STATSEX_GetCurrentStat(pCarriedItem, UNITSTAT_item_charged_skill, nSkillLayer) & 0xff) > 0;
       }
     }

@@ -273,7 +273,7 @@ static void MONSTER_SetVelocityPercent(D2UnitStrc * pUnit, D2MonsterPathParamStr
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByFlags(pUnit, 0x4000);
     if (!pStatList) {
-      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0x4004, 0, UNIT_MONSTER, !pUnit ? -1 : pUnit->nUnitGUID);
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0x4004, 0, UNIT_MONSTER, !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatList) {
         return;
       }
@@ -795,7 +795,7 @@ void __stdcall MISSILE_SpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2Common::Seed::SEED_InitDefault(&sSeed);
     D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
     const int nClassId = UnitGetClass(pUnit);
-    sSeed.nSeedHigh = pUnit->nUnitGUID;
+    sSeed.nSeedHigh = UnitGetId(pUnit);
 
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId);
     for (int nCount = pMonStatsTxt->aip[2][pGame->nDifficulty]; nCount > 0; --nCount) {

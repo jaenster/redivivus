@@ -288,7 +288,7 @@ BOOL __fastcall AI_Monster_FindAndTargetCorpse(::SGAMEDATA * pGame, D2UnitStrc *
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
     if (peUnitType) {
       *peUnitType = UnitGetType(pTargetUnit);
-      *pTargetGUID = pTargetUnit->nUnitGUID;
+      *pTargetGUID = UnitGetId(pTargetUnit);
     }
 
     return 1;
@@ -344,7 +344,7 @@ int32_t __fastcall AI_Monster_CastItemEffectSkill(::SGAMEDATA * pGame, D2UnitStr
         D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pUnit);
         if (peUnitType) {
           *peUnitType = UnitGetType(pUnit);
-          *pTargetGUID = pUnit->nUnitGUID;
+          *pTargetGUID = UnitGetId(pUnit);
         }
         break;
       case 2:
@@ -428,7 +428,7 @@ BOOL __fastcall SKILL_CastOnTargetUnit(D2UnitStrc * pUnit, eD2Skills eSkill, int
 
       if (nTarget == UNIT_COUNT) {
         nPacketUnitType = UnitGetType(pTargetUnit);
-        nTargetGUID = pTargetUnit->nUnitGUID;
+        nTargetGUID = UnitGetId(pTargetUnit);
       } else {
         nPacketUnitType = nTarget;
         nTargetGUID = nOutGUID;

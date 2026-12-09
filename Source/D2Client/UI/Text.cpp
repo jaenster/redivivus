@@ -2639,7 +2639,7 @@ void __stdcall TEXT_OnClickCloseNpcDialog(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 000ef7e0
 void __fastcall TEXT_SetNpcMenuSelection(D2UnitStrc * pUnit) {
     if (pUnit) {
-      gTextState.nTextNpcMenuIndex = pUnit->nUnitGUID;
+      gTextState.nTextNpcMenuIndex = UnitGetId(pUnit);
       gTextState.bTextNpcMenuSelection = 1;
       return;
     }
@@ -3287,7 +3287,7 @@ static BOOL TEXT_FormatEventMessage(D2Packet0x5aEventStructure * pEventData, uin
     }
 
     if (pPlayer) {
-      int nPlayerGUID = pPlayer->nUnitGUID;
+      int nPlayerGUID = UnitGetId(pPlayer);
       if (UNIT::PlayerList::GetFlag(nPlayerGUID, GAME::Roster::GetRosterGUID(pRoster), 4)) {
         return 0;
       }
@@ -6115,7 +6115,7 @@ void __fastcall TEXT_OpenQuestScroll(D2UnitStrc * pUnit, D2ItemsTxt * pTextBlock
       if (!pUnit) {
         nUnitId = -1;
       } else {
-        nUnitId = pUnit->nUnitGUID;
+        nUnitId = UnitGetId(pUnit);
       }
 
       GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x3e, nUnitId);
@@ -6882,7 +6882,7 @@ void __fastcall TEXT_ShowNpcDialog(D2UnitStrc * pUnit, uint16_t wDialogStringId,
       }
 
       gTextState.nTextNpcInteractGuid = 1;
-      gTextState.nTextNpcGuid = pUnit->nUnitGUID;
+      gTextState.nTextNpcGuid = UnitGetId(pUnit);
     }
 
     TEXT_SetTextBoxExclusionRect();

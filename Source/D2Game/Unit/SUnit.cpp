@@ -303,7 +303,7 @@ D2UnitStrc * __fastcall FindUnitFromTable(::SGAMEDATA * pGame, eD2UnitType eUnit
       if (!pUnit) {
         return nullptr;
       }
-      if (pUnit->nUnitGUID == nUnitGUID) {
+      if (UnitGetId(pUnit) == nUnitGUID) {
         break;
       }
 
@@ -357,14 +357,14 @@ void __fastcall UNITS_InsertUnitIntoHashTable(D2UnitStrc * pUnit, ::SGAMEDATA * 
     if (UnitGetType(pUnit) == UNIT_WARP) {
       ppUnitList = &pGame->pWarpTileList;
     } else {
-      ppUnitList = UNITS_GetHashTableSlot(UnitGetType(pUnit), pGame, pUnit->nUnitGUID);
+      ppUnitList = UNITS_GetHashTableSlot(UnitGetType(pUnit), pGame, UnitGetId(pUnit));
     }
 
     D2UnitStrc* pNext = *ppUnitList;
     D2UnitStrc* pPrevious = nullptr;
     while (pNext) {
-      if (pNext->nUnitGUID <= pUnit->nUnitGUID) {
-        if (pNext->nUnitGUID == pUnit->nUnitGUID) {
+      if (UnitGetId(pNext) <= UnitGetId(pUnit)) {
+        if (UnitGetId(pNext) == UnitGetId(pUnit)) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x355);
           exit(-1);
         }
@@ -392,10 +392,10 @@ static void UNITS_RemoveUnitFromHashTable(::SGAMEDATA * pGame, D2UnitStrc * pUni
       ppHashSlot = &pGame->pWarpTileList;
     } else if (eUnitTypeSwitch <= UNIT_ITEM) {
 #if D2_ARCH_X86
-      ppHashSlot = (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitTypeSwitch] + (pUnit->nUnitGUID & 0x7fU) * 4 - 0x2a); // steer-ok: the other store is in the other D2_ARCH arm
+      ppHashSlot = (D2UnitStrc**)(pGame->szGameName + ganUnitHashTableBaseOffsets[eUnitTypeSwitch] + (UnitGetId(pUnit) & 0x7fU) * 4 - 0x2a); // steer-ok: the other store is in the other D2_ARCH arm
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
       // ganUnitHashTableBaseOffsets holds x86 byte offsets of SGAMEDATA.pUnitList rows.
-      ppHashSlot = &pGame->pUnitList[(ganUnitHashTableBaseOffsets[eUnitTypeSwitch] - 0x1120) / 0x200][pUnit->nUnitGUID & 0x7fU];
+      ppHashSlot = &pGame->pUnitList[(ganUnitHashTableBaseOffsets[eUnitTypeSwitch] - 0x1120) / 0x200][UnitGetId(pUnit) & 0x7fU];
 #endif
     } else {
       ppHashSlot = 0;
@@ -1137,7 +1137,7 @@ void __fastcall GetTypeAndMode(D2UnitStrc * pUnit, D2QServerUnitRecordStrc * pOu
 
       pOutRecord->eUnitType = UnitGetType(pUnit);
       pOutRecord->nClassId = UnitGetClass(pUnit);
-      pOutRecord->nUnitGUID = pUnit->nUnitGUID;
+      pOutRecord->nUnitGUID = UnitGetId(pUnit);
       pOutRecord->eAnimMode = pUnit->eAnimMode;
       eUnitType = UnitGetType(pUnit);
       if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -1393,7 +1393,7 @@ void __fastcall SetAlignment(D2UnitStrc * pUnit, uint8_t nAlignment, int32_t nOl
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pUnit, STATE_alignment);
     if (!pStatList) {
-      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pUnit->pMemory, 0, 0, UnitGetType(pUnit), pUnit->nUnitGUID);
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pUnit->pMemory, 0, 0, UnitGetType(pUnit), UnitGetId(pUnit));
       if (!pStatList) {
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc4);
         exit(-1);
@@ -1823,7 +1823,7 @@ uint32_t __fastcall UNITS_CanUseSkillOnTarget(::SGAMEDATA * pGame, D2UnitStrc * 
       return 0;
     }
 
-    uint32_t nTarget = (uint32_t)pTargetUnit->nUnitGUID;
+    uint32_t nTarget = (uint32_t)UnitGetId(pTargetUnit);
     if (eTargetUnitType == UNIT_MONSTER) {
       Ai::AiGeneral::AIGENERAL_GetOwnerData(pTargetUnit, &nTarget, (int*)&eMonsterOwnerType);
       if (nTarget == 0xffffffff) {

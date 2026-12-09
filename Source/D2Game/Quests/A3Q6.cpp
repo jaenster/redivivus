@@ -252,7 +252,7 @@ void __fastcall Q23_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
     if (_bStep11 == 1) {
-      int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+      int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
       _bStep11 = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
       if (_bStep11 != 1) {
         return;
@@ -457,7 +457,7 @@ void __fastcall Q23_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       if (!pQuestArgs->pPlayer) {
         nPlayerGUID_00 = -1;
       } else {
-        nPlayerGUID_00 = pQuestArgs->pPlayer->nUnitGUID;
+        nPlayerGUID_00 = UnitGetId(pQuestArgs->pPlayer);
       }
 
       QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nPlayerGUID_00);
@@ -706,7 +706,7 @@ void __fastcall Objects_InitFn45_MephistoBridge(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pDVar1->nBridge2ObjectGUID = nObjectGUID;
@@ -735,7 +735,7 @@ void __fastcall Objects_InitFn44_HellGatePortal(D2ObjectInitFnArg * pInitArg) {
 
     D2QuestDataA3Q6Strc* pDVar1 = pDVar2->pQuestSpecificData.pA3Q6;
     pDVar1->bBridgeObjectValid = true;
-    pDVar1->nBridgeObjectGUID = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+    pDVar1->nBridgeObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, pDVar1->nMephistoApproachMode);
 }
 

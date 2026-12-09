@@ -834,7 +834,7 @@ uint32_t __fastcall SKILLS_GetTargetTypeForSkill(D2UnitStrc * pUnit, D2UnitStrc 
     if (!pTargetUnit) {
       nResolvedTargetGUID = -1;
     } else {
-      nResolvedTargetGUID = pTargetUnit->nUnitGUID;
+      nResolvedTargetGUID = UnitGetId(pTargetUnit);
       if (UnitGetType(pTargetUnit) == UNIT_MONSTER) {
         nResolvedTargetGUID = GAME::RosterPets::GetRosterOwnerGUID(nResolvedTargetGUID);
         if (nResolvedTargetGUID == -1) {
@@ -842,7 +842,7 @@ uint32_t __fastcall SKILLS_GetTargetTypeForSkill(D2UnitStrc * pUnit, D2UnitStrc 
         }
       }
     }
-    bInSameParty = GAME::Roster::ROSTER_CheckPlayersInSameParty(!pUnit ? -1 : pUnit->nUnitGUID, nResolvedTargetGUID);
+    bInSameParty = GAME::Roster::ROSTER_CheckPlayersInSameParty(!pUnit ? -1 : UnitGetId(pUnit), nResolvedTargetGUID);
     return (uint32_t)(bInSameParty != 0);
 }
 
@@ -1095,7 +1095,7 @@ BOOL __fastcall SKILLS_RadiusCallback_FindMinMaxGUID(D2fpSkillFuncArg * pFuncArg
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
     if (nUnitGUID > pFuncArgSub->nExcludeGUID && nUnitGUID < pFuncArgSub->nNextGUID) {
       pFuncArgSub->nCount++;
@@ -1182,17 +1182,17 @@ BOOL __fastcall Skills_CltStFunc_CheckTargetIsPetWithFlag(D2UnitStrc * pUnit, eD
       return 0;
     }
 
-    DWORD nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(pTargetUnit->nUnitGUID);
+    DWORD nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(UnitGetId(pTargetUnit));
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
     if (nOwnerGUID != nUnitGUID) {
       return 0;
     }
 
-    int t2_c0 = pTargetUnit->nUnitGUID;
+    int t2_c0 = UnitGetId(pTargetUnit);
     int32_t nPetTypeIdx = GAME::RosterPets::GetSkillId(t2_c0);
     D2PetTypeTxt* pPetTypeTxt = nPetTypeIdx >= 0 && nPetTypeIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtPetType + nPetTypeIdx : nullptr;
     if (!pPetTypeTxt) {
@@ -2206,7 +2206,7 @@ BOOL __fastcall CLIENT_HandleUnitMessage0x16(D2UnitStrc * pUnit, D2UnitStrc * pT
     if (!pTargetUnit) {
       nTargetGUID = -1;
     } else {
-      nTargetGUID = pTargetUnit->nUnitGUID;
+      nTargetGUID = UnitGetId(pTargetUnit);
     }
 
     nMsgHandle.nTargetUnitId = nTargetGUID;
@@ -2293,7 +2293,7 @@ void __fastcall SKILLS_CltProcessActiveSkill(D2UnitStrc * pUnit, eD2Skills eExpi
 
 // 1.14d mac: 00083fa5
 void __fastcall SKILL_CreateActiveSkillStatList(D2UnitStrc * pUnit) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 6, 0x32, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 6, 0x32, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (!pStatsEx) {
       return;
     }
@@ -2389,7 +2389,7 @@ int32_t __fastcall GetMeleeRangePlusFour(D2UnitStrc * pUnit) {
 // @sourcefile .\SKILLS\Skills.cpp
 // 1.14d mac: 00084411
 void __fastcall SKILLS_CltAllocStatListForSkill(D2UnitStrc * pUnit, int32_t nAttackRate) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 4, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(nullptr, 4, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (!pStatsEx) {
       return;
     }

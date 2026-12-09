@@ -228,7 +228,7 @@ void __fastcall Q12_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       QUEST_SendNpcGossipPacket(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
       if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits)) {
         D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheArcaneSanctuary, QUESTSTATE_RewardAwaits);
-        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArg->pPlayer ? -1 : pQuestArg->pPlayer->nUnitGUID);
+        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArg->pPlayer ? -1 : UnitGetId(pQuestArg->pPlayer));
       }
     }
 
@@ -305,7 +305,7 @@ void __fastcall Q12_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       if (!pQuestArgs->pPlayer) {
         nPlayerGUID = -1;
       } else {
-        nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+        nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
       }
 
       bQuestState = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
@@ -610,7 +610,7 @@ void __fastcall Objects_InitFn30_HaremBlocker(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pDVar1->nJerhynObjectGUID = nObjectGUID;
@@ -640,7 +640,7 @@ BOOL __fastcall Q12_CheckDistanceToHaremBlocker(::SGAMEDATA * pGame, D2UnitStrc 
     uint32_t nDist = Monster::AI::MONSTERAI_GetDistanceToCoords(pUnit, pA2Q4Data->nHaremBlockerX, pA2Q4Data->nHaremBlockerY);
     if (nDist <= 0x1e) {
       pA2Q4Data->bPlayerNearHaremBlocker = 1;
-      pA2Q4Data->nPlayerNearHaremBlockerGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+      pA2Q4Data->nPlayerNearHaremBlockerGUID = !pUnit ? -1 : UnitGetId(pUnit);
       return 1;
     }
 
@@ -988,7 +988,7 @@ void __fastcall PlaceJerhyn(D2QuestDataStrc * pQuestData, D2ObjectInitFnArg * pO
     }
 
     pA2Q4Data->bJerhynAiActive = '\x01';
-    pA2Q4Data->nJerhynMonsterGUID = pSevenTombsData->nUnitGUID;
+    pA2Q4Data->nJerhynMonsterGUID = UnitGetId(pSevenTombsData);
 }
 
 // 1.14d mac: 00226934

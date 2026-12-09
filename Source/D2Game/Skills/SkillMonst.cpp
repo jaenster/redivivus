@@ -577,7 +577,7 @@ BOOL __fastcall SKILLMONST_SrvStFn47_Jump(::SGAMEDATA * pGame, D2UnitStrc * pUni
 
       UNIT::SUnitDmg::DAMAGE_CalculateAndApplyDamage(pGame, pUnit, pTarget, &sDamage, 0x80);
       D2Common::Skills::SKILL_SetParam3(pSkill, !pTarget ? UNIT_COUNT : UnitGetType(pTarget));
-      D2Common::Skills::SKILL_SetParam4(pSkill, !pTarget ? -1 : pTarget->nUnitGUID);
+      D2Common::Skills::SKILL_SetParam4(pSkill, !pTarget ? -1 : UnitGetId(pTarget));
     } else {
       D2Common::Skills::SKILL_SetParam4(pSkill, -1);
     }
@@ -1918,7 +1918,7 @@ BOOL __fastcall SKILLMONST_SrvStFn55_Mosquito(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     D2Common::Seed::SEED_InitDefault(&sSeed);
-    D2Common::Seed::InitSeed_Param_666(&sSeed, (!pUnit ? -1 : pUnit->nUnitGUID) + (!pTarget ? -1 : pTarget->nUnitGUID));
+    D2Common::Seed::InitSeed_Param_666(&sSeed, (!pUnit ? -1 : UnitGetId(pUnit)) + (!pTarget ? -1 : UnitGetId(pTarget)));
     const int32_t nCalcMin = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[0], eSkill, nSkillLvl);
     const int32_t nCalcMax = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillsTxt->calc[1], eSkill, nSkillLvl);
     int32_t nValue = D2Common::Seed::RANDOM_RandomNumberSelector(&sSeed, nCalcMax - nCalcMin) + nCalcMin;
@@ -1927,7 +1927,7 @@ BOOL __fastcall SKILLMONST_SrvStFn55_Mosquito(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     D2Common::Skills::SKILL_SetParam1(pSkill, nValue);
-    D2Common::Skills::SKILL_SetParam2(pSkill, pTarget->nUnitGUID);
+    D2Common::Skills::SKILL_SetParam2(pSkill, UnitGetId(pTarget));
     const int nType = pTarget ? UnitGetType(pTarget) : UNIT_COUNT;
     D2Common::Skills::SKILL_SetParam3(pSkill, nType);
     return 1;
@@ -2023,7 +2023,7 @@ BOOL __fastcall Skills_SrvDoFunc_108_DevourMinionForHP(::SGAMEDATA * pGame, D2Un
     }
 
     int32_t nTargetMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget);
-    int nMaxHp = pTarget->nUnitGUID;
+    int nMaxHp = UnitGetId(pTarget);
     eD2UnitType eUnitType = UNIT_MONSTER;
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pTarget), eUnitType, nMaxHp);
     UNIT::SUnit::FreeServerUnit(pGame, pTarget);

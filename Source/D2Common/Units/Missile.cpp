@@ -214,7 +214,7 @@ void __stdcall SetOwner(D2UnitStrc * pUnit, D2UnitStrc * pOwner) {
     }
     if (pOwner) {
       pUnitData->eOwnerType = UnitGetType(pOwner);
-      pUnitData->nOwnerGUID = pOwner->nUnitGUID;
+      pUnitData->nOwnerGUID = UnitGetId(pOwner);
       return;
     }
 
@@ -395,7 +395,7 @@ void __stdcall SetHomeType(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     }
     if (pTarget) {
       pUnitDataMissile->eTargetType = UnitGetType(pTarget);
-      pUnitDataMissile->nTargetGUID = pTarget->nUnitGUID;
+      pUnitDataMissile->nTargetGUID = UnitGetId(pTarget);
       return;
     }
 

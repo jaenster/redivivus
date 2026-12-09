@@ -1024,7 +1024,7 @@ void __stdcall GetRunAndWalkVelocityForPlayer(D2UnitStrc * nUnused, int32_t ePla
 
 // 1.14d mac: 0018f83c
 static void UNITS_AddRunVelocityBonus(D2UnitStrc * pUnit, int32_t ePlayerClassId) {
-    D2StatListExStrc* pStatEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? nullptr : pUnit->pMemory, 4, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? nullptr : pUnit->pMemory, 4, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2CharStatsTxt* pCharStatsTxt = ePlayerClassId >= 0 && ePlayerClassId < ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? ITEMS::Items::sgptDataTable->pTxtCharStats + ePlayerClassId : nullptr;
     int nWalkVelocity = pCharStatsTxt->WalkVelocity;
     if (!nWalkVelocity) {
@@ -1765,7 +1765,7 @@ static void __stdcall StoreOwnerTypeAndGUID(D2UnitStrc * pUnit, eD2UnitType eUni
       DATATBLS::ItemStats::SetState(pUnit, STATE_sourceunit, 1);
       D2StatListExStrc* pStatsEx = Stats::StatsEx::GetStatsByState(pUnit, STATE_sourceunit);
       if (!pStatsEx) {
-        pStatsEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? nullptr : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+        pStatsEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? nullptr : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
         if (!pStatsEx) {
           return;
         }
@@ -1823,7 +1823,7 @@ void __stdcall StoreLastAttacker(D2UnitStrc * pUnit, D2UnitStrc * pKiller) {
     }
     if (pKiller) {
       pUnit->eKillerType = UnitGetType(pKiller);
-      nKillerGUID = pKiller->nUnitGUID;
+      nKillerGUID = UnitGetId(pKiller);
       pUnit->eUnitFlagsEx |= UNITFLAGEX_STORELASTATTACKER;
       pUnit->nKillerGUID = nKillerGUID;
       return;
@@ -1868,7 +1868,7 @@ void __stdcall SetOverlay(D2UnitStrc * pUnit, uint32_t nOverlay, int32_t nLayer)
 
     D2StatListExStrc* pStatsEx = Stats::StatsEx::GetStatsByFlags(pUnit, 0x80);
     if (!pStatsEx) {
-      pStatsEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0x80, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+      pStatsEx = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0x80, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
     }
 
@@ -2931,7 +2931,7 @@ void __stdcall SetWeaponGUID(D2UnitStrc * pUnit, D2UnitStrc * pWeapon) {
         exit(-1);
       }
 
-      pPlayerData->nWeaponGUID = pWeapon->nUnitGUID;
+      pPlayerData->nWeaponGUID = UnitGetId(pWeapon);
       return;
     }
 

@@ -953,7 +953,7 @@ void __fastcall Objects_InitFn55_DiabloStartPoint(D2ObjectInitFnArg * pInitArg) 
     if (!pInitArg->pObject) {
       nSealObjectId = -1;
     } else {
-      nSealObjectId = pInitArg->pObject->nUnitGUID;
+      nSealObjectId = UnitGetId(pInitArg->pObject);
     }
 
     pQuestSpecificData->nSealObjectGUID = nSealObjectId;

@@ -215,7 +215,7 @@ static uint32_t __stdcall PLAYER_PlaceItemInInventory(::SGAMEDATA * pGame, int32
       }
 
       D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pUnit2, INVPAGE_INVENTORY);
-      nErrorLine = pUnit2->nUnitGUID;
+      nErrorLine = UnitGetId(pUnit2);
       bItemPlaced = ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\Player.cpp", 0xba, pGame, pUnit, nErrorLine, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit2), nParam, 1, 0);
       return (uint32_t)(bItemPlaced != 0);
     }
@@ -235,7 +235,7 @@ static BOOL __stdcall PLAYER_EquipItemToBodyLoc(::SGAMEDATA * pGame, D2UnitStrc 
         exit(-1);
       }
 
-      nItemGUID_00 = pUnit2->nUnitGUID;
+      nItemGUID_00 = UnitGetId(pUnit2);
       pResultOut = &dwEquipResultOut;
       bEquipResult = ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit, nItemGUID_00, D2Common::ITEMS::Items::GetBodyLocation(pUnit2), 1, (BOOL*)pResultOut);
       return (uint32_t)(bEquipResult != 0);
@@ -256,7 +256,7 @@ static uint32_t __stdcall PLAYER_PlaceItemInBelt(::SGAMEDATA * pGame, int32_t bA
         exit(-1);
       }
 
-      nItemGUID = pUnit2->nUnitGUID;
+      nItemGUID = UnitGetId(pUnit2);
       pnBeltSlot = &bAutoPlace;
       dwGUID = bAutoPlace;
       bBeltPlaced = ITEMS::ItemMode::ITEM_TryPlaceInBelt(pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit2), dwGUID, pnBeltSlot);
@@ -283,7 +283,7 @@ static D2UnitStrc * __stdcall PLAYER_CreateStartItemUnit(::SGAMEDATA * pGame, in
       if (!nItemIndex && pTemplateTxt->StartSkill >= 0 && (int)pTemplateTxt->StartSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount) {
         pStatList = D2Common::Stats::StatsEx::GetStatList(pCreatedItem, STATE_none, 0x40);
         if (!pStatList) {
-          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pCreatedItem->pMemory, 0x40, 0, UNIT_ITEM, pCreatedItem->nUnitGUID);
+          pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pCreatedItem->pMemory, 0x40, 0, UNIT_ITEM, UnitGetId(pCreatedItem));
           D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pCreatedItem, pStatList, 1);
         }
 
@@ -323,7 +323,7 @@ void __fastcall PLAYER_CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUni
         }
 
         BOOL bBadParams;
-        if (!ITEMS::ItemMode::ITEM_TryPlaceInBelt(pGame, pUnit, pItem->nUnitGUID, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem), 1, &bBadParams)) {
+        if (!ITEMS::ItemMode::ITEM_TryPlaceInBelt(pGame, pUnit, UnitGetId(pItem), D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem), 1, &bBadParams)) {
           PLAYER_PlaceItemInInventory(pGame, 1, pUnit, pItem);
         }
       } else if (pCharItem->nBodyLoc) {

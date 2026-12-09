@@ -210,7 +210,7 @@ void __fastcall STATSLISTEX_FunctionCallback(::SGAMEDATA * pGame, D2UnitStrc * p
 
     int32_t nItemGUID = 0;
     if (pItemOwner) {
-      nItemGUID = pItemOwner->nUnitGUID;
+      nItemGUID = UnitGetId(pItemOwner);
     }
     if (pStatCostTxt->itemevent1 > 0) {
       if (nNewValue) {
@@ -517,7 +517,7 @@ static void __stdcall ITEMMODE_UpdateBookSkillQuantity(int32_t nQuantityDelta, D
       nQuantity = D2Common::Skills::SKILL_GetQuantity(pSkill);
       nQuantity += nQuantityDelta;
       D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
-      nUnitGuid = pUnit->nUnitGUID;
+      nUnitGuid = UnitGetId(pUnit);
       eUnitType = UnitGetType(pUnit);
       GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x20b), (uint8_t)eUnitType, nUnitGuid, eSkill, (uint8_t)nQuantity);
       return;
@@ -570,7 +570,7 @@ static BOOL __stdcall ITEMMODE_UpdateItemSkill(int32_t bAddCharges, D2UnitStrc *
           nUnitGUID = -1;
           eUnitType = UNIT_COUNT;
         } else {
-          nUnitGUID = pUnit2->nUnitGUID;
+          nUnitGUID = UnitGetId(pUnit2);
           eUnitType = UnitGetType(pUnit2);
         }
 
@@ -890,7 +890,7 @@ void __fastcall ITEMMODE_UnequipItemStats(::SGAMEDATA * pGame, D2UnitStrc * pIte
       return;
     }
 
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, pItem->nUnitGUID);
+    GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, UnitGetId(pItem));
     if (pUnit != D2Common::Stats::StatsEx::SEVER_ITEM_GetOwner(pItem, nullptr)) {
       return;
     }
@@ -965,7 +965,7 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
 
 // 1.14d mac: 001b75f8
 static void __stdcall ITEMMODE_GetItemPageForUnit(int32_t nUpdateType, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit2), !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : pUnit2->nUnitGUID);
+    D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit2), !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
     D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pUnit2, INVPAGE_None);
     if (pUnit2) {
       pUnit2->eUnitFlags |= UNITFLAG_SENDREFRESHMSG;
@@ -1203,7 +1203,7 @@ void __fastcall SERVER_PickToCursor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         return;
       }
 
-      nUnitGUID = pItem->nUnitGUID;
+      nUnitGUID = UnitGetId(pItem);
       eUnitType = UnitGetType(pItem);
       D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pItem), eUnitType, nUnitGUID);
       eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pItem);
@@ -1385,7 +1385,7 @@ BOOL __stdcall ITEMMODE_CheckAutoStack(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
           ITEMMODE_UpdateBookSkillQuantity(nSrcQty, pUnit, pDstBook);
           pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
           if (pRoom) {
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : pUnit2->nUnitGUID);
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
             D2Common::Units::RemoveCollision_Vector(pUnit2);
             D2Common::Unit::RemoveUnitFromRoom(pUnit2);
           }
@@ -2005,7 +2005,7 @@ static void __stdcall ITEMMODE_DecrementBookSkillQuantity(eD2Skills eSkill, D2Un
       }
 
       D2Common::Skills::SKILL_SetQuantity(pSkill, nRemainingQty);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfc2), !pUnit ? 6 : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID, eSkill, (uint8_t)nRemainingQty);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0xfc2), !pUnit ? 6 : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), eSkill, (uint8_t)nRemainingQty);
       return;
     }
 
@@ -2058,7 +2058,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
         if (eCastSkill != ~SKILL_Attack && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0) > 0) {
           D2Common::Stats::StatsEx::STATLIST_AddUnitStat(pItem, UNITSTAT_quantity, -1, 0);
           GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b2), pItem, 1, UNITSTAT_quantity, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0), 0);
-          int nItemGUID = pItem->nUnitGUID;
+          int nItemGUID = UnitGetId(pItem);
           eD2UnitType eItemUnitType = UnitGetType(pItem);
           GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10b3), 0x7c, eItemUnitType, nItemGUID);
           ITEMMODE_DecrementBookSkillQuantity(eCastSkill, pUnit);
@@ -2079,7 +2079,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
             }
 
             D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
-            int32_t nOwnerGUID = pUnit->nUnitGUID;
+            int32_t nOwnerGUID = UnitGetId(pUnit);
             eD2UnitType eOwnerUnitType = UnitGetType(pUnit);
             GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10c6), eOwnerUnitType, nOwnerGUID, eCastSkill, nQuantity);
           }
@@ -2678,7 +2678,7 @@ BOOL __fastcall ITEM_InsertScrollIntoBook(::SGAMEDATA * pGame, D2UnitStrc * pUni
       if (!ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pScroll)) {
         D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pScroll);
         if (pRoom) {
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pScroll), pScroll->nUnitGUID);
+          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pScroll), UnitGetId(pScroll));
           D2Common::Units::RemoveCollision_Vector(pScroll);
           D2Common::Unit::RemoveUnitFromRoom(pScroll);
         }
@@ -3098,7 +3098,7 @@ void __fastcall ITEMMODE_ResetBookScrollSkillQuantity(D2UnitStrc * pUnit, D2Unit
     }
 
     D2Common::Skills::SKILL_SetQuantity(pSkill, 0);
-    nOwnerGUID = !pUnit ? -1 : pUnit->nUnitGUID; // steer-ok: the original tests pUnit once for the GUID and the type, before the GetClient call
+    nOwnerGUID = !pUnit ? -1 : UnitGetId(pUnit); // steer-ok: the original tests pUnit once for the GUID and the type, before the GetClient call
     byUnitType = !pUnit ? 6 : UnitGetType(pUnit);
 
     GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x1962), (uint8_t)byUnitType, nOwnerGUID, eSkill, '\0');
@@ -3341,8 +3341,8 @@ static BOOL ITEMMODE_ValidateInventorySlot(D2UnitStrc * pUnit, ::SGAMEDATA * pGa
     D2UnitStrc* pMatchingBook = D2Common::INVENTORY::Inventory::INVENTORY_FindMatchingScrollBook(pUnit->pInventory, pScrollItem, nullptr);
     if (pMatchingBook) {
       int32_t nInsertResult;
-      int nBookGUID = pMatchingBook->nUnitGUID; // steer-ok: the original reads the book GUID before the scroll GUID argument
-      return ITEM_InsertScrollIntoBook(pGame, pUnit, !pScrollItem ? -1 : pScrollItem->nUnitGUID, nBookGUID, &nInsertResult);
+      int nBookGUID = UnitGetId(pMatchingBook); // steer-ok: the original reads the book GUID before the scroll GUID argument
+      return ITEM_InsertScrollIntoBook(pGame, pUnit, !pScrollItem ? -1 : UnitGetId(pScrollItem), nBookGUID, &nInsertResult);
     }
 
     return 0;
@@ -3407,7 +3407,7 @@ static BOOL __stdcall ITEMMODE_PlaceItemInInventoryPage(::SGAMEDATA * pGame, int
           if (bRemoveFromRoom) {
             pRoom = D2Common::Units::UNITS_GetRoom(pUnit2);
             if (pRoom) {
-              D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : pUnit2->nUnitGUID);
+              D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), !pUnit2 ? -1 : UnitGetId(pUnit2));
               D2Common::Units::RemoveCollision_Vector(pUnit2);
               D2Common::Unit::RemoveUnitFromRoom(pUnit2);
             }
@@ -3833,7 +3833,7 @@ void __fastcall ITEMMODE_RemoveItemFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pU
       D2Common::Units::ChangeAnimMode(pRemoved, 4);
       ITEMMODE_RemoveItemStates(pUnit, pItem);
       D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_INVENTORY);
-      if (ITEMMODE_ItemToInventoryInline(".\\ITEMS\\ItemMode.cpp", 0xc29, pGame, pUnit, pItem->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+      if (ITEMMODE_ItemToInventoryInline(".\\ITEMS\\ItemMode.cpp", 0xc29, pGame, pUnit, UnitGetId(pItem), 0, 0, 1, 1, nullptr)) {
         continue;
       }
 
@@ -4779,7 +4779,7 @@ BOOL __fastcall SERVER_UseItemAtCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         }
 
         D2Common::Skills::SKILL_SetQuantity(pSkill, nQuantity);
-        const int32_t nOwnerGUID = pUnit->nUnitGUID;
+        const int32_t nOwnerGUID = UnitGetId(pUnit);
         const eD2UnitType eOwnerUnitType = UnitGetType(pUnit);
         GAME::SCmd::NET_D2GS_SERVER_Send_0x22_UpdateItemSkill(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x136d), eOwnerUnitType, nOwnerGUID, eSkill, nQuantity);
       }
@@ -5403,7 +5403,7 @@ BOOL __fastcall ITEMMODE_ProcessCorpsePickup(::SGAMEDATA * pGame, D2UnitStrc * p
         }
 
         D2Common::Units::SetYForStaticUnit(pNewItem, nCoord);
-        if (!PutItemInItem(pGame, pUnit, !pNewItem ? -1 : pNewItem->nUnitGUID, D2Common::Units::GetGUID(pItem), &nPutItemResult, bApplyRuneword, 0, 1, 0)) {
+        if (!PutItemInItem(pGame, pUnit, !pNewItem ? -1 : UnitGetId(pNewItem), D2Common::Units::GetGUID(pItem), &nPutItemResult, bApplyRuneword, 0, 1, 0)) {
           return 0;
         }
       }
@@ -5616,7 +5616,7 @@ static void __stdcall ITEMMODE_RemoveItemsFromCube(::SGAMEDATA * pGame, D2UnitSt
         D2Common::INVENTORY::Inventory::UnusedDebug(".\\ITEMS\\ItemMode.cpp", 0x813, pInventory, D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem), D2Common::Units::GetYPosFromDynamicPathUnitInline(pItem), (eInventoryPage)nInvRecord, 0, ePage);
         D2Common::Units::ChangeAnimMode(pRemoved, 4);
         D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_INVENTORY);
-        if (!ITEMMODE_ItemToInventoryInline(".\\ITEMS\\ItemMode.cpp", 0x817, pGame, pPlayer, pItem->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+        if (!ITEMMODE_ItemToInventoryInline(".\\ITEMS\\ItemMode.cpp", 0x817, pGame, pPlayer, UnitGetId(pItem), 0, 0, 1, 1, nullptr)) {
           D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
           POINT ptUnitPos;
           POINT ptDropPos;
@@ -5867,10 +5867,10 @@ BOOL __fastcall Transmorgify(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc
         }
 
         D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pNewItem, INVPAGE_INVENTORY);
-        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163b, pGame, pUnit, !pNewItem ? -1 : pNewItem->nUnitGUID, sItemGenCtx.nPosX, sItemGenCtx.nPosY, 0, 1, nullptr)) {
+        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163b, pGame, pUnit, !pNewItem ? -1 : UnitGetId(pNewItem), sItemGenCtx.nPosX, sItemGenCtx.nPosY, 0, 1, nullptr)) {
           return 1;
         }
-        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163d, pGame, pUnit, !pNewItem ? -1 : pNewItem->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+        if (SERVER_ItemToInventory(".\\ITEMS\\ItemMode.cpp", 0x163d, pGame, pUnit, !pNewItem ? -1 : UnitGetId(pNewItem), 0, 0, 1, 1, nullptr)) {
           return 1;
         }
 

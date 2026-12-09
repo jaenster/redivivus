@@ -885,14 +885,14 @@ void __fastcall SUNITPROXY_ProcessNpcItemQueue(::SGAMEDATA * pGame, D2UnitStrc *
     while (pQueueIter) {
       pMemoryToFree = pQueueIter;
       if (pMemoryToFree->nEntryType == 1) {
-        BVar1 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3cb, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : pMemoryToFree->pUnit->nUnitGUID, 0, 0, 1, 1, nullptr);
+        BVar1 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3cb, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
         if (!BVar1) {
           if (D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pMemoryToFree->pUnit) == INVPAGE_TRADEGRID1) {
             D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pMemoryToFree->pUnit, INVPAGE_TRADEGRID2);
-            BVar1 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d1, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : pMemoryToFree->pUnit->nUnitGUID, 0, 0, 1, 1, nullptr);
+            BVar1 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d1, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
           } else if (D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pMemoryToFree->pUnit) == INVPAGE_TRADEGRID2) {
             D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pMemoryToFree->pUnit, INVPAGE_TRADEGRID1);
-            BVar1 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d9, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : pMemoryToFree->pUnit->nUnitGUID, 0, 0, 1, 1, nullptr);
+            BVar1 = ITEMS::ItemMode::SERVER_ItemToInventory(".\\UNIT\\sunitproxy.cpp", 0x3d9, pGame, pNpcUnit, !pMemoryToFree->pUnit ? -1 : UnitGetId(pMemoryToFree->pUnit), 0, 0, 1, 1, nullptr);
           }
         }
         if (!BVar1) {
@@ -965,7 +965,7 @@ void __fastcall SUNITPROXY_RemovePlayerFromNpc(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pPlayer) {
       nNpcUnit = -1;
     } else {
-      nNpcUnit = pPlayer->nUnitGUID;
+      nNpcUnit = UnitGetId(pPlayer);
     }
     if (pNpc->flags0x0C) {
       pNextProxyEntry = pNpc->pProxyInventories;
@@ -1036,7 +1036,7 @@ D2InventoryStrc * __fastcall SUNITPROXY_GetPlayerProxyInventory(::SGAMEDATA * pG
     if (!pPlayer) {
       nPlayerGuid = -1;
     } else {
-      nPlayerGuid = pPlayer->nUnitGUID;
+      nPlayerGuid = UnitGetId(pPlayer);
     }
 
     for (pProxyEntry = pNpc->pProxyInventories; pProxyEntry; pProxyEntry = pProxyEntry->pNext) {
@@ -1051,7 +1051,7 @@ D2InventoryStrc * __fastcall SUNITPROXY_GetPlayerProxyInventory(::SGAMEDATA * pG
 // Finds or creates this player's interaction node on an NPC proxy and RETURNS THE NODE. The node is the 12 bytes allocated at 00536cef with EDX = 0xc: player GUID at +0, a flag the trade path reads at +4, next at +8. On the found path the search loop at 00536cd0 jumps to the epilogue with the node still in EAX; on the allocate path the new node is in EAX and the code falls into the same epilogue, so both exits return it. It had been typed void, which left its caller SUNITNPC_OpenTradeScreen at 00579360 reading a declared-but-never-assigned local, taking the identified-item branch for the merchant's own unidentified stock and returning null - no vendor item ever reached the client.
 // 1.14d mac: 0028ca72
 D2NpcPlayerInteractionStrc * __fastcall SUNITPROXY_AddPlayerInteraction(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcProxy, D2UnitStrc * pPlayerUnit) {
-    int nPlayerGuid = !pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID;
+    int nPlayerGuid = !pPlayerUnit ? -1 : UnitGetId(pPlayerUnit);
     D2NpcPlayerInteractionStrc* pInteractionEntry = pNpcProxy->pPlayerInteractions;
     while (true) {
       if (!pInteractionEntry) {
@@ -1234,7 +1234,7 @@ void __fastcall SUNITPROXY_RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2Uni
     if (!pPlayerUnit) {
       nPlayerUnitId = -1;
     } else {
-      nPlayerUnitId = pPlayerUnit->nUnitGUID;
+      nPlayerUnitId = UnitGetId(pPlayerUnit);
     }
     if (!(pNpc && pNpc->flags0x0C)) {
       return;

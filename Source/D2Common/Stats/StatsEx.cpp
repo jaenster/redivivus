@@ -1810,7 +1810,7 @@ D2StatListExStrc * __stdcall AllocStatListEx(D2UnitStrc * pUnit, uint32_t dwFlag
     memset(pStatsEx, 0, sizeof(D2StatListExStrc));
     pStatsEx->sStatList.pMemory = pUnit->pMemory;
     pStatsEx->sStatList.eOwnerType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
-    pStatsEx->sStatList.nOwnerGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    pStatsEx->sStatList.nOwnerGUID = !pUnit ? -1 : UnitGetId(pUnit);
     pStatsEx->sStatList.nFlags = dwFlags & 1 | 0x80000000;
     pStatsEx->fpCallback = pfnStatChangeCb;
     pStatsEx->pGame = pGame;

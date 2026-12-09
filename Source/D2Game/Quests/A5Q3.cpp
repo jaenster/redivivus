@@ -800,7 +800,7 @@ void __fastcall Q33_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 5);
     } else {
-      int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+      int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
       bQuestStateResult = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
       if (bQuestStateResult == 1) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 6);
@@ -832,13 +832,13 @@ void __fastcall Q33_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
 // GUID lists; if the player still holds the "ice " Scroll-of-Resistance quest item, decrements the held-scroll counter.
 // 1.14d mac: 0023d34b
 void __fastcall Q33_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
     QUESTGUID_RemovePlayerFromList(&pQuestData->sQuestGUID, nPlayerGUID);
     D2QuestDataA5Q3Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA5Q3;
     if (!pQuestArgs->pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
     }
 
     QUESTGUID_RemovePlayerFromList(&pQuestGUID->sQuestGUID, nPlayerGUID);
@@ -955,7 +955,7 @@ bool __fastcall Q33_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetCl
 // (fire/light/cold/poison) on the player, then sends the four attribute updates. This is the Scroll of Resistance reward.
 // 1.14d mac: 0023cfdb
 void __fastcall AddBonusResistances(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t nBonusValue) {
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     if (!pStatsEx) {
       return;
     }
@@ -1253,7 +1253,7 @@ void __fastcall Objects_InitFn67_DrehyaStartOutsideTown(D2ObjectInitFnArg * pIni
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pA5Q2Data->nAnyaStartObjectGUID = nObjectGUID;
@@ -1279,7 +1279,7 @@ void __fastcall Objects_InitFn68_NihlathakStartInTown(D2ObjectInitFnArg * pInitA
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pvTmp->nNihlathakObjectGUID = nObjectGUID;
@@ -1324,7 +1324,7 @@ void __fastcall Objects_InitFn69_NihlathakStartOutsideTown(D2ObjectInitFnArg * p
       return;
     }
 
-    pA5Q3Data->nNihlathakGUID = pSpawnedMonster->nUnitGUID;
+    pA5Q3Data->nNihlathakGUID = UnitGetId(pSpawnedMonster);
     pA5Q3Data->bNihlathakSpawned = 1;
 }
 
@@ -1426,7 +1426,7 @@ BOOL __fastcall Q33_SpawnPortalNearAnya(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
       pPortalUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pDVar2->sAnyaPosition.x, pDVar2->sAnyaPosition.y, pGame, pNearbyRoom, 1, 1, 0);
       if (pPortalUnit) {
         pDVar2->bAnyaPositionStored = 1;
-        pDVar2->nAnyaPortalGUID = pPortalUnit->nUnitGUID;
+        pDVar2->nAnyaPortalGUID = UnitGetId(pPortalUnit);
         return 1;
       }
     }
@@ -1545,7 +1545,7 @@ void __fastcall Objects_InitFn74_FrozenAnya(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pQuestData->pQuestSpecificData.pA5Q3->nPresetObjectUnit = nObjectGUID;
@@ -1583,7 +1583,7 @@ uint8_t __fastcall Q33_TransformFrozenAnya(::SGAMEDATA * pGame, D2QuestDataStrc 
       if (nFrozenAnyaGUID == 1 && (pA1Q4Specific->nTransformStep = 2 , pFrozenAnyaObj != 0)) {
         pAnyaMonster = QUEST_SpawnMonsterNearCoords(pGame, pA1Q4Specific->nTransformX, pA1Q4Specific->nTransformY, D2Common::Units::UNITS_GetRoom(pFrozenAnyaObj), nFrozenAnyaGUID, 0x20f);
         if (pAnyaMonster) {
-          nFrozenAnyaGUID = pFrozenAnyaObj->nUnitGUID;
+          nFrozenAnyaGUID = UnitGetId(pFrozenAnyaObj);
           eUnitType = UnitGetType(pFrozenAnyaObj);
           D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pFrozenAnyaObj), eUnitType, nFrozenAnyaGUID);
           D2Common::Unit::RemoveUnitFromRoom(pFrozenAnyaObj);

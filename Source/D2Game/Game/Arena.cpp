@@ -253,7 +253,7 @@ static void __stdcall UpdatePlayerKillCount(D2ClientStrc * pClient, D2UnitStrc *
       exit(-1);
     }
 
-    SCmd::NET_D2GS_SERVER_Send_0x65_SCORE_UPDATE(pClient, !pUnit ? -1 : pUnit->nUnitGUID, (uint16_t)pArenaData->nScore);
+    SCmd::NET_D2GS_SERVER_Send_0x65_SCORE_UPDATE(pClient, !pUnit ? -1 : UnitGetId(pUnit), (uint16_t)pArenaData->nScore);
 }
 
 // 1.14d mac: 001a75b8

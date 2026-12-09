@@ -64,7 +64,7 @@ void __fastcall Q13_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       nMessageIndexMaybe = 1;
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, nMessageIndexMaybe);
     } else {
-      int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+      int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
       BVar1 = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
       if (BVar1) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nTargetClassId, 2);
@@ -169,7 +169,7 @@ void __fastcall Q13_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       if (!pQuestArgs->pPlayer) {
         nPlayerGUID = -1;
       } else {
-        nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+        nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
       }
 
       QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nPlayerGUID);

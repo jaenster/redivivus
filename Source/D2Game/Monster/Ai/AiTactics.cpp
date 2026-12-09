@@ -463,7 +463,7 @@ void __fastcall SendNpcMessageOrHoverText(::SGAMEDATA * pGame, D2UnitStrc * pNpc
         if (!pNpc) {
           nUnitGUIDValue = -1;
         } else {
-          nUnitGUIDValue = pNpc->nUnitGUID;
+          nUnitGUIDValue = UnitGetId(pNpc);
         }
 
         sNpcInfoPacket.nUnitGUID = nUnitGUIDValue;

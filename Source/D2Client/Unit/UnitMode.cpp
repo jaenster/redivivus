@@ -758,7 +758,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
 
 static BOOL __stdcall UNITMODE_HandleItemOrObjectInteraction(int32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID, D2UnitStrc * pTargetUnit, D2UnitStrc * pPlayerUnit) {
     if (CUnit::IsActive(pTargetUnit)) {
-      if (GAME::Roster::ROSTER_CheckPlayerCanLoot(!pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID, nTargetGUID)) {
+      if (GAME::Roster::ROSTER_CheckPlayerCanLoot(!pPlayerUnit ? -1 : UnitGetId(pPlayerUnit), nTargetGUID)) {
         UNITMODE_ExecuteSkillAction(nActionType, pPlayerUnit, eTargetType, nTargetGUID, 0);
         return 0;
       }
@@ -937,7 +937,7 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
       if (eTargetType != UNIT_MONSTER) {
         if (eTargetType == UNIT_PLAYER) {
           if (CUnit::IsActive(pTargetUnit)) {
-            if (!GAME::Roster::ROSTER_CheckPlayerCanLoot(pUnit->nUnitGUID, nUnitGUID)) {
+            if (!GAME::Roster::ROSTER_CheckPlayerCanLoot(UnitGetId(pUnit), nUnitGUID)) {
               goto clear_selection;
             }
             eTargetType = UNIT_PLAYER;

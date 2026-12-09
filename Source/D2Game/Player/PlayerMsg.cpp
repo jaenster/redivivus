@@ -769,14 +769,14 @@ void __fastcall SendUnitCast0x4d(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Clie
     if (!pUnit) {
       dwCasterGUID = -1;
     } else {
-      dwCasterGUID = pUnit->nUnitGUID;
+      dwCasterGUID = UnitGetId(pUnit);
     }
 
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\PLAYER\\PlrMsg.cpp", 0xcf);
     uint8_t nSkillLevel = D2Common::Skills::GetSkillLevel(pUnit, pSkill, 1);
     if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
-      uint32_t dwTargetGUID = pTarget->nUnitGUID; // steer-ok: the original reads the target GUID before its type
+      uint32_t dwTargetGUID = UnitGetId(pTarget); // steer-ok: the original reads the target GUID before its type
       GAME::SCmd::NET_D2GS_SERVER_Send_0x4C_UnitCastSkill_Target_0x4D_UnitCastSkill_XY(pClient, '\0', dwCasterGUID, GetTypeInline(pTarget), dwTargetGUID, (uint16_t)eSkillId, 0, nSkillLevel, 0);
     } else {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x4D_SKILL_XY(pClient, 0, dwCasterGUID, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath), (uint16_t)eSkillId, 0, nSkillLevel, 0);
@@ -788,7 +788,7 @@ void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     if (pUnit != GAME::Clients::CLIENTS_GetControlUnit(pClient, 0)) {
       D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
       if (pTarget && GAME::Clients::IsUnitNearClient(pTarget, pClient)) {
-        int nTargetGUID = pTarget->nUnitGUID;
+        int nTargetGUID = UnitGetId(pTarget);
         eD2UnitType eTargetType = UnitGetType(pTarget);
         int nUnitGUID = GetGUIDInline(pUnit);
         GAME::SCmd::NET_D2GS_SERVER_Send_0x10_UNITCHANGE_IDPOS(pClient, '\x10', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nObjModeByte, (uint8_t)eTargetType, nTargetGUID, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
@@ -796,7 +796,7 @@ void __fastcall SendPlayerMoveOrObject(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
         D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
         int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         int nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        int nUnitGUID = pUnit->nUnitGUID;
+        int nUnitGUID = UnitGetId(pUnit);
         GAME::SCmd::NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS(pClient, '\x0f', '\0', nUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, (uint16_t)D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath), (uint16_t)D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath), 0, nX, nY);
       }
     }
@@ -808,7 +808,7 @@ void __fastcall SendPlayerMove(::SGAMEDATA * pGame, D2UnitStrc * pUnitRaw, D2Cli
     uint8_t byHitClass = (uint8_t)pUnitRaw->dwLastHitClass;
     int32_t nPosY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnitRaw);
     int32_t nPosX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnitRaw);
-    uint32_t dwUnitGUID = pUnitRaw->nUnitGUID; // steer-ok: the original reads the GUID before the GetYSP1/GetXSP1 calls
+    uint32_t dwUnitGUID = UnitGetId(pUnitRaw); // steer-ok: the original reads the GUID before the GetYSP1/GetXSP1 calls
     GAME::SCmd::NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS(pClient, '\x0f', '\0', dwUnitGUID, (uint8_t)gaPlayerModeNetMsgTable[nModeIndex].nMoveModeByte, D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath), D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath), byHitClass, nPosX, nPosY);
 }
 
@@ -873,7 +873,7 @@ void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dw
       return;
     }
 
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x20_STATCHANGE_PLAYER(pClient, ' ', !pUnit ? -1 : pUnit->nUnitGUID, nStatId, dwStatValue);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x20_STATCHANGE_PLAYER(pClient, ' ', !pUnit ? -1 : UnitGetId(pUnit), nStatId, dwStatValue);
 }
 
 static uint8_t GetHPRegen(D2UnitStrc * pUnit) {
@@ -1722,7 +1722,7 @@ static int32_t __stdcall CheckIfInrangeAndReassign(::SGAMEDATA * pGame, uint32_t
           if (!pUnit) {
             pUnitId = -1;
           } else {
-            pUnitId = pUnit->nUnitGUID;
+            pUnitId = UnitGetId(pUnit);
           }
 
           GAME::SCmd::NET_D2GS_SERVER_Send_0x15_WarpXY(pClient, '\x15', 0, pUnitId, (uint16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (uint16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), 1);
@@ -1967,7 +1967,7 @@ static int __stdcall PLAYER_ProcessSkillOnEntity(::SGAMEDATA * pGame, D2UnitStrc
         if (pOwnerUnit) {
           eUnitType = UnitGetType(pOwnerUnit);
           pTargetUnit = pOwnerUnit;
-          nTargetGUID = pOwnerUnit->nUnitGUID;
+          nTargetGUID = UnitGetId(pOwnerUnit);
         }
       }
     }
@@ -2486,7 +2486,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x15_ChatMessage(::SGAMEDATA * pGame, D2
     g_bWhisperSquelched = 0;
     replyPacket.pPacketData = &sPacket;
     replyPacket.pChatMessage = &sChatMsg;
-    replyPacket.nSenderGUID = !pUnit || UnitGetType(pUnit) != UNIT_PLAYER ? -1 : pUnit->nUnitGUID;
+    replyPacket.nSenderGUID = !pUnit || UnitGetType(pUnit) != UNIT_PLAYER ? -1 : UnitGetId(pUnit);
     GAME::Server::ForEachClient(pGame, pfnChatCallback, &replyPacket);
     if (sPacket.nMessageType == '\x02') {
       if (g_bWhisperSquelched) {
@@ -2609,7 +2609,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x16_InteractWithEntityEx(::SGAMEDATA * 
     if (!pUnit) {
       dwSelfGUID = -1;
     } else {
-      dwSelfGUID = pUnit->nUnitGUID;
+      dwSelfGUID = UnitGetId(pUnit);
     }
     if (dwSelfGUID == dwTargetGUID && eUnitType == UNIT_PLAYER) {
       return SERVERSTATUS_BAD_PARAMS;
@@ -3939,7 +3939,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x44_StaffInOrifice(::SGAMEDATA * pGame,
       if (!pUnit) {
         dwPlayerGUID = -1;
       } else {
-        dwPlayerGUID = pUnit->nUnitGUID;
+        dwPlayerGUID = UnitGetId(pUnit);
       }
 
       Objects::ObjectsMode::_x44PacketHandler(pGame, dwPlayerGUID, dwObjectGUID, dwStaffGUID, nItemId);
@@ -4380,7 +4380,7 @@ static BOOL __stdcall RelocateAndApplySyncWarp(::SGAMEDATA * pGame, D2UnitStrc *
 
     int32_t nExpireFrame = pGame->dwGameFrame + nDelayFrames;
     D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_sync_warped, 1);
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::SetState(pStatsEx, STATE_sync_warped);
     D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pStatsEx, PLRMODES_StatExpireCallback_ClearState);
     D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatsEx, 1);
@@ -4543,11 +4543,11 @@ static BOOL __stdcall MERC_SwapEquippedItem(D2UnitStrc * pUnit, D2UnitStrc * pUn
 
     D2UnitStrc* pNewItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pUnit1, pUnit2, 1);
     D2Common::Units::ChangeAnimMode(pNewItem, 4);
-    const int nItemGUID = pUnit1->nUnitGUID;
+    const int nItemGUID = UnitGetId(pUnit1);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_PERIODICSTATS, nItemGUID);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_PERIODICSTATS, nItemGUID);
     BOOL bBadParams;
-    ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit2, !pNewItem ? -1 : pNewItem->nUnitGUID, (eD2BodyLoc)nBodyLoc, 1, &bBadParams);
+    ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit2, !pNewItem ? -1 : UnitGetId(pNewItem), (eD2BodyLoc)nBodyLoc, 1, &bBadParams);
     ITEMS::ItemMode::ITEMMODE_RemoveItemIfOnCursor(pGame, pUnit, pUnit1);
     D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pPlayerInv, nullptr);
     if (pOldItem) {

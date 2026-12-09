@@ -132,7 +132,7 @@ void __fastcall Q03_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         if (!pQuestArgs->pPlayer) {
           nPlayerGUID = -1;
         } else {
-          nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+          nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
         }
 
         QUESTGUID_AddPlayerToList(&pA1Q3Data->sQuestGUID, nPlayerGUID);
@@ -389,7 +389,7 @@ void __fastcall Q03_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc * pQue
 // 1.14d mac: 00219917
 void __fastcall Q03_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     D2QuestDataA1Q3Strc* t2_c0 = pQuestData->pQuestSpecificData.pA1Q3;
-    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_RemovePlayerFromList(&t2_c0->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
 }
 
 // Q03_Callback_06 (A1Q3) — handler slot 6; another Malus-count decrement path. If in-progress: decrement nQuestItemCount; when it reaches 0 and nMalusMode==2, call MallusHandler (which advances nStateFlag to 3 and broadcasts RewardAwaits). No direct quest-record writes.
@@ -465,7 +465,7 @@ BOOL __fastcall OBJOP_A1Q3_UseMalus(D2ObjectOperateFnArg * pOperation) {
         if (!pDVar1) {
           nUnitGUID = -1;
         } else {
-          nUnitGUID = pDVar1->nUnitGUID;
+          nUnitGUID = UnitGetId(pDVar1);
         }
 
         pA1Q3Data->nQuestItemCount++;

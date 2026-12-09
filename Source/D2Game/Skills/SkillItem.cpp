@@ -678,15 +678,15 @@ BOOL __fastcall SKILLITEM_TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc 
           if (!pNewPortal) {
             nPortalGUID = -1;
           } else {
-            nPortalGUID = pNewPortal->nUnitGUID;
+            nPortalGUID = UnitGetId(pNewPortal);
           }
 
           PLAYER::Player::PLAYER_SetUniqueId(pUnit, nPortalGUID);
           if (pNewPortal) {
-            Objects::OBJECTS_SetUnitIdInTimerArg(pNewPortal, pUnit->nUnitGUID);
+            Objects::OBJECTS_SetUnitIdInTimerArg(pNewPortal, UnitGetId(pUnit));
             pPrevPortalOwner = UNIT::SUnit::UNITS_FindPortalOwnerUnit(pGame, pNewPortal);
             if (pPrevPortalOwner) {
-              Objects::OBJECTS_SetUnitIdInTimerArg(pPrevPortalOwner, pUnit->nUnitGUID);
+              Objects::OBJECTS_SetUnitIdInTimerArg(pPrevPortalOwner, UnitGetId(pUnit));
               Quests::QUESTS::A5Q5::Q35_OnPlayerDeath(pGame, pPrevPortalOwner);
             }
 
@@ -694,7 +694,7 @@ BOOL __fastcall SKILLITEM_TownPortalScrollSpell(::SGAMEDATA * pGame, D2UnitStrc 
           }
         }
         if (pItem) {
-          nItemGUID = pItem->nUnitGUID;
+          nItemGUID = UnitGetId(pItem);
           nArg1 = UnitGetType(pItem);
           GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0xda), 0x7c, nArg1, nItemGUID);
         }
@@ -1108,7 +1108,7 @@ BOOL __fastcall ITEM_ApplyTimedBuffStats(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     int nStatValue = pGame->dwGameFrame + nPrevBuffFrames + nItemDuration;
     if (!pStatList) {
-      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       if (!pStatList) {
         return 0;
       }
@@ -1249,7 +1249,7 @@ BOOL __fastcall SKILLITEM_pSpell07_OpenCube(::SGAMEDATA * pGame, D2UnitStrc * pU
     if (!pItem) {
       nInteractGUID = -1;
     } else {
-      nInteractGUID = pItem->nUnitGUID;
+      nInteractGUID = UnitGetId(pItem);
     }
 
     UNIT::SUnit::SetInteractInfo(pUnit, UNIT_ITEM, nInteractGUID);
@@ -1362,7 +1362,7 @@ int32_t __fastcall SKILLITEM_DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc *
           }
 
           SKILLITEM_ClearCursorFlagAndNotifyClient(pUnit);
-          nSpellIdx = pUnit_00->nUnitGUID;
+          nSpellIdx = UnitGetId(pUnit_00);
           eVar2 = UnitGetType(pUnit_00);
           GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x46f), 0x7c, eVar2, nSpellIdx);
           return 0;
@@ -1373,7 +1373,7 @@ int32_t __fastcall SKILLITEM_DispatchItemSpell(::SGAMEDATA * pGame, D2UnitStrc *
         _bHasCursorFlag = ITEMSPELLFUNCS[nSpellIdx].pSpellDestroy(pGame, pUnit, pUnit_00, pTarget, nX, nY, nItem);
         if (!_bHasCursorFlag) {
           SKILLITEM_ClearCursorFlagAndNotifyClient(pUnit);
-          nSpellIdx = pUnit_00->nUnitGUID;
+          nSpellIdx = UnitGetId(pUnit_00);
           eVar2 = UnitGetType(pUnit_00);
           GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\SKILLS\\SkillItem.cpp", 0x47f), 0x7c, eVar2, nSpellIdx);
         }
@@ -1428,7 +1428,7 @@ BOOL __fastcall Skills_SrvDoFunc_113_UseScrollOrBook(::SGAMEDATA * pGame, D2Unit
                     if (!pItem) {
                       dwItemGUID = -1;
                     } else {
-                      dwItemGUID = pItem->nUnitGUID;
+                      dwItemGUID = UnitGetId(pItem);
                     }
 
                     bUseMerc = 0;
@@ -1441,7 +1441,7 @@ BOOL __fastcall Skills_SrvDoFunc_113_UseScrollOrBook(::SGAMEDATA * pGame, D2Unit
                     if (!pItem) {
                       dwItemGUID = -1;
                     } else {
-                      dwItemGUID = pItem->nUnitGUID;
+                      dwItemGUID = UnitGetId(pItem);
                     }
 
                     peVar2 = &eSkill;
@@ -2311,7 +2311,7 @@ BOOL __fastcall ITEMEVENT_ReviveMonster(::SGAMEDATA * pGame, uint32_t nUnitEvent
 
     while (pUnit) {
       if (D2Common::Units::GetTypeInline(pUnit) == UNIT_PLAYER) {
-        const int32_t nOwnerGUID = pUnit->nUnitGUID;
+        const int32_t nOwnerGUID = UnitGetId(pUnit);
         UNIT::SUnitEvent::SUNITEVENT_Alloc(pGame, pTarget, 0xd, (uint16_t)eSkill, nOwnerGUID, (D2ItemStatCostItemEventFunc)SKILLITEM_ReanimateMonsterCallback, 0, nOwnerGUID);
         return 1;
       }

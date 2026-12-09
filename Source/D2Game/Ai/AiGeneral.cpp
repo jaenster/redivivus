@@ -449,7 +449,7 @@ void __fastcall AddMinionToList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitS
     if (!pMinion) {
       nMinionGUID = -1;
     } else {
-      nMinionGUID = pMinion->nUnitGUID;
+      nMinionGUID = UnitGetId(pMinion);
     }
 
     pNewNode->nMinionGUID = nMinionGUID;
@@ -471,7 +471,7 @@ void __fastcall FreeAiOfMinions(D2UnitStrc * pUnit) {
 
     D2AiGeneralStrc* pOwnerAi = GetAiGeneralFromUnitInline(pOwner);
     ::SGAMEDATA* pGame = pOwnerAi->pGame;
-    const int32_t nUnitGUID = pUnit->nUnitGUID;
+    const int32_t nUnitGUID = UnitGetId(pUnit);
     D2MonsterDataMinionList* pPrevNode = nullptr;
     for (D2MonsterDataMinionList* pMinionNode = pOwnerAi->pMinionList; pMinionNode; pMinionNode = pMinionNode->pNext) {
       if (pMinionNode->nMinionGUID == nUnitGUID) {

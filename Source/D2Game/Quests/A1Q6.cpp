@@ -41,7 +41,7 @@ void __fastcall Objects_InitFn47_CountessChest(D2ObjectInitFnArg * pInitArg) {
     }
 
     D2QuestDataA1Q5Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q5;
-    int nObjectGUID = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+    int nObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
     for (int i = 0; i < pQuestSpecific->nCountessChestCount; ++i) {
       if (pQuestSpecific->nCountessChestGUID_0[i] == nObjectGUID) {
         return;
@@ -149,7 +149,7 @@ void __fastcall Q06_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     if (!pUnit) {
       nPlayerGUIDLocal = -1;
     } else {
-      nPlayerGUIDLocal = pUnit->nUnitGUID;
+      nPlayerGUIDLocal = UnitGetId(pUnit);
     }
 
     D2QuestDataA1Q6Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q6;
@@ -189,7 +189,7 @@ void __fastcall Q06_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
           if (!pQuestArgs->pPlayer) {
             nPlayerGUID = -1;
           } else {
-            nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+            nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
           }
 
           QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nPlayerGUID);
@@ -233,7 +233,7 @@ void __fastcall Q06_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pPlayer) {
       nPlayerGUIDLocal = -1;
     } else {
-      nPlayerGUIDLocal = pQuestArgs->pPlayer->nUnitGUID;
+      nPlayerGUIDLocal = UnitGetId(pQuestArgs->pPlayer);
     }
 
     switch (nNPCClassId) {
@@ -279,7 +279,7 @@ void __fastcall Q06_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       return;
     }
 
-    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID;
+    int32_t nPlayerGUID = !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer);
     bRewardAwaits = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
     if (bRewardAwaits == 1) {
       AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 4);
@@ -382,7 +382,7 @@ void __fastcall Q06_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2
     if (!pQuestArg->pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pQuestArg->pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pQuestArg->pPlayer);
     }
 
     QUESTGUID_RemovePlayerFromList(&pQuestGUID->sQuestGUIDCain, nPlayerGUID);
@@ -422,7 +422,7 @@ BOOL __fastcall Q06_OnPlayerEnterCatacombsL4(::SGAMEDATA * pGame, D2UnitStrc * p
           if (!pUnit) {
             nUnitGUID = -1;
           } else {
-            nUnitGUID = pUnit->nUnitGUID;
+            nUnitGUID = UnitGetId(pUnit);
           }
 
           QUESTGUID_AddPlayerToList(&pQuestGUID->sQuestGUIDCain, nUnitGUID);
@@ -471,7 +471,7 @@ void __fastcall Q06_RegisterActIPlayerForCompletion(::SGAMEDATA * pGame, D2UnitS
     if (!pUnit) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pUnit->nUnitGUID;
+      nPlayerGUID = UnitGetId(pUnit);
     }
 
     QUESTGUID_AddPlayerToList(&pQuestGUID->sQuestGUIDCain, nPlayerGUID);
@@ -622,7 +622,7 @@ void __fastcall Q06_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
     if (!pQuestArgs->pTarget) {
       nAndarielGUID = -1;
     } else {
-      nAndarielGUID = pQuestArgs->pTarget->nUnitGUID;
+      nAndarielGUID = UnitGetId(pQuestArgs->pTarget);
     }
 
     pQuestSpecific->nAndarielGUID = nAndarielGUID;
@@ -642,7 +642,7 @@ void __fastcall Q06_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
 // 1.14d mac: 0021f4e2
 bool __fastcall Q06_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     BOOL BVar1;
-    int32_t iValue = !pUnit ? -1 : pUnit->nUnitGUID;
+    int32_t iValue = !pUnit ? -1 : UnitGetId(pUnit);
     D2QuestDataA1Q6Strc* pQuestGUID = pQuestData->pQuestSpecificData.pA1Q6;
     if (nTargetClassId == 0x109) {
       /* If character GUID is in specific data buffer at offset 0: active */ BVar1 = QUESTGUID_SearchForValueInIntArray32(&pQuestGUID->sQuestGUIDCain, iValue);

@@ -3646,7 +3646,7 @@ D2UnitStrc * __stdcall GetInteractedUnit() {
 static void SetInteractedUnitInfo(D2UnitStrc * pUnit) {
     if (pUnit) {
       gNpcMenuState.bInteractingWithNpc = 1;
-      gNpcMenuState.nCurrentInteractedNpcGUID = pUnit->nUnitGUID;
+      gNpcMenuState.nCurrentInteractedNpcGUID = UnitGetId(pUnit);
       gNpcMenuState.nCurrentInteractedNpcClassId = UnitGetClass(pUnit);
       return;
     }
@@ -4530,7 +4530,7 @@ void __fastcall NPCMENU_OnItemInShop(int32_t nUnitGUID) {
     }
 
     D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER);
-    if (!(pNpcUnit && UnitGetType(pSelectedUnit) == UNIT_ITEM && pSelectedUnit->nUnitGUID == nUnitGUID)) {
+    if (!(pNpcUnit && UnitGetType(pSelectedUnit) == UNIT_ITEM && UnitGetId(pSelectedUnit) == nUnitGUID)) {
       return;
     }
 
@@ -5624,7 +5624,7 @@ void __stdcall NPCMENU_OpenInteractionDialog() {
 
     if (gNpcMenuState.nCurrentInteractedNpcClassId == 0xfc || gNpcMenuState.nCurrentInteractedNpcClassId == 0xc6 || gNpcMenuState.nCurrentInteractedNpcClassId == 0x203 || gNpcMenuState.nCurrentInteractedNpcClassId == 0x96) {
       D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 3, gNpcMenuState.nCurrentInteractedNpcGUID, !pPlayerUnit ? -1 : pPlayerUnit->nUnitGUID);
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x38, 3, gNpcMenuState.nCurrentInteractedNpcGUID, !pPlayerUnit ? -1 : UnitGetId(pPlayerUnit));
     }
 
     POINT tDialogPos;
@@ -6742,7 +6742,7 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
     }
 
     gNpcMenuState.bInteractingWithNpc = 1;
-    gNpcMenuState.nCurrentInteractedNpcGUID = pUnit->nUnitGUID;
+    gNpcMenuState.nCurrentInteractedNpcGUID = UnitGetId(pUnit);
     gNpcMenuState.nCurrentInteractedNpcClassId = UnitGetClass(pUnit);
     pUnit->eUnitFlags &= ~UNITFLAG_TARGETABLE;
     int nNpcClassId = UnitGetClass(pUnit);
@@ -6781,7 +6781,7 @@ static void __stdcall NPCMENU_HandleMenuSelection(D2UnitStrc * pUnit, int32_t bR
       pUnit->eUnitFlags |= UNITFLAG_TARGETABLE;
       GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x30, 1, D2Common::Units::GetGUIDInline(pUnit));
       gNpcMenuState.bInteractingWithNpc = 0;
-      NPCMENU_ClearHireListAndStopNpcSound(pUnit->nUnitGUID);
+      NPCMENU_ClearHireListAndStopNpcSound(UnitGetId(pUnit));
       return;
     }
 
@@ -7047,7 +7047,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
     pPlayerUnit_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(t2_c0);
     if (pPlayerUnit_lcl) {
       gNpcMenuState.bInteractingWithNpc = 1;
-      gNpcMenuState.nCurrentInteractedNpcGUID = pNpcUnit->nUnitGUID;
+      gNpcMenuState.nCurrentInteractedNpcGUID = UnitGetId(pNpcUnit);
       gNpcMenuState.nCurrentInteractedNpcClassId = UnitGetClass(pNpcUnit);
       NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
       ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);
@@ -7061,7 +7061,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
       Text::TEXT_ShowNpcDialog(pNpcUnit, nMessage, 1);
       NPCMENU_AddHandledMessageId(nMessage);
       gNpcMenuState.nTradeActionGold = NPCMENU_FindNextUnhandledMessage(nMessage);
-      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x31, pNpcUnit->nUnitGUID, (uint32_t)nMessage);
+      GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x31, UnitGetId(pNpcUnit), (uint32_t)nMessage);
       gNpcMenuState.nActiveMode = 1;
       Text::TEXT_SetScrollCompleteCallback((pfnTextScrollComplete)NPCMENU_OnScrollComplete, nullptr);
       SetInteractedUnitInfo(pNpcUnit);
@@ -7092,7 +7092,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
       bIsSideNpc = inline_NPC_IsInteractableSideNpc(nLine);
       if (bIsSideNpc) {
         gNpcMenuState.bInteractingWithNpc = 1;
-        gNpcMenuState.nCurrentInteractedNpcGUID = pNpcUnit->nUnitGUID;
+        gNpcMenuState.nCurrentInteractedNpcGUID = UnitGetId(pNpcUnit);
         gNpcMenuState.nCurrentInteractedNpcClassId = UnitGetClass(pNpcUnit);
         NPCMENU_CloseNpcInteraction(gNpcMenuState.nCurrentInteractedNpcGUID);
         ui::SetUIFlag(UI_NPCMENU, UI_RESET, 0);

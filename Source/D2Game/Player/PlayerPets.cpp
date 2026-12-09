@@ -232,7 +232,7 @@ static void __stdcall PETS_FreeOrKillPetList(D2UnitStrc * pUnit, D2PetListStrc *
           memset(&sPetArgs, 0, sizeof(sPetArgs));
           sPetArgs.nPetGUID = pPetStrc->nPetGUID;
           UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)Send0x7aSummonLog, &sPetArgs);
-          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pPetUnit), UNIT_MONSTER, !pPetUnit ? -1 : pPetUnit->nUnitGUID);
+          D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pPetUnit), UNIT_MONSTER, !pPetUnit ? -1 : UnitGetId(pPetUnit));
           if (!bKillForRevive) {
             UNIT::SUnit::FreeServerUnit(pGame, pPetUnit);
           } else if (!(pPetStrc->nFlags & 1)) {
@@ -714,7 +714,7 @@ void __fastcall PLAYERPETS_SendPetListToClient(D2ClientStrc * pClient, D2UnitStr
     if (!pUnit) {
       nOwnerGUID = -1;
     } else {
-      nOwnerGUID = pUnit->nUnitGUID;
+      nOwnerGUID = UnitGetId(pUnit);
     }
     if (!(pPlayerData && pGame)) {
       return;
@@ -832,7 +832,7 @@ void __fastcall SERVERUNIT_RemovePetFromUnit(::SGAMEDATA * pGame, D2UnitStrc * p
     if (!pPet) {
       nPetGUID = -1;
     } else {
-      nPetGUID = pPet->nUnitGUID;
+      nPetGUID = UnitGetId(pPet);
     }
 
     D2UnitDataPlayerPetsStrc* pPets = pPlayerData->pPets;
@@ -877,7 +877,7 @@ BOOL __fastcall PETS_HandleDeadPet(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2
     if (!pPet) {
       nPetGUID = -1;
     } else {
-      nPetGUID = pPet->nUnitGUID;
+      nPetGUID = UnitGetId(pPet);
     }
 
     D2UnitDataPlayerPetsStrc* pPets = pPlayerData->pPets;
@@ -1094,7 +1094,7 @@ static void __stdcall PLAYERPETS_RemoveConflictingPetsByGroup(ePetType nPetType,
         if (pOtherPetTypeTxt && pOtherPetTypeTxt->group == nGroup) {
           D2UnitStrc* pOtherPet = SERVER_GetUnitPetByTypeId(pGame, pUnit, (ePetType)nOtherPetType, 1);
           while (pOtherPet) {
-            RemovePetByGuidAndNotify(pGame, pUnit, pOtherPet->nUnitGUID, 1);
+            RemovePetByGuidAndNotify(pGame, pUnit, UnitGetId(pOtherPet), 1);
             D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
             if (!pPlayerData || nOtherPetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize || !pPlayerData->pPets) {
               break;
@@ -1290,7 +1290,7 @@ static BOOL __stdcall KillPetOnRecast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       PETS_RecalculateAllPetLimits(pGame, pUnit);
       nMax = pPetList->nMax;
       if (!nMax) {
-        KillHandlerPet(!pMinion ? -1 : pMinion->nUnitGUID, pGame);
+        KillHandlerPet(!pMinion ? -1 : UnitGetId(pMinion), pGame);
         return 0;
       }
     }
@@ -1316,7 +1316,7 @@ static BOOL __stdcall KillPetOnRecast(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
 
     pNewPetNode = D2_NEW_POOL_AT(pGame->pMemoryPool, D2PetStrc, ".\\PLAYER\\PlayerPets.cpp", 0x322);
     memset(pNewPetNode, 0, sizeof(D2PetStrc));
-    pNewPetNode->nPetGUID = !pMinion ? -1 : pMinion->nUnitGUID;
+    pNewPetNode->nPetGUID = !pMinion ? -1 : UnitGetId(pMinion);
     pNewPetNode->pPetData.nSeed = pPetArgs->nSeed;
     pNewPetNode->pPetData.nNameId = pPetArgs->nNameId;
     pNewPetNode->pPetData.nType = pPetArgs->nType;
@@ -1368,7 +1368,7 @@ void __fastcall SKILL_ResummonPet(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2Un
       sPetArgs.nPetType = nPetTypeId;
       sPetArgs.nPetGUID = D2Common::Units::GetGUIDInline(pPet);
       sPetArgs.nPetClassId = (uint16_t)D2Common::Units::GetClassIdInline(pPet);
-      sPetArgs.nOwnerGUID = pOwner->nUnitGUID;
+      sPetArgs.nOwnerGUID = UnitGetId(pOwner);
       UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)PLAYERPETS_SendPetUpdateCallback, &sPetArgs);
     }
 }
@@ -1407,7 +1407,7 @@ void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2
     if (!pPet) {
       nPetGUIDValue = -1;
     } else {
-      nPetGUIDValue = pPet->nUnitGUID;
+      nPetGUIDValue = UnitGetId(pPet);
     }
 
     sPetArgs.nPetGUID = nPetGUIDValue;
@@ -1415,7 +1415,7 @@ void __fastcall RecastPetAndAssign(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D2
     if (!pPlayer) {
       nOwnerGUIDValue = -1;
     } else {
-      nOwnerGUIDValue = pPlayer->nUnitGUID;
+      nOwnerGUIDValue = UnitGetId(pPlayer);
     }
 
     sPetArgs.nOwnerGUID = nOwnerGUIDValue;

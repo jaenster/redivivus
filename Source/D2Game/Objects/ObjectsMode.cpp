@@ -1281,7 +1281,7 @@ BOOL __fastcall OBJOP_UseObelisk(D2ObjectOperateFnArg * pOperation) {
         if (!pVictimUnit) {
           nCubeUnitGUID = -1;
         } else {
-          nCubeUnitGUID = pVictimUnit->nUnitGUID;
+          nCubeUnitGUID = UnitGetId(pVictimUnit);
         }
 
         UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, nCubeUnitGUID);
@@ -1292,7 +1292,7 @@ BOOL __fastcall OBJOP_UseObelisk(D2ObjectOperateFnArg * pOperation) {
         if (!pVictimUnit) {
           nUnitGUIDValue = -1;
         } else {
-          nUnitGUIDValue = pVictimUnit->nUnitGUID;
+          nUnitGUIDValue = UnitGetId(pVictimUnit);
         }
 
         sPacket.nUnitGUID = nUnitGUIDValue;
@@ -2183,7 +2183,7 @@ BOOL __fastcall OBJOP_ActivateShrine(D2ObjectOperateFnArg * pOperation) {
     if (!pPlayer) {
       nTmp = -1;
     } else {
-      nTmp = pPlayer->nUnitGUID;
+      nTmp = UnitGetId(pPlayer);
     }
 
     pShrineObject->pUnitData.pUnitDataObject->nActivatingPlayerGUID = nTmp + 1;
@@ -2294,7 +2294,7 @@ BOOL __fastcall OBJOP_TimedDestructible(D2ObjectOperateFnArg * pOperation) {
     if (!pOperation->pAttacker) {
       nUnitId = -1;
     } else {
-      nUnitId = pOperation->pAttacker->nUnitGUID;
+      nUnitId = UnitGetId(pOperation->pAttacker);
     }
 
     OBJECTS_SetUnitIdInTimerArg(pOperation->sArg.pVictim, nUnitId);
@@ -2788,7 +2788,7 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
     GAME::SCmd::NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY(pClient, 0x0d, GetTypeInline(pOperation->pAttacker), GetGUIDInline(pOperation->pAttacker), 1, (short int)(nDestX + 5), (short int)(nDestY + 5), 0, 0);
     int32_t nPortalClassId = GetClassIdInline(pOperation->sArg.pVictim);
     if (pPairedPortal && (uint16_t)nPortalClassId != 0x3c) {
-      if (PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker) == pPairedPortal->nUnitGUID) {
+      if (PLAYER::Player::GetPlayerUniqueId(pOperation->pAttacker) == UnitGetId(pPairedPortal)) {
         D2UnitStrc* pPortal = pOperation->sArg.pVictim;
         pRoom = D2Common::Units::UNITS_GetRoom(pPortal);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, GetGUIDInline(pOperation->sArg.pVictim));
@@ -2796,7 +2796,7 @@ BOOL __fastcall Objects_OperateFn15_Portal(D2ObjectOperateFnArg * pOperation) {
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
         Quests::QUESTS::A5Q5::QUEST_OnPlayerLeaveArreatSummit(pOperation->sArg.pGame, pPairedPortal);
         pRoom = D2Common::Units::UNITS_GetRoom(pPairedPortal);
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, pPairedPortal->nUnitGUID);
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UNIT_OBJECT, UnitGetId(pPairedPortal));
         UNIT::SUnit::FreeServerUnit(pOperation->sArg.pGame, pPairedPortal);
         D2Common::DUNGEON::Dungeon::ToggleHasPortalFlagRoom(pRoom, 1);
       }
@@ -2959,7 +2959,7 @@ void __fastcall TakeWaypoint(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWORD nwpI
         if (!pUnit) {
           bWaypointEnabled = -1;
         } else {
-          bWaypointEnabled = pUnit->nUnitGUID;
+          bWaypointEnabled = UnitGetId(pUnit);
         }
 
         D2Common::Units::GetCoords(pUnit, &ptPos);
@@ -3232,8 +3232,8 @@ void __fastcall OBJMODE_HandleObjectDeactivation(::SGAMEDATA * pGame, D2UnitStrc
     if (pObject) {
       int nClassId = UnitGetClass(pObject);
       if ((short)nClassId == 0x50 || (short)nClassId == 0x5a) {
-        DWORD dwObjectGUID = pObject->nUnitGUID; // steer-ok: the original reads the object GUID before testing pUnit
-        _x44PacketHandler(pGame, !pUnit ? -1 : pUnit->nUnitGUID, dwObjectGUID, 0, 2);
+        DWORD dwObjectGUID = UnitGetId(pObject); // steer-ok: the original reads the object GUID before testing pUnit
+        _x44PacketHandler(pGame, !pUnit ? -1 : UnitGetId(pUnit), dwObjectGUID, 0, 2);
       } else if ((short)nClassId == 0x151) {
         OBJMODE_ClearObjectUnitLink(pGame, pUnit, pObject);
       } else if ((short)nClassId == 0x98) {
@@ -3291,7 +3291,7 @@ void __fastcall OBJMODE_FinalizePortalLink(::SGAMEDATA * pGame, D2UnitStrc * pOw
     byPortalFlags |= 1;
     D2Common::Units::SetObjectPortalFlags(pBluePortal, byPortalFlags);
     D2Common::Units::ChangeAnimMode(pBluePortal, 3);
-    int nUnitGUID = pUnit->nUnitGUID; // steer-ok: the original reads the GUID before the UNITS_GetRoom call
+    int nUnitGUID = UnitGetId(pUnit); // steer-ok: the original reads the GUID before the UNITS_GetRoom call
     D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), UNIT_OBJECT, nUnitGUID);
     UNIT::SUnit::FreeServerUnit(pGame, pUnit);
     pBluePortal = SKILLS::SkillsServer::LinkPortal(pGame, pOwner, pBluePortal, eLevel, D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pBluePortal)));
@@ -4071,7 +4071,7 @@ BOOL __fastcall OBJOP_OpenTrapChestSkillTrigger(D2ObjectOperateFnArg * pOperatio
           if (!pUnit) {
             nVictimGUID = -1;
           } else {
-            nVictimGUID = pUnit->nUnitGUID;
+            nVictimGUID = UnitGetId(pUnit);
           }
 
           nSkillParam = 0;

@@ -256,7 +256,7 @@ void __fastcall Q20_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
       nNPCClassId = UnitGetClass(pQuestArgs->pTarget);
     }
     if (bCompleted == 1) {
-      if (QUEST_HasPlayerParticipated(pQuestData, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID)) {
+      if (QUEST_HasPlayerParticipated(pQuestData, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer))) {
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, nNPCClassId, 4);
       }
       return;
@@ -581,7 +581,7 @@ void __fastcall Q20_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       }
     }
 
-    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, pPlayerData->nUnitGUID);
+    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, UnitGetId(pPlayerData));
 }
 
 // A3Q3 \"Khalim's Will\" — item-acquired callback (slot 4). Fires when the player picks up / transmutes the Khalim's Will item (code 0x20333367 / \"ginbinn\"). During active play: broadcasts quest states 4 then 3 (log steps), latches Step0x09 on first pickup and plays the acquire sound (event 0x41), and sets nStateFlag=4. Always finishes by iterating all players through Q20_PlayerUpdateBladeState to refresh quest-log steps.
@@ -808,7 +808,7 @@ static void Q20_SpawnUniqueSerpent(::SGAMEDATA * pGame, D2RoomStrc * pRoom, D2Qu
     if (pSerpentUnit) {
       pA3Q3Data->bSerpentArrived = false;
       pA3Q3Data->bCanDropBlade = true;
-      pA3Q3Data->nSerpentUnitGUID = pSerpentUnit->nUnitGUID;
+      pA3Q3Data->nSerpentUnitGUID = UnitGetId(pSerpentUnit);
     }
 
     pA3Q3Data->nBladeGivenFlag = '\0';
@@ -991,7 +991,7 @@ void __fastcall Unreferenced_005b9c80(D2QuestDataStrc * pQuestData, D2UnitStrc *
     if (!pUnit) {
       iVar2 = -1;
     } else {
-      iVar2 = pUnit->nUnitGUID;
+      iVar2 = UnitGetId(pUnit);
     }
     if (pDVar1->sQuestGUID.aPlayerGUID[4] != iVar2) {
       return;
@@ -1056,7 +1056,7 @@ void __fastcall Objects_InitFn39_GidbinnAltar(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pA1Q1Data->nSerpentObjectGUID = nObjectGUID;

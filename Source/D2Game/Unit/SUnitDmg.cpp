@@ -223,7 +223,7 @@ static void __stdcall DAMAGE_ApplyStun(D2UnitStrc * pUnit, int32_t nStunFrames, 
     ::SGAMEDATA* pGame = SUnit::GetGamePointer(pUnit);
     const int nTimeout = pGame->dwGameFrame + nStunFrames;
     if (!pStunStatList) {
-      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nTimeout, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nTimeout, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nTimeout, 0, 0);
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_stunned);
       D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, SKILLS::SkillsServer::DefaultExpireFunction);
@@ -251,7 +251,7 @@ static void __stdcall DAMAGE_ApplyPoison(D2UnitStrc * pUnit, D2UnitStrc * pUnit2
     int nEndFrame = nPoisonFrames + pGame->dwGameFrame;
     if (!pPoisonStatList) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_poison, 1);
-      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
       D2Common::Stats::StatsEx::STATLIST_SetStatValue(pNewStatList, UNITSTAT_hpregen, -nPoisonRate, 0);
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_poison);
@@ -301,7 +301,7 @@ static void __stdcall DAMAGE_ApplyBurning(D2UnitStrc * pUnit, D2UnitStrc * pUnit
     int nEndFrame = nBurnFrames + pGame->dwGameFrame;
     if (!pBurnStatList) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_burning, 1);
-      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nEndFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nEndFrame, 0, 0);
       D2Common::Stats::StatsEx::STATLIST_SetStatValue(pNewStatList, UNITSTAT_hpregen, -nBurnRate, 0);
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_burning);
@@ -374,7 +374,7 @@ static void __stdcall DAMAGE_ApplyCold(D2UnitStrc * pUnit, int32_t nColdLength, 
     const int32_t nExpireFrame = pGame->dwGameFrame + nColdLength;
     if (!pColdStatList) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_cold, 1);
-      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       GAME::Event::SetEvent(pGame, pUnit2, 0xc, nExpireFrame, 0, 0);
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_cold);
       D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, DAMAGE_OnColdExpire);
@@ -485,7 +485,7 @@ static void __stdcall DAMAGE_ApplyFreeze(D2UnitStrc * pUnit, int32_t nFreezeFram
     int nExpireFrame = pGame->dwGameFrame + nFreezeFrames;
     if (!pFreezeStatList) {
       D2Common::DATATBLS::ItemStats::SetState(pUnit2, STATE_freeze, 1);
-      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+      D2StatListExStrc* pNewStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nExpireFrame, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
       D2Common::Stats::StatsEx::SetState(pNewStatList, STATE_freeze);
       D2Common::Stats::StatsEx::STATLIST_SetExpireFunction(pNewStatList, SUNITDMG_StatExpireCallback_ResumeAI);
       D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit2, pNewStatList, 1);
@@ -1570,7 +1570,7 @@ void __fastcall FreeCombat(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     pPrevCombatEntry = 0;
     while (pCombatEntry) {
       pNextCombatEntry = pCombatEntry->pNext;
-      if (pCombatEntry->eAttackerType == UnitGetType(pUnit) && pCombatEntry->nAttackerGUID == pUnit->nUnitGUID) {
+      if (pCombatEntry->eAttackerType == UnitGetType(pUnit) && pCombatEntry->nAttackerGUID == UnitGetId(pUnit)) {
         if (!pPrevCombatEntry) {
           pUnit->pCombat = (uint8_t*)pNextCombatEntry;
         } else {
@@ -1597,7 +1597,7 @@ void __fastcall DAMAGE_RemoveDamageListEntry(::SGAMEDATA * pGame, D2UnitStrc * p
     D2CombatEntryStrc* pCombatEntry = (D2CombatEntryStrc*)pAttacker->pCombat;
     do {
       D2CombatEntryStrc* pNextCombatEntry = pCombatEntry->pNext;
-      if (pCombatEntry->eAttackerType == UnitGetType(pAttacker) && pCombatEntry->nAttackerGUID == pAttacker->nUnitGUID && pCombatEntry->eDefenderType == UnitGetType(pUnit2) && pCombatEntry->nDefenderGUID == pUnit2->nUnitGUID) {
+      if (pCombatEntry->eAttackerType == UnitGetType(pAttacker) && pCombatEntry->nAttackerGUID == UnitGetId(pAttacker) && pCombatEntry->eDefenderType == UnitGetType(pUnit2) && pCombatEntry->nDefenderGUID == UnitGetId(pUnit2)) {
         if (!pPrevCombatEntry) {
           pAttacker->pCombat = (uint8_t*)pNextCombatEntry;
         } else {
@@ -1623,9 +1623,9 @@ static void __stdcall DAMAGE_AddDamageListEntry(::SGAMEDATA * nGamePtr, D2Damage
     D2CombatEntryStrc* pNewCombatEntry = D2_NEW_POOL_AT(nGamePtr->pMemoryPool, D2CombatEntryStrc, ".\\UNIT\\SUnitDmg.cpp", 0x7cb);
     pNewCombatEntry->field_0 = (uint32_t)(uintptr_t)nGamePtr;
     pNewCombatEntry->eAttackerType = UnitGetType(pAttacker);
-    pNewCombatEntry->nAttackerGUID = pAttacker->nUnitGUID;
+    pNewCombatEntry->nAttackerGUID = UnitGetId(pAttacker);
     pNewCombatEntry->eDefenderType = UnitGetType(pDefender);
-    pNewCombatEntry->nDefenderGUID = pDefender->nUnitGUID;
+    pNewCombatEntry->nDefenderGUID = UnitGetId(pDefender);
     D2CombatEntryStrc* pEntryData = (D2CombatEntryStrc*)&pNewCombatEntry->sDamage;
     memcpy(pEntryData, pDamage, sizeof(pNewCombatEntry->sDamage));
     pNewCombatEntry->pNext = (D2CombatEntryStrc*)pAttacker->pCombat;
@@ -1972,7 +1972,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
           }
 
           D2Common::Skills::SKILL_SetFlags(pSkill, D2Common::Skills::SKILL_GetFlags(pSkill) | 4);
-          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID, 0);
+          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
 
@@ -1988,7 +1988,7 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
           }
 
           D2Common::Skills::SKILL_SetFlags(pSkill, D2Common::Skills::SKILL_GetFlags(pSkill) | 4);
-          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID, 0);
+          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, pSkill, 0xd, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
 
@@ -2034,12 +2034,12 @@ void __fastcall SERVER_GetHitCalculation(::SGAMEDATA * pGameIn, D2UnitStrc * pUn
             return;
           }
 
-          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, nullptr, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID, 0);
+          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, nullptr, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
 
         if (wFlags & 8) {
-          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, nullptr, 0x13, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID, 0);
+          PLAYER::PlayerModes::PLRMODES_StartModeID(pGameIn, pVictim, nullptr, 0x13, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), 0);
           return;
         }
 
@@ -2364,7 +2364,7 @@ uint16_t __fastcall Unreferenced_0057d700(D2UnitStrc * pUnit, D2UnitStrc * pUnit
     }
 
     do {
-      if (pEntry->eAttackerType == UnitGetType(pUnit) && pEntry->nAttackerGUID == pUnit->nUnitGUID && pEntry->eDefenderType == UnitGetType(pUnit2) && pEntry->nDefenderGUID == pUnit2->nUnitGUID) {
+      if (pEntry->eAttackerType == UnitGetType(pUnit) && pEntry->nAttackerGUID == UnitGetId(pUnit) && pEntry->eDefenderType == UnitGetType(pUnit2) && pEntry->nDefenderGUID == UnitGetId(pUnit2)) {
         return (uint8_t)pEntry->sDamage.wResultFlags;
       }
       pEntry = pEntry->pNext;
@@ -2948,7 +2948,7 @@ static uint32_t __stdcall CALC_Experience(::SGAMEDATA * pGame, uint32_t nBaseXp,
         return 0;
       }
 
-      D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwner, !pUnit ? -1 : pUnit->nUnitGUID);
+      D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwner, !pUnit ? -1 : UnitGetId(pUnit));
       if (!pPetData) {
         return 0;
       }
@@ -3144,7 +3144,7 @@ static void __stdcall SERVER_SEND_MercExperience(::SGAMEDATA * pGame, D2UnitStrc
     if (!pUnit2) {
       nMercGUID = -1;
     } else {
-      nMercGUID = pUnit2->nUnitGUID;
+      nMercGUID = UnitGetId(pUnit2);
     }
 
     D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pUnit, nMercGUID);

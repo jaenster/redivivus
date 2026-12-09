@@ -1156,7 +1156,7 @@ BOOL __fastcall Skills_SrvDoFunc_079_Conversion(::SGAMEDATA * pGame, D2UnitStrc 
     const int nTargetLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
     const int nUnitLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     if (nTargetLevel && nUnitLevel < nTargetLevel && !D2Common::Stats::StatsEx::GetStatsByState(pTarget, STATE_conversion_save)) {
-      D2StatListExStrc* pSaveStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, UnitGetType(pTarget), pTarget->nUnitGUID);
+      D2StatListExStrc* pSaveStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, UnitGetType(pTarget), UnitGetId(pTarget));
       if (pSaveStatList) {
         D2Common::Stats::StatsEx::SetState(pSaveStatList, STATE_conversion_save);
         D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pTarget, pSaveStatList, 1);

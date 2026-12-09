@@ -245,7 +245,7 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
       }
 
       eUnitType = UnitGetType(pUnit);
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
 
     if (pUnit && _Selection::bHasSelectedUnit && eUnitType == _Selection::eSelectedUnitType && nUnitGUID == _Selection::nSelectedUnitGUID) {
@@ -511,7 +511,7 @@ void __fastcall SELECT_SetPetSeedTimestamp(D2UnitStrc * bEnabled, D2UnitStrc * p
       return;
     }
 
-    D2RosterPetSeedStrc* pSeed = RosterPets::GetSeed(pUnit->nUnitGUID);
+    D2RosterPetSeedStrc* pSeed = RosterPets::GetSeed(UnitGetId(pUnit));
     pSeed->nState = nTimestamp;
 }
 

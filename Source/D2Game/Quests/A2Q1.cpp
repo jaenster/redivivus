@@ -205,7 +205,7 @@ void __fastcall Q09_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       if (!pQuestArgs->pPlayer) {
         nErrorLine = -1;
       } else {
-        nErrorLine = pQuestArgs->pPlayer->nUnitGUID;
+        nErrorLine = UnitGetId(pQuestArgs->pPlayer);
       }
 
       QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, nErrorLine);
@@ -233,7 +233,7 @@ void __fastcall Q09_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
     }
 
     bRewardAwaits = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);

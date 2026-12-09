@@ -886,7 +886,7 @@ void __fastcall MONUNIQUE_ApplyModifierNihlathak(D2UnitStrc * pUnit, int32_t nUM
 
     D2Common::Seed::SEED_InitDefault(&sSeed);
     D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
-    sSeed.nSeedHigh = pOwnerUnit->nUnitGUID;
+    sSeed.nSeedHigh = UnitGetId(pOwnerUnit);
     int32_t nOwnerPos = D2Common::Units::GetXPosFromDynamicPathUnit(pOwnerUnit);
     int nDirY = nOwnerPos - nMissileTargetX;
     nOwnerPos = D2Common::Units::GetYPosFromDynamicPathUnit(pOwnerUnit);

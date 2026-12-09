@@ -53,7 +53,7 @@ BOOL __fastcall Q21_CheckGoldenBirdDropConditions(D2QuestDataStrc * pQuestData, 
     pQuestData->sStateFunctions.fpQuestStateHandler[8] = A3Q4::Q21_Callback08_MonsterKilled;
     pQuestSpecificData->bCanDropBird = '\0';
     pQuestSpecificData->bBossKillTracking = true;
-    pQuestSpecificData->nBirdKillerGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    pQuestSpecificData->nBirdKillerGUID = !pUnit ? -1 : UnitGetId(pUnit);
     return 1;
 }
 
@@ -65,7 +65,7 @@ void __fastcall Q22_OnCouncilMemberKilled(D2QuestDataStrc * pQuestData, D2UnitSt
       return;
     }
 
-    if (pQuestSpecificData->nBirdKillerGUID != (!pKillerUnit ? -1 : pKillerUnit->nUnitGUID)) {
+    if (pQuestSpecificData->nBirdKillerGUID != (!pKillerUnit ? -1 : UnitGetId(pKillerUnit))) {
       return;
     }
 
@@ -286,7 +286,7 @@ void __fastcall Q22_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
         if (!pQuestArgs->pPlayer) {
           nPlayerGUID = -1;
         } else {
-          nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+          nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
         }
 
         bAtStep04 = QUEST_HasPlayerParticipated(pQuestData, nPlayerGUID);
@@ -449,7 +449,7 @@ void __fastcall Q22_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
     pQuestData->fpSequenceFilter(pQuestData);
     D2Common::QuestRecord::SetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
     D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04);
-    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+    QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
     QUEST_SendNpcGossipPacket(pQuestArgs->pGame, pQuestArgs->pPlayer, pQuestArgs->pTarget);
 }
 
@@ -849,7 +849,7 @@ void __fastcall Objects_InitFn60_CompellingOrb(D2ObjectInitFnArg * pInitArg) {
     }
 
     nSpawnedMonsterPtr->eUnitFlags |= UNITFLAG_NOTC;
-    pQuestSpecificData->nAssembledByPlayerGUID = nSpawnedMonsterPtr->nUnitGUID;
+    pQuestSpecificData->nAssembledByPlayerGUID = UnitGetId(nSpawnedMonsterPtr);
     pQuestSpecificData->bHasViperAmulet = true;
 }
 
@@ -914,7 +914,7 @@ void __fastcall Q22_Callback08_MonsterKilled(D2QuestDataStrc * pQuestData, D2Que
           if (!pQuestArgs->pTarget) {
             nTargetGUID = -1;
           } else {
-            nTargetGUID = pQuestArgs->pTarget->nUnitGUID;
+            nTargetGUID = UnitGetId(pQuestArgs->pTarget);
           }
 
           pDVar1->nLastKilledCouncilGUID = nTargetGUID;

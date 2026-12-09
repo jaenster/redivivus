@@ -84,7 +84,7 @@ BOOL __fastcall Objects_OperateFn32_OpenStash(D2ObjectOperateFnArg * pOperation)
               if (!pStashUnit) {
                 nStashGUID = -1;
               } else {
-                nStashGUID = pStashUnit->nUnitGUID;
+                nStashGUID = UnitGetId(pStashUnit);
               }
 
               UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, nStashGUID);
@@ -1025,7 +1025,7 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
         }
 
         D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_CUBE);
-        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x55b, pGame, pUnit, !pItem ? -1 : pItem->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x55b, pGame, pUnit, !pItem ? -1 : UnitGetId(pItem), 0, 0, 1, 1, nullptr)) {
           UNIT::SUnit::FreeServerUnit(pGame, pItem);
         } else {
           D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
@@ -1047,7 +1047,7 @@ D2UnitStrc * __fastcall CUBE_GenerateOutput(::SGAMEDATA * pGame, D2UnitStrc * pU
         }
 
         D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_CUBE);
-        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x57c, pGame, pUnit, !pItem ? -1 : pItem->nUnitGUID, 0, 0, 1, 1, nullptr)) {
+        if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x57c, pGame, pUnit, !pItem ? -1 : UnitGetId(pItem), 0, 0, 1, 1, nullptr)) {
           UNIT::SUnit::FreeServerUnit(pGame, pItem);
         } else {
           D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_IDENTIFIED, 1);
@@ -1360,7 +1360,7 @@ void __fastcall SendRemoveItemDisplayPacket0x92(::SGAMEDATA * pGame, D2UnitStrc 
     if (!pOtherUnit) {
       nOtherGUID = -1;
     } else {
-      nOtherGUID = pOtherUnit->nUnitGUID;
+      nOtherGUID = UnitGetId(pOtherUnit);
     }
 
     GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x83b), 0x92, 0, nOtherGUID);
@@ -1470,8 +1470,8 @@ void __fastcall CheckIfCanStartTradeWithPlayer(::SGAMEDATA * pGame, D2UnitStrc *
           pDataSelf->nAiState = dwTick;
         }
       } else if (D2Common::DUNGEON::Dungeon::IsTownLevelId(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit))) && D2Common::DUNGEON::Dungeon::IsTownLevelId(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pOtherUnit)))) {
-        UNIT::SUnit::SetInteractInfo(pUnit, UNIT_PLAYER, !pOtherUnit ? -1 : pOtherUnit->nUnitGUID);
-        UNIT::SUnit::SetInteractInfo(pOtherUnit, UNIT_PLAYER, !pUnit ? -1 : pUnit->nUnitGUID);
+        UNIT::SUnit::SetInteractInfo(pUnit, UNIT_PLAYER, !pOtherUnit ? -1 : UnitGetId(pOtherUnit));
+        UNIT::SUnit::SetInteractInfo(pOtherUnit, UNIT_PLAYER, !pUnit ? -1 : UnitGetId(pUnit));
         GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x947), 0);
         GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pOtherUnit, ".\\PLAYER\\PlrTrade.cpp", 0x948), 1);
         pDataSelf->dwTradeState = 1;
@@ -1531,7 +1531,7 @@ static uint8_t __stdcall LoopsOverAllItemsAndPutInInventory(::SGAMEDATA * pGame,
             SetStatsOnEar(bHardcore, pItem, pClonedItem);
             D2Common::Units::ChangeAnimMode(pClonedItem, 4);
             D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pClonedItem, INVPAGE_INVENTORY);
-            const uint32_t nClonedItemGUID = pClonedItem->nUnitGUID;
+            const uint32_t nClonedItemGUID = UnitGetId(pClonedItem);
             if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrTrade.cpp", 0x9cf, pGame, pUnit2, nClonedItemGUID, 0, 0, 1, 1, nullptr)) {
               GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0x9d1), 10);
               GAME::SCmd::NET_D2GS_SERVER_Send_0x77_TRADEREQUEST(UNIT::SUnit::SUNIT_GetClient(pUnit2, ".\\PLAYER\\PlrTrade.cpp", 0x9d2), 9);
@@ -1669,7 +1669,7 @@ void __fastcall SERVER_TradeTransferItemToCursor(::SGAMEDATA * pGame, D2UnitStrc
     if (!pItem) {
       nItemGUID = -1;
     } else {
-      nItemGUID = pItem->nUnitGUID;
+      nItemGUID = UnitGetId(pItem);
     }
 
     bUidSet = SetUidOther((int*)&nInteractGUID, nItemGUID, pUnit);
@@ -2161,12 +2161,12 @@ eD2ServerIncomingStatus __fastcall ClickButton(::SGAMEDATA * pGame, D2UnitStrc *
             sPacket.nPacketId = 0x78;
             memcpy(sPacket.szName, GAME::Clients::GetCharName(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb76)), sizeof(sPacket.szName));
             sPacket.szName[15] = '\0';
-            sPacket.nUnitGUID = pTradePartner->nUnitGUID;
+            sPacket.nUnitGUID = UnitGetId(pTradePartner);
             GAME::SCmd::NET_D2GS_SERVER_Send_0x78_TRADENAME(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb79), &sPacket);
 
             memcpy(sPacket.szName, GAME::Clients::GetCharName(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrTrade.cpp", 0xb7a)), sizeof(sPacket.szName));
             sPacket.szName[15] = '\0';
-            sPacket.nUnitGUID = pUnit->nUnitGUID;
+            sPacket.nUnitGUID = UnitGetId(pUnit);
             GAME::SCmd::NET_D2GS_SERVER_Send_0x78_TRADENAME(UNIT::SUnit::SUNIT_GetClient(pTradePartner, ".\\PLAYER\\PlrTrade.cpp", 0xb7d), &sPacket);
             break;
           }
@@ -2279,7 +2279,7 @@ void __fastcall PLRTRADE_AbortTrade(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!pUnit) {
       nSelfGUID = -1;
     } else {
-      nSelfGUID = pUnit->nUnitGUID;
+      nSelfGUID = UnitGetId(pUnit);
     }
     if (nInteractGUID != nSelfGUID) {
       return;

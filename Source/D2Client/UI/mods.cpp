@@ -1828,7 +1828,7 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
       eUnitType = UNIT_COUNT;
       pMemory = 0;
     } else {
-      nStatBonusCount = pUnit->nUnitGUID;
+      nStatBonusCount = UnitGetId(pUnit);
       eUnitType = UnitGetType(pUnit);
       pMemory = pUnit->pMemory;
     }

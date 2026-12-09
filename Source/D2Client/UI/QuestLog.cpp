@@ -2131,7 +2131,7 @@ void __fastcall QUESTLOG_SpawnZooDummyMonsters(int32_t nSpawnX, int32_t nSpawnY)
       if (!pMonster) {
         nMonsterGUID = -1;
       } else {
-        nMonsterGUID = pMonster->nUnitGUID;
+        nMonsterGUID = UnitGetId(pMonster);
       }
 
       gQuestLog.nZooMonsterGUID = nMonsterGUID;

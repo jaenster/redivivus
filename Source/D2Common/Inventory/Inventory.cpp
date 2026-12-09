@@ -2011,7 +2011,7 @@ void __stdcall UpsertToUpdateList(D2InventoryStrc * pInventory, D2UnitStrc * pIt
       return;
     }
 
-    BOOL bIsAlreadyInList = SERVER_IsInToBeUpdatedList(pInventory, pItem->nUnitGUID);
+    BOOL bIsAlreadyInList = SERVER_IsInToBeUpdatedList(pInventory, UnitGetId(pItem));
     if (bIsAlreadyInList) {
       return;
     }
@@ -2023,7 +2023,7 @@ void __stdcall UpsertToUpdateList(D2InventoryStrc * pInventory, D2UnitStrc * pIt
     }
 
     memset(pNewUpdate, 0, sizeof(*pNewUpdate));
-    pNewUpdate->nUnitGuid = pItem->nUnitGUID;
+    pNewUpdate->nUnitGuid = UnitGetId(pItem);
     if (!pInventory->pUpdates) {
       pInventory->pUpdates = pNewUpdate;
     } else {
@@ -4344,7 +4344,7 @@ int32_t __stdcall ITEM_GetGUID(D2UnitStrc * pUnit) {
       return 0;
     }
 
-    return pUnit->nUnitGUID;
+    return UnitGetId(pUnit);
 }
 
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).

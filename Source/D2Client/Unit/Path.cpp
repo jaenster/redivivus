@@ -412,7 +412,7 @@ void __fastcall CLIENT_UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
         bIsServerSide = 0;
       } else {
         eUnitType = UnitGetType(pDynamicPath);
-        nUnitGUID = pDynamicPath->nUnitGUID;
+        nUnitGUID = UnitGetId(pDynamicPath);
         bIsServerSide = pDynamicPath->eUnitFlags >> 0x15 & 1;
       }
 
@@ -444,12 +444,12 @@ void __fastcall CLIENT_UpdateUnitFrame(D2UnitStrc * pDynamicPath) {
       }
     } else {
       if (FlagBit_D2UnitStrc_eUnitFlagsEx_5(pDynamicPath)) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x4b, !pDynamicPath ? UNIT_COUNT : UnitGetType(pDynamicPath), !pDynamicPath ? -1 : pDynamicPath->nUnitGUID);
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x4b, !pDynamicPath ? UNIT_COUNT : UnitGetType(pDynamicPath), !pDynamicPath ? -1 : UnitGetId(pDynamicPath));
         pDynamicPath->eUnitFlags &= -8388609;
         pDynamicPath->eUnitFlagsEx &= -33;
       }
       if (FlagBit_D2UnitStrc_eUnitFlags_21(pDynamicPath)) {
-        CUnit::UNITS_RemoveFromClientHashTable(pDynamicPath->nUnitGUID, UnitGetType(pDynamicPath));
+        CUnit::UNITS_RemoveFromClientHashTable(UnitGetId(pDynamicPath), UnitGetType(pDynamicPath));
         return;
       }
     }

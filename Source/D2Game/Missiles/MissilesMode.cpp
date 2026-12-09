@@ -2064,7 +2064,7 @@ BOOL __fastcall Missiles_SrvHitFunc_ApplyTimedAuraState(::SGAMEDATA * pGame, D2U
     D2StatListExStrc* pExistingStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, (int)pSkillTxt->auratargetstate);
     if (!pExistingStatList) {
       D2StatListExStrc* pStatsEx;
-      int nOwnerGuid = pOwnerUnit->nUnitGUID;
+      int nOwnerGuid = UnitGetId(pOwnerUnit);
       eD2UnitType eOwnerType = UnitGetType(pOwnerUnit);
       pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, dwExpireFrame, eOwnerType, nOwnerGuid);
       if (!pStatsEx) {
@@ -4091,7 +4091,7 @@ static void MISSMODE_ApplyNextHitState(D2UnitStrc * pUnit, D2UnitStrc * pTarget)
 
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     int32_t nNextHitFrame = (uint32_t)pMissilesTxt->NextDelay + pGame->dwGameFrame;
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nNextHitFrame, UnitGetType(pTarget), pTarget->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 2, nNextHitFrame, UnitGetType(pTarget), UnitGetId(pTarget));
     if (!pStatsEx) {
       return;
     }
@@ -4910,7 +4910,7 @@ int __fastcall MISSILESMODE_SrvDoFn13_BoneWallMaker(::SGAMEDATA * pGame, D2UnitS
         sMonsterCastPet.nType = byPetType;
         D2UnitStrc* pSummon = SKILLS::SkillsServer::SKILL_CreateSummon(pGame, &sMonsterCastPet);
         if (pSummon) {
-          Ai::AiGeneral::AssignMinionOwner(pGame, pSummon, !pTarget ? -1 : pTarget->nUnitGUID, UNIT_MONSTER, 0, 0);
+          Ai::AiGeneral::AssignMinionOwner(pGame, pSummon, !pTarget ? -1 : UnitGetId(pTarget), UNIT_MONSTER, 0, 0);
           Ai::AiGeneral::AddMinionToList(pGame, pTarget, pSummon);
           Monsters::InitUmods(pGame, pSummon, 0xf, 0);
           SKILLS::SkillNec::SKILLNEC_ApplySummonBuffs(pGame, pOwner, pSummon, eSkillId, nSkillLevel, 0);

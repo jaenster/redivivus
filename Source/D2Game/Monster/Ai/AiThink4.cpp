@@ -960,7 +960,7 @@ void __fastcall MONSTERAI_UpdateClosestTarget(D2UnitStrc * pUnit, D2UnitStrc * p
         }
       }
 
-      pAiGeneral->nArgs[0] = pCandidate->nUnitGUID;
+      pAiGeneral->nArgs[0] = UnitGetId(pCandidate);
       return;
     } else {
       pAiGeneral->nArgs[0] = -1;
@@ -2361,7 +2361,7 @@ void __fastcall AI_Pet_ThinkCombatAndFollow(::SGAMEDATA * pGame, D2UnitStrc * pU
       return;
     }
 
-    pAiGeneral->nArgs[2] = pOwner->nUnitGUID;
+    pAiGeneral->nArgs[2] = UnitGetId(pOwner);
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     const int32_t nOwnerDistance = AI::GetDistance(pUnit, pOwner);
     if (nOwnerDistance > 50) {
@@ -2649,7 +2649,7 @@ void __fastcall HirelingCombatThink(::SGAMEDATA * pGame, D2UnitStrc * pMerc, int
     }
 
     int32_t nDistance = AI::GetDistance(pMerc, pTarget);
-    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwner, !pMerc ? -1 : pMerc->nUnitGUID);
+    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pOwner, !pMerc ? -1 : UnitGetId(pMerc));
     if (!pPetData) {
       PlanNextAiMove(pGame, pMerc, 10);
       return;
@@ -6165,7 +6165,7 @@ BOOL __fastcall MONSTERAI_CanSummonPetType(::SGAMEDATA * pGame, D2UnitStrc * pOw
       if (!pTarget) {
         nOwnerPetType = PLAYER::PlayerPets::GetOwnersPetType(pOwner, -1);
       } else {
-        nOwnerPetType = PLAYER::PlayerPets::GetOwnersPetType(pOwner, pTarget->nUnitGUID);
+        nOwnerPetType = PLAYER::PlayerPets::GetOwnersPetType(pOwner, UnitGetId(pTarget));
       }
 
       return (uint32_t)(nOwnerPetType != nPetType);
@@ -8053,7 +8053,7 @@ void __fastcall AITHINK_Fn1_Wussie(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Ai
         Quests::QUESTS::A5Q2::Q32_IncrementWussieKillCount(pGame, 0, pUnit);
         D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
         GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-        const int nUnitGUID = pUnit->nUnitGUID;
+        const int nUnitGUID = UnitGetId(pUnit);
         const eD2UnitType eUnitType = UnitGetType(pUnit);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nUnitGUID);
         D2Common::Units::RemoveCollision_Vector(pUnit);
@@ -8635,7 +8635,7 @@ void __fastcall AITHINK_Fn1_BaalToStairs(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         D2Common::DATATBLS::ItemStats::SetState(pUnit, STATE_invis, 1);
         D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnit->pPath.pDynamicPath);
         GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_AITHINK, 0);
-        nGUID = pUnit->nUnitGUID; // steer-ok: generated form, kept as emitted
+        nGUID = UnitGetId(pUnit); // steer-ok: generated form, kept as emitted
         eUnitType = UnitGetType(pUnit);
         D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nGUID);
         D2Common::Units::RemoveCollision_Vector(pUnit);

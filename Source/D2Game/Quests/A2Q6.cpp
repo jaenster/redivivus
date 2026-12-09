@@ -533,7 +533,7 @@ void __fastcall Q14_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         QUEST_SendQuestInfoToUnit(pQuestData->pGame, pQuestArgs->pPlayer);
         /* UnsetQuestState(TheSevenTombs, 4=Step0x04) — clear in-progress bit now that
                          quest is Completed */ D2Common::QuestRecord::UnsetQuestState(pBitBuffer, QUEST_TheSevenTombs, QUESTSTATE_Step0x04);
-        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID);
+        QUESTGUID_AddPlayerToList(&pQuestData->sQuestGUID, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer));
         return;
       }
     }
@@ -1129,7 +1129,7 @@ void __fastcall Objects_InitFn37(D2ObjectInitFnArg * pInitArg) {
     if (pQuestData) {
       D2QuestDataA2Q6Strc* pA2Q6Data = pQuestData->pQuestSpecificData.pA2Q6;
       pA2Q6Data->bChamberObjectPresent = 1;
-      pA2Q6Data->nChamberObjectGUID = !pInitArg->pObject ? -1 : pInitArg->pObject->nUnitGUID;
+      pA2Q6Data->nChamberObjectGUID = !pInitArg->pObject ? -1 : UnitGetId(pInitArg->pObject);
       if (!pQuestData->bIsNotIntroduction) {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
       } else if (pA2Q6Data->bPortalCreated == 1) {
@@ -1158,7 +1158,7 @@ void __fastcall Objects_InitFn38_TyraelsDoor(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nObjectGUID = -1;
     } else {
-      nObjectGUID = pInitArg->pObject->nUnitGUID;
+      nObjectGUID = UnitGetId(pInitArg->pObject);
     }
 
     pDVar1->nTyraelObjectGUID = nObjectGUID;
@@ -1195,7 +1195,7 @@ void __fastcall Objects_InitFn21_HoradricOrifice(D2ObjectInitFnArg * pInitArg) {
     if (!pInitArg->pObject) {
       nStaffUsedFlag = -1;
     } else {
-      nStaffUsedFlag = pInitArg->pObject->nUnitGUID;
+      nStaffUsedFlag = UnitGetId(pInitArg->pObject);
     }
 
     pQuestSpecificData->nOrificeObjectGUID = nStaffUsedFlag;
@@ -1297,7 +1297,7 @@ BOOL __fastcall OBJOP_A2Q6_UseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     if (!pInteractedNpc) {
       nOrificeGUID = -1;
     } else {
-      nOrificeGUID = pInteractedNpc->nUnitGUID;
+      nOrificeGUID = UnitGetId(pInteractedNpc);
     }
 
     UNIT::SUnit::SetInteractInfo(pOperation->pAttacker, UNIT_OBJECT, nOrificeGUID);
@@ -1308,7 +1308,7 @@ BOOL __fastcall OBJOP_A2Q6_UseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     if (!pInteractedNpc) {
       nUnitGUIDValue = -1;
     } else {
-      nUnitGUIDValue = pInteractedNpc->nUnitGUID;
+      nUnitGUIDValue = UnitGetId(pInteractedNpc);
     }
 
     sPacket.nUnitGUID = nUnitGUIDValue;

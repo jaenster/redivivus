@@ -127,7 +127,7 @@ void __fastcall MERC_ApplyLevelStats(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, 
 
     AI::SendNpcMessageOrHoverText(pGame, pMerc, pPlayer, 0xd7c, 1);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pMerc, UNITSTAT_level, nLevel, 0);
-    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pPlayer, pMerc->nUnitGUID);
+    D2PetDataStrc* pPetData = PLAYER::PlayerPets::GetPlayersPetData(pPlayer, UnitGetId(pMerc));
     D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pPetData->nType, nLevel);
     if (!pHirelingTxt) {
       return;
@@ -267,18 +267,18 @@ static uint32_t __stdcall NPC_BeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
 
     pAi->pAiSub = pNewAiSub;
     UNIT::SUNITNPC::SendMercForHireList(GAME::Clients::CLIENT_GetGame(pClient), pClient, pNpcUnit, bFirstInteraction);
-    UNIT::SUnit::SetInteractInfo(pPlayer, UNIT_MONSTER, pNpcUnit->nUnitGUID);
+    UNIT::SUnit::SetInteractInfo(pPlayer, UNIT_MONSTER, UnitGetId(pNpcUnit));
     pNewAiSub->nState = 0;
     D2GSPacketSrv0x27_TextStrc* pTxtMsg = D2Common::Text::STRUCT_AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
     Quests::QUESTS::QUEST_OnNpcInteraction(pClient, pPlayer, pNpcUnit, pTxtMsg);
-    npcInfoPkt.nUnitGUID = pNpcUnit->nUnitGUID;
+    npcInfoPkt.nUnitGUID = UnitGetId(pNpcUnit);
     npcInfoPkt.nId = 0x27;
     npcInfoPkt.eUnitType = (uint8_t)D2Common::Units::GetTypeInline(pNpcUnit);
     D2Common::Text::BuildPacket0x27Messages(pTxtMsg, &npcInfoPkt.nMessageCount);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x27_NpcInfo(pClient, &npcInfoPkt);
     D2Common::Text::STRUCT_FreeTxtMessageForPacket0x27(pTxtMsg);
     Quests::QUESTS::NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare(pGame, pClient);
-    dwTmp = pNpcUnit->nUnitGUID;
+    dwTmp = UnitGetId(pNpcUnit);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo(pClient, 0x28, '\x01', dwTmp, Quests::QUESTS::GetQuestBitBuffer(pGame, pPlayer), questActionType);
     return 0;
 }
@@ -648,8 +648,8 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     if (pExistingMerc) {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x9B_MercReviveCost(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x52), 0xffff, 0);
       Ai::AiGeneral::AssignMinionOwner(pGame, pExistingMerc, -1, UNIT_MONSTER, 0, 0);
-      PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit, pExistingMerc->nUnitGUID, 0);
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pExistingMerc), UNIT_MONSTER, pExistingMerc->nUnitGUID);
+      PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit, UnitGetId(pExistingMerc), 0);
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pExistingMerc), UNIT_MONSTER, UnitGetId(pExistingMerc));
       UNIT::SUnit::FreeServerUnit(pGame, pExistingMerc);
     }
 
@@ -665,7 +665,7 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     sPetData.nType = sMercHireData.nId;
     PLAYER::PlayerPets::RecastPetAndAssign(pGame, pUnit, pMinion, 7, &sPetData);
     pMinion->eUnitFlags |= UNITFLAG_ISREVIVE;
-    Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, pUnit->nUnitGUID, UnitGetType(pUnit), 0, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, UnitGetId(pUnit), UnitGetType(pUnit), 0, 0);
     if (nMercLevelOverride == 0xffff) {
       const int32_t nLevel = sMercHireData.nLevel;
       if (!D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint16_t)sMercHireData.nId, nLevel)) {

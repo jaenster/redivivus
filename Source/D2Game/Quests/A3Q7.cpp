@@ -54,7 +54,7 @@ void __fastcall Objects_InitFn52_NatalyaStart(D2ObjectInitFnArg * pInitArg) {
     if (!pGuardianQuest) {
       iVar1 = -1;
     } else {
-      iVar1 = pGuardianQuest->nUnitGUID;
+      iVar1 = UnitGetId(pGuardianQuest);
     }
 
     pQuestSpecific->nDarkWandererGUID = iVar1;
@@ -383,7 +383,7 @@ void __fastcall Q24_StartDarkWandererPortalTimer(::SGAMEDATA * pGame, D2UnitStrc
     }
 
     pA3Q7QuestData->bTimerStarted = true;
-    pA3Q7QuestData->nDarkWandererGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    pA3Q7QuestData->nDarkWandererGUID = !pUnit ? -1 : UnitGetId(pUnit);
     AddQuestTimer(pQuestData, Q24_TimerCallback_SpawnPortals, 2);
 }
 

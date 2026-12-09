@@ -709,7 +709,7 @@ void __fastcall CLIENT_SpawnOrbMistEffect(D2UnitStrc * pUnit) {
     sSkillArg.nSkillLevel = 1;
     D2UnitStrc* pMissile = UNIT::Missile::MakeMissile(&sSkillArg);
     if (pMissile && pTarget) {
-      D2Common::Units::Missile::SetTargetX(pMissile, pTarget->nUnitGUID);
+      D2Common::Units::Missile::SetTargetX(pMissile, UnitGetId(pTarget));
     }
 }
 
@@ -1334,7 +1334,7 @@ static void __stdcall CLIENT_SendMonsterMoveToUnitMessage(int32_t nSenderId, int
     if (!pTarget) {
       nTargetGUID = -1;
     } else {
-      nTargetGUID = pTarget->nUnitGUID;
+      nTargetGUID = UnitGetId(pTarget);
     }
 
     sMsgTargetPos.nItemId = nTargetGUID;

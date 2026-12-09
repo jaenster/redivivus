@@ -210,7 +210,7 @@ int __fastcall PLRSAVE_RestoreItemFromSaveData(::SGAMEDATA * pGame, D2UnitStrc *
         D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pItem, &nWidth, &nHeight, ".\\PLAYER\\PlrSave.cpp", 0xe1);
         D2Common::Units::SetXForStaticUnit(pItem, nX);
         D2Common::Units::SetYForStaticUnit(pItem, nY);
-        int32_t nItemGUID = pItem->nUnitGUID;
+        int32_t nItemGUID = UnitGetId(pItem);
         if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0xea, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 0, 1, 0)) {
           return 0xc;
         }
@@ -279,7 +279,7 @@ int __fastcall PLRSAVE_RestoreItemToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     switch (eAnimMode) {
       case Container: {
         D2Common::Units::ChangeAnimMode(pSourceItem, 4);
-        int32_t nItemGUID = !pSourceItem ? -1 : pSourceItem->nUnitGUID;
+        int32_t nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
         nPlaceResult = ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x13f, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pSourceItem), D2Common::Units::GetYPosFromDynamicPathUnit(pSourceItem), 0, 1, 0);
         if (!nPlaceResult) {
           return 0xc;
@@ -288,7 +288,7 @@ int __fastcall PLRSAVE_RestoreItemToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
       case Equipment: {
         D2Common::Units::ChangeAnimMode(pSourceItem, 4);
-        DWORD nItemGUID = !pSourceItem ? -1 : pSourceItem->nUnitGUID;
+        DWORD nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
         nPlaceResult = ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit, nItemGUID, D2Common::ITEMS::Items::GetBodyLocation(pSourceItem), 1, (BOOL*)&eBodyLocation);
         if (!nPlaceResult) {
           return 0xc;
@@ -297,7 +297,7 @@ int __fastcall PLRSAVE_RestoreItemToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
       case Belt: {
         D2Common::Units::ChangeAnimMode(pSourceItem, 4);
-        DWORD nItemGUID = !pSourceItem ? -1 : pSourceItem->nUnitGUID;
+        DWORD nItemGUID = !pSourceItem ? -1 : UnitGetId(pSourceItem);
         nPlaceResult = ITEMS::ItemMode::ITEM_TryPlaceInBelt(pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pSourceItem), 0, (BOOL*)&eBodyLocation);
         if (!nPlaceResult) {
           return 0xc;
@@ -319,8 +319,8 @@ int __fastcall PLRSAVE_RestoreItemToUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit
         }
 
         int32_t nPlacedFlags;
-        DWORD nContainerGUID = eBodyLocation->nUnitGUID;
-        nPlaceResult = ITEMS::ItemMode::PutItemInItem(pGame, pUnit, !pSourceItem ? -1 : pSourceItem->nUnitGUID, nContainerGUID, &nPlacedFlags, 0, 0, 0, 0);
+        DWORD nContainerGUID = UnitGetId(eBodyLocation);
+        nPlaceResult = ITEMS::ItemMode::PutItemInItem(pGame, pUnit, !pSourceItem ? -1 : UnitGetId(pSourceItem), nContainerGUID, &nPlacedFlags, 0, 0, 0, 0);
         if (!nPlaceResult) {
           return 0xc;
         }
@@ -349,7 +349,7 @@ static int __stdcall PLRSAVE_RestoreEquippedItem(::SGAMEDATA * pGame, D2UnknownI
         uint32_t nY = pItemUnknownStructure->nPosY;
         D2Common::Units::SetXForStaticUnit(pItem, nX);
         D2Common::Units::SetYForStaticUnit(pItem, nY);
-        int32_t nItemGUID = pItem->nUnitGUID;
+        int32_t nItemGUID = UnitGetId(pItem);
         if (!ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x1c2, pGame, pUnit, nItemGUID, D2Common::Units::GetXPosFromDynamicPathUnit(pItem), D2Common::Units::GetYPosFromDynamicPathUnit(pItem), 0, 0, 0)) {
           return 0xd;
         }
@@ -413,7 +413,7 @@ static int __stdcall PLRSAVE_RestoreItemToBodyLoc(D2UnitStrc * pUnit, ::SGAMEDAT
       case InItem:
         if (pParentItem) {
           D2Common::Units::ChangeAnimMode(pUnit, Cursor);
-          int32_t nParentGUID = pParentItem->nUnitGUID;
+          int32_t nParentGUID = UnitGetId(pParentItem);
           int32_t nUnused;
           if (ITEMS::ItemMode::PutItemInItem(pGame, pUnit2, D2Common::Units::GetGUIDInline(pUnit), nParentGUID, &nUnused, 0, 1, 0, 0)) {
             break;
@@ -457,7 +457,7 @@ static int __stdcall PLRSAVE_RestoreItemToBodyLoc(D2UnitStrc * pUnit, ::SGAMEDAT
         D2Common::Units::ChangeAnimMode(pUnit, Cursor);
         int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
         int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
-        int32_t nItemGUID = pUnit->nUnitGUID;
+        int32_t nItemGUID = UnitGetId(pUnit);
         if (ITEMS::ItemMode::SERVER_ItemToInventory(".\\PLAYER\\PlrSave.cpp", 0x218, pGame, pUnit2, nItemGUID, nX, nY, 0, 0, nullptr)) {
           break;
         }
@@ -1785,7 +1785,7 @@ static int32_t __stdcall _oldSaveGameLoadingPart7_part1(uint8_t * pCorpseData, u
     UNIT::SUnit::SetSeed(pCorpseUnit, &pGame->pGameSeed);
     D2Common::DATATBLS::ItemStats::SetState(pCorpseUnit, STATE_playerbody, 1);
     pCorpseUnit->eUnitFlags &= ~UNITFLAG_INITSEEDSET;
-    D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseUnit->pInventory, !pUnit ? -1 : pUnit->nUnitGUID);
+    D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseUnit->pInventory, !pUnit ? -1 : UnitGetId(pUnit));
     uint32_t nItemBytesRead = 0;
     int32_t nResult = PLRSAVE_DispatchItemLoadByFormat(pGame, pCorpseUnit, pCorpseData, nFormat, nSize, 1, &nItemBytesRead);
     if (nResult) {
@@ -1793,8 +1793,8 @@ static int32_t __stdcall _oldSaveGameLoadingPart7_part1(uint8_t * pCorpseData, u
     }
 
     uint32_t nCorpseBytes = nItemBytesRead + 0xc;
-    D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pUnit->pInventory, !pCorpseUnit ? -1 : pCorpseUnit->nUnitGUID, 0, UNIT_MONSTER);
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, !pUnit ? -1 : pUnit->nUnitGUID, !pCorpseUnit ? -1 : pCorpseUnit->nUnitGUID, true);
+    D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pUnit->pInventory, !pCorpseUnit ? -1 : UnitGetId(pCorpseUnit), 0, UNIT_MONSTER);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, !pUnit ? -1 : UnitGetId(pUnit), !pCorpseUnit ? -1 : UnitGetId(pCorpseUnit), true);
     *pnBytesConsumed = nCorpseBytes;
     return 0;
 }

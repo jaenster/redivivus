@@ -88,7 +88,7 @@ BOOL __fastcall Skills_CltDoFunc_Bar_DoubleSwing_Sound(D2UnitStrc * pUnit, eD2Sk
       pConfirmedTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
       nExcludeGUID = -1;
       if (pConfirmedTarget) {
-        nExcludeGUID = pConfirmedTarget->nUnitGUID;
+        nExcludeGUID = UnitGetId(pConfirmedTarget);
       }
 
       pConfirmedTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, 3, 0, nExcludeGUID, nullptr);

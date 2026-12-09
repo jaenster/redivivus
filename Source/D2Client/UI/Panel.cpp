@@ -1370,11 +1370,11 @@ static void __stdcall ClickBelt(D2InventoryStrc * pInventory, int32_t nMouseX, i
       BOOL bUninterruptable = UNIT::PlayerIsUnInterruptable(pCursorItem);
       if (pBeltItem) {
         if (!bUninterruptable) {
-          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x25, pCursorItem->nUnitGUID, D2Common::Units::GetGUIDInline(pBeltItem));
+          GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x25, UnitGetId(pCursorItem), D2Common::Units::GetGUIDInline(pBeltItem));
           UNIT::ITEM_RemoveClientSide(pCursorItem);
         }
       } else if (!bUninterruptable) {
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x23, pCursorItem->nUnitGUID, (uint16_t)nBeltSlot);
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT(0x23, UnitGetId(pCursorItem), (uint16_t)nBeltSlot);
         UNIT::ITEM_RemoveClientSide(pCursorItem);
       }
 
@@ -1492,7 +1492,7 @@ static void __stdcall ClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2I
       return;
     }
 
-    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x26, pItem->nUnitGUID, bToMercenary, 0);
+    GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT(0x26, UnitGetId(pItem), bToMercenary, 0);
     UNIT::ITEM_RemoveClientSide(pItem);
     if (bToMercenary) {
       const int nPetGUID = GAME::RosterPets::GetRosterPetGUID(pUnit, 7, 0);

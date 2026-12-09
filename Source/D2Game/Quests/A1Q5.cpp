@@ -208,7 +208,7 @@ void __fastcall Q05_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
       if (!pQuestArgs->pPlayer) {
         nPlayerGuid = -1;
       } else {
-        nPlayerGuid = pQuestArgs->pPlayer->nUnitGUID;
+        nPlayerGuid = UnitGetId(pQuestArgs->pPlayer);
       }
 
       for (iStoneIdx = 0; iStoneIdx < pQuestSpecific->nPlayersForRewardCount; iStoneIdx++) {
@@ -242,14 +242,14 @@ void __fastcall Q05_Callback10_PlayerLeavesGame(D2QuestDataStrc * pQuestData, D2
     if (!pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pPlayer);
     }
 
     D2QuestDataA1Q5Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q5;
     if (!pPlayer) {
       nPlayerGUIDRemove = -1;
     } else {
-      nPlayerGUIDRemove = pPlayer->nUnitGUID;
+      nPlayerGUIDRemove = UnitGetId(pPlayer);
     }
 
     QUESTGUID_RemovePlayerFromList(&pQuestSpecific->sQuestGUID, nPlayerGUIDRemove);
@@ -305,7 +305,7 @@ void __fastcall Q05_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     if (!pQuestArgs->pPlayer) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pQuestArgs->pPlayer->nUnitGUID;
+      nPlayerGUID = UnitGetId(pQuestArgs->pPlayer);
     }
 
     D2QuestDataA1Q5Strc* pA1Q5Data = pQuestData->pQuestSpecificData.pA1Q5;
@@ -403,7 +403,7 @@ BOOL __fastcall Q05_SetRewardForPlayersInTower(::SGAMEDATA * pGame, D2UnitStrc *
     if (!pUnit) {
       nPlayerGUID = -1;
     } else {
-      nPlayerGUID = pUnit->nUnitGUID;
+      nPlayerGUID = UnitGetId(pUnit);
     }
 
     D2QuestDataA1Q5Strc* pA1Q5 = pQuestData->pQuestSpecificData.pA1Q5;
@@ -484,7 +484,7 @@ BOOL __fastcall Q05_MarkCompleteForPlayersInTower(::SGAMEDATA * pGame, D2UnitStr
         if (!pUnit) {
           nPlayerGUID = -1;
         } else {
-          nPlayerGUID = pUnit->nUnitGUID;
+          nPlayerGUID = UnitGetId(pUnit);
         }
         if (pQuestSpecific->nPlayersForRewardCount < 0xc) {
           pQuestSpecific->aPlayersForRewardGUIDs[pQuestSpecific->nPlayersForRewardCount] = nPlayerGUID;
@@ -566,7 +566,7 @@ void __fastcall Q05_Callback03_ChangedLevel(D2QuestDataStrc * pQuestData, D2Ques
       }
     } else if (pQuestData->nStateFlag == 5 && pQuestData->bIsNotIntroduction) {
       D2QuestDataA1Q5Strc* pA1Q5Data = pQuestData->pQuestSpecificData.pA1Q5;
-      if (Q05_RemovePlayerFromTrackingList(0, pA1Q5Data, !pQuestArgs->pPlayer ? -1 : pQuestArgs->pPlayer->nUnitGUID) && !pA1Q5Data->nPlayersInTowerCount && !pA1Q5Data->nPlayersForRewardCount) {
+      if (Q05_RemovePlayerFromTrackingList(0, pA1Q5Data, !pQuestArgs->pPlayer ? -1 : UnitGetId(pQuestArgs->pPlayer)) && !pA1Q5Data->nPlayersInTowerCount && !pA1Q5Data->nPlayersForRewardCount) {
         pQuestData->bIsActive = '\0';
       }
     }
@@ -628,7 +628,7 @@ bool __fastcall Q05_SequenceFilter(D2QuestDataStrc * pQuestData) {
 // 1.14d mac: 0021e140
 bool __fastcall Q05_ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     D2QuestDataA1Q5Strc* pQuestDataEx = pQuestData->pQuestSpecificData.pA1Q5;
-    int nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    int nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
     for (int i = 0; i < pQuestDataEx->nPlayersForRewardCount; i++) {
       if (pQuestDataEx->aPlayersForRewardGUIDs[i] == nUnitGUID) {
         if (nTargetClassId == 0x9b || nTargetClassId == 0x93) {

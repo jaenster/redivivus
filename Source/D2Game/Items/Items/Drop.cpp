@@ -2039,7 +2039,7 @@ inline void __fastcall ITEM_FreeGroundItem(::SGAMEDATA * pGame, D2UnitStrc * pIt
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pItem);
     if (pRoom) {
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pItem), pItem->nUnitGUID);
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pItem), UnitGetId(pItem));
       D2Common::Units::RemoveCollision_Vector(pItem);
       D2Common::Unit::RemoveUnitFromRoom(pItem);
     }

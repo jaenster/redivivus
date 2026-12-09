@@ -5075,7 +5075,7 @@ void __fastcall AI_Fn1_FetishShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     if (pSummonTarget && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[0][pGame->nDifficulty] && AI_Monster_ValidateSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[2], DStack_54.pNearestCorpse, 0, 0)) {
       D2MonsterAiCmdStrc aiCmdArgs;
       aiCmdArgs.nCmdArg[0] = 0xe;
-      aiCmdArgs.nCmdArg[1] = pSummonTarget->nUnitGUID;
+      aiCmdArgs.nCmdArg[1] = UnitGetId(pSummonTarget);
       aiCmdArgs.nCmdArg[2] = 1;
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &aiCmdArgs);
       if (!((int)DStack_54.nNearestCorpseDistance <= (int)pMonStats->aip[2][pGame->nDifficulty])) {

@@ -417,7 +417,7 @@ void __fastcall PLAYER_SendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * 
     D2GSPacketSrv0xAA sPacket;
     sPacket.nPacketId = 0xaa;
     sPacket.nUnitType = D2Common::Units::GetTypeInline(pUnit);
-    sPacket.nUnitGUID = pUnit->nUnitGUID;
+    sPacket.nUnitGUID = UnitGetId(pUnit);
     Fog::BitBuffer::InitBitBuffer(&sBitBuffer, sPacket.aBitStream, sizeof(sPacket.aBitStream));
     for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
       int nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
@@ -490,7 +490,7 @@ void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc *
     const int nFlagWordCount = SUNITMSG_GetStateFlagWordCount();
     memcpy(aStateFlags, pGfxFlags, nFlagWordCount * sizeof(aStateFlags[0]));
     const eD2UnitType eUnitType = UnitGetType(pUnit);
-    const uint32_t nUnitGUID = pUnit->nUnitGUID;
+    const uint32_t nUnitGUID = UnitGetId(pUnit);
     for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
       int nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
       while (nBit >= 0) {
@@ -575,12 +575,12 @@ void __fastcall PLAYER_SendOverlayToClient(D2UnitStrc * pUnit, D2ClientStrc * pC
       return;
     }
 
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x11_UnitDoOverlay(pClient, !pUnit ? 6 : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID, (uint16_t)nOverlayId);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x11_UnitDoOverlay(pClient, !pUnit ? 6 : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit), (uint16_t)nOverlayId);
 }
 
 // 1.14d mac: 00284c80
 void __fastcall SendRemoveObject(D2UnitStrc * pItem, D2ClientStrc * pClient) {
-    GAME::SCmd::NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT(pClient, 10, (eD2UnitType)(uint8_t)(char)UnitGetType(pItem), pItem->nUnitGUID);
+    GAME::SCmd::NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT(pClient, 10, (eD2UnitType)(uint8_t)(char)UnitGetType(pItem), UnitGetId(pItem));
 }
 
 // Sends a unit's hover-text (name tag) to a specific client. If the unit has a D2HoverTextStrc, checks whether the viewing player has hostile/party relationship flags; if allowed, formats a 0x26 chat packet with language code and copies the hover message string. If the unit has no hover text, falls back to sending a 0x76 unit-type/GUID packet to clear the hover display.
@@ -608,7 +608,7 @@ void __fastcall PLAYER_SendHoverTextToClient(D2UnitStrc * pUnit, D2ClientStrc * 
       D2Common::Chat::TEXT_CopyHoverMessageString(pHoverText, sPacket.szMessage);
       GAME::SCmd::NET_D2GS_SERVER_Send_0x26_CHATSTART(pClient, &sPacket);
     } else {
-      GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(pClient, 0x76, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : pUnit->nUnitGUID);
+      GAME::SCmd::NET_D2GS_SERVER_Send_CMD_BYTE_INT(pClient, 0x76, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     }
 }
 
@@ -625,7 +625,7 @@ void __fastcall UNITMSG_SendSoundPacketToClient(D2UnitStrc * pUnit, D2ClientStrc
       }
     }
 
-    sPacket.nUnitGUID = pUnit->nUnitGUID;
+    sPacket.nUnitGUID = UnitGetId(pUnit);
     sPacket.nSoundId = (uint16_t)pUnit->uSideData.pServerSide.nEventSound;
     sPacket.nPacketId = ',';
     sPacket.nUnitType = GetTypeInline(pUnit);
@@ -701,7 +701,7 @@ void __fastcall UnitQueuePacket0x9E(D2UnitStrc * pUnit, uint16_t eUnitStat, uint
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
 
     pMsg->uArgs.s9E.nUnitGUID = nUnitGUID;
@@ -734,7 +734,7 @@ void __fastcall UnitQueuePacket0xA1(D2UnitStrc * pUnit, uint16_t nStatId, int32_
     if (!pUnit) {
       nUnitGUID = -1;
     } else {
-      nUnitGUID = pUnit->nUnitGUID;
+      nUnitGUID = UnitGetId(pUnit);
     }
 
     pMsg->uArgs.sA1.nUnitGUID = nUnitGUID;
@@ -751,7 +751,7 @@ void __fastcall UnitQueuePacket0xAB(D2UnitStrc * pUnit, uint8_t nHpPercent128) {
     memset(pMsg, 0, offsetof(D2SUnitMsgStrc, uArgs) + sizeof(D2SUnitMsgABStrc));
     pMsg->nOpcode = 0xab;
     pMsg->uArgs.sAB.nUnitType = !pUnit ? 6 : UnitGetType(pUnit);
-    pMsg->uArgs.sAB.nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    pMsg->uArgs.sAB.nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
     pMsg->uArgs.sAB.nHpPercent128 = nHpPercent128;
     SUNITMSG_AppendMessage(pUnit, pMsg);
 }
@@ -791,7 +791,7 @@ void __fastcall UnitQueuePacket0xA5(D2UnitStrc * pUnit, int wSkillId) {
     pMsg->pNext = 0;
     pMsg->nOpcode = 0xa5;
     pMsg->uArgs.sA5.nUnitType = !pUnit ? 6 : UnitGetType(pUnit);
-    pMsg->uArgs.sA5.nUnitGUID = !pUnit ? -1 : pUnit->nUnitGUID;
+    pMsg->uArgs.sA5.nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
     pMsg->uArgs.sA5.nSkillId = wSkillId;
     SUNITMSG_AppendMessage(pUnit, pMsg);
 }
@@ -941,7 +941,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
     D2UnitStrc* pPlayer = GAME::Clients::CLIENTS_GetControlUnit(pClient, 0);
     switch (UnitGetType(pUnit)) {
       case UNIT_PLAYER:
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x59_AssignPlayer(pClient, pUnit->nUnitGUID, UnitGetClass(pUnit), pUnit->pUnitData.pUnitDataPlayer->szCharName, ptCoords.x, ptCoords.y);
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x59_AssignPlayer(pClient, UnitGetId(pUnit), UnitGetClass(pUnit), pUnit->pUnitData.pUnitDataPlayer->szCharName, ptCoords.x, ptCoords.y);
         break;
       case UNIT_ITEM:
         if (FlagBit_D2UnitStrc_eUnitFlags_4(pUnit)) {
@@ -953,14 +953,14 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
         }
         break;
       case UNIT_OBJECT:
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x51_NEWOBJECT(pClient, 0x51, UNIT_OBJECT, pUnit->nUnitGUID, UnitGetClass(pUnit), ptCoords.x, ptCoords.y, pUnit->eAnimMode.eObjectMode, pUnit->pUnitData.pUnitDataObject->nShrineId);
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x51_NEWOBJECT(pClient, 0x51, UNIT_OBJECT, UnitGetId(pUnit), UnitGetClass(pUnit), ptCoords.x, ptCoords.y, pUnit->eAnimMode.eObjectMode, pUnit->pUnitData.pUnitDataObject->nShrineId);
         if (pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->SubClass & 4) {
           GAME::SCmd::NET_D2GS_SERVER_Send_0x60_SETWARPDEST(pClient, pUnit);
           if ((int16_t)nClassId == 0x3b) {
             D2UnitStrc* pOwner = SUnit::UNITS_FindPortalOwnerUnit(pGame, pUnit);
             int32_t nOwnerGUID = -1;
             if (pOwner) {
-              nOwnerGUID = pOwner->nUnitGUID;
+              nOwnerGUID = UnitGetId(pOwner);
             }
 
             GAME::SCmd::NET_D2GS_SERVER_Send_0x82_PortalOwnership(pGame, pClient, D2Common::Units::GetGUIDInline(pUnit), nOwnerGUID);
@@ -972,7 +972,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
           GAME::SCmd::NET_D2GS_SERVER_Send_0xAC_AddMonster(pClient, pUnit);
           D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_pierce_idx, (uint16_t)(ptCoords.x + ptCoords.y), 0);
           if (UnitGetClass(pUnit) == MonsterUnitHut) {
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER(pClient, pUnit->nUnitGUID, Ai::AiGeneral::MONSTER_GetUnitData_AiGeneral_Offset0x3C(pUnit));
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x98_SETSPAWNERMONSTER(pClient, UnitGetId(pUnit), Ai::AiGeneral::MONSTER_GetUnitData_AiGeneral_Offset0x3C(pUnit));
           }
 
           D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
@@ -1000,7 +1000,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
         MISSILES::Missiles::MISSILES_SendMissilePacket(pClient, pGame, pUnit, D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath));
         break;
       default:
-        GAME::SCmd::NET_D2GS_SERVER_Send_0x09_NEWUNIT(pClient, 0x09, UnitGetType(pUnit), pUnit->nUnitGUID, UnitGetClass(pUnit), ptCoords.x, ptCoords.y);
+        GAME::SCmd::NET_D2GS_SERVER_Send_0x09_NEWUNIT(pClient, 0x09, UnitGetType(pUnit), UnitGetId(pUnit), UnitGetClass(pUnit), ptCoords.x, ptCoords.y);
         break;
     }
 

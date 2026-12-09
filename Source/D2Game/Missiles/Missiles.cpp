@@ -357,7 +357,7 @@ void __fastcall MISSILES_SendMissilePacket(D2ClientStrc * pClient, ::SGAMEDATA *
 
     sPacket.nCurrentFrame = D2Common::Units::Missile::GetCurrentFrame(pUnit);
     sPacket.nOwnerType = GetTypeInline(pOwnerUnit);
-    sPacket.nOwnerGUID = pOwnerUnit->nUnitGUID;
+    sPacket.nOwnerGUID = UnitGetId(pOwnerUnit);
     sPacket.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
     sPacket.nPierceIdxValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_pierce_idx, 0);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x73_MissileData(pClient, &sPacket);

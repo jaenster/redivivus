@@ -450,7 +450,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Strafe(D2UnitStrc * pUnit, eD2Skills eSkill
       return 1;
     }
     if (pTargetUnit) {
-      pCltMissileId = pTargetUnit->nUnitGUID;
+      pCltMissileId = UnitGetId(pTargetUnit);
     } else {
       pCltMissileId = -1;
     }
@@ -505,7 +505,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_Fend(D2UnitStrc * pUnit, eD2Skills eSkill, 
     if (!pNextTarget) {
       nExcludeGUID = -1;
     } else {
-      nExcludeGUID = pNextTarget->nUnitGUID;
+      nExcludeGUID = UnitGetId(pNextTarget);
     }
 
     pNextTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, 0, 0, nMeleeRange, 0x20003, nExcludeGUID, nullptr);
@@ -547,7 +547,7 @@ BOOL __fastcall Skills_CltDoFunc_Ama_PiercingShot(D2UnitStrc * pUnit, eD2Skills 
     }
 
     int32_t nSearchRange = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->calc[0], eSkill, nSkillLvl);
-    int nExcludeGUID = pConfirmedTarget->nUnitGUID;
+    int nExcludeGUID = UnitGetId(pConfirmedTarget);
     D2UnitStrc* pSecondaryTarget = Skills::SKILL_FindClosestTargetWithStats(pUnit, D2Common::Units::GetXPosFromDynamicPathUnit(pConfirmedTarget), D2Common::Units::GetYPosFromDynamicPathUnit(pConfirmedTarget), nSearchRange, 3, nExcludeGUID, 0);
     if (!pSecondaryTarget) {
       return 0;

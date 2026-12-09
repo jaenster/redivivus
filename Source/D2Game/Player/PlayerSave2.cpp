@@ -87,7 +87,7 @@ int16_t __fastcall GetItemIndexInList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
       if (!pCarriedItem) {
         nGUID = -1;
       } else {
-        nGUID = pCarriedItem->nUnitGUID;
+        nGUID = UnitGetId(pCarriedItem);
       }
       if (nGUID == nItemGUID) {
         break;
@@ -112,7 +112,7 @@ void __fastcall SaveMercData(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2SaveFile
       return;
     }
 
-    D2PetDataStrc* pPetData = PlayerPets::GetPlayersPetData(pUnit, pMerc->nUnitGUID);
+    D2PetDataStrc* pPetData = PlayerPets::GetPlayersPetData(pUnit, UnitGetId(pMerc));
     int nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pMerc, UNITSTAT_level, 0);
     D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, pPetData->nType, nStatValue);
     if (!pHirelingTxt) {
@@ -1111,7 +1111,7 @@ int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pU
       }
 
       D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pUnit->pInventory, D2Common::Units::GetGUIDInline(pCorpseUnit), 0, UNIT_MONSTER);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, D2Common::Units::GetGUID(pUnit), pCorpseUnit->nUnitGUID, (bool)1);
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, D2Common::Units::GetGUID(pUnit), UnitGetId(pCorpseUnit), (bool)1);
       pReadPtr = pItemData;
     }
 
@@ -1271,7 +1271,7 @@ BOOL __fastcall CreateItemIronGolemItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
       pReadPos += nSize;
       GAME::Task::TASK_Nop(pItem);
       D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Cursor);
-      DWORD dwSocketedGUID = pItem->nUnitGUID;
+      DWORD dwSocketedGUID = UnitGetId(pItem);
       int32_t nPutResult;
       if (!ITEMS::ItemMode::PutItemInItem(pGame, pUnit, dwSocketedGUID, D2Common::Units::GetGUID(pGolemItem), &nPutResult, 0, 1, 0, 0)) {
         UNIT::SUnit::FreeServerUnit(pGame, pGolemItem);
@@ -1371,7 +1371,7 @@ int32_t __fastcall HOTKEY_GetAssignedItemGUID(::SGAMEDATA * pGame, D2UnitStrc * 
       return -1;
     }
 
-    return pItem->nUnitGUID;
+    return UnitGetId(pItem);
 }
 
 // Post-load fixup of a player unit's stats and hotkey/skill bindings (player save-restore path, PlrSave2.cpp). Clamps gold and stashed gold (goldbank) to their inventory/stash limits (zeroing if invalid), resets stamina to max, then remaps all 16 client hotkey item GUIDs and the four selected-skill owner GUIDs (left/right/switch) from save-relative to live unit GUIDs via HOTKEY_GetAssignedItemGUID. Re-selects left/right skills (Server_SelectSkill) when not SKILL_Attack, sets hitpoints/mana to the passed nHitpoints/nMana, resets attackrate/velocity%/animrate to 100, recomputes nextexp from the class' experience table, and sends a 0x97 weapon-switch packet if the client is on the swapped weapon set. __fastcall(pGameStrc,pUnit,nHitpoints,nMana).
@@ -1571,7 +1571,7 @@ int32_t __fastcall PLAYERSAVE_LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc
 
       if (pUnit) {
         if (D2Common::Units::UNITS_GetRoom(pUnit)) {
-          const int32_t nUnitGUID = pUnit->nUnitGUID;
+          const int32_t nUnitGUID = UnitGetId(pUnit);
           const eD2UnitType eUnitType = UnitGetType(pUnit);
           D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pUnit), eUnitType, nUnitGUID);
         }

@@ -403,7 +403,7 @@ void __fastcall MONSTER_CreateAndEquipItem(::SGAMEDATA * pGame, D2UnitStrc * pUn
       return;
     }
 
-    uint32_t nItemUnitGUID = pItemUnit->nUnitGUID;
+    uint32_t nItemUnitGUID = UnitGetId(pItemUnit);
     D2MonEquipEntryStrc** ppItemCodeEntry = &ppItemId;
     BOOL bEquipped = ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pUnit, nItemUnitGUID, D2Common::ITEMS::Items::GetBodyLocation(pItemUnit), 1, (BOOL*)ppItemCodeEntry);
     if (!bEquipped) {
@@ -586,7 +586,7 @@ static void __stdcall MONSTER_InitStats(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
 
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_hpregen, nHpRegen, 0);
     D2Common::Monsters::MONSTERS::MONSTER_ApplyDifficultyScaling(pUnit, pGame->bExpansion, pGame->nDifficulty);
-    D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 1, 0, UNIT_MONSTER, !pUnit ? -1 : pUnit->nUnitGUID);
+    D2StatListExStrc* pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 1, 0, UNIT_MONSTER, !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatList, 1);
     if (pMonStatsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
       if (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
@@ -708,7 +708,7 @@ BOOL __fastcall MONSTER_TransformMonsterClass(::SGAMEDATA * pGame, D2UnitStrc * 
       }
 
       D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-      int32_t dwUnitGUID = pUnit->nUnitGUID;
+      int32_t dwUnitGUID = UnitGetId(pUnit);
       MONSTER_FreeAllResources(pGame, pUnit);
       pUnit->nClassId = nMonStatId;
       STRUCT_FillDataMonster(pGame, pRoom, pUnit, dwUnitGUID);

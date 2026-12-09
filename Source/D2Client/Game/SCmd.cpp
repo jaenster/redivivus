@@ -2661,7 +2661,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x53(D2GSPacketSrv0x53 * pBytes) {
     }
 
     recalcPacket.eUnitType = (uint8_t)GetTypeInline(pPlayer);
-    recalcPacket.nUnitGUID = pPlayer->nUnitGUID;
+    recalcPacket.nUnitGUID = UnitGetId(pPlayer);
     recalcPacket.nPacketId = 0x47;
     UNIT::ITEM_CltRecalcAllEquippedItems(&recalcPacket, 0);
 }

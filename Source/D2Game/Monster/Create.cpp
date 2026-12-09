@@ -350,7 +350,7 @@ BOOL __fastcall SpawnMinions_BySlot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int
     }
 
     BOOL bSpawnedAny = FALSE;
-    int32_t nUnitGUID = pUnit->nUnitGUID;
+    int32_t nUnitGUID = UnitGetId(pUnit);
     for (int32_t i = 0; i < nMinionCount; i++) {
       D2UnitStrc* pMinion = SpawnMonsterAtUnit(pGame, pUnit, nClassId, eMode, nSpawnRadius, wFlags);
       if (pMinion) {
@@ -426,7 +426,7 @@ BOOL __fastcall SpawnMinions_ByPattern(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
     BOOL bSpawnedAny = 0;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    int nSpawnerGUID = pUnit->nUnitGUID;
+    int nSpawnerGUID = UnitGetId(pUnit);
     int nUnitX;
     eD2UnitType eUnitType = UnitGetType(pUnit);
     if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
@@ -559,7 +559,7 @@ static void MONSTER_SpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitS
       if (!pUnit) {
         nMinionClassId = -1;
       } else {
-        nMinionClassId = pUnit->nUnitGUID;
+        nMinionClassId = UnitGetId(pUnit);
       }
 
       Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]);
@@ -571,7 +571,7 @@ static void MONSTER_SpawnMinionGroup(D2UnknownCreateMonsterStrc * pGame, D2UnitS
       if (!pUnit) {
         nMinionClassId = -1;
       } else {
-        nMinionClassId = pUnit->nUnitGUID;
+        nMinionClassId = UnitGetId(pUnit);
       }
 
       Ai::AiGeneral::AssignMinionOwner(pGameInst, pUnit, nMinionClassId, UNIT_MONSTER, 1, pMonStats->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[5]);
@@ -985,7 +985,7 @@ BOOL __fastcall SpawnMinions_AtXY(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32
     }
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    int nOwnerGUID = pUnit->nUnitGUID;
+    int nOwnerGUID = UnitGetId(pUnit);
     for (int i = 0; i < nMinionCount; i++) {
       D2UnknownCreateMonsterStrc sMonsterSpawnData;
       sMonsterSpawnData.nGUID = 0;

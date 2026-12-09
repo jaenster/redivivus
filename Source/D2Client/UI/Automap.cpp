@@ -1943,7 +1943,7 @@ static uint32_t AUTOMAP_GetUnitColor(D2UnitStrc * pUnit, uint8_t * pbColorOut) {
         {
           if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Dead) {
             D2InventoryStrc* pInventory = pUnit->pInventory;
-            if (!pInventory || D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pInventory) != pUnit->nUnitGUID) {
+            if (!pInventory || D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pInventory) != UnitGetId(pUnit)) {
               return 0;
             }
 

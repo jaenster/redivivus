@@ -846,7 +846,7 @@ void __fastcall SKILLNEC_ApplySummonResistPassive(D2UnitStrc * pUnit, D2UnitStrc
       return;
     }
 
-    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pSummon ? 0 : pSummon->pMemory, 0, 0, !pSummon ? UNIT_COUNT : UnitGetType(pSummon), !pSummon ? -1 : pSummon->nUnitGUID);
+    D2StatListExStrc* pStatsEx = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pSummon ? 0 : pSummon->pMemory, 0, 0, !pSummon ? UNIT_COUNT : UnitGetType(pSummon), !pSummon ? -1 : UnitGetId(pSummon));
     if (!pStatsEx) {
       return;
     }
@@ -1154,7 +1154,7 @@ BOOL __fastcall Skills_SrvDoFunc_031_RaiseSkeletonFromCorpse(::SGAMEDATA * pGame
           if (nPetType >= 0 && nPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize) {
             const int nSpawnX = D2Common::Units::GetXPosFromDynamicPathUnit(pCorpse);
             const int nSpawnY = D2Common::Units::GetYPosFromDynamicPathUnit(pCorpse);
-            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pCorpse), !pCorpse ? UNIT_COUNT : UnitGetType(pCorpse), !pCorpse ? -1 : pCorpse->nUnitGUID);
+            D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pCorpse), !pCorpse ? UNIT_COUNT : UnitGetType(pCorpse), !pCorpse ? -1 : UnitGetId(pCorpse));
             UNIT::SUnit::FreeServerUnit(pGame, pCorpse);
             memset(&sPet, 0, sizeof(sPet));
             sPet.classId = nMonsterClassId;
@@ -1419,14 +1419,14 @@ BOOL __fastcall Skills_SrvDoFunc_057_IronGolem(::SGAMEDATA * pGame, D2UnitStrc *
       return 0;
     }
     if (pTargetItem) {
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pTargetItem), !pTargetItem ? UNIT_COUNT : UnitGetType(pTargetItem), !pTargetItem ? -1 : pTargetItem->nUnitGUID);
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pTargetItem), !pTargetItem ? UNIT_COUNT : UnitGetType(pTargetItem), !pTargetItem ? -1 : UnitGetId(pTargetItem));
       D2Common::Units::RemoveCollision_Vector(pTargetItem);
       D2Common::Unit::RemoveUnitFromRoom(pTargetItem);
       eD2BodyLoc nBodyLoc1;
       eD2BodyLoc nBodyLoc2;
       D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2(pTargetItem, &nBodyLoc1, &nBodyLoc2);
       D2Common::Units::ChangeAnimMode(pTargetItem, 4);
-      ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pGolem, !pTargetItem ? -1 : pTargetItem->nUnitGUID, nBodyLoc1, 1, nullptr);
+      ITEMS::ItemMode::SERVER_EquipItemToBodyLoc(pGame, pGolem, !pTargetItem ? -1 : UnitGetId(pTargetItem), nBodyLoc1, 1, nullptr);
     }
 
     SKILLNEC_InitializeSummon(pGame, pUnit, pGolem, eSkill, nSkillLvl);
@@ -1472,7 +1472,7 @@ static void __stdcall SKILLNEC_ApplyReviveToCorpse(D2UnitStrc * pUnit, eD2Skills
       return;
     }
 
-    Ai::AiGeneral::AssignMinionOwner(pGame, pUnit2, !pUnit ? -1 : pUnit->nUnitGUID, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), 0, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pUnit2, !pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), 0, 0);
     Monster::AI::MONSTERAI_SetOwnerGUIDAndType(pUnit2, pUnit);
     GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit2, UNITEVENTCALLBACK_AITHINK, 0);
     GAME::Event::SetEvent(pGame, pUnit2, 2, pGame->dwGameFrame + 0xf, 0, 0);
@@ -1600,7 +1600,7 @@ BOOL __fastcall Skills_SrvDoFunc_060_SummonBoneWall(::SGAMEDATA * pGame, D2UnitS
       return 0;
     }
 
-    Ai::AiGeneral::AssignMinionOwner(pGame, pWall, !pUnit ? -1 : pUnit->nUnitGUID, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), 0, 1);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pWall, !pUnit ? -1 : UnitGetId(pUnit), !pUnit ? UNIT_COUNT : UnitGetType(pUnit), 0, 1);
     Monsters::InitUmods(pGame, pWall, 0xf, 0);
     SKILLNEC_ApplySummonBuffs(pGame, pUnit, pWall, eSkill, nSkillLvl, 0);
     GAME::Targets::AddNodeToTable(pGame, pWall, nullptr, 9);
@@ -1627,7 +1627,7 @@ BOOL __fastcall Skills_SrvDoFunc_060_SummonBoneWall(::SGAMEDATA * pGame, D2UnitS
         sSkillArg.nUnitY = nY + nDeltaX;
         D2UnitStrc* pMissile = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
         if (pMissile) {
-          D2Common::Units::Missile::SetTargetX(pMissile, !pWall ? -1 : pWall->nUnitGUID);
+          D2Common::Units::Missile::SetTargetX(pMissile, !pWall ? -1 : UnitGetId(pWall));
           D2Common::Units::Missile::SetTargetY(pMissile, nLength);
         }
 
@@ -1635,7 +1635,7 @@ BOOL __fastcall Skills_SrvDoFunc_060_SummonBoneWall(::SGAMEDATA * pGame, D2UnitS
         sSkillArg.nUnitY = nY - nDeltaX;
         pMissile = MISSILES::Missiles::CreatingMissile(pGame, &sSkillArg);
         if (pMissile) {
-          D2Common::Units::Missile::SetTargetX(pMissile, !pWall ? -1 : pWall->nUnitGUID);
+          D2Common::Units::Missile::SetTargetX(pMissile, !pWall ? -1 : UnitGetId(pWall));
           D2Common::Units::Missile::SetTargetY(pMissile, nLength);
         }
       }

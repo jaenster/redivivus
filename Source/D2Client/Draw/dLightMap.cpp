@@ -252,7 +252,7 @@ D2LightMapStrc * __fastcall AllocLightMap(D2UnitStrc * pUnit, int32_t nLightType
       if (!pUnit) {
         nUnitGUID = -1;
       } else {
-        nUnitGUID = pUnit->nUnitGUID;
+        nUnitGUID = UnitGetId(pUnit);
       }
 
       pLightMap->nUnitGUID = nUnitGUID;

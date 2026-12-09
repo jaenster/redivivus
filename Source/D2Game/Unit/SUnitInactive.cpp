@@ -699,7 +699,7 @@ static void __stdcall SUNITINACTIVE_DeactivateMonster(::SGAMEDATA * pGame, D2Uni
       }
     }
 
-    pInactiveRec->nUnitGUID = pUnit->nUnitGUID;
+    pInactiveRec->nUnitGUID = UnitGetId(pUnit);
     pInactiveRec->eUnitFlags = pUnit->eUnitFlags;
     pInactiveRec->eUnitFlagsEx = pUnit->eUnitFlagsEx;
     D2InactiveUnitListStrc* pInactiveList = SUNITINACTIVE_AllocInactiveListForRoom(pGame, 1, pUnitRoom);
@@ -1097,7 +1097,7 @@ static void __stdcall SUNITINACTIVE_SaveInactiveUnit(::SGAMEDATA * pGame, D2Unit
     pRecord->nClassId = UnitGetClass(pUnit);
     switch (eUnitType) {
       case UNIT_PLAYER:
-        pRecord->nUnitGUID = pUnit->nUnitGUID;
+        pRecord->nUnitGUID = UnitGetId(pUnit);
         pRecord->eAnimMode = pUnit->eAnimMode;
         break;
 
@@ -1114,7 +1114,7 @@ static void __stdcall SUNITINACTIVE_SaveInactiveUnit(::SGAMEDATA * pGame, D2Unit
         } else {
           const int nClassId = UnitGetClass(pUnit);
           if (nClassId == 0x3b || nClassId == 0x3c || nClassId == 100) {
-            pRecord->nUnitGUID = pUnit->nUnitGUID;
+            pRecord->nUnitGUID = UnitGetId(pUnit);
           } else {
             pRecord->nDropItemCode = pUnit->uSideData.pServerSide.bSparkChest;
           }

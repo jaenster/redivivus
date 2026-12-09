@@ -1081,7 +1081,7 @@ void __stdcall SetTarget(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit) {
     }
 
     pDynamicPath->eTargetType = UnitGetType(pUnit);
-    pDynamicPath->nTargetGUID = pUnit->nUnitGUID;
+    pDynamicPath->nTargetGUID = UnitGetId(pUnit);
 }
 
 // 1.14d mac: 00180efa
