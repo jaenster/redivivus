@@ -300,6 +300,12 @@ static void __stdcall CODEC_CalculateFrameBounds(uint32_t * pFrameData, D2CodecF
     pOutBounds->nHeight = nMaxY - nMinY;
 }
 
+// A palette map as CODEC_BuildInversePalette fills it: 256 entries, then the count of entries used.
+struct D2CodecPaletteMapStrc {
+    /* 0x000 */ uint8_t aMap[0x100];
+    /* 0x100 */ int nCount;
+};
+
 static inline void CODEC_BuildInversePalette(D2CodecPaletteMapStrc * pInversePalette, const uint8_t * pUsedFlags, D2CodecPaletteMapStrc * pPaletteData) {
     int i;
     int nMappedCount;
