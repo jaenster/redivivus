@@ -145,16 +145,14 @@ static void DRLGENV_UpdateLightIntensity(D2DrlgEnvironmentStrc * pDrlgEnvironmen
         pDrlgEnvironment->nGlobalLightIntensity = 200;
       } else {
         const double fAngle = (double)pDrlgEnvironment->nTicks / (double)pDrlgEnvironment->nTimeRate / 180.0 * 3.1415927410125732;
-        if (pDrlgEnvironment->nTicks < pDrlgEnvironment->nTimeRate * 0xb4) {
-          pDrlgEnvironment->fCos = (float)-cos(fAngle);
-          pDrlgEnvironment->fSin = (float)sin(fAngle);
-        } else {
-          pDrlgEnvironment->fCos = (float)-cos(fAngle);
-          pDrlgEnvironment->fSin = (float)(sin(fAngle) * 0.5);
-        }
+        // codegen-chosen: one store of the sine for both halves of the cycle
+        pDrlgEnvironment->fSin = (float)(pDrlgEnvironment->nTicks < pDrlgEnvironment->nTimeRate * 0xb4
+            ? (pDrlgEnvironment->fCos = (float)-cos(fAngle), sin(fAngle))
+            : (pDrlgEnvironment->fCos = (float)-cos(fAngle), sin(fAngle) * 0.5));
 
         pDrlgEnvironment->fLast = 0.0;
-        pDrlgEnvironment->nGlobalLightIntensity = (int)(pDrlgEnvironment->fSin * 128.0 + 128.0 + 0.5);
+        // codegen-chosen: the sine is read back from the record
+        pDrlgEnvironment->nGlobalLightIntensity = (int)(*(volatile float*)&pDrlgEnvironment->fSin * 128.0 + 128.0 + 0.5);
         int nIntensityCap = 0xff;
         if (nActNo == 4) {
           nIntensityCap = 0xaa;
