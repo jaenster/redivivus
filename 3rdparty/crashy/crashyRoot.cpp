@@ -771,93 +771,69 @@ void __fastcall SYSTEM_SetGlobalString(char * szText) {
 }
 
 bool __fastcall ErrorReportingLaunch(char * szText, D2BlizzardErrorArgument * pArg) {
-    bool bExists;
-    uint32_t nAttach;
-    char** ppAttachment;
-    char szCmdLine[4096];
+    // codegen-chosen: the bounded copy of the error directory written out, with its length taken from the source cursor
     char szExePath[1024];
-    char cCh;
-    char* pDst;
-    pDst = szExePath;
-    char* pSrcCur;
-    pSrcCur = gszSystemGlobalString;
-    int nRemaining;
-    nRemaining = 0x3ff;
-    do {
-      cCh = *pSrcCur;
-      *pDst = cCh;
-      pDst++;
-      pSrcCur++;
-      if (cCh == '\0') {
-        if (nRemaining) {
-          goto launch_error_reporter;
+    char* pDst = szExePath;
+    const char* pSrc = gszSystemGlobalString;
+    size_t nLeft = 0x400;
+    if (nLeft != 0 && --nLeft != 0) {
+      do {
+        if ((*pDst++ = *pSrc++) == '\0') {
+          break;
         }
-
-        break;
-      }
-
-      nRemaining--;
-    } while (nRemaining);
-
-    *pDst = '\0';
-    pSrcCur = pSrcCur + strlen(pSrcCur) + 1;
-    launch_error_reporter:
-    if ((char*)(pSrcCur - ((char*)&gszSystemGlobalString + 1)) < (char*)0x400) {
-      if ((szCmdLine + 0xfff)[(intptr_t)(char*)(pSrcCur - ((char*)&gszSystemGlobalString + 1))] != '/' && (szCmdLine + 0xfff)[(intptr_t)(char*)(pSrcCur - ((char*)&gszSystemGlobalString + 1))] != '\\') {
-        File::STRING_AppendStringToString(szExePath, 0x400, "\\");
-      }
-
-      File::STRING_AppendStringToString(szExePath, 0x400, "BlizzardError.exe");
-      bExists = File::FILETOOLS_CheckIfFileExists_UTF8(szExePath);
-      if (bExists) {
-        szCmdLine[0] = '\0';
-        memset(szCmdLine + 1, 0, 0xfff);
-        if (pArg->nFlags & FLAGS_auto) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -auto");
-        }
-        if (pArg->nFlags & FLAGS_nocancel) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -nocancel");
-        }
-        if (pArg->nFlags & FLAGS_simple) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -simple");
-        }
-        if (pArg->szFrom) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -from ");
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szFrom);
-        }
-        if (pArg->szLocale) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -locale ");
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szLocale);
-        }
-        if (pArg->szProduct) {
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, " -product \"");
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szProduct);
-          File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
-        }
-
-        nAttach = 0;
-        if ((uint32_t)pArg->nAttachmentCount > 0) {
-          ppAttachment = pArg->szAttachment;
-          do {
-            if (*ppAttachment && **ppAttachment != '\0') {
-              File::STRING_AppendStringToString(szCmdLine, 0x1000, " -attachment \"");
-              File::STRING_AppendStringToString(szCmdLine, 0x1000, *ppAttachment);
-              File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
-            }
-
-            nAttach++;
-            ppAttachment++;
-          } while (nAttach < (uint32_t)pArg->nAttachmentCount);
-        }
-
-        File::STRING_AppendStringToString(szCmdLine, 0x1000, " \"");
-        File::STRING_AppendStringToString(szCmdLine, 0x1000, szText);
-        File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
-        bExists = File::FILETOOLS_StartApplicationWithCommandLine_UTF8(szExePath, szCmdLine);
-        return bExists;
+      } while (--nLeft != 0);
+    }
+    if (nLeft == 0) {
+      *pDst = '\0';
+      while (*pSrc++) {
       }
     }
-    return false;
+    const size_t nLength = pSrc - gszSystemGlobalString - 1;
+    if (nLength >= 0x400) {
+      return false;
+    }
+    if (szExePath[nLength - 1] != '/' && szExePath[nLength - 1] != '\\') {
+      File::STRING_AppendStringToString(szExePath, 0x400, "\\");
+    }
+    File::STRING_AppendStringToString(szExePath, 0x400, "BlizzardError.exe");
+    if (!File::FILETOOLS_CheckIfFileExists_UTF8(szExePath)) {
+      return false;
+    }
+
+    char szCmdLine[4096] = "";
+    if (pArg->nFlags & FLAGS_auto) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -auto");
+    }
+    if (pArg->nFlags & FLAGS_nocancel) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -nocancel");
+    }
+    if (pArg->nFlags & FLAGS_simple) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -simple");
+    }
+    if (pArg->szFrom) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -from ");
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szFrom);
+    }
+    if (pArg->szLocale) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -locale ");
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szLocale);
+    }
+    if (pArg->szProduct) {
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, " -product \"");
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szProduct);
+      File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
+    }
+    for (uint32_t i = 0; i < (uint32_t)pArg->nAttachmentCount; i++) {
+      if (pArg->szAttachment[i] && *pArg->szAttachment[i] != '\0') {
+        File::STRING_AppendStringToString(szCmdLine, 0x1000, " -attachment \"");
+        File::STRING_AppendStringToString(szCmdLine, 0x1000, pArg->szAttachment[i]);
+        File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
+      }
+    }
+    File::STRING_AppendStringToString(szCmdLine, 0x1000, " \"");
+    File::STRING_AppendStringToString(szCmdLine, 0x1000, szText);
+    File::STRING_AppendStringToString(szCmdLine, 0x1000, "\"");
+    return File::FILETOOLS_StartApplicationWithCommandLine_UTF8(szExePath, szCmdLine);
 }
 
 // 00401a30 is not a crashy function: it is <string.h>'s inline C++ overload
@@ -1194,7 +1170,6 @@ static bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFi
       BOOL bGotLine;
       IMAGEHLP_LINE64 sLineInfo;
       memset(&sLineInfo, 0, sizeof(sLineInfo));
-      sLineInfo.Address = 0;
       sLineInfo.SizeOfStruct = sizeof(sLineInfo);
       bGotLine = (*pSymGetLineFromAddr64)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwQueryAddr, 0), &dwDisplacement, &sLineInfo);
       if (bGotLine) {
