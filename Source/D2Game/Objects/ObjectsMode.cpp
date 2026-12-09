@@ -2010,7 +2010,9 @@ static void __stdcall SKILL_GetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillSt
       exit(-1);
     }
     if (!pUnit2) {
-      pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pUnit->pInventory);
+      // codegen-chosen: the inventory in a block local
+      D2InventoryStrc* pInventory = pUnit->pInventory;
+      pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
     }
     if (pUnit2 && D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit2) == ITEMTYPE_MissilePotion) {
       *pnToHit = 0;
@@ -2020,7 +2022,9 @@ static void __stdcall SKILL_GetAttackRateForWeapon(D2UnitStrc * pUnit, D2SkillSt
     D2SkillsTxt* pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
     const int nToHit = *pnToHit;
     *pnToHit = nToHit + nToHit * (pSkillsTxt->ToHit + (nSkillLevel - 1) * pSkillsTxt->LevToHit + nBonus) / 100;
-    if (!(pUnit && UnitGetType(pUnit) == UNIT_PLAYER)) {
+    // codegen-chosen: the unit type through its null-guarded read
+    const int nUnitType = !pUnit ? (int)UNIT_COUNT : (int)UnitGetType(pUnit);
+    if (nUnitType != UNIT_PLAYER) {
       return;
     }
 
