@@ -1148,288 +1148,236 @@ D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, PO
 // Line-of-sight / collision raycast across the dungeon collision grid. Walks a Bresenham line from the start point (nIterY in/out) to pPoint2 within pRoom, testing each subtile cell of the room collision grid (DRLGROOM_GetCollisionGridFromRoom) against eCollisionFlag; crosses room boundaries by re-resolving the room via DRLGROOM_FindBetterNearbyRoom and clipping to room coords. Handles the axis-aligned (dx==0 / dy==0), shallow and steep diagonal cases separately. Returns TRUE (1) if the line reaches the destination without hitting a blocking cell (and writes the reached point back into pPoint2); returns FALSE (0) as soon as a cell matching the collision mask is hit (the cell where it stopped is reported via pPoint2). Used for missile/skill/movement LoS and path-blocking checks. NOTE: param nIterY/pPoint2 typed POINT* but used as {x,y} subtile coords; several locals carry mislabeled types from the decompiler.
 // 1.14d mac: 00137aa1 D2Common::Collision::Collision::TestCollision
 BOOL __stdcall TestCollision(D2RoomStrc * pRoom, POINT * nIterY, POINT * pPoint2, int32_t eCollisionFlag) {
-    D2RoomCollisionGridStrc* pCollisionGrid;
-    eCollisionFlags* peCellCurrent;
-    int32_t nRoomYEnd;
+    // Room bounds of pRoom, reloaded each time the line crosses into another room.
+#define TESTCOLLISION_LOAD_ROOM()                          \
+    nRoomXStart = pRoom->sCoords.dwXStart;                 \
+    nRoomYStart = pRoom->sCoords.dwYStart;                 \
+    nRoomXEnd = nRoomXStart + pRoom->sCoords.dwXSize;      \
+    nRoomYEnd = nRoomYStart + pRoom->sCoords.dwYSize;
+#define TESTCOLLISION_IN_ROOM() (nX >= nRoomXStart && nX < nRoomXEnd && nY >= nRoomYStart && nY < nRoomYEnd)
+#define TESTCOLLISION_NEXT_ROOM()                                \
+    pRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);        \
+    if (!pRoom) {                                                \
+      goto blocked;                                              \
+    }                                                            \
+    TESTCOLLISION_LOAD_ROOM()                                    \
+    if (!TESTCOLLISION_IN_ROOM()) {                              \
+      goto blocked;                                              \
+    }
+
+    int nX = nIterY->x;
+    int nY = nIterY->y;
+    int nEndX = pPoint2->x;
+    int nEndY = pPoint2->y;
+    int nDeltaX = nEndX - nX;
+    int nDeltaY = nEndY - nY;
+    int nDirX = 1;
+    int nDirY = 1;
     int nRoomXStart;
-    int32_t nRoomXEnd;
-    int32_t nXBound;
-    int nBresenhamErr;
-    int nBresenhamErr2;
-    int32_t nRoomYStart;
-    eCollisionFlags* peCellStop;
-    int32_t nY1;
-    int32_t nCurY;
-    nY1 = nIterY->y;
-    int nX1;
-    nX1 = nIterY->x;
-    int nX2;
-    nX2 = pPoint2->x;
-    int nY2;
-    nY2 = pPoint2->y;
-    int nDifferenceX;
-    nDifferenceX = nY2 - nY1;
-    int nDifferenceY;
-    nDifferenceY = nX2 - nX1;
-    int nDirX;
-    nDirX = 1;
-    int nDirY;
-    nDirY = 1;
-    nCurY = nY1;
-    if (pRoom) {
-      D2RoomStrc* pCurrentRoom;
-      if (nDifferenceY < 0) {
-        nDifferenceY = -nDifferenceY;
-        nDirX = -1;
-      }
-      if (nDifferenceX < 0) {
-        nDifferenceX = -nDifferenceX;
-        nDirY = -1;
+    int nRoomYStart;
+    int nRoomXEnd;
+    int nRoomYEnd;
+
+    if (!pRoom) {
+      goto blocked;
+    }
+
+    if (nDeltaX < 0) {
+      nDeltaX = -nDeltaX;
+      nDirX = -1;
+    }
+
+    if (nDeltaY < 0) {
+      nDeltaY = -nDeltaY;
+      nDirY = -1;
+    }
+
+    TESTCOLLISION_LOAD_ROOM()
+    if (!TESTCOLLISION_IN_ROOM()) {
+      TESTCOLLISION_NEXT_ROOM()
+    }
+
+    if (nDeltaX == 0) {
+      if (nDeltaY == 0) {
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        if (eCollisionFlag & pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize]) {
+          goto blocked;
+        }
+
+        return 0;
       }
 
-      nRoomXStart = pRoom->sCoords.dwXStart;
-      nRoomYStart = pRoom->sCoords.dwYStart;
-      nRoomYEnd = nRoomYStart + pRoom->sCoords.dwYSize;
-      nRoomXEnd = pRoom->sCoords.dwXSize + nRoomXStart;
-      if (nX1 < nRoomXStart || nX1 >= nRoomXEnd || nY1 < nRoomYStart || (pCurrentRoom = pRoom , nY1 >= nRoomYEnd)) {
-        pCurrentRoom = DRLGROOM_FindBetterNearbyRoom(pRoom, nX1, nY1);
-        if (!pCurrentRoom) {
-          goto report_blocked;
-        }
-
-        nRoomXStart = pCurrentRoom->sCoords.dwXStart;
-        nRoomYStart = pCurrentRoom->sCoords.dwYStart;
-        nRoomYEnd = nRoomYStart + pCurrentRoom->sCoords.dwYSize;
-        nRoomXEnd = pCurrentRoom->sCoords.dwXSize + nRoomXStart;
-        if (nX1 < nRoomXStart || nX1 >= nRoomXEnd || nY1 < nRoomYStart || nY1 >= nRoomYEnd) {
-          goto report_blocked;
-        }
-      }
-
-      if (!nDifferenceY) {
-        if (!nDifferenceX) {
-          pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pCurrentRoom);
-          if (!(eCollisionFlag & (uint32_t)pCollisionGrid->pMapStart[(nY1 - nRoomYStart) * pCollisionGrid->sCoords.dwXSize - nRoomXStart + nX1])) {
-            return 0;
+      // Straight down a column, one room at a time.
+      ++nDeltaY;
+      while (true) {
+        int nRest = 0;
+        if (nDirY > 0) {
+          if (nEndY >= nRoomYEnd) {
+            const int nInRoom = nRoomYEnd - nY;
+            nRest = nDeltaY - nInRoom;
+            nDeltaY = nInRoom;
           }
-        } else {
-          nDifferenceX++;
-          while (true) {
-            nBresenhamErr2 = 0;
-            if (nDirY > 0) {
-              if (nY2 >= nRoomYEnd) {
-                nBresenhamErr2 = nDifferenceX - (nRoomYEnd - nCurY);
-                nDifferenceX = nRoomYEnd - nCurY;
-              }
-            } else {
-              if (nY2 < nRoomYStart) {
-                nX2 = nCurY + (1 - nRoomYStart);
-                nBresenhamErr2 = nDifferenceX - nX2;
-                nDifferenceX = nX2;
-              }
-            }
-
-            pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pCurrentRoom);
-            peCellCurrent = pCollisionGrid->pMapStart + ((nCurY - nRoomYStart) * pCollisionGrid->sCoords.dwXSize - nRoomXStart) + nX1;
-            nX2 = pCurrentRoom->sCoords.dwXSize * nDirY;
-            peCellStop = peCellCurrent + nX2 * nDifferenceX;
-            for (; peCellCurrent != peCellStop; peCellCurrent += nX2) {
-              if (eCollisionFlag & (uint32_t)*peCellCurrent) {
-                goto report_blocked;
-              }
-
-              nCurY += nDirY;
-            }
-
-            if (!nBresenhamErr2) {
-              return 0;
-            }
-
-            pCurrentRoom = DRLGROOM_FindBetterNearbyRoom(pCurrentRoom, nX1, nCurY);
-            if (!pCurrentRoom) {
-              break;
-            }
-
-            nRoomYStart = pCurrentRoom->sCoords.dwYStart;
-            nRoomXStart = pCurrentRoom->sCoords.dwXStart;
-            nRoomYEnd = nRoomYStart + pCurrentRoom->sCoords.dwYSize;
-            if (nX1 < nRoomXStart || nX1 >= pCurrentRoom->sCoords.dwXSize + nRoomXStart || nCurY < nRoomYStart || nCurY >= nRoomYEnd) {
-              break;
-            }
-
-            nDifferenceX = nBresenhamErr2;
-          }
+        } else if (nEndY < nRoomYStart) {
+          const int nInRoom = nY - nRoomYStart + 1;
+          nRest = nDeltaY - nInRoom;
+          nDeltaY = nInRoom;
         }
-      } else {
-        if (!nDifferenceX) {
-          nDifferenceY++;
-          do {
-            nBresenhamErr = 0;
-            if (nDirX > 0) {
-              if (nX2 >= nRoomXEnd) {
-                nY2 = nRoomXEnd - nX1;
-                nBresenhamErr = nDifferenceY - nY2;
-                nDifferenceY = nY2;
-              }
-            } else {
-              if (nX2 < nRoomXStart) {
-                nY2 = nX1 - nRoomXStart + 1;
-                nBresenhamErr = nDifferenceY - nY2;
-                nDifferenceY = nY2;
-              }
-            }
 
-            pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pCurrentRoom);
-            peCellCurrent = pCollisionGrid->pMapStart + ((nY1 - nRoomYStart) * pCollisionGrid->sCoords.dwXSize - nRoomXStart) + nX1;
-            peCellStop = peCellCurrent + nDirX * nDifferenceY;
-            for (; peCellCurrent != peCellStop; peCellCurrent += nDirX) {
-              if (eCollisionFlag & (uint32_t)*peCellCurrent) {
-                goto report_blocked;
-              }
-
-              nX1 += nDirX;
-            }
-
-            if (!nBresenhamErr) {
-              return 0;
-            }
-
-            pCurrentRoom = DRLGROOM_FindBetterNearbyRoom(pCurrentRoom, nX1, nY1);
-            if (!pCurrentRoom) {
-              goto report_blocked;
-            }
-
-            nRoomXStart = pCurrentRoom->sCoords.dwXStart;
-            nRoomYStart = pCurrentRoom->sCoords.dwYStart;
-            nRoomXEnd = pCurrentRoom->sCoords.dwXSize + nRoomXStart;
-            if (nX1 < nRoomXStart || nX1 >= nRoomXEnd || nY1 < nRoomYStart || nY1 >= nRoomYStart + pCurrentRoom->sCoords.dwYSize) {
-              goto report_blocked;
-            }
-
-            nDifferenceY = nBresenhamErr;
-          } while (true);
-        }
-        if (!(nDifferenceY < nDifferenceX)) {
-          nBresenhamErr = 0;
-          while (true) {
-            nXBound = nRoomXEnd;
-            if (nDirX < 0) {
-              nXBound = nRoomXStart - 1;
-            }
-
-            nRoomXEnd = nRoomYEnd;
-            if (nDirY < 0) {
-              nRoomXEnd = nRoomYStart - 1;
-            }
-            if (nCurY >= nRoomYEnd) {
-              break;
-            }
-
-            pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pCurrentRoom);
-            peCellCurrent = pCollisionGrid->pMapStart + ((nCurY - nRoomYStart) * pCollisionGrid->sCoords.dwXSize - nRoomXStart) + nX1;
-            while (true) {
-              if (eCollisionFlag & (uint32_t)*peCellCurrent) {
-                goto report_blocked;
-              }
-
-              nBresenhamErr += nDifferenceX;
-              nX1 += nDirX;
-              if (nBresenhamErr >= nDifferenceY) {
-                nBresenhamErr -= nDifferenceY;
-                nCurY += nDirY;
-                peCellCurrent += pCurrentRoom->sCoords.dwXSize * nDirY;
-              }
-
-              peCellCurrent += nDirX;
-              if (nX1 == nXBound || nCurY == nRoomXEnd) {
-                break;
-              }
-              if (nX1 == nX2 + nDirX) {
-                return 0;
-              }
-            }
-
-            if (nX1 == nX2 + nDirX) {
-              return 0;
-            }
-
-            pCurrentRoom = DRLGROOM_FindBetterNearbyRoom(pCurrentRoom, nX1, nCurY);
-            if (!pCurrentRoom) {
-              break;
-            }
-
-            nRoomXStart = pCurrentRoom->sCoords.dwXStart;
-            nRoomYStart = pCurrentRoom->sCoords.dwYStart;
-            nRoomXEnd = pCurrentRoom->sCoords.dwXSize + nRoomXStart;
-            nRoomYEnd = nRoomYStart + pCurrentRoom->sCoords.dwYSize;
-            if (nX1 < nRoomXStart || nX1 >= nRoomXEnd || nCurY < nRoomYStart || nCurY >= nRoomYEnd) {
-              break;
-            }
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
+        const int nStride = pRoom->sCoords.dwXSize * nDirY;
+        eCollisionFlags* pCellEnd = pCell + nStride * nDeltaY;
+        while (pCell != pCellEnd) {
+          if (*pCell & eCollisionFlag) {
+            goto blocked;
           }
-        } else {
-          nBresenhamErr2 = 0;
-          while (true) {
-            if (nDirX < 0) {
-              nRoomXEnd = nRoomXStart - 1;
-            }
 
-            nXBound = nRoomYEnd;
-            if (nDirY < 0) {
-              nXBound = nRoomYStart - 1;
-            }
-            if (nCurY >= nRoomYEnd) {
-              break;
-            }
-
-            pCollisionGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pCurrentRoom);
-            peCellCurrent = pCollisionGrid->pMapStart + ((nCurY - nRoomYStart) * pCollisionGrid->sCoords.dwXSize - nRoomXStart) + nX1;
-            while (true) {
-              if (eCollisionFlag & (uint32_t)*peCellCurrent) {
-                goto report_blocked;
-              }
-
-              nCurY += nDirY;
-              nBresenhamErr2 += nDifferenceY;
-              if (nBresenhamErr2 >= nDifferenceX) {
-                nBresenhamErr2 -= nDifferenceX;
-                nX1 += nDirX;
-                peCellCurrent += nDirX;
-              }
-
-              peCellCurrent += pCurrentRoom->sCoords.dwXSize * nDirY;
-              if (nX1 == nRoomXEnd || nCurY == nXBound) {
-                break;
-              }
-              if (nCurY == nY2 + nDirY) {
-                return 0;
-              }
-            }
-
-            if (nCurY == nY2 + nDirY) {
-              return 0;
-            }
-
-            pCurrentRoom = DRLGROOM_FindBetterNearbyRoom(pCurrentRoom, nX1, nCurY);
-            if (!pCurrentRoom) {
-              break;
-            }
-
-            nRoomXStart = pCurrentRoom->sCoords.dwXStart;
-            nRoomYStart = pCurrentRoom->sCoords.dwYStart;
-            nRoomXEnd = pCurrentRoom->sCoords.dwXSize + nRoomXStart;
-            nRoomYEnd = nRoomYStart + pCurrentRoom->sCoords.dwYSize;
-            if (nX1 < nRoomXStart || nX1 >= nRoomXEnd || nCurY < nRoomYStart || nCurY >= nRoomYEnd) {
-              break;
-            }
-          }
+          nY += nDirY;
+          pCell += nStride;
         }
+
+        if (!nRest) {
+          return 0;
+        }
+
+        TESTCOLLISION_NEXT_ROOM()
+        nDeltaY = nRest;
       }
     }
 
-    report_blocked:
-    pPoint2->x = nX1;
-    pPoint2->y = nCurY;
+    if (nDeltaY == 0) {
+      // Straight along a row, one room at a time.
+      ++nDeltaX;
+      while (true) {
+        int nRest = 0;
+        if (nDirX > 0) {
+          if (nEndX >= nRoomXEnd) {
+            const int nInRoom = nRoomXEnd - nX;
+            nRest = nDeltaX - nInRoom;
+            nDeltaX = nInRoom;
+          }
+        } else if (nEndX < nRoomXStart) {
+          const int nInRoom = nX - nRoomXStart + 1;
+          nRest = nDeltaX - nInRoom;
+          nDeltaX = nInRoom;
+        }
+
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
+        eCollisionFlags* pCellEnd = pCell + nDirX * nDeltaX;
+        while (pCell != pCellEnd) {
+          if (*pCell & eCollisionFlag) {
+            goto blocked;
+          }
+
+          pCell += nDirX;
+          nX += nDirX;
+        }
+
+        if (!nRest) {
+          return 0;
+        }
+
+        TESTCOLLISION_NEXT_ROOM()
+        nDeltaX = nRest;
+      }
+    }
+
+    if (nDeltaX >= nDeltaY) {
+      // Shallow line: step x every cell, y when the error term overflows.
+      nEndX += nDirX;
+      int nError = 0;
+      while (true) {
+        const int nLastX = nDirX < 0 ? nRoomXStart - 1 : nRoomXEnd;
+        const int nLastY = nDirY < 0 ? nRoomYStart - 1 : nRoomYEnd;
+        if (nY >= nRoomYEnd) {
+          goto blocked;
+        }
+
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
+        const int nStride = pRoom->sCoords.dwXSize * nDirY;
+        while (true) {
+          if (*pCell & eCollisionFlag) {
+            goto blocked;
+          }
+
+          nX += nDirX;
+          nError += nDeltaY;
+          if (nError >= nDeltaX) {
+            nError -= nDeltaX;
+            nY += nDirY;
+            pCell += nStride;
+          }
+          pCell += nDirX;
+
+          if (nX == nLastX || nY == nLastY) {
+            break;
+          }
+
+          if (nX == nEndX) {
+            return 0;
+          }
+        }
+
+        if (nX == nEndX) {
+          return 0;
+        }
+
+        TESTCOLLISION_NEXT_ROOM()
+      }
+    } else {
+      // Steep line: step y every cell, x when the error term overflows.
+      nEndY += nDirY;
+      int nError = 0;
+      while (true) {
+        const int nLastX = nDirX < 0 ? nRoomXStart - 1 : nRoomXEnd;
+        const int nLastY = nDirY < 0 ? nRoomYStart - 1 : nRoomYEnd;
+        if (nY >= nRoomYEnd) {
+          goto blocked;
+        }
+
+        D2RoomCollisionGridStrc* pGrid = DUNGEON::Dungeon::DRLGROOM_GetCollisionGridFromRoom(pRoom);
+        eCollisionFlags* pCell = &pGrid->pMapStart[(nX - nRoomXStart) + (nY - nRoomYStart) * pGrid->sCoords.dwXSize];
+        const int nStride = pRoom->sCoords.dwXSize * nDirY;
+        while (true) {
+          if (*pCell & eCollisionFlag) {
+            goto blocked;
+          }
+
+          nY += nDirY;
+          nError += nDeltaX;
+          if (nError >= nDeltaY) {
+            nError -= nDeltaY;
+            nX += nDirX;
+            pCell += nDirX;
+          }
+          pCell += nStride;
+
+          if (nX == nLastX || nY == nLastY) {
+            break;
+          }
+
+          if (nY == nEndY) {
+            return 0;
+          }
+        }
+
+        if (nY == nEndY) {
+          return 0;
+        }
+
+        TESTCOLLISION_NEXT_ROOM()
+      }
+    }
+
+blocked:
+    pPoint2->x = nX;
+    pPoint2->y = nY;
     return 1;
+#undef TESTCOLLISION_NEXT_ROOM
+#undef TESTCOLLISION_IN_ROOM
+#undef TESTCOLLISION_LOAD_ROOM
 }
 
 // 1.14d mac: 00138361
