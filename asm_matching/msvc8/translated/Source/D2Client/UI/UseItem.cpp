@@ -204,6 +204,8 @@ void __stdcall INPUT_UseItemPassthrough(D2UIMouseMsgStrc * pMsg) {
 
 // @sourcefile .\UI\UseItem.cpp
 void __stdcall TEXT_DrawCashDisplay() {
+    int nMouseX = 0;
+    int nMouseY = 0;
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     uint32_t nCubeState = nHoradricCubeUIState;
     if (nCubeState == 1 || nCubeState == 0) {
@@ -226,8 +228,8 @@ void __stdcall TEXT_DrawCashDisplay() {
         D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, nDrawX, nDrawY, -1, DRAW_SOLID, nullptr);
       }
 
-      int nMouseX = Cursor::GetMouseX();
-      int nMouseY = Cursor::GetMouseY();
+      nMouseX = Cursor::GetMouseX();
+      nMouseY = Cursor::GetMouseY();
       if (nMouseX < 0x140 && nMouseY < Inv::ScreenSizeY - 0x30) {
         for (int i = 0; i < nCashDisplayItemCount; i++) {
           D2NpcCashTabStrc* pTab = &gaNpcCashTabs[i];
