@@ -1382,6 +1382,8 @@ static int32_t __stdcall DRLGOUTROOM_SetupRoomCoordsFromTable(D2DrlgCoordsStrc *
 
 // 1.14d mac: 0015c30a
 BOOL __fastcall DRLGPLACE_OrientedFixedOffset(D2DrlgLevelPlacementStrc * pLevelUnknown) {
+    // codegen-chosen: the level data is read through a reference bound before the roll
+    D2DrlgLevelDataList* const& pLevelData = pLevelUnknown->pLevelData;
     uint32_t tNextSeed = D2_SeedRoll(&pLevelUnknown->sSeed);
     uint32_t nOrientation = tNextSeed & 1;
     pLevelUnknown->aCurrentDir[pLevelUnknown->nCurrentNode] = nOrientation;
@@ -1389,7 +1391,7 @@ BOOL __fastcall DRLGPLACE_OrientedFixedOffset(D2DrlgLevelPlacementStrc * pLevelU
     D2DrlgCoordsStrc* pCurNode = pLevelUnknown->aCoordsAndSize + pLevelUnknown->nCurrentNode;
     DRLGPLACE_SetOrientedSizeInline(pCurNode, nOrientation);
 
-    D2DrlgCoordsStrc* pPrevNode = &pLevelUnknown->aCoordsAndSize[pLevelUnknown->pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev];
+    D2DrlgCoordsStrc* pPrevNode = &pLevelUnknown->aCoordsAndSize[pLevelData->aEntry[pLevelUnknown->nCurrentNode].nNodeLevelEntryIdPrev];
     pCurNode->WorldPosition.x = pPrevNode->WorldPosition.x - pCurNode->WorldSize.x;
     pCurNode->WorldPosition.y = pPrevNode->WorldSize.y - pCurNode->WorldSize.y - 0x10 + pPrevNode->WorldPosition.y;
     return 1;
