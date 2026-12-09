@@ -556,25 +556,15 @@ D2RoomStrc * __stdcall FindRoomBySubtileCoordinates(D2DrlgActStrc * pDrlgAct, in
       return nullptr;
     }
 
-    D2RoomStrc* pCurRoom = pDrlgAct->pRoom;
-    while (true) {
-      int nRoomEdge;
-      if (!pCurRoom) {
-        return nullptr;
+    // codegen-chosen: the original re-tests the room inside the loop, which drops the loop alignment
+    for (D2RoomStrc* pCurRoom = pDrlgAct->pRoom; pCurRoom; pCurRoom = pCurRoom->pDrlgRoomNext) {
+      if (pCurRoom && nX >= pCurRoom->sCoords.dwXStart && nX < pCurRoom->sCoords.dwXStart + pCurRoom->sCoords.dwXSize
+          && nY >= pCurRoom->sCoords.dwYStart && nY < pCurRoom->sCoords.dwYStart + pCurRoom->sCoords.dwYSize) {
+        return pCurRoom;
       }
-
-      nRoomEdge = pCurRoom->sCoords.dwXStart;
-      if (nX >= nRoomEdge && nX < pCurRoom->sCoords.dwXSize + nRoomEdge) {
-        nRoomEdge = pCurRoom->sCoords.dwYStart;
-        if (nY >= nRoomEdge && nY < pCurRoom->sCoords.dwYSize + nRoomEdge) {
-          break;
-        }
-      }
-
-      pCurRoom = pCurRoom->pDrlgRoomNext;
     }
 
-    return pCurRoom;
+    return nullptr;
 }
 
 BOOL __fastcall AreSubtileCoordinatesInsideRoom(D2DrlgCoordsStrc * pDrlgCoords, int32_t nX, int32_t nY) {
