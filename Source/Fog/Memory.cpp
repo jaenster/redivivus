@@ -260,48 +260,52 @@ static void __stdcall InsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2Poo
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&nManager->pSync);
 }
 
+// codegen-chosen: the search leaves through a goto to the removal, with the halt after the loop
 static void __stdcall RemoveBlockFromSortedArray(D2PoolBlockStrc * pBlock, D2PoolManagerStrc * nManager) {
     D2PoolBlockEntryStrc* pSortedArray = nManager->pBlocks;
     CRITICAL_SECTION* pSync = &nManager->pSync;
     EnterCriticalSection(pSync);
-    int nCount = nManager->nBlocks;
-    BYTE* pCommit = pBlock->pCommit;
     int nLow = 0;
-    int nHigh = nCount;
+    int nHigh = nManager->nBlocks;
+    BYTE* pCommit = pBlock->pCommit;
+    int nMid;
     while (nLow < nHigh) {
-      int nMid = ((nHigh - nLow) >> 1) + nLow;
-      BYTE* pMidCommit = (BYTE*)pSortedArray[nMid].pCommit;
-      if (pCommit > pMidCommit) {
+      nMid = nLow + ((nHigh - nLow) >> 1);
+      if (pCommit > (BYTE*)pSortedArray[nMid].pCommit) {
         nLow = nMid + 1;
-      } else if (pCommit < pMidCommit) {
+      } else if (pCommit < (BYTE*)pSortedArray[nMid].pCommit) {
         nHigh = nMid;
       } else {
-        if (nMid < nCount - 1) {
-          memmove(pSortedArray + nMid, pSortedArray + nMid + 1, (nCount - nMid - 1) * sizeof(D2PoolBlockEntryStrc));
-        }
-
-        nManager->nBlocks--;
-        nManager->dwMemory -= pBlock->pPool->nSize + 0x18 + ((pBlock->pPool->nBlocks + 0x1f) >> 5) * 4;
-        if ((int)nManager->nBlocks + 0x40 < (int)nManager->nTotalBlocks) {
-          nManager->nTotalBlocks -= 0x20;
-          nManager->pBlocks = (D2PoolBlockEntryStrc*)realloc(nManager->pBlocks, nManager->nTotalBlocks * sizeof(D2PoolBlockEntryStrc));
-          if (!nManager->pBlocks) {
-#if defined(_WIN32)
-            OutOfMemoryHandler("(1) Pool Blocks overflowed at %d", nManager->nTotalBlocks);
-#endif
-            Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x2b4);
-            exit(-1);
-          }
-        }
-
-        LeaveCriticalSection(pSync);
-        return;
+        goto found;
       }
     }
 
     LeaveCriticalSection(pSync);
     Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x2bf);
     exit(-1);
+
+found:
+    if (nMid < (int)nManager->nBlocks - 1) {
+      memmove(pSortedArray + nMid, pSortedArray + nMid + 1, (nManager->nBlocks - nMid - 1) * sizeof(D2PoolBlockEntryStrc));
+    }
+
+    nManager->nBlocks--;
+    D2PoolStrc* pPool = pBlock->pPool;
+    // codegen-chosen: the memory count and the pool size as signed ints, as the original computes them
+    *(int*)&nManager->dwMemory = (int)nManager->dwMemory - (int)pPool->nSize - (((pPool->nBlocks + 0x1f) >> 5) * 4 + sizeof(D2PoolBlockStrc));
+    if ((int)nManager->nBlocks + 0x40 < (int)nManager->nTotalBlocks) {
+      nManager->nTotalBlocks -= 0x20;
+      nManager->pBlocks = (D2PoolBlockEntryStrc*)realloc(nManager->pBlocks, nManager->nTotalBlocks * sizeof(D2PoolBlockEntryStrc));
+      if (!nManager->pBlocks) {
+#if defined(_WIN32)
+        OutOfMemoryHandler("(1) Pool Blocks overflowed at %d", nManager->nTotalBlocks);
+#endif
+        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x2b4);
+        exit(-1);
+      }
+    }
+
+    LeaveCriticalSection(pSync);
 }
 
 static LPVOID * __stdcall AllocatePoolBlock(D2PoolStrc * pPool, D2PoolManagerStrc * nManager) {
