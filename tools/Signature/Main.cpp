@@ -42,39 +42,39 @@ int bcMain(int argc, char* argv[])
 
     if (!bcStrCmpI(argv[1], "EncryptRSA"))
     {
-        return EncryptRSA(argc - 1, argv + 1);
+        return EncryptRSA(argc - 1, &argv[1]);
     }
     else if (!bcStrCmpI(argv[1], "Export"))
     {
-        return Export(argc - 1, argv + 1);
+        return Export(argc - 1, &argv[1]);
     }
     else if (!bcStrCmpI(argv[1], "GetHash"))
     {
-        return GetHash(argc - 1, argv + 1);
+        return GetHash(argc - 1, &argv[1]);
     }
     else if (!bcStrCmpI(argv[1], "MakeKey"))
     {
-        return MakeKey(argc - 1, argv + 1);
+        return MakeKey(argc - 1, &argv[1]);
     }
     else if (!bcStrCmpI(argv[1], "MakePublic"))
     {
-        return MakePublic(argc - 1, argv + 1);
+        return MakePublic(argc - 1, &argv[1]);
     }
     else if (!bcStrCmpI(argv[1], "Random"))
     {
-        return Random(argc - 1, argv + 1);
+        return Random(argc - 1, &argv[1]);
     }
     else if (!bcStrCmpI(argv[1], "Sign"))
     {
-        return Sign(argc - 1, argv + 1);
+        return Sign(argc - 1, &argv[1]);
     }
     else if (!bcStrCmpI(argv[1], "SignAppend"))
     {
-        return SignAppend(argc - 1, argv + 1);
+        return SignAppend(argc - 1, &argv[1]);
     }
     else if (!bcStrCmpI(argv[1], "Verify"))
     {
-        return Verify(argc - 1, argv + 1);
+        return Verify(argc - 1, &argv[1]);
     }
     else {
         PrintHelp();

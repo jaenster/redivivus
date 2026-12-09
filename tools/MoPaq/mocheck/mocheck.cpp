@@ -137,9 +137,9 @@ void ProcessDirectory (char *basedirectory, char *directory, char *filename) {
 
 //===========================================================================
 void ProcessInputFilespec (char *filespec) {
+  char *file;
   char filebuffer[MAX_PATH];
-
-  char *file = filespec;
+  file = filespec;
   while (strchr(file,':'))
     file = strchr(file,':')+1;
   while (strchr(file,'\\'))

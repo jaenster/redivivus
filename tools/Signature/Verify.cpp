@@ -177,5 +177,5 @@ static bool VerifyFile(const char* filename, const char* hashname, Key& key)
     decoder.Process(stored, modulusSize);
 
 
-    return memcmp(stored, hashData, modulusSize) == 0;
+    return (bool)(memcmp(stored, hashData, modulusSize) == 0);
 }

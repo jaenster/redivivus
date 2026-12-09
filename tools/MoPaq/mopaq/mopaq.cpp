@@ -374,15 +374,15 @@ static void OrderInputFiles() {
 
 
 static void HardlinkFiles() {
-    char szBuf[260]; if (!giHARDLINK) return;
-
+    int line; bool ok; if (!giHARDLINK) return;
+    char szBuf[260];
     if (!gbQuiet)
         printf("Hard-linking files\n");
 
 
 
-    int line = 1;
-    bool ok = false;
+    line = 1;
+    ok = false;
 
     while (pf_FileGets(szBuf, sizeof(szBuf), giHARDLINK)) {
         ok = false;
@@ -420,7 +420,7 @@ static void HardlinkFiles() {
 
 
 static bool AddFile(FILESPEC *spec) {
-
+    bool result;
     unsigned dwFlags = fflags_get_method(spec->relPath);
     if (gbFreshenFiles && MPQFileExists(gHandle, spec->relPath)) {
         if (NotNewer(spec->fullPath, spec->relPath))
@@ -429,7 +429,7 @@ static bool AddFile(FILESPEC *spec) {
     }
 
     if (!gbQuiet) ShowStatus(spec->relPath, dwFlags);
-    bool result;
+
     const char *ext = strrchr(spec->relPath, '.');
     if (ext && !_stricmp(ext, ".wav") && spec->wavcompresslevel) {
         unsigned compresstype;
@@ -484,7 +484,7 @@ static void AddInputFiles() {
         }
         else if (!_stricmp(node->relPath, gszArchiveName))
 
-            continue;
+            ;
         else if (!AddFile(node)) {
             sgFileList.DeleteNode(node);
             break;
@@ -682,7 +682,7 @@ int bcMain(int argc, char *argv[]) {
                 Error("An error occurred closing the archive.\n");
         }
 
-        goto $FAILOUT;
+
     } else if (gszKeyFile[0])
         printf("success.\n");
 

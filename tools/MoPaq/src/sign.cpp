@@ -95,14 +95,14 @@ bool SignFile(void *file, unsigned startinglocation, unsigned signaturelocation,
             __leave;
 
 
-        if (!(cryptoapi->CryptAcquireContext = (bool (*)(HCRYPTPROV *, LPCWSTR, LPCWSTR, unsigned, unsigned))GetProcAddress(lib, "CryptAcquireContextW"))) __leave;
-        if (!(cryptoapi->CryptCreateHash = (bool (*)(HCRYPTPROV, unsigned, HCRYPTKEY, unsigned, HCRYPTHASH *))GetProcAddress(lib, "CryptCreateHash"))) __leave;
-        if (!(cryptoapi->CryptDestroyHash = (bool (*)(HCRYPTHASH))GetProcAddress(lib, "CryptDestroyHash"))) __leave;
-        if (!(cryptoapi->CryptDestroyKey = (bool (*)(HCRYPTKEY))GetProcAddress(lib, "CryptDestroyKey"))) __leave;
-        if (!(cryptoapi->CryptHashData = (bool (*)(HCRYPTHASH, unsigned char *, unsigned, unsigned))GetProcAddress(lib, "CryptHashData"))) __leave;
-        if (!(cryptoapi->CryptImportKey = (bool (*)(HCRYPTPROV, unsigned char *, unsigned, HCRYPTKEY, unsigned, HCRYPTKEY *))GetProcAddress(lib, "CryptImportKey"))) __leave;
-        if (!(cryptoapi->CryptReleaseContext = (bool (*)(HCRYPTPROV, unsigned))GetProcAddress(lib, "CryptReleaseContext"))) __leave;
-        if (!(cryptoapi->CryptSignHash = (bool (*)(HCRYPTHASH, unsigned, LPCWSTR, unsigned, unsigned char *, unsigned *))GetProcAddress(lib, "CryptSignHashW"))) __leave;
+        cryptoapi->CryptAcquireContext = (bool (*)(HCRYPTPROV *, LPCWSTR, LPCWSTR, unsigned, unsigned))GetProcAddress(lib, "CryptAcquireContextW"); if (!cryptoapi->CryptAcquireContext) __leave;
+        cryptoapi->CryptCreateHash = (bool (*)(HCRYPTPROV, unsigned, HCRYPTKEY, unsigned, HCRYPTHASH *))GetProcAddress(lib, "CryptCreateHash"); if (!cryptoapi->CryptCreateHash) __leave;
+        cryptoapi->CryptDestroyHash = (bool (*)(HCRYPTHASH))GetProcAddress(lib, "CryptDestroyHash"); if (!cryptoapi->CryptDestroyHash) __leave;
+        cryptoapi->CryptDestroyKey = (bool (*)(HCRYPTKEY))GetProcAddress(lib, "CryptDestroyKey"); if (!cryptoapi->CryptDestroyKey) __leave;
+        cryptoapi->CryptHashData = (bool (*)(HCRYPTHASH, unsigned char *, unsigned, unsigned))GetProcAddress(lib, "CryptHashData"); if (!cryptoapi->CryptHashData) __leave;
+        cryptoapi->CryptImportKey = (bool (*)(HCRYPTPROV, unsigned char *, unsigned, HCRYPTKEY, unsigned, HCRYPTKEY *))GetProcAddress(lib, "CryptImportKey"); if (!cryptoapi->CryptImportKey) __leave;
+        cryptoapi->CryptReleaseContext = (bool (*)(HCRYPTPROV, unsigned))GetProcAddress(lib, "CryptReleaseContext"); if (!cryptoapi->CryptReleaseContext) __leave;
+        cryptoapi->CryptSignHash = (bool (*)(HCRYPTHASH, unsigned, LPCWSTR, unsigned, unsigned char *, unsigned *))GetProcAddress(lib, "CryptSignHashW"); if (!cryptoapi->CryptSignHash) __leave;
 
 
 

@@ -317,9 +317,9 @@ static int fix_freshen(CMDPARAMS *ptr, const char *argData) {
 
 
 void setup_io(int argc, char *argv[]) {
-    char szOrder[260];
-    int bDummy;
     char szTemp[260];
+    char szOrder[260];
+    char szHardlink[260];
 
 
 
@@ -328,7 +328,7 @@ void setup_io(int argc, char *argv[]) {
 
 
     int showhelp = 0;
-    char szHardlink[260];
+    int bDummy;
     SCmdRegisterArgument(SCMD_ARG_REQUIRED | SCMD_TYPE_STRING, -1, NULL, gszArchiveName, 260, 0, 0, NULL);
     SCmdRegisterArgument(0, -1, "?", &showhelp, 4, 1, 0xFFFFFFFF, NULL);
     SCmdRegisterArgument(0, -1, "a", &gbAddFiles, 4, 1, 0xFFFFFFFF, NULL);

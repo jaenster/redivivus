@@ -1219,7 +1219,7 @@ static bool read_file (ARCHIVE *archive, const char *filename, unsigned char **o
 
   unsigned *sectoroffsettable = (unsigned *)allocbuffer;
   unsigned char *buffer = allocbuffer + sectoroffsetsize;
-  Decrypt(sectoroffsettable, sectoroffsetsize, dwEncryptionKey - 1);
+  Decrypt(sectoroffsettable, sectoroffsetsize, dwEncryptionKey + -1);
 
 
   if (block->flags & MPQ_ENCRYPTED) {
@@ -1228,7 +1228,7 @@ static bool read_file (ARCHIVE *archive, const char *filename, unsigned char **o
     while (sector < sectors) {
       unsigned processbytes;
       if (block->flags & MPQ_COMPRESSEDMASK)
-        processbytes = sectoroffsettable[sector + 1] - sectoroffsettable[sector];
+        processbytes = *(sectoroffsettable + sector + 1) - sectoroffsettable[sector];
       else
       {
         processbytes = min(SECTORSIZE, size - location);
@@ -1249,7 +1249,7 @@ static bool read_file (ARCHIVE *archive, const char *filename, unsigned char **o
   int destloc = 0, srcloc = 0;
 
   while (sector < sectors) {
-    unsigned sourcebytes = sectoroffsettable[sector + 1] - sectoroffsettable[sector];
+    unsigned sourcebytes = *(sectoroffsettable + sector + 1) - sectoroffsettable[sector];
 
 
     unsigned targetbytes = (sector == sectors - 1)
@@ -1383,7 +1383,7 @@ static unsigned ProcessBuffer (unsigned char *pSrcBuffer, unsigned char **ppDstB
 
 
   if (dwAttribFlags & MPQAPI_ATTRIB_MD5)
-    MD5Final((unsigned char *)&md5, &md5ctx);
+    MD5Final((unsigned char *)md5.val, &md5ctx);
 
 
   return dwDstSize;
@@ -1401,14 +1401,14 @@ static unsigned ProcessBuffer (unsigned char *pSrcBuffer, unsigned char **ppDstB
 
 static unsigned ProcessFile (void *hSrcFile, unsigned char **ppDstBuffer, unsigned flags, unsigned dwAttribFlags, unsigned dwStart, unsigned dwEnd, bool bStereo, unsigned compressflags, unsigned &dwCrc, MD5 &md5)
 {
-  unsigned char pBuffer[SECTORSIZE];
+
 
   unsigned dwOrigSize = GetFileSize(hSrcFile, NULL);
   unsigned sectoroffsetsize = ((dwOrigSize + (SECTORSIZE - 1)) / SECTORSIZE + 1) * sizeof(unsigned);
 
   unsigned sector = 0;
   unsigned dwSrcSize = dwOrigSize;
-
+  unsigned char pBuffer[SECTORSIZE];
   unsigned dwDstSize = (flags & MPQ_COMPRESSEDMASK) ? sectoroffsetsize : 0;
 
   *ppDstBuffer = (unsigned char *)SMemAlloc(dwOrigSize + sectoroffsetsize, __FILE__, __LINE__, 0);
@@ -1485,7 +1485,7 @@ static unsigned ProcessFile (void *hSrcFile, unsigned char **ppDstBuffer, unsign
 
 
   if (dwAttribFlags & MPQAPI_ATTRIB_MD5)
-    MD5Final((unsigned char *)&md5, &md5ctx);
+    MD5Final((unsigned char *)md5.val, &md5ctx);
 
 
   return dwDstSize;
@@ -1503,14 +1503,14 @@ static unsigned ProcessFile (void *hSrcFile, unsigned char **ppDstBuffer, unsign
 
 static unsigned ProcessFileStream (void *hSrcFile, unsigned flags, unsigned dwAttribFlags, unsigned dwStart, unsigned dwEnd, bool bStereo, unsigned compressflags, unsigned &dwCrc, MD5 &md5, void *hDestFile)
 {
-  unsigned char pBuffer[SECTORSIZE];
+
 
   unsigned dwOrigSize = GetFileSize(hSrcFile, NULL);
   unsigned sectoroffsetsize = ((dwOrigSize + (SECTORSIZE - 1)) / SECTORSIZE + 1) * sizeof(unsigned);
 
   unsigned sector = 0;
   unsigned dwSrcSize = dwOrigSize;
-
+  unsigned char pBuffer[SECTORSIZE];
   unsigned dwDstSize = (flags & MPQ_COMPRESSEDMASK) ? sectoroffsetsize : 0;
 
   SetFilePointer(hSrcFile, 0, NULL, FILE_BEGIN);
@@ -1615,7 +1615,7 @@ static unsigned ProcessFileStream (void *hSrcFile, unsigned flags, unsigned dwAt
 
 
   if (dwAttribFlags & MPQAPI_ATTRIB_MD5)
-    MD5Final((unsigned char *)&md5, &md5ctx);
+    MD5Final((unsigned char *)md5.val, &md5ctx);
 
 
   SetFilePointer(hDestFile, dwSectorOffset, NULL, FILE_BEGIN);
@@ -1651,7 +1651,7 @@ static void EncryptBuffer (unsigned char *pbSrc, unsigned dwSize, unsigned dwEnc
       unsigned dwOffset = ((unsigned *)pbSrc)[sector];
       if (dwOffset == dwSize) break;
 
-      dwBytesEncrypted = ((unsigned *)pbSrc)[sector + 1] - dwOffset;
+      dwBytesEncrypted = *((unsigned *)pbSrc + sector + 1) - dwOffset;
       pbCurr = pbSrc + dwOffset;
       Encrypt((unsigned *)pbCurr, dwBytesEncrypted & ~3, dwEncryptionKey + sector);
 
@@ -1670,7 +1670,7 @@ static void EncryptBuffer (unsigned char *pbSrc, unsigned dwSize, unsigned dwEnc
 
   if (bCompressed)
 
-    Encrypt((unsigned *)pbSrc, sectoroffsetsize, dwEncryptionKey - 1);
+    Encrypt((unsigned *)pbSrc, sectoroffsetsize, dwEncryptionKey + -1);
 }
 
 
@@ -1989,12 +1989,12 @@ static bool AddFile(ARCHIVE *archive, const char *szRelativePath, unsigned dwFla
     }
 
     unsigned dwOutputSize = dwInputSize;
-    unsigned char *pDstBuffer;
+
 
     const char *szName = GetFileName(szRelativePath);
     unsigned dwEncryptionKey = Hash(szName, HASH_ENCRYPTKEY);
 
-
+    unsigned char *pDstBuffer;
     if (dwInputSize < 4)
         dwFlags &= ~MPQ_COMPRESSEDMASK;
 

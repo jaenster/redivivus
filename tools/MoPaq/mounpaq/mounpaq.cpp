@@ -69,7 +69,7 @@ static int ProcessInputFilespec(const char *pszPath) {
     if (!SFileOpenFile(pszPath, &infile))
         app_fatal("Unable to open file '%s' in archive", pszPath);
 
-    const char *pszName, *pszTemp;
+    const char *pszTemp, *pszName;
 
     pszName = pszPath;
     while ((pszTemp = strchr(pszName, ':')) != NULL)

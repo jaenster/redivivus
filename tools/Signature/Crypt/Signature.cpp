@@ -124,7 +124,7 @@ bool Verify(const char* name, const unsigned char* data, unsigned size, const un
     decoder.Process(stored, modulusSize);
 
 
-    return memcmp(stored, generated, modulusSize) == 0;
+    return (bool)(memcmp(stored, generated, modulusSize) == 0);
 }
 
 
@@ -182,7 +182,7 @@ bool Generate(const char* name, unsigned char* data, unsigned& size, const unsig
     memcpy(data + dataSize + sizeof(magic), generated, modulusSize);
 
 
-    size = dataSize + modulusSize + sizeof(magic);
+    size = dataSize + sizeof(magic) + modulusSize;
 
 
     return true;

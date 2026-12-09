@@ -34,7 +34,7 @@ static char      sgszCurrentDirectory[MAX_PATH];
 
 
 static void TransferFile(HSFILE infile, PFILE *outfile) {
-    OSFILETIME time;
+
     unsigned dwFileSize = SFileGetFileSize(infile, NULL);
     void *lpBuf = SMemAlloc(0x4000, __FILE__, __LINE__, 0);
 
@@ -50,7 +50,7 @@ static void TransferFile(HSFILE infile, PFILE *outfile) {
         dwFileSize -= dwBytes;
     }
 
-
+    OSFILETIME time;
     if (SFileGetFileTime(infile, &time)) {
 
         if (time.m_value)
@@ -69,11 +69,11 @@ static bool exists(const char *szPath) {
 
 
 static void extract_file(const char *pszPath) {
-    char *pszTemp, szPath[MAX_PATH];
-    const char *pszName;
+    char szPath[MAX_PATH];
+
     printf("Extracting '%s':", pszPath);
 
-    PFILE *outfile;
+
     HSFILE infile;
     if (!SFileOpenFile(pszPath, &infile)) {
         printf(" Can't find file '%s'\n", pszPath);
@@ -85,8 +85,8 @@ static void extract_file(const char *pszPath) {
     strcat(szPath, pszPath);
 
 
-    pszTemp = szPath;
-    pszName = szPath;
+    char *pszTemp = szPath;
+    const char *pszName = szPath;
     while ((pszTemp = strchr(pszTemp, '\\')) != NULL) {
         char c = *++pszTemp;
         *pszTemp = 0;
@@ -96,7 +96,7 @@ static void extract_file(const char *pszPath) {
     }
 
 
-    outfile = pf_CreateFile(szPath, GENERIC_WRITE, CREATE_ALWAYS, 0);
+    PFILE *outfile = pf_CreateFile(szPath, GENERIC_WRITE, CREATE_ALWAYS, 0);
 
 
 
@@ -127,10 +127,10 @@ static void extract_file(const char *pszPath) {
 
 
 static void extract_all_files(void) {
-    unsigned char *pBuffer;
-    unsigned dwLen;
-    unsigned long bytes;
     HSFILE listfile;
+    unsigned long bytes;
+    unsigned dwLen;
+    unsigned char *pBuffer;
     char *end;
     if (!SFileOpenFile(sgszListFile, &listfile))
         app_fatal("Unable to open list file '%s' in archive", sgszListFile);

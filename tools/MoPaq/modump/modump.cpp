@@ -48,7 +48,7 @@ void        DumpFileData (ARCHIVE *archive);
 void        DumpFileData_v0 (ARCHIVE *archive);
 void        DumpFileData_v1 (ARCHIVE *archive);
 bool        IdSpan (ARCHIVE *archive, unsigned offset, unsigned &block, unsigned &length, unsigned &crc, const char *&name, _SYSTEMTIME &systime);
-bool        GetBlockInfo (ARCHIVE *archive, unsigned block, const char *name, unsigned &flags, unsigned char (*compMethods)[4], unsigned &compSize, unsigned &uncompSize);
+bool        GetBlockInfo (ARCHIVE *archive, unsigned block, const char *name, unsigned &flags, unsigned char compMethods[8][4], unsigned &compSize, unsigned &uncompSize);
 void        AddError (const char *format, ...);
 void        DumpErrors ();
 void        CheckListfile ();
@@ -123,7 +123,7 @@ int bcMain (int argc, char *argv[])
           memset(s_section, mode ^ 1, sizeof(s_section));
 
 
-          for (char *p = argv[ncurr] + 3; *p; ++p) {
+          for (char *p = &argv[ncurr][3]; *p; ++p) {
             if (!ParseByte(*p, 4, "ahbf", type))
               badSwitch = true;
             else
@@ -245,7 +245,7 @@ bool ParseFlagBool (char ch, bool &flag)
   if (!ParseByte(ch, 3, "\0+-", pbyte))
     return false;
 
-  flag = (pbyte != 2);
+  flag = (pbyte == 2) ? false : true;
   return true;
 }
 
@@ -753,8 +753,8 @@ void DumpHashTable_v1 (ARCHIVE *archive)
 
   int unusualCount = 0;
   unsigned timeStart = GetTickCount();
+  unsigned usedEntries;
   char lcidbuf[32];
-
   if (s_section[SHOW_HASHTABLE])
     printf("--------------------------------------\n"
            "    HASH TABLE\n"
@@ -767,7 +767,7 @@ void DumpHashTable_v1 (ARCHIVE *archive)
 
 
 
-  unsigned usedEntries = 0;
+  usedEntries = 0;
 
   for (unsigned index = 0; index < archive->header->hashcount; ++index) {
 
@@ -1815,7 +1815,7 @@ bool IdSpan (ARCHIVE *archive, unsigned offset, unsigned &block, unsigned &lengt
 
 
 
-bool GetBlockInfo (ARCHIVE *archive, unsigned block, const char *name, unsigned &flags, unsigned char (*compMethods)[4], unsigned &compSize, unsigned &uncompSize)
+bool GetBlockInfo (ARCHIVE *archive, unsigned block, const char *name, unsigned &flags, unsigned char compMethods[8][4], unsigned &compSize, unsigned &uncompSize)
 {
   bool success = true;
   BLOCKENTRY *blockptr = &archive->blocktable[block];
@@ -1866,7 +1866,7 @@ bool GetBlockInfo (ARCHIVE *archive, unsigned block, const char *name, unsigned 
 
     for (unsigned char bit = 1; bit && bytes < decompbytes; bit <<= 1) {
 
-      unsigned char comptypes = archive->sectorbuffer[0];
+      unsigned char comptypes = *archive->sectorbuffer;
       if (!(comptypes & bit))
         continue;
       ++nComp;
@@ -1876,8 +1876,8 @@ bool GetBlockInfo (ARCHIVE *archive, unsigned block, const char *name, unsigned 
 
 
 
-      unsigned char subtype1 = archive->sectorbuffer[1];
-      unsigned char subtype2 = archive->sectorbuffer[2];
+      unsigned char subtype1 = *(archive->sectorbuffer + 1);
+      unsigned char subtype2 = *(archive->sectorbuffer + 2);
 
       compMethods[nComp][1] = subtype1;
       compMethods[nComp][2] = subtype2;
@@ -1886,7 +1886,7 @@ bool GetBlockInfo (ARCHIVE *archive, unsigned block, const char *name, unsigned 
 
 
       if (comptypes & ~bit) {
-        archive->sectorbuffer[0] = bit;
+        *archive->sectorbuffer = bit;
         unsigned long destbytes = decompbytes;
         SCompDecompress(archive->sectorbuffer + 1,
                         &destbytes,
@@ -1894,7 +1894,7 @@ bool GetBlockInfo (ARCHIVE *archive, unsigned block, const char *name, unsigned 
                         bytes);
 
         bytes = destbytes + 1;
-        archive->sectorbuffer[0] = comptypes & ~bit;
+        *archive->sectorbuffer = comptypes & ~bit;
       }
       else
         break;
