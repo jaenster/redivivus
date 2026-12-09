@@ -38,13 +38,21 @@ original. The bar:
   other function in the same translation unit loses MATCH. The harness is in
   [`asm_matching/`](asm_matching/README.md).
 - **One function per commit**, its address in the message.
-- **Faithful source only.** No `noinline`/`forceinline`, `volatile`, inline `asm`, `#pragma` or
-  `register` to force the compiler's hand; no raw addresses; no dead stores; no temporaries that
-  exist only to steer register allocation or instruction placement. A temporary that captures a
-  value in the order the asm evaluates it is fine, with a `// steer-ok: <reason>` comment on its
-  line saying what the asm shows.
+- **Faithful source only.** No `noinline`/`forceinline`, `volatile`, `__assume`, inline `asm`,
+  `#pragma` or `register` to force the compiler's hand; no raw addresses; no dummy declarations or
+  padding; no temporaries that exist only to steer register allocation or instruction placement. A
+  temporary that captures a value in the order the asm evaluates it is fine, with a
+  `// steer-ok: <reason>` comment on its line saying what the asm shows.
+- Ordinary C of the period is fine: locals declared at the top of the function with a zero
+  initialiser, `static` on a function only its own file calls, `extern "C"` on a C-style API
+  group, Storm's `TRY`/`LEAVE`/`FINALLY` for a shared exit where the asm shows one.
 - House getters and the existing `FlagBit_` getters are fine where the original inlined the same
   check; an `inline` on a same-unit callee the original inlined is fine too.
+- **Say when the form was chosen for the bytes.** When nothing but the match supports a choice
+  (a parameter order no Mac pair backs, `return 0`/`return 1` instead of returning the comparison,
+  one of two equivalent statement orders), add a trailer to the commit message:
+  `codegen-chosen: <what was chosen>`. It is not a rejection; it keeps such matches countable, so
+  they can be revisited when evidence turns up. `git log --grep=codegen-chosen` lists them.
 
 A maintainer re-verifies every body against the binary and pins it in the ratchet store before it lands,
 so it survives anything that later touches its unit. If the body only matches with a different

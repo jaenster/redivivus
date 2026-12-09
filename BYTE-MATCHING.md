@@ -119,6 +119,9 @@ compiler's exception and RTTI tables are left out, and the summary counts them.
   function is the original code.
 - **It says nothing about the C++ around the code:** names, comments, how the source is
   split into files. Those come from the reverse engineering, not from the compiler.
+- **Not every MATCH rests on evidence for its form.** Where only the match chose between
+  equivalent ways of writing a function, the commit says so in a `codegen-chosen:` trailer
+  (see [CONTRIBUTING.md](CONTRIBUTING.md)); `git log --grep=codegen-chosen` counts them.
 - **It is one compiler's view.** The Mac build of 1.14 is the same game compiled by a
   different compiler, and would see different things.
 
