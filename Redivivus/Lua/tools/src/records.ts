@@ -85,8 +85,9 @@ export type RecordDb = {
     headers: string[];                   // the headers read, tree-relative, sorted
 };
 
-// The directories the Windows and the modern Mac builds both leave off the include path.
-export const EXCLUDED_HEADERS = /^Source\/(D2OpenGL|MacSpecific|StormMac|D2Rave|D2Uni|D2Server)\//;
+// The directories the Windows and the modern Mac builds both leave off the include path, and
+// TelnetD, an opt-in DLL of its own that is no part of the game.
+export const EXCLUDED_HEADERS = /^Source\/(D2OpenGL|MacSpecific|StormMac|D2Rave|D2Uni|D2Server|TelnetD)\//;
 
 // --- tokens ----------------------------------------------------------------------------------------------
 
