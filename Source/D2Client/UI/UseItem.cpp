@@ -510,7 +510,8 @@ BOOL __stdcall thunk_NPCSHOP_IsRepairTabActive() {
 static BOOL NPCSHOP_GetActiveTabIndex(int32_t nMouseX, int32_t nMouseY) {
     BOOL bHandled = 0;
     int nCount;
-    for (int nTabIdx = 0; nTabIdx < (nCount = UseItem::nCashDisplayItemCount); nTabIdx++) {
+    // codegen-chosen: the count is re-read through a volatile lvalue each pass
+    for (int nTabIdx = 0; nTabIdx < (nCount = *(volatile int*)&UseItem::nCashDisplayItemCount); nTabIdx++) {
       if (gaNpcCashTabs[nTabIdx].bVisible && nMouseX >= gaNpcCashTabs[nTabIdx].nHitBoxX1 && nMouseX <= gaNpcCashTabs[nTabIdx].nHitBoxX2 && nMouseY >= gaNpcCashTabs[nTabIdx].nHitBoxY1 && nMouseY <= gaNpcCashTabs[nTabIdx].nHitBoxY2) {
         Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
         if (!nTabIdx) {
