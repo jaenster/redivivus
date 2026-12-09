@@ -1151,43 +1151,45 @@ int32_t __stdcall SFILE_GetFileTime(D2MPQFileStrc * pArchive, void * pFileTime) 
     return 1;
 }
 
-int32_t __stdcall SFILE_GetFileLocale(D2ArchiveStrc * pArchive) {
+// @blizzard SFileGetFileCrc (D2R Storm\Archive\src\MPQ\SFile.cpp trace "SFileGetFileCrc()")
+// Returns the open MPQ file's (attributes) CRC32, 0 for a bad handle or a file read from disk.
+int32_t __stdcall SFileGetFileCrc(D2MPQFileStrc * hFile) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    int bIsValidHandle = SFILE_CheckFileHandle((D2MPQFileStrc*)pArchive, (D2MPQFileStrc**)&pArchive);
+    int bIsValidHandle = SFILE_CheckFileHandle(hFile, &hFile);
     if (!bIsValidHandle) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
-    D2MPQFileStrc* pFile = (D2MPQFileStrc*)pArchive;
-    if (pFile->hFile != INVALID_HANDLE_VALUE) {
+    if (hFile->hFile != INVALID_HANDLE_VALUE) {
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
 
-    int32_t nLocale;
-    nLocale = (int32_t)pFile->pBlockEntry->dwCRC32;
+    int32_t dwCrc;
+    dwCrc = (int32_t)hFile->pBlockEntry->dwCRC32;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
-    return nLocale;
+    return dwCrc;
 }
 
-int __stdcall SFILE_GetFilePlatform(D2ArchiveStrc * pArchive, uint32_t * pPlatformInfo) {
+// @blizzard SFileGetFileMD5 (D2R Storm\Archive\src\MPQ\SFile.cpp trace "SFileGetFileMD5()")
+// Copies the open MPQ file's 16-byte (attributes) MD5 to pMD5Out; 0 for a bad handle or a file read from disk.
+int __stdcall SFileGetFileMD5(D2MPQFileStrc * hFile, uint32_t * pMD5Out) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779068);
-    int bIsValidHandle = SFILE_CheckFileHandle((D2MPQFileStrc*)pArchive, (D2MPQFileStrc**)&pArchive);
+    int bIsValidHandle = SFILE_CheckFileHandle(hFile, &hFile);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ if (!bIsValidHandle) {
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
-    D2MPQFileStrc* pFile = (D2MPQFileStrc*)pArchive;
-    if (pFile->hFile != INVALID_HANDLE_VALUE) {
+    if (hFile->hFile != INVALID_HANDLE_VALUE) {
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return 0;
     }
 
-    uint32_t* pPlatform = (uint32_t*)pFile->pBlockEntry->abMD5;
-    pPlatformInfo[0] = pPlatform[0];
-    pPlatformInfo[1] = pPlatform[1];
-    pPlatformInfo[2] = pPlatform[2];
-    pPlatformInfo[3] = pPlatform[3];
+    uint32_t* pMD5 = (uint32_t*)hFile->pBlockEntry->abMD5;
+    pMD5Out[0] = pMD5[0];
+    pMD5Out[1] = pMD5[1];
+    pMD5Out[2] = pMD5[2];
+    pMD5Out[3] = pMD5[3];
     LeaveCriticalSection(&lpCriticalSection_00779068);
     return 1;
 }

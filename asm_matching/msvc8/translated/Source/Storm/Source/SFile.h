@@ -505,8 +505,13 @@ int __stdcall SFileGetArchiveName(struct D2ArchiveStrc * pArchive, char * szOutB
 // @basis behaviour-confirmed, and a hard contradiction of the old name. Signature is (char *buffer, size_t size) - there is NO file handle anywhere in the body. It lazily initialises the global base-path buffer lpFilename_00778f28 via SFILE_InitBaseDirectory and copies it into the caller's buffer. The real SFileGetFileName takes a HANDLE and yields the name of an OPEN FILE; this function cannot be it. Same global is written by SFileSetBasePath (004164b0) and consumed by SFILE_BuildFullPath.
 int32_t __stdcall SFileGetBasePath(char * szText, int32_t nMaxLength);
 int32_t __stdcall SFILE_GetFileTime(struct D2MPQFileStrc * pArchive, void * pFileTime);
-int32_t __stdcall SFILE_GetFileLocale(struct D2ArchiveStrc * pArchive);
-int __stdcall SFILE_GetFilePlatform(struct D2ArchiveStrc * pArchive, uint32_t * pPlatformInfo);
+// @blizzard D2R Storm SFile.cpp trace strings "SFileGetFileCrc()" / "SFileGetFileMD5()"
+// @wasnamed SFILE_GetFileLocale
+// Returns the open MPQ file's (attributes) CRC32 (block entry dwCRC32), not a locale.
+int32_t __stdcall SFileGetFileCrc(struct D2MPQFileStrc * hFile);
+// @wasnamed SFILE_GetFilePlatform
+// Copies the open MPQ file's 16-byte (attributes) MD5 (block entry abMD5), not a platform.
+int __stdcall SFileGetFileMD5(struct D2MPQFileStrc * hFile, uint32_t * pMD5Out);
 // @oracle-basis PARTIAL - the old name is disproved, the new one is descriptive and makes no Storm API
 // claim. Established: it validates a FILE handle, then bounded-copies the alternate name at +0x10c when
 // that pointer is set and otherwise the record name at +8. It has nothing to do with an archive and
