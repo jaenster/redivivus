@@ -666,189 +666,133 @@ static bool UNICODE_CheckLeadingPunctuation(char * pszTable, uint16_t * wszText)
     return false;
 }
 
+// codegen-chosen: a forced-inline copy of the ASCII-to-wide copy for the default joiner, which the original expands
+static D2_FORCEINLINE void UNICODE_WidenAsciiInl(uint16_t * pwszDest, const char * szSource, int32_t nMax) {
+    int i;
+    for (i = 0; i < nMax && szSource[i] != '\0'; ++i) {
+      pwszDest[i] = (uint8_t)szSource[i];
+    }
+    if (szSource[i] != '\0') {
+      pwszDest[i - 1] = L'\0';
+    } else {
+      pwszDest[i] = L'\0';
+    }
+}
+
 // 1.14d mac: 002b7b38
 void __fastcall UNICODE_FormatPossessiveName(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang) {
-    // Static local variables (originally global data)
-
-    char* pszSuffix;
-    int nCharIdx;
-    uint16_t* pWszSuffix;
-    uint16_t* pwszText;
-    uint16_t wszScratch[14];
-    char szSuffix[12];
-    uint8_t bTmp;
-    char cTmp;
-    int32_t nLen2;
-    nLen2 = STRING_GetWideStringLength(wszText2);
-    int32_t i;
-    i = STRING_GetWideStringLength(wszSuffix);
-    if (i + 5 + nLen2 > nMaxChars) {
-      if (i < nMaxChars) {
+    const int32_t nOwnerLen = STRING_GetWideStringLength(wszText2);
+    const int32_t nItemLen = STRING_GetWideStringLength(wszSuffix);
+    if (nItemLen + nOwnerLen + 5 > nMaxChars) {
+      if (nItemLen < nMaxChars) {
         STRING_CopyWideString(wszText1, wszSuffix);
-        return;
       }
-    } else {
-      bool bIsPunct;
-      wszScratch[4] = L'\0';
-      wszScratch[5] = L'\0';
-      wszScratch[6] = L'\0';
-      wszScratch[7] = L'\0';
-      wszScratch[8] = L'\0';
-      wszScratch[9] = L'\0';
-      wszScratch[10] = L'\0';
-      wszScratch[0xb] = L'\0';
-      wszScratch[0xc] = L'\0';
-      wszScratch[0xd] = L'\0';
-      if (false) {
-        default_case:
-        wszScratch[0] = L'\0';
-        wszScratch[1] = L'\0';
-        wszScratch[2] = L'(';
-        nCharIdx = 0;
-        do {
-          bTmp = *(uint8_t*)((char*)wszScratch + (nCharIdx + 4));
-          if (!bTmp) {
-            break;
-          }
+      return;
+    }
 
-          wszScratch[nCharIdx] = (uint16_t)bTmp;
-          nCharIdx++;
-        } while (nCharIdx < 2);
-
-        if (*(char*)((char*)wszScratch + (nCharIdx + 4)) != '\0') {
-          wszScratch[nCharIdx - 1] = L'\0';
+    // the joiner is cleared one character at a time, as the original's element constructor does
+    uint16_t wszJoiner[10];
+    wszJoiner[0] = L'\0';
+    wszJoiner[1] = L'\0';
+    wszJoiner[2] = L'\0';
+    wszJoiner[3] = L'\0';
+    wszJoiner[4] = L'\0';
+    wszJoiner[5] = L'\0';
+    wszJoiner[6] = L'\0';
+    wszJoiner[7] = L'\0';
+    wszJoiner[8] = L'\0';
+    wszJoiner[9] = L'\0';
+    char szJoiner[10];
+    switch (nLang) {
+      case 0:
+      case 0xc:
+        STRING_CopyWideString(wszText1, wszText2);
+        if (UNICODE_CheckLeadingPunctuation("s", wszText2)) {
+          strcpy(szJoiner, "' ");
         } else {
-          wszScratch[nCharIdx] = L'\0';
+          strcpy(szJoiner, "'s ");
         }
-
-        STRING_CopyWideString(wszText1, wszScratch);
-        AppendToBuffer(wszText1, wszText2);
-        wszScratch[2] = L')';
-        nCharIdx = 0;
-        do {
-          bTmp = *(uint8_t*)((char*)wszScratch + (nCharIdx + 4));
-          if (!bTmp) {
-            break;
-          }
-
-          wszScratch[nCharIdx] = (uint16_t)bTmp;
-          nCharIdx++;
-        } while (nCharIdx < 2);
-
-        if (*(char*)((char*)wszScratch + (nCharIdx + 4)) != '\0') {
-          wszScratch[nCharIdx - 1] = L'\0';
-        } else {
-          wszScratch[nCharIdx] = L'\0';
-        }
-
-        AppendToBuffer(wszText1, wszScratch);
-        wszScratch[2] = L' ';
-        nCharIdx = 0;
-        do {
-          bTmp = *(uint8_t*)((char*)wszScratch + (nCharIdx + 4));
-          if (!bTmp) {
-            break;
-          }
-
-          wszScratch[nCharIdx] = (uint16_t)bTmp;
-          nCharIdx++;
-        } while (nCharIdx < 2);
-
-        if (*(char*)((char*)wszScratch + (nCharIdx + 4)) != '\0') {
-          wszScratch[nCharIdx - 1] = L'\0';
-        } else {
-          wszScratch[nCharIdx] = L'\0';
-        }
-
-        pWszSuffix = wszScratch;
-        goto append_joiner;
-      }
-
-      switch (nLang) {
-        case 0:
-
-        case 0xc:
-          STRING_CopyWideString(wszText1, wszText2);
-        bIsPunct = UNICODE_CheckLeadingPunctuation("s", wszText2);
-        if (bIsPunct) {
-          szSuffix[0] = '\'';
-          szSuffix[1] = ' ';
-          szSuffix[2] = '\0';
-        } else {
-          memcpy(szSuffix, "\'s ", sizeof("\'s "));
-        }
-
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
-        goto append_possessive_suffix;
-        case 1:
-          STRING_CopyWideString(wszText1, wszSuffix);
-        memcpy(szSuffix, " de ", sizeof(" de "));
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
+        AppendToBuffer(wszText1, wszSuffix);
         break;
-        case 2:
-          STRING_CopyWideString(wszText1, wszText2);
-        bIsPunct = UNICODE_CheckLeadingPunctuation("sz", wszText2);
-        if (bIsPunct) {
-          szSuffix[0] = '\'';
-          szSuffix[1] = ' ';
-          szSuffix[2] = '\0';
-        } else {
-          szSuffix[0] = 's';
-          szSuffix[1] = ' ';
-          szSuffix[2] = '\0';
-        }
 
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
-        append_possessive_suffix:
-        STRING_CopyCharToWCharWithSetMaxSize(wszScratch + 4, szSuffix, (int32_t)((intptr_t)pszSuffix - (intptr_t)(szSuffix + 1)));
-        pWszSuffix = wszScratch + 4;
-        append_joiner:
-        AppendToBuffer(wszText1, pWszSuffix);
-        goto append_last_part;
-        case 3:
-          STRING_CopyWideString(wszText1, wszSuffix);
-        bIsPunct = UNICODE_CheckTrailingPunctuation("aeiou", (uint16_t*)wszText2);
-        if (bIsPunct) {
-          memcpy(szSuffix, " d\'", sizeof(" d\'"));
-        } else {
-          memcpy(szSuffix, " de ", sizeof(" de "));
-        }
-
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
-        break;
-        default:
-          goto default_case;
-        case 5:
-          STRING_CopyWideString(wszText1, wszSuffix);
-        memcpy(szSuffix, " di ", sizeof(" di "));
-        pszSuffix = szSuffix;
-        pszSuffix = pszSuffix + strlen(pszSuffix) + 1;
-        break;
-        case 10:
-          Fog::File::CONTAINER_InitializeBuffer(wszScratch, 2, 2, STRING_ZeroOneWCHAR);
+      case 1:
         STRING_CopyWideString(wszText1, wszSuffix);
-        wszScratch[2] = L'(';
-        STRING_CopyCharToWCharWithSetMaxSize(wszScratch, (char*)(wszScratch + 2), 2);
-        AppendToBuffer(wszText1, wszScratch);
+        strcpy(szJoiner, " de ");
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
         AppendToBuffer(wszText1, wszText2);
-        wszScratch[2] = L')';
-        STRING_CopyCharToWCharWithSetMaxSize(wszScratch, (char*)(wszScratch + 2), 2);
-        AppendToBuffer(wszText1, wszScratch);
-        wszScratch[2] = L' ';
-        STRING_CopyCharToWCharWithSetMaxSize(wszScratch, (char*)(wszScratch + 2), 2);
-        wszSuffix = wszScratch;
-        goto append_last_part;
+        break;
+
+      case 2:
+        STRING_CopyWideString(wszText1, wszText2);
+        if (UNICODE_CheckLeadingPunctuation("sz", wszText2)) {
+          strcpy(szJoiner, "' ");
+        } else {
+          strcpy(szJoiner, "s ");
+        }
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
+        AppendToBuffer(wszText1, wszSuffix);
+        break;
+
+      case 3:
+        STRING_CopyWideString(wszText1, wszSuffix);
+        if (UNICODE_CheckTrailingPunctuation("aeiou", wszText2)) {
+          strcpy(szJoiner, " d'");
+        } else {
+          strcpy(szJoiner, " de ");
+        }
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
+        AppendToBuffer(wszText1, wszText2);
+        break;
+
+      case 5:
+        STRING_CopyWideString(wszText1, wszSuffix);
+        strcpy(szJoiner, " di ");
+        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
+        AppendToBuffer(wszText1, wszJoiner);
+        AppendToBuffer(wszText1, wszText2);
+        break;
+
+      case 10: {
+        uint16_t wszChar[2];
+        char szChar[2];
+        Fog::File::CONTAINER_InitializeBuffer(wszChar, 2, 2, STRING_ZeroOneWCHAR);
+        STRING_CopyWideString(wszText1, wszSuffix);
+        strcpy(szChar, "(");
+        STRING_CopyCharToWCharWithSetMaxSize(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        AppendToBuffer(wszText1, wszText2);
+        strcpy(szChar, ")");
+        STRING_CopyCharToWCharWithSetMaxSize(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        strcpy(szChar, " ");
+        STRING_CopyCharToWCharWithSetMaxSize(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        break;
       }
 
-      STRING_CopyCharToWCharWithSetMaxSize(wszScratch + 4, szSuffix, (int32_t)((intptr_t)pszSuffix - (intptr_t)(szSuffix + 1)));
-      AppendToBuffer(wszText1, wszScratch + 4);
-      wszSuffix = wszText2;
-      append_last_part:
-      AppendToBuffer(wszText1, wszSuffix);
+      default: {
+        uint16_t wszChar[2];
+        wszChar[0] = L'\0';
+        wszChar[1] = L'\0';
+        char szChar[2];
+        strcpy(szChar, "(");
+        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        STRING_CopyWideString(wszText1, wszChar);
+        AppendToBuffer(wszText1, wszText2);
+        strcpy(szChar, ")");
+        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        strcpy(szChar, " ");
+        UNICODE_WidenAsciiInl(wszChar, szChar, 2);
+        AppendToBuffer(wszText1, wszChar);
+        AppendToBuffer(wszText1, wszSuffix);
+        break;
+      }
     }
 }
 
