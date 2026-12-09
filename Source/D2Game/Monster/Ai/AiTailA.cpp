@@ -412,13 +412,24 @@ uint32_t __fastcall AI_Monster_ValidateSkillAtPosition(::SGAMEDATA * pGame, D2Un
 
     const int32_t nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
     const int32_t nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-    const int32_t nTargetX = 2 * D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit) - nUnitX;
+    // codegen-chosen: the mirrored X is the target X plus its distance from the caster
+    const int32_t nOldTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTargetUnit);
+    const int32_t nDiffX = nOldTargetX - nUnitX;
+    const int32_t nTargetX = nOldTargetX + nDiffX;
     const int32_t nTargetY = 2 * D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit) - nUnitY;
     POINT spawnPoint;
     spawnPoint.x = nTargetX;
     spawnPoint.y = nTargetY;
     D2RoomStrc* pRoom = D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(D2Common::Units::UNITS_GetRoom(pUnit), &spawnPoint, D2Common::Units::GetUnitSizeX(pUnit), 0x3c01, 0);
-    if (!pRoom || D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom) || D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nTargetX, nTargetY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x3c01)) {
+    // codegen-chosen: the failed checks jump into the last check's return, which the original lays out inline
+    if (!pRoom) {
+      goto reflection_failed;
+    }
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+      goto reflection_failed;
+    }
+    if (D2Common::Collision::CheckCollision_BlockPlayer_Type(pRoom, nTargetX, nTargetY, D2Common::PATH::DynamicPath::PATH_GetUnitCollisionPattern(pUnit), 0x3c01)) {
+reflection_failed:
       return 0;
     }
 
