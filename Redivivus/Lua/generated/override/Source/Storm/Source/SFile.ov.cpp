@@ -44,8 +44,8 @@ namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFileGetArchiveInfo = &
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFileGetArchiveName = &SFileGetArchiveName; static int d2lua_ovid_SFileGetArchiveName = -1; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFileGetBasePath = &SFileGetBasePath; static int d2lua_ovid_SFileGetBasePath = -1; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFILE_GetFileTime = &SFILE_GetFileTime; static int d2lua_ovid_SFILE_GetFileTime = -1; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFILE_GetFileLocale = &SFILE_GetFileLocale; static int d2lua_ovid_SFILE_GetFileLocale = -1; }
-namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFILE_GetFilePlatform = &SFILE_GetFilePlatform; static int d2lua_ovid_SFILE_GetFilePlatform = -1; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFileGetFileCrc = &SFileGetFileCrc; static int d2lua_ovid_SFileGetFileCrc = -1; }
+namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFileGetFileMD5 = &SFileGetFileMD5; static int d2lua_ovid_SFileGetFileMD5 = -1; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFileGetFileName = &SFileGetFileName; static int d2lua_ovid_SFileGetFileName = -1; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFILE_CopyFileRecordNameOrAlias = &SFILE_CopyFileRecordNameOrAlias; static int d2lua_ovid_SFILE_CopyFileRecordNameOrAlias = -1; }
 namespace Storm::Source::SFile { constexpr auto d2lua_ov_SFileGetFileCompressedSize = &SFileGetFileCompressedSize; static int d2lua_ovid_SFileGetFileCompressedSize = -1; }
@@ -272,8 +272,8 @@ D2LUA_OV_CHECK("Storm.Source.SFile.SFileGetArchiveInfo", ::Storm::Source::SFile:
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileGetArchiveName", ::Storm::Source::SFile::d2lua_ov_SFileGetArchiveName, "nppn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileGetBasePath", ::Storm::Source::SFile::d2lua_ov_SFileGetBasePath, "npn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_GetFileTime", ::Storm::Source::SFile::d2lua_ov_SFILE_GetFileTime, "npp");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_GetFileLocale", ::Storm::Source::SFile::d2lua_ov_SFILE_GetFileLocale, "np");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_GetFilePlatform", ::Storm::Source::SFile::d2lua_ov_SFILE_GetFilePlatform, "npp");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFileGetFileCrc", ::Storm::Source::SFile::d2lua_ov_SFileGetFileCrc, "np");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFileGetFileMD5", ::Storm::Source::SFile::d2lua_ov_SFileGetFileMD5, "npp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileGetFileName", ::Storm::Source::SFile::d2lua_ov_SFileGetFileName, "nppn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_CopyFileRecordNameOrAlias", ::Storm::Source::SFile::d2lua_ov_SFILE_CopyFileRecordNameOrAlias, "nppn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFileGetFileCompressedSize", ::Storm::Source::SFile::d2lua_ov_SFileGetFileCompressedSize, "npp");
@@ -501,8 +501,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFileGetArchiveName, "Storm.Source.SFile.SFileGetArchiveName", ::Storm::Source::SFile::d2lua_ov_SFileGetArchiveName, 6, "nppn", "D2ArchiveStrc|char"),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFileGetBasePath, "Storm.Source.SFile.SFileGetBasePath", ::Storm::Source::SFile::d2lua_ov_SFileGetBasePath, 6, "npn", "char"),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_GetFileTime, "Storm.Source.SFile.SFILE_GetFileTime", ::Storm::Source::SFile::d2lua_ov_SFILE_GetFileTime, 6, "npp", "D2MPQFileStrc|void"),
-    D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_GetFileLocale, "Storm.Source.SFile.SFILE_GetFileLocale", ::Storm::Source::SFile::d2lua_ov_SFILE_GetFileLocale, 6, "np", "D2ArchiveStrc"),
-    D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_GetFilePlatform, "Storm.Source.SFile.SFILE_GetFilePlatform", ::Storm::Source::SFile::d2lua_ov_SFILE_GetFilePlatform, 6, "npp", "D2ArchiveStrc|uint32_t"),
+    D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFileGetFileCrc, "Storm.Source.SFile.SFileGetFileCrc", ::Storm::Source::SFile::d2lua_ov_SFileGetFileCrc, 6, "np", "D2MPQFileStrc"),
+    D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFileGetFileMD5, "Storm.Source.SFile.SFileGetFileMD5", ::Storm::Source::SFile::d2lua_ov_SFileGetFileMD5, 6, "npp", "D2MPQFileStrc|uint32_t"),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFileGetFileName, "Storm.Source.SFile.SFileGetFileName", ::Storm::Source::SFile::d2lua_ov_SFileGetFileName, 6, "nppn", "D2MPQFileStrc|char"),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_CopyFileRecordNameOrAlias, "Storm.Source.SFile.SFILE_CopyFileRecordNameOrAlias", ::Storm::Source::SFile::d2lua_ov_SFILE_CopyFileRecordNameOrAlias, 6, "nppn", "D2MPQFileStrc|char"),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFileGetFileCompressedSize, "Storm.Source.SFile.SFileGetFileCompressedSize", ::Storm::Source::SFile::d2lua_ov_SFileGetFileCompressedSize, 6, "npp", "D2MPQFileStrc|void"),

@@ -15725,8 +15725,6 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFILE_FreeFileRecord4": EngineFunction<(this: void, pThis: number, pLink: number) => number>;
     readonly "SFILE_GetBlockTableEntry": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, nHashIndex: number) => P<T, "D2MPQBlockEntryStrc"> | undefined>;
     readonly "SFILE_GetFileBlockEntry": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szFileName: P<T, "char"> | undefined, dwSearchFlags: number, ppArchiveOut: P<T, "D2ArchiveStrc"> | undefined, ppBlockEntryOut: P<T, "D2MPQBlockEntryStrc"> | undefined, szDiskPathOut: P<T, "char"> | undefined) => number>;
-    readonly "SFILE_GetFileLocale": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined) => number>;
-    readonly "SFILE_GetFilePlatform": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, pPlatformInfo: P<T, "uint32_t"> | undefined) => number>;
     readonly "SFILE_GetFileTime": EngineFunction<(this: void, pArchive: P<T, "D2MPQFileStrc"> | undefined, pFileTime: P<T, "void"> | undefined) => number>;
     readonly "SFILE_GetFileTimestamp": EngineFunction<(this: void, pArchive: P<T, "D2MPQFileStrc"> | undefined, pFileTime: P<T, "LPFILETIME"> | undefined) => number>;
     readonly "SFILE_GetStreamPosition": EngineFunction<(this: void, pStream: P<T, "D2StormAudioStreamRec"> | undefined) => number>;
@@ -15776,6 +15774,8 @@ export interface NS_Storm_Source_SFile<T extends Tier> {
     readonly "SFileGetArchiveName": EngineFunction<(this: void, pArchive: P<T, "D2ArchiveStrc"> | undefined, szOutBuffer: P<T, "char"> | undefined, nBufferSize: number) => number>;
     readonly "SFileGetBasePath": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nMaxLength: number) => number>;
     readonly "SFileGetFileCompressedSize": EngineFunction<(this: void, pArchive: P<T, "D2MPQFileStrc"> | undefined, pdwSizeHigh: P<T, "void"> | undefined) => number>;
+    readonly "SFileGetFileCrc": EngineFunction<(this: void, hFile: P<T, "D2MPQFileStrc"> | undefined) => number>;
+    readonly "SFileGetFileMD5": EngineFunction<(this: void, hFile: P<T, "D2MPQFileStrc"> | undefined, pMD5Out: P<T, "uint32_t"> | undefined) => number>;
     readonly "SFileGetFileName": EngineFunction<(this: void, pFile: P<T, "D2MPQFileStrc"> | undefined, szText: P<T, "char"> | undefined, nBufferSize: number) => number>;
     readonly "SFileGetFileSize": EngineFunction<(this: void, pMPQFile: P<T, "D2MPQFileStrc"> | undefined, pdwFileSizeHigh: P<T, "LPDWORD"> | undefined) => number>;
     readonly "SFileLoadFile": EngineFunction<(this: void, pArchive: P<T, "char"> | undefined, ppOutBuffer: P<T, "void"> | undefined, pdwOutSize: P<T, "DWORD"> | undefined, nSize: number, nReadCtx: P<T, "LPOVERLAPPED"> | undefined) => number>;

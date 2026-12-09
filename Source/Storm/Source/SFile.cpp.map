@@ -1162,7 +1162,7 @@
       ]
     },
     {
-      "name": "SFILE_GetFileLocale",
+      "name": "SFileGetFileCrc",
       "address": "00416160",
       "lines": [
         {
@@ -1172,23 +1172,23 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetFileLocale",
+        "SFileGetFileCrc",
         "SFILE_CheckFileHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "D2MPQFileStrc",
         "int32_t"
       ],
       "dh": "7449cbea",
       "paramStorage": [
         [
-          "pArchive",
+          "hFile",
           "Stack[0x4]:4"
         ]
       ]
     },
     {
-      "name": "SFILE_GetFilePlatform",
+      "name": "SFileGetFileMD5",
       "address": "004161c0",
       "lines": [
         {
@@ -1198,21 +1198,21 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetFilePlatform",
+        "SFileGetFileMD5",
         "SFILE_CheckFileHandle"
       ],
       "usedTypes": [
-        "D2ArchiveStrc",
+        "D2MPQFileStrc",
         "uint32_t"
       ],
       "dh": "e953d6ee",
       "paramStorage": [
         [
-          "pArchive",
+          "hFile",
           "Stack[0x4]:4"
         ],
         [
-          "pPlatformInfo",
+          "pMD5Out",
           "Stack[0x8]:4"
         ]
       ]
