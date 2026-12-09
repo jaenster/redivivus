@@ -31,7 +31,7 @@ cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
 cmake --build build
 ```
 
-That produces `build/d2.exe`, a 32-bit Windows executable. `tools/check-build.sh` does
+That produces `build/d2.exe`, a 32-bit Windows executable. `Redivivus/tools/check-build.sh` does
 the same from a clean clone and checks the result; CI runs it on every push.
 
 ### Building on Windows
@@ -96,7 +96,7 @@ The build also writes a module gate report. `build/module-gates.tsv` has one row
 pair: the includes of a module that the includer could not see under the original 1.13d DLL
 import graph, the documented exceptions, and what reaches it through `Source/globals/globals.h`
 (`via-root`). `build/module-gates-summary.tsv` sums it per module. The report does not fail
-the build, except for a module marked strict in the module table. `tools/check-build.sh`
+the build, except for a module marked strict in the module table. `Redivivus/tools/check-build.sh`
 prints the summary, and CI uploads the report as the artifact `module-gates`.
 
 ## Run

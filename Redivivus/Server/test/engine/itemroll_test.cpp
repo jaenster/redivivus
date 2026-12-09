@@ -1042,7 +1042,7 @@ TEST_CASE("indestructible: only the uniques, set items and affix that carry it")
 // d2item_roll starts from (the dropping unit's seed, the game seed: seed and seed ^ 0x5eed, high
 // word 666), the monster level and the magic find. The fields libd2 models are compared. The tree
 // is the reference (it rolls what the i686 build rolls, the sweep above); a difference is libd2's
-// unless a function of the tree it runs through is not byte-matched (tools/closure-coverage.py).
+// unless a function of the tree it runs through is not byte-matched (Redivivus/tools/closure-coverage.py).
 // ---------------------------------------------------------------------------------------
 
 const char * const kLibd2TreasureClasses[] = {

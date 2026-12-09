@@ -52,7 +52,7 @@ jobs:
           CHECK_BUILD_REPORTS: ${{ runner.temp }}/reports
         run: |
           export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
-          tools/check-build.sh "$GITHUB_WORKSPACE" "$GITHUB_SHA"
+          Redivivus/tools/check-build.sh "$GITHUB_WORKSPACE" "$GITHUB_SHA"
 
       # Report only: a wrong-direction include between modules fails the build only in
       # a module the module table marks strict.

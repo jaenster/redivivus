@@ -19,9 +19,9 @@ cmake -G Ninja -S . -B build32 -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
 ninja -C build32 d2
 
 # 2. the run: host build, spec, wine, summary
-tools/difftest/run.sh build32/d2.exe                                   # picks.txt, 1000 sets
-tools/difftest/run.sh build32/d2.exe auto 200                          # mkspec's own pick
-tools/difftest/run.sh build32/d2.exe tools/difftest/selftest.txt 200   # negative controls
+Redivivus/tools/difftest/run.sh build32/d2.exe                                             # picks.txt, 1000 sets
+Redivivus/tools/difftest/run.sh build32/d2.exe auto 200                                    # mkspec's own pick
+Redivivus/tools/difftest/run.sh build32/d2.exe Redivivus/tools/difftest/selftest.txt 200   # negative controls
 ```
 
 Needs wine, `i686-w64-mingw32-gcc`, the shipped 1.14d `Game.exe` (`D2_GAME_EXE`) and a

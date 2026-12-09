@@ -141,6 +141,9 @@ foreach(list D2_SOURCES D2_HEADERS)
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/D2Server/")
     # The dedicated-server host (Redivivus/Server) is its own executable below.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Server/")
+    # Our own tools (Redivivus/tools: scripts, and the difftest host with its trampoline,
+    # which run.sh builds itself) belong to no build.
+    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/tools/")
     # D2OpenGL and the MacSpecific texture manager it builds on are the Mac 1.14d
     # renderer, their own object library below; the rest of MacSpecific (the Mac shell)
     # is Mac-only, built by cmake/mac.cmake, and so is Source/StormMac (Storm's Mac

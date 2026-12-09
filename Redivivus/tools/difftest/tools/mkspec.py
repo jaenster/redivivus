@@ -27,7 +27,7 @@ import argparse, bisect, glob, json, os, re, subprocess, sys
 from collections import defaultdict
 
 HOME = os.path.expanduser('~')
-TREE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+TREE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
 SNAP = os.environ.get('D2FN_SNAPSHOT', f'{HOME}/.cache/d2fn-v2/snapshot') + '/fn'
 AUDIT = f'{TREE}/asm_matching/msvc8/evidence/audit.tsv'
 NM = 'i686-w64-mingw32-nm'

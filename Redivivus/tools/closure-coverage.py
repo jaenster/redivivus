@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The byte-match coverage of the 1.14d functions a test can reach, or did run.
 
-    tools/closure-coverage.py [--exe Game.exe] [--audit audit.tsv] [--no-tables] [--list] ENTRY...
-    tools/closure-coverage.py --calls CALLS --binary TEST.exe [--audit audit.tsv] [--list]
+    Redivivus/tools/closure-coverage.py [--exe Game.exe] [--audit audit.tsv] [--no-tables] [--list] ENTRY...
+    Redivivus/tools/closure-coverage.py --calls CALLS --binary TEST.exe [--audit audit.tsv] [--list]
 
 The second form reads what a run executed: CALLS is the file an instrumented engine test wrote
 (RD_TEST_CALLS_OUT, a build with -finstrument-functions -DD2_ENGINE_TEST_CALLS=1, see
@@ -38,7 +38,7 @@ import sys
 from capstone import CS_ARCH_X86, CS_MODE_32, Cs
 from capstone.x86 import X86_OP_IMM, X86_OP_MEM
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TABLE_DWORDS = 64
 
 

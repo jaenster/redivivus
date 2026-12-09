@@ -30,7 +30,7 @@ clone ([.github/workflows/](../.github/workflows/)).
 
 - **Targets:** `d2.exe` (default), `d2host` (`cmake --build build-server --target d2host`),
   `d2_lua_ffi_dump` (the mods' raw-tier layout check, [Redivivus/Lua/README.md](../Redivivus/Lua/README.md)).
-  `tools/check-build.sh` builds from a clean clone and checks the result.
+  `Redivivus/tools/check-build.sh` builds from a clean clone and checks the result.
 - **For:** shipping. Copy `d2.exe` next to `Game.exe` and run `d2.exe -w`.
 - **Status:** builds strict (`-std=c++17`, no `-fpermissive`) and links with no undefined symbol; a
   full playthrough has been completed on the VC8 build. CI job `mingw-i686`.

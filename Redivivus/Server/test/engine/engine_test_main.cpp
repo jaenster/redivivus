@@ -7,7 +7,7 @@
 //
 // Built with -finstrument-functions -DD2_ENGINE_TEST_CALLS=1 (gcc), it also records every function
 // the cases enter and, with RD_TEST_CALLS_OUT=<file>, writes their addresses there for
-// tools/closure-coverage.py --calls: which functions a case ran, and their byte-match status.
+// Redivivus/tools/closure-coverage.py --calls: which functions a case ran, and their byte-match status.
 #include "Redivivus/Server/test/engine/engine_test.h"
 
 #include "Source/globals/globals.h"

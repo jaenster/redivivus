@@ -2,7 +2,7 @@
 # Build Redivivus from a clean clone, the way a stranger would, and say whether it
 # produced the executable.
 #
-#   tools/check-build.sh [repo-url-or-path] [ref]
+#   Redivivus/tools/check-build.sh [repo-url-or-path] [ref]
 #
 # Defaults to this checkout at HEAD. Needs only public tools: git, cmake and the
 # mingw-w64 i686 cross compiler (Debian/Ubuntu: g++-mingw-w64-i686; Homebrew:
