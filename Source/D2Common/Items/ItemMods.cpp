@@ -1624,7 +1624,9 @@ int32_t __fastcall ITEMMOD_AddStatToItem(D2UnitStrc * pUnit2, uint32_t dwFlags, 
     }
     if (bSet) {
       int nPoisonCount;
-      Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eTargetStat, nValue << D2_SHIFT_COUNT(pItemStatCost->valshift), nSubIndex);
+      // codegen-chosen: the shift count is read first and the value through a volatile read
+      const char nValShift = pItemStatCost->valshift;
+      Stats::StatsEx::D2AddStatToStatsListEx(pStatsEx, eTargetStat, *(volatile int*)&nValue << D2_SHIFT_COUNT(nValShift), nSubIndex);
       if (nStatId == 0x3a) {
         nPoisonCount = Stats::StatsEx::STATLIST_GetBaseStatValue(pStatsEx, UNITSTAT_poison_count, 0);
         if (!nPoisonCount) {
