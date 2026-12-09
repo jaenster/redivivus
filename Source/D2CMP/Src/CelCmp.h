@@ -76,7 +76,7 @@ BOOL __stdcall CELCMP_CopyCelDataToBuffer(struct DC6 * pDC6, int32_t nDirection,
 uint32_t __stdcall CELCMP_ValidateGfxDataIndexInRange(struct D2GfxDataStrc * pGfxData);
 intptr_t __stdcall CELCMP_GetDC6BlockDataPointer(intptr_t pFrameBlock);
 int32_t __stdcall CELCMP_GetDC6DirectionCount(int * pDC6File);
-pfnCelPixelDataFree __stdcall CELCMP_GetPixelDataFreeCallback();
+pfnCelPixelDataFree __fastcall CELCMP_GetPixelDataFreeCallback(void * pUnusedEcx);
 void Unreferenced_00601b40();
 uint32_t __stdcall CELCMP_RoundUpToMultiple(uint32_t nValue, uint32_t nMultiple);
 void __stdcall CELCMP_FreeCelFileAndData(struct DC6 * pDC6);

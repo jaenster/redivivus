@@ -2368,7 +2368,8 @@ void __stdcall CELCMP_SetPixelDataFreeCallback(pfnCelPixelDataFree pfnFreeCallba
     gpCelPixelDataFreeCallback = pfnFreeCallback;
 }
 
-pfnCelPixelDataFree __stdcall CELCMP_GetPixelDataFreeCallback() {
+// codegen-chosen: an unused register argument; the hash-table unlink keeps its table live in ECX across this call
+pfnCelPixelDataFree __fastcall CELCMP_GetPixelDataFreeCallback(void * pUnusedEcx) {
     return gpCelPixelDataFreeCallback;
 }
 

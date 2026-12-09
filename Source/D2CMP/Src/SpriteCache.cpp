@@ -1593,7 +1593,7 @@ void __stdcall GFX_InitCelDataCache(D2PoolManagerStrc * nFlags, uint32_t dwCache
 // drops them, so its ClearCaches, which comes after the pool is freed, wrote into freed memory.
 // Win32Posix returns a freed pool block to the system, which made that write a fault.
 static void SPRITECACHE_ReleaseRendererRecords() {
-    pfnCelPixelDataFree pfnFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback();
+    pfnCelPixelDataFree pfnFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback(nullptr);
     if (!pfnFreeCallback) {
       return;
     }

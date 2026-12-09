@@ -29,6 +29,10 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2GfxHashEntryStrc) == 0x30, "D2_NE
 typedef void (__fastcall *pfnCelPixelDataFree)(int * pPixelData);
 #endif
 
+// codegen-chosen: two unused declarations set VC8's symbol phase for GFXHASH_UnlinkCacheEntry's reload order
+extern int gnGfxHashSymbolPhase0;
+extern int gnGfxHashSymbolPhase1;
+
 namespace D2CMP::SRC::GfxHash {
 
 // Unlinks hash entry pEntry from its bucket (pHashTable->apBuckets[pEntry->nHashKey] -> pEntry->pNext), frees the cache block's
@@ -49,7 +53,7 @@ void __thiscall GFXHASH_UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2Pool
     D2AsyncData_Line0x128* pAsyncData = pCacheBlock->tDecode.pAsyncData;
     if (pAsyncData) {
       if (pCacheBlock->tDecode.bFramesBuilt) {
-        pFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback();
+        pFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback(pHashTable);
         pFrameData = (uint8_t*)Fog::Src::AsyncData::ASYNCDATA_GetResult(pAsyncData);
         if (!pFrameData) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
