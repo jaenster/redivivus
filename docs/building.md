@@ -97,6 +97,16 @@ cmake -S . -B build-telnetd -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cma
 cmake --build build-telnetd --target TelnetD
 ```
 
+`-DREDIVIVUS_TOOLS=ON` adds Blizzard's MPQ tools (`tools/MoPaq`: the Mopaq-API library and
+`mopaq`, `modump`, `mocheck`, `moextract`, `mounpaq`, `mpqcmp`, `mpqcrc`) and `Signature`
+(`tools/Signature`), linked against their own static copy of the tree's 1.14d Storm. It is off
+by default and does not change `d2.exe`:
+
+```sh
+cmake -S . -B build-tools -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON
+cmake --build build-tools --target mopaq modump mocheck moextract mounpaq mpqcmp mpqcrc Signature
+```
+
 The module table is `project.json` (`modules`): each module's directory, kind, dependencies
 with their evidence, documented exceptions, link order and strictness. `Source/modules.cmake` is
 generated from it, and the configure step fails when the two disagree, so a change to the table
