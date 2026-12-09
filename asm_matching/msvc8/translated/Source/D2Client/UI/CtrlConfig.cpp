@@ -1459,7 +1459,7 @@ void __stdcall INPUT_ConfigKeyBindAlternate(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000ce3b5
-void __fastcall UI_ConfigSetKeyBinding(uint32_t nKeyCode) {
+static void __fastcall UI_ConfigSetKeyBinding(uint32_t nKeyCode) {
     int nPendingKeyStrId = 0;
     if (CmdTbl::CMD_SetKeyBinding(gpStatDescriptorTable[g_ControlConfigUIState].nCmdIndex, nConfigControlSelected, nKeyCode, (uint16_t*)&nPendingKeyStrId)) {
       UI_ConfigKeyBindModeDisable(1);

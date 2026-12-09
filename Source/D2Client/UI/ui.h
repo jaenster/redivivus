@@ -238,7 +238,6 @@ void __stdcall INPUT_ConfigConfirmEntry(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_ConfigScreenOpen(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_ConfigKeyBind(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_ConfigKeyBindAlternate(struct D2UIMouseMsgStrc * pMsg);
-void __fastcall UI_ConfigSetKeyBinding(uint32_t nKeyCode);
 void __stdcall INPUT_ConfigMouseClick(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_ConfigMouseButtonHandler(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_ConfigMouseWheelScroll(struct D2UIMouseMsgStrc * pMsg);
