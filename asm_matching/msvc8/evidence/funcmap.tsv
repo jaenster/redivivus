@@ -717,7 +717,7 @@ start	end	name	tu	symbol	method	detail
 00419060	00419070	Storm::Source::SFile::Unreferenced_00419060	Source/Storm/Source/SFile	?Unreferenced_00419060@SFile@Source@Storm@@YIPAUStormLinkStrc@@PAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 00419070	00419149	Storm::Source::SFile::SFILE_FreeFileRecord	Source/Storm/Source/SFile	?SFILE_FreeFileRecord@SFile@Source@Storm@@YIXPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00419150	0041917b	Storm::Source::SFile::SFILE_FreeArchiveRecord3	Source/Storm/Source/SFile	?SFILE_FreeArchiveRecord3@SFile@Source@Storm@@YIPAUD2ArchiveStrc@@PAU4@HE@Z	sourcemap	sourcemap SFile.cpp.map
-00419180	004192ec	Storm::Source::SFile::SFILE_EnumFilesInternal	Source/Storm/Source/SFile	?SFILE_EnumFilesInternal@SFile@Source@Storm@@YGHPAUD2ArchiveStrc@@PADPAXHPAPAU4@@Z	sourcemap	sourcemap SFile.cpp.map
+00419180	004192ec	Storm::Source::SFile::SFILE_EnumFilesInternal	Source/Storm/Source/SFile	?SFILE_EnumFilesInternal@SFile@Source@Storm@@YGHPAUD2ArchiveStrc@@PADHHPAPAU4@@Z	sourcemap	sourcemap SFile.cpp.map
 004192f0	00419622	Storm::Source::SFile::SFileOpenFileEx	Source/Storm/Source/SFile	?SFileOpenFileEx@SFile@Source@Storm@@YGHPAUD2ArchiveStrc@@PADIPAPAX@Z	sourcemap	sourcemap SFile.cpp.map
 00419630	00419682	Storm::Source::SFile::SFILE_AllocFileRecord3	Source/Storm/Source/SFile	?SFILE_AllocFileRecord3@SFile@Source@Storm@@YIPAPAUD2MPQFileStrc@@PAPAHHHHI@Z	sourcemap	sourcemap SFile.cpp.map
 00419690	004196fa	Storm::Source::SFile::SFILE_RemoveAsyncRequestFromQueue	Source/Storm/Source/SFile	?SFILE_RemoveAsyncRequestFromQueue@SFile@Source@Storm@@YIPAUStormEventRecStrc@@PAXHPAU4@@Z	sourcemap	sourcemap SFile.cpp.map
@@ -1651,7 +1651,7 @@ start	end	name	tu	symbol	method	detail
 0043dbc0	0043dbe8	D2Multi::OOGUtilities::OOG_WaitMCPThreadDonePump	Source/D2Multi/Src/ChatDlg	?OOG_WaitMCPThreadDonePump@OOGUtilities@D2Multi@@YGHH@Z	sourcemap	sourcemap ChatDlg.cpp.map
 0043dbf0	0043dc24	D2Multi::OOGUtilities::OOG_PollMCPCharLogonPump	Source/D2Multi/Src/ChatDlg	?OOG_PollMCPCharLogonPump@OOGUtilities@D2Multi@@YGHH@Z	sourcemap	sourcemap ChatDlg.cpp.map
 0043dc30	0043dc4e	D2Multi::ChatDlg::isServerDown	Source/D2Multi/Src/ChatDlg	?isServerDown@ChatDlg@D2Multi@@YGHXZ	sourcemap	sourcemap ChatDlg.cpp.map
-0043dc50	0043dcd7	D2Multi::ChatDlg::LAUNCHER_AllocCharSelectComponent	Source/D2Multi/Src/ChatDlg	?LAUNCHER_AllocCharSelectComponent@ChatDlg@D2Multi@@YAXPAE@Z	sourcemap	sourcemap ChatDlg.cpp.map
+0043dc50	0043dcd7	D2Multi::ChatDlg::LAUNCHER_AllocCharSelectComponent	Source/D2Multi/Src/ChatDlg	?LAUNCHER_AllocCharSelectComponent@ChatDlg@D2Multi@@YAXPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap ChatDlg.cpp.map
 0043dce0	0043dcfc	D2Multi::ChatDlg::Unreferenced_0043dce0	Source/D2Multi/Src/ChatDlg	?Unreferenced_0043dce0@ChatDlg@D2Multi@@YAXXZ	sourcemap	sourcemap ChatDlg.cpp.map
 0043dd00	0043ddc4	D2Multi::ChatDlg::LAUNCHER_GetDifficultyNameStringId	Source/D2Multi/Src/ChatDlg	?LAUNCHER_GetDifficultyNameStringId@ChatDlg@D2Multi@@YAXHPAG@Z	sourcemap	sourcemap ChatDlg.cpp.map
 0043ddd0	0043e124	D2Multi::ChatDlg::UIMENU_CantTestItBeacuseItCrash	Source/D2Multi/Src/ChatDlg	?UIMENU_CantTestItBeacuseItCrash@ChatDlg@D2Multi@@YGXXZ	sourcemap	sourcemap ChatDlg.cpp.map
@@ -6243,10 +6243,10 @@ start	end	name	tu	symbol	method	detail
 00503ba0	00503eb5	D2Win::Src::D2Comp::D2COMP_DrawCompositeUnit	Source/D2Win/Src/D2Comp	?D2COMP_DrawCompositeUnit@D2Comp@Src@D2Win@@YIHPAUD2CharSelCompStrc@@H@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503ec0	00503f6e	D2Win::Src::D2Comp::D2COMP_TruncateStringToFitWidth	Source/D2Win/Src/D2Comp	?D2COMP_TruncateStringToFitWidth@D2Comp@Src@D2Win@@YGHPAGH@Z	sourcemap	sourcemap D2Comp.cpp.map
 00503f70	00503f9e	D2Win::Src::D2Comp::D2COMP_IsMaleTitleClass	Source/D2Win/Src/D2Comp	?D2COMP_IsMaleTitleClass@D2Comp@Src@D2Win@@YAHI@Z	sourcemap	sourcemap D2Comp.cpp.map
-00503fa0	00504020	D2Win::Src::D2Comp::D2COMP_AddTextLineToLayout	Source/D2Win/Src/D2Comp	?D2COMP_AddTextLineToLayout@D2Comp@Src@D2Win@@YGXPAGPAEPAH22@Z	sourcemap	sourcemap D2Comp.cpp.map
+00503fa0	00504020	D2Win::Src::D2Comp::D2COMP_AddTextLineToLayout	Source/D2Win/Src/D2Comp	?D2COMP_AddTextLineToLayout@D2Comp@Src@D2Win@@YGXPAGPAUD2CompTextLineStrc@123@PAH22@Z	sourcemap	sourcemap D2Comp.cpp.map
 00504020	00504032	D2Win::Src::D2Comp::D2COMP_ZeroBuffer512	Source/D2Win/Src/D2Comp	?D2COMP_ZeroBuffer512@D2Comp@Src@D2Win@@YIPAXPAX@Z	sourcemap	sourcemap D2Comp.cpp.map
 00504040	00504100	D2Win::Src::D2Comp::D2COMP_ValidateAndLoadCOFForUnit	Source/D2Win/Src/D2Comp	?D2COMP_ValidateAndLoadCOFForUnit@D2Comp@Src@D2Win@@YAHPAUD2CharSelCompStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
-00504100	00504169	D2Win::Src::D2Comp::D2COMP_UnlinkCompositeUnit	Source/D2Win/Src/D2Comp	?D2COMP_UnlinkCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
+00504100	00504169	D2Win::Src::D2Comp::D2COMP_UnlinkCompositeUnit	Source/D2Win/Src/D2Comp	?D2COMP_UnlinkCompositeUnit@D2Comp@Src@D2Win@@YIXPAUD2CharSelCompStrc@@@Z	sourcemap	sourcemap D2Comp.cpp.map
 00504170	005041b0	D2Win::Src::D2Comp::D2COMP_AllocSmallClientBlock	Source/D2Win/Src/D2Comp	?D2COMP_AllocSmallClientBlock@D2Comp@Src@D2Win@@YGXXZ	sourcemap	sourcemap D2Comp.cpp.map
 005041b0	00504268	D2Win::Src::D2Comp::D2COMP_DestroyCompositeUnit	Source/D2Win/Src/D2Comp	?D2COMP_DestroyCompositeUnit@D2Comp@Src@D2Win@@YGXPAUD2CharSelCompStrc@@H@Z	sourcemap	sourcemap D2Comp.cpp.map
 00504270	005042e9	D2Win::Src::D2Comp::D2COMP_SetUnitDisplayStrings	Source/D2Win/Src/D2Comp	?D2COMP_SetUnitDisplayStrings@D2Comp@Src@D2Win@@YGXPAUD2CharSelCompStrc@@PAG111HH@Z	sourcemap	sourcemap D2Comp.cpp.map
@@ -8534,7 +8534,7 @@ start	end	name	tu	symbol	method	detail
 0055f9c0	0055fa3e	D2Game::ITEMS::ItemMode::ITEMMODE_ResetBookScrollSkillQuantity	Source/D2Game/Items/ItemMode	?ITEMMODE_ResetBookScrollSkillQuantity@ItemMode@ITEMS@D2Game@@YIXPAUD2UnitStrc@@0@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055fa40	0055fb03	D2Game::ITEMS::ItemMode::ITEMMODE_RebuildBookScrollSkillQuantities	Source/D2Game/Items/ItemMode	?ITEMMODE_RebuildBookScrollSkillQuantities@ItemMode@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055fb10	0055fb7a	D2Game::ITEMS::ItemMode::ITEMMODE_PutItemOnCursor	Source/D2Game/Items/ItemMode	?ITEMMODE_PutItemOnCursor@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap ItemMode.cpp.map
-0055fb80	0055fcbf	D2Game::ITEMS::ItemMode::ITEMMODE_HandleItemPickup	Source/D2Game/Items/ItemMode	?ITEMMODE_HandleItemPickup@ItemMode@ITEMS@D2Game@@YIIPAUSGAMEDATA@@PAEPAUD2UnitStrc@@H@Z	sourcemap	sourcemap ItemMode.cpp.map
+0055fb80	0055fcbf	D2Game::ITEMS::ItemMode::ITEMMODE_HandleItemPickup	Source/D2Game/Items/ItemMode	?ITEMMODE_HandleItemPickup@ItemMode@ITEMS@D2Game@@YIIPAUSGAMEDATA@@PAUD2ItemCodeTableStrc@123@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055fcc0	0055fdd1	D2Game::ITEMS::ItemMode::ITEMMODE_RemoveEquippedItemsAndStats	Source/D2Game/Items/ItemMode	?ITEMMODE_RemoveEquippedItemsAndStats@ItemMode@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055fde0	0055fe00	D2Game::ITEMS::ItemMode::UpdatePlayerItemState	Source/D2Game/Items/ItemMode	?UpdatePlayerItemState@ItemMode@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap ItemMode.cpp.map
 0055fe00	0055fe52	D2Game::ITEMS::ItemMode::ITEMMODE_SetItemIdentified	Source/D2Game/Items/ItemMode	?ITEMMODE_SetItemIdentified@ItemMode@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap ItemMode.cpp.map
@@ -11296,8 +11296,8 @@ start	end	name	tu	symbol	method	detail
 005fb900	005fb9ae	D2Game::Monster::AI::AI_Fn1_TrapPoison	Source/D2Game/Monster/Ai/AI	?AI_Fn1_TrapPoison@AI@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2AiParamStrc@@@Z	sourcemap	sourcemap AI.cpp.map
 005fb9b0	005fba5e	D2Game::Monster::AI::AI_Fn1_TrapNova	Source/D2Game/Monster/Ai/AI	?AI_Fn1_TrapNova@AI@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2AiParamStrc@@@Z	sourcemap	sourcemap AI.cpp.map
 005fba60	005fbaf4	D2Game::Monster::AI::AI_Fn1_TrapMelee	Source/D2Game/Monster/Ai/AI	?AI_Fn1_TrapMelee@AI@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2AiParamStrc@@@Z	sourcemap	sourcemap AI.cpp.map
-005fbb00	005fbdc2	D2Game::Monster::AI::Baal::RiskAssignmentBaal	Source/D2Game/Monster/Ai/Baal	?RiskAssignmentBaal@Baal@AI@Monster@D2Game@@YGHPAUD2UnitStrc@@0PAX@Z	sourcemap	sourcemap Baal.cpp.map
-005fbdd0	005fbff7	D2Game::Monster::AI::Baal::SelectTargetBaal	Source/D2Game/Monster/Ai/Baal	?SelectTargetBaal@Baal@AI@Monster@D2Game@@YGPAUD2UnitStrc@@PAUSGAMEDATA@@PAH1PAXP6IHPAU5@3@Z3@Z	sourcemap	sourcemap Baal.cpp.map
+005fbb00	005fbdc2	D2Game::Monster::AI::Baal::RiskAssignmentBaal	Source/D2Game/Monster/Ai/Baal	?RiskAssignmentBaal@Baal@AI@Monster@D2Game@@YGHPAUD2UnitStrc@@0PAUD2MonsterAiCmdStrc@@@Z	sourcemap	sourcemap Baal.cpp.map
+005fbdd0	005fbff7	D2Game::Monster::AI::Baal::SelectTargetBaal	Source/D2Game/Monster/Ai/Baal	?SelectTargetBaal@Baal@AI@Monster@D2Game@@YGPAUD2UnitStrc@@PAUSGAMEDATA@@PAH1PAUD2MonsterAiCmdStrc@@P6IHPAU5@3@Z3@Z	sourcemap	sourcemap Baal.cpp.map
 005fc000	005fc063	D2Game::Monster::AI::Baal::AI_BAAL_IsUnitInRange	Source/D2Game/Monster/Ai/Baal	?AI_BAAL_IsUnitInRange@Baal@AI@Monster@D2Game@@YIIPAUD2UnitStrc@@PAH@Z	sourcemap	sourcemap Baal.cpp.map
 005fc070	005fc0bd	D2Game::Monster::AI::Baal::AI_BAAL_IsSkillPowerful	Source/D2Game/Monster/Ai/Baal	?AI_BAAL_IsSkillPowerful@Baal@AI@Monster@D2Game@@YAHPAUD2UnitStrc@@PAUD2SkillStrc@@@Z	sourcemap	sourcemap Baal.cpp.map
 005fc0c0	005fc130	D2Game::Monster::AI::Baal::AI_BAAL_HasPowerfulSkill	Source/D2Game/Monster/Ai/Baal	?AI_BAAL_HasPowerfulSkill@Baal@AI@Monster@D2Game@@YAHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Baal.cpp.map

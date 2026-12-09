@@ -298,6 +298,7 @@ Source/D2Client/UI/Spinner/SpinnerWrapper	D2Client::UI::Spinner::SpinnerWrapper:
 Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$?Destructor@SpinnerWrapper@Spinner@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
 Source/D2Client/UI/Text	D2CoordStrc::D2CoordStrc	2 insns
 Source/D2Client/UI/Text	D2Common::Units::GetClassIdInline	6 insns
+Source/D2Client/UI/Text	D2Client::UI::Text::TEXT_FreeTextBoxInline	10 insns
 Source/D2Client/UI/UseItem	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/char	D2_StormNextLink	12 insns
 Source/D2Client/UI/char	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
@@ -613,6 +614,7 @@ Source/D2Common/Skills/Skills	D2Common::Skills::TXT_Skills_GetLineInline	10 insn
 Source/D2Common/Skills/Skills	D2Common::Skills::GetSkillByIdAndOwnerInline	20 insns
 Source/D2Common/Skills/Skills	D2Common::Skills::FlagBit_D2UnitStrc_eUnitFlagsEx_3	7 insns
 Source/D2Common/Skills/Skills	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
+Source/D2Common/Skills/Skills	D2Common::Skills::D2GetSkillCalcInline	33 insns
 Source/D2Common/Stats/StatsEx	D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline	10 insns
 Source/D2Common/Stats/StatsEx	D2Common::ITEMS::Items::ITEMS_GetItemStatCostTxtInline	10 insns
 Source/D2Common/Stats/StatsEx	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns

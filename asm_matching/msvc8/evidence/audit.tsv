@@ -1564,7 +1564,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00438f40	00438f6f	D2Launch::CharSel::Unreferenced_00438f40	Source/D2Launch/Src/CharSel	sourcemap	20	20	0	1.000	MATCH		47	0
 00438f70	0043909a	D2Launch::CharSel::CHARSEL_EnumerateLocalSaves	Source/D2Launch/Src/CharSel	sourcemap	84	84	0	1.000	MATCH	8 refs unverified	289	0
 004390a0	00439206	D2Launch::CharSel::CHARSEL_UpdateSelectionExpansion	Source/D2Launch/Src/CharSel	sourcemap	97	97	0	1.000	MATCH	24 refs unverified	358	0
-00439210	00439775	D2Launch::CharSel::CHARSEL_UpdateSelectedCharDisplay	Source/D2Launch/Src/CharSel	sourcemap	375	375	2	0.989	INSN_MATCH	62 refs unverified	1373	8
+00439210	00439775	D2Launch::CharSel::CHARSEL_UpdateSelectedCharDisplay	Source/D2Launch/Src/CharSel	sourcemap	375	375	0	0.995	MATCH	62 refs unverified	1381	0
 00439780	0043983d	D2Launch::CharSel::UIMENU_SelectDifficultySinglePlayerOrTcpip	Source/D2Launch/Src/CharSel	sourcemap	62	62	0	1.000	MATCH		189	0
 00439840	00439aef	D2Launch::CharSel::SelectCharHandler	Source/D2Launch/Src/CharSel	sourcemap	181	181	0	0.994	MATCH	24 refs unverified	687	0
 00439af0	00439b73	D2Launch::CharSel::UIMENU_CALLBACK_SetDificultySingleplayerTcpIp	Source/D2Launch/Src/CharSel	sourcemap	41	41	0	1.000	MATCH	3 refs unverified	131	0
@@ -3905,7 +3905,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004917c0	00491934	D2Client::UI::Inv::INPUT_InventoryRightClick	Source/D2Client/UI/Inv	sourcemap	126	126	0	1.000	MATCH	11 refs unverified	372	0
 00491940	00491ac3	D2Client::UI::Inv::SelectDefaultTabForNPC	Source/D2Client/UI/Inv	sourcemap	72	72	0	1.000	MATCH	13 refs unverified	261	0
 00491ad0	00491d11	D2Client::UI::Inv::INV_HandleRightClick	Source/D2Client/UI/Inv	sourcemap	171	167	0	0.793	OUR-4		465	88
-00491d20	0049229b	D2Client::UI::Inv::INPUT_InventoryLeftClick	Source/D2Client/UI/Inv	sourcemap	394	407	0	0.714	OUR+13		1062	283
+00491d20	0049229b	D2Client::UI::Inv::INPUT_InventoryLeftClick	Source/D2Client/UI/Inv	sourcemap	394	394	0	1.000	MATCH	56 refs unverified	1403	0
 004922a0	0049230c	D2Client::UI::Inv::INPUT_InventoryMouseMove	Source/D2Client/UI/Inv	sourcemap	36	36	0	1.000	MATCH	6 refs unverified	108	0
 00492310	00492505	D2Client::UI::Inv::INPUT_TradeScreenLeftClick	Source/D2Client/UI/Inv	sourcemap	155	155	0	1.000	MATCH	31 refs unverified	501	0
 00492510	0049276b	D2Client::UI::Inv::INPUT_StashLeftClick	Source/D2Client/UI/Inv	sourcemap	187	187	0	1.000	MATCH	35 refs unverified	603	0
@@ -4160,7 +4160,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004a0b30	004a0d15	D2Client::UI::Text::TEXT_DrawMonsterHoverText	Source/D2Client/UI/Text	sourcemap	145	145	0	1.000	MATCH	5 refs unverified	485	0
 004a0d20	004a0e6d	D2Client::UI::Text::TEXT_DrawObjectHoverText	Source/D2Client/UI/Text	sourcemap	103	103	0	1.000	MATCH	5 refs unverified	333	0
 004a0e70	004a10d1	D2Client::UI::Text::TEXT_DrawMessageLogAndOverhead	Source/D2Client/UI/Text	sourcemap	167	167	0	0.994	MATCH	40 refs unverified	609	0
-004a10e0	004a1311	D2Client::UI::Text::TEXT_ShowNpcDialog	Source/D2Client/UI/Text	sourcemap	152	146	0	0.886	OUR-6		528	12
+004a10e0	004a1311	D2Client::UI::Text::TEXT_ShowNpcDialog	Source/D2Client/UI/Text	sourcemap	152	152	0	0.993	MATCH	37 refs unverified	561	0
 004a1320	004a1501	D2Client::UI::Text::TEXT_ShowScrollingText	Source/D2Client/UI/Text	sourcemap	130	130	0	0.992	MATCH	31 refs unverified	481	0
 004a1510	004a1600	D2Client::UI::Text::TEXT_ShowStaticTextPopup	Source/D2Client/UI/Text	sourcemap	67	67	0	1.000	MATCH	10 refs unverified	240	0
 004a1600	004a1721	D2Client::UI::Text::TEXT_HandleOverheadTextPacket	Source/D2Client/UI/Text	sourcemap	100	100	0	1.000	MATCH	9 refs unverified	289	0
@@ -11743,7 +11743,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060bd90	0060bdad	D2CMP::SRC::Codec::CODEC_RemapBytes	Source/D2CMP/Src/Codec	exact	12	12	0	1.000	MATCH		29	0
 0060bdb0	0060bf14	D2CMP::SRC::Codec::CODEC_EncodeRLE	Source/D2CMP/Src/Codec	sourcemap	129	129	0	1.000	MATCH	1 refs unverified	356	0
 0060bf20	0060bfee	D2CMP::SRC::Codec::CODEC_LoadPaletteFromFile	Source/D2CMP/Src/Codec	sourcemap	82	82	0	1.000	MATCH		206	0
-0060bff0	0060cd24	D2CMP::SRC::Codec::CODEC_DecompressAllFrames	Source/D2CMP/Src/Codec	sourcemap	891	890	0	0.989	OUR-1		3343	13
+0060bff0	0060cd24	D2CMP::SRC::Codec::CODEC_DecompressAllFrames	Source/D2CMP/Src/Codec	sourcemap	891	891	5	0.994	INSN_MATCH	53 refs unverified	3362	3
 0060cd30	0060cd4c	D2CMP::SRC::CelCmp::GFX_InitGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	28	0
 0060cd50	0060cd6b	D2CMP::SRC::CelCmp::GFX_DestroyGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 0060cd70	0060cdad	D2CMP::SRC::FindTiles::FINDTILE_ComputeHash	Source/D2CMP/Src/FindTiles	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	61	0
@@ -12690,7 +12690,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00634260	006342ac	D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetLine	Source/D2Common/DataTbls/ItemTbls	sourcemap	25	25	0	0.960	MATCH	3 refs unverified	76	0
 006342b0	00634d8e	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_uniqueitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	422	422	0	0.998	MATCH	11 refs unverified	2782	0
 00634d90	00634db2	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeUniqueItems	Source/D2Common/DataTbls/ItemTbls	sourcemap	8	8	0	1.000	MATCH	3 refs unverified	34	0
-00634dc0	00636726	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_setitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	923	923	97	0.896	INSN_MATCH	4 refs differ; 19 refs unverified	5949	548
+00634dc0	00636726	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_setitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	923	923	60	0.933	INSN_MATCH	2 refs differ; 20 refs unverified	6145	357
 00636730	0063676b	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeSetsAndSetItems	Source/D2Common/DataTbls/ItemTbls	sourcemap	16	16	0	1.000	MATCH	6 refs unverified	59	0
 00636770	00636aff	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_qualityitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	167	167	0	1.000	MATCH	9 refs unverified	911	0
 00636b00	00636b0c	D2Common::DATATBLS::ItemTbls::DATATBLS_UnloadQualityItemsTxt	Source/D2Common/DataTbls/ItemTbls	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
@@ -13136,7 +13136,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00647b20	00647bbf	D2Common::Skills::SKILL_AdjustSkillLevelBonus	Source/D2Common/Skills/Skills	sourcemap	65	65	0	1.000	MATCH		159	0
 00647bc0	00647cf8	D2Common::Skills::SKILL_CalcMinDamage	Source/D2Common/Skills/Skills	sourcemap	118	118	0	1.000	MATCH	2 refs unverified	312	0
 00647d00	00647df8	D2Common::Skills::SKILL_CalcMaxDamage	Source/D2Common/Skills/Skills	sourcemap	92	92	0	1.000	MATCH	2 refs unverified	248	0
-00647e00	00647ed1	D2Common::Skills::SKILL_GetPassiveElementCalc	Source/D2Common/Skills/Skills	sourcemap	77	107	0	0.326	OUR+30		81	42
+00647e00	00647ed1	D2Common::Skills::SKILL_GetPassiveElementCalc	Source/D2Common/Skills/Skills	sourcemap	77	77	0	1.000	MATCH	1 refs unverified	209	0
 00647ee0	00647fa7	D2Common::Skills::STRUCT_FillSkillsList	Source/D2Common/Skills/Skills	sourcemap	70	70	0	1.000	MATCH	2 refs unverified	199	0
 00647fb0	00648018	D2Common::PATH::Path::PATH_CheckPathPointsInRoom	Source/D2Common/Path/Path	sourcemap	47	47	0	1.000	MATCH		104	0
 00648020	00648046	D2Common::PATH::Path::PATH_GetTargetCoordinates	Source/D2Common/Path/Path	sourcemap	13	13	0	1.000	MATCH	2 refs unverified	38	0
