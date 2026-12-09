@@ -284,19 +284,19 @@ uint16_t __stdcall ITEMMOD_RollMagicAffixLegacy(D2UnitStrc * pUnit, int32_t bSpa
       if (nForcedAffix > 0) {
         nForcedAffix += nBaseIndex;
         if (nForcedAffix > 0) {
-          int i;
-          for (i = 0; i < nCandidates; i++) {
-            if (aCandidates[i].nAffixIndex == nForcedAffix - 1) {
-              nAffixIndex = aCandidates[i].nAffixIndex;
-              pCandidate = &aCandidates[i];
-              break;
+          // codegen-chosen: a found candidate leaves the search through a goto past the not-found reset, as the original lays it out.
+          for (int i = 0; i < nCandidates; i++) {
+            D2MagicAffixCandidateStrc* pCurrent = &aCandidates[i];
+            if (pCurrent->nAffixIndex == nForcedAffix - 1) {
+              nAffixIndex = pCurrent->nAffixIndex;
+              pCandidate = pCurrent;
+              goto ApplyStats;
             }
           }
-          if (i >= nCandidates) {
-            nAffixIndex = -1;
-          }
+          nAffixIndex = -1;
         }
       }
+ApplyStats:
       if (bApplyStats) {
         D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pUnit, pCandidate->pAffixTxt, 0, 0);
       }
