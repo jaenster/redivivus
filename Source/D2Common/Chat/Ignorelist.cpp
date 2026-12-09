@@ -1212,9 +1212,14 @@ void __thiscall SetCount_Unreferenced(TSGrowableArray<TSExplicitList<MappingEntr
     pThis->SetCount(nCount);
 }
 
+// The first element a list link points at, or 0 when it points at the terminator.
+template<class T> static D2_FORCEINLINE intptr_t IGNORELIST_FirstEntry(TSLink<T>* pLink) {
+    char* const pFirst = pLink->m_next <= 0 ? nullptr : (char*)pLink->m_next;
+    return (intptr_t)pFirst;
+}
+
 // Check load factor and rehash the string entry hash table if chain length exceeds threshold
 template<> __attribute__((noinline)) inline int32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
-    TSLink<::StringEntryNode>* pTVar1;
     if (this->nSlotMask >= 0x3ff) {
       return 0;
     }
@@ -1224,32 +1229,22 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<StringEntryNode,
       this->nFullnessIndicator = 0;
     }
 
-    intptr_t uEntry = this->tSlotListArray.m_data[nSlot].m_terminator.m_next;
-    uEntry = uEntry <= 0 ? 0 : uEntry;
-    while (true) {
-      TSExplicitList<::StringEntryNode, -572662307>* pChainLink;
-      if (uEntry <= 0) {
-        return 0;
-      }
-
+    // codegen-chosen: the slot array read through a reference and the first entry through an inline helper
+    TSExplicitList<::StringEntryNode, -572662307>* const& pSlots = this->tSlotListArray.m_data;
+    for (intptr_t uEntry = IGNORELIST_FirstEntry(&pSlots[nSlot].m_terminator); uEntry > 0; ) {
       this->nFullnessIndicator++;
       if (this->nFullnessIndicator > 0xd) {
-        break;
+        this->nFullnessIndicator = 0;
+        this->GrowListArray();
+        return 1;
       }
 
-      pChainLink = this->tSlotListArray.m_data + nSlot;
-      if (uEntry) {
-        pTVar1 = (TSLink<::StringEntryNode>*)(pChainLink->m_linkoffset + uEntry);
-      } else {
-        pTVar1 = &pChainLink->m_terminator;
-      }
-
-      uEntry = pTVar1->m_next;
+      TSExplicitList<::StringEntryNode, -572662307>* pChainLink = &pSlots[nSlot];
+      TSLink<::StringEntryNode>* pLink = uEntry ? (TSLink<::StringEntryNode>*)(pChainLink->m_linkoffset + uEntry) : &pChainLink->m_terminator;
+      uEntry = pLink->m_next;
     }
 
-    this->nFullnessIndicator = 0;
-    this->GrowListArray();
-    return 1;
+    return 0;
 }
 
 // [override: patch]
@@ -1442,7 +1437,6 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::New(u
 
 // Check load factor and rehash the mapping entry hash table if chain length exceeds threshold
 template<> __attribute__((noinline)) inline int32_t TSHashTable<MappingEntryNode, HASHKEY_STRI>::MonitorFullness(uint32_t nSlot) {
-    TSLink<::MappingEntryNode>* pTVar1;
     if (this->nSlotMask >= 0x3ff) {
       return 0;
     }
@@ -1452,32 +1446,22 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<MappingEntryNode
       this->nFullnessIndicator = 0;
     }
 
-    intptr_t nChainLen = this->tSlotListArray.m_data[nSlot].m_terminator.m_next;
-    nChainLen = nChainLen <= 0 ? 0 : nChainLen;
-    while (true) {
-      TSExplicitList<::MappingEntryNode, -572662307>* pNode;
-      if (nChainLen <= 0) {
-        return 0;
-      }
-
+    // codegen-chosen: the slot array read through a reference and the first entry through an inline helper
+    TSExplicitList<::MappingEntryNode, -572662307>* const& pSlots = this->tSlotListArray.m_data;
+    for (intptr_t uEntry = IGNORELIST_FirstEntry(&pSlots[nSlot].m_terminator); uEntry > 0; ) {
       this->nFullnessIndicator++;
       if (this->nFullnessIndicator > 0xd) {
-        break;
+        this->nFullnessIndicator = 0;
+        this->GrowListArray();
+        return 1;
       }
 
-      pNode = this->tSlotListArray.m_data + nSlot;
-      if (nChainLen) {
-        pTVar1 = (TSLink<::MappingEntryNode>*)(pNode->m_linkoffset + nChainLen);
-      } else {
-        pTVar1 = &pNode->m_terminator;
-      }
-
-      nChainLen = pTVar1->m_next;
+      TSExplicitList<::MappingEntryNode, -572662307>* pChainLink = &pSlots[nSlot];
+      TSLink<::MappingEntryNode>* pLink = uEntry ? (TSLink<::MappingEntryNode>*)(pChainLink->m_linkoffset + uEntry) : &pChainLink->m_terminator;
+      uEntry = pLink->m_next;
     }
 
-    this->nFullnessIndicator = 0;
-    this->GrowListArray();
-    return 1;
+    return 0;
 }
 
 
