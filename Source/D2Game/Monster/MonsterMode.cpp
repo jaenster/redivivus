@@ -139,6 +139,7 @@
 #include "Source/D2Game/Quests/Quests/Quest40.h"
 #include "Redivivus/Lua/d2_lua_hooks.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Game/GameType.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1085,7 +1086,7 @@ BOOL __fastcall MONMODE_StartNeutral(::SGAMEDATA * pGame, D2ModeChangeStrc * pMo
     if (!pDVar1) {
       return 1;
     }
-    if (pGame->nGameType == SGAMETYPE_BNET_HOST && pGame->eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (GAME_IsSinglePlayer(pGame)) {
       nAiDelay = pDVar1->aidel[0];
     } else {
       nAiDelay = pDVar1->aidel[pGame->nDifficulty];

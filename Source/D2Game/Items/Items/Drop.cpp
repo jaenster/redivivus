@@ -28,6 +28,7 @@
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Game/GameType.h"
 
 // The clamps use the Windows SDK min/max macros, as windef.h defines them for VC8.
 #ifndef min
@@ -502,7 +503,7 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
         D2UniqueItemsTxt* pRecord = &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nUniqueIdx];
         if ((uint16_t)pRecord->version < 100
             && Fog::BitBuffer::gadwBitMasks[0] & pRecord->aFlagBytes[0]
-            && (pGame->nGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER || !(Fog::BitBuffer::gadwBitMasks[3] & pRecord->aFlagBytes[0]))
+            && (!GAME_IsSinglePlayer(pGame) || !(Fog::BitBuffer::gadwBitMasks[3] & pRecord->aFlagBytes[0]))
             && pItemsTxt->dwCode == pRecord->dwItemCode
             && (!ITEM_CheckUniqueBitmask(nUniqueIdx, pGame) || pItemsTxt->bQuest)) {
           D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, nUniqueIdx);
@@ -525,7 +526,7 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
       if (!(Fog::BitBuffer::gadwBitMasks[0] & pUniqueItemsTxt->aFlagBytes[0]) || pItemsTxt->dwCode != pUniqueItemsTxt->dwItemCode) {
         continue;
       }
-      if (pGame->nGameType == SGAMETYPE_BNET_HOST && pGame->eGameType == GAMETYPE_SINGLEPLAYER && Fog::BitBuffer::gadwBitMasks[3] & pUniqueItemsTxt->aFlagBytes[0]) {
+      if (GAME_IsSinglePlayer(pGame) && Fog::BitBuffer::gadwBitMasks[3] & pUniqueItemsTxt->aFlagBytes[0]) {
         continue;
       }
       if (pUniqueItemsTxt->lvl > D2Common::ITEMS::Items::ITEM_GetItemData_nItemLevel(pUnit)) {

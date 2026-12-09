@@ -34,6 +34,7 @@
 #include "Source/D2Game/Ai/AiGeneral.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Game/GameType.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -418,7 +419,7 @@ void __fastcall SUNITDMG_StatExpireCallback_ResumeAI(D2UnitStrc * pUnit, eD2Stat
         return;
       }
       int32_t nAIResumeDelay;
-      if (pGame->nGameType == SGAMETYPE_BNET_HOST && pGame->eGameType == GAMETYPE_SINGLEPLAYER) {
+      if (GAME_IsSinglePlayer(pGame)) {
         nAIResumeDelay = pMonStatsTxt->aidel[0];
       } else {
         nAIResumeDelay = pMonStatsTxt->aidel[pGame->nDifficulty];

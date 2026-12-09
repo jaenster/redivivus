@@ -152,6 +152,7 @@
 #include "Source/Fog/Src/Safesock.h"
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Game/GameType.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -1422,7 +1423,7 @@ void __fastcall MONUMOD_ApplyGhostly(D2UnitStrc * pUnit, int32_t nIndex, BOOL bU
     MONUMOD_ApplyChampionStats(pUnit, nIndex, bUnknown);
     int nDifficulty = min(max(pGame->nDifficulty, 0), 2);
     int nLvlDmgBase;
-    if (pGame->nGameType == SGAMETYPE_BNET_HOST && pGame->eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (GAME_IsSinglePlayer(pGame)) {
       nLvlDmgBase = 0;
     } else {
       nLvlDmgBase = 1;
@@ -1826,9 +1827,7 @@ void __fastcall ExtraFast(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
 // Leaves the handler when the level has no monlvl.txt row.
 #define UMOD_ENCHANT_DAMAGE(pGame, pUnit, bUnique, nDifficulty, bIsMultiplayer, nLevel, nMinDamage, nMaxDamage) \
     nDifficulty = min(max((pGame)->nDifficulty, 0), 2); \
-    if ((pGame)->nGameType != SGAMETYPE_BNET_HOST || (bIsMultiplayer = 0 , (pGame)->eGameType != GAMETYPE_SINGLEPLAYER)) { \
-      bIsMultiplayer = 1; \
-    } \
+    bIsMultiplayer = !GAME_IsSinglePlayer(pGame); \
     nLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0); \
     nLevel = min(max(nLevel, 1), D2Common::ITEMS::Items::sgptDataTable->nTxtMonLvlSize - 1); \
     { \
@@ -2062,7 +2061,7 @@ static void __stdcall MONSTER_SetElementalDamageFromLevel(D2UnitStrc * pUnit, eD
 
     const int nDifficulty = min(max(pGame->nDifficulty, 0), 2);
     int nLvlDmgBase;
-    if (pGame->nGameType == SGAMETYPE_BNET_HOST && pGame->eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (GAME_IsSinglePlayer(pGame)) {
       nLvlDmgBase = 0;
     } else {
       nLvlDmgBase = 1;
@@ -2206,9 +2205,7 @@ void __fastcall MONSTER_CorpseExplode(::SGAMEDATA * pGame, D2UnitStrc * pUnit, u
     if (!pCorpseMissile) {
       return;
     }
-    if (pGame->nGameType != SGAMETYPE_BNET_HOST || (bIsMultiplayer = 0 , pGame->eGameType != GAMETYPE_SINGLEPLAYER)) {
-      bIsMultiplayer = 1;
-    }
+    bIsMultiplayer = !GAME_IsSinglePlayer(pGame);
 
     memset(&sMonStats, 0, sizeof(sMonStats));
     int32_t nMonStatsId = UnitGetClass(pUnit);
@@ -3160,9 +3157,7 @@ void __fastcall MONSTER_SuicideExplosion(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 
     int nDifficulty = (int)pGame->nDifficulty;
     int nExplodeType = (int)pMonStatsTxt->aip[0][nDifficulty];
-    if (pGame->nGameType != SGAMETYPE_BNET_HOST || (bIsMultiplayer = 0 , pGame->eGameType != GAMETYPE_SINGLEPLAYER)) {
-      bIsMultiplayer = 1;
-    }
+    bIsMultiplayer = !GAME_IsSinglePlayer(pGame);
 
     memset(&sMonStats, 0, sizeof(sMonStats));
     if (!pUnit) {
@@ -3780,7 +3775,7 @@ void __fastcall MONSTER_RecalculateCombatStats(D2UnitStrc * pUnit, int32_t eMode
     D2Common::Stats::StatsEx::STATLIST_RemoveAllStats(pStatList);
     ::SGAMEDATA* pGame = UNIT::SUnit::GetGamePointer(pUnit);
     int32_t nDifficulty = pGame->nDifficulty;
-    int32_t bMultiplayer = pGame->nGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER;
+    int32_t bMultiplayer = !GAME_IsSinglePlayer(pGame);
     int32_t nPlayerBonus = 0;
     if (!D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit)) {
       int32_t nPlayerCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_monster_playercount, 0);

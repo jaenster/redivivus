@@ -31,6 +31,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Game/GameType.h"
 
 using ::D2Common::Units::GetTypeInline;
 
@@ -1128,7 +1129,7 @@ BOOL __fastcall SKILLS_SetSummonBaseStats(::SGAMEDATA * pGame, D2UnitStrc * pOwn
 
     uint32_t nDifficultyIndex = (pGame->nDifficulty > 0 ? pGame->nDifficulty : 0) < 2 ? (pGame->nDifficulty > 0 ? pGame->nDifficulty : 0) : 2;
     int nExpansion;
-    if (pGame->nGameType == SGAMETYPE_BNET_HOST && pGame->eGameType == GAMETYPE_SINGLEPLAYER) {
+    if (GAME_IsSinglePlayer(pGame)) {
       nExpansion = 0;
     } else {
       nExpansion = 1;
@@ -1260,7 +1261,7 @@ BOOL __fastcall Skills_SrvDoFunc_055_CorpseExplosion(::SGAMEDATA * pGame, D2Unit
     int nLife = D2Common::Stats::StatsEx::SERVER_GetUnitStat(pCorpseTarget, UNITSTAT_maxhp, 0);
     if ((!pCorpseTarget ? UNIT_COUNT : UnitGetType(pCorpseTarget)) == UNIT_MONSTER) {
       int nGameType;
-      if (pGame->nGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER) {
+      if (!GAME_IsSinglePlayer(pGame)) {
         nGameType = 1;
       } else {
         nGameType = 0;
@@ -1515,9 +1516,7 @@ BOOL __fastcall Skills_SrvDoFunc_058_ReviveCorpseCheck(::SGAMEDATA * pGame, D2Un
 
     SKILLNEC_ApplyBloodCost(pGame, local_c, eSkill, nSkillLvl);
     SKILLNEC_ReviveCorpse(pGame, pTarget);
-    if (pGame->nGameType != SGAMETYPE_BNET_HOST || (local_14 = 0 , pGame->eGameType != GAMETYPE_SINGLEPLAYER)) {
-      local_14 = 1;
-    }
+    local_14 = !GAME_IsSinglePlayer(pGame);
 
     memset(&local_4c, 0, sizeof(local_4c));
     int32_t iVar3 = UnitGetClass(pTarget);

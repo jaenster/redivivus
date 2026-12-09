@@ -27,6 +27,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Game/Game/GameType.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -1097,7 +1098,7 @@ static void __stdcall CUBE_MatchAndExecuteRecipe(::SGAMEDATA * pGame, D2UnitStrc
 
       if ((pRecipe->nEnabled || gbCubeAllowDisabledRecipes)
           && (pGame->bExpansion || pRecipe->wVersion < 100)
-          && (pGame->nGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER || !pRecipe->nLadder)
+          && (!GAME_IsSinglePlayer(pGame) || !pRecipe->nLadder)
           && pRecipe->nMinDiff <= pGame->nDifficulty
           && (pRecipe->nClass == 0xff || pRecipe->nClass == D2Common::Units::GetClassId(pPlayer))
           && pRecipe->nNumInputs == nCubeItemCount) {
