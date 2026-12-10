@@ -28,7 +28,6 @@ namespace Storm::Source::SBig { constexpr auto d2lua_ov_TSGrowableArray_UcAlt_Ca
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_TSGrowableArray_UcAlt_RoundToChunk = &TSGrowableArray_UcAlt_RoundToChunk; static int d2lua_ovid_TSGrowableArray_UcAlt_RoundToChunk = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_Unreferenced_004212a0 = &Unreferenced_004212a0; static int d2lua_ovid_Unreferenced_004212a0 = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_Unreferenced_004212c0 = &Unreferenced_004212c0; static int d2lua_ovid_Unreferenced_004212c0 = -1; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_SBIG_BigBuffer_GetWord = &SBIG_BigBuffer_GetWord; static int d2lua_ovid_SBIG_BigBuffer_GetWord = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_BigBuffer_Compare = &BigBuffer_Compare; static int d2lua_ovid_BigBuffer_Compare = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_SBIG_BigBuffer_FindHighestBit = &SBIG_BigBuffer_FindHighestBit; static int d2lua_ovid_SBIG_BigBuffer_FindHighestBit = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_SBIG_BigBuffer_IsLowestBitClear = &SBIG_BigBuffer_IsLowestBitClear; static int d2lua_ovid_SBIG_BigBuffer_IsLowestBitClear = -1; }
@@ -134,7 +133,6 @@ namespace Storm::Source::SBig { constexpr auto d2lua_ov_SBigXor = &SBigXor; stat
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_SBIG_CopyBigNumToTemp = &SBIG_CopyBigNumToTemp; static int d2lua_ovid_SBIG_CopyBigNumToTemp = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_BigBuffer_Div = &BigBuffer_Div; static int d2lua_ovid_BigBuffer_Div = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_BigBuffer_Gcd = &BigBuffer_Gcd; static int d2lua_ovid_BigBuffer_Gcd = -1; }
-namespace Storm::Source::SBig { constexpr auto d2lua_ov_BigBuffer_Mul = &BigBuffer_Mul; static int d2lua_ovid_BigBuffer_Mul = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_BigBuffer_MulMod = &BigBuffer_MulMod; static int d2lua_ovid_BigBuffer_MulMod = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_BigBuffer_Pow = &BigBuffer_Pow; static int d2lua_ovid_BigBuffer_Pow = -1; }
 namespace Storm::Source::SBig { constexpr auto d2lua_ov_BigBuffer_Rand = &BigBuffer_Rand; static int d2lua_ovid_BigBuffer_Rand = -1; }
@@ -188,7 +186,6 @@ D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_UcAlt_CalcChunkSize", ::Storm:
 D2LUA_OV_CHECK("Storm.Source.SBig.TSGrowableArray_UcAlt_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_TSGrowableArray_UcAlt_RoundToChunk, "nnn");
 D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_004212a0", ::Storm::Source::SBig::d2lua_ov_Unreferenced_004212a0, "vpp");
 D2LUA_OV_CHECK("Storm.Source.SBig.Unreferenced_004212c0", ::Storm::Source::SBig::d2lua_ov_Unreferenced_004212c0, "vpp");
-D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_GetWord", ::Storm::Source::SBig::d2lua_ov_SBIG_BigBuffer_GetWord, "npn");
 D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Compare", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Compare, "npp");
 D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_FindHighestBit", ::Storm::Source::SBig::d2lua_ov_SBIG_BigBuffer_FindHighestBit, "np");
 D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClear", ::Storm::Source::SBig::d2lua_ov_SBIG_BigBuffer_IsLowestBitClear, "np");
@@ -294,7 +291,6 @@ D2LUA_OV_CHECK("Storm.Source.SBig.SBigXor", ::Storm::Source::SBig::d2lua_ov_SBig
 D2LUA_OV_CHECK("Storm.Source.SBig.SBIG_CopyBigNumToTemp", ::Storm::Source::SBig::d2lua_ov_SBIG_CopyBigNumToTemp, "vppp");
 D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Div", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Div, "vppppp");
 D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Gcd", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Gcd, "vpppp");
-D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Mul", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Mul, "vpppp");
 D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_MulMod", ::Storm::Source::SBig::d2lua_ov_BigBuffer_MulMod, "vppppp");
 D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Pow", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Pow, "vppnp");
 D2LUA_OV_CHECK("Storm.Source.SBig.BigBuffer_Rand", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Rand, "vpppp");
@@ -349,7 +345,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_TSGrowableArray_UcAlt_RoundToChunk, "Storm.Source.SBig.TSGrowableArray_UcAlt_RoundToChunk", ::Storm::Source::SBig::d2lua_ov_TSGrowableArray_UcAlt_RoundToChunk, 6, "nnn", ""),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_Unreferenced_004212a0, "Storm.Source.SBig.Unreferenced_004212a0", ::Storm::Source::SBig::d2lua_ov_Unreferenced_004212a0, 6, "vpp", "uint32_t|uint32_t"),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_Unreferenced_004212c0, "Storm.Source.SBig.Unreferenced_004212c0", ::Storm::Source::SBig::d2lua_ov_Unreferenced_004212c0, 6, "vpp", "uint8_t|uint8_t"),
-    D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_SBIG_BigBuffer_GetWord, "Storm.Source.SBig.SBIG_BigBuffer_GetWord", ::Storm::Source::SBig::d2lua_ov_SBIG_BigBuffer_GetWord, 6, "npn", "BigBuffer"),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_BigBuffer_Compare, "Storm.Source.SBig.BigBuffer_Compare", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Compare, 6, "npp", "BigBuffer|BigBuffer"),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_SBIG_BigBuffer_FindHighestBit, "Storm.Source.SBig.SBIG_BigBuffer_FindHighestBit", ::Storm::Source::SBig::d2lua_ov_SBIG_BigBuffer_FindHighestBit, 6, "np", "BigBuffer"),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_SBIG_BigBuffer_IsLowestBitClear, "Storm.Source.SBig.SBIG_BigBuffer_IsLowestBitClear", ::Storm::Source::SBig::d2lua_ov_SBIG_BigBuffer_IsLowestBitClear, 6, "np", "BigBuffer"),
@@ -455,7 +450,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_SBIG_CopyBigNumToTemp, "Storm.Source.SBig.SBIG_CopyBigNumToTemp", ::Storm::Source::SBig::d2lua_ov_SBIG_CopyBigNumToTemp, 6, "vppp", "BigStack|BigBuffer|BigBuffer"),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_BigBuffer_Div, "Storm.Source.SBig.BigBuffer_Div", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Div, 6, "vppppp", "BigBuffer|BigBuffer|BigBuffer|BigStack|BigBuffer"),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_BigBuffer_Gcd, "Storm.Source.SBig.BigBuffer_Gcd", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Gcd, 6, "vpppp", "BigBuffer|BigStack|BigBuffer|BigBuffer"),
-    D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_BigBuffer_Mul, "Storm.Source.SBig.BigBuffer_Mul", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Mul, 6, "vpppp", "BigBuffer|BigBuffer|BigBuffer|BigStack"),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_BigBuffer_MulMod, "Storm.Source.SBig.BigBuffer_MulMod", ::Storm::Source::SBig::d2lua_ov_BigBuffer_MulMod, 6, "vppppp", "BigBuffer|BigBuffer|BigBuffer|BigBuffer|BigStack"),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_BigBuffer_Pow, "Storm.Source.SBig.BigBuffer_Pow", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Pow, 6, "vppnp", "BigBuffer|BigBuffer|BigStack"),
     D2LUA_OV(::Storm::Source::SBig::d2lua_ovid_BigBuffer_Rand, "Storm.Source.SBig.BigBuffer_Rand", ::Storm::Source::SBig::d2lua_ov_BigBuffer_Rand, 6, "vpppp", "BigBuffer|BigBuffer|BigBuffer|BigStack"),
