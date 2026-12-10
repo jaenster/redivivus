@@ -16,9 +16,7 @@ source paths show where the binaries record them (for example `D2Game/Quests/`, 
 |`Source/globals/`|the game's global data, generated|
 |`3rdparty/crashy/`|the crash-report library, generated|
 |`Redivivus/`|hand-written support code: the host glue, tracing, the crash handler|
-|`Redivivus/Lua/`|the mod host and its runtime, built with `-DREDIVIVUS_MODS=ON` (`Redivivus/Lua/README.md`)|
 |`3rdparty/libbacktrace/`, `3rdparty/implibs/`|vendored code and the import-library definitions|
-|`3rdparty/luajit/`|LuaJIT 2.1, vendored unmodified for the mod host (`3rdparty/luajit/PROVENANCE`)|
 |`tools/MoPaq/`|Blizzard's Mopaq-API (the MPQ writer) as the 2003 patcher links it, built with `-DREDIVIVUS_TOOLS=ON` (`tools/MoPaq/README.md` lists every revision in the tree)|
 |`tools/MoPaq2024/`, `tools/Signature/`|the 2024 MPQ tools, their Mopaq-API and the map signer, built with `-DREDIVIVUS_TOOLS=ON` against the tree's Storm|
 |`tools/compat/`|ours: the tree's 1.14d Storm built once for the tools, and `storm114`, the one layer that sees its headers|
