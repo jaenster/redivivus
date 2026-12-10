@@ -564,49 +564,33 @@ template<> inline void __thiscall TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::
 
 // @blizzard TSHashTableReuse<SGAMEDATA,HASHKEY_NONE,0>::InternalNew (STORM.H)
 template<> inline ::SGAMEDATA * __thiscall TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::InternalNew(TSHashTableReuse<::SGAMEDATA, HASHKEY_NONE, 0>* pThis, TSExplicitList<::SGAMEDATA, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    TSLink<::SGAMEDATA>* ppSlot;
-    ::SGAMEDATA* pGame = (::SGAMEDATA*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::SGAMEDATA), D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, dwFlags | 8);
-    if (pGame) {
-      pGame->m_linktoslot.m_prevlink = 0;
-      pGame->m_linktoslot.m_next = 0;
-      pGame->m_linktofull.m_prevlink = 0;
-      pGame->m_linktofull.m_next = 0;
-#if (defined(_WIN64) || defined(__LP64__))
-      ppSlot = (TSLink<::SGAMEDATA>*)((char*)pGame + pList->m_linkoffset);
-#else
-      ppSlot = (TSLink<::SGAMEDATA>*)(pGame->szGameName + (pList->m_linkoffset - 0x2a));
-#endif
+    // codegen-chosen: written as TSHashTable's InternalNew, whose code the original repeats here
+    ::SGAMEDATA* pAlloc = (::SGAMEDATA*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::SGAMEDATA), D2Client::GAME::Game::s___AUSGAMEDATA___0070f56c, -2, dwFlags | 8);
+    ::SGAMEDATA* pGame;
+    if (pAlloc) {
+      pAlloc->m_linktoslot.m_prevlink = 0;
+      pAlloc->m_linktoslot.m_next = 0;
+      pAlloc->m_linktofull.m_prevlink = 0;
+      pAlloc->m_linktofull.m_next = 0;
+      pGame = pAlloc;
     } else {
       pGame = 0;
-      ppSlot = &pList->m_terminator;
     }
 
-    TSLink<::SGAMEDATA>* pExisting = ppSlot->m_prevlink;
-    if (pExisting) {
-      char* pPrevLink;
-      pPrevLink = (char*)D2_StormNextLink(ppSlot, -1);
-      *(TSLink<::SGAMEDATA>**)pPrevLink = (TSLink<::SGAMEDATA>*)pExisting;
+    TSLink<::SGAMEDATA>* ppSlot = pGame ? (TSLink<::SGAMEDATA>*)((intptr_t)pGame + pList->m_linkoffset) : &pList->m_terminator;
+
+    if (ppSlot->m_prevlink) {
+      *(TSLink<::SGAMEDATA>**)D2_StormNextLink(ppSlot, -1) = ppSlot->m_prevlink;
       ppSlot->m_prevlink->m_next = ppSlot->m_next;
       ppSlot->m_prevlink = 0;
       ppSlot->m_next = 0;
     }
 
-    pExisting = &pList->m_terminator;
-    ppSlot->m_prevlink = pExisting;
-    ppSlot->m_next = pList->m_terminator.m_next;
-    intptr_t pTailLink2 = pList->m_terminator.m_next;
-    intptr_t pHeadOffset = pList->m_linkoffset;
-    if (pTailLink2 < 0) {
-      *(TSLink<::SGAMEDATA>**)~pTailLink2 = (TSLink<::SGAMEDATA>*)ppSlot;
-    } else {
-      if (pHeadOffset < 0) {
-        pHeadOffset = (intptr_t)pExisting - pExisting->m_prevlink->m_next;
-      }
-
-      *(TSLink<::SGAMEDATA>**)(pTailLink2 + pHeadOffset) = (TSLink<::SGAMEDATA>*)ppSlot;
-    }
-
-    pExisting->m_next = (intptr_t)pGame;
+    TSLink<::SGAMEDATA>* pTerminator = &pList->m_terminator;
+    ppSlot->m_prevlink = pTerminator;
+    ppSlot->m_next = pTerminator->m_next;
+    *(TSLink<::SGAMEDATA>**)D2_StormNextLink(pTerminator, pList->m_linkoffset) = ppSlot;
+    pTerminator->m_next = (intptr_t)pGame;
     return pGame;
 }
 
