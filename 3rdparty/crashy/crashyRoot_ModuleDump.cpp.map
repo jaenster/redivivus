@@ -101,11 +101,41 @@
       ]
     },
     {
+      "name": "DEBUG_EnumerateModulesViaPsapi",
+      "address": "00404c60",
+      "lines": [
+        {
+          "line": 95,
+          "address": "00404c60"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_EnumerateModulesViaPsapi",
+        "DEBUG_AddModuleToList",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "WCHAR",
+        "pfnEnumProcessModules",
+        "pfnGetModuleBaseNameW",
+        "pfnGetModuleInformation",
+        "uint32_t"
+      ],
+      "dh": "42d74364",
+      "paramStorage": [
+        [
+          "pModuleList",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "DEBUG_EnumerateModulesViaToolhelp32",
       "address": "00404dc0",
       "lines": [
         {
-          "line": 93,
+          "line": 138,
           "address": "00404dc0"
         }
       ],
@@ -131,7 +161,7 @@
       "address": "00404f20",
       "lines": [
         {
-          "line": 125,
+          "line": 170,
           "address": "00404f20"
         }
       ],

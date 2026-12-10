@@ -2380,36 +2380,6 @@
       ]
     },
     {
-      "name": "DEBUG_EnumerateModulesViaPsapi",
-      "address": "00404c60",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00404c60"
-        }
-      ],
-      "namespace": "Fog::Engine::Application",
-      "calledFunctions": [
-        "DEBUG_EnumerateModulesViaPsapi",
-        "DEBUG_AddModuleToList",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "WCHAR",
-        "pfnEnumProcessModules",
-        "pfnGetModuleBaseNameW",
-        "pfnGetModuleInformation",
-        "uint32_t"
-      ],
-      "dh": "42d74364",
-      "paramStorage": [
-        [
-          "pModuleList",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "DEBUG_EnumerateModulesViaPEB",
       "address": "00404e60",
       "lines": [
