@@ -181,5 +181,7 @@ static bool __stdcall DEBUG_EnumerateModules(int * pModuleList) {
 
     return bVar1;
 }
+// Keeps the unreferenced 00404f20 in the image, as the original has it.
+static void * keep_00404f20 = (0 ? (DEBUG_EnumerateModules(*(int * *)0), (void *)0) : (void *)0);
 }}} // namespace Fog::Engine::Application
 #endif
