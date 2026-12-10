@@ -15,7 +15,7 @@
 4	Source/Bnclient/SRP/SRP.cpp
 6	Source/Bnclient/grid.cpp
 1	Source/Bnclient/net_sid.cpp
-4	Source/D2CMP/Draw.cpp
+5	Source/D2CMP/Draw.cpp
 3	Source/D2CMP/Src/CelCmp.cpp
 2	Source/D2CMP/Src/Codec.cpp
 28	Source/D2CMP/Src/FastCmp.cpp
