@@ -146,11 +146,102 @@ taking a struct in ECX names that parameter for the struct (`pGame`), never `thi
 
 ## Functions
 
-- `MODULE_VerbObject`: an ALLCAPS module prefix, an underscore, then a PascalCase verb phrase:
-  `ITEMS_GetQuality`, `DRLGROOM_AddClientToRoom`.
-- Inside a namespace, no doubled tag: `Preset_InitGridsFromDS1File`, not
-  `Preset_DRLGPRESET_InitGridsFromDS1File`.
-- Packet handlers keep the opcode: `NET_D2GS_SERVER_Send_0x26_Chat`.
+The namespace a function sits in carries its module, so the name itself only says what the function
+does. `ITEMS_GetQuality` in `D2Common::Items` is `GetQuality`.
+
+**Names with evidence are kept letter for letter.** A name the 1.14d binary itself gives (an export,
+a log or assert string that names the function, RTTI), or that another build of the same code gives
+(DLL-era exports, the Mac and PowerPC builds, Storm's export table, matched debug symbols), keeps its
+casing, its underscores and its spelling mistakes (`AiTatics`, `sSCmd_NewMonsterEx`). Library code
+(zlib, PKWARE, the C and C++ runtime, the crash reporter) keeps the library's names, and
+compiler-made code (exception funclets, incremental-link thunks) keeps the compiler's. Constructors,
+destructors and operators follow C++. Every other name is ours, and the rules below apply to it.
+
+**Shape of our names:**
+
+- No module prefix and no underscore. Glued PascalCase.
+- Subject first when the subject is not what the namespace already says: `UnitGetType`,
+  `AutomapUpdatePartyNamesCallback` in the `D2Client` root. A leading tag that repeats the namespace is
+  dropped.
+- A run of capitals at the start is a module tag and becomes PascalCase (`DRLGActMisc` gives
+  `DrlgActMisc`). Acronyms stay upper case: `UI`, `NPC`, `MCP`, `SID`, `MPQ`, `CRC`, `DCC`, `COF` and
+  the like.
+- Storm's `S<Module>VerbNoun` form (`SFileOpenArchive`) only where Storm itself uses that name.
+- A file static starts with a lowercase `s` (`sFindTileAtPosition`), and only where the binary shows
+  it: the tree defines it `static` and the 1.14d database gives it a custom register convention. Storm
+  statics stay bare.
+- No variable markers on a function: no leading `fp`, `pfn` or `sz`.
+- Two numbers never touch: `GetUnitField0xa8And0x14`, `TimedSpecial1Every7To12s`.
+- Every word of the old name stays, apart from what these rules remove or replace.
+
+**One word per role.** The word is the one the developers use most in the names we have from them:
+
+|Role|Word|Not|
+|-|-|-|
+|prepare for use|`Init`|Initialize, Setup|
+|reserve memory|`Alloc`|Allocate|
+|build a usable object|`Create`|Make|
+|give back an object or memory|`Free`|Destroy, Cleanup, Release, Dealloc|
+|tear down a whole subsystem|`Shutdown`|Destroy, Cleanup, Deinit, Terminate|
+|work out a value|`Calc`|Calculate, Compute|
+|read a value that is there|`Get`|Fetch, Retrieve|
+|search that can fail|`Find`|Lookup, Locate, Search|
+|check a condition and act on it|`Check`|Validate, Verify|
+|advance one frame|`Update`|Tick|
+|draw to the screen|`Draw`|Render, Paint|
+|take from the wire|`Receive`|Recv, Rcv|
+|walk a list with a callback|`Enum`|Enumerate|
+|copy into new storage|`Duplicate`|Clone, Dup|
+|take a lock|`Lock`|Acquire|
+|handed to an API or a table|`Callback`|Cb|
+|the word for a function|`Func`|Fn, Function|
+
+A synonym is replaced only where it is the verb, not where the next word makes it a noun
+(`TickCount`, `LookupTable`). Names that mirror a Windows or C runtime call keep its words
+(`InitializeCriticalSection`, `DestroyWindow`). Storm keeps `Destroy`, which it uses itself. A unit,
+item, object, missile or game is taken out of the world, not freed, so its `Destroy` stays. These
+look alike but mean different things and each stays: `Free`, `Delete`, `Remove`, `Clear`, `Reset`,
+`Close`, `Unload`, `Kill`, `Shutdown`; `Create`, `Spawn`, `Build`, `Load`, `Open`; `Copy` and
+`Duplicate`; `Add`, `Insert`, `Append`, `Push`, `Link`, `Register`; `Proc`, `Callback`, `Handler`,
+`Handle`/`On`.
+
+**No bookkeeping in a name.** An address, an xref status (`Unref`, `Unused` as a label), `STUB`, a
+table slot number and a packet opcode go into Ghidra function tags (`unreferenced`, `unused`, `stub`,
+`static`, `table-slot`, `opcode`, `placeholder`, `collision`), with the values in a comment. When a
+name changes, the old qualified name is kept in a Ghidra bookmark of category `naming-old`.
+`Unused` stays where it is meaning (`FreeUnusedItems`).
+
+**Table functions** are named after their column, the slot number goes to the tag:
+
+|Table|Name|
+|-|-|
+|skills.txt|`SrvDoFunc<What>`, `SrvStFunc<What>`, `CltDoFunc<What>`, `CltStFunc<What>`|
+|missiles.txt|`SrvHitFunc<What>`, `CltHitFunc<What>`, `SrvDmgFunc<What>`, `CltDoFunc<What>`|
+|states.txt|`SetFunc<What>`, `RemFunc<What>`, `CltEventFunc<What>`, both columns `SetAndRemFunc<What>`|
+|objects.txt|`InitFunc<What>`, `OperateFunc<What>`, `PopulateFunc<What>`, `ClientFunc<What>`|
+|skill description lines|`DescLine<What>`|
+|AI list entries|`Init<Monster>`, `Think<Monster>`, `ThinkSecondary<Monster>`|
+|AI for-each and quest callbacks|`<What>Callback`|
+
+**Packets.** The opcode goes to the tag, the name says what the packet does: `SCmd<What>` for the
+client's handler of a game-server packet, `Send<What>` for a function that builds and sends one,
+`Receive<What>` for any other handler of an incoming packet, `Queue<What>` for one that puts a unit
+message on the unit's queue instead of sending it.
+
+**When nothing is left.** If the rules leave nothing, or only a description of the body (`NullSub`,
+`Return`), name the function from its own evidence: its decompile, callees, strings, the table it
+sits in, the packet it reads or writes, its neighbours in address order. If none of that settles
+it, it gets a placeholder rather than a guess: `Unknown<N>`, with the role in front where the role is
+known (`ReceiveUnknown<N>`, `SendUnknown<N>`, `InitFuncUnknown<N>`). `N` counts per namespace and
+role in address order, is never the slot number or opcode, and is never reused.
+
+**Collisions.** Every function that carries the same old name gets the same new name (the tree is
+renamed token by token). Two of our names that end up the same in one namespace are numbered `2`, `3`
+in address order, or `B`, `C` after a name that already ends in a number. A name that is also a type,
+a macro, or a Windows or C runtime function gets the namespace's last part in front as its subject
+(`D3DSubtileCacheSetPalette`). A Windows macro name is never allowed, and a Windows or C runtime
+function name is not allowed where the function's own source file calls that function unqualified,
+because the call would bind to ours.
 
 ## Types, fields, enums
 
