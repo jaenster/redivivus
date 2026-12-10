@@ -2244,30 +2244,17 @@ void __fastcall fpDrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nS
 
 void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, uint8_t nAlpha) {
     uint8_t* nBlendTableBase;
-    uint32_t nSkip;
-    uint32_t nClipRight;
-    uint8_t* pbClipSrc;
-    uint32_t nClipLeft;
-    uint8_t* pRowNext;
-    uint8_t* pDst;
-    uint8_t* pbRunEnd;
-    uint32_t nRunLen;
-    uint8_t bySkipCount;
-    int32_t nErrorLine = nScreenY;
     if (nAlpha >= 0xc0) {
-      nBlendTableBase = *gpPaletteBlendLookupTable;
+      nBlendTableBase = gpPaletteBlendLookupTable[0];
+    } else if (nAlpha >= 0x80) {
+      nBlendTableBase = gpPaletteBlendLookupTable[1];
+    } else if (nAlpha >= 0x40) {
+      nBlendTableBase = gpPaletteBlendLookupTable[2];
     } else {
-      if (nAlpha >= 0x80) {
-        nBlendTableBase = gpPaletteBlendLookupTable[1];
-      } else {
-        if (nAlpha < 0x40) {
-          return;
-        }
-
-        nBlendTableBase = gpPaletteBlendLookupTable[2];
-      }
+      return;
     }
-    if (!(nScreenY >= gnMinTileDrawY && nScreenY < gnTileClipYMin && nScreenX >= gnTileInnerClipXMin && nScreenX < gnTileInnerClipYMin)) {
+
+    if (nScreenY < gnMinTileDrawY || nScreenY >= gnTileClipYMin || nScreenX < gnTileInnerClipXMin || nScreenX >= gnTileInnerClipYMin) {
       return;
     }
     if (!pRenderSurfaceBuffer) {
@@ -2275,81 +2262,79 @@ void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int3
       exit(-1);
     }
 
-    uint8_t* pRowDst = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
+    uint8_t* pRowDst = gaYBufferRowOffsets[nScreenY + 0x20] + pRenderSurfaceBuffer + nScreenX;
+    uint8_t* pDst = pRowDst;
     if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
-      nScreenY = 0x20;
-      pDst = pRowDst;
-      do {
-        bySkipCount = *pTileData;
-        pbRunEnd = pTileData + 1;
-        pTileData += 2;
-        if (!bySkipCount && !*pbRunEnd) {
-          nScreenY--;
+      int nRowsLeft = 0x20;
+      while (nRowsLeft) {
+        int nSkip = *pTileData++;
+        int nRunLen = *pTileData++;
+        if (!nSkip && !nRunLen) {
+          --nRowsLeft;
           pRowDst += gRenderBufferPitch;
           pDst = pRowDst;
         } else {
-          pbRunEnd = pTileData + *pbRunEnd;
-          pDst += bySkipCount;
-          for (; pTileData < pbRunEnd; pTileData++) {
-            *pDst = nBlendTableBase[(uint32_t)*pTileData + ((uint32_t)*pDst << 8)];
-            pDst++;
+          uint8_t* pRunEnd = pTileData + nRunLen;
+          pDst += nSkip;
+          while (pTileData < pRunEnd) {
+            *pDst = nBlendTableBase[(*pDst << 8) + *pTileData++];
+            ++pDst;
           }
-        }
-      } while (nScreenY);
-
-      return;
-    }
-
-    nScreenY = 0;
-    int nRowIdx = nErrorLine;
-    pDst = pRowDst;
-    uint8_t* pRowBase = pRowDst;
-    do {
-      nSkip = (uint32_t)*pTileData;
-      nRunLen = (uint32_t)pTileData[1];
-      pbRunEnd = pTileData + 2;
-      if (!nSkip && !nRunLen) {
-        nScreenY++;
-        nRowIdx = nErrorLine + 1;
-        pRowNext = pRowDst + gRenderBufferPitch;
-        pTileData = pbRunEnd;
-        nErrorLine = nRowIdx;
-        pRowDst = pRowNext;
-        pRowBase = pRowNext;
-      } else {
-        if (nErrorLine >= gnMinTileScreenY) {
-          return;
-        }
-        if (!(nErrorLine < gnMinTileScreenY_b)) {
-          pTileData = pbRunEnd + nRunLen;
-          pRowNext = pDst + (nRunLen + nSkip);
-          nClipLeft = gnTileClipLeft - (int)(pDst - pRowDst + nScreenX + nSkip);
-          nClipLeft = (int)nClipLeft <= 0 ? 0 : nClipLeft;
-          nClipRight = -(int)(pDst - pRowDst + nScreenX + nSkip) + gnTileClipRight;
-          nClipRight = (int)nClipRight <= 0 ? 0 : nClipRight;
-          if ((int)nClipRight >= (int)nRunLen) {
-            nClipRight = nRunLen;
-          }
-
-          nErrorLine = nRowIdx;
-          pRowDst = pRowBase;
-          if ((int)(nClipRight - nClipLeft) > 0) {
-            pbRunEnd += nClipLeft;
-            pbClipSrc = pbRunEnd + (nClipRight - nClipLeft);
-            pDst += nClipLeft + nSkip;
-            for (; pbRunEnd < pbClipSrc; pbRunEnd++) {
-              *pDst = nBlendTableBase[(uint32_t)*pbRunEnd + ((uint32_t)*pDst << 8)];
-              pDst++;
-            }
-          }
-        } else {
-          pRowNext = pDst + (nRunLen + nSkip);
-          pTileData = pbRunEnd + nRunLen;
         }
       }
+    } else {
+      int nRow = 0;
+      int nRowY = nScreenY;
+      while (nRow < 0x20) {
+        int nSkip = *pTileData++;
+        int nRunLen = *pTileData++;
+        if (!nSkip && !nRunLen) {
+          ++nRow;
+          ++nRowY;
+          pRowDst += gRenderBufferPitch;
+          pDst = pRowDst;
+        } else {
+          if (nRowY >= gnMinTileScreenY) {
+            return;
+          }
 
-      pDst = pRowNext;
-    } while (nScreenY < 0x20);
+          pDst += nSkip;
+          if (nRowY >= gnMinTileScreenY_b) {
+            uint8_t* pNextSrc = pTileData + nRunLen;
+            int nColumn = pDst - pRowDst + nScreenX;
+            uint8_t* pNextDst = pDst + nRunLen;
+            // codegen-chosen: the column is never INT_MIN, which lets the negation fold as the original's
+            D2_CHECKS_ASSUME_(nColumn != (int)0x80000000);
+            nColumn = -nColumn;
+            int nClipLeft = gnTileClipLeft + nColumn;
+            nClipLeft = nClipLeft > 0 ? nClipLeft : 0;
+            int nClipRight = gnTileClipRight + nColumn;
+            nClipRight = nClipRight > 0 ? nClipRight : 0;
+            if (nClipRight >= nRunLen) {
+              nClipRight = nRunLen;
+            }
+
+            const int nVisible = nClipRight - nClipLeft;
+            if (nVisible > 0) {
+              pTileData += nClipLeft;
+              uint8_t* pVisibleEnd = pTileData + nVisible;
+              pDst += nClipLeft;
+              while (pTileData < pVisibleEnd) {
+                *pDst = nBlendTableBase[(*pDst << 8) + *pTileData];
+                ++pTileData;
+                ++pDst;
+              }
+            }
+
+            pTileData = pNextSrc;
+            pDst = pNextDst;
+          } else {
+            pDst += nRunLen;
+            pTileData += nRunLen;
+          }
+        }
+      }
+    }
 }
 
 void __fastcall fpDrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nScreenY, int * pCoords, uint8_t nAlpha) {
