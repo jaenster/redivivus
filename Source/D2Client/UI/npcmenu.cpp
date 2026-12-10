@@ -6460,7 +6460,7 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
         wszNumber[7] = 0;
         wszNumber[8] = 0;
         wszNumber[9] = 0;
-        char szNumber[12];
+        char szNumber[10];
         D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd28), 20);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLabel);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
@@ -6513,7 +6513,9 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
     }
 
     if (!nActiveMercCount) {
-      gNpcMenuState.pMercListBox->pVtable->AddItem(gNpcMenuState.pMercListBox, D2Lang::StrTable::strtable::GetLocaleString(0xd25), nullptr, nullptr, nullptr, nullptr, nullptr, 10, 0, 1, 0xe);
+      // codegen-chosen: the vtable is held in a local and the slot read at the call, as a virtual call loads it
+      ListBoxWrapperVtable* pListVtable = gNpcMenuState.pMercListBox->pVtable;
+      pListVtable->AddItem(gNpcMenuState.pMercListBox, D2Lang::StrTable::strtable::GetLocaleString(0xd25), nullptr, nullptr, nullptr, nullptr, nullptr, 10, 0, 1, 0xe);
     }
 
     Dialog::DIALOG_SetSelectedLine(gNpcMenuState.pMercListDialog, -1);
