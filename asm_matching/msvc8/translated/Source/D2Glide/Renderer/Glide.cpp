@@ -1571,66 +1571,46 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int3
     return bResult;
 }
 
+// codegen-chosen: the texture coordinate as one double sum scaled and truncated, forced inline as the original expands it
+static D2_FORCEINLINE float GLIDE_TruncTexCoord(double dBias, double dPos, double dScale) {
+    return (float)(int)((dBias + dPos) * dScale);
+}
+
 void RENDERER_GLIDE_InitGroundTileVertices() {
-    int nRowEdgeAdjust;
-    int nEdgeAdjust;
-    int nRowColSum;
-    int nRow = 0;
-    int nCol = 0;
-    D2GlideVertexStrc* pVertex = gaGlideGroundTileVertices;
-    while (true) {
-      do {
-        nEdgeAdjust = 0;
-        if (!nCol) {
-          nEdgeAdjust = 1;
+    D2GlideVertexStrc* pVertex = &gaGlideGroundTileVertices[0];
+    for (int nRow = 0; nRow < 6; ++nRow) {
+      for (int nCol = 0; nCol < 6; ++nCol, ++pVertex) {
+        int nEdgeS = 0;
+        int nEdgeT = 0;
+        if (nCol == 0) {
+          nEdgeS = nEdgeT = 1;
         } else if (nCol == 5) {
-          nEdgeAdjust = -1;
-        }
-        if (!nRow) {
-          nRowEdgeAdjust = nEdgeAdjust - 1;
-          nEdgeAdjust++;
-        } else {
-          nRowEdgeAdjust = nEdgeAdjust;
-          if (nRow == 5) {
-            nRowEdgeAdjust = nEdgeAdjust + 1;
-            nEdgeAdjust--;
-          }
+          nEdgeS = nEdgeT = -1;
         }
 
-        pVertex->fOOW = 1.0;
-        nRowColSum = nCol + nRow;
-        pVertex->fS = (float)(int)(((float)(nCol - nRow) * 0.0625 + (float)(nRowEdgeAdjust + 0x50) * 0.00390625) * 256.0);
-        nCol++;
-        pVertex->fT = (float)(int)(((float)nRowColSum * 0.0625 + (float)nEdgeAdjust * 0.0078125) * 128.0);
-        pVertex = pVertex + 1;
-      } while (nCol < 6);
+        if (nRow == 0) {
+          nEdgeS -= 1;
+          nEdgeT += 1;
+        } else if (nRow == 5) {
+          nEdgeS += 1;
+          nEdgeT -= 1;
+        }
 
-      nRow++;
-      if (nRow >= 6) {
-        break;
+        pVertex->fOOW = 1.0f;
+        pVertex->fS = GLIDE_TruncTexCoord((float)((nEdgeS + 0x50) * 0.00390625), (nCol - nRow) * 0.0625, 256.0);
+        // codegen-chosen: the row/column term in a local ahead of the call
+        const double dT = (nCol + nRow) * 0.0625;
+        pVertex->fT = GLIDE_TruncTexCoord(dT, (float)(nEdgeT * 0.0078125), 128.0);
       }
-
-      nCol = 0;
     }
 
-    void** ppVertexPtrs = gapGlideGroundStripVertexPtrs + 1;
-    D2GlideVertexStrc* pfVertexX = gaGlideGroundTileVertices + 6;
-    do {
-      ppVertexPtrs[-1] = pfVertexX - 6;
-      *ppVertexPtrs = pfVertexX;
-      ppVertexPtrs[1] = pfVertexX - 5;
-      ppVertexPtrs[2] = pfVertexX + 1;
-      ppVertexPtrs[3] = pfVertexX - 4;
-      ppVertexPtrs[4] = pfVertexX + 2;
-      ppVertexPtrs[5] = pfVertexX - 3;
-      ppVertexPtrs[6] = pfVertexX + 3;
-      ppVertexPtrs[7] = pfVertexX - 2;
-      ppVertexPtrs[8] = pfVertexX + 4;
-      ppVertexPtrs[9] = pfVertexX - 1;
-      ppVertexPtrs[10] = pfVertexX + 5;
-      pfVertexX += 6;
-      ppVertexPtrs += 0xc;
-    } while ((intptr_t)pfVertexX < (intptr_t)((char*)&gaGlideGroundTileVertices + sizeof(gaGlideGroundTileVertices)));
+    for (int nRow = 0; nRow < 5; ++nRow) {
+      for (int nCol = 0; nCol < 6; ++nCol) {
+        gapGlideGroundStripVertexPtrs[12 * nRow + 2 * nCol] = &gaGlideGroundTileVertices[6 * nRow + nCol];
+        void** ppBelow = &gapGlideGroundStripVertexPtrs[12 * nRow + 2 * nCol + 1];
+        *ppBelow = &gaGlideGroundTileVertices[6 * nRow + nCol + 6];
+      }
+    }
 }
 
 // Expanded at each vertex of DrawGroundTile.

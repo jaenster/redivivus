@@ -301,163 +301,129 @@ uintptr_t __fastcall ARCHIVE_RemoveNode(StormLinkedListStrc * pThis, int, StormL
 #if !D2_MAC_CARBON
 // NOTE: Callee-saved register params inferred (medium confidence): param_esi (ESI): LPOVERLAPPED, param_edi (EDI): LPOVERLAPPED, param_ebx (EBX): LPOVERLAPPED
 // @sourcefile SOURCE\D2HELL\Src\Archive.cpp
+// codegen-chosen: the heap-record list's accessors as forced-inline helpers, the shape the original's list
+// template expands to; the list is built and torn down by hand because the tree compiles with /EHsc
+static D2_FORCEINLINE void ARCHIVE_UnlinkLink(StormLinkStrc* pLink) {
+    if (pLink->pPrevLink) {
+      *(StormLinkStrc**)D2_StormNextLink(pLink, -1) = pLink->pPrevLink;
+      pLink->pPrevLink->pNext = pLink->pNext;
+      pLink->pPrevLink = 0;
+      pLink->pNext = 0;
+    }
+}
+
+static D2_FORCEINLINE TALLOCREC* ARCHIVE_HeadRec(StormLinkedListStrc* pList) {
+    return pList->head.pNext <= 0 ? 0 : (TALLOCREC*)pList->head.pNext;
+}
+
+static D2_FORCEINLINE TALLOCREC* ARCHIVE_NextRec(TALLOCREC* pRec) {
+    return pRec->m_link.m_next <= 0 ? 0 : (TALLOCREC*)pRec->m_link.m_next;
+}
+
+static D2_FORCEINLINE void ARCHIVE_LinkRecToHead(StormLinkedListStrc* pList, TALLOCREC* pRec) {
+    StormLinkStrc* pLink = (StormLinkStrc*)&pRec->m_link;
+    ARCHIVE_UnlinkLink(pLink);
+    pLink->pPrevLink = &pList->head;
+    pLink->pNext = pList->head.pNext;
+    *(StormLinkStrc**)D2_StormNextLink(&pList->head, pList->nLinkOffset) = pLink;
+    pList->head.pNext = (intptr_t)pRec;
+}
+
 void ARCHIVE_WriteMemoryCheckReport() {
-    TALLOCREC* pNewRec;
-    StormLinkStrc** pInsertLink;
-    TALLOCREC* pRec;
-    StormLinkStrc** pPrevLink;
-    TALLOCREC* ppInsertAfter;
-    intptr_t ppTmp;
-    SMemHeapDetailsStrc* pSrcInfo;
-    uint16_t* pScan;
-    uint32_t* pdwCopyDst;
+    HANDLE hFile = CreateFileA("D2Mem.txt", 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
+    ARCHIVE_WriteFormattedText(hFile, "D2 MEMORY CHECK\n");
+    ARCHIVE_WriteFormattedText(hFile, "================================================\n\n");
+
+    StormLinkedListStrc sRecList;
+    sRecList.nLinkOffset = 0;
+    sRecList.head.pPrevLink = &sRecList.head;
+    sRecList.head.pNext = ~(intptr_t)&sRecList.head;
     SMemHeapDetailsStrc sHeapDetails;
-    SMemBlockDetailsStrc sBlockInfo;
-    StormLinkedListStrc pListTail;
-    StormLinkStrc* pNextNode;
-    HANDLE hFileTmp = CreateFileA("D2Mem.txt", 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
-    HANDLE hFile = hFileTmp;
-    ARCHIVE_WriteFormattedText(hFileTmp, "D2 MEMORY CHECK\n");
-    ARCHIVE_WriteFormattedText(hFileTmp, "================================================\n\n");
-    pListTail.head.pPrevLink = &pListTail.head;
-    pListTail.nLinkOffset = 0;
-    pListTail.head.pNext = ~(uintptr_t)pListTail.head.pPrevLink;
     HSHEAP nHeapId = 0;
-    sHeapDetails.dwSize = 0x128;
-    int nResult = Storm::Source::SMem::SMemFindNextHeap(0, &nHeapId, &sHeapDetails);
-    while (nResult) {
-      TALLOCREC* ppiVar1;
-      TALLOCREC* pNewRecNew = (TALLOCREC*)Storm::Source::SMem::SMemAlloc(sizeof(TALLOCREC), s___AUTALLOCREC___00711480, -2, 8);
-      if (pNewRecNew) {
-        pNewRecNew->m_link.m_prevlink = 0;
-        pNewRecNew->m_link.m_next = 0;
-        pNewRec = pNewRecNew;
+    sHeapDetails.dwSize = sizeof(sHeapDetails);
+    while (Storm::Source::SMem::SMemFindNextHeap(nHeapId, &nHeapId, &sHeapDetails)) {
+      TALLOCREC* pNewRec = (TALLOCREC*)Storm::Source::SMem::SMemAlloc(sizeof(TALLOCREC), s___AUTALLOCREC___00711480, -2, 8);
+      if (pNewRec) {
+        pNewRec->m_link.m_prevlink = 0;
+        pNewRec->m_link.m_next = 0;
       } else {
         pNewRec = 0;
       }
 
-      pSrcInfo = &sHeapDetails;
-      pdwCopyDst = (uint32_t*)&pNewRec->sHeapDetails;
-      for (nResult = 0x4a; nResult; nResult--) {
-        *pdwCopyDst = pSrcInfo->dwSize;
-        pSrcInfo = (SMemHeapDetailsStrc*)&pSrcInfo->hHeap;
-        pdwCopyDst++;
-      }
-
-      if (pListTail.head.pNext <= 0 || (ppiVar1 = (TALLOCREC*)pListTail.head.pNext , (uintptr_t)ppiVar1->sHeapDetails.dwAllocatedBytes < sHeapDetails.dwAllocatedBytes)) {
-        pNextNode = (StormLinkStrc*)pNewRec->m_link.m_prevlink;
-        if (pNextNode) {
-          pPrevLink = (StormLinkStrc**)pNewRec->m_link.m_next; // steer-ok: generated form, kept as emitted
-          pPrevLink = (StormLinkStrc**)D2_StormNextLink(pNewRec, -1);
-          *pPrevLink = pNextNode;
-          pNewRec->m_link.m_prevlink->m_next = pNewRec->m_link.m_next;
-          pNewRec->m_link.m_prevlink = 0;
-          pNewRec->m_link.m_next = 0;
-        }
-
-        pNewRec->m_link.m_prevlink = (TSLink<TALLOCREC>*)&pListTail.head;
-        pNewRec->m_link.m_next = pListTail.head.pNext;
-        if (pListTail.head.pNext < 0) {
-          pInsertLink = (StormLinkStrc**)~pListTail.head.pNext;
+      pNewRec->sHeapDetails = sHeapDetails;
+      TALLOCREC* pCurrent = ARCHIVE_HeadRec(&sRecList);
+      if (pCurrent) {
+        if (pCurrent->sHeapDetails.dwAllocatedBytes < sHeapDetails.dwAllocatedBytes) {
+          ARCHIVE_LinkRecToHead(&sRecList, pNewRec);
         } else {
-          ppTmp = pListTail.nLinkOffset;
-          if (pListTail.nLinkOffset < 0) {
-            ppTmp = (intptr_t)&pListTail + (4 - pListTail.head.pPrevLink->pNext);
+          TALLOCREC* pNext;
+          while ((pNext = ARCHIVE_NextRec(pCurrent)) != 0 && pNext->sHeapDetails.dwAllocatedBytes > sHeapDetails.dwAllocatedBytes) {
+            pCurrent = pNext;
           }
 
-          pInsertLink = (StormLinkStrc**)(pListTail.head.pNext + ppTmp);
+          vc8_thiscall(ARCHIVE_LinkNode)(&sRecList, (StormLinkStrc*)pNewRec, 1, (StormLinkStrc*)pCurrent);
         }
-
-        *pInsertLink = (StormLinkStrc*)pNewRec;
-        pListTail.head.pNext = (intptr_t)pNewRec;
       } else {
-        do {
-          ppInsertAfter = ppiVar1;
-          ppiVar1 = (TALLOCREC*)ppInsertAfter->m_link.m_next;
-          if ((intptr_t)ppiVar1 <= 0) {
-            break;
-          }
-        } while ((uintptr_t)ppiVar1->sHeapDetails.dwAllocatedBytes > sHeapDetails.dwAllocatedBytes);
-
-        vc8_thiscall(ARCHIVE_LinkNode)(&pListTail, (StormLinkStrc*)pNewRec, 1, (StormLinkStrc*)ppInsertAfter);
+        ARCHIVE_LinkRecToHead(&sRecList, pNewRec);
       }
-
-      nResult = Storm::Source::SMem::SMemFindNextHeap(nHeapId, &nHeapId, &sHeapDetails);
-      hFileTmp = hFile;
     }
 
-    int nTotalBytes = 0;
-    nResult = 0;
-    int nTotalMax = 0;
-    int nTotalCommitted = 0;
-    int nTotalRegions = 0;
-    int nTotalReserved = 0;
+    uint32_t nTotalBytes = 0;
+    uint32_t nTotalBlocks = 0;
+    uint32_t nTotalReserved = 0;
+    uint32_t nTotalCommitted = 0;
+    uint32_t nTotalMax = 0;
+    uint32_t nTotalRegions = 0;
     int nHeapCount = 0;
-    ARCHIVE_WriteFormattedText(hFileTmp, "      SIZE|    BLOCKS|  RESERVED| COMMITTED|       MAX|   REGIONS|FILENAME:LINE\n");
-    hFileTmp = hFile;
-    for (pRec = (TALLOCREC*)(pListTail.head.pNext <= 0 ? 0 : pListTail.head.pNext); hFile = hFileTmp , 0 < (intptr_t)pRec; pRec = (TALLOCREC*)pRec->m_link.m_next) {
-      ARCHIVE_WriteFormattedText(hFileTmp, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->sHeapDetails.dwAllocatedBytes, pRec->sHeapDetails.nAllocatedBlocks, pRec->sHeapDetails.dwReservedBytes, pRec->sHeapDetails.dwCommittedBytes, pRec->sHeapDetails.dwMaximumSize, pRec->sHeapDetails.nRegions, pRec->sHeapDetails.szFilename, pRec->sHeapDetails.nLineNumber);
-      nTotalMax += pRec->sHeapDetails.dwReservedBytes;
+    ARCHIVE_WriteFormattedText(hFile, "      SIZE|    BLOCKS|  RESERVED| COMMITTED|       MAX|   REGIONS|FILENAME:LINE\n");
+    for (TALLOCREC* pRec = (TALLOCREC*)((((intptr_t)sRecList.head.pNext <= 0) - 1) & sRecList.head.pNext); (intptr_t)pRec > 0; pRec = (TALLOCREC*)pRec->m_link.m_next) {
+      ARCHIVE_WriteFormattedText(hFile, "%10d|%10d|%10d|%10d|%10d|%10d|%s:%d\n", pRec->sHeapDetails.dwAllocatedBytes, pRec->sHeapDetails.nAllocatedBlocks, pRec->sHeapDetails.dwReservedBytes, pRec->sHeapDetails.dwCommittedBytes, pRec->sHeapDetails.dwMaximumSize, pRec->sHeapDetails.nRegions, pRec->sHeapDetails.szFilename, pRec->sHeapDetails.nLineNumber);
       nTotalBytes += pRec->sHeapDetails.dwAllocatedBytes;
-      nResult += pRec->sHeapDetails.nAllocatedBlocks;
+      nTotalBlocks += pRec->sHeapDetails.nAllocatedBlocks;
+      nTotalReserved += pRec->sHeapDetails.dwReservedBytes;
       nTotalCommitted += pRec->sHeapDetails.dwCommittedBytes;
-      nTotalRegions += pRec->sHeapDetails.dwMaximumSize;
-      nTotalReserved += pRec->sHeapDetails.nRegions;
-      nHeapCount++;
-      hFileTmp = hFile;
+      nTotalMax += pRec->sHeapDetails.dwMaximumSize;
+      nTotalRegions += pRec->sHeapDetails.nRegions;
+      ++nHeapCount;
     }
 
-    ARCHIVE_WriteFormattedText(hFileTmp, "================================================\n\n");
-    ARCHIVE_WriteFormattedText(hFileTmp, "NUM HEAPS:       %10d\n", nHeapCount);
-    ARCHIVE_WriteFormattedText(hFileTmp, "TOTAL MEMORY:    %10d\n", nTotalBytes);
-    ARCHIVE_WriteFormattedText(hFileTmp, "TOTAL BLOCKS:    %10d\n", nResult);
-    ARCHIVE_WriteFormattedText(hFileTmp, "TOTAL RESERVED:  %10d\n", nTotalMax);
-    ARCHIVE_WriteFormattedText(hFileTmp, "TOTAL COMMITTED: %10d\n", nTotalCommitted);
-    ARCHIVE_WriteFormattedText(hFileTmp, "TOTAL MAX:       %10d\n", nTotalRegions);
-    ARCHIVE_WriteFormattedText(hFileTmp, "TOTAL REGIONS:   %10d\n\n\n\n\n", nTotalReserved);
-    ARCHIVE_WriteFormattedText(hFileTmp, "================================================\n\n");
+    ARCHIVE_WriteFormattedText(hFile, "================================================\n\n");
+    ARCHIVE_WriteFormattedText(hFile, "NUM HEAPS:       %10d\n", nHeapCount);
+    ARCHIVE_WriteFormattedText(hFile, "TOTAL MEMORY:    %10d\n", nTotalBytes);
+    ARCHIVE_WriteFormattedText(hFile, "TOTAL BLOCKS:    %10d\n", nTotalBlocks);
+    ARCHIVE_WriteFormattedText(hFile, "TOTAL RESERVED:  %10d\n", nTotalReserved);
+    ARCHIVE_WriteFormattedText(hFile, "TOTAL COMMITTED: %10d\n", nTotalCommitted);
+    ARCHIVE_WriteFormattedText(hFile, "TOTAL MAX:       %10d\n", nTotalMax);
+    ARCHIVE_WriteFormattedText(hFile, "TOTAL REGIONS:   %10d\n\n\n\n\n", nTotalRegions);
+    ARCHIVE_WriteFormattedText(hFile, "================================================\n\n");
+
     nHeapId = Storm::Source::SMem::SMemGetHeapByCaller("SOURCE\\D2HELL\\Src\\Archive.cpp", 0xf5);
-    nResult = 0;
+    SMemBlockDetailsStrc sBlockInfo;
     sBlockInfo.dwSize = sizeof(SMemBlockDetailsStrc);
     uint8_t* pBlock = 0;
-    nTotalReserved = 0;
-    nTotalBytes = 0;
-    int bFoundNextBlock = Storm::Source::SMem::SMemFindNextBlock(nHeapId, nullptr, &pBlock, (int*)&sBlockInfo);
-    do {
-      if (!bFoundNextBlock) {
-        ARCHIVE_WriteFormattedText(hFileTmp, "TOTAL MEMORY: %8d\n", nResult);
-        ARCHIVE_WriteFormattedText(hFileTmp, "TOTAL ALLOC:  %8d\n", nTotalBytes);
-        ARCHIVE_WriteFormattedText(hFileTmp, "TOTAL BLOCKS: %8d\n\n\n\n", nTotalReserved);
-        /* HANDLE hObject for CloseHandle */ CloseHandle(hFileTmp);
-        ARCHIVE_ClearList(&pListTail);
-        if (!pListTail.head.pPrevLink) {
-          return;
-        }
-        if (pListTail.head.pNext < 0) {
-          *(StormLinkStrc**)~pListTail.head.pNext = pListTail.head.pPrevLink;
-          pListTail.head.pPrevLink->pNext = pListTail.head.pNext;
-          return;
-        }
-
-        *(StormLinkStrc**)(pListTail.head.pNext + ((intptr_t)&pListTail + (4 - pListTail.head.pPrevLink->pNext))) = pListTail.head.pPrevLink;
-        pListTail.head.pPrevLink->pNext = pListTail.head.pNext;
-        return;
-      }
-      if (sBlockInfo.nBlockSize > 0x220 && sBlockInfo.bValid && sBlockInfo.bAllocated) {
-        for (pScan = (uint16_t*)pBlock; hFileTmp = hFile , pScan < (uint16_t*)(sBlockInfo.nBlockSize + (char*)pBlock); pScan += 2) {
-          if (*(int*)pScan == 0x4c4f4144 && *(int*)(pScan + 2) == 0x4655434b && *(int*)(pScan + 4) == 0x54484953 && *(int*)(pScan + 6) == 0x4e4f5720) {
-            ARCHIVE_WriteFormattedText(hFile, "%8d\t%50s\t(%s:%d)\n", *(int*)(pScan + 10), pScan + 0x8e, pScan + 0xc, *(int*)(pScan + 8));
-            nResult += *(int*)(pScan + 10);
-            nTotalBytes += sBlockInfo.nBlockSize;
-            nTotalReserved++;
-            hFileTmp = hFile;
+    uint32_t nAllocTotal = 0;
+    uint32_t nAllocCount = 0;
+    uint32_t nBlockTotal = 0;
+    while (Storm::Source::SMem::SMemFindNextBlock(nHeapId, pBlock, &pBlock, (int*)&sBlockInfo)) {
+      if ((uint32_t)sBlockInfo.nBlockSize > 0x220 && sBlockInfo.bValid && sBlockInfo.bAllocated) {
+        for (uint32_t* pScan = (uint32_t*)pBlock; pScan < (uint32_t*)((char*)pBlock + sBlockInfo.nBlockSize); ++pScan) {
+          if (pScan[0] == 0x4c4f4144 && pScan[1] == 0x4655434b && pScan[2] == 0x54484953 && pScan[3] == 0x4e4f5720) {
+            ARCHIVE_WriteFormattedText(hFile, "%8d\t%50s\t(%s:%d)\n", pScan[5], (char*)(pScan + 0x47), (char*)(pScan + 6), pScan[4]);
+            nAllocTotal += pScan[5];
+            nBlockTotal += sBlockInfo.nBlockSize;
+            ++nAllocCount;
             break;
           }
         }
       }
+    }
 
-      bFoundNextBlock = Storm::Source::SMem::SMemFindNextBlock(nHeapId, pBlock, &pBlock, (int*)&sBlockInfo);
-    } while (true);
+    ARCHIVE_WriteFormattedText(hFile, "TOTAL MEMORY: %8d\n", nAllocTotal);
+    ARCHIVE_WriteFormattedText(hFile, "TOTAL ALLOC:  %8d\n", nBlockTotal);
+    ARCHIVE_WriteFormattedText(hFile, "TOTAL BLOCKS: %8d\n\n\n\n", nAllocCount);
+    CloseHandle(hFile);
+    ARCHIVE_ClearList(&sRecList);
+    ARCHIVE_UnlinkLink(&sRecList.head);
 }
 #endif
 

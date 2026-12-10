@@ -398,219 +398,137 @@ static void __stdcall CODEC_DecodeFramePixels(D2CodecPixelBufferEntryStrc * pCur
     *ppPixelValues += 4;
 }
 
-// Decompress frame pixel data from bit streams. Processes frame iterator list, decodes pixels via two bit buffers (one for pixel delta, one for colors). Fills output buffer row-by-row. Returns bits read into pBitsRead and buffer advance into pBitOffsets.
-void __stdcall CODEC_DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D2CodecPixelBufferEntryStrc * pBitState1, D2CodecBitStateStrc * nBits1, D2CodecBitStateStrc * pBitState2, D2CodecBitStateStrc * nBits2, D2CodecBitStateStrc * pBitState3, D2CodecBitStateStrc * pBitOffsets, uint8_t * * ppOutBuffer, int * pBitsRead) {
-    // Frame -108..-48 is ONE object: a call writes 60 literal bytes starting at &aIterState.
-    // Separate locals let the compiler reorder them, and the write would run off the frame.
-    struct __frame0_t {
-      D2CodecFrameIterStrc aIterState;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 60, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t _bUseColorStream;
-    uint32_t nLookupVal;
-    uint8_t byBitOffset;
-    uint8_t byDecodedColor;
-    uint32_t nBitsRead;
-    uint32_t* pNextBitWord;
-    int nInitBitPos;
-    uint8_t* pNextOutPixel;
-    D2CodecPixelBufferEntryStrc* pFrameIterEntry;
-    uint8_t* nPrevPixelOffset;
-    uint32_t nPixelSlot;
-    bool bUseColorStream;
-    uint8_t* pPixelSlotPtr;
-    uint8_t* pOutPixel;
-    uint32_t nPixelMask;
-    uint8_t byPrevColor;
-    uint32_t nLookupMask;
-    uint32_t nBitMaskCheck;
-    uint8_t* pOutPixelCursor;
-    pOutPixelCursor = *ppOutBuffer;
-    int nBitShift;
-    nBitShift = (int)((uintptr_t)pBitOffsets->pCurWord - (uintptr_t)pBitOffsets->pStreamStart >> 2 << 5) + pBitOffsets->nBitOffset;
-    if (nCodecState->nFrameCount) {
-      int nIterResult;
-      nInitBitPos = nBitShift;
-      pOutPixel = pOutPixelCursor;
-      memset(&__frame0.aIterState, 0, sizeof(__frame0.aIterState));
-      __frame0.aIterState.nFrameIndex = -1;
-      nIterResult = CODEC_AdvanceFrameIterator(nCodecState, &__frame0.aIterState);
-      while (nIterResult) {
-        pFrameIterEntry = pBitState1 + __frame0.aIterState.nBlockIndex;
-        nPrevPixelOffset = pFrameIterEntry->pPrevPixels;
-        nBitsRead = 0xf;
-        if (nPrevPixelOffset) {
-          if (!nBits1 || (nBitsRead = CODEC_ReadBits(nBits1, 1) , !nBitsRead)) {
-            pNextBitWord = pBitState2->pCurWord;
-            nBitShift = 0x20 - pBitState2->nBitOffset;
-            nBitsRead = *pNextBitWord >> D2_SHIFT_COUNT(pBitState2->nBitOffset);
-            if (nBitShift >= 4) {
-              nBitShift = pBitState2->nBitOffset + 4;
-              nBitsRead &= 0xf;
-              pBitState2->nBitOffset = nBitShift;
-              if (nBitShift == 0x20) {
-                pBitState2->pCurWord = pNextBitWord + 1;
-                pBitState2->nBitOffset = 0;
-              }
-            } else {
-              nLookupVal = gaCodecLookupTable[nBitShift];
-              pBitState2->nBitOffset = 4 - nBitShift;
-              pBitState2->pCurWord = pNextBitWord + 1;
-              nBitsRead = nLookupVal & nBitsRead | (gaCodecLookupTable[4 - nBitShift] & pNextBitWord[1]) << D2_SHIFT_COUNT(nBitShift);
-            }
-
-            goto decode_cell;
-          }
-        } else {
-          decode_cell:
-          _bUseColorStream = 0;
-          if (nBitsRead && nBits2) {
-            _bUseColorStream = CODEC_ReadBits(nBits2, 1);
-          }
-
-          nPixelMask = nBitsRead | -16;
-          pNextOutPixel = pOutPixel + 4;
-          nPrevPixelOffset += -(intptr_t)pOutPixel;
-          nPixelSlot = 4;
-          byPrevColor = 0;
-          pPixelSlotPtr = pNextOutPixel;
-          while (true) {
-            nPixelSlot--;
-            pPixelSlotPtr--;
-            if ((&nPixelMask)[(int)nPixelSlot >> 5] & Fog::BitBuffer::gadwBitMasks[nPixelSlot & 0x1f]) {
-              break;
-            }
-
-            *pPixelSlotPtr = pPixelSlotPtr[(intptr_t)nPrevPixelOffset];
-            check_slots_left:
-            if (!nPixelSlot) {
-              goto store_cell;
-            }
-          }
-
-          byDecodedColor = byPrevColor;
-          if (_bUseColorStream) {
-            nBitShift = 0x20 - pBitState3->nBitOffset;
-            byDecodedColor = (uint8_t)pBitState3->nBitOffset;
-            if (nBitShift >= 8) {
-              nBitsRead = *pBitState3->pCurWord;
-              nBitShift = pBitState3->nBitOffset + 8;
-              pBitState3->nBitOffset = nBitShift;
-              byDecodedColor = (uint8_t)(nBitsRead >> D2_SHIFT_COUNT(byDecodedColor));
-              if (nBitShift == 0x20) {
-                pBitState3->pCurWord++;
-                pBitState3->nBitOffset = 0;
-                *pPixelSlotPtr = byDecodedColor;
-                goto check_repeat_color;
-              }
-            } else {
-              nBitsRead = *pBitState3->pCurWord;
-              pNextBitWord = pBitState3->pCurWord + 1;
-              nLookupMask = gaCodecLookupTable[nBitShift];
-              pBitState3->pCurWord = pNextBitWord;
-              pBitState3->nBitOffset = 8 - nBitShift;
-              byDecodedColor = (uint8_t)nLookupMask & (uint8_t)(nBitsRead >> D2_SHIFT_COUNT(byDecodedColor)) | (uint8_t)((gaCodecLookupTable[8 - nBitShift] & *pNextBitWord) << D2_SHIFT_COUNT(nBitShift));
-            }
-
-            *pPixelSlotPtr = byDecodedColor;
-          } else {
-            do {
-              nBitShift = 0x20 - pBitOffsets->nBitOffset;
-              byBitOffset = (uint8_t)pBitOffsets->nBitOffset;
-              if (nBitShift >= 4) {
-                nBitsRead = *pBitOffsets->pCurWord;
-                nBitShift = pBitOffsets->nBitOffset + 4;
-                pBitOffsets->nBitOffset = nBitShift;
-                nBitsRead = nBitsRead >> D2_SHIFT_COUNT(byBitOffset) & 0xf;
-                if (nBitShift == 0x20) {
-                  pBitOffsets->pCurWord++;
-                  pBitOffsets->nBitOffset = 0;
-                }
-              } else {
-                nBitsRead = *pBitOffsets->pCurWord;
-                pNextBitWord = pBitOffsets->pCurWord + 1;
-                nLookupVal = gaCodecLookupTable[nBitShift];
-                pBitOffsets->pCurWord = pNextBitWord;
-                pBitOffsets->nBitOffset = 4 - nBitShift;
-                nBitsRead = nLookupVal & nBitsRead >> D2_SHIFT_COUNT(byBitOffset) | (gaCodecLookupTable[4 - nBitShift] & *pNextBitWord) << D2_SHIFT_COUNT(nBitShift);
-              }
-
-              byDecodedColor += (char)nBitsRead;
-            } while (nBitsRead == 0xf);
-
-            *pPixelSlotPtr = byDecodedColor;
-          }
-
-          check_repeat_color:
-          if (byPrevColor != byDecodedColor) {
-            byPrevColor = byDecodedColor;
-            goto check_slots_left;
-          }
-          nLookupVal = -1;
-          nBitsRead = nPixelSlot;
-          while (true) {
-            nBitsRead++;
-            nBitMaskCheck = (&nPixelMask)[(int)nBitsRead >> 5] & Fog::BitBuffer::gadwBitMasks[nBitsRead & 0x1f];
-            while (!nBitMaskCheck) {
-              nBitsRead++;
-              nBitMaskCheck = (&nPixelMask)[(int)nBitsRead >> 5] & Fog::BitBuffer::gadwBitMasks[nBitsRead & 0x1f];
-            }
-
-            if ((int)nBitsRead >= 4) {
-              break;
-            }
-
-            nLookupVal++;
-            nBitMaskCheck = (&nPixelMask)[(int)nLookupVal >> 5] & Fog::BitBuffer::gadwBitMasks[nLookupVal & 0x1f];
-            while (!nBitMaskCheck) {
-              nLookupVal++;
-              nBitMaskCheck = (&nPixelMask)[(int)nLookupVal >> 5] & Fog::BitBuffer::gadwBitMasks[nLookupVal & 0x1f];
-            }
-
-            pOutPixel[nLookupVal] = pOutPixel[nBitsRead];
-          }
-
-          while (true) {
-            nLookupVal++;
-            nBitsRead = (&nPixelMask)[(int)nLookupVal >> 5] & Fog::BitBuffer::gadwBitMasks[nLookupVal & 0x1f];
-            while (!nBitsRead) {
-              nLookupVal++;
-              nBitsRead = (&nPixelMask)[(int)nLookupVal >> 5] & Fog::BitBuffer::gadwBitMasks[nLookupVal & 0x1f];
-            }
-
-            if ((int)nLookupVal >= 4) {
-              break;
-            }
-
-            pOutPixel[nLookupVal] = 0;
-          }
-
-          if (nPixelSlot) {
-            pOutPixelCursor = pOutPixel + nPixelSlot;
-            nBitsRead = nPixelSlot;
-            do {
-              nBitsRead--;
-              pOutPixelCursor--;
-              if (!((&nPixelMask)[(int)nBitsRead >> 5] & Fog::BitBuffer::gadwBitMasks[nBitsRead & 0x1f])) {
-                *pOutPixelCursor = pOutPixelCursor[(intptr_t)nPrevPixelOffset];
-              }
-            } while (nBitsRead);
-          }
-
-          store_cell:
-          pFrameIterEntry->pPrevPixels = pOutPixel;
-          pOutPixel = pNextOutPixel;
-        }
-
-        nIterResult = CODEC_AdvanceFrameIterator(nCodecState, &__frame0.aIterState);
-        pOutPixelCursor = pOutPixel;
-        nBitShift = nInitBitPos;
-      }
+// codegen-chosen: the frame walk's start expanded in place, as the original's decoder has it; the
+// out-of-line CODEC_BeginFrameIterator stays for its own address
+static D2_FORCEINLINE BOOL CODEC_BeginFrameIteratorInline(D2CodecFrameBoundsStrc * pFrameBounds, D2CodecFrameIterStrc * pIterState) {
+    if (!pFrameBounds->nFrameCount) {
+      return 0;
     }
 
-    *pBitsRead = (int)((uintptr_t)pBitOffsets->pCurWord - (uintptr_t)pBitOffsets->pStreamStart >> 2 << 5) - nBitShift + pBitOffsets->nBitOffset;
-    ppOutBuffer[1] = pOutPixelCursor - (intptr_t)*ppOutBuffer;
+    memset(pIterState, 0, sizeof(*pIterState));
+    pIterState->nFrameIndex = -1;
+    return CODEC_AdvanceFrameIterator(pFrameBounds, pIterState);
+}
+
+// codegen-chosen: the fixed-width reads of the frame decoder expanded in place, as the original folds them;
+// the one-bit flag reads stay calls to CODEC_ReadBits
+static D2_FORCEINLINE uint32_t CODEC_ReadBitsExpanded(D2CodecBitStateStrc * pBitState, int nNumBits) {
+    int nBitsAvail = 32 - pBitState->nBitOffset;
+    uint32_t nResult;
+    if (nNumBits <= nBitsAvail) {
+        nResult = gaCodecLookupTable[nNumBits] & (*pBitState->pCurWord >> pBitState->nBitOffset);
+        pBitState->nBitOffset += nNumBits;
+        if (pBitState->nBitOffset == 32) {
+            ++pBitState->pCurWord;
+            pBitState->nBitOffset = 0;
+        }
+    } else {
+        nResult = gaCodecLookupTable[nBitsAvail] & (*pBitState->pCurWord++ >> pBitState->nBitOffset);
+        pBitState->nBitOffset = nNumBits - nBitsAvail;
+        nResult |= (gaCodecLookupTable[pBitState->nBitOffset] & *pBitState->pCurWord) << nBitsAvail;
+    }
+    return nResult;
+}
+
+// Tests bit nBit of a bit array.
+static D2_FORCEINLINE uint32_t CODEC_TestPixelBit(const uint32_t * pBits, int nBit) {
+    return pBits[nBit >> 5] & Fog::BitBuffer::gadwBitMasks[nBit & 0x1f];
+}
+
+// The stream's position in bits.
+static D2_FORCEINLINE int CODEC_GetBitPosition(const D2CodecBitStateStrc * pBitState) {
+    return (int)(pBitState->pCurWord - pBitState->pStreamStart) * 32 + pBitState->nBitOffset;
+}
+
+// Decompress frame pixel data from bit streams. Processes frame iterator list, decodes pixels via two bit buffers (one for pixel delta, one for colors). Fills output buffer row-by-row. Returns bits read into pBitsRead and buffer advance into pBitOffsets.
+void __stdcall CODEC_DecompressFrameData(D2CodecFrameBoundsStrc * nCodecState, D2CodecPixelBufferEntryStrc * pBitState1, D2CodecBitStateStrc * nBits1, D2CodecBitStateStrc * pBitState2, D2CodecBitStateStrc * nBits2, D2CodecBitStateStrc * pBitState3, D2CodecBitStateStrc * pBitOffsets, uint8_t * * ppOutBuffer, int * pBitsRead) {
+    D2CodecFrameIterStrc iterState;
+    uint8_t* pOutPixel = *ppOutBuffer;
+    const int nStartBitPos = CODEC_GetBitPosition(pBitOffsets);
+    if (CODEC_BeginFrameIteratorInline(nCodecState, &iterState)) {
+      do {
+        uint32_t nPixelMask = 0xf;
+        uint8_t* pPrevPixels = pBitState1[iterState.nBlockIndex].pPrevPixels;
+        if (pPrevPixels) {
+          if (nBits1 && CODEC_ReadBits(nBits1, 1)) {
+            continue;
+          }
+          nPixelMask = CODEC_ReadBitsExpanded(pBitState2, 4);
+        }
+
+        int bUseColorStream = 0;
+        if (nPixelMask && nBits2) {
+          bUseColorStream = CODEC_ReadBits(nBits2, 1);
+        }
+
+        nPixelMask |= 0xfffffff0;
+        int nSlot = 4;
+        uint8_t byPrevColor = 0;
+        while (nSlot--) {
+          if (CODEC_TestPixelBit(&nPixelMask, nSlot)) {
+            uint8_t byColor;
+            if (bUseColorStream) {
+              byColor = (uint8_t)CODEC_ReadBitsExpanded(pBitState3, 8);
+              pOutPixel[nSlot] = byColor;
+            } else {
+              byColor = byPrevColor;
+              uint32_t nStep = 0xf;
+              while (nStep == 0xf) {
+                nStep = CODEC_ReadBitsExpanded(pBitOffsets, 4);
+                byColor += (uint8_t)nStep;
+              }
+              pOutPixel[nSlot] = byColor;
+            }
+
+            if (byPrevColor == byColor) {
+              // A repeated color ends the cell: the decoded colors are packed down over the masked slots,
+              // the rest are cleared, and the slots still to go are copied from the previous cell.
+              int nSrc = nSlot;
+              int nDst = -1;
+              for (;;) {
+                ++nSrc;
+                while (!CODEC_TestPixelBit(&nPixelMask, nSrc)) {
+                  ++nSrc;
+                }
+                if (nSrc >= 4) {
+                  break;
+                }
+                ++nDst;
+                while (!CODEC_TestPixelBit(&nPixelMask, nDst)) {
+                  ++nDst;
+                }
+                pOutPixel[nDst] = pOutPixel[nSrc];
+              }
+              for (;;) {
+                ++nDst;
+                while (!CODEC_TestPixelBit(&nPixelMask, nDst)) {
+                  ++nDst;
+                }
+                if (nDst >= 4) {
+                  break;
+                }
+                pOutPixel[nDst] = 0;
+              }
+              while (nSlot--) {
+                if (!CODEC_TestPixelBit(&nPixelMask, nSlot)) {
+                  pOutPixel[nSlot] = pPrevPixels[nSlot];
+                }
+              }
+              break;
+            }
+            byPrevColor = byColor;
+          } else {
+            pOutPixel[nSlot] = pPrevPixels[nSlot];
+          }
+        }
+
+        pBitState1[iterState.nBlockIndex].pPrevPixels = pOutPixel;
+        pOutPixel += 4;
+      } while (CODEC_AdvanceFrameIterator(nCodecState, &iterState));
+    }
+
+    *pBitsRead = CODEC_GetBitPosition(pBitOffsets) - nStartBitPos;
+    ppOutBuffer[1] = (uint8_t*)(pOutPixel - *ppOutBuffer);
 }
 
 // A decoded byte run: the bytes and how many there are.

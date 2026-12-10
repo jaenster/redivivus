@@ -348,51 +348,46 @@ int __stdcall NET_D2GS_SERVER_DequeueModePacket_Mode2(char * pBytes, uint32_t nS
 // Low-level server-to-client packet send. In single-player mode, loops the packet back via NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket. In multiplayer: skips logging/compression for opcode 0xAF (handshake) or nMode==2; otherwise compresses the packet (up to 1032 bytes) and sends via QServer::SendPacketByClientId with a 1- or 2-byte length prefix. Halts if raw packet exceeds 0x204 bytes.
 // 1.14d mac: 002ddd78
 int32_t __stdcall NET_D2GS_SERVER_SendPacketToClient(uint8_t nMode, int32_t nClientId, char * pBytes, uint32_t nSize) {
-    int nSendResult;
-    uint32_t pbCompressedSize;
-    uint32_t nSize_00;
-    char pBuffer[1034];
+    // codegen-chosen: the packet through an unsigned byte pointer and the client id through a handle of their own
+    const uint8_t* pPacket = (const uint8_t*)pBytes;
+    void* hClient = (void*)(intptr_t)nClientId;
     if (nSize > 0x204) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x158);
       exit(-1);
     }
 
-    BOOL BVar1 = NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
-    if (BVar1) {
-      SRC::Client::NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(pBytes, nSize);
+    if (NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer()) {
+      SRC::Client::NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket((char*)pPacket, nSize);
       return nSize;
     }
-    if (nMode != '\0' || *pBytes != -0x51) {
-      uint32_t pbCompressedEnd;
-      Fog::Src::D2Net::NET_D2GS_SERVER_LogSentPacket(pBytes, nSize);
-      if (nMode != '\x02'
+
+    if (nMode != 0 || *pPacket != 0xaf) {
+      Fog::Src::D2Net::NET_D2GS_SERVER_LogSentPacket((char*)pPacket, nSize);
+      if (nMode != 2
 #if D2_TARGET_SERVER
           && !gbServerRawStream
 #endif
           ) {
-        pbCompressedEnd = Fog::Src::D2Net::NET_D2GS_SERVER_CompressPacket(pBuffer + 2, 1032, pBytes, nSize);
-        if (!pbCompressedEnd) {
+        uint8_t aFrame[1036];
+        uint32_t nFrameSize = Fog::Src::D2Net::NET_D2GS_SERVER_CompressPacket((char*)&aFrame[2], 1032, (char*)pPacket, nSize);
+        if (!nFrameSize) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x178);
           exit(-1);
         }
 
-        pbCompressedSize = pbCompressedEnd + 1;
-        if (pbCompressedSize < 0xf0) {
-          pBuffer[1] = (char)pbCompressedSize;
-          nSendResult = Fog::Src::SendPacketByClientId(gpQServer, nClientId, pBuffer + 1, pbCompressedSize);
-          return nSendResult ? pbCompressedSize : 0;
+        if (++nFrameSize < 0xf0) {
+          aFrame[1] = (uint8_t)nFrameSize;
+          return Fog::Src::SendPacketByClientId(gpQServer, (int32_t)(intptr_t)hClient, (char*)&aFrame[1], nFrameSize) != 0 ? nFrameSize : 0;
         }
 
-        nSize_00 = pbCompressedEnd + 2;
-        pBuffer[0] = (uint8_t)(nSize_00 >> 8) | 0xf0;
-        pBuffer[1] = (char)nSize_00;
-        nSendResult = Fog::Src::SendPacketByClientId(gpQServer, nClientId, pBuffer, nSize_00);
-        return nSendResult ? nSize_00 : 0;
+        ++nFrameSize;
+        aFrame[0] = (uint8_t)((nFrameSize >> 8) | 0xf0);
+        aFrame[1] = (uint8_t)nFrameSize;
+        return Fog::Src::SendPacketByClientId(gpQServer, (int32_t)(intptr_t)hClient, (char*)aFrame, nFrameSize) != 0 ? nFrameSize : 0;
       }
     }
 
-    nSendResult = Fog::Src::SendPacketByClientId(gpQServer, nClientId, pBytes, nSize);
-    return nSendResult ? nSize : 0;
+    return Fog::Src::SendPacketByClientId(gpQServer, (int32_t)(intptr_t)hClient, (char*)pPacket, nSize) != 0 ? nSize : 0;
 }
 
 void __stdcall NET_QServer_FindIpAddressByClientIdForQServer(int32_t nClientId, char * szIpAddress, int32_t nBufferSize) {

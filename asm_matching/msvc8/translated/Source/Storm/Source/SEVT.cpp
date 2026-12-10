@@ -897,6 +897,33 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
     return pList->head.pNext > 0 ? (void*)pList->head.pNext : nullptr;
 }
 
+// The item after a link, or 0 at the end of the list.
+static D2_FORCEINLINE char* SEVT_LinkNext(const StormLinkStrc* pLink) {
+    return pLink->pNext <= 0 ? nullptr : (char*)pLink->pNext;
+}
+
+// The first break command, or 0.
+// codegen-chosen: the head read through a local of its own, so it stays a value and is not folded into the loop test
+static D2_FORCEINLINE char* SEVT_BreakCmdHead() {
+    char* pHead = SEVT_LinkNext(&gpSevtBreakCmdListHead.head);
+    return pHead;
+}
+
+// Takes a break command out of the list and frees it, returning the node after it.
+static D2_FORCEINLINE BREAKCMD* SEVT_DeleteBreakCmdInline(BREAKCMD* pBreakCmd) {
+    StormLinkStrc* pLink = pBreakCmd ? &pBreakCmd->m_link : &gpSevtBreakCmdListHead.head;
+    BREAKCMD* pNext = pLink->pNext > 0 ? (BREAKCMD*)pLink->pNext : nullptr;
+    StormLinkStrc* pPrev = pBreakCmd->m_link.pPrevLink;
+    if (pPrev) {
+      *(StormLinkStrc**)D2_StormNextLink(pBreakCmd, -1) = pPrev;
+      pBreakCmd->m_link.pPrevLink->pNext = pBreakCmd->m_link.pNext;
+      pBreakCmd->m_link.pPrevLink = nullptr;
+      pBreakCmd->m_link.pNext = 0;
+    }
+    SMem::SMemFree(pBreakCmd, s___AUBREAKCMD___007088d8, -2, 0);
+    return pNext;
+}
+
 // Dispatches an event: looks the (eventId, subId) pair up in the hash table and invokes every handler whose key matches arg3, walking the chain in descending registration-counter (priority) order. Locks SEvt's critical section and drains the break-command queue that SEvtBreakHandlerChain 00426e80 feeds.
 // @oracle SEvtDispatch
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtDispatch @10017d50 in Mac PPC 1.10b Storm
@@ -906,12 +933,9 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
     // Static local variables (originally global data)
     static LONG lpAddend_007792fc; D2_STATIC_GUARD_BSS(lpAddend_007792fc, "Storm::Source::SEVT::SEvtDispatch::lpAddend_007792fc");
 
-    D2SevtHandlerTableStrc* pDVar1;
     BREAKCMD* pBreakCmd;
     D2SevtTypeEntryStrc* pEventEntry;
-    StormLinkStrc** pLinkSlot;
     pfnSEvtHandler pfnHandler;
-    StormLinkStrc* nNextNode;
     /* LONG * lpAddend for InterlockedIncrement */ InterlockedIncrement(&lpAddend_007792fc);
     D2SevtHandlerNodeStrc* pHandlerNode;
     pHandlerNode = 0;
@@ -921,41 +945,42 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
     uLastPriority = -1;
     do {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0077930c);
-      BREAKCMD* iterate_delete;
-      for (pBreakCmd = (BREAKCMD*)STORMLIST_Head(&gpSevtBreakCmdListHead), iterate_delete = nullptr;
-           (intptr_t)pBreakCmd > 0;
-           iterate_delete ? (pBreakCmd = nullptr, iterate_delete = nullptr, pBreakCmd) : pBreakCmd = (BREAKCMD*)pBreakCmd->m_link.pNext) {
-        if (pBreakCmd->pData == pData) {
-          nNextNode = pBreakCmd->m_link.pPrevLink;
-          if (nNextNode) {
-            pLinkSlot = (StormLinkStrc**)D2_StormNextLink(pBreakCmd, -1);
-            *pLinkSlot = nNextNode;
-            pBreakCmd->m_link.pPrevLink->pNext = pBreakCmd->m_link.pNext;
-            pBreakCmd->m_link.pPrevLink = nullptr;
-            pBreakCmd->m_link.pNext = 0;
+      // codegen-chosen: the list's delete-while-iterating walk, with the node taken out and freed in place;
+      // a match deletes it and ends the walk, as the original does
+      int bBreak = 0;
+      {
+        int nDelete = 0;
+        pBreakCmd = (BREAKCMD*)SEVT_BreakCmdHead();
+        while ((intptr_t)pBreakCmd > 0) {
+          if (pBreakCmd->pData == pData) {
+            bBreak = 1;
+            nDelete = -12;
           }
-
-          SMem::SMemFree(pBreakCmd, s___AUBREAKCMD___007088d8, -2, 0);
-          goto stop_dispatch;
+          if (nDelete) {
+            pBreakCmd = SEVT_DeleteBreakCmdInline(pBreakCmd);
+            pBreakCmd = nDelete > 0 ? pBreakCmd : nullptr;
+            nDelete = 0;
+          } else {
+            pBreakCmd = (BREAKCMD*)pBreakCmd->m_link.pNext;
+          }
         }
       }
-
-      if (false) {
-        stop_dispatch:
+      if (bBreak) {
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_0077930c);
         break;
       }
       if (!pHandlerNode || gnSevtSnapshotActive) {
         pHandlerNode = 0;
         pEventEntry = SEVT_FindTypeHashEntry(dwEventId, dwSubId);
-        if (pEventEntry) {
-          pDVar1 = pEventEntry->pHandlerTable;
-          if (pDVar1->pBuckets && pDVar1->nBucketCount) {
-            for (pHandlerNode = pDVar1->pBuckets[pDVar1->nBucketCount - 1 & dwKey]; pHandlerNode && (pHandlerNode->dwKey != dwKey || pHandlerNode->nPriority >= uLastPriority); pHandlerNode = pHandlerNode->pNext) {}
-
-            if (lpAddend_007792fc == 1) {
-              gnSevtSnapshotActive = 0;
+        if (pEventEntry && pEventEntry->pHandlerTable->pBuckets && pEventEntry->pHandlerTable->nBucketCount) {
+          for (pHandlerNode = pEventEntry->pHandlerTable->pBuckets[(pEventEntry->pHandlerTable->nBucketCount - 1) & dwKey]; pHandlerNode; pHandlerNode = pHandlerNode->pNext) {
+            if (pHandlerNode->dwKey == dwKey && pHandlerNode->nPriority < uLastPriority) {
+              break;
             }
+          }
+
+          if (lpAddend_007792fc == 1) {
+            gnSevtSnapshotActive = 0;
           }
         }
       }
@@ -980,7 +1005,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
     } while (pHandlerNode);
 
     /* LONG * lpAddend for InterlockedDecrement */ InterlockedDecrement(&lpAddend_007792fc);
-    if (gpSevtBreakCmdListHead.head.pNext > 0) {
+    if (SEVT_LinkNext(&gpSevtBreakCmdListHead.head)) {
       BREAKCMD* nNode;
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_0077930c);
       BREAKCMD* iterate_delete;

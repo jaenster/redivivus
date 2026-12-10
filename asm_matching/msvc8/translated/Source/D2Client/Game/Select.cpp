@@ -319,7 +319,8 @@ void __stdcall SetCanBeSelectedToFalse() {
 }
 
 // Returns 1 if the player has double-clicked a warp unit. Checks that pUnit2 is a UNIT_WARP, both click points land inside its click area, the player is in moving mode, a queued primary click exists, and the tick-count deadline has not expired. On a valid second click it resets the 500 ms deadline window and returns 1; otherwise records the first click in *pnDoubleClickState and returns 0.
-static BOOL __stdcall SELECT_IsWarpDoubleClicked(int32_t nClick1X, D2UnitStrc * pUnit, int32_t nClick1Y, int32_t nClick2X, int32_t nClick2Y, int * pnDoubleClickState, D2UnitStrc * pUnit2) {
+// codegen-chosen: the double-click state last, so callers set it up before the warp unit
+static BOOL __stdcall SELECT_IsWarpDoubleClicked(int32_t nClick1X, D2UnitStrc * pUnit, int32_t nClick1Y, int32_t nClick2X, int32_t nClick2Y, D2UnitStrc * pUnit2, int * pnDoubleClickState) {
     if (!pUnit2) {
       return 0;
     }
@@ -862,204 +863,149 @@ void __stdcall SELECT_UpdateSelectedUnit() {
     static int gnSelectedUnitId; D2_STATIC_GUARD_BSS(gnSelectedUnitId, "D2Client::GAME::Select::SELECT_UpdateSelectedUnit::gnSelectedUnitId");
     static void * gpSelectLastPlayerRoom; D2_STATIC_GUARD_BSS(gpSelectLastPlayerRoom, "D2Client::GAME::Select::SELECT_UpdateSelectedUnit::gpSelectLastPlayerRoom");
 
-    uint32_t bHitTest;
-    int nIsActive;
-    int32_t nBestDistSq;
-    D2UnitStrc* pIterUnit;
-    D2RoomStrc** ppRoomList;
-    uint32_t nRoomCount;
-    uint32_t nRoomIndex;
-    int nIterCount;
-    D2UnitStrc* pPrevUnit;
-    eD2UnitType eCurUnitType;
-    int nBestPriority;
-    D2UnitStrc* pCurrentUnit;
-    eD2UnitType eBestType;
-    int bIsActive;
-    int nPriority;
-    eD2UnitType eBestUnitType;
-    D2UnitStrc* pCandidate;
     if (_Selection::bCanSelectUnit) {
       return;
     }
 
-    int nMouseX;
-    nMouseX = 0;
-    int nMouseY;
-    nMouseY = 0;
-    BOOL bIsDeadOrDoor;
-    bIsDeadOrDoor = SELECT_HandleMouseInput(&nMouseX, &nMouseY);
-    if (bIsDeadOrDoor) {
+    int nMouseX = 0;
+    int nMouseY = 0;
+    if (SELECT_HandleMouseInput(&nMouseX, &nMouseY)) {
       return;
     }
 
-    D2UnitStrc* pSelectedUnit;
-    pSelectedUnit = GetSelectedUnit();
-    if (pSelectedUnit) {
-      bHitTest = UNIT::CUnit::HitTestScreen(pSelectedUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1);
-      if (bHitTest && (UnitGetType(pSelectedUnit) != UNIT_ITEM || !gbSuppressItemSelection)) {
-        SetSelectedUnit_I(pSelectedUnit);
-        return;
-      }
-    }
-
-    D2UnitStrc* pPlayerUnitLocal;
-    pPlayerUnitLocal = UNIT::Player::GetPlayerUnit_UI();
-    if (!pPlayerUnitLocal) {
+    D2UnitStrc* pSelectedUnit = GetSelectedUnit();
+    if (pSelectedUnit && UNIT::CUnit::HitTestScreen(pSelectedUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1) && (UnitGetType(pSelectedUnit) != UNIT_ITEM || !gbSuppressItemSelection)) {
+      SetSelectedUnit_I(pSelectedUnit);
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl;
-    pPlayerUnit_lcl = pPlayerUnitLocal;
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnitLocal);
+    D2UnitStrc* pPlayerUnit = UNIT::Player::GetPlayerUnit_UI();
+    if (!pPlayerUnit) {
+      return;
+    }
+
+    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit);
     if (!pRoom) {
       return;
     }
+
     if (gpSelectLastPlayerRoom != (void*)pRoom) {
       gnSelectedUnitId = 1;
     }
-
     gpSelectLastPlayerRoom = pRoom;
-    int32_t nPlayerScreenX;
-    nPlayerScreenX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayerUnitLocal);
-    uint32_t nPlayerScreenY;
-    nPlayerScreenY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayerUnitLocal);
-    D2Common::Drlg::Transform::CoordsMapToScreen(&nPlayerScreenX, (int32_t*)&nPlayerScreenY);
-    D2UnitStrc* pBestUnit;
-    pBestUnit = 0;
+
+    int32_t nPlayerScreenX = D2Common::Units::GetXPosFromDynamicPathUnit(pPlayerUnit);
+    int32_t nPlayerScreenY = D2Common::Units::GetYPosFromDynamicPathUnit(pPlayerUnit);
+    D2Common::Drlg::Transform::CoordsMapToScreen(&nPlayerScreenX, &nPlayerScreenY);
+
+    D2UnitStrc* pBestUnit = 0;
+    D2RoomStrc** ppRoomList;
+    uint32_t nRoomCount;
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
-    for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      pIterUnit = ppRoomList[nRoomIndex]->pUnitList;
-      pPrevUnit = 0;
-      nIterCount = 0;
-      nIsActive = nIterCount;
-      for (; nIterCount = nIsActive , pCurrentUnit = pIterUnit , pCandidate = pBestUnit , pIterUnit != 0; pIterUnit = pIterUnit->pRoomNext) {
-        if (!pIterUnit) {
-          eCurUnitType = UNIT_COUNT;
-          consider_candidate:
-          if (pPrevUnit == pIterUnit) {
-            break;
+    for (uint32_t nRoomIndex = 0; nRoomIndex < nRoomCount; ++nRoomIndex) {
+      D2UnitStrc* pUnit = ppRoomList[nRoomIndex]->pUnitList;
+      D2UnitStrc* pPrevUnit = 0;
+      int nIterCount = 0;
+      for (; pUnit; pUnit = pUnit->pRoomNext) {
+        // codegen-chosen: the unit's type with the null guard written out, as the original tests it
+        const int nUnitType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
+        if (nUnitType == UNIT_MISSILE) {
+          continue;
+        }
+
+        if (pPrevUnit == pUnit) {
+          break;
+        }
+        pPrevUnit = pUnit;
+
+        if (!(nIterCount++ <= 30000)) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x218);
+          exit(-1);
+        }
+
+        if (pUnit == pPlayerUnit) {
+          continue;
+        }
+
+        if (SELECT_IsWarpDoubleClicked(nPlayerScreenX, pPlayerUnit, nPlayerScreenY, nMouseX, nMouseY, pUnit, &gnSelectedUnitId)) {
+          continue;
+        }
+
+        if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && gbSuppressItemSelection) {
+          continue;
+        }
+
+        if (!UNIT::CUnit::HitTestScreen(pUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1)) {
+          continue;
+        }
+
+        if (pSelectedUnit == pUnit && !UNIT::CUnit::IsActive(pUnit)) {
+          pBestUnit = pUnit;
+          break;
+        }
+
+        if (!pBestUnit) {
+          pBestUnit = pUnit;
+          continue;
+        }
+
+        const int nBestType = UnitGetType(pBestUnit);
+        int nPriority = gnSelectTimeout[nUnitType];
+        int nBestPriority = gnSelectTimeout[nBestType];
+        if (nUnitType == UNIT_PLAYER) {
+          if (UNIT::CUnit::IsActive(pUnit)) {
+            nPriority = 1;
           }
-          nIterCount = nIsActive + 1;
-          pPrevUnit = pIterUnit;
-          if (nIsActive > 30000) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x218);
-            exit(-1);
+        } else if (nUnitType == UNIT_MONSTER) {
+          if (D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pUnit)) {
+            nPriority = -8;
           }
-          if (pIterUnit != pPlayerUnitLocal) {
-            bIsDeadOrDoor = SELECT_IsWarpDoubleClicked(nPlayerScreenX, pPlayerUnitLocal, nPlayerScreenY, nMouseX, nMouseY, &gnSelectedUnitId, pIterUnit);
-            pCandidate = pBestUnit;
-            if (!bIsDeadOrDoor && (!pIterUnit || UnitGetType(pIterUnit) != UNIT_ITEM || !gbSuppressItemSelection)) {
-              bHitTest = UNIT::CUnit::HitTestScreen(pIterUnit, nMouseX, nMouseY, (D2ObjectsTxt*)0x1);
-              pCandidate = pBestUnit;
-              if (bHitTest) {
-                if (pSelectedUnit == pIterUnit) {
-                  bIsActive = UNIT::CUnit::IsActive(pIterUnit);
-                  pCandidate = pIterUnit;
-                  if (!bIsActive) {
-                    break;
-                  }
-                }
 
-                pCandidate = pIterUnit;
-                if (pBestUnit) {
-                  eBestUnitType = UnitGetType(pBestUnit);
-                  nBestPriority = gnSelectTimeout[eBestUnitType];
-                  nPriority = gnSelectTimeout[eCurUnitType];
-                  if (eCurUnitType == UNIT_PLAYER) {
-                    nIsActive = UNIT::CUnit::IsActive(pIterUnit);
-                    if (nIsActive) {
-                      nPriority = 1;
-                    }
-                  } else if (eCurUnitType == UNIT_MONSTER) {
-                    bIsDeadOrDoor = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pIterUnit);
-                    if (bIsDeadOrDoor) {
-                      nPriority = -8;
-                    }
-
-                    bIsDeadOrDoor = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pIterUnit, STATE_attached);
-                    pCandidate = pBestUnit;
-                    if (bIsDeadOrDoor) {
-                      goto next_unit;
-                    }
-                  }
-                  if (eBestUnitType == UNIT_MONSTER) {
-                    bIsDeadOrDoor = D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pBestUnit);
-                    if (bIsDeadOrDoor) {
-                      nBestPriority = -8;
-                    }
-                  }
-
-                  pCandidate = pBestUnit;
-                  pPlayerUnitLocal = pPlayerUnit_lcl;
-                  if (eCurUnitType != UNIT_OBJECT) {
-                    if (eBestUnitType == UNIT_OBJECT) {
-                      bIsDeadOrDoor = D2Common::Units::IsDoor(pBestUnit);
-                      if (bIsDeadOrDoor) {
-                        bHitTest = SELECT_IsDoorBlockingUnit(pIterUnit, pCandidate);
-                        pIterUnit = pCurrentUnit;
-                        pCandidate = pBestUnit;
-                        if (bHitTest) {
-                          pBestUnit = pCurrentUnit;
-                          pCandidate = pBestUnit;
-                        }
-                      } else {
-                        pick_higher_priority:
-                        pCandidate = pBestUnit;
-                        if (nBestPriority < nPriority) {
-                          pCandidate = pIterUnit;
-                        }
-                      }
-                    } else {
-                      compare_priority_or_distance:
-                      if (nBestPriority == nPriority) {
-                        eCurUnitType = SELECT_GetDistanceSquared(pIterUnit, pPlayerUnit_lcl);
-                        nBestDistSq = SELECT_GetDistanceSquared(pBestUnit, pPlayerUnitLocal);
-                        pCandidate = pBestUnit;
-                        if ((int)eCurUnitType < nBestDistSq) {
-                          pCandidate = pIterUnit;
-                        }
-                      } else if (nBestPriority < nPriority) {
-                        pCandidate = pIterUnit;
-                      }
-                    }
-                  } else {
-                    if (eBestUnitType == UNIT_OBJECT) {
-                      goto compare_priority_or_distance;
-                    }
-
-                    bIsDeadOrDoor = D2Common::Units::IsDoor(pIterUnit);
-                    if (!bIsDeadOrDoor) {
-                      goto pick_higher_priority;
-                    }
-
-                    bHitTest = SELECT_IsUnitBehindDoor(pBestUnit, pIterUnit);
-                    pIterUnit = pCurrentUnit;
-                    pCandidate = pBestUnit;
-                    if (bHitTest && nBestPriority < nPriority) {
-                      pBestUnit = pCurrentUnit;
-                      pCandidate = pBestUnit;
-                    }
-                  }
-                }
-              }
-            }
-          }
-        } else {
-          eCurUnitType = UnitGetType(pIterUnit);
-          if (eCurUnitType != UNIT_MISSILE) {
-            goto consider_candidate;
+          if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_attached)) {
+            continue;
           }
         }
 
-        next_unit:
-        pBestUnit = pCandidate;
-        pPlayerUnitLocal = pPlayerUnit_lcl;
-        nIsActive = nIterCount;
-      }
+        if (nBestType == UNIT_MONSTER && D2Common::Monsters::MONSTERS::CheckIfMonsterIsDead(pBestUnit)) {
+          nBestPriority = -8;
+        }
 
-      pBestUnit = pCandidate;
+        // codegen-chosen: the door cases as the original orders them, the plain priority test reached by a goto
+        if (nUnitType != UNIT_OBJECT) {
+          if (nBestType == UNIT_OBJECT) {
+            if (D2Common::Units::IsDoor(pBestUnit)) {
+              if (SELECT_IsDoorBlockingUnit(pUnit, pBestUnit)) {
+                pBestUnit = pUnit;
+              }
+              continue;
+            }
+            goto pick_higher_priority;
+          }
+        } else if (nBestType != UNIT_OBJECT) {
+          if (D2Common::Units::IsDoor(pUnit)) {
+            if (SELECT_IsUnitBehindDoor(pBestUnit, pUnit) && nBestPriority < nPriority) {
+              pBestUnit = pUnit;
+            }
+          } else if (nBestPriority < nPriority) {
+            pBestUnit = pUnit;
+          }
+          continue;
+        }
+
+        if (nBestPriority != nPriority) {
+          if (nBestPriority < nPriority) {
+            pBestUnit = pUnit;
+          }
+        } else if (SELECT_GetDistanceSquared(pPlayerUnit, pUnit) < SELECT_GetDistanceSquared(pPlayerUnit, pBestUnit)) {
+          pBestUnit = pUnit;
+        }
+        continue;
+
+pick_higher_priority:
+        if (nBestPriority < nPriority) {
+          pBestUnit = pUnit;
+        }
+      }
     }
 
     SetSelectedUnit_I(pBestUnit);

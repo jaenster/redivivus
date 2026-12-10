@@ -1011,7 +1011,9 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
     HANDLE hDupProcess = 0;
     DuplicateHandle(GetCurrentProcess(), GetCurrentProcess(), GetCurrentProcess(), &hDupProcess, 0, FALSE, DUPLICATE_SAME_ACCESS);
     char szSearchPath[4096];
-    if (!pSymInitialize(hDupProcess, BuildSymbolSearchPath(szSearchPath), FALSE)) {
+    // codegen-chosen: the search path and the process id held in locals before their calls, as the original evaluates them
+    char* szSymbolPath = BuildSymbolSearchPath(szSearchPath);
+    if (!pSymInitialize(hDupProcess, szSymbolPath, FALSE)) {
       Src::LogManager::LOGMANAGER_TraceToModuleLog("", "SymInitialize(): gle = %lu", GetLastError());
       pSymCleanup(hDupProcess);
       CloseHandle(hDupProcess);
@@ -1019,7 +1021,8 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
     }
 
     pSymSetOptions(pSymGetOptions() | 0x10);
-    D2FogModuleNodeStrc* pModuleList = LoadSymbolsForAllModules(hDupProcess, GetCurrentProcessId());
+    const DWORD nProcessId = GetCurrentProcessId();
+    D2FogModuleNodeStrc* pModuleList = LoadSymbolsForAllModules(hDupProcess, nProcessId);
     DumpAnnotatedStackMemory(hDupProcess, pContext, pModuleList);
     FOG_FreeModuleList(pModuleList);
     Src::LogManager::ExitOrCrashCleanUpJmp();
@@ -1037,9 +1040,11 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
     tStackFrame.AddrFrame.Offset = D2_CONTEXT_FIELD(*pContext, Ebp);
     tStackFrame.AddrFrame.Mode = AddrModeFlat;
 
+    // codegen-chosen: the symbol record used through a pointer
     D2ImagehlpSymbolBufStrc sSymbol;
-    sSymbol.SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
-    sSymbol.MaxNameLength = 0x100;
+    D2ImagehlpSymbolBufStrc* pSymbol = &sSymbol;
+    pSymbol->SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
+    pSymbol->MaxNameLength = 0x100;
 
     IMAGEHLP_MODULE tModuleInfo;
     char szModulePath[MAX_PATH];
@@ -1059,8 +1064,8 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
       IMAGEHLP_LINE tLine;
       memset(&tLine, 0, sizeof(tLine));
       char* szSymbolName;
-      if (pSymGetSymFromAddr(hDupProcess, tStackFrame.AddrPC.Offset, &nSymDisplacement, &sSymbol)) {
-        szSymbolName = sSymbol.Name;
+      if (pSymGetSymFromAddr(hDupProcess, tStackFrame.AddrPC.Offset, &nSymDisplacement, pSymbol)) {
+        szSymbolName = pSymbol->Name;
         DWORD nLineDisplacement = (DWORD)nSymDisplacement;
         tLine.SizeOfStruct = sizeof(tLine);
         if (!GetSourceLineWithRetry(hDupProcess, tStackFrame.AddrPC.Offset, &nLineDisplacement, &tLine)) {
@@ -1083,7 +1088,7 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
       }
 
       Src::LogManager::LogWithCategoryVarArgs("", "%s+%04X ", szSymbolName, nSymDisplacement);
-      if (sSymbol.Flags & 3) {
+      if (pSymbol->Flags & 3) {
         Src::LogManager::LogWithCategoryVarArgs("", "[omap] ");
       }
 

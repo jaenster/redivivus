@@ -1694,6 +1694,15 @@ void __fastcall MISSILE_CreateSubWithSound(D2UnitStrc * pUnit, D2UnitStrc * pUni
     Missile::MakeMissile(&sSkillArg);
 }
 
+// codegen-chosen: the roll between two missile ids as a forced-inline helper with its own range test, as the original expands it
+static D2_FORCEINLINE int32_t MISSILE_RollIdInRange(D2SeedStrc* pSeed, int32_t nMin, int32_t nMax) {
+    if (nMin < nMax) {
+      return nMin + D2Common::Seed::RANDOM_RandomNumberSelector(pSeed, nMax - nMin + 1);
+    }
+
+    return nMin;
+}
+
 // Creates one client-side sub-missile at a random reachable point within nRadius tiles of pUnit2, owned by pUnit. Validates/selects the missile row (optionally randomizing within the row's CltSubMissile1 range via the unit seed). Builds a D2SkillArgStrc (owner, skill id, level from pUnit2's missile), then up to 4 times rolls a random (x,y) offset inside the circle, resolves the room and checks player-missile collision; on a clear tile it spawns the sub-missile via MakeMissile and attaches a client particle with pos/offset vectors scaled by the missile-row z-offset fields (doubled when nRadius==6). No return value; gives up after 4 failed placements.
 // 1.14d mac: 0010bdaa
 void __fastcall MISSILE_CreateRandomSubInRadius(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nMissileId, int32_t nRadius) {
@@ -1706,8 +1715,9 @@ void __fastcall MISSILE_CreateRandomSubInRadius(D2UnitStrc * pUnit, D2UnitStrc *
       return;
     }
 
-    if (nMissileId < pMissileTxt->CltSubMissile1) {
-      nMissileId += D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit2->sSeed, pMissileTxt->CltSubMissile1 - nMissileId + 1);
+    // codegen-chosen: the row's last id on the left of the test
+    if (pMissileTxt->CltSubMissile1 > nMissileId) {
+      nMissileId = MISSILE_RollIdInRange(&pUnit2->sSeed, nMissileId, pMissileTxt->CltSubMissile1);
       pMissileTxt = D2Common::DATATBLS::MissileTbls::GetMissleByIdInline(nMissileId);
       if (!pMissileTxt) {
         return;
