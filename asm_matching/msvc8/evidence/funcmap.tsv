@@ -3286,7 +3286,7 @@ start	end	name	tu	symbol	method	detail
 004758d0	00475921	D2Client::Draw::LightMap::LIGHTMAP_FreeAll	Source/D2Client/Draw/dLightMap	?LIGHTMAP_FreeAll@LightMap@Draw@D2Client@@YGXXZ	sourcemap	sourcemap dLightMap.cpp.map
 00475930	00475a9c	D2Client::Draw::LightMap::ACTCALLBACKFN	Source/D2Client/Draw/dLightMap	?ACTCALLBACKFN@LightMap@Draw@D2Client@@YIXPAUD2RoomStrc@@@Z	sourcemap	sourcemap dLightMap.cpp.map
 00475aa0	00475b1b	D2Client::GAME::View::DRAW_CoordIsInCoord	Source/D2Client/Game/View	?DRAW_CoordIsInCoord@View@GAME@D2Client@@YIXHHPAE000@Z	sourcemap	sourcemap View.cpp.map
-00475b20	00475b3d	D2Client::GAME::View::DrawLight	Source/D2Client/Game/View	?DrawLight@View@GAME@D2Client@@YGXXZ	sourcemap	sourcemap View.cpp.map
+00475b20	00475b3d	D2Client::GAME::View::DrawLight	Source/D2Client/Draw/dLightMap	?DrawLight@View@GAME@D2Client@@YGXXZ	sourcemap	sourcemap View.cpp.map (the copy the link keeps, Source/D2Client/Draw/dLightMap)
 00475b40	00475b7c	D2Client::GAME::View::VIEW_Init	Source/D2Client/Game/View	?VIEW_Init@View@GAME@D2Client@@YGXXZ	sourcemap	sourcemap View.cpp.map
 00475b80	00475c21	D2Client::GAME::View::VIEW_AllocByteTable	Source/D2Client/Game/View	?VIEW_AllocByteTable@View@GAME@D2Client@@YGPAEIH@Z	sourcemap	sourcemap View.cpp.map
 00475c30	00475c3a	D2Client::GAME::View::Unreferenced_00475c30	Source/D2Client/Game/View	?Unreferenced_00475c30@View@GAME@D2Client@@YIXPAX@Z	sourcemap	sourcemap View.cpp.map
@@ -3672,7 +3672,7 @@ start	end	name	tu	symbol	method	detail
 004812e0	004813f3	D2Client::UNIT::UnitMode::UNITMODE_HandleMoveAction	Source/D2Client/Unit/UnitMode	?UNITMODE_HandleMoveAction@UnitMode@UNIT@D2Client@@YGXPAUD2UnitStrc@@IIH@Z	sourcemap	sourcemap UnitMode.cpp.map
 00481400	0048149f	D2Client::UNIT::UnitMode::UNITMODE_HandleItemOrObjectInteraction	Source/D2Client/Unit/UnitMode	?UNITMODE_HandleItemOrObjectInteraction@UnitMode@UNIT@D2Client@@YGHHIHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap UnitMode.cpp.map
 004814a0	0048159a	D2Client::UNIT::UnitMode::UNITMODE_HandleSkillTargetInteraction	Source/D2Client/Unit/UnitMode	?UNITMODE_HandleSkillTargetInteraction@UnitMode@UNIT@D2Client@@YGHIIPAUD2UnitStrc@@0H@Z	sourcemap	sourcemap UnitMode.cpp.map
-004815a0	004815fe	D2Client::UNIT::UnitMode::UNITMODE_TryInteractWithObject	Source/D2Client/Unit/UnitMode	?UNITMODE_TryInteractWithObject@UnitMode@UNIT@D2Client@@YGHPAUD2UnitStrc@@IH0H@Z	sourcemap	sourcemap UnitMode.cpp.map
+004815a0	004815fe	D2Client::UNIT::UnitMode::UNITMODE_TryInteractWithObject	Source/D2Client/Unit/UnitMode	?UNITMODE_TryInteractWithObject@UnitMode@UNIT@D2Client@@YGHPAUD2UnitStrc@@0IHH@Z	sourcemap	sourcemap UnitMode.cpp.map
 00481600	00481715	D2Client::UNIT::UnitMode::UNITMODE_ExecuteDeferredAction	Source/D2Client/Unit/UnitMode	?UNITMODE_ExecuteDeferredAction@UnitMode@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap UnitMode.cpp.map
 00481720	0048177a	D2Client::Sound::SoundHdr::SOUNDHDR_CompleteAsyncLoad	Source/D2Client/Sound/SoundHdr	?SOUNDHDR_CompleteAsyncLoad@SoundHdr@Sound@D2Client@@YAXPAUD2SoundsTxt@@@Z	sourcemap	sourcemap SoundHdr.cpp.map
 00481780	0048179d	D2Client::Sound::SoundHdr::SOUND_GetCurrentLevelId	Source/D2Client/Sound/SoundHdr	?SOUND_GetCurrentLevelId@SoundHdr@Sound@D2Client@@YGIXZ	sourcemap	sourcemap SoundHdr.cpp.map
@@ -5861,7 +5861,7 @@ start	end	name	tu	symbol	method	detail
 004f4d90	004f4ebc	D2Client::SKILLS::SkillsAma::Skills_CltDoFunc_Ama_PiercingShot	Source/D2Client/Skills/SkillsAma	?Skills_CltDoFunc_Ama_PiercingShot@SkillsAma@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillsAma.cpp.map
 004f4ec0	004f4f39	D2Client::SKILLS::SKILLSCLT_ValidateSkillAndMissile	Source/D2Client/SKILLS	?SKILLSCLT_ValidateSkillAndMissile@SKILLS@D2Client@@YIIPAUD2UnitStrc@@HII@Z	sourcemap	sourcemap SKILLS.cpp.map
 004f4f40	004f4fe4	D2Client::SKILLS::SKILLSCLT_CalcChargeSkillDuration	Source/D2Client/SKILLS	?SKILLSCLT_CalcChargeSkillDuration@SKILLS@D2Client@@YIIPAUD2UnitStrc@@H@Z	sourcemap	sourcemap SKILLS.cpp.map
-004f4ff0	004f5017	D2gfx::D2GFX::D2GFX_SelectRendererInline	Source/D2gfx/Src/D2GFX	?D2GFX_SelectRendererInline@D2GFX@D2gfx@@YAHPBQAUD2RendererFunctionsStrc@@H@Z	refs	refs 14.8 (next 0.0)
+004f4ff0	004f5017	D2gfx::D2GFX::D2GFX_SelectRendererInline	Source/D2gfx/Src/D2GFX	?D2GFX_SelectRendererInline@D2GFX@D2gfx@@YIHH@Z	exact	identical code, 12 insns
 004f5020	004f5030	D2Win::Src::D2WinMain::D2WINMAIN_ClearCurrentRenderedFunctions	Source/D2Win/Src/D2WinMain	?D2WINMAIN_ClearCurrentRenderedFunctions@D2WinMain@Src@D2Win@@YGHXZ	sourcemap	sourcemap D2WinMain.cpp.map
 004f5030	004f5035	D2gfx::D2GFX::thunk_D2GFX_ResetViewport	Source/D2gfx/Src/D2GFX	?thunk_D2GFX_ResetViewport@D2GFX@D2gfx@@YAXXZ	sourcemap	sourcemap D2GFX.cpp.map
 004f5040	004f5045	D2gfx::D2GFX::Unreferenced_004f5040	Source/D2gfx/Src/D2GFX	?Unreferenced_004f5040@D2GFX@D2gfx@@YGHHHH@Z	sourcemap	sourcemap D2GFX.cpp.map
@@ -6404,8 +6404,8 @@ start	end	name	tu	symbol	method	detail
 0050b860	0050b9d3	D2Glide::Renderer::Glide::RENDERER_GLIDE_InitDebugFont	Source/D2Glide/Src/glDebugFont	?RENDERER_GLIDE_InitDebugFont@Glide@Renderer@D2Glide@@YIHIH@Z	sourcemap	sourcemap glDebugFont.cpp.map
 0050b9e0	0050bb6d	D2Glide::Renderer::Glide::RENDERER_GLIDE_GenerateDebugFont	Source/D2Glide/Src/glDebugFont	?RENDERER_GLIDE_GenerateDebugFont@Glide@Renderer@D2Glide@@YGXXZ	sourcemap	sourcemap glDebugFont.cpp.map
 0050bb70	0050bb96	D2Glide::Renderer::Glide::RENDERER_GLIDE_FreeDebugFont	Source/D2Glide/Src/glDebugFont	?RENDERER_GLIDE_FreeDebugFont@Glide@Renderer@D2Glide@@YGXXZ	sourcemap	sourcemap glDebugFont.cpp.map
-0050bba0	0050bc8e	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawDebugChar	Source/D2Glide/Renderer/Glide	?RENDERER_GLIDE_DrawDebugChar@Glide@Renderer@D2Glide@@YGHHHD@Z	sourcemap	sourcemap Glide.cpp.map
-0050bc90	0050bd21	D2Glide::Renderer::Glide::DrawString	Source/D2Glide/Renderer/Glide	?DrawString@Glide@Renderer@D2Glide@@YIXHHPAD0@Z	sourcemap	sourcemap Glide.cpp.map
+0050bba0	0050bc8e	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawDebugChar	Source/D2Glide/Src/glDebugFont	?RENDERER_GLIDE_DrawDebugChar@Glide@Renderer@D2Glide@@YGHHHD@Z	exact	identical code, 73 insns
+0050bc90	0050bd21	D2Glide::Renderer::Glide::DrawString	Source/D2Glide/Src/glDebugFont	?DrawString@Glide@Renderer@D2Glide@@YIXHHPAD0@Z	sourcemap	sourcemap Glide.cpp.map (the copy the link keeps, Source/D2Glide/Src/glDebugFont)
 0050bd30	0050bd79	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightRadialPoints	Source/D2Glide/Renderer/Glide	?RENDERER_GLIDE_DrawLightRadialPoints@Glide@Renderer@D2Glide@@YAXHIH@Z	sourcemap	sourcemap Glide.cpp.map
 0050bd80	0050be20	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightGradient	Source/D2Glide/Renderer/Glide	?RENDERER_GLIDE_DrawLightGradient@Glide@Renderer@D2Glide@@YGXXZ	sourcemap	sourcemap Glide.cpp.map
 0050be20	0050beec	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawLightMap	Source/D2Glide/Renderer/Glide	?RENDERER_GLIDE_DrawLightMap@Glide@Renderer@D2Glide@@YGXXZ	sourcemap	sourcemap Glide.cpp.map

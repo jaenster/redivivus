@@ -100,7 +100,7 @@ Source/D2Client/Draw/dLightMap	D2Common::Units::GetXPosFromDynamicPathUnitInline
 Source/D2Client/Draw/dLightMap	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/Draw/dLightMap	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/Draw/dLightMap	D2Client::Draw::LightMap::LIGHTMAP_ApproximateDistance	30 insns
-Source/D2Client/Draw/dLightMap	D2Client::Draw::LightMap::FlagBit_D2UnitStrc_eUnitFlags_21	7 insns
+Source/D2Client/Draw/dLightMap	D2Client::Draw::LightMap::LIGHTMAP_IsServerSideUnit	8 insns
 Source/D2Client/Engine	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Engine	D2Client::Engine::ENGINE_RunDrawModeGameLoop	18 insns
 Source/D2Client/Engine	D2Client::Engine::ENGINE_RunDrawModeGameLoopAlt	24 insns
@@ -248,6 +248,7 @@ Source/D2Client/UI/Automap	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/Automap	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Client/UI/Automap	D2Client::UI::Automap::Unreferenced_00457450	4 insns
 Source/D2Client/UI/Automap	D2Client::UI::Automap::FlagBit_D2UnitStrc_eUnitFlags_21	7 insns
+Source/D2Client/UI/Automap	D2Client::UI::Automap::AUTOMAP_GetCurrentLayerForDebug	2 insns
 Source/D2Client/UI/Button/ButtonImplementation	UIWidgetBase::`scalar deleting dtor`	14 insns
 Source/D2Client/UI/Button/ButtonWrapper	D2Client::UI::Button::ButtonWrapper::?2??Destructor::EhState0::EhState0	8 insns
 Source/D2Client/UI/Button/ButtonWrapper	D2Client::UI::Button::ButtonWrapper::?2??Destructor::EhState0::~EhState0	2 insns
