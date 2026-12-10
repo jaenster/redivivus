@@ -3520,15 +3520,51 @@ D2ArchiveStrc * __thiscall SFILE_FreeArchiveRecord3(D2ArchiveStrc * pArchive, ui
     return pArchive;
 }
 
+// A fresh archive record starts unlinked.
+static D2_FORCEINLINE D2ArchiveStrc* SFILE_ConstructArchiveRec(D2ArchiveStrc* pRecord) {
+    pRecord->pPrevLink = 0;
+    pRecord->pNext = 0;
+    return pRecord;
+}
+
+// Moves an archive record into the archive list just before pBefore, or to the end when pBefore is 0.
+static D2_FORCEINLINE void SFILE_LinkArchiveBefore(D2ArchiveStrc* pRecord, D2ArchiveStrc* pBefore) {
+    D2ArchiveStrc* pPrev = pRecord->pPrevLink;
+    if (pPrev) {
+      *(D2ArchiveStrc**)D2_StormNextLink(pRecord, -1) = pPrev;
+      pRecord->pPrevLink->pNext = pRecord->pNext;
+      pRecord->pPrevLink = 0;
+      pRecord->pNext = 0;
+    }
+
+    // codegen-chosen: the record's link taken first and replaced by the terminator for 0
+    StormLinkStrc* pBeforeLink = (StormLinkStrc*)pBefore;
+    if (!pBefore) {
+      pBeforeLink = &gMpqArchiveList.head;
+    }
+    pPrev = (D2ArchiveStrc*)pBeforeLink->pPrevLink;
+    pRecord->pPrevLink = pPrev;
+    pRecord->pNext = pPrev->pNext;
+    pPrev->pNext = pRecord;
+    pBeforeLink->pPrevLink = (StormLinkStrc*)pRecord;
+}
+
+// The item after a link, or 0 at the end of the list.
+static D2_FORCEINLINE char* SFILE_LinkNext(const StormLinkStrc* pLink) {
+    return pLink->pNext <= 0 ? nullptr : (char*)pLink->pNext;
+}
+
 int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, int nPriority, int nParam, D2ArchiveStrc * * ppArchive) {
-    StormLinkStrc* pInsertPos;
-    uint32_t dwValidMask = -1;
+    // codegen-chosen: the argument checks accumulate into one flag, the prefix's first byte read as volatile
+    int nValid = -1;
     if (!ppArchive) {
-      dwValidMask = 0;
+      nValid = 0;
     } else {
       *ppArchive = 0;
     }
-    if (!(dwValidMask & (szText != 0 ? (uint32_t)-1 : 0) & (*szText != '\0' ? (uint32_t)-1 : 0))) {
+    nValid &= szText ? -1 : 0;
+    nValid &= *(const volatile char*)szText ? -1 : 0;
+    if (!nValid) {
       SErr::SErrSetLastError(0x57);
       return 0;
     }
@@ -3542,12 +3578,7 @@ int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, i
     }
 
     D2ArchiveStrc* pNewArchive = (D2ArchiveStrc*)SMem::SMemAlloc(sizeof(D2ArchiveStrc), sRTTI_ARCHIVEREC_AllocTag, -2, 8);
-    D2ArchiveStrc* pArchiveRecord = 0;
-    if (pNewArchive) {
-      pNewArchive->pPrevLink = 0;
-      pNewArchive->pNext = 0;
-      pArchiveRecord = pNewArchive;
-    }
+    D2ArchiveStrc* pArchiveRecord = pNewArchive ? SFILE_ConstructArchiveRec(pNewArchive) : 0;
 
     SSTR::SStrCopy(pArchiveRecord->szArchivePath, pArchive->szArchivePath, 0x104);
     pArchiveRecord->hFile = pArchive->hFile;
@@ -3557,41 +3588,14 @@ int __stdcall SFILE_EnumFilesInternal(D2ArchiveStrc * pArchive, char * szText, i
     SSTR::SStrCopy(pArchiveRecord->szInternalPrefix, szText, 0x7fffffff);
     pArchiveRecord->nRefCount = 1;
     pArchive->nRefCount++;
-    if (gMpqArchiveList.head.pNext <= 0) {
-      pInsertPos = 0;
-    } else {
-      pInsertPos = (StormLinkStrc*)gMpqArchiveList.head.pNext;
-      do {
-        if (((D2ArchiveStrc*)pInsertPos)->nArchivePriority <= pArchiveRecord->nArchivePriority) {
-          break;
-        }
-
-        pInsertPos = (StormLinkStrc*)pInsertPos->pNext;
-        if ((intptr_t)pInsertPos <= 0) {
-          pInsertPos = 0;
-          break;
-        }
-      } while (pInsertPos);
+    D2ArchiveStrc* pExisting;
+    for (pExisting = (D2ArchiveStrc*)SFILE_LinkNext(&gMpqArchiveList.head); pExisting; pExisting = (D2ArchiveStrc*)SFILE_LinkNext((StormLinkStrc*)pExisting)) {
+      if (pExisting->nArchivePriority <= pArchiveRecord->nArchivePriority) {
+        break;
+      }
     }
 
-    pNewArchive = pArchiveRecord->pPrevLink;
-    if (pNewArchive) {
-      D2ArchiveStrc** pUnlinkSlot;
-      pUnlinkSlot = (D2ArchiveStrc**)D2_StormNextLink(pArchiveRecord, -1);
-      *pUnlinkSlot = pNewArchive;
-      pArchiveRecord->pPrevLink->pNext = pArchiveRecord->pNext;
-      pArchiveRecord->pPrevLink = 0;
-      pArchiveRecord->pNext = 0;
-    }
-    if (!pInsertPos) {
-      pInsertPos = &gMpqArchiveList.head;
-    }
-
-    pNewArchive = (D2ArchiveStrc*)pInsertPos->pPrevLink;
-    pArchiveRecord->pPrevLink = pNewArchive;
-    pArchiveRecord->pNext = pNewArchive->pNext;
-    pNewArchive->pNext = pArchiveRecord;
-    pInsertPos->pPrevLink = (StormLinkStrc*)pArchiveRecord;
+    SFILE_LinkArchiveBefore(pArchiveRecord, pExisting);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ *ppArchive = pArchiveRecord;
     LeaveCriticalSection(&lpCriticalSection_00779068);
     return 1;
