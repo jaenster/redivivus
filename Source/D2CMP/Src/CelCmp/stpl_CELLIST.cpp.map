@@ -590,7 +590,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "006037b0",
       "lines": [
         {
@@ -981,7 +981,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00604700",
       "lines": [
         {
@@ -1137,7 +1137,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00604870",
       "lines": [
         {
@@ -1219,7 +1219,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00604900",
       "lines": [
         {
@@ -1272,7 +1272,7 @@
       "namespace": "TSGrowableArray<CELLIST>"
     },
     {
-      "name": "_unwindfunclet$??1?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@QAE@XZ$0",
+      "name": "_unwindfunclet$??1?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@UAE@XZ$0",
       "address": "006ca270",
       "lines": [
         {
@@ -1283,7 +1283,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??1?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@QAE@XZ$1",
+      "name": "_unwindfunclet$??1?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@UAE@XZ$1",
       "address": "006ca27b",
       "lines": [
         {
@@ -1294,7 +1294,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$??1?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@QAE@XZ",
+      "name": "_ehhandler$??1?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@UAE@XZ",
       "address": "006ca286",
       "lines": [
         {

@@ -1541,7 +1541,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00610050",
       "lines": [
         {
@@ -1938,7 +1938,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00610800",
       "lines": [
         {
@@ -3056,7 +3056,7 @@
       "namespace": "TSHashObject<MappingEntryNode, HASHKEY_STRI>"
     },
     {
-      "name": "_unwindfunclet$??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAE@XZ$0",
+      "name": "_unwindfunclet$??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@UAE@XZ$0",
       "address": "006ca310",
       "lines": [
         {
@@ -3067,7 +3067,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAE@XZ$1",
+      "name": "_unwindfunclet$??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@UAE@XZ$1",
       "address": "006ca31b",
       "lines": [
         {
@@ -3078,7 +3078,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAE@XZ",
+      "name": "_ehhandler$??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@UAE@XZ",
       "address": "006ca326",
       "lines": [
         {
@@ -3089,7 +3089,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??1?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAE@XZ$0",
+      "name": "_unwindfunclet$??1?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@UAE@XZ$0",
       "address": "006ca350",
       "lines": [
         {
@@ -3100,7 +3100,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??1?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAE@XZ$1",
+      "name": "_unwindfunclet$??1?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@UAE@XZ$1",
       "address": "006ca35b",
       "lines": [
         {
@@ -3111,7 +3111,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$??1?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAE@XZ",
+      "name": "_ehhandler$??1?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@UAE@XZ",
       "address": "006ca366",
       "lines": [
         {

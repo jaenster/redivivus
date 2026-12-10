@@ -1007,7 +1007,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "004510d0",
       "lines": [
         {
@@ -1090,7 +1090,7 @@
       "dh": "662a5197"
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "004511a0",
       "lines": [
         {
@@ -1157,7 +1157,7 @@
       "dh": "06512789"
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00451220",
       "lines": [
         {

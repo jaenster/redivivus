@@ -679,7 +679,10 @@ pub const Matcher = struct {
     fn keptElsewhere(m: *Matcher, q: []const u8, n: []const u8) !?u32 {
         if (m.external == null) {
             m.external = .empty;
-            for (m.fns, 0..) |f, i| if (!f.f.static) {
+            // An inline function's EH funclets are static, but they belong to the copy the
+            // link keeps (ours.linkKept drops the discarded copies' ones), so they are found
+            // with it.
+            for (m.fns, 0..) |f, i| if (!f.f.static or std.mem.startsWith(u8, f.f.name, "_unwindfunclet$") or std.mem.startsWith(u8, f.f.name, "_ehhandler$")) {
                 const g = try m.external.?.getOrPut(gpa, bareName(f.f.name));
                 if (!g.found_existing) g.value_ptr.* = .empty;
                 try g.value_ptr.append(gpa, @intCast(i));

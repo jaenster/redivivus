@@ -698,7 +698,7 @@
       ]
     },
     {
-      "name": "ScalarDeletingDestructor",
+      "name": "`scalar deleting dtor`",
       "address": "00450550",
       "lines": [
         {
@@ -959,7 +959,7 @@
       "dh": "0b154dd7"
     },
     {
-      "name": "_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0",
+      "name": "_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@UAE@XZ$0",
       "address": "006ca010",
       "lines": [
         {
@@ -970,7 +970,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1",
+      "name": "_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@UAE@XZ$1",
       "address": "006ca01b",
       "lines": [
         {
@@ -981,7 +981,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ",
+      "name": "_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@UAE@XZ",
       "address": "006ca026",
       "lines": [
         {

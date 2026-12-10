@@ -143,7 +143,24 @@ pub fn linkKept(fns: []OurFunc, repo: []const u8) ![]OurFunc {
         const g = try first.getOrPut(gpa, f.f.symbol);
         if (!g.found_existing or rank.get(f.tu).? < rank.get(fns[g.value_ptr.*].tu).?) g.value_ptr.* = i;
     }
+    // A static function in an associative COMDAT section (the unwind funclets and __ehhandler
+    // stub of an inline function's copy) goes with the section it is associated with: link.exe
+    // discards it with a discarded copy.
+    var owner: std.StringHashMapUnmanaged(usize) = .empty; // "tu|section" -> its COMDAT function
+    for (fns, 0..) |f, i| if (!f.f.static) {
+        try owner.put(gpa, try std.fmt.allocPrint(gpa, "{s}|{d}", .{ f.tu, f.f.section.number }), i);
+    };
     var out: std.ArrayList(OurFunc) = .empty;
-    for (fns, 0..) |f, i| if (f.f.static or first.get(f.f.symbol).? == i) try out.append(gpa, f);
+    for (fns, 0..) |f, i| {
+        if (f.f.static) {
+            const sec = f.f.section;
+            if (sec.comdat != null and sec.comdat.? == 5 and sec.comdat_assoc != 0) {
+                if (owner.get(try std.fmt.allocPrint(gpa, "{s}|{d}", .{ f.tu, sec.comdat_assoc }))) |o| {
+                    if (first.get(fns[o].f.symbol).? != o) continue;
+                }
+            }
+            try out.append(gpa, f);
+        } else if (first.get(f.f.symbol).? == i) try out.append(gpa, f);
+    }
     return out.items;
 }
