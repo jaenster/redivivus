@@ -1865,7 +1865,7 @@ BOOL __fastcall SUNITNPC_RemoveCurableStates(D2UnitStrc * pUnit) {
 }
 
 // 1.14d mac: 0028b24a
-void __stdcall HealByPlayerPetsByNPC(D2UnitStrc * pUnit, BOOL * pbChanged) {
+static void __fastcall HealByPlayerPetsByNPC(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, BOOL * pbChanged) {
     int nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     int32_t nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
     if (nCurHp < nMaxHp) {

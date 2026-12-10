@@ -30,7 +30,7 @@ void __fastcall CLIENT_GetSaveCompleteClient(D2ClientStrc * pClient, D2ClientStr
 
 // Callback for iterating active clients: if *pnParam is 0 (not yet assigned), writes nParam into *pnParam. Used as a visitor to capture the first active client slot index.
 // 1.14d mac: 001adaa8
-void __fastcall CLIENT_GetFirstActiveClient(int pClient, int * ppActiveClient) {
+void __fastcall CLIENT_GetFirstActiveClient(D2ClientStrc * pClient, D2ClientStrc * * ppActiveClient) {
     if (*ppActiveClient) {
       return;
     }

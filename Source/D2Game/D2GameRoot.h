@@ -35,7 +35,7 @@ struct D2UnitStrc * __stdcall QSERVER_FindUnitInFirstActiveGame(eD2UnitType eUni
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 void __fastcall CLIENT_GetSaveCompleteClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppClientOut);
 // Callback for iterating active clients: if *pnParam is 0 (not yet assigned), writes nParam into *pnParam. Used as a visitor to capture the first active client slot index.
-void __fastcall CLIENT_GetFirstActiveClient(int pClient, int * ppActiveClient);
+void __fastcall CLIENT_GetFirstActiveClient(struct D2ClientStrc * pClient, struct D2ClientStrc * * ppActiveClient);
 int __stdcall thunk_QSERVER_CountClientsWithStatusFlag0x20();
 struct D2DrlgActStrc * __stdcall QSERVER_GetActFromFirstActiveGame(int32_t nActIndex);
 // Counts the units in pUnitList[UNIT_MONSTER] (128 hash chains, GetNextUnit) of the first active game, then LeaveCriticalSectionLastGameServer; halts (line 123) when there is no game.
