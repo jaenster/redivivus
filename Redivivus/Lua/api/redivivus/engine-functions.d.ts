@@ -5992,7 +5992,7 @@ export interface NS_D2Common_Drlg<T extends Tier> {
     readonly "DRLGOUTROOM_InitGridNeighborBuffer": EngineFunction<(this: void, nX: number, nRow: number, pDrlgGridStrc: P<T, "D2DrlgGridStrc"> | undefined, peD2GridCellFlags: P<T, "eD2GridCellFlags"> | undefined) => void>;
     readonly "DRLGOUTROOM_LinkOutdoorRoomExits": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined) => void>;
     readonly "DRLGOUTROOM_PathSearchStep": EngineFunction<(this: void, ppNodeList: P<T, "D2DrlgOutRoomPathPoolStrc"> | undefined, nMaxFCost: number, pLevelCtx: P<T, "D2DrlgLevelStrc"> | undefined, pnTargetPos: P<T, "int"> | undefined) => P<T, "D2DrlgOutRoomPathNodeStrc"> | undefined>;
-    readonly "DRLGOUTROOM_SetupRoomCoordsFromTable": EngineFunction<(this: void, pOutCoords: P<T, "D2DrlgCoordsStrc"> | undefined, nDirection: number, pSrcCoords: P<T, "D2DrlgCoordsStrc"> | undefined, nTableRow: number) => number>;
+    readonly "DRLGOUTROOM_SetupRoomCoordsFromTable": EngineFunction<(this: void, pOutCoords: P<T, "D2DrlgCoordsStrc"> | undefined, pSrcCoords: P<T, "D2DrlgCoordsStrc"> | undefined, nDirection: number, nTableRow: number) => void>;
     readonly "DRLGOUTROOM_SlideGridNeighborBuffer": EngineFunction<(this: void, pGrid: P<T, "D2DrlgGridStrc"> | undefined, nRow: number, nCol: number, pNeighborBuffer: P<T, "int"> | undefined) => void>;
     readonly "DRLGOUTROOM_SnapVertexToGrid": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, pOutCoords: P<T, "int"> | undefined, pVertex: P<T, "int"> | undefined) => number>;
     readonly "DRLGOUTROOM_ValidatePathStep": EngineFunction<(this: void, pTargetCoords: P<T, "int"> | undefined, nX: number, nY: number, pLevelCtx: P<T, "D2DrlgLevelStrc"> | undefined, pVisitedList: P<T, "D2DrlgOutRoomPathNodeStrc"> | undefined) => number>;
@@ -6054,7 +6054,7 @@ export interface NS_D2Common_Drlg<T extends Tier> {
 export interface NS_D2Common_Drlg_DrlgAnim<T extends Tier> {
     readonly "AnimateTile": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
     readonly "AnimateTiles": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined) => void>;
-    readonly "DRLGANIM_AllocAnimatedTiles": EngineFunction<(this: void, pGrids: P<T, "D2DrlgGridStrc"> | undefined, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nFrameStep: number, pTiles: P<T, "D2DrlgTileDataStrc"> | undefined, nTileCount: number) => void>;
+    readonly "DRLGANIM_AllocAnimatedTiles": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nFrameStep: number, pTiles: P<T, "D2DrlgTileDataStrc"> | undefined, nTileCount: number, pGrids: P<T, "D2DrlgGridStrc"> | undefined, nUnused: number) => void>;
     readonly "DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0": EngineFunction<(this: void, nAnimIndex: number) => number>;
     readonly "DRLGPRESET_MapTileType": EngineFunction<(this: void, nAnimIndex: number) => number>;
     readonly "DRLGROOMTILE_AllocAnimTiles": EngineFunction<(this: void, pRoomEx: P<T, "D2RoomExStrc"> | undefined, nFrameStep: number, pWallGrids: P<T, "D2DrlgGridStrc"> | undefined, nUnused1: number, pFloorGrids: P<T, "D2DrlgGridStrc"> | undefined, nUnused2: number, pRoofGrids: P<T, "D2DrlgGridStrc"> | undefined) => void>;

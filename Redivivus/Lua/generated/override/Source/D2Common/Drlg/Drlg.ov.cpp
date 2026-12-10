@@ -118,7 +118,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.SubTypeWpShrine", ::D2Common::Drlg::d2lua_ov_SubTy
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGGRID_OrFlagOnCellList", ::D2Common::Drlg::d2lua_ov_DRLGGRID_OrFlagOnCellList, "vppn");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_InitializeOutdoorRoom", ::D2Common::Drlg::d2lua_ov_DRLGROOMEX_InitializeOutdoorRoom, "vp");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_HasOutdoorBorderFlag", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_HasOutdoorBorderFlag, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_SetupRoomCoordsFromTable, "npnpn");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_SetupRoomCoordsFromTable, "vppnn");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedFixedOffset", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedFixedOffset, "np");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedAbsolutePos", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedAbsolutePos, "np");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedTableLookup", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedTableLookup, "np");
@@ -188,7 +188,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGGRID_OrFlagOnCellList, "D2Common.Drlg.DRLGGRID_OrFlagOnCellList", ::D2Common::Drlg::d2lua_ov_DRLGGRID_OrFlagOnCellList, 6, "vppn", "D2DrlgGridStrc|D2DrlgVertexStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGROOMEX_InitializeOutdoorRoom, "D2Common.Drlg.DRLGROOMEX_InitializeOutdoorRoom", ::D2Common::Drlg::d2lua_ov_DRLGROOMEX_InitializeOutdoorRoom, 6, "vp", "D2RoomExStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_HasOutdoorBorderFlag, "D2Common.Drlg.DRLGOUTROOM_HasOutdoorBorderFlag", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_HasOutdoorBorderFlag, 6, "np", "D2RoomExStrc"),
-    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_SetupRoomCoordsFromTable, "D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_SetupRoomCoordsFromTable, 6, "npnpn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
+    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_SetupRoomCoordsFromTable, "D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_SetupRoomCoordsFromTable, 6, "vppnn", "D2DrlgCoordsStrc|D2DrlgCoordsStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGPLACE_OrientedFixedOffset, "D2Common.Drlg.DRLGPLACE_OrientedFixedOffset", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedFixedOffset, 6, "np", "D2DrlgLevelPlacementStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGPLACE_OrientedAbsolutePos, "D2Common.Drlg.DRLGPLACE_OrientedAbsolutePos", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedAbsolutePos, 6, "np", "D2DrlgLevelPlacementStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGPLACE_OrientedTableLookup, "D2Common.Drlg.DRLGPLACE_OrientedTableLookup", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedTableLookup, 6, "np", "D2DrlgLevelPlacementStrc"),
