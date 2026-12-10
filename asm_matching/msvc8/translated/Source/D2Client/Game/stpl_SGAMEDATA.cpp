@@ -83,7 +83,7 @@ uint8_t * __fastcall Unreferenced_0044def0(uint8_t * pBase, intptr_t nOffset) {
     return pBase + nOffset;
 }
 
-// Points an empty list's terminator at itself; same code as LogManager's Unreferenced_0040f580.
+// Points an empty list's terminator at itself; same code as LogManager's TSListInitTerminator.
 // 0044df00 and 0044df20 are out-of-line COMDAT copies with no callers.
 intptr_t __fastcall Unreferenced_0044df00(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;

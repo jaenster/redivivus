@@ -58,7 +58,7 @@ D2MemoryManagerStrc pGlobalPoolSystem = {0}; D2_GLOBAL_GUARD(pGlobalPoolSystem, 
 
 namespace Fog { namespace Memory {
 
-// The 1.14d Mac binary has no out-of-memory report: its memory status is the Gestalt value LOGFILE_StoreGameStartupInfo prints.
+// The 1.14d Mac binary has no out-of-memory report: its memory status is the Gestalt value LogFileStoreGameStartupInfo prints.
 #if defined(_WIN32)
 void OutOfMemoryHandler(char * format, ...) {
     va_list __va;
@@ -87,7 +87,7 @@ void OutOfMemoryHandler(char * format, ...) {
 }
 #endif
 
-static D2_INLINE int32_t ComputeSizeClassIndex(int32_t nSize) {
+static D2_INLINE int32_t sCalcSizeClassIndex(int32_t nSize) {
     if (nSize <= 0x10) {
       return 0;
     }
@@ -124,7 +124,7 @@ int32_t __fastcall FindFirstFreeBit(uint32_t dwBits) {
 #endif
 }
 
-static int32_t FindFreeSlotInBitmap(uint32_t * pnBitmap, uint32_t nTotalBits) {
+static int32_t sFindFreeSlotInBitmap(uint32_t * pnBitmap, uint32_t nTotalBits) {
     // Static local variables (originally global data)
     static uint32_t gdwFogMemoryAllocFlags[33] = {
     0x0,
@@ -217,7 +217,7 @@ static int32_t FindFreeSlotInBitmap(uint32_t * pnBitmap, uint32_t nTotalBits) {
     return -1;
 }
 
-static void __stdcall InsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2PoolManagerStrc * nManager) {
+static void __stdcall sInsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2PoolManagerStrc * nManager) {
     D2PoolBlockEntryStrc* pSortedArray;
     uint32_t nMidIdx;
     uint32_t nHi;
@@ -231,7 +231,7 @@ static void __stdcall InsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2Poo
 #if defined(_WIN32)
         OutOfMemoryHandler("(1) Pool Blocks overflowed at %d", nManager->nTotalBlocks);
 #endif
-        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x261);
+        Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x261);
         exit(-1);
       }
     }
@@ -261,7 +261,7 @@ static void __stdcall InsertBlockIntoSortedArray(D2PoolBlockStrc * pBlock, D2Poo
 }
 
 // codegen-chosen: the search leaves through a goto to the removal, with the halt after the loop
-static void __stdcall RemoveBlockFromSortedArray(D2PoolBlockStrc * pBlock, D2PoolManagerStrc * nManager) {
+static void __stdcall sRemoveBlockFromSortedArray(D2PoolBlockStrc * pBlock, D2PoolManagerStrc * nManager) {
     D2PoolBlockEntryStrc* pSortedArray = nManager->pBlocks;
     CRITICAL_SECTION* pSync = &nManager->pSync;
     EnterCriticalSection(pSync);
@@ -281,7 +281,7 @@ static void __stdcall RemoveBlockFromSortedArray(D2PoolBlockStrc * pBlock, D2Poo
     }
 
     LeaveCriticalSection(pSync);
-    Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x2bf);
+    Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x2bf);
     exit(-1);
 
 found:
@@ -300,7 +300,7 @@ found:
 #if defined(_WIN32)
         OutOfMemoryHandler("(1) Pool Blocks overflowed at %d", nManager->nTotalBlocks);
 #endif
-        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x2b4);
+        Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x2b4);
         exit(-1);
       }
     }
@@ -308,7 +308,7 @@ found:
     LeaveCriticalSection(pSync);
 }
 
-static LPVOID * __stdcall AllocatePoolBlock(D2PoolStrc * pPool, D2PoolManagerStrc * nManager) {
+static LPVOID * __stdcall sAllocPoolBlock(D2PoolStrc * pPool, D2PoolManagerStrc * nManager) {
     uint32_t nNewCapacity;
     if ((int)nManager->nBlocks >= (int)nManager->nTotalBlocks) {
       D2PoolBlockEntryStrc* pReallocResult;
@@ -320,7 +320,7 @@ static LPVOID * __stdcall AllocatePoolBlock(D2PoolStrc * pPool, D2PoolManagerStr
 #if defined(_WIN32)
         OutOfMemoryHandler("(1) Pool Blocks overflowed at %d", nManager->nTotalBlocks);
 #endif
-        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x2ff);
+        Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x2ff);
         exit(-1);
       }
     }
@@ -335,21 +335,21 @@ static LPVOID * __stdcall AllocatePoolBlock(D2PoolStrc * pPool, D2PoolManagerStr
       pBlockHeader->pCommit = pRegion;
       pBlockHeader->pPool = pPool;
       pPool->nAllocBlock++;
-      InsertBlockIntoSortedArray(pBlockHeader, nManager);
+      sInsertBlockIntoSortedArray(pBlockHeader, nManager);
       return (LPVOID*)&pBlockHeader->pCommit;
     }
 
 #if defined(_WIN32)
     OutOfMemoryHandler("(2) nPoolBlocks = %d/%d  nBlockSize = %d  nUsageTableSize = %d", nManager->nBlocks, nManager->nTotalBlocks, pPool->nSize, nNewCapacity);
 #endif
-    Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 800);
+    Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 800);
     exit(-1);
 }
 
-static int32_t __stdcall FindOrCreateBlockWithFreeSlots(D2PoolBlockStrc * * ppOutBlock, D2PoolManagerStrc * nManager, D2PoolStrc * pPool) {
+static int32_t __stdcall sFindOrCreateBlockWithFreeSlots(D2PoolBlockStrc * * ppOutBlock, D2PoolManagerStrc * nManager, D2PoolStrc * pPool) {
     D2PoolBlockStrc* pBlock = pPool->pBlocks;
     if (!pBlock) {
-      pBlock = (D2PoolBlockStrc*)AllocatePoolBlock(pPool, nManager);
+      pBlock = (D2PoolBlockStrc*)sAllocPoolBlock(pPool, nManager);
       if (pBlock) {
         pPool->pTail = pBlock;
         pPool->pBlocks = pBlock;
@@ -359,14 +359,14 @@ static int32_t __stdcall FindOrCreateBlockWithFreeSlots(D2PoolBlockStrc * * ppOu
     }
 
     if ((int)pBlock->nBlocks < pPool->nBlocks) {
-      int32_t nSlotIndex = FindFreeSlotInBitmap((uint32_t*)pBlock->pUsage, pPool->nBlocks);
+      int32_t nSlotIndex = sFindFreeSlotInBitmap((uint32_t*)pBlock->pUsage, pPool->nBlocks);
       if (nSlotIndex >= 0) {
         *ppOutBlock = pBlock;
         return nSlotIndex;
       }
     }
 
-    pBlock = (D2PoolBlockStrc*)AllocatePoolBlock(pPool, nManager);
+    pBlock = (D2PoolBlockStrc*)sAllocPoolBlock(pPool, nManager);
     if (pBlock) {
       pBlock->pNext = pPool->pBlocks;
       pPool->pBlocks->pPrev = pBlock;
@@ -386,13 +386,13 @@ union D2PoolOverflowHeader {
 #endif
 };
 
-void * __fastcall POOL_AllocOverflowBlock(D2PoolManagerStrc * pMemory, int32_t nSize, char * szFile, int32_t nFileLine) {
+void * __fastcall PoolAllocOverflowBlock(D2PoolManagerStrc * pMemory, int32_t nSize, char * szFile, int32_t nFileLine) {
     uint8_t* pNode = (uint8_t*)malloc(nSize + sizeof(D2PoolOverflowHeader));
     if (!pNode) {
 #if defined(_WIN32)
       OutOfMemoryHandler("(3) Pool Blocks overflowed at %d", pMemory->nBlocks);
 #endif
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x388);
+      Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x388);
       exit(-1);
     }
 
@@ -448,7 +448,7 @@ void * __fastcall ReallocTrackedAllocation(D2PoolManagerStrc * pManager, void * 
 #if defined(_WIN32)
           OutOfMemoryHandler("Unable to allocate free block of %s", nNewSize);
 #endif
-          Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x421);
+          Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x421);
           exit(-1);
         }
 
@@ -476,7 +476,7 @@ static D2PoolManagerStrc * GetPoolManagerOrGlobal(D2PoolManagerStrc * pManager) 
     return pManager;
 }
 
-static D2PoolBlockStrc * __stdcall FindBlockContainingAddress(void * nAddress, D2PoolManagerStrc * nManager) {
+static D2PoolBlockStrc * __stdcall sFindBlockContainingAddress(void * nAddress, D2PoolManagerStrc * nManager) {
     D2PoolBlockEntryStrc* pEntries = nManager->pBlocks;
     EnterCriticalSection(&nManager->pSync);
     int nLow = 0;
@@ -496,7 +496,7 @@ static D2PoolBlockStrc * __stdcall FindBlockContainingAddress(void * nAddress, D
     return pBlock;
 }
 
-static void PromoteBlockToFreeListHead(D2PoolStrc * pPool, D2PoolBlockStrc * pBlock) {
+static void sPromoteBlockToFreeListHead(D2PoolStrc * pPool, D2PoolBlockStrc * pBlock) {
     D2PoolBlockStrc* nPrevBlock = pBlock->pPrev;
     if (!(nPrevBlock && (int)nPrevBlock->nBlocks >= pPool->nBlocks)) {
       return;
@@ -527,7 +527,7 @@ void __fastcall Free(D2PoolManagerStrc * pMemory, void * * pStruct, char * szFil
       return;
     }
 
-    D2PoolBlockStrc* pBlock = FindBlockContainingAddress(*pStruct, pManager);
+    D2PoolBlockStrc* pBlock = sFindBlockContainingAddress(*pStruct, pManager);
     if (pBlock) {
       D2PoolStrc* pPool;
       pUserPtr = (uint8_t*)*pStruct;
@@ -544,7 +544,7 @@ void __fastcall Free(D2PoolManagerStrc * pMemory, void * * pStruct, char * szFil
         if (pBlock->pUsage[(int)nSlotIndex >> 5] & BitBuffer::gadwBitMasks[nSlotIndex & 0x1f]) {
           *pBitmapWord &= BitBuffer::gadwInvBitMasks[nSlotIndex & 0x1f];
           pBlock->nBlocks--;
-          PromoteBlockToFreeListHead(pPool, pBlock);
+          sPromoteBlockToFreeListHead(pPool, pBlock);
         }
 
         /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pPool->pSync);
@@ -556,7 +556,7 @@ void __fastcall Free(D2PoolManagerStrc * pMemory, void * * pStruct, char * szFil
 }
 
 // 1.14d mac: 002f33f5
-void InitializeMemoryManagers(D2PoolManagerStrc * pMemory) {
+void InitMemoryManagers(D2PoolManagerStrc * pMemory) {
     D2PoolBlockStrc* _Memory;
     D2PoolBlockStrc* pNextBlock;
     D2PoolManagerStrc* pManager = pMemory;
@@ -592,7 +592,7 @@ void InitializeMemoryManagers(D2PoolManagerStrc * pMemory) {
             }
 
             pPool->nAllocBlock--;
-            RemoveBlockFromSortedArray(_Memory, pManager);
+            sRemoveBlockFromSortedArray(_Memory, pManager);
             /* DWORD dwFreeType for VirtualFree */ /* SIZE_T dwSize for VirtualFree */ /* LPVOID lpAddress for VirtualFree */ VirtualFree(_Memory->pCommit, 0, 0x8000);
             free(_Memory);
           }
@@ -672,7 +672,7 @@ void FreeMemoryPool(D2PoolManagerStrc * pMemory) {
     DeleteCriticalSection(&pGlobalPoolSystem.pSync);
 }
 
-int InitializePoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused) {
+int InitPoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused) {
     if (!pPoolManager) {
       memset(&pGlobalPoolSystem, 0, sizeof(pGlobalPoolSystem));
       InitializeCriticalSection(&pGlobalPoolSystem.pSync);
@@ -712,10 +712,10 @@ int InitializePoolSystem(D2PoolManagerStrc * * pPoolManager, char * szName, int3
       pNewManager->szName[sizeof(pNewManager->szName) - 1] = '\0';
     }
 
-    int nValue = ComputeSizeClassIndex(nMaxBlockSize);
+    int nValue = sCalcSizeClassIndex(nMaxBlockSize);
     const int nPoolCount = nValue + 1;
     if (nPoolCount > (int)_countof(pNewManager->pPools)) {
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x866);
+      Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x866);
       exit(-1);
     }
 
@@ -761,7 +761,7 @@ void SetPoolIdForMemoryManager(D2PoolManagerStrc * pMemory, int32_t nPoolId) {
     LeaveCriticalSection(&pMemory->pSync);
 }
 
-DWORD getDwMemory(D2PoolManagerStrc * pMemory) {
+DWORD GetMemory(D2PoolManagerStrc * pMemory) {
     if (!pMemory) {
       pMemory = pGlobalPoolSystem.pManagers;
     }
@@ -777,34 +777,34 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
       pMemory = pGlobalPoolSystem.pManagers;
     }
     if (!pGlobalPoolSystem.bInit) {
-      InitializePoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
+      InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
     }
     if (pMemory->nPoolId) {
-      return POOL_AllocOverflowBlock(pMemory, (int32_t)MemSize, szFile, Line);
+      return PoolAllocOverflowBlock(pMemory, (int32_t)MemSize, szFile, Line);
     }
 
-    int32_t nSizeClass = ComputeSizeClassIndex((int32_t)MemSize);
+    int32_t nSizeClass = sCalcSizeClassIndex((int32_t)MemSize);
     if (nSizeClass >= (int)pMemory->nPools) {
-      return POOL_AllocOverflowBlock(pMemory, (int32_t)MemSize, szFile, Line);
+      return PoolAllocOverflowBlock(pMemory, (int32_t)MemSize, szFile, Line);
     }
 
     D2PoolStrc* pPool = &pMemory->pPools[nSizeClass];
     EnterCriticalSection(&pPool->pSync);
     D2PoolBlockStrc* pPoolBlock;
-    int nSlotIndex = FindOrCreateBlockWithFreeSlots(&pPoolBlock, pMemory, pPool);
+    int nSlotIndex = sFindOrCreateBlockWithFreeSlots(&pPoolBlock, pMemory, pPool);
     if (nSlotIndex >= pPool->nBlocks) {
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x4f3);
+      Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x4f3);
       exit(-1);
     }
     if (!pPoolBlock) {
       LeaveCriticalSection(&pPool->pSync);
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x4f8);
+      Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x4f8);
       exit(-1);
     }
 
     pPoolBlock->nBlocks++;
     if (pPoolBlock->pUsage[nSlotIndex >> 5] & BitBuffer::gadwBitMasks[nSlotIndex & 0x1f]) {
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x4ff);
+      Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x4ff);
       exit(-1);
     }
 
@@ -819,7 +819,7 @@ void * __fastcall Alloc(D2PoolManagerStrc * pMemory, size_t MemSize, char * szFi
         pPoolBlock->pNext->pPrev = pPoolBlock->pPrev;
       }
       if (!pPool->pTail) {
-        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x50d);
+        Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x50d);
         exit(-1);
       }
 
@@ -842,18 +842,18 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
     if (!pMemoryToRealloc) {
       void* pNew = Memory::Alloc(pMemory, nAllocSize, szFile, nLine);
       if (!pNew) {
-        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x62d);
+        Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x62d);
         exit(-1);
       }
 
       return pNew;
     }
 
-    D2PoolBlockStrc* pBlock = FindBlockContainingAddress(pMemoryToRealloc, pManager);
+    D2PoolBlockStrc* pBlock = sFindBlockContainingAddress(pMemoryToRealloc, pManager);
     if (!pBlock) {
       void* pNew = ReallocTrackedAllocation(pManager, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
       if (!pNew) {
-        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x635);
+        Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x635);
         exit(-1);
       }
 
@@ -862,7 +862,7 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
     if (pMemoryToRealloc < (void*)pBlock->pCommit) {
       void* pNew = ReallocTrackedAllocation(pManager, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
       if (!pNew) {
-        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x63c);
+        Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x63c);
         exit(-1);
       }
 
@@ -874,7 +874,7 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
     if (!(D2_POOL_SLOT_IN_RANGE(nSlotIndex, pMemoryToRealloc, pBlock->pCommit, pPool))) {
       void* pNew = ReallocTrackedAllocation(pManager, pMemoryToRealloc, (int32_t)nAllocSize, szFile, nLine);
       if (!pNew) {
-        Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x648);
+        Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x648);
         exit(-1);
       }
 
@@ -892,7 +892,7 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
         LeaveCriticalSection(&pPool->pSync);
         pResult = Memory::Alloc(pMemory, nAllocSize, szFile, nLine);
         if (!pResult) {
-          Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x68b);
+          Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x68b);
           exit(-1);
         }
 
@@ -904,11 +904,11 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
     }
 
     LeaveCriticalSection(&pPool->pSync);
-    Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x6a0);
+    Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x6a0);
     exit(-1);
 }
 
-void __fastcall FOG_SetServerMemHeap(pfnBlizzardError pfnFunc) {
+void __fastcall SetServerMemHeap(pfnBlizzardError pfnFunc) {
     gpServerMemHeap = pfnFunc;
 }
 
@@ -916,7 +916,7 @@ void __fastcall FOG_SetServerMemHeap(pfnBlizzardError pfnFunc) {
 void * __fastcall AllocClientMemory(size_t nAllocSize, char * szFile, int32_t nLine, int32_t nNull) {
     void* pMemory = Memory::Alloc(nullptr, nAllocSize, szFile, nLine);
     if (!pMemory) {
-      Src::ErrorManager::FOG_ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
+      Src::ErrorManager::ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
     }
 
     return pMemory;
@@ -932,18 +932,18 @@ BOOL __fastcall FreeClientMemory(void * pMemoryToFree, char * szFile, int32_t nL
 void * __fastcall ReAllocClientMemory(void * pMemory, size_t nSize, char * szFile, int32_t nLine, uint32_t nUnused) {
     void* pNewMemory = ReAlloc(nullptr, pMemory, nSize, szFile, nLine);
     if (!pNewMemory) {
-      Src::ErrorManager::FOG_ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
+      Src::ErrorManager::ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
     }
 
     return pNewMemory;
 }
 
-// Allocates server-side memory from the pool manager. Returns void* to allocated memory. Calls FOG_ErrorHandler on allocation failure.
+// Allocates server-side memory from the pool manager. Returns void* to allocated memory. Calls ErrorHandler on allocation failure.
 // 1.14d mac: 002f3348
 void * __fastcall AllocServerMemory(D2PoolManagerStrc * pPoolManagerStrc, size_t nSize, char * szFile, int32_t nLine, int32_t nNull) {
     void* pMemory = Memory::Alloc(gpServerMemHeap ? (D2PoolManagerStrc*)pPoolManagerStrc : nullptr, nSize, szFile, nLine);
     if (!pMemory) {
-      Src::ErrorManager::FOG_ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
+      Src::ErrorManager::ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
     }
 
     return pMemory;
@@ -956,12 +956,12 @@ BOOL __fastcall FreeServerMemory(D2PoolManagerStrc * pPoolManagerStrc, void * pM
     return 1;
 }
 
-// Reallocates server-side memory to a new size. Returns void* to reallocated memory block. Calls FOG_ErrorHandler on reallocation failure.
+// Reallocates server-side memory to a new size. Returns void* to reallocated memory block. Calls ErrorHandler on reallocation failure.
 // 1.14d mac: 002f33b7
 void * __fastcall ReAllocServerMemory(D2PoolManagerStrc * pPoolManagerStrc, void * pMemory, size_t nNewSize, char * szFile, int nLine, int nUnused) {
     void* pResult = ReAlloc(gpServerMemHeap ? (D2PoolManagerStrc*)pPoolManagerStrc : nullptr, pMemory, nNewSize, szFile, nLine);
     if (!pResult) {
-      Src::ErrorManager::FOG_ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
+      Src::ErrorManager::ErrorHandler(ERROR_OutOfMemoryError, szFile, nLine, "");
     }
 
     return pResult;

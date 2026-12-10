@@ -98,9 +98,9 @@ BOOL __fastcall Initialize(HINSTANCE hInstance) {
     char szRegKey[22];
     uint32_t* pGuidSize;
     int32_t nLine;
-    D2SystemInfoStrc* pSFileGlobal = Fog::Source::SFile::SFILE_GetGlobalPointer();
+    D2SystemInfoStrc* pSFileGlobal = Fog::Source::SFile::GetGlobalPointer();
     if (!pSFileGlobal) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
       exit(-1);
     }
     if (pSFileGlobal->eOSType == 1) {
@@ -153,7 +153,7 @@ BOOL __fastcall SetPalette(LPPALETTEENTRY pPalette) {
     double dPaletteSize = (double)gnDirectDrawPaletteSize;
     memcpy(gaPaletteEntries, pPalette, sizeof(gaPaletteEntries));
 
-    Fog::Src::DataArrays::FOG_FillArrayWithRandomInts(gnDirectDrawGamma, (uint32_t*)aGammaCurve, dPaletteSize, 1, 0x100, 0xff);
+    Fog::Src::DataArrays::FillArrayWithRandomInts(gnDirectDrawGamma, (uint32_t*)aGammaCurve, dPaletteSize, 1, 0x100, 0xff);
     nIndex = 0;
     do {
       uint8_t byBlueRed;
@@ -374,7 +374,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
     uint32_t dwDDSCapsBackBuffer;
     int32_t nLine;
     if (gbDDrawWindowInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x142);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x142);
       exit(-1);
     }
 
@@ -397,7 +397,7 @@ static BOOL InternalOpenWindow(int32_t nResolutionMode) {
         return 0;
       }
       if (!pWindowHandleBuffer) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
         exit(-1);
       }
 
@@ -478,7 +478,7 @@ BOOL __stdcall InternalCutsceneWindow() {
     char* szErrorMsg;
     int32_t nLine;
     if (gbDDrawWindowInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26a);
       exit(-1);
     }
 
@@ -551,7 +551,7 @@ void __fastcall PlayCutScene(char * szFile, int32_t nResolutionMode, void * fpFr
     memset(&ddBltFx.dwDDFX, 0, sizeof(ddBltFx) - sizeof(ddBltFx.dwSize));
     ddBltFx.dwFillColor = 0;
     if (!gpDDrawPrimarySurface) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x387);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x387);
       exit(-1);
     }
 
@@ -571,7 +571,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
       return 0;
     }
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bf);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3bf);
       exit(-1);
     }
 
@@ -602,7 +602,7 @@ BOOL __fastcall EndScene1() {
     gpRenderBackBufferBits = 0;
     D2GfxRendereInitFunctionsStrc->nfpFillYBufferTable(nullptr, 0, 0, 0);
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40c);
       exit(-1);
     }
 
@@ -788,7 +788,7 @@ BOOL Release() {
 
 void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowState) {
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f7);
       exit(-1);
     }
 
@@ -1118,7 +1118,7 @@ void __stdcall BINK_RenderVideoFrame() {
 
     BinkDoFrame(gpBinkVideoDirectDraw);
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x42);
       exit(-1);
     }
 

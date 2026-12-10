@@ -46,7 +46,7 @@ D2HoverTextStrc * __stdcall Alloc(D2PoolManagerStrc * pMemory, char * szMessage,
     pHover->pTextLineList = 0;
     strncpy(pHover->szMessage, szMessage, nClampedLen + 1);
     pHover->szMessage[nClampedLen + 1] = '\0';
-    uint32_t nLanguageCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    uint32_t nLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     pHover->nLanguageCode = (uint8_t)nLanguageCode;
     return pHover;
 }

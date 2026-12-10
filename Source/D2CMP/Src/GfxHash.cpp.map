@@ -16,12 +16,12 @@
       "calledFunctions": [
         "GFXHASH_UnlinkCacheEntry",
         "CELCMP_GetPixelDataFreeCallback",
-        "ASYNCDATA_GetResult",
+        "GetResult",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory",
-        "ASYNCDATA_Free"
+        "Free"
       ],
       "usedTypes": [
         "D2AsyncData_Line0x128",
@@ -84,7 +84,7 @@
       "calledFunctions": [
         "GFX_UnlinkCacheEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFXHASH_UnlinkCacheEntry"
       ],
@@ -180,7 +180,7 @@
         "GFXHASH_CalcHashKey",
         "GFXHASH_CalcDirectionIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrHash"
       ],

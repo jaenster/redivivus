@@ -17,7 +17,7 @@
         "GetHirelingNamesAndSize",
         "GetHirelingEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -67,7 +67,7 @@
         "SUNITPROXY_GetNpcControl",
         "GetHirelingNamesAndSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNIT_GetModuloFromSeed"
       ],
@@ -275,7 +275,7 @@
         "SUNITPROXY_AddItemToNpcProxy",
         "SUNITNPC_SetItemForNpc",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -389,7 +389,7 @@
         "ITEM_EditItemData_eD2ItemCmd",
         "ITEM_DeleteItemAndFreeUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -436,7 +436,7 @@
         "GetHirelingEntry",
         "NET_D2GS_SERVER_Send_0x4E_ADDTOMERCENARYLIST",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -554,7 +554,7 @@
         "GetTickCount",
         "GetGameNpcByUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "STATSEX_GetCurrentStat",
         "SUNITNPC_GetActCappedLevel",
@@ -649,7 +649,7 @@
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "TXT_Items_GetBitFieldAnd0x01",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -910,7 +910,7 @@
         "FreeServerMemory",
         "SUNITNPC_InitNpcInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1085,7 +1085,7 @@
         "GetHirelingDataTable",
         "GetHirelingText",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetGameNpcbyClassId",
         "CreateUnit",
@@ -1260,7 +1260,7 @@
       "calledFunctions": [
         "SUNITNPC_BuyItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "STATSEX_GetCurrentStat",
@@ -1358,7 +1358,7 @@
       "calledFunctions": [
         "SUNITNPC_HandleBuyConfirmation",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetInteractedNpc",
         "FindUnitFromTable",
@@ -1472,7 +1472,7 @@
       "calledFunctions": [
         "SUNITNPC_ProcessRepair",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetInteractedNpc",
         "FindUnitFromTable",
@@ -2187,7 +2187,7 @@
         "SERVER_GetUnitPetByTypeId",
         "GetHirelingEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
@@ -2337,7 +2337,7 @@
       "calledFunctions": [
         "SUNITNPC_SellItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetInteractedNpc",
         "FindUnitFromTable",

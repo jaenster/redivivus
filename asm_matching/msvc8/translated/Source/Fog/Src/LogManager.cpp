@@ -486,7 +486,7 @@ int __stdcall DetectCpuVendor() {
     return !strcmp(szCpuVendor, "CyrixInstead") ? 3 : 0;
 }
 
-static void __stdcall DecodeCpuModelName(uint32_t nModel, int32_t nBrandId, char * pOutName, int32_t nVendor, int32_t nFamily, int32_t nType) {
+static void __stdcall sDecodeCpuModelName(uint32_t nModel, int32_t nBrandId, char * pOutName, int32_t nVendor, int32_t nFamily, int32_t nType) {
     strcpy(pOutName, "{Unknown}");
     switch (nVendor) {
       case 1:
@@ -690,7 +690,7 @@ void __stdcall LogCpuInfo() {
           uint32_t nFamily = nVersionInfo >> 8 & 0xf;
           uint32_t nModel = nVersionInfo >> 4 & 0xf;
           uint32_t nBrandId = GetCpuBrandId() & 0xff;
-          DecodeCpuModelName(nModel, nBrandId, szModelName, nVendorIndex, nFamily, nType);
+          sDecodeCpuModelName(nModel, nBrandId, szModelName, nVendorIndex, nFamily, nType);
           LOGFILE_WriteStringToFile("Vendor:  %s", gaCpuVendorNames[nVendorIndex]);
           LOGFILE_WriteStringToFile("Version: %s (Type %X, Family %X, Model %X, Stepping %X, Brand %X)", szModelName, nType, nFamily, nModel, nVersionInfo & 0xf, nBrandId);
           LOGFILE_WriteStringToFile("Speed: Approx. %d MHz", BenchmarkCpuSpeed());
@@ -700,19 +700,19 @@ void __stdcall LogCpuInfo() {
 }
 #endif
 
-BOOL __stdcall GetLoggerState_Stub() {
+BOOL __stdcall GetLoggerStateStub() {
     return 0;
 }
 
-uint32_t ReturnParam2_Stub(uint32_t dwParam1, uint32_t dwParam2) {
+uint32_t ReturnParam2Stub(uint32_t dwParam1, uint32_t dwParam2) {
     return dwParam2;
 }
 
-void __stdcall LOGMANAGER_UnwindDestructor_NoOp() {
+void __stdcall UnwindDestructorNoOp() {
 
 }
 
-int __fastcall Unreferenced_0040eb40(int param_1) {
+int __fastcall Unknown1(int param_1) {
     return param_1 + 8;
 }
 
@@ -855,7 +855,7 @@ FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotI
 
     {
       if (Storm::Source::SSTR::SStrLen((char*)szFileName) >= 0x10) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x34c);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x34c);
         exit(-1);
       }
 
@@ -885,13 +885,13 @@ FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotI
 }
 
 #if !(D2_MAC_CARBON || D2_BACKEND_POSIX)  // the non-Windows side runs on a Win32 layer: Win32Mac or Win32Posix
-void __fastcall FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameLogsPath, int32_t nGameLogsPathLength) {
+void __fastcall FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameLogsPath, int32_t nGameLogsPathLength) {
     char szMyDocuments[260];
     *szGameLogsPath = '\0';
     int nResult = SHGetFolderPathA(0, 5, 0, 0, szMyDocuments);
     if (nResult >= 0) {
       Storm::Source::SSTR::SStrCopy(szGameLogsPath, szMyDocuments, nGameLogsPathLength);
-      Source::SFile::SFILE_EnsurePathEndsWithBackslash(szGameLogsPath, nGameLogsPathLength);
+      Source::SFile::EnsurePathEndsWithBackslash(szGameLogsPath, nGameLogsPathLength);
       Storm::Source::SSTR::SStrPack(szGameLogsPath, "Diablo II\\GameLogs\\", nGameLogsPathLength);
       Source::SFile::SafeCreateDirectoryTree(szGameLogsPath);
     }
@@ -899,9 +899,9 @@ void __fastcall FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(char * szGame
 #else
 // 1.14d mac: 002efde7
 // The Mac build keeps its logs beside the executable: the module directory and "\logs\".
-void __fastcall FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameLogsPath, int32_t nGameLogsPathLength) {
+void __fastcall FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameLogsPath, int32_t nGameLogsPathLength) {
     *szGameLogsPath = '\0';
-    BOOL bGotModuleDir = ::Fog::Debug::FILETOOLS_GetExecutableFolderPath(szGameLogsPath, nGameLogsPathLength);
+    BOOL bGotModuleDir = ::Fog::Debug::FileToolsGetExecutableFolderPath(szGameLogsPath, nGameLogsPathLength);
     if (bGotModuleDir) {
       Storm::Source::SSTR::SStrPack(szGameLogsPath, "\\logs\\", nGameLogsPathLength);
       Source::SFile::SafeCreateDirectoryTree(szGameLogsPath);
@@ -914,7 +914,7 @@ void __fastcall FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(char * szGame
 void __fastcall WriteHexDumpLogEntry(D2LogRecordStrc * pLogRecord) {
     SYSTEMTIME* pTime = &pLogRecord->tTime;
     if (pLogRecord->nType != 2) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x389);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x389);
       exit(-1);
     }
 
@@ -1053,7 +1053,7 @@ void __fastcall CloseLogFileByName(uint8_t * szFileName) {
     } while (true);
 }
 
-StormLinkStrc * __fastcall ComputeAbsoluteFromRelative(StormLinkStrc * pNode, int, intptr_t pBase) {
+StormLinkStrc * __fastcall CalcAbsoluteFromRelative(StormLinkStrc * pNode, int, intptr_t pBase) {
     intptr_t nOffset = pNode->pNext;
     if (nOffset < 0) {
       return (StormLinkStrc*)~nOffset;
@@ -1065,11 +1065,11 @@ StormLinkStrc * __fastcall ComputeAbsoluteFromRelative(StormLinkStrc * pNode, in
     return (StormLinkStrc*)(nOffset + pBase);
 }
 
-void * __fastcall Unreferenced_0040f520(StormLinkStrc * pLink) {
+void * __fastcall TSLinkNext(StormLinkStrc * pLink) {
     return (void*)(pLink->pNext <= 0 ? 0 : pLink->pNext);
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0040f530(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1083,7 +1083,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0040f530(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-intptr_t __fastcall Unreferenced_0040f580(StormLinkedListStrc * pList) {
+intptr_t __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
@@ -1091,9 +1091,9 @@ intptr_t __fastcall Unreferenced_0040f580(StormLinkedListStrc * pList) {
 }
 
 // 1.14d mac: 002efd72
-void __fastcall FILETOOLS_SetLogFilePathWithoutDateAndExtension2(char * szSuffix) {
+void __fastcall FileToolsSetLogFilePathWithoutDateAndExtension2(char * szSuffix) {
     char szLogsFolder[260];
-    FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(szLogsFolder, 0x104);
+    FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(szLogsFolder, 0x104);
     Storm::Source::SSTR::SStrPrintf(gszLogFilePath, 0x104, "%s%s", szLogsFolder, szSuffix);
 }
 
@@ -1142,7 +1142,7 @@ char * __fastcall ReadLogFileRange(uint8_t * szFileName, int32_t nStartOffset, i
 void __fastcall LogToFile(D2LogRecordStrc * pLogRecord) {
     uint32_t nSlot;
     if (pLogRecord->nType != 1) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x2a1);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x2a1);
       exit(-1);
     }
 
@@ -1162,7 +1162,7 @@ void __fastcall LogToFile(D2LogRecordStrc * pLogRecord) {
     gLogFileLastAccessTimeArray[nSlot] = dwNow;
 }
 
-uint32_t * __fastcall Unreferenced_0040f810(uint32_t * pData) {
+uint32_t * __fastcall TSLinkConstruct(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
@@ -1182,7 +1182,7 @@ void __stdcall ExitOrCrashCleanup() {
     DWORD dwTickCountC;
     intptr_t nQueueCount; // the queue head link word (a TSLink pointer or tag), tested for non-zero
     if (!gLogManagerInitialized) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x1c8);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x1c8);
       exit(-1);
     }
 
@@ -1242,7 +1242,7 @@ void __stdcall DeleteOldLogFiles() {
       /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gLogFileCS);
       /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&localSystemTime);
       /* LPFILETIME lpFileTime for SystemTimeToFileTime */ /* SYSTEMTIME * lpSystemTime for SystemTimeToFileTime */ SystemTimeToFileTime(&localSystemTime, &ftCurrentTime);
-      FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(szLogsFolder, 0x104);
+      FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(szLogsFolder, 0x104);
       Storm::Source::SSTR::SStrPrintf(szSearchPattern, 0x104, "%sd2*.txt", szLogsFolder);
       /* LPWIN32_FIND_DATAA lpFindFileData for FindFirstFileA */ /* LPCSTR lpFileName for FindFirstFileA */ hFindFile = FindFirstFileA(szSearchPattern, &findData);
       if (hFindFile != (HANDLE)-1) {
@@ -1438,7 +1438,7 @@ void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nD
 
 // lpStartAddress parameter of CreateThread
 // 1.14d mac: 002efb88
-DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam) {
+DWORD __stdcall LogWriterThreadProc(void * lpThreadParam) {
     DWORD dwSleepMs;
     DWORD dwStopStartTick = 0;
     do {
@@ -1549,9 +1549,9 @@ void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int
 void __stdcall StartLogWriterThread() {
     /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ gLogWriterThreadStopFlag = 0;
 #if !defined(_WIN32) && D2_MAC_CARBON
-    gLogWriterThreadHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)LOGMANAGER_LogWriterThreadProc, (LPVOID)0x0, 0, &gLogWriterThreadId, "LogThread");
+    gLogWriterThreadHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)LogWriterThreadProc, (LPVOID)0x0, 0, &gLogWriterThreadId, "LogThread");
 #else
-    gLogWriterThreadHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)LOGMANAGER_LogWriterThreadProc, (LPVOID)0x0, 0, &gLogWriterThreadId);
+    gLogWriterThreadHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)LogWriterThreadProc, (LPVOID)0x0, 0, &gLogWriterThreadId);
 #endif
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ gLogManagerInitialized = 1;
     GetLocalTime(&gLogRealmStartupLocalTime);
@@ -1570,7 +1570,7 @@ void LOGFILE_WriteStringToFile(char * Format, ...) {
     va_list __va;
     va_start(__va, Format);
     if (!Format) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 299);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 299);
       exit(-1);
     }
 
@@ -1582,7 +1582,7 @@ void LOGMANAGER_TraceToModuleLog(char * szModule, char * szFormatString, ...) {
     va_list __va;
     va_start(__va, szFormatString);
     if (!szFormatString) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x13c);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x13c);
       exit(-1);
     }
     if (!szModule) {
@@ -1596,7 +1596,7 @@ void LogWithCategory(char * szText1, char * szText2, ...) {
     va_list __va;
     va_start(__va, szText2);
     if (!szText2) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x14f);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x14f);
       exit(-1);
     }
     if (!szText1) {
@@ -1610,7 +1610,7 @@ void LogSimple(char * szText, ...) {
     va_list __va;
     va_start(__va, szText);
     if (!szText) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x162);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x162);
       exit(-1);
     }
 
@@ -1622,7 +1622,7 @@ void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
     va_list __va;
     va_start(__va, szText2);
     if (!szText2) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x173);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x173);
       exit(-1);
     }
     if (!szText1) {
@@ -1634,13 +1634,13 @@ void LogWithCategoryVarArgs(char * szText1, char * szText2, ...) {
 
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 00410790..00410799; unreferenced in 1.14d.
-static __time32_t __stdcall LOGMGR_GetTime32(__time32_t * pTime) {
+static __time32_t __stdcall LogMgrGetTime32(__time32_t * pTime) {
     __time32_t _Var1 = _time32(pTime);
     return _Var1;
 }
 
-// Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, EXIT_AtExit at 0x00407f43, pushes nothing.
-void LOGMGR_DeleteHighResTimerLock() {
+// Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.
+void LogMgrDeleteHighResTimerLock() {
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection(&gHighResTimerCS);
 }
 
@@ -1775,39 +1775,39 @@ int __stdcall IsWindowsNT() {
 }
 #endif
 
-void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740() {
+void __stdcall UnwindDestructorNoOp2() {
 
 }
 
-void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750() {
+void __stdcall UnwindDestructorNoOp3() {
 
 }
 
-void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760() {
+void __stdcall UnwindDestructorNoOp4() {
 
 }
 
-void StaticInit_gLogMessageQueueCS() {
+void StaticInitGLogMessageQueueCS() {
     InitializeCriticalSection(&gLogMessageQueueCS);
-    atexit(StaticFini_gLogMessageQueueCS);
+    atexit(StaticFiniGLogMessageQueueCS);
 }
 
-void StaticInit_gLogFileCS() {
+void StaticInitGLogFileCS() {
     InitializeCriticalSection(&gLogFileCS);
-    atexit(StaticFini_gLogFileCS);
+    atexit(StaticFiniGLogFileCS);
 }
 
 template struct LogNode<LogMessage>;
 template struct LogList<LogMessage>;
 
-void StaticFini_gLogMessageQueueCS() {
+void StaticFiniGLogMessageQueueCS() {
     DeleteCriticalSection(&gLogMessageQueueCS);
 }
 
-void StaticFini_gLogFileCS() {
+void StaticFiniGLogFileCS() {
     DeleteCriticalSection(&gLogFileCS);
 }
 
-static void * keep_00410790 = (0 ? (LOGMGR_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00410790 = (0 ? (LogMgrGetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Fog::Src::LogManager

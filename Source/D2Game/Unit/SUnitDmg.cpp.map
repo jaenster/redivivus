@@ -636,7 +636,7 @@
         "SetTimeout_WithFlag",
         "SetEvent",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "EVENT_RemoveUnitTimersByType"
       ],
@@ -2198,7 +2198,7 @@
         "UNITS_CheckIfCanAttackTarget",
         "SKILLS_HasLineOfSightToUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "MISSMODE_ApplyMissileHitDamage"
       ],
@@ -2608,7 +2608,7 @@
         "GetYPosFromDynamicPathUnit",
         "STATSEX_GetCurrentStat",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

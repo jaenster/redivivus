@@ -16,7 +16,7 @@
       "calledFunctions": [
         "LNG_FormatErrorMessageWithFallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SErrGetErrorStr",
         "SStrCopy"

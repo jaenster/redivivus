@@ -123,7 +123,7 @@ void __stdcall RENDERER_D3D_CreateFontTextures() {
       }
 
       if (!RENDERER_D3D_CreateSurfaceWithTexture((IDirectDrawSurface7**)&g_pFontTextureSurface[nChar - ' '], &g_pFontTextureHandle[nChar - ' '], 8, 0x10)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
         exit(-1);
       }
 
@@ -256,7 +256,7 @@ void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, 
       return;
     }
     if (nYEnd <= nYStart) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b);
       exit(-1);
     }
 
@@ -334,7 +334,7 @@ void __fastcall DrawSolidRectAlpha(int nXStart, int nYStart, int nXEnd, int nYEn
       return;
     }
     if (nYEnd <= nYStart) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68);
       exit(-1);
     }
 
@@ -432,13 +432,13 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
     uint8_t dwColor;
     int nXEnd = pRect->left;
     if (nXEnd > pRect->right) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc5);
       exit(-1);
     } else {
       int nYStart;
       nYStart = pRect->top;
       if (!(nYStart <= pRect->bottom)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc6);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc6);
         exit(-1);
       }
 
@@ -468,11 +468,11 @@ void __fastcall DrawRect(RECT * pRect, DWORD nPaletteIndex) {
 
 void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
     if (!(pRect->left <= pRect->right)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xeb);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xeb);
       exit(-1);
     }
     if (!(pRect->top <= pRect->bottom)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
       exit(-1);
     }
 
@@ -488,7 +488,7 @@ void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
       return;
     }
     if (!(nBottom > nTop)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
       exit(-1);
     }
 
@@ -500,11 +500,11 @@ void __fastcall DrawRectEx(RECT * pRect, DWORD nPaletteIndex) {
 
 void __fastcall DrawSolidRect(RECT * pRect, BYTE nPaletteIndex) {
     if (pRect->left > pRect->right) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
       exit(-1);
     } else {
       if (!(pRect->top <= pRect->bottom)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
         exit(-1);
       }
 

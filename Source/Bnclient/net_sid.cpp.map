@@ -1617,7 +1617,7 @@
         "NET_SID_CLIENT_Send_0x50_AuthInfo",
         "memset",
         "D2CheckExpansionGame",
-        "TABLES_GetLangAbbreviation",
+        "TablesGetLangAbbreviation",
         "BNSEND_GetSocketAddress",
         "_alldiv",
         "SStrLen",

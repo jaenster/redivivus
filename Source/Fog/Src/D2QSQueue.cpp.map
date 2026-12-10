@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/D2QSQueue.cpp",
   "functions": [
     {
-      "name": "D2QSQUEUE_Initialize",
+      "name": "Init",
       "address": "006c1f60",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Src::D2QSQueue",
       "calledFunctions": [
-        "D2QSQUEUE_Initialize"
+        "Init"
       ],
       "usedTypes": [
         "D2QSQueueStrc"
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "FOG_EnqueueMessage",
+      "name": "EnqueueMessage",
       "address": "006c1ff0",
       "lines": [
         {
@@ -87,9 +87,9 @@
       ],
       "namespace": "Fog::Src::D2QSQueue",
       "calledFunctions": [
-        "FOG_EnqueueMessage",
+        "EnqueueMessage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory",
         "memcpy"
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "name": "D2QSQUEUE_Dequeue",
+      "name": "D2QSQueueDequeue",
       "address": "006c2090",
       "lines": [
         {
@@ -126,7 +126,7 @@
       ],
       "namespace": "Fog::Src::D2QSQueue",
       "calledFunctions": [
-        "D2QSQUEUE_Dequeue",
+        "D2QSQueueDequeue",
         "memcpy",
         "FreeClientMemory"
       ],

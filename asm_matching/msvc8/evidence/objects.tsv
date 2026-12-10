@@ -111,10 +111,10 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 005183f0	Bnclient::BNGatewayAccess::FindSection	Bnclient/BNGatewayAccess	convention	ecx			
 00518580	Bnclient::BNGatewayAccess::PickClosestZone	Bnclient/BNGatewayAccess	convention	ecx			
 005223f0	Bnclient::_net_sid::NET_SID_CLIENT_Send_0x58_AuthAccountUpgradeProof	Bnclient/net_sid	convention	ecx			
-00524930	D2Lang::StrTable::strtable::STRTABLE_GetStringByIndex	D2Lang/StrTable/strtable	convention	ecx+edx			
-005266c0	D2Lang::Unicode::UNISYS::UNICODE_FindWideChar	D2Lang/Unicode/UNISYS	convention	ecx	D2Client/UI/Inv:3		
-005276a0	D2Lang::Unicode::UNISYS::UNICODE_ReadByteRange	D2Lang/Unicode/UNISYS	convention	ecx			
-005276c0	D2Lang::Unicode::UNISYS::UNICODE_CheckByteInRange	D2Lang/Unicode/UNISYS	convention	ecx			
+00524930	D2Lang::StrTable::strtable::GetStringByIndex	D2Lang/StrTable/strtable	convention	ecx+edx			
+005266c0	D2Lang::Unicode::UNISYS::FindWideChar	D2Lang/Unicode/UNISYS	convention	ecx	D2Client/UI/Inv:3		
+005276a0	D2Lang::Unicode::UNISYS::ReadByteRange	D2Lang/Unicode/UNISYS	convention	ecx			
+005276c0	D2Lang::Unicode::UNISYS::CheckByteInRange	D2Lang/Unicode/UNISYS	convention	ecx			
 00527e70	Bnclient::SRP::SRP_ExtractSessionKeyBytes	Bnclient/SRP	convention	ecx			
 00528550	Bnclient::SRP::SRP_ExportPublicValues	Bnclient/SRP	convention	ecx			
 005285a0	Bnclient::SRP::SRP_SetParameters	Bnclient/SRP	convention	ecx	Bnclient/net_sid:1		
@@ -202,7 +202,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 0067b9f0	D2Common::Drlg::Path::DRLGPATH_BuildBresenhamPointList	D2Common/Drlg/Path	object	esi	D2Common/Drlg/Drlg:1		
 006b87a0	D2Direct3D::Renderer::RENDERER_D3D_BuildWallTileVerticesNoPerspective	D2Direct3D/Renderer/Direct3D	convention	ecx			
 006be510	Fog::Src::_unused_broken	Fog/Src/QServer/QServer	convention	ecx			
-006be980	Fog::Src::HACKL_CheckAndResetHacklistEntry	Fog/Src/QServer/QServer	convention	ecx	Fog/Src/QServer/QServerNT:1		
+006be980	Fog::Src::HacklCheckAndResetHacklistEntry	Fog/Src/QServer/QServer	convention	ecx	Fog/Src/QServer/QServerNT:1		
 006bf660	Fog::Src::MatchesGameTokenFilter	Fog/Src/QServer/QServer	convention	ecx	Fog/Src/QServer/QServerNT:1		
 006c4160	Storm::Source::SCMD_GetListHead	Storm/Source/SCMD	convention	ecx			
 006c4180	Storm::Source::SCMD_MoveToList	Storm/Source/SCMD	convention	ecx			

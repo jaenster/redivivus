@@ -54,9 +54,9 @@ void __fastcall GFXHASH_UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, int, D
     if (pAsyncData) {
       if (pCacheBlock->tDecode.bFramesBuilt) {
         pFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback(pHashTable);
-        pFrameData = (uint8_t*)Fog::Src::AsyncData::ASYNCDATA_GetResult(pAsyncData);
+        pFrameData = (uint8_t*)Fog::Src::AsyncData::GetResult(pAsyncData);
         if (!pFrameData) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
           exit(-1);
         }
 
@@ -83,7 +83,7 @@ void __fastcall GFXHASH_UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, int, D
         }
       }
 
-      Fog::Src::AsyncData::ASYNCDATA_Free(pAsyncData);
+      Fog::Src::AsyncData::Free(pAsyncData);
       pCacheBlock->tDecode.pAsyncData = 0;
     }
 
@@ -97,7 +97,7 @@ void __fastcall GFXHASH_InitHashTable(D2GfxHashTableStrc * pHashTable) {
 
 void __fastcall GFX_UnlinkCacheEntry(D2PoolManagerStrc * pMemory, D2GfxHashTableStrc * pHashTable, D2GfxHashEntryStrc * pEntry) {
     if (!pEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
       exit(-1);
     }
     if (pEntry->pPrev) {
@@ -163,7 +163,7 @@ static uint32_t GFXHASH_CalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirec
     *pnDirectionIndex = nDirIdx;
     if (pGfxData->eUnitType == UNIT_COUNT && pGfxData->dwFlags & 2 || pGfxData->eUnitType == UNIT_MISSILE || pGfxData->eUnitType == UNIT_ITEM) {
       if (!pGfxData->szFilename) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c);
         exit(-1);
       }
 

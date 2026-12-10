@@ -41,7 +41,7 @@ void __stdcall XorBitAtOffset(char * pBuffer, int32_t nOffset) {
     pBuffer[nOffset >> 3] ^= (uint8_t)gadwBitMasks[nOffset & 7];
 }
 
-void __stdcall BITBUF_AndBuffers(uint32_t * pBufferA, uint32_t * pBufferB, uint32_t * pDest, int32_t nBitCount) {
+void __stdcall AndBuffers(uint32_t * pBufferA, uint32_t * pBufferB, uint32_t * pDest, int32_t nBitCount) {
     nBitCount = (nBitCount + 7) / 8;
     int nDwordBytes = nBitCount / 4 * 4;
     int i;
@@ -59,7 +59,7 @@ void __stdcall BITBUF_AndBuffers(uint32_t * pBufferA, uint32_t * pBufferB, uint3
     }
 }
 
-void __stdcall BITBUF_OrBuffers(uint8_t * pBufferA, uint32_t * pBufferB, uint8_t * pDest, int32_t nBitCount) {
+void __stdcall OrBuffers(uint8_t * pBufferA, uint32_t * pBufferB, uint8_t * pDest, int32_t nBitCount) {
     nBitCount = (nBitCount + 7) / 8;
     int nDwordBytes = nBitCount / 4 * 4;
     int i;
@@ -77,7 +77,7 @@ void __stdcall BITBUF_OrBuffers(uint8_t * pBufferA, uint32_t * pBufferB, uint8_t
     }
 }
 
-void __stdcall BITBUF_NotBuffer(uint8_t * pSrc, uint32_t * pDest, int32_t nBitCount) {
+void __stdcall NotBuffer(uint8_t * pSrc, uint32_t * pDest, int32_t nBitCount) {
     int nByteCount = (nBitCount + 7) / 8;
     int nDwordBytes = nByteCount / 4 * 4;
     int i;
@@ -95,7 +95,7 @@ void __stdcall BITBUF_NotBuffer(uint8_t * pSrc, uint32_t * pDest, int32_t nBitCo
     }
 }
 
-void __stdcall BITBUF_XorBuffers(uint8_t * pBufferA, uint32_t * pBufferB, uint8_t * pDest, int32_t nBitCount) {
+void __stdcall XorBuffers(uint8_t * pBufferA, uint32_t * pBufferB, uint8_t * pDest, int32_t nBitCount) {
     nBitCount = (nBitCount + 7) / 8;
     int nDwordBytes = nBitCount / 4 * 4;
     int i;
@@ -116,7 +116,7 @@ void __stdcall BITBUF_XorBuffers(uint8_t * pBufferA, uint32_t * pBufferB, uint8_
 // 1.14d mac: 002ec750
 void __stdcall InitBitBuffer(D2BitBufferStrc * pBitBuffer, uint8_t * pBytes, uint32_t nSize) {
     if (!pBitBuffer) {
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x13c);
+      Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x13c);
       exit(-1);
     }
 
@@ -264,11 +264,11 @@ void __stdcall BitBufferEndCurrentByte(D2BitBufferStrc * pBitBuffer) {
     *pBitBuffer->pBuffer = 0;
 }
 
-void __stdcall BITBUFFER_WriteDwordPair(D2BitBufferStrc * pBitBuffer, int32_t * nValue, int32_t nSize) {
+void __stdcall WriteDwordPair(D2BitBufferStrc * pBitBuffer, int32_t * nValue, int32_t nSize) {
     WriteValueToBitBuffer(pBitBuffer, nValue[nSize * 2], nValue[nSize * 2 + 1]);
 }
 
-int32_t __stdcall BITBUFFER_ReadHuffmanValue(D2BitBufferStrc * pBitBuffer, int32_t * pHuffmanTree) {
+int32_t __stdcall ReadHuffmanValue(D2BitBufferStrc * pBitBuffer, int32_t * pHuffmanTree) {
     uint32_t nBit;
     uint32_t nBitsAtPos;
     int nNodeBase = 0;

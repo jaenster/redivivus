@@ -52,7 +52,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2LogRecordStrc {
 namespace Fog::Src::LogManager {
 
 // Function declarations
-BOOL __stdcall GetLoggerState_Stub();
+BOOL __stdcall GetLoggerStateStub();
 // Element ctor/dtor for the eh-vector iterator over aTaskQueueCriticalSections.
 // The element is a CRITICAL_SECTION, but the iterator's callback slots are void (*)(void*),
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
@@ -60,7 +60,7 @@ void * __fastcall InitCriticalSection(void * pElement);
 extern "C" void LOGFILE_WriteStringToFile(char * Format, ...);
 extern "C" void LOGMANAGER_TraceToModuleLog(char * szModule, char * szFormatString, ...);
 // Returns the current wall-clock second count in EAX (base seconds + elapsed ticks/1000). Takes no arguments: the former EBX parameter was a phantom propagated from AtomicExchange64's don't-care comparand.
-uint32_t LOGMGR_GetHighResolutionTime();
+uint32_t LogMgrGetHighResolutionTime();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
 int __stdcall DetectCpuVendor();
@@ -70,9 +70,9 @@ uint32_t __stdcall GetCpuVersionInfo();
 uint32_t __stdcall GetCpuBrandId();
 uint32_t __fastcall DispatchCpuidCall(int32_t nLeaf);
 void __stdcall LogCpuInfo();
-uint32_t ReturnParam2_Stub(uint32_t dwParam1, uint32_t dwParam2);
-void __stdcall LOGMANAGER_UnwindDestructor_NoOp();
-int __fastcall Unreferenced_0040eb40(int param_1);
+uint32_t ReturnParam2Stub(uint32_t dwParam1, uint32_t dwParam2);
+void __stdcall UnwindDestructorNoOp();
+int __fastcall Unknown1(int param_1);
 void __fastcall InitLogFilePathPointers(uint8_t * * pPathPtrArray, uint32_t nCount);
 FILE * __fastcall OpenLogFileWithTimestamp(char * szFilePrefix, LPSYSTEMTIME pSystemTime, char * szOpenMode, int * pbIsNewFile, char * szOutPath, int32_t nOutPathLen);
 // Writes the header of a newly opened log file: a rule, the computer name and the date from pTime, and a closing rule.
@@ -81,23 +81,23 @@ void __fastcall WriteLogFileHeader(FILE * pFile, SYSTEMTIME * pTime);
 void __fastcall WriteRealmStartupHeader(FILE * pFile);
 // Returns the open log file for a name, opening it in a free slot and writing its header when it is new.
 FILE * __fastcall FindOrOpenLogFileSlot(uint8_t * szFileName, uint32_t * pnSlotIndex);
-void __fastcall FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameLogsPath, int32_t nGameLogsPathLength);
+void __fastcall FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(char * szGameLogsPath, int32_t nGameLogsPathLength);
 // Writes a log record whose body is a hex dump to its log file, one formatted line at a time.
 void __fastcall WriteHexDumpLogEntry(struct D2LogRecordStrc * pLogRecord);
 void __stdcall CloseStaleLogFileHandles();
 void __fastcall DeleteOldLogFile(FILETIME * pRefFileTime, char * szFileName);
 void __fastcall CloseLogFileByName(uint8_t * szFileName);
-struct StormLinkStrc * __thiscall ComputeAbsoluteFromRelative(struct StormLinkStrc * pNode, intptr_t pBase);
-void * __fastcall Unreferenced_0040f520(struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0040f530(struct StormLinkStrc * pNode);
-intptr_t __fastcall Unreferenced_0040f580(struct StormLinkedListStrc * pList);
-void __fastcall FILETOOLS_SetLogFilePathWithoutDateAndExtension2(char * szSuffix);
+struct StormLinkStrc * __thiscall CalcAbsoluteFromRelative(struct StormLinkStrc * pNode, intptr_t pBase);
+void * __fastcall TSLinkNext(struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf(struct StormLinkStrc * pNode);
+intptr_t __fastcall TSListInitTerminator(struct StormLinkedListStrc * pList);
+void __fastcall FileToolsSetLogFilePathWithoutDateAndExtension2(char * szSuffix);
 long __fastcall GetLogFileSize(uint8_t * szFileName);
 // @sourcefile .\Src\LogManager.cpp
 char * __fastcall ReadLogFileRange(uint8_t * szFileName, int32_t nStartOffset, int32_t nEndOffset);
 // Writes one log record to its log file, prefixed with the record's time of day.
 void __fastcall LogToFile(struct D2LogRecordStrc * pLogRecord);
-uint32_t * __fastcall Unreferenced_0040f810(uint32_t * pData);
+uint32_t * __fastcall TSLinkConstruct(uint32_t * pData);
 int32_t __thiscall NormalizeListNodePointer(int32_t pThis, int32_t pNodePtr);
 void __stdcall ExitOrCrashCleanup();
 void __stdcall ExitOrCrashCleanUpJmp();
@@ -108,14 +108,14 @@ void __thiscall RemoveListNode(struct StormLinkedListStrc * pListHead, struct St
 void __stdcall StopLogWriterThread();
 void EnqueueLogMessage(char * szText1, char * szText2, void * pData, uint32_t nDataLen, void * pCategory, BOOL bSkipData, int32_t nVerbose);
 // lpStartAddress parameter of CreateThread
-DWORD __stdcall LOGMANAGER_LogWriterThreadProc(void * lpThreadParam);
+DWORD __stdcall LogWriterThreadProc(void * lpThreadParam);
 void __fastcall EnqueueFormattedLogMessage(char * szText, int32_t nPriority, int32_t bAppendNewline, char * szFormat, va_list vaArgs);
 void __stdcall StartLogWriterThread();
 void LogWithCategory(char * szText1, char * szText2, ...);
 void LogSimple(char * szText, ...);
 void LogWithCategoryVarArgs(char * szText1, char * szText2, ...);
-// Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, EXIT_AtExit at 0x00407f43, pushes nothing.
-void LOGMGR_DeleteHighResTimerLock();
+// Deletes the high-res timer critical section at 0x0075e880. Takes no arguments: the body pushes that address as a hard-coded constant and ends in a bare RET (a __stdcall with one dword arg would RET 4); the only caller, ExitAtExit at 0x00407f43, pushes nothing.
+void LogMgrDeleteHighResTimerLock();
 // Atomic 64-bit store of *pllValue into *pllTarget: LOCK CMPXCHG8B retried until it succeeds, so the old value is never kept (ECX=target, EDX=value).
 // @renamed-from AtomicCompareExchange64 (asm 004107be JNZ loops back to the CMPXCHG8B)
 void __fastcall Atomic64Store(int64_t * pllTarget, int64_t * pllValue);
@@ -126,13 +126,13 @@ ULONGLONG __stdcall GetFreeDiskSpaceForSavePath();
 void GetGlobalMemoryStatus(LPMEMORYSTATUS pMemoryStatus);
 int __stdcall IsWindowsNT();
 void InitHighResTimer();
-void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740();
-void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750();
-void __stdcall LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760();
-void StaticInit_gLogMessageQueueCS();
-void StaticInit_gLogFileCS();
-void StaticFini_gLogMessageQueueCS();
-void StaticFini_gLogFileCS();
+void __stdcall UnwindDestructorNoOp2();
+void __stdcall UnwindDestructorNoOp3();
+void __stdcall UnwindDestructorNoOp4();
+void StaticInitGLogMessageQueueCS();
+void StaticInitGLogFileCS();
+void StaticFiniGLogMessageQueueCS();
+void StaticFiniGLogFileCS();
 #endif // D2_MODULE_Fog
 // 2 internal functions (defined in .cpp)
 

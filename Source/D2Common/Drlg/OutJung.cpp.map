@@ -18,7 +18,7 @@
         "TXT_LevelDefs_GetLine",
         "UNIT_GetModuloFromSeed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SpawnOutdoorLevelPresetEx"
       ],

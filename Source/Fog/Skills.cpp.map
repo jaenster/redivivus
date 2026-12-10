@@ -4,7 +4,7 @@
   "file": "Source/Fog/Skills.cpp",
   "functions": [
     {
-      "name": "SKILLS_PushValue",
+      "name": "PushValue",
       "address": "006c0b80",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Skills",
       "calledFunctions": [
-        "SKILLS_PushValue"
+        "PushValue"
       ],
       "dh": "af910520",
       "paramStorage": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "SKILLS_PopValue",
+      "name": "PopValue",
       "address": "006c0ba0",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "Fog::Skills",
       "calledFunctions": [
-        "SKILLS_PopValue"
+        "PopValue"
       ],
       "dh": "382e1bba",
       "paramStorage": [
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "name": "FOG_EvaluateCalcExpression",
+      "name": "EvaluateCalcExpression",
       "address": "006c0bc0",
       "lines": [
         {
@@ -60,9 +60,9 @@
       ],
       "namespace": "Fog::Skills",
       "calledFunctions": [
-        "FOG_EvaluateCalcExpression",
-        "SKILLS_PopValue",
-        "SKILLS_PushValue"
+        "EvaluateCalcExpression",
+        "PopValue",
+        "PushValue"
       ],
       "usedTypes": [
         "D2ItemsEventMethodStrc",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "SKILLS_ParseSkillDescription",
+      "name": "ParseSkillDescription",
       "address": "006c11c0",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "Fog::Skills",
       "calledFunctions": [
-        "SKILLS_ParseSkillDescription",
+        "ParseSkillDescription",
         "isspace",
         "isdigit",
         "__security_check_cookie",
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "name": "SKILLS_GetOpcodePrecedence",
+      "name": "GetOpcodePrecedence",
       "address": "006c1820",
       "lines": [
         {
@@ -163,7 +163,7 @@
       ],
       "namespace": "Fog::Skills",
       "calledFunctions": [
-        "SKILLS_GetOpcodePrecedence"
+        "GetOpcodePrecedence"
       ],
       "usedTypes": [
         "CalcGetFunctionParameterCount_t",
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "name": "SKILLS_EmitFormulaBytecode",
+      "name": "EmitFormulaBytecode",
       "address": "006c18a0",
       "lines": [
         {
@@ -197,8 +197,8 @@
       ],
       "namespace": "Fog::Skills",
       "calledFunctions": [
-        "SKILLS_EmitFormulaBytecode",
-        "SKILLS_GetOpcodePrecedence"
+        "EmitFormulaBytecode",
+        "GetOpcodePrecedence"
       ],
       "usedTypes": [
         "CalcGetFunctionParameterCount_t",
@@ -238,7 +238,7 @@
       ]
     },
     {
-      "name": "SKILLS_WriteValueToBuffer",
+      "name": "WriteValueToBuffer",
       "address": "006c19c0",
       "lines": [
         {
@@ -248,7 +248,7 @@
       ],
       "namespace": "Fog::Skills",
       "calledFunctions": [
-        "SKILLS_WriteValueToBuffer"
+        "WriteValueToBuffer"
       ],
       "usedTypes": [
         "D2QuestDataA5Q2Strc",
@@ -279,7 +279,7 @@
       ]
     },
     {
-      "name": "SKILLS_WriteValueToBuffer2",
+      "name": "WriteValueToBuffer2",
       "address": "006c1a50",
       "lines": [
         {
@@ -289,7 +289,7 @@
       ],
       "namespace": "Fog::Skills",
       "calledFunctions": [
-        "SKILLS_WriteValueToBuffer2"
+        "WriteValueToBuffer2"
       ],
       "usedTypes": [
         "D2QuestDataA5Q2Strc",
@@ -320,7 +320,7 @@
       ]
     },
     {
-      "name": "SKILLS_ParseCalcExpression",
+      "name": "ParseCalcExpression",
       "address": "006c1ae0",
       "lines": [
         {
@@ -330,13 +330,13 @@
       ],
       "namespace": "Fog::Skills",
       "calledFunctions": [
-        "SKILLS_ParseCalcExpression",
-        "SKILLS_ParseSkillDescription",
-        "SKILLS_GetOpcodePrecedence",
-        "SKILLS_EmitFormulaBytecode",
-        "SKILLS_WriteValueToBuffer",
-        "SKILLS_WriteValueToBuffer2",
-        "FOG_EvaluateCalcExpression",
+        "ParseCalcExpression",
+        "ParseSkillDescription",
+        "GetOpcodePrecedence",
+        "EmitFormulaBytecode",
+        "WriteValueToBuffer",
+        "WriteValueToBuffer2",
+        "EvaluateCalcExpression",
         "__security_check_cookie"
       ],
       "usedTypes": [

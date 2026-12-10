@@ -21,29 +21,29 @@ struct D2QSSocketStrc;
 namespace Fog::Src::D2QSSocket {
 
 // Function declarations
-void __stdcall QSSOCKET_SetCallbackHandler1(struct D2QSSocketStrc * pQSSocket, void * fpCallback, void * pContext);
-BOOL __stdcall QSSOCKET_SendWithTimeout(struct D2QSSocketStrc * pQSSocket, char * pBuffer, uint16_t nLength);
+void __stdcall SetCallbackHandler1(struct D2QSSocketStrc * pQSSocket, void * fpCallback, void * pContext);
+BOOL __stdcall SendWithTimeout(struct D2QSSocketStrc * pQSSocket, char * pBuffer, uint16_t nLength);
 int __stdcall ReadBytesFromSocket(struct D2QSSocketStrc * pMCPQSocket, char * pOutBuf, int nMaxBytes);
-void __stdcall NET_MCP_CLIENT_CreateConnectionThread(struct D2QSSocketStrc * NET_MCP_CLIENT_D2QSSocket);
-void __stdcall D2QSSOCKET_BlockSocketIfValid(struct D2QSSocketStrc * pQSSocket);
+void __stdcall MCPCreateConnectionThread(struct D2QSSocketStrc * NET_MCP_CLIENT_D2QSSocket);
+void __stdcall BlockSocketIfValid(struct D2QSSocketStrc * pQSSocket);
 // @sourcefile .\Src\D2QSSocket.cpp
-struct D2QSSocketStrc * __stdcall STRUCT_D2QSSocket_Init(char * szIpAddress, int nPort, char * szName);
+struct D2QSSocketStrc * __stdcall D2QSSocketInit(char * szIpAddress, int nPort, char * szName);
 // @sourcefile .\Src\D2QSSocket.cpp
 void __stdcall FreeD2QSSocket(struct D2QSSocketStrc * pSocket);
-struct D2NetDataStrc * __stdcall NET_D2QSocket_GetSafesock(struct D2QSSocketStrc * pQSSocket);
-int32_t __stdcall NET_MCP_CLIENT_Send(struct D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDataSizeNoHeader);
+struct D2NetDataStrc * __stdcall D2QSocketGetSafesock(struct D2QSSocketStrc * pQSSocket);
+int32_t __stdcall MCPSend(struct D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDataSizeNoHeader);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-int __fastcall NET_MCP_CLIENT_SendPacketToSafesocket(struct D2NetDataStrc * pSafesocket, char * pBytes, uint32_t nSize);
-void __stdcall QSSOCKET_SetCallbackHandler2(struct D2QSSocketStrc * pQSSocket, int nHeaderSize, int nSizeFieldOffset, int nHeaderLeadByte);
+int __fastcall MCPSendPacketToSafesocket(struct D2NetDataStrc * pSafesocket, char * pBytes, uint32_t nSize);
+void __stdcall SetCallbackHandler2(struct D2QSSocketStrc * pQSSocket, int nHeaderSize, int nSizeFieldOffset, int nHeaderLeadByte);
 // Socket receive loop, passed as thread proc to Fog::Safesock::Create_Flag0
 int __stdcall ReceiveLoopCallback(struct D2QSSocketStrc * pQSSocket);
 // lpStartAddress parameter of CreateThread
-DWORD __stdcall QSSOCKET_ThreadEntryPoint(struct D2QSSocketStrc * lpThreadParam);
-HANDLE __stdcall QSSOCKET_Initialize(struct D2QSSocketStrc * pQSSocket);
-DWORD __stdcall QSSOCKET_WaitForEvent(struct D2QSSocketStrc * pQSSocket, DWORD dwTimeout);
-void __stdcall QSSOCKET_SignalEvent(struct D2QSSocketStrc * pQSSocket);
-int __stdcall NET_MCP_CLIENT_SendPacketToQSocket(struct D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nSize);
+DWORD __stdcall ThreadEntryPoint(struct D2QSSocketStrc * lpThreadParam);
+HANDLE __stdcall Init(struct D2QSSocketStrc * pQSSocket);
+DWORD __stdcall WaitForEvent(struct D2QSSocketStrc * pQSSocket, DWORD dwTimeout);
+void __stdcall SignalEvent(struct D2QSSocketStrc * pQSSocket);
+int __stdcall MCPSendPacketToQSocket(struct D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nSize);
 #endif // D2_MODULE_Fog
 // 3 internal functions (defined in .cpp)
 

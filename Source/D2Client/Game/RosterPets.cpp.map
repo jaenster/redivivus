@@ -128,7 +128,7 @@
         "ROSTERPETS_RemoveRosterPetsBySkillID",
         "AddRosterPet",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_FindClientSideUnit",
         "MERC_InitializeFromPacket",
@@ -622,7 +622,7 @@
         "GetPlayerUnit_UI",
         "GetFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

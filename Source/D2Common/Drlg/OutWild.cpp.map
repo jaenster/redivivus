@@ -339,7 +339,7 @@
         "DRLGOUTROOM_SpawnVerticalBorderPresets",
         "DRLGOUTROOM_SpawnCornerFillPreset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SpawnOutdoorLevelPresetEx"
       ],
@@ -376,7 +376,7 @@
         "SpawnPresetFarAway",
         "SpawnOutdoorLevelPreset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

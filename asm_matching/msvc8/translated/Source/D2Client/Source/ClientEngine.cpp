@@ -420,7 +420,7 @@ void __stdcall CLIENT_QuestEvent_HoradricForge() {
 
 // 1.14d mac: 0008071e
 void __stdcall CLIENT_QuestEvent_StartGameEndCountdown() {
-    uint32_t nCurrentTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
+    uint32_t nCurrentTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
     gnGameEndTime = nCurrentTime + 0x5a;
     gnDiabloSpawnLightTimer = 0;
 }
@@ -615,11 +615,11 @@ void __fastcall HandleIncoming0x89(int32_t nEventId) {
     static uint32_t gdwDenOfEvilEventFlags; D2_STATIC_GUARD_BSS(gdwDenOfEvilEventFlags, "D2Client::Source::ClientEngine::HandleIncoming0x89::gdwDenOfEvilEventFlags");
 
     if (!(nEventId < 0x20)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d9);
       exit(-1);
     }
     if (!(nEventId < 0x14)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1da);
       exit(-1);
     }
 
@@ -908,7 +908,7 @@ int __stdcall CLIENT_GetDenOfEvilLightIntensity(uint8_t * pRed, uint8_t * pGreen
         return 0x50;
       }
 
-      fVar1 = Fog::MATH_sinTable_f32_LookupOffset(nTimerTick * 0x80 / 0x1e);
+      fVar1 = Fog::MathSinTableF32GetOffset(nTimerTick * 0x80 / 0x1e);
       return (int)(fVar1 * 80.0);
     }
 
@@ -937,7 +937,7 @@ int __fastcall ROOM_GetLevelLightColor(D2RoomStrc * pRoom, char * pRed, char * p
 // 1.14d mac: 0007fc76
 void __fastcall DenOfEvilLight(D2RoomStrc * pRoom) {
     if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x344);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x344);
       exit(-1);
     }
 
@@ -1016,7 +1016,7 @@ void __fastcall CLIENT_SetQuestGameEndTimer(int32_t nSeconds) {
       return;
     }
 
-    uint32_t nHighResTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
+    uint32_t nHighResTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
     gnGameEndTime = nHighResTime + nSeconds;
 }
 
@@ -1044,7 +1044,7 @@ void __fastcall CLIENT_SpawnWorldstoneShakeParticle(D2UnitStrc * pUnit) {
 void DRAW_Overlay_SecondsLeftToGame() {
     int nClearCount;
     uint16_t wszText[256];
-    int32_t nHighResTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
+    int32_t nHighResTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
     if (!(gnGameEndTime && gnGameEndTime > nHighResTime)) {
       return;
     }
@@ -1058,7 +1058,7 @@ void DRAW_Overlay_SecondsLeftToGame() {
       wszText[nClearCount] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x13e9), gnGameEndTime - nHighResTime);
+    D2Lang::Unicode::UNISYS::sprintf(0x100, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x13e9), gnGameEndTime - nHighResTime);
     int32_t nSavedFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
     int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszText);
     D2Win::Src::D2WinFont::DRAW_text(wszText, UI::ui::ScreenSizeX / 2 - nTextWidth / 2, 0x177, 9, 1);

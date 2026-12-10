@@ -1044,7 +1044,7 @@
       "calledFunctions": [
         "QSERVER_SetGlobalInstance",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1100,7 +1100,7 @@
       "calledFunctions": [
         "QSERVER_PutNewGameOnTokenList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1153,7 +1153,7 @@
       "calledFunctions": [
         "CLIENT_LoadActAndSetState2",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "EnsureDrlgActLoaded",
         "TellClientToLoadAct",
@@ -1378,7 +1378,7 @@
         "NET_D2GS_SERVER_Send_0x8E_CorpseAssign",
         "ARENA_BroadcastScoreOnJoin",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1547,7 +1547,7 @@
         "SERVER_IsTokenValid",
         "STRING_CheckIfPlayerNameDoNotContainForbidenChars",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "__security_check_cookie"
       ],
@@ -2054,7 +2054,7 @@
       "calledFunctions": [
         "InitNewRooms",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetRoomFromAct",
         "MONSTER_TrySpawnWanderingMonster",
@@ -2227,7 +2227,7 @@
         "BroadcastEventMessage",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2260,7 +2260,7 @@
       "calledFunctions": [
         "UpdatePerformanceMetrics",
         "GetTickCount",
-        "getDwMemory"
+        "GetMemory"
       ],
       "usedTypes": [
         "SGAMEDATA",
@@ -2322,7 +2322,7 @@
         "TASK_GameTickCallback",
         "ServerGameLoop",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory",
         "UpdateActEnvironments",
@@ -2365,7 +2365,7 @@
         "CLIENT_GetDispatchList",
         "CLIENTS_GetControlUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_LifeManaStaminaLocationUpdate"
       ],
@@ -2400,7 +2400,7 @@
         "GAME_CollectNearbyUnitPositions",
         "GAME_SendNearbyUnitPositionPacket",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2431,7 +2431,7 @@
       "calledFunctions": [
         "Unlock",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2459,7 +2459,7 @@
       "calledFunctions": [
         "QSERVER_Unused_HaltLine4453",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "d45f9604"
@@ -2568,7 +2568,7 @@
       "namespace": "D2Game::GAME::Server",
       "calledFunctions": [
         "QSERVER_GetMemoryUsage",
-        "getDwMemory"
+        "GetMemory"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2664,7 +2664,7 @@
       "calledFunctions": [
         "GAME_TrackGameStatistics",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "memset"
@@ -2730,7 +2730,7 @@
       "calledFunctions": [
         "MonsterIdToName",
         "GetLocaleString",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "sprintf"
       ],
       "usedTypes": [
@@ -2792,7 +2792,7 @@
         "ItemIdToName",
         "TXT_Items_GetLine",
         "GetLocaleString",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "sprintf"
       ],
       "usedTypes": [
@@ -2853,7 +2853,7 @@
       "calledFunctions": [
         "ForEachClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2891,7 +2891,7 @@
       "calledFunctions": [
         "LeaveCriticalSectionLastGameServer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2958,7 +2958,7 @@
         "RemoveObject",
         "UNITS_GetRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList",
         "NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT"
@@ -3291,7 +3291,7 @@
         "CLIENT_SetPacketList",
         "SERVER_DisconnectClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3356,7 +3356,7 @@
         "QSERVER_DestroyGameByToken",
         "Ptr",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GAME_DestroyGame",
         "DeleteUnlock"
@@ -3390,7 +3390,7 @@
         "QSERVER_FindAndLockGame",
         "Ptr",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3423,7 +3423,7 @@
         "QSERVER_FindAndLockGame",
         "SStrCopy",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SERVERCMD_SendBufferToClient",
         "__security_check_cookie"
@@ -3483,7 +3483,7 @@
         "TASK_FreeAllSlots",
         "QSERVER_FindAndLockGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated",
         "CLIENTS_GetControlUnit",
@@ -3518,7 +3518,7 @@
         "QSERVER_CountExpansionGames",
         "QSERVER_FindAndLockGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3542,7 +3542,7 @@
         "memset",
         "QSERVER_FindAndLockGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3577,7 +3577,7 @@
         "memset",
         "QSERVER_FindAndLockGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3611,7 +3611,7 @@
         "QSERVER_GetClientCountByServerId",
         "QSERVER_FindAndLockGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3647,7 +3647,7 @@
         "GetTickCount",
         "ARENA_GetFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3684,7 +3684,7 @@
         "QSERVER_FillServerTokenArray",
         "QSERVER_FindAndLockGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3720,7 +3720,7 @@
         "QSERVER_FindAndLockGame",
         "GetUnitCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3752,7 +3752,7 @@
         "GetTypeAndMode",
         "GetNextUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3794,7 +3794,7 @@
         "GetNextUnit",
         "GAME_TrackGameStatistics",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3844,7 +3844,7 @@
         "FindUnitFromTable",
         "GetTypeAndMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3894,7 +3894,7 @@
         "QSERVER_FindAndLockGame",
         "GetNextUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3926,7 +3926,7 @@
         "QSERVER_BroadcastPlayerMessage",
         "QSERVER_FindAndLockGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "BroadcastEventMessage",
         "CHAT_BroadcastMessageToAllClients",
@@ -3971,7 +3971,7 @@
         "strncmp",
         "CHAT_BroadcastMessageToAllClients",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4085,7 +4085,7 @@
         "QSERVER_FindAndLockGame",
         "SStrCmpI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4117,7 +4117,7 @@
         "QSERVER_GetFirstActiveGameSeed",
         "QSERVER_FindAndLockGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4140,7 +4140,7 @@
         "QSERVER_FindAndLockGame",
         "SStrCmpI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4175,7 +4175,7 @@
         "memcpy",
         "sprintf",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4220,7 +4220,7 @@
         "CLIENT_SendGameFlagsAndSetState1",
         "ClientSetDwSaveTo1",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_SendStateCommand"
       ],
@@ -4303,7 +4303,7 @@
         "QSERVER_FindAndLockGame",
         "ServerGameLoop",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4407,7 +4407,7 @@
         "NET_HACK_AddClientToHackList",
         "CleanUpClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4612,7 +4612,7 @@
         "GetFirstClientOfGame",
         "GetClientNo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QSERVER_KillConnection"
       ],
@@ -4766,10 +4766,10 @@
         "GenerateUniqueHandle",
         "New",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
-        "InitializePoolSystem",
+        "InitPoolSystem",
         "memset",
         "SetGameName",
         "SStrCopy",
@@ -4783,7 +4783,7 @@
         "SUNITPROXY_AllocNpcControl",
         "AllocQuestControl",
         "QSERVER_PutNewGameOnTokenList",
-        "LOGMGR_GetHighResolutionTime",
+        "LogMgrGetHighResolutionTime",
         "AllocClientMemory",
         "TASK_EnqueueGameTask",
         "GetTickCount"
@@ -4869,11 +4869,11 @@
         "NET_D2GS_SERVER_SendStateCommand",
         "CLIENT_SetConnectionState",
         "CLIENT_SetAct",
-        "LOGMGR_GetHighResolutionTime",
+        "LogMgrGetHighResolutionTime",
         "AllocClientMemory",
         "TASK_EnqueueGameTask",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

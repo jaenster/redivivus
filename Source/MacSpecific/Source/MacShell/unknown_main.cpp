@@ -38,14 +38,14 @@ using Fog::D2CheckExpansionGame;
 uint32_t MSG_ExchangeCmdPeriodFlag(const uint32_t* pnFlag);
 namespace D2Lang::StrTable::strtable {
 // 1.14d mac: 002b8fba
-void TABLES_GetLangAbbreviation(char* szOut, int nLanguage);
+void TablesGetLangAbbreviation(char* szOut, int nLanguage);
 }
-using D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation;
+using D2Lang::StrTable::strtable::TablesGetLangAbbreviation;
 // 1.14d mac: 002ee3a4
 namespace Fog {
 namespace Source {
 namespace SFile {
-void FILETOOLS_SetLogFilePathWithoutDateAndExtension2(char* szSuffix);
+void FileToolsSetLogFilePathWithoutDateAndExtension2(char* szSuffix);
 }
 }
 }
@@ -100,9 +100,9 @@ static void MAC_SynthesizeKeyEvent(EventRecord* pEvent, int nKeyCode, char bPres
 static uint8_t MAC_HandleMenuSelection(uint32_t nMenuResult);
 namespace Fog::Source::SFile {
 // 1.14d mac: 002ef3d4
-void SFILE_InitializeFileSystem(int nArg1, int nArg2);
+void InitFileSystem(int nArg1, int nArg2);
 }
-using Fog::Source::SFile::SFILE_InitializeFileSystem;
+using Fog::Source::SFile::InitFileSystem;
 // ---- the SReg, Win32Mac and D2gfx entry points the shell calls ----
 // 1.14d mac: 0019b795
 int FUN_0019b795(void);
@@ -430,7 +430,7 @@ int main(int argc, char** argv, char** envp, char** apple) {
     TransformProcessType(&tProcess, kProcessTransformToForegroundApplication);
     MAC_SetWorkingDirectoryToAppFolder();
     Str255 szFatal = "\pDiablo II has encountered a serious error. Please reinstall Diablo II. (2)";
-    SFILE_InitializeFileSystem(0, 0);
+    InitFileSystem(0, 0);
     hGameData = NULL;
     if (SFileOpenArchive("Diablo II Game Data", 100, 0, &hGameData)) {
         BOOL bExpansion = D2CheckExpansionGame();
@@ -443,7 +443,7 @@ int main(int argc, char** argv, char** envp, char** apple) {
             SFileOpenArchive("Diablo II Patch", 200, 0, &hPatch);
             char szPath[256];
             char szLang[256];
-            TABLES_GetLangAbbreviation(szLang, 0);
+            TablesGetLangAbbreviation(szLang, 0);
             SStrPrintf(szPath, 0x100, "Data\\Local\\MacUI\\%s\\D2Resources.rsrc", szLang);
             if (SFileLoadFile(szPath, &pResourceData, &dwResourceSize, 0, 0)) {
                 SFileCloseArchive(hGameData);
@@ -503,7 +503,7 @@ int main(int argc, char** argv, char** envp, char** apple) {
                                         FUN_0019e432();
                                         char szVersion[260];
                                         SStrPrintf(szVersion, 0x104, "v%d.%02d", 1, 14);
-                                        Fog::Source::SFile::FILETOOLS_SetLogFilePathWithoutDateAndExtension2((char*)"D2");
+                                        Fog::Source::SFile::FileToolsSetLogFilePathWithoutDateAndExtension2((char*)"D2");
                                         FOG_InitErrorManager((void*)"Diablo II", szVersion, 1);
                                         g_pfnMacAbortHook = FUN_0019db13;
                                         SetEventMask(0xFFFF);

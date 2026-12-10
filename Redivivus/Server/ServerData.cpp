@@ -107,11 +107,11 @@ bool ServerData_Load(D2IniConfigStrc * pIni) {
     *(BOOL *)pIni->bD2ExpMpqExistsOrLanugageCode = Fog::D2CheckExpansionGame();
 
     // fAPPMODE_client_ReturnAppMode's data load, without the client's UI and language DLL.
-    Fog::Memory::InitializeMemoryManagers(nullptr);
+    Fog::Memory::InitMemoryManagers(nullptr);
     Fog::Memory::SetPoolIdForMemoryManager(nullptr, 1);
     LoadDataForServer(pIni);
     const BOOL bExpansion = Fog::D2CheckExpansionGame();
-    if (!D2Lang::StrTable::strtable::TABLES_LoadStrings(nullptr, nullptr, bExpansion)) {
+    if (!D2Lang::StrTable::strtable::TablesLoadStrings(nullptr, nullptr, bExpansion)) {
         LogInfo("the string tables did not load");
         CloseDataArchives();
         return false;
@@ -133,7 +133,7 @@ void ServerData_Free() {
     // fAPPMODE_client_ReturnAppMode's teardown, the server part, then the archives.
     // ApplicationMain frees the memory pool after its loop.
     D2Common::DATATBLS::DataTbls::FreeTables();
-    D2Lang::StrTable::strtable::STRINGTABLE_FreeStringTables();
+    D2Lang::StrTable::strtable::StringTableFreeStringTables();
     CloseDataArchives();
     gbTablesLoaded = false;
 }

@@ -518,7 +518,7 @@ Lost under the module's `/GL` alone, recovered by `/GL-` (below):
 ```
 00402b60 ZeroStruct36Bytes        mov eax,ecx; zero 0x24 bytes     ECX in, LTCG gives EAX
 00402bc0 SKILLSTXT_ZeroOutFields  mov eax,ecx; zero a 0x228 entry  ECX in, LTCG gives EAX
-00402c30 Unreferenced_00402c30    copy an entry into the table     ECX/EDX in, LTCG gives EAX/EDX
+00402c30 Unknown3    copy an entry into the table     ECX/EDX in, LTCG gives EAX/EDX
 ```
 
 Nothing in Game.exe calls or points at them, and LTCG gives every uncalled function a register

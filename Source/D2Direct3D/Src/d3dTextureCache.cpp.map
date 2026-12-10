@@ -19,7 +19,7 @@
         "memset",
         "RENDERER_D3D_CreateSurfaceWithTexture",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -219,7 +219,7 @@
       "calledFunctions": [
         "D3DTEXCACHE_AllocateNodeFromFreeList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -249,7 +249,7 @@
         "D3DTEXCACHE_RemoveNodeByIndex",
         "D3DTEXCACHE_InsertNodeAtTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -305,7 +305,7 @@
       "calledFunctions": [
         "D3DTEXCACHE_Free",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D3DTEXCACHE_InvalidateByTilePtr",
         "FreeClientMemory"

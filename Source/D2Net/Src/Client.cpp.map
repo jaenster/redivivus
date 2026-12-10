@@ -60,7 +60,7 @@
       "calledFunctions": [
         "CLIENT_ServerConnectionThread_lpStartAddress",
         "WSAGetLastError",
-        "inet_nameToIp"
+        "InetNameToIp"
       ],
       "usedTypes": [
         "u_short"
@@ -142,7 +142,7 @@
         "FreeClientMemory",
         "NET_D2GS_CLIENT_FreeAllClientD2Packets",
         "NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer",
-        "closeSocket",
+        "CloseSocket",
         "WSAGetLastError"
       ],
       "dh": "1ffcad62"
@@ -213,11 +213,11 @@
         "NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues",
         "NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory",
         "memcpy",
-        "COMPRESS_BuildHuffmanDecodeTable",
+        "CompressBuildHuffmanDecodeTable",
         "GetTickCount",
         "memmove",
         "__security_check_cookie"
@@ -280,7 +280,7 @@
         "WSAGetLastError",
         "NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer",
         "NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues",
-        "NET_D2GS_CLIENT_DecompressPacket",
+        "DecompressPacket",
         "memmove",
         "__security_check_cookie"
       ],
@@ -312,7 +312,7 @@
       "calledFunctions": [
         "NET_CLIENT_SendPacketToServer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_EnqueueLocalClientPacket"
       ],
@@ -380,7 +380,7 @@
         "NET_D2GS_CLIENT_SendPacketAfterChecks",
         "NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_EnqueueLocalClientPacket",
         "NET_SendPacketToD2GSOnline"
@@ -422,7 +422,7 @@
         "memcpy",
         "GetTickCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

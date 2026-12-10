@@ -461,7 +461,7 @@
         "DRLGENV_InitEnvironmentCycle",
         "DRLGENV_UpdateLightColor",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

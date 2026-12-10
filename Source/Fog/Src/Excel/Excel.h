@@ -52,31 +52,31 @@ namespace Fog::Src::Excel {
 
 // Function declarations
 // @sourcefile .\Src\Excel\Excel.cpp
-void __stdcall TXT_FreeBinFieldExcel(struct D2BinFieldExcelStrc * pBinFieldExcel);
-uint32_t __stdcall TXT_GetLinesCountFromBinFieldExcel(struct D2BinFieldExcelStrc * pBinFieldExcel);
-struct D2TxtLinkStrc * __stdcall STRUCT_CreateTxtLinkStrc(char * szFile, int nLine);
+void __stdcall FreeBinFieldExcel(struct D2BinFieldExcelStrc * pBinFieldExcel);
+uint32_t __stdcall GetLinesCountFromBinFieldExcel(struct D2BinFieldExcelStrc * pBinFieldExcel);
+struct D2TxtLinkStrc * __stdcall CreateTxtLinkStrc(char * szFile, int nLine);
 // @sourcefile .\Src\Excel\Excel.cpp
-void __stdcall STRUCT_FreeTxtLink(struct D2TxtLinkStrc * pTxtLink);
+void __stdcall FreeTxtLink(struct D2TxtLinkStrc * pTxtLink);
 int32_t __stdcall GetClassIdFromName(struct D2TxtLinkStrc * pTxtLink, uint32_t pItemsTxt, uint32_t dwParam3);
-BOOL __stdcall FOG_GetTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, int nRecordId, char * pResult);
-uint32_t __stdcall FOG_AddTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, uint32_t nItemCode);
+BOOL __stdcall GetTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, int nRecordId, char * pResult);
+uint32_t __stdcall AddTxtLinkRecord(struct D2TxtLinkStrc * pTxtLink, uint32_t nItemCode);
 int32_t __stdcall GetLinkNodeIndex(struct D2TxtLinkStrc * pLink, char * szItemCode, uint32_t dwParam3);
 // @sourcefile .\Src\Excel\Excel.cpp
-int __stdcall FOG_ParseStringField(struct D2TxtLinkStrc * pTxtLink, char * szText);
+int __stdcall ParseStringField(struct D2TxtLinkStrc * pTxtLink, char * szText);
 // @sourcefile .\Src\Excel\Excel.cpp
-struct D2BinFieldExcelStrc * __stdcall STRUCT_CreateBinFieldExcelAndFillData(char * pD2Archive, size_t nSize);
+struct D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2Archive, size_t nSize);
 // Two passes over the txt rows: pass 1 resolves link-type columns (CODE*/NAME_I*), pass 2 parses every
 // mapped column into the record and pass 2b default-fills the mapped fields that had no column.
-void __stdcall TXT_ParseDataAndPutIntoStructure(struct D2BinFieldExcelStrc * pBinFieldExcel, struct D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset);
+void __stdcall ParseDataAndPutIntoStructure(struct D2BinFieldExcelStrc * pBinFieldExcel, struct D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-// codegen-chosen: FOG_ParseBinField is file-static in Excel.cpp; this unused declaration keeps the header's declaration count
+// codegen-chosen: ParseBinField is file-static in Excel.cpp; this unused declaration keeps the header's declaration count
 int __stdcall FOG_ParseBinField_PhaseSlot();
 // @sourcefile .\Src\Excel\Excel.cpp
-void __fastcall STRUCT_FreeTxtLinkNode(struct D2TxtLinkNodeStrc * pTxtLinkNode);
-char * __fastcall FOG_GetRecordField(struct D2TxtLinkNodeStrc * pClientSideData, int nLinkIndex);
-char * __stdcall FOG_ParseIntField(struct D2TxtLinkStrc * pTxtLink, int nLinkIndex, int nParam2);
-int __fastcall FOG_ParseTxtLink(struct D2TxtLinkStrc * pTxtLink, char * szText);
+void __fastcall FreeTxtLinkNode(struct D2TxtLinkNodeStrc * pTxtLinkNode);
+char * __fastcall GetRecordField(struct D2TxtLinkNodeStrc * pClientSideData, int nLinkIndex);
+char * __stdcall ParseIntField(struct D2TxtLinkStrc * pTxtLink, int nLinkIndex, int nParam2);
+int __fastcall ParseTxtLink(struct D2TxtLinkStrc * pTxtLink, char * szText);
 #endif // D2_MODULE_Fog
 // 1 internal function (defined in .cpp)
 

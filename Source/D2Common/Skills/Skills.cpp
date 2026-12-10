@@ -156,7 +156,7 @@ static D2_FORCEINLINE int32_t __stdcall D2GetSkillCalcInline(D2UnitStrc * pUnit,
     sCalcCtx.pUnit = pUnit;
     sCalcCtx.nSkillId = eSkill;
     sCalcCtx.nSkillLevel = nSkillLvl;
-    return Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + calc), ITEMS::Items::sgptDataTable->nSkillsCodeSize - calc, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+    return Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + calc), ITEMS::Items::sgptDataTable->nSkillsCodeSize - calc, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
 }
 
 // 1.14d mac: 001860eb
@@ -396,7 +396,7 @@ D2SkillStrc * __stdcall GetFirstSkill(D2SkillListStrc * pSkillsList) {
 
 D2SkillStrc * __fastcall GetLeftSkill(D2SkillListStrc * pSkillsList) {
     if (!pSkillsList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e9);
       exit(-1);
     }
 
@@ -405,7 +405,7 @@ D2SkillStrc * __fastcall GetLeftSkill(D2SkillListStrc * pSkillsList) {
 
 D2SkillStrc * __fastcall GetRightSkill(D2SkillListStrc * pSkillsList) {
     if (!pSkillsList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40e);
       exit(-1);
     }
 
@@ -506,7 +506,7 @@ void __stdcall SKILLS_FreeSkillList(D2UnitStrc * pUnit) {
 // 1.14d mac: 00187276
 int32_t __stdcall GetOwnerGUID(D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x637);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x637);
       exit(-1);
     }
 
@@ -517,7 +517,7 @@ int32_t __stdcall GetOwnerGUID(D2SkillStrc * pSkill) {
 // 1.14d mac: 001872b4
 BOOL __stdcall SKILLS_GetSkillData(D2SkillStrc * pSkill, int32_t * pOwnerGUID, eD2Skills * pSkillId, int32_t * pLevel, int32_t * pCharges) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x641);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x641);
       exit(-1);
     }
     if (pSkill->nOwnerGUID == -1) {
@@ -541,7 +541,7 @@ BOOL __stdcall SKILLS_GetSkillData(D2SkillStrc * pSkill, int32_t * pOwnerGUID, e
 
 BOOL __stdcall SKILLS_SetCharges(D2SkillStrc * pSkill, int32_t nCharges) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x657);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x657);
       exit(-1);
     }
     if (pSkill->nOwnerGUID == -1) {
@@ -557,7 +557,7 @@ BOOL __stdcall SKILLS_SetCharges(D2SkillStrc * pSkill, int32_t nCharges) {
 void __stdcall SelectSkillLeft(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOwnerGUID) {
     D2SkillsTxt* pSkillsTxt = (int)eSkill >= 0 && (int)eSkill < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkill : nullptr;
     if (!pSkillsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x668);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x668);
       exit(-1);
     }
 
@@ -592,7 +592,7 @@ void __stdcall SelectSkillLeft(D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nOw
 void __stdcall SelectSkillRight(D2UnitStrc * pUnit, int32_t nSkillId, int32_t nOwnerGUID) {
     D2SkillsTxt* pSkillsTxt = nSkillId >= 0 && nSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + nSkillId : nullptr;
     if (!pSkillsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67f);
       exit(-1);
     }
 
@@ -988,7 +988,7 @@ int32_t __stdcall SKILL_GetMode(D2SkillStrc * pSkill) {
 
 int __stdcall SKILLS_GetField0x10(D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa23);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa23);
       exit(-1);
     }
 
@@ -997,7 +997,7 @@ int __stdcall SKILLS_GetField0x10(D2SkillStrc * pSkill) {
 
 void __stdcall SKILLS_SetField0x10(D2SkillStrc * pSkill, int32_t nTargetInfo) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2c);
       exit(-1);
     }
 
@@ -1006,7 +1006,7 @@ void __stdcall SKILLS_SetField0x10(D2SkillStrc * pSkill, int32_t nTargetInfo) {
 
 int __stdcall SKILLS_GetField0x14(D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa35);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa35);
       exit(-1);
     }
 
@@ -1015,7 +1015,7 @@ int __stdcall SKILLS_GetField0x14(D2SkillStrc * pSkill) {
 
 void __stdcall SKILLS_SetField0x14(D2SkillStrc * pSkill, int32_t nTargetType) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3e);
       exit(-1);
     }
 
@@ -1024,7 +1024,7 @@ void __stdcall SKILLS_SetField0x14(D2SkillStrc * pSkill, int32_t nTargetType) {
 
 void __stdcall SKILLS_ClearFields0x10_0x14(D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa47);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa47);
       exit(-1);
     }
 
@@ -1035,7 +1035,7 @@ void __stdcall SKILLS_ClearFields0x10_0x14(D2SkillStrc * pSkill) {
 // 1.14d mac: 00187e1a
 int32_t __stdcall SKILL_GetParam1(D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
       exit(-1);
     }
 
@@ -1045,7 +1045,7 @@ int32_t __stdcall SKILL_GetParam1(D2SkillStrc * pSkill) {
 // 1.14d mac: 00187e58
 int32_t __stdcall SKILL_GetParam2(D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
       exit(-1);
     }
 
@@ -1055,7 +1055,7 @@ int32_t __stdcall SKILL_GetParam2(D2SkillStrc * pSkill) {
 // 1.14d mac: 00187e96
 int32_t __stdcall SKILL_GetParam3(D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa64);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa64);
       exit(-1);
     }
 
@@ -1065,7 +1065,7 @@ int32_t __stdcall SKILL_GetParam3(D2SkillStrc * pSkill) {
 // 1.14d mac: 00187ed4
 int32_t __stdcall SKILL_GetParam4(D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6d);
       exit(-1);
     }
 
@@ -1075,7 +1075,7 @@ int32_t __stdcall SKILL_GetParam4(D2SkillStrc * pSkill) {
 // 1.14d mac: 00187f12
 void __stdcall SKILL_SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa76);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa76);
       exit(-1);
     }
 
@@ -1085,7 +1085,7 @@ void __stdcall SKILL_SetParam1(D2SkillStrc * pSkill, int32_t nPar1) {
 // 1.14d mac: 00187f55
 void __stdcall SKILL_SetParam2(D2SkillStrc * pSkill, int32_t nPar2) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa7f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa7f);
       exit(-1);
     }
 
@@ -1095,7 +1095,7 @@ void __stdcall SKILL_SetParam2(D2SkillStrc * pSkill, int32_t nPar2) {
 // 1.14d mac: 00187f98
 void __stdcall SKILL_SetParam3(D2SkillStrc * pSkill, int32_t nPar3) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa88);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa88);
       exit(-1);
     }
 
@@ -1105,7 +1105,7 @@ void __stdcall SKILL_SetParam3(D2SkillStrc * pSkill, int32_t nPar3) {
 // 1.14d mac: 00187fdb
 void __stdcall SKILL_SetParam4(D2SkillStrc * pSkill, int32_t nPar4) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa91);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa91);
       exit(-1);
     }
 
@@ -1115,7 +1115,7 @@ void __stdcall SKILL_SetParam4(D2SkillStrc * pSkill, int32_t nPar4) {
 // 1.14d mac: 0018801e
 void __stdcall SKILL_SetFlags(D2SkillStrc * pSkill, int32_t nFlags) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9a);
       exit(-1);
     }
 
@@ -1135,7 +1135,7 @@ int32_t __stdcall SKILL_GetFlags(D2SkillStrc * pSkill) {
 static int32_t UNIT_GetSkillBySkillId(D2UnitStrc * pUnit, D2SkillsTxt * pSkillsTxt) {
     D2SkillStrc* pSkillIter = Units::GetFirstSkill(pUnit);
     if (!pSkillIter) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab0);
       exit(-1);
     }
 
@@ -1453,7 +1453,7 @@ int32_t __stdcall SERVER_MinDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t
       sCalcCtx.pUnit = pUnit;
       sCalcCtx.nSkillId = eSkillId;
       sCalcCtx.nSkillLevel = nSkillLevel;
-      uCalcResult = Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+      uCalcResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
       if (uCalcResult) {
         nElemMasteryBonus = DATATBLS::DataTbls::D2ApplyPercent(nDamage, uCalcResult, 100);
         nDamage += nElemMasteryBonus;
@@ -1486,7 +1486,7 @@ int32_t __stdcall SERVER_MaxDamage(D2UnitStrc * pUnit, int32_t eSkillId, int32_t
       sCalcCtx.pUnit = pUnit;
       sCalcCtx.nSkillId = eSkillId;
       sCalcCtx.nSkillLevel = nSkillLevel;
-      uCalcResult = Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+      uCalcResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillsCode + uCalcResult), ITEMS::Items::sgptDataTable->nSkillsCodeSize - uCalcResult, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
       if (uCalcResult) {
         nElemMasteryBonus = DATATBLS::DataTbls::D2ApplyPercent(nDamage, uCalcResult, 100);
         nDamage += nElemMasteryBonus;
@@ -1547,7 +1547,7 @@ int32_t __stdcall SKILLS_GetCharClassFromSkillId(int32_t eSkillId) {
 // 1.14d mac: 00188c31
 uint32_t __stdcall SKILLS_GetCharClassFromSkillId_Validated(int32_t eSkillId, int * pOutCharClass) {
     if (!pOutCharClass) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd79);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd79);
       exit(-1);
     }
 
@@ -1566,7 +1566,7 @@ uint32_t __stdcall SKILLS_GetCharClassFromSkillId_Validated(int32_t eSkillId, in
 // 1.14d mac: 00188c84
 int32_t __stdcall SKILL_GetQuantity(D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda4);
       exit(-1);
     }
 
@@ -1576,7 +1576,7 @@ int32_t __stdcall SKILL_GetQuantity(D2SkillStrc * pSkill) {
 // 1.14d mac: 00188cc2
 void __stdcall SKILL_SetQuantity(D2SkillStrc * pSkill, int32_t nQuantity) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdad);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdad);
       exit(-1);
     }
 
@@ -1727,7 +1727,7 @@ void __stdcall SKILLS_InitSkillSequence(D2UnitStrc * pUnit, int32_t bIsPlayerUni
     }
 
     if (!pSeqEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa52);
       exit(-1);
     }
     if (pSeqEntry->nPar1 == nPosSeed) {
@@ -2046,7 +2046,7 @@ int32_t __stdcall SKILLS_CalculateManaCostShifted(int32_t eSkillId, int32_t nSki
     int32_t nLine;
     pSkillsTxt = eSkillId >= 0 && eSkillId < ITEMS::Items::sgptDataTable->nTxtSkillsCount ? ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100c);
       exit(-1);
     }
 
@@ -2172,7 +2172,7 @@ uint32_t __stdcall SKILL_FindTeleportPosition(D2UnitStrc * pUnit, D2UnitStrc * p
     uint32_t nY = (int32_t)((nTargetY - nUnitY) * 2) / nDistance + nTargetY;
     D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10be);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10be);
       exit(-1);
     }
 
@@ -2797,7 +2797,7 @@ uint32_t __stdcall SKILLS_EvalDescCalcBytecode(D2UnitStrc * pUnit, uint32_t nCal
     sCalcCtx.pUnit = pUnit;
     sCalcCtx.nSkillId = eSkillId;
     sCalcCtx.nSkillLevel = nSkillLevel;
-    uint32_t uResult = Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillDescCode + nCalcOffset), ITEMS::Items::sgptDataTable->nSkillDescCodeSize - nCalcOffset, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
+    uint32_t uResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pSkillDescCode + nCalcOffset), ITEMS::Items::sgptDataTable->nSkillDescCodeSize - nCalcOffset, (fnSkillCalcMethod)SKILLS_DescCalcCallback_Eval, gaSkillCalcMethods, gnSkillCalcMethodCount, &sCalcCtx);
     return uResult;
 }
 
@@ -3161,7 +3161,7 @@ static BOOL SKILLS_HasEnoughManaForSkill(D2UnitStrc * pUnitStrc, D2SkillStrc * p
     int32_t nManaCost;
     D2SkillsTxt* pSkillTxt;
     if (!pSkillStrc) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x637);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x637);
       exit(-1);
     }
     if (pSkillStrc->nOwnerGUID != -1) {
@@ -3184,7 +3184,7 @@ static BOOL SKILLS_HasEnoughManaForSkill(D2UnitStrc * pUnitStrc, D2SkillStrc * p
 
     nClampedLevel = nLevel - 1;
     if (!pSkillTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6ee);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6ee);
       exit(-1);
     }
     if (nClampedLevel < 0) {
@@ -3345,7 +3345,7 @@ static uint32_t __stdcall SKILL_IsDelayExpired(D2SkillStrc * pSkill, D2UnitStrc 
 // 1.14d mac: 001873c9
 int32_t __stdcall SKILLS_CanUseSkill(D2UnitStrc * pUnit, D2SkillStrc * pSkill) {
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e9);
       exit(-1);
     }
     if (!pSkill->pRecord || !(pSkill->pRecord->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2])) {

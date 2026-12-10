@@ -1138,7 +1138,7 @@
         "DRLGROOM_GetLevelIdFromRoom",
         "TXT_Levels_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RANDOM_RandomNumberSelector",
         "CreateMonster"

@@ -192,7 +192,7 @@
       "calledFunctions": [
         "DecodeSmacker",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "GLSMACK_UploadTextures",

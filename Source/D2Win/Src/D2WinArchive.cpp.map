@@ -193,7 +193,7 @@
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
         "D2WINARCHIVE_GetArchiveHandle",
-        "SFILE_GetInstallPath",
+        "GetInstallPath",
         "SStrPack",
         "SStrCopy",
         "GetUseDirectCommand"

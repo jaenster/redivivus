@@ -63,7 +63,7 @@ int * __fastcall DRLGACTMISC_GetWarpsIdIfExists(D2DrlgStrc * pDrlg, eD2LevelId e
       pWarpsInfo = pWarpsInfo->pNext;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a2);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a2);
     exit(-1);
 }
 

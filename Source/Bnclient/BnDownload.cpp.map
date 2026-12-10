@@ -15,9 +15,9 @@
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
         "BNDOWNLOAD_WriteFileWithTimestamp",
-        "thunk_CreateFileA",
-        "thunk_WriteFile",
-        "SFILE_Win32CloseHandle"
+        "CreateFileAThunk",
+        "WriteFileThunk",
+        "Win32CloseHandle"
       ],
       "usedTypes": [
         "FILETIME"
@@ -61,9 +61,9 @@
         "SFileGetFileSize",
         "SMemAlloc",
         "SFileReadFile",
-        "thunk_CreateFileA",
-        "thunk_WriteFile",
-        "SFILE_Win32CloseHandle",
+        "CreateFileAThunk",
+        "WriteFileThunk",
+        "Win32CloseHandle",
         "SMemFree",
         "SFileCloseFile"
       ],
@@ -165,8 +165,8 @@
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
         "BNDOWNLOAD_GetCachedFileSize",
-        "thunk_CreateFileA",
-        "SFILE_Win32CloseHandle"
+        "CreateFileAThunk",
+        "Win32CloseHandle"
       ],
       "usedTypes": [
         "FILETIME",
@@ -245,9 +245,9 @@
         "SFileGetFileSize",
         "SMemAlloc",
         "SFileReadFile",
-        "thunk_CreateFileA",
-        "thunk_WriteFile",
-        "SFILE_Win32CloseHandle",
+        "CreateFileAThunk",
+        "WriteFileThunk",
+        "Win32CloseHandle",
         "SMemFree",
         "SFileCloseFile"
       ],
@@ -483,11 +483,11 @@
       "namespace": "Bnclient::BnDownload",
       "calledFunctions": [
         "BNDOWNLOAD_RecvFileFromSocket",
-        "thunk_CreateFileA",
+        "CreateFileAThunk",
         "__security_check_cookie",
-        "SFILE_Win32SetFilePointer",
-        "SFILE_Win32CloseHandle",
-        "thunk_WriteFile"
+        "Win32SetFilePointer",
+        "Win32CloseHandle",
+        "WriteFileThunk"
       ],
       "usedTypes": [
         "FILETIME",
@@ -536,7 +536,7 @@
       "calledFunctions": [
         "BNDOWNLOAD_ProcessPrepatchList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "SStrChr",
@@ -613,11 +613,11 @@
         "GetBnetIp",
         "GetDnsRecordSync",
         "strtok",
-        "closeSocket",
+        "CloseSocket",
         "SMemFree",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SMemAlloc",
         "NET_RecvExact",

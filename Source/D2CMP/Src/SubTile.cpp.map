@@ -16,7 +16,7 @@
       "calledFunctions": [
         "SUBTILE_CountRunLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -97,7 +97,7 @@
         "SUBTILE_CompressToRLE",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -132,7 +132,7 @@
         "AllocClientMemory",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -176,7 +176,7 @@
         "SUBTILE_ConvertRGBToIndexed",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -273,7 +273,7 @@
         "memcpy",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -308,7 +308,7 @@
         "SUBTILE_ExtractIsometricPixels",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "memcpy"
@@ -416,7 +416,7 @@
         "CELCMP_CompressAllFramesWithColorKey",
         "SUBTILE_CompressWithColorKey",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -52,7 +52,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2QServerStrc {
     /* 0x008 */ int nClientBucketCount; // Number of client-hash buckets / per-bucket locks used by token and socket lookups
     /* 0x00C */ uint32_t nClientHashMask; // Mask for client token/IP hash buckets
     /* 0x010 */ uint32_t nIpConnCountModulo; // Modulo base used for per-IP active connection hash buckets
-    /* 0x014 */ struct D2QServerClientConnectionStrc * * pQServerClientList; // token hash buckets: NET_QServer_Init allocs TokenHashMapBucketSize*4 bytes; each slot heads a client chain
+    /* 0x014 */ struct D2QServerClientConnectionStrc * * pQServerClientList; // token hash buckets: QSInit allocs TokenHashMapBucketSize*4 bytes; each slot heads a client chain
     /* 0x018 */ int nClientBucketCountForScan; // Client bucket count used by socket-thread bucket wrap/scan logic
     /* 0x01C */ CRITICAL_SECTION * pClientBucketLocks; // Array of CRITICAL_SECTION entries, one per client bucket
     /* 0x020 */ D2QServerClientIpHashBucketTable pIpHashBuckets; // Heads indexed by (ip & nMask15)
@@ -120,11 +120,11 @@ void __fastcall AwaitAndClose(struct D2QServerStrc * pQserver);
 DWORD __stdcall AcceptThreadMain(struct D2QServerWorkerThreadContextStrc * lpThreadParam);
 BOOL __fastcall SendToClientLocal(struct D2QServerStrc * pQServer, struct D2QServerClientConnectionStrc * pQServerClient, char * pBytes, int nSize);
 // NOTE: Register params: pQServer (ECX): D2QServerStrc *, nWorkerIndex (EDX): int
-int __fastcall PumpIoCompletionQueueForWorker(struct D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTimeoutMs);
+int __fastcall NTRdQ(struct D2QServerStrc * pQServer, int nWorkerIndex, uint32_t dwTimeoutMs);
 // lpStartAddress parameter of CreateThread
 DWORD __stdcall IoWorkerThreadMain(struct D2QServerWorkerThreadContextStrc * lpThreadParam);
 int __fastcall PumpIoCompletionQueues(struct D2QServerStrc * pQServer, uint32_t dwTimeoutMs);
-SOCKET __fastcall StartListening(struct D2QServerStrc * pQServer, uint32_t nPort);
+SOCKET __fastcall QSNTInit(struct D2QServerStrc * pQServer, uint32_t nPort);
 SOCKET __fastcall CreateSocketLocal(struct D2QServerStrc * pQServer, int nPort);
 #endif // D2_MODULE_Fog
 // 5 internal functions (defined in .cpp)

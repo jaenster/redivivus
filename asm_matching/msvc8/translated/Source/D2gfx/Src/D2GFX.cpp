@@ -440,7 +440,7 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
       // 1.14d mac: 002b4975 reports nothing when the first initialise fails.
       return 0;
 #else
-      Fog::Src::ErrorManager::FOG_ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daf0);
+      Fog::Src::ErrorManager::ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daf0);
       return 0;
 #endif
     }
@@ -449,7 +449,7 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
     BOOL bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
     if (!bResult) {
       if (!RENDERER_CurrentRenderedFunctions->nfpInitialize(hInstance)) {
-        Fog::Src::ErrorManager::FOG_ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daa8);
+        Fog::Src::ErrorManager::ErrorHandler(ERROR_RegistryError, nullptr, 0, "%s", s_Error_1__Diablo_II_is_unable_to_p_0072daa8);
       } else {
         bResult = RENDERER_CurrentRenderedFunctions->nfpInitPerspective(&D2GFXRenderedData, &D2GfxHelperStrc_0072da60);
       }
@@ -542,7 +542,7 @@ void __stdcall D2GFX_GetWindowSizeByResolutionMode(int32_t nResolutionMode, int 
         *nWidth = 0;
       nLine = 0x6d;
       *nHeight = 0;
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
       exit(-1);
     }
 }
@@ -558,11 +558,11 @@ BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
     int nSystemHeight;
     BOOL bResult;
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
       exit(-1);
     }
     if (hwndD2GFX_Window) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     }
 
@@ -635,11 +635,11 @@ BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
     }
 
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
       exit(-1);
     }
     if (hwndD2GFX_Window) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     }
 
@@ -726,7 +726,7 @@ BOOL __stdcall D2GFX_CreateWindow(BOOL bWindowed, int32_t nResolution) {
 BOOL __stdcall D2GFX_DestroyWindow() {
     BOOL bSuccess = TRUE;
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 300);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 300);
       exit(-1);
     }
 #if D2_OS_MAC
@@ -766,7 +766,7 @@ HWND __stdcall GetHwnd() {
 
 int32_t __stdcall D2GFX_GetScreenSize(int * pWidth, int * pHeight) {
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a7);
       exit(-1);
     }
 
@@ -810,7 +810,7 @@ uint32_t __stdcall IsFullscreen() {
 
 BOOL __stdcall D2GFX_ActivateWindow(BOOL bActive) {
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d7);
       exit(-1);
     }
 
@@ -826,7 +826,7 @@ BOOL __stdcall D2GFX_ResizeWindow(int32_t nResolution, BOOL bForceResize) {
     int nWindowWidth;
     int nWindowHeight;
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e5);
       exit(-1);
     }
 
@@ -860,7 +860,7 @@ BOOL __stdcall D2GFX_ResizeWindow(int32_t nResolution, BOOL bForceResize) {
 BOOL __stdcall D2GFX_ResizeWindow(int32_t nResolution, BOOL bForceResize) {
     tagRECT rcNewWindow;
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e5);
       exit(-1);
     }
     if (!bForceResize && nResolution == gnD2GFXResolutionMode) {
@@ -890,7 +890,7 @@ BOOL __stdcall D2GFX_ResizeWindow(int32_t nResolution, BOOL bForceResize) {
 #if !D2_MAC_CARBON
 BOOL __stdcall D2GFX_UpdateWindowSize(int32_t nResolutionMode) {
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
       exit(-1);
     }
 
@@ -943,7 +943,7 @@ void __stdcall D2GFX_ClearCaches() {
 // 1.14d mac: 002b5e01
 BOOL __stdcall D2GFX_BeginCutScene() {
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
       exit(-1);
     }
 
@@ -954,7 +954,7 @@ BOOL __stdcall D2GFX_BeginCutScene() {
 // 1.14d mac: 002b5ed7
 void __stdcall D2GFX_PlayCutScene(char * szFile, int32_t nResolution, void * pfFrame) {
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dc);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dc);
       exit(-1);
     }
 
@@ -963,7 +963,7 @@ void __stdcall D2GFX_PlayCutScene(char * szFile, int32_t nResolution, void * pfF
 
 BOOL __stdcall D2GFX_CheckCutScene() {
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f6);
       exit(-1);
     }
 
@@ -973,7 +973,7 @@ BOOL __stdcall D2GFX_CheckCutScene() {
 
 void __stdcall D2GFX_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int32_t nVersion) {
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x302);
       exit(-1);
     }
 
@@ -983,7 +983,7 @@ void __stdcall D2GFX_DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuf
 // 1.14d mac: 002b5fa9
 void __stdcall D2GFX_PlayerSmacker(D2SmackerContextStrc * pContext) {
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30e);
       exit(-1);
     }
 
@@ -992,7 +992,7 @@ void __stdcall D2GFX_PlayerSmacker(D2SmackerContextStrc * pContext) {
 
 void __stdcall D2GFX_CloseSmacker(D2SmackerContextStrc * pContext) {
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31a);
       exit(-1);
     }
 
@@ -1054,7 +1054,7 @@ void __stdcall D2GFX_EndCutScene() {
       return;
     }
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x169);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x169);
       exit(-1);
     }
     /* HWND hWnd for IsIconic */ if (!(D2GFX_EndCutSceneCurrentState || (bIsIconic = IsIconic(hwndD2GFX_Window) , !bIsIconic))) {
@@ -1090,7 +1090,7 @@ void __stdcall D2GFX_EndCutScene() {
 int32_t __stdcall D2GFX_EndCutSceneReturnSceneState() {
     if (::D2GFX_EndCutScene != D2GFX_EndCutSceneCurrentState && hwndD2GFX_Window) {
       if (!RENDERER_CurrentRenderedFunctions) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x169);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x169);
         exit(-1);
       }
 
@@ -1113,7 +1113,7 @@ void __stdcall EndCutScene(int32_t nResolution) {
     int32_t nSceneState;
     BOOL bResizeOk;
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b9);
       exit(-1);
     }
 
@@ -1139,7 +1139,7 @@ int32_t __stdcall D2GFX_EndCutSceneReturnSceneState() {
 void __stdcall EndCutScene(int32_t nResolution) {
     BOOL bResizeOk;
     if (!RENDERER_CurrentRenderedFunctions) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b9);
       exit(-1);
     }
 
@@ -1390,11 +1390,11 @@ int Unreferenced_004f6640() {
 // 1.14d mac: 002b52cd
 void __stdcall D2GFX_SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
     if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
     }
     if (!D2GFXRenderedData.bPerspectiveEnabled) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
       exit(-1);
     }
 
@@ -1407,14 +1407,14 @@ void __stdcall D2GFX_SetPerspectiveScale(int32_t nXScale, int32_t nYScale) {
 // 1.14d mac: 002b5366
 uint32_t __stdcall D2GFX_IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
     if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
       exit(-1);
     }
 
     {
       int nDelta;
       if (!D2GFXRenderedData.bPerspectiveEnabled) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75);
         exit(-1);
       }
 
@@ -1438,11 +1438,11 @@ uint32_t __stdcall D2GFX_IsInPerspectiveBounds(int32_t nXpos, int32_t nYpos) {
 // 1.14d mac: 002b5415
 void __stdcall D2GFX_AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int32_t nBais, int * pXAdjust, int * pYAdjust) {
     if (eRendererMode < 4) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
       exit(-1);
     } else {
       if (!D2GFXRenderedData.bPerspectiveEnabled) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
         exit(-1);
       }
 
@@ -1454,11 +1454,11 @@ void __stdcall D2GFX_AdjustPerspectivePosition(int32_t nXpos, int32_t nYpos, int
 // 1.14d mac: 002b548b
 void __stdcall D2GFX_PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int32_t nAngle, int * pXpos, int * pYpos, BOOL bOrder) {
     if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
       exit(-1);
     }
     if (!D2GFXRenderedData.bPerspectiveEnabled) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99);
       exit(-1);
     }
 
@@ -1468,11 +1468,11 @@ void __stdcall D2GFX_PerspecitveScalePosition(int32_t nXpos, int32_t nYpos, int3
 
 void __stdcall D2GFX_SetDefaultPerspectiveFactor() {
     if (!(eRendererMode == RENDERER_Glide || eRendererMode == RENDERED_Unused5 || eRendererMode == RENDERER_COUNT || eRendererMode == RENDERER_Direct3D)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa8);
       exit(-1);
     }
     if (!D2GFXRenderedData.bPerspectiveEnabled) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
       exit(-1);
     }
 
@@ -2051,7 +2051,7 @@ void __stdcall D2GFX_InitializeLineBuffer() {
         }
 
         if (nValue >> 0x18 != j) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x285);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x285);
           exit(-1);
         }
       }
@@ -2111,7 +2111,7 @@ void __fastcall fpDrawVisTile(uint8_t * pbTileData, int32_t nScreenX, int32_t nS
     }
 
     if (!pRenderSurfaceBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f4);
       exit(-1);
     }
 
@@ -2184,7 +2184,7 @@ void __fastcall DRAW_DrawWallTileWithLighting(uint8_t * nTileDataPtr, int32_t nS
     uint8_t* pPaletteLUT = D2GFX::gaPaletteColorLUT[nLightLevel >> 3];
     uint8_t* pDst = pRenderSurfaceBuffer + (nScreenX + gaYBufferRowOffsets[nScreenY + 0x20]);
     if (!pRenderSurfaceBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x373);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x373);
       exit(-1);
     }
     if (nScreenY >= gnTileInnerClipYMinRow && nScreenY < gnTileInnerClipYMax && nScreenX >= gnTileInnerClipXMax_b && nScreenX < gnTileClipXMax) {
@@ -2222,7 +2222,7 @@ void __fastcall fpDrawWallTile(uint8_t * pTileData, int32_t nScreenX, int32_t nS
       }
 
       if (!pRenderSurfaceBuffer) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3be);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3be);
         exit(-1);
       }
 
@@ -2260,7 +2260,7 @@ void __fastcall fpDrawBlendedVisTile(uint8_t * pTileData, int32_t nScreenX, int3
       return;
     }
     if (!pRenderSurfaceBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f8);
       exit(-1);
     }
 
@@ -2360,7 +2360,7 @@ void __fastcall fpDrawRoofTile(uint8_t * pTileData, int32_t nScreenX, int32_t nS
     }
 
     if (!pRenderSurfaceBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48b);
       exit(-1);
     }
 

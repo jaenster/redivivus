@@ -35,7 +35,7 @@ void __fastcall PALETTE_LoadFromFile(char * szPaletteName, int32_t nPaletteSet) 
       nPaletteDataSize = 0x1500;
       if (!D2Hell::CheckIfFileExists(nullptr, szPath, &pArchive, 1)) {
         if (!false) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39);
           exit(-1);
         }
         memset(gaItemPaletteData + nPaletteSet * 0x6900, 0, nPaletteDataSize);

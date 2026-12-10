@@ -295,7 +295,7 @@ BOOL __stdcall sEnumerateD3DDevices(GUID * pGuid, char * szDriverDescription, ch
     gpD3DDirectDraw4 = nullptr;
     gpD3DDirect3D3 = nullptr;
     try {
-        D2SystemInfoStrc * pSystemInfo = Fog::Source::SFile::SFILE_GetGlobalPointer();
+        D2SystemInfoStrc * pSystemInfo = Fog::Source::SFile::GetGlobalPointer();
         if (gnD3DDeviceCount >= D2VT_MAX_DEVICES_PER_API) {
             D2VT_TRACE("***** Exceeded Maximum Display Count (%d >= %d)", gnD3DDeviceCount, D2VT_MAX_DEVICES_PER_API);
             return 0;
@@ -664,7 +664,7 @@ cleanup:
 int __stdcall Direct3DDetect(HINSTANCE hInstance) {
     D2SystemInfoStrc * pSystemInfo = nullptr;
     try {
-        pSystemInfo = Fog::Source::SFile::SFILE_GetGlobalPointer();
+        pSystemInfo = Fog::Source::SFile::GetGlobalPointer();
         if (pSystemInfo->eOSType == D2VT_FOG_OS_NT4) {
             D2VT_TRACE("***** Windows NT versions less than 5.0 don't support Direct3D acceleration!");
             return 0;

@@ -217,7 +217,7 @@ void __stdcall DRAW_UI_FPSStats() {
     
     
     D2gfx::D2GFX::D2GFX_DrawString(10, 0x90, "Sprite Cache Memory->%i of %i", (int32_t)(D2CMP::SRC::SpriteCache::SPRITECACHE_GetMemUsage()), (uint32_t)(D2CMP::SRC::SpriteCache::SPRITECACHE_GetCacheSize()));
-    nAsyncFiles = Fog::FOG_GetAsyncFileCount_ReturnZero();
+    nAsyncFiles = Fog::GetAsyncFileCountReturnZero2();
     D2gfx::D2GFX::D2GFX_DrawString(10, 0x9c, "Async Files->%i", nAsyncFiles);
     nCelCacheCurrent = D2CMP::SRC::SpriteCache::CELDATACACHE_GetMemLimit();
     D2gfx::D2GFX::D2GFX_DrawString(10, 0xa8, "CelData Cache Memory->%i of %i", D2CMP::SRC::SpriteCache::CELDATACACHE_GetMemUsage(), nCelCacheCurrent);

@@ -240,7 +240,7 @@ void __fastcall Q04_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         if (!QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted)) {
           QUEST_SetQuestRecordState(pQuestData->pGame, QUEST_TheSearchForCain, QUESTSTATE_JustCompleted);
           if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x194);
             exit(-1);
           }
 
@@ -1008,7 +1008,7 @@ void __fastcall MakeTownPortalFromScroolTree(::SGAMEDATA * pGame, D2UnitStrc * p
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68e);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x68e);
     exit(-1);
 }
 
@@ -1153,7 +1153,7 @@ void __fastcall Q04_HandleNpcInteraction(::SGAMEDATA * pGame, D2UnitStrc * pUnit
 BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSearchForCain);
     if (!pQuestData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x761);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x761);
       exit(-1);
     }
 
@@ -1315,7 +1315,7 @@ BOOL __fastcall OBJOP_A1Q4_ActivateCairnStone(D2ObjectOperateFnArg * pOperation)
 BOOL __fastcall OBJOP_A1Q4_ActivateInifussTree(D2ObjectOperateFnArg * pOperation) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_TheSearchForCain);
     if (!pQuestData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x828);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x828);
       exit(-1);
     }
     if (!pQuestData->bIsNotIntroduction) {
@@ -1390,7 +1390,7 @@ void __fastcall Q04_SendStonesOrderToClient(::SGAMEDATA * pGame, D2UnitStrc * pU
       do {
         sPacket.aPayload[i] = pSubData->aStones[i] - 0x11;
         if (sPacket.aPayload[i] >= (uint16_t)5) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87f);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87f);
           exit(-1);
         }
 
@@ -1422,7 +1422,7 @@ bool __fastcall Q04_SequenceFilter(D2QuestDataStrc * pQuestData) {
       if (pQuestData_00) {
         /* FARPROC lpfn for IsBadCodePtr */ BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
         if (BVar1) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x899);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x899);
           exit(-1);
         }
 
@@ -1521,7 +1521,7 @@ int __fastcall Q04_GetPortalCreatedFlag(::SGAMEDATA * pGame) {
       return (uint32_t)pQuestData->pQuestSpecificData.pA1Q4->sSub.bStonesRolled;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99d);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99d);
     exit(-1);
 }
 
@@ -2038,7 +2038,7 @@ void __fastcall Q04_ForceStartQuestProgression(::SGAMEDATA * pGame) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x357);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x357);
     exit(-1);
 }
 

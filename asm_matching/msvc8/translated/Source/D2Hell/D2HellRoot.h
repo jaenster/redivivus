@@ -151,7 +151,7 @@ bool __fastcall D2FILE_CreateProcess(LPCSTR szText);
 // NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
 char __fastcall D2FILE_VerifyFileSignature(LPCSTR szText);
 BOOL __fastcall CheckIfFileExists(struct D2PoolManagerStrc * pMemory, char * szFilename, struct D2MPQFileStrc * * ppFile, BOOL bDontLogError);
-// Closes an open Storm file (ERRORMANAGER_FCloseFile) and halts on line 0x49 if pFile is null. ECX pMemory is unused; callers pass their pool or 0.
+// Closes an open Storm file (ErrorManagerFCloseFile) and halts on line 0x49 if pFile is null. ECX pMemory is unused; callers pass their pool or 0.
 // Provenance: 1.14d asm 00516e84..00516ea6.
 void __fastcall D2FILE_CloseFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile);
 DWORD __fastcall D2FILE_SeekFile(struct D2PoolManagerStrc * pMemory, struct D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod);

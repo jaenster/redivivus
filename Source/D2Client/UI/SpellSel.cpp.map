@@ -234,8 +234,8 @@
         "CMD_GetKeyForCommand",
         "CMD_GetKeyDescForCommand",
         "DRAW_text0",
-        "WSTRING_PutWideCharIntoBuffer",
-        "STRING_GetWideStringLength",
+        "strncpy",
+        "strlen",
         "DRAW_text"
       ],
       "usedTypes": [
@@ -312,8 +312,8 @@
       "calledFunctions": [
         "SPELLSEL_DrawSkillLevel",
         "_itoa",
-        "UTF8_ConvertToWideChar",
-        "STRING_GetWideStringLength",
+        "toUnicode",
+        "strlen",
         "DRAW_text0",
         "DRAW_text"
       ],
@@ -711,7 +711,7 @@
         "INPUT_SpellSelectClick",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetMouseY",
         "GetMouseX",
@@ -782,7 +782,7 @@
         "GetPlayerUnit_UI",
         "GetFirstSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetSkillsTxt",
         "SKILL_GetQuantity",
@@ -970,7 +970,7 @@
         "GetPlayerUnit_UI",
         "GetFirstSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SKILLS_GetSkillByEnum",
         "GetSkillsTxt",
@@ -1000,9 +1000,9 @@
         "GetMouseY",
         "GetLocaleString",
         "SKILLDESC_GetStatNameString",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
-        "UTF8_ConvertToWideChar",
+        "strcpy",
+        "toUnicode",
+        "toUnicode",
         "TEXT_TooltipSetAttributes"
       ],
       "usedTypes": [
@@ -1280,7 +1280,7 @@
       "calledFunctions": [
         "ARCHIVE_LoadSpellsClassSkilltree",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ARCHIVE_LoadOverlayImageUsedInGame"
       ],
@@ -1729,7 +1729,7 @@
         "D2GFX_DrawShiftedImage",
         "SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck",
         "SKILLDESC_BuildSkillTooltip",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SetAndReturnLastFont",
         "DRAW_text"
       ],
@@ -1785,7 +1785,7 @@
         "DRAW_UI_SkillSkillsWithAvailableSkills",
         "GetPlayerUnit_UI",
         "SERVER_GetUnitStat",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "UNIT_GetUnitState",
         "DRAW_text",
         "AmountOfSkillsByClassId",
@@ -1823,7 +1823,7 @@
       "calledFunctions": [
         "SKILLTREE_DrawAllSkillNodes",
         "GetPlayerUnit_UI",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "UI_DrawTextCentered",
         "GetClassId",
         "AmountOfSkillsByClassId",

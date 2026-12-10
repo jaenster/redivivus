@@ -2465,7 +2465,7 @@
       "namespace": "IgnoreList",
       "calledFunctions": [
         "Constructor",
-        "SFILE_GetExecutableDirectory",
+        "GetExecutableDirectory",
         "SMemZero",
         "SStrChrR",
         "SStrPack",

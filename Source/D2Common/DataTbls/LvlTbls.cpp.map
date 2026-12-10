@@ -28,11 +28,11 @@
         "CompileTxt",
         "TXT_AllocTxt_levels",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "STRTABLE_GetStringByKey",
-        "WSTRING_PutWideCharIntoBuffer"
+        "GetStringByKey",
+        "strncpy"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -214,7 +214,7 @@
         "AllocServerMemory",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -409,7 +409,7 @@
       "calledFunctions": [
         "TXT_LvlTypes_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -437,7 +437,7 @@
       "calledFunctions": [
         "TXT_LvlTypes_CheckIfTypeIsAssignedToAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -468,7 +468,7 @@
       "calledFunctions": [
         "LVLTBLS_GetLvlTypeFilename",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -657,7 +657,7 @@
       "calledFunctions": [
         "TXT_LvlWarp_Setup",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -732,7 +732,7 @@
       "calledFunctions": [
         "TXT_LvlMaze_FindLineByLevelId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -767,7 +767,7 @@
         "D2CheckExpansionGame",
         "LVLTBLS_FixPathSlashes",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -828,7 +828,7 @@
       "calledFunctions": [
         "TXT_LvlSub_GetLineFromSubType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -856,7 +856,7 @@
       "calledFunctions": [
         "LVLTBLS_LoadLvlTypeTileLibraries",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "memset",
@@ -905,7 +905,7 @@
       "calledFunctions": [
         "LVLTBLS_GetAutomapLevelId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -934,7 +934,7 @@
       "calledFunctions": [
         "LVLTBLS_GetAutomapTileId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -971,7 +971,7 @@
         "LVLTBLS_GetAutomapTileId",
         "UnloadBin",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1003,7 +1003,7 @@
       "calledFunctions": [
         "GetRandomCellNo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RANDOM_RandomNumberSelector"
       ],

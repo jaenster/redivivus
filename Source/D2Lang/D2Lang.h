@@ -34,10 +34,10 @@ struct D2LangTableEntryStrc {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2StringTableTblFileStrc {
     /* 0x00 */ uint16_t wCRC; // CRC16-CCITT over [dwDataStartOffset, dwFileSize). Compared at 00525954 (CMP AX, word ptr [ESI])
     /* 0x02 */ uint16_t wIndexCount; // Number of ushort entries in the index array at 0x15. 00525978 MOVZX ECX,[ESI+2]; LEA EAX,[ESI+ECX*2+0x15]. Index bound at 00524930.
-    /* 0x04 */ int nNodeCount; // Hash table size = number of 17-byte nodes. Signed loop bound at 0052597c; hash modulus in STRTABLE_HashString (00524c60) and (idx+1)%[+4].
+    /* 0x04 */ int nNodeCount; // Hash table size = number of 17-byte nodes. Signed loop bound at 0052597c; hash modulus in HashString (00524c60) and (idx+1)%[+4].
     /* 0x08 */ uint8_t bVersion; // Not read by any 1.14d reader found; byte-sized gap between nNodeCount (0x04) and the unaligned dword at 0x09. Canonically the TBL version byte.
-    /* 0x09 */ uint32_t dwDataStartOffset; // Unaligned. CRC start offset - 3rd arg to STRTABLE_CalculateCRC at 00525941 (MOV ECX,[ESI+9]).
-    /* 0x0D */ int nHashMaxTries; // Unaligned. Probe limit in STRTABLE_FindStringByKey: loop guard *(int*)(pTbl+0xd)!=0 and while(nProbeCount < *(uint*)(pTbl+0xd)).
+    /* 0x09 */ uint32_t dwDataStartOffset; // Unaligned. CRC start offset - 3rd arg to CalcCRC at 00525941 (MOV ECX,[ESI+9]).
+    /* 0x0D */ int nHashMaxTries; // Unaligned. Probe limit in sFindStringByKey: loop guard *(int*)(pTbl+0xd)!=0 and while(nProbeCount < *(uint*)(pTbl+0xd)).
     /* 0x11 */ uint32_t dwFileSize; // Unaligned. CRC end offset (4th arg, 0052593e MOV EAX,[ESI+0x11]) and the buffer bound every node offset is checked against (00525990/00525995, 00524930).
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2StringTableTblFileStrc
@@ -72,47 +72,47 @@ struct D2Utf8DecodeRowStrc {
 
 // Functions
 namespace D2Lang {
-void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen);
+void __stdcall UIFormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen);
 // Counts UTF-8 characters in string. Iterates via GetNextCharWidth, handles variable-width encoding. Returns character count (not byte count).
-int32_t __fastcall UTF8_GetStringLength(char * szUtf8, int32_t nMaxBytes);
-uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, int32_t nMaxWideChars);
+int32_t __fastcall Utf8GetStringLength(char * szUtf8, int32_t nMaxBytes);
+uint16_t * __fastcall toUnicode(uint16_t * wszText, char * szText, int32_t nMaxWideChars);
 // Converts a wide character (UTF-16) string to UTF-8. Returns pointer to destination buffer.
 char * __fastcall WideCharToUTF8(char * pDest, const UnicodeChar * pSrc, int nMaxBytes);
 } // namespace D2Lang
 namespace D2Lang::StrTable::strtable {
 uint16_t * __fastcall GetLocaleString(uint16_t nStringIndex);
-uint16_t __stdcall STRTABLE_LookupString(uint8_t * pbKey, uint16_t * * ppwszText);
-uint16_t * __fastcall STRTABLE_GetStringByKey(uint8_t * szKey);
+uint16_t __stdcall FindString(uint8_t * pbKey, uint16_t * * ppwszText);
+uint16_t * __fastcall GetStringByKey(uint8_t * szKey);
 // @sourcefile .\StrTable\strtable.cpp
-void __stdcall STRINGTABLE_FreeStringTables();
+void __stdcall StringTableFreeStringTables();
 // @sourcefile .\StrTable\strtable.cpp
-int32_t __stdcall MISC_GetLanguageCode();
-uint32_t __stdcall STRTABLE_GetRegistryLanguage();
-void __stdcall TABLES_GetLangAbbreviation(char * szOutAbbrev, int32_t nFormat);
-void __stdcall STRTABLE_FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen);
-void __stdcall STRTABLE_FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLen);
+int32_t __stdcall GetLanguageCode();
+uint32_t __stdcall GetRegistryLanguage();
+void __stdcall TablesGetLangAbbreviation(char * szOutAbbrev, int32_t nFormat);
+void __stdcall FormatNumber(uint16_t * wszText, uint32_t nValue, int32_t nMaxLen);
+void __stdcall FormatUInt64WithAbbrev(uint16_t * wszText, uint64_t nValue, int32_t nMaxLen);
 // @sourcefile .\StrTable\strtable.cpp
-int __fastcall TABLES_LoadStrings(struct D2PoolManagerStrc * pPoolManager, char * szText, int32_t isXpac);
+int __fastcall TablesLoadStrings(struct D2PoolManagerStrc * pPoolManager, char * szText, int32_t isXpac);
 } // namespace D2Lang::StrTable::strtable
 namespace D2Lang::Unicode::UNISYS {
-__attribute__((noinline)) inline void __fastcall STRING_ZeroOneWCHAR(void * pBuffer);
-int32_t __fastcall STRING_CompareWideStrings(uint16_t * wszText1, uint16_t * wszText2);
-int32_t __fastcall UNICODE_CompareWideStringsN(uint16_t * wszFirst, uint16_t * wszSecond, int32_t nMaxChars);
-int32_t __fastcall UNICODE_CompareWideStringsNoCase(uint16_t * pwszText1, uint16_t * pwszText2);
-int32_t __fastcall UNICODE_CompareWideStringsNNoCase(const UnicodeChar * pwszText1, const UnicodeChar * pwszText2, uint32_t nMaxChars);
-uint16_t * __thiscall UNICODE_FindWideChar(uint16_t * pThis, uint16_t wCharToFind);
-uint16_t * __fastcall AppendToBuffer(uint16_t * wszText1, uint16_t * wszText2);
-uint16_t * __fastcall UNICODE_AppendWideStringN(uint16_t * pwszDst, uint16_t * pwszSrc, int32_t nMaxChars);
-uint16_t * __fastcall WSTRING_PutWideCharIntoBuffer(uint16_t * pDestination, uint16_t * wszChar, size_t nSizeMaybe);
-uint16_t * __fastcall STRING_CopyWideString(uint16_t * wDestination, uint16_t * wSource);
-int32_t __fastcall STRING_GetWideStringLength(uint16_t * wszString);
-uint16_t * __fastcall UNICODE_FindSubstring(uint16_t * pwszHaystack, uint16_t * pwszNeedle);
-void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...);
-BOOL __fastcall UNICODE_CheckLineBreakPosition(uint16_t * pWszText, int32_t nPos);
-uint16_t * __fastcall STRING_ConvertCharToWchar(uint16_t * pwszBuffer, char * pszBuffer, int32_t nSize);
-uint16_t * __fastcall STRING_CopyCharToWCharWithSetMaxSize(uint16_t * pDestination, char * szSource, int32_t nSize);
-char * __fastcall UNICODE_WideToMultiByte(char * pszDst, uint16_t * pwszSrc, int32_t nSize);
-void __fastcall UNICODE_FormatPossessiveName(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang);
+__attribute__((noinline)) inline void __fastcall StringZeroOneWCHAR(void * pBuffer);
+int32_t __fastcall StringCompareWideStrings(uint16_t * wszText1, uint16_t * wszText2);
+int32_t __fastcall CompareWideStringsN(uint16_t * wszFirst, uint16_t * wszSecond, int32_t nMaxChars);
+int32_t __fastcall CompareWideStringsNoCase(uint16_t * pwszText1, uint16_t * pwszText2);
+int32_t __fastcall CompareWideStringsNNoCase(const UnicodeChar * pwszText1, const UnicodeChar * pwszText2, uint32_t nMaxChars);
+uint16_t * __thiscall FindWideChar(uint16_t * pThis, uint16_t wCharToFind);
+uint16_t * __fastcall toUnicode(uint16_t * wszText1, uint16_t * wszText2);
+uint16_t * __fastcall AppendWideStringN(uint16_t * pwszDst, uint16_t * pwszSrc, int32_t nMaxChars);
+uint16_t * __fastcall strncpy(uint16_t * pDestination, uint16_t * wszChar, size_t nSizeMaybe);
+uint16_t * __fastcall strcpy(uint16_t * wDestination, uint16_t * wSource);
+int32_t __fastcall strlen(uint16_t * wszString);
+uint16_t * __fastcall strstr(uint16_t * pwszHaystack, uint16_t * pwszNeedle);
+void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...);
+BOOL __fastcall CheckLineBreakPosition(uint16_t * pWszText, int32_t nPos);
+uint16_t * __fastcall StringConvertCharToWchar(uint16_t * pwszBuffer, char * pszBuffer, int32_t nSize);
+uint16_t * __fastcall win2Unicode(uint16_t * pDestination, char * szSource, int32_t nSize);
+char * __fastcall WideToMultiByte(char * pszDst, uint16_t * pwszSrc, int32_t nSize);
+void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang);
 } // namespace D2Lang::Unicode::UNISYS
 
 // Globals
@@ -124,7 +124,7 @@ extern uint16_t CharacterLookupTable[256];
 namespace D2Lang::Unicode::UNISYS {
 #ifndef D2_DEFINED_INLINE_0042f530
 #define D2_DEFINED_INLINE_0042f530
-__attribute__((noinline)) inline void __fastcall STRING_ZeroOneWCHAR(void * pBuffer) {
+__attribute__((noinline)) inline void __fastcall StringZeroOneWCHAR(void * pBuffer) {
     *(uint16_t*)pBuffer = 0;
 }
 #endif // D2_DEFINED_INLINE_0042f530

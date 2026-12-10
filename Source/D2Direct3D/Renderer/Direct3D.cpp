@@ -724,7 +724,7 @@ BOOL __stdcall RENDERER_D3D_DestroyWindow() {
 
 BOOL __stdcall RENDERER_D3D_InitializeCutsceneMode() {
     if (g_bDeviceInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7cb);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7cb);
       exit(-1);
     }
 
@@ -783,7 +783,7 @@ void __fastcall SetGamma(int nGamma) {
       return;
     }
 
-    Fog::Src::DataArrays::FOG_FillArrayWithRandomInts(nGamma, aGammaRamp, (double)BOOL_0074c020, 2, 0x100, 0xffff);
+    Fog::Src::DataArrays::FillArrayWithRandomInts(nGamma, aGammaRamp, (double)BOOL_0074c020, 2, 0x100, 0xffff);
     // aGammaRamp is a DDGAMMARAMP: three 256-entry WORD channels, green and blue copied from red.
     memcpy(&aGammaRamp[128], aGammaRamp, sizeof(aGammaRamp) / 3);
     memcpy(&aGammaRamp[256], aGammaRamp, sizeof(aGammaRamp) / 3);
@@ -1235,7 +1235,7 @@ BOOL __stdcall Direct3DCallBack(GUID * lpGUID, char * lpDriverDescription, char 
     g_pDirectDraw7 = 0;
     g_pDirect3D7 = 0;
     try {
-        Fog::Source::SFile::SFILE_GetGlobalPointer();
+        Fog::Source::SFile::GetGlobalPointer();
         int nDevice = gnDirect3DDeviceCount;
         if (nDevice >= 2) {
             Fog::Src::LogManager::LOGFILE_WriteStringToFile("***** Exceeded Maximum Display Count (%d >= %d)", nDevice, 2);
@@ -1604,9 +1604,9 @@ BOOL __fastcall Initialize(HINSTANCE hInstance) {
     static unsigned int gpD3DDevice8; D2_STATIC_GUARD_BSS(gpD3DDevice8, "D2Direct3D::Renderer::Initialize::gpD3DDevice8");
     static unsigned int gnD3DAdapterIndex; D2_STATIC_GUARD_BSS(gnD3DAdapterIndex, "D2Direct3D::Renderer::Initialize::gnD3DAdapterIndex");
 
-    D2SystemInfoStrc* pSystemInfo = Fog::Source::SFile::SFILE_GetGlobalPointer();
+    D2SystemInfoStrc* pSystemInfo = Fog::Source::SFile::GetGlobalPointer();
     if (!pSystemInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
       exit(-1);
     }
     if (pSystemInfo->eOSType == 1) {

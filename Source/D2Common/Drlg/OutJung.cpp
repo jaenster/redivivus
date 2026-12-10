@@ -117,7 +117,7 @@ void __fastcall BuildJungle(D2DrlgLevelStrc * pLevel) {
     uint32_t nSeedModulo = Seed::UNIT_GetModuloFromSeed(&pLevel->sSeed, pLevel->nSpecialPresetCellCount == 3 ? 0x6U : 0x2U);
     int nSpecialPresetCount = 0;
     if (!pLevel->pAutomapEx) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27);
       exit(-1);
     }
 
@@ -135,7 +135,7 @@ void __fastcall BuildJungle(D2DrlgLevelStrc * pLevel) {
           nRand = -1;
           if (nLevelPrestId > 0x23e) {
             if (nSpecialPresetCount >= 3) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47);
+              Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47);
               exit(-1);
             }
 

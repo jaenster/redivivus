@@ -1104,7 +1104,7 @@ int32_t __stdcall MISSILE_EvalMissileCalc(D2UnitStrc * pMissile, D2UnitStrc * pO
     sCalcCtx.pOwner = pOwner;
     sCalcCtx.nMissileId = nMissileId;
     sCalcCtx.nMissileLevel = nMissileLevel;
-    uint32_t nResult = Fog::Skills::FOG_EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pMissCode + nCalcExpression), ITEMS::Items::sgptDataTable->nMissCodeSize - nCalcExpression, (fnSkillCalcMethod)MISSILE_CalcVMCallback_GetSpecialParam, gaMissileCalcMethods, gnMissileCalcMethodCount, &sCalcCtx);
+    uint32_t nResult = Fog::Skills::EvaluateCalcExpression((uint32_t*)((uint8_t*)ITEMS::Items::sgptDataTable->pMissCode + nCalcExpression), ITEMS::Items::sgptDataTable->nMissCodeSize - nCalcExpression, (fnSkillCalcMethod)MISSILE_CalcVMCallback_GetSpecialParam, gaMissileCalcMethods, gnMissileCalcMethodCount, &sCalcCtx);
     return nResult;
 }
 
@@ -1351,7 +1351,7 @@ void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageDa
       UpdateDualWieldStats(pUnit, 1);
       AddStatsToDamage(pMissileDamageData, pUnit, 8);
       CalculateFinalDamage(pMissileDamageData, nSourceDamage);
-      D2Common::Units::Return(pUnit, 1);
+      D2Common::Units::Unknown7(pUnit, 1);
     } else if (nSrcMissDmg && pUnit2) {
       AddStatsToDamage(pMissileDamageData, pUnit2, 0);
       CalculateFinalDamage(pMissileDamageData, nSrcMissDmg);

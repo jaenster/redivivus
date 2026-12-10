@@ -297,7 +297,7 @@ BOOL bBetterStackCrawls = 0; D2_GLOBAL_GUARD(bBetterStackCrawls, "Fog::Debug::bB
 namespace Fog { namespace Debug {
 
 // 1.14d mac: 002ef355
-int __stdcall DEBUG_UnloadStackCrawlDbgHelp() {
+int __stdcall UnloadStackCrawlDbgHelp() {
     bBetterStackCrawls = 0;
     if (pDbgHelpOrImageHlp) {
       /* HMODULE hLibModule for FreeLibrary */ FreeLibrary(pDbgHelpOrImageHlp);
@@ -321,7 +321,7 @@ void __fastcall DumpThreadContext(HANDLE hHandle) {
 }
 #endif
 
-static BOOL __stdcall GetSourceLineWithRetry(HANDLE hProcess, DWORD_PTR nAddress, void * pdwDisplacement, void * pLine) {
+static BOOL __stdcall sGetSourceLineWithRetry(HANDLE hProcess, DWORD_PTR nAddress, void * pdwDisplacement, void * pLine) {
     if (!pSymGetLineFromAddr) {
       return 0;
     }
@@ -350,7 +350,7 @@ static BOOL __stdcall GetSourceLineWithRetry(HANDLE hProcess, DWORD_PTR nAddress
 
 // @sourcefile .\Src\Exceptions.cpp
 // Frees a D2FogModuleNodeStrc list (next at +0x20c); both callers pass the module list from LoadSymbolsForAllModules/EnumerateModulesPsapi.
-void __fastcall FOG_FreeModuleList(D2FogModuleNodeStrc * pModuleList) {
+void __fastcall FreeModuleList(D2FogModuleNodeStrc * pModuleList) {
     while (pModuleList) {
       D2FogModuleNodeStrc* pNextException;
       pNextException = pModuleList->pNext;
@@ -361,7 +361,7 @@ void __fastcall FOG_FreeModuleList(D2FogModuleNodeStrc * pModuleList) {
 
 #if defined(_WIN32)
 // @sourcefile .\Src\Exceptions.cpp
-D2FogModuleNodeStrc * __stdcall EnumerateModulesToolhelp32(uint32_t dwProcessId) {
+D2FogModuleNodeStrc * __stdcall EnumModulesToolhelp32(uint32_t dwProcessId) {
     MODULEENTRY32 tModuleEntry;
     D2FogModuleNodeStrc* pModuleListHead = 0;
     pfnCreateToolhelp32Snapshot pfnCreateSnapshot = 0;
@@ -436,7 +436,7 @@ D2FogModuleNodeStrc * __stdcall EnumerateModulesToolhelp32(uint32_t dwProcessId)
 #if defined(_WIN32)
 // Enumerates process modules using PSAPI library. Loads PSAPI.DLL, queries module list, retrieves module paths and base names, constructs sorted list of module information for debugging.
 // @sourcefile .\Src\Exceptions.cpp
-D2FogModuleNodeStrc * __stdcall EnumerateModulesPsapi(HANDLE hProcess) {
+D2FogModuleNodeStrc * __stdcall EnumModulesPsapi(HANDLE hProcess) {
     HMODULE ahModules[256];
     char szModulePath[MAX_PATH];
     char szModuleName[256];
@@ -519,15 +519,15 @@ D2FogModuleNodeStrc * __stdcall EnumerateModulesPsapi(HANDLE hProcess) {
 
 error:
     FreeLibrary(hPsapi);
-    FOG_FreeModuleList(pModuleListHead);
+    FreeModuleList(pModuleListHead);
     return nullptr;
 }
 #endif
 
-static D2FogModuleNodeStrc * __stdcall EnumerateAndLogModules(HANDLE hProcess, uint32_t dwProcessId) {
-    D2FogModuleNodeStrc* pModuleListHead = EnumerateModulesToolhelp32(dwProcessId);
+static D2FogModuleNodeStrc * __stdcall sEnumAndLogModules(HANDLE hProcess, uint32_t dwProcessId) {
+    D2FogModuleNodeStrc* pModuleListHead = EnumModulesToolhelp32(dwProcessId);
     if (!pModuleListHead) {
-      pModuleListHead = EnumerateModulesPsapi(hProcess);
+      pModuleListHead = EnumModulesPsapi(hProcess);
     }
 
     for (D2FogModuleNodeStrc* pModuleList = pModuleListHead; pModuleList; pModuleList = pModuleList->pNext) {
@@ -613,7 +613,7 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
         uintptr_t nValue = *(uintptr_t*)&pStackPtr[nDumpedBytes - 4];
         D2FogModuleNodeStrc* pValueModule = FindModuleContainingAddress(nValue, pModuleListHead);
         if (!pValueModule) {
-          Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x3a5);
+          Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x3a5);
           exit(-1);
         }
 
@@ -635,7 +635,7 @@ void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, 
 }
 #endif
 
-static D2FogModuleNodeStrc * __stdcall LoadSymbolsForAllModules(HANDLE hProcess, uint32_t dwProcessId) {
+static D2FogModuleNodeStrc * __stdcall sLoadSymbolsForAllModules(HANDLE hProcess, uint32_t dwProcessId) {
     // Static local variables (originally global data)
     static uint32_t gnSymbolLoadState; D2_STATIC_GUARD_BSS(gnSymbolLoadState, "Fog::Debug::LoadSymbolsForAllModules::gnSymbolLoadState");
 
@@ -645,7 +645,7 @@ static D2FogModuleNodeStrc * __stdcall LoadSymbolsForAllModules(HANDLE hProcess,
     char szModuleName[256];
     D2FogModuleNodeStrc* pNextModule;
     char chCopy;
-    D2FogModuleNodeStrc* pModuleListHead = EnumerateAndLogModules(hProcess, dwProcessId);
+    D2FogModuleNodeStrc* pModuleListHead = sEnumAndLogModules(hProcess, dwProcessId);
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "");
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "Load symbols...");
     D2FogModuleNodeStrc* pCurModule = pModuleListHead;
@@ -677,7 +677,7 @@ static D2FogModuleNodeStrc * __stdcall LoadSymbolsForAllModules(HANDLE hProcess,
 }
 
 // 1.14d mac: 002ef35f
-BOOL __fastcall FILETOOLS_GetExecutableFolderPath(LPSTR lpFilename, DWORD nSize) {
+BOOL __fastcall FileToolsGetExecutableFolderPath(LPSTR lpFilename, DWORD nSize) {
     int32_t nScanIndex;
     /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ *lpFilename = '\0';
     if (!GetModuleFileNameA((HMODULE)0x0, lpFilename, nSize)) {
@@ -703,13 +703,13 @@ BOOL __fastcall FILETOOLS_GetExecutableFolderPath(LPSTR lpFilename, DWORD nSize)
 }
 
 #if defined(_WIN32)
-static char * BuildSymbolSearchPath(char * szSearchPath) {
+static char * sBuildSymbolSearchPath(char * szSearchPath) {
     int nResult;
     char szCurrentDir[512];
     char szComponent[512];
     *szSearchPath = '\0';
     BOOL bGotExeFolderPath;
-    bGotExeFolderPath = FILETOOLS_GetExecutableFolderPath(szComponent, 0x200);
+    bGotExeFolderPath = FileToolsGetExecutableFolderPath(szComponent, 0x200);
     if (!bGotExeFolderPath) {
       szComponent[0] = '\0';
     } else {
@@ -766,7 +766,7 @@ static char * BuildSymbolSearchPath(char * szSearchPath) {
 #if defined(_WIN32)
 // Maps a code address to its module path, 1-based PE section index and offset within that section;
 // "unknown" and 0/0 when the address is not in a mapped image.
-static void __stdcall GetLogicalAddress(void * pAddress, char * szModulePath, int * pnSectionIndex, uint32_t * ppSectionOffset, int nBufferSize) {
+static void __stdcall sGetLogicalAddress(void * pAddress, char * szModulePath, int * pnSectionIndex, uint32_t * ppSectionOffset, int nBufferSize) {
     Storm::Source::SSTR::SStrCopy(szModulePath, "unknown", nBufferSize);
     *pnSectionIndex = 0;
     *ppSectionOffset = 0;
@@ -811,7 +811,7 @@ static void __stdcall GetLogicalAddress(void * pAddress, char * szModulePath, in
 
 #if defined(_WIN32)
 // @sourcefile .\Src\Exceptions.cpp
-int __stdcall InitializeSymbolsWithRefcount() {
+int __stdcall s_DoSymInitialize() {
     // Static local variables (originally global data)
     static char szDbgSymbolSearchPath[4096] = {0}; D2_STATIC_GUARD(szDbgSymbolSearchPath, "Fog::Debug::InitializeSymbolsWithRefcount::szDbgSymbolSearchPath");
 
@@ -826,7 +826,7 @@ int __stdcall InitializeSymbolsWithRefcount() {
       bResult = 1;
       if (static_cast<int32_t>(gnDbgSymInitRefcount++) <= 0) {
         if (szDbgSymbolSearchPath[0] == '\0') {
-          BuildSymbolSearchPath(szDbgSymbolSearchPath);
+          sBuildSymbolSearchPath(szDbgSymbolSearchPath);
         }
 
         hProcess = GetCurrentProcess();
@@ -845,7 +845,7 @@ int __stdcall InitializeSymbolsWithRefcount() {
         dwProcessId |= 0x10;
         (*pSymSetOptions)(dwProcessId);
         dwProcessId = GetCurrentProcessId();
-        pModuleNode = LoadSymbolsForAllModules(hProcess, dwProcessId);
+        pModuleNode = sLoadSymbolsForAllModules(hProcess, dwProcessId);
         while (pModuleNode) {
           pNextModule = pModuleNode->pNext;
           D2_FREE_AT(pModuleNode, ".\\Src\\Exceptions.cpp", 0x1f7);
@@ -860,7 +860,7 @@ int __stdcall InitializeSymbolsWithRefcount() {
 }
 #endif
 
-int __fastcall CleanupSymbolsWithRefcount(int32_t bForceCleanup) {
+int __fastcall FreeSymbolsWithRefcount(int32_t bForceCleanup) {
     int bResult = 0;
     if (!bBetterStackCrawls) {
       return 0;
@@ -902,7 +902,7 @@ struct IMAGEHLP_LINE {
 typedef IMAGEHLP_LINE64 IMAGEHLP_LINE;
 #endif
 
-BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CONTEXT * pContext) {
+BOOL __fastcall QuickStackWalk(char * szLogPrefix, HANDLE hThread, CONTEXT * pContext) {
     static uint32_t gnStackWalkInProgress; D2_STATIC_GUARD_BSS(gnStackWalkInProgress, "Fog::Debug::QuickStackWalkWithSymbols::gnStackWalkInProgress");
     if (gnStackWalkInProgress > 0) {
       return FALSE;
@@ -914,7 +914,7 @@ BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CO
     int64_t aCycleStart[4] = {0};
     int64_t aCycleEnd[4] = {0};
     HANDLE hCurrentProcess = GetCurrentProcess();
-    if (!InitializeSymbolsWithRefcount()) {
+    if (!s_DoSymInitialize()) {
       gnStackWalkInProgress--;
       return FALSE;
     }
@@ -957,7 +957,7 @@ BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CO
         if (pSymGetSymFromAddr(hCurrentProcess, tStackFrame.AddrPC.Offset, &nSymDisplacement, &sSymbol)) {
           szSymbolName = sSymbol.Name;
           DWORD nLineDisplacement = (DWORD)nSymDisplacement;
-          if (!GetSourceLineWithRetry(hCurrentProcess, tStackFrame.AddrPC.Offset, &nLineDisplacement, &tLine)) {
+          if (!sGetSourceLineWithRetry(hCurrentProcess, tStackFrame.AddrPC.Offset, &nLineDisplacement, &tLine)) {
             tLine.LineNumber = 0;
           }
         } else {
@@ -989,7 +989,7 @@ BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CO
       }
     }
 
-    CleanupSymbolsWithRefcount(0);
+    FreeSymbolsWithRefcount(0);
     Src::LogManager::LOGMANAGER_TraceToModuleLog(szLogPrefix, "QuickStackWalk: %d entries, %I64d+%I64d+%I64d+%I64d cycles, %I64d avg", nFrameIdx, aCycleTotals[0], aCycleTotals[1], aCycleTotals[2], aCycleTotals[3], (aCycleTotals[0] + aCycleTotals[1] + aCycleTotals[2] + aCycleTotals[3]) / nFrameIdx);
     gnStackWalkInProgress--;
     return TRUE;
@@ -997,7 +997,7 @@ BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CO
 #endif
 
 #if defined(_WIN32)
-BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext) {
+BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext) {
     int32_t bNoStackDump = 0;
     Storm::Source::SReg::SRegLoadValue("Diablo II", "NoStackDump", 0, &bNoStackDump);
     if (bNoStackDump) {
@@ -1014,7 +1014,7 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
     DuplicateHandle(GetCurrentProcess(), GetCurrentProcess(), GetCurrentProcess(), &hDupProcess, 0, FALSE, DUPLICATE_SAME_ACCESS);
     char szSearchPath[4096];
     // codegen-chosen: the search path and the process id held in locals before their calls, as the original evaluates them
-    char* szSymbolPath = BuildSymbolSearchPath(szSearchPath);
+    char* szSymbolPath = sBuildSymbolSearchPath(szSearchPath);
     if (!pSymInitialize(hDupProcess, szSymbolPath, FALSE)) {
       Src::LogManager::LOGMANAGER_TraceToModuleLog("", "SymInitialize(): gle = %lu", GetLastError());
       pSymCleanup(hDupProcess);
@@ -1024,9 +1024,9 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
 
     pSymSetOptions(pSymGetOptions() | 0x10);
     const DWORD nProcessId = GetCurrentProcessId();
-    D2FogModuleNodeStrc* pModuleList = LoadSymbolsForAllModules(hDupProcess, nProcessId);
+    D2FogModuleNodeStrc* pModuleList = sLoadSymbolsForAllModules(hDupProcess, nProcessId);
     DumpAnnotatedStackMemory(hDupProcess, pContext, pModuleList);
-    FOG_FreeModuleList(pModuleList);
+    FreeModuleList(pModuleList);
     Src::LogManager::ExitOrCrashCleanUpJmp();
 
     Src::LogManager::LOGMANAGER_TraceToModuleLog("", "");
@@ -1070,7 +1070,7 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
         szSymbolName = pSymbol->Name;
         DWORD nLineDisplacement = (DWORD)nSymDisplacement;
         tLine.SizeOfStruct = sizeof(tLine);
-        if (!GetSourceLineWithRetry(hDupProcess, tStackFrame.AddrPC.Offset, &nLineDisplacement, &tLine)) {
+        if (!sGetSourceLineWithRetry(hDupProcess, tStackFrame.AddrPC.Offset, &nLineDisplacement, &tLine)) {
           tLine.LineNumber = 0;
         }
       } else {
@@ -1080,7 +1080,7 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
 
       int nSectionIndex;
       uint32_t nSectionOffset;
-      GetLogicalAddress((void*)tStackFrame.AddrPC.Offset, szModulePath, &nSectionIndex, &nSectionOffset, sizeof(szModulePath));
+      sGetLogicalAddress((void*)tStackFrame.AddrPC.Offset, szModulePath, &nSectionIndex, &nSectionOffset, sizeof(szModulePath));
       char* szModuleFile = strrchr(szModulePath, '\\');
       Src::LogManager::LogWithCategory("", FOG_ADDR_FMT_LOWER " " FOG_ADDR_FMT_LOWER " %-12s ", tStackFrame.AddrPC.Offset, tStackFrame.AddrFrame.Offset, szModuleFile ? szModuleFile + 1 : szModulePath);
 
@@ -1144,7 +1144,7 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
 void __fastcall WriteCrashDump(uint32_t dwHeader0, uint32_t dwHeader1, uint32_t dwRecordType, int32_t nDwordCount, void * pData) {
     D2CrashDumpRecordStrc sRecord;
     char szDumpPath[260];
-    Src::LogManager::FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(szDumpPath, 0x104);
+    Src::LogManager::FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(szDumpPath, 0x104);
     Storm::Source::SSTR::SStrPack(szDumpPath, "Crashdump", 0x104);
     FILE* _File = fopen(szDumpPath, "ab");
     if (_File) {
@@ -1175,7 +1175,7 @@ D2_PACKED_END
 BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize) {
     char szDumpPath[MAX_PATH];
     uint32_t aRecordData[8];
-    Src::LogManager::FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder(szDumpPath, sizeof(szDumpPath));
+    Src::LogManager::FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder(szDumpPath, sizeof(szDumpPath));
     Storm::Source::SSTR::SStrPack(szDumpPath, "Crashdump", sizeof(szDumpPath));
     if (GetFileAttributesA(szDumpPath) == INVALID_FILE_ATTRIBUTES) {
       return 0;
@@ -1249,7 +1249,7 @@ BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize) 
 #endif
 
 #if defined(_WIN32)
-void HandleExceptionWithStackDump(uint32_t dwUnused, _EXCEPTION_POINTERS * pExceptionPointers) {
+void ExceptionHandler(uint32_t dwUnused, _EXCEPTION_POINTERS * pExceptionPointers) {
     HANDLE hDupThread;
     if (!bBetterStackCrawls) {
       Src::LogManager::LOGMANAGER_TraceToModuleLog("", "ExceptionHandler: imagehlp.dll not loaded");
@@ -1261,24 +1261,24 @@ void HandleExceptionWithStackDump(uint32_t dwUnused, _EXCEPTION_POINTERS * pExce
     DWORD dwDesiredAccess = 0;
     HANDLE* lpTargetHandle = &hDupThread;
     /* HANDLE hSourceProcessHandle for DuplicateHandle */ DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), lpTargetHandle, dwDesiredAccess, bInheritHandle, dwOptions);
-    FullStackWalkWithAnnotations(hDupThread, pExceptionPointers->ContextRecord);
+    sShowStack(hDupThread, pExceptionPointers->ContextRecord);
     /* HANDLE hObject for CloseHandle */ CloseHandle(hDupThread);
 }
 #endif
 
 #if defined(_WIN32)
-BOOL __stdcall DEBUG_LoadStackCrawlDbgHelp() {
+BOOL __stdcall LoadStackCrawlDbgHelp() {
     // Static local variables (originally global data)
-    static pfnSymUnloadModule pSymUnloadModule; D2_STATIC_GUARD_BSS(pSymUnloadModule, "Fog::Debug::DEBUG_LoadStackCrawlDbgHelp::pSymUnloadModule");
-    static pfnUnDecorateSymbolName pUnDecorateSymbolName; D2_STATIC_GUARD_BSS(pUnDecorateSymbolName, "Fog::Debug::DEBUG_LoadStackCrawlDbgHelp::pUnDecorateSymbolName");
-    static pfnMiniDumpWriteDump pMiniDumpWriteDump; D2_STATIC_GUARD_BSS(pMiniDumpWriteDump, "Fog::Debug::DEBUG_LoadStackCrawlDbgHelp::pMiniDumpWriteDump");
+    static pfnSymUnloadModule pSymUnloadModule; D2_STATIC_GUARD_BSS(pSymUnloadModule, "Fog::Debug::LoadStackCrawlDbgHelp::pSymUnloadModule");
+    static pfnUnDecorateSymbolName pUnDecorateSymbolName; D2_STATIC_GUARD_BSS(pUnDecorateSymbolName, "Fog::Debug::LoadStackCrawlDbgHelp::pUnDecorateSymbolName");
+    static pfnMiniDumpWriteDump pMiniDumpWriteDump; D2_STATIC_GUARD_BSS(pMiniDumpWriteDump, "Fog::Debug::LoadStackCrawlDbgHelp::pMiniDumpWriteDump");
 
     if (bBetterStackCrawls) {
       return 1;
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_0075cfbc);
-    _set_se_translator((void*)HandleExceptionWithStackDump);
+    _set_se_translator((void*)ExceptionHandler);
     /* LPCSTR lpLibFileName for LoadLibraryA */ pDbgHelpOrImageHlp = LoadLibraryA(".\\dbghelp.dll");
     if (!pDbgHelpOrImageHlp) {
       /* LPCSTR lpLibFileName for LoadLibraryA */ pDbgHelpOrImageHlp = LoadLibraryA("dbghelp.dll");
@@ -1344,7 +1344,7 @@ void __fastcall TriggerManualStackDump(char * szCategory) {
     context.Esp = dwEsp;
     context.Ebp = dwEbp;
     hThread = GetCurrentThread();
-    QuickStackWalkWithSymbols(szCategory, hThread, &context);
+    QuickStackWalk(szCategory, hThread, &context);
     }
     }
 #else
@@ -1369,7 +1369,7 @@ void __fastcall TriggerManualStackDump(char * szCategory) {
     __frame0.pContextEbp = (uint8_t*)__builtin_frame_address(0);
     D2_CONTEXT_FIELD(__frame0.context, Ebp) = (uintptr_t)__builtin_frame_address(0);
     HANDLE hThread = GetCurrentThread();
-    QuickStackWalkWithSymbols(__frame0.szCategorySpill, hThread, &__frame0.context);
+    QuickStackWalk(__frame0.szCategorySpill, hThread, &__frame0.context);
 #endif
 }
 #endif

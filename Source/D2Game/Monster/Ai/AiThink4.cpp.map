@@ -2222,7 +2222,7 @@
         "GetXPos",
         "GetYPos",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4110,7 +4110,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetCollisionDistanceFromXY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4144,7 +4144,7 @@
         "CalculateRiskAncientsAndDiablo",
         "SelectTarget",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_GetRoom",
         "GetXPos",
@@ -6190,7 +6190,7 @@
       "calledFunctions": [
         "AI_SetStoredPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -6314,7 +6314,7 @@
         "AI_Monster_FindDeadMonsterNearby",
         "UNITS_GetRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetRoomCoordinates",
         "MONSTERS_GetUpgradeSkillsAndCount",
@@ -6655,7 +6655,7 @@
         "UNITS_GetRoom",
         "DRLGROOM_GetLevelIdFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -6947,7 +6947,7 @@
         "AddSkill",
         "SKILLS_GetSkillByEnum",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SKILL_SetParam1",
         "GetGamePointer",

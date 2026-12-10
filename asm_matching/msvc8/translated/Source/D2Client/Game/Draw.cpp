@@ -425,14 +425,14 @@ D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Ce
     const uint32_t dwTickCount = GetTickCount();
     const BOOL bIs3DEngine = nEngine >= 4;
     if (eRenderPass != 0 && eRenderPass != 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf3);
       exit(-1);
     }
 
     for (D2Wall2DrawEntryStrc* pEntry = pWall2Cell->pWallList; pEntry; pEntry = pEntry->pNext) {
       D2DrlgTileDataStrc* pTileData = (D2DrlgTileDataStrc*)pEntry->pData;
       if (pTileData->nTileType == 0xf) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf9);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf9);
         exit(-1);
       }
 

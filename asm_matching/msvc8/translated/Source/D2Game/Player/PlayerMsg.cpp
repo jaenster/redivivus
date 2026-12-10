@@ -853,7 +853,7 @@ void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, D2UnitStrc * p
 
     /* FARPROC lpfn for IsBadCodePtr */ _bPtrInvalid = IsBadCodePtr((FARPROC)pfnPlayerModeMsgDup);
     if (_bPtrInvalid) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x148);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x148);
       exit(-1);
     }
 
@@ -865,7 +865,7 @@ void __fastcall DispatchPlayerModeNetMsg(::SGAMEDATA * pGameStrc, D2UnitStrc * p
 void __fastcall SendAttributeUpdate(D2UnitStrc * pUnit, int nStatId, uint32_t dwStatValue, D2UnitStrc * pOwnerUnit) {
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pOwnerUnit, ".\\PLAYER\\PlrMsg.cpp", 0x153);
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
       exit(-1);
     }
     if (pUnit == pOwnerUnit) {
@@ -1110,7 +1110,7 @@ eD2ServerIncomingStatus __fastcall SERVER_InteractOrPick(D2UnitStrc * pUnit, eD2
           return SERVERSTATUS_BAD_TARGET;
         }
         if (!D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(D2Common::Units::GetClassIdInline(pObject))) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2bf);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2bf);
           exit(-1);
         }
         if ((int)pObject->eAnimMode.eObjectMode >= 8) {
@@ -1376,7 +1376,7 @@ static inline eD2ServerIncomingStatus PLRMSG_CheckChatText(char * szMessage) {
 // 1.14d mac: 0020016e
 eD2ServerIncomingStatus __fastcall SERVER_IsItemOnCursor(::SGAMEDATA * pThis, int, D2UnitStrc * pUnit, uint32_t dwItemGUID) {
     if (!pThis) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x463);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x463);
       exit(-1);
     }
 
@@ -1394,7 +1394,7 @@ eD2ServerIncomingStatus __fastcall SERVER_IsItemOnCursor(::SGAMEDATA * pThis, in
 // 1.14d mac: 00205507
 eD2ServerIncomingStatus __fastcall IsPlayerTheOwner(::SGAMEDATA * pThis, int, D2UnitStrc * pOwner, uint32_t nItemGid) {
     if (!pThis) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47a);
       exit(-1);
     }
 
@@ -1411,7 +1411,7 @@ eD2ServerIncomingStatus __fastcall IsPlayerTheOwner(::SGAMEDATA * pThis, int, D2
 
 eD2ServerIncomingStatus __fastcall ItemBelongsToUnit(::SGAMEDATA * pThis, int, D2UnitStrc * pOwner, uint32_t nItemGid) {
     if (!pThis) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x491);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x491);
       exit(-1);
     }
 
@@ -1430,7 +1430,7 @@ eD2ServerIncomingStatus __fastcall ItemBelongsToUnit(::SGAMEDATA * pThis, int, D
 // 1.14d mac: 00205a2c
 static eD2ServerIncomingStatus __stdcall ItemIsOfPlayerAndNotOnCursor(uint32_t nItemGid, D2UnitStrc * pPlayer, ::SGAMEDATA * pGame) {
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a8);
       exit(-1);
     }
 
@@ -1474,7 +1474,7 @@ static int32_t __stdcall PLRMSG_CheckWeaponSlotEmpty(D2UnitStrc * pUnit, int32_t
 // 1.14d mac: 00205ab6
 eD2ServerIncomingStatus __fastcall ItemBelongsToInventoryOf(::SGAMEDATA * pThis, int, D2UnitStrc * pPlayer, uint32_t nItemGid) {
     if (!pThis) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e8);
       exit(-1);
     }
 
@@ -1494,7 +1494,7 @@ eD2ServerIncomingStatus __fastcall ItemBelongsToInventoryOf(::SGAMEDATA * pThis,
 // 1.14d mac: 00205866
 static uint32_t __stdcall IsAccessableCheck(DWORD nItemGid, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x503);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x503);
       exit(-1);
     }
 
@@ -1676,7 +1676,7 @@ static int32_t __stdcall PlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uint
       return SERVERSTATUS_BAD_PARAMS;
     }
     if (!D2Common::Units::GetPlayerData(pUnit)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x632);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x632);
       exit(-1);
     }
     if (D2Common::Waypoints::FindWaypointIdByLevelId((eD2LevelId)nAreaId, &frame.eWaypointId)) {
@@ -1846,7 +1846,7 @@ static D2SkillStrc * __stdcall GetDualSwingSkill(D2SkillStrc * pSkill, D2UnitStr
     if (!nSkillParam4) {
       pResultSkill = D2Common::Skills::GetSkillByIdAndOwner(pPlayer, SKILL_LeftHandSwing, -1);
       if (!pResultSkill) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x725);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x725);
         exit(-1);
       }
 
@@ -4409,7 +4409,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x5F_SyncPosition(::SGAMEDATA * pGame, D
     uint32_t nY = (uint32_t)*(uint16_t*)(pPacket + 3);
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrMsg.cpp", 0x1616);
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1617);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1617);
       exit(-1);
     }
 
@@ -4790,7 +4790,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x63_ItemToBeltAuto(::SGAMEDATA * pGame,
     if (D2Common::INVENTORY::Inventory::INVENTORY_FindBeltSlotForPotion(pUnit->pInventory, pItem, &nBeltSlot) && nBeltSlot >= 0 && Player::CheckItemMovePermission(pGame, pUnit, pItem)) {
       D2InventoryStrc* pInventory = pUnit->pInventory;
       if (!pInventory) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1821);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1821);
         exit(-1);
       }
 
@@ -4800,12 +4800,12 @@ eD2ServerIncomingStatus __fastcall SCMD_0x63_ItemToBeltAuto(::SGAMEDATA * pGame,
 
       D2UnitStrc* pRemoved = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem);
       if (!pRemoved) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182a);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182a);
         exit(-1);
       }
 
       if (pItem != pRemoved) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182b);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x182b);
         exit(-1);
       }
 
@@ -4881,10 +4881,10 @@ eD2ServerIncomingStatus __fastcall NET_D2GS_SERVER_HandleIncomingPacketAfterClie
 
     if (!bIgnore) {
       if (pGame->dwLastActivityTime > 1) {
-        pGame->dwLastActivityTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
+        pGame->dwLastActivityTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
       }
       if (IsBadCodePtr((FARPROC)NET_D2GS_SERVER_INCOMING[nOpcode].fpHandler)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a4);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a4);
         exit(-1);
       }
 
@@ -4901,7 +4901,7 @@ void __fastcall PLAYERMSG_BroadcastPlayerSlain(::SGAMEDATA * pGame, D2UnitStrc *
     D2Packet0x5aEventStructure packet0x5a;
     char szKillerName[16];
     if ((pVictim ? UnitGetType(pVictim) : UNIT_COUNT) != UNIT_PLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19b4);
       exit(-1);
     }
 

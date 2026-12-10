@@ -106,7 +106,7 @@
       "calledFunctions": [
         "FindUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -210,7 +210,7 @@
       "calledFunctions": [
         "MISSILE_GetOwnerUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnit"
       ],
@@ -243,7 +243,7 @@
         "FindUnit",
         "MuteOrUnmuteUnitSounds",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -444,7 +444,7 @@
         "CUNIT_UpdateClientFramesAndAI",
         "CLIENT_UpdateUnitFrame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -607,7 +607,7 @@
       "calledFunctions": [
         "SetGfxSequenceData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFX_SetCofDataFlags"
       ],
@@ -640,7 +640,7 @@
       "calledFunctions": [
         "GetGfxSequenceData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFX_GetCofDataFlags"
       ],
@@ -669,7 +669,7 @@
       "calledFunctions": [
         "SetPalShiftIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFX_SetPalShiftIndex"
       ],
@@ -702,7 +702,7 @@
       "calledFunctions": [
         "GetPalShiftIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFX_GetPalShiftIndex"
       ],
@@ -731,7 +731,7 @@
       "calledFunctions": [
         "WARP_IsPointInClickArea",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_GetRoom",
         "DUNGEON_GetLvlWarpTxtForWarpUnit",
@@ -823,7 +823,7 @@
         "DC6_AssignParams",
         "SPRITECACHE_GetOrLoadSprite",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetDC6OffsetX",
         "GetScreenX",
@@ -1038,7 +1038,7 @@
       "calledFunctions": [
         "CUNIT_IsPlayerOrMonster",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1101,7 +1101,7 @@
       "calledFunctions": [
         "FacePlayer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ChangeAnimMode",
         "GetYPos",
@@ -1135,7 +1135,7 @@
       "calledFunctions": [
         "CLIENT_TurnPlayerToFaceUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetYPos",
         "GetXPos",
@@ -1255,7 +1255,7 @@
         "DRLGENV_GetPeriodOfDayFromAct",
         "OBJECT_CheckAutoLight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1278,7 +1278,7 @@
       "calledFunctions": [
         "GetServerCmd",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1307,7 +1307,7 @@
       "calledFunctions": [
         "SetServerCmd",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1445,7 +1445,7 @@
         "GetConfirmedTargetUnit",
         "ConfirmTarget",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTargetUnit"
       ],
@@ -1498,7 +1498,7 @@
       "calledFunctions": [
         "CUNIT_IterateServerUnitsWithCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CUNIT_IterateHashTableWithCallback"
       ],
@@ -1527,7 +1527,7 @@
       "calledFunctions": [
         "CUNIT_IterateMissilesWithCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CUNIT_IterateHashTableWithCallback"
       ],
@@ -1556,7 +1556,7 @@
       "calledFunctions": [
         "CUNIT_IterateItemsWithCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CUNIT_IterateHashTableWithCallback"
       ],
@@ -1643,10 +1643,10 @@
       "calledFunctions": [
         "GetName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PLAYER_GetMonsterOwnerId",
-        "STRING_GetWideStringLength",
+        "strlen",
         "TXT_MonStats_GetLine",
         "GetLocaleString",
         "UNITS_GetRoom",
@@ -1690,7 +1690,7 @@
       "calledFunctions": [
         "DecrementGfxTimer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNIT_GetUnitState"
       ],
@@ -1720,7 +1720,7 @@
       "calledFunctions": [
         "CUNIT_SetUnitFlag3",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1748,7 +1748,7 @@
       "calledFunctions": [
         "CUNIT_GetStartLight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1776,7 +1776,7 @@
       "calledFunctions": [
         "SetLightRadius",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1811,7 +1811,7 @@
         "INVENTORY_GetNextItem",
         "GetCarriedItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2004,7 +2004,7 @@
       "calledFunctions": [
         "CLIENT_SyncPathFromServer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QSERVER_FindUnitInFirstActiveGame",
         "UNITS_GetRoom",
@@ -2081,7 +2081,7 @@
         "FindRoomBySubtileCoordinates",
         "SStrPrintf",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2134,7 +2134,7 @@
         "WEATHER_ClearParticleArrays",
         "CLIENT_SendIdlePlayerMessage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2303,7 +2303,7 @@
         "FaceTarget",
         "ConfirmTarget",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTargetUnit",
         "GetYPosFromDynamicPathUnit",
@@ -2485,7 +2485,7 @@
         "InsertIntoHashTable",
         "FindUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RemoveObject",
         "FreeAny"
@@ -2525,7 +2525,7 @@
         "InitSeed_Param_666",
         "JoinRoomSetup",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocStaticPath",
         "AllocObjectData",
@@ -2980,7 +2980,7 @@
         "GetUIFlag",
         "WARP_IsPointInClickArea",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CUNIT_IsClickInSpriteBounds",
         "GetShiftedFrameMetrics",
@@ -3031,7 +3031,7 @@
       "calledFunctions": [
         "CleanupInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INVENTORY_GetFirstItem",
         "INVENTORY_GetNextItem",

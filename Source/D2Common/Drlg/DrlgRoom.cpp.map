@@ -276,7 +276,7 @@
         "DRLGSPAWN_GetRandomRoomFromLevel",
         "RANDOM_RandomNumberSelector",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -306,7 +306,7 @@
       "calledFunctions": [
         "DRLGWARP_ValidateWarpFlagsAgainstVis",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_LevelDefs_GetLine"
       ],
@@ -1142,7 +1142,7 @@
         "DRLGWARP_GetWarpDestinationRoom",
         "GetRoomExFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1177,7 +1177,7 @@
       "calledFunctions": [
         "GetLevelIdFromPopulatedRoomEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1206,7 +1206,7 @@
       "calledFunctions": [
         "HasWaypoint",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1402,7 +1402,7 @@
         "DRLGROOMEX_ResizeArrayAndAddNewNearRoom",
         "ReAllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ReorderNearRoomList"
       ],
@@ -1703,7 +1703,7 @@
         "DRLGWARP_GetVisArrayFromLevelId",
         "TXT_LevelDefs_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1763,7 +1763,7 @@
       "calledFunctions": [
         "GetDrlgFromRoomEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1829,7 +1829,7 @@
       "calledFunctions": [
         "DRLGROOMEX_LinkNearRoomsByVis",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGWARP_GetVisArrayFromLevelId",
         "GetLevelAndAlloc",

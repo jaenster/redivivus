@@ -421,7 +421,7 @@ void __stdcall DRAW_UI_CASH() {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31d);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31d);
     exit(-1);
 }
 
@@ -595,7 +595,7 @@ void __fastcall UI_HandleHoradricCubePacket(uint8_t * pPacket) {
         return;
 
       default:
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x354);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x354);
         exit(-1);
     }
 }

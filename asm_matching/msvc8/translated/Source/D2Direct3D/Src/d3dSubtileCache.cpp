@@ -27,7 +27,7 @@ int __fastcall D3DSUBTILE_Initialize(D3DSubtileCacheStrc * pCache, int nBaseMemo
     int nSize = pCache->nMaxNodes * sizeof(D3DSubtileCacheNodeStrc);
     pCache->pNodeBuffer = (D3DSubtileCacheNodeStrc*)D2_ALLOC_AT(nSize, ".\\Src\\d3dSubtileCache.cpp", 0x2d);
     if (!pCache->pNodeBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
       exit(-1);
     }
 
@@ -51,7 +51,7 @@ int __fastcall D3DSUBTILE_Initialize(D3DSubtileCacheStrc * pCache, int nBaseMemo
 
         pCache->nMaxNodes = nNodeIndex;
         if (!nNodeIndex) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
           exit(-1);
         }
 
@@ -207,14 +207,14 @@ void __fastcall D3DSUBTILE_PromoteNodeToMRU(D3DSubtileCacheStrc * pCache, int nI
       return;
     }
     if (!nIndex) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
       exit(-1);
     } else if (nIndex > pCache->nMaxNodes) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 200);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 200);
       exit(-1);
     } else {
       if (!(nIndex >= 1)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc9);
         exit(-1);
       }
 
@@ -305,12 +305,12 @@ void __fastcall D3DSUBTILE_Free(D3DSubtileCacheStrc * pCache, BOOL bInvalidateAl
     IUnknown* pComIface2;
     D3DSubtileCacheNodeStrc* pNode;
     if (!pCache) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
       exit(-1);
     }
     if (!pCache->pNodeBuffer) {
       if (pCache->nUsedCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 99);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 99);
         exit(-1);
       }
     } else {

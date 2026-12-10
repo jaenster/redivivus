@@ -446,10 +446,10 @@
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
         "CODEC_LoadPaletteFromFile",
-        "ARCHIVE_OpenD2FileWrap",
-        "ERRORMANAGER_FReadFile",
-        "ERRORMANAGER_FGetFileSize",
-        "ERRORMANAGER_FCloseFile"
+        "ArchiveOpenD2FileWrap",
+        "ErrorManagerFReadFile",
+        "ErrorManagerFGetFileSize",
+        "ErrorManagerFCloseFile"
       ],
       "usedTypes": [
         "D2CelFileCacheEntryStrc",
@@ -494,7 +494,7 @@
         "LOGFILE_WriteStringToFile",
         "sprintf",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "__security_check_cookie"
       ],

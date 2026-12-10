@@ -61,7 +61,7 @@
       "calledFunctions": [
         "SOUND_ParseStreamWavHeader",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUNDSMP_ParseWavHeader"
       ],
@@ -435,7 +435,7 @@
         "SOUND_InitStreamChannels",
         "SOUND_GetDirectSoundDevice",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CallSounds",
         "SOUND_SetEaxEnvironment",
@@ -503,7 +503,7 @@
       "calledFunctions": [
         "SOUND_UpdateChannelParams",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_sounds_GetLineBySoundId",
         "SOUNDHDR_GetFalloffMin",

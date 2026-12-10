@@ -4,7 +4,7 @@
   "file": "Source/D2Lang/D2LangRoot.cpp",
   "functions": [
     {
-      "name": "UI_FormatNumberWithCommas",
+      "name": "UIFormatNumberWithCommas",
       "address": "00525fb0",
       "lines": [
         {
@@ -14,14 +14,14 @@
       ],
       "namespace": "D2Lang",
       "calledFunctions": [
-        "UI_FormatNumberWithCommas",
+        "UIFormatNumberWithCommas",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "_itoa",
         "__security_check_cookie",
-        "UTF8_ConvertToWideChar",
-        "STRING_CopyWideString"
+        "toUnicode",
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR",
@@ -45,7 +45,7 @@
       ]
     },
     {
-      "name": "UTF8_DecodeNextChar",
+      "name": "Utf8DecodeNextChar",
       "address": "00526100",
       "lines": [
         {
@@ -55,7 +55,7 @@
       ],
       "namespace": "D2Lang",
       "calledFunctions": [
-        "UTF8_DecodeNextChar"
+        "Utf8DecodeNextChar"
       ],
       "usedTypes": [
         "D2Utf8DecodeRowStrc",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "EncodeUTF8CodePoint",
+      "name": "sEncodeUTF8CodePoint",
       "address": "00526190",
       "lines": [
         {
@@ -91,7 +91,7 @@
       ],
       "namespace": "D2Lang",
       "calledFunctions": [
-        "EncodeUTF8CodePoint"
+        "sEncodeUTF8CodePoint"
       ],
       "usedTypes": [
         "D2Utf8DecodeRowStrc",
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "name": "UTF8_GetNextCharWidth",
+      "name": "sUtf8GetNextCharWidth",
       "address": "00526200",
       "lines": [
         {
@@ -123,7 +123,7 @@
       ],
       "namespace": "D2Lang",
       "calledFunctions": [
-        "UTF8_GetNextCharWidth"
+        "sUtf8GetNextCharWidth"
       ],
       "usedTypes": [
         "D2Utf8DecodeRowStrc",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "UTF8_GetStringLength",
+      "name": "Utf8GetStringLength",
       "address": "005262a0",
       "lines": [
         {
@@ -155,8 +155,8 @@
       ],
       "namespace": "D2Lang",
       "calledFunctions": [
-        "UTF8_GetStringLength",
-        "UTF8_GetNextCharWidth"
+        "Utf8GetStringLength",
+        "sUtf8GetNextCharWidth"
       ],
       "usedTypes": [
         "int32_t",
@@ -175,7 +175,7 @@
       ]
     },
     {
-      "name": "UTF8_EncodeCodePoint",
+      "name": "Utf8EncodeCodePoint",
       "address": "005262f0",
       "lines": [
         {
@@ -185,8 +185,8 @@
       ],
       "namespace": "D2Lang",
       "calledFunctions": [
-        "UTF8_EncodeCodePoint",
-        "EncodeUTF8CodePoint",
+        "Utf8EncodeCodePoint",
+        "sEncodeUTF8CodePoint",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -203,7 +203,7 @@
       ]
     },
     {
-      "name": "UTF8_ConvertToWideChar",
+      "name": "toUnicode",
       "address": "00526320",
       "lines": [
         {
@@ -213,8 +213,8 @@
       ],
       "namespace": "D2Lang",
       "calledFunctions": [
-        "UTF8_ConvertToWideChar",
-        "UTF8_DecodeNextChar"
+        "toUnicode",
+        "Utf8DecodeNextChar"
       ],
       "usedTypes": [
         "WCHAR",
@@ -248,7 +248,7 @@
       "namespace": "D2Lang",
       "calledFunctions": [
         "WideCharToUTF8",
-        "EncodeUTF8CodePoint"
+        "sEncodeUTF8CodePoint"
       ],
       "usedTypes": [
         "WCHAR",
@@ -271,7 +271,7 @@
       ]
     },
     {
-      "name": "UTF8_GetEncodedLength",
+      "name": "Utf8GetEncodedLength",
       "address": "00526430",
       "lines": [
         {
@@ -281,8 +281,8 @@
       ],
       "namespace": "D2Lang",
       "calledFunctions": [
-        "UTF8_GetEncodedLength",
-        "EncodeUTF8CodePoint",
+        "Utf8GetEncodedLength",
+        "sEncodeUTF8CodePoint",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "name": "UI_CompareCharsUsingLookupTable",
+      "name": "UICompareCharsUsingLookupTable",
       "address": "00526490",
       "lines": [
         {
@@ -314,7 +314,7 @@
       ],
       "namespace": "D2Lang",
       "calledFunctions": [
-        "UI_CompareCharsUsingLookupTable"
+        "UICompareCharsUsingLookupTable"
       ],
       "usedTypes": [
         "uint16_t"

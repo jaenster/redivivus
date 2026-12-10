@@ -47,7 +47,7 @@ typedef int (__fastcall *fpD2QSSocketPacketHandler)(uint8_t * pPacketBuf, int nP
 namespace Fog::Src::D2QSSocket {
 
 // 1.14d mac: 002ed249
-void __stdcall QSSOCKET_SetCallbackHandler1(D2QSSocketStrc * pQSSocket, void * fpCallback, void * pContext) {
+void __stdcall SetCallbackHandler1(D2QSSocketStrc * pQSSocket, void * fpCallback, void * pContext) {
     if (!pQSSocket) {
       return;
     }
@@ -56,7 +56,7 @@ void __stdcall QSSOCKET_SetCallbackHandler1(D2QSSocketStrc * pQSSocket, void * f
     pQSSocket->pHandlerContext = pContext;
 }
 
-int __fastcall NET_MCP_CLIENT_SendPacketToSafesocket(D2NetDataStrc * pSafesocket, char * pBytes, uint32_t nSize) {
+int __fastcall MCPSendPacketToSafesocket(D2NetDataStrc * pSafesocket, char * pBytes, uint32_t nSize) {
     if (!pSafesocket || pSafesocket->bBlocked) {
       return -1;
     }
@@ -82,16 +82,16 @@ int __fastcall NET_MCP_CLIENT_SendPacketToSafesocket(D2NetDataStrc * pSafesocket
     return nResult;
 }
 
-BOOL __stdcall QSSOCKET_SendWithTimeout(D2QSSocketStrc * pQSSocket, char * pBuffer, uint16_t nLength) {
+BOOL __stdcall SendWithTimeout(D2QSSocketStrc * pQSSocket, char * pBuffer, uint16_t nLength) {
     D2NetDataStrc* pSafesock = pQSSocket ? pQSSocket->pSafesock : 0;
     if (pSafesock && pSafesock->bConnected) {
       int32_t nBytesSent = 0;
-      Safesock::SAFESOCK_EnterCriticalSection(pSafesock);
+      Safesock::SafesockEnterCriticalSection(pSafesock);
       if (pBuffer && nLength) {
-        nBytesSent = Safesock::WSASocket2_SendOrCloseOnTimeout(pQSSocket->pSafesock, pBuffer, nLength);
+        nBytesSent = Safesock::WSASocket2SendOrCloseOnTimeout(pQSSocket->pSafesock, pBuffer, nLength);
       }
 
-      Safesock::LeaveCriticalSection_Safesock(pQSSocket->pSafesock);
+      Safesock::LeaveCriticalSectionSafesock(pQSSocket->pSafesock);
       return nLength == (uint16_t)nBytesSent;
     }
 
@@ -104,7 +104,7 @@ int __stdcall ReadBytesFromSocket(D2QSSocketStrc * pMCPQSocket, char * pOutBuf, 
       return 0;
     }
 
-    uint32_t nBytesRead = D2QSQueue::D2QSQUEUE_Dequeue(&pMCPQSocket->aQueue, pOutBuf, nMaxBytes);
+    uint32_t nBytesRead = D2QSQueue::D2QSQueueDequeue(&pMCPQSocket->aQueue, pOutBuf, nMaxBytes);
     return nBytesRead;
 }
 
@@ -116,7 +116,7 @@ static int __stdcall ProcessReceivedData(D2QSSocketStrc * pQServerStrc, void * p
     int nHeaderSize;
     while (nRemaining = (int)((uint8_t*)pBuffer - pCursor + nBufferSize), nPacketSize = *(uint16_t*)(pCursor + pQServerStrc->nSizeFieldOffset), nHeaderSize = pQServerStrc->nHeaderSize, nRemaining >= nHeaderSize && nRemaining >= nPacketSize) {
       if (nPacketSize >= 0x2064) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xfb);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xfb);
         exit(-1);
       }
 
@@ -124,7 +124,7 @@ static int __stdcall ProcessReceivedData(D2QSSocketStrc * pQServerStrc, void * p
       uint16_t nPayloadSize = (uint16_t)(nPacketSize - nHeaderSize);
       if (pQServerStrc->pfnPacketHandler) {
         if (IsBadCodePtr((FARPROC)pQServerStrc->pfnPacketHandler)) {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x101);
+          ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x101);
           exit(-1);
         }
 
@@ -136,15 +136,15 @@ static int __stdcall ProcessReceivedData(D2QSSocketStrc * pQServerStrc, void * p
         }
         if (!bHandled) {
           if (pQServerStrc->nSizeFieldOffset > 0) {
-            D2QSQueue::FOG_EnqueueMessage(&pQServerStrc->aQueue, pCursor, nPacketSize);
+            D2QSQueue::EnqueueMessage(&pQServerStrc->aQueue, pCursor, nPacketSize);
           } else {
-            D2QSQueue::FOG_EnqueueMessage(&pQServerStrc->aQueue, pPayload, nPayloadSize);
+            D2QSQueue::EnqueueMessage(&pQServerStrc->aQueue, pPayload, nPayloadSize);
           }
 
           SetEvent(pQServerStrc->pEvent);
         }
       } else {
-        D2QSQueue::FOG_EnqueueMessage(&pQServerStrc->aQueue, pPayload, nPayloadSize);
+        D2QSQueue::EnqueueMessage(&pQServerStrc->aQueue, pPayload, nPayloadSize);
         SetEvent(pQServerStrc->pEvent);
       }
 
@@ -156,7 +156,7 @@ static int __stdcall ProcessReceivedData(D2QSSocketStrc * pQServerStrc, void * p
     return nLeft;
 }
 
-void __stdcall QSSOCKET_SetCallbackHandler2(D2QSSocketStrc * pQSSocket, int nHeaderSize, int nSizeFieldOffset, int nHeaderLeadByte) {
+void __stdcall SetCallbackHandler2(D2QSSocketStrc * pQSSocket, int nHeaderSize, int nSizeFieldOffset, int nHeaderLeadByte) {
     if (!pQSSocket) {
       return;
     }
@@ -168,7 +168,7 @@ void __stdcall QSSOCKET_SetCallbackHandler2(D2QSSocketStrc * pQSSocket, int nHea
 
 // NOTE: Register param types inferred (medium confidence): pQSSocketStrc (ESI): D2QSSocketStrc *
 // 1.14d mac: 002ed69a
-static void __stdcall QSSOCKET_BlockSocket(D2QSSocketStrc * pQSSocketStrc) {
+static void __stdcall BlockSocket(D2QSSocketStrc * pQSSocketStrc) {
     if (!pQSSocketStrc) {
       return;
     }
@@ -197,7 +197,7 @@ static void __stdcall CloseSocket(D2QSSocketStrc * pQServer) {
     }
 
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pDVar1->pSync);
-    Safesock::closeSocket(pQServer->pSafesock->hSocket);
+    Safesock::CloseSocket(pQServer->pSafesock->hSocket);
     pQServer->pSafesock->hSocket = -1;
     pQServer->pSafesock->bConnected = 0;
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQServer->pSafesock->pSync);
@@ -240,7 +240,7 @@ int __stdcall ReceiveLoopCallback(D2QSSocketStrc * pQSSocket) {
     int nPollResult;
     nPollResult = pQSSocket->bStopRequested;
     while (!nPollResult && (pSafesock = pQSSocket->pSafesock) && pSafesock->bConnected && !pSafesock->bBlocked && !pSafesock->nError) {
-      nPollResult = Safesock::Safesock_PollReadReady(pSafesock);
+      nPollResult = Safesock::PollReadReady(pSafesock);
       if (!pQSSocket->pSafesock || pQSSocket->pSafesock->bBlocked) {
         break;
       }
@@ -248,13 +248,13 @@ int __stdcall ReceiveLoopCallback(D2QSSocketStrc * pQSSocket) {
         while (!pQSSocket->bStopRequested) {
 
           nBufferSpace = 0x2064 - nPendingOffset;
-          nBytesRecv = Safesock::WSASocket2_Read(pQSSocket->pSafesock, aRecvBuffer + nPendingOffset, nBufferSpace);
+          nBytesRecv = Safesock::WSASocket2Read(pQSSocket->pSafesock, aRecvBuffer + nPendingOffset, nBufferSpace);
           Safesock::GetSocketStatusAndWsaResultToArguments(pQSSocket->pSafesock, &nSocketStatus, &nWsaError);
           if (nSocketStatus || !nBytesRecv || nBytesRecv == -1) {
             pSafesock = pQSSocket->pSafesock;
             if (pSafesock && pSafesock->bConnected && pSafesock->hSocket) {
               /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pSafesock->pSync);
-              Safesock::closeSocket(pQSSocket->pSafesock->hSocket);
+              Safesock::CloseSocket(pQSSocket->pSafesock->hSocket);
               pQSSocket->pSafesock->hSocket = -1;
               pQSSocket->pSafesock->bConnected = 0;
               /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pQSSocket->pSafesock->pSync);
@@ -279,14 +279,14 @@ int __stdcall ReceiveLoopCallback(D2QSSocketStrc * pQSSocket) {
 }
 
 // lpStartAddress parameter of CreateThread
-DWORD __stdcall QSSOCKET_ThreadEntryPoint(D2QSSocketStrc * lpThreadParam) {
-    D2NetDataStrc* pSafesock = Safesock::SAFESOCK_CreateBlocking(lpThreadParam->szIpAddress, lpThreadParam->nPort, (LPTHREAD_START_ROUTINE)ReceiveLoopCallback, lpThreadParam, lpThreadParam->szName);
+DWORD __stdcall ThreadEntryPoint(D2QSSocketStrc * lpThreadParam) {
+    D2NetDataStrc* pSafesock = Safesock::CreateBlocking(lpThreadParam->szIpAddress, lpThreadParam->nPort, (LPTHREAD_START_ROUTINE)ReceiveLoopCallback, lpThreadParam, lpThreadParam->szName);
     lpThreadParam->pSafesock = pSafesock;
     return 1;
 }
 
 // 1.14d mac: 002ed57c
-void __stdcall NET_MCP_CLIENT_CreateConnectionThread(D2QSSocketStrc * NET_MCP_CLIENT_D2QSSocket) {
+void __stdcall MCPCreateConnectionThread(D2QSSocketStrc * NET_MCP_CLIENT_D2QSSocket) {
     if (!(NET_MCP_CLIENT_D2QSSocket && !NET_MCP_CLIENT_D2QSSocket->hThread)) {
       return;
     }
@@ -295,9 +295,9 @@ void __stdcall NET_MCP_CLIENT_CreateConnectionThread(D2QSSocketStrc * NET_MCP_CL
     HANDLE pvVar1 = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
     NET_MCP_CLIENT_D2QSSocket->pEvent = pvVar1;
 #if !defined(_WIN32) && D2_MAC_CARBON
-    pvVar1 = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)QSSOCKET_ThreadEntryPoint, NET_MCP_CLIENT_D2QSSocket, 0, &NET_MCP_CLIENT_D2QSSocket->dwThreadId, "(LPTHREAD_START_ROUTINE)sConnect");
+    pvVar1 = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ThreadEntryPoint, NET_MCP_CLIENT_D2QSSocket, 0, &NET_MCP_CLIENT_D2QSSocket->dwThreadId, "(LPTHREAD_START_ROUTINE)sConnect");
 #else
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ pvVar1 = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)QSSOCKET_ThreadEntryPoint, NET_MCP_CLIENT_D2QSSocket, 0, &NET_MCP_CLIENT_D2QSSocket->dwThreadId);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ pvVar1 = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ThreadEntryPoint, NET_MCP_CLIENT_D2QSSocket, 0, &NET_MCP_CLIENT_D2QSSocket->dwThreadId);
 #endif
     /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ NET_MCP_CLIENT_D2QSSocket->hThread = pvVar1;
     DWORD DVar2 = WaitForSingleObject(pvVar1, 0);
@@ -309,7 +309,7 @@ void __stdcall NET_MCP_CLIENT_CreateConnectionThread(D2QSSocketStrc * NET_MCP_CL
 
 #if !D2_MAC_CARBON
 // The Mac binary has one thread-starting function, QSSOCKET_StartConnectThread (002ed57c).
-HANDLE __stdcall QSSOCKET_Initialize(D2QSSocketStrc * pQSSocket) {
+HANDLE __stdcall Init(D2QSSocketStrc * pQSSocket) {
     if (!pQSSocket) {
       return (HANDLE)0x0;
     }
@@ -320,34 +320,34 @@ HANDLE __stdcall QSSOCKET_Initialize(D2QSSocketStrc * pQSSocket) {
     /* LPCSTR lpName for CreateEventA */ /* BOOL bInitialState for CreateEventA */ /* BOOL bManualReset for CreateEventA */ /* LPSECURITY_ATTRIBUTES lpEventAttributes for CreateEventA */ pQSSocket->bStopRequested = 0;
     HANDLE hHandle = CreateEventA((LPSECURITY_ATTRIBUTES)0x0, 0, 0, (LPCSTR)0x0);
     pQSSocket->pEvent = hHandle;
-    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)QSSOCKET_ThreadEntryPoint, pQSSocket, 0, &pQSSocket->dwThreadId);
+    /* LPDWORD lpThreadId for CreateThread */ /* DWORD dwCreationFlags for CreateThread */ /* LPVOID lpParameter for CreateThread */ /* LPTHREAD_START_ROUTINE lpStartAddress for CreateThread */ /* SIZE_T dwStackSize for CreateThread */ /* LPSECURITY_ATTRIBUTES lpThreadAttributes for CreateThread */ hHandle = CreateThread((LPSECURITY_ATTRIBUTES)0x0, 0, (LPTHREAD_START_ROUTINE)ThreadEntryPoint, pQSSocket, 0, &pQSSocket->dwThreadId);
     pQSSocket->hThread = hHandle;
     return hHandle;
 }
 #endif
 
 // 1.14d mac: 002ed688
-void __stdcall D2QSSOCKET_BlockSocketIfValid(D2QSSocketStrc * pQSSocket) {
+void __stdcall BlockSocketIfValid(D2QSSocketStrc * pQSSocket) {
     if (!pQSSocket) {
       return;
     }
 
-    QSSOCKET_BlockSocket(pQSSocket);
+    BlockSocket(pQSSocket);
 }
 
 // @sourcefile .\Src\D2QSSocket.cpp
 // 1.14d mac: 002ed6e8
-D2QSSocketStrc * __stdcall STRUCT_D2QSSocket_Init(char * szIpAddress, int nPort, char * szName) {
+D2QSSocketStrc * __stdcall D2QSSocketInit(char * szIpAddress, int nPort, char * szName) {
     char cCurChar;
     int32_t dwErrorCode;
     if (!szIpAddress) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x242);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x242);
       exit(-1);
     } else {
       D2QSSocketStrc* pD2QSSocket;
       int nLen = (int)strlen(szIpAddress);
       if (!((uint32_t)nLen < 0x103)) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x243);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x243);
         exit(-1);
       }
 
@@ -365,7 +365,7 @@ D2QSSocketStrc * __stdcall STRUCT_D2QSSocket_Init(char * szIpAddress, int nPort,
         }
 
         pD2QSSocket->nPort = nPort;
-        D2QSQueue::D2QSQUEUE_Initialize(&pD2QSSocket->aQueue);
+        D2QSQueue::Init(&pD2QSSocket->aQueue);
         pD2QSSocket->nHeaderSize = 2;
         pD2QSSocket->nSizeFieldOffset = 0;
       }
@@ -381,7 +381,7 @@ void __stdcall FreeD2QSSocket(D2QSSocketStrc * pSocket) {
       return;
     }
 
-    QSSOCKET_BlockSocket(pSocket);
+    BlockSocket(pSocket);
     D2QSQueue::Free(&pSocket->aQueue);
     D2NetDataStrc* pNetData = pSocket->pSafesock;
     if (pNetData && pNetData->hSocketThread) {
@@ -392,7 +392,7 @@ void __stdcall FreeD2QSSocket(D2QSSocketStrc * pSocket) {
     D2_FREE_AT(pSocket, ".\\Src\\D2QSSocket.cpp", 0x27c);
 }
 
-DWORD __stdcall QSSOCKET_WaitForEvent(D2QSSocketStrc * pQSSocket, DWORD dwTimeout) {
+DWORD __stdcall WaitForEvent(D2QSSocketStrc * pQSSocket, DWORD dwTimeout) {
     if (!pQSSocket) {
       return 0;
     }
@@ -402,7 +402,7 @@ DWORD __stdcall QSSOCKET_WaitForEvent(D2QSSocketStrc * pQSSocket, DWORD dwTimeou
 }
 
 // 1.14d mac: 002ed887
-D2NetDataStrc * __stdcall NET_D2QSocket_GetSafesock(D2QSSocketStrc * pQSSocket) {
+D2NetDataStrc * __stdcall D2QSocketGetSafesock(D2QSSocketStrc * pQSSocket) {
     if (!pQSSocket) {
       return nullptr;
     }
@@ -410,7 +410,7 @@ D2NetDataStrc * __stdcall NET_D2QSocket_GetSafesock(D2QSSocketStrc * pQSSocket) 
     return pQSSocket->pSafesock;
 }
 
-void __stdcall QSSOCKET_SignalEvent(D2QSSocketStrc * pQSSocket) {
+void __stdcall SignalEvent(D2QSSocketStrc * pQSSocket) {
     if (!pQSSocket) {
       return;
     }
@@ -418,13 +418,13 @@ void __stdcall QSSOCKET_SignalEvent(D2QSSocketStrc * pQSSocket) {
     /* HANDLE hEvent for SetEvent */ SetEvent(pQSSocket->pEvent);
 }
 
-int __stdcall NET_MCP_CLIENT_SendPacketToQSocket(D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nSize) {
+int __stdcall MCPSendPacketToQSocket(D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nSize) {
     int nResult;
     if (pQSocket) {
       D2NetDataStrc* pSafesocket;
       pSafesocket = pQSocket->pSafesock;
       if (pSafesocket && pSafesocket->bConnected) {
-        nResult = NET_MCP_CLIENT_SendPacketToSafesocket(pSafesocket, pBytes, (uint32_t)nSize);
+        nResult = MCPSendPacketToSafesocket(pSafesocket, pBytes, (uint32_t)nSize);
         return nResult;
       }
     }
@@ -432,7 +432,7 @@ int __stdcall NET_MCP_CLIENT_SendPacketToQSocket(D2QSSocketStrc * pQSocket, char
     return -1;
 }
 
-int32_t __stdcall NET_MCP_CLIENT_Send(D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDataSizeNoHeader) {
+int32_t __stdcall MCPSend(D2QSSocketStrc * pQSocket, char * pBytes, uint16_t nDataSizeNoHeader) {
     uint32_t nTotalSendSize;
     uint8_t abLenHeader[4];
     uint8_t aSendBuf[8292];
@@ -441,7 +441,7 @@ int32_t __stdcall NET_MCP_CLIENT_Send(D2QSSocketStrc * pQSocket, char * pBytes, 
     }
     if (pQSocket->nHeaderSize == 4 && pQSocket->nSizeFieldOffset == 2) {
       if (!pBytes || (uint16_t)(nDataSizeNoHeader - 1) > 0x205e) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x5d);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x5d);
         exit(-1);
       }
 
@@ -454,7 +454,7 @@ int32_t __stdcall NET_MCP_CLIENT_Send(D2QSSocketStrc * pQSocket, char * pBytes, 
     } else {
       *(uint16_t*)(char*)&abLenHeader = nDataSizeNoHeader + 2;
       if ((uint16_t)*(uint16_t*)(char*)&abLenHeader >= 0x2064) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x71);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x71);
         exit(-1);
       }
 
@@ -469,7 +469,7 @@ int32_t __stdcall NET_MCP_CLIENT_Send(D2QSSocketStrc * pQSocket, char * pBytes, 
       }
     }
 
-    int nSendResult = NET_MCP_CLIENT_SendPacketToQSocket(pQSocket, (char*)aSendBuf, (uint16_t)nTotalSendSize);
+    int nSendResult = MCPSendPacketToQSocket(pQSocket, (char*)aSendBuf, (uint16_t)nTotalSendSize);
     return nSendResult + (nDataSizeNoHeader - nTotalSendSize);
 }
 

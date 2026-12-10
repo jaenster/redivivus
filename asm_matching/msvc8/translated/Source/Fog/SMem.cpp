@@ -533,7 +533,7 @@ static int g_SMemLastTickCount = 0; D2_STATIC_GUARD(g_SMemLastTickCount, "g_SMem
 namespace Fog { namespace SMem {
 
 // 1.14d mac: 002eca4d
-int32_t __stdcall FOG_GetLowestSetBitIndex(uint32_t dwBits) {
+int32_t __stdcall GetLowestSetBitIndex(uint32_t dwBits) {
     if (!dwBits) {
       return -1;
     }
@@ -590,7 +590,7 @@ void __stdcall SMemResetHeapStats() {
 }
 
 // JMP thunk
-DWORD __stdcall GetTickCount() {
+DWORD __stdcall SMemGetTickCount() {
     return ::GetTickCount();
 }
 

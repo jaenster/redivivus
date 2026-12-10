@@ -215,7 +215,7 @@
         "UNITS_GetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList",
         "GetQuestState",

@@ -245,7 +245,7 @@ void __stdcall InitializeModeTokens() {
       D2CompositTxt* pCompositTxt;
       pCompositTxt = D2Common::DATATBLS::TokTbls::TxtCompositGetLine(nIndex);
       if (!pCompositTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x36);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x36);
         exit(-1);
       }
 
@@ -258,7 +258,7 @@ void __stdcall InitializeModeTokens() {
     do {
       pPlrModeTxt = D2Common::DATATBLS::TokTbls::TxtGetPlrTypeModeLine(nIndex2, 1);
       if (!pPlrModeTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
         exit(-1);
       }
 
@@ -271,7 +271,7 @@ void __stdcall InitializeModeTokens() {
     do {
       pMonModeTxt = D2Common::DATATBLS::TokTbls::TxtGetMonModeLine(nMode, 1);
       if (!pMonModeTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x48);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x48);
         exit(-1);
       }
 
@@ -284,7 +284,7 @@ void __stdcall InitializeModeTokens() {
     do {
       pObjTypeTxt = D2Common::DATATBLS::TokTbls::TxtGetObjTypeModeLine(nMode, 1);
       if (!pObjTypeTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x51);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x51);
         exit(-1);
       }
 
@@ -297,7 +297,7 @@ void __stdcall InitializeModeTokens() {
     do {
       pArmTypeTxt = D2Common::DATATBLS::TokTbls::TxtGetArmTypeLine(nId);
       if (!pArmTypeTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
         exit(-1);
       }
 
@@ -320,7 +320,7 @@ static void __stdcall GFXUTIL_SetMissileCelFile(D2GfxDataStrc * pGfxData, D2Unit
 void __fastcall AllocGfxUtil(void * * ppListHead, uint32_t dwParam, uint32_t dwValue1, uint32_t dwValue2, int * pnNodeCount, int * pnBytesAllocated) {
     D2GfxUtilNodeStrc* pNode = (D2GfxUtilNodeStrc*)D2_ALLOC_AT(sizeof(D2GfxUtilNodeStrc), ".\\ENGINE\\GfxUtil.cpp", 0x80);
     if (!pNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
       exit(-1);
     }
 
@@ -1366,11 +1366,11 @@ D2_INLINE int32_t __fastcall DC6_AssignParams(D2GfxDataStrc * pGfxData, D2UnitSt
 
 static BOOL __stdcall GFXUTIL_BuildMonsterCofParams(D2CofTextureCacheEntryStrc * pCofFile, int32_t nWeaponClass, D2GfxDataStrc * pGfxData, int32_t nAnimMode, short * pComponentTable, D2MonStatsTxt * pMonStatsTxt, int32_t nComponentRow) {
     if (!nWeaponClass) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e2);
       exit(-1);
     }
     if (!pCofFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3e3);
       exit(-1);
     }
 
@@ -1385,7 +1385,7 @@ static BOOL __stdcall GFXUTIL_BuildMonsterCofParams(D2CofTextureCacheEntryStrc *
 
     uint8_t* pCofData = pCofFile->pFileData;
     if (!pCofData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f0);
       exit(-1);
     }
 
@@ -1393,7 +1393,7 @@ static BOOL __stdcall GFXUTIL_BuildMonsterCofParams(D2CofTextureCacheEntryStrc *
     uint8_t* pCofLayer = pCofData + sizeof(D2CofHeaderDisk);
     for (uint32_t nLayer = 0; nLayer < *pCofData; ++nLayer, pCofLayer += sizeof(D2CofLayerDisk)) {
       if (pCofLayer[0] >= 0x10) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3fb);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x3fb);
         exit(-1);
       }
       if (pCofLayer[0] == nComponent) {
@@ -1419,15 +1419,15 @@ found:
       GFXUTIL_PadTokenString((char*)(pCofLayer + 5), (char*)&nCode);
       pGfxData->nWeaponClass = nCode;
       if (!pGfxData->nCompositToken) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x425);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x425);
         exit(-1);
       }
       if (!pGfxData->nUnitToken) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x426);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x426);
         exit(-1);
       }
       if (!nCode) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x427);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x427);
         exit(-1);
       }
       if (!pGfxData->nArmorToken) {
@@ -1468,7 +1468,7 @@ int32_t __fastcall GFXUTIL_CalcMaxSpriteHeight(D2UnitStrc * pUnit, uint8_t * pby
         nCurLayerIdx = nLayerIdx;
         nLayerId = pLayerArray[nLayerIdx];
         if (nLayerId >= 16) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59d);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59d);
           exit(-1);
         }
 

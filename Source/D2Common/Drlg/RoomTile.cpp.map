@@ -47,7 +47,7 @@
         "DRLG_FindHTile",
         "TILEPROJECT_LookupTilesInAllProjects",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TILEPROJECT_GetAnimatedTileDataPtr"
       ],
@@ -547,7 +547,7 @@
         "DRLGROOMTILE_SetWarpTileDirection",
         "TXT_LvlWarp_Setup",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -628,7 +628,7 @@
         "DRLGROOMTILE_SetupWarpTile",
         "DRLGWARP_GetWarpDestinationFromArray",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOMTILE_CreateExitWarp",
         "DRLGROOMTILE_SetWarpTileDirection",

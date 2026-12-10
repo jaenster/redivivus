@@ -76,7 +76,7 @@
       "calledFunctions": [
         "RENDERER_D3D_CalculateViewportRect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -332,7 +332,7 @@
         "RENDERER_D3D_RenderWallTileWithPerspective",
         "RENDERER_D3D_CalculateViewportRect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AdjustPerspectivePosition",
         "D3D_RenderSubtileToTexture",

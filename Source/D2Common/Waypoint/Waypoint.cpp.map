@@ -79,7 +79,7 @@
       "calledFunctions": [
         "CheckWaypoint",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -113,7 +113,7 @@
       "calledFunctions": [
         "EnableWaypoint",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -172,7 +172,7 @@
       "calledFunctions": [
         "WAYPOINT_UpgradeSignature",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -200,7 +200,7 @@
       "calledFunctions": [
         "Free",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory"
       ],
@@ -235,7 +235,7 @@
       "calledFunctions": [
         "CopyWaypointBits",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -269,7 +269,7 @@
       "calledFunctions": [
         "CopyWaypoint",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

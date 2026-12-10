@@ -17,7 +17,7 @@
         "LoadBeltsTxt",
         "CompileTxt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -62,7 +62,7 @@
       "calledFunctions": [
         "TXT_Belts_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -89,7 +89,7 @@
       "calledFunctions": [
         "GetBeltsLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -126,7 +126,7 @@
       "calledFunctions": [
         "GetInvRectFromBeltsTxt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -420,17 +420,17 @@ void __fastcall PLAYER_SendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * 
     sPacket.nUnitGUID = UnitGetId(pUnit);
     Fog::BitBuffer::InitBitBuffer(&sBitBuffer, sPacket.aBitStream, sizeof(sPacket.aBitStream));
     for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
-      int nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+      int nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
       while (nBit >= 0) {
         aStateFlags[i + (nBit >> 5)] &= Fog::BitBuffer::gadwInvBitMasks[nBit & 0x1f];
         const eD2States eState = nBit + nStateBase;
         D2StatesTxt* pStatesTxt = D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline(eState);
         if (!pStatesTxt) {
-          nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+          nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
           continue;
         }
         if (pStatesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[0]) {
-          nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+          nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
           continue;
         }
         if (Fog::BitBuffer::GetNextPositon(&sBitBuffer) + 7 >= 219) {
@@ -470,7 +470,7 @@ void __fastcall PLAYER_SendStateListToClient(D2UnitStrc * pUnit, D2ClientStrc * 
         } else {
           Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 0, 1);
         }
-        nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+        nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
       }
     }
     Fog::BitBuffer::WriteValueToBitBuffer(&sBitBuffer, 0xff, 8);
@@ -492,14 +492,14 @@ void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc *
     const eD2UnitType eUnitType = UnitGetType(pUnit);
     const uint32_t nUnitGUID = UnitGetId(pUnit);
     for (int i = 0, nStateBase = 0; i < nFlagWordCount; i++, nStateBase += 32) {
-      int nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+      int nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
       while (nBit >= 0) {
         aStateFlags[i + (nBit >> 5)] &= Fog::BitBuffer::gadwInvBitMasks[nBit & 0x1f];
         const eD2States eState = nStateBase + nBit;
         D2StatesTxt* pStatesTxt = D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline(eState);
         if (pStatesTxt) {
           if (pStatesTxt->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[0]) {
-            nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+            nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
             continue;
           }
           if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, eState)) {
@@ -550,7 +550,7 @@ void __fastcall PLAYER_SendStateDeltaToClient(D2UnitStrc * pUnit, D2ClientStrc *
             GAME::SCmd::NET_D2GS_SERVER_Send_0xA9_UNITSTATE_OFF_EX(pClient, (uint8_t)eUnitType, nUnitGUID, eState);
           }
         }
-        nBit = Fog::SMem::FOG_GetLowestSetBitIndex(aStateFlags[i]);
+        nBit = Fog::SMem::GetLowestSetBitIndex(aStateFlags[i]);
       }
     }
 }
@@ -686,7 +686,7 @@ void __fastcall UnitQueuePacket0x9E(D2UnitStrc * pUnit, uint16_t eUnitStat, uint
     D2PoolManagerStrc* pMemory;
     int nUnitGUID;
     if (eUnitStat >= 0xff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
       exit(-1);
     }
     if (!pUnit) {
@@ -716,7 +716,7 @@ void __fastcall UnitQueuePacket0xA1(D2UnitStrc * pUnit, uint16_t nStatId, int32_
     D2PoolManagerStrc* pMemory;
     int nUnitGUID;
     if (nStatId >= 0xff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c0);
       exit(-1);
     }
     if (nOldValue == nNewValue) {
@@ -1012,7 +1012,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
         if (SUnit::CheckForModeZeroDeath(pUnit) && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
           D2UnitStrc* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(!pUnit ? nullptr : pUnit->pInventory));
           if (!pOwner) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);
             exit(-1);
           }
 

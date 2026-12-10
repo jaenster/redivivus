@@ -78,7 +78,7 @@
       "calledFunctions": [
         "SendUpdatedItemsToClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetUpdates",
         "GetUpdatesUUid",
@@ -233,7 +233,7 @@
         "CheckItemFlag",
         "ITEM_ClearFlagsAndCommands",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetNextUpdate",
         "FreeUpdatesFromInventory",

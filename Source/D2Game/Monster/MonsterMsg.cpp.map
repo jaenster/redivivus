@@ -63,7 +63,7 @@
       "calledFunctions": [
         "MONSTER_SendUpdateToClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTargetEx",
         "IsUnitNearClient",

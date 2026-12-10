@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/D2Net.cpp",
   "functions": [
     {
-      "name": "NET_SERVER_SentPacketLog_Clear",
+      "name": "SentPacketLogClear",
       "address": "0040b0c0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "Fog::Src::D2Net",
       "calledFunctions": [
-        "NET_SERVER_SentPacketLog_Clear",
-        "COMPRESS_BuildHuffmanDecodeTable"
+        "SentPacketLogClear",
+        "CompressBuildHuffmanDecodeTable"
       ],
       "usedTypes": [
         "uint32_t"
@@ -23,7 +23,7 @@
       "dh": "8a434c59"
     },
     {
-      "name": "NET_D2GS_SERVER_LogSentPacket",
+      "name": "LogSentPacket",
       "address": "0040b130",
       "lines": [
         {
@@ -33,7 +33,7 @@
       ],
       "namespace": "Fog::Src::D2Net",
       "calledFunctions": [
-        "NET_D2GS_SERVER_LogSentPacket"
+        "LogSentPacket"
       ],
       "usedTypes": [
         "uint32_t",
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_SERVER_CompressPacket",
+      "name": "CompressPacket",
       "address": "0040b1b0",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "Fog::Src::D2Net",
       "calledFunctions": [
-        "NET_D2GS_SERVER_CompressPacket"
+        "CompressPacket"
       ],
       "usedTypes": [
         "uint32_t",
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "name": "NET_D2GS_CLIENT_DecompressPacket",
+      "name": "DecompressPacket",
       "address": "0040b260",
       "lines": [
         {
@@ -99,7 +99,7 @@
       ],
       "namespace": "Fog::Src::D2Net",
       "calledFunctions": [
-        "NET_D2GS_CLIENT_DecompressPacket"
+        "DecompressPacket"
       ],
       "usedTypes": [
         "int32_t",

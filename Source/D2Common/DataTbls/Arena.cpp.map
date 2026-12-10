@@ -42,7 +42,7 @@
       "calledFunctions": [
         "GetArenaTxtRecord",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -87,7 +87,7 @@
         "TXT_BuildCharTemplateLevelIndex",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -163,7 +163,7 @@
       "calledFunctions": [
         "TXT_CharTemplate_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -194,7 +194,7 @@
       "calledFunctions": [
         "GetClassFromCharTemplateTxt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

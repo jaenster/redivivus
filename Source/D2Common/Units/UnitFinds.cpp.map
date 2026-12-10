@@ -18,7 +18,7 @@
         "UNITS_GetRoom",
         "DRLGROOM_GetAdjacentRoomsList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -51,7 +51,7 @@
       "calledFunctions": [
         "FindUnitInNeighboredRooms",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList"
       ],
@@ -169,7 +169,7 @@
       "calledFunctions": [
         "GetTestedUnitsFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -217,7 +217,7 @@
         "CheckRoomIfInRange",
         "GetDistanceToXY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -264,7 +264,7 @@
       "calledFunctions": [
         "ExpandUnitFinds",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ReAllocServerMemory"
       ],
@@ -301,7 +301,7 @@
         "AllocServerMemory",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -432,7 +432,7 @@
       "calledFunctions": [
         "UNITFINDS_FindCullRange",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckRoomIfNotInRange",
         "DRLGROOM_GetAdjacentRoomsList",

@@ -16,7 +16,7 @@
       "calledFunctions": [
         "RENDERER_D3D_InitializeDevice",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DIRECTD3D_LogError",
         "RENDERER_D3D_ReleaseDevice",
@@ -118,7 +118,7 @@
       "calledFunctions": [
         "EndCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RENDERER_D3D_ReleaseDevice",
         "CreateWindow"
@@ -183,7 +183,7 @@
       "calledFunctions": [
         "BeginScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ClearScreen",
         "SetGlobalLight",
@@ -223,7 +223,7 @@
         "EndScene1",
         "RENDERER_DIRECT3D_ErrorLog",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "004796f5"
@@ -320,7 +320,7 @@
       "calledFunctions": [
         "InitPerspective",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DIRECTD3D_LogError",
         "atexit",

@@ -18,12 +18,12 @@
       "exceptions": [
         {
           "to": "D2Lang",
-          "symbol": "MISC_GetLanguageCode",
+          "symbol": "GetLanguageCode",
           "reason": "WriteCrashReportProcessInfo (00407a80) is 1.14-only: no <Inspector.*>/<Locale.Game> strings in any 1.13d binary, so the 1.13d import graph cannot judge Fog -> D2Lang here"
         },
         {
           "to": "D2Lang",
-          "symbol": "STRTABLE_GetRegistryLanguage",
+          "symbol": "GetRegistryLanguage",
           "reason": "WriteCrashReportProcessInfo (00407a80) is 1.14-only: no <Inspector.*>/<Locale.Game> strings in any 1.13d binary, so the 1.13d import graph cannot judge Fog -> D2Lang here"
         }
       ],

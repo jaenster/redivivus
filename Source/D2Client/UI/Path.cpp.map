@@ -377,7 +377,7 @@
         "DRAW_DrawRoomWallTiles",
         "DRLGROOM_GetWallTilesFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetRoomCoordinates",
         "CoordsMapToScreen",

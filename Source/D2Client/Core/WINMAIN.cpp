@@ -120,7 +120,7 @@ namespace D2Client::ClientModeInGame {
 // 1.14d mac: 0005dab3
 void __fastcall ClientAppModeQueue(eD2ClientAppMode eAppMode) {
     if (gClientAppModeQueueCounter >= 5) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaa);
       exit(-1);
     }
 
@@ -131,7 +131,7 @@ void __fastcall ClientAppModeQueue(eD2ClientAppMode eAppMode) {
 // 1.14d mac: 0005db09
 eD2ClientAppMode __stdcall CLIENTMODE_GetCurrentAppMode() {
     if (!gClientAppModeQueueCounter) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
       exit(-1);
     }
 
@@ -387,7 +387,7 @@ int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc
 
     D2IniConfigStrc* pIniDataSlot;
     D2IniData_client = pIniData;
-    Fog::Memory::InitializeMemoryManagers(nullptr);
+    Fog::Memory::InitMemoryManagers(nullptr);
     Fog::Memory::SetPoolIdForMemoryManager(nullptr, 1);
     /* DWORD nSize for GetModuleFileNameA */ /* LPSTR lpFilename for GetModuleFileNameA */ /* HMODULE hModule for GetModuleFileNameA */ HMODULE_007a043c = hModule;
     GetModuleFileNameA(hModule, gszModuleFileName, 0x104);
@@ -406,30 +406,30 @@ int32_t __stdcall fAPPMODE_client_ReturnAppMode(HMODULE hModule, D2IniConfigStrc
     D2Win::D2GFX::UI_Init();
     D2Win::D2GFX::INIT_SetWndProcBGlobalPointer((::WndProcB)_Message::WndProcB);
     bIsExpansion = Fog::D2CheckExpansionGame();
-    int bStringsLoaded = D2Lang::StrTable::strtable::TABLES_LoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, bIsExpansion);
+    int bStringsLoaded = D2Lang::StrTable::strtable::TablesLoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, bIsExpansion);
     if (!bStringsLoaded) {
       return 0;
     }
 
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation((char*)&pIniDataSlot, 0);
+    D2Lang::StrTable::strtable::TablesGetLangAbbreviation((char*)&pIniDataSlot, 0);
     D2Common::DATATBLS::DataTbls::TXT_InitTxtFiles(D2Win::Src::D2WinArchive::ReturnZero(), 0, pIniData->nGAMETYPE == GAMETYPE_OBNET_HOST);
     gdwAppMode = APPMODE_SAVE;
     gbQuitGame = 1;
     do {
       gdwAppMode = (*pfModes[gdwAppMode])();
       if ((int)gdwAppMode >= 7) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28e);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28e);
         exit(-1);
       }
       if ((int)gdwAppMode <= 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28f);
         exit(-1);
       }
     } while (gdwAppMode != APPMODE_CONTINUE);
 
     /* After game it will "continue" to where it was. It cleans everything up */ D2Win::Src::D2WinMain::FreeInGameGFX();
     D2Common::DATATBLS::DataTbls::FreeTables();
-    D2Lang::StrTable::strtable::STRINGTABLE_FreeStringTables();
+    D2Lang::StrTable::strtable::StringTableFreeStringTables();
     GAME::Game::FreeLanguage();
     D2Common::Logging::ProfCore::D2ProfileDump();
     FreeQServer();

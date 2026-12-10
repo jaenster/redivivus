@@ -42,7 +42,7 @@ BOOL __fastcall Draw(::D2WinProgressBar * pProgressBar) {
     int32_t nBarWidth64;
     DWORD dwColor;
     if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
       exit(-1);
     }
 

@@ -4,7 +4,7 @@
   "file": "3rdparty/crashy/crashyRoot_Unreferenced_00402c30.cpp",
   "functions": [
     {
-      "name": "Unreferenced_00402c30",
+      "name": "Unknown3",
       "address": "00402c30",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "Unreferenced_00402c30"
+        "Unknown3"
       ],
       "usedTypes": [
         "D2FogDebugModuleEntryStrc",

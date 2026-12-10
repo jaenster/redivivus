@@ -50,7 +50,7 @@
         "InitializeDrlgFile",
         "AllocDrlgFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGGRID_InitGridFromTileData",
         "AlterAllGridFlags"

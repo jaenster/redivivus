@@ -241,8 +241,8 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "CHARSEL_IsBetaRealm",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "STRING_CompareWideStrings"
+        "win2Unicode",
+        "StringCompareWideStrings"
       ],
       "usedTypes": [
         "WCHAR",
@@ -292,7 +292,7 @@
       "calledFunctions": [
         "CHARSEL_GetClassNameString",
         "GetLocaleString",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR"
@@ -386,7 +386,7 @@
       "calledFunctions": [
         "DRAW_LocalCharsInSelectionScreen",
         "D2WINTEXTBOX_ClearAllLines",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "D2WINTEXTBOX_SetLinePadding",
         "D2COMP_SetFlags",
         "D2COMP_SetScreenX",
@@ -397,11 +397,11 @@
         "D2WINTEXTBOX_SetTextFromAnsi",
         "sprintf",
         "CHARSEL_GetClassNameString",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "win2Unicode",
+        "strcpy",
+        "toUnicode",
         "_time32",
-        "UNICODE_FormatWideString"
+        "sprintf"
       ],
       "usedTypes": [
         "D2CharSelStrc",
@@ -433,7 +433,7 @@
         "WideCharToUTF8",
         "D2WINMAIN_SetControlActive",
         "D2WINTEXTBOX_ClearAllLines",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "D2WINTEXTBOX_SetLinePadding",
         "D2COMP_SetFlags",
         "D2COMP_SetScreenX",
@@ -441,17 +441,17 @@
         "D2WINIMAGE_SetPosition",
         "SetText",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2COMP_GetTitleFromProgress",
         "sprintf",
         "D2WINTEXTBOX_SetTextFromAnsi",
         "CHARSEL_GetClassNameString",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "win2Unicode",
+        "strcpy",
+        "toUnicode",
         "CHARSEL_GetDaysUntilExpiry",
-        "UNICODE_FormatWideString"
+        "sprintf"
       ],
       "usedTypes": [
         "D2CharSelLineBufStrc",
@@ -479,17 +479,17 @@
         "SAVEFILE_ParseSaveData",
         "AllocClientMemory",
         "SStrCopy",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "SAVEFILE_ReadEncodedInt14Bit",
+        "win2Unicode",
+        "ReadEncodedInt14Bit",
         "CHARSEL_IsBetaRealm",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "LAUNCHER_DeleteCharacterFiles",
         "memset",
         "strncpy",
         "D2CheckExpansionGame",
         "AllocCharSelectComponent",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2COMP_SetAnimationSpeed",
         "D2COMP_SetCurrentFrame",
@@ -651,13 +651,13 @@
         "sprintf",
         "D2WINTEXTBOX_SetTextFromAnsi",
         "CHARSEL_GetClassNameString",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "SetText",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -731,7 +731,7 @@
         "D2CheckExpansionGame",
         "MAINMENU_ShowPopupWithCancel",
         "UIMENU_SelectDifficultySinglePlayerOrTcpip",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "SelectedCharBnetSingleTcpIp"
       ],
       "usedTypes": [
@@ -765,7 +765,7 @@
       "calledFunctions": [
         "UIMENU_CALLBACK_SetDificultySingleplayerTcpIp",
         "FORMS_DestroyList",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "SelectedCharBnetSingleTcpIp"
       ],
       "usedTypes": [
@@ -1264,7 +1264,7 @@
         "CHARSEL_CreateCharEntry",
         "AllocClientMemory",
         "WideCharToUTF8",
-        "STRING_CopyWideString",
+        "strcpy",
         "AllocCharSelectComponent",
         "D2COMP_SetAnimationSpeed",
         "D2COMP_SetCurrentFrame",
@@ -1832,12 +1832,12 @@
         "UpdateSaveFileToExpansion",
         "GetLocaleString",
         "UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "MAINMENU_UpgradeCharacterToExpansion",
         "GetD2GSJoinResult",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "UNICODE_FormatWideString",
+        "win2Unicode",
+        "sprintf",
         "MAINMENU_ShowPopupWithCancel",
         "DRAW_LocalCharsInSelectionScreen0",
         "FORMS_DestroyList",
@@ -1871,7 +1871,7 @@
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
         "LAUNCHER_StartGameWithSelectedCharacter",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "MAINMENU_DeleteCharacterOnRealm",
         "GetLocaleString",
         "MAINMENU_ShowPopupWithCancel",

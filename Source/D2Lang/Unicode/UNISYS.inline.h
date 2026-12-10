@@ -18,7 +18,7 @@ namespace D2Lang::Unicode::UNISYS {
 
 #ifndef D2_DEFINED_INLINE_0042f530
 #define D2_DEFINED_INLINE_0042f530
-__attribute__((noinline)) inline void __fastcall STRING_ZeroOneWCHAR(void * pBuffer) {
+__attribute__((noinline)) inline void __fastcall StringZeroOneWCHAR(void * pBuffer) {
     *(uint16_t*)pBuffer = 0;
 }
 #endif // D2_DEFINED_INLINE_0042f530

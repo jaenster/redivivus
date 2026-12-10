@@ -80,13 +80,13 @@ float Abs2(float fValue) {
 
 // 1.14d mac: 0006c2d8
 void __stdcall WEATHER_Init() {
-    pEnvironmentParticles = Fog::Src::DataArrays::FOG_CreateDataArray("Environment Particles", 0x100, 0x28);
-    Fog::Src::DataArrays::FOG_CloseDataArray(pEnvironmentParticles);
+    pEnvironmentParticles = Fog::Src::DataArrays::CreateDataArray("Environment Particles", 0x100, 0x28);
+    Fog::Src::DataArrays::CloseDataArray(pEnvironmentParticles);
     gnWeatherParticleState = 0;
-    pEnvironmentSplashes = Fog::Src::DataArrays::FOG_CreateDataArray("Environment Splashes", 0x200, 0x18);
-    Fog::Src::DataArrays::FOG_CloseDataArray(pEnvironmentSplashes);
-    pEnvironmentBubbles = Fog::Src::DataArrays::FOG_CreateDataArray("Environment Bubbles", 0x80, 0x18);
-    Fog::Src::DataArrays::FOG_CloseDataArray(pEnvironmentBubbles);
+    pEnvironmentSplashes = Fog::Src::DataArrays::CreateDataArray("Environment Splashes", 0x200, 0x18);
+    Fog::Src::DataArrays::CloseDataArray(pEnvironmentSplashes);
+    pEnvironmentBubbles = Fog::Src::DataArrays::CreateDataArray("Environment Bubbles", 0x80, 0x18);
+    Fog::Src::DataArrays::CloseDataArray(pEnvironmentBubbles);
     gnWeatherRngRangeMinAct5 = 0x2a;
     gnWeatherRngRangeMin = 0x2a;
     gnWeatherTransitionState = 0;
@@ -165,12 +165,12 @@ static inline void WEATHER_SetBlizzardState(int bBlizzard) {
 // Re-initialises the pEnvironmentParticles data array and halts (Env.cpp line 347, spParticleData->nTotalCount == 0) if entries remain in use.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall WEATHER_ResetEnvironmentParticles() {
-    Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentParticles);
+    Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
     if (!pEnvironmentParticles->nUsedCount) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
     exit(-1);
 }
 
@@ -183,9 +183,9 @@ static D2_INLINE void __stdcall WEATHER_SetEnabledState(int bForceReset, int bNe
       gnWeatherStateAct5 = 0;
     }
     if (bNewState != nWeatherParticleCountAct5 || bForceReset) {
-      Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentParticles);
+      Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
       if (pEnvironmentParticles->nUsedCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
         exit(-1);
       }
     }
@@ -369,8 +369,8 @@ void __stdcall WEATHER_FreeDC6Graphics() {
 }
 
 void __fastcall WEATHER_ClearParticleArrays(int bUpdateAct5) {
-    Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentSplashes);
-    Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentBubbles);
+    Fog::Src::DataArrays::InitDataArray(pEnvironmentSplashes);
+    Fog::Src::DataArrays::InitDataArray(pEnvironmentBubbles);
     if (!bUpdateAct5) {
       return;
     }
@@ -412,7 +412,7 @@ void __fastcall WEATHER_UpdateSplashes(D2SeedStrc * pSeed) {
           (*(int*)(pSplashData + 8))++;
           *(int*)(pSplashData + 10) = 2;
           if (*(int*)(pSplashData + 8) >= DC6_UncompOverlays_Rain_FrameCount[*(int*)(pSplashData + 6)]) {
-            Fog::Src::DataArrays::FOG_ArrayFreeAtIndex(pSplashArray, nIndex << 0x10);
+            Fog::Src::DataArrays::ArrayFreeAtIndex(pSplashArray, nIndex << 0x10);
             pSplashArray = pEnvironmentSplashes;
           }
         }
@@ -446,7 +446,7 @@ void __fastcall WEATHER_UpdateBubbles(D2SeedStrc * pSeed) {
           (*(int*)(pBubbleData + 8))++;
           *(int*)(pBubbleData + 10) = 2;
           if (*(int*)(pBubbleData + 8) >= DC6_UncompOverlays_bubble_FrameCount[*(int*)(pBubbleData + 6)]) {
-            Fog::Src::DataArrays::FOG_ArrayFreeAtIndex(pArray, nIndex << 0x10);
+            Fog::Src::DataArrays::ArrayFreeAtIndex(pArray, nIndex << 0x10);
             pArray = pEnvironmentBubbles;
           }
         }
@@ -464,12 +464,12 @@ void __fastcall WEATHER_SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int
     int* pSplashSlot;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d2);
       exit(-1);
     }
 
     D2SeedStrc* pSeed = &pPlayer->sSeed;
-    int nSlot = Fog::Src::DataArrays::FOG_GetMissileField(pEnvironmentSplashes);
+    int nSlot = Fog::Src::DataArrays::GetMissileField(pEnvironmentSplashes);
     if (nSlot == -1) {
       return;
     }
@@ -499,7 +499,7 @@ void __fastcall WEATHER_SpawnSplash(int nScreenX, int nScreenY, int nWorldX, int
     nSlot = (sSeedNew & 1) + 2;
     pSplash->nDC6Index = nSlot;
     if (pSplash->nDC6Index < 0 || pSplash->nDC6Index >= 4) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ea);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ea);
       exit(-1);
     }
 
@@ -514,12 +514,12 @@ void __fastcall WEATHER_SpawnBubble(int nScreenX, int nScreenY, int nWorldX, int
     int32_t nRollResult;
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fc);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2fc);
       exit(-1);
     }
 
     D2SeedStrc* pSeed = &pPlayer->sSeed;
-    int nSlot = Fog::Src::DataArrays::FOG_GetMissileField(pEnvironmentBubbles);
+    int nSlot = Fog::Src::DataArrays::GetMissileField(pEnvironmentBubbles);
     if (nSlot == -1) {
       return;
     }
@@ -589,13 +589,13 @@ static void __stdcall WEATHER_GetLightingTint(int nIntensity, uint8_t * pOutTint
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x356);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x356);
     exit(-1);
 }
 
 // 1.14d mac: 0006e0ce
 static void WEATHER_SpawnParticle(D2SeedStrc * pSeed) {
-    const int nSlot = Fog::Src::DataArrays::FOG_GetMissileField(pEnvironmentParticles);
+    const int nSlot = Fog::Src::DataArrays::GetMissileField(pEnvironmentParticles);
     if (nSlot == -1) {
       return;
     }
@@ -619,7 +619,7 @@ static void WEATHER_SpawnParticle(D2SeedStrc * pSeed) {
       }
 
       if (!(pParticle->nLineIndex < 8 && pParticle->nLineIndex >= 0)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x390);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x390);
         exit(-1);
       }
 
@@ -658,7 +658,7 @@ void __stdcall WEATHER_UpdateParticles(D2SeedStrc * pSeed) {
     float fDepthFactor;
     float fScaledSpeed;
     if (nWeatherParticleCountAct5) {
-      fDepthFactor = Fog::MATH_sinTable_f32_LookupOffset(gnWeatherParticleOffsetYModulo);
+      fDepthFactor = Fog::MathSinTableF32GetOffset(gnWeatherParticleOffsetYModulo);
       fDepthFactor = std::fabs(fDepthFactor);
       if (fDepthFactor < 0.25) {
         fDepthFactor = 0.25;
@@ -671,14 +671,14 @@ void __stdcall WEATHER_UpdateParticles(D2SeedStrc * pSeed) {
     for (nIndex = 0; nIndex <= pEnvironmentParticles->nHighestUsedIndex; nIndex++) {
       if (pParticleData->nFlags) {
         fScaledSpeed = (float)(int)((float)pParticleData->nSpeed * fDepthFactor);
-        nXDrift = (int)(Fog::MATH_sinTable_f32_LookupOffset(gnWeatherParticleOffsetYModulo) * fScaledSpeed);
-        pParticleData->nPosY += (int)(Fog::MATH_sinTable_f32_Lookup(gnWeatherParticleOffsetYModulo) * fScaledSpeed) - gnCameraWorldDeltaY;
+        nXDrift = (int)(Fog::MathSinTableF32GetOffset(gnWeatherParticleOffsetYModulo) * fScaledSpeed);
+        pParticleData->nPosY += (int)(Fog::MathSinTableF32Get(gnWeatherParticleOffsetYModulo) * fScaledSpeed) - gnCameraWorldDeltaY;
         if (pParticleData->nPosY > pParticleData->nMaxY) {
           pParticleData->nDying = 1;
         }
         if (pParticleData->nDying) {
           if (!pParticleData->nFadeCountdown) {
-            Fog::Src::DataArrays::FOG_ArrayFreeAtIndex(pEnvironmentParticles, nIndex << 0x10);
+            Fog::Src::DataArrays::ArrayFreeAtIndex(pEnvironmentParticles, nIndex << 0x10);
             if (pEnvironmentParticles->nUsedCount < gnWeatherParticleState) {
               WEATHER_SpawnParticle(pSeed);
             }
@@ -690,7 +690,7 @@ void __stdcall WEATHER_UpdateParticles(D2SeedStrc * pSeed) {
         }
         if (pParticleData->nFlags) {
           if (nWeatherParticleCountAct5 && !pParticleData->nDying) {
-            nXDrift += (int)(Fog::MATH_sinTable_f32_Lookup((uint32_t)(gnWeatherParticleSinPhase << 9) / 0x19 + pParticleData->nSinPhaseOffset & 0x1ff) * 2);
+            nXDrift += (int)(Fog::MathSinTableF32Get((uint32_t)(gnWeatherParticleSinPhase << 9) / 0x19 + pParticleData->nSinPhaseOffset & 0x1ff) * 2);
           }
 
           pParticleData->nPosX += nXDrift - gnCameraWorldDeltaX;
@@ -802,8 +802,8 @@ void __stdcall WEATHER_DrawParticles() {
           D2gfx::D2GFX::D2GFX_DrawLine(pParticleData->nPosX, pParticleData->nPosY, pParticleData->nPosX, pParticleData->nPosY, pParticleData->nColor, pParticleData->nAlpha);
         }
       } else {
-        int nDeltaX = (int)(Fog::MATH_sinTable_f32_LookupOffset(gnWeatherParticleOffsetYModulo) * pParticleData->nLineIndex);
-        int nDeltaY = (int)(Fog::MATH_sinTable_f32_Lookup(gnWeatherParticleOffsetYModulo) * pParticleData->nLineIndex);
+        int nDeltaX = (int)(Fog::MathSinTableF32GetOffset(gnWeatherParticleOffsetYModulo) * pParticleData->nLineIndex);
+        int nDeltaY = (int)(Fog::MathSinTableF32Get(gnWeatherParticleOffsetYModulo) * pParticleData->nLineIndex);
         int nStartY = pParticleData->nPosY;
         int nRangeY = pParticleData->nMaxY - nStartY;
         if (nDeltaY > nRangeY) {
@@ -921,7 +921,7 @@ void __stdcall DRAW_Overlay_Weather() {
     WEATHER_GetLevelWeatherFlags(&bIsRainLevel, &bIsMudLevel);
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x573);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x573);
       exit(-1);
     }
 
@@ -1001,7 +1001,7 @@ void __fastcall WEATHER_DrawBubbles(D2DataArrayStrc * pBubbleArray, DC6 * * pDC6
             }
           }
         }
-        Fog::Src::DataArrays::FOG_ArrayFreeAtIndex(pBubbleArray, nIndex << 0x10);
+        Fog::Src::DataArrays::ArrayFreeAtIndex(pBubbleArray, nIndex << 0x10);
       } else {
         int nScreenX = pEntry->nPosX + nXOffset;
         int nScreenY = pEntry->nPosY;
@@ -1089,7 +1089,7 @@ void __fastcall WEATHER_TransitionState(uint32_t nState) {
         gnWeatherCurrentTransitionState = nState;
         pPlayer = UNIT::Player::GetPlayerUnit_UI();
         if (!pPlayer) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
           exit(-1);
         }
 
@@ -1113,7 +1113,7 @@ void __fastcall WEATHER_TransitionState(uint32_t nState) {
       }
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12a);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12a);
     exit(-1);
 }
 
@@ -1126,13 +1126,13 @@ void __stdcall WEATHER_ToggleTransitionLock() {
       gnWeatherCurrentTransitionState = 0;
       D2UnitStrc* pDVar1 = UNIT::Player::GetPlayerUnit_UI();
       if (!pDVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
         exit(-1);
       } else {
         gnWeatherParticleState = 0;
-        Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentParticles);
+        Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
         if (pEnvironmentParticles->nUsedCount) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
           exit(-1);
         }
 
@@ -1176,7 +1176,7 @@ void __stdcall WEATHER_UpdateTransition(D2SeedStrc * pSeed) {
       gnWeatherCurrentTransitionState = 2;
       pPlayer = UNIT::Player::GetPlayerUnit_UI();
       if (!pPlayer) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x137);
         exit(-1);
       }
 
@@ -1196,22 +1196,22 @@ void __stdcall WeatherEffects() {
     WEATHER_GetLevelWeatherFlags(&bCanRain, &bCanMud);
     if (!bCanRain && WEATHER_bCanRain) {
       if (pEnvironmentParticles->nUsedCount) {
-        Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentParticles);
+        Fog::Src::DataArrays::InitDataArray(pEnvironmentParticles);
       }
       if (pEnvironmentSplashes->nUsedCount) {
-        Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentSplashes);
+        Fog::Src::DataArrays::InitDataArray(pEnvironmentSplashes);
       }
     }
 
     if (!bCanMud && WEATHER_bCanMud && pEnvironmentBubbles->nUsedCount) {
-      Fog::Src::DataArrays::FOG_InitDataArray(pEnvironmentBubbles);
+      Fog::Src::DataArrays::InitDataArray(pEnvironmentBubbles);
     }
     WEATHER_bCanRain = bCanRain;
     WEATHER_bCanMud = bCanMud;
     uint32_t nRecordingIndex = GAME::Game::gnRecordingIndex();
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x547);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x547);
       exit(-1);
     }
 

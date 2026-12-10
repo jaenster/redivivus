@@ -1057,7 +1057,7 @@
         "AreXYInsideCoordinates",
         "GetIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1174,7 +1174,7 @@
         "AllocServerMemory",
         "TXT_LvlPrest_FindLineByLevelId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RANDOM_RandomNumberSelector",
         "DRLGLEVEL_SetLevelSizeAndAlignVsDependentLevel"
@@ -1392,7 +1392,7 @@
         "DRLGPRESET_InitDrlgMapPopLocations",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

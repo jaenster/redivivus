@@ -49,7 +49,7 @@
       "calledFunctions": [
         "RENDERER_GLIDE_GenerateDebugFont",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory"
       ],

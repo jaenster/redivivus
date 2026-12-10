@@ -112,15 +112,15 @@ static_assert(sizeof(D2SaveFileHeaderStrc) == 0x14F, "the .d2s header is 0x14F b
 namespace Fog::Save {
 
 // Function declarations
-DWORD __stdcall CalculateChecksum(uint8_t * pSaveFile, int32_t nSize);
+DWORD __stdcall CalcChecksum(uint8_t * pSaveFile, int32_t nSize);
 // Computes the .d2s save-file checksum-style accumulator over nSize bytes at pbData: sums gnGameSaveDataVersion[byte] for each input byte (the global is a 256-entry weight/lookup table indexed by byte value, not a literal version int). Returns the accumulated int. __stdcall. Used to validate/seed integrity of save data blocks.
-int32_t __stdcall SAVE_CalculateChecksum(uint8_t * pbData, int32_t nSize);
-int __stdcall SAVEFILE_ReadEncodedInt14Bit(uint8_t * pBuffer);
-void __stdcall SAVEFILE_WriteEncodedInt14Bit(uint8_t * pBuffer, uint32_t nValue);
+int32_t __stdcall CalcChecksum2(uint8_t * pbData, int32_t nSize);
+int __stdcall ReadEncodedInt14Bit(uint8_t * pBuffer);
+void __stdcall WriteEncodedInt14Bit(uint8_t * pBuffer, uint32_t nValue);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-int __stdcall SAVEFILE_ReadEncodedInt32Bit(uint8_t * pBuffer);
-uint32_t __stdcall FOG_ParseStringValue(char * szText, uint32_t nNumber);
+int __stdcall ReadEncodedInt32Bit(uint8_t * pBuffer);
+uint32_t __stdcall ParseStringValue(char * szText, uint32_t nNumber);
 #endif // D2_MODULE_Fog
 
 } // namespace Fog::Save

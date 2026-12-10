@@ -22,7 +22,7 @@
         "TXT_Gems_GetLine",
         "ITEM_GetItemsTxt_bGemApplyType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckItemFlag",
         "GetEquipedWeapon",
@@ -707,7 +707,7 @@
         "UpdateFrame",
         "GFX_AddOverlayToUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1228,7 +1228,7 @@
         "INVENTORY_GetHandItem",
         "ITEM_SetItemOnHand",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1280,7 +1280,7 @@
       "calledFunctions": [
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetStatsByState",
         "SetState",
@@ -1448,7 +1448,7 @@
         "RemoveObjectFromServerObjectTable",
         "ITEM_CreateItemFromBodyPacket",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "STATLIST_SetUnitStat",
         "INVENTORY_SetCursorItem",
@@ -1499,7 +1499,7 @@
         "STATLIST_RemoveFromOwnerAndRecalc",
         "ITEM_RecalcAllEquippedItems_EBX",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeRecursiveInventorysWithChilds"
       ],
@@ -1530,7 +1530,7 @@
       "calledFunctions": [
         "ITEM_DropItemToGroundWithMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindRoom",
         "ITEM_SetAnimModeAndPlace",
@@ -1586,7 +1586,7 @@
         "ExtractItemDetails",
         "ITEM_CreateItemFromGroundPacket",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_RemoveUninterruptableState",
         "CheckItemFlag",
@@ -1628,7 +1628,7 @@
         "ITEM_SetItemOnHand",
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1672,7 +1672,7 @@
         "ITEM_SetAnimModeAndPlace",
         "ITEM_SetItemData_ePage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1724,7 +1724,7 @@
         "ITEM_CreateItemFromGroundPacket",
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1759,7 +1759,7 @@
         "SetXForStaticUnit",
         "SetYForStaticUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PutItemInInventory",
         "GetYPos",
@@ -1880,7 +1880,7 @@
         "UNITS_FindClientSideUnit",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INVENTORY_RemoveItem",
         "ITEM_GetContainingInventoryPage",
@@ -2021,7 +2021,7 @@
         "ITEM_RecalcAllEquippedItems_EBX",
         "UI_SendMouseMoveMessage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2057,7 +2057,7 @@
         "GetPlayerUnit_UI",
         "UNITS_FindClientSideUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INVENTORY_GetItemByGridOffset",
         "IfPlayer",
@@ -2132,7 +2132,7 @@
         "UI_SendMouseMoveMessage",
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2192,7 +2192,7 @@
         "ITEM_SetItemOnHand",
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2275,7 +2275,7 @@
         "UI_SendMouseMoveMessage",
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2348,7 +2348,7 @@
         "ITEM_SetItemOnHand",
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2452,7 +2452,7 @@
         "UI_SendMouseMoveMessage",
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2508,7 +2508,7 @@
         "ITEM_SetItemOnHand",
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2597,7 +2597,7 @@
         "ITEM_RemoveUninterruptableState",
         "NPCMENU_OnItemPutInBelt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2647,7 +2647,7 @@
         "ITEM_RemoveUninterruptableState",
         "RemoveObjectFromServerObjectTable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2680,7 +2680,7 @@
         "ITEM_HandleSwapBeltNewItem",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_FindClientSideUnit",
         "ITEM_SetAnimModeAndPlace",
@@ -2741,7 +2741,7 @@
         "ITEM_SetItemOnHand",
         "ITEM_RemoveUninterruptableState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2869,7 +2869,7 @@
         "ITEM_SetItemOnHand",
         "ITEM_RecalcAllEquippedItems_EBX",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2907,7 +2907,7 @@
         "ITEM_SetAnimModeAndPlace",
         "ITEM_SetItemData_ePage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PutItemInInventory",
         "ITEMFLAG_CheckFlag",
@@ -2950,7 +2950,7 @@
         "GetPlayerUnit_UI",
         "UNITS_FindClientSideUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INVENTORY_RemoveItem",
         "CLIENT_CheckExpansion",
@@ -3043,7 +3043,7 @@
         "PANEL_SetBeltSlotHasItem",
         "PANEL_ClearBeltSlotHover",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetXForStaticUnit",
         "SetYForStaticUnit",

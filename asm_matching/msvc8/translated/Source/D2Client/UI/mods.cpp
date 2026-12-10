@@ -187,44 +187,44 @@ void __fastcall SKILLDESC_FormatItemStatLine(D2UnitStrc * pUnit, uint16_t * wszT
       wszStatValueStr[8] = 0;
       wszStatValueStr[9] = 0;
       Storm::Source::SSTR::SStrPrintf(szTempBuf, 10, "%i", nStatValue);
-      D2Lang::UTF8_ConvertToWideChar(wszStatValueStr, szTempBuf, 9);
+      D2Lang::toUnicode(wszStatValueStr, szTempBuf, 9);
 
       if (nStatValue > 0) {
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wString1, pInitDst);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wString1, wszStatValueStr);
+        D2Lang::Unicode::UNISYS::strcpy(wString1, pInitDst);
+        D2Lang::Unicode::UNISYS::toUnicode(wString1, wszStatValueStr);
       } else {
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wString1, wszStatValueStr);
+        D2Lang::Unicode::UNISYS::strcpy(wString1, wszStatValueStr);
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wString2, wString1);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wString2, wszText2);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wString2, wszToSeparator);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wString2, wszText2);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wString2, wszStatName);
+      D2Lang::Unicode::UNISYS::strcpy(wString2, wString1);
+      D2Lang::Unicode::UNISYS::toUnicode(wString2, wszText2);
+      D2Lang::Unicode::UNISYS::toUnicode(wString2, wszToSeparator);
+      D2Lang::Unicode::UNISYS::toUnicode(wString2, wszText2);
+      D2Lang::Unicode::UNISYS::toUnicode(wString2, wszStatName);
 
       if (nParam2 == 0x6b) {
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wString2, wszText2);
+        D2Lang::Unicode::UNISYS::toUnicode(wString2, wszText2);
         int nCharClass = 7;
         if (D2Common::Skills::SKILLS_GetCharClassFromSkillId_Validated(nSkillId, &nCharClass)) {
           if (nCharClass < 0 || nCharClass >= 7) {
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wString2, wszMinus);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wString2);
+            D2Lang::Unicode::UNISYS::toUnicode(wString2, wszMinus);
+            D2Lang::Unicode::UNISYS::toUnicode(wszText, wString2);
             return;
           }
 
           D2CharStatsTxt* pCharStatsTxt = nCharClass < D2Common::ITEMS::Items::sgptDataTable->nTxtCharStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtCharStats + nCharClass : nullptr;
           if (!pCharStatsTxt) {
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wString2, wszMinus);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wString2);
+            D2Lang::Unicode::UNISYS::toUnicode(wString2, wszMinus);
+            D2Lang::Unicode::UNISYS::toUnicode(wszText, wString2);
             return;
           }
 
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wString2, D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrClassOnly));
+          D2Lang::Unicode::UNISYS::toUnicode(wString2, D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrClassOnly));
         }
       }
 
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wString2, wszMinus);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wString2);
+      D2Lang::Unicode::UNISYS::toUnicode(wString2, wszMinus);
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, wString2);
     }
 }
 
@@ -255,15 +255,15 @@ void __fastcall DamageToUndeadText(D2UnitStrc * pUnit, short * pwszOutputBuffer,
     wszPercentValue[8] = 0;
     wszPercentValue[9] = 0;
     Storm::Source::SSTR::SStrPrintf(szPercentBuffer, 10, "%i", 0x32);
-    D2Lang::UTF8_ConvertToWideChar(wszPercentValue, szPercentBuffer, 9);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszPlus);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszPercentValue);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszText2_00);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszText2);
+    D2Lang::toUnicode(wszPercentValue, szPercentBuffer, 9);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPlus);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPercentValue);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszText2_00);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszText2);
     wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xde2);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszPlus);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszMinus);
-    D2Lang::Unicode::UNISYS::AppendToBuffer((uint16_t*)pwszOutputBuffer, wszTooltipLine);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszPlus);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltipLine, wszMinus);
+    D2Lang::Unicode::UNISYS::toUnicode((uint16_t*)pwszOutputBuffer, wszTooltipLine);
 }
 
 static void __stdcall SKILLDESC_BuildStatListDesc(D2UnitStrc * pUnit, D2StatListExStrc * pStatList, int * pnStatValues) {
@@ -1054,7 +1054,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
     wszNumber[7] = L'\0';
     wszNumber[8] = L'\0';
     wszNumber[9] = L'\0';
-    D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 9);
+    D2Lang::toUnicode(wszNumber, szNumber, 9);
 
     uint16_t* wszPercent = D2Lang::StrTable::strtable::GetLocaleString(0xfa1);
     uint16_t* wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
@@ -1066,25 +1066,25 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
       case 12:
       {
         uint16_t wszValue[256];
-        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wszValue[0] = L'\0';
         if (nGroupValue > 0) {
           if (nDescFunc != 12 || nGroupValue > 1) {
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValue, wszPlus);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszValue, wszNumber);
+            D2Lang::Unicode::UNISYS::strcpy(wszValue, wszPlus);
+            D2Lang::Unicode::UNISYS::toUnicode(wszValue, wszNumber);
           }
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValue, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszValue, wszNumber);
         }
 
         if (nDescVal == 1) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszValue);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszValue);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszValue);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszValue);
         }
         break;
       }
@@ -1092,99 +1092,99 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
       case 8:
         if (nDescVal == 1) {
           if (nGroupValue >= 0) {
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszPlus);
+            D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszPlus);
           } else {
             *wszOutputBuffer = L'\0';
           }
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
           if (nGroupValue >= 0) {
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPlus);
+            D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPlus);
           }
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
         }
         break;
       case 20:
       case 21:
         nGroupValue = -nGroupValue;
         Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nGroupValue);
-        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 9);
+        D2Lang::toUnicode(wszNumber, szNumber, 9);
         if (nDescVal == 1) {
           if (nGroupValue >= 0) {
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszPlus);
+            D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszPlus);
           } else {
             *wszOutputBuffer = L'\0';
           }
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
           if (nGroupValue >= 0) {
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPlus);
+            D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPlus);
           }
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
         }
         break;
       case 2:
       case 7:
         if (nDescVal == 1) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
         }
         break;
       case 3:
       case 9:
         if (nDescVal == 1) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
         }
         break;
       case 5:
       case 10:
         Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nGroupValue * 100 / 128);
-        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 9);
+        D2Lang::toUnicode(wszNumber, szNumber, 9);
         if (nDescVal == 1) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
         }
         break;
       case 11:
@@ -1192,26 +1192,26 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           const int nRate = 2500 / nGroupValue;
           if (nRate <= 30) {
             uint16_t* wszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x52f9);
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszOutputBuffer, wszFormat, 1);
+            D2Lang::Unicode::UNISYS::sprintf(0x80, wszOutputBuffer, wszFormat, 1);
           } else {
             uint16_t* wszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x52fa);
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszOutputBuffer, wszFormat, 1, (nRate + 12) / 25);
+            D2Lang::Unicode::UNISYS::sprintf(0x80, wszOutputBuffer, wszFormat, 1, (nRate + 12) / 25);
           }
         } else {
           uint16_t* wszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x52f9);
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszOutputBuffer, wszFormat, 25);
+          D2Lang::Unicode::UNISYS::sprintf(0x80, wszOutputBuffer, wszFormat, 25);
         }
         break;
       case 13:
       {
         uint16_t wszValue[256];
-        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wszValue[0] = L'\0';
         if (nGroupValue > 0) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValue, wszPlus);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszValue, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszValue, wszPlus);
+          D2Lang::Unicode::UNISYS::toUnicode(wszValue, wszNumber);
         } else if (nGroupValue < 0) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValue, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszValue, wszNumber);
         } else {
           return 0;
         }
@@ -1223,13 +1223,13 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
 
         uint16_t* wszAllSkills = D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrAllSkills);
         if (nDescVal == 1) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszValue);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszAllSkills);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszValue);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszAllSkills);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszAllSkills);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszValue);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszAllSkills);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszValue);
         }
         break;
       }
@@ -1244,9 +1244,9 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           return 0;
         }
 
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString((&pCharStatsTxt->StrSkillTab1)[nSkillTab]), nGroupValue);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrClassOnly));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString((&pCharStatsTxt->StrSkillTab1)[nSkillTab]), nGroupValue);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrClassOnly));
         break;
       }
       case 15:
@@ -1257,9 +1257,9 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           return 0;
         }
 
-        // The 0 fills the argument slot UNICODE_FormatWideString consumes for the %% in the descstr: the formatter
+        // The 0 fills the argument slot sprintf consumes for the %% in the descstr: the formatter
         // advances one argument per conversion, %% included. 1.14d pushes seven dwords here (ADD ESP,0x1c).
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pStatCostLine->descstrpos), nGroupValue, 0, nSkillLevel, D2Lang::StrTable::strtable::GetLocaleString(SKILLDESC_GetStatNameString(nSkillId, 0)));
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pStatCostLine->descstrpos), nGroupValue, 0, nSkillLevel, D2Lang::StrTable::strtable::GetLocaleString(SKILLDESC_GetStatNameString(nSkillId, 0)));
         break;
       }
       case 16:
@@ -1269,14 +1269,14 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           return 0;
         }
 
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszOutputBuffer, wszText, nGroupValue, wszSkillName);
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, wszText, nGroupValue, wszSkillName);
         break;
       }
       case 17:
       case 18:
       {
         uint16_t wszValue[256];
-        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wszValue[0] = L'\0';
         uint32_t nPeriodOfDay = 0;
         int32_t nBaseTime = 0;
@@ -1293,58 +1293,58 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
 
         const int nPeriod = (int)nPeriodOfDay > 0 ? (int)nPeriodOfDay : 0;
         nPeriodOfDay = nPeriod < 3 ? nPeriod : 3;
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(gaMonsterBoss_Flags_Lo[nPeriodOfDay]));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(gaMonsterBoss_Flags_Lo[nPeriodOfDay]));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9e));
 
         Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nAmount);
-        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 9);
+        D2Lang::toUnicode(wszNumber, szNumber, 9);
         if (nAmount >= 0) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValue, wszPlus);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszValue, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszValue, wszPlus);
+          D2Lang::Unicode::UNISYS::toUnicode(wszValue, wszNumber);
         } else if (nGroupValue < 0) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValue, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszValue, wszNumber);
         }
 
         if (nDescFunc == 18) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszValue, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszValue, wszPercent);
         }
 
         if (nDescVal == 1) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszValue);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszValue);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszValue);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszValue);
         }
         break;
       }
       case 19:
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszOutputBuffer, wszText, nGroupValue);
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszOutputBuffer, wszText, nGroupValue);
         break;
       case 22:
       {
         if (nDescVal == 1) {
           if (nGroupValue >= 0) {
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszPlus);
+            D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszPlus);
           } else {
             *wszOutputBuffer = L'\0';
           }
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
           if (nGroupValue >= 0) {
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPlus);
+            D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPlus);
           }
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
         }
 
         D2MonTypeTxt* pMonTypeTxt = GetMonTypeLine(nStatParam);
@@ -1352,9 +1352,9 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           break;
         }
 
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pMonTypeTxt->strplur));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pMonTypeTxt->strplur));
         break;
       }
       case 23:
@@ -1365,21 +1365,21 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
         }
 
         if (nDescVal == 1) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPercent);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPercent);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
         }
 
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr));
         break;
       }
       case 24:
@@ -1392,42 +1392,42 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
         }
 
         uint16_t wszValue[256];
-        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wszValue[0] = L'\0';
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x5301));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x5301));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
         Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nSkillLevel);
-        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSkillName);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszValue, wszText, nGroupValue & 0xff, nGroupValue >> 8);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszValue);
+        D2Lang::toUnicode(wszNumber, szNumber, 9);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSkillName);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::sprintf(0x80, wszValue, wszText, nGroupValue & 0xff, nGroupValue >> 8);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszValue);
         break;
       }
       case 25:
       case 26:
       {
         uint16_t wszValue[256];
-        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         nGroupValue = -nGroupValue;
         wszValue[0] = L'\0';
         if (nGroupValue > 0) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValue, wszPlus);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszValue, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszValue, wszPlus);
+          D2Lang::Unicode::UNISYS::toUnicode(wszValue, wszNumber);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValue, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszValue, wszNumber);
         }
 
         if (nDescVal == 1) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszValue);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszValue);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText);
         } else if (nDescVal == 2) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszText);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszValue);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszValue);
         }
         break;
       }
@@ -1454,16 +1454,16 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
         }
 
         if (nGroupValue > 0) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPlus);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPlus);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszNumber);
         }
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszTo);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSkillName);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszTo);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSkillName);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
 
         uSkillSlot.nCharClass = 7;
         if (!D2Common::Skills::SKILLS_GetCharClassFromSkillId_Validated(nStatParam, &uSkillSlot.nCharClass)) {
@@ -1478,7 +1478,7 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
           break;
         }
 
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrClassOnly));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(pCharStatsTxt->StrClassOnly));
         break;
       }
       case 28:
@@ -1513,17 +1513,17 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
         }
 
         Storm::Source::SSTR::SStrPrintf(szNumber, 10, "%i", nGroupValue);
-        D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 9);
+        D2Lang::toUnicode(wszNumber, szNumber, 9);
         if (nGroupValue > 0) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszPlus);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszPlus);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNumber);
         } else {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOutputBuffer, wszNumber);
+          D2Lang::Unicode::UNISYS::strcpy(wszOutputBuffer, wszNumber);
         }
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, uSkillSlot.wszTo);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSkillName);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, uSkillSlot.wszTo);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSkillName);
         break;
       }
       }
@@ -1533,12 +1533,12 @@ static BOOL __stdcall ItemStatCost_DescFunc_DGrpFunc(D2UnitStrc * pUnit, D2StatL
 
     if (nDescFunc >= 6 && (nDescFunc <= 10 || nDescFunc == 21)) {
       if (wDescStr2 != 0x1506) {
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(wDescStr2));
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, D2Lang::StrTable::strtable::GetLocaleString(wDescStr2));
       } else {
         uint16_t* wszDescStr2 = D2Lang::StrTable::strtable::GetLocaleString(0x2b53);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszDescStr2);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszDescStr2);
       }
     }
 
@@ -1576,9 +1576,9 @@ static int __stdcall SKILLDESC_BuildStatDescription(eD2UnitStat eUnitStat, uint1
           return 0;
         }
         if (apnStatValues[0x18] >= apnStatValues[0x19]) {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1c), apnStatValues[0x19]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1c), apnStatValues[0x19]);
         } else {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1d), apnStatValues[0x18], apnStatValues[0x19]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1d), apnStatValues[0x18], apnStatValues[0x19]);
         }
         bAppend = 1;
         break;
@@ -1587,9 +1587,9 @@ static int __stdcall SKILLDESC_BuildStatDescription(eD2UnitStat eUnitStat, uint1
           return 0;
         }
         if (apnStatValues[0xc] >= apnStatValues[0xd]) {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1e), apnStatValues[0xd]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1e), apnStatValues[0xd]);
         } else {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1f), apnStatValues[0xc], apnStatValues[0xd]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe1f), apnStatValues[0xc], apnStatValues[0xd]);
         }
         bAppend = 1;
         break;
@@ -1598,9 +1598,9 @@ static int __stdcall SKILLDESC_BuildStatDescription(eD2UnitStat eUnitStat, uint1
           return 0;
         }
         if (apnStatValues[0x12] >= apnStatValues[0x13]) {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe20), apnStatValues[0x13]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe20), apnStatValues[0x13]);
         } else {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe21), apnStatValues[0x12], apnStatValues[0x13]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe21), apnStatValues[0x12], apnStatValues[0x13]);
         }
         bAppend = 1;
         break;
@@ -1609,9 +1609,9 @@ static int __stdcall SKILLDESC_BuildStatDescription(eD2UnitStat eUnitStat, uint1
           return 0;
         }
         if (apnStatValues[0x24] >= apnStatValues[0x25]) {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe22), apnStatValues[0x25]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe22), apnStatValues[0x25]);
         } else {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe23), apnStatValues[0x24], apnStatValues[0x25]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe23), apnStatValues[0x24], apnStatValues[0x25]);
         }
         bAppend = 1;
         break;
@@ -1626,9 +1626,9 @@ static int __stdcall SKILLDESC_BuildStatDescription(eD2UnitStat eUnitStat, uint1
         apnStatValues[0x1e] = apnStatValues[0x1e] * apnStatValues[0x20] + 0x80 >> 8;
         apnStatValues[0x1f] = apnStatValues[0x1f] * apnStatValues[0x20] + 0x80 >> 8;
         if (apnStatValues[0x1e] >= apnStatValues[0x1f]) {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe24), apnStatValues[0x1f], apnStatValues[0x20] / 25);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe24), apnStatValues[0x1f], apnStatValues[0x20] / 25);
         } else {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe25), apnStatValues[0x1e], apnStatValues[0x1f], apnStatValues[0x20] / 25);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe25), apnStatValues[0x1e], apnStatValues[0x1f], apnStatValues[0x20] / 25);
         }
         bAppend = 1;
         break;
@@ -1650,7 +1650,7 @@ static int __stdcall SKILLDESC_BuildStatDescription(eD2UnitStat eUnitStat, uint1
             return 0;
           }
           apnStatValues[5] = 1;
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe27), apnStatValues[0], apnStatValues[1]);
+          D2Lang::Unicode::UNISYS::sprintf(0x100, wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xe27), apnStatValues[0], apnStatValues[1]);
         }
         bAppend = 1;
         break;
@@ -1659,26 +1659,26 @@ static int __stdcall SKILLDESC_BuildStatDescription(eD2UnitStat eUnitStat, uint1
         uint16_t* wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
         uint16_t* wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
         uint16_t wszValue[10];
-        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszValue, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szValue[12];
         Storm::Source::SSTR::SStrPrintf(szValue, 10, "%i", apnStatValues[6]);
-        D2Lang::UTF8_ConvertToWideChar(wszValue, szValue, 9);
+        D2Lang::toUnicode(wszValue, szValue, 9);
         if (!apnStatValues[10]) {
           return 0;
         }
 
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine, wszPlus);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszValue);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszPercent);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszSpace);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0x2727));
+        D2Lang::Unicode::UNISYS::strcpy(wszLine, wszPlus);
+        D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszValue);
+        D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszPercent);
+        D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszSpace);
+        D2Lang::Unicode::UNISYS::toUnicode(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0x2727));
         bAppend = 1;
         break;
       }
     }
 
     if (bAppend) {
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszLine);
+      D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszLine);
     }
 
     return bAppend;
@@ -1743,29 +1743,29 @@ static void __stdcall SKILLDESC_BuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_
             uint16_t* const wszValueStr = (uint16_t*)wszValueStrBuf;
             char szValueBuffer[10];
             Storm::Source::SSTR::SStrPrintf(szValueBuffer, 10, "%i", nStatValue);
-            D2Lang::UTF8_ConvertToWideChar(wszValueStr, szValueBuffer, 9);
+            D2Lang::toUnicode(wszValueStr, szValueBuffer, 9);
             switch (pnStatData->nDescFunc) {
               case 1:
                 if (nStatValue > 0) {
-                  D2Lang::Unicode::UNISYS::STRING_CopyWideString((uint16_t*)sText.wszValueFormatted, sLocals.wszPlus);
-                  D2Lang::Unicode::UNISYS::AppendToBuffer((uint16_t*)sText.wszValueFormatted, wszValueStr);
+                  D2Lang::Unicode::UNISYS::strcpy((uint16_t*)sText.wszValueFormatted, sLocals.wszPlus);
+                  D2Lang::Unicode::UNISYS::toUnicode((uint16_t*)sText.wszValueFormatted, wszValueStr);
                 } else {
-                  D2Lang::Unicode::UNISYS::STRING_CopyWideString((uint16_t*)sText.wszValueFormatted, wszValueStr);
+                  D2Lang::Unicode::UNISYS::strcpy((uint16_t*)sText.wszValueFormatted, wszValueStr);
                 }
 
                 if (*(int*)((char*)pnStatData + sLocals.nTableDelta) == 2) {
-                  D2Lang::Unicode::UNISYS::STRING_CopyWideString((uint16_t*)sText.wszTooltipLine, wszSkillName);
-                  D2Lang::Unicode::UNISYS::AppendToBuffer((uint16_t*)sText.wszTooltipLine, sLocals.wszSpace);
-                  D2Lang::Unicode::UNISYS::AppendToBuffer((uint16_t*)sText.wszTooltipLine, (uint16_t*)sText.wszValueFormatted);
-                  D2Lang::Unicode::UNISYS::AppendToBuffer((uint16_t*)sText.wszTooltipLine, sLocals.wszNewline);
-                  D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, (uint16_t*)sText.wszTooltipLine);
+                  D2Lang::Unicode::UNISYS::strcpy((uint16_t*)sText.wszTooltipLine, wszSkillName);
+                  D2Lang::Unicode::UNISYS::toUnicode((uint16_t*)sText.wszTooltipLine, sLocals.wszSpace);
+                  D2Lang::Unicode::UNISYS::toUnicode((uint16_t*)sText.wszTooltipLine, (uint16_t*)sText.wszValueFormatted);
+                  D2Lang::Unicode::UNISYS::toUnicode((uint16_t*)sText.wszTooltipLine, sLocals.wszNewline);
+                  D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, (uint16_t*)sText.wszTooltipLine);
                 } else {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13d);
+                  Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13d);
                   exit(-1);
                 }
                 break;
               default:
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
+                Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
                 exit(-1);
             }
           }
@@ -1824,7 +1824,7 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
     uint16_t* const wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
     if (bIncludeUndeadDamage && D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Blunt) && !D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undeaddamage_percent, 0)) {
       DamageToUndeadText(pUnit, (short*)wszTempBuffer, 0x80);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszTempBuffer);
+      D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszTempBuffer);
     }
 
     SKILLDESC_BuildStatListDesc(pUnit, pStatListNew, anStatValues);
@@ -1865,15 +1865,15 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
         }
 
         if (bAppendNewline) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszDescLine, wszNewline);
+          D2Lang::Unicode::UNISYS::toUnicode(wszDescLine, wszNewline);
         }
         if (bHasLine && !bAppendNewline) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText2);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText2);
         }
 
         bHasLine = TRUE;
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszDescLine);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszDescLine);
       }
     }
 
@@ -1884,13 +1884,13 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
       if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0) <= 0 && !D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pUnit)) {
         uint16_t* const wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x52f8);
         if (bHasLine && !bAppendNewline) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText2);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszText2);
         }
 
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszLocaleStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszLocaleStr);
         if (bAppendNewline) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNewline);
+          D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNewline);
         }
       }
     }
@@ -1908,13 +1908,13 @@ void __fastcall SKILLDESC_AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszO
     wszStatBuffer[0] = 0;
     SKILLDESC_BuildStatBuffDesc(pUnit, wszStatBuffer, _countof(wszStatBuffer), 1, STATE_none, STATE_runeword, 0x40, bAppendNewline);
     if (!wszPrefixText) {
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
+      D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszStatBuffer);
       return;
     }
 
-    const int32_t nStatBufferLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszStatBuffer);
+    const int32_t nStatBufferLen = D2Lang::Unicode::UNISYS::strlen(wszStatBuffer);
     if (!nStatBufferLen) {
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
+      D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszStatBuffer);
       return;
     }
 
@@ -1927,23 +1927,23 @@ void __fastcall SKILLDESC_AppendStatBuffText(D2UnitStrc * pUnit, uint16_t * wszO
     }
 
     if (nLineBreak <= 0) {
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPrefixText);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
+      D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPrefixText);
+      D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszStatBuffer);
       return;
     }
 
     uint16_t* wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     uint16_t* wszComma = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
     wszStatBuffer[nLineBreak] = 0;
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszStatBuffer);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNewline);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszPrefixText);
+    D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszStatBuffer);
+    D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNewline);
+    D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszPrefixText);
     if (wszStatBuffer[nStatBufferLen - 1] == L'\n') {
       wszStatBuffer[nStatBufferLen - 1] = 0;
     }
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, &wszStatBuffer[nLineBreak + 1]);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszComma);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNewline);
+    D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, &wszStatBuffer[nLineBreak + 1]);
+    D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszComma);
+    D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszNewline);
 }
 
 // 1.14d mac: 000c4f44
@@ -2056,7 +2056,7 @@ void __fastcall SKILLDESC_FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * 
 
     wszStatDescBuf[0] = L'\0';
     SKILLDESC_AppendStatBuffText(pUnit, wszStatDescBuf, nMaxBufferSize, 1, wszText2);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText1, wszStatDescBuf);
+    D2Lang::Unicode::UNISYS::toUnicode(wszText1, wszStatDescBuf);
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatListByStateOrFlagsIfNotExists(pUnit, STATE_none, 0x40);
     if (pStatList) {
@@ -2064,9 +2064,9 @@ void __fastcall SKILLDESC_FormatMagicPrefixDesc(D2UnitStrc * pUnit, D2GemsTxt * 
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
     }
 
-    uint16_t* pLastChar = &wszText1[D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText1) - 1];
+    uint16_t* pLastChar = &wszText1[D2Lang::Unicode::UNISYS::strlen(wszText1) - 1];
     if (*pLastChar == L'\n') {
-      wszText1[D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText1) - 1] = L'\0';
+      wszText1[D2Lang::Unicode::UNISYS::strlen(wszText1) - 1] = L'\0';
     }
 }
 
@@ -2081,9 +2081,9 @@ void __fastcall SKILLDESC_FormatMagicSuffixDesc(D2UnitStrc * pUnit, D2GemsTxt * 
       D2Common::Stats::StatsEx::FreeStatList(&pStatList->sStatList);
     }
 
-    uint16_t* pLastChar = &wszText1[D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText1) - 1];
+    uint16_t* pLastChar = &wszText1[D2Lang::Unicode::UNISYS::strlen(wszText1) - 1];
     if (*pLastChar == L'\n') {
-      wszText1[D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText1) - 1] = L'\0';
+      wszText1[D2Lang::Unicode::UNISYS::strlen(wszText1) - 1] = L'\0';
     }
 }
 
@@ -2099,7 +2099,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
 
     uint32_t bIsSocketFiller = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_SocketFiller);
     if (!bIsSocketFiller) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21a);
       exit(-1);
     } else {
       D2ItemsTxt* pItemsTxtLine;
@@ -2111,7 +2111,7 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
 
       pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(bIsSocketFiller);
       if (!pItemsTxtLine) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21c);
         exit(-1);
       }
 
@@ -2120,41 +2120,41 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
       if (bIsSocketFiller) {
         pGemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxtLine->dwGemOffset);
         if (!pGemsTxtLine) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x223);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x223);
           exit(-1);
         }
 
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b42);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         SKILLDESC_FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 2, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b41);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         SKILLDESC_FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b44);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         SKILLDESC_FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b43);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         SKILLDESC_FormatMagicSuffixDesc(pUnit, pGemsTxtLine, 0, wszText, nMaxBufferSize, wszAffixLine);
       } else {
         bIsSocketFiller = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Rune);
@@ -2164,48 +2164,48 @@ void __fastcall SKILLDESC_BuildMagicAffixDesc(D2UnitStrc * pUnit, uint16_t * wsz
 
         pGemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Gems_GetLine(pItemsTxtLine->dwGemOffset);
         if (!pGemsTxtLine) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
           exit(-1);
         }
 
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b42);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         SKILLDESC_FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 2, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b41);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         SKILLDESC_FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b44);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         SKILLDESC_FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 1, wszText, nMaxBufferSize, wszAffixLine);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
         wszAffixLine[0] = L'\0';
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0x2b43);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszAffixLine, wszLocalStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszAffixLine, wszLocalStr);
         SKILLDESC_FormatMagicPrefixDesc(pUnit, pGemsTxtLine, 0, wszText, nMaxBufferSize, wszAffixLine);
       }
 
       wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
       wszLocalStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLocalStr);
+      D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLocalStr);
       return;
     }
 }

@@ -105,7 +105,7 @@
       "calledFunctions": [
         "PATH_FindAlternateAroundObstacle",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGPATH_GetDirectionTripletPacked",
         "CheckCollision_BlockPlayer_Type",
@@ -784,7 +784,7 @@
       "calledFunctions": [
         "PATH_SetNewDirection",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -847,7 +847,7 @@
       "calledFunctions": [
         "GetXPos",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -875,7 +875,7 @@
       "calledFunctions": [
         "GetYPos",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -903,7 +903,7 @@
       "calledFunctions": [
         "GetPrecisionX",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -931,7 +931,7 @@
       "calledFunctions": [
         "GetPrecisionY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1577,7 +1577,7 @@
       "calledFunctions": [
         "GetTargetTypeAndGUID",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1753,7 +1753,7 @@
       "calledFunctions": [
         "PATH_SetPathType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1786,7 +1786,7 @@
       "calledFunctions": [
         "PATH_RestoreVelocityAndPathType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PATH_SetPathType"
       ],
@@ -1998,7 +1998,7 @@
       "calledFunctions": [
         "SetIdaStarVariable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2031,7 +2031,7 @@
       "calledFunctions": [
         "GetInitCoords",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2064,7 +2064,7 @@
       "calledFunctions": [
         "GetLastInitCoordX",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2092,7 +2092,7 @@
       "calledFunctions": [
         "GetLastInitCoordY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2260,7 +2260,7 @@
       "calledFunctions": [
         "SetDistanceWithChecks",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2401,7 +2401,7 @@
       "calledFunctions": [
         "PATH_SetOrClearFlag0x2000",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2434,7 +2434,7 @@
       "calledFunctions": [
         "PATH_PeriodicPathRecalc",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PATH_HasReachedTarget",
         "GetTargetUnit",
@@ -2647,7 +2647,7 @@
         "PATH_CalculateMissilePath",
         "PATH_BuildDirectPathToTarget",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGPATH_BuildCircularPathPoints",
         "DRLGPATH_BuildRandomizedPathPoints"
@@ -2687,7 +2687,7 @@
         "DRLGPATH_ApplyMissileOffset",
         "IsDoor",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckIfObjectOrientationIs1"
       ],
@@ -2726,7 +2726,7 @@
         "PATH_CanMonsterPathInArea",
         "PATH_CalculatePath",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PATH_CalculateMissilePath",
         "GetXPosFromDynamicPathUnit",
@@ -2816,7 +2816,7 @@
         "TXT_MonStats_GetBaseId",
         "PATH_GetMoveTestCollisionMaskFromMonStats",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PATH_AddUnitCollision",
         "DRLGROOM_AddUnitToRoom",
@@ -2973,7 +2973,7 @@
       "calledFunctions": [
         "PATH_RestoreMonsterCollision",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetUnitSizeX",
         "GetInteractSize",

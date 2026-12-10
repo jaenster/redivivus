@@ -1041,7 +1041,7 @@ int __stdcall SetArchivePriority(D2ArchiveStrc * pArchive, int32_t bDecrement) {
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
 // BuildDefaultOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
 // and by SFileDdaBeginEx. Nothing in D2GFX or any other graphics code touches it, so the old
-// D2GFX_ name was a straight misattribution. (2) Its single caller SFILE_InitializeFileSystem is the
+// D2GFX_ name was a straight misattribution. (2) Its single caller InitFileSystem is the
 // Storm bootstrap and issues four consecutive SFile API calls: SFileSetBasePath(".\\"), this function
 // with a plain BOOL, SFileSetIoErrorMode(0, NULL), and the seek-optimization switch. Three of the four
 // were already bound; the two unassigned SFile Enable* names on the 337 list are exactly the two
@@ -4488,7 +4488,7 @@ static void SetRequestUrgentByBuffer(void * pReadBuffer, BOOL bUrgent) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_00779068);
 }
 
-// Cancels async request without returning status. Validates handle (sets 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by ASYNCDATA_Free to silently cancel pending I/O during cleanup.
+// Cancels async request without returning status. Validates handle (sets 0x57 if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by Free to silently cancel pending I/O during cleanup.
 // 1.14d mac: 00012264
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle) {
     D2_CHECKS_BEGIN;

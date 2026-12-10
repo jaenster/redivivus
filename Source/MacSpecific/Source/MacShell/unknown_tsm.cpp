@@ -29,9 +29,9 @@
 typedef int BOOL;
 namespace D2Lang::StrTable::strtable {
 // 1.14d mac: 002b98b1
-uint32_t MISC_GetLanguageCode(void);
+uint32_t GetLanguageCode(void);
 }
-using D2Lang::StrTable::strtable::MISC_GetLanguageCode;
+using D2Lang::StrTable::strtable::GetLanguageCode;
 void MAC_DeactivateTSMDocument(void);
 void MAC_ActivateTSMDocument(void);
 void MAC_ShutdownTSM(void);
@@ -49,7 +49,7 @@ void FUN_0019dd07(void) {
 // 1.14d mac: 0019dd0c
 // How many characters a run of bytes is, a double-byte character counting as one.
 int MAC_CountMultiByteChars(const char* pText, int nBytes) {
-    uint32_t nLanguage = MISC_GetLanguageCode();
+    uint32_t nLanguage = GetLanguageCode();
     short nScript = 3;
     if (nLanguage != 12 && nLanguage != 7) {
         if (nLanguage == 6) {
@@ -220,7 +220,7 @@ void MAC_ConvertTextToUnicode(const char* pSrc, char* wszDest, int nSrcLength, i
     ByteCount nSrcRead;
     TextEncoding nEncoding;
     if (nScript == -0x80) {
-        uint32_t nLanguage = MISC_GetLanguageCode();
+        uint32_t nLanguage = GetLanguageCode();
         nScript = 3;
         if (nLanguage != 12 && nLanguage != 7) {
             if (nLanguage == 6) {
@@ -341,7 +341,7 @@ void MAC_ConvertUnicodeToText(const char* wszSrc, char* szDest, int nSrcChars, i
     ByteCount nSrcRead;
     TextEncoding nEncoding;
     if (nScript == -0x80) {
-        uint32_t nLanguage = MISC_GetLanguageCode();
+        uint32_t nLanguage = GetLanguageCode();
         nScript = 3;
         if (nLanguage != 12 && nLanguage != 7) {
             if (nLanguage == 6) {

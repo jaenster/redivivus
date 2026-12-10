@@ -16,7 +16,7 @@
       "calledFunctions": [
         "GetSaveChecksum",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -44,7 +44,7 @@
       "calledFunctions": [
         "SetSaveChecksum",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -346,7 +346,7 @@
       "calledFunctions": [
         "ITEMMODE_GetItemSkillId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEMS_IsA",
         "GetMagicSuffix",
@@ -386,7 +386,7 @@
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x22_UpdateItemSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -430,7 +430,7 @@
         "ITEMS_IsA",
         "GetSkillByIdAndOwner",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SKILL_GetQuantity",
         "STATLIST_AddUnitStat",
@@ -479,7 +479,7 @@
         "ITEMMODE_ApplyItemToOwner",
         "ITEMMODE_UpdateItemSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -786,7 +786,7 @@
         "ITEMMODE_RemoveItemStates",
         "ITEMMODE_UpdateItemSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1123,7 +1123,7 @@
         "QUEST_OnItemPickedUp",
         "SetupUpdateEvent_AttachEventSound",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1188,7 +1188,7 @@
         "ITEM_DeleteItemAndFreeUnit",
         "INVENTORY_SetCursorItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1245,7 +1245,7 @@
         "ITEM_DeleteItemAndFreeUnit",
         "INVENTORY_SetCursorItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1288,7 +1288,7 @@
       "calledFunctions": [
         "ITEMMODE_GetItemTypeFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEMS_IsA",
         "IsTwoHanded",
@@ -1366,7 +1366,7 @@
         "ITEMMODE_GetItemTypeFlags",
         "ITEMMODE_CheckItemTypeConflict",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1784,7 +1784,7 @@
         "SendRemoveObject",
         "ITEM_DeleteItemAndFreeUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1871,7 +1871,7 @@
         "GetMagicSuffix",
         "TXT_Books_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1909,7 +1909,7 @@
         "SUNIT_GetClient",
         "NET_D2GS_SERVER_Send_0x22_UpdateItemSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1976,7 +1976,7 @@
         "SKILL_SetQuantity",
         "NET_D2GS_SERVER_Send_0x22_UpdateItemSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2047,7 +2047,7 @@
         "NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM",
         "ITEM_DeleteItemAndFreeUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2101,7 +2101,7 @@
         "UpsertToUpdateList",
         "RefreshInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2237,7 +2237,7 @@
         "RefreshInventory",
         "UpsertToUpdateList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2309,7 +2309,7 @@
         "ITEM_SetItemData_ePage",
         "ITEMS_RecalcEquippedItemStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2360,7 +2360,7 @@
         "INVENTORY_OnBeltChanged_NoOp",
         "ITEM_DeleteItemAndFreeUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2501,7 +2501,7 @@
         "NET_D2GS_SERVER_Send_0x3E_UpdateItemStats",
         "ITEMMODE_UpdateBookSkillQuantity",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2622,7 +2622,7 @@
         "NET_D2GS_SERVER_Send_0x3E_UpdateItemStats",
         "ITEMMODE_ConsumeItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3246,7 +3246,7 @@
         "UpsertToUpdateList",
         "RefreshInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3284,7 +3284,7 @@
         "ITEMMODE_HandleItemPickup",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetDifficultyLevels",
         "UNIT_GetModuloFromSeed"
@@ -3345,7 +3345,7 @@
         "ITEMMODE_UnequipItemStats",
         "ITEMS_RecalcEquippedItemStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeRecursiveInventorysWithChilds"
       ],
@@ -3531,7 +3531,7 @@
       "calledFunctions": [
         "ITEMMODE_ValidateInventorySlot",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INVENTORY_FindMatchingScrollBook",
         "ITEM_InsertScrollIntoBook"
@@ -3570,7 +3570,7 @@
       "calledFunctions": [
         "ITEMMODE_CheckInventorySpace",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEMS_IsA",
         "ITEMMODE_ValidateInventorySlot",
@@ -3632,7 +3632,7 @@
         "QUEST_OnItemPickedUp",
         "ITEMS_RecalcEquippedItemStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3799,7 +3799,7 @@
         "CheckItemFlag",
         "UpsertToUpdateList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3880,7 +3880,7 @@
         "ITEMMODE_ValidateWeaponSkills",
         "ITEMS_RecalcEquippedItemStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3931,7 +3931,7 @@
       "calledFunctions": [
         "ITEMMODE_RemoveItemFromBelt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetBeltsLine",
         "GetBeltType",
@@ -4036,7 +4036,7 @@
         "ITEMMODE_ValidateWeaponSkills",
         "ITEMS_RecalcEquippedItemStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4116,7 +4116,7 @@
         "ITEMMODE_ValidateWeaponSkills",
         "ITEMS_RecalcEquippedItemStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4200,7 +4200,7 @@
         "ITEMMODE_ValidateWeaponSkills",
         "ITEMS_RecalcEquippedItemStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4285,7 +4285,7 @@
         "SERVER_SendPacket0x23",
         "GetRightSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4361,7 +4361,7 @@
         "RefreshInventory",
         "ITEMS_RecalcEquippedItemStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4457,7 +4457,7 @@
       "calledFunctions": [
         "ITEMMODE_UseItemOnItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "SERVER_ITEM_SendStackableUsagePackets",
@@ -4538,7 +4538,7 @@
         "UpsertToUpdateList",
         "ITEMMODE_SortBeltColumn",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4600,7 +4600,7 @@
         "ITEMMODE_ConsumeItemAndRemove",
         "ITEMMODE_SortBeltColumn",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4659,7 +4659,7 @@
         "CheckItemFlag",
         "ITEM_CheckItemData_eD2ItemCmd",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEMMODE_SetItemIdentified",
         "ITEM_EditItemData_eItemFlag",
@@ -4702,7 +4702,7 @@
       "calledFunctions": [
         "PutItemInItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SERVER_ITEM_SendStackableUsagePackets",
         "FindUnitFromTable",
@@ -4795,7 +4795,7 @@
         "ITEM_SetItemData_ePage",
         "SERVER_ItemToInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4868,7 +4868,7 @@
         "RefreshInventory",
         "ITEMS_RecalcEquippedItemStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5004,7 +5004,7 @@
       "calledFunctions": [
         "ITEMEVENT_DefaultCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5056,7 +5056,7 @@
         "ITEMMODE_ValidateWeaponSkills",
         "NullSub_2Arg",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5129,7 +5129,7 @@
         "ITEM_GetTxtItemTypes_beltable",
         "INVENTORY_PlacePotionInBelt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEMMODE_UpdateItemSkill",
         "ITEM_IsActiveCharm",
@@ -5306,7 +5306,7 @@
         "ITEMMODE_EquipItemAtBestBodyLoc",
         "QUEST_OnItemPickedUp",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5353,7 +5353,7 @@
         "ITEMMODE_RemoveItemsFromCube",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INVENTORY_GetFirstItem",
         "GetCarriedItem",
@@ -5436,7 +5436,7 @@
       "calledFunctions": [
         "ITEMMODE_RemoveItemsFromCube_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "4a243c5c",
@@ -5471,7 +5471,7 @@
         "CheckItemFlag",
         "ITEMMODE_RemoveItemsFromCube",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5544,7 +5544,7 @@
         "ITEMS_RecalcEquippedItemStates",
         "RefreshInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5608,7 +5608,7 @@
         "SERVER_ItemToInventory",
         "SERVER_DropItemFromPlayer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

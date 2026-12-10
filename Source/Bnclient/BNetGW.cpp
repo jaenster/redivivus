@@ -103,7 +103,7 @@ void __stdcall SaveAndUnload(D2BNetGatewayAccessStr * pGatewayAccess) {
       pIndexText[1] = (char)(pGatewayAccess->nCurGatewayIdx % 10) + '0';
       const char* szValueName = pGatewayAccess->bIsOverride ? "Override Battle.net gateways" : "Diablo II Battle.net gateways";
       if (pGatewayAccess->pGatewayData[pGatewayAccess->nGatewayDataSize - 1] != '\0' || pGatewayAccess->pGatewayData[pGatewayAccess->nGatewayDataSize - 2] != '\0') {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9);
         exit(-1);
       }
 
@@ -227,7 +227,7 @@ void __thiscall GetGatewayList(D2BNetGatewayAccessStr * pThis, char * szText) {
     int32_t nLine;
     char* pDataCursor;
     if (pThis->pGatewayData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x146);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x146);
       exit(-1);
     }
 
@@ -286,7 +286,7 @@ void __fastcall GetBattlenetRealmsList(D2BNetGatewayAccessStr * nGatewayAccess) 
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x188);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x188);
     exit(-1);
 }
 
@@ -297,7 +297,7 @@ static uint32_t * __stdcall WritingDefaultGatewayList(DWORD * pdwFileSize) {
     DWORD dwFileSize = 0;
     _bFileLoaded = Storm::Source::SFile::SFileLoadFile("DATA\\GLOBAL\\gateways.txt", (void**)&pFileData, &dwFileSize, 0, (LPOVERLAPPED)0x0);
     if (!_bFileLoaded) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
       exit(-1);
     }
 
@@ -359,7 +359,7 @@ char * __thiscall FindSection(D2BNetGatewayAccessStr * pThis, char * szText1, ch
       }
 
       if (!*pCur) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x246);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x246);
         exit(-1);
       }
 
@@ -477,7 +477,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
     }
 
     if (pGatewayAccess->nFormatVersion < 1000) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b);
       exit(-1);
     }
 
@@ -492,7 +492,7 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
 
     nEntryCount--;
     if (nEntryCount % 3 != 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
     }
 
@@ -530,13 +530,13 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
 
     char* pBuffer = FindSection(pClientSideData, sCursor.szIni, "Server List Version");
     if (!pBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
       exit(-1);
     }
 
     pBuffer = FindKey(pClientSideData, pBuffer, "VER");
     if (!pBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27c);
       exit(-1);
     }
 
@@ -619,7 +619,7 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
           pOut = 1 + pOut;
           nGatewayIdx = pOut - pBuffer;
           if (!(nGatewayIdx < nSize)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e6);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e6);
             exit(-1);
           }
           if (!pBuffer[nGatewayIdx - 1] && !pBuffer[nGatewayIdx - 2]) {
@@ -629,7 +629,7 @@ void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, c
             SaveAndUnload(pClientSideData);
             Load(pClientSideData);
           } else {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
             exit(-1);
           }
         }

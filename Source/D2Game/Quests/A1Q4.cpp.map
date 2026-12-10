@@ -174,7 +174,7 @@
         "QUEST_GetQuestRecordState",
         "QUEST_SetQuestRecordState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -978,7 +978,7 @@
         "SetupUpdateEvent_AttachEventSound",
         "QUEST_SetStateAndBroadcast",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1134,7 +1134,7 @@
         "OBJOP_A1Q4_ActivateCairnStone",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RollStonesOrder",
         "GetPlayerData",
@@ -1194,7 +1194,7 @@
         "OBJOP_A1Q4_ActivateInifussTree",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPlayerData",
         "GetQuestState",
@@ -1237,7 +1237,7 @@
         "RollStonesOrder",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0x50_QuestSpecial",
         "__security_check_cookie"
@@ -1277,7 +1277,7 @@
         "QUEST_SetStateFlag",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1433,7 +1433,7 @@
         "Q04_GetPortalCreatedFlag",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2120,7 +2120,7 @@
         "Q04_ActivateCairnStonesAndTree",
         "QUEST_SetStateFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

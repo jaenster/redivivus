@@ -16,7 +16,7 @@
       "calledFunctions": [
         "IGNORELIST_ParsePattern",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "IGNORELIST_ExtractSuffix",

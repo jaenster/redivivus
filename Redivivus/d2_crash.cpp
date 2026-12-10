@@ -196,7 +196,7 @@ void CollectFrames(const CONTEXT* pCtx) {
     // the stack itself for return addresses into our code.
     //
     // The whole committed stack is read, not a window above ESP. The halt path
-    // alone (FOG_ErrorHandler, CRASH_FillupCrashTxt, the error dialog) keeps over
+    // alone (ErrorHandler, CrashFillupCrashTxt, the error dialog) keeps over
     // 16 KB of message buffers in its frames, and a system DLL called from there
     // adds its own, so a fault in user32 during a halt had its nearest return
     // address into our code beyond the old 0x4000 window - the frames came back
@@ -518,7 +518,7 @@ void WriteModules() {
 }
 
 // A Fog halt is not an exception: the engine decides to stop and calls
-// ERROR_UnrecoverableInternalError_Halt. It is reported with the line the engine
+// UnrecoverableInternalErrorHalt. It is reported with the line the engine
 // passes and the call-site address GetInstructionPointer produced.
 struct HaltInfo {
     int nLine;
@@ -694,8 +694,8 @@ LONG CALLBACK CrashVectoredHandler(EXCEPTION_POINTERS* pExc) {
 
 }  // namespace
 
-// Called from ERROR_UnrecoverableInternalError_Halt before it hands over to
-// FOG_ErrorHandler, on the halting thread. The context is captured here, so the
+// Called from UnrecoverableInternalErrorHalt before it hands over to
+// ErrorHandler, on the halting thread. The context is captured here, so the
 // stack starts at this function, then the halt, then the code that halted.
 // Writing the report takes the "own" slot: the fall-off-the-end ud2 that follows
 // a halt in a non-void caller is the same failure, and is not reported again.

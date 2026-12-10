@@ -353,7 +353,7 @@ uint32_t __fastcall AI_CanSwitchAi(D2UnitStrc * pUnit, D2MonStatsTxt * pMonStats
 // 1.14d mac: 001a41b8
 void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t nFunctionId) {
     if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
       exit(-1);
     }
     if (!pGame || !pUnit || !pMonsterAiGeneral || nFunctionId >= 0x12 || D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
@@ -403,7 +403,7 @@ void __fastcall AttachCorrectAiFunctionToMonster(::SGAMEDATA * pGame, D2UnitStrc
     pMonsterAiGeneral->nFunctionId = nFunctionId;
     pMonsterAiGeneral->fpFunction = lpfn;
     if (IsBadCodePtr((FARPROC)lpfn)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f2);
       exit(-1);
     }
 }
@@ -1808,7 +1808,7 @@ void __fastcall MONSTERAI_ExecuteAiFunction(::SGAMEDATA * pGame, D2UnitStrc * pU
       return;
     }
     if (IsBadCodePtr((FARPROC)aiParam.pMonsterAiGeneral->fpFunction)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39e);
       exit(-1);
     }
 

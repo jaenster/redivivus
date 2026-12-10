@@ -457,7 +457,7 @@ WIN32MAC_LAYOUT(WSADATA_size, sizeof(WSADATA) == 0x190);
 // ---- Win32_String.cpp: the Microsoft CRT number formatting the layer supplies ----
 char* _itoa(int nValue, char* szBuffer, int nRadix);
 char* _ui64toa(uint64_t nValue, char* szBuffer, int nRadix);
-// No body in 1.14d: its one caller, STRTABLE_FormatInt64, is not in the Mac binary either.
+// No body in 1.14d: its one caller, FormatInt64, is not in the Mac binary either.
 char* _i64toa(int64_t nValue, char* szBuffer, int nRadix);
 char* _ultoa(DWORD dwValue, char* szBuffer, DWORD dwRadix);
 

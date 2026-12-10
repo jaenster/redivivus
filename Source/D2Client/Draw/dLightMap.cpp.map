@@ -129,7 +129,7 @@
       "calledFunctions": [
         "SetRadiusY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -161,7 +161,7 @@
       "calledFunctions": [
         "LIGHTMAP_SetRadius",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -194,7 +194,7 @@
       "calledFunctions": [
         "GetRadiusX",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -237,7 +237,7 @@
       "calledFunctions": [
         "SetRGB",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -278,7 +278,7 @@
       "calledFunctions": [
         "FreeLightMap",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -307,7 +307,7 @@
       "calledFunctions": [
         "LIGHTMAP_ValidateAndReset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -704,7 +704,7 @@
         "LIGHTMAP_ComputeInterpolationDir",
         "LIGHTMAP_InterpolateCell",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -739,7 +739,7 @@
         "WEATHER_ApproximateDistance",
         "LIGHTMAP_AddLightToCell",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -902,7 +902,7 @@
       "calledFunctions": [
         "ACTCALLBACKFN",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_FindClientSideUnit",
         "UNITS_FindServerSideUnit",

@@ -16,9 +16,9 @@
       "calledFunctions": [
         "COMCALLBACK_HandleBannerAdFile",
         "D2WINSMACK_CloseAndDeleteFile",
-        "thunk_CreateFileA",
-        "thunk_WriteFile",
-        "SFILE_Win32CloseHandle",
+        "CreateFileAThunk",
+        "WriteFileThunk",
+        "Win32CloseHandle",
         "strrchr",
         "tolower",
         "D2WINSMACK_LoadAndDecodeSmacker",
@@ -138,9 +138,9 @@
       "calledFunctions": [
         "COMCALLBACK_CreateChannelUser",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "SAVEFILE_ReadEncodedInt14Bit",
+        "ReadEncodedInt14Bit",
         "memset"
       ],
       "usedTypes": [
@@ -177,12 +177,12 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "COMCALLBACK_FormatChannelUserData",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "memset",
         "SStrChr",
         "SStrCopy",
         "memcpy",
-        "UNICODE_AppendWideStringN",
+        "AppendWideStringN",
         "D2COMP_SetUnitDisplayStrings"
       ],
       "usedTypes": [
@@ -381,7 +381,7 @@
       "calledFunctions": [
         "COMCALLBACK_ClearChannelUserList",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINMAIN_SetControlVisible",
         "D2COMP_GetFlags"
       ],
@@ -405,12 +405,12 @@
       "calledFunctions": [
         "COMCALLBACK_FormatWhisperFrom",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer",
-        "STRING_GetWideStringLength",
+        "strcpy",
+        "toUnicode",
+        "toUnicode",
+        "strlen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -442,12 +442,12 @@
       "calledFunctions": [
         "COMCALLBACK_FormatWhisperTo",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer",
-        "STRING_GetWideStringLength",
+        "strcpy",
+        "toUnicode",
+        "toUnicode",
+        "strlen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -525,7 +525,7 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "PrintChannelText",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
@@ -557,11 +557,11 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "COMCALLBACK_AppendChatWithUser",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "OOGUTIL_AppendChatText",
         "COMCALLBACK_FormatWhisperTo",
         "COMCALLBACK_FormatWhisperFrom",
-        "AppendToBuffer",
+        "toUnicode",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
       "usedTypes": [
@@ -676,7 +676,7 @@
       "calledFunctions": [
         "COMCALLBACK_ClearChannelListView",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2COMP_GetFlags",
         "D2COMP_SetFlags",
@@ -739,7 +739,7 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "COMCALLBACK_AppendServerMessage",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
@@ -884,7 +884,7 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "COMCALLBACK_AppendErrorMessage",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
@@ -924,7 +924,7 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "COMCALLBACK_AppendInfoMessage",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
@@ -965,7 +965,7 @@
       "calledFunctions": [
         "COMCALLBACK_HandleInfoRequest1",
         "sprintf",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
@@ -1006,7 +1006,7 @@
       "calledFunctions": [
         "COMCALLBACK_HandleInfoRequest2",
         "sprintf",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
@@ -1047,7 +1047,7 @@
       "calledFunctions": [
         "COMCALLBACK_ValidateWhisperTarget",
         "sprintf",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
@@ -1121,7 +1121,7 @@
         "COMCALLBACK_FormatWhisperReply",
         "sprintf",
         "SStrChr",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
@@ -1201,7 +1201,7 @@
       "calledFunctions": [
         "COMCALLBACK_ValidateEmoteTarget",
         "sprintf",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback"
       ],
@@ -1306,7 +1306,7 @@
         "GetTickCount",
         "COMCALLBACK_ClearChannelListView",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2COMP_GetFlags",
         "D2COMP_SetFlags",
@@ -1426,12 +1426,12 @@
         "COMCALLBACK_FormatChannelUserData",
         "COMCALLBACK_AddOrUpdateChannelUser",
         "sprintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "FORMS_DisplayBattleNetNews",
         "COMCALLBACK_ScrollChannelUserList",
         "COMCALLBACK_UpdateChannelUserList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "strchr",
         "COMCALLBACK_AddUserToChannelList"
@@ -1613,7 +1613,7 @@
         "Name",
         "COMCALLBACK_RemoveChannelUser",
         "sprintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "FORMS_DisplayBattleNetNews",
         "COMCALLBACK_ScrollChannelUserList",
         "COMCALLBACK_UpdateChannelUserList",
@@ -1652,7 +1652,7 @@
         "D2COMP_DestroyCompositeUnit",
         "FreeClientMemory",
         "sprintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "FORMS_DisplayBattleNetNews",
         "COMCALLBACK_ScrollChannelUserList"
       ],
@@ -1713,7 +1713,7 @@
       "calledFunctions": [
         "COMCALLBACK_HandleJoinedChannel",
         "sprintf",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "OOGUTIL_AppendChatText",
         "CHATDLG_AppendTextToTextBox_ForComCallback",
         "D2WINMAIN_SetControlVisible",

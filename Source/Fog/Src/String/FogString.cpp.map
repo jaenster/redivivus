@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/String/FogString.cpp",
   "functions": [
     {
-      "name": "SMEM_TitleCaseString",
+      "name": "SMemTitleCaseString",
       "address": "00411320",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "Fog::Src::String::FogString",
       "calledFunctions": [
-        "SMEM_TitleCaseString",
+        "SMemTitleCaseString",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "toupper",
         "tolower"
@@ -72,7 +72,7 @@
         "SMemEscapeString",
         "SStrPrintf",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

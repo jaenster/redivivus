@@ -184,20 +184,20 @@ void __fastcall DrawTruncatedText(::ListBoxImplementation * pThis, int, uint16_t
       wszWorkBuffer[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszWorkBuffer, wszText);
-    int32_t nPixelWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWorkBuffer);
+    D2Lang::Unicode::UNISYS::strcpy(wszWorkBuffer, wszText);
+    int32_t nPixelWidth = D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer);
     nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)wszWorkBuffer, nPixelWidth);
     if (nPixelWidth < pThis->nWidth - 0x32) {
       D2Win::Src::D2WinFont::DRAW_text(wszWorkBuffer, nX, nY, nColor, 0);
       return;
     }
 
-    nPixelWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWorkBuffer);
+    nPixelWidth = D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer);
     nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)wszWorkBuffer, nPixelWidth);
     while (nPixelWidth > pThis->nWidth - 0x32) {
-      nPixelWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWorkBuffer);
+      nPixelWidth = D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer);
       wszWorkBuffer[nPixelWidth - 1] = L'\0';
-      nPixelWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWorkBuffer);
+      nPixelWidth = D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer);
       nPixelWidth = D2Win::Src::D2WinFont::D2WINFONT_GetStringPixelWidthN((uint16_t*)wszWorkBuffer, nPixelWidth);
     }
 
@@ -215,32 +215,32 @@ void __fastcall AddItem(::ListBoxImplementation * pThis, int, uint16_t * wszLine
       pThis->nSelectedIndex = 0;
     }
     if (wszLine0) {
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer((uint16_t*)(pThis->aItems + pThis->nItemCount), wszLine0, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy((uint16_t*)(pThis->aItems + pThis->nItemCount), wszLine0, 0x3ff);
       pThis->aItems[pThis->nItemCount].wszText[0][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine1) {
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pThis->aItems[pThis->nItemCount].wszText[1], wszLine1, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[1], wszLine1, 0x3ff);
       pThis->aItems[pThis->nItemCount].wszText[1][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine2) {
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pThis->aItems[pThis->nItemCount].wszText[2], wszLine2, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[2], wszLine2, 0x3ff);
       pThis->aItems[pThis->nItemCount].wszText[2][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine3) {
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pThis->aItems[pThis->nItemCount].wszText[3], wszLine3, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[3], wszLine3, 0x3ff);
       pThis->aItems[pThis->nItemCount].wszText[3][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine4) {
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pThis->aItems[pThis->nItemCount].wszText[4], wszLine4, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[4], wszLine4, 0x3ff);
       pThis->aItems[pThis->nItemCount].wszText[4][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
     if (wszLine5) {
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pThis->aItems[pThis->nItemCount].wszText[5], wszLine5, 0x3ff);
+      D2Lang::Unicode::UNISYS::strncpy(pThis->aItems[pThis->nItemCount].wszText[5], wszLine5, 0x3ff);
       pThis->aItems[pThis->nItemCount].wszText[5][0x3ff] = L'\0';
       pThis->nTotalLineCount++;
     }
@@ -473,15 +473,15 @@ uint32_t __fastcall GetItemUserData(::ListBoxImplementation * pThis, int, int nI
       return pThis->aItems[nIndex].dwItemData;
     }
     if (!(pThis->nItemCount < 0x80)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46c);
       exit(-1);
     }
     if (!((int)(uint32_t)pThis->nItemCount < nIndex)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46d);
       exit(-1);
     }
     if (!(nIndex >= 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46e);
       exit(-1);
     }
 
@@ -731,12 +731,12 @@ ListBoxImplementationClass::ListBoxImplementationClass(int nPosX, int nPosY, int
     D2ListBoxItemStrc* pBuffer = aItems;
     int nInitRow = 0x7f;
     do {
-      Fog::File::CONTAINER_InitializeBuffer(pBuffer, 2, 0x400, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 1, 2, 0x400, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 2, 2, 0x400, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 3, 2, 0x400, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 4, 2, 0x400, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 5, 2, 0x400, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(pBuffer, 2, 0x400, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 1, 2, 0x400, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 2, 2, 0x400, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 3, 2, 0x400, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 4, 2, 0x400, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(pBuffer->wszText + 5, 2, 0x400, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       pBuffer++;
       nInitRow--;
     } while (nInitRow >= 0);

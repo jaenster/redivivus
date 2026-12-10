@@ -18,7 +18,7 @@ static BOOL D2Ini_bUseDirect = 0x0; D2_STATIC_GUARD(D2Ini_bUseDirect, "D2Ini_bUs
 
 namespace Fog { namespace Source { namespace SFile {
 
-void __fastcall SFILE_InitializeFileSystem(BOOL bResult, BOOL bSeekOptimization) {
+void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization) {
     uint32_t dwSysOptionBuf[2];
     Storm::Source::SFile::SFileSetBasePath(".\\");
     Storm::Source::SFile::SFileEnableDirectAccess(bResult);
@@ -33,26 +33,26 @@ void __fastcall SFILE_InitializeFileSystem(BOOL bResult, BOOL bSeekOptimization)
 }
 
 // 1.14d mac: 002ef50d
-int32_t __fastcall ARCHIVE_OpenD2FileWrap(char * szFilename, D2MPQFileStrc * * ppFile) {
+int32_t __fastcall ArchiveOpenD2FileWrap(char * szFilename, D2MPQFileStrc * * ppFile) {
     int32_t nResult = Storm::Source::SFile::SFileOpenFile(szFilename, ppFile);
     return nResult;
 }
 
 // 1.14d mac: 002ef516
-void __fastcall ERRORMANAGER_FCloseFile(D2MPQFileStrc * pMPQFile) {
+void __fastcall ErrorManagerFCloseFile(D2MPQFileStrc * pMPQFile) {
     Storm::Source::SFile::SFileCloseFile(pMPQFile);
 }
 
 // NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
 // 1.14d mac: 002ef51f
-int __fastcall ERRORMANAGER_FReadFile(D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags) {
+int __fastcall ErrorManagerFReadFile(D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags) {
     int nResult = Storm::Source::SFile::SFileReadFileEx2(pFileHandle, pOutputBuffer, nBytesToRead, pBytesRead, lpOverlapped, dwReadFlags, pCompletion);
     return nResult;
 }
 
 // Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
 // 1.14d mac: 002ef55f
-DWORD __fastcall ERRORMANAGER_FGetFileSize(D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize) {
+DWORD __fastcall ErrorManagerFGetFileSize(D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize) {
     DWORD DVar1 = Storm::Source::SFile::SFileGetFileSize(pFileHandle, pdwFileSize);
     return DVar1;
 }
@@ -60,18 +60,18 @@ DWORD __fastcall ERRORMANAGER_FGetFileSize(D2MPQFileStrc * pFileHandle, LPDWORD 
 // @wasnamed SFILE_SeekFileWrapper
 // @basis internal. NOT an exported Storm symbol. Renamed only to follow its callee: a __fastcall thunk whose entire body forwards to SFileSetFilePointer (004165a0) and discards the result.
 // 1.14d mac: 002ef568
-DWORD __fastcall SFILE_SetFilePointerThunk(D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod) {
+DWORD __fastcall SetFilePointerThunk(D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod) {
     DWORD DVar1 = Storm::Source::SFile::SFileSetFilePointer(pFileHandle, nOffset, pnOffsetHigh, dwMoveMethod);
     return DVar1;
 }
 
 // 1.14d mac: 002ef571
-HANDLE __fastcall thunk_CreateFileA(LPCSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile) {
+HANDLE __fastcall CreateFileAThunk(LPCSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile) {
     HANDLE hFile = CreateFileA(lpFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile);
     return hFile;
 }
 
-void __fastcall thunk_DeleteFileA(LPCSTR szText) {
+void __fastcall DeleteFileAThunk(LPCSTR szText) {
     /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szText);
 }
 
@@ -81,19 +81,19 @@ void __fastcall thunk_DeleteFileA(LPCSTR szText) {
 // the imported KERNEL32 CloseHandle. Same failure class as Storm's SetLastError.
 // @abi __fastcall(HANDLE hObject @ECX) -> BOOL.
 // 1.14d mac: 002ef583
-BOOL __fastcall SFILE_Win32CloseHandle(HANDLE hObject) {
+BOOL __fastcall Win32CloseHandle(HANDLE hObject) {
     BOOL bResult = CloseHandle(hObject);
     return bResult;
 }
 
 // 1.14d mac: 002ef58c
-BOOL __fastcall thunk_ReadFile(HANDLE hFile, LPVOID lpBuffer, DWORD nNumberOfBytesToRead, LPDWORD lpNumberOfBytesRead, LPOVERLAPPED lpOverlapped) {
+BOOL __fastcall ReadFileThunk(HANDLE hFile, LPVOID lpBuffer, DWORD nNumberOfBytesToRead, LPDWORD lpNumberOfBytesRead, LPOVERLAPPED lpOverlapped) {
     BOOL bResult = ReadFile(hFile, lpBuffer, nNumberOfBytesToRead, lpNumberOfBytesRead, lpOverlapped);
     return bResult;
 }
 
 // 1.14d mac: 002ef595
-BOOL __fastcall thunk_WriteFile(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfBytesToWrite, LPDWORD lpNumberOfBytesWritten, LPOVERLAPPED lpOverlapped) {
+BOOL __fastcall WriteFileThunk(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfBytesToWrite, LPDWORD lpNumberOfBytesWritten, LPOVERLAPPED lpOverlapped) {
     BOOL bResult = WriteFile(hFile, lpBuffer, nNumberOfBytesToWrite, lpNumberOfBytesWritten, lpOverlapped);
     return bResult;
 }
@@ -103,7 +103,7 @@ BOOL __fastcall thunk_WriteFile(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfB
 // @abi __fastcall(HANDLE hFile @ECX, LONG lDistanceToMove @EDX, PLONG lpDistanceToMoveHigh @Stack[0x4],
 // DWORD dwMoveMethod @Stack[0x8]) -> DWORD. Arity and storage were already correct; only the name was.
 // 1.14d mac: 002ef59e
-DWORD __fastcall SFILE_Win32SetFilePointer(HANDLE hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod) {
+DWORD __fastcall Win32SetFilePointer(HANDLE hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod) {
     DWORD dwFilePointer = SetFilePointer(hFile, lDistanceToMove, lpDistanceToMoveHigh, dwMoveMethod);
     return dwFilePointer;
 }
@@ -137,7 +137,7 @@ int __fastcall SafeCreateDirectoryTree(char * szPath) {
     return bResult;
 }
 
-int __fastcall SFILE_EnsurePathEndsWithBackslash(char * szText1, uint32_t nMaxLen) {
+int __fastcall EnsurePathEndsWithBackslash(char * szText1, uint32_t nMaxLen) {
     if (!(szText1 && nMaxLen)) {
       return 0;
     }
@@ -156,7 +156,7 @@ int __fastcall SFILE_EnsurePathEndsWithBackslash(char * szText1, uint32_t nMaxLe
 }
 
 // 1.14d mac: 002ef6ec
-int __fastcall SFILE_GetExecutableDirectory(char * szText, DWORD nSize) {
+int __fastcall GetExecutableDirectory(char * szText, DWORD nSize) {
     DWORD dwLength = GetModuleFileNameA((HMODULE)0x0, szText, nSize);
     if (dwLength && dwLength != nSize) {
       char* pszLastSlash;
@@ -171,7 +171,7 @@ int __fastcall SFILE_GetExecutableDirectory(char * szText, DWORD nSize) {
     return 0;
 }
 
-int __fastcall SFILE_GetInstallPath(LPSTR lpFilename, DWORD nSize) {
+int __fastcall GetInstallPath(LPSTR lpFilename, DWORD nSize) {
     int32_t bRegistryOk;
     bRegistryOk = Storm::Source::SReg::SRegLoadString("Diablo II", "InstallPath", 0, lpFilename, nSize);
     if (!bRegistryOk) {
@@ -217,7 +217,7 @@ int __fastcall SFILE_GetInstallPath(LPSTR lpFilename, DWORD nSize) {
 
 // The Blizzard application-data path, save-game path and directory move use Windows shell and file calls the Win32 layer does not implement. They are under `#if defined(_WIN32)`.
 #if defined(_WIN32)
-int __fastcall SFILE_GetBlizzardAppDataPath(char * szOutPath, uint32_t nMaxLen) {
+int __fastcall GetBlizzardAppDataPath(char * szOutPath, uint32_t nMaxLen) {
     uint32_t nDstPathLen;
     char cAppDataPath[260];
     int nFolderResult = SHGetFolderPathA(0, 0x1c, 0, 0, cAppDataPath);
@@ -258,7 +258,7 @@ int __fastcall SFILE_GetBlizzardAppDataPath(char * szOutPath, uint32_t nMaxLen) 
 // ErrorManager.cpp): the user's application data directory - the one Win32Posix keeps the
 // install directory in, ~/Library/Application Support on macOS - with "Blizzard\" appended,
 // created, and Windows-spelled as the layer spells every path.
-int __fastcall SFILE_GetBlizzardAppDataPath(char * szOutPath, uint32_t nMaxLen) {
+int __fastcall GetBlizzardAppDataPath(char * szOutPath, uint32_t nMaxLen) {
     char szSupportPath[MAX_PATH];
     if (SHGetFolderPathA(0, 0x1c, 0, 0, szSupportPath) < 0) {
       return 0;
@@ -280,20 +280,20 @@ BOOL __stdcall GetUseDirectCommand() {
 }
 
 #if defined(_WIN32)
-static bool SFILE_GetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {
+static bool sGetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {
     int nResult;
     char szAppDataPath[260];
     if (!nMaxLen) {
       return false;
     }
     if (!szOutPath) {
-      Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Src::ErrorManager::GetInstructionPointer(), 0x44);
+      Src::ErrorManager::UnrecoverableInternalErrorHalt("", Src::ErrorManager::GetInstructionPointer(), 0x44);
       exit(-1);
     }
 
-    bool bVar1 = Engine::Application::PATH_GetKnownFolderPath(szOutPath, nMaxLen);
+    bool bVar1 = Engine::Application::PathGetKnownFolderPath(szOutPath, nMaxLen);
     if (bVar1) {
-      SFILE_EnsurePathEndsWithBackslash(szOutPath, nMaxLen);
+      EnsurePathEndsWithBackslash(szOutPath, nMaxLen);
       Storm::Source::SSTR::SStrPack(szOutPath, "Diablo II", nMaxLen);
     } else {
       nResult = SHGetFolderPathA(0, 5, 0, 0, szAppDataPath);
@@ -301,7 +301,7 @@ static bool SFILE_GetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {
         return false;
       }
 
-      SFILE_EnsurePathEndsWithBackslash(szOutPath, nMaxLen);
+      EnsurePathEndsWithBackslash(szOutPath, nMaxLen);
       Storm::Source::SSTR::SStrPack(szOutPath, "Diablo II\\Save", nMaxLen);
     }
 
@@ -310,7 +310,7 @@ static bool SFILE_GetSaveGamePath(LPSTR szOutPath, uint32_t nMaxLen) {
 #endif
 
 #if defined(_WIN32)
-int __fastcall SFILE_MoveDirectoryRecursive(LPCSTR szSrcRoot, LPCSTR szDstRoot) {
+int __fastcall MoveDirectoryRecursive(LPCSTR szSrcRoot, LPCSTR szDstRoot) {
     _WIN32_FIND_DATAA findData;
     char szDstPath[260];
     char szSrcPath[260];
@@ -361,7 +361,7 @@ int __fastcall SFILE_MoveDirectoryRecursive(LPCSTR szSrcRoot, LPCSTR szDstRoot) 
         if (strcmp(findData.cFileName, ".") && strcmp(findData.cFileName, "..")) {
           Storm::Source::SSTR::SStrCopy(szSrcPath + nSrcDirLen, findData.cFileName, sizeof(szSrcPath) - nSrcDirLen);
           Storm::Source::SSTR::SStrCopy(szDstPath + nDstDirLen, findData.cFileName, sizeof(szDstPath) - nDstDirLen);
-          nRecursiveResult |= SFILE_MoveDirectoryRecursive(szSrcPath, szDstPath);
+          nRecursiveResult |= MoveDirectoryRecursive(szSrcPath, szDstPath);
         }
       } while (FindNextFileA(hFindFile, &findData));
     }
@@ -412,8 +412,8 @@ int __fastcall GetAndCreateSavePath(char * pBuffer, uint32_t nSize) {
       }
 
       DWORD dwAttributes = GetFileAttributesA(szOldSavePath);
-      if (dwAttributes != INVALID_FILE_ATTRIBUTES && dwAttributes & FILE_ATTRIBUTE_DIRECTORY && SFILE_GetSaveGamePath(szNewSavePath, sizeof(szNewSavePath))) {
-        if (SFILE_MoveDirectoryRecursive(szOldSavePath, szNewSavePath) == 1) {
+      if (dwAttributes != INVALID_FILE_ATTRIBUTES && dwAttributes & FILE_ATTRIBUTE_DIRECTORY && sGetSaveGamePath(szNewSavePath, sizeof(szNewSavePath))) {
+        if (MoveDirectoryRecursive(szOldSavePath, szNewSavePath) == 1) {
           Storm::Source::SSTR::SStrCopy(pBuffer, szOldSavePath, nSize);
         } else {
           FOG_AppendBackslash(szNewSavePath, sizeof(szNewSavePath));
@@ -428,7 +428,7 @@ int __fastcall GetAndCreateSavePath(char * pBuffer, uint32_t nSize) {
     }
 
     if (!*pBuffer) {
-      SFILE_GetSaveGamePath(pBuffer, nSize);
+      sGetSaveGamePath(pBuffer, nSize);
       FOG_AppendBackslash(pBuffer, nSize);
       Storm::Source::SReg::SRegSaveString("Diablo II", "NewSavePath", 1, pBuffer);
     }
@@ -444,7 +444,7 @@ int __fastcall GetAndCreateSavePath(char * pBuffer, uint32_t nSize) {
 #if !defined(_WIN32) && (D2_MAC_CARBON || D2_BACKEND_POSIX)  // the non-Windows side runs on a Win32 layer: Win32Mac or Win32Posix
 // 1.14d mac: 002ef740
 BOOL FOG_GetInstallPath(char * szPath, size_t nSize) {
-    if (!SFILE_GetExecutableDirectory(szPath, nSize)) {
+    if (!GetExecutableDirectory(szPath, nSize)) {
       return 0;
     }
 
@@ -463,7 +463,7 @@ int FOG_GetSavePath(char * szPath, size_t nSize) {
 }
 #endif
 
-uint32_t * __fastcall Unreferenced_00407260(uint32_t * pData) {
+uint32_t * __fastcall Unknown1(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     pData[2] = 0;
@@ -471,30 +471,30 @@ uint32_t * __fastcall Unreferenced_00407260(uint32_t * pData) {
     return pData;
 }
 
-char * __fastcall Unreferenced_00407270(char * pPathStorage) {
+char * __fastcall Unknown2(char * pPathStorage) {
     return pPathStorage + 8;
 }
 
-int __fastcall Unreferenced_00407280(int param_1) {
+int __fastcall Unknown3(int param_1) {
     return param_1 + 0x408;
 }
 
-int __fastcall Unreferenced_00407290(intptr_t param_1) {
+int __fastcall Unknown4(intptr_t param_1) {
     return *(int*)(param_1 + 0x808);
 }
 
-int32_t __fastcall SFILE_CalculateBufferOffset(int32_t pThis, int, int32_t nBufferOffset) {
+int32_t __fastcall CalcBufferOffset(int32_t pThis, int, int32_t nBufferOffset) {
     return nBufferOffset * 0x400 + 0x80c + pThis;
 }
 
-char * ERRORMANAGER_SprintfToBuffer(char * szText1, char * szText2, ...) {
+char * ErrorManagerSprintfToBuffer(char * szText1, char * szText2, ...) {
     va_list __va;
     va_start(__va, szText2);
     vsprintf(szText1, szText2, __va);
     return szText1;
 }
 
-char * ERRORMANAGER_SnprintfTerminated(char * szText1, size_t nSize, char * szText2, ...) {
+char * ErrorManagerSnprintfTerminated(char * szText1, size_t nSize, char * szText2, ...) {
     va_list __va;
     va_start(__va, szText2);
     vsnprintf(szText1, nSize, szText2, __va);
@@ -502,11 +502,11 @@ char * ERRORMANAGER_SnprintfTerminated(char * szText1, size_t nSize, char * szTe
     return szText1;
 }
 
-D2SystemInfoStrc * __stdcall SFILE_GetGlobalPointer() {
+D2SystemInfoStrc * __stdcall GetGlobalPointer() {
     return gSystemInfo.bInitialized ? (D2SystemInfoStrc*)&gSystemInfo : nullptr;
 }
 
-int32_t __fastcall SFILE_JulianDayNumber(int32_t nYear, int32_t nMonth, int32_t nDay) {
+int32_t __fastcall JulianDayNumber(int32_t nYear, int32_t nMonth, int32_t nDay) {
     int fpTmp;
     int fpTmp2;
     int nTmp;
@@ -540,7 +540,7 @@ int32_t __fastcall SFILE_JulianDayNumber(int32_t nYear, int32_t nMonth, int32_t 
     return nJulian;
 }
 
-void __fastcall SFILE_GregorianCalendarFromJulian(int32_t nJulianDay, int * pYear, int * pMonth, int * pDay) {
+void __fastcall GregorianCalendarFromJulian(int32_t nJulianDay, int * pYear, int * pMonth, int * pDay) {
     int nAdjustedDay = nJulianDay;
     if (nJulianDay >= 0x8fc1d) {
       int nCenturies = (int)(((double)(nJulianDay - 1867216) - 0.25) / 36524.25);
@@ -569,20 +569,20 @@ void __fastcall SFILE_GregorianCalendarFromJulian(int32_t nJulianDay, int * pYea
 // Puts the executable's folder and a trailing '\' into szPath (ESI, nSize bytes in EDI) and creates it. Nothing in 1.14d calls it.
 static void SFILE_CreateExecutableFolder(char * szPath, DWORD nSize) {
     *szPath = '\0';
-    if (Debug::FILETOOLS_GetExecutableFolderPath(szPath, nSize)) {
+    if (Debug::FileToolsGetExecutableFolderPath(szPath, nSize)) {
       Storm::Source::SSTR::SStrPack(szPath, "\\", nSize);
       SafeCreateDirectoryTree(szPath);
     }
 }
 
-void __fastcall SFILE_DeleteOldLogFiles(char * szLogPrefix) {
+void __fastcall DeleteOldLogFiles(char * szLogPrefix) {
     _SYSTEMTIME systemTime;
     char szFilePath[4096];
     char szLogDir[4096];
     char* szFileNamePrefix = szLogPrefix;
     /* LPSYSTEMTIME lpSystemTime for GetLocalTime */ GetLocalTime(&systemTime);
     szLogDir[0] = '\0';
-    BOOL BVar1 = Debug::FILETOOLS_GetExecutableFolderPath(szLogDir, 0x1000);
+    BOOL BVar1 = Debug::FileToolsGetExecutableFolderPath(szLogDir, 0x1000);
     if (BVar1) {
       Storm::Source::SSTR::SStrPack(szLogDir, "\\", 0x1000);
       SafeCreateDirectoryTree(szLogDir);
@@ -591,10 +591,10 @@ void __fastcall SFILE_DeleteOldLogFiles(char * szLogPrefix) {
     uint32_t nYear = (uint32_t)systemTime.wYear;
     uint32_t nMonth = (uint32_t)systemTime.wMonth;
     uint32_t nDay = (uint32_t)systemTime.wDay;
-    int32_t nTodayJulian = SFILE_JulianDayNumber(nYear, nMonth, nDay);
+    int32_t nTodayJulian = JulianDayNumber(nYear, nMonth, nDay);
     int nJulianDay = nTodayJulian - 5;
     for (int iCount = 0; iCount < 10; iCount++) {
-      SFILE_GregorianCalendarFromJulian(nJulianDay, (int*)&nYear, (int*)&nMonth, (int*)&nDay);
+      GregorianCalendarFromJulian(nJulianDay, (int*)&nYear, (int*)&nMonth, (int*)&nDay);
       Storm::Source::SSTR::SStrPrintf(szFilePath, 0x1000, "%s%s%02d%02d%02d.txt", szLogDir, szFileNamePrefix, (int)nYear % 100, nMonth, nDay);
       /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(szFilePath);
       nJulianDay--;
@@ -602,7 +602,7 @@ void __fastcall SFILE_DeleteOldLogFiles(char * szLogPrefix) {
 }
 
 // 1.14d mac: 002ee146
-void __stdcall LOGFILE_StoreGameStartupInfo() {
+void __stdcall LogFileStoreGameStartupInfo() {
     _SYSTEMTIME systemTime;
     char szAppPath[4096];
     char szOsName[4096];
@@ -646,13 +646,13 @@ void __stdcall LOGFILE_StoreGameStartupInfo() {
 #endif
     Src::LogManager::LOGFILE_WriteStringToFile("Total Physical Memory: %.2fMB", (float)gSystemInfo.dwTotalPhysicalMemory * 9.5367431640625e-7);
 #if !D2_OS_MAC
-    BOOL bGotName = Debug::FILETOOLS_GetExecutableFolderPath(szAppPath, 0x1000);
+    BOOL bGotName = Debug::FileToolsGetExecutableFolderPath(szAppPath, 0x1000);
     if (bGotName) {
       Src::LogManager::LOGFILE_WriteStringToFile("Application Path: %s", szAppPath);
     }
 #endif
 
-    char* pszArg = Src::Safesock::NET_GetLocalIp();
+    char* pszArg = Src::Safesock::GetLocalIp();
     Src::LogManager::LOGFILE_WriteStringToFile("Local IP: %s", pszArg);
     DWORD nNameSize = 0x40;
 #if D2_OS_MAC
@@ -669,8 +669,8 @@ void __stdcall LOGFILE_StoreGameStartupInfo() {
 }
 
 // JMP thunk
-void __fastcall FILETOOLS_SetLogFilePathWithoutDateAndExtension2(char * szSuffix) {
-    ::Fog::Src::LogManager::FILETOOLS_SetLogFilePathWithoutDateAndExtension2(szSuffix);
+void __fastcall FileToolsSetLogFilePathWithoutDateAndExtension2(char * szSuffix) {
+    ::Fog::Src::LogManager::FileToolsSetLogFilePathWithoutDateAndExtension2(szSuffix);
 }
 
 static void * keep_00407540 = (0 ? (SFILE_CreateExecutableFolder(*(char * *)0, *(DWORD *)0), (void *)0) : (void *)0);

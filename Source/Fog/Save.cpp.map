@@ -4,7 +4,7 @@
   "file": "Source/Fog/Save.cpp",
   "functions": [
     {
-      "name": "CalculateChecksum",
+      "name": "CalcChecksum",
       "address": "00411130",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Save",
       "calledFunctions": [
-        "CalculateChecksum"
+        "CalcChecksum"
       ],
       "usedTypes": [
         "int32_t",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "SAVE_CalculateChecksum",
+      "name": "CalcChecksum2",
       "address": "00411170",
       "lines": [
         {
@@ -43,7 +43,7 @@
       ],
       "namespace": "Fog::Save",
       "calledFunctions": [
-        "SAVE_CalculateChecksum"
+        "CalcChecksum2"
       ],
       "usedTypes": [
         "int32_t",
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "SAVEFILE_ReadEncodedInt14Bit",
+      "name": "ReadEncodedInt14Bit",
       "address": "006bbf20",
       "lines": [
         {
@@ -72,7 +72,7 @@
       ],
       "namespace": "Fog::Save",
       "calledFunctions": [
-        "SAVEFILE_ReadEncodedInt14Bit"
+        "ReadEncodedInt14Bit"
       ],
       "usedTypes": [
         "uint8_t"
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "SAVEFILE_WriteEncodedInt14Bit",
+      "name": "WriteEncodedInt14Bit",
       "address": "006bbf40",
       "lines": [
         {
@@ -96,7 +96,7 @@
       ],
       "namespace": "Fog::Save",
       "calledFunctions": [
-        "SAVEFILE_WriteEncodedInt14Bit"
+        "WriteEncodedInt14Bit"
       ],
       "usedTypes": [
         "uint32_t",
@@ -115,7 +115,7 @@
       ]
     },
     {
-      "name": "SAVEFILE_ReadEncodedInt32Bit",
+      "name": "ReadEncodedInt32Bit",
       "address": "006bbf60",
       "lines": [
         {
@@ -125,7 +125,7 @@
       ],
       "namespace": "Fog::Save",
       "calledFunctions": [
-        "SAVEFILE_ReadEncodedInt32Bit"
+        "ReadEncodedInt32Bit"
       ],
       "usedTypes": [
         "uint8_t"
@@ -139,7 +139,7 @@
       ]
     },
     {
-      "name": "FOG_ParseStringValue",
+      "name": "ParseStringValue",
       "address": "006bbfa0",
       "lines": [
         {
@@ -149,7 +149,7 @@
       ],
       "namespace": "Fog::Save",
       "calledFunctions": [
-        "FOG_ParseStringValue"
+        "ParseStringValue"
       ],
       "usedTypes": [
         "uint32_t"

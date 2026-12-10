@@ -106,7 +106,7 @@ void __stdcall DRLGVER_CreateVerticesFromEdges(D2PoolManagerStrc * pMemory, D2Dr
           break;
 
         default:
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6d);
           exit(-1);
       }
 

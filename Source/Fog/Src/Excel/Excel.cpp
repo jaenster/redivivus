@@ -85,23 +85,23 @@ namespace Fog::Src::Excel {
 
 // @sourcefile .\Src\Excel\Excel.cpp
 // 1.14d mac: 002f13e3
-void __stdcall TXT_FreeBinFieldExcel(D2BinFieldExcelStrc * pBinFieldExcel) {
+void __stdcall FreeBinFieldExcel(D2BinFieldExcelStrc * pBinFieldExcel) {
     D2_FREE_AT(pBinFieldExcel->pD2Archive, ".\\Src\\Excel\\Excel.cpp", 0x9a);
     D2_FREE_POOL_AT(nullptr, pBinFieldExcel, ".\\Src\\Excel\\Excel.cpp", 0x9b);
 }
 
 // 1.14d mac: 002f1443
-uint32_t __stdcall TXT_GetLinesCountFromBinFieldExcel(D2BinFieldExcelStrc * pBinFieldExcel) {
+uint32_t __stdcall GetLinesCountFromBinFieldExcel(D2BinFieldExcelStrc * pBinFieldExcel) {
     return pBinFieldExcel->nLinesCount;
 }
 
-// The Storm hash of szName (EAX), as FOG_ParseBinField keys its columns. Nothing in 1.14d calls it.
+// The Storm hash of szName (EAX), as ParseBinField keys its columns. Nothing in 1.14d calls it.
 static uint32_t EXCEL_HashFieldName(char * szName) {
     return Storm::Source::SSTR::SStrHash(szName, 0, 0);
 }
 
 // The field-name hash bucket of a Storm hash: its four bytes xored together.
-// 006bce00 is the out-of-line copy, with no callers; FOG_ParseBinField expands it.
+// 006bce00 is the out-of-line copy, with no callers; ParseBinField expands it.
 static inline uint32_t EXCEL_HashBucket(uint32_t nHashKey) {
     return ((nHashKey >> 8 ^ nHashKey) >> 0x10 ^ nHashKey >> 8 ^ nHashKey) & 0xff;
 }
@@ -109,7 +109,7 @@ static inline uint32_t EXCEL_HashBucket(uint32_t nHashKey) {
 // Maps each column of the txt header to its field index in pBinFieldInput (0x7fff when no field
 // has that name), then appends the fields no column named. Returns the number of entries written.
 // codegen-chosen: file-static and not inlined; only this file calls it
-static __attribute__((noinline)) int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
+static __attribute__((noinline)) int __stdcall ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
     D2BinFieldHashNodeStrc* aHashBuckets[256];
     D2BinFieldHashNodeStrc aFieldHashNodes[280];
     uint32_t nFieldCount = 0;
@@ -122,7 +122,7 @@ static __attribute__((noinline)) int __stdcall FOG_ParseBinField(short * pOutMap
           for (uint32_t nBoolIndex = 1; nBoolIndex < pFieldCheck->nSize; nBoolIndex++) {
             pFieldCheck++;
             if (pFieldCheck->eType != FIELDTYPE_BOOL) {
-              ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xc4);
+              ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xc4);
               exit(-1);
             }
           }
@@ -138,7 +138,7 @@ static __attribute__((noinline)) int __stdcall FOG_ParseBinField(short * pOutMap
       D2BinFieldHashNodeStrc* pNextFreeNode = aFieldHashNodes;
       do {
         if (nFieldCount >= _countof(aFieldHashNodes)) {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xcc);
+          ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xcc);
           exit(-1);
         }
 
@@ -187,7 +187,7 @@ NextColumn:
 }
 
 // 1.14d mac: 002f26a6
-D2TxtLinkStrc * __stdcall STRUCT_CreateTxtLinkStrc(char * szFile, int nLine) {
+D2TxtLinkStrc * __stdcall CreateTxtLinkStrc(char * szFile, int nLine) {
     D2TxtLinkStrc* structTxtLink = (D2TxtLinkStrc*)Memory::AllocServerMemory(nullptr, sizeof(D2TxtLinkStrc), szFile, nLine, 0);
     memset(structTxtLink, 0, sizeof(*structTxtLink));
     return structTxtLink;
@@ -195,12 +195,12 @@ D2TxtLinkStrc * __stdcall STRUCT_CreateTxtLinkStrc(char * szFile, int nLine) {
 
 // @sourcefile .\Src\Excel\Excel.cpp
 // 1.14d mac: 002f2774
-void __fastcall STRUCT_FreeTxtLinkNode(D2TxtLinkNodeStrc * pTxtLinkNode) {
+void __fastcall FreeTxtLinkNode(D2TxtLinkNodeStrc * pTxtLinkNode) {
     if (pTxtLinkNode->pPrevious) {
-      STRUCT_FreeTxtLinkNode(pTxtLinkNode->pPrevious);
+      FreeTxtLinkNode(pTxtLinkNode->pPrevious);
     }
     if (pTxtLinkNode->pNext) {
-      STRUCT_FreeTxtLinkNode(pTxtLinkNode->pNext);
+      FreeTxtLinkNode(pTxtLinkNode->pNext);
     }
 
     D2_FREE_POOL_AT(nullptr, pTxtLinkNode, ".\\Src\\Excel\\Excel.cpp", 0x346);
@@ -208,7 +208,7 @@ void __fastcall STRUCT_FreeTxtLinkNode(D2TxtLinkNodeStrc * pTxtLinkNode) {
 
 // @sourcefile .\Src\Excel\Excel.cpp
 // 1.14d mac: 002f26f1
-void __stdcall STRUCT_FreeTxtLink(D2TxtLinkStrc * pTxtLink) {
+void __stdcall FreeTxtLink(D2TxtLinkStrc * pTxtLink) {
     if (!pTxtLink) {
       return;
     }
@@ -216,10 +216,10 @@ void __stdcall STRUCT_FreeTxtLink(D2TxtLinkStrc * pTxtLink) {
     D2TxtLinkNodeStrc* pTxtLinkNode = pTxtLink->pTxtLinkNode;
     if (pTxtLinkNode) {
       if (pTxtLinkNode->pPrevious) {
-        STRUCT_FreeTxtLinkNode(pTxtLinkNode->pPrevious);
+        FreeTxtLinkNode(pTxtLinkNode->pPrevious);
       }
       if (pTxtLinkNode->pNext) {
-        STRUCT_FreeTxtLinkNode(pTxtLinkNode->pNext);
+        FreeTxtLinkNode(pTxtLinkNode->pNext);
       }
 
       D2_FREE_POOL_AT(nullptr, pTxtLinkNode, ".\\Src\\Excel\\Excel.cpp", 0x346);
@@ -251,7 +251,7 @@ int32_t __stdcall GetClassIdFromName(D2TxtLinkStrc * pTxtLink, uint32_t pItemsTx
     return -1;
 }
 
-BOOL __stdcall FOG_GetTxtLinkRecord(D2TxtLinkStrc * pTxtLink, int nRecordId, char * pResult) {
+BOOL __stdcall GetTxtLinkRecord(D2TxtLinkStrc * pTxtLink, int nRecordId, char * pResult) {
     D2TxtLinkSub0x08Strc* pSubRecord = pTxtLink->pTxtLinkSub0x08;
     if (!pSubRecord) {
       return FALSE;
@@ -276,14 +276,14 @@ BOOL __stdcall FOG_GetTxtLinkRecord(D2TxtLinkStrc * pTxtLink, int nRecordId, cha
 }
 
 // 1.14d mac: 002f225c
-uint32_t __stdcall FOG_AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItemCode) {
+uint32_t __stdcall AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItemCode) {
     if (!pTxtLink) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3d1);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x3d1);
       exit(-1);
     }
 
     if (pTxtLink->pTxtLinkNode) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x3d8);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x3d8);
       exit(-1);
     }
 
@@ -326,7 +326,7 @@ uint32_t __stdcall FOG_AddTxtLinkRecord(D2TxtLinkStrc * pTxtLink, uint32_t nItem
     }
 }
 
-char * __fastcall FOG_GetRecordField(D2TxtLinkNodeStrc * pClientSideData, int nLinkIndex) {
+char * __fastcall GetRecordField(D2TxtLinkNodeStrc * pClientSideData, int nLinkIndex) {
     char* nSearchResult;
     if (!pClientSideData) {
       return gnExcelRecordFieldNotFound;
@@ -335,7 +335,7 @@ char * __fastcall FOG_GetRecordField(D2TxtLinkNodeStrc * pClientSideData, int nL
       return pClientSideData->szText;
     }
     if (pClientSideData->pPrevious) {
-      nSearchResult = FOG_GetRecordField(pClientSideData->pPrevious, nLinkIndex);
+      nSearchResult = GetRecordField(pClientSideData->pPrevious, nLinkIndex);
       if (nSearchResult != gnExcelRecordFieldNotFound) {
         return nSearchResult;
       }
@@ -344,7 +344,7 @@ char * __fastcall FOG_GetRecordField(D2TxtLinkNodeStrc * pClientSideData, int nL
       return gnExcelRecordFieldNotFound;
     }
 
-    nSearchResult = FOG_GetRecordField(pClientSideData->pNext, nLinkIndex);
+    nSearchResult = GetRecordField(pClientSideData->pNext, nLinkIndex);
     if (nSearchResult == gnExcelRecordFieldNotFound) {
       return gnExcelRecordFieldNotFound;
     }
@@ -352,14 +352,14 @@ char * __fastcall FOG_GetRecordField(D2TxtLinkNodeStrc * pClientSideData, int nL
     return nSearchResult;
 }
 
-char * __stdcall FOG_ParseIntField(D2TxtLinkStrc * pTxtLink, int nLinkIndex, int nParam2) {
+char * __stdcall ParseIntField(D2TxtLinkStrc * pTxtLink, int nLinkIndex, int nParam2) {
     char* pRecord = gnExcelRecordFieldNotFound;
     if (!(pTxtLink && nLinkIndex >= 0 && nLinkIndex < pTxtLink->nRecords)) {
       return pRecord;
     }
 
     {
-      pRecord = FOG_GetRecordField(pTxtLink->pTxtLinkNode, nLinkIndex);
+      pRecord = GetRecordField(pTxtLink->pTxtLinkNode, nLinkIndex);
       if ((!pRecord || pRecord == gnExcelRecordFieldNotFound) && nParam2) {
         return gnExcelRecordFieldNotFound;
       }
@@ -377,7 +377,7 @@ int32_t __stdcall GetLinkNodeIndex(D2TxtLinkStrc * pLink, char * szItemCode, uin
     D2TxtLinkNodeStrc* pCurNode = pLink->pTxtLinkNode;
     if (pLink->nRecords) {
       if (!pCurNode) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x475);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x475);
         exit(-1);
       }
     } else {
@@ -403,7 +403,7 @@ int32_t __stdcall GetLinkNodeIndex(D2TxtLinkStrc * pLink, char * szItemCode, uin
 }
 
 // 1.14d mac: 002f2858
-static void __fastcall FOG_ValidateBytePtr(D2TxtLinkNodeStrc * * ppNode, D2TxtLinkNodeStrc * pKey) {
+static void __fastcall CheckBytePtr(D2TxtLinkNodeStrc * * ppNode, D2TxtLinkNodeStrc * pKey) {
     while (*ppNode) {
       D2TxtLinkNodeStrc* pNode = *ppNode;
       int nCmpResult = strcmp(pKey->szText, pNode->szText);
@@ -424,15 +424,15 @@ static void __fastcall FOG_ValidateBytePtr(D2TxtLinkNodeStrc * * ppNode, D2TxtLi
 
 // @sourcefile .\Src\Excel\Excel.cpp
 // 1.14d mac: 002f2398
-int __stdcall FOG_ParseStringField(D2TxtLinkStrc * pTxtLink, char * szText) {
+int __stdcall ParseStringField(D2TxtLinkStrc * pTxtLink, char * szText) {
     int nRecordIndex;
     if (!pTxtLink) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x4b2);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4b2);
       exit(-1);
     } else {
       uint8_t* pKey;
       if (pTxtLink->pTxtLinkSub0x08) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x4b6);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4b6);
         exit(-1);
       }
 
@@ -441,7 +441,7 @@ int __stdcall FOG_ParseStringField(D2TxtLinkStrc * pTxtLink, char * szText) {
       Storm::Source::SSTR::SStrCopy(((D2TxtLinkNodeStrc*)pKey)->szText, szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
       String::FogString::SMemStringToUppercase(((D2TxtLinkNodeStrc*)pKey)->szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
       ((D2TxtLinkNodeStrc*)pKey)->nLinkIndex = pTxtLink->nRecords;
-      FOG_ValidateBytePtr(&pTxtLink->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
+      CheckBytePtr(&pTxtLink->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
       nRecordIndex = pTxtLink->nRecords;
       pTxtLink->nRecords = nRecordIndex + 1;
       return nRecordIndex;
@@ -449,15 +449,15 @@ int __stdcall FOG_ParseStringField(D2TxtLinkStrc * pTxtLink, char * szText) {
 }
 
 // 1.14d mac: 002f2477
-int __fastcall FOG_ParseTxtLink(D2TxtLinkStrc * pTxtLink, char * szText) {
+int __fastcall ParseTxtLink(D2TxtLinkStrc * pTxtLink, char * szText) {
     uint8_t* pKey;
     if (!pTxtLink) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x4cc);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4cc);
       exit(-1);
     } else {
       int nRecordIndex;
       if (pTxtLink->pTxtLinkSub0x08) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x4d0);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4d0);
         exit(-1);
       }
 
@@ -468,7 +468,7 @@ int __fastcall FOG_ParseTxtLink(D2TxtLinkStrc * pTxtLink, char * szText) {
         Storm::Source::SSTR::SStrCopy(((D2TxtLinkNodeStrc*)pKey)->szText, szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
         String::FogString::SMemStringToUppercase(((D2TxtLinkNodeStrc*)pKey)->szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
         ((D2TxtLinkNodeStrc*)pKey)->nLinkIndex = pTxtLink->nRecords;
-        FOG_ValidateBytePtr(&pTxtLink->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
+        CheckBytePtr(&pTxtLink->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
         nRecordIndex = pTxtLink->nRecords;
         pTxtLink->nRecords = nRecordIndex + 1;
       }
@@ -478,7 +478,7 @@ int __fastcall FOG_ParseTxtLink(D2TxtLinkStrc * pTxtLink, char * szText) {
 }
 
 // @sourcefile .\Src\Excel\Excel.cpp
-D2BinFieldExcelStrc * __stdcall STRUCT_CreateBinFieldExcelAndFillData(char * pD2Archive, size_t nSize) {
+D2BinFieldExcelStrc * __stdcall CreateBinFieldExcelAndFillData(char * pD2Archive, size_t nSize) {
     char* pCur = pD2Archive;
     char* pEnd = pCur + nSize;
     D2BinFieldExcelStrc* pBinFieldExcel = D2_NEW_POOL_AT(nullptr, D2BinFieldExcelStrc, ".\\Src\\Excel\\Excel.cpp", 0x4d);
@@ -495,7 +495,7 @@ D2BinFieldExcelStrc * __stdcall STRUCT_CreateBinFieldExcelAndFillData(char * pD2
       } else if (cChar == '\r') {
         pCur[-1] = '\0';
         if (*pCur != '\n') {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x5c);
+          ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x5c);
           exit(-1);
         }
 
@@ -511,7 +511,7 @@ D2BinFieldExcelStrc * __stdcall STRUCT_CreateBinFieldExcelAndFillData(char * pD2
       return nullptr;
     }
     if ((uint32_t)pBinFieldExcel->nColumnCount > 0x118) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x67);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x67);
       exit(-1);
     }
 
@@ -525,7 +525,7 @@ D2BinFieldExcelStrc * __stdcall STRUCT_CreateBinFieldExcelAndFillData(char * pD2
         } else if (cChar == '\r') {
           pCur[-1] = '\0';
           if (*pCur != '\n') {
-            ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x75);
+            ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x75);
             exit(-1);
           }
 
@@ -584,21 +584,21 @@ D2BinFieldExcelStrc * __stdcall STRUCT_CreateBinFieldExcelAndFillData(char * pD2
 
 // Two passes over the txt rows: pass 1 resolves link-type columns (CODE*/NAME_I*), pass 2 parses every
 // mapped column into the record and pass 2b default-fills the mapped fields that had no column.
-void __stdcall TXT_ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset) {
+void __stdcall ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput, char * pRecord, uint32_t nLinesCount, int nEndOffset) {
     uint16_t aColumnFieldMap[280];
     char szCell[32];
     char szCode[4];
 
     if (!(nLinesCount > 0)) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x112);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x112);
       exit(-1);
     }
     if (!((uint32_t)nEndOffset > 0)) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x113);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x113);
       exit(-1);
     }
 
-    int nMappedFieldCount = FOG_ParseBinField((short*)aColumnFieldMap, pBinFieldExcel, pBinFieldInput);
+    int nMappedFieldCount = ParseBinField((short*)aColumnFieldMap, pBinFieldExcel, pBinFieldInput);
     BOOL bHasLinkFields = FALSE;
     for (int nColumn = 0; nColumn < pBinFieldExcel->nColumnCount; ++nColumn) {
       if (aColumnFieldMap[nColumn] != 0x7fff) {
@@ -636,21 +636,21 @@ void __stdcall TXT_ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldE
             case FIELDTYPE_CODE2: {
               TXT_READ_CODE(pCursor, szCell);
               TXT_PAD_CODE(szCode, szCell);
-              uint32_t nIndex = FOG_AddTxtLinkRecord(*(D2TxtLinkStrc**)pField->fpLinker, *(uint32_t*)szCode);
+              uint32_t nIndex = AddTxtLinkRecord(*(D2TxtLinkStrc**)pField->fpLinker, *(uint32_t*)szCode);
               switch (pField->eType) {
                 case FIELDTYPE_CODE4:
                   *(uint32_t*)pDst = *(uint32_t*)szCode;
                   break;
                 case FIELDTYPE_CODE1:
                   if ((int)nIndex > 0xff) {
-                    ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x156);
+                    ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x156);
                     exit(-1);
                   }
                   *pDst = szCode[0];
                   break;
                 case FIELDTYPE_CODE2:
                   if ((int)nIndex > 0xffff) {
-                    ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x15a);
+                    ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x15a);
                     exit(-1);
                   }
                   *(uint16_t*)pDst = *(uint16_t*)szCode;
@@ -666,7 +666,7 @@ void __stdcall TXT_ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldE
               }
               *pDst = '\0';
               TXT_SKIP_CELL(pCursor);
-              FOG_ParseStringField(*(D2TxtLinkStrc**)pField->fpLinker, pName);
+              ParseStringField(*(D2TxtLinkStrc**)pField->fpLinker, pName);
               break;
             }
             case FIELDTYPE_NAME_I_WORD:
@@ -678,7 +678,7 @@ void __stdcall TXT_ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldE
               }
               *pName = '\0';
               TXT_SKIP_CELL(pCursor);
-              int nIndex = FOG_ParseTxtLink(*(D2TxtLinkStrc**)pField->fpLinker, szName);
+              int nIndex = ParseTxtLink(*(D2TxtLinkStrc**)pField->fpLinker, szName);
               char* pLinkDst = pRecord + pField->nOffset;
               if (pField->eType == FIELDTYPE_NAME_I_WORD) {
                 *(uint16_t*)pLinkDst = (uint16_t)nIndex;
@@ -694,7 +694,7 @@ void __stdcall TXT_ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldE
         }
 
         if (*pCursor != '\n') {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x185);
+          ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x185);
           exit(-1);
         }
         ++pCursor;
@@ -986,7 +986,7 @@ void __stdcall TXT_ParseDataAndPutIntoStructure(D2BinFieldExcelStrc * pBinFieldE
       }
 
       if (*pCursor != '\n') {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x286);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x286);
         exit(-1);
       }
       ++pCursor;

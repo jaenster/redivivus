@@ -246,7 +246,7 @@ template<> TSHashTable<CELLIST, HASHKEY_NONE>::~TSHashTable() {
     this->InternalClear(1);
 }
 
-// Points an empty list's terminator at itself; same code as LogManager's Unreferenced_0040f580.
+// Points an empty list's terminator at itself; same code as LogManager's TSListInitTerminator.
 // 00603500 is an out-of-line COMDAT copy with no callers.
 intptr_t __fastcall Unreferenced_00603500(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;

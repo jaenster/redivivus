@@ -215,7 +215,7 @@ void __fastcall LeaveCriticalSection_ClientById(uint32_t nClientId) {
 // 1.14d mac: 001a7e26
 D2ClientStrc * __fastcall SERVER_GetClientFromGmeByClientId(::SGAMEDATA * pGame, int32_t nClientNo) {
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
       exit(-1);
     }
 
@@ -238,7 +238,7 @@ D2ClientStrc * __fastcall SERVER_GetClientFromGmeByClientId(::SGAMEDATA * pGame,
 // 1.14d mac: 001a7e82
 D2UnitStrc * __stdcall CLIENTS_GetControlUnit(D2ClientStrc * pClient, int32_t alwaysZero) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb);
       exit(-1);
     }
     if (pClient->fClientFlags & 1) {
@@ -262,7 +262,7 @@ D2UnitStrc * __stdcall CLIENTS_GetControlUnit(D2ClientStrc * pClient, int32_t al
 // 1.14d mac: 001a7f11
 void __fastcall SERVER_LinkServerPlayerUnitToClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x114);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x114);
       exit(-1);
     }
     if (pUnit) {
@@ -284,7 +284,7 @@ static void __stdcall CLIENT_SendHandshakePacket0x0B(D2ClientStrc * pClient, D2U
 // 1.14d mac: 001a8442
 void __fastcall SetCientFlag0x01(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x206);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x206);
       exit(-1);
     }
 
@@ -311,7 +311,7 @@ void __fastcall AppearenceItems(D2ClientStrc * pClient, D2UnitStrc * pUnit, uint
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3d4);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3d4);
     exit(-1);
 }
 
@@ -323,7 +323,7 @@ void __fastcall AppearenceItems2(D2ClientStrc * pClient, D2UnitStrc * pUnit, uin
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3df);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3df);
     exit(-1);
 }
 
@@ -594,13 +594,13 @@ void __fastcall GAME_CollectNearbyUnitPositions(D2ClientStrc * pClient, uint32_t
     uint32_t nRoomIdx;
     uint32_t nMaxUnits = nUnitLimit;
     if (!pClient->pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70b);
       exit(-1);
     } else {
       D2UnitStrc* pPlayerUnit_lcl;
       D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pClient->pRoom, &ppAdjacentRooms, (int*)&nAdjacentRoomCount);
       if (!ppAdjacentRooms) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70d);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70d);
         exit(-1);
       }
 
@@ -698,7 +698,7 @@ BOOL __fastcall IsClientInGame(::SGAMEDATA * pGame, int32_t nClientid) {
 // 1.14d mac: 001a83eb
 void __fastcall CLIENT_SetRoom(D2ClientStrc * pClient, D2RoomStrc * pRoom) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79f);
       exit(-1);
     }
     if (pRoom != pClient->pRoom) {
@@ -712,7 +712,7 @@ void __fastcall CLIENT_SetRoom(D2ClientStrc * pClient, D2RoomStrc * pRoom) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 D2RoomStrc * __fastcall CLIENT_GetRoom(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ae);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ae);
       exit(-1);
     }
 
@@ -722,7 +722,7 @@ D2RoomStrc * __fastcall CLIENT_GetRoom(D2ClientStrc * pClient) {
 // 1.14d mac: 001a9d1a
 void __fastcall AttachUnitType(D2ClientStrc * pClient, uint32_t * pUnitDesc) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ce);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ce);
       exit(-1);
     }
     if (!pUnitDesc) {
@@ -739,7 +739,7 @@ void __fastcall AttachUnitType(D2ClientStrc * pClient, uint32_t * pUnitDesc) {
 // 1.14d mac: 001a83a9
 uint8_t __fastcall GetAct(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7df);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7df);
       exit(-1);
     }
 
@@ -750,11 +750,11 @@ uint8_t __fastcall GetAct(D2ClientStrc * pClient) {
 // 1.14d mac: 001a9d7f
 void __fastcall CLIENT_SetAct(D2ClientStrc * pClient, uint8_t nAct) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ea);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7ea);
       exit(-1);
     } else {
       if (!(nAct < 5)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7eb);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7eb);
         exit(-1);
       }
 
@@ -766,7 +766,7 @@ void __fastcall CLIENT_SetAct(D2ClientStrc * pClient, uint8_t nAct) {
 // 1.14d mac: 001a9de9
 void __fastcall ClientSetDwSaveTo1(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f5);
       exit(-1);
     }
 
@@ -777,7 +777,7 @@ void __fastcall ClientSetDwSaveTo1(D2ClientStrc * pClient) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 uint8_t __fastcall CLIENT_GetUnk0x1AD(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x816);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x816);
       exit(-1);
     }
 
@@ -788,7 +788,7 @@ uint8_t __fastcall CLIENT_GetUnk0x1AD(D2ClientStrc * pClient) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __fastcall CLIENT_SetUnk0x1AD(D2ClientStrc * pClient, uint8_t nValue) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x822);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x822);
       exit(-1);
     }
 
@@ -809,7 +809,7 @@ void __fastcall InitUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
 
     D2RoomStrc* pClientRoom = pClient->pRoom;
     if (!pClientRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83b);
       exit(-1);
     }
 
@@ -820,7 +820,7 @@ void __fastcall InitUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     for (; nRoom < nAdjacentRooms; ++nRoom) {
       D2RoomStrc* pRoom = ppAdjacentRooms[nRoom];
       if (!pRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x840);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x840);
         exit(-1);
       }
 
@@ -840,13 +840,13 @@ void __fastcall RemoveUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) 
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nAdjacentRoomCount;
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x853);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x853);
       exit(-1);
     } else {
       D2RoomStrc* pUnitRoom;
       pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       if (!pClient->pRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x859);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x859);
         exit(-1);
       }
 
@@ -855,7 +855,7 @@ void __fastcall RemoveUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) 
       if (nAdjacentRoomCount > 0) {
         while (true) {
           if (!ppAdjacentRooms[nRoomIdx]) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85e);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85e);
             exit(-1);
           }
           if (pUnitRoom == ppAdjacentRooms[nRoomIdx]) {
@@ -884,7 +884,7 @@ void __fastcall RemoveUnitForClient(D2ClientStrc * pClient, D2UnitStrc * pUnit) 
 // 1.14d mac: 001a9eb5
 int32_t __fastcall GetClientNo(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x870);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x870);
       exit(-1);
     }
 
@@ -903,7 +903,7 @@ void __fastcall ReturnVoid(D2ClientStrc * pClient, int nUnused, int nParam) {
 // 1.14d mac: 001a8863
 uint32_t __fastcall GetPlayerClassId(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b8);
       exit(-1);
     }
 
@@ -962,7 +962,7 @@ void __fastcall SetClientStatus(D2ClientStrc * pClient, int32_t nQuestProgress, 
 // 1.14d mac: 001a8b01
 void __fastcall CLIENT_SetConnectionState(D2ClientStrc * pClient, int32_t nConnectionState) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x973);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x973);
       exit(-1);
     }
 
@@ -972,7 +972,7 @@ void __fastcall CLIENT_SetConnectionState(D2ClientStrc * pClient, int32_t nConne
 // 1.14d mac: 001a9fb9
 void __fastcall SetGolem(D2ClientStrc * pClient, int32_t nGolemGUID) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97e);
       exit(-1);
     }
 
@@ -983,7 +983,7 @@ void __fastcall SetGolem(D2ClientStrc * pClient, int32_t nGolemGUID) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall CLIENT_GetGolemGUID(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x989);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x989);
       exit(-1);
     }
 
@@ -993,7 +993,7 @@ int __fastcall CLIENT_GetGolemGUID(D2ClientStrc * pClient) {
 // 1.14d mac: 001a9fff
 void __fastcall SetCreateTime(D2ClientStrc * pClient, __time32_t nCreateTime) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x994);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x994);
       exit(-1);
     }
 
@@ -1003,7 +1003,7 @@ void __fastcall SetCreateTime(D2ClientStrc * pClient, __time32_t nCreateTime) {
 // 1.14d mac: 001aa045
 int32_t __fastcall GetCreateTime(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99f);
       exit(-1);
     }
 
@@ -1013,7 +1013,7 @@ int32_t __fastcall GetCreateTime(D2ClientStrc * pClient) {
 // 1.14d mac: 001a9f78
 ::SGAMEDATA * __fastcall CLIENT_GetGame(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9aa);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9aa);
       exit(-1);
     }
 
@@ -1041,7 +1041,7 @@ BOOL __fastcall IsUnitNearClient(D2UnitStrc * pUnit, D2ClientStrc * pClient) {
 // 1.14d mac: 001a88a2
 char * __fastcall GetCharName(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9ed);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9ed);
       exit(-1);
     }
 
@@ -1050,7 +1050,7 @@ char * __fastcall GetCharName(D2ClientStrc * pClient) {
 
 void __fastcall ARENA_SetClientDead(D2ClientStrc * pClient, int32_t isDeadMaybe) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f7);
       exit(-1);
     }
     if (isDeadMaybe) {
@@ -1068,7 +1068,7 @@ void __fastcall ARENA_SetClientDead(D2ClientStrc * pClient, int32_t isDeadMaybe)
 // 1.14d mac: 001aa086
 uint32_t __fastcall ARENA_IsClientDead(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa05);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa05);
       exit(-1);
     }
 
@@ -1079,7 +1079,7 @@ uint32_t __fastcall ARENA_IsClientDead(D2ClientStrc * pClient) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 uint8_t __fastcall CLIENT_GetCharTemplate(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa11);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa11);
       exit(-1);
     }
 
@@ -1235,7 +1235,7 @@ int __fastcall CLIENT_AccumulateSaveData(uint32_t nClientId, void * buffer, uint
           pSaveBuffer = (D2SaveFileHeaderStrc*)(pClient->pSaveGame->szCharacterName + (pClient->nSaveOpenSize - 0x14));
         }
         if ((int)(pClient->nSaveOpenSize + size) > (int)nTotalSize) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb2f);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb2f);
           exit(-1);
         }
 
@@ -1260,7 +1260,7 @@ int __fastcall CLIENT_AccumulateSaveData(uint32_t nClientId, void * buffer, uint
 // 1.14d mac: 001aa57c
 D2SaveFileHeaderStrc * __fastcall GetSaveGame(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb55);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb55);
       exit(-1);
     }
 
@@ -1270,7 +1270,7 @@ D2SaveFileHeaderStrc * __fastcall GetSaveGame(D2ClientStrc * pClient) {
 // 1.14d mac: 001aa5bd
 uint32_t __fastcall GetSaveGameSize(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb5f);
       exit(-1);
     }
 
@@ -1282,7 +1282,7 @@ uint32_t __fastcall GetSaveGameSize(D2ClientStrc * pClient) {
 void __fastcall CopySafeBuffer(D2ClientStrc * pClient, void * pSaveBuffer, uint32_t nSaveSize) {
     D2SaveFileHeaderStrc* pNewSaveGame;
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb69);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb69);
       exit(-1);
     }
     if (pClient->nSaveOpenSize != nSaveSize || pClient->pSaveGame) {
@@ -1302,7 +1302,7 @@ void __fastcall CopySafeBuffer(D2ClientStrc * pClient, void * pSaveBuffer, uint3
 // 1.14d mac: 001aa6f0
 void __fastcall DeleteCurrentSave(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb7d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb7d);
       exit(-1);
     }
     if (pClient->pSaveGame) {
@@ -1319,7 +1319,7 @@ void __fastcall DeleteCurrentSave(D2ClientStrc * pClient) {
 // 1.14d mac: 001aa793
 void __fastcall CLIENTS_ResetSaveTransferState(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb91);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb91);
       exit(-1);
     }
 
@@ -1331,7 +1331,7 @@ void __fastcall CLIENTS_ResetSaveTransferState(D2ClientStrc * pClient) {
 // 1.14d mac: 001aa7e9
 BOOL __fastcall CLIENT_HasSaveData(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9e);
       exit(-1);
     }
     if (pClient->fClientFlags & 0x10 && pClient->pSaveGame) {
@@ -1344,7 +1344,7 @@ BOOL __fastcall CLIENT_HasSaveData(D2ClientStrc * pClient) {
 // 1.14d mac: 001aa83d
 void __fastcall GAMECLIENT_SetFlags0x20(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbaf);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbaf);
       exit(-1);
     }
 
@@ -1354,7 +1354,7 @@ void __fastcall GAMECLIENT_SetFlags0x20(D2ClientStrc * pClient) {
 // 1.14d mac: 001aa87f
 uint32_t __fastcall CLIENT_GetSaveCompleteFlag(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbba);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbba);
       exit(-1);
     }
 
@@ -1441,7 +1441,7 @@ void __fastcall SetGuildInfo(D2ClientStrc * pClient, uint8_t byGuildInfo1, uint8
 // 1.14d mac: 001aa9dc
 void __fastcall SetExperienceLoss(D2ClientStrc * pClient, int32_t nExpLoss) {
     if (nExpLoss < 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc5e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc5e);
       exit(-1);
     }
 
@@ -1532,7 +1532,7 @@ void __fastcall SetRealm(D2ClientStrc * pClient, uint32_t dwRealm) {
 // 1.14d mac: 001aab6b
 D2PlayerBasicsData * __fastcall CLIENT_GetPlayerBasicsData(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd10);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd10);
       exit(-1);
     }
 
@@ -1545,13 +1545,13 @@ using ::D2Common::Units::GetTypeInline;
 // 1.14d mac: 001aabae
 void __fastcall RecordSyncWarpTimestamp(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1b);
       exit(-1);
     }
 
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\GAME\\Clients.cpp", 0xd1d);
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1e);
       exit(-1);
     }
 
@@ -1567,13 +1567,13 @@ void __fastcall RecordSyncWarpTimestamp(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
 // 1.14d mac: 001aac62
 BOOL __fastcall CheckSyncWarpRateExceeded(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (GetTypeInline(pUnit) != UNIT_PLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2d);
       exit(-1);
     }
 
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\GAME\\Clients.cpp", 0xd2f);
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd30);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd30);
       exit(-1);
     }
 
@@ -1590,7 +1590,7 @@ BOOL __fastcall CheckSyncWarpRateExceeded(::SGAMEDATA * pGame, D2UnitStrc * pUni
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall CLIENT_GetLangId(D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd40);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd40);
       exit(-1);
     }
 
@@ -1610,7 +1610,7 @@ void __fastcall CLIENT_PlacePlayerInRoom(D2ClientStrc * pClient, D2UnitStrc * pU
       const eD2LevelId eTownLevelId = (eD2LevelId)D2Common::DUNGEON::Dungeon::GetTownLevelIdFromAct(pGame->pAct[bActNo]);
       pRoom = D2Common::DUNGEON::Dungeon::SpawnUnit(pGame->pAct[bActNo], eTownLevelId, 0, &nSpawnX, &nSpawnY, D2Common::Units::GetUnitSizeX(pUnit));
       if (!pRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a1);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a1);
         exit(-1);
       }
 
@@ -1693,12 +1693,12 @@ int32_t __fastcall CLIENT_LoadCharacterAndSendGameData(D2ClientStrc * pClient, :
     short int wSkillId;
     D2UnitStrc* pPlayerUnitOut = 0;
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23f);
       exit(-1);
     } else {
       int32_t bLoadError;
       if (!pClient) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x242);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x242);
         exit(-1);
       }
 
@@ -1877,7 +1877,7 @@ static_assert(sizeof(D2CharPreviewRecordStrc) == 0x23, "D2CharPreviewRecordStrc 
 // Serializes a client's character header/appearance block into the save/wire buffer pbParam (used in the player save & "exit game" cleanup path). Writes a 0x0E length tag, then the player's level, two SaveCharAppearance blobs (head+body, 0xFF-padded), class code (nClassId+1, wrapped), a level byte, char status (sets the death-flag bit 8 when dead and bit 4 set), guild flags, 3 guild-info bytes (0->0xFF), and the 4-byte guild tag. Returns (in the guarded value) the buffer pointer when the record is invalid (bad level/class/status or wrong length), having zeroed the first byte; otherwise null. __fastcall(pClient, pbParam).
 // 1.14d mac: 001a8b8b
 void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t * pPreview) {
-    Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pPreview, 0xe);
+    Fog::Save::WriteEncodedInt14Bit(pPreview, 0xe);
     D2CharPreviewRecordStrc* pRecord = (D2CharPreviewRecordStrc*)(pPreview + 2);
     D2UnitStrc* pUnit = CLIENTS_GetControlUnit(pClient, 0);
     if (pUnit) {
@@ -1912,8 +1912,8 @@ void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t
       } else {
         nCharStatus &= 0xfff7;
       }
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pRecord->aCharStatus, nCharStatus);
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pRecord->aGuildFlags, pClient->wGuildFlags);
+      Fog::Save::WriteEncodedInt14Bit(pRecord->aCharStatus, nCharStatus);
+      Fog::Save::WriteEncodedInt14Bit(pRecord->aGuildFlags, pClient->wGuildFlags);
 
       uint8_t nGuildInfo0 = pClient->nGuildInfo[0];
       uint8_t nGuildInfo1 = pClient->nGuildInfo[1];
@@ -1954,7 +1954,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     // codegen-chosen: the client id carried as a pointer-sized handle, as the original's parameter
     void* hClientId = (void*)(uintptr_t)nClientId;
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49f);
       exit(-1);
     }
 
@@ -1982,7 +1982,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
             pPrevious = pPrevious->pServerNext;
           }
           if (!pPrevious->pServerNext) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ef);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ef);
             exit(-1);
           }
           strcpy(szCharName, pPrevious->pServerNext->szCharName);
@@ -2018,7 +2018,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
         } else {
           D2ClientStrc* pNamed = QServerClientBucketByName[nNameBucket];
           if (!pNamed->pNextInListByName) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x526);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x526);
             exit(-1);
           }
           while (Storm::Source::SSTR::SStrCmpI(pNamed->pNextInListByName->szCharName, szCharName, 0x10)) {
@@ -2061,7 +2061,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       D2Common::DUNGEON::Dungeon::DRLGROOM_SwapActiveRoomExBetweenLevels(pRoom, nullptr);
       if (BattleNetServerService) {
         if (IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a6);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a6);
           exit(-1);
         }
         if (BattleNetServerService->fpLeaveGame) {
@@ -2076,7 +2076,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     } else if (BattleNetServerService) {
       *(uint8_t*)&pClient->nStartSkill = 0;
       if (IsBadCodePtr((FARPROC)BattleNetServerService->fpLeaveGame)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ce);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ce);
         exit(-1);
       }
       if (BattleNetServerService->fpLeaveGame) {
@@ -2106,7 +2106,7 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 D2UnitStrc * __fastcall CLIENT_GetAttachedUnit(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b9);
       exit(-1);
     }
     if (!(pClient->fClientFlags & 2)) {
@@ -2135,7 +2135,7 @@ void __fastcall UnusedClientJoinGame(D2ClientStrc * pClient, int nClass) {
     int nOldUnitGUID;
     ::SGAMEDATA* pGame;
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x952);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x952);
       exit(-1);
     }
 
@@ -2196,7 +2196,7 @@ void __fastcall UnusedClientJoinGame2(::SGAMEDATA * pGame, D2ClientStrc * pClien
 static void __stdcall CLIENT_SendRoomUnitUpdates(D2RoomStrc * pRoom, D2ClientStrc * pClient) {
     D2UnitStrc* pUnit;
     if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
       exit(-1);
     }
 
@@ -2209,7 +2209,7 @@ void __fastcall UnusedUpdateFunctionForUnits(D2RoomStrc * pRoom, D2ClientStrc * 
     D2RoomStrc** ppAdjacentRooms;
     int nRoomCount;
     if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75);
       exit(-1);
     }
 
@@ -2217,7 +2217,7 @@ void __fastcall UnusedUpdateFunctionForUnits(D2RoomStrc * pRoom, D2ClientStrc * 
     for (uint32_t nRoomIdx = 0; nRoomIdx < (uint32_t)nRoomCount; nRoomIdx++) {
       D2RoomStrc* pAdjacentRoom = ppAdjacentRooms[nRoomIdx];
       if (!pAdjacentRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
         exit(-1);
       }
 
@@ -2268,7 +2268,7 @@ static inline void CLIENTS_ClearTargetIfMatch(::SGAMEDATA * pGame, D2UnitStrc * 
 void __fastcall MovementUpdateForClient(::SGAMEDATA * pGame, D2RoomStrc * * ppRoom, D2UnitStrc * pUnit) {
     D2UnitStrc* pRoomUnit;
     if (!ppRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
       exit(-1);
     }
 
@@ -2281,7 +2281,7 @@ void __fastcall CLIENT_BroadcastMovementToAdjacentRooms(::SGAMEDATA * pGame, D2R
     D2RoomStrc** ppAdjacentRooms;
     uint32_t nRoomCount;
     if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
       exit(-1);
     }
 

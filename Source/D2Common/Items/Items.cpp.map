@@ -40,7 +40,7 @@
       "namespace": "D2Common::ITEMS::Items",
       "calledFunctions": [
         "ITEMMODS_EvaluateItemFormula",
-        "FOG_EvaluateCalcExpression"
+        "EvaluateCalcExpression"
       ],
       "usedTypes": [
         "D2ItemCalcContextStrc",
@@ -77,7 +77,7 @@
         "STRUCT_CreateDataItem",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -272,7 +272,7 @@
       "calledFunctions": [
         "SetModSeed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1308,7 +1308,7 @@
         "ITEM_GetItemsTxt_dw2HandedWClass",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1338,7 +1338,7 @@
         "ITEM_GetItemsTxt_szCode",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1369,7 +1369,7 @@
         "ITEM_GetItemsTxt_dwAlternateGfxIfExists",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1399,7 +1399,7 @@
         "ITEM_GetItemsTxt_bComponent",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1473,7 +1473,7 @@
         "TXT_Items_GetType",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1504,7 +1504,7 @@
         "ITEM_GetItemsTxt_nLevel",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1597,7 +1597,7 @@
         "IITEM_GetItemsTxt_dwNormCode",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1739,7 +1739,7 @@
         "TXT_Items_ConfirmWClass",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1803,7 +1803,7 @@
         "TXT_Items_Getb2Handed",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1858,7 +1858,7 @@
         "IsStackable",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1920,7 +1920,7 @@
         "TXT_Items_GetLine",
         "INVENTORY_CanAutoBeltItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1955,7 +1955,7 @@
         "IsUseable",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1985,7 +1985,7 @@
         "IsUnique",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2015,7 +2015,7 @@
         "IsQuestItem",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2169,7 +2169,7 @@
         "TXT_Items_ConvertItemCodeToItemClassId",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine"
       ],
@@ -2206,7 +2206,7 @@
         "TXT_Items_GetMaxStack",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2237,7 +2237,7 @@
         "TXT_Items_GetMaxStack",
         "STATSEX_GetCurrentStat",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2266,7 +2266,7 @@
         "TXT_Items_GetSpawnStack",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2296,7 +2296,7 @@
         "ITEM_GetItemsTxt_dwSpawnStack",
         "TXT_Items_GetSpawnStack",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2325,7 +2325,7 @@
         "TXT_Items_GetMinStack",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2355,7 +2355,7 @@
         "ITEM_GetItemsTxt_dwMinStack",
         "TXT_Items_GetMinStack",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2384,7 +2384,7 @@
         "TXT_Items_GetBitFieldAnd0x08",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2415,7 +2415,7 @@
         "ITEM_GetItemsTxt_bDurWarning",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2445,7 +2445,7 @@
         "ITEM_GetItemsTxt_bQntWarning",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2638,7 +2638,7 @@
         "ITEM_GetSocketsCount",
         "STATSEX_GetCurrentStat",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2667,7 +2667,7 @@
         "TXT_Items_GetGemApplyType",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2696,7 +2696,7 @@
         "ITEM_GetItemsTxt_bGemApplyType",
         "TXT_Items_GetGemApplyType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2820,7 +2820,7 @@
         "TXT_Items_GetBitFieldAnd0x01",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2849,7 +2849,7 @@
         "TXT_Items_GetBitFieldAnd0x02",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2878,7 +2878,7 @@
         "TXT_Items_GetBitFieldAnd0x04",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2907,7 +2907,7 @@
         "TXT_Items_IsNotQuestOrHammerType",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2935,7 +2935,7 @@
       "calledFunctions": [
         "ITEM_GetItemData_nFileIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2963,7 +2963,7 @@
       "calledFunctions": [
         "ITEM_SetItemData_nFileIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3062,7 +3062,7 @@
       "calledFunctions": [
         "ITEM_SetItemData_nPlayerGUID",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3094,7 +3094,7 @@
       "calledFunctions": [
         "ITEM_GetItemData_nPlayerGUID",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3123,7 +3123,7 @@
         "TXT_Items_CheckIfHasClass",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3154,7 +3154,7 @@
         "ITEM_GetWeaponAnimClass",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3186,7 +3186,7 @@
         "TXT_Items_CheckTransmogrify",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3216,7 +3216,7 @@
         "ITEM_CheckItemsTxt_bTransmogrify",
         "TXT_Items_CheckTransmogrify",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3297,7 +3297,7 @@
         "ITEM_GetItemsTxt_bHitClass",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3328,7 +3328,7 @@
         "BARBARIAN_CheckItemData_b1or2Handed_isTrue",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3418,7 +3418,7 @@
         "ITEMS_GetCompactSaveFlag",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3712,7 +3712,7 @@
       "calledFunctions": [
         "ITEM_GetItemData_wItemVersion",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3741,7 +3741,7 @@
       "calledFunctions": [
         "ITEM_SetItemData_wItemVersion",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3781,7 +3781,7 @@
         "STATLIST_UnitGetStatValueUnchecked",
         "STATSEX_GetCurrentStat",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3935,7 +3935,7 @@
         "ITEM_GetItemsTxt_szCode",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetStatListByStateOrFlagsIfNotExists",
         "AllocStatList",
@@ -4134,7 +4134,7 @@
         "ITEMS_WriteClampedValueToBitBuffer",
         "ITEM_GetItemData_nFileIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_GetItemData_0x1Cand0x20"
       ],
@@ -4205,7 +4205,7 @@
       "calledFunctions": [
         "ITEM_GetItemData_wType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Items_GetType"
       ],
@@ -4278,7 +4278,7 @@
         "TXT_Items_GetLine",
         "TXT_ItemTypes_CheckEquivalence",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4308,7 +4308,7 @@
         "ITEM_ValidateAndGetClass",
         "ITEMS_CheckIfUpgradeable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4483,7 +4483,7 @@
         "TXT_Items_GetLine",
         "TXT_Books_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4775,7 +4775,7 @@
         "INVENTORY_GetFirstItem",
         "GetCarriedItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Gems_GetLine"
       ],
@@ -4824,7 +4824,7 @@
       "calledFunctions": [
         "IsValidImbumeItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Items_GetType",
         "TXT_Items_GetBitFieldAnd0x01",
@@ -4863,7 +4863,7 @@
       "calledFunctions": [
         "ITEM_CheckIfItemCanBeNamed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Items_GetType",
         "ITEM_GetItemData_wType",
@@ -4900,7 +4900,7 @@
       "calledFunctions": [
         "ITEM_CheckIfItemCanHaveSockets",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Items_GetType",
         "TXT_Items_GetLine",
@@ -5039,7 +5039,7 @@
         "ITEM_GetItemData_eD2ItemFlag_IsEthereal",
         "SERVER_GetUnitStat",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IsStackable",
         "ITEM_SetSocketCount",
@@ -5219,7 +5219,7 @@
       "calledFunctions": [
         "ITEM_IsReplenishable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Items_GetType",
         "ITEM_GetTxtItemTypes_throwable",
@@ -5800,7 +5800,7 @@
         "GetQuestState",
         "ITEMS_CalcChargedSkillPriceModifier",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_AddStatCostsToPrices"
       ],
@@ -6027,7 +6027,7 @@
       "calledFunctions": [
         "SerializeComplexItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "WriteValueToBitBuffer",
         "GetXPos",
@@ -6121,7 +6121,7 @@
         "BitBufferEndCurrentByte",
         "GetNextPositon",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

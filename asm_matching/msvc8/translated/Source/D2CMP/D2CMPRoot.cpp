@@ -26,7 +26,7 @@ void __fastcall SPRITECACHE_LRU_FreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
       BOOL BVar1;
       BVar1 = IsBadCodePtr((FARPROC)gpfnSpriteCacheFreeEntry);
       if (BVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb4);
         exit(-1);
       }
 
@@ -46,17 +46,17 @@ void __fastcall SPRITECACHE_LRU_RemoveCacheEntryCallback(D2LRUCacheNodeStrc * pE
 
 uint32_t __stdcall CELCMP_AllocateCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
     if (D2CMP_BITCOUNT(dwNumDirections) != 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
       exit(-1);
     }
 
     if (dwNumDirections > 0x20) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x200);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x200);
       exit(-1);
     }
 
     if ((int32_t)nFormat >= 2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
     }
 
@@ -84,7 +84,7 @@ uint32_t __stdcall CELCMP_AllocateCelListKey(uint32_t nFormat, uint32_t dwNumDir
 
 int __stdcall TILEPROJECT_GetSoundIndexIndex(D2TileLibraryEntryStrc * pComp8) {
     if (!pComp8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x82);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x82);
       exit(-1);
     }
 
@@ -93,7 +93,7 @@ int __stdcall TILEPROJECT_GetSoundIndexIndex(D2TileLibraryEntryStrc * pComp8) {
 
 uint16_t __stdcall TILEPROJECT_GetMainIndex(D2TileLibraryEntryStrc * pComp24) {
     if (!pComp24) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     }
 
@@ -102,7 +102,7 @@ uint16_t __stdcall TILEPROJECT_GetMainIndex(D2TileLibraryEntryStrc * pComp24) {
 
 char * __stdcall TILEPROJECT_GetAnimatedSubstDataPtr(D2TileLibraryEntryStrc * pComp24) {
     if (!pComp24) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     }
 
@@ -130,7 +130,7 @@ double __stdcall D2CMP_MinDouble(double fParam1, double fParam2) {
 int32_t __fastcall SUBTILE_CountRunLength(char * pDataStart, char * pDataEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag) {
     int32_t nLine;
     if (pDataStart >= pDataEnd) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
       exit(-1);
     }
 
@@ -161,7 +161,7 @@ int32_t __fastcall SUBTILE_CountRunLength(char * pDataStart, char * pDataEnd, in
 int32_t __fastcall SUBTILE_CountRunLengthForByte(char * pCur, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
     int32_t nLine;
     if (pCur >= pEnd) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
       exit(-1);
     }
 

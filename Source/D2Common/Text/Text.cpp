@@ -178,10 +178,10 @@ void __stdcall BuildPacket0x27Messages(D2GSPacketSrv0x27_TextStrc * pTxtMsg, uin
     int nSlot;
     D2GSPacketSrv0x27_EntryStrc* pCurEntry;
     if (!pTxtMsg) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xed);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xed);
       exit(-1);
     } else if (!pOutMessageData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xee);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xee);
       exit(-1);
     } else {
       memset(pOutMessageData, 0, 34 * sizeof(pOutMessageData[0]));
@@ -203,7 +203,7 @@ void __stdcall BuildPacket0x27Messages(D2GSPacketSrv0x27_TextStrc * pTxtMsg, uin
         pOutMessageData = (uint8_t*)((char*)pOutMessageData + 4);
       }
 
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
       exit(-1);
     }
 }
@@ -219,15 +219,15 @@ void __stdcall StoreMessages(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text,
     int nGSPacketSrv0x27_Text;
     D2GSPacketSrv0x27_TextStrc* pTxtMsg = pGSPacketSrv0x27_Text;
     if (!pGSPacketSrv0x27_Text) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10b);
       exit(-1);
     } else if (!pPacketData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10c);
       exit(-1);
     } else {
       TEXT_FreeAllMessages(pGSPacketSrv0x27_Text);
       if (!(*pPacketData < 8)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
         exit(-1);
       }
 
@@ -311,7 +311,7 @@ void __thiscall TEXT_SortMessages(uint16_t nCount, uint16_t * pEntries, pfnTextM
 // 1.14d mac: 0018ae3e
 void __stdcall TEXT_SortMessageList(D2GSPacketSrv0x27_TextStrc * pGSPacketSrv0x27_Text) {
     if (!pGSPacketSrv0x27_Text) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x165);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x165);
       exit(-1);
     }
     if ((uint16_t)pGSPacketSrv0x27_Text->nCount <= 1) {

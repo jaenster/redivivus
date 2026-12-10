@@ -35,30 +35,30 @@ namespace D2Common::Drlg::Path {
 // 1.14d mac: 0018261f
 void __fastcall DRLGPATH_ApplyMissileOffset(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ea);
       exit(-1);
     }
     if (!pDynamicPath->pTargetUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
       exit(-1);
     }
 
     int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
     nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
     const float fOffsetRadius = pDynamicPath->nMissileOffset;
-    pDynamicPath->tTargetCoord.nX += (short int)(Fog::MATH_sinTable_f32_LookupOffset(nAngle) * fOffsetRadius);
-    pDynamicPath->tTargetCoord.nY += (short int)(Fog::MATH_sinTable_f32_Lookup(nAngle) * fOffsetRadius);
+    pDynamicPath->tTargetCoord.nX += (short int)(Fog::MathSinTableF32GetOffset(nAngle) * fOffsetRadius);
+    pDynamicPath->tTargetCoord.nY += (short int)(Fog::MathSinTableF32Get(nAngle) * fOffsetRadius);
 }
 
 // Writes the effective target position (pOutPos->nX, pOutPos->nY) for a missile by reading its owner unit's position via pGfxDataCopy (static or dynamic path). If the missile carries a non-zero offset radius in uSideData[4], applies a direction-based polar offset using the sinTable, allowing missiles to spiral or orbit around their target point.
 // 1.14d mac: 001826f7
 void __fastcall DRLGPATH_GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x201);
       exit(-1);
     }
     if (!pDynamicPath->pTargetUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
       exit(-1);
     }
 
@@ -68,8 +68,8 @@ void __fastcall DRLGPATH_GetMissileTargetPosition(D2PathPointStrc * pOutPos, D2D
       int nAngle = PATH::DynamicPath::GetDirection(pDynamicPath->pTargetUnit->pPath.pDynamicPath) * 8;
       nAngle = (nAngle - (pDynamicPath->nMissileOffset << 8)) & 0x1ff;
       const float fOffsetRadius = pDynamicPath->nMissileOffset;
-      pOutPos->nX += (short int)(Fog::MATH_sinTable_f32_LookupOffset(nAngle) * fOffsetRadius);
-      pOutPos->nY += (short int)(Fog::MATH_sinTable_f32_Lookup(nAngle) * fOffsetRadius);
+      pOutPos->nX += (short int)(Fog::MathSinTableF32GetOffset(nAngle) * fOffsetRadius);
+      pOutPos->nY += (short int)(Fog::MathSinTableF32Get(nAngle) * fOffsetRadius);
     }
 }
 
@@ -171,7 +171,7 @@ int32_t __stdcall DRLGPATH_GetWeightedDistancePacked(uint32_t nPackedPos1, uint3
 // 1.14d mac: 001815fb
 static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStrc tPoint, int * pnDirTriplet, int * pnChosenDir, D2PathTypeArg * pPathTypeArg) {
     if (!(Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pPathTypeArg->pDynamicPath->pOwner) == UNIT_MONSTER)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
       exit(-1);
     }
 
@@ -193,7 +193,7 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStr
     }
 
     if (pnDirTriplet[2] == 0xff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c);
       exit(-1);
     }
 
@@ -207,7 +207,7 @@ static BOOL __stdcall DRLGPATH_FindNonBlockedDirectionFromTriplet(D2PathPointStr
     return 0;
 }
 
-// Raycasts a straight line from a packed source coord (nParam, hi/lo = x/y) toward a packed destination coord (*pnParam) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollision_BlockPlayer_Type with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pnParam. Degenerate inputs trigger ERROR_UnrecoverableInternalError_Halt.
+// Raycasts a straight line from a packed source coord (nParam, hi/lo = x/y) toward a packed destination coord (*pnParam) in fixed-point 16.16, stepping by the normalized velocity vector (pVelocity[0]/[1]) along the major axis. At each cell transition it calls Collision::CheckCollision_BlockPlayer_Type with the path's unit width and collision pattern. Returns 1 if the line is clear; on a blocked cell returns 0 and writes the last free position back into *pnParam. Degenerate inputs trigger UnrecoverableInternalErrorHalt.
 // Stack-slot reuse: the nParam slot holds the packed current cell (Y << 16 | X) passed to CheckCollision_BlockPlayer_Type.
 static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg, POINT * pVelocity, D2PathPointStrc tStartCoord, D2PathPointStrc * pDestination) {
     D2RoomStrc* pRoom = pPathArg->pRoom;
@@ -222,7 +222,7 @@ static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg
     int nVelocityX = pVelocity->x;
     int nVelocityY = pVelocity->y;
     if (!((nVelocityX < 0 ? -nVelocityX : nVelocityX) > 0 || (nVelocityY < 0 ? -nVelocityY : nVelocityY) > 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
       exit(-1);
     }
 
@@ -264,11 +264,11 @@ static BOOL __stdcall DRLGPATH_RaycastCollisionLine(D2DynamicPathStrc * pPathArg
     }
 
     if (!tTargetPoint.nX) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab);
       exit(-1);
     }
     if (!tTargetPoint.nY) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xac);
       exit(-1);
     }
     return 1;
@@ -387,22 +387,22 @@ static BOOL __stdcall DRLGPATH_RaycastBresenhamLine(D2PathPointStrc tStartCoord,
 static BOOL DRLGPATH_CheckTargetReachable(D2PathPointStrc * pTargetPos, D2DynamicPathStrc * pDynamicPath) {
     D2PathPointStrc tPoint;
     if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x144);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x144);
       exit(-1);
     }
 
     if (pDynamicPath->ePathType == PATHTYPE_MISSILE) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x145);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x145);
       exit(-1);
     }
 
     if (!pTargetPos->nX) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x146);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x146);
       exit(-1);
     }
 
     if (!pTargetPos->nY) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x147);
       exit(-1);
     }
 
@@ -690,8 +690,8 @@ int32_t __fastcall DRLGPATH_BuildCircularPathPoints(D2DynamicPathStrc * pStaticP
       nRadius += 0x2580;
       nAngle += 16;
       const float fRadius = (float)nRadius;
-      const uint32_t nX = (uint32_t)(Fog::MATH_sinTable_f32_LookupOffset(nAngle) * fRadius) + tCenter.x;
-      const uint32_t nY = (uint32_t)(Fog::MATH_sinTable_f32_Lookup(nAngle) * fRadius) + tCenter.y;
+      const uint32_t nX = (uint32_t)(Fog::MathSinTableF32GetOffset(nAngle) * fRadius) + tCenter.x;
+      const uint32_t nY = (uint32_t)(Fog::MathSinTableF32Get(nAngle) * fRadius) + tCenter.y;
       if ((uint16_t)(nX >> 16) != (uint16_t)((uint32_t)tPrev.x >> 16) || (nY >> 16) != (uint16_t)((uint32_t)tPrev.y >> 16)) {
         tPrev.x = nX;
         tPrev.y = nY;
@@ -753,7 +753,7 @@ void __fastcall DRLGPATH_ScaleVelocityVector(int32_t nVelocityScale, POINT * pPo
     pPoint->x = nVelX;
     pPoint->y = nVelY;
     if (((nVelX < 0 ? -nVelX : nVelX) > (nVelY < 0 ? -nVelY : nVelY) ? (nVelX < 0 ? -nVelX : nVelX) : (nVelY < 0 ? -nVelY : nVelY)) >= 0x200000) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x331);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x331);
       exit(-1);
     }
 }
@@ -768,7 +768,7 @@ static BOOL __stdcall DRLGPATH_CheckRayCollisionToTarget(D2PathPointStrc tStartC
     POINT ptVelocity;
     DRLGPATH_ScaleVelocityVector(pDynamicPath->dwVelocity, &ptVelocity, tStartCoord, tTargetCoord);
     if (!((ptVelocity.x < 0 ? -ptVelocity.x : ptVelocity.x) > 0 || (ptVelocity.y < 0 ? -ptVelocity.y : ptVelocity.y) > 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x342);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x342);
       exit(-1);
     }
 

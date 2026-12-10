@@ -470,7 +470,7 @@ cleanup:
 // 1.13d D2VidTst: 0040c1a0
 int __stdcall DDrawDetect(HINSTANCE hInstance) {
     try {
-        D2SystemInfoStrc * pSystemInfo = Fog::Source::SFile::SFILE_GetGlobalPointer();
+        D2SystemInfoStrc * pSystemInfo = Fog::Source::SFile::GetGlobalPointer();
         if (pSystemInfo->eOSType == D2VT_FOG_OS_NT4) {
             gbDDrawDirectX3Only = TRUE;
             D2VT_TRACE("Restricted to DirectX 3 support.");

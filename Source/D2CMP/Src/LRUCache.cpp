@@ -131,7 +131,7 @@ static void LRUCACHE_Unlink(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode)
       return;
     }
     if (!pNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x172);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x172);
       exit(-1);
     }
     if (pNode == pCache->pLRUHead) {
@@ -154,7 +154,7 @@ static void LRUCACHE_Unlink(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode)
 
 void __fastcall LRUCACHE_ForEach(D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pfnCallback, uint32_t dwCallbackData) {
     if (!pCache) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c);
       exit(-1);
     }
 
@@ -203,7 +203,7 @@ static D2LRUCacheNodeStrc * LRUCACHE_AllocEntry(D2LRUCacheStrc * pCache, int32_t
 
     pCache->pLRUTail = pEntry;
     if (!pEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f);
       exit(-1);
     }
 
@@ -255,7 +255,7 @@ void __fastcall LRUCACHE_MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc
 
     pCache->nHitCount++;
     if (!pNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
       exit(-1);
     }
 
@@ -292,7 +292,7 @@ void __fastcall LRUCACHE_FreeAll(D2LRUCacheStrc * pCache) {
 D2LRUCacheNodeStrc * __fastcall LRUCACHE_GetOrAlloc(D2LRUCacheStrc * pCache, uint32_t nEntrySize, void * pUserData) {
     void* nAddress;
     if (!(nEntrySize < pCache->dwBufSize)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
       exit(-1);
     }
 
@@ -309,7 +309,7 @@ D2LRUCacheNodeStrc * __fastcall LRUCACHE_GetOrAlloc(D2LRUCacheStrc * pCache, uin
       nAddress = D2_ALLOC_POOL_AT((D2PoolManagerStrc*)pCache->pAllocator, nEntrySize, ".\\SRC\\LRUCache.cpp", 0x84);
       ppAllocEntry->pBuf = nAddress;
       if (!nAddress) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85);
         exit(-1);
       }
 

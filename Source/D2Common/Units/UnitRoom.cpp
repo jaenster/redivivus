@@ -43,7 +43,7 @@ static BOOL __stdcall DRLGROOM_ValidateUnitPosition(int32_t bHaltIfPresent, D2Ro
       nUnitY = 0;
     }
     if (!pRoom || (nRoomXStart = pRoom->sCoords.dwXStart , nUnitX < nRoomXStart) || nUnitX >= pRoom->sCoords.dwXSize + nRoomXStart || (nUnitX = pRoom->sCoords.dwYStart , nUnitY < nUnitX || nUnitY >= pRoom->sCoords.dwYSize + nUnitX)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e);
       exit(-1);
     } else {
       D2UnitStrc* pUnitIter;
@@ -63,7 +63,7 @@ static BOOL __stdcall DRLGROOM_ValidateUnitPosition(int32_t bHaltIfPresent, D2Ro
         return 0;
       }
 
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c);
       exit(-1);
     }
 }
@@ -72,7 +72,7 @@ static BOOL __stdcall DRLGROOM_ValidateUnitPosition(int32_t bHaltIfPresent, D2Ro
 void __stdcall ROOM_LinkUnitToUpdateList(D2UnitStrc * pUnit) {
     D2UnitStrc** ppUpdateListHead;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
       exit(-1);
     }
 
@@ -89,7 +89,7 @@ void __stdcall ROOM_LinkUnitToUpdateList(D2UnitStrc * pUnit) {
     pUnit->eUnitFlags |= UNITFLAG_ISLINKREFRESHMSG;
     ppUpdateListHead = DUNGEON::Dungeon::DRLGROOM_GetUnitUpdateListFromRoom(pRoom, 1);
     if (!ppUpdateListHead) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e);
       exit(-1);
     }
 
@@ -158,14 +158,14 @@ void __stdcall DRLGROOM_RemoveUnitFromUpdateList(D2UnitStrc * pUnit) {
     D2UnitStrc* pCurrent;
     D2UnitStrc* pPrevious;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12d);
       exit(-1);
     }
 
     D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       if (pUnit->pChangeNextUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138);
         exit(-1);
       }
     } else {
@@ -200,7 +200,7 @@ void __stdcall DRLGROOM_RemoveUnitFromUpdateList(D2UnitStrc * pUnit) {
 // 1.14d mac: 0018e693
 BOOL __stdcall DRLGROOM_IsUnitInRoom(D2RoomStrc * pRoom, D2UnitStrc * pUnit) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
       exit(-1);
     }
     if (!pRoom) {
@@ -226,20 +226,20 @@ BOOL __stdcall DRLGROOM_AddUnitToRoomList(D2UnitStrc * pUnit, D2RoomStrc * pRoom
     D2UnitStrc** ppUnitList;
     int32_t nLine;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48);
       exit(-1);
     } else if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
       exit(-1);
     } else {
       _bValid = DRLGROOM_ValidateUnitPosition(1, pRoom, pUnit);
       if (!_bValid) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
         exit(-1);
       } else {
         ppUnitList = DUNGEON::Dungeon::DRLGROOM_GetUnitListFromRoom(pRoom);
         if (!ppUnitList) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57);
           exit(-1);
         } else {
           pUnit->pRoomNext = *ppUnitList;
@@ -282,14 +282,14 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
     D2UnitStrc* pPrevious;
     BOOL bFound = FALSE;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf5);
       exit(-1);
     }
 
     D2RoomStrc* pRoom = Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       if (pUnit->pRoomNext) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfd);
         exit(-1);
       }
     } else {
@@ -339,7 +339,7 @@ void __stdcall RemoveUnitFromRoom(D2UnitStrc * pUnit) {
 // 1.14d mac: 0018e3e3
 void __stdcall DRLGROOM_ClearUnitRoomLink(D2UnitStrc * pUnit) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
       exit(-1);
     }
 

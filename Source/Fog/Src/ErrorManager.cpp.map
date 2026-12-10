@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/ErrorManager.cpp",
   "functions": [
     {
-      "name": "StubHook1_Unref_004016b0",
+      "name": "Unknown1",
       "address": "004016b0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1_Unref_004016b0"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "FOG_ReturnZeroCallback",
+      "name": "ReturnZeroCallback",
       "address": "00402370",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "FOG_ReturnZeroCallback"
+        "ReturnZeroCallback"
       ],
       "dh": "bf7234d0",
       "paramStorage": [
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "name": "StubHook1_Unref_00403f50",
+      "name": "Unknown2",
       "address": "00403f50",
       "lines": [
         {
@@ -67,7 +67,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1_Unref_00403f50"
+        "Unknown2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "name": "StubHook1_Unref_00405a50",
+      "name": "Unknown3",
       "address": "00405a50",
       "lines": [
         {
@@ -95,7 +95,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1_Unref_00405a50"
+        "Unknown3"
       ],
       "usedTypes": [
         "uint32_t"
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "name": "StubHook1_Unref_00405a60",
+      "name": "Unknown4",
       "address": "00405a60",
       "lines": [
         {
@@ -123,7 +123,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1_Unref_00405a60"
+        "Unknown4"
       ],
       "usedTypes": [
         "uint32_t"
@@ -141,7 +141,7 @@
       ]
     },
     {
-      "name": "StubHook1_Unref_004072c0",
+      "name": "Unknown5",
       "address": "004072c0",
       "lines": [
         {
@@ -151,7 +151,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1_Unref_004072c0"
+        "Unknown5"
       ],
       "usedTypes": [
         "uint32_t"
@@ -169,7 +169,7 @@
       ]
     },
     {
-      "name": "StubHook1_Unref_004072d0",
+      "name": "Unknown6",
       "address": "004072d0",
       "lines": [
         {
@@ -179,7 +179,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1_Unref_004072d0"
+        "Unknown6"
       ],
       "usedTypes": [
         "uint32_t"
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "name": "StubHook1_Unref_004072e0",
+      "name": "Unknown7",
       "address": "004072e0",
       "lines": [
         {
@@ -207,7 +207,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1_Unref_004072e0"
+        "Unknown7"
       ],
       "usedTypes": [
         "uint32_t"
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "name": "StubHook1_Unref_004072f0",
+      "name": "Unknown8",
       "address": "004072f0",
       "lines": [
         {
@@ -235,7 +235,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1_Unref_004072f0"
+        "Unknown8"
       ],
       "usedTypes": [
         "uint32_t"
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "name": "StubHook1_Unref_00407300",
+      "name": "Unknown9",
       "address": "00407300",
       "lines": [
         {
@@ -263,7 +263,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1_Unref_00407300"
+        "Unknown9"
       ],
       "usedTypes": [
         "uint32_t"
@@ -296,7 +296,7 @@
       "dh": "8938562c"
     },
     {
-      "name": "FILETOOLS_WriteOneStringToFile",
+      "name": "FileToolsWriteOneStringToFile",
       "address": "00407980",
       "lines": [
         {
@@ -306,7 +306,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "FILETOOLS_WriteOneStringToFile",
+        "FileToolsWriteOneStringToFile",
         "Printf"
       ],
       "usedTypes": [
@@ -400,8 +400,8 @@
         "GetModuleFileNameForProcess",
         "strrchr",
         "GetParentProcessId",
-        "MISC_GetLanguageCode",
-        "STRTABLE_GetRegistryLanguage",
+        "GetLanguageCode",
+        "GetRegistryLanguage",
         "memset",
         "InitLogFilePathPointers",
         "AddAttachment"
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00407dd0",
+      "name": "Unknown10",
       "address": "00407dd0",
       "lines": [
         {
@@ -432,7 +432,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "Unreferenced_00407dd0"
+        "Unknown10"
       ],
       "usedTypes": [
         "uint8_t"
@@ -440,7 +440,7 @@
       "dh": "b6b648e3"
     },
     {
-      "name": "InitializeSystemInfo",
+      "name": "InitSystemInfo",
       "address": "00407de0",
       "lines": [
         {
@@ -450,7 +450,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "InitializeSystemInfo",
+        "InitSystemInfo",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -461,7 +461,7 @@
       "dh": "276cd5b9"
     },
     {
-      "name": "EXIT_AtExit",
+      "name": "ExitAtExit",
       "address": "00407f20",
       "lines": [
         {
@@ -471,12 +471,12 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "EXIT_AtExit",
-        "STRUCT_FreeAsyncData",
+        "ExitAtExit",
+        "FreeAsyncData",
         "FreeMemoryPool",
-        "DEBUG_UnloadStackCrawlDbgHelp",
+        "UnloadStackCrawlDbgHelp",
         "ExitOrCrashCleanup",
-        "LOGMGR_DeleteHighResTimerLock",
+        "LogMgrDeleteHighResTimerLock",
         "StopLogWriterThread"
       ],
       "dh": "f8cc3d1e"
@@ -493,7 +493,7 @@
       "namespace": "Fog::Src::ErrorManager"
     },
     {
-      "name": "StubHook1",
+      "name": "RegisterThread",
       "address": "00407f80",
       "lines": [
         {
@@ -503,7 +503,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook1"
+        "RegisterThread"
       ],
       "usedTypes": [
         "uint32_t"
@@ -521,7 +521,7 @@
       ]
     },
     {
-      "name": "StubHook2",
+      "name": "UnregisterThread",
       "address": "00407f90",
       "lines": [
         {
@@ -531,7 +531,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook2"
+        "UnregisterThread"
       ],
       "usedTypes": [
         "int32_t"
@@ -545,7 +545,7 @@
       ]
     },
     {
-      "name": "StubHook2_Unref_00407fa0",
+      "name": "Unknown11",
       "address": "00407fa0",
       "lines": [
         {
@@ -555,7 +555,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook2_Unref_00407fa0"
+        "Unknown11"
       ],
       "usedTypes": [
         "int32_t"
@@ -569,7 +569,7 @@
       ]
     },
     {
-      "name": "StubHook2_Unref_00407fb0",
+      "name": "Unknown12",
       "address": "00407fb0",
       "lines": [
         {
@@ -579,7 +579,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook2_Unref_00407fb0"
+        "Unknown12"
       ],
       "usedTypes": [
         "int32_t"
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "name": "LogStringConditional",
+      "name": "sLogStringConditional",
       "address": "00407fc0",
       "lines": [
         {
@@ -603,7 +603,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "LogStringConditional",
+        "sLogStringConditional",
         "LogWithCategory",
         "LogWithCategoryVarArgs"
       ],
@@ -666,7 +666,7 @@
       ]
     },
     {
-      "name": "StubHook2_Unref_00408050",
+      "name": "Unknown13",
       "address": "00408050",
       "lines": [
         {
@@ -676,7 +676,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook2_Unref_00408050"
+        "Unknown13"
       ],
       "usedTypes": [
         "int32_t"
@@ -690,7 +690,7 @@
       ]
     },
     {
-      "name": "StubHook2_Unref_00408060",
+      "name": "Unknown14",
       "address": "00408060",
       "lines": [
         {
@@ -700,7 +700,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook2_Unref_00408060"
+        "Unknown14"
       ],
       "usedTypes": [
         "int32_t"
@@ -714,7 +714,7 @@
       ]
     },
     {
-      "name": "StubHook2_Unref_00408070",
+      "name": "Unknown15",
       "address": "00408070",
       "lines": [
         {
@@ -724,7 +724,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook2_Unref_00408070"
+        "Unknown15"
       ],
       "usedTypes": [
         "int32_t"
@@ -738,7 +738,7 @@
       ]
     },
     {
-      "name": "StubHook2_Unref_00408080",
+      "name": "Unknown16",
       "address": "00408080",
       "lines": [
         {
@@ -748,7 +748,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook2_Unref_00408080"
+        "Unknown16"
       ],
       "usedTypes": [
         "int32_t"
@@ -777,7 +777,7 @@
       "dh": "2e687cdc"
     },
     {
-      "name": "FormatDebugOutput",
+      "name": "sFormatDebugOutput",
       "address": "004080b0",
       "lines": [
         {
@@ -787,7 +787,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "FormatDebugOutput",
+        "sFormatDebugOutput",
         "_snprintf",
         "_vsnprintf",
         "LogWithCategoryVarArgs",
@@ -863,7 +863,7 @@
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
         "FormatDebugOutputVariadic",
-        "FormatDebugOutput"
+        "sFormatDebugOutput"
       ],
       "usedTypes": [
         "uint8_t"
@@ -882,7 +882,7 @@
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
         "FormatDebugOutputLogOnly",
-        "FormatDebugOutput"
+        "sFormatDebugOutput"
       ],
       "dh": "2dae8038"
     },
@@ -940,7 +940,7 @@
       ]
     },
     {
-      "name": "CRASH_FillupCrashTxt",
+      "name": "CrashFillupCrashTxt",
       "address": "00408660",
       "lines": [
         {
@@ -950,7 +950,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "CRASH_FillupCrashTxt",
+        "CrashFillupCrashTxt",
         "Constructor",
         "Open",
         "WriteCrashReportProcessInfo",
@@ -1036,7 +1036,7 @@
       ]
     },
     {
-      "name": "FOG_ErrorHandler",
+      "name": "ErrorHandler",
       "address": "00408900",
       "lines": [
         {
@@ -1046,14 +1046,14 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "FOG_ErrorHandler",
+        "ErrorHandler",
         "CheckErrorDuringError",
         "LogWithCategoryVarArgs",
         "ExitOrCrashCleanUpJmp",
         "isDebuggerPresent",
         "SStrPrintf",
         "StripPathPrefixToRelative",
-        "CRASH_FillupCrashTxt",
+        "CrashFillupCrashTxt",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1064,7 +1064,7 @@
       "dh": "c79aa647"
     },
     {
-      "name": "ERROR_UnrecoverableInternalError_AssertionFailure",
+      "name": "UnrecoverableInternalErrorAssertionFailure",
       "address": "00408a30",
       "lines": [
         {
@@ -1074,9 +1074,9 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "ERROR_UnrecoverableInternalError_AssertionFailure",
+        "UnrecoverableInternalErrorAssertionFailure",
         "WSACleanup",
-        "FOG_ErrorHandler",
+        "ErrorHandler",
         "ExitOrCrashCleanUpJmp"
       ],
       "usedTypes": [
@@ -1099,7 +1099,7 @@
       ]
     },
     {
-      "name": "ERROR_UnrecoverableInternalError_Halt",
+      "name": "UnrecoverableInternalErrorHalt",
       "address": "00408a60",
       "lines": [
         {
@@ -1109,10 +1109,10 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "FOG_ErrorHandler",
-        "ERROR_UnrecoverableInternalError_AssertionFailure",
+        "ErrorHandler",
+        "UnrecoverableInternalErrorAssertionFailure",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "WSACleanup",
         "ExitOrCrashCleanUpJmp"
       ],
@@ -1136,7 +1136,7 @@
       ]
     },
     {
-      "name": "ERROR_UnrecoverableInternalError_Warning",
+      "name": "UnrecoverableInternalErrorWarning",
       "address": "00408a90",
       "lines": [
         {
@@ -1146,9 +1146,9 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "ERROR_UnrecoverableInternalError_Warning",
+        "UnrecoverableInternalErrorWarning",
         "WSACleanup",
-        "FOG_ErrorHandler",
+        "ErrorHandler",
         "ExitOrCrashCleanUpJmp"
       ],
       "usedTypes": [
@@ -1171,7 +1171,7 @@
       ]
     },
     {
-      "name": "ERROR_DeadlockedThread",
+      "name": "DeadlockedThread",
       "address": "00408ac0",
       "lines": [
         {
@@ -1181,9 +1181,9 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "ERROR_DeadlockedThread",
+        "DeadlockedThread",
         "WSACleanup",
-        "FOG_ErrorHandler",
+        "ErrorHandler",
         "ExitOrCrashCleanUpJmp"
       ],
       "usedTypes": [
@@ -1202,7 +1202,7 @@
       ]
     },
     {
-      "name": "ERROR_UnrecoverableInternalError_Any",
+      "name": "UnrecoverableInternalErrorAny",
       "address": "00408af0",
       "lines": [
         {
@@ -1212,9 +1212,9 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "ERROR_UnrecoverableInternalError_Any",
+        "UnrecoverableInternalErrorAny",
         "WSACleanup",
-        "FOG_ErrorHandler",
+        "ErrorHandler",
         "ExitOrCrashCleanUpJmp"
       ],
       "usedTypes": [
@@ -1258,7 +1258,7 @@
         "LogWithCategory",
         "GetInstructionPointer",
         "WSACleanup",
-        "FOG_ErrorHandler",
+        "ErrorHandler",
         "ExitOrCrashCleanUpJmp",
         "exit",
         "_vsnprintf",
@@ -1294,7 +1294,7 @@
       ]
     },
     {
-      "name": "ERRORMANAGER_InitErrorManager",
+      "name": "InitErrorManager",
       "address": "00408ce0",
       "lines": [
         {
@@ -1304,28 +1304,28 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "ERRORMANAGER_InitErrorManager",
+        "InitErrorManager",
         "thunk_InitializeDebugSubsystem",
         "CRASH_SetExceptionHandler",
-        "SFILE_GetExecutableDirectory",
+        "GetExecutableDirectory",
         "SYSTEM_SetGlobalString",
         "sprintf",
         "SStrCopy",
         "IsWindowsNT",
         "InitHighResTimer",
         "SRegLoadValue",
-        "InitializePoolSystem",
+        "InitPoolSystem",
         "SMemInitPerfCounters",
         "GetInstructionPointer",
         "WSACleanup",
-        "FOG_ErrorHandler",
+        "ErrorHandler",
         "ExitOrCrashCleanUpJmp",
         "exit",
-        "InitializeSystemInfo",
+        "InitSystemInfo",
         "StartLogWriterThread",
-        "LOGFILE_StoreGameStartupInfo",
+        "LogFileStoreGameStartupInfo",
         "atexit",
-        "DEBUG_LoadStackCrawlDbgHelp",
+        "LoadStackCrawlDbgHelp",
         "SErrSetBlizzardErrorFunction",
         "__security_check_cookie"
       ],
@@ -1350,7 +1350,7 @@
       ]
     },
     {
-      "name": "StubHook2_Unref_004095d0",
+      "name": "Unknown17",
       "address": "004095d0",
       "lines": [
         {
@@ -1360,7 +1360,7 @@
       ],
       "namespace": "Fog::Src::ErrorManager",
       "calledFunctions": [
-        "StubHook2_Unref_004095d0"
+        "Unknown17"
       ],
       "usedTypes": [
         "int32_t"

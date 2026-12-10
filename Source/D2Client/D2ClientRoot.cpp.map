@@ -15,7 +15,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "CMD_AutomapCenterOnPlayer_Unref_0040d530",
-        "CleanupSymbolsWithRefcount"
+        "FreeSymbolsWithRefcount"
       ],
       "dh": "d91ba8ea"
     },
@@ -474,7 +474,7 @@
         "IsPlayerDead",
         "CLIENT_CheckExpansion",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetUIFlag",
         "SPELLSEL_ActivateSkillSlot",
@@ -1084,7 +1084,7 @@
         "ClientLight_UpdateRoomLightPulse",
         "GetCurrentRoom",
         "ROOM_GetAmbientLightColor",
-        "MATH_sinTable_f32_LookupOffset",
+        "MathSinTableF32GetOffset",
         "DRLGROOM_GetLevelIdFromRoom",
         "memset"
       ],
@@ -1640,7 +1640,7 @@
       "calledFunctions": [
         "GetQuestAvailabilityByIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

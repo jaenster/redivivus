@@ -410,7 +410,7 @@
         "Q11_SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -836,7 +836,7 @@
         "GetPlayerData",
         "GetQuestState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QUEST_SendNpcGossipPacket",
         "SetQuestState",

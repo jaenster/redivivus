@@ -202,7 +202,7 @@
       "calledFunctions": [
         "DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -316,7 +316,7 @@
         "DRLGOUTROOM_PlaceAct5SceneryPresets",
         "SpawnOutdoorLevelPreset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -347,7 +347,7 @@
         "DRLGOUTDOOR_GetPresetCoordFromGrid",
         "SpawnOutdoorLevelPresetEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -380,7 +380,7 @@
         "TXT_LvlPrest_GetLine",
         "SpawnOutdoorLevelPresetEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -412,7 +412,7 @@
         "TXT_LvlPrest_GetLine",
         "SpawnOutdoorLevelPresetEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

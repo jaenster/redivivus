@@ -463,7 +463,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_TranslateWideCharacterLookup",
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "WCHAR",
@@ -490,9 +490,9 @@
       "calledFunctions": [
         "AppendAsWideChar",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer"
+        "strcpy",
+        "win2Unicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR"
@@ -521,13 +521,13 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_AppendColorCodeToString",
-        "STRING_GetWideStringLength",
+        "strlen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetLocaleString",
-        "AppendToBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize"
+        "toUnicode",
+        "win2Unicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -557,12 +557,12 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_RemoveColorCodesFromString",
-        "STRING_GetWideStringLength",
+        "strlen",
         "GetLocaleString",
-        "UNICODE_FindSubstring",
+        "strstr",
         "memmove",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -589,14 +589,14 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_WrapStringWithColorCodes",
-        "STRING_GetWideStringLength",
+        "strlen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer"
+        "strcpy",
+        "win2Unicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -630,7 +630,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_StoreGlobalTooltipText",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR",
@@ -714,7 +714,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_StoreGlobalUIText",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR"
@@ -743,7 +743,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_StoreGlobalUIText_Unref_00452550",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR"
@@ -841,8 +841,8 @@
         "UI_BuildUberBossImmunityString",
         "GetLocaleString",
         "STATSEX_GetCurrentStat",
-        "AppendToBuffer",
-        "STRING_CopyWideString",
+        "toUnicode",
+        "strcpy",
         "AppendAsWideChar"
       ],
       "usedTypes": [
@@ -877,17 +877,17 @@
         "ITEMS_IsA",
         "ITEM_GetItemData_wType",
         "STATSEX_GetCurrentStat",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "STRING_CopyWideString",
+        "win2Unicode",
+        "strcpy",
         "GetLocaleString",
-        "AppendToBuffer",
+        "toUnicode",
         "TEXT_TooltipSetAttributes",
         "AppendAsWideChar",
-        "STRING_GetWideStringLength",
+        "strlen",
         "CONTAINER_InitializeBuffer",
         "GetItemName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -928,10 +928,10 @@
       "calledFunctions": [
         "UI_FormatPlayerNameAndStatus",
         "GetPlayerRosterName",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "MISC_GetLanguageCode",
+        "win2Unicode",
+        "GetLanguageCode",
         "GetLocaleString",
-        "UNICODE_FormatPossessiveName",
+        "Personalize",
         "GetRosterPlayerHpPercent",
         "GetPlayerUnit_UI",
         "CheckRostersArePartied"
@@ -982,7 +982,7 @@
         "UI_GetMonsterHpBarValue",
         "GetName",
         "D2WINFONT_SetTooltipAttributesWithCustomField",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1015,7 +1015,7 @@
         "UI_GetRosterPlayerInfoForDisplay",
         "GetRosterOwnerGUID",
         "GetRosterNameByGUID",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetRosterPlayerHpPercent",
         "GetPlayerUnit_UI",
         "CheckRostersArePartied"
@@ -1121,7 +1121,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_DrawStoredTooltip",
-        "STRING_GetWideStringLength",
+        "strlen",
         "DRAW_text0",
         "D2WINFONT_GetCurrentFontHeight",
         "DRAW_text",
@@ -1147,15 +1147,15 @@
         "DRAW_UI_DeathMessage",
         "GetPlayerUnit_UI",
         "IsActive",
-        "TABLES_GetLangAbbreviation",
+        "TablesGetLangAbbreviation",
         "sprintf",
         "IMAGE_LoadDC6Ex",
         "IMAGE_DrawDC6ImageOnScreen",
         "CLIENTMODE_IsHardcoreCharacter",
         "STATSEX_GetCurrentStat",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
-        "STRING_CopyWideString",
+        "sprintf",
+        "strcpy",
         "SetAndReturnLastFont",
         "DRAW_text0",
         "DRAW_text",
@@ -1340,7 +1340,7 @@
       "calledFunctions": [
         "GetUIFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1384,7 +1384,7 @@
       "calledFunctions": [
         "UI_HandleKeyInputAndDismiss",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetDialogCounter",
         "GetTickCount",
@@ -1563,7 +1563,7 @@
         "GetRosterByGUID",
         "ROSTER_GetArenaScore",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "DRAW_text"
       ],
       "usedTypes": [
@@ -1591,10 +1591,10 @@
         "GetLocaleString",
         "DRAW_text",
         "GetRosterName",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "GetRosterPartyId",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "CLIENT_IsArenaLevel",
         "ROSTER_GetArenaScore"
       ],
@@ -1847,8 +1847,8 @@
         "CONTAINER_InitializeBuffer",
         "memset",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
-        "STRING_CopyWideString",
+        "sprintf",
+        "strcpy",
         "D2WINFONT_WordWrapString",
         "AddStringData",
         "FreeClientMemory",
@@ -2249,7 +2249,7 @@
         "DRAW_CenteredText",
         "DRAW_GetVisibleViewportBounds",
         "SetAndReturnLastFont",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0",
         "DRAW_text"
       ],
@@ -2316,14 +2316,14 @@
         "SetAndReturnLastFont",
         "TXT_MonStats_GetMonStats2",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "GetName",
         "UNITS_GetRoom",
         "DRLGROOM_IsRoomInTown",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "UI_GetMonsterHpBarValue",
         "IsMonsterUnique",
         "IsMonsterChampion",
@@ -2398,22 +2398,22 @@
         "GetNameOffsetFromObject",
         "TXT_Objects_GetLine",
         "CLIENT_GetLevelNameByLevelId",
-        "STRING_CopyWideString",
+        "strcpy",
         "GetPortalOwnerName",
         "OBJECT_GetOwnerName",
         "sprintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer",
+        "win2Unicode",
+        "toUnicode",
         "TEXT_TooltipSetAttributes",
         "UNITS_GetRoom",
         "DRLGROOM_GetLevelIdFromRoom",
         "TXT_Levels_GetLine",
-        "STRTABLE_GetStringByKey",
+        "GetStringByKey",
         "UI_FormatItemNameWithQuality",
         "GetWarpDestinationLevel",
         "DUNGEON_GetLvlWarpTxtForWarpUnit",
         "GetQuestAvailabilityByIndex",
-        "WSTRING_PutWideCharIntoBuffer"
+        "strncpy"
       ],
       "usedTypes": [
         "D2LevelsTxt",
@@ -2449,7 +2449,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "DRAW_UnitUModsUnderCursor",
-        "STRING_GetWideStringLength",
+        "strlen",
         "GetSelectedUnit",
         "IsMonsterUnique",
         "IsMonsterChampion",
@@ -2484,7 +2484,7 @@
         "TXT_Levels_GetLine",
         "GetActNoFromLevelNumber",
         "sprintf",
-        "TABLES_GetLangAbbreviation",
+        "TablesGetLangAbbreviation",
         "GetQuestAvailabilityByIndex",
         "IMAGE_LoadDC6Ex",
         "IMAGE_DrawDC6ImageOnScreen"
@@ -2605,7 +2605,7 @@
       "calledFunctions": [
         "SetUIFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
@@ -2658,7 +2658,7 @@
       "calledFunctions": [
         "UI_CloseActivePanels",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
@@ -2703,7 +2703,7 @@
         "LoadingsScreen",
         "CleanupAfterLoadingAct",
         "PALETTE_LoadLoadingScreenPalette",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "sprintf",
         "IMAGE_LoadDC6Ex",
         "LOADING_SetProgressRatio"
@@ -2733,7 +2733,7 @@
         "D2GFX_BeginScene",
         "LoadingsScreen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_GetColorFromCurrentPallete",
         "D2GFX_DrawSolidRectEx",
@@ -2774,7 +2774,7 @@
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TEXT_IsScrollingTextActive",
         "SetUIFlag",
@@ -2842,7 +2842,7 @@
         "ESCMENU_Initialize",
         "CONTROLCONFIG_Initialize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2868,7 +2868,7 @@
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPlayerUnit_UI",
         "GetHwnd",
@@ -2963,7 +2963,7 @@
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TEXT_IsScrollingTextActive",
         "SetUIFlag",

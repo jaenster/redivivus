@@ -305,7 +305,7 @@
         "QUEST_SetStateFlag",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -446,7 +446,7 @@
         "GetQuestState",
         "QUEST_SetStateAndBroadcast",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetQuestState",
         "UnsetQuestState",

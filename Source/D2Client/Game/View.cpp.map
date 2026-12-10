@@ -258,7 +258,7 @@
         "VIEW_AllocByteTable",
         "VIEW_AllocPalettePointerTable2",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -297,7 +297,7 @@
         "D2MEM_VirtualFree",
         "VIEW_FreeDC6Images",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -517,7 +517,7 @@
         "VIEW_ConvertViewCoordsToIsometric",
         "DRLG_OrthToIsoCoordsDiv32",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -561,7 +561,7 @@
       "calledFunctions": [
         "GAMEVIEW_PrepareScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRAW_GetTypeOfBorder",
         "WALL2_BuildSceneDrawList"
@@ -816,7 +816,7 @@
         "WALL2_OnAllocGameView_NoOp",
         "ResetWall2Data",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

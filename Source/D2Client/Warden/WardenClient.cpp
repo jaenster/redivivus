@@ -113,7 +113,7 @@ static void __stdcall WARDEN_ComputeModuleHash(char * szModuleName, uint8_t * pH
 // Source file WARDEN/WardenClient.cpp (__FILE__ literal, 4 sites).
 static BOOL __stdcall WARDEN_VerifyModuleSignature(uint32_t nTotalLen, char * szModuleName, uint8_t * pData, void * pModulus, void * pExponent, uint32_t nExponentLen, uint32_t nSigDataLen, uint32_t nKeySize) {
     if (nSigDataLen > nTotalLen) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
       exit(-1);
     }
 

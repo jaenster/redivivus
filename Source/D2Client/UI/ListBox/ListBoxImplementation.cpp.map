@@ -143,8 +143,8 @@
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
         "DrawTruncatedText",
-        "STRING_CopyWideString",
-        "STRING_GetWideStringLength",
+        "strcpy",
+        "strlen",
         "D2WINFONT_GetStringPixelWidthN",
         "DRAW_text"
       ],
@@ -189,7 +189,7 @@
       "namespace": "D2Client::UI::ListBox::ListBoxImplementation",
       "calledFunctions": [
         "AddItem",
-        "WSTRING_PutWideCharIntoBuffer"
+        "strncpy"
       ],
       "usedTypes": [
         "ListBoxImplementation",
@@ -665,7 +665,7 @@
       "calledFunctions": [
         "GetItemUserData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

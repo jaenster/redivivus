@@ -194,7 +194,7 @@ static int32_t DIALOG_HandleMouseUpEvent(D2DialogStrc * pDialog, D2UIMouseMsgStr
 static int __stdcall DIALOG_HandleMouseDownEvent(D2DialogStrc * pDialog, D2UIMouseMsgStrc * pMsg) {
     int32_t nErrorLine;
     if (!pDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1);
       exit(-1);
     }
 
@@ -255,7 +255,7 @@ void __stdcall INPUT_DialogMouseUp(D2UIMouseMsgStrc * pMsg) {
       pMsg->dwResult = 0;
       Storm::SMsgBreakHandlerChain(pMsg);
       if (!pDialog) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x123);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x123);
         exit(-1);
       }
       if (pDialog->nDrawMode != 1) {
@@ -325,7 +325,7 @@ void __stdcall INPUT_DialogMouseDown(D2UIMouseMsgStrc * pMsg) {
     D2DialogStrc* pDialog;
     pDialog = gpDialogActual;
     if (!gpDialogActual) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
       exit(-1);
     }
 
@@ -389,7 +389,7 @@ void __stdcall INPUT_DialogMouseDown(D2UIMouseMsgStrc * pMsg) {
         } else if (pDialog->fpDialogFunc1) {
           pDialog->fpDialogFunc1();
         } else {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1aa);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1aa);
           exit(-1);
         }
       }
@@ -411,7 +411,7 @@ static void __stdcall DIALOG_HandleEscapeKeyEvent(int32_t bInvokeDialogFunc, D2U
 
     D2DialogStrc* t2_c0 = gpDialogActual;
     if (!t2_c0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c2);
       exit(-1);
     }
     if (!((uint32_t)t2_c0->nDrawFrameCount >= 5 && t2_c0->fpDialogFunc1)) {
@@ -444,7 +444,7 @@ void __stdcall INPUT_DialogMouseWheel(D2UIMouseMsgStrc * pMsg) {
       if (nScrollTicks) {
         D2DialogStrc* pDialog = gpDialogActual;
         if (!gpDialogActual) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
           exit(-1);
         }
 
@@ -487,7 +487,7 @@ void __stdcall INPUT_DialogConfirm(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* t2_c0 = gpDialogActual;
     if (!t2_c0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c2);
       exit(-1);
     }
     if (!((uint32_t)t2_c0->nDrawFrameCount >= 5 && t2_c0->fpDialogFunc1)) {
@@ -506,7 +506,7 @@ void __stdcall INPUT_DialogNavigateUp(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x235);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x235);
       exit(-1);
     }
 
@@ -538,7 +538,7 @@ void __stdcall INPUT_DialogNavigateDown(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x255);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x255);
       exit(-1);
     }
 
@@ -570,7 +570,7 @@ void __stdcall INPUT_DialogPageUp(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
       exit(-1);
     }
 
@@ -602,7 +602,7 @@ void __stdcall INPUT_DialogPageDown(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x290);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x290);
       exit(-1);
     }
 
@@ -659,7 +659,7 @@ void __stdcall INPUT_DialogEnterKey(D2UIMouseMsgStrc * pMsg) {
     Storm::SMsgBreakHandlerChain(pMsg);
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
       exit(-1);
     }
     if ((uint32_t)gpDialogActual->nDrawFrameCount < 5) {
@@ -692,7 +692,7 @@ void __stdcall INPUT_DialogKeyHandler(D2UIMouseMsgStrc * pMsg) {
     D2DialogSubStrc* pDialogSub;
     D2DialogStrc* pDialog = gpDialogActual;
     if (!gpDialogActual) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ee);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ee);
       exit(-1);
     }
 
@@ -767,7 +767,7 @@ static void Unreferenced_004b7bc0(D2DialogStrc * pDialog) {
 // 1.14d mac: 000a32a7
 void __fastcall AllocDialogSub(D2DialogStrc * pDialog, void * pVtable, int32_t nParam2, int32_t nParam3) {
     if (!pDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x355);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x355);
       exit(-1);
     }
 
@@ -855,7 +855,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     sBgGfxData.nFrameNumber = 0;
     DC6Block* pBgBlock = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(&sBgGfxData);
     if (!pBgBlock) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b3);
       exit(-1);
     }
 
@@ -872,7 +872,7 @@ D2DialogStrc * __fastcall AllocDialogStrcWithBackground(int32_t nX, int32_t nY, 
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
     gnDialogCounter++;
     if (gnDialogCounter_b != 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c8);
       exit(-1);
     }
 
@@ -926,7 +926,7 @@ D2DialogStrc * __fastcall AllocDialogStrc(int32_t nX, int32_t nY, fpDialogFunc f
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), &g_UIFlagInitDialogMouseWheel, 1);
     gnDialogCounter++;
     if (gnDialogCounter_b != 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x408);
       exit(-1);
     }
 
@@ -967,7 +967,7 @@ void __fastcall FreeDialogStrc(D2DialogStrc * pDialog) {
       }
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x436);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x436);
     exit(-1);
 }
 
@@ -985,7 +985,7 @@ void __fastcall DIALOG_DrawBackground(D2DialogStrc * pDialog) {
     int32_t nColor_lcl;
     D2DialogSubStrc* pSub;
     if (!pDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x48e);
       exit(-1);
     }
 
@@ -1056,11 +1056,11 @@ void __fastcall DIALOG_DrawBackground(D2DialogStrc * pDialog) {
 // 1.14d mac: 000a3be3
 void __fastcall DIALOG_SetSelectedLine(D2DialogStrc * pDialog, int32_t nSubIndex) {
     if (!pDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e7);
       exit(-1);
     }
     if (!(nSubIndex < pDialog->nSubCounter)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ed);
       exit(-1);
     }
     if (nSubIndex == -1) {
@@ -1075,12 +1075,12 @@ void __fastcall DIALOG_SetSelectedLine(D2DialogStrc * pDialog, int32_t nSubIndex
           pDialog->nSelectedLine = nSubIndex;
           return;
         }
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
         exit(-1);
       }
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x513);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x513);
     exit(-1);
 }
 
@@ -1088,7 +1088,7 @@ void __fastcall DIALOG_SetSelectedLine(D2DialogStrc * pDialog, int32_t nSubIndex
 // 1.14d mac: 000a3ce0
 void __fastcall DIALOG_SetHighlightStyle(D2DialogStrc * pDialog, int32_t nStyle) {
     if (!pDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x51e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x51e);
       exit(-1);
     }
 
@@ -1114,7 +1114,7 @@ void __fastcall DIALOG_RecalculateLayout(D2DialogStrc * pDialog) {
     int nMaxTextWidth = 0;
     int nHeight = 0;
     if (!pDialog->nAutoLayout) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59f);
       exit(-1);
     }
 
@@ -1144,12 +1144,12 @@ void __fastcall DIALOG_RecalculateLayout(D2DialogStrc * pDialog) {
     }
 
     if (nMaxTextWidth > ui::ScreenSizeX - 0x50) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d2);
       exit(-1);
     }
 
     if (nHeight > Inv::ScreenSizeY - 0x62) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d7);
       exit(-1);
     }
 
@@ -1215,7 +1215,7 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
     int32_t nErrLine;
     int nIndex = pDialog->nSubCounter;
     if (!(nIndex < 10)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x552);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x552);
       exit(-1);
     }
 
@@ -1227,20 +1227,20 @@ void __fastcall AddStringData(D2DialogStrc * pDialog, uint16_t * szString, uint3
       pDialog->aStringData[nIndex].nColor = nColor;
       pDialog->aStringData[nIndex].nFont = nFont;
       if (!(nLineType != 3 || pDialog->nHighlightStyle != 1)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55e);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55e);
         exit(-1);
       }
 
       pDialog->aStringData[nIndex].nLineType = nLineType;
       pDialog->aStringData[nIndex].fpOnClick = pfnOnClick;
       pDialog->aStringData[nIndex].nCallbackParam = nCallbackParam;
-      nErrLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(szString);
+      nErrLine = D2Lang::Unicode::UNISYS::strlen(szString);
       nStrLen = nErrLine + 1;
       if ((int)nStrLen > 0x77) {
         nStrLen = 119;
       }
 
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pDialog->aStringData[nIndex].szString, szString, nStrLen);
+      D2Lang::Unicode::UNISYS::strncpy(pDialog->aStringData[nIndex].szString, szString, nStrLen);
       pDialog->aStringData[nIndex].szString[nStrLen] = L'\0';
       if (nCallbackParam) {
         pDialog->nClickableCount++;

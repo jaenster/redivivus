@@ -335,7 +335,7 @@ bool __fastcall Q11_SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData_00) {
       BOOL BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
       if (BVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a5);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a5);
         exit(-1);
       }
 
@@ -749,7 +749,7 @@ void __fastcall Q11_Callback11_ScrollMessage(D2QuestDataStrc * pQuestData, D2Que
         QUEST_SetStateAndBroadcast(pQuestData, 0xd, nullptr, (::fpExecuteOnUnitFunction)Q11_NotifyTaintedSunComplete, 0);
         QUEST_SetStateFlag(pQuestData, 5, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a2q3.cpp", 0xdc);
         if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
           exit(-1);
         }
 

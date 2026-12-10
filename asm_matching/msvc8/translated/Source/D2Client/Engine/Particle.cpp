@@ -36,7 +36,7 @@ void __stdcall AllocParticle(D2UnitStrc * pUnit) {
     if (!pParticle) {
       pParticle = D2_NEW_AT(D2ParticleStrc, ".\\ENGINE\\Particle.cpp", 0x48);
       if (!pParticle) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
         exit(-1);
       }
     }
@@ -284,7 +284,7 @@ void __stdcall PARTICLE_UpdatePosition(D2UnitStrc * pUnit) {
         switch (!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) {
           case UNIT_MISSILE:
             if (UnitGetType(pOwner) != UNIT_MONSTER) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
+              Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
               exit(-1);
             }
             if (pOwner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Death || pOwner->eAnimMode.eMonsterMode == eD2MonsterAnimMode_ns::Dead) {

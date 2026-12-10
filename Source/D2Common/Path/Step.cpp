@@ -441,7 +441,7 @@ int32_t __fastcall DRLGPATH_AdvanceAlongPathPoints(D2DynamicPathStrc * pDynamicP
 static BOOL __stdcall PATH_CheckCollisionOnStep(D2PathPointStrc tNewPos, D2PathPointStrc tOldPos, D2DynamicPathStrc * pDynamicPath) {
     if (pDynamicPath->nFlags & 4) {
       if (!(Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_PLAYER || Units::GetTypeInline(pDynamicPath->pOwner) == UNIT_MONSTER)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
         exit(-1);
       }
 
@@ -751,12 +751,12 @@ uint32_t __stdcall Get8FlagsFromDynamicPath(D2DynamicPathStrc * pDynamicPath) {
 void __stdcall PATH_MoveUnitToUnitPosition(D2UnitStrc * pUnit, D2UnitStrc * pTargetUnit) {
     D2DynamicPathStrc* pTargetPath;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54e);
       exit(-1);
     } else {
       D2DynamicPathStrc* pSrcPath;
       if (!pTargetUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54f);
         exit(-1);
       }
 
@@ -935,7 +935,7 @@ static BOOL __stdcall PATH_MoveUnitToPosition(D2RoomStrc * pRoom, D2PathPointStr
     DRLGPATH_SetPathPosition(tPos, pRoom, pPath);
     if (tTargetPos.nX || tTargetPos.nY) {
       if (!Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, tTargetPos.nX, tTargetPos.nY)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x489);
         exit(-1);
       }
     }
@@ -970,7 +970,7 @@ static int __stdcall PATH_MoveObjectToPosition(D2RoomStrc * pRoom, D2PathPointSt
     DRLGPATH_SetPathPosition(tPos, pRoom, pPath);
     if (tTargetPos.nX || tTargetPos.nY) {
       if (!Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, tTargetPos.nX, tTargetPos.nY)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cc);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cc);
         exit(-1);
       }
     }
@@ -1017,7 +1017,7 @@ BOOL __stdcall PATH_TestLineOfSight(D2DynamicPathStrc * pDynamicPath, D2UnitStrc
     D2RoomStrc* pBetterRoom;
     const eD2UnitType eUnitType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
     if (!(eUnitType == UNIT_PLAYER || eUnitType == UNIT_MONSTER)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
       exit(-1);
     }
 
@@ -1036,7 +1036,7 @@ BOOL __stdcall PATH_TestLineOfSight(D2DynamicPathStrc * pDynamicPath, D2UnitStrc
     DRLGPATH_SetPathPosition(tPos, pRoom, pDynamicPath);
     pBetterRoom = Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
     if (!pBetterRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x524);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x524);
       exit(-1);
     }
 

@@ -391,7 +391,7 @@
       "calledFunctions": [
         "FORMS_CreateAnyFormFromList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FORMS_CreateAnyForm"
       ],
@@ -439,7 +439,7 @@
       "calledFunctions": [
         "FORMS_CreateAnyFormFromListExEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FORMS_CreateAnyForm"
       ],
@@ -492,7 +492,7 @@
       "calledFunctions": [
         "MAINMENU_CreateMessageBox",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FORMS_DestroyList",
         "FORMS_CreateAnyFormFromList",
@@ -807,7 +807,7 @@
         "SStrLen",
         "strstr",
         "SStrCopy",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SetText",
         "D2WINMAIN_SetCursorVisible",
         "SOUND_GetOptionsMusic",
@@ -860,11 +860,11 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_GetLocalizedFilePath",
-        "TABLES_GetLangAbbreviation",
+        "TablesGetLangAbbreviation",
         "sprintf",
         "SFileOpenFileEx",
         "SFileCloseFile",
-        "MISC_GetLanguageCode"
+        "GetLanguageCode"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -1098,7 +1098,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_UpdateIPAddressDisplay",
-        "NET_GetLocalIp",
+        "GetLocalIp",
         "D2WINTEXTBOX_ClearAllLines",
         "GetLocaleString",
         "D2WINTEXTBOX_SetTextW",
@@ -1358,7 +1358,7 @@
         "D2WINTEXTBOX_GetScrollPosition",
         "D2WINTEXTBOX_ScrollToLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1391,7 +1391,7 @@
         "D2WINTEXTBOX_GetScrollPosition",
         "D2WINTEXTBOX_ScrollToLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1507,7 +1507,7 @@
       "calledFunctions": [
         "MAINMENU_ValidateCharacterNameCallback",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
+        "strlen",
         "WideCharToUTF8",
         "D2WINMAIN_SetControlVisible"
       ],
@@ -1530,7 +1530,7 @@
       "calledFunctions": [
         "MAINMENU_ValidatePasswordChangeForm",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINMAIN_SetControlVisible"
       ],
       "usedTypes": [
@@ -1834,7 +1834,7 @@
       "calledFunctions": [
         "MAINMENU_AddRealmToList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1862,7 +1862,7 @@
       "calledFunctions": [
         "MAINMENU_FreeRealmList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -1928,7 +1928,7 @@
       "calledFunctions": [
         "MAINMENU_GetRealmName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1955,7 +1955,7 @@
       "calledFunctions": [
         "MAINMENU_GetRealmDescription",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "4b40f715",
@@ -2089,21 +2089,21 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_LoadCreditsFile",
-        "TABLES_GetLangAbbreviation",
+        "TablesGetLangAbbreviation",
         "D2CheckExpansionGame",
         "SStrPrintf",
-        "ARCHIVE_OpenD2FileWrap",
-        "ERRORMANAGER_FGetFileSize",
+        "ArchiveOpenD2FileWrap",
+        "ErrorManagerFGetFileSize",
         "AllocClientMemory",
         "memset",
-        "ERRORMANAGER_FReadFile",
-        "ERRORMANAGER_FCloseFile",
+        "ErrorManagerFReadFile",
+        "ErrorManagerFCloseFile",
         "memcpy",
         "CRYPTO_ByteSwap16Array",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2183,14 +2183,14 @@
         "MAINMENU_DisplayCredits",
         "MAINMENU_LoadCreditsFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINTEXTBOX_SetTextFromAnsiSimple",
         "MAINMENU_AppendCreditsEnd",
         "FreeClientMemory",
-        "STRING_CopyWideString",
+        "strcpy",
         "SetText",
-        "STRING_GetWideStringLength",
+        "strlen",
         "isalpha",
         "D2WINTEXTBOX_SetTextW",
         "MAINMENU_SyncCreditsColumns"
@@ -2409,7 +2409,7 @@
         "FORMS_DestroyList",
         "GetAndDispatchAllPossible",
         "BeginCutSceneAtResolutionMode0",
-        "GetLoggerState_Stub",
+        "GetLoggerStateStub",
         "MAINMENU_GetLocalizedFilePath",
         "D2GFX_PlayCutScene",
         "SetResolutionModeWithEndCutScene",
@@ -2638,12 +2638,12 @@
         "UIMENU_ShowRealmNameOnButton",
         "Name",
         "SStrCopy",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "memset",
-        "UNICODE_FormatWideString",
-        "STRING_GetWideStringLength",
+        "sprintf",
+        "strlen",
         "D2WINBUTTON_SetTextWithFont"
       ],
       "usedTypes": [
@@ -2905,8 +2905,8 @@
         "FORMS_TextInput_GetValue",
         "WideCharToUTF8",
         "sprintf",
-        "thunk_CreateFileA",
-        "SFILE_Win32CloseHandle"
+        "CreateFileAThunk",
+        "Win32CloseHandle"
       ],
       "usedTypes": [
         "WCHAR"
@@ -3004,7 +3004,7 @@
       "calledFunctions": [
         "MAINMENU_SaveAccountAndPasswordToINI",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "SStrHashHT",
         "SStrLen"
       ],
@@ -3095,7 +3095,7 @@
       "calledFunctions": [
         "MAINMENU_OnPressSaveAccountNameAndShowDisconnected",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "UIMENU_YouWereDisconnectedFromBattleNet2"
       ],
       "usedTypes": [
@@ -3330,7 +3330,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_AdjustFormsForKorean",
-        "MISC_GetLanguageCode"
+        "GetLanguageCode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -3465,7 +3465,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "MAINMENU_SetMultilineText",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strncpy",
         "SetText"
       ],
       "usedTypes": [
@@ -3801,8 +3801,8 @@
       "calledFunctions": [
         "MAINMENU_PlayExpansionIntro",
         "GetAndDispatchAllPossible",
-        "GetLoggerState_Stub",
-        "TABLES_GetLangAbbreviation",
+        "GetLoggerStateStub",
+        "TablesGetLangAbbreviation",
         "sprintf",
         "SFileOpenFileEx",
         "SFileCloseFile",
@@ -3831,7 +3831,7 @@
       "calledFunctions": [
         "MAINMENU_PlayD2Intro",
         "GetAndDispatchAllPossible",
-        "GetLoggerState_Stub",
+        "GetLoggerStateStub",
         "MAINMENU_GetLocalizedFilePath",
         "D2GFX_PlayCutScene",
         "UIMENU_MainScreenBeforeMenu"
@@ -3885,7 +3885,7 @@
       "calledFunctions": [
         "UIMENU_ShowTermsOfService",
         "UIMENU_PleaseWaitWithWorkingCancelButton",
-        "TABLES_GetLangAbbreviation",
+        "TablesGetLangAbbreviation",
         "SStrCopy",
         "SStrPack",
         "MessagePump",
@@ -3894,20 +3894,20 @@
         "MAINMENU_ShowPopupDialog",
         "UIMENU_BackgroundAndExpansionText",
         "FORMS_CreateAnyFormFromListExEx",
-        "thunk_CreateFileA",
+        "CreateFileAThunk",
         "AllocClientMemory",
-        "thunk_ReadFile",
-        "SFILE_Win32CloseHandle",
-        "thunk_DeleteFileA",
+        "ReadFileThunk",
+        "Win32CloseHandle",
+        "DeleteFileAThunk",
         "CRYPTO_ByteSwap16Array",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "FreeClientMemory",
         "D2WINTEXTBOX_ScrollToLine",
         "SetText",
         "memset",
         "DRAW_text0",
-        "STRING_GetWideStringLength",
-        "UNICODE_CheckLineBreakPosition"
+        "strlen",
+        "CheckLineBreakPosition"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -4022,7 +4022,7 @@
         "MAINMENU_AddRealmToList",
         "qsort",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4446,7 +4446,7 @@
         "strncpy",
         "SRegSaveString",
         "sscanf",
-        "inet_nameToIp",
+        "InetNameToIp",
         "D2WINEDITBOX_SetTextFromAnsi",
         "UIMENU_PleaseWaitWithCancelButton",
         "MessagePump",
@@ -4572,9 +4572,9 @@
         "GetLocaleString",
         "MAINMENU_ShowPopupDialog",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "FreeMCP",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "D2WINMAIN_ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -4706,7 +4706,7 @@
         "SetUnsetFlag0x08",
         "MAINMENU_SetMultilineText",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -4767,9 +4767,9 @@
         "UIMENU_YouWereDisconnectedFromBattleNet2",
         "MAINMENU_SaveAccountAndPasswordToINI",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
-        "STRING_GetWideStringLength",
-        "UNICODE_CompareWideStringsNoCase",
+        "WideToMultiByte",
+        "strlen",
+        "CompareWideStringsNoCase",
         "EnterEmailMessagePumper",
         "UIMENU_ChangePassword",
         "SRegSaveString",
@@ -4871,13 +4871,13 @@
       "calledFunctions": [
         "PlaysBlizzardNorthCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINMAIN_SetCursorVisible",
         "FORMS_DestroyLists",
         "GetAndDispatchAllPossible",
         "BeginCutSceneAtResolutionMode0",
-        "GetLoggerState_Stub",
+        "GetLoggerStateStub",
         "D2GFX_PlayCutScene",
         "MAINMENU_ReadBattleNetRegistry",
         "SFileOpenArchive",
@@ -4989,9 +4989,9 @@
         "UI_Init",
         "D2CheckExpansionGame",
         "ReturnZero",
-        "TABLES_LoadStrings",
+        "TablesLoadStrings",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IMAGE_LoadPredefinedImages",
         "D2WINMAIN_SetCursorDC6",
@@ -5013,7 +5013,7 @@
         "SOUND_FreeSoundEffectBuffers",
         "FORMS_DestroyLists",
         "IMAGE_FreePredefinedImages",
-        "STRINGTABLE_FreeStringTables",
+        "StringTableFreeStringTables",
         "FreeInGameGFX"
       ],
       "usedTypes": [
@@ -5186,15 +5186,15 @@
         "FORMS_DestroyList",
         "FreeMCP",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "MAINMENU_ShowPopupDialog",
         "LOGFILE_WriteStringToFile",
-        "STRING_CopyWideString",
+        "strcpy",
         "sprintf",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer",
+        "toUnicode",
+        "toUnicode",
         "LAUNCHER_MarkCharacterHardcore",
         "SStrCopy",
         "D2WINMAIN_ClearMessageLoopFlag"
@@ -5479,8 +5479,8 @@
         "UIMENU_MainMenuAgain",
         "MAINMENU_SaveAccountAndPasswordToINI",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
-        "UNICODE_CompareWideStringsNoCase",
+        "strlen",
+        "CompareWideStringsNoCase",
         "UIMENU_PleaseReadAfterCreatingAccount",
         "GetLocaleString",
         "MAINMENU_ShowPopupDialog"
@@ -5662,7 +5662,7 @@
       "calledFunctions": [
         "MAINMENU_EnterEmailCleanup",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINMAIN_SetControlVisible"
       ],
       "usedTypes": [
@@ -5771,7 +5771,7 @@
       "calledFunctions": [
         "MAINMENU_ShowDisconnectMessage",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
+        "strlen",
         "WideCharToUTF8",
         "MAINMENU_IsValidEmailAddress",
         "D2WINMAIN_SetControlVisible"
@@ -5950,7 +5950,7 @@
       "calledFunctions": [
         "MAINMENU_ShowDisconnectMessage2",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
+        "strlen",
         "WideCharToUTF8",
         "MAINMENU_IsValidEmailAddress",
         "D2WINMAIN_SetControlVisible"
@@ -6110,7 +6110,7 @@
       "calledFunctions": [
         "MAINMENU_OnPressSubmitEmailAddress",
         "FORMS_TextInput_GetValue",
-        "STRING_CompareWideStrings",
+        "StringCompareWideStrings",
         "GetLocaleString",
         "MAINMENU_CreateMessageBox",
         "WideCharToUTF8",
@@ -6196,7 +6196,7 @@
         "UIMENU_YouWereDisconnectedFromBattleNet2",
         "D2WINMAIN_GetControlVisible",
         "FORMS_TextInput_GetValue",
-        "STRING_CompareWideStrings",
+        "StringCompareWideStrings",
         "WideCharToUTF8",
         "UIMENU_MainMenuAgain",
         "GetLocaleString",

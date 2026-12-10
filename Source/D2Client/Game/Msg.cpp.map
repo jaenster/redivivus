@@ -49,7 +49,7 @@
         "SStrCopy",
         "CLIENT_IsArenaMode",
         "CLIENT_GetDefaultCharClass",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "NET_D2GS_CLIENT_SendPacketAfterChecks"
       ],
       "usedTypes": [
@@ -143,7 +143,7 @@
         "NET_D2GS_CLIENT_Send_0x68",
         "GAME_GetBNetClientCallbacks",
         "D2CheckExpansionGame",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "CLIENT_IsArenaMode",
         "CLIENT_GetDefaultCharClass",
         "SStrCopy",
@@ -201,7 +201,7 @@
       "calledFunctions": [
         "MSG_ReadSaveFileToBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetAndCreateSavePath",
         "sprintf",
@@ -311,7 +311,7 @@
         "NET_D2GS_CLIENT_Send_0x6C",
         "MSG_ReadSaveFileToBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "LOADING_AnimateProgressBar",
         "NET_D2GS_CLIENT_SendPacketAfterChecks",
@@ -343,7 +343,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Send",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
         "memcpy",
@@ -794,7 +794,7 @@
         "NET_D2GS_CLIENT_Send_0x66",
         "NET_D2GS_CLIENT_Send_0x66_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
         "NET_D2GS_CLIENT_Send"
@@ -828,7 +828,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Send_0x66_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "1cbb1ed2",

@@ -94,7 +94,7 @@
         "GFX_FreeAllCacheEntries",
         "FreeServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -202,7 +202,7 @@
       "calledFunctions": [
         "GFX_RemoveCacheEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory"
       ],

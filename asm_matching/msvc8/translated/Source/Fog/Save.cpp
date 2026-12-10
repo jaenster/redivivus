@@ -9,7 +9,7 @@
 namespace Fog { namespace Save {
 
 // 1.14d mac: 002eca03
-DWORD __stdcall CalculateChecksum(uint8_t * pSaveFile, int32_t nSize) {
+DWORD __stdcall CalcChecksum(uint8_t * pSaveFile, int32_t nSize) {
     int nIndex;
     DWORD dwChecksum = 0;
     for (nIndex = 0; nIndex < nSize; nIndex++) {
@@ -22,7 +22,7 @@ DWORD __stdcall CalculateChecksum(uint8_t * pSaveFile, int32_t nSize) {
 }
 
 // Computes the .d2s save-file checksum-style accumulator over nSize bytes at pbData: sums gnGameSaveDataVersion[byte] for each input byte (the global is a 256-entry weight/lookup table indexed by byte value, not a literal version int). Returns the accumulated int. __stdcall. Used to validate/seed integrity of save data blocks.
-int32_t __stdcall SAVE_CalculateChecksum(uint8_t * pbData, int32_t nSize) {
+int32_t __stdcall CalcChecksum2(uint8_t * pbData, int32_t nSize) {
     // Static local variables (originally global data)
     static int gnGameSaveDataVersion[256] = {
     0x0,
@@ -281,7 +281,7 @@ int32_t __stdcall SAVE_CalculateChecksum(uint8_t * pbData, int32_t nSize) {
     0x7,
     0x7,
     0x8
-}; D2_STATIC_GUARD(gnGameSaveDataVersion, "Fog::Save::SAVE_CalculateChecksum::gnGameSaveDataVersion");
+}; D2_STATIC_GUARD(gnGameSaveDataVersion, "Fog::Save::CalcChecksum2::gnGameSaveDataVersion");
 
     int nChecksum = 0;
     uint8_t* pbEnd = pbData + nSize;
@@ -293,20 +293,20 @@ int32_t __stdcall SAVE_CalculateChecksum(uint8_t * pbData, int32_t nSize) {
 }
 
 // 1.14d mac: 002ee0ea
-int __stdcall SAVEFILE_ReadEncodedInt14Bit(uint8_t * pBuffer) {
+int __stdcall ReadEncodedInt14Bit(uint8_t * pBuffer) {
     return (pBuffer[1] & 0x7f) * 0x80 + (*pBuffer & 0x7f);
 }
 
-void __stdcall SAVEFILE_WriteEncodedInt14Bit(uint8_t * pBuffer, uint32_t nValue) {
+void __stdcall WriteEncodedInt14Bit(uint8_t * pBuffer, uint32_t nValue) {
     *pBuffer = (uint8_t)nValue | 0x80;
     pBuffer[1] = (uint8_t)(nValue >> 7) | 0x80;
 }
 
-int __stdcall SAVEFILE_ReadEncodedInt32Bit(uint8_t * pBuffer) {
+int __stdcall ReadEncodedInt32Bit(uint8_t * pBuffer) {
     return (((uint32_t)pBuffer[3] * 0xff + (uint32_t)pBuffer[2]) * 0xff + (uint32_t)pBuffer[1]) * 0xff - 0xfe0200 + (uint32_t)*pBuffer;
 }
 
-uint32_t __stdcall FOG_ParseStringValue(char * szText, uint32_t nNumber) {
+uint32_t __stdcall ParseStringValue(char * szText, uint32_t nNumber) {
     *szText = (char)(nNumber / 0xff) + (char)nNumber + '\x01';
     szText[1] = (char)(nNumber / 0xff % 0xff) + '\x01';
     szText[2] = (char)(nNumber / 0xfe01 % 0xff) + '\x01';

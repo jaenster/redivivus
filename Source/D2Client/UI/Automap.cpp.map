@@ -418,7 +418,7 @@
       "calledFunctions": [
         "AUTOMAP_RotateCellRight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -451,7 +451,7 @@
       "calledFunctions": [
         "AUTOMAP_RotateCellLeft",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -485,7 +485,7 @@
         "AUTOMAP_RebalanceTreeRight",
         "AUTOMAP_RotateCellRight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -515,7 +515,7 @@
         "AUTOMAP_RebalanceTreeLeft",
         "AUTOMAP_RotateCellLeft",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -635,7 +635,7 @@
         "CoordsMiniMapToScreen",
         "AUTOMAP_InsertCellIntoTree",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -722,7 +722,7 @@
         "GetScreenY",
         "AUTOMAP_InsertCellIntoTree",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -763,15 +763,15 @@
         "memset",
         "GetAndCreateSavePath",
         "sprintf",
-        "thunk_CreateFileA",
+        "CreateFileAThunk",
         "SStrPrintf",
         "SafeCreateDirectoryTree",
         "SStrCopy",
-        "thunk_ReadFile",
-        "thunk_DeleteFileA",
-        "SFILE_Win32SetFilePointer",
-        "thunk_WriteFile",
-        "SFILE_Win32CloseHandle"
+        "ReadFileThunk",
+        "DeleteFileAThunk",
+        "Win32SetFilePointer",
+        "WriteFileThunk",
+        "Win32CloseHandle"
       ],
       "usedTypes": [
         "AutomapSeedHeader",
@@ -793,10 +793,10 @@
         "AUTOMAP_SaveLayerToFile",
         "AUTOMAP_GetMapFileHandle",
         "memset",
-        "thunk_ReadFile",
-        "SFILE_Win32SetFilePointer",
-        "thunk_WriteFile",
-        "SFILE_Win32CloseHandle"
+        "ReadFileThunk",
+        "Win32SetFilePointer",
+        "WriteFileThunk",
+        "Win32CloseHandle"
       ],
       "usedTypes": [
         "D2AutomapFileEntryStrc"
@@ -918,8 +918,8 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "AUTOMAP_InvalidateLayerEntry",
-        "SFILE_Win32SetFilePointer",
-        "thunk_WriteFile"
+        "Win32SetFilePointer",
+        "WriteFileThunk"
       ],
       "usedTypes": [
         "int32_t",
@@ -955,16 +955,16 @@
         "AUTOMAP_LoadLayerFromFile",
         "AUTOMAP_GetMapFileHandle",
         "memset",
-        "thunk_ReadFile",
-        "SFILE_Win32SetFilePointer",
+        "ReadFileThunk",
+        "Win32SetFilePointer",
         "AUTOMAP_InvalidateLayerEntry",
-        "SFILE_Win32CloseHandle",
+        "Win32CloseHandle",
         "AllocClientMemory",
         "AUTOMAP_AllocCell",
         "AUTOMAP_InsertCellIntoTree",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1159,7 +1159,7 @@
         "AUTOMAP_AddLayer",
         "AUTOMAP_RevealRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1234,7 +1234,7 @@
         "TXT_LevelDefs_GetLine",
         "AUTOMAP_AddLayer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CoordsMiniMapToScreen",
         "AUTOMAP_AllocCell",
@@ -1393,10 +1393,10 @@
         "CLIENTMODE_GetGamePasswordPart1",
         "CLIENTMODE_GetGamePasswordPart3",
         "sprintf",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "DRAW_text0",
         "DRAW_text",
         "CLIENTMODE_GetGamePasswordPart2"
@@ -1420,7 +1420,7 @@
       "calledFunctions": [
         "AUTOMAP_DrawExpansionTag",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0",
         "DRAW_text"
       ],
@@ -1469,7 +1469,7 @@
       "calledFunctions": [
         "AUTOMAP_DrawVersion",
         "SStrPrintf",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "DRAW_text0",
         "DRAW_text"
       ],
@@ -1491,8 +1491,8 @@
       "namespace": "D2Client::UI::Automap",
       "calledFunctions": [
         "AUTOMAP_DrawServerIP",
-        "NET_GetLocalIp",
-        "UTF8_ConvertToWideChar",
+        "GetLocalIp",
+        "toUnicode",
         "DRAW_text0",
         "DRAW_text"
       ],
@@ -1516,12 +1516,12 @@
         "AUTOMAP_DrawDifficulty",
         "GetDificulity",
         "GetLocaleString",
-        "STRING_GetWideStringLength",
-        "UNICODE_FormatWideString",
+        "strlen",
+        "sprintf",
         "DRAW_text0",
         "DRAW_text",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1687,7 +1687,7 @@
         "AUTOMAP_DrawTextCentered",
         "SetAndReturnLastFont",
         "memset",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "DRAW_text0",
         "DRAW_text"
       ],

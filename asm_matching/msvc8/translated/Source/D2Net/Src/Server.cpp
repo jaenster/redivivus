@@ -271,7 +271,7 @@ int32_t __fastcall NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect(uint8_t * pbPacket
       } else if (byOpcode < 0x71) {
         *pnPacketClass = 0;
       } else {
-        nTokenMatch = Fog::Src::MatchesGameTokenFilter_Thunk(gpQServer, dwClientIpAddress);
+        nTokenMatch = Fog::Src::MatchesGameTokenFilterThunk(gpQServer, dwClientIpAddress);
         if (!nTokenMatch) {
           return 4;
         }
@@ -352,7 +352,7 @@ int32_t __stdcall NET_D2GS_SERVER_SendPacketToClient(uint8_t nMode, int32_t nCli
     const uint8_t* pPacket = (const uint8_t*)pBytes;
     void* hClient = (void*)(intptr_t)nClientId;
     if (nSize > 0x204) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x158);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x158);
       exit(-1);
     }
 
@@ -362,16 +362,16 @@ int32_t __stdcall NET_D2GS_SERVER_SendPacketToClient(uint8_t nMode, int32_t nCli
     }
 
     if (nMode != 0 || *pPacket != 0xaf) {
-      Fog::Src::D2Net::NET_D2GS_SERVER_LogSentPacket((char*)pPacket, nSize);
+      Fog::Src::D2Net::LogSentPacket((char*)pPacket, nSize);
       if (nMode != 2
 #if D2_TARGET_SERVER
           && !gbServerRawStream
 #endif
           ) {
         uint8_t aFrame[1036];
-        uint32_t nFrameSize = Fog::Src::D2Net::NET_D2GS_SERVER_CompressPacket((char*)&aFrame[2], 1032, (char*)pPacket, nSize);
+        uint32_t nFrameSize = Fog::Src::D2Net::CompressPacket((char*)&aFrame[2], 1032, (char*)pPacket, nSize);
         if (!nFrameSize) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x178);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x178);
           exit(-1);
         }
 
@@ -405,11 +405,11 @@ void __stdcall SERVER_GetClientSocketByToken(uint32_t nToken) {
 
 // 1.14d mac: 002de167
 void __stdcall NET_HACK_AddClientToHackList(int32_t nClientId, char * szText, int32_t nBanFlags) {
-    Fog::Src::BanClient(gpQServer, nClientId, szText, nBanFlags);
+    Fog::Src::QSHackList(gpQServer, nClientId, szText, nBanFlags);
 }
 
 void __stdcall NET_HACK_CloseAndBanHackerIP(in_addr addr, char * szFile, int32_t nLine) {
-    Fog::Src::DisconnectAndBanIp(gpQServer, (uint32_t)addr.S_un, szFile, nLine);
+    Fog::Src::QSHackListIP(gpQServer, (uint32_t)addr.S_un, szFile, nLine);
 }
 
 void __stdcall NET_HACK_UnlistIP(in_addr addr, char * dwDuration, uint32_t dwFlags) {
@@ -423,7 +423,7 @@ void __stdcall NET_DisconnectIP(in_addr addr, char * szText, int32_t nFlags) {
 // @sourcefile .\SRC\Server.cpp
 // 1.14d mac: 002de19b
 void __stdcall QSERVER_KillConnection(int32_t nClientId) {
-    Fog::Src::thunk_CloseRemoteConnection(gpQServer, nClientId, ".\\SRC\\Server.cpp", 0x1d4);
+    Fog::Src::CloseRemoteConnectionThunk(gpQServer, nClientId, ".\\SRC\\Server.cpp", 0x1d4);
 }
 
 void __stdcall NET_Thunk_QServerSetHacklistAddLineHook(fpD2QServerLineHook pfnHook) {
@@ -460,21 +460,21 @@ uint32_t __stdcall QSERVER_GetClientGameToken(uint32_t nClientId) {
 
 void __fastcall NET_EnqueueClientPacket(char * szText, uint16_t nSize, int32_t nClientId) {
     if (nSize > 0x204) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x209);
       exit(-1);
     }
 
-    Fog::Src::QSERVER_EnqueueClientPacket(gpQServer, szText, (uint32_t)nSize, nClientId);
+    Fog::Src::QServerEnqueueClientPacket(gpQServer, szText, (uint32_t)nSize, nClientId);
 }
 
 // 1.14d mac: 002de264
 uint32_t __fastcall NET_EnqueueLocalClientPacket(char * pPacket, uint16_t nSize) {
     if (nSize > 0x204) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x217);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x217);
       exit(-1);
     }
 
-    int nSendResult = Fog::Src::QSERVER_EnqueueClientPacket(gpQServer, pPacket, (uint32_t)nSize, 0);
+    int nSendResult = Fog::Src::QServerEnqueueClientPacket(gpQServer, pPacket, (uint32_t)nSize, 0);
     return (uint32_t)(nSendResult != 0);
 }
 
@@ -483,12 +483,12 @@ void __stdcall NET_WaitForEmptyEvent(DWORD dwTimeout) {
 }
 
 void __stdcall _NullSub() {
-    Fog::Src::_NullSubRet4(gpQServer);
+    Fog::Src::Unknown3(gpQServer);
 }
 
 // @wasnamed _NullSub - one name on two different functions.
 // @evidence Forwards to QServer::_NullSubRet8(pQServer, dwParam). 0052b6f0 forwards to
-// _NullSubRet4(pQServer). Two distinct stubs.
+// Unknown3(pQServer). Two distinct stubs.
 void __stdcall _NullSubRet8(uint32_t dwParam) {
     Fog::Src::_NullSubRet8(gpQServer, dwParam);
 }
@@ -506,7 +506,7 @@ int32_t __fastcall NET_D2GS_SERVER_Send_0xAF01(D2QServerStrc * pQServer, uint32_
 int32_t __fastcall NET_D2GS_CLIENT_Send_0x70(D2QServerStrc * pQServer, uint32_t nClientId, char * pszSourceFile, int nLine) {
     uint8_t nPacketId;
     nPacketId = 0x70;
-    Fog::Src::QSERVER_EnqueueClientPacket(gpQServer, (char*)&nPacketId, 1, nClientId);
+    Fog::Src::QServerEnqueueClientPacket(gpQServer, (char*)&nPacketId, 1, nClientId);
     return 1;
 }
 
@@ -518,10 +518,10 @@ void __stdcall NET_D2GS_SERVER_Send_0xAF00() {
     NET_D2GS_SERVER_SendPacketToClient('\0', 0, (char*)aPacket, 2);
 }
 
-// Wrapper that creates and stores the global QServer instance. Calls NET_QServer_Init with port 4000, three packet modes (setup/in-game/system), and registers four callbacks: packet size classifier, client accepted (0xAF01), client freed (0x70), and single-player packet handler. Stores result in global pQServer variable.
+// Wrapper that creates and stores the global QServer instance. Calls QSInit with port 4000, three packet modes (setup/in-game/system), and registers four callbacks: packet size classifier, client accepted (0xAF01), client freed (0x70), and single-player packet handler. Stores result in global pQServer variable.
 // 1.14d mac: 002ddfa7
 void __stdcall QSERVER_CreateAndInit(eD2GSConnectionType neD2GSConnectionType, eD2GSGameType eD2GameType) {
-    gpQServer = Fog::Src::NET_QServer_Init(neD2GSConnectionType, 3, 4000, eD2GameType, NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect, NET_D2GS_SERVER_Send_0xAF01, NET_D2GS_CLIENT_Send_0x70, HandleIncomingPacketBuffer);
+    gpQServer = Fog::Src::QSInit(neD2GSConnectionType, 3, 4000, eD2GameType, NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect, NET_D2GS_SERVER_Send_0xAF01, NET_D2GS_CLIENT_Send_0x70, HandleIncomingPacketBuffer);
 }
 
 #if D2_TARGET_SERVER
@@ -545,7 +545,7 @@ static int32_t __fastcall NET_D2GS_SERVER_Send_0xAF00ToClient(D2QServerStrc * pQ
 // mode-2 one, uncompressed and unframed.
 void __stdcall QSERVER_CreateAndInitServer(eD2GSConnectionType neD2GSConnectionType, eD2GSGameType eD2GameType, uint16_t nPort, BOOL bRawStream) {
     gbServerRawStream = bRawStream ? 1 : 0;
-    gpQServer = Fog::Src::NET_QServer_Init(neD2GSConnectionType, 3, nPort, eD2GameType, NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect,
+    gpQServer = Fog::Src::QSInit(neD2GSConnectionType, 3, nPort, eD2GameType, NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect,
         bRawStream ? NET_D2GS_SERVER_Send_0xAF00ToClient : NET_D2GS_SERVER_Send_0xAF01, NET_D2GS_CLIENT_Send_0x70, HandleIncomingPacketBuffer);
 }
 #endif

@@ -18,7 +18,7 @@
         "AllocGfxInfo",
         "GFX_LoadUnitModeCof",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -47,7 +47,7 @@
       "calledFunctions": [
         "WALL2_DrawDebugUnitDiamond",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CoordsMapToScreen",
         "DRAW_GetWorldOffsetY",
@@ -773,7 +773,7 @@
         "GetScreenX",
         "GetScreenY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IsAlive",
         "WALL2_InsertUnitDrawBelow",
@@ -829,7 +829,7 @@
         "UNITS_GetRoom",
         "GetGridIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

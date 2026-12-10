@@ -108,7 +108,7 @@
         "CheckCollision_BlockAll_Width",
         "CallCollisionFunction",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -163,7 +163,7 @@
         "ReAllocServerMemory",
         "DRLGPATH_GetDirectionFromCoords",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -77,7 +77,7 @@
       "calledFunctions": [
         "SOUND_InitDirectSound",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUND_GetDirectSoundErrorString",
         "LOGFILE_WriteStringToFile",

@@ -47,7 +47,7 @@
       "calledFunctions": [
         "DFLOOR_IsPointInRect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -367,7 +367,7 @@
       "calledFunctions": [
         "DrawFloorTile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCurrentEngine",
         "GetIntensityFlagsForTile",
@@ -435,7 +435,7 @@
         "DRAW_DrawEdgeFloorTile",
         "CoordsMapToScreen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTileDataFromAct",
         "DrawFloorTile"
@@ -527,7 +527,7 @@
         "WEATHER_GetCurrentLevelWeatherFlags",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList",
         "DRLGROOM_GetRoomCoordinates",
@@ -581,7 +581,7 @@
         "D2GFX_GetLowQuality",
         "DRAW_GetTypeOfBorder",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetIntensityFlagsForTile",
         "DRAW_CalcRoofLightOrtho",

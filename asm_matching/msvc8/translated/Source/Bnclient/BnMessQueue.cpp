@@ -61,7 +61,7 @@ int __fastcall BNMESSQUEUE_EnqueueBytes(int32_t nEventType, char * pBytes, uint3
     pNewMessage->nZero = nEventType;
     pNewMessage->pNext = 0;
     if (nSize > 0x120) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44);
       exit(-1);
     }
 
@@ -86,7 +86,7 @@ BOOL __fastcall BNMESSQUEUE_EnqueueString(int32_t nEventType, char * szMessage) 
     pNewMessage->nZero = nEventType;
     pNewMessage->pNext = 0;
     if (nDataSize > 0x120) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
       exit(-1);
     }
 
@@ -181,7 +181,7 @@ namespace Bnclient { namespace _net_sid {
 // 1.14d mac: 00055c58
 int __fastcall NET_SID_CLIENT_GetStateAndClear(intptr_t * pOutState) {
     if (!pOutState) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe2);
       exit(-1);
     }
 

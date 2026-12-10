@@ -16,10 +16,10 @@
       "calledFunctions": [
         "SOUNDHDR_CompleteAsyncLoad",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "ASYNCDATA_GetResult",
-        "ASYNCDATA_GetReadSize",
+        "GetResult",
+        "GetReadSize",
         "SOUND_ParseStreamWavHeader"
       ],
       "usedTypes": [
@@ -367,14 +367,14 @@
         "TXT_AllocTxt_sounds_soundenviron",
         "ReturnZero",
         "D2FILE_AllocAndLoadD2File",
-        "STRUCT_CreateBinFieldExcelAndFillData",
-        "TXT_GetLinesCountFromBinFieldExcel",
+        "CreateBinFieldExcelAndFillData",
+        "GetLinesCountFromBinFieldExcel",
         "AllocClientMemory",
         "memset",
-        "TXT_ParseDataAndPutIntoStructure",
-        "TXT_FreeBinFieldExcel",
+        "ParseDataAndPutIntoStructure",
+        "FreeBinFieldExcel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -433,7 +433,7 @@
       "calledFunctions": [
         "SOUNDHDR_AdjustReferenceCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -491,10 +491,10 @@
         "SOUNDHDR_FreeSoundBuffer",
         "SOUND_FindPlayingByIdSafe",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUND_sD2SoundSmp_Free",
-        "ASYNCDATA_Free",
+        "Free",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -637,7 +637,7 @@
       "calledFunctions": [
         "SOUNDHDR_BuildSoundPath",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -739,19 +739,19 @@
         "SOUNDHDR_LoadSoundFile",
         "SOUNDHDR_CompleteAsyncLoad",
         "SOUNDHDR_BuildSoundPath",
-        "ARCHIVE_OpenD2FileWrap",
-        "ERRORMANAGER_FGetFileSize",
-        "ERRORMANAGER_FCloseFile",
+        "ArchiveOpenD2FileWrap",
+        "ErrorManagerFGetFileSize",
+        "ErrorManagerFCloseFile",
         "SOUNDHDR_EvictLeastRecentlyUsed",
         "ReturnZero",
         "D2FILE_AllocAndLoadD2File",
         "SOUNDHDR_UpdateLRUTimestamp",
         "SOUND_ParseStreamWavHeader",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRUCT_AllocAsyncData_Line0x128",
-        "ASYNCDATA_GetReadSize"
+        "AllocAsyncDataLine0x128",
+        "GetReadSize"
       ],
       "usedTypes": [
         "D2AsyncData_Line0x128",
@@ -789,7 +789,7 @@
       "calledFunctions": [
         "SOUNDHDR_ProcessAsyncLoads",
         "SOUNDHDR_LoadSoundFile",
-        "ASYNCDATA_IsComplete",
+        "IsComplete",
         "SOUNDHDR_CompleteAsyncLoad"
       ],
       "usedTypes": [
@@ -908,11 +908,11 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "SOUND_LocalizeSoundPath",
-        "TABLES_GetLangAbbreviation",
+        "TablesGetLangAbbreviation",
         "sprintf",
         "SFileOpenFileEx",
         "SFileCloseFile",
-        "MISC_GetLanguageCode"
+        "GetLanguageCode"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -949,7 +949,7 @@
         "NET_D2GS_CLIENT_Send_0x6D_PING",
         "ExitGamePlayCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUNDHDR_UpdateRegistryVersion",
         "NET_D2GS_CLIENT_Send_CMD",
@@ -957,7 +957,7 @@
         "Cleanup",
         "WALL2_ResetAmbientSound",
         "MPQ_UnloadAllMediaMpqFiles",
-        "SFILE_GetInstallPath",
+        "GetInstallPath",
         "SetPendingExitCutsceneId",
         "SetExitCutscenePlayed",
         "LOADER_SetConnectionLostFlag",
@@ -1011,7 +1011,7 @@
       "namespace": "D2Client",
       "calledFunctions": [
         "INV_ResetItemDescFlags",
-        "GetLoggerState_Stub"
+        "GetLoggerStateStub"
       ],
       "dh": "179676a3"
     },

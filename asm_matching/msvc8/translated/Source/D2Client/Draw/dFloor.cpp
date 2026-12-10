@@ -46,7 +46,7 @@ BOOL __stdcall DRAW_ShouldDrawEdges(int32_t nParam) {
 // 1.14d mac: 0005fdfe
 static BOOL __stdcall DFLOOR_IsPointInRect(RECT * pRect, int nX, int nY) {
     if (!pRect) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
       exit(-1);
     }
     if (nX >= pRect->left && nX < pRect->right && nY >= pRect->top && nY < pRect->bottom) {
@@ -292,7 +292,7 @@ void __fastcall DrawFloorTile(D2DrawFloorStrc * pFloor, int, D2DrlgTileDataStrc 
 
     RECT* pExtendedView = &pFloor->pGameView->rcExtendedView;
     if (!pExtendedView) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
       exit(-1);
     }
     if (nScreenX < pExtendedView->left || nScreenX >= pExtendedView->right || nScreenY < pExtendedView->top || nScreenY >= pExtendedView->bottom) {
@@ -355,7 +355,7 @@ void __fastcall DRAW_DrawEdgeFloorTile(D2DrawFloorStrc * pDrawFloor, int, int32_
     D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
     nScreenY += 0x28;
     if (!Game::sgpDrlgAct) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdf);
       exit(-1);
     }
 
@@ -378,7 +378,7 @@ void __fastcall DrawSubTile(D2DrawFloorStrc * pDrawFloor, int, int32_t nTileX, i
     vc8_thiscall(DRAW_DrawEdgeFloorTile)(pDrawFloor, nWorldX + nStepX * 2, nWorldY + nStepY * 2);
 }
 
-// Client-side floor renderer: populates the per-frame D2DrawFloorStrc from the current view/state then draws all floor tiles of the current room and its adjacent rooms. Caches low-quality/perspective flags, weather splash rate, window-border type, and the player's roll seed; resets the tile bounding box; conditionally enables weather splash/recording every few frames. For each adjacent room it gets room coords and floor tiles and calls DrawFloorTile for tiles whose flag-derived layer (nFlags>>14 &7) matches the current pass (1..2), honoring the level's FloorFilter. When the level draws edges in perspective, calls DrawSubTile to fill the four boundary edges around the player position. Halts via ERROR_UnrecoverableInternalError_Halt if no player or level row.
+// Client-side floor renderer: populates the per-frame D2DrawFloorStrc from the current view/state then draws all floor tiles of the current room and its adjacent rooms. Caches low-quality/perspective flags, weather splash rate, window-border type, and the player's roll seed; resets the tile bounding box; conditionally enables weather splash/recording every few frames. For each adjacent room it gets room coords and floor tiles and calls DrawFloorTile for tiles whose flag-derived layer (nFlags>>14 &7) matches the current pass (1..2), honoring the level's FloorFilter. When the level draws edges in perspective, calls DrawSubTile to fill the four boundary edges around the player position. Halts via UnrecoverableInternalErrorHalt if no player or level row.
 void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2GameViewStrc * pGameView) {
     D2RoomStrc** ppRooms;
     int nRoomCount;
@@ -417,7 +417,7 @@ void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2Gam
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11e);
       exit(-1);
     }
 
@@ -430,7 +430,7 @@ void __fastcall DrawFloorByViewAndFloor(D2DrawFloorStrc * pDrawFloor, int, D2Gam
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRooms, &nRoomCount);
     D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom));
     if (!pLevelTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x130);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x130);
       exit(-1);
     }
 
@@ -553,7 +553,7 @@ void __fastcall dRoofDraw(D2GameViewStrc * pGameView) {
           int nScreenY = pRoofEntry->nScreenY - pTile->nRoofHeight + nOffsetY;
           tagRECT* pViewRect = &pGameView->rcExtendedView;
           if (!pViewRect) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
             exit(-1);
           }
 

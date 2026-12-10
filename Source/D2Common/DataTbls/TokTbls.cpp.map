@@ -18,7 +18,7 @@
         "CompileTxt",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
         "UnloadBin"
@@ -80,7 +80,7 @@
         "CompileTxt",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
         "UnloadBin"
@@ -228,7 +228,7 @@
       "calledFunctions": [
         "TxtGetPlrTypeModeLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -261,7 +261,7 @@
       "calledFunctions": [
         "TxtGetMonModeLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -294,7 +294,7 @@
       "calledFunctions": [
         "TxtGetObjTypeModeLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -327,7 +327,7 @@
       "calledFunctions": [
         "TxtCompositGetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -355,7 +355,7 @@
       "calledFunctions": [
         "TxtGetArmTypeLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

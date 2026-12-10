@@ -16,7 +16,7 @@
       "calledFunctions": [
         "GetQuestState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckBitAtOffset"
       ],
@@ -55,7 +55,7 @@
       "calledFunctions": [
         "SetQuestState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetBitAtOffset"
       ],
@@ -94,7 +94,7 @@
       "calledFunctions": [
         "UnsetQuestState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UnsetBitAtOffset"
       ],
@@ -133,7 +133,7 @@
       "calledFunctions": [
         "UnsetQuestStepStates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UnsetBitAtOffset"
       ],
@@ -226,7 +226,7 @@
       "calledFunctions": [
         "ReadQuestRecordFromBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UnsetBitAtOffset",
         "CheckBitAtOffset",
@@ -271,7 +271,7 @@
       "calledFunctions": [
         "CopyQuestBitBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

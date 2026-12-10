@@ -1599,7 +1599,7 @@ void __fastcall SKILLASS_ClearAllChargeUpStates(D2UnitStrc * pUnit) {
       uint32_t nStateBits;
       int nBitIndex;
       nStateBits = *pStateWord;
-      nBitIndex = Fog::SMem::FOG_GetLowestSetBitIndex(nStateBits);
+      nBitIndex = Fog::SMem::GetLowestSetBitIndex(nStateBits);
       if (nBitIndex >= 0) {
         do {
           nStateBits &= ~(1 << D2_SHIFT_COUNT(nBitIndex));
@@ -1614,7 +1614,7 @@ void __fastcall SKILLASS_ClearAllChargeUpStates(D2UnitStrc * pUnit) {
             D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 0);
           }
 
-          nBitIndex = Fog::SMem::FOG_GetLowestSetBitIndex(nStateBits);
+          nBitIndex = Fog::SMem::GetLowestSetBitIndex(nStateBits);
         } while (nBitIndex >= 0);
 
         *pStateWord = nStateBits;

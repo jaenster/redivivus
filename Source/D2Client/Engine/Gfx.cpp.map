@@ -47,7 +47,7 @@
       "calledFunctions": [
         "GFX_HashTextureName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrHash"
       ],
@@ -143,7 +143,7 @@
         "ReturnZero",
         "D2FILE_AllocAndLoadD2File",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFX_HashTextureName"
       ],
@@ -182,7 +182,7 @@
         "ReturnZero",
         "D2FILE_AllocAndLoadD2File",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrHash"
       ],
@@ -288,7 +288,7 @@
         "GFX_RemoveOverlayFromUnit",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeLightMap",
         "GFX_RemoveStateOverlayAndReprioritize",
@@ -326,7 +326,7 @@
         "GFX_HasOverlayOfType",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -361,7 +361,7 @@
         "GFX_SetOverlayFrame",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -448,7 +448,7 @@
         "DRAW_UNIT_States",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_IsPerspectiveActive",
         "GetAnimOrSeqMode",
@@ -523,7 +523,7 @@
       "calledFunctions": [
         "DRAW_UNIT_States_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "562891c0",
@@ -581,7 +581,7 @@
         "GFX_FindGfxInfoByModeAndWeapon",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CLIENT_GetEffectiveAnimMode"
       ],
@@ -621,7 +621,7 @@
         "GFX_FreeGfxInfoEntry",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -660,7 +660,7 @@
         "GFX_GetGfxInfoCofData",
         "GFX_FreeGfxInfoEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -717,7 +717,7 @@
         "GFX_FindOrEvictGfxInfoEntry",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CLIENT_GetEffectiveUnitType",
         "GFX_FindTextureInCache",
@@ -768,7 +768,7 @@
         "SKILLS_GetStateTransformGfx",
         "GetSomeMonsterStatFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFXUTIL_GetGfxInfoComponent",
         "GFX_LoadCompositCof",
@@ -812,7 +812,7 @@
         "GFX_LoadCompositCof",
         "GFXUTIL_SetGfxInfoComponent",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -911,7 +911,7 @@
         "GetGfxInfo",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -987,7 +987,7 @@
         "AllocGfxInfo",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -1011,7 +1011,7 @@
         "FreeGfxInfo",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory",
         "GFX_FreeOverlayList"
@@ -1044,7 +1044,7 @@
         "GFX_FreeUnitGfxInfoList",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -1077,7 +1077,7 @@
         "GetGfxInfo",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1262,7 +1262,7 @@
         "GFX_SetAllGfxInfoFlags",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1369,7 +1369,7 @@
         "GFX_RemoveOverlayById",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFX_RemoveOverlayFromUnit"
       ],
@@ -1410,7 +1410,7 @@
         "GFX_RemoveAllOverlays",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFX_RemoveOverlayFromUnit"
       ],
@@ -1441,7 +1441,7 @@
       "calledFunctions": [
         "GFX_SetCofDataFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1472,7 +1472,7 @@
       "calledFunctions": [
         "GFX_GetCofDataFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1500,7 +1500,7 @@
       "calledFunctions": [
         "GFX_SetPalShiftIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1532,7 +1532,7 @@
       "calledFunctions": [
         "GFX_GetPalShiftIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1562,7 +1562,7 @@
         "CLIENT_GetEffectiveUnitType",
         "GFXUTIL_SetGfxInfoComponent",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1694,7 +1694,7 @@
         "GFX_BuildMonsterCofPath",
         "TxtGetMonModeLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1747,7 +1747,7 @@
         "SPRITECACHE_GetOrLoadSprite",
         "SPRITECACHE_PrecacheSpriteSync",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2017,7 +2017,7 @@
         "SPRITECACHE_GetOrLoadSprite",
         "SPRITECACHE_PrecacheSpriteSync",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2294,7 +2294,7 @@
         "GetGfxInfo",
         "GFX_SyncStateOverlayPriority",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2362,7 +2362,7 @@
         "GFX_LoadMonsterModeCofByState",
         "GFX_LoadObjectModeCof",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2409,7 +2409,7 @@
         "DC6_AssignParams",
         "SPRITECACHE_GetOrLoadSprite",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetDC6OffsetX",
         "GetDC6OffsetY"
@@ -2468,7 +2468,7 @@
         "GetGfxInfo",
         "GFXUTIL_Identity",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2526,7 +2526,7 @@
         "GetGfxInfo",
         "GFXUTIL_Identity",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2636,7 +2636,7 @@
         "GFX_UpdateOverlayAnimations",
         "GetGfxInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
         "CLIENT_GetEffectiveAnimMode",
@@ -2700,7 +2700,7 @@
         "GFXUTIL_CalcDirectionAndFrame",
         "GFXUTIL_GetCofLayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Objects_GetLine",
         "STATES_HasGreenFlagState",
@@ -2783,7 +2783,7 @@
         "D2GFX_IsPerspectiveActive",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRAW_GetWorldOffsetX",
         "GetScreenX",
@@ -2865,7 +2865,7 @@
         "GFXUTIL_CalcDirectionAndFrame",
         "GFXUTIL_GetCofLayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFXUTIL_CalcMaxSpriteHeight",
         "GFXUTIL_GetCofAnimSpeed",
@@ -2908,7 +2908,7 @@
         "D2GFX_IsPerspectiveActive",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRAW_GetWorldOffsetX",
         "GetScreenX",
@@ -2981,7 +2981,7 @@
         "GFXUTIL_CalcDirectionAndFrame",
         "GFXUTIL_GetCofLayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFXUTIL_CalcMaxSpriteHeight",
         "GFXUTIL_GetUnitCofDirectionOnScreen",
@@ -3028,7 +3028,7 @@
         "PARTICLE_GetScreenZ",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFXUTIL_IsValidUnitType",
         "GFX_DrawUnitComponents",

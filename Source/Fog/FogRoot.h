@@ -36,24 +36,24 @@ namespace Fog {
 
 // Function declarations
 BOOL __stdcall D2CheckExpansionGame();
-int32_t __stdcall FOG_GetAsyncFileCount_ReturnZero();
-void __stdcall Return();
-float __stdcall MATH_sinTable_f32_LookupOffset(int32_t findex);
-float __stdcall MATH_sinTable_f32_Lookup(uint32_t findex);
+int32_t __stdcall GetAsyncFileCountReturnZero2();
+void __stdcall Unknown7();
+float __stdcall MathSinTableF32GetOffset(int32_t findex);
+float __stdcall MathSinTableF32Get(uint32_t findex);
 // Element ctor/dtor for the eh-vector iterator over aTaskQueueCriticalSections.
 // The element is a CRITICAL_SECTION, but the iterator's callback slots are void (*)(void*),
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
-void __fastcall THREADING_DeleteCriticalSection_Thunk(void * pElement);
+void __fastcall ThreadingDeleteCriticalSectionThunk(void * pElement);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-void __stdcall Return_Unref_00409c70();
-void __stdcall Return_Unref_0040a030();
-int32_t __stdcall FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070();
-void __stdcall Return_Unref_0040ada0();
-void __stdcall Return_Unref_0040b110();
-void __stdcall Return_Unref_0040b120();
-void __fastcall THREADING_EnterCriticalSection_Thunk(void * pElement);
-void __fastcall THREADING_LeaveCriticalSection_Thunk(void * pElement);
+void __stdcall Unknown1();
+void __stdcall Unknown2();
+int32_t __stdcall GetAsyncFileCountReturnZero();
+void __stdcall Unknown3();
+void __stdcall Unknown4();
+void __stdcall Unknown5();
+void __fastcall ThreadingEnterCriticalSectionThunk(void * pElement);
+void __fastcall ThreadingLeaveCriticalSectionThunk(void * pElement);
 #endif // D2_MODULE_Fog
 
 } // namespace Fog

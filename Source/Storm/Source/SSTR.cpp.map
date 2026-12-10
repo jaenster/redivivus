@@ -988,7 +988,7 @@
       ]
     },
     {
-      "name": "UTF8_DecodeNextChar",
+      "name": "Utf8DecodeNextChar",
       "address": "006c75b0",
       "lines": [
         {
@@ -998,7 +998,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "UTF8_DecodeNextChar"
+        "Utf8DecodeNextChar"
       ],
       "usedTypes": [
         "uint32_t",

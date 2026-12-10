@@ -122,7 +122,7 @@ static BOOL __stdcall RENDERER_DDRAW_ComputeDC6ClipRect(DC6Block * pDC6Block, in
       pOutClipRect[3] = nY - pOutClipRect[2] - nClipTop + 1;
     }
     if ((int)pOutClipRect[3] <= 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab);
       exit(-1);
     }
 
@@ -252,11 +252,11 @@ void __fastcall DrawImageFast(D2GfxDataStrc * pData, int32_t nPosX, int32_t nPos
 
 void __fastcall DebugFillBackBuffer(int32_t nPosX, int32_t nPosY) {
     if (!(nPosX > 0 && nPosX < RENDERER_nWindowWidth - 0x50)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x186);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x186);
       exit(-1);
     }
     if (!(nPosY > 0 && nPosY < RENDERER_nWindowHeight - 0x50)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x187);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x187);
       exit(-1);
     }
 

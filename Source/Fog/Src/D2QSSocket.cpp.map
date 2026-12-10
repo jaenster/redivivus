@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/D2QSSocket.cpp",
   "functions": [
     {
-      "name": "QSSOCKET_SetCallbackHandler1",
+      "name": "SetCallbackHandler1",
       "address": "006bc010",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "QSSOCKET_SetCallbackHandler1"
+        "SetCallbackHandler1"
       ],
       "usedTypes": [
         "D2QSSocketStrc"
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_SendPacketToSafesocket",
+      "name": "MCPSendPacketToSafesocket",
       "address": "006bc030",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "NET_MCP_CLIENT_SendPacketToSafesocket",
+        "MCPSendPacketToSafesocket",
         "WSAGetLastError"
       ],
       "usedTypes": [
@@ -70,7 +70,7 @@
       ]
     },
     {
-      "name": "QSSOCKET_SendWithTimeout",
+      "name": "SendWithTimeout",
       "address": "006bc0b0",
       "lines": [
         {
@@ -80,10 +80,10 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "QSSOCKET_SendWithTimeout",
-        "SAFESOCK_EnterCriticalSection",
-        "WSASocket2_SendOrCloseOnTimeout",
-        "LeaveCriticalSection_Safesock"
+        "SendWithTimeout",
+        "SafesockEnterCriticalSection",
+        "WSASocket2SendOrCloseOnTimeout",
+        "LeaveCriticalSectionSafesock"
       ],
       "usedTypes": [
         "D2NetDataStrc",
@@ -119,7 +119,7 @@
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
         "ReadBytesFromSocket",
-        "D2QSQUEUE_Dequeue"
+        "D2QSQueueDequeue"
       ],
       "usedTypes": [
         "D2QSSocketStrc",
@@ -155,9 +155,9 @@
         "ProcessReceivedData",
         "memcpy",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "FOG_EnqueueMessage",
+        "EnqueueMessage",
         "SetEvent"
       ],
       "usedTypes": [
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "name": "QSSOCKET_SetCallbackHandler2",
+      "name": "SetCallbackHandler2",
       "address": "006bc290",
       "lines": [
         {
@@ -191,7 +191,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "QSSOCKET_SetCallbackHandler2"
+        "SetCallbackHandler2"
       ],
       "usedTypes": [
         "D2QSSocketStrc"
@@ -217,7 +217,7 @@
       ]
     },
     {
-      "name": "QSSOCKET_BlockSocket",
+      "name": "BlockSocket",
       "address": "006bc2c0",
       "lines": [
         {
@@ -227,7 +227,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "QSSOCKET_BlockSocket"
+        "BlockSocket"
       ],
       "usedTypes": [
         "D2QSSocketStrc"
@@ -252,7 +252,7 @@
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
         "CloseSocket",
-        "closeSocket"
+        "CloseSocket"
       ],
       "usedTypes": [
         "D2QSSocketStrc"
@@ -288,10 +288,10 @@
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
         "ReceiveLoopCallback",
-        "Safesock_PollReadReady",
-        "WSASocket2_Read",
+        "PollReadReady",
+        "WSASocket2Read",
         "GetSocketStatusAndWsaResultToArguments",
-        "closeSocket",
+        "CloseSocket",
         "ProcessReceivedData",
         "CloseSocket",
         "__security_check_cookie"
@@ -310,7 +310,7 @@
       ]
     },
     {
-      "name": "QSSOCKET_ThreadEntryPoint",
+      "name": "ThreadEntryPoint",
       "address": "006bc560",
       "lines": [
         {
@@ -320,8 +320,8 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "QSSOCKET_ThreadEntryPoint",
-        "SAFESOCK_CreateBlocking"
+        "ThreadEntryPoint",
+        "CreateBlocking"
       ],
       "usedTypes": [
         "D2NetDataStrc",
@@ -336,7 +336,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_CreateConnectionThread",
+      "name": "MCPCreateConnectionThread",
       "address": "006bc5a0",
       "lines": [
         {
@@ -346,7 +346,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "NET_MCP_CLIENT_CreateConnectionThread"
+        "MCPCreateConnectionThread"
       ],
       "usedTypes": [
         "D2QSSocketStrc"
@@ -360,7 +360,7 @@
       ]
     },
     {
-      "name": "QSSOCKET_Initialize",
+      "name": "Init",
       "address": "006bc620",
       "lines": [
         {
@@ -370,7 +370,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "QSSOCKET_Initialize"
+        "Init"
       ],
       "usedTypes": [
         "D2QSSocketStrc"
@@ -384,7 +384,7 @@
       ]
     },
     {
-      "name": "D2QSSOCKET_BlockSocketIfValid",
+      "name": "BlockSocketIfValid",
       "address": "006bc680",
       "lines": [
         {
@@ -394,8 +394,8 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "D2QSSOCKET_BlockSocketIfValid",
-        "QSSOCKET_BlockSocket"
+        "BlockSocketIfValid",
+        "BlockSocket"
       ],
       "usedTypes": [
         "D2QSSocketStrc"
@@ -409,7 +409,7 @@
       ]
     },
     {
-      "name": "STRUCT_D2QSSocket_Init",
+      "name": "D2QSSocketInit",
       "address": "006bc6a0",
       "lines": [
         {
@@ -419,13 +419,13 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "STRUCT_D2QSSocket_Init",
+        "D2QSSocketInit",
         "AllocClientMemory",
         "memset",
         "SStrCopy",
-        "D2QSQUEUE_Initialize",
+        "Init",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -460,7 +460,7 @@
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
         "FreeD2QSSocket",
-        "QSSOCKET_BlockSocket",
+        "BlockSocket",
         "Free",
         "FreeClientMemory"
       ],
@@ -476,7 +476,7 @@
       ]
     },
     {
-      "name": "QSSOCKET_WaitForEvent",
+      "name": "WaitForEvent",
       "address": "006bc7e0",
       "lines": [
         {
@@ -486,7 +486,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "QSSOCKET_WaitForEvent"
+        "WaitForEvent"
       ],
       "usedTypes": [
         "D2QSSocketStrc"
@@ -504,7 +504,7 @@
       ]
     },
     {
-      "name": "NET_D2QSocket_GetSafesock",
+      "name": "D2QSocketGetSafesock",
       "address": "006bc810",
       "lines": [
         {
@@ -514,7 +514,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "NET_D2QSocket_GetSafesock"
+        "D2QSocketGetSafesock"
       ],
       "usedTypes": [
         "D2NetDataStrc",
@@ -529,7 +529,7 @@
       ]
     },
     {
-      "name": "QSSOCKET_SignalEvent",
+      "name": "SignalEvent",
       "address": "006bc830",
       "lines": [
         {
@@ -539,7 +539,7 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "QSSOCKET_SignalEvent",
+        "SignalEvent",
         "SetEvent"
       ],
       "usedTypes": [
@@ -554,7 +554,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_SendPacketToQSocket",
+      "name": "MCPSendPacketToQSocket",
       "address": "006bc860",
       "lines": [
         {
@@ -564,8 +564,8 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "NET_MCP_CLIENT_SendPacketToQSocket",
-        "NET_MCP_CLIENT_SendPacketToSafesocket"
+        "MCPSendPacketToQSocket",
+        "MCPSendPacketToSafesocket"
       ],
       "usedTypes": [
         "D2QSSocketStrc",
@@ -588,7 +588,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_Send",
+      "name": "MCPSend",
       "address": "006bc8a0",
       "lines": [
         {
@@ -598,13 +598,13 @@
       ],
       "namespace": "Fog::Src::D2QSSocket",
       "calledFunctions": [
-        "NET_MCP_CLIENT_Send",
+        "MCPSend",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SMemCopy",
-        "NET_MCP_CLIENT_SendPacketToQSocket"
+        "MCPSendPacketToQSocket"
       ],
       "usedTypes": [
         "D2QSSocketStrc",

@@ -34,7 +34,7 @@
         "RENDERER_D3D_CreateSmackerSurfaces",
         "RENDERER_D3D_CreateSystemMemoryTexture",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RENDERER_D3D_CreateSurfaceWithTexture"
       ],
@@ -208,7 +208,7 @@
         "DIRECTD3D_LogError",
         "RENDERER_D3D_CopySmackerRowWithAlpha",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -229,7 +229,7 @@
       "calledFunctions": [
         "DecodeSmacker",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "RENDERER_D3D_PresentSmackerFrame",

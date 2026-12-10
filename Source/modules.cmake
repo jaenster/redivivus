@@ -41,8 +41,8 @@ set(D2_MODULE_crashy_UNITS
 )
 
 # Fog -> Storm (import): 1.13d Fog import table: 32 symbol(s) from Storm; also in 1.13c, 1.10f
-# Fog -> D2Lang exception (MISC_GetLanguageCode): WriteCrashReportProcessInfo (00407a80) is 1.14-only: no <Inspector.*>/<Locale.Game> strings in any 1.13d binary, so the 1.13d import graph cannot judge Fog -> D2Lang here
-# Fog -> D2Lang exception (STRTABLE_GetRegistryLanguage): WriteCrashReportProcessInfo (00407a80) is 1.14-only: no <Inspector.*>/<Locale.Game> strings in any 1.13d binary, so the 1.13d import graph cannot judge Fog -> D2Lang here
+# Fog -> D2Lang exception (GetLanguageCode): WriteCrashReportProcessInfo (00407a80) is 1.14-only: no <Inspector.*>/<Locale.Game> strings in any 1.13d binary, so the 1.13d import graph cannot judge Fog -> D2Lang here
+# Fog -> D2Lang exception (GetRegistryLanguage): WriteCrashReportProcessInfo (00407a80) is 1.14-only: no <Inspector.*>/<Locale.Game> strings in any 1.13d binary, so the 1.13d import graph cannot judge Fog -> D2Lang here
 set(D2_MODULE_Fog_DIR "Source/Fog")
 set(D2_MODULE_Fog_KIND "dll-module")
 set(D2_MODULE_Fog_DEPENDS Storm)

@@ -182,7 +182,7 @@
         "SMsgRegisterKeyDown",
         "SMsgRegisterMessage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -225,7 +225,7 @@
         "SMsgUnregisterKeyDown",
         "SMsgUnregisterMessage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -265,7 +265,7 @@
         "MESSAGE_RegisterEventHandlerBatch",
         "MESSAGE_RegisterEventHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -302,7 +302,7 @@
         "MESSAGE_UnregisterEventHandlerBatch",
         "MESSAGE_UnregisterEventHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -338,7 +338,7 @@
       "calledFunctions": [
         "MESSAGE_RegisterWindowMessageHandlers",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "MESSAGE_RegisterEventHandlerBatch",
         "SMsgPushRegisterState"
@@ -367,7 +367,7 @@
       "calledFunctions": [
         "MESSAGE_UnregisterWindowMessageHandlers",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "MESSAGE_UnregisterEventHandler",
         "SMsgPopRegisterState"

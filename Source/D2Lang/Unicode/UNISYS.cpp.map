@@ -4,7 +4,7 @@
   "file": "Source/D2Lang/Unicode/UNISYS.cpp",
   "functions": [
     {
-      "name": "STRING_ZeroOneWCHAR",
+      "name": "StringZeroOneWCHAR",
       "address": "0042f530",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2Lang::Unicode::UNISYS",
       "definedIn": "D2Lang/Unicode/UNISYS.inline.h",
       "calledFunctions": [
-        "STRING_ZeroOneWCHAR"
+        "StringZeroOneWCHAR"
       ],
       "dh": "951679af",
       "paramStorage": [
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "name": "STRING_CompareWideStrings",
+      "name": "StringCompareWideStrings",
       "address": "005264f0",
       "lines": [
         {
@@ -36,7 +36,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "STRING_CompareWideStrings"
+        "StringCompareWideStrings"
       ],
       "usedTypes": [
         "WCHAR",
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "name": "UNICODE_CompareWideStringsN",
+      "name": "CompareWideStringsN",
       "address": "00526540",
       "lines": [
         {
@@ -65,7 +65,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_CompareWideStringsN"
+        "CompareWideStringsN"
       ],
       "usedTypes": [
         "int32_t",
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "name": "UNICODE_CompareWideStringsNoCase",
+      "name": "CompareWideStringsNoCase",
       "address": "00526590",
       "lines": [
         {
@@ -98,7 +98,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_CompareWideStringsNoCase"
+        "CompareWideStringsNoCase"
       ],
       "usedTypes": [
         "WCHAR",
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "UNICODE_CompareWideStringsNNoCase",
+      "name": "CompareWideStringsNNoCase",
       "address": "00526610",
       "lines": [
         {
@@ -128,7 +128,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_CompareWideStringsNNoCase"
+        "CompareWideStringsNNoCase"
       ],
       "usedTypes": [
         "WCHAR",
@@ -153,7 +153,7 @@
       ]
     },
     {
-      "name": "UNICODE_FindWideChar",
+      "name": "FindWideChar",
       "address": "005266c0",
       "lines": [
         {
@@ -163,7 +163,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_FindWideChar"
+        "FindWideChar"
       ],
       "usedTypes": [
         "WCHAR"
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "name": "AppendToBuffer",
+      "name": "toUnicode",
       "address": "00526700",
       "lines": [
         {
@@ -191,7 +191,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "name": "UNICODE_AppendWideStringN",
+      "name": "AppendWideStringN",
       "address": "00526740",
       "lines": [
         {
@@ -220,7 +220,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_AppendWideStringN"
+        "AppendWideStringN"
       ],
       "usedTypes": [
         "int32_t",
@@ -243,7 +243,7 @@
       ]
     },
     {
-      "name": "WSTRING_PutWideCharIntoBuffer",
+      "name": "strncpy",
       "address": "00526790",
       "lines": [
         {
@@ -253,7 +253,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "WSTRING_PutWideCharIntoBuffer"
+        "strncpy"
       ],
       "usedTypes": [
         "WCHAR",
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "name": "STRING_CopyWideString",
+      "name": "strcpy",
       "address": "005267e0",
       "lines": [
         {
@@ -286,7 +286,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR"
@@ -304,7 +304,7 @@
       ]
     },
     {
-      "name": "UNICODE_FindSubstringNoCase",
+      "name": "strstri",
       "address": "00526820",
       "lines": [
         {
@@ -314,7 +314,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_FindSubstringNoCase"
+        "strstri"
       ],
       "usedTypes": [
         "WCHAR",
@@ -333,7 +333,7 @@
       ]
     },
     {
-      "name": "UNICODE_FindSubstring",
+      "name": "strstr",
       "address": "00526940",
       "lines": [
         {
@@ -343,7 +343,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_FindSubstring"
+        "strstr"
       ],
       "usedTypes": [
         "uint16_t"
@@ -361,7 +361,7 @@
       ]
     },
     {
-      "name": "UNICODE_FormatWideString",
+      "name": "sprintf",
       "address": "005269d0",
       "lines": [
         {
@@ -371,17 +371,17 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_FormatWideString",
-        "UNICODE_FindSubstring",
+        "sprintf",
+        "strstr",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_CopyWideString",
+        "strcpy",
         "_itoa",
         "_ultoa",
-        "UTF8_ConvertToWideChar",
-        "UNICODE_AppendWideStringN"
+        "toUnicode",
+        "AppendWideStringN"
       ],
       "usedTypes": [
         "WCHAR",
@@ -393,7 +393,7 @@
       "dh": "cffedf28"
     },
     {
-      "name": "Unreferenced_00526d00",
+      "name": "IsLeftToRightChar",
       "address": "00526d00",
       "lines": [
         {
@@ -403,7 +403,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "Unreferenced_00526d00"
+        "IsLeftToRightChar"
       ],
       "usedTypes": [
         "uint16_t"
@@ -417,7 +417,7 @@
       ]
     },
     {
-      "name": "UNICODE_CheckLineBreakPosition",
+      "name": "CheckLineBreakPosition",
       "address": "00526d30",
       "lines": [
         {
@@ -427,8 +427,8 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_CheckLineBreakPosition",
-        "MISC_GetLanguageCode",
+        "CheckLineBreakPosition",
+        "GetLanguageCode",
         "isspace"
       ],
       "usedTypes": [
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "name": "STRING_ConvertCharToWchar",
+      "name": "StringConvertCharToWchar",
       "address": "00526e40",
       "lines": [
         {
@@ -459,7 +459,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "Utf8ToUTF16",
         "__security_check_cookie"
       ],
@@ -484,7 +484,7 @@
       ]
     },
     {
-      "name": "STRING_CopyCharToWCharWithSetMaxSize",
+      "name": "win2Unicode",
       "address": "00526f20",
       "lines": [
         {
@@ -494,7 +494,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "STRING_CopyCharToWCharWithSetMaxSize"
+        "win2Unicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -517,7 +517,7 @@
       ]
     },
     {
-      "name": "UNICODE_WideToMultiByte",
+      "name": "WideToMultiByte",
       "address": "00526f70",
       "lines": [
         {
@@ -527,7 +527,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_WideToMultiByte"
+        "WideToMultiByte"
       ],
       "usedTypes": [
         "int32_t",
@@ -571,7 +571,7 @@
       ]
     },
     {
-      "name": "UNICODE_CheckTrailingPunctuation",
+      "name": "CheckTrailingPunctuation",
       "address": "00527090",
       "lines": [
         {
@@ -581,8 +581,8 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_CheckTrailingPunctuation",
-        "STRING_GetWideStringLength",
+        "CheckTrailingPunctuation",
+        "strlen",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -602,7 +602,7 @@
       ]
     },
     {
-      "name": "UNICODE_CheckLeadingPunctuation",
+      "name": "sCheckLeadingPunctuation",
       "address": "005271a0",
       "lines": [
         {
@@ -612,8 +612,8 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_CheckLeadingPunctuation",
-        "STRING_GetWideStringLength",
+        "sCheckLeadingPunctuation",
+        "strlen",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -633,7 +633,7 @@
       ]
     },
     {
-      "name": "UNICODE_FormatPossessiveName",
+      "name": "Personalize",
       "address": "005272b0",
       "lines": [
         {
@@ -643,14 +643,14 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_FormatPossessiveName",
-        "STRING_GetWideStringLength",
-        "STRING_CopyWideString",
+        "Personalize",
+        "strlen",
+        "strcpy",
         "__security_check_cookie",
-        "AppendToBuffer",
-        "UNICODE_CheckLeadingPunctuation",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "UNICODE_CheckTrailingPunctuation",
+        "toUnicode",
+        "sCheckLeadingPunctuation",
+        "win2Unicode",
+        "CheckTrailingPunctuation",
         "CONTAINER_InitializeBuffer"
       ],
       "usedTypes": [
@@ -683,7 +683,7 @@
       ]
     },
     {
-      "name": "UNICODE_FreeBuffer",
+      "name": "FreeBuffer",
       "address": "00527660",
       "lines": [
         {
@@ -693,7 +693,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_FreeBuffer",
+        "FreeBuffer",
         "SMemFree"
       ],
       "dh": "7234b93e",
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "name": "UNICODE_AllocBuffer",
+      "name": "AllocBuffer",
       "address": "00527680",
       "lines": [
         {
@@ -715,7 +715,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_AllocBuffer",
+        "AllocBuffer",
         "SMemAlloc"
       ],
       "usedTypes": [
@@ -730,7 +730,7 @@
       ]
     },
     {
-      "name": "UNICODE_ReadByteRange",
+      "name": "ReadByteRange",
       "address": "005276a0",
       "lines": [
         {
@@ -740,7 +740,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_ReadByteRange"
+        "ReadByteRange"
       ],
       "usedTypes": [
         "uint8_t"
@@ -758,7 +758,7 @@
       ]
     },
     {
-      "name": "UNICODE_CheckByteInRange",
+      "name": "CheckByteInRange",
       "address": "005276c0",
       "lines": [
         {
@@ -768,7 +768,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_CheckByteInRange"
+        "CheckByteInRange"
       ],
       "usedTypes": [
         "uint8_t"
@@ -786,7 +786,7 @@
       ]
     },
     {
-      "name": "UNICODE_IsControlChar",
+      "name": "IsControlChar",
       "address": "005276e0",
       "lines": [
         {
@@ -796,7 +796,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_IsControlChar"
+        "IsControlChar"
       ],
       "usedTypes": [
         "int32_t",
@@ -811,7 +811,7 @@
       ]
     },
     {
-      "name": "UNICODE_FreeKamapTables",
+      "name": "unloadSysMap",
       "address": "00527720",
       "lines": [
         {
@@ -821,13 +821,13 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_FreeKamapTables",
+        "unloadSysMap",
         "SMemFree"
       ],
       "dh": "45510334"
     },
     {
-      "name": "UNICODE_LoadKamapFile",
+      "name": "loadSysMap",
       "address": "00527790",
       "lines": [
         {
@@ -837,7 +837,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_LoadKamapFile",
+        "loadSysMap",
         "D2FILE_AllocAndLoadD2File",
         "strncmp",
         "FreeClientMemory",
@@ -868,7 +868,7 @@
       ]
     },
     {
-      "name": "UNICODE_MapCharacterToCode",
+      "name": "MapCharacterToCode",
       "address": "00527a50",
       "lines": [
         {
@@ -878,7 +878,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_MapCharacterToCode"
+        "MapCharacterToCode"
       ],
       "usedTypes": [
         "uint16_t",
@@ -893,7 +893,7 @@
       ]
     },
     {
-      "name": "UNICODE_CompareKamapEntry",
+      "name": "CompareKamapEntry",
       "address": "00527ae0",
       "lines": [
         {
@@ -903,7 +903,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_CompareKamapEntry"
+        "CompareKamapEntry"
       ],
       "dh": "73f83417",
       "paramStorage": [
@@ -918,7 +918,7 @@
       ]
     },
     {
-      "name": "UNICODE_BinarySearchKamap",
+      "name": "sBinarySearchKamap",
       "address": "00527b00",
       "lines": [
         {
@@ -928,7 +928,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_BinarySearchKamap",
+        "sBinarySearchKamap",
         "bsearch"
       ],
       "usedTypes": [
@@ -944,7 +944,7 @@
       ]
     },
     {
-      "name": "UNICODE_ConvertMultiByteToWide",
+      "name": "ConvertMultiByteToWide",
       "address": "00527b50",
       "lines": [
         {
@@ -954,10 +954,10 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_ConvertMultiByteToWide",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "UNICODE_IsControlChar",
-        "UNICODE_MapCharacterToCode"
+        "ConvertMultiByteToWide",
+        "win2Unicode",
+        "IsControlChar",
+        "MapCharacterToCode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -983,7 +983,7 @@
       ]
     },
     {
-      "name": "UNICODE_ConvertWideToMultiByte",
+      "name": "ConvertWideToMultiByte",
       "address": "00527be0",
       "lines": [
         {
@@ -993,9 +993,9 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_ConvertWideToMultiByte",
-        "UNICODE_WideToMultiByte",
-        "UNICODE_IsControlChar",
+        "ConvertWideToMultiByte",
+        "WideToMultiByte",
+        "IsControlChar",
         "bsearch"
       ],
       "usedTypes": [
@@ -1019,7 +1019,7 @@
       ]
     },
     {
-      "name": "UNICODE_GetMultiByteLength",
+      "name": "GetMultiByteLength",
       "address": "00527ca0",
       "lines": [
         {
@@ -1029,9 +1029,9 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_GetMultiByteLength",
-        "STRING_GetWideStringLength",
-        "UNICODE_IsControlChar",
+        "GetMultiByteLength",
+        "strlen",
+        "IsControlChar",
         "bsearch"
       ],
       "usedTypes": [
@@ -1051,7 +1051,7 @@
       ]
     },
     {
-      "name": "UNICODE_GetWideCharCount",
+      "name": "unicodeWidth",
       "address": "00527d50",
       "lines": [
         {
@@ -1061,8 +1061,8 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "UNICODE_GetWideCharCount",
-        "UNICODE_IsControlChar"
+        "unicodeWidth",
+        "IsControlChar"
       ],
       "usedTypes": [
         "int32_t"

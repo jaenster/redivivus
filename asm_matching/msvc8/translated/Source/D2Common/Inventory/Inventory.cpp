@@ -2018,7 +2018,7 @@ void __stdcall UpsertToUpdateList(D2InventoryStrc * pInventory, D2UnitStrc * pIt
 
     D2InventoryToBeUpdatedStrc* pNewUpdate = D2_NEW_POOL_AT(pInventory->pMemory, D2InventoryToBeUpdatedStrc, ".\\INVENTORY\\Inventory.cpp", 0xd09);
     if (!pNewUpdate) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0a);
       exit(-1);
     }
 
@@ -2788,7 +2788,7 @@ static void ITEM_GetBodyComponents(D2UnitStrc * pUnit, D2ItemComponentsStrc * pC
       int nClassId = UnitGetClass(pUnit);
       D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
       if (!pItemsTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x121e);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x121e);
         exit(-1);
       }
 
@@ -4032,11 +4032,11 @@ static uint32_t INVENTORY_GetAlternateGfxIndex(int32_t dwAltGfxCode, int32_t dwI
 // Updates the composite (component-layer) weapon graphic index when an item is worn in BODYLOC_R_ARM or BODYLOC_L_ARM. For bow-class weapons with an off-hand item, queries INVENTORY_GetAlternateGfxIndex and writes the result (or 0xFF sentinel) into the composite-param slots at offsets +5/+6. Called when equip state changes.
 static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, char * pComponentColors, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b3);
       exit(-1);
     }
     if (!pUnit2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b4);
       exit(-1);
     }
 
@@ -4056,7 +4056,7 @@ static void __stdcall INVENTORY_UpdateCompositeWeaponGfx(char * pComponentGfx, c
               const int nOffhandClass = UnitGetClass(pOffhandItem);
               D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nOffhandClass);
               if (!pItemsTxt) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13cf);
+                Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13cf);
                 exit(-1);
               }
 
@@ -4108,7 +4108,7 @@ static void __stdcall INVENTORY_SetEquippedItemAppearance(D2UnitStrc * pUnit, ch
 
     D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(nAltGfxIdx);
     if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x140c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x140c);
       exit(-1);
     }
 
@@ -4577,7 +4577,7 @@ void __stdcall SaveCharAppearance(D2UnitStrc * pUnit, char * pArray1, char * pAr
       if (UnitGetType(pItem) == UNIT_ITEM && pItem->eAnimMode.eItemMode == eD2ItemAnimMode_ns::Equipment) {
         D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
         if (!pItemsTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1446);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1446);
           exit(-1);
         }
 

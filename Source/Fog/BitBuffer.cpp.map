@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "BITBUF_AndBuffers",
+      "name": "AndBuffers",
       "address": "00410b90",
       "lines": [
         {
@@ -128,7 +128,7 @@
       ],
       "namespace": "Fog::BitBuffer",
       "calledFunctions": [
-        "BITBUF_AndBuffers"
+        "AndBuffers"
       ],
       "usedTypes": [
         "int32_t",
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "name": "BITBUF_OrBuffers",
+      "name": "OrBuffers",
       "address": "00410c40",
       "lines": [
         {
@@ -165,7 +165,7 @@
       ],
       "namespace": "Fog::BitBuffer",
       "calledFunctions": [
-        "BITBUF_OrBuffers"
+        "OrBuffers"
       ],
       "usedTypes": [
         "int32_t",
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "BITBUF_NotBuffer",
+      "name": "NotBuffer",
       "address": "00410cf0",
       "lines": [
         {
@@ -203,7 +203,7 @@
       ],
       "namespace": "Fog::BitBuffer",
       "calledFunctions": [
-        "BITBUF_NotBuffer"
+        "NotBuffer"
       ],
       "usedTypes": [
         "int32_t",
@@ -227,7 +227,7 @@
       ]
     },
     {
-      "name": "BITBUF_XorBuffers",
+      "name": "XorBuffers",
       "address": "00410d90",
       "lines": [
         {
@@ -237,7 +237,7 @@
       ],
       "namespace": "Fog::BitBuffer",
       "calledFunctions": [
-        "BITBUF_XorBuffers"
+        "XorBuffers"
       ],
       "usedTypes": [
         "int32_t",
@@ -277,7 +277,7 @@
       "calledFunctions": [
         "InitBitBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -477,7 +477,7 @@
       ]
     },
     {
-      "name": "BITBUFFER_WriteDwordPair",
+      "name": "WriteDwordPair",
       "address": "004110b0",
       "lines": [
         {
@@ -487,7 +487,7 @@
       ],
       "namespace": "Fog::BitBuffer",
       "calledFunctions": [
-        "BITBUFFER_WriteDwordPair",
+        "WriteDwordPair",
         "WriteValueToBitBuffer"
       ],
       "usedTypes": [
@@ -511,7 +511,7 @@
       ]
     },
     {
-      "name": "BITBUFFER_ReadHuffmanValue",
+      "name": "ReadHuffmanValue",
       "address": "004110d0",
       "lines": [
         {
@@ -521,7 +521,7 @@
       ],
       "namespace": "Fog::BitBuffer",
       "calledFunctions": [
-        "BITBUFFER_ReadHuffmanValue"
+        "ReadHuffmanValue"
       ],
       "usedTypes": [
         "D2BitBufferStrc",

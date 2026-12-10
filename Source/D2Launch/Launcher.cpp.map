@@ -17,7 +17,7 @@
         "LAUNCHER_InitNetworkLobbyQueue",
         "BNCLIENT_GetCallbacks",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -213,17 +213,17 @@
       "calledFunctions": [
         "ShowOogErrorDialog",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "GetLocaleString",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strncpy",
         "UIMENU_CrashingCantTestIt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrCmp",
         "SStrCopy",
         "MAINMENU_SetGlobalValue3",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "UIMENU_CreatePopupWithContent",
         "MAINMENU_ShowPopupWithCancel",
         "UIMENU_CreatePopupWithContentAndFooter",
@@ -288,7 +288,7 @@
       "calledFunctions": [
         "CLIENT_ConnectToBattleNet",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "LAUNCHER_ClearPatchDownloadFlag",
         "FreeMCP",
@@ -417,7 +417,7 @@
         "memset",
         "SStrCopy",
         "_time32",
-        "SAVEFILE_WriteEncodedInt14Bit"
+        "WriteEncodedInt14Bit"
       ],
       "usedTypes": [
         "uint16_t",
@@ -482,10 +482,10 @@
         "LAUNCHER_WriteSaveFileToD2s",
         "GetAndCreateSavePath",
         "sprintf",
-        "thunk_CreateFileA",
-        "CalculateChecksum",
-        "thunk_WriteFile",
-        "SFILE_Win32CloseHandle"
+        "CreateFileAThunk",
+        "CalcChecksum",
+        "WriteFileThunk",
+        "Win32CloseHandle"
       ],
       "usedTypes": [
         "uint32_t"
@@ -511,7 +511,7 @@
       "calledFunctions": [
         "LAUNCHER_DeleteCharacterFiles",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetAndCreateSavePath",
         "SStrPrintf",
@@ -549,13 +549,13 @@
       "calledFunctions": [
         "LAUNCHER_LoadCharacterAppearanceFromD2s",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetAndCreateSavePath",
         "sprintf",
         "fopen",
         "fread",
-        "SAVEFILE_WriteEncodedInt14Bit",
+        "WriteEncodedInt14Bit",
         "fclose"
       ],
       "usedTypes": [
@@ -591,12 +591,12 @@
         "UpdateSaveFileToExpansion",
         "GetAndCreateSavePath",
         "sprintf",
-        "thunk_CreateFileA",
-        "thunk_ReadFile",
-        "SFILE_Win32SetFilePointer",
-        "CalculateChecksum",
-        "thunk_WriteFile",
-        "SFILE_Win32CloseHandle"
+        "CreateFileAThunk",
+        "ReadFileThunk",
+        "Win32SetFilePointer",
+        "CalcChecksum",
+        "WriteFileThunk",
+        "Win32CloseHandle"
       ],
       "usedTypes": [
         "D2SaveFileBufferStrc",

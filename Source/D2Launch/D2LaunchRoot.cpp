@@ -69,7 +69,7 @@ BOOL __stdcall UIMENU_DisconnectAndReturnToMainMenu(D2ControlMsg * pControlMsg) 
 BOOL __stdcall MAINMENU_ConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg) {
     char cCurChar;
     MainMenus::D2IniData_launcher->nGAMETYPE = GAMETYPE_LAN_HOST;
-    char* pszLocalIp = Fog::Src::Safesock::NET_GetLocalIp();
+    char* pszLocalIp = Fog::Src::Safesock::GetLocalIp();
     char* pszServerIp = MainMenus::D2IniData_launcher->szSERVERIP;
     do {
       cCurChar = *pszLocalIp;

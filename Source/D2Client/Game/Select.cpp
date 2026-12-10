@@ -240,7 +240,7 @@ static void SetSelectedUnit_I(D2UnitStrc * pUnit) {
     int nUnitGUID;
     if (pUnit) {
       if (!UNIT::CUnit::HitTestScreen(pUnit, 0, 0, nullptr)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
         exit(-1);
       }
 
@@ -919,7 +919,7 @@ void __stdcall SELECT_UpdateSelectedUnit() {
         pPrevUnit = pUnit;
 
         if (!(nIterCount++ <= 30000)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x218);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x218);
           exit(-1);
         }
 

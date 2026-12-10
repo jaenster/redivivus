@@ -98,7 +98,7 @@ static uint32_t gdwWarpFadeExpireTime = 0; D2_STATIC_GUARD(gdwWarpFadeExpireTime
 namespace D2Client {
 
 void __stdcall CMD_AutomapCenterOnPlayer_Unref_0040d530() {
-    Fog::Debug::CleanupSymbolsWithRefcount(1);
+    Fog::Debug::FreeSymbolsWithRefcount(1);
 }
 
 // Triggers end-game congrats flow: set gShowEndGameCongrats, reset beta index, send exit packet, set ExitVar3.
@@ -314,7 +314,7 @@ static void __stdcall CMD_SelectSkillHotkeySlot(int nSlot) {
       }
     }
     if (nSlot < 0 && nSlot > 0xf) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc);
       exit(-1);
     }
 
@@ -802,10 +802,10 @@ void __stdcall ClientLight_UpdateRoomLightPulse() {
     uint32_t nAmbientColor = 0;
     Draw::LightMap::ROOM_GetAmbientLightColor(UNIT::CUnit::GetCurrentRoom(), &nAmbientColor, (char*)pRed, (char*)pGreen, (char*)pBlue, nAmbientArg);
     if (gRoomLightPulse.nCurrentTick < gRoomLightPulse.nFadeInDuration) {
-      gRoomLightPulse.nLightPulseIntensity = (int)(Fog::MATH_sinTable_f32_LookupOffset(gRoomLightPulse.nSinOffset) * (float)nAmbientColor);
+      gRoomLightPulse.nLightPulseIntensity = (int)(Fog::MathSinTableF32GetOffset(gRoomLightPulse.nSinOffset) * (float)nAmbientColor);
       gRoomLightPulse.nSinOffset = (gRoomLightPulse.nCurrentTick << 7) / gRoomLightPulse.nFadeInDuration;
     } else if (gRoomLightPulse.nCurrentTick >= gRoomLightPulse.nTotalDuration - gRoomLightPulse.nFadeOutDuration) {
-      gRoomLightPulse.nLightPulseIntensity = (int)(Fog::MATH_sinTable_f32_LookupOffset(gRoomLightPulse.nSinOffset) * (float)nAmbientColor);
+      gRoomLightPulse.nLightPulseIntensity = (int)(Fog::MathSinTableF32GetOffset(gRoomLightPulse.nSinOffset) * (float)nAmbientColor);
       int nFadeOutTick = gRoomLightPulse.nFadeOutDuration - gRoomLightPulse.nTotalDuration + gRoomLightPulse.nCurrentTick;
       if (!gRoomLightPulse.nFadeOutDuration) {
         gRoomLightPulse.nFadeOutDuration = 0x19;
@@ -1032,11 +1032,11 @@ int __stdcall Unreferenced_004b92d0(int param_1) {
 // 1.14d mac: 0007eea6
 uint32_t __stdcall GetQuestAvailabilityByIndex(int32_t nUnused, int32_t nQuestIndex) {
     if (!bReceivedQuestAvailabilityPacket) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
       exit(-1);
     } else {
       if (!(nQuestIndex < 0x25)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
         exit(-1);
       }
 

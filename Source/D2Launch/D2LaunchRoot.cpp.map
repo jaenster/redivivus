@@ -149,7 +149,7 @@
       "namespace": "D2Launch",
       "calledFunctions": [
         "MAINMENU_ConnectViaTCPIPAndSelectChar",
-        "NET_GetLocalIp",
+        "GetLocalIp",
         "SAVEFILE_FindAllSaveFiles",
         "UIMENU_CreateHeroSinglePlayer",
         "SOUND_FadeOutAllSoundEffects",

@@ -132,14 +132,14 @@ void __stdcall INPUT_EscMenuOptionIncrease(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_EscMenuExecuteSelection(struct D2UIMouseMsgStrc * pMsg);
 // Loads all localized DC6 images for an escape menu table. Iterates menu items, fetches language abbreviation from INI config (e.g., "ENG", "DEU"), constructs paths like "DATA\LOCAL\{lang}\UI\{item}.dc6" and loads main image plus up to 4 sub-images per item. Skips expansion-only items in classic mode. Calls item initialization callbacks after loading.
 void __fastcall ESCMENU_LoadLocalizedImages(int * pMenuHeader, struct D2EscMenuItemStrc * pMenuTable);
-// Shared fatal tail of ESCMENU_LoadLocalizedImages: every failing check pushes its source line and enters here; reports ERROR_UnrecoverableInternalError_Halt("", ip, nLine) and exits.
+// Shared fatal tail of ESCMENU_LoadLocalizedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
 // Provenance: 1.14d asm 0047dbce (entered by fall-through from the first check and by JMP from 0047dbf1,0047dd56,0047dd60).
 void __stdcall ESCMENU_LoadLocalizedImages_HaltTail(int nLine);
 // Initializes escape menu system. Loads all DC6 images for 5 menu tables (main, options, help, and two save/exit variants for classic vs expansion). Loads widget decorations (OptBar progress bar, OptBarC colored bar, OptSkull slider marker). Measures rotating star cursor icon to determine maximum frame width for centering calculations. Sets gpEscMenuItemCount and gpEscMenuCurrentTable to main menu.
 void __stdcall ESCMENU_Initialize();
 // Frees all DC6 images loaded for an escape menu table. Iterates through menu items and calls DC6_FreeAndDelete on main image and all sub-images, zeroing the pointers after freeing.
 void __fastcall ESCMENU_FreeLoadedImages(int * pnItemCount, struct D2EscMenuItemStrc * pMenuTable);
-// Shared fatal tail of ESCMENU_FreeLoadedImages: every failing check pushes its source line and enters here; reports ERROR_UnrecoverableInternalError_Halt("", ip, nLine) and exits.
+// Shared fatal tail of ESCMENU_FreeLoadedImages: every failing check pushes its source line and enters here; reports UnrecoverableInternalErrorHalt("", ip, nLine) and exits.
 // Provenance: 1.14d asm 0047df15 (entered by fall-through from the first check and by JMP from 0047df38,0047dfc2).
 void __stdcall ESCMENU_FreeLoadedImages_HaltTail(int nLine);
 // Shuts down escape menu system. Clears gpEscMenuItemCount and gpEscMenuCurrentTable pointers, frees all loaded DC6 images from all menu tables (main, options, save/exit variants), releases skull and bar decoration images.

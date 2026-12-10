@@ -70,7 +70,7 @@
       "namespace": "D2Hell",
       "calledFunctions": [
         "CheckIfFileExists",
-        "ARCHIVE_OpenD2FileWrap",
+        "ArchiveOpenD2FileWrap",
         "LOGFILE_WriteStringToFile"
       ],
       "usedTypes": [
@@ -111,9 +111,9 @@
       "calledFunctions": [
         "D2FILE_CloseFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "ERRORMANAGER_FCloseFile"
+        "ErrorManagerFCloseFile"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -144,11 +144,11 @@
       "namespace": "D2Hell",
       "calledFunctions": [
         "D2FILE_GetFileSize",
-        "ERRORMANAGER_FGetFileSize",
+        "ErrorManagerFGetFileSize",
         "__security_check_cookie",
         "SFileGetFileName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -186,11 +186,11 @@
       "namespace": "D2Hell",
       "calledFunctions": [
         "D2FILE_SeekFile",
-        "SFILE_SetFilePointerThunk",
+        "SetFilePointerThunk",
         "__security_check_cookie",
         "SFileGetFileName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -236,9 +236,9 @@
       "calledFunctions": [
         "D2FILE_ReadFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "ERRORMANAGER_FReadFile",
+        "ErrorManagerFReadFile",
         "SFileGetFileName",
         "D2FILE_ReadFile_HaltTail",
         "__security_check_cookie"
@@ -281,7 +281,7 @@
       "calledFunctions": [
         "D2FILE_ReadFile_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "c3b877a3",
@@ -307,7 +307,7 @@
         "CheckIfFileExists",
         "D2FILE_GetFileSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2FILE_ReadFile",
         "D2FILE_CloseFile"
@@ -1479,7 +1479,7 @@
       "calledFunctions": [
         "CRC32_Calculate",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

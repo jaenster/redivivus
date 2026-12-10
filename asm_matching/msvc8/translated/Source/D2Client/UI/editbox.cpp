@@ -213,7 +213,7 @@ void __fastcall Draw(::EditBoxImplementation * pThis, int) {
     char szCursorChar[2];
     szCursorChar[1] = '\0';
     szCursorChar[0] = '_';
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(szCursorWchar, szCursorChar, 2);
+    D2Lang::Unicode::UNISYS::win2Unicode(szCursorWchar, szCursorChar, 2);
 
     if ((pThis->bCursorVisible && pThis->nBlinkTick % 20 == 0) || (!pThis->bCursorVisible && pThis->nBlinkTick % 10 == 0)) {
       pThis->bCursorVisible = !pThis->bCursorVisible;
@@ -222,7 +222,7 @@ void __fastcall Draw(::EditBoxImplementation * pThis, int) {
     if (pThis->nMaxLines == 1) {
       int nStart = 0;
       if (D2Win::Src::D2WinFont::DRAW_text0(pThis->wszString) > pThis->nWidth) {
-        const int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pThis->wszString);
+        const int nLength = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
         for (nStart = 0; nStart < nLength; ++nStart) {
           if (D2Win::Src::D2WinFont::DRAW_text0(&pThis->wszString[nStart]) <= pThis->nWidth) {
             break;
@@ -232,8 +232,8 @@ void __fastcall Draw(::EditBoxImplementation * pThis, int) {
 
       D2Win::Src::D2WinFont::DRAW_text(&pThis->wszString[nStart], pThis->nTextX, pThis->nTextY, 0, 0);
       if (pThis->nCursorPos < (int)pThis->nMaxLength && pThis->bCursorVisible && pThis->nCursorPos <= pThis->nTextLength) {
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(&pThis->wszString[nStart])) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(pThis->wszScratch, pThis->wszString);
+        if (D2Lang::Unicode::UNISYS::strlen(&pThis->wszString[nStart])) {
+          D2Lang::Unicode::UNISYS::strcpy(pThis->wszScratch, pThis->wszString);
           pThis->wszScratch[pThis->nCursorPos] = L'\0';
           D2Win::Src::D2WinFont::DRAW_text(szCursorWchar, D2Win::Src::D2WinFont::DRAW_text0(pThis->wszScratch) + pThis->nTextX, pThis->nTextY, 0, 0);
         } else {
@@ -250,7 +250,7 @@ void __fastcall Draw(::EditBoxImplementation * pThis, int) {
     int bDone = 0;
     while (pLine) {
       D2Win::Src::D2WinFont::DRAW_text(pLine->wszLine, pThis->nTextX, pThis->nTextY + 20 * nLine, 0, 0);
-      const int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pLine->wszLine);
+      const int nLength = D2Lang::Unicode::UNISYS::strlen(pLine->wszLine);
       D2TextLineStrc* pNext = pLine->pNext;
       nChars += nLength;
       ++nLine;
@@ -260,11 +260,11 @@ void __fastcall Draw(::EditBoxImplementation * pThis, int) {
         if (nColumn < 0) {
           nColumn = 0;
         }
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pLine->wszLine)) {
-          if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pLine->wszLine) > 199) {
+        if (D2Lang::Unicode::UNISYS::strlen(pLine->wszLine)) {
+          if (D2Lang::Unicode::UNISYS::strlen(pLine->wszLine) > 199) {
             return;
           }
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(szLineBuf, pLine->wszLine);
+          D2Lang::Unicode::UNISYS::strcpy(szLineBuf, pLine->wszLine);
           szLineBuf[nColumn] = L'\0';
           D2Win::Src::D2WinFont::DRAW_text(szCursorWchar, D2Win::Src::D2WinFont::DRAW_text0(szLineBuf) + pThis->nTextX, pThis->nTextY + 20 * (nLine - 1), 0, 0);
         } else {
@@ -292,8 +292,8 @@ void __fastcall SetNumber(::EditBoxImplementation * pThis, int, int nNumber) {
       ((uint8_t*)&szNumBuf - 1)[nMaxLen] = 0;
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pThis->wszString, szNumBuf, nMaxLen);
-    int32_t nWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pThis->wszString);
+    D2Lang::Unicode::UNISYS::win2Unicode(pThis->wszString, szNumBuf, nMaxLen);
+    int32_t nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
     pThis->nCursorPos = nWideLen;
     pThis->nTextLength = nWideLen;
 }
@@ -301,15 +301,15 @@ void __fastcall SetNumber(::EditBoxImplementation * pThis, int, int nNumber) {
 // Converts the narrow string szText to wide text and stores it as the edit box text.
 // EditBoxImplementation vtable slot 14.
 void __fastcall SetText(::EditBoxImplementation * pThis, int, char * szText) {
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pThis->wszString, szText, (uint32_t)pThis->nMaxLength);
-    int32_t nwszStringSize = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pThis->wszString);
+    D2Lang::Unicode::UNISYS::win2Unicode(pThis->wszString, szText, (uint32_t)pThis->nMaxLength);
+    int32_t nwszStringSize = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
     pThis->nCursorPos = nwszStringSize;
     pThis->nTextLength = nwszStringSize;
 }
 
 int __fastcall GetValue(::EditBoxImplementation * pThis, int) {
     char szUtf8Buf[100];
-    int32_t nWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pThis->wszString);
+    int32_t nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
     if (!nWideLen) {
       return 0;
     }
@@ -450,7 +450,7 @@ int __fastcall OnChar(::EditBoxImplementation * pThis, int, D2UIMouseMsgStrc * p
           }
         }
         if (!pThis->pfnCharFilter) {
-          nWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pThis->wszString);
+          nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
           if (nWideLen) {
             if (pThis->bNumericOnly) {
               D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)pThis->wszString, (uint32_t)pThis->nMaxLength);
@@ -459,13 +459,13 @@ int __fastcall OnChar(::EditBoxImplementation * pThis, int, D2UIMouseMsgStrc * p
               if (nTextLen > nLimit) {
                 sprintf(szUtf8Buf, "%d", nLimit);
                 memset(pThis->wszString, 0, (uint32_t)pThis->nMaxLength * 2);
-                D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pThis->wszString, szUtf8Buf, (uint32_t)pThis->nMaxLength);
-                nWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pThis->wszString);
+                D2Lang::Unicode::UNISYS::win2Unicode(pThis->wszString, szUtf8Buf, (uint32_t)pThis->nMaxLength);
+                nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
                 pThis->nCursorPos = nWideLen;
                 pThis->nTextLength = nWideLen;
               }
             } else {
-              nWideLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pThis->wszString);
+              nWideLen = D2Lang::Unicode::UNISYS::strlen(pThis->wszString);
               pThis->nTextLength = nWideLen;
             }
           }
@@ -694,7 +694,7 @@ EditBoxImplementationClass::EditBoxImplementationClass(int nPosX, int nPosY, int
     memcpy(szDigits, "0000000000", sizeof(szDigits));
     memset(wszDigits, 0, sizeof(wszDigits));
     D2Win::Src::D2WinFont::SetAndReturnLastFont(nFont);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszDigits, szDigits, _countof(szDigits));
+    D2Lang::Unicode::UNISYS::win2Unicode(wszDigits, szDigits, _countof(szDigits));
     if (nWidth <= 0) {
       this->nWidth = D2Win::Src::D2WinFont::DRAW_text0(wszDigits) / 10 * (nMaxLength + 2);
     } else {

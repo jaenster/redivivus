@@ -17,7 +17,7 @@
         "D3D_CreateSystemMemoryTexturesForTiles",
         "RENDERER_D3D_CreateSystemMemoryTexture",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -119,7 +119,7 @@
         "SPRITECACHE_AllocEntry",
         "D3DFLOOR_EnsureAvailableNode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "DIRECTD3D_LogError",
@@ -162,7 +162,7 @@
         "RENDERER_D3D_ConvertPalettedTo16Bit",
         "RENDERER_D3D_CopySurfacePixels",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

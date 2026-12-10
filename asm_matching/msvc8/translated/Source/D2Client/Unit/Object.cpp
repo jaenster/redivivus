@@ -309,7 +309,7 @@ BOOL __fastcall OBJECT_CheckAutoLight(D2UnitStrc * pUnit, int32_t bSkipCofLoad) 
         return 1;
       }
 
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x66);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x66);
       exit(-1);
     }
     if (!(pUnit->eAnimMode.ePlayerMode == Walk || pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Neutral)) {
@@ -385,7 +385,7 @@ void __fastcall AllocObjectData(D2UnitStrc * pUnit, D2RoomStrc * pRoom, int32_t 
           nAct = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
           eLevelId = D2Common::DUNGEON::Dungeon::GetTownLevelIdFromActNo(nAct);
           if ((int)eLevelId > 0xff) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
             exit(-1);
           }
 
@@ -483,7 +483,7 @@ static void OBJECT_ToggleDoorState(D2UnitStrc * pUnit) {
         byStartFrame = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine->Start[2];
         pUnit->nGfxCurrentFrame = (uint32_t)byStartFrame;
       } else {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11f);
         exit(-1);
       }
     }
@@ -530,7 +530,7 @@ static void OBJECT_AnimateDoorTransition(D2UnitStrc * pUnit) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
     exit(-1);
 }
 
@@ -633,7 +633,7 @@ static void OBJECT_UpdateAnimation(D2UnitStrc * pUnit) {
 static void __stdcall OBJECT_HandlePortalOpen(int32_t bTargetable, int32_t nNewAnimMode, D2UnitStrc * pUnit) {
     D2ObjectsTxt* pTxtLine = pUnit->pUnitData.pUnitDataObject->pTxtObjectsLine;
     if (nNewAnimMode >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x210);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x210);
       exit(-1);
     }
 
@@ -864,7 +864,7 @@ void __fastcall OBJECT_SpawnChokingGasGrid(D2UnitStrc * pUnit, D2UnitStrc * pPla
 void __fastcall OBJECT_UpdateShrineOverlay(D2UnitStrc * pUnit, D2ShrinesTxt * pShrinesTxt) {
     uint32_t nShrineCode = (uint32_t)pShrinesTxt->nCode;
     if ((int)nShrineCode >= nShrineDispatchTableSize) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x337);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x337);
       exit(-1);
     }
 
@@ -890,11 +890,11 @@ void __fastcall OBJECT_UpdateShrineOverlay(D2UnitStrc * pUnit, D2ShrinesTxt * pS
 static void __stdcall OBJECT_PlayShrineSound(D2UnitStrc * pUnit, D2UnitStrc * pSourceUnit) {
     D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pSourceUnit);
     if (!pShrinesTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34d);
       exit(-1);
     } else {
       if (!((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34e);
         exit(-1);
       }
 
@@ -939,11 +939,11 @@ static void __stdcall OBJECT_DispatchShrineServerActivate(int * pMessage, D2Unit
 static void OBJECT_DispatchShrineClientFunc(D2UnitStrc * pUnit) {
     D2ShrinesTxt* pShrinesTxt = D2Common::Units::GetShrineTxtRecordFromObject(pUnit);
     if (!pShrinesTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37a);
       exit(-1);
     } else {
       if (!((int)(uint32_t)pShrinesTxt->nCode < nShrineDispatchTableSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37b);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37b);
         exit(-1);
       }
 
@@ -969,7 +969,7 @@ void __fastcall ObjectMessage(int32_t eMessageType, D2UnitStrc * pUnit, D2Server
     BOOL BVar1;
     if (eMessageType != 3) {
       if (eMessageType != 0x15) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39c);
         exit(-1);
       }
 
@@ -1376,7 +1376,7 @@ bool __fastcall OBJECT_ExecuteClientFunction(D2UnitStrc * pUnit) {
     D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(UnitGetClass(pUnit));
     eD2ObjectClientFn byClientFn = pObjectsTxt->ClientFn;
     if (byClientFn >= sizeof(gpObjectClientFunctionDispatchTable) / sizeof(gpObjectClientFunctionDispatchTable[0])) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x546);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x546);
       exit(-1);
     }
     if (byClientFn != OBJCLIENTFN_NONE) {
@@ -1390,7 +1390,7 @@ bool __fastcall OBJECT_ExecuteClientFunction(D2UnitStrc * pUnit) {
 
 void __fastcall WAYPOINT_HandleActivation(uint8_t * pMessage) {
     if (!pMessage) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x556);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x556);
       exit(-1);
     }
 
@@ -1399,13 +1399,13 @@ void __fastcall WAYPOINT_HandleActivation(uint8_t * pMessage) {
       return;
     }
     if (UnitGetClass(pUnit) != 0x3b && UnitGetClass(pUnit) != 0x3c) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x560);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x560);
       exit(-1);
     }
 
     uint8_t nWaypointId = pMessage[2];
     if (nWaypointId > 0xff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
       exit(-1);
     }
 

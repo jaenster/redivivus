@@ -182,7 +182,7 @@
         "DrawSolidRectEx",
         "RENDERER_DIRECTDRAW_GetPalettePointer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -386,7 +386,7 @@
         "DrawRect",
         "RENDERER_DDRAW_DrawLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -421,7 +421,7 @@
         "DrawRectEx",
         "RENDERER_DDRAW_DrawLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -455,7 +455,7 @@
         "DrawSolidRect",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -15,9 +15,9 @@
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
         "CLIENT_AdjustMemoryBudget",
-        "SFILE_GetGlobalPointer",
+        "GetGlobalPointer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "LOGFILE_WriteStringToFile",
         "SOUNDHDR_SetGlobal4",

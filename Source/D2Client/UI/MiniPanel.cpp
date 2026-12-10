@@ -757,24 +757,24 @@ static void __stdcall MINIPANEL_ShowTooltip(int32_t nX, int32_t nY, int32_t nBut
     }
 
     uint16_t* pLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(nStringIndex);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltip, pLocaleStr);
+    D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pLocaleStr);
     if (bHasCommand && nCommandId != 0x39) {
       uint16_t wszKeyText[30];
-      Fog::File::CONTAINER_InitializeBuffer(wszKeyText, 2, 0x1e, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszKeyText, 2, 0x1e, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       nStringIndex = CmdTbl::CMD_GetKeyForCommand(nCommandId, 1);
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, 0x3c);
         pLocaleStr = CmdTbl::CMD_GetKeyNameForCommand(nCommandId, 1);
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszKeyText);
+        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
 
       nStringIndex = CmdTbl::CMD_GetKeyForCommand(nCommandId, 0);
       if (nStringIndex != 0xffff) {
         memset(wszKeyText, 0, 0x3c);
         pLocaleStr = CmdTbl::CMD_GetKeyNameForCommand(nCommandId, 0);
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszKeyText);
+        D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyText, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pLocaleStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyText);
       }
     }
 

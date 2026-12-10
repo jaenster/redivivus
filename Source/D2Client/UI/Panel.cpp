@@ -130,7 +130,7 @@ uint32_t __stdcall PANEL_GetMiniPanelClickedButtonFlag() {
 void __stdcall LoadPanelImages() {
     char* ppszPath;
     btn = ui::ARCHIVE_LoadOverlayImageUsedInGame("Panel\\btn");
-    uint32_t nLanguageCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    uint32_t nLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     int bExpansion = false;
     BOOL bResult = Fog::D2CheckExpansionGame();
     if (bResult) {
@@ -597,21 +597,21 @@ void __stdcall PANEL_ShowRunButtonTooltip() {
     }
 
     uint16_t* pwszCursor = D2Lang::StrTable::strtable::GetLocaleString(0x1053);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltip, pwszCursor);
+    D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pwszCursor);
     uint16_t uVar1 = CmdTbl::CMD_GetKeyForCommand(0x23, 1);
     if (uVar1 != 0xffff) {
       memset(wszKeyLine, 0, 0x3c);
       pwszCursor = CmdTbl::CMD_GetKeyDescForCommand(0x23, 1);
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszKeyLine);
+      D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
     uVar1 = CmdTbl::CMD_GetKeyForCommand(0x23, 0);
     if (uVar1 != 0xffff) {
       memset(wszKeyLine, 0, 0x3c);
       pwszCursor = CmdTbl::CMD_GetKeyDescForCommand(0x23, 0);
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszKeyLine);
+      D2Lang::Unicode::UNISYS::sprintf(0x1e, wszKeyLine, D2Lang::StrTable::strtable::GetLocaleString(0x1052), pwszCursor);
+      D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszKeyLine);
     }
 
     D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, ui::ScreenSizeX / 2 - 0x91, Inv::ScreenSizeY - 0x17, 0, 1);
@@ -713,7 +713,7 @@ void __stdcall PANEL_DrawStaminaBar() {
       return;
     }
 
-    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1044), nCurStaminaUnits, nMaxStaminaUnits);
+    D2Lang::Unicode::UNISYS::sprintf(100, wszTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1044), nCurStaminaUnits, nMaxStaminaUnits);
     D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, ui::ScreenSizeX / 2 - 0x4c, Inv::ScreenSizeY - 0x34, nCurStamina, 1);
 }
 
@@ -876,7 +876,7 @@ void __stdcall PANEL_DrawExperienceBar() {
 
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
     if (!pItemsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61d);
       exit(-1);
     }
 
@@ -887,9 +887,9 @@ void __stdcall PANEL_DrawExperienceBar() {
     }
 
     uint16_t* pwszStr = ui::AppendAsWideChar(wszStatText, 3);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltip, pwszStr);
+    D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pwszStr);
     pwszStr = ui::AppendAsWideChar(wszItemName, 0);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pwszStr);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszStr);
     if (!(gnBeltTooltipX >= 0 && gnBeltTooltipY >= 0)) {
       return;
     }
@@ -898,12 +898,12 @@ void __stdcall PANEL_DrawExperienceBar() {
     BOOL bIsMagicOrBetter = Inv::INV_IsShopBuySellMode();
     if (bIsMagicOrBetter) {
       __frame0.auCostScratchBuf = L'\0';
-      Fog::File::CONTAINER_InitializeBuffer(__frame0.auStack_86, 2, 0x3f, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(__frame0.auStack_86, 2, 0x3f, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       bIsMagicOrBetter = npcmenu::NPCMENU_CalculateItemTransactionCost(gpPanelBeltHoverItem, 1, &__frame0.iStack_8, &__frame0.auCostScratchBuf, 0x40);
       if (bIsMagicOrBetter && __frame0.auCostScratchBuf != L'\0') {
         pwszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pwszStr);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, &__frame0.auCostScratchBuf);
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszStr);
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, &__frame0.auCostScratchBuf);
       }
     }
 
@@ -1191,16 +1191,16 @@ void __stdcall PANEL_DrawPanelLayout() {
         nLife = 1;
       }
 
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszHpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1045), nLife, nMaxLife);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszHpText, wszHpFormatted);
+      D2Lang::Unicode::UNISYS::sprintf(100, wszHpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1045), nLife, nMaxLife);
+      D2Lang::Unicode::UNISYS::toUnicode(wszHpText, wszHpFormatted);
       const int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszHpText) / 2;
       D2Win::Src::D2WinFont::DRAW_text(wszHpText, 0x41 - nHalfWidth, Inv::ScreenSizeY - 0x5f, 0, 0);
     }
 
     if (bShowmpText || nMouseX >= ui::ScreenSizeX - 0x6f && nMouseX <= ui::ScreenSizeX - 0x1f && nMouseY >= Inv::ScreenSizeY - 0x4b && nMouseY <= Inv::ScreenSizeY - 0xf) {
       int nMana = PANEL_GetSmoothedStatValue(UNITSTAT_mana) >> 8;
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszMpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1046), nMana, D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pPlayer) >> 8);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszMpText, wszMpFormatted);
+      D2Lang::Unicode::UNISYS::sprintf(100, wszMpFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x1046), nMana, D2Common::Stats::StatsEx::STATLIST_GetMaxManaFromUnit(pPlayer) >> 8);
+      D2Lang::Unicode::UNISYS::toUnicode(wszMpText, wszMpFormatted);
       const int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszMpText) / 2;
       D2Win::Src::D2WinFont::DRAW_text(wszMpText, ui::ScreenSizeX - nHalfWidth - 0x50, Inv::ScreenSizeY - 0x5f, 0, 0);
     }
@@ -1437,7 +1437,7 @@ static void CLIENT_HandleBeltMouseDown(D2InventoryStrc * pInventory, int32_t nMo
 
 static BOOL __fastcall PANEL_CheckEquipmentClickable(D2ItemsTxt * pItemTxt, D2UnitStrc * pUnit, D2UnitStrc * nItemSlot) {
     if (!pItemTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3d);
       exit(-1);
     }
 
@@ -1482,7 +1482,7 @@ static void __stdcall ClickBeltRight(uint32_t nBeltSlot, D2UnitStrc * pUnit, D2I
     const int nClassId = UnitGetClass(pItem);
     D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
     if (!pItemTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa64);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa64);
       exit(-1);
     }
     if (PANEL_CheckEquipmentClickable(pItemTxt, pUnit, pItem) != 1) {
@@ -1597,7 +1597,7 @@ void __fastcall PANEL_SetBeltPanelState(int nState) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb07);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb07);
     exit(-1);
 }
 
@@ -1658,7 +1658,7 @@ void __stdcall PANEL_DrawGoldAmount() {
     }
 
     if (nMouseX >= ui::ScreenSizeX / 2 - 0x92 && nMouseX <= ui::ScreenSizeX / 2 - 0x17 && nMouseY >= Inv::ScreenSizeY - 0x2b && nMouseY <= Inv::ScreenSizeY - 0x22) {
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, awsTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1043), nCurrentExp, nNextLevelExp);
+      D2Lang::Unicode::UNISYS::sprintf(100, awsTooltip, D2Lang::StrTable::strtable::GetLocaleString(0x1043), nCurrentExp, nNextLevelExp);
       D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(awsTooltip, ui::ScreenSizeX / 2 - 0x92, Inv::ScreenSizeY - 0x33, 0, 1);
     }
     if (!nBarWidth) {
@@ -1713,7 +1713,7 @@ void __stdcall PANEL_DrawBottomPanel() {
         if (nBeltState >= 0) {
           gnBeltPanelState = nBeltState;
         } else {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb07);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb07);
           exit(-1);
         }
       }
@@ -1829,8 +1829,8 @@ void __stdcall PANEL_DrawBottomPanel() {
               uVar1 = CmdTbl::CMD_GetKeyForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 1);
               if (uVar1 != 0xffff || (uVar1 = CmdTbl::CMD_GetKeyForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 0) , uVar1 != 0xffff)) {
                 pwsKeyDesc = CmdTbl::CMD_GetKeyDescForCommand(gaaBeltSlotHotkeyCommands[nSlotIndex], 1);
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(awsHotkeyText, pwsKeyDesc);
-                nRectXorLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awsHotkeyText);
+                D2Lang::Unicode::UNISYS::strcpy(awsHotkeyText, pwsKeyDesc);
+                nRectXorLen = D2Lang::Unicode::UNISYS::strlen(awsHotkeyText);
                 nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(awsHotkeyText);
                 if (nTextWidth > 0x1c) {
                   pwsKeyDesc = awsHotkeyText + nRectXorLen;

@@ -57,7 +57,7 @@
         "AllocPartyControl",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -86,7 +86,7 @@
       "calledFunctions": [
         "FreePartyControl",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory"
       ],
@@ -147,7 +147,7 @@
         "AllocServerMemory",
         "PARTY_UpdateNextPartyId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -183,7 +183,7 @@
         "SendAllPlayersPartyInfo",
         "NET_D2GS_SERVER_Send_0x8D_PLAYERPARTY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -218,7 +218,7 @@
       "calledFunctions": [
         "PARTY_DisbandParty",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PARTY_FreePartyMembers"
       ],
@@ -254,7 +254,7 @@
       "calledFunctions": [
         "FindPartyControlSub",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -287,7 +287,7 @@
       "calledFunctions": [
         "CheckUnitGUIDInAllPartyControlSubs",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -325,7 +325,7 @@
         "FindUnitFromTable",
         "PARTYSCREEN_ClearHostileRelation",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -365,7 +365,7 @@
       "calledFunctions": [
         "CountPartyControlSubSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -469,7 +469,7 @@
       "calledFunctions": [
         "ExecuteFunctionForEveryPartyMember",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable"
       ],
@@ -642,7 +642,7 @@
         "GetPartyIdFromUnit",
         "INVENTORY_GetOwnerGUID",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -686,7 +686,7 @@
         "CountPartyControlSubSize",
         "PARTY_DisbandParty",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

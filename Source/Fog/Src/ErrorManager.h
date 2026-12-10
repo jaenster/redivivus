@@ -79,51 +79,51 @@ void __stdcall CrashGame();
 uint32_t __stdcall GetErrorState();
 // Returns the caller's return address, i.e. the instruction pointer of the call site. Body is MOV EAX,[ESP]; RET - it reads the return address off the stack and returns it. Takes NO arguments: the RET (not RET 4) leaves the caller's stack untouched, and the DWORD after the call is the __LINE__ value the caller pushed for the assert/halt call that follows. Fog ordinal #10265 @ RVA 0x8090.
 void * __stdcall GetInstructionPointer();
-// Main error handling dispatcher for Fog subsystem. Validates error is not recursive via CheckErrorDuringError, logs the error category, and formats error message with file/line info. For assertion/halt/OOM errors, writes crash report via CRASH_FillupCrashTxt. Uses two 4096-byte buffers: one for vsnprintf formatting the reason (varargs), one for the final "[ErrorType] (reason) failed at file(line)" message. Sets global error state to prevent cascading errors.
+// Main error handling dispatcher for Fog subsystem. Validates error is not recursive via CheckErrorDuringError, logs the error category, and formats error message with file/line info. For assertion/halt/OOM errors, writes crash report via CrashFillupCrashTxt. Uses two 4096-byte buffers: one for vsnprintf formatting the reason (varargs), one for the final "[ErrorType] (reason) failed at file(line)" message. Sets global error state to prevent cascading errors.
 // @sourcefile .\Src\ErrorManager.cpp
-void FOG_ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char * szReasonFormat, ...);
-// Tail-calls FOG_ErrorHandler(ERROR_Halt=6, "", nLine, "Unrecoverable internal error %08x", nAddress). Byte-identical to ERROR_UnrecoverableInternalError_AssertionFailure (00408a30, type 5) and _Warning (00408a90, type 7) apart from the error-type immediate, so the three share one parameter layout. Arg 2 is the call-site instruction pointer produced by GetInstructionPointer (00408090), NOT a line number; arg 3 is __LINE__. Arg 1 is the assertion message, stripped to "" (0x6cc837) in this release build and ignored by the body, which substitutes that same empty string for FOG_ErrorHandler's szFile. __cdecl: call sites clean 12 bytes with ADD ESP,0xC. Fog ordinal #10024 @ RVA 0x8A60.
-void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, int32_t nLine);
-// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via SFILE_GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LOGFILE_StoreGameStartupInfo.
-void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo);
+void ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char * szReasonFormat, ...);
+// Tail-calls ErrorHandler(ERROR_Halt=6, "", nLine, "Unrecoverable internal error %08x", nAddress). Byte-identical to UnrecoverableInternalErrorAssertionFailure (00408a30, type 5) and _Warning (00408a90, type 7) apart from the error-type immediate, so the three share one parameter layout. Arg 2 is the call-site instruction pointer produced by GetInstructionPointer (00408090), NOT a line number; arg 3 is __LINE__. Arg 1 is the assertion message, stripped to "" (0x6cc837) in this release build and ignored by the body, which substitutes that same empty string for ErrorHandler's szFile. __cdecl: call sites clean 12 bytes with ADD ESP,0xC. Fog ordinal #10024 @ RVA 0x8A60.
+void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t nLine);
+// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
+void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
-void __fastcall StubHook1_Unref_004016b0(uint32_t dwThreadId, HANDLE hThread);
-BOOL __stdcall FOG_ReturnZeroCallback(char * szFileName, void * pContext);
-void __fastcall StubHook1_Unref_00403f50(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall StubHook1_Unref_00405a50(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall StubHook1_Unref_00405a60(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall StubHook1_Unref_004072c0(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall StubHook1_Unref_004072d0(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall StubHook1_Unref_004072e0(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall StubHook1_Unref_004072f0(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall StubHook1_Unref_00407300(uint32_t dwThreadId, HANDLE hThread);
-void __fastcall FILETOOLS_WriteOneStringToFile(::Report * pReport, char * szString);
+void __fastcall Unknown1(uint32_t dwThreadId, HANDLE hThread);
+BOOL __stdcall ReturnZeroCallback(char * szFileName, void * pContext);
+void __fastcall Unknown2(uint32_t dwThreadId, HANDLE hThread);
+void __fastcall Unknown3(uint32_t dwThreadId, HANDLE hThread);
+void __fastcall Unknown4(uint32_t dwThreadId, HANDLE hThread);
+void __fastcall Unknown5(uint32_t dwThreadId, HANDLE hThread);
+void __fastcall Unknown6(uint32_t dwThreadId, HANDLE hThread);
+void __fastcall Unknown7(uint32_t dwThreadId, HANDLE hThread);
+void __fastcall Unknown8(uint32_t dwThreadId, HANDLE hThread);
+void __fastcall Unknown9(uint32_t dwThreadId, HANDLE hThread);
+void __fastcall FileToolsWriteOneStringToFile(::Report * pReport, char * szString);
 DWORD __fastcall GetParentProcessId(int32_t nProcessId);
 uint8_t __fastcall GetModuleFileNameForProcess(DWORD nProcessId, LPSTR szText, DWORD nBufferSize);
-// Writes process metadata to crash report: application name, inspector tags, admin status via AllocateAndInitializeSid (SECURITY_BUILTIN_DOMAIN_RID + DOMAIN_ALIAS_RID_ADMINS), process/parent/grandparent paths, game/system locale from gaLocaleCodeStrings, and attaches log files (21 slots from InitLogFilePathPointers). Locale lookup uses MISC_GetLanguageCode and STRTABLE_GetRegistryLanguage.
+// Writes process metadata to crash report: application name, inspector tags, admin status via AllocateAndInitializeSid (SECURITY_BUILTIN_DOMAIN_RID + DOMAIN_ALIAS_RID_ADMINS), process/parent/grandparent paths, game/system locale from gaLocaleCodeStrings, and attaches log files (21 slots from InitLogFilePathPointers). Locale lookup uses GetLanguageCode and GetRegistryLanguage.
 #if !defined(_WIN32)
 // The Mac body returns nothing (1.14d mac).
 void __fastcall WriteCrashReportProcessInfo(::Report * pReport);
 #else
 bool __fastcall WriteCrashReportProcessInfo(::Report * pReport);
 #endif
-uint8_t Unreferenced_00407dd0();
-void __stdcall InitializeSystemInfo();
+uint8_t Unknown10();
+void __stdcall InitSystemInfo();
 // Registered with atexit. Tears down the Fog error/log subsystem and deletes the two critical sections at 0074c830 and 0074d848. Takes no arguments: the earlier EAX/ESI "parameters" were a callee-save PUSH ESI / POP ESI pair misread as inputs.
-void EXIT_AtExit();
+void ExitAtExit();
 // Registers: dwThreadId (ECX) and hThread (EDX) are passed by the callers but not read.
-void __fastcall StubHook1(uint32_t dwThreadId, HANDLE hThread);
+void __fastcall RegisterThread(uint32_t dwThreadId, HANDLE hThread);
 // Registers: nReserved (ECX) is 0 at every call site and not read.
-void __fastcall StubHook2(int32_t nReserved);
-void __fastcall StubHook2_Unref_00407fa0(int32_t nReserved);
-void __fastcall StubHook2_Unref_00407fb0(int32_t nReserved);
+void __fastcall UnregisterThread(int32_t nReserved);
+void __fastcall Unknown11(int32_t nReserved);
+void __fastcall Unknown12(int32_t nReserved);
 // @sourcefile .\Src\ErrorManager.cpp
 char * __fastcall StripPathPrefixToRelative(char * szText);
-void __fastcall StubHook2_Unref_00408050(int32_t nReserved);
-void __fastcall StubHook2_Unref_00408060(int32_t nReserved);
-void __fastcall StubHook2_Unref_00408070(int32_t nReserved);
-void __fastcall StubHook2_Unref_00408080(int32_t nReserved);
+void __fastcall Unknown13(int32_t nReserved);
+void __fastcall Unknown14(int32_t nReserved);
+void __fastcall Unknown15(int32_t nReserved);
+void __fastcall Unknown16(int32_t nReserved);
 void OutputDebugStringSimple(char * szText, ...);
 void OutputDebugStringIfCapsLock(char * szText, ...);
 void FormatDebugOutputVariadic(int bFlags, char * szText, ...);
@@ -150,8 +150,8 @@ int __fastcall DumpLog(struct D2CrashReportStrc * pCrashInfo, void * pUserContex
 // @evidence It is installed with SErrSetBlizzardErrorFunction, so its ABI is the pfnBlizzardError
 // slot's, and RET 0x10 confirms exactly four stack parameters, after szSummary in ECX and szReason
 // in EDX.
-// @evidence The direct caller settles the EDX slot independently of the funcdef: FOG_ErrorHandler
-// 00408900 now lifts as CRASH_FillupCrashTxt(szErrorMessageBuffer, szFormattedReasonBuffer, NULL, 0,
+// @evidence The direct caller settles the EDX slot independently of the funcdef: ErrorHandler
+// 00408900 now lifts as CrashFillupCrashTxt(szErrorMessageBuffer, szFormattedReasonBuffer, NULL, 0,
 // nLine, false) - ECX is the composed "[Type] (reason) failed at file(line)" line and EDX is the raw
 // reason.
 // @evidence The body confirms the ordering too: szSummary feeds "<Inspector.Summary:>
@@ -162,16 +162,16 @@ int __fastcall DumpLog(struct D2CrashReportStrc * pCrashInfo, void * pUserContex
 // caller puts the reason there, so the local name follows the caller. It returns bool although the
 // slot is void: AL holds ErrorReportingLaunch's result across the decrement (mov bl,al / mov al,bl),
 // and both early exits return false (xor al,al).
-bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag);
+bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag);
 BOOL __fastcall CheckErrorDuringError(char * szText, int32_t nLine, char * szReason);
-void ERROR_UnrecoverableInternalError_AssertionFailure(char * szUnused, int32_t nAddress, int32_t nLine);
-void ERROR_UnrecoverableInternalError_Warning(char * szUnused, int32_t nAddress, int32_t nLine);
-void ERROR_DeadlockedThread(DWORD pThread, int32_t nTicks);
-void ERROR_UnrecoverableInternalError_Any(eFOG_ErrorType eErrorType, uint32_t dwParam, int32_t nAddress, int32_t nLine);
+void UnrecoverableInternalErrorAssertionFailure(char * szUnused, int32_t nAddress, int32_t nLine);
+void UnrecoverableInternalErrorWarning(char * szUnused, int32_t nAddress, int32_t nLine);
+void DeadlockedThread(DWORD pThread, int32_t nTicks);
+void UnrecoverableInternalErrorAny(eFOG_ErrorType eErrorType, uint32_t dwParam, int32_t nAddress, int32_t nLine);
 // Displays an unrecoverable error message box and logs to file. Formats the error message via vsnprintf with varargs, optionally prepends file/line info if provided, constructs a "Diablo II Error" title, and shows MessageBoxA with MB_ICONEXCLAMATION. Logs the full error message to the error log before displaying. Uses three buffers: 4096 bytes for vsnprintf formatting, 4096 bytes for final message (with file/line), and 256 bytes for the title string.
 // EDI is not an argument: saved at 00408b40 PUSH EDI, then loaded from [EBP+0xc].
 void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, int nLine, char * szSourceFile, va_list vaArgs);
-void __fastcall StubHook2_Unref_004095d0(int32_t nReserved);
+void __fastcall Unknown17(int32_t nReserved);
 #endif // D2_MODULE_Fog
 // 1 internal function (defined in .cpp)
 

@@ -87,7 +87,7 @@ bool HasGameData(const std::string& sDir);
 // when the .ini could not be written (the directory is used for this run all the same).
 bool MpqDir_Store(const std::string& sDir);
 // Points the game's InstallPath (HKEY_CURRENT_USER\Software\Blizzard Entertainment\Diablo II,
-// the folder Fog's SFILE_GetInstallPath hands every archive lookup) at the MPQ directory, where
+// the folder Fog's GetInstallPath hands every archive lookup) at the MPQ directory, where
 // the game data was found; the install directory keeps the saves and the settings. False when
 // the registry could not be written.
 bool InstallPath_Record();

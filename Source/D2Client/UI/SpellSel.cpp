@@ -271,9 +271,9 @@ void __fastcall SPELLSEL_DrawKeyBindingText(int32_t nCmdIndex, int32_t nX, int32
     int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pWszKeyName);
     if (nTextWidth > 0x28) {
       int32_t nKeyNameLen;
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(gSpellSelKeyNameBuffer, pWszKeyName, 0x10);
+      D2Lang::Unicode::UNISYS::strncpy(gSpellSelKeyNameBuffer, pWszKeyName, 0x10);
       pWszKeyName = gSpellSelKeyNameBuffer;
-      nKeyNameLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gSpellSelKeyNameBuffer);
+      nKeyNameLen = D2Lang::Unicode::UNISYS::strlen(gSpellSelKeyNameBuffer);
       pTruncEnd = gSpellSelKeyNameBuffer + nKeyNameLen;
       do {
         pTruncEnd--;
@@ -352,8 +352,8 @@ void __thiscall SPELLSEL_DrawSkillLevel(int32_t pThis, int32_t nScreenX, int32_t
     }
 
     int32_t nTextWidth2 = 0x10;
-    D2Lang::UTF8_ConvertToWideChar(wszLevelBuf, _itoa(pThis, szLevelBuf, 10), nTextWidth2);
-    nTextWidth2 = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLevelBuf);
+    D2Lang::toUnicode(wszLevelBuf, _itoa(pThis, szLevelBuf, 10), nTextWidth2);
+    nTextWidth2 = D2Lang::Unicode::UNISYS::strlen(wszLevelBuf);
     int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLevelBuf);
     if (nTextWidth > 0x28) {
       uint16_t* pWcharEnd;
@@ -660,7 +660,7 @@ int __fastcall SPELLSEL_FindChargedSkill4(D2UnitStrc * pUnit, int32_t nTargetSki
 // 1.14d mac: 000ede0a
 void __stdcall INPUT_SpellSelectClick(D2UIMouseMsgStrc * pMsg) {
     if (!UNIT::Player::GetPlayerUnit_UI()) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ba);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ba);
       exit(-1);
     }
 
@@ -736,7 +736,7 @@ void __stdcall SPELLSEL_ClearChargedSkillBindings() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47d);
       exit(-1);
     }
 
@@ -879,7 +879,7 @@ void __stdcall SPELLSEL_AutoBindNonChargedSkills() {
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     D2SkillStrc* pSkill = D2Common::Units::GetFirstSkill(pUnit);
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x524);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x524);
       exit(-1);
     }
 
@@ -927,12 +927,12 @@ void __fastcall SPELLSEL_DrawSkillRequirementTooltip(short * pwSkillId, int32_t 
     uint16_t wStatName2Idx = SkillDesc::SKILLDESC_GetStatNameString((int)*pSkillId, 0);
     uint16_t wStatName1Idx = SkillDesc::SKILLDESC_GetStatNameString((int)*pSkillId, 1);
     uint16_t* pWszStr = D2Lang::StrTable::strtable::GetLocaleString(wStatName1Idx);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltip, pWszStr);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pWszSep);
+    D2Lang::Unicode::UNISYS::strcpy(wszTooltip, pWszStr);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszSep);
     pWszStr = D2Lang::StrTable::strtable::GetLocaleString(0x105c);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pWszStr);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszStr);
     pWszStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pWszStr);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszStr);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wszNumBuf[0] = L'\0';
     wszNumBuf[1] = 0;
     wszNumBuf[2] = 0;
@@ -944,11 +944,11 @@ void __fastcall SPELLSEL_DrawSkillRequirementTooltip(short * pwSkillId, int32_t 
     wszNumBuf[8] = 0;
     wszNumBuf[9] = 0;
     wsprintfA(szNumBuf, "%i", nChargeCount);
-    D2Lang::UTF8_ConvertToWideChar(wszNumBuf, szNumBuf, 9);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, wszNumBuf);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pWszSep);
+    D2Lang::toUnicode(wszNumBuf, szNumBuf, 9);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, wszNumBuf);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszSep);
     pWszStr = D2Lang::StrTable::strtable::GetLocaleString(wStatName2Idx);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pWszStr);
+    D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pWszStr);
     D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, nScreenX, nBoxBottomY - 0x32, bMouseOverIn, 1);
 }
 
@@ -1226,7 +1226,7 @@ int __stdcall SPELLSEL_IsWaitingForSkill() {
 // 1.14d mac: 000e9497
 void __stdcall ARCHIVE_LoadSpellsClassSkilltree() {
     if (!pSpellsClassSkilltree[nD2PlayerClassID].szSpelliconPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
       exit(-1);
     }
 
@@ -1922,7 +1922,7 @@ static void __stdcall SKILLTREE_DrawSkillNode(eD2Skills eSkill, D2SkillsTxt * pS
       wszLevel[9] = 0;
       char szLevel[12];
       wsprintfA(szLevel, "%d", nDisplayLevel);
-      D2Lang::UTF8_ConvertToWideChar(wszLevel, szLevel, 9);
+      D2Lang::toUnicode(wszLevel, szLevel, 9);
       if (nDisplayLevel > 9) {
         D2Win::Src::D2WinFont::SetAndReturnLastFont(4);
         nColumnX -= 4;
@@ -1964,7 +1964,7 @@ void __stdcall DRAW_UI_SkillSkillsWithAvailableSkills() {
     wszNewSkills[8] = L'\0';
     wszNewSkills[9] = L'\0';
     wsprintfA(szNewSkills, "%i", D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_newskills, 0));
-    D2Lang::UTF8_ConvertToWideChar(wszNewSkills, szNewSkills, 9);
+    D2Lang::toUnicode(wszNewSkills, szNewSkills, 9);
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
     if ((pUnit && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_uninterruptable)) || BooleanWaitingForSkillingMaybe) {
       D2Win::Src::D2WinFont::DRAW_text(wszNewSkills, ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x34, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, 1, 0);
@@ -2059,7 +2059,7 @@ void __stdcall SKILLTREE_DrawAllSkillNodes() {
       wszLevelBuf[8] = 0;
       wszLevelBuf[9] = 0;
       wsprintfA(szLevelBuf, "%d", gnSpellSelSkillTreeOffsetY);
-      D2Lang::UTF8_ConvertToWideChar(wszLevelBuf, szLevelBuf, 9);
+      D2Lang::toUnicode(wszLevelBuf, szLevelBuf, 9);
       const int nRight = ui::ScreenSizeX - Inv::gnPanelOffsetX;
       ui::UI_DrawTextCentered(nRight - 0x41, Inv::ScreenSizeY + Inv::gnPanelOffsetY - 400, nRight - 0x19, wszLevelBuf, 0);
     }

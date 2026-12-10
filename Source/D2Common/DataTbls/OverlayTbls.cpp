@@ -34,7 +34,7 @@ uint32_t gaOverlayVariantCodes2[12] = {
 
 namespace D2Common::DATATBLS::OverlayTbls {
 
-// Compiles Overlay.txt into the in-memory overlay table during data-table init. Declares the column schema (overlay name, filename, version, Frames, PreDraw, 1ofN, Dir, animrate, Beta, X/Yoffset, height/range/light fields, Trans, RGB color, NumDirections, LocalBlood) with field types and struct offsets, creates the overlay TxtLink lookup (STRUCT_CreateTxtLinkStrc) into sgtDataTable.pTxtOverlayLink, then calls DataTbls::CompileTxt (record size 0x84) storing the result in sgtDataTable.pTxtOverlay / nTxtOverlaySize. Allocates from pMemory. (Several column-name string literals decompile as raw global addresses; they are the in-binary .rdata column names.)
+// Compiles Overlay.txt into the in-memory overlay table during data-table init. Declares the column schema (overlay name, filename, version, Frames, PreDraw, 1ofN, Dir, animrate, Beta, X/Yoffset, height/range/light fields, Trans, RGB color, NumDirections, LocalBlood) with field types and struct offsets, creates the overlay TxtLink lookup (CreateTxtLinkStrc) into sgtDataTable.pTxtOverlayLink, then calls DataTbls::CompileTxt (record size 0x84) storing the result in sgtDataTable.pTxtOverlay / nTxtOverlaySize. Allocates from pMemory. (Several column-name string literals decompile as raw global addresses; they are the in-binary .rdata column names.)
 // 1.14d mac: 0014af34
 void __fastcall TXT_AllocTxt_overlay(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc aFieldDefs[26] = {
@@ -65,13 +65,13 @@ void __fastcall TXT_AllocTxt_overlay(D2PoolManagerStrc * pMemory) {
       {"LocalBlood", FIELDTYPE_CHAR, 0, 0x81, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtOverlayLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\OverlayTbls.cpp", 0x38);
+    MonsterTbls::sgtDataTable.pTxtOverlayLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\OverlayTbls.cpp", 0x38);
     MonsterTbls::sgtDataTable.pTxtOverlay = (D2OverlayTxt*)DataTbls::CompileTxt(pMemory, "overlay", aFieldDefs, &MonsterTbls::sgtDataTable.nTxtOverlaySize, 0x84);
 }
 
 // 1.14d mac: 0014afe1
 void __stdcall OVERLAYTBLS_FreeOverlayTables() {
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtOverlayLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtOverlayLink);
     DataTbls::UnloadBin(MonsterTbls::sgtDataTable.pTxtOverlay);
     MonsterTbls::sgtDataTable.pTxtOverlay = 0;
 }

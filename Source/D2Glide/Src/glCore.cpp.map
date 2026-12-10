@@ -16,7 +16,7 @@
       "calledFunctions": [
         "BeginScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetGlobalLight"
       ],
@@ -56,7 +56,7 @@
       "calledFunctions": [
         "SetGamma",
         "SMemAlloc",
-        "FOG_FillArrayWithRandomInts",
+        "FillArrayWithRandomInts",
         "SMemFree"
       ],
       "usedTypes": [
@@ -104,7 +104,7 @@
       "calledFunctions": [
         "EndScene1",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -537,7 +537,7 @@
       "calledFunctions": [
         "RENDERER_GLIDE_InitWindow",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RENDERER_GLIDE_GenerateDebugFont",
         "LOGFILE_WriteStringToFile",
@@ -625,7 +625,7 @@
       "calledFunctions": [
         "EndCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RENDERER_GLIDE_DestroyWindow",
         "CreateWindow"
@@ -715,7 +715,7 @@
       "calledFunctions": [
         "InitPerspective",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GLBLOCKS_AllocBlockBuffers",
         "RENDERER_GLIDE_AllocPerspectiveLUT",

@@ -17,8 +17,8 @@
         "CompileTxt",
         "TXT_AllocTxt_objects",
         "memset",
-        "STRTABLE_GetStringByKey",
-        "WSTRING_PutWideCharIntoBuffer"
+        "GetStringByKey",
+        "strncpy"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -46,7 +46,7 @@
       "calledFunctions": [
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -183,7 +183,7 @@
       "calledFunctions": [
         "TXT_Shrines_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

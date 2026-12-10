@@ -75,7 +75,7 @@
         "SOUNDINST_StopChannel",
         "SOUND_StopAndDetach",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -106,7 +106,7 @@
         "SOUNDUTIL_FreeLinkedList",
         "SOUND_StopAndDetach",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -434,7 +434,7 @@
         "SOUND_CalculatePanning",
         "CalculateHypotenusePowered",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -802,7 +802,7 @@
         "SOUND_GetCurrentMusic",
         "SOUND_GetStreamProgress",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -944,7 +944,7 @@
         "TXT_sounds_GetLineBySoundId",
         "SOUNDHDR_GetGlobal3",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUND_SetChannelPriority"
       ],
@@ -1018,7 +1018,7 @@
         "CLIENT_GetD2GSGameType",
         "UI_GetFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1083,7 +1083,7 @@
       "calledFunctions": [
         "SOUND_StopUnitSoundByIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeSfxData",
         "TXT_sounds_GetLineBySoundId",

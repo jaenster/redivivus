@@ -16,7 +16,7 @@
       "calledFunctions": [
         "D2CheckExpansionGame",
         "__security_check_cookie",
-        "SFILE_GetInstallPath",
+        "GetInstallPath",
         "SStrPack",
         "SStrCopy"
       ],
@@ -26,7 +26,7 @@
       "dh": "79239757"
     },
     {
-      "name": "Return_Unref_00409c70",
+      "name": "Unknown1",
       "address": "00409c70",
       "lines": [
         {
@@ -36,12 +36,12 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "Return_Unref_00409c70"
+        "Unknown1"
       ],
       "dh": "10abd1e1"
     },
     {
-      "name": "Return_Unref_0040a030",
+      "name": "Unknown2",
       "address": "0040a030",
       "lines": [
         {
@@ -51,12 +51,12 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "Return_Unref_0040a030"
+        "Unknown2"
       ],
       "dh": "d3272118"
     },
     {
-      "name": "FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070",
+      "name": "GetAsyncFileCountReturnZero",
       "address": "0040a070",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070"
+        "GetAsyncFileCountReturnZero"
       ],
       "usedTypes": [
         "int32_t"
@@ -74,7 +74,7 @@
       "dh": "4980e571"
     },
     {
-      "name": "FOG_GetAsyncFileCount_ReturnZero",
+      "name": "GetAsyncFileCountReturnZero2",
       "address": "0040abe0",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "FOG_GetAsyncFileCount_ReturnZero"
+        "GetAsyncFileCountReturnZero2"
       ],
       "usedTypes": [
         "int32_t"
@@ -92,7 +92,7 @@
       "dh": "1d370344"
     },
     {
-      "name": "Return_Unref_0040ada0",
+      "name": "Unknown3",
       "address": "0040ada0",
       "lines": [
         {
@@ -102,12 +102,12 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "Return_Unref_0040ada0"
+        "Unknown3"
       ],
       "dh": "2e87f2a9"
     },
     {
-      "name": "Return_Unref_0040b110",
+      "name": "Unknown4",
       "address": "0040b110",
       "lines": [
         {
@@ -117,12 +117,12 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "Return_Unref_0040b110"
+        "Unknown4"
       ],
       "dh": "0b7ba199"
     },
     {
-      "name": "Return_Unref_0040b120",
+      "name": "Unknown5",
       "address": "0040b120",
       "lines": [
         {
@@ -132,12 +132,12 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "Return_Unref_0040b120"
+        "Unknown5"
       ],
       "dh": "16d2b6f3"
     },
     {
-      "name": "Return",
+      "name": "Unknown7",
       "address": "0040b320",
       "lines": [
         {
@@ -147,12 +147,12 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "Return"
+        "Unknown7"
       ],
       "dh": "b60b6b8c"
     },
     {
-      "name": "MATH_sinTable_f32_LookupOffset",
+      "name": "MathSinTableF32GetOffset",
       "address": "0040b330",
       "lines": [
         {
@@ -162,7 +162,7 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "MATH_sinTable_f32_LookupOffset"
+        "MathSinTableF32GetOffset"
       ],
       "usedTypes": [
         "int32_t"
@@ -176,7 +176,7 @@
       ]
     },
     {
-      "name": "MATH_sinTable_f32_Lookup",
+      "name": "MathSinTableF32Get",
       "address": "0040b350",
       "lines": [
         {
@@ -186,7 +186,7 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "MATH_sinTable_f32_Lookup"
+        "MathSinTableF32Get"
       ],
       "usedTypes": [
         "uint32_t"
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "THREADING_DeleteCriticalSection_Thunk",
+      "name": "ThreadingDeleteCriticalSectionThunk",
       "address": "0040eb60",
       "lines": [
         {
@@ -210,7 +210,7 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "THREADING_DeleteCriticalSection_Thunk"
+        "ThreadingDeleteCriticalSectionThunk"
       ],
       "dh": "8d199925",
       "paramStorage": [
@@ -221,7 +221,7 @@
       ]
     },
     {
-      "name": "THREADING_EnterCriticalSection_Thunk",
+      "name": "ThreadingEnterCriticalSectionThunk",
       "address": "0040eb70",
       "lines": [
         {
@@ -231,7 +231,7 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "THREADING_EnterCriticalSection_Thunk"
+        "ThreadingEnterCriticalSectionThunk"
       ],
       "dh": "55c74a2a",
       "paramStorage": [
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "THREADING_LeaveCriticalSection_Thunk",
+      "name": "ThreadingLeaveCriticalSectionThunk",
       "address": "0040eb80",
       "lines": [
         {
@@ -252,7 +252,7 @@
       ],
       "namespace": "Fog",
       "calledFunctions": [
-        "THREADING_LeaveCriticalSection_Thunk"
+        "ThreadingLeaveCriticalSectionThunk"
       ],
       "dh": "9ec100aa",
       "paramStorage": [

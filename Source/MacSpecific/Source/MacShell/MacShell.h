@@ -31,7 +31,7 @@ bool MACSEC_IsBlizzardSigned(const char* szPath);
 // 1.14d mac: 000363ca
 FILE* FOpenResolveMacPath(const char* szPath, const char* szMode);
 // Fog's Blizzard support folder (Mac: the Application Support path), the Mac twin of
-// SFILE_GetBlizzardAppDataPath.
+// GetBlizzardAppDataPath.
 namespace Fog::Src::ErrorManager {
 bool FOG_MacGetBlizzardSupportPath(char* szBuffer, size_t nMaxLength);
 }

@@ -135,7 +135,7 @@
         "DrawSolidRectEx",
         "RENDERER_WINDOWED_GetPalettePointer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -329,7 +329,7 @@
         "DrawRect",
         "RENDERER_WINDOWED_DrawLineBresenham",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -363,7 +363,7 @@
         "DrawRectEx",
         "RENDERER_WINDOWED_DrawLineBresenham",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -395,7 +395,7 @@
       "calledFunctions": [
         "DrawSolidRect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "DrawSolidRect_HaltTail"
@@ -429,7 +429,7 @@
       "calledFunctions": [
         "DrawSolidRect_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "a0dba76c",

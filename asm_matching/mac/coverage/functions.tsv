@@ -10152,50 +10152,50 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002b721d	002b7733	1302	MACSEC_GetSigningOrganizationName				
 002b7733	002b7854	289	MACSEC_CheckCodeSignature				
 002b7854	002b78f1	157	MACSEC_IsBlizzardSigned			0	
-002b78f4	002b79ee	250	D2Lang::Unicode::UNISYS::UNICODE_CheckLineBreakPosition		00526d30		
-002b79ee	002b7abf	209	D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar		00526e40		
-002b7ac0	002b7b03	67	D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize		00526f20		
-002b7b04	002b7b36	50	D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte		00526f70		
-002b7b38	002b7ec9	913	D2Lang::Unicode::UNISYS::UNICODE_FormatPossessiveName		005272b0		
-002b7f00	002b7f94	148	D2Lang::Unicode::UNISYS::UNICODE_CheckLeadingPunctuation		005271a0		
+002b78f4	002b79ee	250	D2Lang::Unicode::UNISYS::CheckLineBreakPosition		00526d30		
+002b79ee	002b7abf	209	D2Lang::Unicode::UNISYS::StringConvertCharToWchar		00526e40		
+002b7ac0	002b7b03	67	D2Lang::Unicode::UNISYS::win2Unicode		00526f20		
+002b7b04	002b7b36	50	D2Lang::Unicode::UNISYS::WideToMultiByte		00526f70		
+002b7b38	002b7ec9	913	D2Lang::Unicode::UNISYS::Personalize		005272b0		
+002b7f00	002b7f94	148	D2Lang::Unicode::UNISYS::sCheckLeadingPunctuation		005271a0		
 002b7f94	002b7fe4	80	UNICODE_IsWhitespace			1	
-002b7fe4	002b8049	101	D2Lang::Unicode::UNISYS::UNICODE_FreeKamapTables		00527720		
-002b804a	002b8315	715	D2Lang::Unicode::UNISYS::UNICODE_LoadKamapFile	D2Lang/Unicode/UNISYS.CPP	00527790		D2Lang/Unicode/UNISYS.CPP
-002b8317	002b8357	64	D2Lang::Unicode::UNISYS::UNICODE_IsControlChar		005276e0		
-002b8358	002b83b6	94	D2Lang::Unicode::UNISYS::UNICODE_GetWideCharCount		00527d50		
-002b83b6	002b84a1	235	D2Lang::UTF8_ConvertToWideChar		00526320		
+002b7fe4	002b8049	101	D2Lang::Unicode::UNISYS::unloadSysMap		00527720		
+002b804a	002b8315	715	D2Lang::Unicode::UNISYS::loadSysMap	D2Lang/Unicode/UNISYS.CPP	00527790		D2Lang/Unicode/UNISYS.CPP
+002b8317	002b8357	64	D2Lang::Unicode::UNISYS::IsControlChar		005276e0		
+002b8358	002b83b6	94	D2Lang::Unicode::UNISYS::unicodeWidth		00527d50		
+002b83b6	002b84a1	235	D2Lang::toUnicode		00526320		
 002b84a2	002b8501	95	D2Lang::WideCharToUTF8		005263e0		
-002b8501	002b8570	111	D2Lang::EncodeUTF8CodePoint		00526190		
-002b8570	002b8655	229	D2Lang::UTF8_GetStringLength		005262a0		D2Lang/StrTable/strtable.cpp
-002b8656	002b875f	265	D2Lang::StrTable::strtable::STRTABLE_GetStringByIndex		00524930		D2Lang/StrTable/strtable.cpp
-002b875f	002b87a2	67	D2Lang::StrTable::strtable::STRTABLE_HashString		005249e0		D2Lang/StrTable/strtable.cpp
-002b87a2	002b8fba	2072	D2Lang::StrTable::strtable::TABLES_LoadStrings	D2Lang/StrTable/strtable.cpp	005259c0		D2Lang/StrTable/strtable.cpp
-002b8fba	002b9055	155	D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation		00525260		
-002b9055	002b914c	247	D2Lang::StrTable::strtable::STRTABLE_LoadStringTableFile	D2Lang/StrTable/strtable.cpp	00525920		D2Lang/StrTable/strtable.cpp
+002b8501	002b8570	111	D2Lang::sEncodeUTF8CodePoint		00526190		
+002b8570	002b8655	229	D2Lang::Utf8GetStringLength		005262a0		D2Lang/StrTable/strtable.cpp
+002b8656	002b875f	265	D2Lang::StrTable::strtable::GetStringByIndex		00524930		D2Lang/StrTable/strtable.cpp
+002b875f	002b87a2	67	D2Lang::StrTable::strtable::HashString		005249e0		D2Lang/StrTable/strtable.cpp
+002b87a2	002b8fba	2072	D2Lang::StrTable::strtable::TablesLoadStrings	D2Lang/StrTable/strtable.cpp	005259c0		D2Lang/StrTable/strtable.cpp
+002b8fba	002b9055	155	D2Lang::StrTable::strtable::TablesGetLangAbbreviation		00525260		
+002b9055	002b914c	247	D2Lang::StrTable::strtable::LoadStringTableFile	D2Lang/StrTable/strtable.cpp	00525920		D2Lang/StrTable/strtable.cpp
 002b914c	002b9227	219	D2Lang::StrTable::strtable::GetLocaleString		00524a30		D2Lang/StrTable/strtable.cpp
-002b9227	002b93a9	386	D2Lang::StrTable::strtable::STRTABLE_GetTranslatedString	D2Lang/StrTable/strtable.cpp	00524ac0		D2Lang/StrTable/strtable.cpp
-002b93a9	002b94c7	286	D2Lang::StrTable::strtable::STRTABLE_LookupString		00524d30		D2Lang/StrTable/strtable.cpp
-002b94c7	002b95a0	217	D2Lang::StrTable::strtable::STRTABLE_FindStringByKey		00524c60		D2Lang/StrTable/strtable.cpp
-002b95a0	002b95c7	39	D2Lang::StrTable::strtable::STRTABLE_GetStringByKey		00524e20		D2Lang/StrTable/strtable.cpp
-002b95c7	002b9832	619	D2Lang::StrTable::strtable::STRINGTABLE_FreeStringTables	D2Lang/StrTable/strtable.cpp	00524e40		D2Lang/StrTable/strtable.cpp
-002b9832	002b98b1	127	D2Lang::StrTable::strtable::STRTABLE_CalculateCRC		00525020		D2Lang/StrTable/strtable.cpp
-002b98b1	002b9950	159	D2Lang::StrTable::strtable::MISC_GetLanguageCode	D2Lang/StrTable/strtable.cpp	00525150		D2Lang/StrTable/strtable.cpp
-002b9950	002b9957	7	D2Lang::StrTable::strtable::STRTABLE_GetRegistryLanguage			5	D2Lang/StrTable/strtable.cpp
-002b9957	002b9add	390	D2Lang::UI_FormatNumberWithCommas		00525fb0		
-002b9add	002b9c4a	365	D2Lang::StrTable::strtable::STRTABLE_FormatNumber		00525350		D2Lang/StrTable/strtable.cpp
-002b9c4c	002b9e08	444	D2Lang::StrTable::strtable::STRTABLE_FormatUInt64WithAbbrev		005255c0		
-002b9e1c	002b9e68	76	D2Lang::Unicode::UNISYS::STRING_CompareWideStrings		005264f0		D2Lang/StrTable/strtable.cpp
-002b9e68	002b9eab	67	D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN		00526540		
-002b9eac	002b9f3a	142	D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNoCase		00526590		D2Lang/StrTable/strtable.cpp
-002b9f3a	002ba017	221	D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNNoCase		00526610		
-002ba018	002ba040	40	D2Lang::Unicode::UNISYS::UNICODE_FindWideChar		005266c0		
-002ba040	002ba06f	47	D2Lang::Unicode::UNISYS::AppendToBuffer		00526700		
-002ba070	002ba0b9	73	D2Lang::Unicode::UNISYS::UNICODE_AppendWideStringN		00526740		D2Lang/StrTable/strtable.cpp
-002ba0ba	002ba10d	83	D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer		00526790		
-002ba10e	002ba12f	33	D2Lang::Unicode::UNISYS::STRING_CopyWideString		005267e0		
-002ba130	002ba151	33	D2Lang::Unicode::UNISYS::STRING_GetWideStringLength		00526800		
-002ba152	002ba1dc	138	D2Lang::Unicode::UNISYS::UNICODE_FindSubstring		00526940		
-002ba1dc	002ba4fa	798	D2Lang::Unicode::UNISYS::UNICODE_FormatWideString		005269d0		
+002b9227	002b93a9	386	D2Lang::StrTable::strtable::GetTranslatedString	D2Lang/StrTable/strtable.cpp	00524ac0		D2Lang/StrTable/strtable.cpp
+002b93a9	002b94c7	286	D2Lang::StrTable::strtable::FindString		00524d30		D2Lang/StrTable/strtable.cpp
+002b94c7	002b95a0	217	D2Lang::StrTable::strtable::sFindStringByKey		00524c60		D2Lang/StrTable/strtable.cpp
+002b95a0	002b95c7	39	D2Lang::StrTable::strtable::GetStringByKey		00524e20		D2Lang/StrTable/strtable.cpp
+002b95c7	002b9832	619	D2Lang::StrTable::strtable::StringTableFreeStringTables	D2Lang/StrTable/strtable.cpp	00524e40		D2Lang/StrTable/strtable.cpp
+002b9832	002b98b1	127	D2Lang::StrTable::strtable::CalcCRC		00525020		D2Lang/StrTable/strtable.cpp
+002b98b1	002b9950	159	D2Lang::StrTable::strtable::GetLanguageCode	D2Lang/StrTable/strtable.cpp	00525150		D2Lang/StrTable/strtable.cpp
+002b9950	002b9957	7	D2Lang::StrTable::strtable::GetRegistryLanguage			5	D2Lang/StrTable/strtable.cpp
+002b9957	002b9add	390	D2Lang::UIFormatNumberWithCommas		00525fb0		
+002b9add	002b9c4a	365	D2Lang::StrTable::strtable::FormatNumber		00525350		D2Lang/StrTable/strtable.cpp
+002b9c4c	002b9e08	444	D2Lang::StrTable::strtable::FormatUInt64WithAbbrev		005255c0		
+002b9e1c	002b9e68	76	D2Lang::Unicode::UNISYS::StringCompareWideStrings		005264f0		D2Lang/StrTable/strtable.cpp
+002b9e68	002b9eab	67	D2Lang::Unicode::UNISYS::CompareWideStringsN		00526540		
+002b9eac	002b9f3a	142	D2Lang::Unicode::UNISYS::CompareWideStringsNoCase		00526590		D2Lang/StrTable/strtable.cpp
+002b9f3a	002ba017	221	D2Lang::Unicode::UNISYS::CompareWideStringsNNoCase		00526610		
+002ba018	002ba040	40	D2Lang::Unicode::UNISYS::FindWideChar		005266c0		
+002ba040	002ba06f	47	D2Lang::Unicode::UNISYS::toUnicode		00526700		
+002ba070	002ba0b9	73	D2Lang::Unicode::UNISYS::AppendWideStringN		00526740		D2Lang/StrTable/strtable.cpp
+002ba0ba	002ba10d	83	D2Lang::Unicode::UNISYS::strncpy		00526790		
+002ba10e	002ba12f	33	D2Lang::Unicode::UNISYS::strcpy		005267e0		
+002ba130	002ba151	33	D2Lang::Unicode::UNISYS::strlen		00526800		
+002ba152	002ba1dc	138	D2Lang::Unicode::UNISYS::strstr		00526940		
+002ba1dc	002ba4fa	798	D2Lang::Unicode::UNISYS::sprintf		005269d0		
 002ba4fc	002ba567	107	LAUNCHER_InitNetworkLobbyQueue		0043b7a0		
 002ba568	002ba57a	18	D2Launch::Launcher::LAUNCHER_SetBusyFlag		0043b810		
 002ba57a	002ba58c	18	D2Launch::Launcher::LAUNCHER_ClearBusyFlag		0043b820		
@@ -11017,19 +11017,19 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002ea0b9	002ea0da	33	D2Sound::D2SoundUntil::SOUNDUTIL_FindInLinkedList		005169d0		D2Sound/Src/D2SoundUtil.cpp
 002ea0da	002ea100	38	D2Sound::D2SoundUtil::SOUND_FreeAllSoundSmps			1	D2Sound/Src/D2SoundUtil.cpp
 002ea100	002ea169	105	D2Sound::D2SoundUntil::SOUNDUTIL_AppendToLinkedList	D2Sound/Src/D2SoundUtil.cpp	00516a70		D2Sound/Src/D2SoundUtil.cpp
-002ea169	002ea270	263	Fog::Src::AsyncData::STRUCT_AllocAsyncData	Fog/Src/AsyncData.cpp	0040a390		Fog/Src/AsyncData.cpp
-002ea270	002ea315	165	Fog::Src::AsyncData::STRUCT_FreeAsyncData	Fog/Src/AsyncData.cpp	0040a440		Fog/Src/AsyncData.cpp
-002ea315	002ea3c8	179	Fog::Src::AsyncData::ASYNCDATA_CancelAndCleanup	Fog/Src/AsyncData.cpp	0040a4c0		Fog/Src/AsyncData.cpp
-002ea3c8	002ea4ca	258	Fog::Src::AsyncData::ASYNCDATA_AllocSlot		0040a550		Fog/Src/AsyncData.cpp
-002ea4ca	002ea795	715	Fog::Src::AsyncData::STRUCT_AllocAsyncData_Line0x128	Fog/Src/AsyncData.cpp	0040a620		Fog/Src/AsyncData.cpp
-002ea795	002ea810	123	Fog::Src::AsyncData::ASYNCDATA_IsComplete		0040a7f0		Fog/Src/AsyncData.cpp
-002ea810	002ea8d9	201	Fog::Src::AsyncData::ASYNCDATA_WaitForCompletion		0040a960		Fog/Src/AsyncData.cpp
-002ea8d9	002ea97b	162	Fog::Src::AsyncData::ASYNCDATA_GetResult		0040a9e0		Fog/Src/AsyncData.cpp
-002ea97b	002ea9e5	106	Fog::Src::AsyncData::ASYNCDATA_GetReadSize		0040aa40		Fog/Src/AsyncData.cpp
-002ea9e5	002eab34	335	Fog::Src::AsyncData::ASYNCDATA_Free	Fog/Src/AsyncData.cpp	0040ab00		Fog/Src/AsyncData.cpp
-002eab34	002eab3b	7	Fog::FOG_GetAsyncFileCount_ReturnZero		0040abe0		
+002ea169	002ea270	263	Fog::Src::AsyncData::AllocAsyncData	Fog/Src/AsyncData.cpp	0040a390		Fog/Src/AsyncData.cpp
+002ea270	002ea315	165	Fog::Src::AsyncData::FreeAsyncData	Fog/Src/AsyncData.cpp	0040a440		Fog/Src/AsyncData.cpp
+002ea315	002ea3c8	179	Fog::Src::AsyncData::CancelAndCleanup	Fog/Src/AsyncData.cpp	0040a4c0		Fog/Src/AsyncData.cpp
+002ea3c8	002ea4ca	258	Fog::Src::AsyncData::AllocSlot		0040a550		Fog/Src/AsyncData.cpp
+002ea4ca	002ea795	715	Fog::Src::AsyncData::AllocAsyncDataLine0x128	Fog/Src/AsyncData.cpp	0040a620		Fog/Src/AsyncData.cpp
+002ea795	002ea810	123	Fog::Src::AsyncData::IsComplete		0040a7f0		Fog/Src/AsyncData.cpp
+002ea810	002ea8d9	201	Fog::Src::AsyncData::WaitForCompletion		0040a960		Fog/Src/AsyncData.cpp
+002ea8d9	002ea97b	162	Fog::Src::AsyncData::GetResult		0040a9e0		Fog/Src/AsyncData.cpp
+002ea97b	002ea9e5	106	Fog::Src::AsyncData::GetReadSize		0040aa40		Fog/Src/AsyncData.cpp
+002ea9e5	002eab34	335	Fog::Src::AsyncData::Free	Fog/Src/AsyncData.cpp	0040ab00		Fog/Src/AsyncData.cpp
+002eab34	002eab3b	7	Fog::GetAsyncFileCountReturnZero2		0040abe0		
 002eab3c	002eb296	1587	Fog::Skills::SKILLS_CompileSkillFormula		006c0bc0		
-002eb300	002ec5b1	1389	Fog::SKILLS_ParseCalcExpression		006c1ae0		
+002eb300	002ec5b1	1389	Fog::ParseCalcExpression		006c1ae0		
 002ec6d4	002ec6ff	43	Fog::BitBuffer::SetBitAtOffset		00410b10		
 002ec6ff	002ec725	38	Fog::BitBuffer::CheckBitAtOffset		00410b30		
 002ec725	002ec750	43	Fog::BitBuffer::UnsetBitAtOffset		00410b50		
@@ -11040,81 +11040,81 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002ec98f	002ec998	9	Fog::BitBuffer::ReadUnsigned		00411020		
 002ec998	002ec9cf	55	Fog::BitBuffer::ReadSigned		00411030		
 002ec9cf	002eca03	52	Fog::BitBuffer::BitBufferEndCurrentByte		00411070		
-002eca03	002eca21	30	Fog::Save::CalculateChecksum		00411130		
-002eca21	002eca4d	44	Fog::Save::SAVE_CalculateChecksum		00411170		
+002eca03	002eca21	30	Fog::Save::CalcChecksum		00411130		
+002eca21	002eca4d	44	Fog::Save::CalcChecksum2		00411170		
 002eca4d	002eca6c	31	Fog::SMem::SMemSizeClassBucketLookup		004111a0		
-002eca6c	002ecd97	811	Fog::Source::SSComp::COMPRESS_BuildHuffmanDecodeTable		0040adb0		
-002ecd97	002ece0a	115	Fog::Src::D2Net::NET_SERVER_SentPacketLog_Clear		0040b0c0		
-002ece0a	002ececd	195	Fog::Src::D2Net::NET_D2GS_SERVER_LogSentPacket		0040b130		
-002ececd	002ecf8d	192	Fog::Src::D2Net::NET_D2GS_SERVER_CompressPacket		0040b1b0		
-002ecf8d	002ed04b	190	Fog::Src::D2Net::NET_D2GS_CLIENT_DecompressPacket		0040b260		
-002ed04b	002ed052	7	Fog::Src::LogManager::GetLoggerState_Stub		0040eb10		
-002ed052	002ed07f	45	Fog::Src::D2QSQueue::D2QSQUEUE_Initialize		006c1f60		
+002eca6c	002ecd97	811	Fog::Source::SSComp::CompressBuildHuffmanDecodeTable		0040adb0		
+002ecd97	002ece0a	115	Fog::Src::D2Net::SentPacketLogClear		0040b0c0		
+002ece0a	002ececd	195	Fog::Src::D2Net::LogSentPacket		0040b130		
+002ececd	002ecf8d	192	Fog::Src::D2Net::CompressPacket		0040b1b0		
+002ecf8d	002ed04b	190	Fog::Src::D2Net::DecompressPacket		0040b260		
+002ed04b	002ed052	7	Fog::Src::LogManager::GetLoggerStateStub		0040eb10		
+002ed052	002ed07f	45	Fog::Src::D2QSQueue::Init		006c1f60		
 002ed07f	002ed0e7	104	Fog::Src::D2QSQueue::Free	Fog/Src/D2QSQueue.cpp	006c1f80		Fog/Src/D2QSQueue.cpp
-002ed0e7	002ed19e	183	Fog::Src::D2QSQueue::FOG_EnqueueMessage	Fog/Src/D2QSQueue.cpp	006c1ff0		Fog/Src/D2QSQueue.cpp
-002ed19e	002ed249	171	Fog::Src::D2QSQueue::D2QSQUEUE_Dequeue	Fog/Src/D2QSQueue.cpp	006c2090		Fog/Src/D2QSQueue.cpp
+002ed0e7	002ed19e	183	Fog::Src::D2QSQueue::EnqueueMessage	Fog/Src/D2QSQueue.cpp	006c1ff0		Fog/Src/D2QSQueue.cpp
+002ed19e	002ed249	171	Fog::Src::D2QSQueue::D2QSQueueDequeue	Fog/Src/D2QSQueue.cpp	006c2090		Fog/Src/D2QSQueue.cpp
 002ed249	002ed267	30	Fog::Src::D2QSSocket::QSSOCKET_SetReceiveCallback		006bc010		
-002ed267	002ed2a9	66	Fog::Src::D2QSSocket::NET_MCP_CLIENT_SendPacketToQSocket		006bc860		
-002ed2a9	002ed328	127	Fog::Src::D2QSSocket::NET_MCP_CLIENT_SendPacketToSafesocket		006bc030		
-002ed328	002ed4cb	419	Fog::Src::D2QSSocket::NET_MCP_CLIENT_Send		006bc8a0		Fog/Src/Excel/Excel.cpp
-002ed4cb	002ed547	124	Fog::Src::D2QSSocket::QSSOCKET_SendWithTimeout		006bc0b0		
+002ed267	002ed2a9	66	Fog::Src::D2QSSocket::MCPSendPacketToQSocket		006bc860		
+002ed2a9	002ed328	127	Fog::Src::D2QSSocket::MCPSendPacketToSafesocket		006bc030		
+002ed328	002ed4cb	419	Fog::Src::D2QSSocket::MCPSend		006bc8a0		Fog/Src/Excel/Excel.cpp
+002ed4cb	002ed547	124	Fog::Src::D2QSSocket::SendWithTimeout		006bc0b0		
 002ed547	002ed57c	53	Fog::Src::D2QSSocket::ReadBytesFromSocket		006bc120		
 002ed57c	002ed63a	190	Fog::Src::D2QSSocket::QSSOCKET_StartConnectThread		006bc5a0		Fog/Src/D2QSSocket.cpp
-002ed63a	002ed688	78	Fog::Src::D2QSSocket::QSSOCKET_ThreadEntryPoint		006bc560		Fog/Src/D2QSSocket.cpp
-002ed688	002ed69a	18	Fog::Src::D2QSSocket::D2QSSOCKET_BlockSocketIfValid		006bc680		Fog/Src/D2QSSocket.cpp
-002ed69a	002ed6e8	78	Fog::Src::D2QSSocket::QSSOCKET_BlockSocket		006bc2c0		Fog/Src/D2QSSocket.cpp
-002ed6e8	002ed812	298	Fog::Src::D2QSSocket::STRUCT_D2QSSocket_Init	Fog/Src/D2QSSocket.cpp	006bc6a0		Fog/Src/D2QSSocket.cpp
+002ed63a	002ed688	78	Fog::Src::D2QSSocket::ThreadEntryPoint		006bc560		Fog/Src/D2QSSocket.cpp
+002ed688	002ed69a	18	Fog::Src::D2QSSocket::BlockSocketIfValid		006bc680		Fog/Src/D2QSSocket.cpp
+002ed69a	002ed6e8	78	Fog::Src::D2QSSocket::BlockSocket		006bc2c0		Fog/Src/D2QSSocket.cpp
+002ed6e8	002ed812	298	Fog::Src::D2QSSocket::D2QSSocketInit	Fog/Src/D2QSSocket.cpp	006bc6a0		Fog/Src/D2QSSocket.cpp
 002ed812	002ed887	117	Fog::Src::D2QSSocket::FreeD2QSSocket	Fog/Src/D2QSSocket.cpp	006bc780		Fog/Src/D2QSSocket.cpp
-002ed887	002ed89d	22	Fog::Src::D2QSSocket::NET_D2QSocket_GetSafesock		006bc810		
+002ed887	002ed89d	22	Fog::Src::D2QSSocket::D2QSocketGetSafesock		006bc810		
 002ed89d	002edbea	845	Fog::Src::D2QSSocket::QSSOCKET_ReceiveLoop		006bc3a0		
 002edbea	002edc4a	96	Fog::Src::D2QSSocket::CloseSocket		006bc310		
 002edc4a	002edd12	200	Fog::D2CheckExpansionGame		00408f20		
-002edd12	002eddae	156	Fog::Src::DataArrays::FOG_CreateDataArray	Fog/Src/DataArrays.cpp	006bca10		Fog/Src/DataArrays.cpp
+002edd12	002eddae	156	Fog::Src::DataArrays::CreateDataArray	Fog/Src/DataArrays.cpp	006bca10		Fog/Src/DataArrays.cpp
 002eddae	002eddf8	74	Fog::Src::DataArrays::FreeWeatherPointer	Fog/Src/DataArrays.cpp	006bca90		Fog/Src/DataArrays.cpp
-002eddf8	002ede0e	22	Fog::Src::DataArrays::FOG_CloseDataArray		006bccc0		
-002ede0e	002ede99	139	Fog::Src::DataArrays::FOG_InitDataArray		006bcac0		Fog/Src/Excel/Excel.cpp
-002ede99	002edf7b	226	Fog::Src::DataArrays::FOG_GetMissileField		006bcb40		Fog/Src/Excel/Excel.cpp
-002edf7b	002edfed	114	Fog::Src::DataArrays::FOG_ArrayFreeAtIndex		006bccd0		
-002edfed	002ee03b	78	Fog::Src::DataArrays::FOG_GetDataArrayEntryOrHalt		006bcc90		
+002eddf8	002ede0e	22	Fog::Src::DataArrays::CloseDataArray		006bccc0		
+002ede0e	002ede99	139	Fog::Src::DataArrays::InitDataArray		006bcac0		Fog/Src/Excel/Excel.cpp
+002ede99	002edf7b	226	Fog::Src::DataArrays::GetMissileField		006bcb40		Fog/Src/Excel/Excel.cpp
+002edf7b	002edfed	114	Fog::Src::DataArrays::ArrayFreeAtIndex		006bccd0		
+002edfed	002ee03b	78	Fog::Src::DataArrays::GetDataArrayEntryOrHalt		006bcc90		
 002ee03b	002ee0ea	175	Fog::FOG_ArrayGetByHandle		006bcc10		
-002ee0ea	002ee104	26	D2Game::Save::SAVEFILE_ReadEncodedInt14Bit		006bbf20		
-002ee104	002ee125	33	D2Game::Save::SAVEFILE_WriteEncodedInt14Bit		006bbf40		
-002ee127	002ee143	28	Fog::Source::SFile::SFILE_GetGlobalPointer		00407360		Fog/Src/ErrorManager.cpp
-002ee146	002ee37a	564	Fog::Source::SFile::LOGFILE_StoreGameStartupInfo		004076b0		
+002ee0ea	002ee104	26	D2Game::Save::ReadEncodedInt14Bit		006bbf20		
+002ee104	002ee125	33	D2Game::Save::WriteEncodedInt14Bit		006bbf40		
+002ee127	002ee143	28	Fog::Source::SFile::GetGlobalPointer		00407360		Fog/Src/ErrorManager.cpp
+002ee146	002ee37a	564	Fog::Source::SFile::LogFileStoreGameStartupInfo		004076b0		
 002ee3a4	002ee3ad	9	Fog::ErrorManager::FUN_002ee3a4		00407960		Fog/Src/ErrorManager.cpp
 002ee3ad	002ee3b2	5	Fog::Src::ErrorManager::CrashGame		00407970		Fog/Src/ErrorManager.cpp
-002ee3b2	002ee3df	45	Fog::Src::ErrorManager::FILETOOLS_WriteOneStringToFile		00407980		Fog/Src/ErrorManager.cpp
+002ee3b2	002ee3df	45	Fog::Src::ErrorManager::FileToolsWriteOneStringToFile		00407980		Fog/Src/ErrorManager.cpp
 002ee3df	002ee625	582	Fog::Src::ErrorManager::WriteCrashReportProcessInfo		00407a80		Fog/Src/ErrorManager.cpp
 002ee625	002eea95	1118	Fog::Src::ErrorManager::DumpLog		004082e0		Fog/Src/ErrorManager.cpp
-002eea97	002eed75	714	Fog::Src::ErrorManager::CRASH_FillupCrashTxt		00408660		Fog/Src/ErrorManager.cpp
+002eea97	002eed75	714	Fog::Src::ErrorManager::CrashFillupCrashTxt		00408660		Fog/Src/ErrorManager.cpp
 002eed78	002ef085	737	Fog::ErrorManager::FOG_InitErrorManager			0	Fog/Src/ErrorManager.cpp
 002ef085	002ef08c	7	Fog::ErrorManager::FOG_GetFramePointer			0	Fog/Src/ErrorManager.cpp
-002ef08e	002ef0f0	98	Fog::Src::ErrorManager::EXIT_AtExit		00407f20		Fog/Src/ErrorManager.cpp
-002ef0f2	002ef0f7	5	Fog::Src::ErrorManager::StubHook1		00407f80		Fog/Src/ErrorManager.cpp
-002ef0f7	002ef0fc	5	Fog::Src::ErrorManager::StubHook2		00407f90		Fog/Src/ErrorManager.cpp
-002ef0fe	002ef26c	366	Fog::Src::ErrorManager::FOG_ErrorHandler	Fog/Src/ErrorManager.cpp	00408900		
+002ef08e	002ef0f0	98	Fog::Src::ErrorManager::ExitAtExit		00407f20		Fog/Src/ErrorManager.cpp
+002ef0f2	002ef0f7	5	Fog::Src::ErrorManager::RegisterThread		00407f80		Fog/Src/ErrorManager.cpp
+002ef0f7	002ef0fc	5	Fog::Src::ErrorManager::UnregisterThread		00407f90		Fog/Src/ErrorManager.cpp
+002ef0fe	002ef26c	366	Fog::Src::ErrorManager::ErrorHandler	Fog/Src/ErrorManager.cpp	00408900		
 002ef26d	002ef2cc	95	Fog::Src::ErrorManager::CheckErrorDuringError		004088c0		Fog/Src/ErrorManager.cpp
 002ef2cc	002ef338	108	Fog::Src::ErrorManager::StripPathPrefixToRelative	Fog/Src/ErrorManager.cpp	00408000		Fog/Src/ErrorManager.cpp
 002ef339	002ef34b	18	Fog::Src::ErrorManager::GetErrorState		00407ff0		Fog/Src/ErrorManager.cpp
 002ef34b	002ef355	10	Fog::Src::ErrorManager::ERRORMANAGER_ReturnTrue				Fog/Src/ErrorManager.cpp
-002ef355	002ef35f	10	Fog::Debug::DEBUG_UnloadStackCrawlDbgHelp		0040b500		Fog/Src/ErrorManager.cpp
+002ef355	002ef35f	10	Fog::Debug::UnloadStackCrawlDbgHelp		0040b500		Fog/Src/ErrorManager.cpp
 002ef35f	002ef3cd	110	Fog::ErrorManager::FOG_GetModuleDirectory		0040c220		Fog/Src/ErrorManager.cpp
 002ef3cd	002ef3d4	7	Fog::Src::ErrorManager::ERRORMANAGER_ReturnFalse			1	Fog/Src/ErrorManager.cpp
-002ef3d4	002ef50d	313	Fog::Source::SFile::SFILE_InitializeFileSystem		00406870		Fog/Src/ErrorManager.cpp
-002ef50d	002ef516	9	Fog::Source::SFile::ARCHIVE_OpenD2FileWrap		004068e0		Fog/Src/ErrorManager.cpp
-002ef516	002ef51f	9	Fog::Source::SFile::ERRORMANAGER_FCloseFile		004068f0		Fog/Src/ErrorManager.cpp
-002ef51f	002ef55f	64	Fog::Source::SFile::ERRORMANAGER_FReadFile		00406900		Fog/Src/ErrorManager.cpp
-002ef55f	002ef568	9	Fog::Source::SFile::ERRORMANAGER_FGetFileSize		00406930		Fog/Src/ErrorManager.cpp
-002ef568	002ef571	9	Fog::Source::SFile::SFILE_SetFilePointerThunk		00406940		Fog/Src/ErrorManager.cpp
-002ef571	002ef57a	9	Fog::Source::SFile::thunk_CreateFileA		00406960		Fog/Src/ErrorManager.cpp
+002ef3d4	002ef50d	313	Fog::Source::SFile::InitFileSystem		00406870		Fog/Src/ErrorManager.cpp
+002ef50d	002ef516	9	Fog::Source::SFile::ArchiveOpenD2FileWrap		004068e0		Fog/Src/ErrorManager.cpp
+002ef516	002ef51f	9	Fog::Source::SFile::ErrorManagerFCloseFile		004068f0		Fog/Src/ErrorManager.cpp
+002ef51f	002ef55f	64	Fog::Source::SFile::ErrorManagerFReadFile		00406900		Fog/Src/ErrorManager.cpp
+002ef55f	002ef568	9	Fog::Source::SFile::ErrorManagerFGetFileSize		00406930		Fog/Src/ErrorManager.cpp
+002ef568	002ef571	9	Fog::Source::SFile::SetFilePointerThunk		00406940		Fog/Src/ErrorManager.cpp
+002ef571	002ef57a	9	Fog::Source::SFile::CreateFileAThunk		00406960		Fog/Src/ErrorManager.cpp
 002ef57a	002ef583	9	Fog::ErrorManager::FUN_002ef57a		00406990		Fog/Src/ErrorManager.cpp
-002ef583	002ef58c	9	Fog::Source::SFile::SFILE_Win32CloseHandle		004069a0		Fog/Src/ErrorManager.cpp
-002ef58c	002ef595	9	Fog::Source::SFile::thunk_ReadFile		004069b0		Fog/Src/ErrorManager.cpp
-002ef595	002ef59e	9	Fog::Source::SFile::thunk_WriteFile		004069d0		Fog/Src/ErrorManager.cpp
-002ef59e	002ef5a7	9	Fog::Source::SFile::SFILE_Win32SetFilePointer		004069f0		Fog/Src/ErrorManager.cpp
+002ef583	002ef58c	9	Fog::Source::SFile::Win32CloseHandle		004069a0		Fog/Src/ErrorManager.cpp
+002ef58c	002ef595	9	Fog::Source::SFile::ReadFileThunk		004069b0		Fog/Src/ErrorManager.cpp
+002ef595	002ef59e	9	Fog::Source::SFile::WriteFileThunk		004069d0		Fog/Src/ErrorManager.cpp
+002ef59e	002ef5a7	9	Fog::Source::SFile::Win32SetFilePointer		004069f0		Fog/Src/ErrorManager.cpp
 002ef5a7	002ef69a	243	Fog::Source::SFile::SafeCreateDirectoryTree		00406a10		Fog/Src/ErrorManager.cpp
 002ef69a	002ef6ec	82	Fog::ErrorManager::FOG_AppendBackslash		00406b20		Fog/Src/ErrorManager.cpp
-002ef6ec	002ef740	84	Fog::Source::SFile::SFILE_GetExecutableDirectory		00406b60		Fog/Src/ErrorManager.cpp
+002ef6ec	002ef740	84	Fog::Source::SFile::GetExecutableDirectory		00406b60		Fog/Src/ErrorManager.cpp
 002ef740	002ef76c	44	Fog::ErrorManager::FOG_GetInstallPath			0	Fog/Src/ErrorManager.cpp
 002ef76c	002ef7cd	97	Fog::ErrorManager::FOG_GetSavePath			0	Fog/Src/ErrorManager.cpp
 002ef7cd	002ef8fd	304	Fog::ErrorManager::FOG_MacGetBlizzardSupportPath			0	Fog/Src/ErrorManager.cpp
@@ -11123,7 +11123,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002efad4	002efb88	180	Fog::ErrorManager::FOG_StartLogThread		00410540		
 002efb88	002efccf	327	Fog::FOG_LogThreadProc		004101c0		
 002efccf	002efd72	163	Fog::ErrorManager::FOG_StopLogThread		0040ffd0		
-002efd72	002efde7	117	Fog::Src::LogManager::FILETOOLS_SetLogFilePathWithoutDateAndExtension2		0040f5a0		
+002efd72	002efde7	117	Fog::Src::LogManager::FileToolsSetLogFilePathWithoutDateAndExtension2		0040f5a0		
 002efde7	002efe39	82	Fog::FOG_GetLogDirectory		0040f000		
 002efe39	002efe7a	65	Fog::Src::LogManager::InitLogFilePathPointers		0040eb90		
 002efe7a	002eff85	267	Fog::Src::LogManager::OpenLogFileWithTimestamp		0040ebd0		
@@ -11148,43 +11148,43 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002f10a8	002f10dd	53	Fog::STORMLIST_GetNextLink			0	
 002f10de	002f1125	71	Fog::STORMLIST_UnlinkAll		0040fd00		
 002f1130	002f11d0	160	Fog::FUN_002f1130				
-002f11d0	002f13e3	531	Fog::Src::Excel::Excel::STRUCT_CreateBinFieldExcelAndFillData	Fog/Src/Excel/Excel.cpp	006bd640		Fog/Src/Excel/Excel.cpp
-002f13e3	002f1443	96	Fog::Src::Excel::Excel::TXT_FreeBinFieldExcel	Fog/Src/Excel/Excel.cpp	006bcda0		Fog/Src/Excel/Excel.cpp
-002f1443	002f144e	11	Fog::Excel::Excel::TXT_GetLinesCountFromBinFieldExcel		006bcde0		Fog/Src/Excel/Excel.cpp
-002f144e	002f2172	3364	Fog::Src::Excel::Excel::TXT_ParseDataAndPutIntoStructure		006bd780		Fog/Src/Excel/Excel.cpp
+002f11d0	002f13e3	531	Fog::Src::Excel::Excel::CreateBinFieldExcelAndFillData	Fog/Src/Excel/Excel.cpp	006bd640		Fog/Src/Excel/Excel.cpp
+002f13e3	002f1443	96	Fog::Src::Excel::Excel::FreeBinFieldExcel	Fog/Src/Excel/Excel.cpp	006bcda0		Fog/Src/Excel/Excel.cpp
+002f1443	002f144e	11	Fog::Excel::Excel::GetLinesCountFromBinFieldExcel		006bcde0		Fog/Src/Excel/Excel.cpp
+002f144e	002f2172	3364	Fog::Src::Excel::Excel::ParseDataAndPutIntoStructure		006bd780		Fog/Src/Excel/Excel.cpp
 002f225c	002f2398	316	Fog::Src::Excel::Excel::FillUpTxtLinkSub0x08	Fog/Src/Excel/Excel.cpp	006bd230		Fog/Src/Excel/Excel.cpp
-002f2398	002f2477	223	Fog::Src::Excel::Excel::FOG_ParseStringField	Fog/Src/Excel/Excel.cpp	006bd500		Fog/Src/Excel/Excel.cpp
-002f2477	002f256e	247	Fog::Src::Excel::Excel::FOG_ParseTxtLink	Fog/Src/Excel/Excel.cpp	006bd5a0		Fog/Src/Excel/Excel.cpp
+002f2398	002f2477	223	Fog::Src::Excel::Excel::ParseStringField	Fog/Src/Excel/Excel.cpp	006bd500		Fog/Src/Excel/Excel.cpp
+002f2477	002f256e	247	Fog::Src::Excel::Excel::ParseTxtLink	Fog/Src/Excel/Excel.cpp	006bd5a0		Fog/Src/Excel/Excel.cpp
 002f256e	002f25b2	68	Fog::Src::Excel::Excel::GetClassIdFromName		006bd130		Fog/Src/Excel/Excel.cpp
 002f25b2	002f2674	194	Fog::Src::Excel::Excel::GetLinkNodeIndex		006bd3c0		
 002f2675	002f268e	25	Fog::Src::Excel::EXCEL_WalkTable20			4	Fog/Src/Excel/Excel.cpp
 002f268e	002f26a6	24	Fog::Src::Excel::TXT_SwapTableRecords				Fog/Src/Excel/Excel.cpp
-002f26a6	002f26f1	75	Fog::Src::Excel::Excel::STRUCT_CreateTxtLinkStrc		006bd040		Fog/Src/Excel/Excel.cpp
-002f26f1	002f2774	131	Fog::Src::Excel::Excel::STRUCT_FreeTxtLink	Fog/Src/Excel/Excel.cpp	006bd0b0		Fog/Src/Excel/Excel.cpp
-002f2774	002f27cd	89	Fog::Src::Excel::Excel::STRUCT_FreeTxtLinkNode	Fog/Src/Excel/Excel.cpp	006bd070		Fog/Src/Excel/Excel.cpp
+002f26a6	002f26f1	75	Fog::Src::Excel::Excel::CreateTxtLinkStrc		006bd040		Fog/Src/Excel/Excel.cpp
+002f26f1	002f2774	131	Fog::Src::Excel::Excel::FreeTxtLink	Fog/Src/Excel/Excel.cpp	006bd0b0		Fog/Src/Excel/Excel.cpp
+002f2774	002f27cd	89	Fog::Src::Excel::Excel::FreeTxtLinkNode	Fog/Src/Excel/Excel.cpp	006bd070		Fog/Src/Excel/Excel.cpp
 002f27cd	002f2856	137	Fog::Src::Excel::Excel::FOG_GetStringFromLinkIndex			5	Fog/Src/Excel/Excel.cpp
-002f2858	002f28c7	111	Fog::Src::Excel::Excel::FOG_ValidateBytePtr	Fog/Src/Excel/Excel.cpp	006bd490		Fog/Src/Excel/Excel.cpp
-002f28c7	002f28d0	9	Fog::Src::Safesock::closeSocket		0040d880		
+002f2858	002f28c7	111	Fog::Src::Excel::Excel::CheckBytePtr	Fog/Src/Excel/Excel.cpp	006bd490		Fog/Src/Excel/Excel.cpp
+002f28c7	002f28d0	9	Fog::Src::Safesock::CloseSocket		0040d880		
 002f28d0	002f28da	10	Fog::Src::Safesock::StartUp		0040d890		
 002f28da	002f2914	58	Fog::Src::Safesock::Create_Flag0		0040e230		
 002f2914	002f2c27	787	Fog::Src::Safesock::Create	Fog/Src/Safesock.cpp	0040d8e0		Fog/Src/Safesock.cpp
 002f2c27	002f2ce5	190	Fog::Src::Safesock::Free	Fog/Src/Safesock.cpp	0040dbd0		Fog/Src/Safesock.cpp
-002f2ce5	002f2d52	109	Fog::Src::Safesock::WSASocket2_Read		0040dc60		
-002f2d52	002f2de1	143	Fog::Src::Safesock::WSASocket2_Send		0040dcc0		
-002f2de1	002f2e4c	107	Fog::Src::Safesock::WSASocket2_SendOrCloseOnTimeout		0040dd80		
-002f2e4c	002f2e65	25	Fog::Src::Safesock::SAFESOCK_EnterCriticalSection		0040ddd0		
-002f2e65	002f2e7e	25	Fog::Src::Safesock::LeaveCriticalSection_Safesock		0040dde0		
-002f2e7e	002f2ff2	372	Fog::Src::Safesock::Safesock_PollReadReady		0040ddf0		
+002f2ce5	002f2d52	109	Fog::Src::Safesock::WSASocket2Read		0040dc60		
+002f2d52	002f2de1	143	Fog::Src::Safesock::WSASocket2Send		0040dcc0		
+002f2de1	002f2e4c	107	Fog::Src::Safesock::WSASocket2SendOrCloseOnTimeout		0040dd80		
+002f2e4c	002f2e65	25	Fog::Src::Safesock::SafesockEnterCriticalSection		0040ddd0		
+002f2e65	002f2e7e	25	Fog::Src::Safesock::LeaveCriticalSectionSafesock		0040dde0		
+002f2e7e	002f2ff2	372	Fog::Src::Safesock::PollReadReady		0040ddf0		
 002f2ff2	002f303b	73	Fog::Src::Safesock::GetPeerNameDoesReturn		0040dee0		
 002f303b	002f3084	73	Fog::FOG_GetSocketName		0040df20		
-002f3084	002f31e5	353	Fog::Src::Safesock::NET_GetLocalIp		0040df60		
-002f31e5	002f321d	56	Fog::Src::Safesock::NET_MakeIPV4AddressHumanFriendly		0040e080		
+002f3084	002f31e5	353	Fog::Src::Safesock::GetLocalIp		0040df60		
+002f31e5	002f321d	56	Fog::Src::Safesock::MakeIPV4AddressHumanFriendly		0040e080		
 002f321d	002f323a	29	Fog::Src::Safesock::GetSocketStatusAndWsaResultToArguments		0040e0b0		
-002f323a	002f32c4	138	Fog::Src::Safesock::inet_nameToIp		0040e0d0		
-002f32c4	002f32f7	51	Fog::Src::Safesock::SAFESOCK_SetSocketNonBlocking		0040e1a0		
-002f32f7	002f32fc	5	Fog::Return		0040b320		
-002f32fc	002f331c	32	Fog::MATH_sinTable_f32_LookupOffset		0040b330		
-002f331c	002f3336	26	Fog::MATH_sinTable_f32_Lookup		0040b350		
+002f323a	002f32c4	138	Fog::Src::Safesock::InetNameToIp		0040e0d0		
+002f32c4	002f32f7	51	Fog::Src::Safesock::SetSocketNonBlocking		0040e1a0		
+002f32f7	002f32fc	5	Fog::Unknown7		0040b320		
+002f32fc	002f331c	32	Fog::MathSinTableF32GetOffset		0040b330		
+002f331c	002f3336	26	Fog::MathSinTableF32Get		0040b350		
 002f3336	002f333f	9	Fog::Memory::AllocClientMemory		0040b380		
 002f333f	002f3348	9	Fog::Memory::FreeClientMemory		0040b3c0		
 002f3348	002f338c	68	Fog::Memory::AllocServerMemory		0040b430		
@@ -11192,11 +11192,11 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002f33b7	002f33e9	50	Fog::Memory::ReAllocServerMemory		0040b4b0		
 002f33e9	002f33f0	7	Fog::Memory::MEMORY_HookReturnsZeroA			3	
 002f33f0	002f33f5	5	Fog::Memory::FreeMemoryPool		00409c80		
-002f33f5	002f33fa	5	Fog::Memory::InitializeMemoryManagers		00409b80		
+002f33f5	002f33fa	5	Fog::Memory::InitMemoryManagers		00409b80		
 002f33fa	002f33ff	5	Fog::Memory::SetPoolIdForMemoryManager		00409ff0		
 002f33ff	002f3406	7	Fog::Memory::MEMORY_HookReturnsZeroB			7	
 002f3406	002f3493	141	Fog::SMem::SMemInitPerfCounters		00411210		
-002f3494	002f3880	1004	Fog::Src::QServer::QServer::NET_QServer_Init	Fog/Src/QServer/QServer.cpp	006bf760		Fog/Src/QServer/QServer.cpp
+002f3494	002f3880	1004	Fog::Src::QServer::QServer::QSInit	Fog/Src/QServer/QServer.cpp	006bf760		Fog/Src/QServer/QServer.cpp
 002f3880	002f3bea	874	Fog::Src::QServer::QServer::Shutdown	Fog/Src/QServer/QServer.cpp	006c0170		Fog/Src/QServer/QServer.cpp
 002f3bea	002f3c63	121	Fog::Src::QServer::QServer::QSERVER_SendToAllClients		006bfad0		Fog/Src/QServer/QServer.cpp
 002f3c63	002f3d17	180	Fog::Src::QServer::QServer::ClearModePacketQueues	Fog/Src/QServer/QServer.cpp	006be3c0		Fog/Src/QServer/QServer.cpp
@@ -11212,17 +11212,17 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002f4590	002f45df	79	Fog::Src::QServer::QServer::LogHackList		006be6c0		Fog/Src/QServer/QServer.cpp
 002f45df	002f471c	317	Fog::Src::QServer::QServer::BanIpAddress	Fog/Src/QServer/QServer.cpp	006bfea0		Fog/Src/QServer/QServer.cpp
 002f471c	002f4768	76	Fog::Src::QServer::QServer::QSERVER_MatchesAddressMaskList		006bf660		Fog/Src/QServer/QServer.cpp
-002f476b	002f47d4	105	Fog::Src::HACKL_CheckAndResetHacklistEntry		006be980		Fog/Src/QServer/QServer.cpp
+002f476b	002f47d4	105	Fog::Src::HacklCheckAndResetHacklistEntry		006be980		Fog/Src/QServer/QServer.cpp
 002f47d4	002f4850	124	Fog::Src::QServer::QServer::QSERVER_IsAddressConnectionLimitReached		006be9f0		Fog/Src/QServer/QServer.cpp
 002f4850	002f4a29	473	Fog::Src::QServer::QServer::CheckIpConnectionRate	Fog/Src/QServer/QServer.cpp	006bffa0		Fog/Src/QServer/QServer.cpp
 002f4a29	002f4b04	219	Fog::Src::QServer::QServer::CheckIfPlayerIsBannedByAddress		006c0800		Fog/Src/QServer/QServer.cpp
-002f4b04	002f4b9f	155	Fog::Src::QServer::QServer::HACKL_DisconnectAndBanClient	Fog/Src/QServer/QServer.cpp	006c0770		Fog/Src/QServer/QServer.cpp
+002f4b04	002f4b9f	155	Fog::Src::QServer::QServer::HacklDisconnectAndBanClient	Fog/Src/QServer/QServer.cpp	006c0770		Fog/Src/QServer/QServer.cpp
 002f4b9f	002f4ca0	257	Fog::Src::QServer::QServer::DequeueModePacket		006bead0		Fog/Src/QServer/QServer.cpp
 002f4ca0	002f50c8	1064	Fog::Src::QServer::QServer::RecvForClient	Fog/Src/QServer/QServer.cpp	006c08a0		Fog/Src/QServer/QServer.cpp
 002f50d9	002f513f	102	Fog::Src::QServer::QServer::SendPacketByClientId		006c03a0		Fog/Src/QServer/QServer.cpp
 002f5140	002f51cd	141	Fog::Src::QServer::QServer::GetClientIpStringByClientId		006bed90		Fog/Src/QServer/QServer.cpp
 002f51d0	002f52e4	276	Fog::Src::QServer::QServer::BanClient		006c0530		Fog/Src/QServer/QServer.cpp
-002f52e6	002f5303	29	Fog::Src::thunk_CloseRemoteConnection		006c06b0		Fog/Src/QServer/QServer.cpp
+002f52e6	002f5303	29	Fog::Src::CloseRemoteConnectionThunk		006c06b0		Fog/Src/QServer/QServer.cpp
 002f5305	002f5316	17	Fog::Src::QServer::QServer::SetReservedHook		006bf080		Fog/Src/QServer/QServer.cpp
 002f5316	002f5341	43	Fog::Src::QServer::QServer::SetClientServerTokenByClientId		006bf0a0		Fog/Src/QServer/QServer.cpp
 002f5341	002f536f	46	Fog::Src::QServer::QServer::GetClientServerTokenByClientId		006bf0c0		Fog/Src/QServer/QServer.cpp
@@ -11231,24 +11231,24 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002f553b	002f557b	64	Fog::FUN_002f553b			1	
 002f557e	002f5583	5	Fog::FUN_002f557e			4	
 002f5583	002f57d3	592	Fog::Src::QServer::QServer98::CreateSocketOnline		006c3b50		
-002f57d3	002f5f2b	1880	Fog::Src::QServer::QServer98::SocketThreadMain	Fog/Src/QServer/QServer98.cpp	006c3470		Fog/Src/QServer/QServer98.cpp
-002f5f2b	002f5f73	72	Fog::Src::QServer::QServer98::QSERVER_CloseAllConnections		006c33d0		
+002f57d3	002f5f2b	1880	Fog::Src::QServer::QServer98::sServerThread	Fog/Src/QServer/QServer98.cpp	006c3470		Fog/Src/QServer/QServer98.cpp
+002f5f2b	002f5f73	72	Fog::Src::QServer::QServer98::CloseAllConnections		006c33d0		
 002f5f73	002f5fb5	66	Fog::QSERVER_SendToClientSocket		006c3410		
 002f5fb5	002f5fcb	22	Fog::Src::QServer::QServerNT::CreateSocketLocal		006c3360		
-002f5fcb	002f62f5	810	Fog::Src::QServer::QServerNT::StartListening	Fog/Src/QServer/QServerNT.cpp	006c3120		Fog/Src/QServer/QServerNT.cpp
+002f5fcb	002f62f5	810	Fog::Src::QServer::QServerNT::QSNTInit	Fog/Src/QServer/QServerNT.cpp	006c3120		Fog/Src/QServer/QServerNT.cpp
 002f62f5	002f6c7f	2442	Fog::Src::QServer::QServerNT::AcceptThreadMain	Fog/Src/QServer/QServerNT.cpp	006c2860		Fog/Src/QServer/QServerNT.cpp
 002f6c7f	002f6d2b	172	Fog::Src::QServer::QServerNT::IoWorkerThreadMain	Fog/Src/QServer/QServerNT.cpp	006c3030		Fog/Src/QServer/QServerNT.cpp
 002f6d2b	002f6e47	284	Fog::Src::QServer::QServerNT::AwaitAndClose		006c2110		Fog/Src/QServer/QServerNT.cpp
 002f6e47	002f7042	507	Fog::Src::QServer::QServerNT::SendToClientLocal	Fog/Src/QServer/QServerNT.cpp	006c2c70		Fog/Src/QServer/QServerNT.cpp
-002f7042	002f70c5	131	Fog::Src::QServer::QServerNT::NET_QServerClientPacket_CreateStructAndCopyBytesThere	Fog/Src/QServer/QServerNT.cpp	006c23b0		Fog/Src/QServer/QServerNT.cpp
+002f7042	002f70c5	131	Fog::Src::QServer::QServerNT::QServerClientPacketCreateStructAndCopyBytesThere	Fog/Src/QServer/QServerNT.cpp	006c23b0		Fog/Src/QServer/QServerNT.cpp
 002f70c5	002f712a	101	Fog::Src::QServer::QServerNT::QSERVER_WaitLoopMac			3	
 002f712a	002f7185	91	Fog::SMem::HashForName		004112c0		
-002f7185	002f721d	152	Fog::SMem::SMEM_TitleCaseString		00411320		
+002f7185	002f721d	152	Fog::SMem::SMemTitleCaseString		00411320		
 002f721d	002f7257	58	Fog::SMem::SMemStringToUppercase		004113c0		
 002f7257	002f7299	66	Fog::Src::LogManager::InitHighResTimer		004109d0		
 002f7299	002f72b8	31	Fog::FUN_002f7299		004107a0		
-002f72b8	002f731d	101	Fog::Src::LogManager::LOGMGR_GetHighResolutionTime		00410a80		
-002f731d	002f7324	7	Fog::Src::QServer::QServer::QSERVER_LOG		006be300		
+002f72b8	002f731d	101	Fog::Src::LogManager::LogMgrGetHighResolutionTime		00410a80		
+002f731d	002f7324	7	Fog::Src::QServer::QServer::QServerLog		006be300		
 002f7324	002f73f8	212	MACDISPLAY_SetGammaRamp				
 002f73f8	002f744e	86	MACDISPLAY_RestoreGammaRamp				
 002f744e	002f7479	43	Bnclient::SHA::SHA1_FromBigInt		0052a240		

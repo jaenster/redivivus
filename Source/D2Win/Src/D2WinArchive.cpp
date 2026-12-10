@@ -113,7 +113,7 @@ D2PoolManagerStrc * __stdcall ReturnZero() {
 // 1.14d mac: 00042b74
 uint32_t __stdcall D2WINARCHIVE_GetArchiveHandle() {
     char szInstallPath[260];
-    Fog::Source::SFile::SFILE_GetInstallPath(szInstallPath, 0x104);
+    Fog::Source::SFile::GetInstallPath(szInstallPath, 0x104);
     Storm::Source::SSTR::SStrPack(szInstallPath, "d2char.mpq", 0x104);
     DWORD dwAttribs = GetFileAttributesA(szInstallPath);
     if (dwAttribs != -1) {

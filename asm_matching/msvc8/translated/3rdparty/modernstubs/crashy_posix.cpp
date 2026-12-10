@@ -7,7 +7,7 @@
 // to it, AddAttachment records a path (copying the file into the report directory first when
 // asked), Close and the destructor close it. isDebuggerPresent asks the kernel layer. There
 // is no error-reporter process to launch: Fog's POSIX crash path (ErrorManager.cpp,
-// CRASH_FillupCrashTxt) names the report in the log instead.
+// CrashFillupCrashTxt) names the report in the log instead.
 //
 // The report's paths are POSIX paths; an attachment's path arrives Windows-spelled, as the
 // game spells every path, and is mapped by the kernel layer.

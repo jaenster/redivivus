@@ -279,7 +279,7 @@
       "calledFunctions": [
         "BuildPacket0x27Messages",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -315,7 +315,7 @@
         "TEXT_FreeAllMessages",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -413,7 +413,7 @@
       "calledFunctions": [
         "TEXT_SortMessageList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "TEXT_SortMessages",

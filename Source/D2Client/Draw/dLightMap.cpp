@@ -302,7 +302,7 @@ void __fastcall SetRadiusY(D2LightMapStrc * pLightMap, int32_t nValue) {
       nValue = 0x12;
     }
     if (!pLightMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x131);
       exit(-1);
     }
 
@@ -318,7 +318,7 @@ void __fastcall LIGHTMAP_SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter
       nDiameter = 0x12;
     }
     if (!pLightMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
       exit(-1);
     }
     if (nDiameter >= 0x12) {
@@ -342,7 +342,7 @@ void __fastcall LIGHTMAP_SetRadius(D2LightMapStrc * pLightMap, int32_t nDiameter
 // 1.14d mac: 00060a84
 int32_t __fastcall GetRadiusX(D2LightMapStrc * pLightMap) {
     if (!pLightMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
       exit(-1);
     }
 
@@ -356,7 +356,7 @@ int Unreferenced_00474380() {
 // 1.14d mac: 00060ac7
 void __fastcall SetRGB(D2LightMapStrc * pLightMap, uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
     if (!pLightMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x167);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x167);
       exit(-1);
     }
 
@@ -380,7 +380,7 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
       if (pDVar1) {
         if (pDVar1 == pLightMap) {
           if (!pDVar1) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17a);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17a);
             exit(-1);
           }
           if (pPrevLightMap) {
@@ -400,7 +400,7 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
         pPrevLightMap = pDVar1;
         pDVar1 = pDVar1->pPrev;
       } else {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17a);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17a);
         exit(-1);
       }
     } while (true);
@@ -409,13 +409,13 @@ void __fastcall FreeLightMap(D2LightMapStrc * pLightMap) {
 // 1.14d mac: 00060be0
 void __fastcall LIGHTMAP_ValidateAndReset(D2LightMapStrc * pLightMap) {
     if (!pLightMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18d);
       exit(-1);
     } else {
       pLightMap->bFading = 1;
       pLightMap->nRadiusY = 0;
       if (pLightMap->nLightType == 2) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 400);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 400);
         exit(-1);
       }
 
@@ -855,7 +855,7 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
 
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x414);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x414);
       exit(-1);
     }
 
@@ -899,11 +899,11 @@ static void LIGHTMAP_ApplyCollisionOccludedLight(D2LightMapStrc * pLightMap) {
     }
 
     if (pLightMap->bPixelMapReady) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
       exit(-1);
     }
     if (!pLightMap->pPixelMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x455);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x455);
       exit(-1);
     }
 
@@ -937,12 +937,12 @@ static void LIGHTMAP_ApplyLightWithPixelMap(D2LightMapStrc * pLightMap) {
     }
 
     if (!pLightMap->pPixelMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47e);
       exit(-1);
     }
 
     if (!pLightMap->bPixelMapReady) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47f);
       exit(-1);
     }
 
@@ -1187,7 +1187,7 @@ void __fastcall ACTCALLBACKFN(D2RoomStrc * pRoom) {
           pUnit = pLightMap->bServerSideUnit ? UNIT::CUnit::UNITS_FindServerSideUnit(nUnitGUID, pLightMap->eUnitType) : UNIT::CUnit::UNITS_FindClientSideUnit(nUnitGUID, pLightMap->eUnitType);
         }
         if (!pUnit) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x591);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x591);
           exit(-1);
         }
 

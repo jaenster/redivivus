@@ -16,7 +16,7 @@
       "calledFunctions": [
         "FORMS_DestroyD2WinButton",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FORMS_DestroyControl"
       ],
@@ -45,7 +45,7 @@
       "calledFunctions": [
         "D2WINBUTTON_IsPressed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -73,7 +73,7 @@
       "calledFunctions": [
         "D2WINBUTTON_SetPressed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -105,9 +105,9 @@
       "calledFunctions": [
         "D2WINBUTTON_SetTextWithFont",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "D2WinButton",
@@ -147,10 +147,10 @@
       "calledFunctions": [
         "D2WINBUTTON_SetLocalizedTextWithFont",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetLocaleString",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "D2WinButton",
@@ -191,7 +191,7 @@
       "calledFunctions": [
         "D2WINBUTTON_SetBounds",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -235,7 +235,7 @@
       "calledFunctions": [
         "D2WINBUTTON_InvokeClickCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -263,7 +263,7 @@
       "calledFunctions": [
         "D2WINBUTTON_SetImageIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -295,7 +295,7 @@
       "calledFunctions": [
         "D2WINBUTTON_HandleMouseWheel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -329,7 +329,7 @@
       "calledFunctions": [
         "D2WINBUTTON_SetCustomData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -432,7 +432,7 @@
       "calledFunctions": [
         "Draw",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINBUTTON_IsPointInside",
         "memset",
@@ -470,7 +470,7 @@
       "calledFunctions": [
         "Push",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUND_PlaySoundEffect"
       ],
@@ -502,7 +502,7 @@
       "calledFunctions": [
         "Mouse",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -533,7 +533,7 @@
       "calledFunctions": [
         "D2WINBUTTON_HandleHotkey",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -564,7 +564,7 @@
         "AllocClientMemory",
         "memset",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "FORMS_AddControlToGlobalList"
       ],
       "usedTypes": [

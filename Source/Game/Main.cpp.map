@@ -61,7 +61,7 @@
       "namespace": "Game::Main",
       "calledFunctions": [
         "MISC_GetValueFromD2Ini",
-        "SFILE_GetExecutableDirectory",
+        "GetExecutableDirectory",
         "SStrPack",
         "__security_check_cookie"
       ],
@@ -184,7 +184,7 @@
       "calledFunctions": [
         "INI_ParseCommandLineArg",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INI_FindConfigValueIndex",
         "INI_StripDelimiters",
@@ -304,7 +304,7 @@
       "calledFunctions": [
         "ApplicationRunCurrentMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -331,8 +331,8 @@
       "namespace": "Game::Main",
       "calledFunctions": [
         "SystemSurvey_WriteProductLanugageToLocaleFile",
-        "TABLES_GetLangAbbreviation",
-        "SFILE_GetBlizzardAppDataPath",
+        "TablesGetLangAbbreviation",
+        "GetBlizzardAppDataPath",
         "SStrPack",
         "SStrLen",
         "SStrCopy",
@@ -341,7 +341,7 @@
         "fputc",
         "fclose",
         "D2CheckExpansionGame",
-        "SFILE_GetExecutableDirectory",
+        "GetExecutableDirectory",
         "D2FILE_VerifyFileSignature",
         "D2FILE_CreateProcess",
         "__security_check_cookie"
@@ -365,16 +365,16 @@
       "calledFunctions": [
         "ApplicationMain",
         "CrashGame",
-        "SFILE_InitializeFileSystem",
-        "STRUCT_AllocAsyncData",
-        "Return",
-        "NET_SERVER_SentPacketLog_Clear",
+        "InitFileSystem",
+        "AllocAsyncData",
+        "Unknown7",
+        "SentPacketLogClear",
         "MPQ_LoadAllDataMpqFiles",
         "MPQ_LoadAllMediaMpqFiles",
         "MPQ_UnloadAllDataMpqFiles",
         "D2CheckExpansionGame",
         "SystemSurvey_WriteProductLanugageToLocaleFile",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "D2GFX_PreSetupBeforeCreatingWindow",
         "D2GFX_SetPerspective",
         "CreateWindowWithChecks",
@@ -390,7 +390,7 @@
         "SOUND_ShutdownDirectSound",
         "D2GFX_ShutdownSpriteCacheAndWindow",
         "ApplicationRunCurrentMode",
-        "STRUCT_FreeAsyncData",
+        "FreeAsyncData",
         "FreeMCP",
         "IGNORELIST_Shutdown",
         "FreeMemoryPool"
@@ -477,7 +477,7 @@
       "calledFunctions": [
         "CreateRegedit",
         "memset",
-        "SFILE_GetInstallPath",
+        "GetInstallPath",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -641,8 +641,8 @@
       "calledFunctions": [
         "PreInitApplication",
         "SStrPrintf",
-        "FILETOOLS_SetLogFilePathWithoutDateAndExtension2",
-        "ERRORMANAGER_InitErrorManager",
+        "FileToolsSetLogFilePathWithoutDateAndExtension2",
+        "InitErrorManager",
         "SetEvent",
         "D2INIT_CheckCommandLineOrLoadItFromRegistry",
         "CreateRegedit",

@@ -51,7 +51,7 @@ void __fastcall D2WINTEXTBOX_SetTextW(::D2WinTextBox * pTextBox, uint16_t * wszT
 
 BOOL __stdcall D2WINIMAGE_SetCellFileAndHitAreas(::D2WinImage * pImage, DC6 * pDC6, D2WinImageHitArea * pHitAreas) {
     if (pImage->sControl.neD2FormType != FORM_Image) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
       exit(-1);
     }
 
@@ -64,7 +64,7 @@ BOOL __stdcall D2WINIMAGE_SetCellFileAndHitAreas(::D2WinImage * pImage, DC6 * pD
 // The asm stores both arguments to [EAX+0xc]/[EAX+0x10] (004fd0dd/004fd0e0).
 BOOL __stdcall D2WINIMAGE_SetPosition(::D2WinImage * pImage, int32_t nPosX, int32_t nPosY) {
     if (pImage->sControl.neD2FormType != FORM_Image) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
       exit(-1);
     }
 
@@ -88,7 +88,7 @@ BOOL __fastcall FORMS_DestroyD2WinImageEx(D2WinImageEx * pWinImageEx) {
 BOOL __stdcall D2WINIMAGE_SetFrame(::D2WinImage * pImage, int32_t nFrame) {
     int32_t nLine;
     if (pImage->sControl.neD2FormType != FORM_Image) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
       exit(-1);
     }
 
@@ -109,7 +109,7 @@ BOOL __stdcall D2WINIMAGE_SetFrame(::D2WinImage * pImage, int32_t nFrame) {
 // 1.14d mac: 00049754
 BOOL __stdcall D2WINIMAGE_SetDrawModeSolid(::D2WinImage * pImage, DRAWMODE eDrawModeIgnored) {
     if (pImage->sControl.neD2FormType != FORM_Image) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9d);
       exit(-1);
     }
 
@@ -120,7 +120,7 @@ BOOL __stdcall D2WINIMAGE_SetDrawModeSolid(::D2WinImage * pImage, DRAWMODE eDraw
 int __stdcall D2WINIMAGE_GetFrameCount(::D2WinImage * pImage) {
     int32_t nLine;
     if (pImage->sControl.neD2FormType != FORM_Image) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
       exit(-1);
     }
 
@@ -130,7 +130,7 @@ int __stdcall D2WINIMAGE_GetFrameCount(::D2WinImage * pImage) {
 
 BOOL __fastcall Draw(::D2WinImage * pImage) {
     if (pImage->sControl.neD2FormType != FORM_Image) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
       exit(-1);
     }
     if (!(pImage->sControl.dwState & Fog::BitBuffer::gadwBitMasks[2]) || !(pImage->sControl.dwState & Fog::BitBuffer::gadwBitMasks[0])) {
@@ -197,7 +197,7 @@ static void __stdcall D2WinImage_Draw(D2GfxTileRectStrc * pScreenRect, D2GfxTile
 
 BOOL __fastcall Draw(D2WinImageEx * pImageEx) {
     if (pImageEx->sImage.sControl.neD2FormType != FORM_Image) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10f);
       exit(-1);
     }
 
@@ -261,7 +261,7 @@ static inline BOOL D2WINIMAGE_IsPointInHitArea(const D2WinImageHitArea * pHitAre
 BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     ::D2WinImage* pImage = (::D2WinImage*)pControlMsg->pControl;
     if (pImage->sControl.neD2FormType != FORM_Image) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x159);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x159);
       exit(-1);
     }
 

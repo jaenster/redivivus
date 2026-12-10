@@ -97,7 +97,7 @@ int16_t __fastcall GetItemIndexInList(::SGAMEDATA * pGame, D2UnitStrc * pUnit, i
     }
 
     if (nItemIdx >= 0x7fff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x185);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x185);
       exit(-1);
     }
 
@@ -190,7 +190,7 @@ int32_t __fastcall SaveHeader(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
       uint32_t nHand;
       GAME::Clients::GetHotKey(pClient, i, &nSkillId, &nHand, &nItemGUID);
       if (nSkillId >= 0x8000) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
         exit(-1);
       }
 
@@ -577,7 +577,7 @@ int __fastcall MakeSaveFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * p
             uint32_t nSize = pSection - pSaveBuffer;
             *nStartOffset = nSize;
             ((D2SaveFileHeaderStrc*)pSaveBuffer)->nFileSize = nSize;
-            ((D2SaveFileHeaderStrc*)pSaveBuffer)->dwChecksum = Fog::Save::CalculateChecksum(pSaveBuffer, nSize);
+            ((D2SaveFileHeaderStrc*)pSaveBuffer)->dwChecksum = Fog::Save::CalcChecksum(pSaveBuffer, nSize);
             return 0;
           }
         }
@@ -731,7 +731,7 @@ int32_t __fastcall PLAYERSAVE_ParseHeaderAndCreateUnit(::SGAMEDATA * pGame, D2Cl
     uint32_t nFileSize = (uint32_t)((uint8_t*)pHeader - (uint8_t*)pSaveFile);
     uint32_t nFileChecksum = pSaveFile->dwChecksum;
     pSaveFile->dwChecksum = 0;
-    if (Fog::Save::CalculateChecksum((uint8_t*)pSaveFile, nFileSize) != nFileChecksum) {
+    if (Fog::Save::CalcChecksum((uint8_t*)pSaveFile, nFileSize) != nFileChecksum) {
       return 6;
     }
 
@@ -954,7 +954,7 @@ int __fastcall ReadStats(::SGAMEDATA * pGameStrc, D2UnitStrc * pUnit, short * * 
 
     uint8_t* pBitmask = pData;
     pData += nBitmaskBytes;
-    if (pData + 4 * Fog::Save::SAVE_CalculateChecksum(pBitmask, nBitmaskBytes) > (uint8_t*)pEndBuf) {
+    if (pData + 4 * Fog::Save::CalcChecksum2(pBitmask, nBitmaskBytes) > (uint8_t*)pEndBuf) {
       return 0x12;
     }
 

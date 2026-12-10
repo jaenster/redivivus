@@ -34,7 +34,7 @@ static uint16_t * gpUnicodeCodeToMapTable = 0; D2_STATIC_GUARD(gpUnicodeCodeToMa
 namespace D2Lang { namespace Unicode { namespace UNISYS {
 
 // 1.14d mac: 002b9e1c
-int32_t __fastcall STRING_CompareWideStrings(uint16_t * wszText1, uint16_t * wszText2) {
+int32_t __fastcall StringCompareWideStrings(uint16_t * wszText1, uint16_t * wszText2) {
     uint16_t wCurChar = *wszText1;
     while (wCurChar != L'\0' && *wszText2 != L'\0' && wCurChar == *wszText2) {
       uint16_t* pWNext;
@@ -52,7 +52,7 @@ int32_t __fastcall STRING_CompareWideStrings(uint16_t * wszText1, uint16_t * wsz
 }
 
 // 1.14d mac: 002b9e68
-int32_t __fastcall UNICODE_CompareWideStringsN(uint16_t * wszFirst, uint16_t * wszSecond, int32_t nMaxChars) {
+int32_t __fastcall CompareWideStringsN(uint16_t * wszFirst, uint16_t * wszSecond, int32_t nMaxChars) {
     uint16_t wChar2;
     uint16_t wChar1 = *wszFirst;
     if (wChar1) {
@@ -76,7 +76,7 @@ int32_t __fastcall UNICODE_CompareWideStringsN(uint16_t * wszFirst, uint16_t * w
 }
 
 // 1.14d mac: 002b9eac
-int32_t __fastcall UNICODE_CompareWideStringsNoCase(uint16_t * pwszText1, uint16_t * pwszText2) {
+int32_t __fastcall CompareWideStringsNoCase(uint16_t * pwszText1, uint16_t * pwszText2) {
     uint16_t wChar1 = *pwszText1;
     while (wChar1) {
       uint16_t wChar2 = *pwszText2;
@@ -102,7 +102,7 @@ int32_t __fastcall UNICODE_CompareWideStringsNoCase(uint16_t * pwszText1, uint16
 }
 
 // 1.14d mac: 002b9f3a
-int32_t __fastcall UNICODE_CompareWideStringsNNoCase(const UnicodeChar * pwszText1, const UnicodeChar * pwszText2, uint32_t nMaxChars) {
+int32_t __fastcall CompareWideStringsNNoCase(const UnicodeChar * pwszText1, const UnicodeChar * pwszText2, uint32_t nMaxChars) {
     UnicodeChar wUpper1 = pwszText1->toUpper();
     UnicodeChar wUpper2 = pwszText2->toUpper();
     while (pwszText1->wChar && pwszText2->wChar && nMaxChars-- && wUpper1.wChar == wUpper2.wChar) {
@@ -115,7 +115,7 @@ int32_t __fastcall UNICODE_CompareWideStringsNNoCase(const UnicodeChar * pwszTex
     return wUpper1.wChar > wUpper2.wChar;
 }
 
-uint16_t * __fastcall UNICODE_FindWideChar(uint16_t * pThis, int, uint16_t wCharToFind) {
+uint16_t * __fastcall FindWideChar(uint16_t * pThis, int, uint16_t wCharToFind) {
     while (*pThis && *pThis != wCharToFind) {
       pThis++;
     }
@@ -128,7 +128,7 @@ uint16_t * __fastcall UNICODE_FindWideChar(uint16_t * pThis, int, uint16_t wChar
 }
 
 // 1.14d mac: 002ba040
-uint16_t * __fastcall AppendToBuffer(uint16_t * wszText1, uint16_t * wszText2) {
+uint16_t * __fastcall toUnicode(uint16_t * wszText1, uint16_t * wszText2) {
     uint16_t* pwszResult = wszText1;
     while (*pwszResult != L'\0') {
       pwszResult++;
@@ -143,7 +143,7 @@ uint16_t * __fastcall AppendToBuffer(uint16_t * wszText1, uint16_t * wszText2) {
 }
 
 // 1.14d mac: 002ba070
-uint16_t * __fastcall UNICODE_AppendWideStringN(uint16_t * pwszDst, uint16_t * pwszSrc, int32_t nMaxChars) {
+uint16_t * __fastcall AppendWideStringN(uint16_t * pwszDst, uint16_t * pwszSrc, int32_t nMaxChars) {
     uint16_t* pwszCur = pwszDst;
     while (*pwszCur) {
       pwszCur++;
@@ -158,7 +158,7 @@ uint16_t * __fastcall UNICODE_AppendWideStringN(uint16_t * pwszDst, uint16_t * p
 }
 
 // 1.14d mac: 002ba0ba
-uint16_t * __fastcall WSTRING_PutWideCharIntoBuffer(uint16_t * pDestination, uint16_t * wszChar, size_t nSizeMaybe) {
+uint16_t * __fastcall strncpy(uint16_t * pDestination, uint16_t * wszChar, size_t nSizeMaybe) {
     uint16_t* pWritePtr = pDestination;
     while (nSizeMaybe-- && *wszChar) {
       *pWritePtr++ = *wszChar++;
@@ -172,7 +172,7 @@ uint16_t * __fastcall WSTRING_PutWideCharIntoBuffer(uint16_t * pDestination, uin
 }
 
 // 1.14d mac: 002ba10e
-uint16_t * __fastcall STRING_CopyWideString(uint16_t * wDestination, uint16_t * wSource) {
+uint16_t * __fastcall strcpy(uint16_t * wDestination, uint16_t * wSource) {
     uint16_t* pDest = wDestination;
     do {
       *pDest = *wSource;
@@ -182,7 +182,7 @@ uint16_t * __fastcall STRING_CopyWideString(uint16_t * wDestination, uint16_t * 
     return wDestination;
 }
 
-uint16_t * __fastcall UNICODE_FindSubstringNoCase(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
+uint16_t * __fastcall strstri(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
     if (!pwszHaystack || !pwszNeedle) {
       return nullptr;
     }
@@ -242,7 +242,7 @@ found:
 }
 
 // 1.14d mac: 002ba152
-uint16_t * __fastcall UNICODE_FindSubstring(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
+uint16_t * __fastcall strstr(uint16_t * pwszHaystack, uint16_t * pwszNeedle) {
     if (!pwszHaystack || !pwszNeedle) {
       return nullptr;
     }
@@ -300,7 +300,7 @@ static D2_FORCEINLINE void UNICODE_WideCopyInl(uint16_t * pwszDest, const uint16
 }
 
 // 1.14d mac: 002ba1dc
-void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
+void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...) {
     va_list __va;
     va_start(__va, wszFmt);
 #if !defined(_WIN32) && D2_OS_LINUX
@@ -351,7 +351,7 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
 #endif
     do {
       wSpec.wChar = L'\0';
-      uint16_t* pNext = UNICODE_FindSubstring(wszFmt, wszPercent);
+      uint16_t* pNext = strstr(wszFmt, wszPercent);
       if (pNext) {
         pFmtSpecPos = pNext;
         wSpec = *(WideChar*)&pNext[1];
@@ -375,7 +375,7 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
         return;
       }
       if (!pFmtSpecPos) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x10d);
         exit(-1);
       }
 
@@ -390,7 +390,7 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
           } else {
             _ultoa((uint32_t)nArg, szNumBuf, 10);
           }
-          UTF8_ConvertToWideChar(wszNumBuf, szNumBuf, 0xf);
+          D2Lang::toUnicode(wszNumBuf, szNumBuf, 0xf);
           const int nLen = UNICODE_WideLenInl(wszNumBuf);
           if (nLen + nCharCount + 1 >= nMaxChars) {
             return;
@@ -405,7 +405,7 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
           const uint16_t* pwszArg = (const uint16_t*)nArg;
           const int nLen = UNICODE_WideLenInl(pwszArg);
           if (!nLen || nLen + nCharCount + 1 >= nMaxChars) {
-            UNICODE_AppendWideStringN(wszDst, (uint16_t*)pwszArg, nMaxChars - nCharCount - 1);
+            AppendWideStringN(wszDst, (uint16_t*)pwszArg, nMaxChars - nCharCount - 1);
             return;
           }
           UNICODE_WideCopyInl(wszDst, pwszArg);
@@ -424,11 +424,11 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
           break;
 
         case L'\0':
-          STRING_CopyWideString(wszDst, wszPercent);
+          strcpy(wszDst, wszPercent);
           return;
 
         default:
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
           exit(-1);
       }
 
@@ -438,7 +438,7 @@ void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * w
     } while (*wszFmt != L'\0');
 }
 
-int __fastcall Unreferenced_00526d00(uint16_t * pChar) {
+int __fastcall IsLeftToRightChar(uint16_t * pChar) {
     if (!((*pChar < 0x590 || *pChar > 0x5ff) && (*pChar < 0x600 || *pChar > 0x6ff))) {
       return 0;
     }
@@ -447,12 +447,12 @@ int __fastcall Unreferenced_00526d00(uint16_t * pChar) {
 }
 
 // 1.14d mac: 002b78f4
-BOOL __fastcall UNICODE_CheckLineBreakPosition(uint16_t * pWszText, int32_t nPos) {
+BOOL __fastcall CheckLineBreakPosition(uint16_t * pWszText, int32_t nPos) {
     if (!nPos) {
       return 1;
     }
 
-    const int32_t nLangCode = StrTable::strtable::MISC_GetLanguageCode();
+    const int32_t nLangCode = StrTable::strtable::GetLanguageCode();
     if (nLangCode != 6 && (nLangCode <= 7 || nLangCode > 9)) {
       if (pWszText[nPos] < 0x100 && isspace(pWszText[nPos])) {
         return 0;
@@ -474,14 +474,14 @@ BOOL __fastcall UNICODE_CheckLineBreakPosition(uint16_t * pWszText, int32_t nPos
 }
 
 // 1.14d mac: 002b79ee
-uint16_t * __fastcall STRING_ConvertCharToWchar(uint16_t * pwszBuffer, char * pszBuffer, int32_t nSize) {
+uint16_t * __fastcall StringConvertCharToWchar(uint16_t * pwszBuffer, char * pszBuffer, int32_t nSize) {
     uint16_t* pWVar2;
     int nWideLen;
     uint16_t wszBuffer[1024];
     char cTmp;
     char* pszCur;
     int nStrLen;
-    nStrLen = (int)strlen(pszBuffer);
+    nStrLen = (int)::strlen(pszBuffer);
     int nCharsCopied = Storm::Source::SSTR::Utf8ToUTF16((WCHAR*)wszBuffer, 0x3ff, (uint8_t*)pszBuffer, (int)(nStrLen + 1), &nWideLen, nullptr);
     if (nCharsCopied) {
       nWideLen = 0;
@@ -512,7 +512,7 @@ uint16_t * __fastcall STRING_ConvertCharToWchar(uint16_t * pwszBuffer, char * ps
 }
 
 // 1.14d mac: 002b7ac0
-uint16_t * __fastcall STRING_CopyCharToWCharWithSetMaxSize(uint16_t * pDestination, char * szSource, int32_t nSize) {
+uint16_t * __fastcall win2Unicode(uint16_t * pDestination, char * szSource, int32_t nSize) {
     int i;
     for (i = 0; i < nSize && szSource[i]; i++) {
       pDestination[i] = (uint16_t)(uint8_t)szSource[i];
@@ -528,7 +528,7 @@ uint16_t * __fastcall STRING_CopyCharToWCharWithSetMaxSize(uint16_t * pDestinati
 }
 
 // 1.14d mac: 002b7b04
-char * __fastcall UNICODE_WideToMultiByte(char * pszDst, uint16_t * pwszSrc, int32_t nSize) {
+char * __fastcall WideToMultiByte(char * pszDst, uint16_t * pwszSrc, int32_t nSize) {
     char* pszCur = pszDst;
     while (nSize > 1 && *pwszSrc) {
       uint16_t* pwszCur = pwszSrc;
@@ -594,7 +594,7 @@ int __fastcall UNICODE_GetBidiClass(const uint16_t * pChar) {
     return BIDI_NEUTRAL;
 }
 
-bool __fastcall UNICODE_CheckTrailingPunctuation(char * szSourceFile, int, uint16_t * pwChar) {
+bool __fastcall CheckTrailingPunctuation(char * szSourceFile, int, uint16_t * pwChar) {
     uint16_t wszTable[20];
     memset(wszTable, 0, sizeof(wszTable));
     int i;
@@ -607,7 +607,7 @@ bool __fastcall UNICODE_CheckTrailingPunctuation(char * szSourceFile, int, uint1
       wszTable[i] = L'\0';
     }
 
-    int32_t nPunctTableLen = STRING_GetWideStringLength(wszTable);
+    int32_t nPunctTableLen = strlen(wszTable);
     for (int j = 0; j < nPunctTableLen; j++) {
       if (*pwChar == wszTable[j]) {
         return true;
@@ -618,7 +618,7 @@ bool __fastcall UNICODE_CheckTrailingPunctuation(char * szSourceFile, int, uint1
 }
 
 // 1.14d mac: 002b7f00
-static bool UNICODE_CheckLeadingPunctuation(char * pszTable, uint16_t * wszText) {
+static bool sCheckLeadingPunctuation(char * pszTable, uint16_t * wszText) {
     uint16_t wszTable[20];
     memset(wszTable, 0, sizeof(wszTable));
     int i;
@@ -632,8 +632,8 @@ static bool UNICODE_CheckLeadingPunctuation(char * pszTable, uint16_t * wszText)
       wszTable[i] = L'\0';
     }
 
-    int32_t nPunctTableLen = STRING_GetWideStringLength(wszTable);
-    int32_t nWideLen = STRING_GetWideStringLength(wszText);
+    int32_t nPunctTableLen = strlen(wszTable);
+    int32_t nWideLen = strlen(wszText);
     for (int j = 0; j < nPunctTableLen; j++) {
       if (wszText[nWideLen - 1] == wszTable[j]) {
         return true;
@@ -657,12 +657,12 @@ static D2_FORCEINLINE void UNICODE_WidenAsciiInl(uint16_t * pwszDest, const char
 }
 
 // 1.14d mac: 002b7b38
-void __fastcall UNICODE_FormatPossessiveName(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang) {
-    const int32_t nOwnerLen = STRING_GetWideStringLength(wszText2);
-    const int32_t nItemLen = STRING_GetWideStringLength(wszSuffix);
+void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang) {
+    const int32_t nOwnerLen = strlen(wszText2);
+    const int32_t nItemLen = strlen(wszSuffix);
     if (nItemLen + nOwnerLen + 5 > nMaxChars) {
       if (nItemLen < nMaxChars) {
-        STRING_CopyWideString(wszText1, wszSuffix);
+        strcpy(wszText1, wszSuffix);
       }
       return;
     }
@@ -683,72 +683,72 @@ void __fastcall UNICODE_FormatPossessiveName(uint16_t * wszText1, uint16_t * wsz
     switch (nLang) {
       case 0:
       case 0xc:
-        STRING_CopyWideString(wszText1, wszText2);
-        if (UNICODE_CheckLeadingPunctuation("s", wszText2)) {
-          strcpy(szJoiner, "' ");
+        strcpy(wszText1, wszText2);
+        if (sCheckLeadingPunctuation("s", wszText2)) {
+          ::strcpy(szJoiner, "' ");
         } else {
-          strcpy(szJoiner, "'s ");
+          ::strcpy(szJoiner, "'s ");
         }
-        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
-        AppendToBuffer(wszText1, wszJoiner);
-        AppendToBuffer(wszText1, wszSuffix);
+        win2Unicode(wszJoiner, szJoiner, ::strlen(szJoiner));
+        toUnicode(wszText1, wszJoiner);
+        toUnicode(wszText1, wszSuffix);
         break;
 
       case 1:
-        STRING_CopyWideString(wszText1, wszSuffix);
-        strcpy(szJoiner, " de ");
-        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
-        AppendToBuffer(wszText1, wszJoiner);
-        AppendToBuffer(wszText1, wszText2);
+        strcpy(wszText1, wszSuffix);
+        ::strcpy(szJoiner, " de ");
+        win2Unicode(wszJoiner, szJoiner, ::strlen(szJoiner));
+        toUnicode(wszText1, wszJoiner);
+        toUnicode(wszText1, wszText2);
         break;
 
       case 2:
-        STRING_CopyWideString(wszText1, wszText2);
-        if (UNICODE_CheckLeadingPunctuation("sz", wszText2)) {
-          strcpy(szJoiner, "' ");
+        strcpy(wszText1, wszText2);
+        if (sCheckLeadingPunctuation("sz", wszText2)) {
+          ::strcpy(szJoiner, "' ");
         } else {
-          strcpy(szJoiner, "s ");
+          ::strcpy(szJoiner, "s ");
         }
-        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
-        AppendToBuffer(wszText1, wszJoiner);
-        AppendToBuffer(wszText1, wszSuffix);
+        win2Unicode(wszJoiner, szJoiner, ::strlen(szJoiner));
+        toUnicode(wszText1, wszJoiner);
+        toUnicode(wszText1, wszSuffix);
         break;
 
       case 3:
-        STRING_CopyWideString(wszText1, wszSuffix);
-        if (vc8_thiscall(UNICODE_CheckTrailingPunctuation)("aeiou", wszText2)) {
-          strcpy(szJoiner, " d'");
+        strcpy(wszText1, wszSuffix);
+        if (vc8_thiscall(CheckTrailingPunctuation)("aeiou", wszText2)) {
+          ::strcpy(szJoiner, " d'");
         } else {
-          strcpy(szJoiner, " de ");
+          ::strcpy(szJoiner, " de ");
         }
-        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
-        AppendToBuffer(wszText1, wszJoiner);
-        AppendToBuffer(wszText1, wszText2);
+        win2Unicode(wszJoiner, szJoiner, ::strlen(szJoiner));
+        toUnicode(wszText1, wszJoiner);
+        toUnicode(wszText1, wszText2);
         break;
 
       case 5:
-        STRING_CopyWideString(wszText1, wszSuffix);
-        strcpy(szJoiner, " di ");
-        STRING_CopyCharToWCharWithSetMaxSize(wszJoiner, szJoiner, strlen(szJoiner));
-        AppendToBuffer(wszText1, wszJoiner);
-        AppendToBuffer(wszText1, wszText2);
+        strcpy(wszText1, wszSuffix);
+        ::strcpy(szJoiner, " di ");
+        win2Unicode(wszJoiner, szJoiner, ::strlen(szJoiner));
+        toUnicode(wszText1, wszJoiner);
+        toUnicode(wszText1, wszText2);
         break;
 
       case 10: {
         uint16_t wszChar[2];
         char szChar[2];
-        Fog::File::CONTAINER_InitializeBuffer(wszChar, 2, 2, STRING_ZeroOneWCHAR);
-        STRING_CopyWideString(wszText1, wszSuffix);
-        strcpy(szChar, "(");
-        STRING_CopyCharToWCharWithSetMaxSize(wszChar, szChar, 2);
-        AppendToBuffer(wszText1, wszChar);
-        AppendToBuffer(wszText1, wszText2);
-        strcpy(szChar, ")");
-        STRING_CopyCharToWCharWithSetMaxSize(wszChar, szChar, 2);
-        AppendToBuffer(wszText1, wszChar);
-        strcpy(szChar, " ");
-        STRING_CopyCharToWCharWithSetMaxSize(wszChar, szChar, 2);
-        AppendToBuffer(wszText1, wszChar);
+        Fog::File::CONTAINER_InitializeBuffer(wszChar, 2, 2, StringZeroOneWCHAR);
+        strcpy(wszText1, wszSuffix);
+        ::strcpy(szChar, "(");
+        win2Unicode(wszChar, szChar, 2);
+        toUnicode(wszText1, wszChar);
+        toUnicode(wszText1, wszText2);
+        ::strcpy(szChar, ")");
+        win2Unicode(wszChar, szChar, 2);
+        toUnicode(wszText1, wszChar);
+        ::strcpy(szChar, " ");
+        win2Unicode(wszChar, szChar, 2);
+        toUnicode(wszText1, wszChar);
         break;
       }
 
@@ -757,23 +757,23 @@ void __fastcall UNICODE_FormatPossessiveName(uint16_t * wszText1, uint16_t * wsz
         wszChar[0] = L'\0';
         wszChar[1] = L'\0';
         char szChar[2];
-        strcpy(szChar, "(");
+        ::strcpy(szChar, "(");
         UNICODE_WidenAsciiInl(wszChar, szChar, 2);
-        STRING_CopyWideString(wszText1, wszChar);
-        AppendToBuffer(wszText1, wszText2);
-        strcpy(szChar, ")");
+        strcpy(wszText1, wszChar);
+        toUnicode(wszText1, wszText2);
+        ::strcpy(szChar, ")");
         UNICODE_WidenAsciiInl(wszChar, szChar, 2);
-        AppendToBuffer(wszText1, wszChar);
-        strcpy(szChar, " ");
+        toUnicode(wszText1, wszChar);
+        ::strcpy(szChar, " ");
         UNICODE_WidenAsciiInl(wszChar, szChar, 2);
-        AppendToBuffer(wszText1, wszChar);
-        AppendToBuffer(wszText1, wszSuffix);
+        toUnicode(wszText1, wszChar);
+        toUnicode(wszText1, wszSuffix);
         break;
       }
     }
 }
 
-void UNICODE_FreeBuffer(void * pBuffer) {
+void FreeBuffer(void * pBuffer) {
     if (!pBuffer) {
       return;
     }
@@ -781,16 +781,16 @@ void UNICODE_FreeBuffer(void * pBuffer) {
     Storm::Source::SMem::SMemFree(pBuffer, "delete[]", -1, 0);
 }
 
-void UNICODE_AllocBuffer(uint32_t nSize) {
+void AllocBuffer(uint32_t nSize) {
     Storm::Source::SMem::SMemAlloc(nSize, "new[]", -1, 0);
 }
 
-void __fastcall UNICODE_ReadByteRange(void * pThis, int, uint8_t * pByteRange) {
+void __fastcall ReadByteRange(void * pThis, int, uint8_t * pByteRange) {
     ((D2UnicodeKamapEntryStrc*)pThis)->wCode = (uint16_t)*pByteRange;
     ((D2UnicodeKamapEntryStrc*)pThis)->wUnicode = (uint16_t)pByteRange[2];
 }
 
-uint32_t __fastcall UNICODE_CheckByteInRange(void * pThis, int, uint8_t byValue) {
+uint32_t __fastcall CheckByteInRange(void * pThis, int, uint8_t byValue) {
     if (((D2UnicodeKamapRangeStrc*)pThis)->bLow <= byValue && byValue <= ((D2UnicodeKamapRangeStrc*)pThis)->bHigh) {
       return 1;
     }
@@ -798,7 +798,7 @@ uint32_t __fastcall UNICODE_CheckByteInRange(void * pThis, int, uint8_t byValue)
     return 0;
 }
 
-static int32_t __stdcall UNICODE_IsControlChar(uint8_t byChar) {
+static int32_t __stdcall IsControlChar(uint8_t byChar) {
     if (byChar < 0x20) {
       return 0;
     }
@@ -813,7 +813,7 @@ static int32_t __stdcall UNICODE_IsControlChar(uint8_t byChar) {
 }
 
 // 1.14d mac: 002b7fe4
-void __stdcall UNICODE_FreeKamapTables() {
+void __stdcall unloadSysMap() {
     if (g_pUnicodeKamapTable) {
       Storm::Source::SMem::SMemFree(g_pUnicodeKamapTable, "delete[]", -1, 0);
       g_pUnicodeKamapTable = 0;
@@ -830,7 +830,7 @@ void __stdcall UNICODE_FreeKamapTables() {
     gpUnicodeCodeToMapTable = 0;
 }
 
-// D2Lang's operator new[] is SMemAlloc with "new[]" (UNICODE_AllocBuffer). The tables below are
+// D2Lang's operator new[] is SMemAlloc with "new[]" (AllocBuffer). The tables below are
 // written `new (D2LANG_NEW_ARRAY) T[n]` so VC8 emits the checked count multiply (mul/seto/or) the
 // original's array news have.
 }}} // namespace D2Lang::Unicode::UNISYS
@@ -846,9 +846,9 @@ namespace D2Lang { namespace Unicode { namespace UNISYS {
 
 // @sourcefile .\Unicode\UNISYS.CPP
 // 1.14d mac: 002b804a
-BOOL __fastcall UNICODE_LoadKamapFile(D2PoolManagerStrc * pMemory, char * szFilename) {
+BOOL __fastcall loadSysMap(D2PoolManagerStrc * pMemory, char * szFilename) {
     // Static local variables (originally global data)
-    static uint8_t szUnicodeKamapVersion[40] = {0}; D2_STATIC_GUARD(szUnicodeKamapVersion, "D2Lang::Unicode::UNISYS::UNICODE_LoadKamapFile::szUnicodeKamapVersion");
+    static uint8_t szUnicodeKamapVersion[40] = {0}; D2_STATIC_GUARD(szUnicodeKamapVersion, "D2Lang::Unicode::UNISYS::loadSysMap::szUnicodeKamapVersion");
 
     char szVersionBuf[40];
     uint8_t* pFileData = (uint8_t*)D2Hell::D2FILE_AllocAndLoadD2File(pMemory, szFilename, nullptr, ".\\Unicode\\UNISYS.CPP", 0x61);
@@ -873,7 +873,7 @@ BOOL __fastcall UNICODE_LoadKamapFile(D2PoolManagerStrc * pMemory, char * szFile
       }
     } while (!bFoundMarker);
 
-    strncpy(szVersionBuf, (char*)pCursor, nVersionLen + 1);
+    ::strncpy(szVersionBuf, (char*)pCursor, nVersionLen + 1);
     szVersionBuf[nVersionLen + 1] = '\0';
     strtok(szVersionBuf, "\n");
 
@@ -929,12 +929,12 @@ BOOL __fastcall UNICODE_LoadKamapFile(D2PoolManagerStrc * pMemory, char * szFile
 
     gnUnicodeKamapEntryCount = *pnEntryCount;
     gnUnicodeKamapGroupCount = *pnGroupCount;
-    strcpy((char*)szUnicodeKamapVersion, szVersionBuf);
+    ::strcpy((char*)szUnicodeKamapVersion, szVersionBuf);
     D2_FREE_AT(pFileData, ".\\Unicode\\UNISYS.CPP", 0xbe);
     return 1;
 }
 
-static uint32_t UNICODE_MapCharacterToCode(uint16_t wChar) {
+static uint32_t MapCharacterToCode(uint16_t wChar) {
     if (wChar < 0x20) {
       return wChar;
     }
@@ -968,20 +968,20 @@ static uint32_t UNICODE_MapCharacterToCode(uint16_t wChar) {
     return gpUnicodeKamapToCodeTable[gpUnicodeCodeToMapTable[nIndex]].wUnicode;
 }
 
-int UNICODE_CompareKamapEntry(LPCVOID pKey, LPCVOID pEntry) {
+int CompareKamapEntry(LPCVOID pKey, LPCVOID pEntry) {
     return (uint32_t)((const D2UnicodeKamapEntryStrc*)pKey)->wUnicode - (uint32_t)((const D2UnicodeKamapEntryStrc*)pEntry)->wUnicode;
 }
 
 // The 4-byte search key sits in the slot the prologue's PUSH ECX reserves; only its high word (wChar) is
-// set and read - UNICODE_CompareKamapEntry compares the word at +2.
-static inline int32_t UNICODE_BinarySearchKamap(uint16_t wChar) {
+// set and read - CompareKamapEntry compares the word at +2.
+static inline int32_t sBinarySearchKamap(uint16_t wChar) {
     uint16_t aSearchKey[2];
     if (wChar < 0x20) {
       return wChar;
     }
 
     aSearchKey[1] = wChar;
-    uint16_t* pFoundEntry = (uint16_t*)bsearch(aSearchKey, gpUnicodeKamapToCodeTable, (uint32_t)gnUnicodeKamapEntryCount, 4, UNICODE_CompareKamapEntry);
+    uint16_t* pFoundEntry = (uint16_t*)bsearch(aSearchKey, gpUnicodeKamapToCodeTable, (uint32_t)gnUnicodeKamapEntryCount, 4, CompareKamapEntry);
     if (!pFoundEntry) {
       return -1;
     }
@@ -989,16 +989,16 @@ static inline int32_t UNICODE_BinarySearchKamap(uint16_t wChar) {
     return *pFoundEntry;
 }
 
-uint16_t * __fastcall UNICODE_ConvertMultiByteToWide(uint16_t * wszText, uint8_t * szSource, int32_t nSize) {
+uint16_t * __fastcall ConvertMultiByteToWide(uint16_t * wszText, uint8_t * szSource, int32_t nSize) {
     if (!gpUnicodeCodeToMapTable) {
-      return STRING_CopyCharToWCharWithSetMaxSize(wszText, (char*)szSource, nSize);
+      return win2Unicode(wszText, (char*)szSource, nSize);
     }
 
     int i = 0;
     while (i < nSize && *szSource) {
       uint8_t byChar = *szSource;
       uint16_t wChar;
-      if (UNICODE_IsControlChar(byChar)) {
+      if (IsControlChar(byChar)) {
         wChar = (uint16_t)(byChar << 8 | szSource[1]);
         szSource += sizeof(wChar);
       } else {
@@ -1006,7 +1006,7 @@ uint16_t * __fastcall UNICODE_ConvertMultiByteToWide(uint16_t * wszText, uint8_t
         szSource++;
       }
 
-      int32_t nCode = UNICODE_MapCharacterToCode(wChar);
+      int32_t nCode = MapCharacterToCode(wChar);
       if (nCode < 0) {
         i--;
       } else {
@@ -1023,17 +1023,17 @@ uint16_t * __fastcall UNICODE_ConvertMultiByteToWide(uint16_t * wszText, uint8_t
     return wszText;
 }
 
-char * __fastcall UNICODE_ConvertWideToMultiByte(char * szDest, uint16_t * wszSource, int32_t nSize) {
+char * __fastcall ConvertWideToMultiByte(char * szDest, uint16_t * wszSource, int32_t nSize) {
     if (!gpUnicodeKamapToCodeTable) {
-      return UNICODE_WideToMultiByte(szDest, wszSource, nSize);
+      return WideToMultiByte(szDest, wszSource, nSize);
     }
 
     int i = 0;
     while (i < nSize && *wszSource) {
-      int32_t nCode = UNICODE_BinarySearchKamap(*wszSource);
+      int32_t nCode = sBinarySearchKamap(*wszSource);
       if (nCode >= 0) {
         uint16_t wChar = (uint16_t)nCode;
-        if (wChar & 0xff00 || UNICODE_IsControlChar((uint8_t)wChar)) {
+        if (wChar & 0xff00 || IsControlChar((uint8_t)wChar)) {
           szDest[i] = (char)(wChar >> 8);
           i++;
         }
@@ -1052,9 +1052,9 @@ char * __fastcall UNICODE_ConvertWideToMultiByte(char * szDest, uint16_t * wszSo
     return szDest;
 }
 
-int32_t __fastcall UNICODE_GetMultiByteLength(uint16_t * wszText, int32_t nMaxChars) {
+int32_t __fastcall GetMultiByteLength(uint16_t * wszText, int32_t nMaxChars) {
     if (!gpUnicodeKamapToCodeTable) {
-      return STRING_GetWideStringLength(wszText);
+      return strlen(wszText);
     }
 
     int32_t nByteLen = 0;
@@ -1063,10 +1063,10 @@ int32_t __fastcall UNICODE_GetMultiByteLength(uint16_t * wszText, int32_t nMaxCh
         break;
       }
 
-      int32_t nCode = UNICODE_BinarySearchKamap(wszText[i]);
+      int32_t nCode = sBinarySearchKamap(wszText[i]);
       if (nCode >= 0) {
         uint16_t wChar = (uint16_t)nCode;
-        if (wChar & 0xff00 || UNICODE_IsControlChar((uint8_t)wChar)) {
+        if (wChar & 0xff00 || IsControlChar((uint8_t)wChar)) {
           nByteLen += 2;
         } else {
           nByteLen++;
@@ -1078,9 +1078,9 @@ int32_t __fastcall UNICODE_GetMultiByteLength(uint16_t * wszText, int32_t nMaxCh
 }
 
 // 1.14d mac: 002b8358
-int32_t __fastcall UNICODE_GetWideCharCount(char * szText, int32_t szSourceFile) {
+int32_t __fastcall unicodeWidth(char * szText, int32_t szSourceFile) {
     if (!gpUnicodeCodeToMapTable) {
-      return (int32_t)strlen(szText);
+      return (int32_t)::strlen(szText);
     }
 
     int nCount = 0;
@@ -1089,7 +1089,7 @@ int32_t __fastcall UNICODE_GetWideCharCount(char * szText, int32_t szSourceFile)
         break;
       }
 
-      if (UNICODE_IsControlChar(szText[i])) {
+      if (IsControlChar(szText[i])) {
         i += 2;
       } else {
         i++;
@@ -1099,6 +1099,6 @@ int32_t __fastcall UNICODE_GetWideCharCount(char * szText, int32_t szSourceFile)
     return nCount;
 }
 
-static void * keep_00527b00 = (0 ? (UNICODE_BinarySearchKamap(*(uint16_t *)0), (void *)0) : (void *)0);
+static void * keep_00527b00 = (0 ? (sBinarySearchKamap(*(uint16_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Lang::Unicode::UNISYS

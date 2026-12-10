@@ -84,7 +84,7 @@ addr	class	win_addr	evidence
 0006af14	shared-unpaired	004db140	GFXUTIL_GetCofDrawOrder: same scan, returns byte +4 else 5; win name DrawOrder, used as draw mode in GFX_DrawUnitComponents
 0006af92	shared-unpaired	004db1c0	GFXUTIL_SetGfxInfoComponent: writes GfxInfo->flags[mode*2]=val via GetGfxInfo; same signature (pUnit,mode,val)
 0006d30e	shared-unpaired	00473770	WEATHER_GetCurrentLevelWeatherFlags: win returns LEVEL_CanHaveMud(level of player room) = mac returned mud flag
-0006d387	shared-unpaired	00473f50	WeatherEffects: win per-frame fn: can-rain/mud flags, FOG_InitDataArray clears, WEATHER_UpdateParticles/UpdateParticleCount/Splashes/Bubbles; mac inlined those
+0006d387	shared-unpaired	00473f50	WeatherEffects: win per-frame fn: can-rain/mud flags, InitDataArray clears, WEATHER_UpdateParticles/UpdateParticleCount/Splashes/Bubbles; mac inlined those
 0006d8f8	shared-unpaired	00473910	DRAW_Overlay_Weather: win DRAW_Overlay_Weather = lightning flash + DrawParticles (00473470, inlined in mac); mac only caller is ViewDraw2
 0006e0b7	compiler		5-byte unnamed body with no callers: jump-island/stub shape
 0006e4c4	shared-unpaired	00472590	WEATHER_SetEnabledState (flag clears + reset on change)
@@ -652,10 +652,10 @@ addr	class	win_addr	evidence
 002779c2	shared-unpaired	0055b720	Win PLAYERLIST_SetHostileDelay at 0055b720 has the same name and args (unit, unit2, delay) and stamps a tick count
 0027b570	compiler	006caf60	StaticInit_gnSeedCounter: seed counter set from GetTickCount (static initialiser table entry on the Mac)
 00284da0	shared-unpaired	005718c0	win UnitQueuePacket0x9E inlines the same message list append (pMsgFirst, pMsgLast)
-002b7f94	shared-unpaired	00526d30	Windows calls the CRT isspace inline (UNISYS.cpp UNICODE_CheckLineBreakPosition and D2WinFont); the Mac keeps a wide-char wrapper over __maskrune
-002b8570	shared-unpaired	005262a0	win UTF8_GetStringLength: same table driven UTF-8 decoder count
+002b7f94	shared-unpaired	00526d30	Windows calls the CRT isspace inline (UNISYS.cpp CheckLineBreakPosition and D2WinFont); the Mac keeps a wide-char wrapper over __maskrune
+002b8570	shared-unpaired	005262a0	win Utf8GetStringLength: same table driven UTF-8 decoder count
 002b9950	compiler		returns 0, no body; placeholder stub
-002b9add	shared-unpaired	00525350	Win STRTABLE_FormatNumber at 00525350 has the same name and args (dest, number, max length); win body 319 bytes vs Mac 365
+002b9add	shared-unpaired	00525350	Win FormatNumber at 00525350 has the same name and args (dest, number, max length); win body 319 bytes vs Mac 365
 002ba4fc	shared-unpaired	0043b7a0	same-name Windows function 0043b7a0 (LAUNCHER_InitNetworkLobbyQueue); was: Mac body, no Windows twin per decompile; inits gpBNetCallbacks via Bnclient::BNCLIENT_GetCallbacks
 002ba568	shared-unpaired	0043b810	LAUNCHER_SetBusyFlag: sets the busy flag (passed by UIMENU_ConnectinToBattleNetWitProgressDots)
 002ba5e9	shared-unpaired	0043b890	same BNet pump body (pfnWaitForLogonResponse, IsSocketConnected, MAINMENU_GetGlobalValue2); win LAUNCHER_PollBNConnectionPump
@@ -731,24 +731,24 @@ addr	class	win_addr	evidence
 002e9ee5	shared-unpaired	00516830	SOUNDSMP_CalculateVolumeAndPan: distance to volume and pan
 002ea0da	mac-only		frees sound-sample list heads via SOUND_sD2SoundSmp_Free; no verified win twin
 002ed89d	shared-unpaired	006bc3a0	ReceiveLoopCallback: socket receive framing loop (D2QSSocket.cpp neighbours tagged)
-002edfed	shared-unpaired	006bcc90	FOG_GetDataArrayEntryOrHalt: halting wrapper around the handle lookup
-002ee03b	shared-unpaired	006bcc10	FOG_GetDataArrayEntry: index and serial check of a handle
+002edfed	shared-unpaired	006bcc90	GetDataArrayEntryOrHalt: halting wrapper around the handle lookup
+002ee03b	shared-unpaired	006bcc10	GetDataArrayEntry: index and serial check of a handle
 002eed78	mac-only		Calls Gestalt (Mac OS query) and sets up Mac product/OS info at init; Gestalt is a Mac-only API
 002ef085	mac-only		returns its own frame pointer for fp_fatal messages; the Windows build inlines GetInstructionPointer at each site, so no Windows function stands for it; ported in Fog/Src/ErrorManager.cpp
 002ef339	shared-unpaired	00407ff0	win GetErrorState returns g_dwErrorState, the flag the Mac body reads at 00552f54 (CheckErrorDuringError)
 002ef34b	mac-only		body only returns 1; no caller, no code reference
 002ef3cd	mac-only		body returns 0; no caller, no code reference
-002ef740	mac-only		exe directory plus trailing backslash via SFILE_GetExecutableDirectory; win twin not verified
+002ef740	mac-only		exe directory plus trailing backslash via GetExecutableDirectory; win twin not verified
 002ef76c	mac-only		install path plus Save directory with SafeCreateDirectoryTree; win twin not verified
 002ef904	mac-only		gamma and contrast ramp using libm _pow; pure math, win twin not verified
 002efad4	shared-unpaired	00410540	StartLogWriterThread: creates the log writer thread and initialises its state
-002efde7	shared-unpaired	0040f000	FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder: same job, the Mac directory is the executable dir plus logs
+002efde7	shared-unpaired	0040f000	FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder: same job, the Mac directory is the executable dir plus logs
 002f0f4a	shared-unpaired	0040fd90	TeardownListFull: RemoveAllListNodes then unlink the list head link
 002f0ff4	shared-unpaired	0040fbb0	InsertListNode: unlink if linked, relink beside the target by mode 1 or 2
 002f10a8	shared-unpaired		TLink::NextLink helper (low bit terminator, else add offset); called from FUN_002f0ff4 and list code; VC inlines it there
 002f10de	shared-unpaired	0040fd00	RemoveAllListNodes: unlink the head node until the list is empty
 002f1130	compiler		Static initialiser: two critical sections, empty list head, atexit registrations of destructors
-002f1443	shared-unpaired	006bcde0	same-name Windows function 006bcde0 (TXT_GetLinesCountFromBinFieldExcel); was: returns dword at offset 8 of BinField object; accessor, no verified win twin
+002f1443	shared-unpaired	006bcde0	same-name Windows function 006bcde0 (GetLinesCountFromBinFieldExcel); was: returns dword at offset 8 of BinField object; accessor, no verified win twin
 002f2675	mac-only		walks 20-byte records until a zero first field when count nonzero; no verified win twin
 002f268e	mac-only		walks 8-byte entries until zero first field; no verified win twin
 002f27cd	mac-only		link-table code lookup with space-to-NUL copy; no verified win twin

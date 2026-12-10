@@ -181,7 +181,7 @@
       "calledFunctions": [
         "GLTEXCACHE_AllocateNode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -212,7 +212,7 @@
         "GLTEXCACHE_RemoveNodeByIndex",
         "GLTEXCACHE_AppendNodeToTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

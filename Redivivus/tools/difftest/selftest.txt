@@ -4,6 +4,6 @@
 # not comparing what it claims to.
 00410b10 vs 00410b50  SetBitAtOffset vs UnsetBitAtOffset
 00410b50 vs 00410b70  UnsetBitAtOffset vs XorBitAtOffset
-00410c40 vs 00410d90  BITBUF_OrBuffers vs BITBUF_XorBuffers
+00410c40 vs 00410d90  OrBuffers vs XorBuffers
 00526540 vs 00526610  CompareWideStringsN vs CompareWideStringsNNoCase
 00643400 vs 00643340  OrthToIsoCoordsDiv32 vs OrthToIsoCoordsDiv160

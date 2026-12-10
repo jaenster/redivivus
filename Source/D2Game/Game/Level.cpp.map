@@ -16,7 +16,7 @@
       "calledFunctions": [
         "DispatchUnitUpdate",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CLIENTS_GetControlUnit",
         "SERVER_SendInitUnitPacket",
@@ -58,7 +58,7 @@
       "calledFunctions": [
         "SendRoomUnitUpdates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DispatchUnitUpdate"
       ],
@@ -99,7 +99,7 @@
         "SendAdjacentRoomUpdates",
         "GetAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList",
         "SendRoomUnitUpdates"
@@ -144,7 +144,7 @@
         "GetDrlgDeleteFromRoom",
         "NET_D2GS_SERVER_Send_0x0A_REMOVEUNIT",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -189,7 +189,7 @@
         "CLIENTS_GetControlUnit",
         "SERVER_SendInitUnitPacket",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -237,7 +237,7 @@
         "DRLGROOM_GetLevelIdFromRoom",
         "NET_D2GS_SERVER_Send_0x08_REMOVEROOM",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -279,7 +279,7 @@
       "calledFunctions": [
         "CLIENT_RemoveFromAdjacentRooms",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList",
         "DRLGROOM_RemoveClientFromRoom"
@@ -411,7 +411,7 @@
         "GetXPosFromDynamicPathUnit",
         "PETS_ManagePetsByType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -461,7 +461,7 @@
         "GetActNoFromLevelNumber",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_GetRoom",
         "DRLGROOM_GetLevelIdFromRoom",
@@ -606,7 +606,7 @@
       "calledFunctions": [
         "LEVEL_CountRoomsInAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetRoomFromAct"
       ],

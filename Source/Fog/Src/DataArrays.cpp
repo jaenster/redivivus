@@ -22,7 +22,7 @@ namespace Fog::Src::DataArrays {
 
 // @sourcefile .\Src\DataArrays.cpp
 // 1.14d mac: 002edd12
-D2DataArrayStrc * __fastcall FOG_CreateDataArray(char * pszName, int numObjects, int nObjectSize) {
+D2DataArrayStrc * __fastcall CreateDataArray(char * pszName, int numObjects, int nObjectSize) {
     D2DataArrayStrc* local_EAX_31 = (D2DataArrayStrc*)D2_ALLOC_AT(numObjects * nObjectSize + sizeof(D2DataArrayStrc), ".\\Src\\DataArrays.cpp", 0x34);
     if (local_EAX_31) {
       memset(local_EAX_31, 0, sizeof(D2DataArrayStrc));
@@ -44,9 +44,9 @@ void __fastcall FreeWeatherPointer(void * pDataArray) {
 }
 
 // 1.14d mac: 002ede0e
-void __fastcall FOG_InitDataArray(D2DataArrayStrc * pDataArray) {
+void __fastcall InitDataArray(D2DataArrayStrc * pDataArray) {
     if (!pDataArray->bInitialized) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x68);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x68);
       exit(-1);
     }
 
@@ -60,10 +60,10 @@ void __fastcall FOG_InitDataArray(D2DataArrayStrc * pDataArray) {
 }
 
 // 1.14d mac: 002ede99
-uint32_t __fastcall FOG_GetMissileField(D2DataArrayStrc * pMissilesTxt) {
+uint32_t __fastcall GetMissileField(D2DataArrayStrc * pMissilesTxt) {
     uint32_t nMissileSlot = -1;
     if (!pMissilesTxt->bInitialized) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x87);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x87);
       exit(-1);
     }
 
@@ -100,16 +100,16 @@ uint32_t __fastcall FOG_GetMissileField(D2DataArrayStrc * pMissilesTxt) {
 // Returns the entry of pDataArray addressed by nHandle (high word = slot index, low word = the entry's 16-bit id; low word 0 matches any), or NULL for handle -1, an empty slot or an id mismatch. Halts (lines 219/222) on an index outside numObjects or an uninitialised array.
 // Provenance: asm 006bcc10..006bcc83 (+0x100 numObjects, +0x108 bInitialized, pData + index * nObjectSize); the argument is a D2DataArrayStrc.
 // 1.14d mac: 002ee03b
-short * __fastcall FOG_GetDataArrayEntry(D2DataArrayStrc * pDataArray, int nHandle) {
+short * __fastcall GetDataArrayEntry(D2DataArrayStrc * pDataArray, int nHandle) {
     short* pEntry = nullptr;
     if (nHandle != -1) {
     short nSlotIndex = (short)(nHandle >> 0x10);
     if (nSlotIndex < 0 || nSlotIndex >= pDataArray->numObjects) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xdb);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xdb);
       exit(-1);
     }
     if (!pDataArray->bInitialized) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xde);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     }
 
@@ -122,13 +122,13 @@ short * __fastcall FOG_GetDataArrayEntry(D2DataArrayStrc * pDataArray, int nHand
     return pEntry;
 }
 
-// Returns FOG_GetDataArrayEntry(pDataArray, nHandle); halts (line 253) when that returns NULL.
+// Returns GetDataArrayEntry(pDataArray, nHandle); halts (line 253) when that returns NULL.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 // 1.14d mac: 002edfed
-short * __fastcall FOG_GetDataArrayEntryOrHalt(D2DataArrayStrc * pDataArray, int nHandle) {
-    short int* pEntry = FOG_GetDataArrayEntry(pDataArray, nHandle);
+short * __fastcall GetDataArrayEntryOrHalt(D2DataArrayStrc * pDataArray, int nHandle) {
+    short int* pEntry = GetDataArrayEntry(pDataArray, nHandle);
     if (!pEntry) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xfd);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xfd);
       exit(-1);
     }
 
@@ -136,15 +136,15 @@ short * __fastcall FOG_GetDataArrayEntryOrHalt(D2DataArrayStrc * pDataArray, int
 }
 
 // 1.14d mac: 002eddf8
-void __fastcall FOG_CloseDataArray(D2DataArrayStrc * pDataArray) {
+void __fastcall CloseDataArray(D2DataArrayStrc * pDataArray) {
     pDataArray->bInitialized = 1;
-    FOG_InitDataArray(pDataArray);
+    InitDataArray(pDataArray);
 }
 
-void __fastcall FOG_ArrayFreeAtIndex(D2DataArrayStrc * pDataArray, int nHandle) {
-    short int* pArrayEntry = FOG_GetDataArrayEntry(pDataArray, nHandle);
+void __fastcall ArrayFreeAtIndex(D2DataArrayStrc * pDataArray, int nHandle) {
+    short int* pArrayEntry = GetDataArrayEntry(pDataArray, nHandle);
     if (!pArrayEntry) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xfd);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xfd);
       exit(-1);
     }
 
@@ -164,19 +164,19 @@ void __fastcall FOG_ArrayFreeAtIndex(D2DataArrayStrc * pDataArray, int nHandle) 
     pDataArray->nUsedCount--;
 }
 
-void __fastcall FOG_FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fParam, int nElementSize, int nCount, int nMaxValue) {
+void __fastcall FillArrayWithRandomInts(int nArrayOffset, uint32_t * pArrayData, double fParam, int nElementSize, int nCount, int nMaxValue) {
     if (nElementSize != 1 && nElementSize != 2 && nElementSize != 4) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xe);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xe);
       exit(-1);
     }
 
     if (nArrayOffset < 0) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xf);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xf);
       exit(-1);
     }
 
     if (!(fParam >= 0.0 && fParam <= 100.0)) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x10);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x10);
       exit(-1);
     }
 

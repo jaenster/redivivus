@@ -39,11 +39,11 @@
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
         "BeginAsyncReadForClient",
-        "CloseRemoteConnection",
+        "QSrvCloseRemoteConnection",
         "RemoveClientAndClearLog",
         "IncrementClientRefCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -63,7 +63,7 @@
       ]
     },
     {
-      "name": "NET_QServerClientPacket_CreateStructAndCopyBytesThere",
+      "name": "QServerClientPacketCreateStructAndCopyBytesThere",
       "address": "006c23b0",
       "lines": [
         {
@@ -73,7 +73,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
-        "NET_QServerClientPacket_CreateStructAndCopyBytesThere",
+        "QServerClientPacketCreateStructAndCopyBytesThere",
         "AllocClientMemory",
         "memcpy"
       ],
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "AcceptConnection",
+      "name": "sQSNTAccept",
       "address": "006c2420",
       "lines": [
         {
@@ -108,21 +108,21 @@
       ],
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
-        "AcceptConnection",
+        "sQSNTAccept",
         "memset",
         "WSAGetLastError",
-        "HACKL_CheckAndResetHacklistEntry",
+        "HacklCheckAndResetHacklistEntry",
         "IsPerIpLimitReached",
-        "CheckIfPlayerIsBannedByAddress",
+        "QSBanByAddr",
         "CheckIpConnectionRate",
         "MatchesGameTokenFilter",
         "BanIpAddress",
         "LOGMANAGER_TraceToModuleLog",
-        "closeSocket",
-        "AddClient",
+        "CloseSocket",
+        "QSrvAddClient",
         "SMemZero",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "BeginAsyncReadForClient"
       ],
@@ -167,10 +167,10 @@
         "BeginAsyncWriteForClient",
         "IncrementClientRefCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RemoveClientAndClearLog",
-        "CloseRemoteConnection"
+        "QSrvCloseRemoteConnection"
       ],
       "usedTypes": [
         "D2QServerClientConnectionStrc",
@@ -224,13 +224,13 @@
       ],
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
-        "AcceptConnection",
+        "sQSNTAccept",
         "AcceptThreadMain",
         "FreeClientMemory",
         "GetTickCount",
         "SweepExpiredHackEntries",
         "_NullSub",
-        "StubHook2",
+        "UnregisterThread",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -262,11 +262,11 @@
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
         "SendToClientLocal",
-        "LOGMGR_GetHighResolutionTime",
-        "CloseRemoteConnection",
+        "LogMgrGetHighResolutionTime",
+        "QSrvCloseRemoteConnection",
         "RemoveClientAndClearLog",
         "WSAGetLastError",
-        "NET_QServerClientPacket_CreateStructAndCopyBytesThere",
+        "QServerClientPacketCreateStructAndCopyBytesThere",
         "BeginAsyncWriteForClient"
       ],
       "usedTypes": [
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "PumpIoCompletionQueueForWorker",
+      "name": "NTRdQ",
       "address": "006c2d70",
       "lines": [
         {
@@ -305,21 +305,21 @@
       ],
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
-        "PumpIoCompletionQueueForWorker",
+        "NTRdQ",
         "GetTickCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "QSERVER_LOG",
-        "CloseRemoteConnection",
+        "QServerLog",
+        "QSrvCloseRemoteConnection",
         "FreeClientMemory",
         "BeginAsyncWriteForClient",
-        "LOGMGR_GetHighResolutionTime",
-        "RecvForClient",
+        "LogMgrGetHighResolutionTime",
+        "QSrvProcessMsg",
         "BeginAsyncReadForClient",
         "RemoveClientAndClearLog",
         "FindClientByClientId",
-        "_NullSubTrace"
+        "TraceError"
       ],
       "usedTypes": [
         "CRITICAL_SECTION",
@@ -358,10 +358,10 @@
       "calledFunctions": [
         "IoWorkerThreadMain",
         "FreeClientMemory",
-        "PumpIoCompletionQueueForWorker",
-        "StubHook2",
+        "NTRdQ",
+        "UnregisterThread",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -387,7 +387,7 @@
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
         "PumpIoCompletionQueues",
-        "PumpIoCompletionQueueForWorker"
+        "NTRdQ"
       ],
       "usedTypes": [
         "D2QServerStrc",
@@ -406,7 +406,7 @@
       ]
     },
     {
-      "name": "StartListening",
+      "name": "QSNTInit",
       "address": "006c3120",
       "lines": [
         {
@@ -416,16 +416,16 @@
       ],
       "namespace": "Fog::Src::QServer::QServerNT",
       "calledFunctions": [
-        "StartListening",
+        "QSNTInit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "WSAGetLastError",
         "LOGFILE_WriteStringToFile",
         "__security_check_cookie",
         "AllocClientMemory",
-        "StubHook1",
-        "closeSocket"
+        "RegisterThread",
+        "CloseSocket"
       ],
       "usedTypes": [
         "D2QServerStrc",
@@ -461,7 +461,7 @@
       "calledFunctions": [
         "CreateSocketLocal",
         "__security_check_cookie",
-        "StartListening"
+        "QSNTInit"
       ],
       "usedTypes": [
         "D2QServerStrc",

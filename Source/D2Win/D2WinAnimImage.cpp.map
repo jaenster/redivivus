@@ -41,7 +41,7 @@
       "calledFunctions": [
         "D2WINANIMIMAGE_GetCurrentState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -69,7 +69,7 @@
       "calledFunctions": [
         "D2WINANIMIMAGE_TryAdvanceToPlaying",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount"
       ],
@@ -98,7 +98,7 @@
       "calledFunctions": [
         "D2WINANIMIMAGE_HitTest",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "CELCMP_GetDC6BlockFromGfxData",
@@ -136,7 +136,7 @@
       "calledFunctions": [
         "D2WINANIMIMAGE_UpdateFrame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINANIMIMAGE_HitTest",
         "IMAGE_GetFramesCount",
@@ -171,7 +171,7 @@
       "calledFunctions": [
         "Draw",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "D2WINANIMIMAGE_UpdateFrame",
@@ -214,7 +214,7 @@
       "calledFunctions": [
         "Push",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount"
       ],
@@ -244,7 +244,7 @@
       "calledFunctions": [
         "D2WINANIMIMAGE_SetAnimate",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

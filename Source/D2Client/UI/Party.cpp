@@ -201,7 +201,7 @@ static void __fastcall UI_DrawPartyMemberName(char * szPlayerName, int32_t nScre
       wszName[i] = L'\0';
     }
 
-    D2Lang::UTF8_ConvertToWideChar(wszName, szPlayerName, 100);
+    D2Lang::toUnicode(wszName, szPlayerName, 100);
     uint16_t* pTruncate;
     pTruncate = wszName + 99;
     memcpy(szEllipsisUtf8, "...", 4);
@@ -237,8 +237,8 @@ static void __fastcall UI_DrawPartyMemberName(char * szPlayerName, int32_t nScre
       }
     }
 
-    D2Lang::UTF8_ConvertToWideChar(wszEllipsis, szEllipsisUtf8, 5);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszName, wszEllipsis);
+    D2Lang::toUnicode(wszEllipsis, szEllipsisUtf8, 5);
+    D2Lang::Unicode::UNISYS::toUnicode(wszName, wszEllipsis);
     draw_name:
     D2Win::Src::D2WinFont::DRAW_text(wszName, Inv::gnPanelOffsetX + 0x24, nScreenY - Inv::gnPanelOffsetY - 2, nColor, 0);
 }
@@ -342,7 +342,7 @@ void __stdcall UI_DrawPlayerNameInParty() {
     }
 
     int nLen2 = (int)strlen(pszName);
-    int32_t nLen = D2Lang::UTF8_GetStringLength(pszName, nLen2);
+    int32_t nLen = D2Lang::Utf8GetStringLength(pszName, nLen2);
     uint32_t nLenPlus1 = nLen + 1;
     if (nLenPlus1 > 0xb) {
       if (nLenPlus1 >= 0xe) {
@@ -355,7 +355,7 @@ void __stdcall UI_DrawPlayerNameInParty() {
     }
 
     uint16_t* wszMessage = (uint16_t*)D2_ALLOC_AT(nLenPlus1 * 2, ".\\UI\\Party.cpp", 0x211);
-    D2Lang::UTF8_ConvertToWideChar(wszMessage, pszName, nLenPlus1);
+    D2Lang::toUnicode(wszMessage, pszName, nLenPlus1);
     ui::UI_DrawTextCentered(Inv::gnPanelOffsetX + 0x14, 0x1f - Inv::gnPanelOffsetY, Inv::gnPanelOffsetX + 0xbe, wszMessage, 0);
     D2Win::Src::D2WinFont::SetAndReturnLastFont(0);
     D2_FREE_AT(wszMessage, ".\\UI\\Party.cpp", 0x21a);
@@ -446,10 +446,10 @@ static void __stdcall UI_DrawPartyMemberLevelName(D2UiPartyStrc * pUiParty, int3
       wszLevelName[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLevelName, ui::CLIENT_GetLevelNameByLevelId(pUiParty->eLevelId));
+    D2Lang::Unicode::UNISYS::strcpy(wszLevelName, ui::CLIENT_GetLevelNameByLevelId(pUiParty->eLevelId));
     uint16_t* pTruncate = &wszLevelName[0xfe];
     if (D2Win::Src::D2WinFont::DRAW_text0(wszLevelName) > 0x8c) {
-      int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLevelName);
+      int nLength = D2Lang::Unicode::UNISYS::strlen(wszLevelName);
       UnicodeChar wLastChar = wszLevelName[nLength - 1];
       char szEllipsis[] = "....";
       uint16_t wszEllipsis[5];
@@ -458,7 +458,7 @@ static void __stdcall UI_DrawPartyMemberLevelName(D2UiPartyStrc * pUiParty, int3
       wszEllipsis[2] = L'\0';
       wszEllipsis[3] = L'\0';
       wszEllipsis[4] = L'\0';
-      D2Lang::UTF8_ConvertToWideChar(wszEllipsis, szEllipsis, 5);
+      D2Lang::toUnicode(wszEllipsis, szEllipsis, 5);
       wszEllipsis[3] = wLastChar.wChar;
       int nMaxWidth = 0x8b - D2Win::Src::D2WinFont::DRAW_text0(wszEllipsis);
       while (D2Win::Src::D2WinFont::DRAW_text0(wszLevelName) > nMaxWidth) {
@@ -466,7 +466,7 @@ static void __stdcall UI_DrawPartyMemberLevelName(D2UiPartyStrc * pUiParty, int3
         *pTruncate = L'\0';
       }
 
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelName, wszEllipsis);
+      D2Lang::Unicode::UNISYS::toUnicode(wszLevelName, wszEllipsis);
     }
 
     D2Win::Src::D2WinFont::DRAW_text(wszLevelName, Inv::gnPanelOffsetX + 0x7e, nScreenY - Inv::gnPanelOffsetY + 0xc, nColor, 0);
@@ -538,7 +538,7 @@ int32_t __fastcall UI_CalculateCenteredTextXPosition(uint16_t nLocaleId, int32_t
     }
 
     uint16_t* pSrc = D2Lang::StrTable::strtable::GetLocaleString(nLocaleId);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pSrc);
+    D2Lang::Unicode::UNISYS::strcpy(wszText, pSrc);
     int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszText) / 2;
     return nCenterX - nTextWidth;
 }
@@ -552,7 +552,7 @@ static void __stdcall ShowToolTipOnPartyButtons(int16_t nLocaleIdLine1, int16_t 
     }
 
     uint16_t* pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(nLocaleIdLine1);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine1, pwszSrc);
+    D2Lang::Unicode::UNISYS::strcpy(wszLine1, pwszSrc);
     int32_t nWidth1 = D2Win::Src::D2WinFont::DRAW_text0(wszLine1);
     int32_t nWidth2 = 0;
     if (nLocaleIdLine2) {
@@ -562,7 +562,7 @@ static void __stdcall ShowToolTipOnPartyButtons(int16_t nLocaleIdLine1, int16_t 
       }
 
       pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(nLocaleIdLine2);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine2, pwszSrc);
+      D2Lang::Unicode::UNISYS::strcpy(wszLine2, pwszSrc);
       nWidth2 = D2Win::Src::D2WinFont::DRAW_text0(wszLine2);
     }
 
@@ -608,7 +608,7 @@ void __stdcall DRAW_UI_PartyWindow_II() {
               wszLine1[i] = L'\0';
             }
 
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine1, D2Lang::StrTable::strtable::GetLocaleString(0x1004));
+            D2Lang::Unicode::UNISYS::strcpy(wszLine1, D2Lang::StrTable::strtable::GetLocaleString(0x1004));
             int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLine1) / 2;
             D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x1004), Inv::gnPanelOffsetX - nHalfWidth + 0xda, 0x32 - Inv::gnPanelOffsetY, 0, 0);
             uint16_t wszLine2[100];
@@ -616,7 +616,7 @@ void __stdcall DRAW_UI_PartyWindow_II() {
               wszLine2[i] = L'\0';
             }
 
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine2, D2Lang::StrTable::strtable::GetLocaleString(0x1005));
+            D2Lang::Unicode::UNISYS::strcpy(wszLine2, D2Lang::StrTable::strtable::GetLocaleString(0x1005));
             nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLine2) / 2;
             D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x1005), Inv::gnPanelOffsetX - nHalfWidth + 0xda, 0x41 - Inv::gnPanelOffsetY, 0, 0);
           } else if (pRow->pPartyButtons[0].bIsActive == 2) {
@@ -692,7 +692,7 @@ static void ROSTER_DrawPlayerTooltip(D2RosterStrc * pRoster) {
       pszName = szErrName;
     }
 
-    D2Lang::UTF8_ConvertToWideChar(wszName, pszName, 0x80);
+    D2Lang::toUnicode(wszName, pszName, 0x80);
     BOOL BVar1 = GAME::Roster::ROSTER_HasOutgoingHostile(pRoster);
     BOOL bOutLoot = GAME::Roster::ROSTER_HasOutgoingLoot(pRoster);
     BOOL bInHostile = GAME::Roster::ROSTER_HasIncomingHostile(pRoster);
@@ -701,16 +701,16 @@ static void ROSTER_DrawPlayerTooltip(D2RosterStrc * pRoster) {
     if (BVar1 == bInHostile) {
       if (bIsFemale) {
         pSrc = D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetX[bInHostile + BVar1 * 2]);
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine1, pSrc);
+        D2Lang::Unicode::UNISYS::strcpy(wszLine1, pSrc);
       } else {
         pSrc = D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetY[bInHostile + BVar1 * 2]);
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine1, pSrc);
+        D2Lang::Unicode::UNISYS::strcpy(wszLine1, pSrc);
       }
     } else {
       if (bIsFemale) {
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetX[bInHostile + BVar1 * 2]), wszName);
+        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetX[bInHostile + BVar1 * 2]), wszName);
       } else {
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetY[bInHostile + BVar1 * 2]), wszName);
+        D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine1, D2Lang::StrTable::strtable::GetLocaleString(gawRosterTooltipOffsetY[bInHostile + BVar1 * 2]), wszName);
       }
     }
 
@@ -721,17 +721,17 @@ static void ROSTER_DrawPlayerTooltip(D2RosterStrc * pRoster) {
         bIsFemale = GAME::Roster::RosterIsFemale(pRoster);
         if (bIsFemale) {
           pSrc = D2Lang::StrTable::strtable::GetLocaleString(gwRosterCountMax[bOutLoot * 2 + bInLoot]);
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine2, pSrc);
+          D2Lang::Unicode::UNISYS::strcpy(wszLine2, pSrc);
         } else {
           pSrc = D2Lang::StrTable::strtable::GetLocaleString(gwRosterSizeMax[bInLoot + bOutLoot * 2]);
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLine2, pSrc);
+          D2Lang::Unicode::UNISYS::strcpy(wszLine2, pSrc);
         }
       } else {
         bIsFemale = GAME::Roster::RosterIsFemale(pRoster);
         if (bIsFemale) {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszLine2, D2Lang::StrTable::strtable::GetLocaleString(gwRosterCountMax[bOutLoot * 2 + bInLoot]), wszName);
+          D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine2, D2Lang::StrTable::strtable::GetLocaleString(gwRosterCountMax[bOutLoot * 2 + bInLoot]), wszName);
         } else {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszLine2, D2Lang::StrTable::strtable::GetLocaleString(gwRosterSizeMax[bInLoot + bOutLoot * 2]), wszName);
+          D2Lang::Unicode::UNISYS::sprintf(0x80, wszLine2, D2Lang::StrTable::strtable::GetLocaleString(gwRosterSizeMax[bInLoot + bOutLoot * 2]), wszName);
         }
       }
     }
@@ -822,7 +822,7 @@ void __stdcall UI_HandlePartyButtonTooltips() {
                   wszText[i] = L'\0';
                 }
 
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x101a));
+                D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x101a));
                 int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszText) / 2;
                 D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x101a), Inv::gnPanelOffsetX - nHalfWidth + 0xa0, 0x32 - Inv::gnPanelOffsetY, 0, 0);
               }
@@ -832,7 +832,7 @@ void __stdcall UI_HandlePartyButtonTooltips() {
                   wszText[i] = L'\0';
                 }
 
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x101b));
+                D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x101b));
                 int nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(wszText) / 2;
                 D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x101b), Inv::gnPanelOffsetX - nHalfWidth + 0xa0, 0x41 - Inv::gnPanelOffsetY, 0, 0);
               }
@@ -967,7 +967,7 @@ static void UI_HandlePartyButtonClick(D2UiPartyStrc * pUiParty, int32_t nButtonI
     D2UiPartyStrc* pUiPartyIter = Party::pUiParty;
     while (true) {
       if (!pUiPartyIter) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e3);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e3);
         exit(-1);
       }
       if (pUiPartyIter->nRosterGUID == nRosterGUID) {
@@ -1231,14 +1231,14 @@ static void __stdcall UI_DrawPartyMemberLevel(uint32_t nCharLevel, int32_t dwCol
     wszLevel[7] = 0;
     wszLevel[8] = 0;
     wszLevel[9] = 0;
-    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xd28), nMaxLen);
+    D2Lang::Unicode::UNISYS::strncpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(0xd28), nMaxLen);
     uint16_t* pwszCur = D2Lang::StrTable::strtable::GetLocaleString(0xf9d);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszCur);
+    D2Lang::Unicode::UNISYS::toUnicode(wszLine, pwszCur);
     pwszCur = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, pwszCur);
+    D2Lang::Unicode::UNISYS::toUnicode(wszLine, pwszCur);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szLevel, "%2u", nCharLevel);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevel, szLevel, 9);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszLevel);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szLevel, 9);
+    D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszLevel);
     D2Win::Src::D2WinFont::DRAW_text(wszLine, Inv::gnPanelOffsetX + 0x10a, nY - Inv::gnPanelOffsetY, dwColor, 0);
 }
 

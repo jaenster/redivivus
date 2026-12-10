@@ -1022,7 +1022,7 @@ bool __stdcall DEBUG_LoadDbgHelp64Apis() {
 }
 #endif
 
-void __stdcall Unreferenced_00401c80() {
+void __stdcall Unknown1() {
     if (!(bDebugSymbolsInitialized != '\0' && hDbgHelpDll)) {
       return;
     }
@@ -1074,7 +1074,7 @@ bool __stdcall InitializeDebugSymbols() {
 #endif
 
 #if defined(_WIN32)
-void __stdcall Unreferenced_00401dd0() {
+void __stdcall Unknown2() {
     if (bDebugSymbolsInitialized == '\0') {
       return;
     }
@@ -1152,7 +1152,7 @@ int __thiscall FindSymbolFile(void * pfnFindCallback, char * szSearchPath, char 
       }
     }
     if (pSymFindFileInPath) {
-      return (*pSymFindFileInPath)(ghCurrentProcessHandle, szSearchPath, szFileName, nId, dwTimestamp, nThree, dwFlags, szFoundFile, pfnFindCallback ? pfnFindCallback : (void*)Src::ErrorManager::FOG_ReturnZeroCallback, pUserContext);
+      return (*pSymFindFileInPath)(ghCurrentProcessHandle, szSearchPath, szFileName, nId, dwTimestamp, nThree, dwFlags, szFoundFile, pfnFindCallback ? pfnFindCallback : (void*)Src::ErrorManager::ReturnZeroCallback, pUserContext);
     }
     return 0;
 }
@@ -1829,7 +1829,7 @@ static bool STRING_AppendBlizzardErrorSubfolderToPath(char * szPath) {
 }
 
 #if defined(_WIN32)
-static LPWSTR Unreferenced_00404100(LPWSTR szString, uint16_t wChar) {
+static LPWSTR Unknown1(LPWSTR szString, uint16_t wChar) {
     LPWSTR pszLastChar = wcsrchr(szString, wChar);
     return pszLastChar;
 }
@@ -2099,7 +2099,7 @@ static uint8_t DEBUG_ParseRSDSDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebug
 
 // The PE image, PEB loader list and ToolHelp walks are Windows-only: the Mac binary reads its images through dyld. That code is under `#if defined(_WIN32)`.
 #if defined(_WIN32)
-struct _TEB * Unreferenced_004046d0() {
+struct _TEB * Unknown1() {
     return NtCurrentTeb();
 }
 #endif
@@ -2671,7 +2671,7 @@ namespace Fog::File {
 static void * keep_00403fa0 = (0 ? (FILETOOLS_ExtractDirectory(*(char * *)0, *(uint32_t *)0, *(char * *)0), (void *)0) : (void *)0);
 static void * keep_004041d0 = (0 ? (STRING_FormatVaList(*(char * *)0, *(int32_t *)0, *(char * *)0, *(va_list *)0), (void *)0) : (void *)0);
 #if defined(_WIN32)
-static void * keep_00404100 = (0 ? (Unreferenced_00404100(*(LPWSTR *)0, *(uint16_t *)0), (void *)0) : (void *)0);
+static void * keep_00404100 = (0 ? (Unknown1(*(LPWSTR *)0, *(uint16_t *)0), (void *)0) : (void *)0);
 #endif
 } // namespace Fog::File
 

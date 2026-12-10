@@ -58,7 +58,7 @@ BOOL __stdcall D2WINPOPUP_IsActiveAndVisible() {
     if (gpD2WinPopupControl) {
       uint32_t uVar1;
       if (gpD2WinPopupControl->sControl.neD2FormType != FORM_Popup) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62);
         exit(-1);
       }
 
@@ -75,7 +75,7 @@ BOOL __stdcall D2WINPOPUP_IsActiveAndVisible() {
 BOOL __stdcall D2WINPOPUP_AddMessage(D2WinPopupEntry * pEntry) {
     ::D2WinPopup* pPopup = gpD2WinPopupControl;
     if (pPopup->sControl.neD2FormType != FORM_Popup) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
       exit(-1);
     }
     if (pPopup->nMessageCount >= 8) {
@@ -95,7 +95,7 @@ BOOL __stdcall D2WINPOPUP_AddMessage(D2WinPopupEntry * pEntry) {
 BOOL __stdcall D2WINPOPUP_HandleClick(D2UIMouseMsgStrc * pMsg) {
     pfnVoidNoArgCallback pfnCallback;
     if (gpD2WinPopupControl->sControl.neD2FormType != FORM_Popup) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x90);
       exit(-1);
     }
 
@@ -115,7 +115,7 @@ BOOL __fastcall DrawEx(::D2WinPopup * pPopup) {
     int nRelMouseX;
     int nRelX;
     if (pPopup->sControl.neD2FormType != FORM_Popup) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
       exit(-1);
     }
 
@@ -136,7 +136,7 @@ BOOL __fastcall DrawEx(::D2WinPopup * pPopup) {
 
 BOOL __fastcall Draw(::D2WinPopup * pPopup) {
     if (pPopup->sControl.neD2FormType != FORM_Popup) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc6);
       exit(-1);
     }
 

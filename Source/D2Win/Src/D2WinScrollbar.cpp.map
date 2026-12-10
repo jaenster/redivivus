@@ -41,7 +41,7 @@
       "calledFunctions": [
         "D2WINSCROLLBAR_GetMaxValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -69,7 +69,7 @@
       "calledFunctions": [
         "D2WINSCROLLBAR_SetMaxValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -102,7 +102,7 @@
       "calledFunctions": [
         "D2WINSCROLLBAR_SetPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -134,7 +134,7 @@
       "calledFunctions": [
         "D2WINSCROLLBAR_GetPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -162,7 +162,7 @@
       "calledFunctions": [
         "D2WINSCROLLBAR_SetLinkedTextBox",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -195,7 +195,7 @@
       "calledFunctions": [
         "D2WINSCROLLBAR_SetChangeCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -228,7 +228,7 @@
       "calledFunctions": [
         "D2WINSCROLLBAR_HandleMouseWheel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINTEXTBOX_ScrollToLine"
       ],
@@ -266,7 +266,7 @@
       "calledFunctions": [
         "D2WINSCROLLBAR_SetStyle",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -298,7 +298,7 @@
       "calledFunctions": [
         "D2WINSCROLLBAR_GetStyle",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -326,7 +326,7 @@
       "calledFunctions": [
         "Push",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINTEXTBOX_ScrollToLine"
       ],
@@ -357,7 +357,7 @@
       "calledFunctions": [
         "Mouse",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -389,7 +389,7 @@
         "memset",
         "D2GFX_DrawImage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

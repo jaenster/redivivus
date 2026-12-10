@@ -477,14 +477,14 @@ static void __fastcall DRAW_UI_StatWindow_III(int32_t nX, int32_t nY, int32_t nV
     iClearIdx = GAME::Select::SELECT_GetConstant13_Y();
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(iClearIdx);
     if (!pMonStatsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c);
       exit(-1);
     }
 
     if (nBlockRateOrDescStrId) {
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2779), nBlockRateOrDescStrId, nValue, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nValue);
+      D2Lang::Unicode::UNISYS::sprintf(0x80, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2779), nBlockRateOrDescStrId, nValue, D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nValue);
     } else {
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2778), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nValue);
+      D2Lang::Unicode::UNISYS::sprintf(0x80, wszMessage, D2Lang::StrTable::strtable::GetLocaleString(0x2778), D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr), nValue);
     }
 
     D2Win::Src::D2WinFont::D2WINFONT_DrawTextWithBackgroundRect(wszMessage, Inv::gnPanelOffsetX + 0x8b, Inv::gnPanelOffsetY - 0x13b + Inv::ScreenSizeY, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT, 0);
@@ -515,14 +515,14 @@ int32_t __stdcall UI_GetStatValueForDisplay(int32_t nUnit) {
     int nHitChance = 100;
     int nDifficulty = GAME::Game::GetDificulity();
     if (nDifficulty >= 3) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18e);
       exit(-1);
     }
 
     int nMonStatsId = GAME::Select::SELECT_GetConstant13_X();
     D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonStatsId);
     if (!pMonStatsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x193);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x193);
       exit(-1);
     }
 
@@ -570,7 +570,7 @@ int32_t __stdcall UI_BuildStatWindowDescriptions() {
     nDefense += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass_vs_hth, 0);
     int nDifficulty = GAME::Game::GetDificulity();
     if (nDifficulty >= 3) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1d6);
       exit(-1);
     }
 
@@ -617,7 +617,7 @@ int32_t __stdcall UI_BuildStatWindowDescriptions() {
 int __fastcall UI_AppendColorCodeToString(uint16_t * pWszString, uint16_t * * pNextLineOut) {
     uint16_t* pCurChar = pWszString;
     *pNextLineOut = 0;
-    int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pWszString);
+    int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(pWszString);
     int nIdx = 0;
     while (*pCurChar != L'\0') {
       if (*pCurChar == L'\n') {
@@ -757,7 +757,7 @@ void __stdcall UI_PrecomputeStatDescriptionWidths() {
     do {
       uint16_t* wszString;
       wszString = D2Lang::StrTable::strtable::GetLocaleString(gaStatDescRows[nOffset].nStringId);
-      nStrWidth = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
+      nStrWidth = D2Lang::Unicode::UNISYS::strlen(wszString);
       gaStatDescRows[nOffset].nTextWidth = nStrWidth;
       nOffset++;
     } while (nOffset < 15);
@@ -831,14 +831,14 @@ static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowe
     int nMonsterIdx = GAME::Select::SELECT_GetConstant13_X();
     D2MonStatsTxt* pMonStatsTxt = nMonsterIdx >= 0 && nMonsterIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nMonsterIdx : nullptr;
     if (!pMonStatsTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xec);
       exit(-1);
     }
 
     uint16_t* wszFmt;
     pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr);
     wszFmt = D2Lang::StrTable::strtable::GetLocaleString(0x2777);
-    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x80, wszMonNameTooltip, wszFmt, pClearPtr, nValue);
+    D2Lang::Unicode::UNISYS::sprintf(0x80, wszMonNameTooltip, wszFmt, pClearPtr, nValue);
     D2Win::Src::D2WinFont::DRAW_text(wszMonNameTooltip, gaStatWindowRowLayout[nBtnIndex * 6 + 4] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 5] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0, 0);
     return;
 }
@@ -1024,7 +1024,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
       char szStatPoints[12];
       wsprintfA(szStatPoints, "%i", D2Common::Stats::StatsEx::SERVER_GetUnitStat(pPlayer, UNITSTAT_statpts, 0));
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszStatPoints, szStatPoints, 9);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszStatPoints, szStatPoints, 9);
       UI_DrawTextCentered(Inv::gnPanelOffsetX + 0x5c, Inv::gnPanelOffsetY - 0x78 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x7f, wszStatPoints, 0);
     }
 
@@ -1048,13 +1048,13 @@ void __stdcall DRAW_UI_StatWindow_I() {
         wszLine[j] = L'\0';
       }
 
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLine, D2Lang::StrTable::strtable::GetLocaleString(gaStatDescRows[i].nStringId), 99);
+      D2Lang::Unicode::UNISYS::strncpy(wszLine, D2Lang::StrTable::strtable::GetLocaleString(gaStatDescRows[i].nStringId), 99);
       int nLeft = gaStatDescRows[i].nX1 + Inv::gnPanelOffsetX;
       int nRight = gaStatDescRows[i].nX2 + Inv::gnPanelOffsetX;
       int nY = gaStatDescRows[i].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0;
       wszLine[99] = L'\0';
       uint16_t* pwChar = wszLine;
-      int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLine);
+      int nLength = D2Lang::Unicode::UNISYS::strlen(wszLine);
       int nPos = 0;
       BOOL bTwoLines = 0;
       while (*pwChar) {
@@ -1108,7 +1108,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
 
       UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xc1, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0x136, pCharStatsTxt->wszClass, 0);
       char* pszName = GAME::Roster::GetPlayerRosterName(pPlayer);
-      uint32_t nNameChars = D2Lang::UTF8_GetStringLength(pszName, (int)strlen(pszName)) + 1;
+      uint32_t nNameChars = D2Lang::Utf8GetStringLength(pszName, (int)strlen(pszName)) + 1;
       if (nNameChars > 11) {
         if (nNameChars >= 14) {
           D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
@@ -1117,7 +1117,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
         }
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszText, pszName, 0x80);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszText, pszName, 0x80);
       UI_DrawTextCentered(Inv::gnPanelOffsetX + 0xd, Inv::gnPanelOffsetY - 0x1c7 + Inv::ScreenSizeY, Inv::gnPanelOffsetX + 0xa0, wszText, 0);
       D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
     }
@@ -1273,7 +1273,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
           }
 
           wsprintfA(szValue, "%ld", nValue);
-          if (nValue >= 1000 || D2Lang::StrTable::strtable::MISC_GetLanguageCode() == 6) {
+          if (nValue >= 1000 || D2Lang::StrTable::strtable::GetLanguageCode() == 6) {
             bCheckWidth = 1;
           }
           break;
@@ -1284,13 +1284,13 @@ void __stdcall DRAW_UI_StatWindow_I() {
             nValue = D2Common::DATATBLS::DataTbls::TXT_Experience_GetLineLevel(nClassId, nLevel);
           }
 
-          D2Lang::StrTable::strtable::STRTABLE_FormatNumber(wszText, nValue, 0x80);
+          D2Lang::StrTable::strtable::FormatNumber(wszText, nValue, 0x80);
           UI_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
           nColor = 0;
           continue;
         }
         case UNITSTAT_experience:
-          D2Lang::StrTable::strtable::STRTABLE_FormatNumber(wszText, nValue, 0x80);
+          D2Lang::StrTable::strtable::FormatNumber(wszText, nValue, 0x80);
           UI_DrawTextCentered(gaStatPanelRows[nRow].nX1 + Inv::gnPanelOffsetX, gaStatPanelRows[nRow].nY + Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x1e0, gaStatPanelRows[nRow].nX2 + Inv::gnPanelOffsetX, wszText, 0);
           nColor = 0;
           continue;
@@ -1305,7 +1305,7 @@ void __stdcall DRAW_UI_StatWindow_I() {
           break;
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszText, szValue, 0x80);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszText, szValue, 0x80);
       wszText[0x7f] = L'\0';
       if (bCheckWidth) {
         nPrevFont = 0xe;

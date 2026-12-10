@@ -56,7 +56,7 @@ template<> uint32_t TSHashTable<StringEntryNode, HASHKEY_STRI>::ComputeSlot(uint
     return pLink->m_next <= 0 ? 0 : (::StringEntryNode*)pLink->m_next;
 }
 
-// Points an empty list's terminator at itself; same code as LogManager's Unreferenced_0040f580.
+// Points an empty list's terminator at itself; same code as LogManager's TSListInitTerminator.
 // 0060e260 and 0060e270 are out-of-line COMDAT copies with no callers.
 intptr_t __fastcall Unreferenced_0060e260(TSExplicitList<::StringEntryNode, -572662307> * pList) {
     TSLink<::StringEntryNode>* pLink = &pList->m_terminator;

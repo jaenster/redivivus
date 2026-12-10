@@ -16,7 +16,7 @@
       "calledFunctions": [
         "NET_SID_CLIENT_EncodeCDKeyHash",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "srand",
         "rand",
@@ -64,7 +64,7 @@
         "NET_SID_CLIENT_ClearIDEAContexts",
         "NET_SID_CLIENT_ClearSHAContexts",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -101,7 +101,7 @@
       "calledFunctions": [
         "NET_SID_CLIENT_CalculateAlignedBufferSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -139,7 +139,7 @@
         "NET_SID_CLIENT_ClearSHAContexts",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -269,7 +269,7 @@
       "calledFunctions": [
         "DecodeAndLoadKeys",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "sprintf",
         "NET_SID_CLIENT_LoadAndDecodeCDKeyFile",

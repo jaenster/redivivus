@@ -143,7 +143,7 @@ INT_PTR __stdcall CrashDialogProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
         D2VT_TRACE("Displaying info message in crash dialog.");
         HWND hInfo = GetDlgItem(hDlg, IDC_D2VT_CRASH_INFO);
         LoadLocalizedString(ghInstance, 0x21, szFormat, sizeof(szFormat));
-        if (Fog::Source::SFile::SFILE_GetGlobalPointer()->eOSType == D2VT_FOG_OS_NT4) {
+        if (Fog::Source::SFile::GetGlobalPointer()->eOSType == D2VT_FOG_OS_NT4) {
             sprintf(szText, szFormat, gszProductTextNT4, gszSupportText);
         } else {
             sprintf(szText, szFormat, gszProductText, gszSupportText);
@@ -314,7 +314,7 @@ void __stdcall SaveRenderChoice(int nRender, int nDevice) {
 // HKLM\SOFTWARE\Microsoft\DirectX "Version", or the player's Yes to go on without it.
 // 1.13d D2VidTst: 0040d110
 BOOL __stdcall osDetect(HINSTANCE hInstance) {
-    D2SystemInfoStrc * pSystemInfo = Fog::Source::SFile::SFILE_GetGlobalPointer();
+    D2SystemInfoStrc * pSystemInfo = Fog::Source::SFile::GetGlobalPointer();
     CRegKey key;
     BOOL bPassed = FALSE;
     D2VT_TRACE("Detecting Operating System and DirectX...");
@@ -477,7 +477,7 @@ INT_PTR __stdcall FinalDialogProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 
             HWND hInfo = GetDlgItem(hDlg, IDC_D2VT_FINAL_INFO);
             LoadLocalizedString(ghInstance, 0x1d, szLine, sizeof(szLine));
-            if (Fog::Source::SFile::SFILE_GetGlobalPointer()->eOSType == D2VT_FOG_OS_NT4) {
+            if (Fog::Source::SFile::GetGlobalPointer()->eOSType == D2VT_FOG_OS_NT4) {
                 sprintf(szText, szLine, gszProductTextNT4, gszSupportText);
             } else {
                 sprintf(szText, szLine, gszProductText, gszSupportText);
@@ -489,7 +489,7 @@ INT_PTR __stdcall FinalDialogProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
             D2VT_TRACE("Displaying info message in final dialog.");
             HWND hInfo = GetDlgItem(hDlg, IDC_D2VT_FINAL_INFO);
             LoadLocalizedString(ghInstance, 0x11, szLine, sizeof(szLine));
-            if (Fog::Source::SFile::SFILE_GetGlobalPointer()->eOSType == D2VT_FOG_OS_NT4) {
+            if (Fog::Source::SFile::GetGlobalPointer()->eOSType == D2VT_FOG_OS_NT4) {
                 sprintf(szText, szLine, gszProductTextNT4, gszSupportText);
             } else {
                 sprintf(szText, szLine, gszProductText, gszSupportText);
@@ -625,7 +625,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         return MessageBoxA(nullptr, szText, szCaption, MB_SYSTEMMODAL);
     }
 
-    Fog::Src::ErrorManager::ERRORMANAGER_InitErrorManager(const_cast<char *>("D2VideoTest"), nullptr, TRUE);
+    Fog::Src::ErrorManager::InitErrorManager(const_cast<char *>("D2VideoTest"), nullptr, TRUE);
     gbUnused_0041a564 = 0;
     gbUnused_0041a570 = 0;
     gbUnused_0041a554 = 0;

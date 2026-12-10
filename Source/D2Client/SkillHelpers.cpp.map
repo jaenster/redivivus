@@ -15,7 +15,7 @@
       "namespace": "D2Client::_SkillHelpers",
       "calledFunctions": [
         "INV_SkipColorCodeSuffix",
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "WCHAR"
@@ -40,9 +40,9 @@
       "namespace": "D2Client::_SkillHelpers",
       "calledFunctions": [
         "INV_SubstituteFormatToken",
-        "STRING_GetWideStringLength",
-        "AppendToBuffer",
-        "STRING_CopyWideString"
+        "strlen",
+        "toUnicode",
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR",

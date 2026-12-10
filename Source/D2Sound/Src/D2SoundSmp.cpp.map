@@ -32,7 +32,7 @@
       "calledFunctions": [
         "SOUNDSMP_WriteToBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
         "memset"
@@ -76,7 +76,7 @@
       "calledFunctions": [
         "SOUNDSMP_ClearBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -188,7 +188,7 @@
         "SOUNDSMP_ParseWavHeader",
         "SOUNDSMP_WriteToBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -227,7 +227,7 @@
       "calledFunctions": [
         "SOUNDSMP_Play",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -255,7 +255,7 @@
       "calledFunctions": [
         "SOUNDSMP_IsPlaying",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -283,7 +283,7 @@
       "calledFunctions": [
         "SOUNDSMP_GetStatus",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -312,7 +312,7 @@
       "calledFunctions": [
         "SOUNDSMP_SetVolume",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUND_GetSoundQualityFlag",
         "SOUNDSMP_ClampVolume"
@@ -345,7 +345,7 @@
       "calledFunctions": [
         "SOUNDSMP_GetVolume",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -372,7 +372,7 @@
       "calledFunctions": [
         "SOUNDSMP_SetPan",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUNDSMP_ClampVolume"
       ],
@@ -405,7 +405,7 @@
       "calledFunctions": [
         "SOUNDSMP_Set3DPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -445,7 +445,7 @@
       "calledFunctions": [
         "SOUNDSMP_GetStreamProgress",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SFileDdaGetPos"
       ],
@@ -475,7 +475,7 @@
       "calledFunctions": [
         "SOUNDSMP_SetFrequency",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -507,7 +507,7 @@
       "calledFunctions": [
         "SOUNDSMP_SetMinDistance",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -540,7 +540,7 @@
       "calledFunctions": [
         "SOUNDSMP_SetEaxObstruction",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUND_GetSoundQualityFlag",
         "SOUNDSMP_ClampVolume"
@@ -574,7 +574,7 @@
       "calledFunctions": [
         "SOUNDSMP_SetEaxRoomLevel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUND_GetEAXEnabledFlag",
         "SOUND_GetSoundQualityFlag",
@@ -609,7 +609,7 @@
       "calledFunctions": [
         "SOUNDSMP_IsStreaming",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -638,7 +638,7 @@
       "calledFunctions": [
         "SOUNDSMP_StartFade",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUND_GetDirectSoundDevice",
         "GetTickCount"
@@ -678,7 +678,7 @@
         "SOUNDSMP_SetGlobalVolume",
         "SOUND_GetDirectSoundDevice",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUNDSMP_SetVolume"
       ],
@@ -729,11 +729,11 @@
       "calledFunctions": [
         "SOUNDSMP_OpenAndStreamFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "ARCHIVE_OpenD2FileWrap",
+        "ArchiveOpenD2FileWrap",
         "SFileDdaBeginEx",
-        "ERRORMANAGER_FCloseFile"
+        "ErrorManagerFCloseFile"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -773,9 +773,9 @@
       "calledFunctions": [
         "SOUNDSMP_CancelStream",
         "SFileDdaEnd",
-        "ERRORMANAGER_FCloseFile",
+        "ErrorManagerFCloseFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -804,7 +804,7 @@
         "SOUNDSMP_Stop",
         "SOUNDSMP_CancelStream",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -833,7 +833,7 @@
         "CleanupSoundBuffer",
         "SOUND_GetDirectSoundDevice",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUNDSMP_SetGlobalVolume"
       ],
@@ -863,7 +863,7 @@
       "calledFunctions": [
         "SOUNDSMP_CheckBufferLost",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUNDSMP_Stop"
       ],
@@ -919,7 +919,7 @@
       "calledFunctions": [
         "SOUNDSMP_Destroy",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUNDSMP_ReleaseInterfaces",
         "SOUND_sD2SoundSmp_Free",
@@ -956,7 +956,7 @@
         "SOUNDSMP_SetEaxObstruction",
         "SOUNDSMP_SetVolume",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -995,7 +995,7 @@
         "SOUNDSMP_ClearBuffer",
         "SFileDdaGetPos",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1025,7 +1025,7 @@
       "calledFunctions": [
         "SOUNDSMP_CreateSoundThread",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

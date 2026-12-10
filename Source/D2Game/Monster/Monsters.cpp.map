@@ -2525,7 +2525,7 @@
         "UNITS_GetRoom",
         "FindBestSpotToSpawnItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_EditItemData_eItemFlag",
         "DropItem",
@@ -2997,7 +2997,7 @@
         "GetStatsByFlags",
         "D2AddStatToStatsListEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -19,7 +19,7 @@
         "GetXPos",
         "GetYPos",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -58,7 +58,7 @@
       "calledFunctions": [
         "ROOM_LinkUnitToUpdateList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_GetRoom",
         "DRLGROOM_IsUpdateLocked",
@@ -147,7 +147,7 @@
       "calledFunctions": [
         "DRLGROOM_RemoveUnitFromUpdateList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_GetRoom",
         "DRLGROOM_GetUnitUpdateListFromRoom"
@@ -179,7 +179,7 @@
       "calledFunctions": [
         "DRLGROOM_IsUnitInRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetUnitListFromRoom"
       ],
@@ -219,7 +219,7 @@
         "STATSEX_GetAlignment",
         "DRLGROOM_IncreaseAlliedCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -288,7 +288,7 @@
       "calledFunctions": [
         "RemoveUnitFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_GetRoom",
         "DRLGROOM_GetUnitListFromRoom",
@@ -324,7 +324,7 @@
       "calledFunctions": [
         "DRLGROOM_ClearUnitRoomLink",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGPATH_ClearPathPosition",
         "RemoveUnitFromRoom"

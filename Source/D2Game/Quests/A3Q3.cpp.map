@@ -384,7 +384,7 @@
         "QUEST_SetStateAndBroadcast",
         "QUEST_SetStateFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_RewardItemInInventory",
         "QUESTGUID_AddPlayerToList",
@@ -463,7 +463,7 @@
         "Q20_SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

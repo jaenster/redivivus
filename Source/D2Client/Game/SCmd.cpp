@@ -1192,7 +1192,7 @@ void __stdcall SaveCharacter() {
     char szFilePath[1024];
     char szFullPath[500];
     if (D2Game::Save::szSaveCharacterName[0] == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25);
       exit(-1);
     }
     const uint32_t nSize = D2Game::Save::nRawSaveBufferSize;
@@ -1416,7 +1416,7 @@ int __stdcall CLIENT_GetCurrentRoomAct() {
       return (uint32_t)eActNo;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x527);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x527);
     exit(-1);
 }
 
@@ -1433,7 +1433,7 @@ int __fastcall CLIENT_GetUnitAct(D2UnitStrc * pUnit) {
       return (uint32_t)eActNo;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x538);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x538);
     exit(-1);
 }
 
@@ -1465,7 +1465,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x04_STARTACT(char * pBytes) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x527);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x527);
     exit(-1);
 }
 
@@ -1473,7 +1473,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x04_STARTACT(char * pBytes) {
 // 1.14d mac: 0007786c
 void __fastcall NET_D2GS_CLIENT_Incoming0x05_UnloadComplete(char * pBytes) {
     Game::thunk_WEATHER_FreeDC6Graphics();
-    Fog::Memory::InitializeMemoryManagers(nullptr);
+    Fog::Memory::InitMemoryManagers(nullptr);
     Game::ServerLoadingComplete = 0;
     gLevelLoadInProgress = 1;
     gConnectLongTimeoutStartTick = GetTickCount();
@@ -1501,7 +1501,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x07_NEWROOM(char * pBytes) {
     uint16_t nX = *(uint16_t*)(pBytes + 1);
     uint16_t nY = *(uint16_t*)(pBytes + 3);
     if (!Game::sgpDrlgAct) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58a);
       exit(-1);
     }
 
@@ -1521,7 +1521,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x08_REMOVEROOM(char * pBytes) {
     uint16_t nX = *(uint16_t*)(pBytes + 1);
     uint16_t nY = *(uint16_t*)(pBytes + 3);
     if (!Game::sgpDrlgAct) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59e);
       exit(-1);
     }
 
@@ -1853,7 +1853,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x15_WarpXY(D2GSPacketSrv0x15 * pBytes) 
       pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       int32_t nResult = D2Common::DUNGEON::Dungeon::Return0(pRoom);
       if (nResult) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81e);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81e);
         exit(-1);
       }
 
@@ -1861,7 +1861,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x15_WarpXY(D2GSPacketSrv0x15 * pBytes) 
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x538);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x538);
     exit(-1);
 }
 
@@ -1874,7 +1874,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x17_UNITPATH(D2UnitStrc * pUnit, char *
       return;
     }
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x841);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x841);
       exit(-1);
     }
 
@@ -1892,7 +1892,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x16_UPDATE(char * pBytes) {
     int i;
     int nY;
     if (pBytes[3] == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x855);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x855);
       exit(-1);
     }
 
@@ -2148,7 +2148,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x19_STATCHANGE_CONTROL_GOLD_BYTE_DELTA(
     int nStatId = -1;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9aa);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9aa);
       exit(-1);
     }
 
@@ -2426,7 +2426,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x22_SETSKILLITEMREFS(D2GSPacketSrv0x22_
 
     D2SkillStrc* pSkill = D2Common::Skills::GetSkillByIdAndOwner(pUnit, (eD2Skills)nSkill, -1);
     if (!pSkill) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad6);
       exit(-1);
     }
 
@@ -2788,7 +2788,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x5F_PORTALFLAGS(D2GSPacketSrv0x5F * pBy
     uint32_t nPortalFlags_00 = pBytes->dwFlags;
     D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_Net();
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd15);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd15);
       exit(-1);
     }
 
@@ -2803,7 +2803,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x60_SETWARPDEST(char * pBytes) {
     sPayload.nData6 = pBytes[6];
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_Net();
     if (!pPlayer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd21);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd21);
       exit(-1);
     }
 
@@ -3060,7 +3060,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x9B_DEAD_HIRELING(D2GSPacketSrv0x9B * p
 // 1.14d mac: 0007994f
 void __fastcall NET_D2GS_CLIENT_Incoming0x9(char * pBytes) {
     if (*pBytes != -0x69) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf46);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf46);
       exit(-1);
     }
 
@@ -3102,7 +3102,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x9C_ITEMEX(uint8_t * pBytes) {
       case 0x16:
 
       case 0x17:
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf6d);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf6d);
       exit(-1);
       case 0:
         UNIT::HandleItemAddToGround(pBytesCopy);
@@ -3178,7 +3178,7 @@ void __fastcall NET_D2GS_CLIENT_Incoming0x9D(uint8_t * pBytes) {
       case 0x10:
 
       case 0x12:
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb7);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfb7);
       exit(-1);
       case 5:
         UNIT::HandleItemRemoveFromContainer(pBytesCopy);
@@ -3585,7 +3585,7 @@ static void __stdcall NET_D2GS_CLIENT_PutIncomingBytesIntoServerCmdStructure(siz
       pServerCmd = STRUCT_CreateAndPreprareServerCmd(pUnit);
     }
     if ((int)nExpectedSize > nD2PacketsClientBufferSize) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x127f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x127f);
       exit(-1);
     }
 
@@ -3626,13 +3626,13 @@ void __fastcall NET_D2GS_CLIENT_PacketHandle_to0xAF(char * pBytes, uint32_t nSiz
 
       const uint16_t nLength = (uint16_t)nPacketSize;
       if (nPacketId >= 0xaf) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1449);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1449);
         exit(-1);
       }
 
       D2NET_CLIENT_D2GS_ServerToClient* pEntry = &NET_D2GS_CLIENT_INCOMING[nPacketId];
       if (pEntry->nExpectedSize != -1 && (uint16_t)nPacketSize != pEntry->nExpectedSize) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
         exit(-1);
       }
 
@@ -3724,7 +3724,7 @@ void __fastcall SCMD_ProcessIncomingPacketBuffer(D2UnitStrc * pUnit) {
       return;
     }
     if (pServerCmd->nUsedBuffersCount > pServerCmd->nBufferArraySize) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1525);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1525);
       exit(-1);
     }
 
@@ -3738,17 +3738,17 @@ void __fastcall SCMD_ProcessIncomingPacketBuffer(D2UnitStrc * pUnit) {
 
       bVar1 = *pBytes;
       if (bVar1 >= 0xaf) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1531);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1531);
         exit(-1);
       }
 
       D2NET_CLIENT_D2GS_ServerToClient* t2_r0 = &NET_D2GS_CLIENT_INCOMING[bVar1];
       if (t2_r0->nExpectedSize != -1 && (uint32_t)nVariableSize[0] != t2_r0->nExpectedSize) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1534);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1534);
         exit(-1);
       }
       if (!t2_r0->fpIncomingHandlerUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1536);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1536);
         exit(-1);
       }
 

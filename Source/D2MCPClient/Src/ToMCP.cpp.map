@@ -16,7 +16,7 @@
       "calledFunctions": [
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -58,9 +58,9 @@
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCPPacketClt0x",
@@ -90,9 +90,9 @@
         "MCPSTATE_SetConnectionEstablished",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCP_CHARCREATE",
@@ -129,9 +129,9 @@
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "int32_t"
@@ -159,9 +159,9 @@
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCP_CREATEGAME",
@@ -196,9 +196,9 @@
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCPPacketCltStr",
@@ -235,7 +235,7 @@
         "NET_MCP_CLIENT_Send_0x05_GameList",
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCPPacketClt0x",
@@ -267,7 +267,7 @@
         "NET_MCP_CLIENT_Send_0x06_GameInfo",
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCPPacketCltStr",
@@ -300,9 +300,9 @@
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCPPacketCltStr",
@@ -336,9 +336,9 @@
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCPPacketCltStr",
@@ -372,7 +372,7 @@
         "SetD2GSJoinResult",
         "SStrCopy",
         "SStrLen",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCPPacketCltStr",
@@ -406,7 +406,7 @@
         "SetD2GSJoinResult",
         "SStrCopy",
         "SStrLen",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "uint32_t"
@@ -434,9 +434,9 @@
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "int32_t"
@@ -468,9 +468,9 @@
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "int32_t"
@@ -496,7 +496,7 @@
       "calledFunctions": [
         "NET_MCP_CLIENT_Send_0x0D",
         "SetD2GSJoinResult",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "uint8_t"
@@ -516,7 +516,7 @@
       "calledFunctions": [
         "NET_MCP_CLIENT_Send_0x0F",
         "SetD2GSJoinResult",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "uint8_t"
@@ -536,7 +536,7 @@
       "calledFunctions": [
         "NET_MCP_CLIENT_Send_0x10",
         "SetD2GSJoinResult",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "uint8_t"
@@ -556,7 +556,7 @@
       "calledFunctions": [
         "NET_MCP_CLIENT_Send_0x11_RequestLadderData",
         "SetD2GSJoinResult",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "uint16_t",
@@ -587,7 +587,7 @@
       "calledFunctions": [
         "NET_MCP_CLIENT_Send_0x12_MOTD",
         "SetD2GSJoinResult",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "uint8_t"
@@ -607,7 +607,7 @@
       "calledFunctions": [
         "NET_MCP_CLIENT_Send_0x13_CancelGameCreate",
         "SetD2GSJoinResult",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "uint8_t"
@@ -627,7 +627,7 @@
       "calledFunctions": [
         "NET_MCP_CLIENT_Send_0x19_CharList2",
         "SetD2GSJoinResult",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCPPacketClt0x",
@@ -650,9 +650,9 @@
         "SetD2GSJoinResult",
         "STRING_GetStringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "NET_MCP_CLIENT_Send"
+        "MCPSend"
       ],
       "usedTypes": [
         "MCPPacketClt0x",
@@ -816,7 +816,7 @@
       "calledFunctions": [
         "NET_MCP_CLIENT_Incoming0x04",
         "SetD2GSJoinResult",
-        "NET_MakeIPV4AddressHumanFriendly",
+        "MakeIPV4AddressHumanFriendly",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -1117,7 +1117,7 @@
       "calledFunctions": [
         "NET_MCP_CLIENT_Incoming0x10",
         "SetD2GSJoinResult",
-        "NET_MakeIPV4AddressHumanFriendly",
+        "MakeIPV4AddressHumanFriendly",
         "SStrCopy",
         "MCPSTATE_SetD2GSConnectReady"
       ],
@@ -1392,12 +1392,12 @@
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
         "MCPCONNECT_SanitizeWideString",
-        "STRING_GetWideStringLength",
+        "strlen",
         "GetLocaleString",
-        "UNICODE_FindSubstring",
+        "strstr",
         "memmove",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1426,9 +1426,9 @@
         "SetD2GSJoinResult",
         "NET_MCP_CLIENT_Incoming0x05",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "MCPCONNECT_SanitizeWideString",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "SStrCopy"
       ],
       "usedTypes": [

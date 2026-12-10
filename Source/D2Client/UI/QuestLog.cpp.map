@@ -85,16 +85,16 @@
         "NPCMENU_GetGameQuestRecord",
         "GetQuestState",
         "GetLocaleString",
-        "WSTRING_PutWideCharIntoBuffer",
-        "UNICODE_FormatWideString",
+        "strncpy",
+        "sprintf",
         "CONTAINER_InitializeBuffer",
-        "UTF8_ConvertToWideChar",
-        "STRING_CopyWideString",
-        "STRING_GetWideStringLength",
+        "toUnicode",
+        "strcpy",
+        "strlen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "D2BitBufferStrc",
@@ -275,7 +275,7 @@
       "calledFunctions": [
         "QUESTLOG_HitTestQuestIcon",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

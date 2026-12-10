@@ -2309,35 +2309,35 @@ static void LAUNCHER_GetDifficultyNameStringId(int32_t nDifficulty, uint16_t * w
     switch (nDifficulty) {
       case 0:
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfab);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 1:
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfaa);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 2:
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa9);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 3:
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa8);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 4:
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0xfa7);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 5:
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x2771);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       case 6:
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x2772);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
       default:
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x1507);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszLocaleStr);
       return;
     }
 }
@@ -2394,10 +2394,10 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
     uint16_t* wszLevel = &aLevel[0].wChar;
     uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->nSelCharLevel;
     sprintf(szText, " %d ", nLevel ? nLevel : 1);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevel, szText, 9);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLevelLine, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelLine, wszLevel);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelLine, wszClassName);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszLevel, szText, 9);
+    D2Lang::Unicode::UNISYS::strcpy(wszLevelLine, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+    D2Lang::Unicode::UNISYS::toUnicode(wszLevelLine, wszLevel);
+    D2Lang::Unicode::UNISYS::toUnicode(wszLevelLine, wszClassName);
     D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, wszLevelLine, 0, false, 0);
     /* Last Difficulty Setting Completed: */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x2b74), 0, false, 0);
     // codegen-chosen: the status read twice from the record in the switch, without a local
@@ -2617,7 +2617,7 @@ int __fastcall CHATDLG_DisplayTimestampedMessage(uint32_t nUnixTime, char * pszM
     FILETIME localFileTime;
     FILETIME utcFileTime;
     if (!pszMessage) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca4);
       exit(-1);
     }
     if (nUnixTime) {
@@ -2692,7 +2692,7 @@ void __stdcall CHATDLG_UpdateChannelOkButtonState() {
     BOOL bHasText = 0;
     if (pwszInput) {
       char* pcCur;
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szText, (uint16_t*)pwszInput, 0x1f);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szText, (uint16_t*)pwszInput, 0x1f);
       if (strlen(szText) >= 1) {
         bHasText = 1;
       }
@@ -2778,7 +2778,7 @@ static BOOL CHATDLG_HandleNotifyCommand(char * szInput, char * szCommand) {
         strcpy(szMessage, "Player entering/leaving notifications are disabled.");
       }
 
-      D2Lang::UTF8_ConvertToWideChar(wszMessage, szMessage, 0x200);
+      D2Lang::toUnicode(wszMessage, szMessage, 0x200);
       if (gpChatMessagesTextBox) {
         D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszMessage, 3, false, 1);
       }
@@ -2851,7 +2851,7 @@ BOOL __stdcall CHATDLG_DetectCDKeyInString(char * szText) {
 // 1.14d mac: 002d2da5
 static D2ControlStrc * FORMS_CreateAnyFormFromListEx(int32_t nFormIndex) {
     if (FORMS_nListExCount >= 0x20) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1475);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1475);
       exit(-1);
     }
 
@@ -3023,13 +3023,13 @@ void __stdcall UIMENU_LadderBoard_PrintClassButtonLabels() {
     memset(awszCharNames + 64, 0, 16 * sizeof(awszCharNames[0]));
     memset(awszCharNames + 32, 0, 16 * sizeof(awszCharNames[0]));
     memset(awszCharNames, 0, 16 * sizeof(awszCharNames[0]));
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharNames + 0x50, "AMA", 0x10);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharNames + 0x10, "SOR", 0x10);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharNames + 0x30, "NEC", 0x10);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharNames + 0x60, "PAL", 0x10);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharNames + 0x40, "BAR", 0x10);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharNames + 0x20, "DRU", 0x10);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharNames, "ASN", 0x10);
+    D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames + 0x50, "AMA", 0x10);
+    D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames + 0x10, "SOR", 0x10);
+    D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames + 0x30, "NEC", 0x10);
+    D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames + 0x60, "PAL", 0x10);
+    D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames + 0x40, "BAR", 0x10);
+    D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames + 0x20, "DRU", 0x10);
+    D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames, "ASN", 0x10);
     gpCtlLadderBtnOverall = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x6e);
     D2Win::Src::D2WinButton::D2WINBUTTON_SetPressed(gpCtlLadderBtnOverall, 1);
     ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x76);
@@ -3093,7 +3093,7 @@ void __stdcall CHATDLG_ClearLadderBoard() {
     awszDash[0] = L'\0';
     awszDash[1] = 0;
     sprintf(szDash, "-");
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszDash, szDash, 2);
+    D2Lang::Unicode::UNISYS::win2Unicode(awszDash, szDash, 2);
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_AddLines(g_pLadderBoardTextBox, awszDash, gnLadderListRowCount, 4, false);
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(g_pLadderBoardTextBox, 0);
     gnLadderScrollPos = -2;
@@ -3113,7 +3113,7 @@ static int32_t __stdcall CHATDLG_GetLadderFilterForTab(int32_t nLadderTab, uint3
     } else if (nCurrentFilterMode >= 0x1b && nCurrentFilterMode <= 0x22) {
       nBase = 0x1b;
     } else {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a23);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a23);
       exit(-1);
     }
 
@@ -3359,8 +3359,8 @@ BOOL __stdcall CHATDLG_ToggleLadderNews(D2ControlMsg * pControlMsg) {
         CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d8), 0xb);
       } else if (rand() % 1000 == 0 && rand() % 1000 == 0) {
         uint16_t awszMessage[20];
-        Fog::File::CONTAINER_InitializeBuffer(awszMessage, 2, 0x14, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        D2Lang::UTF8_ConvertToWideChar(awszMessage, "Moooooooo!", 0xc);
+        Fog::File::CONTAINER_InitializeBuffer(awszMessage, 2, 0x14, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+        D2Lang::toUnicode(awszMessage, "Moooooooo!", 0xc);
         CHATDLG_PrintChatText(awszMessage, 9);
       } else {
         CHATDLG_PrintChatText(D2Lang::StrTable::strtable::GetLocaleString(0x14d6), 0xb);
@@ -3415,7 +3415,7 @@ void __stdcall CHATDLG_RefreshGameNameDisplay() {
     }
 
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(ghWndGameNameEditBox, bActive);
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(awszGameNames, aszGameNames, 0x200);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszGameNames, aszGameNames, 0x200);
     D2Win::Src::D2WinTextBox::SetText(pGameListCache, awszGameNames, 1, false, 0);
 }
 
@@ -3482,7 +3482,7 @@ void __stdcall CHATDLG_DestroyAllForms() {
 
 D2_INLINE BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
     if (!pfnCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
       exit(-1);
     }
 
@@ -3520,8 +3520,8 @@ int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, 
       if (pwszInput && gpCurrentChatRoomContext) {
         OOGUtilities::OOGUTIL_CopyChannelName(gpCurrentChatRoomContext->szUsername, szChannelName);
         uint16_t wszResult[256];
-        Fog::File::CONTAINER_InitializeBuffer(wszResult, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szInputText, pwszInput, 0x100);
+        Fog::File::CONTAINER_InitializeBuffer(wszResult, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::WideToMultiByte(szInputText, pwszInput, 0x100);
         const int nTextLength = strlen(szInputText);
         if ((int)strlen(szChannelName) + nTextLength > 0xff) {
           return 0;
@@ -3532,7 +3532,7 @@ int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, 
         strncpy(szArgRemainder, &szInputText[nSize], nTextLength - nSize);
         szArgRemainder[nTextLength - nSize] = '\0';
         sprintf(szInputText, "%s%s%s", szArgPrefix, szChannelName, szArgRemainder);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszResult, szInputText, 0x100);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszResult, szInputText, 0x100);
         D2Win::Src::D2WinEditBox::D2WINEDITBOX_SetTextWide(gpChatDlgInputEditBox, wszResult);
       }
       return 0;
@@ -3641,7 +3641,7 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
     int32_t nHasPeer;
     uint16_t* pwszError;
     if (!OOGUtilities::OOG_DisableControlCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
       exit(-1);
     }
 
@@ -3789,7 +3789,7 @@ BOOL __stdcall CHATDLG_UpdateChatRoomList() {
     while (nScrollPos < nEndLine) {
       uint16_t* pwszCell;
       pwszCell = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetLineCellValue(g_pLadderBoardTextBox, nScrollPos, 0);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szCell, (uint16_t*)pwszCell, 0x100);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szCell, (uint16_t*)pwszCell, 0x100);
       bMatch = !strcmp(szCell, "-");
       if (bMatch) {
         gnChatRoomListSelectedBase = nScrollPos / 16 << 4;
@@ -3873,9 +3873,9 @@ void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCou
       }
 
       OOGUtilities::OOGUTIL_GetProfileCharacterName(sScratch);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNamePart, "Player \'%s\' is not on the ladder.", 0x100);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszEmptyMsg, sScratch, 0x100);
-      D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, sRowBuf.wszCell, wszNamePart, wszEmptyMsg);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszNamePart, "Player \'%s\' is not on the ladder.", 0x100);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszEmptyMsg, sScratch, 0x100);
+      D2Lang::Unicode::UNISYS::sprintf(0x100, sRowBuf.wszCell, wszNamePart, wszEmptyMsg);
       UIMENU_DrawSpecificJoinGameError(sRowBuf.wszCell, nullptr);
       return;
     }
@@ -3928,7 +3928,7 @@ void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCou
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextA(g_pLadderBoardTextBox, szNumBuf, nStartRank, 3);
       for (nCmp = 0; nCmp < 0x80; nCmp++) { ((uint32_t*)sRowBuf.wszCell)[nCmp] = 0; }
 
-      D2Lang::StrTable::strtable::STRTABLE_FormatUInt64WithAbbrev(sRowBuf.wszCell, *(uint64_t*)(pbEntry - 0xc), 0xff);
+      D2Lang::StrTable::strtable::FormatUInt64WithAbbrev(sRowBuf.wszCell, *(uint64_t*)(pbEntry - 0xc), 0xff);
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLineCellTextWDirect(g_pLadderBoardTextBox, sRowBuf.wszCell, nStartRank, 4);
       pbEntry += nEntryStride;
       nStartRank = nNextRank;
@@ -3942,7 +3942,7 @@ void __stdcall UIMENU_LadderBoard_PrintClassesAndTableHeaders() {
     D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(pForm);
     ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x67);
     uint16_t* pwszLabel;
-    if (D2Lang::StrTable::strtable::MISC_GetLanguageCode() == 3) {
+    if (D2Lang::StrTable::strtable::GetLanguageCode() == 3) {
       pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b54);
     } else {
       pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c8);
@@ -4388,7 +4388,7 @@ int __stdcall OOGUTIL_JoinChannelFromInput(D2ControlStrc * dwUnused) {
     uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
     if (pwszInput) {
       char szChannel[256];
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szChannel, (uint16_t*)pwszInput, 0x100);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szChannel, (uint16_t*)pwszInput, 0x100);
       OOGUTIL_JoinChannelAndDestroyForms(szChannel);
     }
 
@@ -4448,7 +4448,7 @@ int __stdcall OOGUTIL_HandleChannelListDoubleClick(D2ControlMsg * pControlMsg) {
       uint16_t* pwszChannelName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChannelNameEditBox->sControl);
       if (pwszChannelName) {
         char szChannelName[256];
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szChannelName, pwszChannelName, sizeof(szChannelName));
+        D2Lang::Unicode::UNISYS::WideToMultiByte(szChannelName, pwszChannelName, sizeof(szChannelName));
         OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
       }
 
@@ -4823,7 +4823,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     D2LobbyControlsStrc* ppFormIter;
     char szRealmAndName[256];
     GetTickCount();
-    if (!D2Lang::StrTable::strtable::TABLES_LoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, Fog::D2CheckExpansionGame())) {
+    if (!D2Lang::StrTable::strtable::TablesLoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, Fog::D2CheckExpansionGame())) {
       return 1;
     }
 
@@ -4832,7 +4832,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     gbLobbyInitialized = 1;
     pNetworkUnknown = pD2IniConfig->pBNetClientCallbacks;
     if (!pNetworkUnknown) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce7);
       exit(-1);
     }
 
@@ -5030,7 +5030,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorDC6(nullptr);
     LAUNCHER_FreeLauncherImages();
     }
-    D2Lang::StrTable::strtable::STRINGTABLE_FreeStringTables();
+    D2Lang::StrTable::strtable::StringTableFreeStringTables();
     return 1;
 }
 
@@ -5085,7 +5085,7 @@ static uint32_t OOGUTIL_HandleReplyCommand(char * szText, char * szCommand) {
           ChatDlgWideChar aOutput[0x100];
           uint16_t* wszOutputBuffer = &aOutput[0].wChar;
           sprintf(szMessageBuffer, "Nobody to reply to!");
-          D2Lang::UTF8_ConvertToWideChar(wszOutputBuffer, szMessageBuffer, 0x100);
+          D2Lang::toUnicode(wszOutputBuffer, szMessageBuffer, 0x100);
           if (gpChatMessagesTextBox) {
             D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszOutputBuffer, 1, false, 1);
           }
@@ -5099,9 +5099,9 @@ static uint32_t OOGUTIL_HandleReplyCommand(char * szText, char * szCommand) {
         char* szMessage;
         if (!OOGUTIL_FindReplyMessage(szText, szTokenBuffer, &szMessage)) {
           uint16_t wszOutputBuffer[0x100];
-          Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           sprintf(szMessageBuffer, "Correct usage is: %s (message)", szCommand);
-          D2Lang::UTF8_ConvertToWideChar(wszOutputBuffer, szMessageBuffer, 0x100);
+          D2Lang::toUnicode(wszOutputBuffer, szMessageBuffer, 0x100);
           if (gpChatMessagesTextBox) {
             D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszOutputBuffer, 1, false, 1);
           }
@@ -5184,21 +5184,21 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
       uint16_t wszOutputBuffer[0x208];
       uint16_t wszNameWide[0x22];
       char szName[0x11];
-      Fog::File::CONTAINER_InitializeBuffer(wszFormatBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszFormatBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       CHATDLG_ParseCommandArgument(0x11, szText, szName);
       if (!Storm::Source::SSTR::SStrCmpI(&szName[1], OOGUtilities::D2IniData_multiplayer->szLastBnetAccount, 0x7fffffff)) {
         return;
       }
 
-      D2Lang::UTF8_ConvertToWideChar(wszNameWide, szName, 0x22);
+      D2Lang::toUnicode(wszNameWide, szName, 0x22);
       if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->AddByPattern(szName)) {
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszNameWide);
       } else {
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszNameWide);
       }
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszFormatBuffer);
+      D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszFormatBuffer);
       CHATDLG_AppendTextToTextBox(wszOutputBuffer, 3);
       return;
     }
@@ -5208,17 +5208,17 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
       uint16_t wszOutputBuffer[0x208];
       uint16_t wszNameWide[0x22];
       char szName[0x11];
-      Fog::File::CONTAINER_InitializeBuffer(wszFormatBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszFormatBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       CHATDLG_ParseCommandArgument(0x11, szText, szName);
-      D2Lang::UTF8_ConvertToWideChar(wszNameWide, szName, 0x22);
+      D2Lang::toUnicode(wszNameWide, szName, 0x22);
       if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->RemoveByPattern(szName)) {
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszNameWide);
       } else {
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszNameWide);
+        D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszNameWide);
       }
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszFormatBuffer);
+      D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszFormatBuffer);
       CHATDLG_AppendTextToTextBox(wszOutputBuffer, 3);
       return;
     }

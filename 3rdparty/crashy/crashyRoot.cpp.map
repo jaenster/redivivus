@@ -669,7 +669,7 @@
       "dh": "f71367be"
     },
     {
-      "name": "Unreferenced_00401c80",
+      "name": "Unknown1",
       "address": "00401c80",
       "lines": [
         {
@@ -679,7 +679,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "Unreferenced_00401c80"
+        "Unknown1"
       ],
       "dh": "55595b0a"
     },
@@ -702,7 +702,7 @@
       "dh": "71ae2bb6"
     },
     {
-      "name": "Unreferenced_00401dd0",
+      "name": "Unknown2",
       "address": "00401dd0",
       "lines": [
         {
@@ -712,7 +712,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "Unreferenced_00401dd0"
+        "Unknown2"
       ],
       "dh": "27315543"
     },
@@ -1524,7 +1524,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00404100",
+      "name": "Unknown1",
       "address": "00404100",
       "lines": [
         {
@@ -1534,7 +1534,7 @@
       ],
       "namespace": "Fog::File",
       "calledFunctions": [
-        "Unreferenced_00404100",
+        "Unknown1",
         "wcsrchr"
       ],
       "usedTypes": [
@@ -1869,7 +1869,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004046d0",
+      "name": "Unknown1",
       "address": "004046d0",
       "lines": [
         {
@@ -1879,7 +1879,7 @@
       ],
       "namespace": "Fog::Engine::Application",
       "calledFunctions": [
-        "Unreferenced_004046d0"
+        "Unknown1"
       ],
       "dh": "2b0249ad"
     },

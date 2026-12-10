@@ -150,7 +150,7 @@ void __stdcall SOUND_InitDirectSound() {
     WAVEFORMATEX tSecondaryFormat;
     ULONG aEAXSupportCaps;
     if (gbDirectSoundCritSecInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
     }
 
@@ -255,7 +255,7 @@ void __stdcall SOUND_InitDirectSound() {
       return;
     }
     if (gbDirectSoundCritSecInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
     }
 

@@ -98,7 +98,7 @@ static D2AmbientSoundEntryStrc * SOUND_GetAmbientSoundEntry(int32_t nIndex) {
     }
 #if !defined(_WIN32) && D2_OS_MAC
     if (!(nIndex < SOUND_AMBIENT_ENTRY_COUNT)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
       exit(-1);
     }
 
@@ -110,14 +110,14 @@ static D2AmbientSoundEntryStrc * SOUND_GetAmbientSoundEntry(int32_t nIndex) {
     return pAmbientEntry + nIndex;
 #else
     if (gnAmbientSoundEntryCount != gnAmbientSoundCount) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
       exit(-1);
     }
 
     {
       D2AmbientSoundEntryStrc* pAmbientEntry;
       if (!(nIndex < gnAmbientSoundEntryCount)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
         exit(-1);
       }
 
@@ -215,11 +215,11 @@ void __stdcall SOUND_ResetAmbientSoundFlags() {
         gnAmbientSoundLanguageCode = dwLangCode;
       }
       if (gnAmbientSoundEntryCount != gnAmbientSoundCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
         exit(-1);
       }
       if (i >= gnAmbientSoundEntryCount) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
         exit(-1);
       }
 
@@ -376,11 +376,11 @@ int __stdcall SOUND_PlayNextAmbientSound() {
             gnAmbientSoundLanguageCode = SOUND_GetLanguageCode();
           }
           if (gnAmbientSoundEntryCount != gnAmbientSoundCount) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
             exit(-1);
           }
           if (nRandIdx >= gnAmbientSoundEntryCount) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53);
             exit(-1);
           }
           if (gnAmbientSoundLanguageCode) {

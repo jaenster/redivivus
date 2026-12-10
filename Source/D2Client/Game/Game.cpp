@@ -857,7 +857,7 @@ static inline int ROOM_GetLevelBlankScreen(D2RoomStrc * pRoom) {
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     D2LevelsTxt* pLevelTxt = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
     if (!pLevelTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5de);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5de);
       exit(-1);
     }
 
@@ -873,7 +873,7 @@ int __stdcall GAMEDATA_GetCurrentLevelBlankScreen() {
     eD2LevelId eLevel = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     D2LevelsTxt* pDVar1 = D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine(eLevel);
     if (!pDVar1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5de);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5de);
       exit(-1);
     }
 
@@ -1388,7 +1388,7 @@ int32_t __fastcall GAMEDATA_GetCenteredTextX(uint16_t nStringId, int32_t nCenter
     }
 
     uint16_t* pSourceStr = D2Lang::StrTable::strtable::GetLocaleString(nStringId);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pSourceStr);
+    D2Lang::Unicode::UNISYS::strcpy(wszText, pSourceStr);
     int32_t nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszText) / 2;
     return nCenterX - nTextWidth;
 }
@@ -1402,7 +1402,7 @@ void __stdcall GAMEDATA_DrawLoadingScreenText() {
     }
 
     uint16_t* pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(0x13ea);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pClearPtr);
+    D2Lang::Unicode::UNISYS::strcpy(wszText, pClearPtr);
     int32_t nTextWidth;
     int32_t nTextX = nCenterX - D2Win::Src::D2WinFont::DRAW_text0(wszText) / 2;
     int32_t nTextY = 0x3e;
@@ -1427,7 +1427,7 @@ void __stdcall GAMEDATA_DrawLoadingScreenText() {
     }
 
     pClearPtr = D2Lang::StrTable::strtable::GetLocaleString(0x13ec);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pClearPtr);
+    D2Lang::Unicode::UNISYS::strcpy(wszText, pClearPtr);
     nTextX = nCenterX - D2Win::Src::D2WinFont::DRAW_text0(wszText) / 2;
     D2Win::Src::D2WinFont::DRAW_text(D2Lang::StrTable::strtable::GetLocaleString(0x13ec), nTextX, nTextWidth, 4, 0);
 }
@@ -1482,11 +1482,11 @@ void __fastcall ClientInit_StartingAct(D2IniConfigStrc * pIniConfig) {
       return;
     }
     if (!(nAct < 6)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd26);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd26);
       exit(-1);
     }
     if (!(nAct > 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd27);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd27);
       exit(-1);
     }
 
@@ -2176,7 +2176,7 @@ void __stdcall GAME_InitClientSide() {
     gLevelLoadInProgress = 0;
     gClickModifierDown = 0;
     memset(&gClientGameData, 0, sizeof(gClientGameData));
-    Fog::Memory::InitializePoolSystem(&gClientGameData.gpClientPoolManager, "Client Pool System", 0x40000, 0x1000);
+    Fog::Memory::InitPoolSystem(&gClientGameData.gpClientPoolManager, "Client Pool System", 0x40000, 0x1000);
     UNIT::Player::HANDSHAKE_SetClientPlayerUnit(nullptr);
     GAMEDATA_CheckColorTxtOverride();
     if (!D2GameView) {
@@ -2308,7 +2308,7 @@ void __stdcall GAMEDATA_DrawCharacterPortrait() {
     }
 
     strcpy(sText.szName, pIniData->szNAME);
-    D2Lang::UTF8_ConvertToWideChar(awcName, sText.szName, 0x40);
+    D2Lang::toUnicode(awcName, sText.szName, 0x40);
     int32_t nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(awcName) / 2;
     int32_t nTextX = UI::ui::ScreenSizeX / 2 - nHalfWidth;
     D2Win::Src::D2WinFont::DRAW_text(awcName, nTextX, 0xbb, 4, 0);
@@ -2353,7 +2353,7 @@ void __stdcall GAMEDATA_DrawCharacterPortrait() {
 
     strcpy(sText.szTitle, pSrcChar);
     strcat(sText.szTitle, sText.szName);
-    D2Lang::UTF8_ConvertToWideChar(awcTitle, sText.szTitle, 0x40);
+    D2Lang::toUnicode(awcTitle, sText.szTitle, 0x40);
     nHalfWidth = D2Win::Src::D2WinFont::DRAW_text0(awcTitle) / 2;
     nTextX = UI::ui::ScreenSizeX / 2 - nHalfWidth;
     int32_t nY = 0x115;

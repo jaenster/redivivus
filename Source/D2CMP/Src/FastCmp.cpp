@@ -124,7 +124,7 @@ void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, p
     // The colour key is a packed RGB triple, compared byte by byte.
     const uint8_t* pKeyRGB = (const uint8_t*)&dwColorKey;
     if (!(pDCC->nFlags & 4)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
 
@@ -139,7 +139,7 @@ void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, p
         } else {
           uint8_t nPaletteIndex = pfnPaletteRemap(pSrcPixel[0], pSrcPixel[1], pSrcPixel[2]);
           if (!nPaletteIndex) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe0);
             exit(-1);
           }
 
@@ -1048,11 +1048,11 @@ void __fastcall FASTCMP_DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t 
     int32_t nStartX = nDrawX;
     int nWidth = ((DC6Block*)pImageHeader)->nWidth;
     if (nDstPitch < (uint32_t)nWidth) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1514);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1514);
         exit(-1);
     }
     if ((uint32_t)(nStartRow + nRowCount) > (uint32_t)((DC6Block*)pImageHeader)->nHeight) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1515);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1515);
         exit(-1);
     }
 
@@ -1308,7 +1308,7 @@ void __stdcall DRAW_DebugFillRect(uint8_t * nRowStart, int32_t nRowStride) {
 void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nSkipRows, int32_t nRowCount, BYTE * pBlendTable, uint8_t byBlendColor) {
     int32_t nStartX = nDrawX;
     if (nDstPitch < (uint32_t)pFrameBlock->nWidth) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1871);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1871);
         exit(-1);
     }
 
@@ -1375,7 +1375,7 @@ void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pD
 // Decompress indexed RLE frames from a source DCC linked-list and write palette-converted DC6Block frames into a destination DC6 sprite
 void __fastcall FASTCMP_DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pDCCDest) {
     if (pDCCSrc->dwFlags & 4) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
     }
 

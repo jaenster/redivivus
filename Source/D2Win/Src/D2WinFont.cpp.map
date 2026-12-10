@@ -16,7 +16,7 @@
       "calledFunctions": [
         "D2WINFONT_BuildFontPath",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -51,7 +51,7 @@
       "calledFunctions": [
         "GetFontTablePath",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -246,7 +246,7 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "DRAW_text0",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINFONT_GetStringPixelWidth"
       ],
       "usedTypes": [
@@ -274,10 +274,10 @@
       "calledFunctions": [
         "TEXT_CalculateTextWidth",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_GetWideStringLength",
-        "UNICODE_CompareWideStringsNNoCase"
+        "strlen",
+        "CompareWideStringsNNoCase"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -305,10 +305,10 @@
       "calledFunctions": [
         "D2WINFONT_GetFirstLinePixelWidth",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_GetWideStringLength",
-        "UNICODE_CompareWideStringsNNoCase"
+        "strlen",
+        "CompareWideStringsNNoCase"
       ],
       "usedTypes": [
         "D2FontGlyphStrc",
@@ -336,9 +336,9 @@
       "calledFunctions": [
         "TEXT_CalculateTextHeight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "WCHAR",
@@ -429,10 +429,10 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "D2WINFONT_DrawWideString",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINFONT_GetFirstLinePixelWidth",
         "memset",
-        "UNICODE_CompareWideStringsN",
+        "CompareWideStringsN",
         "D2GFX_DrawShiftedImage"
       ],
       "usedTypes": [
@@ -482,10 +482,10 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "D2WINFONT_DrawWideStringWithDrawMode",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINFONT_GetFirstLinePixelWidth",
         "memset",
-        "UNICODE_CompareWideStringsN",
+        "CompareWideStringsN",
         "D2GFX_DrawShiftedImage"
       ],
       "usedTypes": [
@@ -541,9 +541,9 @@
       "calledFunctions": [
         "D2WINFONT_DrawVerticalCroppedText",
         "D2GFX_GetRendererMode",
-        "STRING_GetWideStringLength",
+        "strlen",
         "memset",
-        "UNICODE_CompareWideStringsN",
+        "CompareWideStringsN",
         "D2GFX_DrawImage",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Height",
@@ -598,9 +598,9 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "D2WINFONT_DrawTickerText",
-        "STRING_GetWideStringLength",
+        "strlen",
         "memset",
-        "UNICODE_CompareWideStringsN",
+        "CompareWideStringsN",
         "D2GFX_DrawShiftedImage"
       ],
       "usedTypes": [
@@ -651,7 +651,7 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "D2WINFONT_DrawWideStringSimple",
-        "STRING_GetWideStringLength",
+        "strlen",
         "memset",
         "D2GFX_DrawImage"
       ],
@@ -689,8 +689,8 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "TEXT_TooltipSetAttributes",
-        "STRING_GetWideStringLength",
-        "STRING_CopyWideString",
+        "strlen",
+        "strcpy",
         "memset"
       ],
       "usedTypes": [
@@ -1047,7 +1047,7 @@
       "calledFunctions": [
         "D2WINFONT_IsFontCharacterValid",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1186,7 +1186,7 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "D2WINFONT_DrawTextWithProgressBar",
-        "STRING_GetWideStringLength",
+        "strlen",
         "TEXT_CalculateTextWidth",
         "TEXT_CalculateTextHeight",
         "D2GFX_GetScreenSize",
@@ -1267,7 +1267,7 @@
         "D2WINFONT_AllocWordWrapNode",
         "AllocClientMemory",
         "isspace",
-        "WSTRING_PutWideCharIntoBuffer"
+        "strncpy"
       ],
       "usedTypes": [
         "D2TextLineStrc",
@@ -1302,11 +1302,11 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "D2WINFONT_WordWrapString",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINFONT_GetStringPixelWidthN",
         "AllocClientMemory",
-        "WSTRING_PutWideCharIntoBuffer",
-        "UNICODE_CheckLineBreakPosition",
+        "strncpy",
+        "CheckLineBreakPosition",
         "isspace",
         "D2WINFONT_AllocWordWrapNode"
       ],
@@ -1364,12 +1364,12 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "D2WINFONT_InitFontSystem",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "D2WINFONT_BuildFontPath",
         "IMAGE_LoadDC6",
         "InitFontCache",
         "memset",
-        "UTF8_ConvertToWideChar"
+        "toUnicode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1420,7 +1420,7 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "Draw_UnitNameUnderCursor",
-        "STRING_GetWideStringLength",
+        "strlen",
         "TEXT_CalculateTextWidth",
         "TEXT_CalculateTextHeight",
         "D2GFX_GetScreenSize",

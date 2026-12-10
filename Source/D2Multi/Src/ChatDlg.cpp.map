@@ -606,7 +606,7 @@
       "calledFunctions": [
         "LAUNCHER_GetDifficultyNameStringId",
         "GetLocaleString",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR",
@@ -642,10 +642,10 @@
         "D2WINTEXTBOX_SetTextFromAnsi",
         "LAUNCHER_GetDifficultyNameStringId",
         "sprintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "SetText"
       ],
       "usedTypes": [
@@ -933,7 +933,7 @@
       "calledFunctions": [
         "CHATDLG_DisplayTimestampedMessage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "_allmul",
         "CHATDLG_FormatFileTimeToDate",
@@ -1076,7 +1076,7 @@
         "D2WINMAIN_SetControlVisible",
         "CHATDLG_UpdateChannelOkButtonState",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte"
+        "WideToMultiByte"
       ],
       "usedTypes": [
         "WCHAR"
@@ -1150,7 +1150,7 @@
       "calledFunctions": [
         "CHATDLG_HandleNotifyCommand",
         "someStrCompare",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SetText"
       ],
       "usedTypes": [
@@ -1243,7 +1243,7 @@
       "calledFunctions": [
         "FORMS_CreateAnyFormFromListEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FORMS_CreateAnyForm"
       ],
@@ -1546,7 +1546,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "FORMS_CreateAnyFormFromListEx",
         "D2WINBUTTON_SetPressed",
         "GetLocaleString",
@@ -1588,7 +1588,7 @@
         "CHATDLG_ClearLadderBoard",
         "D2WINTEXTBOX_ClearAllLines",
         "sprintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "D2WINTEXTBOX_AddLines",
         "D2WINTEXTBOX_ScrollToLine"
       ],
@@ -1610,7 +1610,7 @@
       "calledFunctions": [
         "CHATDLG_GetLadderFilterForTab",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2032,7 +2032,7 @@
         "D2WINBUTTON_SetImageIndex",
         "rand",
         "CONTAINER_InitializeBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SetText",
         "GetLocaleString"
       ],
@@ -2088,7 +2088,7 @@
         "CHATDLG_RefreshGameNameDisplay",
         "strncat",
         "D2WINMAIN_SetControlActive",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "SetText"
       ],
       "usedTypes": [
@@ -2225,7 +2225,7 @@
       "calledFunctions": [
         "CHATDLG_SetDestroyCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CHATDLG_DestroyAllForms"
       ],
@@ -2287,10 +2287,10 @@
         "FORMS_TextInput_GetValue",
         "OOGUTIL_CopyChannelName",
         "CONTAINER_InitializeBuffer",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "strncpy",
         "sprintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "D2WINEDITBOX_SetTextWide",
         "D2WINEDITBOX_SetTextFromAnsi"
       ],
@@ -2411,7 +2411,7 @@
       "calledFunctions": [
         "OOGMENU_CreateGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CHATDLG_DestroyAllForms",
         "HasPeerName",
@@ -2454,7 +2454,7 @@
       "calledFunctions": [
         "OOGMENU_JoinGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CHATDLG_DestroyAllForms",
         "HasPeerName",
@@ -2681,7 +2681,7 @@
         "D2WINTEXTBOX_GetScrollPosition",
         "D2WINTEXTBOX_GetVisibleLineCount",
         "D2WINTEXTBOX_GetLineCellValue",
-        "UNICODE_WideToMultiByte"
+        "WideToMultiByte"
       ],
       "usedTypes": [
         "WCHAR",
@@ -2754,8 +2754,8 @@
       "calledFunctions": [
         "CHATDLG_HandleChatListClick",
         "OOGUTIL_GetProfileCharacterName",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "UNICODE_FormatWideString",
+        "win2Unicode",
+        "sprintf",
         "UIMENU_DrawSpecificJoinGameError",
         "D2WINTEXTBOX_ScrollToLine",
         "D2WINTEXTBOX_ClearLineRow",
@@ -2763,7 +2763,7 @@
         "_itoa",
         "D2WINTEXTBOX_SetLineCellTextA",
         "D2COMP_GetTitleFromProgress",
-        "STRTABLE_FormatUInt64WithAbbrev",
+        "FormatUInt64WithAbbrev",
         "D2WINTEXTBOX_SetLineCellTextWDirect"
       ],
       "usedTypes": [
@@ -2812,7 +2812,7 @@
         "UIMENU_LadderBoard_PrintClassButtonLabels",
         "FORMS_CreateAnyFormFromListEx",
         "CONTROL_SetEscapeButton",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "GetLocaleString",
         "D2WINTEXTBOX_SetTextW",
         "D2WINTEXTBOX_SetScrollbarStyle",
@@ -3229,7 +3229,7 @@
         "OOGUTIL_JoinChannelFromInput",
         "D2WINMAIN_GetControlVisible",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "OOGUTIL_JoinChannelAndDestroyForms"
       ],
       "usedTypes": [
@@ -3291,7 +3291,7 @@
         "D2WINTEXTBOX_GetSelectedLine",
         "GetTickCount",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "OOGUTIL_JoinChannelAndDestroyForms",
         "D2WINTEXTBOX_GetSelectedLineText",
         "D2WINEDITBOX_SetTextWide",
@@ -3459,11 +3459,11 @@
         "GetTickCount",
         "D2CheckExpansionGame",
         "ReturnZero",
-        "TABLES_LoadStrings",
+        "TablesLoadStrings",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRINGTABLE_FreeStringTables",
+        "StringTableFreeStringTables",
         "IMAGE_LoadPredefinedImagesExEx",
         "D2WINMAIN_SetCursorDC6",
         "D2WINMAIN_SetBackgroundDC6",
@@ -3573,7 +3573,7 @@
         "GetLocaleString",
         "UIMENU_DrawTitleOnCenterSmaller",
         "CONTAINER_InitializeBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SetText"
       ],
       "usedTypes": [
@@ -3668,13 +3668,13 @@
         "CONTAINER_InitializeBuffer",
         "CHATDLG_ParseCommandArgument",
         "SStrCmpI",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SRegSaveString",
         "UIMENU_DrawTitleOnCenterSmaller",
         "SRegLoadString",
         "OOGUTIL_JoinChannelAndDestroyForms",
-        "UNICODE_FormatWideString",
-        "AppendToBuffer"
+        "sprintf",
+        "toUnicode"
       ],
       "usedTypes": [
         "IgnoreList",

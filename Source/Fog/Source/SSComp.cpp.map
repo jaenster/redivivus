@@ -4,7 +4,7 @@
   "file": "Source/Fog/Source/SSComp.cpp",
   "functions": [
     {
-      "name": "COMPRESS_HeapSiftDown",
+      "name": "CompressHeapSiftDown",
       "address": "0040abf0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Source::SSComp",
       "calledFunctions": [
-        "COMPRESS_HeapSiftDown"
+        "CompressHeapSiftDown"
       ],
       "usedTypes": [
         "int32_t"
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "COMPRESS_HeapSort",
+      "name": "CompressHeapSort",
       "address": "0040ac60",
       "lines": [
         {
@@ -46,8 +46,8 @@
       ],
       "namespace": "Fog::Source::SSComp",
       "calledFunctions": [
-        "COMPRESS_HeapSort",
-        "COMPRESS_HeapSiftDown"
+        "CompressHeapSort",
+        "CompressHeapSiftDown"
       ],
       "usedTypes": [
         "int32_t"
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "COMPRESS_BuildHuffmanTree",
+      "name": "CompressBuildHuffmanTree",
       "address": "0040aca0",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "Fog::Source::SSComp",
       "calledFunctions": [
-        "COMPRESS_BuildHuffmanTree"
+        "CompressBuildHuffmanTree"
       ],
       "usedTypes": [
         "int32_t"
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "name": "COMPRESS_BuildHuffmanDecodeTable",
+      "name": "CompressBuildHuffmanDecodeTable",
       "address": "0040adb0",
       "lines": [
         {
@@ -103,7 +103,7 @@
       ],
       "namespace": "Fog::Source::SSComp",
       "calledFunctions": [
-        "COMPRESS_BuildHuffmanDecodeTable",
+        "CompressBuildHuffmanDecodeTable",
         "__security_check_cookie"
       ],
       "usedTypes": [

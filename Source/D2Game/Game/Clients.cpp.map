@@ -89,7 +89,7 @@
       "calledFunctions": [
         "SERVER_GetClientFromGmeByClientId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -122,7 +122,7 @@
       "calledFunctions": [
         "CLIENTS_GetControlUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable"
       ],
@@ -156,7 +156,7 @@
       "calledFunctions": [
         "SERVER_LinkServerPlayerUnitToClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -219,7 +219,7 @@
       "calledFunctions": [
         "SetCientFlag0x01",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -273,7 +273,7 @@
         "SaveCharAppearance",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -317,7 +317,7 @@
         "SaveCharAppearance",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -584,7 +584,7 @@
         "CLIENT_AddUnitToProximitySortedList",
         "CLIENT_PopulateVisibilityPacketBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -695,7 +695,7 @@
       "calledFunctions": [
         "CLIENT_SetRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GAME_OnClientRoomChange"
       ],
@@ -729,7 +729,7 @@
       "calledFunctions": [
         "CLIENT_GetRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -757,7 +757,7 @@
       "calledFunctions": [
         "AttachUnitType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -789,7 +789,7 @@
       "calledFunctions": [
         "GetAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -818,7 +818,7 @@
       "calledFunctions": [
         "CLIENT_SetAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -851,7 +851,7 @@
       "calledFunctions": [
         "ClientSetDwSaveTo1",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -879,7 +879,7 @@
       "calledFunctions": [
         "CLIENT_GetUnk0x1AD",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -907,7 +907,7 @@
       "calledFunctions": [
         "CLIENT_SetUnk0x1AD",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -941,7 +941,7 @@
         "CLIENTS_GetControlUnit",
         "UNITS_GetTargetRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList",
         "SERVER_SendInitUnitPacket"
@@ -983,7 +983,7 @@
         "DRLGROOM_GetAdjacentRoomsList",
         "SendRemoveObject",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1019,7 +1019,7 @@
       "calledFunctions": [
         "GetClientNo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1094,7 +1094,7 @@
       "calledFunctions": [
         "GetPlayerClassId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1302,7 +1302,7 @@
       "calledFunctions": [
         "CLIENT_SetConnectionState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1334,7 +1334,7 @@
       "calledFunctions": [
         "SetGolem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1366,7 +1366,7 @@
       "calledFunctions": [
         "CLIENT_GetGolemGUID",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1393,7 +1393,7 @@
       "calledFunctions": [
         "SetCreateTime",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1426,7 +1426,7 @@
       "calledFunctions": [
         "GetCreateTime",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1454,7 +1454,7 @@
       "calledFunctions": [
         "CLIENT_GetGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1515,7 +1515,7 @@
       "calledFunctions": [
         "GetCharName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1543,7 +1543,7 @@
       "calledFunctions": [
         "ARENA_SetClientDead",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ARENA_BroadcastScoreOnJoin"
       ],
@@ -1576,7 +1576,7 @@
       "calledFunctions": [
         "ARENA_IsClientDead",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1605,7 +1605,7 @@
       "calledFunctions": [
         "CLIENT_GetCharTemplate",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1801,7 +1801,7 @@
         "CLIENT_AccumulateSaveData",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
         "PLAYERSAVE_CalculateChecksum"
@@ -1857,7 +1857,7 @@
       "calledFunctions": [
         "GetSaveGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1886,7 +1886,7 @@
       "calledFunctions": [
         "GetSaveGameSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1914,7 +1914,7 @@
       "calledFunctions": [
         "CopySafeBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory",
         "AllocServerMemory",
@@ -1954,7 +1954,7 @@
       "calledFunctions": [
         "DeleteCurrentSave",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory"
       ],
@@ -1983,7 +1983,7 @@
       "calledFunctions": [
         "CLIENTS_ResetSaveTransferState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2011,7 +2011,7 @@
       "calledFunctions": [
         "CLIENT_HasSaveData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2039,7 +2039,7 @@
       "calledFunctions": [
         "GAMECLIENT_SetFlags0x20",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2067,7 +2067,7 @@
       "calledFunctions": [
         "CLIENT_GetSaveCompleteFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2469,7 +2469,7 @@
       "calledFunctions": [
         "SetExperienceLoss",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2828,7 +2828,7 @@
       "calledFunctions": [
         "CLIENT_GetPlayerBasicsData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2858,7 +2858,7 @@
         "RecordSyncWarpTimestamp",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2893,7 +2893,7 @@
         "CheckSyncWarpRateExceeded",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2927,7 +2927,7 @@
       "calledFunctions": [
         "CLIENT_GetLangId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2958,7 +2958,7 @@
         "GetUnitSizeX",
         "SpawnUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetRoomCoordinates",
         "DRLGROOM_GetLevelIdFromRoom",
@@ -3058,7 +3058,7 @@
         "ITEM_ProcessInventoryUpdates",
         "CalculateBonusResistances",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3182,7 +3182,7 @@
       "namespace": "D2Game::GAME::Clients",
       "calledFunctions": [
         "CLIENTS_FillCharacterPreviewInfo",
-        "SAVEFILE_WriteEncodedInt14Bit",
+        "WriteEncodedInt14Bit",
         "CLIENTS_GetControlUnit",
         "STATSEX_GetCurrentStat",
         "SaveCharAppearance",
@@ -3222,7 +3222,7 @@
       "calledFunctions": [
         "CleanUpClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SERVER_GetClientFromGmeByClientId",
         "CLIENTS_FillCharacterPreviewInfo",
@@ -3285,7 +3285,7 @@
       "calledFunctions": [
         "CLIENT_GetAttachedUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "IsUnitNearClient"
@@ -3329,7 +3329,7 @@
         "CLIENT_PlacePlayerInRoom",
         "GAME_OnClientRoomChange",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3412,7 +3412,7 @@
       "calledFunctions": [
         "CLIENT_SendRoomUnitUpdates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_SendUnitUpdateToClient"
       ],
@@ -3445,7 +3445,7 @@
       "calledFunctions": [
         "UnusedUpdateFunctionForUnits",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList",
         "UNITS_SendUnitUpdateToClient"
@@ -3540,7 +3540,7 @@
       "calledFunctions": [
         "MovementUpdateForClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PLAYER_ClearTargetIfMatch",
         "MONSTER_ClearTargetIfMatch"
@@ -3583,7 +3583,7 @@
         "DRLGROOM_GetAdjacentRoomsList",
         "MovementUpdateForClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

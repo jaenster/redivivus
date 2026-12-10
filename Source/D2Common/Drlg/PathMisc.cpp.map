@@ -18,7 +18,7 @@
         "DRLGPATH_UpdatePathVelocityAndDirection",
         "DRLGPATH_NormalizeFixedPointPair",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckCollision_BlockAll_Width"
       ],
@@ -54,10 +54,10 @@
       "calledFunctions": [
         "DRLGPATH_ApplyMissileOffset",
         "GetDirection",
-        "MATH_sinTable_f32_LookupOffset",
-        "MATH_sinTable_f32_Lookup",
+        "MathSinTableF32GetOffset",
+        "MathSinTableF32Get",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -89,10 +89,10 @@
         "GetXPos",
         "GetYPos",
         "GetDirection",
-        "MATH_sinTable_f32_LookupOffset",
-        "MATH_sinTable_f32_Lookup",
+        "MathSinTableF32GetOffset",
+        "MathSinTableF32Get",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -158,7 +158,7 @@
         "DRLGPATH_FindNonBlockedDirectionFromTriplet",
         "CheckCollision_BlockPlayer_Type",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -203,7 +203,7 @@
         "DRLGPATH_NormalizeFixedPointPair",
         "CheckCollision_BlockPlayer_Type",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -288,7 +288,7 @@
         "DRLGPATH_AdvanceAlongPathPoints",
         "DRLGPATH_RaycastBresenhamLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -558,8 +558,8 @@
       "namespace": "D2Common::Drlg::Path",
       "calledFunctions": [
         "DRLGPATH_BuildCircularPathPoints",
-        "MATH_sinTable_f32_LookupOffset",
-        "MATH_sinTable_f32_Lookup"
+        "MathSinTableF32GetOffset",
+        "MathSinTableF32Get"
       ],
       "usedTypes": [
         "D2DynamicPathStrc",
@@ -621,7 +621,7 @@
         "DRLGPATH_ScaleVelocityVector",
         "DRLGPATH_CalcPathDirection",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -663,7 +663,7 @@
         "DRLGPATH_CheckRayCollisionToTarget",
         "DRLGPATH_ScaleVelocityVector",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGPATH_NormalizeFixedPointPair",
         "DRLGPATH_RaycastCollisionLine"

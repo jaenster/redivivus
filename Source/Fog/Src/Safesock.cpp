@@ -42,7 +42,7 @@ static char cp_0075d040[256] = {}; D2_STATIC_GUARD(cp_0075d040, "cp_0075d040");
 namespace Fog::Src::Safesock {
 
 // 1.14d mac: 002f28c7
-int __fastcall closeSocket(SOCKET hSocket) {
+int __fastcall CloseSocket(SOCKET hSocket) {
     int nResult = closesocket(hSocket);
     return nResult;
 }
@@ -185,7 +185,7 @@ void __fastcall Free(D2NetDataStrc * pNetData) {
 }
 
 // 1.14d mac: 002f2ce5
-int32_t __fastcall WSASocket2_Read(D2NetDataStrc * pNetData, char * pBuffer, uint32_t nSize) {
+int32_t __fastcall WSASocket2Read(D2NetDataStrc * pNetData, char * pBuffer, uint32_t nSize) {
     int nWSAError;
     if (pNetData && !pNetData->bBlocked) {
       int nBytesRead;
@@ -205,7 +205,7 @@ int32_t __fastcall WSASocket2_Read(D2NetDataStrc * pNetData, char * pBuffer, uin
 }
 
 // 1.14d mac: 002f2d52
-int32_t __fastcall WSASocket2_Send(D2NetDataStrc * pNetData, char * pBytes, uint32_t nSize) {
+int32_t __fastcall WSASocket2Send(D2NetDataStrc * pNetData, char * pBytes, uint32_t nSize) {
     if (!pNetData || pNetData->bBlocked) {
       return 0;
     }
@@ -234,7 +234,7 @@ int32_t __fastcall WSASocket2_Send(D2NetDataStrc * pNetData, char * pBytes, uint
 }
 
 // 1.14d mac: 002f2de1
-int32_t __fastcall WSASocket2_SendOrCloseOnTimeout(D2NetDataStrc * pNetData, char * pBytes, uint32_t nSize) {
+int32_t __fastcall WSASocket2SendOrCloseOnTimeout(D2NetDataStrc * pNetData, char * pBytes, uint32_t nSize) {
     int nBytesSent = send(pNetData->hSocket, pBytes, nSize, 0);
     int nWSAError = WSAGetLastError();
     if (nBytesSent == -1 && nWSAError == 0x274c) {
@@ -246,18 +246,18 @@ int32_t __fastcall WSASocket2_SendOrCloseOnTimeout(D2NetDataStrc * pNetData, cha
     return nBytesSent;
 }
 
-void __fastcall SAFESOCK_EnterCriticalSection(D2NetDataStrc * pNetData) {
+void __fastcall SafesockEnterCriticalSection(D2NetDataStrc * pNetData) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pNetData->pSync);
 }
 
 // Leaves the critical section embedded at offset 0xC within the safesock structure. Thin wrapper around Win32 LeaveCriticalSection.
 // 1.14d mac: 002f2e65
-void __fastcall LeaveCriticalSection_Safesock(D2NetDataStrc * pSafesockStrc) {
+void __fastcall LeaveCriticalSectionSafesock(D2NetDataStrc * pSafesockStrc) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&pSafesockStrc->pSync);
 }
 
 // 1.14d mac: 002f2e7e
-int __fastcall Safesock_PollReadReady(D2NetDataStrc * pNetData) {
+int __fastcall PollReadReady(D2NetDataStrc * pNetData) {
     fd_set readFds;
     fd_set exceptFds;
     timeval selectTimeout;
@@ -287,7 +287,7 @@ int __fastcall Safesock_PollReadReady(D2NetDataStrc * pNetData) {
           return 1;
         }
 
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x22e);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x22e);
         exit(-1);
       }
     }
@@ -311,7 +311,7 @@ uint32_t __fastcall GetSockNameDoesReturn(D2NetDataStrc * pNetData, sockaddr * p
 }
 
 // 1.14d mac: 002f3084
-char * __stdcall NET_GetLocalIp() {
+char * __stdcall GetLocalIp() {
     hostent* pHostEnt;
     SOCKET hSocket;
     int nNameLen;
@@ -351,9 +351,9 @@ char * __stdcall NET_GetLocalIp() {
 }
 
 // 1.14d mac: 002f31e5
-char * __fastcall NET_MakeIPV4AddressHumanFriendly(uint32_t sAddr) {
+char * __fastcall MakeIPV4AddressHumanFriendly(uint32_t sAddr) {
     // Static local variables (originally global data)
-    static char szIPV4Address[32] = {}; D2_STATIC_GUARD(szIPV4Address, "Fog::Src::Safesock::NET_MakeIPV4AddressHumanFriendly::szIPV4Address");
+    static char szIPV4Address[32] = {}; D2_STATIC_GUARD(szIPV4Address, "Fog::Src::Safesock::MakeIPV4AddressHumanFriendly::szIPV4Address");
 
     char cChar;
     char* pSrc = inet_ntoa((in_addr)sAddr);
@@ -376,7 +376,7 @@ int __fastcall GetSocketStatusAndWsaResultToArguments(D2NetDataStrc * pNetData, 
 }
 
 // 1.14d mac: 002f323a
-char * __fastcall inet_nameToIp(char * szText) {
+char * __fastcall InetNameToIp(char * szText) {
     char* pDstIp;
     int nOctet0;
     int nOctets;
@@ -433,26 +433,26 @@ char * __fastcall inet_nameToIp(char * szText) {
 }
 
 // 1.14d mac: 002f32c4
-int __fastcall SAFESOCK_SetSocketNonBlocking(D2NetDataStrc * pNetData, u_long bNonBlocking) {
+int __fastcall SetSocketNonBlocking(D2NetDataStrc * pNetData, u_long bNonBlocking) {
     u_long nIoctlArg = bNonBlocking;
     /* u_long * argp for ioctlsocket */ /* long cmd for ioctlsocket */ /* SOCKET s for ioctlsocket */ SOCKET hSocket = pNetData->hSocket;
     ioctlsocket(hSocket, -0x7ffb9982, &nIoctlArg);
     return 1;
 }
 
-void __fastcall SAFESOCK_EnableNonBlocking(D2NetDataStrc * pNetData) {
+void __fastcall EnableNonBlocking(D2NetDataStrc * pNetData) {
     u_long nIoctlArg = 1;
     SOCKET hSocket = pNetData->hSocket;
     ioctlsocket(hSocket, -0x7ffb9982, &nIoctlArg);
 }
 
-void __fastcall SAFESOCK_DisableNonBlocking(D2NetDataStrc * pNetData) {
+void __fastcall DisableNonBlocking(D2NetDataStrc * pNetData) {
     u_long nIoctlArg = 0;
     SOCKET hSocket = pNetData->hSocket;
     ioctlsocket(hSocket, -0x7ffb9982, &nIoctlArg);
 }
 
-D2NetDataStrc * __fastcall SAFESOCK_CreateBlocking(char * szText1, int nPort, LPTHREAD_START_ROUTINE pThreadProc, LPVOID pThreadParam, char * szText2) {
+D2NetDataStrc * __fastcall CreateBlocking(char * szText1, int nPort, LPTHREAD_START_ROUTINE pThreadProc, LPVOID pThreadParam, char * szText2) {
     D2NetDataStrc* pNetData = Create(szText1, (u_short)nPort, pThreadProc, pThreadParam, szText2, 0);
     return pNetData;
 }

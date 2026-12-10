@@ -12,7 +12,7 @@
 namespace Fog { namespace Src { namespace String { namespace FogString {
 
 // 1.14d mac: 002f7185
-void __stdcall SMEM_TitleCaseString(char * pMcpData) {
+void __stdcall SMemTitleCaseString(char * pMcpData) {
     BOOL bAtWordStart = TRUE;
     if (!pMcpData) {
       return;
@@ -27,7 +27,7 @@ void __stdcall SMEM_TitleCaseString(char * pMcpData) {
     do {
       char cCurChar;
       if (nIndex >= 0x400) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x78);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x78);
         exit(-1);
       }
 
@@ -61,7 +61,7 @@ void __fastcall SMemStringToUppercase(char * szText, int32_t nMaxLen) {
 uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t nBufSize, uint8_t byQuoteChar) {
     uint8_t* pbRead = pbSrc;
     if (!pbDst) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0xc0);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0xc0);
       exit(-1);
     }
 
@@ -122,11 +122,11 @@ uint8_t * __fastcall SMemEscapeString(uint8_t * pbDst, uint8_t * pbSrc, uint32_t
 
       *pbWrite = 0;
       if (nRemaining < 0) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x100);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x100);
         exit(-1);
       }
       if (pbWrite - pbDst + 1 > (int)nBufSize) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x101);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x101);
         exit(-1);
       }
     }

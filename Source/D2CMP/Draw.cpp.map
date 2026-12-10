@@ -16,7 +16,7 @@
       "calledFunctions": [
         "DRAW_ConvertPaletteRGBtoHSL",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -285,7 +285,7 @@
         "SStrLen",
         "DRAW_LoadPaletteFromPCX",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -738,7 +738,7 @@
       "calledFunctions": [
         "DRAW_BuildAllPaletteTables",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2MEM_VirtualAlloc",
         "DRAW_ConvertPaletteRGBtoHSL",

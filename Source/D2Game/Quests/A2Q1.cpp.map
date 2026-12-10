@@ -195,7 +195,7 @@
         "GetQuestDataByQuestNoInternal",
         "QUEST_SetStateAndBroadcast",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QUEST_SetQuestRecordState",
         "SetQuestState",
@@ -363,7 +363,7 @@
         "UNITS_GetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList",
         "GetPlayerData",
@@ -599,7 +599,7 @@
         "Q09_SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

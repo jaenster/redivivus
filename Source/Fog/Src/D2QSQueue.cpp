@@ -20,7 +20,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2QSQueueEntryStrc) == 8, "D2_ALLOC_A
 
 namespace Fog::Src::D2QSQueue {
 
-void __fastcall D2QSQUEUE_Initialize(D2QSQueueStrc * pQueue) {
+void __fastcall Init(D2QSQueueStrc * pQueue) {
     pQueue->pHead = 0;
     pQueue->pTail = 0;
     pQueue->bOverflow = 0;
@@ -49,9 +49,9 @@ uint32_t __fastcall GetAddress(uint32_t * pQueue) {
 }
 
 // 1.14d mac: 002ed0e7
-void __fastcall FOG_EnqueueMessage(D2QSQueueStrc * pClientSideData, void * pMessage, uint16_t wMsgSize) {
+void __fastcall EnqueueMessage(D2QSQueueStrc * pClientSideData, void * pMessage, uint16_t wMsgSize) {
     if (wMsgSize <= 0) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x4a);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x4a);
       exit(-1);
     }
 
@@ -71,7 +71,7 @@ void __fastcall FOG_EnqueueMessage(D2QSQueueStrc * pClientSideData, void * pMess
 }
 
 // 1.14d mac: 002ed19e
-uint32_t __fastcall D2QSQUEUE_Dequeue(D2QSQueueStrc * pQueue, void * pOutBuffer, int nMaxSize) {
+uint32_t __fastcall D2QSQueueDequeue(D2QSQueueStrc * pQueue, void * pOutBuffer, int nMaxSize) {
     uint32_t uBytesRead;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQueue->csLock);
     D2QSQueueEntryStrc* iNextEntry = pQueue->pHead;

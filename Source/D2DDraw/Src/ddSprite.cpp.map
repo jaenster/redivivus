@@ -113,7 +113,7 @@
         "GetDC6OffsetX",
         "GetDC6OffsetY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -443,7 +443,7 @@
         "DebugFillBackBuffer",
         "DRAW_DebugFillRect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

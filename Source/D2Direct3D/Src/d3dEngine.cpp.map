@@ -21,7 +21,7 @@
         "RENDERER_D3D_CreateSurfaceWithTexture",
         "RENDERER_D3D_CopySurfacePixels",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -179,7 +179,7 @@
       "calledFunctions": [
         "DrawSolidRectEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RENDERER_D3D_SetBlendMode",
         "SetBlendMode",
@@ -231,7 +231,7 @@
       "calledFunctions": [
         "DrawSolidRectAlpha",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RENDERER_D3D_SetBlendMode",
         "SetBlendMode",
@@ -333,7 +333,7 @@
         "DrawRect",
         "DrawLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -367,7 +367,7 @@
         "DrawRectEx",
         "DrawLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -400,7 +400,7 @@
         "DrawSolidRect",
         "DrawSolidRectEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

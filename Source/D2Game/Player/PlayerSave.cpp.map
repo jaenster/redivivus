@@ -287,7 +287,7 @@
         "TASK_ReturnTrue",
         "SerializeItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -503,7 +503,7 @@
         "GetYPos",
         "SAVE_SerializeInventoryItems",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -704,7 +704,7 @@
         "SetRealm",
         "SetSaveChecksum",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CopySafeBuffer"
       ],
@@ -820,7 +820,7 @@
         "DeleteCurrentSave",
         "MakeSaveFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetClientNo",
         "CLIENT_AccumulateSaveData",
@@ -1819,7 +1819,7 @@
         "STATLIST_SetUnitStat",
         "UnitQueuePacket0x9E",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetBaseExperience",
         "MERC_ApplyLevelStats",

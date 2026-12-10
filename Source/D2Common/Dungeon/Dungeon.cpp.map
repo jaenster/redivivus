@@ -135,7 +135,7 @@
       "calledFunctions": [
         "DRLGROOM_SetWarpTileSelect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGWARP_SetAllWarpTilesSelectValue"
       ],
@@ -169,7 +169,7 @@
         "TakeStairsInternal",
         "DRLGWARP_GetWarpDestinationRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -208,7 +208,7 @@
       "calledFunctions": [
         "DUNGEON_GetLvlWarpTxtForWarpUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetLvlWarpTxtForWarpUnit"
       ],
@@ -272,7 +272,7 @@
       "calledFunctions": [
         "DRLGROOM_GetWallTilesFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -305,7 +305,7 @@
       "calledFunctions": [
         "DRLGROOM_GetRoofTilesFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -363,7 +363,7 @@
       "calledFunctions": [
         "DRLGROOM_GetRoomCoordinates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -396,7 +396,7 @@
       "calledFunctions": [
         "DRLGROOM_GetAdjacentRoomsList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -463,7 +463,7 @@
         "AllocServerMemory",
         "GetRealRoomsNearCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -498,7 +498,7 @@
       "calledFunctions": [
         "AllocRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "memset",
@@ -556,7 +556,7 @@
       "calledFunctions": [
         "DoRoomsTouchOrOverlap",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -589,7 +589,7 @@
       "calledFunctions": [
         "AreTileCoordinatesInsideRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -625,7 +625,7 @@
       "calledFunctions": [
         "DRLGROOM_GetRoomShape",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -691,7 +691,7 @@
       "calledFunctions": [
         "GetAdjacentRoomByCoordinates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AreTileCoordinatesInsideRoom"
       ],
@@ -729,7 +729,7 @@
       "calledFunctions": [
         "CallRoomCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -768,7 +768,7 @@
         "DRLGROOM_GetMinimapRect",
         "SizeMiniMapToScreen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -800,7 +800,7 @@
       "calledFunctions": [
         "GetSubtileRect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -908,7 +908,7 @@
       "calledFunctions": [
         "AreSubtileCoordinatesInsideRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -944,7 +944,7 @@
       "calledFunctions": [
         "FindActSpawnLocation",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGSPAWN_FindSpawnLocationInLevel"
       ],
@@ -991,7 +991,7 @@
       "calledFunctions": [
         "DRLGROOM_GetFirstUnitInRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SortUnitListByTargetY"
       ],
@@ -1070,7 +1070,7 @@
       "calledFunctions": [
         "DRLGROOM_DecreaseAlliedCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1098,7 +1098,7 @@
       "calledFunctions": [
         "DRLGROOM_GetUnitListFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1127,7 +1127,7 @@
       "calledFunctions": [
         "DRLGROOM_GetUnitUpdateListFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1160,7 +1160,7 @@
       "calledFunctions": [
         "GetPresetUnitsFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPresetUnits"
       ],
@@ -1190,7 +1190,7 @@
       "calledFunctions": [
         "DRLGROOM_GetCollisionGridFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1219,7 +1219,7 @@
       "calledFunctions": [
         "DRLGROOM_SetCollisionGridInRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1252,7 +1252,7 @@
       "calledFunctions": [
         "AddRoomData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AddRoomDataPrepare"
       ],
@@ -1300,7 +1300,7 @@
       "calledFunctions": [
         "RemoveRoomData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOMEX_RemoveRoomDataPrepare"
       ],
@@ -1379,7 +1379,7 @@
         "DRLGROOMEX_GetRoomByCoords",
         "DRLGROOM_GetRoomFromActAndCoord",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1416,7 +1416,7 @@
       "calledFunctions": [
         "DRLGROOM_GetRoomFromAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1527,7 +1527,7 @@
       "calledFunctions": [
         "HasWaypoint",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1617,7 +1617,7 @@
         "DRLGROOM_FreeDrlgDelete",
         "FreeServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1647,7 +1647,7 @@
       "calledFunctions": [
         "GetDrlgDeleteFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1676,7 +1676,7 @@
       "calledFunctions": [
         "DRLGROOM_GetActMiscSubA0FromAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOMEX_GetCurrentSubA0"
       ],
@@ -1707,7 +1707,7 @@
         "DRLGROOM_GetActMiscSubA0FromRoom",
         "DRLGROOMEX_GetSubA0ForRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1741,7 +1741,7 @@
         "DRLGROOM_TestRoomCanUntile",
         "DRLGROOMEX_TestCanUntile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1801,7 +1801,7 @@
       "calledFunctions": [
         "DRLGROOM_AreAllNearRoomsActive",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetRoomsNearCount"
       ],
@@ -1832,7 +1832,7 @@
       "calledFunctions": [
         "DRLGROOM_IsUnitInactiveProcessed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1860,7 +1860,7 @@
       "calledFunctions": [
         "DRLGROOM_SetUnitInactiveProcessed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1892,7 +1892,7 @@
       "calledFunctions": [
         "DRLGROOM_ValidateClientList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1923,7 +1923,7 @@
         "DRLGROOM_SortClientList",
         "DRLGROOM_ValidateClientList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1957,7 +1957,7 @@
         "ReAllocServerMemory",
         "DRLGROOM_SortClientList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1992,7 +1992,7 @@
       "calledFunctions": [
         "DRLGROOM_RemoveClientFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_RemoveClientFromRoom_HaltTail",
         "DRLGROOM_ValidateClientList",
@@ -2029,7 +2029,7 @@
       "calledFunctions": [
         "DRLGROOM_RemoveClientFromRoom_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "63965364",
@@ -2053,7 +2053,7 @@
       "calledFunctions": [
         "DRLGROOM_GetIdleTicks",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2144,7 +2144,7 @@
       "calledFunctions": [
         "DUNGEON_ClearRoomTiles",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2173,7 +2173,7 @@
         "FreeDrlgRoomEx",
         "FreeRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2289,7 +2289,7 @@
       "calledFunctions": [
         "DRLGENV_GetEnvironmentFromAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2318,7 +2318,7 @@
       "calledFunctions": [
         "GetDrlgFromAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2501,7 +2501,7 @@
       "calledFunctions": [
         "GetTownLevelIdFromActNo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2530,7 +2530,7 @@
       "calledFunctions": [
         "DRLGROOM_HasOutdoorBorder",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOMEX_IsPresetWithOutdoorBorder"
       ],
@@ -2591,7 +2591,7 @@
       "calledFunctions": [
         "GetWarpCoordinatesFromRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGWARP_GetWarpCoordinatesFromRoomEx"
       ],
@@ -2621,7 +2621,7 @@
       "calledFunctions": [
         "UpdateWarpRoomSelect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGWARP_UpdateWarpRoomExSelect"
       ],
@@ -2655,7 +2655,7 @@
       "calledFunctions": [
         "UpdateWarpRoomDeselect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGWARP_UpdateWarpRoomExDeselect"
       ],
@@ -2689,7 +2689,7 @@
       "calledFunctions": [
         "UpdatePops",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2822,7 +2822,7 @@
       "calledFunctions": [
         "GetPortalLevelArrayFromPortalFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "memcpy"
@@ -2893,7 +2893,7 @@
       "calledFunctions": [
         "GetTownLevelIdFromAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3035,7 +3035,7 @@
       "calledFunctions": [
         "SetActCallbackFunc",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3097,7 +3097,7 @@
       "calledFunctions": [
         "FreeAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGACT_FreeDrlgActMisc",
         "FreeRoom",
@@ -3134,7 +3134,7 @@
         "GetFreeCoordinates_WithNeighboorRooms",
         "DRLGROOM_FindBetterNearbyRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

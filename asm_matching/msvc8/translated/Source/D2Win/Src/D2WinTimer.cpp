@@ -39,7 +39,7 @@ BOOL __fastcall FORMS_DestroyD2WinTimer(::D2WinTimer * pTimer) {
 // 1.14d mac: 0004f950
 void __fastcall D2WINTIMER_DisableSpaceKey(::D2WinTimer * pTimer) {
     if (pTimer->sControl.neD2FormType != FORM_Timer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b);
       exit(-1);
     }
 
@@ -51,7 +51,7 @@ BOOL __fastcall DrawEx(::D2WinTimer * pTimer) {
     DWORD dwTickCount;
     D2ControlMsg sMsg;
     if (pTimer->sControl.neD2FormType != FORM_Timer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x52);
       exit(-1);
     }
 
@@ -79,7 +79,7 @@ int __fastcall D2WINTIMER_UpdateRepeating(::D2WinTimer * pTimer) {
     DWORD dwTickCount;
     D2ControlMsg pCallbackArg;
     if (pTimer->sControl.neD2FormType != FORM_Timer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6a);
       exit(-1);
     }
 
@@ -108,7 +108,7 @@ BOOL __stdcall Key(D2ControlMsg * pTimer) {
     OnPress pfnTimerCb;
     ::D2WinTimer* pControlRaw = (::D2WinTimer*)pTimer->pControl;
     if (pControlRaw->sControl.neD2FormType != FORM_Timer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x82);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x82);
       exit(-1);
     }
     if (pTimer->uMsg != 0x102 && pTimer->wParam == 0x20) {
@@ -146,7 +146,7 @@ BOOL __stdcall Key(D2ControlMsg * pTimer) {
 // 1.14d mac: 0004f993
 void __fastcall D2WINTIMER_SetRepeating(::D2WinTimer * pTimer) {
     if (pTimer->sControl.neD2FormType != FORM_Timer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45);
       exit(-1);
     }
 

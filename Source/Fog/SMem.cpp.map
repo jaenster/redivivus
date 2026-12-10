@@ -4,7 +4,7 @@
   "file": "Source/Fog/SMem.cpp",
   "functions": [
     {
-      "name": "FOG_GetLowestSetBitIndex",
+      "name": "GetLowestSetBitIndex",
       "address": "004111a0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::SMem",
       "calledFunctions": [
-        "FOG_GetLowestSetBitIndex"
+        "GetLowestSetBitIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -68,7 +68,7 @@
       "dh": "ebff6067"
     },
     {
-      "name": "GetTickCount",
+      "name": "SMemGetTickCount",
       "address": "004112b0",
       "lines": [],
       "namespace": "Fog::SMem"

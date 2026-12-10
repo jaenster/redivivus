@@ -231,7 +231,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "CLIENT_QuestEvent_StartGameEndCountdown",
-        "LOGMGR_GetHighResolutionTime"
+        "LogMgrGetHighResolutionTime"
       ],
       "usedTypes": [
         "uint32_t"
@@ -385,7 +385,7 @@
       "calledFunctions": [
         "HandleIncoming0x89",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -751,7 +751,7 @@
       "calledFunctions": [
         "CLIENT_GetDenOfEvilLightIntensity",
         "GetQuestAvailabilityByIndex",
-        "MATH_sinTable_f32_LookupOffset"
+        "MathSinTableF32GetOffset"
       ],
       "usedTypes": [
         "uint32_t",
@@ -825,7 +825,7 @@
       "calledFunctions": [
         "DenOfEvilLight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetLevelIdFromRoom",
         "DenOfEvilSpecific"
@@ -917,7 +917,7 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "CLIENT_SetQuestGameEndTimer",
-        "LOGMGR_GetHighResolutionTime"
+        "LogMgrGetHighResolutionTime"
       ],
       "usedTypes": [
         "int32_t",
@@ -980,10 +980,10 @@
       "namespace": "D2Client::Source::ClientEngine",
       "calledFunctions": [
         "DRAW_Overlay_SecondsLeftToGame",
-        "LOGMGR_GetHighResolutionTime",
+        "LogMgrGetHighResolutionTime",
         "UNITS_FindClientSideUnit",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "SetAndReturnLastFont",
         "DRAW_text0",
         "DRAW_text"

@@ -93,25 +93,25 @@ int __fastcall RENDERER_D3D_CreateSmackerSurfaces(int nParam) {
     for (int i = 0; i < 2; ++i) {
       RENDERER_D3D_CreateSystemMemoryTexture(&gpD3DSmackerSystemSurface0[i], &gpD3DSmackerSystemTexture0[i], 256, 64);
       if (!gpD3DSmackerSystemSurface0[i]) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a);
         exit(-1);
       }
       if (!gpD3DSmackerSystemTexture0[i]) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b);
         exit(-1);
       }
 
       const BOOL bSurfaceCreated = RENDERER_D3D_CreateSurfaceWithTexture(&gpD3DSmackerVideoSurface0[i], (void**)&gpD3DSmackerVideoTexture0[i], 256, 64);
       if (!gpD3DSmackerVideoSurface0[i]) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e);
         exit(-1);
       }
       if (!gpD3DSmackerVideoTexture0[i]) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4f);
         exit(-1);
       }
       if (!bSurfaceCreated) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50);
         exit(-1);
       }
     }
@@ -286,7 +286,7 @@ void __stdcall RENDERER_D3D_PresentSmackerFrame() {
       DIRECTD3D_LogError("Failed to unlock memory surface", dwHResult);
     }
     if (!gpD3DSmackerSystemSurface0[1]) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1db);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1db);
       exit(-1);
     }
 
@@ -307,7 +307,7 @@ void __stdcall RENDERER_D3D_PresentSmackerFrame() {
 void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, int nVersion) {
     if (!gnRenderState) {
       if (!pSmackerDecodeBuffer) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
         exit(-1);
       }
 

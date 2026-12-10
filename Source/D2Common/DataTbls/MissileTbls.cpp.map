@@ -131,7 +131,7 @@
       "calledFunctions": [
         "MissileCalcLinker",
         "__security_check_cookie",
-        "SKILLS_ParseCalcExpression",
+        "ParseCalcExpression",
         "DATATBLS_AppendDataToBuffer"
       ],
       "usedTypes": [
@@ -229,7 +229,7 @@
         "CompileTxt",
         "TXT_SaveTableToBinFile",
         "TXT_AllocTxt_missiles",
-        "STRUCT_CreateTxtLinkStrc"
+        "CreateTxtLinkStrc"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -260,7 +260,7 @@
         "MISSILETBLS_FreeTxt",
         "FreeServerMemory",
         "UnloadBin",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "0e48437e"
     },

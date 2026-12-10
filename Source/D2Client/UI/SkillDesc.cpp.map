@@ -413,7 +413,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatIntValue",
-        "UTF8_ConvertToWideChar"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -447,7 +447,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatDecimalValue",
-        "UTF8_ConvertToWideChar"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -485,7 +485,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatDamageRange",
-        "UTF8_ConvertToWideChar"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -527,7 +527,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatDamageRangeWithCalc",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SKILLDESC_FormatDamageRange"
       ],
       "usedTypes": [
@@ -566,7 +566,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatDecimalRange",
-        "UTF8_ConvertToWideChar"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -596,9 +596,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatRangeWithStrings",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -637,9 +637,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatRangeDivided",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -702,8 +702,8 @@
       "calledFunctions": [
         "SKILLDESC_FormatStringWithCalc",
         "GetLocaleString",
-        "AppendToBuffer",
-        "UNICODE_FormatWideString"
+        "toUnicode",
+        "sprintf"
       ],
       "usedTypes": [
         "WCHAR",
@@ -742,9 +742,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatSignedValue",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -786,7 +786,7 @@
         "SKILLDESC_FormatDecimalValue",
         "SKILLDESC_FormatIntValue",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -837,7 +837,7 @@
         "SKILLDESC_FormatIntValue",
         "SKILLDESC_FormatDecimalValue",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -880,8 +880,8 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatValuePercentage",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer",
+        "toUnicode",
+        "toUnicode",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -921,8 +921,8 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatValueTwoStrings",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer",
+        "toUnicode",
+        "toUnicode",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -966,8 +966,8 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatTwoValuesSigned",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer",
+        "toUnicode",
+        "toUnicode",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -1011,9 +1011,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatSignedRangeOrValue",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1057,9 +1057,9 @@
       "calledFunctions": [
         "SKILLDESC_FormatMinMaxRange",
         "SKILLDESC_FormatSignedRangeOrValue",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1107,9 +1107,9 @@
       "calledFunctions": [
         "SKILLDESC_FormatMinMaxRangeLabelsFirst",
         "SKILLDESC_FormatSignedRangeOrValue",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1157,9 +1157,9 @@
       "calledFunctions": [
         "SKILLDESC_FormatDamageMinMax",
         "SKILLDESC_FormatSignedValue",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1206,9 +1206,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatThreeValues",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1255,9 +1255,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatDecimalSigned",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1306,9 +1306,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "DistanceToYardsText",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1344,8 +1344,8 @@
       "calledFunctions": [
         "SKILLDESC_FormatSkillCalcValue",
         "GetLocaleString",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer"
+        "toUnicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -2379,7 +2379,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DrawDamageNumbers",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "TEXT_CalcTextDimensions",
         "SetAndReturnLastFont",
         "UI_DrawTextCentered"
@@ -2429,7 +2429,7 @@
       "calledFunctions": [
         "SKILLDESC_DrawTwoLineText",
         "SetAndReturnLastFont",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "UI_DrawTextCentered"
       ],
       "usedTypes": [
@@ -2481,7 +2481,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DrawSingleNumber",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SetAndReturnLastFont",
         "UI_DrawTextCentered"
       ],
@@ -2529,7 +2529,7 @@
         "SKILLDESC_CalcDualWieldDamage",
         "SKILLDESC_DrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SKILLDESC_DrawTwoLineText"
       ],
       "usedTypes": [
@@ -2610,7 +2610,7 @@
         "AdjustDamageByType",
         "SKILLDESC_DrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SKILLDESC_DrawTwoLineText"
       ],
       "usedTypes": [
@@ -3222,7 +3222,7 @@
         "SKILLDESC_CalcSkillElemDamage",
         "SKILLDESC_DrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SKILLDESC_DrawTwoLineText"
       ],
       "usedTypes": [
@@ -3403,7 +3403,7 @@
         "SKILLDESC_CalcSkillElemDamage",
         "SKILLDESC_DrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SKILLDESC_DrawTwoLineText"
       ],
       "usedTypes": [
@@ -4007,7 +4007,7 @@
         "SKILLDESC_CalcSkillElemDamage",
         "SKILLDESC_DrawDamageNumbers",
         "CONTAINER_InitializeBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SKILLDESC_DrawTwoLineText"
       ],
       "usedTypes": [
@@ -4164,9 +4164,9 @@
       "calledFunctions": [
         "DamgeTypeToText",
         "GetDamageTypeLocale",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4311,9 +4311,9 @@
         "SKILL_CalcMinDamage",
         "SKILL_CalcMaxDamage",
         "_alldiv",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -4403,9 +4403,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_FormatMissileDamage",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4583,9 +4583,9 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "SKILLDESC_DescLine3F_SignedPctRange",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4634,7 +4634,7 @@
         "SKILLDESC_DescLine2A_DecimalRange",
         "SKILLDESC_FormatDecimalValue",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4687,9 +4687,9 @@
         "SKILLDESC_DescLine40_DecimalLabel",
         "CONTAINER_InitializeBuffer",
         "GetLocaleString",
-        "AppendToBuffer",
+        "toUnicode",
         "SKILLDESC_FormatIntValue",
-        "UTF8_ConvertToWideChar"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4737,7 +4737,7 @@
       "calledFunctions": [
         "SKILLDESC_DescLine41_AppendStrings",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4773,7 +4773,7 @@
         "SKILLDESC_DescLine45_DecimalLabel",
         "SKILLDESC_FormatIntValue",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4821,8 +4821,8 @@
       "calledFunctions": [
         "SKILLDESC_DescLine42_CalcByIndex",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
-        "AppendToBuffer"
+        "sprintf",
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4921,9 +4921,9 @@
         "GAMEDATA_GetLadderOrGameType",
         "MONSTER_CalculateLevelScaledStats",
         "GetDamageTypeLocale",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "D2MonStatsInitStrc",
@@ -4967,7 +4967,7 @@
         "SKILLDESC_DescLine2D_SkillPassive",
         "SKILLDESC_FormatValuePercentage",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -5057,8 +5057,8 @@
       "calledFunctions": [
         "SKILLDESC_DescLine35_BonusList",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
-        "AppendToBuffer",
+        "sprintf",
+        "toUnicode",
         "TEXT_TooltipSetAttributes"
       ],
       "usedTypes": [
@@ -5142,14 +5142,14 @@
         "SetAndReturnLastFont",
         "GetAltSkillDescription",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "UI_TranslateWideCharacterLookup",
         "UI_DrawTextCentered",
         "PLRSKILLS_CanUseSkillCheck",
         "CONTAINER_InitializeBuffer",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "UI_AppendColorCodeToString",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SKILLDESC_DrawTwoLineText",
         "SKILLDESC_DrawSingleNumber"
       ],
@@ -5191,7 +5191,7 @@
       "namespace": "D2Client::UI::SkillDesc",
       "calledFunctions": [
         "DRAW_UI_STAT_Damage",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "GetLeftSkill",
         "SKILLDESC_DrawSkillInfo",
         "GetRightSkill"
@@ -5261,7 +5261,7 @@
         "SKILLDESC_FormatIntValue",
         "SKILLDESC_FormatDecimalValue",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -5364,9 +5364,9 @@
         "SERVER_MaxDamage",
         "SKILLDESC_FormatValueWithSign",
         "GetDamageTypeLocale",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "D2SkillsTxt",
@@ -5469,7 +5469,7 @@
         "SKILLDESC_FormatSignedValue",
         "SKILLDESC_FormatValuePercentage",
         "GetLocaleString",
-        "AppendToBuffer",
+        "toUnicode",
         "SKILLDESC_DescLine8_AppendToHit",
         "SKILLDESC_DescLine9_ElemDamage",
         "SKILLDESC_DescLineA_AppendDamageType",
@@ -5480,7 +5480,7 @@
         "SKILLDESC_FormatRangeWithStrings",
         "SKILLDESC_FormatMinMaxRange",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyWideString",
+        "strcpy",
         "SKILLDESC_FormatDecimalSigned",
         "SKILLDESC_FormatThreeValues",
         "SKILLDESC_DescLine16_MissileDamage",
@@ -5491,7 +5491,7 @@
         "GetDificulity",
         "GetDifficultyLevels",
         "SKILLDESC_DescLine22_SkillSynergies",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "SKILLDESC_FormatTwoValuesSigned",
         "DistanceToYardsText",
         "SKILLDESC_DescLine27_SkillElemCalc",
@@ -5499,7 +5499,7 @@
         "SKILLDESC_DescLine2A_DecimalRange",
         "SKILLDESC_FormatRangeDivided",
         "SKILLDESC_DescLine2D_SkillPassive",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "SKILLDESC_FormatDamageMinMax",
         "SKILLDESC_DescLine30_DamageMinMax",
         "SKILL_CalcMinDamage",
@@ -5584,11 +5584,11 @@
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "SKILL_GetMaxLevelForSkill",
         "SKILLDESC_ProcessDescLine",
-        "AppendToBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
+        "toUnicode",
         "AppendAsWideChar",
         "SKILLDESC_HasAnyClassSkill",
         "TEXT_CalcTextDimensions",
@@ -5646,10 +5646,10 @@
         "GetSkillByIdAndOwner",
         "GetSkillLevel",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "SKILLDESC_ProcessDescLine",
-        "AppendToBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
+        "toUnicode",
         "AppendAsWideChar",
         "SKILLDESC_HasAnyClassSkill",
         "TEXT_CalcTextDimensions",
@@ -5705,10 +5705,10 @@
       "calledFunctions": [
         "SKILLDESC_BuildSkillShortTooltip",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "SKILLDESC_ProcessDescLine",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer",
+        "toUnicode",
+        "toUnicode",
         "TEXT_CalcTextDimensions",
         "TEXT_TooltipSetAttributes"
       ],

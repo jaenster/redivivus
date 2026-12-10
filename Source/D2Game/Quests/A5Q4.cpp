@@ -203,7 +203,7 @@ bool __fastcall Q34_SequenceFilter(D2QuestDataStrc * pQuestData) {
     if (pQuestData_00) {
       BOOL BVar1 = IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter);
       if (BVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf6);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf6);
         exit(-1);
       }
 

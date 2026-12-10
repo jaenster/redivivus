@@ -32,10 +32,10 @@
         "INPUT_HandleIMEComposition",
         "memset",
         "GetHwnd",
-        "STRING_GetWideStringLength",
-        "AppendToBuffer",
-        "STRING_CopyWideString",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strlen",
+        "toUnicode",
+        "strcpy",
+        "strncpy",
         "SOUND_PlaySound",
         "SMsgBreakHandlerChain"
       ],
@@ -219,7 +219,7 @@
         "CHAT_InitIME",
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "CHAT_CheckIMELanguage"
       ],
       "usedTypes": [
@@ -359,7 +359,7 @@
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
         "CHAT_DrawIMEComposition",
-        "STRING_GetWideStringLength",
+        "strlen",
         "DRAW_text0",
         "DRAW_text",
         "CHAT_DrawCursor"
@@ -393,7 +393,7 @@
         "CHAT_DrawIMECandidates",
         "D2WINFONT_GetCurrentFontHeight",
         "sprintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "DRAW_text"
       ],
       "usedTypes": [
@@ -416,15 +416,15 @@
       "calledFunctions": [
         "DRAW_UI_ChatInput",
         "SetAndReturnLastFont",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "DRAW_text",
         "CHAT_DrawIMECandidates",
         "D2GFX_DrawSolidRectExBySize",
         "GAMEDATA_GetExitFlag3",
         "SetUIFlag",
-        "STRING_GetWideStringLength",
+        "strlen",
         "CHAT_DrawIMEComposition",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strncpy",
         "D2WINFONT_WordWrapString",
         "DRAW_text0",
         "D2WINFONT_FreeWordWrapList",
@@ -449,7 +449,7 @@
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
         "CHAT_RestoreFromHistory",
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "WCHAR",
@@ -612,7 +612,7 @@
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
         "CHAT_IsWideStringASCII",
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "WCHAR",
@@ -722,15 +722,15 @@
         "CLIENT_GetBNetClientCallbacks",
         "CONTAINER_InitializeBuffer",
         "MISC_GetIgnorelist",
-        "STRING_ConvertCharToWchar",
-        "STRING_GetWideStringLength",
-        "AppendToBuffer",
+        "StringConvertCharToWchar",
+        "strlen",
+        "toUnicode",
         "TEXT_PrintGameString",
         "CHAT_ExtractWhisperPrefix",
         "sprintf",
         "CHAT_ExtractWhisperTarget",
         "GetLocaleString",
-        "UNICODE_FormatWideString"
+        "sprintf"
       ],
       "usedTypes": [
         "D2BNetChatEventStrc",
@@ -885,17 +885,17 @@
         "CHAT_CompareCaseInsensitive",
         "MISC_GetIgnorelist",
         "CONTAINER_InitializeBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetLocaleString",
-        "AppendToBuffer",
+        "toUnicode",
         "CHAT_ExtractCommandParameter",
         "SStrCmpI",
         "CHAT_HandleWhisperCommand",
         "CHAT_HandleResignCommand",
         "CLIENT_GetBNetClientCallbacks",
-        "STRING_GetWideStringLength",
+        "strlen",
         "NET_D2GS_CLIENT_Send_Chat",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "TEXT_PrintGameString"
       ],
       "usedTypes": [
@@ -937,7 +937,7 @@
       "namespace": "D2Client::UI::Chat",
       "calledFunctions": [
         "INPUT_HandleChatCharInput",
-        "STRING_GetWideStringLength",
+        "strlen",
         "isspace",
         "CHAT_AddToHistory",
         "ChatCommandProcessor",

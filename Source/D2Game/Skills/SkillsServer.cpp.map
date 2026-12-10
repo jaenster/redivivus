@@ -1783,7 +1783,7 @@
         "LinkPortalCoords",
         "StoreOwner",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1847,7 +1847,7 @@
         "ToggleHasPortalFlagRoom",
         "UNITS_GetRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2067,7 +2067,7 @@
       "calledFunctions": [
         "SKILLS_CreateMissileStar",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CreatingMissile"
       ],
@@ -2114,7 +2114,7 @@
         "SERVER_EquipItemToBodyLoc",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2239,7 +2239,7 @@
       "calledFunctions": [
         "ClearNecroPet",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetNecroPet",
         "FindUnitFromTable",
@@ -2323,7 +2323,7 @@
         "AssignMinionOwner",
         "UNIT_GetUnitState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AttachCorrectAiFunctionToMonster",
         "MONSTERAI_RescheduleThink",
@@ -2417,7 +2417,7 @@
       "calledFunctions": [
         "SKILLS_ForEachUnitInRangeCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SKILLS_GetTargetOrCursorPos",
         "memset",
@@ -2485,7 +2485,7 @@
         "UNITFINDS_FindCullRange",
         "FreeUnitFindData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3008,7 +3008,7 @@
         "MONMODE_InitModeChange",
         "MONSTERAI_ExecuteLifecycleTransition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3161,7 +3161,7 @@
         "SKILLS_CheckMissileCollision",
         "UNITS_GetRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SKILLS_GetTargetOrCursorPos",
         "CheckCollision_Vector"
@@ -3706,7 +3706,7 @@
       "calledFunctions": [
         "SKILLS_SetStateWithCurse",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetStateWithExpiryTime"
       ],

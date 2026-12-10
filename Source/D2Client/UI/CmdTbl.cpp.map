@@ -180,7 +180,7 @@
       "calledFunctions": [
         "CMDTBL_InvokeMouseLeftButtonHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -201,7 +201,7 @@
       "calledFunctions": [
         "CMD_InvokeCallback_0x1144",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -222,7 +222,7 @@
       "calledFunctions": [
         "CMD_InvokeCallback_0x1152",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -243,7 +243,7 @@
       "calledFunctions": [
         "CMDTBL_InvokeMouseRightButtonHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -264,7 +264,7 @@
       "calledFunctions": [
         "CMD_InvokeCallback_0x1148",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -285,7 +285,7 @@
       "calledFunctions": [
         "CMDTBL_InvokeMouseMiddleButtonHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -306,7 +306,7 @@
       "calledFunctions": [
         "CMD_InvokeCallbackByParam",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -416,7 +416,7 @@
         "GetAndCreateSavePath",
         "SStrPrintf",
         "SafeCreateDirectoryTree",
-        "thunk_CreateFileA"
+        "CreateFileAThunk"
       ],
       "dh": "b80ebb5e",
       "paramStorage": [
@@ -444,10 +444,10 @@
         "CMD_WriteKeyFile",
         "GetKeyFileHandle",
         "memset",
-        "thunk_WriteFile",
-        "SFILE_Win32CloseHandle",
-        "SFILE_GetInstallPath",
-        "thunk_CreateFileA"
+        "WriteFileThunk",
+        "Win32CloseHandle",
+        "GetInstallPath",
+        "CreateFileAThunk"
       ],
       "usedTypes": [
         "D2KeyBindStrc",
@@ -468,11 +468,11 @@
       "namespace": "D2Client::UI::CmdTbl",
       "calledFunctions": [
         "CMD_LoadDefaultKeyBindings",
-        "TABLES_GetLangAbbreviation",
-        "SFILE_GetInstallPath",
-        "thunk_CreateFileA",
-        "thunk_ReadFile",
-        "SFILE_Win32CloseHandle",
+        "TablesGetLangAbbreviation",
+        "GetInstallPath",
+        "CreateFileAThunk",
+        "ReadFileThunk",
+        "Win32CloseHandle",
         "AllocServerMemory",
         "sprintf",
         "ReturnZero",
@@ -826,7 +826,7 @@
       "calledFunctions": [
         "WindowsKeyPressedEvent",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SMsgBreakHandlerChain"
       ],
@@ -856,7 +856,7 @@
       "calledFunctions": [
         "INPUT_DispatchKeyCommand",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SMsgBreakHandlerChain"
       ],
@@ -918,8 +918,8 @@
         "CMD_LoadUserKeyBindings",
         "GetKeyFileHandle",
         "memset",
-        "thunk_ReadFile",
-        "SFILE_Win32CloseHandle",
+        "ReadFileThunk",
+        "Win32CloseHandle",
         "CMD_RebuildDerivedBindings",
         "CMD_LoadDefaultKeyBindings",
         "CMD_WriteKeyFile"
@@ -986,7 +986,7 @@
         "CMD_InitKeyConfigUI",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

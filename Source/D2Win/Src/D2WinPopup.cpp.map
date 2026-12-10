@@ -32,7 +32,7 @@
       "calledFunctions": [
         "D2WINPOPUP_IsActiveAndVisible",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -53,7 +53,7 @@
       "calledFunctions": [
         "D2WINPOPUP_AddMessage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetAndReturnLastFont",
         "DRAW_text0"
@@ -84,7 +84,7 @@
       "calledFunctions": [
         "D2WINPOPUP_HandleClick",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -113,7 +113,7 @@
       "calledFunctions": [
         "DrawEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -141,7 +141,7 @@
       "calledFunctions": [
         "Draw",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_GetColorFromCurrentPallete",
         "D2GFX_DrawRectEx",

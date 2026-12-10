@@ -261,7 +261,7 @@
       "namespace": "D2Client::UNIT::MonUnique",
       "calledFunctions": [
         "DefineSuperMonster",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "TXT_SuperUniques_GetLine",
         "GetLocaleString",
         "SetSuperUniqueName",
@@ -1167,10 +1167,10 @@
         "MONSTER_BuildUniqueName",
         "IsMonsterMinion",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "SetAndReturnLastFont",
-        "STRING_GetWideStringLength",
+        "strlen",
         "DRAW_text0"
       ],
       "usedTypes": [

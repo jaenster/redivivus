@@ -45,7 +45,7 @@ void __fastcall D2WINEDITBOX_SetFilterCallback(::D2WinEditBox * pEditBox, fpD2Wi
 // Sets pEditBox->fpChangeCallback (+0x26c), called with 0 after the text changes by HandleKeyPress (004ff014) and HandleKeyRelease (004ff4b2, 004ff60c). Every caller passes a code address in EDX (00433bd0, 00433be0, 00436d40, 00436f20, 004372a0). Halts on NULL or a non-edit-box control.
 // It sets a callback.
 void __fastcall D2WINEDITBOX_SetChangeCallback(::D2WinEditBox * pEditBox, fpD2WinEditBoxChange fpChangeCallback);
-// Selects the whole text: nSelAnchor = 0, nSelCursor = STRING_GetWideStringLength(wszText).
+// Selects the whole text: nSelAnchor = 0, nSelCursor = strlen(wszText).
 // Halts (lines 0x1B3/0x1B5) unless pEditBox is a non-null FORM_EditBox. It clears no text.
 void __fastcall D2WINEDITBOX_SelectAll(::D2WinEditBox * pEditBox);
 // MISNAMED: writes D2WinEditBox+0x48 (nMaxLength), not a password flag. Callers pass character counts (0xd, 0x10, 0x20).
@@ -59,7 +59,7 @@ BOOL __stdcall Push(struct D2ControlMsg * pControlMsg);
 int __stdcall D2WINEDITBOX_FilterDigitChar(struct D2WinEditBox * pEditBox, int nTextLen, char * szText);
 int __fastcall D2WINEDITBOX_SetTextWide(::D2WinEditBox * pEditBox, uint16_t * wszText);
 BOOL __fastcall Draw(::D2WinEditBox * pEditBox);
-// Sets the text of a D2Win edit box from a narrow string: widens szText into a zeroed 256-WCHAR buffer (STRING_CopyCharToWCharWithSetMaxSize) and passes it to D2WINEDITBOX_SetTextWide.
+// Sets the text of a D2Win edit box from a narrow string: widens szText into a zeroed 256-WCHAR buffer (win2Unicode) and passes it to D2WINEDITBOX_SetTextWide.
 // Provenance: asm 004ffe10; callers pass edit boxes (e.g. gUILevelRestrictionEditBox at 00445387) and char buffers built by SStrPrintf/sprintf.
 void __fastcall D2WINEDITBOX_SetTextFromAnsi(::D2WinEditBox * pEditBox, char * szText);
 // @sourcefile .\Src\D2WinEditBox.cpp

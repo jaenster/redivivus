@@ -17,7 +17,7 @@
         "TILECMP_AllocTileNode",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -39,7 +39,7 @@
       "calledFunctions": [
         "TILECMP_FreeTileNode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -69,7 +69,7 @@
         "TILECMP_AllocTileSet",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -92,7 +92,7 @@
       "calledFunctions": [
         "TILECMP_FreeTileSet",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -123,7 +123,7 @@
         "TILECMP_AllocTileLink",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -155,7 +155,7 @@
       "calledFunctions": [
         "TILECMP_FreeTileSetChain",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TILECMP_FreeTileSet",
         "FreeClientMemory"
@@ -187,7 +187,7 @@
         "TILECMP_AddTileToSet",
         "TILECMP_AllocTileSet",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -289,7 +289,7 @@
         "memset",
         "D2MEM_CopyRows",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -364,7 +364,7 @@
         "TILECMP_ExtractIsometricSubTile",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "memcpy",
@@ -416,7 +416,7 @@
         "TILECMP_ExtractIsometricSubTile",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -451,7 +451,7 @@
         "TILECMP_InitTileSetFromDT1",
         "TILECMP_Generate25SubTiles",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -510,7 +510,7 @@
         "AllocClientMemory",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -552,7 +552,7 @@
         "memset",
         "TILECMP_SerializeTileSet",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -593,7 +593,7 @@
         "SPRITECACHE_TouchEntry",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -626,7 +626,7 @@
       "calledFunctions": [
         "TILECMP_CalculateCacheSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -691,7 +691,7 @@
         "memcpy",
         "TILECMP_CopyTileNodes",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -758,7 +758,7 @@
       "calledFunctions": [
         "TILECMP_FixupPointersInPlace",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -796,7 +796,7 @@
       "calledFunctions": [
         "TILECMP_FixupMinimalPointers",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TILECMP_FixupMinimalPointers_HaltTail"
       ],
@@ -833,7 +833,7 @@
       "calledFunctions": [
         "TILECMP_FixupMinimalPointers_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "78962acb",
@@ -859,7 +859,7 @@
         "FINDTILE_AllocHashTable",
         "FINDTILE_Register",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -888,7 +888,7 @@
       "calledFunctions": [
         "TILECMP_RelocateSubTilePixelData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -952,7 +952,7 @@
         "TILECMP_ProcessAllTilePixels",
         "TILECMP_ApplyFunctionToPixels",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1009,7 +1009,7 @@
         "SUBTILE_CompressToRLE",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1055,7 +1055,7 @@
         "memset",
         "TILECMP_CompressSubTile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1096,7 +1096,7 @@
         "memset",
         "memcpy",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

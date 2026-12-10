@@ -100,7 +100,7 @@ void __fastcall DrawSolidRectEx(int nXStart, int nYStart, int nXEnd, int nYEnd, 
       return;
     }
     if (!(nY2 > nY1)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x32);
       exit(-1);
     }
 
@@ -302,12 +302,12 @@ static void __stdcall RENDERER_WINDOWED_DrawLineBresenham(POINT * pnStartPoint, 
 
 void __fastcall DrawRect(RECT * pRect, int nPaletteIndex) {
     if (!(pRect->left <= pRect->right)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x126);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x126);
       exit(-1);
     }
     int nBottom = pRect->bottom;
     if (!(pRect->top <= nBottom)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x127);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x127);
       exit(-1);
     }
 
@@ -338,12 +338,12 @@ void __fastcall DrawRect(RECT * pRect, int nPaletteIndex) {
 void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex) {
     const int nLeft = pRect->left;
     if (!(nLeft <= pRect->right)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x142);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x142);
       exit(-1);
     }
     const int nTop = pRect->top;
     if (!(nTop <= pRect->bottom)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x143);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x143);
       exit(-1);
     }
     const uint32_t nWidth = pRect->right - nLeft;
@@ -369,11 +369,11 @@ void __fastcall DrawRectEx(RECT * pRect, int nPaletteIndex) {
 
 void __fastcall DrawSolidRect(tagRECT * pRect, uint8_t nPaletteIndex) {
     if (!(pRect->left <= pRect->right)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15e);
       exit(-1);
     }
     if (!(pRect->top <= pRect->bottom)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15f);
       exit(-1);
     }
     if (pRect->right < 0 || pRect->left >= RENDERER_nWindowWidth || pRect->bottom < 0 || pRect->top >= RENDERER_nWindowHeight) {

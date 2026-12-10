@@ -170,7 +170,7 @@ BOOL __fastcall UI_DrawGroundItemTooltip(int * pnX, int * pnY, int * pnRight, in
     }
 
     if (gItemDrawFlags >= 0x20) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47);
       exit(-1);
     }
 
@@ -394,7 +394,7 @@ void StaticInit_gaGroundItemLabels() {
     D2GroundItemLabelStrc* pLabel = gaGroundItemLabels;
     int nRemaining = 0x1f;
     do {
-      Fog::File::CONTAINER_InitializeBuffer(pLabel->wszName, 2, 0x80, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(pLabel->wszName, 2, 0x80, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       pLabel++;
       nRemaining--;
     } while (nRemaining >= 0);

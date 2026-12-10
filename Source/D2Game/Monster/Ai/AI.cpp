@@ -4272,7 +4272,7 @@ D2UnitStrc * __fastcall AI_BAAL_FindRandomTargetPlayer(::SGAMEDATA * pGame, D2Un
           const uint32_t nDistToSelf = GetCollisionDistanceFromXY(pPlayer, nSelfX, nSelfY);
           if (nDistToSelf < 1020) {
             if (!pPlayer || UnitGetType(pPlayer) != UNIT_PLAYER) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fd);
+              Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13fd);
               exit(-1);
             }
 

@@ -19,7 +19,7 @@ start	end	name	tu	symbol	method	detail
 00401680	00401686	Fog::_3rdparty::crashy::SYSTEM_GetMainThreadId	3rdparty/crashy/crashyRoot	?SYSTEM_GetMainThreadId@crashy@_3rdparty@Fog@@YGKXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401690	00401696	Fog::_3rdparty::crashy::ILT_GetCurrentThreadId	3rdparty/crashy/crashyRoot	?ILT_GetCurrentThreadId@crashy@_3rdparty@Fog@@YGKXZ	sourcemap	sourcemap crashyRoot.cpp.map
 004016a0	004016a5	Fog::_3rdparty::crashy::thunk_InitializeDebugSubsystem	3rdparty/crashy/crashyRoot	?thunk_InitializeDebugSubsystem@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
-004016b0	004016b1	Fog::Src::ErrorManager::StubHook1_Unref_004016b0	Source/Fog/Src/ErrorManager	?StubHook1_Unref_004016b0@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+004016b0	004016b1	Fog::Src::ErrorManager::Unknown1	Source/Fog/Src/ErrorManager	?Unknown1@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
 004016c0	00401738	Fog::_3rdparty::crashy::InternalCheckCorp	3rdparty/crashy/crashyRoot	?InternalCheckCorp@crashy@_3rdparty@Fog@@YG_NXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401740	0040178f	Fog::_3rdparty::crashy::SYSTEM_SetGlobalString	3rdparty/crashy/crashyRoot	?SYSTEM_SetGlobalString@crashy@_3rdparty@Fog@@YIXPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00401790	00401a26	Fog::_3rdparty::crashy::ErrorReportingLaunch	3rdparty/crashy/crashyRoot	?ErrorReportingLaunch@crashy@_3rdparty@Fog@@YI_NPADPAUD2BlizzardErrorArgument@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
@@ -28,15 +28,15 @@ start	end	name	tu	symbol	method	detail
 00401a60	00401a6c	Fog::_3rdparty::crashy::LeaveCriticalSection_System	3rdparty/crashy/crashyRoot	?LeaveCriticalSection_System@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401a70	00401aff	Fog::Debug::DebugThread	3rdparty/crashy/crashyRoot	?DebugThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401b00	00401c7d	Fog::Debug::DEBUG_LoadDbgHelp64Apis	3rdparty/crashy/crashyRoot	?DEBUG_LoadDbgHelp64Apis@Debug@Fog@@YG_NXZ	sourcemap	sourcemap crashyRoot.cpp.map
-00401c80	00401ca4	Fog::Debug::Unreferenced_00401c80	3rdparty/crashy/crashyRoot	?Unreferenced_00401c80@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401c80	00401ca4	Fog::Debug::Unknown1	3rdparty/crashy/crashyRoot	?Unknown1@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401cb0	00401dc7	Fog::Debug::InitializeDebugSymbols	3rdparty/crashy/crashyRoot	?InitializeDebugSymbols@Debug@Fog@@YG_NXZ	sourcemap	sourcemap crashyRoot.cpp.map
-00401dd0	00401ded	Fog::Debug::Unreferenced_00401dd0	3rdparty/crashy/crashyRoot	?Unreferenced_00401dd0@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
+00401dd0	00401ded	Fog::Debug::Unknown2	3rdparty/crashy/crashyRoot	?Unknown2@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401df0	00401f0e	Fog::Debug::GetModuleInfoForAddress	3rdparty/crashy/crashyRoot_StackTrace	?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 00401f10	004020c2	Fog::Debug::GetSymbolNameForAddress	3rdparty/crashy/crashyRoot_StackTrace	?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 004020d0	004021cd	Fog::Debug::GetSourceLineForAddress	3rdparty/crashy/crashyRoot_StackTrace	?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 004021d0	00402274	Fog::Debug::EnumerateLoadedModules	3rdparty/crashy/crashyRoot	?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402280	00402368	Fog::Debug::SetSymbolSearchPath	3rdparty/crashy/crashyRoot	?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00402370	00402375	Fog::Src::ErrorManager::FOG_ReturnZeroCallback	Source/Fog/Src/ErrorManager	?FOG_ReturnZeroCallback@ErrorManager@Src@Fog@@YGHPADPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00402370	00402375	Fog::Src::ErrorManager::ReturnZeroCallback	Source/Fog/Src/ErrorManager	?ReturnZeroCallback@ErrorManager@Src@Fog@@YGHPADPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00402380	0040245a	Fog::Debug::FindSymbolFile	3rdparty/crashy/crashyRoot	?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402460	0040252c	Fog::Debug::LoadModuleSymbols	3rdparty/crashy/crashyRoot	?LoadModuleSymbols@Debug@Fog@@YG_KPAXPAD1III@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402530	004025e9	Fog::Debug::UnloadModuleSymbols	3rdparty/crashy/crashyRoot	?UnloadModuleSymbols@Debug@Fog@@YGIII@Z	sourcemap	sourcemap crashyRoot.cpp.map
@@ -55,7 +55,7 @@ start	end	name	tu	symbol	method	detail
 00402ba0	00402bb3	Fog::Debug::ZeroStruct16BytesDuplicate	3rdparty/crashy/crashyRoot	?ZeroStruct16BytesDuplicate@Debug@Fog@@YGXPAX@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	3rdparty/crashy/crashyRoot_SKILLSTXT_ZeroOutFields	?SKILLSTXT_ZeroOutFields@Debug@Fog@@YIPAUD2SkillsTxt@@PAU3@@Z	sourcemap	sourcemap crashyRoot_SKILLSTXT_ZeroOutFields.cpp.map
 00402c10	00402c2c	Fog::Debug::CompareUintDescending	3rdparty/crashy/crashyRoot	?CompareUintDescending@Debug@Fog@@YAHPBX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot_Unreferenced_00402c30	?Unreferenced_00402c30@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap crashyRoot_Unreferenced_00402c30.cpp.map
+00402c30	00402c5f	Fog::Debug::Unknown3	3rdparty/crashy/crashyRoot_Unreferenced_00402c30	?Unknown3@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap crashyRoot_Unreferenced_00402c30.cpp.map
 00402c60	00402d52	Fog::Debug::FormatModuleDebugString	3rdparty/crashy/crashyRoot_ModuleDump	?FormatModuleDebugString@Debug@Fog@@YAXPADPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot_ModuleDump.cpp.map
 00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot_StackTrace	?FormatAddressDebugString@Debug@Fog@@YIXPAUD2CrashFrameStrc@@PAUD2FogAddressInfoStrc@@PAD@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot_ModuleDump	?EnumerateAndDumpAllFunctions@Debug@Fog@@YIXP6IXPAVReport@@PAD@Z0@Z	sourcemap	sourcemap crashyRoot_ModuleDump.cpp.map
@@ -67,12 +67,12 @@ start	end	name	tu	symbol	method	detail
 00403a20	00403ab7	Fog::File::CRASH_EnumerateThreads	3rdparty/crashy/crashyRoot	?CRASH_EnumerateThreads@File@Fog@@YIXP6IXPAVReport@@PAD@Z0K@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00403ac0	00403e90	Fog::File::CRASH_GetExceptionName	3rdparty/crashy/crashyRoot	?CRASH_GetExceptionName@File@Fog@@YAXPADK@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00403e90	00403f4c	Fog::File::ERRORMANAGER_UnhandledExceptionFilter	3rdparty/crashy/crashyRoot	?ERRORMANAGER_UnhandledExceptionFilter@File@Fog@@YGJPAU_EXCEPTION_POINTERS@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00403f50	00403f51	Fog::Src::ErrorManager::StubHook1_Unref_00403f50	Source/Fog/Src/ErrorManager	?StubHook1_Unref_00403f50@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00403f50	00403f51	Fog::Src::ErrorManager::Unknown2	Source/Fog/Src/ErrorManager	?Unknown2@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00403f60	00403fa0	Fog::File::CRASH_SetExceptionHandler	3rdparty/crashy/crashyRoot	?CRASH_SetExceptionHandler@File@Fog@@YIXP6IHPAUD2CrashReportStrc@@PAX@Z1I@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00403fa0	0040400c	Fog::File::FILETOOLS_ExtractDirectory	3rdparty/crashy/crashyRoot	?FILETOOLS_ExtractDirectory@File@Fog@@YG_NPADI0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404010	004040a9	Fog::File::FILETOOLS_ExtractFilename	3rdparty/crashy/crashyRoot	?FILETOOLS_ExtractFilename@File@Fog@@YG_NPAD0I@Z	sourcemap	sourcemap crashyRoot.cpp.map
 004040b0	00404100	Fog::File::STRING_AppendBlizzardErrorSubfolderToPath	3rdparty/crashy/crashyRoot	?STRING_AppendBlizzardErrorSubfolderToPath@File@Fog@@YA_NPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00404100	0040410b	Fog::File::Unreferenced_00404100	3rdparty/crashy/crashyRoot	?Unreferenced_00404100@File@Fog@@YAPA_WPA_WG@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00404100	0040410b	Fog::File::Unknown1	3rdparty/crashy/crashyRoot	?Unknown1@File@Fog@@YAPA_WPA_WG@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404110	00404150	Fog::File::STRING_CopyStringBounded	3rdparty/crashy/crashyRoot	?STRING_CopyStringBounded@File@Fog@@YAIPAD0H@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404150	004041c5	Fog::File::STRING_AppendStringToString	3rdparty/crashy/crashyRoot	?STRING_AppendStringToString@File@Fog@@YGIPADH0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 004041d0	004041e5	Fog::File::STRING_FormatVaList	3rdparty/crashy/crashyRoot	?STRING_FormatVaList@File@Fog@@YAHPADH00@Z	sourcemap	sourcemap crashyRoot.cpp.map
@@ -85,7 +85,7 @@ start	end	name	tu	symbol	method	detail
 00404560	004045e2	Fog::File::FILETOOLS_CreateDirectoryW	3rdparty/crashy/crashyRoot	?FILETOOLS_CreateDirectoryW@File@Fog@@YI_NPA_W@Z	sourcemap	sourcemap crashyRoot.cpp.map
 004045f0	00404653	Fog::File::FILETOOLS_CreateFolder_UTF8	3rdparty/crashy/crashyRoot	?FILETOOLS_CreateFolder_UTF8@File@Fog@@YG_NPBD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404660	004046cb	Fog::File::DEBUG_CaptureThreadContext	3rdparty/crashy/crashyRoot	?DEBUG_CaptureThreadContext@File@Fog@@YA_NIPAU_CONTEXT@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
-004046d0	004046d7	Fog::Engine::Application::Unreferenced_004046d0	3rdparty/crashy/crashyRoot	?Unreferenced_004046d0@Application@Engine@Fog@@YAPAU_TEB@@XZ	sourcemap	sourcemap crashyRoot.cpp.map
+004046d0	004046d7	Fog::Engine::Application::Unknown1	3rdparty/crashy/crashyRoot	?Unknown1@Application@Engine@Fog@@YAPAU_TEB@@XZ	sourcemap	sourcemap crashyRoot.cpp.map
 004046e0	00404729	Fog::Engine::Application::DEBUG_GetFileNamePart	3rdparty/crashy/crashyRoot	?DEBUG_GetFileNamePart@Application@Engine@Fog@@YAPADPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404730	00404751	Fog::Engine::Application::DEBUG_GetPEImageType	3rdparty/crashy/crashyRoot	?DEBUG_GetPEImageType@Application@Engine@Fog@@YAIPAF@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404760	00404779	Fog::Engine::Application::DEBUG_IsValidDosHeader	3rdparty/crashy/crashyRoot	?DEBUG_IsValidDosHeader@Application@Engine@Fog@@YA_NPAU_IMAGE_DOS_HEADER@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
@@ -120,8 +120,8 @@ start	end	name	tu	symbol	method	detail
 004058a0	00405992	Game::Main::MISC_ParseCommandLineAndPutIntoD2IniData	Source/Game/Main	?MISC_ParseCommandLineAndPutIntoD2IniData@Main@Game@@YIXPADHPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
 004059a0	004059cc	Game::Main::MISC_InitD2IniAndIgnorelist	Source/Game/Main	?MISC_InitD2IniAndIgnorelist@Main@Game@@YIXPAUD2IniConfigStrc@@PAD@Z	sourcemap	sourcemap Main.cpp.map
 004059d0	00405a4e	Game::Main::ApplicationRunCurrentMode	Source/Game/Main	?ApplicationRunCurrentMode@Main@Game@@YGHPAUD2IniConfigStrc@@@Z	sourcemap	sourcemap Main.cpp.map
-00405a50	00405a51	Fog::Src::ErrorManager::StubHook1_Unref_00405a50	Source/Fog/Src/ErrorManager	?StubHook1_Unref_00405a50@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00405a60	00405a61	Fog::Src::ErrorManager::StubHook1_Unref_00405a60	Source/Fog/Src/ErrorManager	?StubHook1_Unref_00405a60@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00405a50	00405a51	Fog::Src::ErrorManager::Unknown3	Source/Fog/Src/ErrorManager	?Unknown3@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00405a60	00405a61	Fog::Src::ErrorManager::Unknown4	Source/Fog/Src/ErrorManager	?Unknown4@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00405a70	00405c25	Game::Main::SystemSurvey_WriteProductLanugageToLocaleFile	Source/Game/Main	?SystemSurvey_WriteProductLanugageToLocaleFile@Main@Game@@YGXXZ	sourcemap	sourcemap Main.cpp.map
 00405c30	00405eea	Game::Main::ApplicationMain	Source/Game/Main	?ApplicationMain@Main@Game@@YIHPAUHINSTANCE__@@PAUD2IniConfigStrc@@H@Z	sourcemap	sourcemap Main.cpp.map
 00405ef0	00405ef6	Game::Main::ReturnTrue	Source/Game/Main	?ReturnTrue@Main@Game@@YGHXZ	sourcemap	sourcemap Main.cpp.map
@@ -136,233 +136,233 @@ start	end	name	tu	symbol	method	detail
 004065e0	00406642	Game::Main::main	Source/Game/Main	?main@Main@Game@@YGXKPAPAD@Z	sourcemap	sourcemap Main.cpp.map
 00406650	004066d3	Game::Main::StartDiablo2ServerAsService	Source/Game/Main	?StartDiablo2ServerAsService@Main@Game@@YAHXZ	sourcemap	sourcemap Main.cpp.map
 004066e0	00406727	Game::Main::WinMain	Source/Game/Main	?WinMain@Main@Game@@YGHPAUHINSTANCE__@@0PADH@Z	sourcemap	sourcemap Main.cpp.map
-004067c0	004067cb	Fog::Engine::Application::Unreferenced_004067c0	Source/Fog/Engine/Application	?Unreferenced_004067c0@Application@Engine@Fog@@YAHXZ	sourcemap	sourcemap Application.cpp.map
-004067d0	00406862	Fog::Engine::Application::PATH_GetKnownFolderPath	Source/Fog/Engine/Application	?PATH_GetKnownFolderPath@Application@Engine@Fog@@YG_NPADH@Z	sourcemap	sourcemap Application.cpp.map
-00406870	004068dc	Fog::Source::SFile::SFILE_InitializeFileSystem	Source/Fog/Source/SFile	?SFILE_InitializeFileSystem@SFile@Source@Fog@@YIXHH@Z	sourcemap	sourcemap SFile.cpp.map
-004068e0	004068e8	Fog::Source::SFile::ARCHIVE_OpenD2FileWrap	Source/Fog/Source/SFile	?ARCHIVE_OpenD2FileWrap@SFile@Source@Fog@@YIHPADPAPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
-004068f0	004068f7	Fog::Source::SFile::ERRORMANAGER_FCloseFile	Source/Fog/Source/SFile	?ERRORMANAGER_FCloseFile@SFile@Source@Fog@@YIXPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
-00406900	00406922	Fog::Source::SFile::ERRORMANAGER_FReadFile	Source/Fog/Source/SFile	?ERRORMANAGER_FReadFile@SFile@Source@Fog@@YIHPAUD2MPQFileStrc@@PAXIPAIPAU_OVERLAPPED@@PAUD2StormAsyncCompletionStrc@@H@Z	sourcemap	sourcemap SFile.cpp.map
-00406930	00406938	Fog::Source::SFile::ERRORMANAGER_FGetFileSize	Source/Fog/Source/SFile	?ERRORMANAGER_FGetFileSize@SFile@Source@Fog@@YIKPAUD2MPQFileStrc@@PAK@Z	sourcemap	sourcemap SFile.cpp.map
-00406940	00406956	Fog::Source::SFile::SFILE_SetFilePointerThunk	Source/Fog/Source/SFile	?SFILE_SetFilePointerThunk@SFile@Source@Fog@@YIKPAUD2MPQFileStrc@@HPAHI@Z	sourcemap	sourcemap SFile.cpp.map
-00406960	00406983	Fog::Source::SFile::thunk_CreateFileA	Source/Fog/Source/SFile	?thunk_CreateFileA@SFile@Source@Fog@@YIPAXPBDKKPAU_SECURITY_ATTRIBUTES@@KKPAX@Z	sourcemap	sourcemap SFile.cpp.map
-00406990	00406998	Fog::Source::SFile::thunk_DeleteFileA	Source/Fog/Source/SFile	?thunk_DeleteFileA@SFile@Source@Fog@@YIXPBD@Z	sourcemap	sourcemap SFile.cpp.map
-004069a0	004069a8	Fog::Source::SFile::SFILE_Win32CloseHandle	Source/Fog/Source/SFile	?SFILE_Win32CloseHandle@SFile@Source@Fog@@YIHPAX@Z	sourcemap	sourcemap SFile.cpp.map
-004069b0	004069cb	Fog::Source::SFile::thunk_ReadFile	Source/Fog/Source/SFile	?thunk_ReadFile@SFile@Source@Fog@@YIHPAX0KPAKPAU_OVERLAPPED@@@Z	sourcemap	sourcemap SFile.cpp.map
-004069d0	004069eb	Fog::Source::SFile::thunk_WriteFile	Source/Fog/Source/SFile	?thunk_WriteFile@SFile@Source@Fog@@YIHPAXPBXKPAKPAU_OVERLAPPED@@@Z	sourcemap	sourcemap SFile.cpp.map
-004069f0	00406a07	Fog::Source::SFile::SFILE_Win32SetFilePointer	Source/Fog/Source/SFile	?SFILE_Win32SetFilePointer@SFile@Source@Fog@@YIKPAXJPAJK@Z	sourcemap	sourcemap SFile.cpp.map
+004067c0	004067cb	Fog::Engine::Application::SetBasePathToCurrentDir	Source/Fog/Engine/Application	?SetBasePathToCurrentDir@Application@Engine@Fog@@YAHXZ	sourcemap	sourcemap Application.cpp.map
+004067d0	00406862	Fog::Engine::Application::PathGetKnownFolderPath	Source/Fog/Engine/Application	?PathGetKnownFolderPath@Application@Engine@Fog@@YG_NPADH@Z	sourcemap	sourcemap Application.cpp.map
+00406870	004068dc	Fog::Source::SFile::InitFileSystem	Source/Fog/Source/SFile	?InitFileSystem@SFile@Source@Fog@@YIXHH@Z	sourcemap	sourcemap SFile.cpp.map
+004068e0	004068e8	Fog::Source::SFile::ArchiveOpenD2FileWrap	Source/Fog/Source/SFile	?ArchiveOpenD2FileWrap@SFile@Source@Fog@@YIHPADPAPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+004068f0	004068f7	Fog::Source::SFile::ErrorManagerFCloseFile	Source/Fog/Source/SFile	?ErrorManagerFCloseFile@SFile@Source@Fog@@YIXPAUD2MPQFileStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
+00406900	00406922	Fog::Source::SFile::ErrorManagerFReadFile	Source/Fog/Source/SFile	?ErrorManagerFReadFile@SFile@Source@Fog@@YIHPAUD2MPQFileStrc@@PAXIPAIPAU_OVERLAPPED@@PAUD2StormAsyncCompletionStrc@@H@Z	sourcemap	sourcemap SFile.cpp.map
+00406930	00406938	Fog::Source::SFile::ErrorManagerFGetFileSize	Source/Fog/Source/SFile	?ErrorManagerFGetFileSize@SFile@Source@Fog@@YIKPAUD2MPQFileStrc@@PAK@Z	sourcemap	sourcemap SFile.cpp.map
+00406940	00406956	Fog::Source::SFile::SetFilePointerThunk	Source/Fog/Source/SFile	?SetFilePointerThunk@SFile@Source@Fog@@YIKPAUD2MPQFileStrc@@HPAHI@Z	sourcemap	sourcemap SFile.cpp.map
+00406960	00406983	Fog::Source::SFile::CreateFileAThunk	Source/Fog/Source/SFile	?CreateFileAThunk@SFile@Source@Fog@@YIPAXPBDKKPAU_SECURITY_ATTRIBUTES@@KKPAX@Z	sourcemap	sourcemap SFile.cpp.map
+00406990	00406998	Fog::Source::SFile::DeleteFileAThunk	Source/Fog/Source/SFile	?DeleteFileAThunk@SFile@Source@Fog@@YIXPBD@Z	sourcemap	sourcemap SFile.cpp.map
+004069a0	004069a8	Fog::Source::SFile::Win32CloseHandle	Source/Fog/Source/SFile	?Win32CloseHandle@SFile@Source@Fog@@YIHPAX@Z	sourcemap	sourcemap SFile.cpp.map
+004069b0	004069cb	Fog::Source::SFile::ReadFileThunk	Source/Fog/Source/SFile	?ReadFileThunk@SFile@Source@Fog@@YIHPAX0KPAKPAU_OVERLAPPED@@@Z	sourcemap	sourcemap SFile.cpp.map
+004069d0	004069eb	Fog::Source::SFile::WriteFileThunk	Source/Fog/Source/SFile	?WriteFileThunk@SFile@Source@Fog@@YIHPAXPBXKPAKPAU_OVERLAPPED@@@Z	sourcemap	sourcemap SFile.cpp.map
+004069f0	00406a07	Fog::Source::SFile::Win32SetFilePointer	Source/Fog/Source/SFile	?Win32SetFilePointer@SFile@Source@Fog@@YIKPAXJPAJK@Z	sourcemap	sourcemap SFile.cpp.map
 00406a10	00406b15	Fog::Source::SFile::SafeCreateDirectoryTree	Source/Fog/Source/SFile	?SafeCreateDirectoryTree@SFile@Source@Fog@@YIHPAD@Z	sourcemap	sourcemap SFile.cpp.map
-00406b20	00406b5c	Fog::Source::SFile::SFILE_EnsurePathEndsWithBackslash	Source/Fog/Source/SFile	?SFILE_EnsurePathEndsWithBackslash@SFile@Source@Fog@@YIHPADI@Z	sourcemap	sourcemap SFile.cpp.map
-00406b60	00406b95	Fog::Source::SFile::SFILE_GetExecutableDirectory	Source/Fog/Source/SFile	?SFILE_GetExecutableDirectory@SFile@Source@Fog@@YIHPADK@Z	sourcemap	sourcemap SFile.cpp.map
-00406ba0	00406c3b	Fog::Source::SFile::SFILE_GetInstallPath	Source/Fog/Source/SFile	?SFILE_GetInstallPath@SFile@Source@Fog@@YIHPADK@Z	sourcemap	sourcemap SFile.cpp.map
-00406c40	00406d19	Fog::Source::SFile::SFILE_GetBlizzardAppDataPath	Source/Fog/Source/SFile	?SFILE_GetBlizzardAppDataPath@SFile@Source@Fog@@YIHPADI@Z	sourcemap	sourcemap SFile.cpp.map
+00406b20	00406b5c	Fog::Source::SFile::EnsurePathEndsWithBackslash	Source/Fog/Source/SFile	?EnsurePathEndsWithBackslash@SFile@Source@Fog@@YIHPADI@Z	sourcemap	sourcemap SFile.cpp.map
+00406b60	00406b95	Fog::Source::SFile::GetExecutableDirectory	Source/Fog/Source/SFile	?GetExecutableDirectory@SFile@Source@Fog@@YIHPADK@Z	sourcemap	sourcemap SFile.cpp.map
+00406ba0	00406c3b	Fog::Source::SFile::GetInstallPath	Source/Fog/Source/SFile	?GetInstallPath@SFile@Source@Fog@@YIHPADK@Z	sourcemap	sourcemap SFile.cpp.map
+00406c40	00406d19	Fog::Source::SFile::GetBlizzardAppDataPath	Source/Fog/Source/SFile	?GetBlizzardAppDataPath@SFile@Source@Fog@@YIHPADI@Z	sourcemap	sourcemap SFile.cpp.map
 00406d20	00406d26	Fog::Source::SFile::GetUseDirectCommand	Source/Fog/Source/SFile	?GetUseDirectCommand@SFile@Source@Fog@@YGHXZ	sourcemap	sourcemap SFile.cpp.map
-00406d30	00406dd1	Fog::Source::SFile::SFILE_GetSaveGamePath	Source/Fog/Source/SFile	?SFILE_GetSaveGamePath@SFile@Source@Fog@@YA_NPADI@Z	sourcemap	sourcemap SFile.cpp.map
-00406de0	0040704e	Fog::Source::SFile::SFILE_MoveDirectoryRecursive	Source/Fog/Source/SFile	?SFILE_MoveDirectoryRecursive@SFile@Source@Fog@@YIHPBD0@Z	sourcemap	sourcemap SFile.cpp.map
+00406d30	00406dd1	Fog::Source::SFile::sGetSaveGamePath	Source/Fog/Source/SFile	?sGetSaveGamePath@SFile@Source@Fog@@YA_NPADI@Z	sourcemap	sourcemap SFile.cpp.map
+00406de0	0040704e	Fog::Source::SFile::MoveDirectoryRecursive	Source/Fog/Source/SFile	?MoveDirectoryRecursive@SFile@Source@Fog@@YIHPBD0@Z	sourcemap	sourcemap SFile.cpp.map
 00407050	00407251	Fog::Source::SFile::GetAndCreateSavePath	Source/Fog/Source/SFile	?GetAndCreateSavePath@SFile@Source@Fog@@YIHPADI@Z	sourcemap	sourcemap SFile.cpp.map
-00407260	00407270	Fog::Source::SFile::Unreferenced_00407260	Source/Fog/Source/SFile	?Unreferenced_00407260@SFile@Source@Fog@@YIPAIPAI@Z	sourcemap	sourcemap SFile.cpp.map
-00407270	00407274	Fog::Source::SFile::Unreferenced_00407270	Source/Fog/Source/SFile	?Unreferenced_00407270@SFile@Source@Fog@@YIPADPAD@Z	sourcemap	sourcemap SFile.cpp.map
-00407280	00407287	Fog::Source::SFile::Unreferenced_00407280	Source/Fog/Source/SFile	?Unreferenced_00407280@SFile@Source@Fog@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
-00407290	00407297	Fog::Source::SFile::Unreferenced_00407290	Source/Fog/Source/SFile	?Unreferenced_00407290@SFile@Source@Fog@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
-004072a0	004072b4	Fog::Source::SFile::SFILE_CalculateBufferOffset	Source/Fog/Source/SFile	?SFILE_CalculateBufferOffset@SFile@Source@Fog@@YIHHHH@Z	sourcemap	sourcemap SFile.cpp.map
-004072c0	004072c1	Fog::Src::ErrorManager::StubHook1_Unref_004072c0	Source/Fog/Src/ErrorManager	?StubHook1_Unref_004072c0@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-004072d0	004072d1	Fog::Src::ErrorManager::StubHook1_Unref_004072d0	Source/Fog/Src/ErrorManager	?StubHook1_Unref_004072d0@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-004072e0	004072e1	Fog::Src::ErrorManager::StubHook1_Unref_004072e0	Source/Fog/Src/ErrorManager	?StubHook1_Unref_004072e0@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-004072f0	004072f1	Fog::Src::ErrorManager::StubHook1_Unref_004072f0	Source/Fog/Src/ErrorManager	?StubHook1_Unref_004072f0@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00407300	00407301	Fog::Src::ErrorManager::StubHook1_Unref_00407300	Source/Fog/Src/ErrorManager	?StubHook1_Unref_00407300@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00407310	0040732d	Fog::Source::SFile::ERRORMANAGER_SprintfToBuffer	Source/Fog/Source/SFile	?ERRORMANAGER_SprintfToBuffer@SFile@Source@Fog@@YAPADPAD0ZZ	sourcemap	sourcemap SFile.cpp.map
-00407330	00407358	Fog::Source::SFile::ERRORMANAGER_SnprintfTerminated	Source/Fog/Source/SFile	?ERRORMANAGER_SnprintfTerminated@SFile@Source@Fog@@YAPADPADI0ZZ	sourcemap	sourcemap SFile.cpp.map
-00407360	0040736f	Fog::Source::SFile::SFILE_GetGlobalPointer	Source/Fog/Source/SFile	?SFILE_GetGlobalPointer@SFile@Source@Fog@@YGPAUD2SystemInfoStrc@@XZ	sourcemap	sourcemap SFile.cpp.map
-00407370	00407440	Fog::Source::SFile::SFILE_JulianDayNumber	Source/Fog/Source/SFile	?SFILE_JulianDayNumber@SFile@Source@Fog@@YIHHHH@Z	sourcemap	sourcemap SFile.cpp.map
-00407440	0040753d	Fog::Source::SFile::SFILE_GregorianCalendarFromJulian	Source/Fog/Source/SFile	?SFILE_GregorianCalendarFromJulian@SFile@Source@Fog@@YIXHPAH00@Z	sourcemap	sourcemap SFile.cpp.map
+00407260	00407270	Fog::Source::SFile::Unknown1	Source/Fog/Source/SFile	?Unknown1@SFile@Source@Fog@@YIPAIPAI@Z	sourcemap	sourcemap SFile.cpp.map
+00407270	00407274	Fog::Source::SFile::Unknown2	Source/Fog/Source/SFile	?Unknown2@SFile@Source@Fog@@YIPADPAD@Z	sourcemap	sourcemap SFile.cpp.map
+00407280	00407287	Fog::Source::SFile::Unknown3	Source/Fog/Source/SFile	?Unknown3@SFile@Source@Fog@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
+00407290	00407297	Fog::Source::SFile::Unknown4	Source/Fog/Source/SFile	?Unknown4@SFile@Source@Fog@@YIHH@Z	sourcemap	sourcemap SFile.cpp.map
+004072a0	004072b4	Fog::Source::SFile::CalcBufferOffset	Source/Fog/Source/SFile	?CalcBufferOffset@SFile@Source@Fog@@YIHHHH@Z	sourcemap	sourcemap SFile.cpp.map
+004072c0	004072c1	Fog::Src::ErrorManager::Unknown5	Source/Fog/Src/ErrorManager	?Unknown5@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+004072d0	004072d1	Fog::Src::ErrorManager::Unknown6	Source/Fog/Src/ErrorManager	?Unknown6@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+004072e0	004072e1	Fog::Src::ErrorManager::Unknown7	Source/Fog/Src/ErrorManager	?Unknown7@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+004072f0	004072f1	Fog::Src::ErrorManager::Unknown8	Source/Fog/Src/ErrorManager	?Unknown8@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00407300	00407301	Fog::Src::ErrorManager::Unknown9	Source/Fog/Src/ErrorManager	?Unknown9@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00407310	0040732d	Fog::Source::SFile::ErrorManagerSprintfToBuffer	Source/Fog/Source/SFile	?ErrorManagerSprintfToBuffer@SFile@Source@Fog@@YAPADPAD0ZZ	sourcemap	sourcemap SFile.cpp.map
+00407330	00407358	Fog::Source::SFile::ErrorManagerSnprintfTerminated	Source/Fog/Source/SFile	?ErrorManagerSnprintfTerminated@SFile@Source@Fog@@YAPADPADI0ZZ	sourcemap	sourcemap SFile.cpp.map
+00407360	0040736f	Fog::Source::SFile::GetGlobalPointer	Source/Fog/Source/SFile	?GetGlobalPointer@SFile@Source@Fog@@YGPAUD2SystemInfoStrc@@XZ	sourcemap	sourcemap SFile.cpp.map
+00407370	00407440	Fog::Source::SFile::JulianDayNumber	Source/Fog/Source/SFile	?JulianDayNumber@SFile@Source@Fog@@YIHHHH@Z	sourcemap	sourcemap SFile.cpp.map
+00407440	0040753d	Fog::Source::SFile::GregorianCalendarFromJulian	Source/Fog/Source/SFile	?GregorianCalendarFromJulian@SFile@Source@Fog@@YIXHPAH00@Z	sourcemap	sourcemap SFile.cpp.map
 00407540	00407564	Fog::Source::SFile::SFILE_CreateExecutableFolder	Source/Fog/Source/SFile	?SFILE_CreateExecutableFolder@SFile@Source@Fog@@YAXPADK@Z	sourcemap	sourcemap SFile.cpp.map
-00407570	004076af	Fog::Source::SFile::SFILE_DeleteOldLogFiles	Source/Fog/Source/SFile	?SFILE_DeleteOldLogFiles@SFile@Source@Fog@@YIXPAD@Z	sourcemap	sourcemap SFile.cpp.map
-004076b0	0040795c	Fog::Source::SFile::LOGFILE_StoreGameStartupInfo	Source/Fog/Source/SFile	?LOGFILE_StoreGameStartupInfo@SFile@Source@Fog@@YGXXZ	sourcemap	sourcemap SFile.cpp.map
-00407960	00407965	Fog::Source::SFile::FILETOOLS_SetLogFilePathWithoutDateAndExtension2	Source/Fog/Source/SFile	?FILETOOLS_SetLogFilePathWithoutDateAndExtension2@SFile@Source@Fog@@YIXPAD@Z	sourcemap	sourcemap SFile.cpp.map
+00407570	004076af	Fog::Source::SFile::DeleteOldLogFiles	Source/Fog/Source/SFile	?DeleteOldLogFiles@SFile@Source@Fog@@YIXPAD@Z	sourcemap	sourcemap SFile.cpp.map
+004076b0	0040795c	Fog::Source::SFile::LogFileStoreGameStartupInfo	Source/Fog/Source/SFile	?LogFileStoreGameStartupInfo@SFile@Source@Fog@@YGXXZ	sourcemap	sourcemap SFile.cpp.map
+00407960	00407965	Fog::Source::SFile::FileToolsSetLogFilePathWithoutDateAndExtension2	Source/Fog/Source/SFile	?FileToolsSetLogFilePathWithoutDateAndExtension2@SFile@Source@Fog@@YIXPAD@Z	sourcemap	sourcemap SFile.cpp.map
 00407970	00407975	Fog::Src::ErrorManager::CrashGame	Source/Fog/Src/ErrorManager	?CrashGame@ErrorManager@Src@Fog@@YGXXZ	sourcemap	sourcemap ErrorManager.cpp.map
-00407980	00407990	Fog::Src::ErrorManager::FILETOOLS_WriteOneStringToFile	Source/Fog/Src/ErrorManager	?FILETOOLS_WriteOneStringToFile@ErrorManager@Src@Fog@@YIXPAVReport@@PAD@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00407980	00407990	Fog::Src::ErrorManager::FileToolsWriteOneStringToFile	Source/Fog/Src/ErrorManager	?FileToolsWriteOneStringToFile@ErrorManager@Src@Fog@@YIXPAVReport@@PAD@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407990	00407a11	Fog::Src::ErrorManager::GetParentProcessId	Source/Fog/Src/ErrorManager	?GetParentProcessId@ErrorManager@Src@Fog@@YIKH@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407a20	00407a71	Fog::Src::ErrorManager::GetModuleFileNameForProcess	Source/Fog/Src/ErrorManager	?GetModuleFileNameForProcess@ErrorManager@Src@Fog@@YIEKPADK@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407a80	00407dc6	Fog::Src::ErrorManager::WriteCrashReportProcessInfo	Source/Fog/Src/ErrorManager	?WriteCrashReportProcessInfo@ErrorManager@Src@Fog@@YI_NPAVReport@@@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00407dd0	00407dd3	Fog::Src::ErrorManager::Unreferenced_00407dd0	Source/Fog/Src/ErrorManager	?Unreferenced_00407dd0@ErrorManager@Src@Fog@@YAEXZ	sourcemap	sourcemap ErrorManager.cpp.map
-00407de0	00407f1e	Fog::Src::ErrorManager::InitializeSystemInfo	Source/Fog/Src/ErrorManager	?InitializeSystemInfo@ErrorManager@Src@Fog@@YGXXZ	sourcemap	sourcemap ErrorManager.cpp.map
-00407f20	00407f6d	Fog::Src::ErrorManager::EXIT_AtExit	Source/Fog/Src/ErrorManager	?EXIT_AtExit@ErrorManager@Src@Fog@@YAXXZ	sourcemap	sourcemap ErrorManager.cpp.map
+00407dd0	00407dd3	Fog::Src::ErrorManager::Unknown10	Source/Fog/Src/ErrorManager	?Unknown10@ErrorManager@Src@Fog@@YAEXZ	sourcemap	sourcemap ErrorManager.cpp.map
+00407de0	00407f1e	Fog::Src::ErrorManager::InitSystemInfo	Source/Fog/Src/ErrorManager	?InitSystemInfo@ErrorManager@Src@Fog@@YGXXZ	sourcemap	sourcemap ErrorManager.cpp.map
+00407f20	00407f6d	Fog::Src::ErrorManager::ExitAtExit	Source/Fog/Src/ErrorManager	?ExitAtExit@ErrorManager@Src@Fog@@YAXXZ	sourcemap	sourcemap ErrorManager.cpp.map
 00407f70	00407f7f	Fog::Src::ErrorManager::ERRORMANAGER_TraceOutputLine	Source/Fog/Src/ErrorManager	?ERRORMANAGER_TraceOutputLine@ErrorManager@Src@Fog@@YIXPAVReport@@PAD@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00407f80	00407f81	Fog::Src::ErrorManager::StubHook1	Source/Fog/Src/ErrorManager	?StubHook1@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00407f90	00407f91	Fog::Src::ErrorManager::StubHook2	Source/Fog/Src/ErrorManager	?StubHook2@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00407fa0	00407fa1	Fog::Src::ErrorManager::StubHook2_Unref_00407fa0	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00407fa0@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00407fb0	00407fb1	Fog::Src::ErrorManager::StubHook2_Unref_00407fb0	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00407fb0@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00407fc0	00407fe8	Fog::Src::ErrorManager::LogStringConditional	Source/Fog/Src/ErrorManager	?LogStringConditional@ErrorManager@Src@Fog@@YGXPAD0H@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00407f80	00407f81	Fog::Src::ErrorManager::RegisterThread	Source/Fog/Src/ErrorManager	?RegisterThread@ErrorManager@Src@Fog@@YIXIPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00407f90	00407f91	Fog::Src::ErrorManager::UnregisterThread	Source/Fog/Src/ErrorManager	?UnregisterThread@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00407fa0	00407fa1	Fog::Src::ErrorManager::Unknown11	Source/Fog/Src/ErrorManager	?Unknown11@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00407fb0	00407fb1	Fog::Src::ErrorManager::Unknown12	Source/Fog/Src/ErrorManager	?Unknown12@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00407fc0	00407fe8	Fog::Src::ErrorManager::sLogStringConditional	Source/Fog/Src/ErrorManager	?sLogStringConditional@ErrorManager@Src@Fog@@YGXPAD0H@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00407ff0	00407ff6	Fog::Src::ErrorManager::GetErrorState	Source/Fog/Src/ErrorManager	?GetErrorState@ErrorManager@Src@Fog@@YGIXZ	sourcemap	sourcemap ErrorManager.cpp.map
 00408000	0040804f	Fog::Src::ErrorManager::StripPathPrefixToRelative	Source/Fog/Src/ErrorManager	?StripPathPrefixToRelative@ErrorManager@Src@Fog@@YIPADPAD@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408050	00408051	Fog::Src::ErrorManager::StubHook2_Unref_00408050	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00408050@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408060	00408061	Fog::Src::ErrorManager::StubHook2_Unref_00408060	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00408060@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408070	00408071	Fog::Src::ErrorManager::StubHook2_Unref_00408070	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00408070@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408080	00408081	Fog::Src::ErrorManager::StubHook2_Unref_00408080	Source/Fog/Src/ErrorManager	?StubHook2_Unref_00408080@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408050	00408051	Fog::Src::ErrorManager::Unknown13	Source/Fog/Src/ErrorManager	?Unknown13@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408060	00408061	Fog::Src::ErrorManager::Unknown14	Source/Fog/Src/ErrorManager	?Unknown14@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408070	00408071	Fog::Src::ErrorManager::Unknown15	Source/Fog/Src/ErrorManager	?Unknown15@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408080	00408081	Fog::Src::ErrorManager::Unknown16	Source/Fog/Src/ErrorManager	?Unknown16@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00408090	00408094	Fog::Src::ErrorManager::GetInstructionPointer	Source/Fog/Src/ErrorManager	?GetInstructionPointer@ErrorManager@Src@Fog@@YGPAXXZ	sourcemap	sourcemap ErrorManager.cpp.map
-004080a0	004080a3	Fog::Src::_NullSubRet8_Unref_004080a0	Source/Fog/Src/QServer/QServer	?_NullSubRet8_Unref_004080a0@Src@Fog@@YGXPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-004080b0	0040819d	Fog::Src::ErrorManager::FormatDebugOutput	Source/Fog/Src/ErrorManager	?FormatDebugOutput@ErrorManager@Src@Fog@@YGXHPAD0@Z	sourcemap	sourcemap ErrorManager.cpp.map
+004080a0	004080a3	Fog::Src::Unknown1	Source/Fog/Src/QServer/QServer	?Unknown1@Src@Fog@@YGXPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+004080b0	0040819d	Fog::Src::ErrorManager::sFormatDebugOutput	Source/Fog/Src/ErrorManager	?sFormatDebugOutput@ErrorManager@Src@Fog@@YGXHPAD0@Z	sourcemap	sourcemap ErrorManager.cpp.map
 004081a0	00408211	Fog::Src::ErrorManager::OutputDebugStringSimple	Source/Fog/Src/ErrorManager	?OutputDebugStringSimple@ErrorManager@Src@Fog@@YAXPADZZ	sourcemap	sourcemap ErrorManager.cpp.map
 00408220	0040829d	Fog::Src::ErrorManager::OutputDebugStringIfCapsLock	Source/Fog/Src/ErrorManager	?OutputDebugStringIfCapsLock@ErrorManager@Src@Fog@@YAXPADZZ	sourcemap	sourcemap ErrorManager.cpp.map
 004082a0	004082b8	Fog::Src::ErrorManager::FormatDebugOutputVariadic	Source/Fog/Src/ErrorManager	?FormatDebugOutputVariadic@ErrorManager@Src@Fog@@YAXHPADZZ	sourcemap	sourcemap ErrorManager.cpp.map
 004082c0	004082d6	Fog::Src::ErrorManager::FormatDebugOutputLogOnly	Source/Fog/Src/ErrorManager	?FormatDebugOutputLogOnly@ErrorManager@Src@Fog@@YAXPADZZ	sourcemap	sourcemap ErrorManager.cpp.map
 004082e0	00408658	Fog::Src::ErrorManager::DumpLog	Source/Fog/Src/ErrorManager	?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408660	004088bc	Fog::Src::ErrorManager::CRASH_FillupCrashTxt	Source/Fog/Src/ErrorManager	?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408660	004088bc	Fog::Src::ErrorManager::CrashFillupCrashTxt	Source/Fog/Src/ErrorManager	?CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	sourcemap	sourcemap ErrorManager.cpp.map
 004088c0	004088f8	Fog::Src::ErrorManager::CheckErrorDuringError	Source/Fog/Src/ErrorManager	?CheckErrorDuringError@ErrorManager@Src@Fog@@YIHPADH0@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408900	00408a29	Fog::Src::ErrorManager::FOG_ErrorHandler	Source/Fog/Src/ErrorManager	?FOG_ErrorHandler@ErrorManager@Src@Fog@@YAXIPADH0ZZ	sourcemap	sourcemap ErrorManager.cpp.map
-00408a30	00408a5a	Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_AssertionFailure	Source/Fog/Src/ErrorManager	?ERROR_UnrecoverableInternalError_AssertionFailure@ErrorManager@Src@Fog@@YAXPADHH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408a60	00408a8a	Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt	Source/Fog/Src/ErrorManager	?ERROR_UnrecoverableInternalError_Halt@ErrorManager@Src@Fog@@YAXPADPAXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408a90	00408aba	Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Warning	Source/Fog/Src/ErrorManager	?ERROR_UnrecoverableInternalError_Warning@ErrorManager@Src@Fog@@YAXPADHH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408ac0	00408aeb	Fog::Src::ErrorManager::ERROR_DeadlockedThread	Source/Fog/Src/ErrorManager	?ERROR_DeadlockedThread@ErrorManager@Src@Fog@@YAXKH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408af0	00408b1c	Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Any	Source/Fog/Src/ErrorManager	?ERROR_UnrecoverableInternalError_Any@ErrorManager@Src@Fog@@YAXIIHH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408900	00408a29	Fog::Src::ErrorManager::ErrorHandler	Source/Fog/Src/ErrorManager	?ErrorHandler@ErrorManager@Src@Fog@@YAXIPADH0ZZ	sourcemap	sourcemap ErrorManager.cpp.map
+00408a30	00408a5a	Fog::Src::ErrorManager::UnrecoverableInternalErrorAssertionFailure	Source/Fog/Src/ErrorManager	?UnrecoverableInternalErrorAssertionFailure@ErrorManager@Src@Fog@@YAXPADHH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408a60	00408a8a	Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt	Source/Fog/Src/ErrorManager	?UnrecoverableInternalErrorHalt@ErrorManager@Src@Fog@@YAXPADPAXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408a90	00408aba	Fog::Src::ErrorManager::UnrecoverableInternalErrorWarning	Source/Fog/Src/ErrorManager	?UnrecoverableInternalErrorWarning@ErrorManager@Src@Fog@@YAXPADHH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408ac0	00408aeb	Fog::Src::ErrorManager::DeadlockedThread	Source/Fog/Src/ErrorManager	?DeadlockedThread@ErrorManager@Src@Fog@@YAXKH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408af0	00408b1c	Fog::Src::ErrorManager::UnrecoverableInternalErrorAny	Source/Fog/Src/ErrorManager	?UnrecoverableInternalErrorAny@ErrorManager@Src@Fog@@YAXIIHH@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00408b20	00408cdd	Fog::Src::ErrorManager::ShowUnrecoverableErrorDialog	Source/Fog/Src/ErrorManager	?ShowUnrecoverableErrorDialog@ErrorManager@Src@Fog@@YIXHPADH00@Z	sourcemap	sourcemap ErrorManager.cpp.map
-00408ce0	00408f1b	Fog::Src::ErrorManager::ERRORMANAGER_InitErrorManager	Source/Fog/Src/ErrorManager	?ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z	sourcemap	sourcemap ErrorManager.cpp.map
+00408ce0	00408f1b	Fog::Src::ErrorManager::InitErrorManager	Source/Fog/Src/ErrorManager	?InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z	sourcemap	sourcemap ErrorManager.cpp.map
 00408f20	00408ffb	Fog::D2CheckExpansionGame	Source/Fog/FogRoot	?D2CheckExpansionGame@Fog@@YGHXZ	sourcemap	sourcemap FogRoot.cpp.map
 00409000	00409020	Fog::Memory::BitLength	Source/Fog/Memory	?BitLength@Memory@Fog@@YIII@Z	sourcemap	sourcemap Memory.cpp.map
 00409020	004091a2	Fog::Memory::OutOfMemoryHandler	Source/Fog/Memory	?OutOfMemoryHandler@Memory@Fog@@YAXPADZZ	sourcemap	sourcemap Memory.cpp.map
-004091b0	004091f5	Fog::Memory::ComputeSizeClassIndex	Source/Fog/Memory	?ComputeSizeClassIndex@Memory@Fog@@YAHH@Z	sourcemap	sourcemap Memory.cpp.map
+004091b0	004091f5	Fog::Memory::sCalcSizeClassIndex	Source/Fog/Memory	?sCalcSizeClassIndex@Memory@Fog@@YAHH@Z	sourcemap	sourcemap Memory.cpp.map
 00409200	00409215	Fog::Memory::GetPoolBlockSize	Source/Fog/Memory	?GetPoolBlockSize@Memory@Fog@@YAHH@Z	sourcemap	sourcemap Memory.cpp.map
 00409220	0040923b	Fog::Memory::FindFirstFreeBit	Source/Fog/Memory	?FindFirstFreeBit@Memory@Fog@@YIHI@Z	sourcemap	sourcemap Memory.cpp.map
-00409240	00409368	Fog::Memory::FindFreeSlotInBitmap	Source/Fog/Memory	?FindFreeSlotInBitmap@Memory@Fog@@YAHPAII@Z	sourcemap	sourcemap Memory.cpp.map
-00409370	00409489	Fog::Memory::InsertBlockIntoSortedArray	Source/Fog/Memory	?InsertBlockIntoSortedArray@Memory@Fog@@YGXPAUD2PoolBlockStrc@@PAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-00409490	004095c9	Fog::Memory::RemoveBlockFromSortedArray	Source/Fog/Memory	?RemoveBlockFromSortedArray@Memory@Fog@@YGXPAUD2PoolBlockStrc@@PAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-004095d0	004095d1	Fog::Src::ErrorManager::StubHook2_Unref_004095d0	Source/Fog/Src/ErrorManager	?StubHook2_Unref_004095d0@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
-004095e0	004096fc	Fog::Memory::AllocatePoolBlock	Source/Fog/Memory	?AllocatePoolBlock@Memory@Fog@@YGPAPAXPAUD2PoolStrc@@PAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-00409700	0040976e	Fog::Memory::FindOrCreateBlockWithFreeSlots	Source/Fog/Memory	?FindOrCreateBlockWithFreeSlots@Memory@Fog@@YGHPAPAUD2PoolBlockStrc@@PAUD2PoolManagerStrc@@PAUD2PoolStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-00409770	0040980e	Fog::Memory::POOL_AllocOverflowBlock	Source/Fog/Memory	?POOL_AllocOverflowBlock@Memory@Fog@@YIPAXPAUD2PoolManagerStrc@@HPADH@Z	sourcemap	sourcemap Memory.cpp.map
+00409240	00409368	Fog::Memory::sFindFreeSlotInBitmap	Source/Fog/Memory	?sFindFreeSlotInBitmap@Memory@Fog@@YAHPAII@Z	sourcemap	sourcemap Memory.cpp.map
+00409370	00409489	Fog::Memory::sInsertBlockIntoSortedArray	Source/Fog/Memory	?sInsertBlockIntoSortedArray@Memory@Fog@@YGXPAUD2PoolBlockStrc@@PAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
+00409490	004095c9	Fog::Memory::sRemoveBlockFromSortedArray	Source/Fog/Memory	?sRemoveBlockFromSortedArray@Memory@Fog@@YGXPAUD2PoolBlockStrc@@PAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
+004095d0	004095d1	Fog::Src::ErrorManager::Unknown17	Source/Fog/Src/ErrorManager	?Unknown17@ErrorManager@Src@Fog@@YIXH@Z	sourcemap	sourcemap ErrorManager.cpp.map
+004095e0	004096fc	Fog::Memory::sAllocPoolBlock	Source/Fog/Memory	?sAllocPoolBlock@Memory@Fog@@YGPAPAXPAUD2PoolStrc@@PAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
+00409700	0040976e	Fog::Memory::sFindOrCreateBlockWithFreeSlots	Source/Fog/Memory	?sFindOrCreateBlockWithFreeSlots@Memory@Fog@@YGHPAPAUD2PoolBlockStrc@@PAUD2PoolManagerStrc@@PAUD2PoolStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
+00409770	0040980e	Fog::Memory::PoolAllocOverflowBlock	Source/Fog/Memory	?PoolAllocOverflowBlock@Memory@Fog@@YIPAXPAUD2PoolManagerStrc@@HPADH@Z	sourcemap	sourcemap Memory.cpp.map
 00409810	004098a9	Fog::Memory::FreeTrackedAllocation	Source/Fog/Memory	?FreeTrackedAllocation@Memory@Fog@@YIXPAUD2PoolManagerStrc@@PAXPADH@Z	sourcemap	sourcemap Memory.cpp.map
 004098b0	004099be	Fog::Memory::ReallocTrackedAllocation	Source/Fog/Memory	?ReallocTrackedAllocation@Memory@Fog@@YIPAXPAUD2PoolManagerStrc@@PAXHPADH@Z	sourcemap	sourcemap Memory.cpp.map
 004099c0	004099ca	Fog::Memory::GetPoolManagerOrGlobal	Source/Fog/Memory	?GetPoolManagerOrGlobal@Memory@Fog@@YAPAUD2PoolManagerStrc@@PAU3@@Z	sourcemap	sourcemap Memory.cpp.map
-004099d0	00409a53	Fog::Memory::FindBlockContainingAddress	Source/Fog/Memory	?FindBlockContainingAddress@Memory@Fog@@YGPAUD2PoolBlockStrc@@PAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-00409a60	00409aa3	Fog::Memory::PromoteBlockToFreeListHead	Source/Fog/Memory	?PromoteBlockToFreeListHead@Memory@Fog@@YAXPAUD2PoolStrc@@PAUD2PoolBlockStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
+004099d0	00409a53	Fog::Memory::sFindBlockContainingAddress	Source/Fog/Memory	?sFindBlockContainingAddress@Memory@Fog@@YGPAUD2PoolBlockStrc@@PAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
+00409a60	00409aa3	Fog::Memory::sPromoteBlockToFreeListHead	Source/Fog/Memory	?sPromoteBlockToFreeListHead@Memory@Fog@@YAXPAUD2PoolStrc@@PAUD2PoolBlockStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
 00409ab0	00409b7d	Fog::Memory::Free	Source/Fog/Memory	?Free@Memory@Fog@@YIXPAUD2PoolManagerStrc@@PAPAXPADH@Z	sourcemap	sourcemap Memory.cpp.map
-00409b80	00409c62	Fog::Memory::InitializeMemoryManagers	Source/Fog/Memory	?InitializeMemoryManagers@Memory@Fog@@YAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-00409c70	00409c71	Fog::Return_Unref_00409c70	Source/Fog/FogRoot	?Return_Unref_00409c70@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
+00409b80	00409c62	Fog::Memory::InitMemoryManagers	Source/Fog/Memory	?InitMemoryManagers@Memory@Fog@@YAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
+00409c70	00409c71	Fog::Unknown1	Source/Fog/FogRoot	?Unknown1@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
 00409c80	00409dcd	Fog::Memory::FreeMemoryPool	Source/Fog/Memory	?FreeMemoryPool@Memory@Fog@@YAXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-00409dd0	00409fea	Fog::Memory::InitializePoolSystem	Source/Fog/Memory	?InitializePoolSystem@Memory@Fog@@YAHPAPAUD2PoolManagerStrc@@PADHH@Z	sourcemap	sourcemap Memory.cpp.map
+00409dd0	00409fea	Fog::Memory::InitPoolSystem	Source/Fog/Memory	?InitPoolSystem@Memory@Fog@@YAHPAPAUD2PoolManagerStrc@@PADHH@Z	sourcemap	sourcemap Memory.cpp.map
 00409ff0	0040a021	Fog::Memory::SetPoolIdForMemoryManager	Source/Fog/Memory	?SetPoolIdForMemoryManager@Memory@Fog@@YAXPAUD2PoolManagerStrc@@H@Z	sourcemap	sourcemap Memory.cpp.map
-0040a030	0040a031	Fog::Return_Unref_0040a030	Source/Fog/FogRoot	?Return_Unref_0040a030@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
-0040a040	0040a06e	Fog::Memory::getDwMemory	Source/Fog/Memory	?getDwMemory@Memory@Fog@@YAKPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
-0040a070	0040a073	Fog::FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070	Source/Fog/FogRoot	?FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070@Fog@@YGHXZ	sourcemap	sourcemap FogRoot.cpp.map
+0040a030	0040a031	Fog::Unknown2	Source/Fog/FogRoot	?Unknown2@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
+0040a040	0040a06e	Fog::Memory::GetMemory	Source/Fog/Memory	?GetMemory@Memory@Fog@@YAKPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap Memory.cpp.map
+0040a070	0040a073	Fog::GetAsyncFileCountReturnZero	Source/Fog/FogRoot	?GetAsyncFileCountReturnZero@Fog@@YGHXZ	sourcemap	sourcemap FogRoot.cpp.map
 0040a080	0040a1e6	Fog::Memory::Alloc	Source/Fog/Memory	?Alloc@Memory@Fog@@YIPAXPAUD2PoolManagerStrc@@IPADH@Z	sourcemap	sourcemap Memory.cpp.map
 0040a1f0	0040a389	Fog::Memory::ReAlloc	Source/Fog/Memory	?ReAlloc@Memory@Fog@@YIPAXPAUD2PoolManagerStrc@@PAXIPADH@Z	sourcemap	sourcemap Memory.cpp.map
-0040a390	0040a440	Fog::Src::AsyncData::STRUCT_AllocAsyncData	Source/Fog/Src/AsyncData	?STRUCT_AllocAsyncData@AsyncData@Src@Fog@@YIXHH@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040a440	0040a4b6	Fog::Src::AsyncData::STRUCT_FreeAsyncData	Source/Fog/Src/AsyncData	?STRUCT_FreeAsyncData@AsyncData@Src@Fog@@YGXXZ	sourcemap	sourcemap AsyncData.cpp.map
-0040a4c0	0040a547	Fog::Src::AsyncData::ASYNCDATA_CancelAndCleanup	Source/Fog/Src/AsyncData	?ASYNCDATA_CancelAndCleanup@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040a550	0040a613	Fog::Src::AsyncData::ASYNCDATA_AllocSlot	Source/Fog/Src/AsyncData	?ASYNCDATA_AllocSlot@AsyncData@Src@Fog@@YGPAUD2AsyncDataSlotStrc@@XZ	sourcemap	sourcemap AsyncData.cpp.map
-0040a620	0040a7e2	Fog::Src::AsyncData::STRUCT_AllocAsyncData_Line0x128	Source/Fog/Src/AsyncData	?STRUCT_AllocAsyncData_Line0x128@AsyncData@Src@Fog@@YIPAUD2AsyncData_Line0x128@@PAUD2PoolManagerStrc@@PADHIIPAXPAUD2AsyncDataCallbackStrc@@H1H@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040a7f0	0040a84f	Fog::Src::AsyncData::ASYNCDATA_IsComplete	Source/Fog/Src/AsyncData	?ASYNCDATA_IsComplete@AsyncData@Src@Fog@@YIIPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040a850	0040a8e0	Fog::Src::AsyncData::ASYNCDATA_SetPriority	Source/Fog/Src/AsyncData	?ASYNCDATA_SetPriority@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@H@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040a8e0	0040a95f	Fog::Src::AsyncData::ASYNCDATA_DeferPriorityUpdates	Source/Fog/Src/AsyncData	?ASYNCDATA_DeferPriorityUpdates@AsyncData@Src@Fog@@YIXH@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040a960	0040a9d1	Fog::Src::AsyncData::ASYNCDATA_WaitForCompletion	Source/Fog/Src/AsyncData	?ASYNCDATA_WaitForCompletion@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040a9e0	0040aa3a	Fog::Src::AsyncData::ASYNCDATA_GetResult	Source/Fog/Src/AsyncData	?ASYNCDATA_GetResult@AsyncData@Src@Fog@@YIPAXPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040aa40	0040aa7b	Fog::Src::AsyncData::ASYNCDATA_GetReadSize	Source/Fog/Src/AsyncData	?ASYNCDATA_GetReadSize@AsyncData@Src@Fog@@YIIPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040aa80	0040aaf3	Fog::Src::AsyncData::ASYNCDATA_SetResult	Source/Fog/Src/AsyncData	?ASYNCDATA_SetResult@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@HPAXI@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040ab00	0040abd1	Fog::Src::AsyncData::ASYNCDATA_Free	Source/Fog/Src/AsyncData	?ASYNCDATA_Free@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
-0040abe0	0040abe3	Fog::FOG_GetAsyncFileCount_ReturnZero	Source/Fog/FogRoot	?FOG_GetAsyncFileCount_ReturnZero@Fog@@YGHXZ	sourcemap	sourcemap FogRoot.cpp.map
-0040abf0	0040ac59	Fog::Source::SSComp::COMPRESS_HeapSiftDown	Source/Fog/Source/SSComp	?COMPRESS_HeapSiftDown@SSComp@Source@Fog@@YIXPAHHH@Z	sourcemap	sourcemap SSComp.cpp.map
-0040ac60	0040ac9f	Fog::Source::SSComp::COMPRESS_HeapSort	Source/Fog/Source/SSComp	?COMPRESS_HeapSort@SSComp@Source@Fog@@YIXPAHH@Z	sourcemap	sourcemap SSComp.cpp.map
-0040aca0	0040ad95	Fog::Source::SSComp::COMPRESS_BuildHuffmanTree	Source/Fog/Source/SSComp	?COMPRESS_BuildHuffmanTree@SSComp@Source@Fog@@YIXPAHH@Z	sourcemap	sourcemap SSComp.cpp.map
-0040ada0	0040ada1	Fog::Return_Unref_0040ada0	Source/Fog/FogRoot	?Return_Unref_0040ada0@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
-0040adb0	0040b0b6	Fog::Source::SSComp::COMPRESS_BuildHuffmanDecodeTable	Source/Fog/Source/SSComp	?COMPRESS_BuildHuffmanDecodeTable@SSComp@Source@Fog@@YIHPAE@Z	sourcemap	sourcemap SSComp.cpp.map
-0040b0c0	0040b109	Fog::Src::D2Net::NET_SERVER_SentPacketLog_Clear	Source/Fog/Src/D2Net	?NET_SERVER_SentPacketLog_Clear@D2Net@Src@Fog@@YGXXZ	sourcemap	sourcemap D2Net.cpp.map
-0040b110	0040b111	Fog::Return_Unref_0040b110	Source/Fog/FogRoot	?Return_Unref_0040b110@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
-0040b120	0040b121	Fog::Return_Unref_0040b120	Source/Fog/FogRoot	?Return_Unref_0040b120@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
-0040b130	0040b1ab	Fog::Src::D2Net::NET_D2GS_SERVER_LogSentPacket	Source/Fog/Src/D2Net	?NET_D2GS_SERVER_LogSentPacket@D2Net@Src@Fog@@YIXPADI@Z	sourcemap	sourcemap D2Net.cpp.map
-0040b1b0	0040b257	Fog::Src::D2Net::NET_D2GS_SERVER_CompressPacket	Source/Fog/Src/D2Net	?NET_D2GS_SERVER_CompressPacket@D2Net@Src@Fog@@YIIPADI0I@Z	sourcemap	sourcemap D2Net.cpp.map
-0040b260	0040b313	Fog::Src::D2Net::NET_D2GS_CLIENT_DecompressPacket	Source/Fog/Src/D2Net	?NET_D2GS_CLIENT_DecompressPacket@D2Net@Src@Fog@@YIHPADI0I@Z	sourcemap	sourcemap D2Net.cpp.map
-0040b320	0040b321	Fog::Return	Source/Fog/FogRoot	?Return@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
-0040b330	0040b34b	Fog::MATH_sinTable_f32_LookupOffset	Source/Fog/FogRoot	?MATH_sinTable_f32_LookupOffset@Fog@@YGMH@Z	sourcemap	sourcemap FogRoot.cpp.map
-0040b350	0040b366	Fog::MATH_sinTable_f32_Lookup	Source/Fog/FogRoot	?MATH_sinTable_f32_Lookup@Fog@@YGMI@Z	sourcemap	sourcemap FogRoot.cpp.map
-0040b370	0040b377	Fog::Memory::FOG_SetServerMemHeap	Source/Fog/Memory	?FOG_SetServerMemHeap@Memory@Fog@@YIXP6IXPAD0PAPADII_N@Z@Z	sourcemap	sourcemap Memory.cpp.map
+0040a390	0040a440	Fog::Src::AsyncData::AllocAsyncData	Source/Fog/Src/AsyncData	?AllocAsyncData@AsyncData@Src@Fog@@YIXHH@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040a440	0040a4b6	Fog::Src::AsyncData::FreeAsyncData	Source/Fog/Src/AsyncData	?FreeAsyncData@AsyncData@Src@Fog@@YGXXZ	sourcemap	sourcemap AsyncData.cpp.map
+0040a4c0	0040a547	Fog::Src::AsyncData::CancelAndCleanup	Source/Fog/Src/AsyncData	?CancelAndCleanup@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040a550	0040a613	Fog::Src::AsyncData::AllocSlot	Source/Fog/Src/AsyncData	?AllocSlot@AsyncData@Src@Fog@@YGPAUD2AsyncDataSlotStrc@@XZ	sourcemap	sourcemap AsyncData.cpp.map
+0040a620	0040a7e2	Fog::Src::AsyncData::AllocAsyncDataLine0x128	Source/Fog/Src/AsyncData	?AllocAsyncDataLine0x128@AsyncData@Src@Fog@@YIPAUD2AsyncData_Line0x128@@PAUD2PoolManagerStrc@@PADHIIPAXPAUD2AsyncDataCallbackStrc@@H1H@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040a7f0	0040a84f	Fog::Src::AsyncData::IsComplete	Source/Fog/Src/AsyncData	?IsComplete@AsyncData@Src@Fog@@YIIPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040a850	0040a8e0	Fog::Src::AsyncData::SetPriority	Source/Fog/Src/AsyncData	?SetPriority@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@H@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040a8e0	0040a95f	Fog::Src::AsyncData::DeferPriorityUpdates	Source/Fog/Src/AsyncData	?DeferPriorityUpdates@AsyncData@Src@Fog@@YIXH@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040a960	0040a9d1	Fog::Src::AsyncData::WaitForCompletion	Source/Fog/Src/AsyncData	?WaitForCompletion@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040a9e0	0040aa3a	Fog::Src::AsyncData::GetResult	Source/Fog/Src/AsyncData	?GetResult@AsyncData@Src@Fog@@YIPAXPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040aa40	0040aa7b	Fog::Src::AsyncData::GetReadSize	Source/Fog/Src/AsyncData	?GetReadSize@AsyncData@Src@Fog@@YIIPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040aa80	0040aaf3	Fog::Src::AsyncData::SetResult	Source/Fog/Src/AsyncData	?SetResult@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@HPAXI@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040ab00	0040abd1	Fog::Src::AsyncData::Free	Source/Fog/Src/AsyncData	?Free@AsyncData@Src@Fog@@YIXPAUD2AsyncData_Line0x128@@@Z	sourcemap	sourcemap AsyncData.cpp.map
+0040abe0	0040abe3	Fog::GetAsyncFileCountReturnZero2	Source/Fog/FogRoot	?GetAsyncFileCountReturnZero2@Fog@@YGHXZ	sourcemap	sourcemap FogRoot.cpp.map
+0040abf0	0040ac59	Fog::Source::SSComp::CompressHeapSiftDown	Source/Fog/Source/SSComp	?CompressHeapSiftDown@SSComp@Source@Fog@@YIXPAHHH@Z	sourcemap	sourcemap SSComp.cpp.map
+0040ac60	0040ac9f	Fog::Source::SSComp::CompressHeapSort	Source/Fog/Source/SSComp	?CompressHeapSort@SSComp@Source@Fog@@YIXPAHH@Z	sourcemap	sourcemap SSComp.cpp.map
+0040aca0	0040ad95	Fog::Source::SSComp::CompressBuildHuffmanTree	Source/Fog/Source/SSComp	?CompressBuildHuffmanTree@SSComp@Source@Fog@@YIXPAHH@Z	sourcemap	sourcemap SSComp.cpp.map
+0040ada0	0040ada1	Fog::Unknown3	Source/Fog/FogRoot	?Unknown3@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
+0040adb0	0040b0b6	Fog::Source::SSComp::CompressBuildHuffmanDecodeTable	Source/Fog/Source/SSComp	?CompressBuildHuffmanDecodeTable@SSComp@Source@Fog@@YIHPAE@Z	sourcemap	sourcemap SSComp.cpp.map
+0040b0c0	0040b109	Fog::Src::D2Net::SentPacketLogClear	Source/Fog/Src/D2Net	?SentPacketLogClear@D2Net@Src@Fog@@YGXXZ	sourcemap	sourcemap D2Net.cpp.map
+0040b110	0040b111	Fog::Unknown4	Source/Fog/FogRoot	?Unknown4@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
+0040b120	0040b121	Fog::Unknown5	Source/Fog/FogRoot	?Unknown5@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
+0040b130	0040b1ab	Fog::Src::D2Net::LogSentPacket	Source/Fog/Src/D2Net	?LogSentPacket@D2Net@Src@Fog@@YIXPADI@Z	sourcemap	sourcemap D2Net.cpp.map
+0040b1b0	0040b257	Fog::Src::D2Net::CompressPacket	Source/Fog/Src/D2Net	?CompressPacket@D2Net@Src@Fog@@YIIPADI0I@Z	sourcemap	sourcemap D2Net.cpp.map
+0040b260	0040b313	Fog::Src::D2Net::DecompressPacket	Source/Fog/Src/D2Net	?DecompressPacket@D2Net@Src@Fog@@YIHPADI0I@Z	sourcemap	sourcemap D2Net.cpp.map
+0040b320	0040b321	Fog::Unknown7	Source/Fog/FogRoot	?Unknown7@Fog@@YGXXZ	sourcemap	sourcemap FogRoot.cpp.map
+0040b330	0040b34b	Fog::MathSinTableF32GetOffset	Source/Fog/FogRoot	?MathSinTableF32GetOffset@Fog@@YGMH@Z	sourcemap	sourcemap FogRoot.cpp.map
+0040b350	0040b366	Fog::MathSinTableF32Get	Source/Fog/FogRoot	?MathSinTableF32Get@Fog@@YGMI@Z	sourcemap	sourcemap FogRoot.cpp.map
+0040b370	0040b377	Fog::Memory::SetServerMemHeap	Source/Fog/Memory	?SetServerMemHeap@Memory@Fog@@YIXP6IXPAD0PAPADII_N@Z@Z	sourcemap	sourcemap Memory.cpp.map
 0040b380	0040b3b6	Fog::Memory::AllocClientMemory	Source/Fog/Memory	?AllocClientMemory@Memory@Fog@@YIPAXIPADHH@Z	sourcemap	sourcemap Memory.cpp.map
 0040b3c0	0040b3e1	Fog::Memory::FreeClientMemory	Source/Fog/Memory	?FreeClientMemory@Memory@Fog@@YIHPAXPADHH@Z	sourcemap	sourcemap Memory.cpp.map
 0040b3f0	0040b42a	Fog::Memory::ReAllocClientMemory	Source/Fog/Memory	?ReAllocClientMemory@Memory@Fog@@YIPAXPAXIPADHI@Z	sourcemap	sourcemap Memory.cpp.map
 0040b430	0040b471	Fog::Memory::AllocServerMemory	Source/Fog/Memory	?AllocServerMemory@Memory@Fog@@YIPAXPAUD2PoolManagerStrc@@IPADHH@Z	sourcemap	sourcemap Memory.cpp.map
 0040b480	0040b4b0	Fog::Memory::FreeServerMemory	Source/Fog/Memory	?FreeServerMemory@Memory@Fog@@YIHPAUD2PoolManagerStrc@@PAXPADHH@Z	sourcemap	sourcemap Memory.cpp.map
 0040b4b0	0040b4f5	Fog::Memory::ReAllocServerMemory	Source/Fog/Memory	?ReAllocServerMemory@Memory@Fog@@YIPAXPAUD2PoolManagerStrc@@PAXIPADHH@Z	sourcemap	sourcemap Memory.cpp.map
-0040b500	0040b535	Fog::Debug::DEBUG_UnloadStackCrawlDbgHelp	Source/Fog/Debug	?DEBUG_UnloadStackCrawlDbgHelp@Debug@Fog@@YGHXZ	sourcemap	sourcemap Debug.cpp.map
+0040b500	0040b535	Fog::Debug::UnloadStackCrawlDbgHelp	Source/Fog/Debug	?UnloadStackCrawlDbgHelp@Debug@Fog@@YGHXZ	sourcemap	sourcemap Debug.cpp.map
 0040b540	0040b5f3	Fog::Debug::DumpThreadContext	Source/Fog/Debug	?DumpThreadContext@Debug@Fog@@YIXPAX@Z	sourcemap	sourcemap Debug.cpp.map
-0040b600	0040b658	Fog::Debug::GetSourceLineWithRetry	Source/Fog/Debug	?GetSourceLineWithRetry@Debug@Fog@@YGHPAXK00@Z	sourcemap	sourcemap Debug.cpp.map
-0040b660	0040b68f	Fog::Debug::FOG_FreeModuleList	Source/Fog/Debug	?FOG_FreeModuleList@Debug@Fog@@YIXPAUD2FogModuleNodeStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
-0040b690	0040b919	Fog::Debug::EnumerateModulesToolhelp32	Source/Fog/Debug	?EnumerateModulesToolhelp32@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@I@Z	sourcemap	sourcemap Debug.cpp.map
-0040b920	0040bc4e	Fog::Debug::EnumerateModulesPsapi	Source/Fog/Debug	?EnumerateModulesPsapi@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
-0040bc50	0040bcac	Fog::Debug::EnumerateAndLogModules	Source/Fog/Debug	?EnumerateAndLogModules@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAXI@Z	sourcemap	sourcemap Debug.cpp.map
+0040b600	0040b658	Fog::Debug::sGetSourceLineWithRetry	Source/Fog/Debug	?sGetSourceLineWithRetry@Debug@Fog@@YGHPAXK00@Z	sourcemap	sourcemap Debug.cpp.map
+0040b660	0040b68f	Fog::Debug::FreeModuleList	Source/Fog/Debug	?FreeModuleList@Debug@Fog@@YIXPAUD2FogModuleNodeStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
+0040b690	0040b919	Fog::Debug::EnumModulesToolhelp32	Source/Fog/Debug	?EnumModulesToolhelp32@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@I@Z	sourcemap	sourcemap Debug.cpp.map
+0040b920	0040bc4e	Fog::Debug::EnumModulesPsapi	Source/Fog/Debug	?EnumModulesPsapi@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAX@Z	sourcemap	sourcemap Debug.cpp.map
+0040bc50	0040bcac	Fog::Debug::sEnumAndLogModules	Source/Fog/Debug	?sEnumAndLogModules@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAXI@Z	sourcemap	sourcemap Debug.cpp.map
 0040bcb0	0040bce4	Fog::Debug::FindModuleContainingAddress	Source/Fog/Debug	?FindModuleContainingAddress@Debug@Fog@@YIPAUD2FogModuleNodeStrc@@IPAU3@@Z	sourcemap	sourcemap Debug.cpp.map
 0040bcf0	0040c0ea	Fog::Debug::DumpAnnotatedStackMemory	Source/Fog/Debug	?DumpAnnotatedStackMemory@Debug@Fog@@YIXPAXPAU_CONTEXT@@PAUD2FogModuleNodeStrc@@@Z	sourcemap	sourcemap Debug.cpp.map
-0040c0f0	0040c21e	Fog::Debug::LoadSymbolsForAllModules	Source/Fog/Debug	?LoadSymbolsForAllModules@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAXI@Z	sourcemap	sourcemap Debug.cpp.map
-0040c220	0040c287	Fog::Debug::FILETOOLS_GetExecutableFolderPath	Source/Fog/Debug	?FILETOOLS_GetExecutableFolderPath@Debug@Fog@@YIHPADK@Z	sourcemap	sourcemap Debug.cpp.map
-0040c290	0040c51e	Fog::Debug::BuildSymbolSearchPath	Source/Fog/Debug	?BuildSymbolSearchPath@Debug@Fog@@YAPADPAD@Z	sourcemap	sourcemap Debug.cpp.map
-0040c520	0040c617	Fog::Debug::GetLogicalAddress	Source/Fog/Debug	?GetLogicalAddress@Debug@Fog@@YGXPAXPADPAHPAIH@Z	sourcemap	sourcemap Debug.cpp.map
-0040c620	0040c712	Fog::Debug::InitializeSymbolsWithRefcount	Source/Fog/Debug	?InitializeSymbolsWithRefcount@Debug@Fog@@YGHXZ	sourcemap	sourcemap Debug.cpp.map
-0040c720	0040c795	Fog::Debug::CleanupSymbolsWithRefcount	Source/Fog/Debug	?CleanupSymbolsWithRefcount@Debug@Fog@@YIHH@Z	sourcemap	sourcemap Debug.cpp.map
-0040c7a0	0040cc10	Fog::Debug::QuickStackWalkWithSymbols	Source/Fog/Debug	?QuickStackWalkWithSymbols@Debug@Fog@@YIHPADPAXPAU_CONTEXT@@@Z	sourcemap	sourcemap Debug.cpp.map
-0040cc10	0040d1bc	Fog::Debug::FullStackWalkWithAnnotations	Source/Fog/Debug	?FullStackWalkWithAnnotations@Debug@Fog@@YIHPAXPAU_CONTEXT@@@Z	sourcemap	sourcemap Debug.cpp.map
+0040c0f0	0040c21e	Fog::Debug::sLoadSymbolsForAllModules	Source/Fog/Debug	?sLoadSymbolsForAllModules@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAXI@Z	sourcemap	sourcemap Debug.cpp.map
+0040c220	0040c287	Fog::Debug::FileToolsGetExecutableFolderPath	Source/Fog/Debug	?FileToolsGetExecutableFolderPath@Debug@Fog@@YIHPADK@Z	sourcemap	sourcemap Debug.cpp.map
+0040c290	0040c51e	Fog::Debug::sBuildSymbolSearchPath	Source/Fog/Debug	?sBuildSymbolSearchPath@Debug@Fog@@YAPADPAD@Z	sourcemap	sourcemap Debug.cpp.map
+0040c520	0040c617	Fog::Debug::sGetLogicalAddress	Source/Fog/Debug	?sGetLogicalAddress@Debug@Fog@@YGXPAXPADPAHPAIH@Z	sourcemap	sourcemap Debug.cpp.map
+0040c620	0040c712	Fog::Debug::s_DoSymInitialize	Source/Fog/Debug	?s_DoSymInitialize@Debug@Fog@@YGHXZ	sourcemap	sourcemap Debug.cpp.map
+0040c720	0040c795	Fog::Debug::FreeSymbolsWithRefcount	Source/Fog/Debug	?FreeSymbolsWithRefcount@Debug@Fog@@YIHH@Z	sourcemap	sourcemap Debug.cpp.map
+0040c7a0	0040cc10	Fog::Debug::QuickStackWalk	Source/Fog/Debug	?QuickStackWalk@Debug@Fog@@YIHPADPAXPAU_CONTEXT@@@Z	sourcemap	sourcemap Debug.cpp.map
+0040cc10	0040d1bc	Fog::Debug::sShowStack	Source/Fog/Debug	?sShowStack@Debug@Fog@@YIHPAXPAU_CONTEXT@@@Z	sourcemap	sourcemap Debug.cpp.map
 0040d1c0	0040d28f	Fog::Debug::WriteCrashDump	Source/Fog/Debug	?WriteCrashDump@Debug@Fog@@YIXIIIHPAX@Z	sourcemap	sourcemap Debug.cpp.map
 0040d290	0040d528	Fog::Debug::LoadPreviousCrashDump	Source/Fog/Debug	?LoadPreviousCrashDump@Debug@Fog@@YIHPAEPAH@Z	sourcemap	sourcemap Debug.cpp.map
 0040d530	0040d53a	D2Client::CMD_AutomapCenterOnPlayer_Unref_0040d530	Source/D2Client/D2ClientRoot	?CMD_AutomapCenterOnPlayer_Unref_0040d530@D2Client@@YGXXZ	sourcemap	sourcemap D2ClientRoot.cpp.map
-0040d540	0040d5a4	Fog::Debug::HandleExceptionWithStackDump	Source/Fog/Debug	?HandleExceptionWithStackDump@Debug@Fog@@YAXIPAU_EXCEPTION_POINTERS@@@Z	sourcemap	sourcemap Debug.cpp.map
-0040d5b0	0040d7c3	Fog::Debug::DEBUG_LoadStackCrawlDbgHelp	Source/Fog/Debug	?DEBUG_LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ	sourcemap	sourcemap Debug.cpp.map
+0040d540	0040d5a4	Fog::Debug::ExceptionHandler	Source/Fog/Debug	?ExceptionHandler@Debug@Fog@@YAXIPAU_EXCEPTION_POINTERS@@@Z	sourcemap	sourcemap Debug.cpp.map
+0040d5b0	0040d7c3	Fog::Debug::LoadStackCrawlDbgHelp	Source/Fog/Debug	?LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ	sourcemap	sourcemap Debug.cpp.map
 0040d7d0	0040d872	Fog::Debug::TriggerManualStackDump	Source/Fog/Debug	?TriggerManualStackDump@Debug@Fog@@YIXPAD@Z	sourcemap	sourcemap Debug.cpp.map
-0040d880	0040d887	Fog::Src::Safesock::closeSocket	Source/Fog/Src/Safesock	?closeSocket@Safesock@Src@Fog@@YIHI@Z	sourcemap	sourcemap Safesock.cpp.map
+0040d880	0040d887	Fog::Src::Safesock::CloseSocket	Source/Fog/Src/Safesock	?CloseSocket@Safesock@Src@Fog@@YIHI@Z	sourcemap	sourcemap Safesock.cpp.map
 0040d890	0040d8c9	Fog::Src::Safesock::StartUp	Source/Fog/Src/Safesock	?StartUp@Safesock@Src@Fog@@YGHXZ	sourcemap	sourcemap Safesock.cpp.map
 0040d8d0	0040d8d5	Fog::Src::Safesock::WSACleanup	Source/Fog/Src/Safesock	?WSACleanup@Safesock@Src@Fog@@YGHXZ	sourcemap	sourcemap Safesock.cpp.map
 0040d8e0	0040dbcb	Fog::Src::Safesock::Create	Source/Fog/Src/Safesock	?Create@Safesock@Src@Fog@@YIPAUD2NetDataStrc@@PADGP6GKPAX@Z10I@Z	sourcemap	sourcemap Safesock.cpp.map
 0040dbd0	0040dc60	Fog::Src::Safesock::Free	Source/Fog/Src/Safesock	?Free@Safesock@Src@Fog@@YIXPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
-0040dc60	0040dcbb	Fog::Src::Safesock::WSASocket2_Read	Source/Fog/Src/Safesock	?WSASocket2_Read@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@PADI@Z	sourcemap	sourcemap Safesock.cpp.map
-0040dcc0	0040dd76	Fog::Src::Safesock::WSASocket2_Send	Source/Fog/Src/Safesock	?WSASocket2_Send@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@PADI@Z	sourcemap	sourcemap Safesock.cpp.map
-0040dd80	0040ddca	Fog::Src::Safesock::WSASocket2_SendOrCloseOnTimeout	Source/Fog/Src/Safesock	?WSASocket2_SendOrCloseOnTimeout@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@PADI@Z	sourcemap	sourcemap Safesock.cpp.map
-0040ddd0	0040dddb	Fog::Src::Safesock::SAFESOCK_EnterCriticalSection	Source/Fog/Src/Safesock	?SAFESOCK_EnterCriticalSection@Safesock@Src@Fog@@YIXPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
-0040dde0	0040ddeb	Fog::Src::Safesock::LeaveCriticalSection_Safesock	Source/Fog/Src/Safesock	?LeaveCriticalSection_Safesock@Safesock@Src@Fog@@YIXPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
-0040ddf0	0040ded3	Fog::Src::Safesock::Safesock_PollReadReady	Source/Fog/Src/Safesock	?Safesock_PollReadReady@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
+0040dc60	0040dcbb	Fog::Src::Safesock::WSASocket2Read	Source/Fog/Src/Safesock	?WSASocket2Read@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@PADI@Z	sourcemap	sourcemap Safesock.cpp.map
+0040dcc0	0040dd76	Fog::Src::Safesock::WSASocket2Send	Source/Fog/Src/Safesock	?WSASocket2Send@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@PADI@Z	sourcemap	sourcemap Safesock.cpp.map
+0040dd80	0040ddca	Fog::Src::Safesock::WSASocket2SendOrCloseOnTimeout	Source/Fog/Src/Safesock	?WSASocket2SendOrCloseOnTimeout@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@PADI@Z	sourcemap	sourcemap Safesock.cpp.map
+0040ddd0	0040dddb	Fog::Src::Safesock::SafesockEnterCriticalSection	Source/Fog/Src/Safesock	?SafesockEnterCriticalSection@Safesock@Src@Fog@@YIXPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
+0040dde0	0040ddeb	Fog::Src::Safesock::LeaveCriticalSectionSafesock	Source/Fog/Src/Safesock	?LeaveCriticalSectionSafesock@Safesock@Src@Fog@@YIXPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
+0040ddf0	0040ded3	Fog::Src::Safesock::PollReadReady	Source/Fog/Src/Safesock	?PollReadReady@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
 0040dee0	0040df1a	Fog::Src::Safesock::GetPeerNameDoesReturn	Source/Fog/Src/Safesock	?GetPeerNameDoesReturn@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@PAUsockaddr@@PAH@Z	sourcemap	sourcemap Safesock.cpp.map
 0040df20	0040df5a	Fog::Src::Safesock::GetSockNameDoesReturn	Source/Fog/Src/Safesock	?GetSockNameDoesReturn@Safesock@Src@Fog@@YIIPAUD2NetDataStrc@@PAUsockaddr@@PAH@Z	sourcemap	sourcemap Safesock.cpp.map
-0040df60	0040e074	Fog::Src::Safesock::NET_GetLocalIp	Source/Fog/Src/Safesock	?NET_GetLocalIp@Safesock@Src@Fog@@YGPADXZ	sourcemap	sourcemap Safesock.cpp.map
-0040e080	0040e0a4	Fog::Src::Safesock::NET_MakeIPV4AddressHumanFriendly	Source/Fog/Src/Safesock	?NET_MakeIPV4AddressHumanFriendly@Safesock@Src@Fog@@YIPADI@Z	sourcemap	sourcemap Safesock.cpp.map
+0040df60	0040e074	Fog::Src::Safesock::GetLocalIp	Source/Fog/Src/Safesock	?GetLocalIp@Safesock@Src@Fog@@YGPADXZ	sourcemap	sourcemap Safesock.cpp.map
+0040e080	0040e0a4	Fog::Src::Safesock::MakeIPV4AddressHumanFriendly	Source/Fog/Src/Safesock	?MakeIPV4AddressHumanFriendly@Safesock@Src@Fog@@YIPADI@Z	sourcemap	sourcemap Safesock.cpp.map
 0040e0b0	0040e0c9	Fog::Src::Safesock::GetSocketStatusAndWsaResultToArguments	Source/Fog/Src/Safesock	?GetSocketStatusAndWsaResultToArguments@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@PAH1@Z	sourcemap	sourcemap Safesock.cpp.map
-0040e0d0	0040e191	Fog::Src::Safesock::inet_nameToIp	Source/Fog/Src/Safesock	?inet_nameToIp@Safesock@Src@Fog@@YIPADPAD@Z	sourcemap	sourcemap Safesock.cpp.map
-0040e1a0	0040e1c2	Fog::Src::Safesock::SAFESOCK_SetSocketNonBlocking	Source/Fog/Src/Safesock	?SAFESOCK_SetSocketNonBlocking@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@K@Z	sourcemap	sourcemap Safesock.cpp.map
-0040e1d0	0040e1f1	Fog::Src::Safesock::SAFESOCK_EnableNonBlocking	Source/Fog/Src/Safesock	?SAFESOCK_EnableNonBlocking@Safesock@Src@Fog@@YIXPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
-0040e200	0040e221	Fog::Src::Safesock::SAFESOCK_DisableNonBlocking	Source/Fog/Src/Safesock	?SAFESOCK_DisableNonBlocking@Safesock@Src@Fog@@YIXPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
-0040e230	0040e24a	Fog::Src::Safesock::SAFESOCK_CreateBlocking	Source/Fog/Src/Safesock	?SAFESOCK_CreateBlocking@Safesock@Src@Fog@@YIPAUD2NetDataStrc@@PADHP6GKPAX@Z10@Z	sourcemap	sourcemap Safesock.cpp.map
+0040e0d0	0040e191	Fog::Src::Safesock::InetNameToIp	Source/Fog/Src/Safesock	?InetNameToIp@Safesock@Src@Fog@@YIPADPAD@Z	sourcemap	sourcemap Safesock.cpp.map
+0040e1a0	0040e1c2	Fog::Src::Safesock::SetSocketNonBlocking	Source/Fog/Src/Safesock	?SetSocketNonBlocking@Safesock@Src@Fog@@YIHPAUD2NetDataStrc@@K@Z	sourcemap	sourcemap Safesock.cpp.map
+0040e1d0	0040e1f1	Fog::Src::Safesock::EnableNonBlocking	Source/Fog/Src/Safesock	?EnableNonBlocking@Safesock@Src@Fog@@YIXPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
+0040e200	0040e221	Fog::Src::Safesock::DisableNonBlocking	Source/Fog/Src/Safesock	?DisableNonBlocking@Safesock@Src@Fog@@YIXPAUD2NetDataStrc@@@Z	sourcemap	sourcemap Safesock.cpp.map
+0040e230	0040e24a	Fog::Src::Safesock::CreateBlocking	Source/Fog/Src/Safesock	?CreateBlocking@Safesock@Src@Fog@@YIPAUD2NetDataStrc@@PADHP6GKPAX@Z10@Z	sourcemap	sourcemap Safesock.cpp.map
 0040e250	0040e2fc	Fog::Src::LogManager::DetectCpuVendor	Source/Fog/Src/LogManager	?DetectCpuVendor@LogManager@Src@Fog@@YGHXZ	sourcemap	sourcemap LogManager.cpp.map
-0040e300	0040e846	Fog::Src::LogManager::DecodeCpuModelName	Source/Fog/Src/LogManager	?DecodeCpuModelName@LogManager@Src@Fog@@YGXIHPADHHH@Z	sourcemap	sourcemap LogManager.cpp.map
+0040e300	0040e846	Fog::Src::LogManager::sDecodeCpuModelName	Source/Fog/Src/LogManager	?sDecodeCpuModelName@LogManager@Src@Fog@@YGXIHPADHHH@Z	sourcemap	sourcemap LogManager.cpp.map
 0040e850	0040e868	Fog::Src::LogManager::GetTimestamp	Source/Fog/Src/LogManager	?GetTimestamp@LogManager@Src@Fog@@YG_JXZ	sourcemap	sourcemap LogManager.cpp.map
 0040e870	0040e952	Fog::Src::LogManager::BenchmarkCpuSpeed	Source/Fog/Src/LogManager	?BenchmarkCpuSpeed@LogManager@Src@Fog@@YGIXZ	sourcemap	sourcemap LogManager.cpp.map
 0040e960	0040e977	Fog::Src::LogManager::GetCpuVersionInfo	Source/Fog/Src/LogManager	?GetCpuVersionInfo@LogManager@Src@Fog@@YGIXZ	sourcemap	sourcemap LogManager.cpp.map
 0040e980	0040e9d3	Fog::Src::LogManager::GetCpuBrandId	Source/Fog/Src/LogManager	?GetCpuBrandId@LogManager@Src@Fog@@YGIXZ	sourcemap	sourcemap LogManager.cpp.map
 0040e9e0	0040e9fa	Fog::Src::LogManager::DispatchCpuidCall	Source/Fog/Src/LogManager	?DispatchCpuidCall@LogManager@Src@Fog@@YIIH@Z	sourcemap	sourcemap LogManager.cpp.map
 0040ea00	0040eb0f	Fog::Src::LogManager::LogCpuInfo	Source/Fog/Src/LogManager	?LogCpuInfo@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
-0040eb10	0040eb13	Fog::Src::LogManager::GetLoggerState_Stub	Source/Fog/Src/LogManager	?GetLoggerState_Stub@LogManager@Src@Fog@@YGHXZ	sourcemap	sourcemap LogManager.cpp.map
-0040eb20	0040eb28	Fog::Src::LogManager::ReturnParam2_Stub	Source/Fog/Src/LogManager	?ReturnParam2_Stub@LogManager@Src@Fog@@YAIII@Z	sourcemap	sourcemap LogManager.cpp.map
-0040eb30	0040eb31	Fog::Src::LogManager::LOGMANAGER_UnwindDestructor_NoOp	Source/Fog/Src/LogManager	?LOGMANAGER_UnwindDestructor_NoOp@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
-0040eb40	0040eb44	Fog::Src::LogManager::Unreferenced_0040eb40	Source/Fog/Src/LogManager	?Unreferenced_0040eb40@LogManager@Src@Fog@@YIHH@Z	sourcemap	sourcemap LogManager.cpp.map
+0040eb10	0040eb13	Fog::Src::LogManager::GetLoggerStateStub	Source/Fog/Src/LogManager	?GetLoggerStateStub@LogManager@Src@Fog@@YGHXZ	sourcemap	sourcemap LogManager.cpp.map
+0040eb20	0040eb28	Fog::Src::LogManager::ReturnParam2Stub	Source/Fog/Src/LogManager	?ReturnParam2Stub@LogManager@Src@Fog@@YAIII@Z	sourcemap	sourcemap LogManager.cpp.map
+0040eb30	0040eb31	Fog::Src::LogManager::UnwindDestructorNoOp	Source/Fog/Src/LogManager	?UnwindDestructorNoOp@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
+0040eb40	0040eb44	Fog::Src::LogManager::Unknown1	Source/Fog/Src/LogManager	?Unknown1@LogManager@Src@Fog@@YIHH@Z	sourcemap	sourcemap LogManager.cpp.map
 0040eb50	0040eb5e	Fog::Src::LogManager::InitCriticalSection	Source/Fog/Src/LogManager	?InitCriticalSection@LogManager@Src@Fog@@YIPAXPAX@Z	sourcemap	sourcemap LogManager.cpp.map
-0040eb60	0040eb68	Fog::THREADING_DeleteCriticalSection_Thunk	Source/Fog/FogRoot	?THREADING_DeleteCriticalSection_Thunk@Fog@@YIXPAX@Z	sourcemap	sourcemap FogRoot.cpp.map
-0040eb70	0040eb78	Fog::THREADING_EnterCriticalSection_Thunk	Source/Fog/FogRoot	?THREADING_EnterCriticalSection_Thunk@Fog@@YIXPAX@Z	sourcemap	sourcemap FogRoot.cpp.map
-0040eb80	0040eb88	Fog::THREADING_LeaveCriticalSection_Thunk	Source/Fog/FogRoot	?THREADING_LeaveCriticalSection_Thunk@Fog@@YIXPAX@Z	sourcemap	sourcemap FogRoot.cpp.map
+0040eb60	0040eb68	Fog::ThreadingDeleteCriticalSectionThunk	Source/Fog/FogRoot	?ThreadingDeleteCriticalSectionThunk@Fog@@YIXPAX@Z	sourcemap	sourcemap FogRoot.cpp.map
+0040eb70	0040eb78	Fog::ThreadingEnterCriticalSectionThunk	Source/Fog/FogRoot	?ThreadingEnterCriticalSectionThunk@Fog@@YIXPAX@Z	sourcemap	sourcemap FogRoot.cpp.map
+0040eb80	0040eb88	Fog::ThreadingLeaveCriticalSectionThunk	Source/Fog/FogRoot	?ThreadingLeaveCriticalSectionThunk@Fog@@YIXPAX@Z	sourcemap	sourcemap FogRoot.cpp.map
 0040eb90	0040ebc1	Fog::Src::LogManager::InitLogFilePathPointers	Source/Fog/Src/LogManager	?InitLogFilePathPointers@LogManager@Src@Fog@@YIXPAPAEI@Z	sourcemap	sourcemap LogManager.cpp.map
 0040ebd0	0040ecbb	Fog::Src::LogManager::OpenLogFileWithTimestamp	Source/Fog/Src/LogManager	?OpenLogFileWithTimestamp@LogManager@Src@Fog@@YIPAU_iobuf@@PADPAU_SYSTEMTIME@@0PAH0H@Z	sourcemap	sourcemap LogManager.cpp.map
 0040ecc0	0040ed38	Fog::Src::LogManager::WriteLogFileHeader	Source/Fog/Src/LogManager	?WriteLogFileHeader@LogManager@Src@Fog@@YIXPAU_iobuf@@PAU_SYSTEMTIME@@@Z	sourcemap	sourcemap LogManager.cpp.map
 0040ed40	0040edde	Fog::Src::LogManager::WriteRealmStartupHeader	Source/Fog/Src/LogManager	?WriteRealmStartupHeader@LogManager@Src@Fog@@YIXPAU_iobuf@@@Z	sourcemap	sourcemap LogManager.cpp.map
 0040ede0	0040effd	Fog::Src::LogManager::FindOrOpenLogFileSlot	Source/Fog/Src/LogManager	?FindOrOpenLogFileSlot@LogManager@Src@Fog@@YIPAU_iobuf@@PAEPAI@Z	sourcemap	sourcemap LogManager.cpp.map
-0040f000	0040f06f	Fog::Src::LogManager::FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder	Source/Fog/Src/LogManager	?FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder@LogManager@Src@Fog@@YIXPADH@Z	sourcemap	sourcemap LogManager.cpp.map
+0040f000	0040f06f	Fog::Src::LogManager::FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder	Source/Fog/Src/LogManager	?FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder@LogManager@Src@Fog@@YIXPADH@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f070	0040f343	Fog::Src::LogManager::WriteHexDumpLogEntry	Source/Fog/Src/LogManager	?WriteHexDumpLogEntry@LogManager@Src@Fog@@YIXPAUD2LogRecordStrc@@@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f350	0040f3cb	Fog::Src::LogManager::CloseStaleLogFileHandles	Source/Fog/Src/LogManager	?CloseStaleLogFileHandles@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
 0040f3d0	0040f469	Fog::Src::LogManager::DeleteOldLogFile	Source/Fog/Src/LogManager	?DeleteOldLogFile@LogManager@Src@Fog@@YIXPAU_FILETIME@@PAD@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f470	0040f4eb	Fog::Src::LogManager::CloseLogFileByName	Source/Fog/Src/LogManager	?CloseLogFileByName@LogManager@Src@Fog@@YIXPAE@Z	sourcemap	sourcemap LogManager.cpp.map
-0040f4f0	0040f514	Fog::Src::LogManager::ComputeAbsoluteFromRelative	Source/Fog/Src/LogManager	?ComputeAbsoluteFromRelative@LogManager@Src@Fog@@YIPAUStormLinkStrc@@PAU4@HH@Z	sourcemap	sourcemap LogManager.cpp.map
-0040f520	0040f530	Fog::Src::LogManager::Unreferenced_0040f520	Source/Fog/Src/LogManager	?Unreferenced_0040f520@LogManager@Src@Fog@@YIPAXPAUStormLinkStrc@@@Z	sourcemap	sourcemap LogManager.cpp.map
-0040f530	0040f562	Fog::Src::LogManager::LINKEDLIST_UnlinkSelf_Unref_0040f530	Source/Fog/Src/LogManager	?LINKEDLIST_UnlinkSelf_Unref_0040f530@LogManager@Src@Fog@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap LogManager.cpp.map
+0040f4f0	0040f514	Fog::Src::LogManager::CalcAbsoluteFromRelative	Source/Fog/Src/LogManager	?CalcAbsoluteFromRelative@LogManager@Src@Fog@@YIPAUStormLinkStrc@@PAU4@HH@Z	sourcemap	sourcemap LogManager.cpp.map
+0040f520	0040f530	Fog::Src::LogManager::TSLinkNext	Source/Fog/Src/LogManager	?TSLinkNext@LogManager@Src@Fog@@YIPAXPAUStormLinkStrc@@@Z	sourcemap	sourcemap LogManager.cpp.map
+0040f530	0040f562	Fog::Src::LogManager::LinkedListUnlinkSelf	Source/Fog/Src/LogManager	?LinkedListUnlinkSelf@LogManager@Src@Fog@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f570	0040f57e	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_0040f570	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_0040f570@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
-0040f580	0040f58b	Fog::Src::LogManager::Unreferenced_0040f580	Source/Fog/Src/LogManager	?Unreferenced_0040f580@LogManager@Src@Fog@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap LogManager.cpp.map
+0040f580	0040f58b	Fog::Src::LogManager::TSListInitTerminator	Source/Fog/Src/LogManager	?TSListInitTerminator@LogManager@Src@Fog@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f590	0040f593	D2Client::UI::ui::MoveArgumentToEAX_Unref_0040f590	Source/D2Client/UI/ui	?MoveArgumentToEAX_Unref_0040f590@ui@UI@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap ui.cpp.map
-0040f5a0	0040f5f4	Fog::Src::LogManager::FILETOOLS_SetLogFilePathWithoutDateAndExtension2	Source/Fog/Src/LogManager	?FILETOOLS_SetLogFilePathWithoutDateAndExtension2@LogManager@Src@Fog@@YIXPAD@Z	sourcemap	sourcemap LogManager.cpp.map
+0040f5a0	0040f5f4	Fog::Src::LogManager::FileToolsSetLogFilePathWithoutDateAndExtension2	Source/Fog/Src/LogManager	?FileToolsSetLogFilePathWithoutDateAndExtension2@LogManager@Src@Fog@@YIXPAD@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f600	0040f663	Fog::Src::LogManager::GetLogFileSize	Source/Fog/Src/LogManager	?GetLogFileSize@LogManager@Src@Fog@@YIJPAE@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f670	0040f718	Fog::Src::LogManager::ReadLogFileRange	Source/Fog/Src/LogManager	?ReadLogFileRange@LogManager@Src@Fog@@YIPADPAEHH@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f720	0040f7bd	Fog::Src::LogManager::LogToFile	Source/Fog/Src/LogManager	?LogToFile@LogManager@Src@Fog@@YIXPAUD2LogRecordStrc@@@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f7c0	0040f7d0	Storm::Source::SEVT::LinkedListGetCount	Source/Storm/Source/SEVT	?LinkedListGetCount@SEVT@Source@Storm@@YIIPAH@Z	sourcemap	sourcemap SEVT.cpp.map
 0040f7d0	0040f802	Storm::Source::SEVT::LinkedListUnlinkSelf	Source/Storm/Source/SEVT	?LinkedListUnlinkSelf@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
-0040f810	0040f820	Fog::Src::LogManager::Unreferenced_0040f810	Source/Fog/Src/LogManager	?Unreferenced_0040f810@LogManager@Src@Fog@@YIPAIPAI@Z	sourcemap	sourcemap LogManager.cpp.map
+0040f810	0040f820	Fog::Src::LogManager::TSLinkConstruct	Source/Fog/Src/LogManager	?TSLinkConstruct@LogManager@Src@Fog@@YIPAIPAI@Z	sourcemap	sourcemap LogManager.cpp.map
 0040f820	0040f852	Fog::Src::LogManager::LogLink::~LogLink	Source/Fog/Src/LogManager	??1LogLink@LogManager@Src@Fog@@QAE@XZ	sourcemap	sourcemap LogManager.cpp.map (bare name)
 0040f860	0040f871	D2Client::GAME::Game::TSIntrusiveList_Clear_Unref_0040f860	Source/D2Client/Game/Game	?TSIntrusiveList_Clear_Unref_0040f860@Game@GAME@D2Client@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap Game.cpp.map
 0040f880	0040f891	Fog::Src::LogManager::NormalizeListNodePointer	Source/Fog/Src/LogManager	?NormalizeListNodePointer@LogManager@Src@Fog@@YIHHHH@Z	sourcemap	sourcemap LogManager.cpp.map
@@ -383,7 +383,7 @@ start	end	name	tu	symbol	method	detail
 0040ff40	0040ffca	Fog::Src::LogManager::LogList<>::NewNode	Source/Fog/Src/LogManager	?NewNode@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEPAULogMessage@234@HHI@Z	sourcemap	sourcemap LogManager.cpp.map
 0040ffd0	00410039	Fog::Src::LogManager::StopLogWriterThread	Source/Fog/Src/LogManager	?StopLogWriterThread@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
 00410040	004101b7	Fog::Src::LogManager::EnqueueLogMessage	Source/Fog/Src/LogManager	?EnqueueLogMessage@LogManager@Src@Fog@@YAXPAD0PAXI1HH@Z	sourcemap	sourcemap LogManager.cpp.map
-004101c0	0041033a	Fog::Src::LogManager::LOGMANAGER_LogWriterThreadProc	Source/Fog/Src/LogManager	?LOGMANAGER_LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	sourcemap	sourcemap LogManager.cpp.map
+004101c0	0041033a	Fog::Src::LogManager::LogWriterThreadProc	Source/Fog/Src/LogManager	?LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	sourcemap	sourcemap LogManager.cpp.map
 00410340	0041053c	Fog::Src::LogManager::EnqueueFormattedLogMessage	Source/Fog/Src/LogManager	?EnqueueFormattedLogMessage@LogManager@Src@Fog@@YIXPADHH00@Z	sourcemap	sourcemap LogManager.cpp.map
 00410540	00410604	Fog::Src::LogManager::StartLogWriterThread	Source/Fog/Src/LogManager	?StartLogWriterThread@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
 00410610	00410651	LOGFILE_WriteStringToFile	Source/Fog/Src/LogManager	_LOGFILE_WriteStringToFile	sourcemap	sourcemap LogManager.cpp.map
@@ -391,23 +391,23 @@ start	end	name	tu	symbol	method	detail
 004106b0	004106f8	Fog::Src::LogManager::LogWithCategory	Source/Fog/Src/LogManager	?LogWithCategory@LogManager@Src@Fog@@YAXPAD0ZZ	sourcemap	sourcemap LogManager.cpp.map
 00410700	0041073e	Fog::Src::LogManager::LogSimple	Source/Fog/Src/LogManager	?LogSimple@LogManager@Src@Fog@@YAXPADZZ	sourcemap	sourcemap LogManager.cpp.map
 00410740	00410785	Fog::Src::LogManager::LogWithCategoryVarArgs	Source/Fog/Src/LogManager	?LogWithCategoryVarArgs@LogManager@Src@Fog@@YAXPAD0ZZ	sourcemap	sourcemap LogManager.cpp.map
-00410790	0041079a	Fog::Src::LogManager::LOGMGR_GetTime32	Source/Fog/Src/LogManager	?LOGMGR_GetTime32@LogManager@Src@Fog@@YGJPAJ@Z	sourcemap	sourcemap LogManager.cpp.map
-004107a0	004107ac	Fog::Src::LogManager::LOGMGR_DeleteHighResTimerLock	Source/Fog/Src/LogManager	?LOGMGR_DeleteHighResTimerLock@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
+00410790	0041079a	Fog::Src::LogManager::LogMgrGetTime32	Source/Fog/Src/LogManager	?LogMgrGetTime32@LogManager@Src@Fog@@YGJPAJ@Z	sourcemap	sourcemap LogManager.cpp.map
+004107a0	004107ac	Fog::Src::LogManager::LogMgrDeleteHighResTimerLock	Source/Fog/Src/LogManager	?LogMgrDeleteHighResTimerLock@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
 004107b0	004107c7	Fog::Src::LogManager::Atomic64Store	Source/Fog/Src/LogManager	?Atomic64Store@LogManager@Src@Fog@@YIXPA_J0@Z	sourcemap	sourcemap LogManager.cpp.map
 004107d0	004107e4	Fog::Src::LogManager::Atomic64Load	Source/Fog/Src/LogManager	?Atomic64Load@LogManager@Src@Fog@@YIXPA_J0@Z	sourcemap	sourcemap LogManager.cpp.map
 004107f0	00410924	Fog::Src::LogManager::GetFreeDiskSpaceForSavePath	Source/Fog/Src/LogManager	?GetFreeDiskSpaceForSavePath@LogManager@Src@Fog@@YG_KXZ	sourcemap	sourcemap LogManager.cpp.map
 00410930	0041095c	Fog::Src::LogManager::GetGlobalMemoryStatus	Source/Fog/Src/LogManager	?GetGlobalMemoryStatus@LogManager@Src@Fog@@YAXPAU_MEMORYSTATUS@@@Z	sourcemap	sourcemap LogManager.cpp.map
 00410960	004109cc	Fog::Src::LogManager::IsWindowsNT	Source/Fog/Src/LogManager	?IsWindowsNT@LogManager@Src@Fog@@YGHXZ	sourcemap	sourcemap LogManager.cpp.map
 004109d0	00410a73	Fog::Src::LogManager::InitHighResTimer	Source/Fog/Src/HighResTimer	?InitHighResTimer@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap HighResTimer.cpp.map
-00410a80	00410b04	Fog::Src::LogManager::LOGMGR_GetHighResolutionTime	Source/Fog/Src/HighResTimer	?LOGMGR_GetHighResolutionTime@LogManager@Src@Fog@@YAIXZ	sourcemap	sourcemap HighResTimer.cpp.map
+00410a80	00410b04	Fog::Src::LogManager::LogMgrGetHighResolutionTime	Source/Fog/Src/HighResTimer	?LogMgrGetHighResolutionTime@LogManager@Src@Fog@@YAIXZ	sourcemap	sourcemap HighResTimer.cpp.map
 00410b10	00410b30	Fog::BitBuffer::SetBitAtOffset	Source/Fog/BitBuffer	?SetBitAtOffset@BitBuffer@Fog@@YGXPADI@Z	sourcemap	sourcemap BitBuffer.cpp.map
 00410b30	00410b50	Fog::BitBuffer::CheckBitAtOffset	Source/Fog/BitBuffer	?CheckBitAtOffset@BitBuffer@Fog@@YGHPADH@Z	sourcemap	sourcemap BitBuffer.cpp.map
 00410b50	00410b70	Fog::BitBuffer::UnsetBitAtOffset	Source/Fog/BitBuffer	?UnsetBitAtOffset@BitBuffer@Fog@@YGXPADH@Z	sourcemap	sourcemap BitBuffer.cpp.map
 00410b70	00410b90	Fog::BitBuffer::XorBitAtOffset	Source/Fog/BitBuffer	?XorBitAtOffset@BitBuffer@Fog@@YGXPADH@Z	sourcemap	sourcemap BitBuffer.cpp.map
-00410b90	00410c3d	Fog::BitBuffer::BITBUF_AndBuffers	Source/Fog/BitBuffer	?BITBUF_AndBuffers@BitBuffer@Fog@@YGXPAI00H@Z	sourcemap	sourcemap BitBuffer.cpp.map
-00410c40	00410ced	Fog::BitBuffer::BITBUF_OrBuffers	Source/Fog/BitBuffer	?BITBUF_OrBuffers@BitBuffer@Fog@@YGXPAEPAI0H@Z	sourcemap	sourcemap BitBuffer.cpp.map
-00410cf0	00410d83	Fog::BitBuffer::BITBUF_NotBuffer	Source/Fog/BitBuffer	?BITBUF_NotBuffer@BitBuffer@Fog@@YGXPAEPAIH@Z	sourcemap	sourcemap BitBuffer.cpp.map
-00410d90	00410e3d	Fog::BitBuffer::BITBUF_XorBuffers	Source/Fog/BitBuffer	?BITBUF_XorBuffers@BitBuffer@Fog@@YGXPAEPAI0H@Z	sourcemap	sourcemap BitBuffer.cpp.map
+00410b90	00410c3d	Fog::BitBuffer::AndBuffers	Source/Fog/BitBuffer	?AndBuffers@BitBuffer@Fog@@YGXPAI00H@Z	sourcemap	sourcemap BitBuffer.cpp.map
+00410c40	00410ced	Fog::BitBuffer::OrBuffers	Source/Fog/BitBuffer	?OrBuffers@BitBuffer@Fog@@YGXPAEPAI0H@Z	sourcemap	sourcemap BitBuffer.cpp.map
+00410cf0	00410d83	Fog::BitBuffer::NotBuffer	Source/Fog/BitBuffer	?NotBuffer@BitBuffer@Fog@@YGXPAEPAIH@Z	sourcemap	sourcemap BitBuffer.cpp.map
+00410d90	00410e3d	Fog::BitBuffer::XorBuffers	Source/Fog/BitBuffer	?XorBuffers@BitBuffer@Fog@@YGXPAEPAI0H@Z	sourcemap	sourcemap BitBuffer.cpp.map
 00410e40	00410e89	Fog::BitBuffer::InitBitBuffer	Source/Fog/BitBuffer	?InitBitBuffer@BitBuffer@Fog@@YGXPAUD2BitBufferStrc@@PAEI@Z	sourcemap	sourcemap BitBuffer.cpp.map
 00410e90	00410ea6	Fog::BitBuffer::GetNextPositon	Source/Fog/BitBuffer	?GetNextPositon@BitBuffer@Fog@@YGHPAUD2BitBufferStrc@@@Z	sourcemap	sourcemap BitBuffer.cpp.map
 00410eb0	00410f5d	Fog::BitBuffer::WriteValueToBitBuffer	Source/Fog/BitBuffer	?WriteValueToBitBuffer@BitBuffer@Fog@@YGXPAUD2BitBufferStrc@@HH@Z	sourcemap	sourcemap BitBuffer.cpp.map
@@ -415,16 +415,16 @@ start	end	name	tu	symbol	method	detail
 00411020	00411029	Fog::BitBuffer::ReadUnsigned	Source/Fog/BitBuffer	?ReadUnsigned@BitBuffer@Fog@@YGIPAUD2BitBufferStrc@@H@Z	sourcemap	sourcemap BitBuffer.cpp.map
 00411030	00411069	Fog::BitBuffer::ReadSigned	Source/Fog/BitBuffer	?ReadSigned@BitBuffer@Fog@@YGHPAUD2BitBufferStrc@@H@Z	sourcemap	sourcemap BitBuffer.cpp.map
 00411070	004110a1	Fog::BitBuffer::BitBufferEndCurrentByte	Source/Fog/BitBuffer	?BitBufferEndCurrentByte@BitBuffer@Fog@@YGXPAUD2BitBufferStrc@@@Z	sourcemap	sourcemap BitBuffer.cpp.map
-004110b0	004110cf	Fog::BitBuffer::BITBUFFER_WriteDwordPair	Source/Fog/BitBuffer	?BITBUFFER_WriteDwordPair@BitBuffer@Fog@@YGXPAUD2BitBufferStrc@@PAHH@Z	sourcemap	sourcemap BitBuffer.cpp.map
-004110d0	0041112c	Fog::BitBuffer::BITBUFFER_ReadHuffmanValue	Source/Fog/BitBuffer	?BITBUFFER_ReadHuffmanValue@BitBuffer@Fog@@YGHPAUD2BitBufferStrc@@PAH@Z	sourcemap	sourcemap BitBuffer.cpp.map
-00411130	00411162	Fog::Save::CalculateChecksum	Source/Fog/Save	?CalculateChecksum@Save@Fog@@YGKPAEH@Z	sourcemap	sourcemap Save.cpp.map
-00411170	00411198	Fog::Save::SAVE_CalculateChecksum	Source/Fog/Save	?SAVE_CalculateChecksum@Save@Fog@@YGHPAEH@Z	sourcemap	sourcemap Save.cpp.map
-004111a0	00411208	Fog::SMem::FOG_GetLowestSetBitIndex	Source/Fog/SMem	?FOG_GetLowestSetBitIndex@SMem@Fog@@YGHI@Z	sourcemap	sourcemap SMem.cpp.map
+004110b0	004110cf	Fog::BitBuffer::WriteDwordPair	Source/Fog/BitBuffer	?WriteDwordPair@BitBuffer@Fog@@YGXPAUD2BitBufferStrc@@PAHH@Z	sourcemap	sourcemap BitBuffer.cpp.map
+004110d0	0041112c	Fog::BitBuffer::ReadHuffmanValue	Source/Fog/BitBuffer	?ReadHuffmanValue@BitBuffer@Fog@@YGHPAUD2BitBufferStrc@@PAH@Z	sourcemap	sourcemap BitBuffer.cpp.map
+00411130	00411162	Fog::Save::CalcChecksum	Source/Fog/Save	?CalcChecksum@Save@Fog@@YGKPAEH@Z	sourcemap	sourcemap Save.cpp.map
+00411170	00411198	Fog::Save::CalcChecksum2	Source/Fog/Save	?CalcChecksum2@Save@Fog@@YGHPAEH@Z	sourcemap	sourcemap Save.cpp.map
+004111a0	00411208	Fog::SMem::GetLowestSetBitIndex	Source/Fog/SMem	?GetLowestSetBitIndex@SMem@Fog@@YGHI@Z	sourcemap	sourcemap SMem.cpp.map
 00411210	00411273	Fog::SMem::SMemInitPerfCounters	Source/Fog/SMem	?SMemInitPerfCounters@SMem@Fog@@YGXXZ	sourcemap	sourcemap SMem.cpp.map
 00411280	004112aa	Fog::SMem::SMemResetHeapStats	Source/Fog/SMem	?SMemResetHeapStats@SMem@Fog@@YGXXZ	sourcemap	sourcemap SMem.cpp.map
-004112b0	004112b6	Fog::SMem::GetTickCount	Source/Fog/SMem	?GetTickCount@SMem@Fog@@YGKXZ	sourcemap	sourcemap SMem.cpp.map
+004112b0	004112b6	Fog::SMem::SMemGetTickCount	Source/Fog/SMem	?SMemGetTickCount@SMem@Fog@@YGKXZ	sourcemap	sourcemap SMem.cpp.map
 004112c0	00411313	Fog::SMem::HashForName	Source/Fog/SMem	?HashForName@SMem@Fog@@YGGPAD@Z	sourcemap	sourcemap SMem.cpp.map
-00411320	004113ba	Fog::Src::String::FogString::SMEM_TitleCaseString	Source/Fog/Src/String/FogString	?SMEM_TitleCaseString@FogString@String@Src@Fog@@YGXPAD@Z	sourcemap	sourcemap FogString.cpp.map
+00411320	004113ba	Fog::Src::String::FogString::SMemTitleCaseString	Source/Fog/Src/String/FogString	?SMemTitleCaseString@FogString@String@Src@Fog@@YGXPAD@Z	sourcemap	sourcemap FogString.cpp.map
 004113c0	004113e0	Fog::Src::String::FogString::SMemStringToUppercase	Source/Fog/Src/String/FogString	?SMemStringToUppercase@FogString@String@Src@Fog@@YIXPADH@Z	sourcemap	sourcemap FogString.cpp.map
 004113e0	00411535	Fog::Src::String::FogString::SMemEscapeString	Source/Fog/Src/String/FogString	?SMemEscapeString@FogString@String@Src@Fog@@YIPAEPAE0IE@Z	sourcemap	sourcemap FogString.cpp.map
 00411540	0041161d	Fog::Src::String::FogString::SMemFormat64BitWithSeparators	Source/Fog/Src/String/FogString	?SMemFormat64BitWithSeparators@FogString@String@Src@Fog@@YIPADPADI_J@Z	sourcemap	sourcemap FogString.cpp.map
@@ -483,7 +483,7 @@ start	end	name	tu	symbol	method	detail
 00413550	00413590	Storm::Source::SSTR::SStrCmp	Source/Storm/Source/SSTR	?SStrCmp@SSTR@Source@Storm@@YGHPAD0I@Z	sourcemap	sourcemap SSTR.cpp.map
 00413590	004135d0	Storm::Source::SSTR::SStrCmpI	Source/Storm/Source/SSTR	?SStrCmpI@SSTR@Source@Storm@@YGHPAD0I@Z	sourcemap	sourcemap SSTR.cpp.map
 004135d0	00413731	Storm::Source::SSTR::SStrCopy	Source/Storm/Source/SSTR	?SStrCopy@SSTR@Source@Storm@@YGIPAD0H@Z	sourcemap	sourcemap SSTR.cpp.map
-00413740	00413741	Fog::Src::LogManager::LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740	Source/Fog/Src/LogManager	?LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
+00413740	00413741	Fog::Src::LogManager::UnwindDestructorNoOp2	Source/Fog/Src/LogManager	?UnwindDestructorNoOp2@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
 00413750	004137f2	Storm::Source::SSTR::SStrLen	Source/Storm/Source/SSTR	?SStrLen@SSTR@Source@Storm@@YGIPAD@Z	sourcemap	sourcemap SSTR.cpp.map
 00413800	004139f6	Storm::Source::SSTR::SStrPack	Source/Storm/Source/SSTR	?SStrPack@SSTR@Source@Storm@@YGIPAD0I@Z	sourcemap	sourcemap SSTR.cpp.map
 00413a00	00413a31	Storm::Source::SSTR::ISStrVPrintf	Source/Storm/Source/SSTR	?ISStrVPrintf@SSTR@Source@Storm@@YAIPADI00@Z	sourcemap	sourcemap SSTR.cpp.map
@@ -573,8 +573,8 @@ start	end	name	tu	symbol	method	detail
 004166f0	004166f7	D2MCPClient::McpConnect::SFILE_GetSearchLocale	Source/D2MCPClient/Src/McpConnect	?SFILE_GetSearchLocale@McpConnect@D2MCPClient@@YGFXZ	sourcemap	sourcemap McpConnect.cpp.map
 00416700	0041670f	Storm::Source::SFile::SFileSetPlatform	Source/Storm/Source/SFile	?SFileSetPlatform@SFile@Source@Storm@@YGXE@Z	sourcemap	sourcemap SFile.cpp.map
 00416710	00416746	Storm::Source::SFile::SFileUnloadFile	Source/Storm/Source/SFile	?SFileUnloadFile@SFile@Source@Storm@@YGHPAX@Z	sourcemap	sourcemap SFile.cpp.map
-00416750	00416751	Fog::Src::LogManager::LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750	Source/Fog/Src/LogManager	?LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
-00416760	00416761	Fog::Src::LogManager::LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760	Source/Fog/Src/LogManager	?LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
+00416750	00416751	Fog::Src::LogManager::UnwindDestructorNoOp3	Source/Fog/Src/LogManager	?UnwindDestructorNoOp3@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
+00416760	00416761	Fog::Src::LogManager::UnwindDestructorNoOp4	Source/Fog/Src/LogManager	?UnwindDestructorNoOp4@LogManager@Src@Fog@@YGXXZ	sourcemap	sourcemap LogManager.cpp.map
 00416770	00416794	Storm::Source::SFile::CompareFileTime1	Source/Storm/Source/SFile	?CompareFileTime1@SFile@Source@Storm@@YIIPAUStormLinkStrc@@HH@Z	sourcemap	sourcemap SFile.cpp.map
 004167a0	004167b0	Storm::Source::SFile::TSLinkNext	Source/Storm/Source/SFile	?TSLinkNext@SFile@Source@Storm@@YIHPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 004167b0	004167e2	Storm::Source::SFile::LinkedListUnlinkSelf	Source/Storm/Source/SFile	?LinkedListUnlinkSelf@SFile@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
@@ -1326,7 +1326,7 @@ start	end	name	tu	symbol	method	detail
 0042f3f0	0042f42a	D2Launch::MainMenus::FORMS_DestroyList	Source/D2Launch/Src/MainMenus	?FORMS_DestroyList@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
 0042f430	0042f480	D2Launch::MainMenus::FORMS_CreateAnyFormFromListExEx	Source/D2Launch/Src/MainMenus	?FORMS_CreateAnyFormFromListExEx@MainMenus@D2Launch@@YIPAUD2ControlStrc@@H@Z	sourcemap	sourcemap MainMenus.cpp.map
 0042f480	0042f522	D2Launch::MainMenus::FORMS_DestroyLists	Source/D2Launch/Src/MainMenus	?FORMS_DestroyLists@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
-0042f530	0042f536	D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR	Source/D2Client/UI/ui	?STRING_ZeroOneWCHAR@UNISYS@Unicode@D2Lang@@YIXPAX@Z	sourcemap	sourcemap UNISYS.cpp.map (the copy the link keeps, Source/D2Client/UI/ui)
+0042f530	0042f536	D2Lang::Unicode::UNISYS::StringZeroOneWCHAR	Source/D2Client/UI/ui	?StringZeroOneWCHAR@UNISYS@Unicode@D2Lang@@YIXPAX@Z	sourcemap	sourcemap UNISYS.cpp.map (the copy the link keeps, Source/D2Client/UI/ui)
 0042f540	0042f6bc	D2Launch::MainMenus::MAINMENU_CreateMessageBox	Source/D2Launch/Src/MainMenus	?MAINMENU_CreateMessageBox@MainMenus@D2Launch@@YIXPAG0HHP6GHPAUD2ControlMsg@@@Z2HH@Z	sourcemap	sourcemap MainMenus.cpp.map
 0042f6c0	0042f6cb	D2Launch::MainMenus::MAINMENU_SetConnectFlag	Source/D2Launch/Src/MainMenus	?MAINMENU_SetConnectFlag@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
 0042f6d0	0042f6d6	D2Launch::MainMenus::MAINMENU_GetGlobalValue2	Source/D2Launch/Src/MainMenus	?MAINMENU_GetGlobalValue2@MainMenus@D2Launch@@YGHXZ	sourcemap	sourcemap MainMenus.cpp.map
@@ -7041,78 +7041,78 @@ start	end	name	tu	symbol	method	detail
 00524740	00524755	Bnclient::_net_sid::NET_SID_CLIENT_ClearIDEAContexts	Source/Bnclient/Idea	?NET_SID_CLIENT_ClearIDEAContexts@_net_sid@Bnclient@@YGXXZ	sourcemap	sourcemap Idea.cpp.map
 00524760	0052477d	Bnclient::NET_SID_CLIENT_IDEAEncryptDecrypt	Source/Bnclient/Idea	?NET_SID_CLIENT_IDEAEncryptDecrypt@Bnclient@@YIXHPAGPAF@Z	sourcemap	sourcemap Idea.cpp.map
 00524780	00524801	Bnclient::NET_SID_CLIENT_SetupIDEAKey	Source/Bnclient/Idea	?NET_SID_CLIENT_SetupIDEAKey@Bnclient@@YIXHHPAI@Z	sourcemap	sourcemap Idea.cpp.map
-00524810	005248d7	D2Lang::StrTable::strtable::ARCHIVE_LoadMPQFiles	Source/D2Lang/StrTable/strtable	?ARCHIVE_LoadMPQFiles@strtable@StrTable@D2Lang@@YGHXZ	sourcemap	sourcemap strtable.cpp.map
-005248e0	0052492c	D2Lang::StrTable::strtable::Unreferenced_005248e0	Source/D2Lang/StrTable/strtable	?Unreferenced_005248e0@strtable@StrTable@D2Lang@@YGXXZ	sourcemap	sourcemap strtable.cpp.map
-00524930	005249b4	D2Lang::StrTable::strtable::STRTABLE_GetStringByIndex	Source/D2Lang/StrTable/strtable	?STRTABLE_GetStringByIndex@strtable@StrTable@D2Lang@@YIPAGPAUD2StringTableTblFileStrc@@PAPAGG@Z	sourcemap	sourcemap strtable.cpp.map
-005249c0	005249d2	D2Lang::StrTable::strtable::STRTABLE_FreeMemory	Source/D2Lang/StrTable/strtable	?STRTABLE_FreeMemory@strtable@StrTable@D2Lang@@YIXPAX@Z	sourcemap	sourcemap strtable.cpp.map
-005249e0	00524a24	D2Lang::StrTable::strtable::STRTABLE_HashString	Source/D2Lang/StrTable/strtable	?STRTABLE_HashString@strtable@StrTable@D2Lang@@YGIPADI@Z	sourcemap	sourcemap strtable.cpp.map
+00524810	005248d7	D2Lang::StrTable::strtable::ArchiveLoadMPQFiles	Source/D2Lang/StrTable/strtable	?ArchiveLoadMPQFiles@strtable@StrTable@D2Lang@@YGHXZ	sourcemap	sourcemap strtable.cpp.map
+005248e0	0052492c	D2Lang::StrTable::strtable::FreeMpqFiles	Source/D2Lang/StrTable/strtable	?FreeMpqFiles@strtable@StrTable@D2Lang@@YGXXZ	sourcemap	sourcemap strtable.cpp.map
+00524930	005249b4	D2Lang::StrTable::strtable::GetStringByIndex	Source/D2Lang/StrTable/strtable	?GetStringByIndex@strtable@StrTable@D2Lang@@YIPAGPAUD2StringTableTblFileStrc@@PAPAGG@Z	sourcemap	sourcemap strtable.cpp.map
+005249c0	005249d2	D2Lang::StrTable::strtable::StrtableFreeMemory	Source/D2Lang/StrTable/strtable	?StrtableFreeMemory@strtable@StrTable@D2Lang@@YIXPAX@Z	sourcemap	sourcemap strtable.cpp.map
+005249e0	00524a24	D2Lang::StrTable::strtable::HashString	Source/D2Lang/StrTable/strtable	?HashString@strtable@StrTable@D2Lang@@YGIPADI@Z	sourcemap	sourcemap strtable.cpp.map
 00524a30	00524abf	D2Lang::StrTable::strtable::GetLocaleString	Source/D2Lang/StrTable/strtable	?GetLocaleString@strtable@StrTable@D2Lang@@YIPAGG@Z	sourcemap	sourcemap strtable.cpp.map
-00524ac0	00524c51	D2Lang::StrTable::strtable::STRTABLE_GetTranslatedString	Source/D2Lang/StrTable/strtable	?STRTABLE_GetTranslatedString@strtable@StrTable@D2Lang@@YIPAGPAE@Z	sourcemap	sourcemap strtable.cpp.map
-00524c60	00524d2d	D2Lang::StrTable::strtable::STRTABLE_FindStringByKey	Source/D2Lang/StrTable/strtable	?STRTABLE_FindStringByKey@strtable@StrTable@D2Lang@@YGGPAPAGPAE0PAUD2StringTableTblFileStrc@@@Z	sourcemap	sourcemap strtable.cpp.map
-00524d30	00524e16	D2Lang::StrTable::strtable::STRTABLE_LookupString	Source/D2Lang/StrTable/strtable	?STRTABLE_LookupString@strtable@StrTable@D2Lang@@YGGPAEPAPAG@Z	sourcemap	sourcemap strtable.cpp.map
-00524e20	00524e3c	D2Lang::StrTable::strtable::STRTABLE_GetStringByKey	Source/D2Lang/StrTable/strtable	?STRTABLE_GetStringByKey@strtable@StrTable@D2Lang@@YIPAGPAE@Z	sourcemap	sourcemap strtable.cpp.map
-00524e40	00524fd0	D2Lang::StrTable::strtable::STRINGTABLE_FreeStringTables	Source/D2Lang/StrTable/strtable	?STRINGTABLE_FreeStringTables@strtable@StrTable@D2Lang@@YGXXZ	sourcemap	sourcemap strtable.cpp.map
-00524fd0	00524fdd	D2Lang::StrTable::strtable::STRTABLE_InitCRC	Source/D2Lang/StrTable/strtable	?STRTABLE_InitCRC@strtable@StrTable@D2Lang@@YAXPAG@Z	sourcemap	sourcemap strtable.cpp.map
-00524fe0	0052500a	D2Lang::StrTable::strtable::STRTABLE_UpdateCRC	Source/D2Lang/StrTable/strtable	?STRTABLE_UpdateCRC@strtable@StrTable@D2Lang@@YAXPAGE@Z	sourcemap	sourcemap strtable.cpp.map
-00525010	00525014	D2Lang::StrTable::strtable::Unreferenced_00525010	Source/D2Lang/StrTable/strtable	?Unreferenced_00525010@strtable@StrTable@D2Lang@@YIGG@Z	sourcemap	sourcemap strtable.cpp.map
-00525020	0052508d	D2Lang::StrTable::strtable::STRTABLE_CalculateCRC	Source/D2Lang/StrTable/strtable	?STRTABLE_CalculateCRC@strtable@StrTable@D2Lang@@YGXPAGPAEII@Z	sourcemap	sourcemap strtable.cpp.map
-00525090	005250f6	D2Lang::StrTable::strtable::STRTABLE_NormalizeLanguageCode	Source/D2Lang/StrTable/strtable	?STRTABLE_NormalizeLanguageCode@strtable@StrTable@D2Lang@@YIXPAD@Z	sourcemap	sourcemap strtable.cpp.map
-00525100	00525142	D2Lang::StrTable::strtable::STRTABLE_GetLanguageId	Source/D2Lang/StrTable/strtable	?STRTABLE_GetLanguageId@strtable@StrTable@D2Lang@@YIIPAD@Z	sourcemap	sourcemap strtable.cpp.map
-00525150	005251b4	D2Lang::StrTable::strtable::MISC_GetLanguageCode	Source/D2Lang/StrTable/strtable	?MISC_GetLanguageCode@strtable@StrTable@D2Lang@@YGHXZ	sourcemap	sourcemap strtable.cpp.map
-005251c0	00525253	D2Lang::StrTable::strtable::STRTABLE_GetRegistryLanguage	Source/D2Lang/StrTable/strtable	?STRTABLE_GetRegistryLanguage@strtable@StrTable@D2Lang@@YGIXZ	sourcemap	sourcemap strtable.cpp.map
-00525260	00525342	D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation	Source/D2Lang/StrTable/strtable	?TABLES_GetLangAbbreviation@strtable@StrTable@D2Lang@@YGXPADH@Z	sourcemap	sourcemap strtable.cpp.map
-00525350	0052548f	D2Lang::StrTable::strtable::STRTABLE_FormatNumber	Source/D2Lang/StrTable/strtable	?STRTABLE_FormatNumber@strtable@StrTable@D2Lang@@YGXPAGIH@Z	sourcemap	sourcemap strtable.cpp.map
-00525490	005255ba	D2Lang::StrTable::strtable::STRTABLE_FormatInt64	Source/D2Lang/StrTable/strtable	?STRTABLE_FormatInt64@strtable@StrTable@D2Lang@@YGXPAG_JH@Z	sourcemap	sourcemap strtable.cpp.map
-005255c0	00525768	D2Lang::StrTable::strtable::STRTABLE_FormatUInt64WithAbbrev	Source/D2Lang/StrTable/strtable	?STRTABLE_FormatUInt64WithAbbrev@strtable@StrTable@D2Lang@@YGXPAG_KH@Z	sourcemap	sourcemap strtable.cpp.map
-00525770	00525917	D2Lang::StrTable::strtable::STRTABLE_LoadAbbreviationSymbols	Source/D2Lang/StrTable/strtable	?STRTABLE_LoadAbbreviationSymbols@strtable@StrTable@D2Lang@@YAXXZ	sourcemap	sourcemap strtable.cpp.map
-00525920	005259b9	D2Lang::StrTable::strtable::STRTABLE_LoadStringTableFile	Source/D2Lang/StrTable/strtable	?STRTABLE_LoadStringTableFile@strtable@StrTable@D2Lang@@YIPAGPAD@Z	sourcemap	sourcemap strtable.cpp.map
-005259c0	00525faf	D2Lang::StrTable::strtable::TABLES_LoadStrings	Source/D2Lang/StrTable/strtable	?TABLES_LoadStrings@strtable@StrTable@D2Lang@@YIHPAUD2PoolManagerStrc@@PADH@Z	sourcemap	sourcemap strtable.cpp.map
-00525fb0	005260fb	D2Lang::UI_FormatNumberWithCommas	Source/D2Lang/D2LangRoot	?UI_FormatNumberWithCommas@D2Lang@@YGXPAGHH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-00526100	0052618b	D2Lang::UTF8_DecodeNextChar	Source/D2Lang/D2LangRoot	?UTF8_DecodeNextChar@D2Lang@@YGHPAGPAEH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-00526190	005261fc	D2Lang::EncodeUTF8CodePoint	Source/D2Lang/D2LangRoot	?EncodeUTF8CodePoint@D2Lang@@YGHPAEUUnicodeChar@@@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-00526200	00526292	D2Lang::UTF8_GetNextCharWidth	Source/D2Lang/D2LangRoot	?UTF8_GetNextCharWidth@D2Lang@@YGHPAEH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-005262a0	005262ef	D2Lang::UTF8_GetStringLength	Source/D2Lang/D2LangRoot	?UTF8_GetStringLength@D2Lang@@YIHPADH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-005262f0	0052631f	D2Lang::UTF8_EncodeCodePoint	Source/D2Lang/D2LangRoot	?UTF8_EncodeCodePoint@D2Lang@@YIXPAG@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-00526320	005263d5	D2Lang::UTF8_ConvertToWideChar	Source/D2Lang/D2LangRoot	?UTF8_ConvertToWideChar@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+00524ac0	00524c51	D2Lang::StrTable::strtable::GetTranslatedString	Source/D2Lang/StrTable/strtable	?GetTranslatedString@strtable@StrTable@D2Lang@@YIPAGPAE@Z	sourcemap	sourcemap strtable.cpp.map
+00524c60	00524d2d	D2Lang::StrTable::strtable::sFindStringByKey	Source/D2Lang/StrTable/strtable	?sFindStringByKey@strtable@StrTable@D2Lang@@YGGPAPAGPAE0PAUD2StringTableTblFileStrc@@@Z	sourcemap	sourcemap strtable.cpp.map
+00524d30	00524e16	D2Lang::StrTable::strtable::FindString	Source/D2Lang/StrTable/strtable	?FindString@strtable@StrTable@D2Lang@@YGGPAEPAPAG@Z	sourcemap	sourcemap strtable.cpp.map
+00524e20	00524e3c	D2Lang::StrTable::strtable::GetStringByKey	Source/D2Lang/StrTable/strtable	?GetStringByKey@strtable@StrTable@D2Lang@@YIPAGPAE@Z	sourcemap	sourcemap strtable.cpp.map
+00524e40	00524fd0	D2Lang::StrTable::strtable::StringTableFreeStringTables	Source/D2Lang/StrTable/strtable	?StringTableFreeStringTables@strtable@StrTable@D2Lang@@YGXXZ	sourcemap	sourcemap strtable.cpp.map
+00524fd0	00524fdd	D2Lang::StrTable::strtable::InitCRC	Source/D2Lang/StrTable/strtable	?InitCRC@strtable@StrTable@D2Lang@@YAXPAG@Z	sourcemap	sourcemap strtable.cpp.map
+00524fe0	0052500a	D2Lang::StrTable::strtable::UpdateCRC	Source/D2Lang/StrTable/strtable	?UpdateCRC@strtable@StrTable@D2Lang@@YAXPAGE@Z	sourcemap	sourcemap strtable.cpp.map
+00525010	00525014	D2Lang::StrTable::strtable::Unknown1	Source/D2Lang/StrTable/strtable	?Unknown1@strtable@StrTable@D2Lang@@YIGG@Z	sourcemap	sourcemap strtable.cpp.map
+00525020	0052508d	D2Lang::StrTable::strtable::CalcCRC	Source/D2Lang/StrTable/strtable	?CalcCRC@strtable@StrTable@D2Lang@@YGXPAGPAEII@Z	sourcemap	sourcemap strtable.cpp.map
+00525090	005250f6	D2Lang::StrTable::strtable::NormalizeLanguageCode	Source/D2Lang/StrTable/strtable	?NormalizeLanguageCode@strtable@StrTable@D2Lang@@YIXPAD@Z	sourcemap	sourcemap strtable.cpp.map
+00525100	00525142	D2Lang::StrTable::strtable::GetLanguageId	Source/D2Lang/StrTable/strtable	?GetLanguageId@strtable@StrTable@D2Lang@@YIIPAD@Z	sourcemap	sourcemap strtable.cpp.map
+00525150	005251b4	D2Lang::StrTable::strtable::GetLanguageCode	Source/D2Lang/StrTable/strtable	?GetLanguageCode@strtable@StrTable@D2Lang@@YGHXZ	sourcemap	sourcemap strtable.cpp.map
+005251c0	00525253	D2Lang::StrTable::strtable::GetRegistryLanguage	Source/D2Lang/StrTable/strtable	?GetRegistryLanguage@strtable@StrTable@D2Lang@@YGIXZ	sourcemap	sourcemap strtable.cpp.map
+00525260	00525342	D2Lang::StrTable::strtable::TablesGetLangAbbreviation	Source/D2Lang/StrTable/strtable	?TablesGetLangAbbreviation@strtable@StrTable@D2Lang@@YGXPADH@Z	sourcemap	sourcemap strtable.cpp.map
+00525350	0052548f	D2Lang::StrTable::strtable::FormatNumber	Source/D2Lang/StrTable/strtable	?FormatNumber@strtable@StrTable@D2Lang@@YGXPAGIH@Z	sourcemap	sourcemap strtable.cpp.map
+00525490	005255ba	D2Lang::StrTable::strtable::FormatInt64	Source/D2Lang/StrTable/strtable	?FormatInt64@strtable@StrTable@D2Lang@@YGXPAG_JH@Z	sourcemap	sourcemap strtable.cpp.map
+005255c0	00525768	D2Lang::StrTable::strtable::FormatUInt64WithAbbrev	Source/D2Lang/StrTable/strtable	?FormatUInt64WithAbbrev@strtable@StrTable@D2Lang@@YGXPAG_KH@Z	sourcemap	sourcemap strtable.cpp.map
+00525770	00525917	D2Lang::StrTable::strtable::sLoadAbbreviationSymbols	Source/D2Lang/StrTable/strtable	?sLoadAbbreviationSymbols@strtable@StrTable@D2Lang@@YAXXZ	sourcemap	sourcemap strtable.cpp.map
+00525920	005259b9	D2Lang::StrTable::strtable::LoadStringTableFile	Source/D2Lang/StrTable/strtable	?LoadStringTableFile@strtable@StrTable@D2Lang@@YIPAGPAD@Z	sourcemap	sourcemap strtable.cpp.map
+005259c0	00525faf	D2Lang::StrTable::strtable::TablesLoadStrings	Source/D2Lang/StrTable/strtable	?TablesLoadStrings@strtable@StrTable@D2Lang@@YIHPAUD2PoolManagerStrc@@PADH@Z	sourcemap	sourcemap strtable.cpp.map
+00525fb0	005260fb	D2Lang::UIFormatNumberWithCommas	Source/D2Lang/D2LangRoot	?UIFormatNumberWithCommas@D2Lang@@YGXPAGHH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+00526100	0052618b	D2Lang::Utf8DecodeNextChar	Source/D2Lang/D2LangRoot	?Utf8DecodeNextChar@D2Lang@@YGHPAGPAEH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+00526190	005261fc	D2Lang::sEncodeUTF8CodePoint	Source/D2Lang/D2LangRoot	?sEncodeUTF8CodePoint@D2Lang@@YGHPAEUUnicodeChar@@@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+00526200	00526292	D2Lang::sUtf8GetNextCharWidth	Source/D2Lang/D2LangRoot	?sUtf8GetNextCharWidth@D2Lang@@YGHPAEH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+005262a0	005262ef	D2Lang::Utf8GetStringLength	Source/D2Lang/D2LangRoot	?Utf8GetStringLength@D2Lang@@YIHPADH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+005262f0	0052631f	D2Lang::Utf8EncodeCodePoint	Source/D2Lang/D2LangRoot	?Utf8EncodeCodePoint@D2Lang@@YIXPAG@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+00526320	005263d5	D2Lang::toUnicode	Source/D2Lang/D2LangRoot	?toUnicode@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap D2LangRoot.cpp.map
 005263e0	0052642e	D2Lang::WideCharToUTF8	Source/D2Lang/D2LangRoot	?WideCharToUTF8@D2Lang@@YIPADPADPBUUnicodeChar@@H@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-00526430	00526488	D2Lang::UTF8_GetEncodedLength	Source/D2Lang/D2LangRoot	?UTF8_GetEncodedLength@D2Lang@@YIHPBUUnicodeChar@@H@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-00526490	005264e1	D2Lang::UI_CompareCharsUsingLookupTable	Source/D2Lang/D2LangRoot	?UI_CompareCharsUsingLookupTable@D2Lang@@YGHGG@Z	sourcemap	sourcemap D2LangRoot.cpp.map
-005264f0	00526531	D2Lang::Unicode::UNISYS::STRING_CompareWideStrings	Source/D2Lang/Unicode/UNISYS	?STRING_CompareWideStrings@UNISYS@Unicode@D2Lang@@YIHPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526540	0052658d	D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN	Source/D2Lang/Unicode/UNISYS	?UNICODE_CompareWideStringsN@UNISYS@Unicode@D2Lang@@YIHPAG0H@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526590	00526608	D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNoCase	Source/D2Lang/Unicode/UNISYS	?UNICODE_CompareWideStringsNoCase@UNISYS@Unicode@D2Lang@@YIHPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526610	005266b8	D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNNoCase	Source/D2Lang/Unicode/UNISYS	?UNICODE_CompareWideStringsNNoCase@UNISYS@Unicode@D2Lang@@YIHPBUUnicodeChar@@0I@Z	sourcemap	sourcemap UNISYS.cpp.map
-005266c0	005266f4	D2Lang::Unicode::UNISYS::UNICODE_FindWideChar	Source/D2Lang/Unicode/UNISYS	?UNICODE_FindWideChar@UNISYS@Unicode@D2Lang@@YIPAGPAGHG@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526700	00526736	D2Lang::Unicode::UNISYS::AppendToBuffer	Source/D2Lang/Unicode/UNISYS	?AppendToBuffer@UNISYS@Unicode@D2Lang@@YIPAGPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526740	00526785	D2Lang::Unicode::UNISYS::UNICODE_AppendWideStringN	Source/D2Lang/Unicode/UNISYS	?UNICODE_AppendWideStringN@UNISYS@Unicode@D2Lang@@YIPAGPAG0H@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526790	005267d6	D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer	Source/D2Lang/Unicode/UNISYS	?WSTRING_PutWideCharIntoBuffer@UNISYS@Unicode@D2Lang@@YIPAGPAG0I@Z	sourcemap	sourcemap UNISYS.cpp.map
-005267e0	005267fb	D2Lang::Unicode::UNISYS::STRING_CopyWideString	Source/D2Lang/Unicode/UNISYS	?STRING_CopyWideString@UNISYS@Unicode@D2Lang@@YIPAGPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526800	0052681d	D2Lang::Unicode::UNISYS::STRING_GetWideStringLength	Source/D2Lang/StrTable/strtable	?STRING_GetWideStringLength@UNISYS@Unicode@D2Lang@@YIHPAG@Z	sourcemap	sourcemap strtable.cpp.map
-00526820	00526933	D2Lang::Unicode::UNISYS::UNICODE_FindSubstringNoCase	Source/D2Lang/Unicode/UNISYS	?UNICODE_FindSubstringNoCase@UNISYS@Unicode@D2Lang@@YIPAGPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526940	005269cc	D2Lang::Unicode::UNISYS::UNICODE_FindSubstring	Source/D2Lang/Unicode/UNISYS	?UNICODE_FindSubstring@UNISYS@Unicode@D2Lang@@YIPAGPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
-005269d0	00526cf2	D2Lang::Unicode::UNISYS::UNICODE_FormatWideString	Source/D2Lang/Unicode/UNISYS	?UNICODE_FormatWideString@UNISYS@Unicode@D2Lang@@YAXHPAG0ZZ	sourcemap	sourcemap UNISYS.cpp.map
-00526d00	00526d24	D2Lang::Unicode::UNISYS::Unreferenced_00526d00	Source/D2Lang/Unicode/UNISYS	?Unreferenced_00526d00@UNISYS@Unicode@D2Lang@@YIHPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526d30	00526e34	D2Lang::Unicode::UNISYS::UNICODE_CheckLineBreakPosition	Source/D2Lang/Unicode/UNISYS	?UNICODE_CheckLineBreakPosition@UNISYS@Unicode@D2Lang@@YIHPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526e40	00526f20	D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar	Source/D2Lang/Unicode/UNISYS	?STRING_ConvertCharToWchar@UNISYS@Unicode@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526f20	00526f66	D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize	Source/D2Lang/Unicode/UNISYS	?STRING_CopyCharToWCharWithSetMaxSize@UNISYS@Unicode@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
-00526f70	00526fa6	D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte	Source/D2Lang/Unicode/UNISYS	?UNICODE_WideToMultiByte@UNISYS@Unicode@D2Lang@@YIPADPADPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526430	00526488	D2Lang::Utf8GetEncodedLength	Source/D2Lang/D2LangRoot	?Utf8GetEncodedLength@D2Lang@@YIHPBUUnicodeChar@@H@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+00526490	005264e1	D2Lang::UICompareCharsUsingLookupTable	Source/D2Lang/D2LangRoot	?UICompareCharsUsingLookupTable@D2Lang@@YGHGG@Z	sourcemap	sourcemap D2LangRoot.cpp.map
+005264f0	00526531	D2Lang::Unicode::UNISYS::StringCompareWideStrings	Source/D2Lang/Unicode/UNISYS	?StringCompareWideStrings@UNISYS@Unicode@D2Lang@@YIHPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526540	0052658d	D2Lang::Unicode::UNISYS::CompareWideStringsN	Source/D2Lang/Unicode/UNISYS	?CompareWideStringsN@UNISYS@Unicode@D2Lang@@YIHPAG0H@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526590	00526608	D2Lang::Unicode::UNISYS::CompareWideStringsNoCase	Source/D2Lang/Unicode/UNISYS	?CompareWideStringsNoCase@UNISYS@Unicode@D2Lang@@YIHPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526610	005266b8	D2Lang::Unicode::UNISYS::CompareWideStringsNNoCase	Source/D2Lang/Unicode/UNISYS	?CompareWideStringsNNoCase@UNISYS@Unicode@D2Lang@@YIHPBUUnicodeChar@@0I@Z	sourcemap	sourcemap UNISYS.cpp.map
+005266c0	005266f4	D2Lang::Unicode::UNISYS::FindWideChar	Source/D2Lang/Unicode/UNISYS	?FindWideChar@UNISYS@Unicode@D2Lang@@YIPAGPAGHG@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526700	00526736	D2Lang::Unicode::UNISYS::toUnicode	Source/D2Lang/Unicode/UNISYS	?toUnicode@UNISYS@Unicode@D2Lang@@YIPAGPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526740	00526785	D2Lang::Unicode::UNISYS::AppendWideStringN	Source/D2Lang/Unicode/UNISYS	?AppendWideStringN@UNISYS@Unicode@D2Lang@@YIPAGPAG0H@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526790	005267d6	D2Lang::Unicode::UNISYS::strncpy	Source/D2Lang/Unicode/UNISYS	?strncpy@UNISYS@Unicode@D2Lang@@YIPAGPAG0I@Z	sourcemap	sourcemap UNISYS.cpp.map
+005267e0	005267fb	D2Lang::Unicode::UNISYS::strcpy	Source/D2Lang/Unicode/UNISYS	?strcpy@UNISYS@Unicode@D2Lang@@YIPAGPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526800	0052681d	D2Lang::Unicode::UNISYS::strlen	Source/D2Lang/StrTable/strtable	?strlen@UNISYS@Unicode@D2Lang@@YIHPAG@Z	sourcemap	sourcemap strtable.cpp.map
+00526820	00526933	D2Lang::Unicode::UNISYS::strstri	Source/D2Lang/Unicode/UNISYS	?strstri@UNISYS@Unicode@D2Lang@@YIPAGPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526940	005269cc	D2Lang::Unicode::UNISYS::strstr	Source/D2Lang/Unicode/UNISYS	?strstr@UNISYS@Unicode@D2Lang@@YIPAGPAG0@Z	sourcemap	sourcemap UNISYS.cpp.map
+005269d0	00526cf2	D2Lang::Unicode::UNISYS::sprintf	Source/D2Lang/Unicode/UNISYS	?sprintf@UNISYS@Unicode@D2Lang@@YAXHPAG0ZZ	sourcemap	sourcemap UNISYS.cpp.map
+00526d00	00526d24	D2Lang::Unicode::UNISYS::IsLeftToRightChar	Source/D2Lang/Unicode/UNISYS	?IsLeftToRightChar@UNISYS@Unicode@D2Lang@@YIHPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526d30	00526e34	D2Lang::Unicode::UNISYS::CheckLineBreakPosition	Source/D2Lang/Unicode/UNISYS	?CheckLineBreakPosition@UNISYS@Unicode@D2Lang@@YIHPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526e40	00526f20	D2Lang::Unicode::UNISYS::StringConvertCharToWchar	Source/D2Lang/Unicode/UNISYS	?StringConvertCharToWchar@UNISYS@Unicode@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526f20	00526f66	D2Lang::Unicode::UNISYS::win2Unicode	Source/D2Lang/Unicode/UNISYS	?win2Unicode@UNISYS@Unicode@D2Lang@@YIPAGPAGPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00526f70	00526fa6	D2Lang::Unicode::UNISYS::WideToMultiByte	Source/D2Lang/Unicode/UNISYS	?WideToMultiByte@UNISYS@Unicode@D2Lang@@YIPADPADPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
 00526fb0	00527083	D2Lang::Unicode::UNISYS::UNICODE_GetBidiClass	Source/D2Lang/Unicode/UNISYS	?UNICODE_GetBidiClass@UNISYS@Unicode@D2Lang@@YIHPBG@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527090	00527192	D2Lang::Unicode::UNISYS::UNICODE_CheckTrailingPunctuation	Source/D2Lang/Unicode/UNISYS	?UNICODE_CheckTrailingPunctuation@UNISYS@Unicode@D2Lang@@YI_NPADHPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
-005271a0	005272a3	D2Lang::Unicode::UNISYS::UNICODE_CheckLeadingPunctuation	Source/D2Lang/Unicode/UNISYS	?UNICODE_CheckLeadingPunctuation@UNISYS@Unicode@D2Lang@@YA_NPADPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
-005272b0	00527651	D2Lang::Unicode::UNISYS::UNICODE_FormatPossessiveName	Source/D2Lang/Unicode/UNISYS	?UNICODE_FormatPossessiveName@UNISYS@Unicode@D2Lang@@YIXPAG00HH@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527660	0052767b	D2Lang::Unicode::UNISYS::UNICODE_FreeBuffer	Source/D2Lang/Unicode/UNISYS	?UNICODE_FreeBuffer@UNISYS@Unicode@D2Lang@@YAXPAX@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527680	00527697	D2Lang::Unicode::UNISYS::UNICODE_AllocBuffer	Source/D2Lang/Unicode/UNISYS	?UNICODE_AllocBuffer@UNISYS@Unicode@D2Lang@@YAXI@Z	sourcemap	sourcemap UNISYS.cpp.map
-005276a0	005276ba	D2Lang::Unicode::UNISYS::UNICODE_ReadByteRange	Source/D2Lang/Unicode/UNISYS	?UNICODE_ReadByteRange@UNISYS@Unicode@D2Lang@@YIXPAXHPAE@Z	sourcemap	sourcemap UNISYS.cpp.map
-005276c0	005276de	D2Lang::Unicode::UNISYS::UNICODE_CheckByteInRange	Source/D2Lang/Unicode/UNISYS	?UNICODE_CheckByteInRange@UNISYS@Unicode@D2Lang@@YIIPAXHE@Z	sourcemap	sourcemap UNISYS.cpp.map
-005276e0	0052771d	D2Lang::Unicode::UNISYS::UNICODE_IsControlChar	Source/D2Lang/Unicode/UNISYS	?UNICODE_IsControlChar@UNISYS@Unicode@D2Lang@@YGHE@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527720	00527787	D2Lang::Unicode::UNISYS::UNICODE_FreeKamapTables	Source/D2Lang/Unicode/UNISYS	?UNICODE_FreeKamapTables@UNISYS@Unicode@D2Lang@@YGXXZ	sourcemap	sourcemap UNISYS.cpp.map
-00527790	00527a4b	D2Lang::Unicode::UNISYS::UNICODE_LoadKamapFile	Source/D2Lang/Unicode/UNISYS	?UNICODE_LoadKamapFile@UNISYS@Unicode@D2Lang@@YIHPAUD2PoolManagerStrc@@PAD@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527a50	00527ad7	D2Lang::Unicode::UNISYS::UNICODE_MapCharacterToCode	Source/D2Lang/Unicode/UNISYS	?UNICODE_MapCharacterToCode@UNISYS@Unicode@D2Lang@@YAIG@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527ae0	00527af5	D2Lang::Unicode::UNISYS::UNICODE_CompareKamapEntry	Source/D2Lang/Unicode/UNISYS	?UNICODE_CompareKamapEntry@UNISYS@Unicode@D2Lang@@YAHPBX0@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527b00	00527b49	D2Lang::Unicode::UNISYS::UNICODE_BinarySearchKamap	Source/D2Lang/Unicode/UNISYS	?UNICODE_BinarySearchKamap@UNISYS@Unicode@D2Lang@@YAHG@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527b50	00527bdb	D2Lang::Unicode::UNISYS::UNICODE_ConvertMultiByteToWide	Source/D2Lang/Unicode/UNISYS	?UNICODE_ConvertMultiByteToWide@UNISYS@Unicode@D2Lang@@YIPAGPAGPAEH@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527be0	00527c9f	D2Lang::Unicode::UNISYS::UNICODE_ConvertWideToMultiByte	Source/D2Lang/Unicode/UNISYS	?UNICODE_ConvertWideToMultiByte@UNISYS@Unicode@D2Lang@@YIPADPADPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527ca0	00527d44	D2Lang::Unicode::UNISYS::UNICODE_GetMultiByteLength	Source/D2Lang/Unicode/UNISYS	?UNICODE_GetMultiByteLength@UNISYS@Unicode@D2Lang@@YIHPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
-00527d50	00527daf	D2Lang::Unicode::UNISYS::UNICODE_GetWideCharCount	Source/D2Lang/Unicode/UNISYS	?UNICODE_GetWideCharCount@UNISYS@Unicode@D2Lang@@YIHPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527090	00527192	D2Lang::Unicode::UNISYS::CheckTrailingPunctuation	Source/D2Lang/Unicode/UNISYS	?CheckTrailingPunctuation@UNISYS@Unicode@D2Lang@@YI_NPADHPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
+005271a0	005272a3	D2Lang::Unicode::UNISYS::sCheckLeadingPunctuation	Source/D2Lang/Unicode/UNISYS	?sCheckLeadingPunctuation@UNISYS@Unicode@D2Lang@@YA_NPADPAG@Z	sourcemap	sourcemap UNISYS.cpp.map
+005272b0	00527651	D2Lang::Unicode::UNISYS::Personalize	Source/D2Lang/Unicode/UNISYS	?Personalize@UNISYS@Unicode@D2Lang@@YIXPAG00HH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527660	0052767b	D2Lang::Unicode::UNISYS::FreeBuffer	Source/D2Lang/Unicode/UNISYS	?FreeBuffer@UNISYS@Unicode@D2Lang@@YAXPAX@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527680	00527697	D2Lang::Unicode::UNISYS::AllocBuffer	Source/D2Lang/Unicode/UNISYS	?AllocBuffer@UNISYS@Unicode@D2Lang@@YAXI@Z	sourcemap	sourcemap UNISYS.cpp.map
+005276a0	005276ba	D2Lang::Unicode::UNISYS::ReadByteRange	Source/D2Lang/Unicode/UNISYS	?ReadByteRange@UNISYS@Unicode@D2Lang@@YIXPAXHPAE@Z	sourcemap	sourcemap UNISYS.cpp.map
+005276c0	005276de	D2Lang::Unicode::UNISYS::CheckByteInRange	Source/D2Lang/Unicode/UNISYS	?CheckByteInRange@UNISYS@Unicode@D2Lang@@YIIPAXHE@Z	sourcemap	sourcemap UNISYS.cpp.map
+005276e0	0052771d	D2Lang::Unicode::UNISYS::IsControlChar	Source/D2Lang/Unicode/UNISYS	?IsControlChar@UNISYS@Unicode@D2Lang@@YGHE@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527720	00527787	D2Lang::Unicode::UNISYS::unloadSysMap	Source/D2Lang/Unicode/UNISYS	?unloadSysMap@UNISYS@Unicode@D2Lang@@YGXXZ	sourcemap	sourcemap UNISYS.cpp.map
+00527790	00527a4b	D2Lang::Unicode::UNISYS::loadSysMap	Source/D2Lang/Unicode/UNISYS	?loadSysMap@UNISYS@Unicode@D2Lang@@YIHPAUD2PoolManagerStrc@@PAD@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527a50	00527ad7	D2Lang::Unicode::UNISYS::MapCharacterToCode	Source/D2Lang/Unicode/UNISYS	?MapCharacterToCode@UNISYS@Unicode@D2Lang@@YAIG@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527ae0	00527af5	D2Lang::Unicode::UNISYS::CompareKamapEntry	Source/D2Lang/Unicode/UNISYS	?CompareKamapEntry@UNISYS@Unicode@D2Lang@@YAHPBX0@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527b00	00527b49	D2Lang::Unicode::UNISYS::sBinarySearchKamap	Source/D2Lang/Unicode/UNISYS	?sBinarySearchKamap@UNISYS@Unicode@D2Lang@@YAHG@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527b50	00527bdb	D2Lang::Unicode::UNISYS::ConvertMultiByteToWide	Source/D2Lang/Unicode/UNISYS	?ConvertMultiByteToWide@UNISYS@Unicode@D2Lang@@YIPAGPAGPAEH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527be0	00527c9f	D2Lang::Unicode::UNISYS::ConvertWideToMultiByte	Source/D2Lang/Unicode/UNISYS	?ConvertWideToMultiByte@UNISYS@Unicode@D2Lang@@YIPADPADPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527ca0	00527d44	D2Lang::Unicode::UNISYS::GetMultiByteLength	Source/D2Lang/Unicode/UNISYS	?GetMultiByteLength@UNISYS@Unicode@D2Lang@@YIHPAGH@Z	sourcemap	sourcemap UNISYS.cpp.map
+00527d50	00527daf	D2Lang::Unicode::UNISYS::unicodeWidth	Source/D2Lang/Unicode/UNISYS	?unicodeWidth@UNISYS@Unicode@D2Lang@@YIHPADH@Z	sourcemap	sourcemap UNISYS.cpp.map
 00527db0	00527dba	Bnclient::SRP::SRP_GetTime32	Source/Bnclient/SRP/SRP	?SRP_GetTime32@SRP@Bnclient@@YGJPAJ@Z	sourcemap	sourcemap SRP.cpp.map
 00527dc0	00527dd0	Bnclient::SRP::SRP_ConstructContext	Source/Bnclient/SRP/SRP	?SRP_ConstructContext@SRP@Bnclient@@YIPAUD2Srp@@PAU3@@Z	sourcemap	sourcemap SRP.cpp.map
 00527dd0	00527e69	Bnclient::SRP::SRP_InitializeRandomState	Source/Bnclient/SRP/SRP	?SRP_InitializeRandomState@SRP@Bnclient@@YIXPAUD2Srp@@HI@Z	sourcemap	sourcemap SRP.cpp.map
@@ -12320,7 +12320,7 @@ start	end	name	tu	symbol	method	detail
 00622dc0	00622dd6	D2Common::Units::IsInMovingModeEx	Source/D2Common/Units/Units	?IsInMovingModeEx@Units@D2Common@@YGHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00622de0	00622e6b	D2Common::Units::UNITS_GetHealingCost	Source/D2Common/Units/Units	?UNITS_GetHealingCost@Units@D2Common@@YGIPAUD2UnitStrc@@@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00622e70	00622e8a	D2Common::Units::GetInventoryGoldLimit	Source/D2Common/Units/Units	?GetInventoryGoldLimit@Units@D2Common@@YGHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Units.cpp.map (bare name)
-00622e90	00622e93	D2Common::Units::Return	Source/D2Common/Units/Units	?Return@Units@D2Common@@YGXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Units.cpp.map (bare name)
+00622e90	00622e93	D2Common::Units::Unknown7	Source/D2Common/Units/Units	?Unknown7@Units@D2Common@@YGXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00622ea0	00622f02	D2Common::Units::InitRightSkill	Source/D2Common/Units/Units	?InitRightSkill@Units@D2Common@@YGXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00622f10	00622f72	D2Common::Units::InitLeftSkill	Source/D2Common/Units/Units	?InitLeftSkill@Units@D2Common@@YGXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Units.cpp.map (bare name)
 00622f80	00622fe8	D2Common::Units::InitSwitchRightSkill	Source/D2Common/Units/Units	?InitSwitchRightSkill@Units@D2Common@@YGXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Units.cpp.map (bare name)
@@ -14471,64 +14471,64 @@ start	end	name	tu	symbol	method	detail
 006bbb90	006bbbec	D2Direct3D::d3dFloorCache::D3D_InvalidateTileCachesForEntry	Source/D2Direct3D/Src/d3dFloorCache	?D3D_InvalidateTileCachesForEntry@d3dFloorCache@D2Direct3D@@YIXPAUD2TileLibraryEntryStrc@@@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
 006bbbf0	006bbcdf	D2Direct3D::d3dFloorCache::D3D_RenderBinkVideoFrame	Source/D2Direct3D/Src/d3dFloorCache	?D3D_RenderBinkVideoFrame@d3dFloorCache@D2Direct3D@@YGXXZ	sourcemap	sourcemap d3dFloorCache.cpp.map
 006bbce0	006bbf1d	D2Direct3D::d3dFloorCache::D3D_PlayBinkVideo	Source/D2Direct3D/Src/d3dFloorCache	?D3D_PlayBinkVideo@d3dFloorCache@D2Direct3D@@YIXPADHP6GXXZ@Z	sourcemap	sourcemap d3dFloorCache.cpp.map
-006bbf20	006bbf3c	Fog::Save::SAVEFILE_ReadEncodedInt14Bit	Source/Fog/Save	?SAVEFILE_ReadEncodedInt14Bit@Save@Fog@@YGHPAE@Z	sourcemap	sourcemap Save.cpp.map
-006bbf40	006bbf5c	Fog::Save::SAVEFILE_WriteEncodedInt14Bit	Source/Fog/Save	?SAVEFILE_WriteEncodedInt14Bit@Save@Fog@@YGXPAEI@Z	sourcemap	sourcemap Save.cpp.map
-006bbf60	006bbf96	Fog::Save::SAVEFILE_ReadEncodedInt32Bit	Source/Fog/Save	?SAVEFILE_ReadEncodedInt32Bit@Save@Fog@@YGHPAE@Z	sourcemap	sourcemap Save.cpp.map
-006bbfa0	006bc003	Fog::Save::FOG_ParseStringValue	Source/Fog/Save	?FOG_ParseStringValue@Save@Fog@@YGIPADI@Z	sourcemap	sourcemap Save.cpp.map
-006bc010	006bc030	Fog::Src::D2QSSocket::QSSOCKET_SetCallbackHandler1	Source/Fog/Src/D2QSSocket	?QSSOCKET_SetCallbackHandler1@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@PAX1@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc030	006bc0b0	Fog::Src::D2QSSocket::NET_MCP_CLIENT_SendPacketToSafesocket	Source/Fog/Src/D2QSSocket	?NET_MCP_CLIENT_SendPacketToSafesocket@D2QSSocket@Src@Fog@@YIHPAUD2NetDataStrc@@PADI@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc0b0	006bc115	Fog::Src::D2QSSocket::QSSOCKET_SendWithTimeout	Source/Fog/Src/D2QSSocket	?QSSOCKET_SendWithTimeout@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@PADG@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bbf20	006bbf3c	Fog::Save::ReadEncodedInt14Bit	Source/Fog/Save	?ReadEncodedInt14Bit@Save@Fog@@YGHPAE@Z	sourcemap	sourcemap Save.cpp.map
+006bbf40	006bbf5c	Fog::Save::WriteEncodedInt14Bit	Source/Fog/Save	?WriteEncodedInt14Bit@Save@Fog@@YGXPAEI@Z	sourcemap	sourcemap Save.cpp.map
+006bbf60	006bbf96	Fog::Save::ReadEncodedInt32Bit	Source/Fog/Save	?ReadEncodedInt32Bit@Save@Fog@@YGHPAE@Z	sourcemap	sourcemap Save.cpp.map
+006bbfa0	006bc003	Fog::Save::ParseStringValue	Source/Fog/Save	?ParseStringValue@Save@Fog@@YGIPADI@Z	sourcemap	sourcemap Save.cpp.map
+006bc010	006bc030	Fog::Src::D2QSSocket::SetCallbackHandler1	Source/Fog/Src/D2QSSocket	?SetCallbackHandler1@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@PAX1@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc030	006bc0b0	Fog::Src::D2QSSocket::MCPSendPacketToSafesocket	Source/Fog/Src/D2QSSocket	?MCPSendPacketToSafesocket@D2QSSocket@Src@Fog@@YIHPAUD2NetDataStrc@@PADI@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc0b0	006bc115	Fog::Src::D2QSSocket::SendWithTimeout	Source/Fog/Src/D2QSSocket	?SendWithTimeout@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@PADG@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc120	006bc144	Fog::Src::D2QSSocket::ReadBytesFromSocket	Source/Fog/Src/D2QSSocket	?ReadBytesFromSocket@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@PADH@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc150	006bc281	Fog::Src::D2QSSocket::ProcessReceivedData	Source/Fog/Src/D2QSSocket	?ProcessReceivedData@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@PAXH@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc290	006bc2b9	Fog::Src::D2QSSocket::QSSOCKET_SetCallbackHandler2	Source/Fog/Src/D2QSSocket	?QSSOCKET_SetCallbackHandler2@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@HHH@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc2c0	006bc306	Fog::Src::D2QSSocket::QSSOCKET_BlockSocket	Source/Fog/Src/D2QSSocket	?QSSOCKET_BlockSocket@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc290	006bc2b9	Fog::Src::D2QSSocket::SetCallbackHandler2	Source/Fog/Src/D2QSSocket	?SetCallbackHandler2@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@HHH@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc2c0	006bc306	Fog::Src::D2QSSocket::BlockSocket	Source/Fog/Src/D2QSSocket	?BlockSocket@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc310	006bc36b	Fog::Src::D2QSSocket::CloseSocket	Source/Fog/Src/D2QSSocket	?CloseSocket@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc370	006bc394	Fog::Src::D2QSSocket::QSSOCKET_FreeSafesock	Source/Fog/Src/D2QSSocket	?QSSOCKET_FreeSafesock@D2QSSocket@Src@Fog@@YAXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc3a0	006bc55a	Fog::Src::D2QSSocket::ReceiveLoopCallback	Source/Fog/Src/D2QSSocket	?ReceiveLoopCallback@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc560	006bc592	Fog::Src::D2QSSocket::QSSOCKET_ThreadEntryPoint	Source/Fog/Src/D2QSSocket	?QSSOCKET_ThreadEntryPoint@D2QSSocket@Src@Fog@@YGKPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc5a0	006bc616	Fog::Src::D2QSSocket::NET_MCP_CLIENT_CreateConnectionThread	Source/Fog/Src/D2QSSocket	?NET_MCP_CLIENT_CreateConnectionThread@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc620	006bc672	Fog::Src::D2QSSocket::QSSOCKET_Initialize	Source/Fog/Src/D2QSSocket	?QSSOCKET_Initialize@D2QSSocket@Src@Fog@@YGPAXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc680	006bc695	Fog::Src::D2QSSocket::D2QSSOCKET_BlockSocketIfValid	Source/Fog/Src/D2QSSocket	?D2QSSOCKET_BlockSocketIfValid@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc6a0	006bc77a	Fog::Src::D2QSSocket::STRUCT_D2QSSocket_Init	Source/Fog/Src/D2QSSocket	?STRUCT_D2QSSocket_Init@D2QSSocket@Src@Fog@@YGPAUD2QSSocketStrc@@PADH0@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc560	006bc592	Fog::Src::D2QSSocket::ThreadEntryPoint	Source/Fog/Src/D2QSSocket	?ThreadEntryPoint@D2QSSocket@Src@Fog@@YGKPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc5a0	006bc616	Fog::Src::D2QSSocket::MCPCreateConnectionThread	Source/Fog/Src/D2QSSocket	?MCPCreateConnectionThread@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc620	006bc672	Fog::Src::D2QSSocket::Init	Source/Fog/Src/D2QSSocket	?Init@D2QSSocket@Src@Fog@@YGPAXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc680	006bc695	Fog::Src::D2QSSocket::BlockSocketIfValid	Source/Fog/Src/D2QSSocket	?BlockSocketIfValid@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc6a0	006bc77a	Fog::Src::D2QSSocket::D2QSSocketInit	Source/Fog/Src/D2QSSocket	?D2QSSocketInit@D2QSSocket@Src@Fog@@YGPAUD2QSSocketStrc@@PADH0@Z	sourcemap	sourcemap D2QSSocket.cpp.map
 006bc780	006bc7d2	Fog::Src::D2QSSocket::FreeD2QSSocket	Source/Fog/Src/D2QSSocket	?FreeD2QSSocket@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc7e0	006bc803	Fog::Src::D2QSSocket::QSSOCKET_WaitForEvent	Source/Fog/Src/D2QSSocket	?QSSOCKET_WaitForEvent@D2QSSocket@Src@Fog@@YGKPAUD2QSSocketStrc@@K@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc810	006bc828	Fog::Src::D2QSSocket::NET_D2QSocket_GetSafesock	Source/Fog/Src/D2QSSocket	?NET_D2QSocket_GetSafesock@D2QSSocket@Src@Fog@@YGPAUD2NetDataStrc@@PAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc830	006bc84b	Fog::Src::D2QSSocket::QSSOCKET_SignalEvent	Source/Fog/Src/D2QSSocket	?QSSOCKET_SignalEvent@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc850	006bc853	Fog::Src::_NullSubRet4_Unref_006bc850	Source/Fog/Src/QServer/QServer	?_NullSubRet4_Unref_006bc850@Src@Fog@@YGXI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bc860	006bc891	Fog::Src::D2QSSocket::NET_MCP_CLIENT_SendPacketToQSocket	Source/Fog/Src/D2QSSocket	?NET_MCP_CLIENT_SendPacketToQSocket@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@PADG@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bc8a0	006bca09	Fog::Src::D2QSSocket::NET_MCP_CLIENT_Send	Source/Fog/Src/D2QSSocket	?NET_MCP_CLIENT_Send@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@PADG@Z	sourcemap	sourcemap D2QSSocket.cpp.map
-006bca10	006bca84	Fog::Src::DataArrays::FOG_CreateDataArray	Source/Fog/Src/DataArrays	?FOG_CreateDataArray@DataArrays@Src@Fog@@YIPAUD2DataArrayStrc@@PADHH@Z	sourcemap	sourcemap DataArrays.cpp.map
+006bc7e0	006bc803	Fog::Src::D2QSSocket::WaitForEvent	Source/Fog/Src/D2QSSocket	?WaitForEvent@D2QSSocket@Src@Fog@@YGKPAUD2QSSocketStrc@@K@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc810	006bc828	Fog::Src::D2QSSocket::D2QSocketGetSafesock	Source/Fog/Src/D2QSSocket	?D2QSocketGetSafesock@D2QSSocket@Src@Fog@@YGPAUD2NetDataStrc@@PAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc830	006bc84b	Fog::Src::D2QSSocket::SignalEvent	Source/Fog/Src/D2QSSocket	?SignalEvent@D2QSSocket@Src@Fog@@YGXPAUD2QSSocketStrc@@@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc850	006bc853	Fog::Src::Unknown2	Source/Fog/Src/QServer/QServer	?Unknown2@Src@Fog@@YGXI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bc860	006bc891	Fog::Src::D2QSSocket::MCPSendPacketToQSocket	Source/Fog/Src/D2QSSocket	?MCPSendPacketToQSocket@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@PADG@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bc8a0	006bca09	Fog::Src::D2QSSocket::MCPSend	Source/Fog/Src/D2QSSocket	?MCPSend@D2QSSocket@Src@Fog@@YGHPAUD2QSSocketStrc@@PADG@Z	sourcemap	sourcemap D2QSSocket.cpp.map
+006bca10	006bca84	Fog::Src::DataArrays::CreateDataArray	Source/Fog/Src/DataArrays	?CreateDataArray@DataArrays@Src@Fog@@YIPAUD2DataArrayStrc@@PADHH@Z	sourcemap	sourcemap DataArrays.cpp.map
 006bca90	006bcab5	Fog::Src::DataArrays::FreeWeatherPointer	Source/Fog/Src/DataArrays	?FreeWeatherPointer@DataArrays@Src@Fog@@YIXPAX@Z	sourcemap	sourcemap DataArrays.cpp.map
-006bcac0	006bcb32	Fog::Src::DataArrays::FOG_InitDataArray	Source/Fog/Src/DataArrays	?FOG_InitDataArray@DataArrays@Src@Fog@@YIXPAUD2DataArrayStrc@@@Z	sourcemap	sourcemap DataArrays.cpp.map
-006bcb40	006bcc07	Fog::Src::DataArrays::FOG_GetMissileField	Source/Fog/Src/DataArrays	?FOG_GetMissileField@DataArrays@Src@Fog@@YIIPAUD2DataArrayStrc@@@Z	sourcemap	sourcemap DataArrays.cpp.map
-006bcc10	006bcc85	Fog::Src::DataArrays::FOG_GetDataArrayEntry	Source/Fog/Src/DataArrays	?FOG_GetDataArrayEntry@DataArrays@Src@Fog@@YIPAFPAUD2DataArrayStrc@@H@Z	sourcemap	sourcemap DataArrays.cpp.map
-006bcc90	006bccb9	Fog::Src::DataArrays::FOG_GetDataArrayEntryOrHalt	Source/Fog/Src/DataArrays	?FOG_GetDataArrayEntryOrHalt@DataArrays@Src@Fog@@YIPAFPAUD2DataArrayStrc@@H@Z	sourcemap	sourcemap DataArrays.cpp.map
-006bccc0	006bcccf	Fog::Src::DataArrays::FOG_CloseDataArray	Source/Fog/Src/DataArrays	?FOG_CloseDataArray@DataArrays@Src@Fog@@YIXPAUD2DataArrayStrc@@@Z	sourcemap	sourcemap DataArrays.cpp.map
-006bccd0	006bcd49	Fog::Src::DataArrays::FOG_ArrayFreeAtIndex	Source/Fog/Src/DataArrays	?FOG_ArrayFreeAtIndex@DataArrays@Src@Fog@@YIXPAUD2DataArrayStrc@@H@Z	sourcemap	sourcemap DataArrays.cpp.map
+006bcac0	006bcb32	Fog::Src::DataArrays::InitDataArray	Source/Fog/Src/DataArrays	?InitDataArray@DataArrays@Src@Fog@@YIXPAUD2DataArrayStrc@@@Z	sourcemap	sourcemap DataArrays.cpp.map
+006bcb40	006bcc07	Fog::Src::DataArrays::GetMissileField	Source/Fog/Src/DataArrays	?GetMissileField@DataArrays@Src@Fog@@YIIPAUD2DataArrayStrc@@@Z	sourcemap	sourcemap DataArrays.cpp.map
+006bcc10	006bcc85	Fog::Src::DataArrays::GetDataArrayEntry	Source/Fog/Src/DataArrays	?GetDataArrayEntry@DataArrays@Src@Fog@@YIPAFPAUD2DataArrayStrc@@H@Z	sourcemap	sourcemap DataArrays.cpp.map
+006bcc90	006bccb9	Fog::Src::DataArrays::GetDataArrayEntryOrHalt	Source/Fog/Src/DataArrays	?GetDataArrayEntryOrHalt@DataArrays@Src@Fog@@YIPAFPAUD2DataArrayStrc@@H@Z	sourcemap	sourcemap DataArrays.cpp.map
+006bccc0	006bcccf	Fog::Src::DataArrays::CloseDataArray	Source/Fog/Src/DataArrays	?CloseDataArray@DataArrays@Src@Fog@@YIXPAUD2DataArrayStrc@@@Z	sourcemap	sourcemap DataArrays.cpp.map
+006bccd0	006bcd49	Fog::Src::DataArrays::ArrayFreeAtIndex	Source/Fog/Src/DataArrays	?ArrayFreeAtIndex@DataArrays@Src@Fog@@YIXPAUD2DataArrayStrc@@H@Z	sourcemap	sourcemap DataArrays.cpp.map
 006bcd50	006bcd9b	D2Common::Txt::Cube::CUBE_PadItemCodeString_Unref_006bcd50	Source/D2Common/Txt/Cube	?CUBE_PadItemCodeString_Unref_006bcd50@Cube@Txt@D2Common@@YAXPAD0@Z	sourcemap	sourcemap Cube.cpp.map
-006bcda0	006bcdd4	Fog::Src::Excel::TXT_FreeBinFieldExcel	Source/Fog/Src/Excel/Excel	?TXT_FreeBinFieldExcel@Excel@Src@Fog@@YGXPAUD2BinFieldExcelStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bcde0	006bcded	Fog::Src::Excel::TXT_GetLinesCountFromBinFieldExcel	Source/Fog/Src/Excel/Excel	?TXT_GetLinesCountFromBinFieldExcel@Excel@Src@Fog@@YGIPAUD2BinFieldExcelStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bcda0	006bcdd4	Fog::Src::Excel::FreeBinFieldExcel	Source/Fog/Src/Excel/Excel	?FreeBinFieldExcel@Excel@Src@Fog@@YGXPAUD2BinFieldExcelStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bcde0	006bcded	Fog::Src::Excel::GetLinesCountFromBinFieldExcel	Source/Fog/Src/Excel/Excel	?GetLinesCountFromBinFieldExcel@Excel@Src@Fog@@YGIPAUD2BinFieldExcelStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bcdf0	006bcdfb	Fog::Src::Excel::EXCEL_HashFieldName	Source/Fog/Src/Excel/Excel	?EXCEL_HashFieldName@Excel@Src@Fog@@YAIPAD@Z	sourcemap	sourcemap Excel.cpp.map
 006bce00	006bce16	Fog::Src::Excel::EXCEL_HashBucket	Source/Fog/Src/Excel/Excel	?EXCEL_HashBucket@Excel@Src@Fog@@YAII@Z	sourcemap	sourcemap Excel.cpp.map
-006bce20	006bd03c	Fog::Src::Excel::FOG_ParseBinField	Source/Fog/Src/Excel/Excel	?FOG_ParseBinField@Excel@Src@Fog@@YGHPAFPAUD2BinFieldExcelStrc@@PAUD2BinFieldInputStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd040	006bd06a	Fog::Src::Excel::STRUCT_CreateTxtLinkStrc	Source/Fog/Src/Excel/Excel	?STRUCT_CreateTxtLinkStrc@Excel@Src@Fog@@YGPAUD2TxtLinkStrc@@PADH@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd070	006bd0a2	Fog::Src::Excel::STRUCT_FreeTxtLinkNode	Source/Fog/Src/Excel/Excel	?STRUCT_FreeTxtLinkNode@Excel@Src@Fog@@YIXPAUD2TxtLinkNodeStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd0b0	006bd125	Fog::Src::Excel::STRUCT_FreeTxtLink	Source/Fog/Src/Excel/Excel	?STRUCT_FreeTxtLink@Excel@Src@Fog@@YGXPAUD2TxtLinkStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bce20	006bd03c	Fog::Src::Excel::ParseBinField	Source/Fog/Src/Excel/Excel	?ParseBinField@Excel@Src@Fog@@YGHPAFPAUD2BinFieldExcelStrc@@PAUD2BinFieldInputStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd040	006bd06a	Fog::Src::Excel::CreateTxtLinkStrc	Source/Fog/Src/Excel/Excel	?CreateTxtLinkStrc@Excel@Src@Fog@@YGPAUD2TxtLinkStrc@@PADH@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd070	006bd0a2	Fog::Src::Excel::FreeTxtLinkNode	Source/Fog/Src/Excel/Excel	?FreeTxtLinkNode@Excel@Src@Fog@@YIXPAUD2TxtLinkNodeStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd0b0	006bd125	Fog::Src::Excel::FreeTxtLink	Source/Fog/Src/Excel/Excel	?FreeTxtLink@Excel@Src@Fog@@YGXPAUD2TxtLinkStrc@@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bd130	006bd17b	Fog::Src::Excel::GetClassIdFromName	Source/Fog/Src/Excel/Excel	?GetClassIdFromName@Excel@Src@Fog@@YGHPAUD2TxtLinkStrc@@II@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd180	006bd230	Fog::Src::Excel::FOG_GetTxtLinkRecord	Source/Fog/Src/Excel/Excel	?FOG_GetTxtLinkRecord@Excel@Src@Fog@@YGHPAUD2TxtLinkStrc@@HPAD@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd230	006bd326	Fog::Src::Excel::FOG_AddTxtLinkRecord	Source/Fog/Src/Excel/Excel	?FOG_AddTxtLinkRecord@Excel@Src@Fog@@YGIPAUD2TxtLinkStrc@@I@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd330	006bd37b	Fog::Src::Excel::FOG_GetRecordField	Source/Fog/Src/Excel/Excel	?FOG_GetRecordField@Excel@Src@Fog@@YIPADPAUD2TxtLinkNodeStrc@@H@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd380	006bd3c0	Fog::Src::Excel::FOG_ParseIntField	Source/Fog/Src/Excel/Excel	?FOG_ParseIntField@Excel@Src@Fog@@YGPADPAUD2TxtLinkStrc@@HH@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd180	006bd230	Fog::Src::Excel::GetTxtLinkRecord	Source/Fog/Src/Excel/Excel	?GetTxtLinkRecord@Excel@Src@Fog@@YGHPAUD2TxtLinkStrc@@HPAD@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd230	006bd326	Fog::Src::Excel::AddTxtLinkRecord	Source/Fog/Src/Excel/Excel	?AddTxtLinkRecord@Excel@Src@Fog@@YGIPAUD2TxtLinkStrc@@I@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd330	006bd37b	Fog::Src::Excel::GetRecordField	Source/Fog/Src/Excel/Excel	?GetRecordField@Excel@Src@Fog@@YIPADPAUD2TxtLinkNodeStrc@@H@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd380	006bd3c0	Fog::Src::Excel::ParseIntField	Source/Fog/Src/Excel/Excel	?ParseIntField@Excel@Src@Fog@@YGPADPAUD2TxtLinkStrc@@HH@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bd3c0	006bd484	Fog::Src::Excel::GetLinkNodeIndex	Source/Fog/Src/Excel/Excel	?GetLinkNodeIndex@Excel@Src@Fog@@YGHPAUD2TxtLinkStrc@@PADI@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd490	006bd4f3	Fog::Src::Excel::FOG_ValidateBytePtr	Source/Fog/Src/Excel/Excel	?FOG_ValidateBytePtr@Excel@Src@Fog@@YIXPAPAUD2TxtLinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd500	006bd593	Fog::Src::Excel::FOG_ParseStringField	Source/Fog/Src/Excel/Excel	?FOG_ParseStringField@Excel@Src@Fog@@YGHPAUD2TxtLinkStrc@@PAD@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd5a0	006bd63a	Fog::Src::Excel::FOG_ParseTxtLink	Source/Fog/Src/Excel/Excel	?FOG_ParseTxtLink@Excel@Src@Fog@@YIHPAUD2TxtLinkStrc@@PAD@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd640	006bd77d	Fog::Src::Excel::STRUCT_CreateBinFieldExcelAndFillData	Source/Fog/Src/Excel/Excel	?STRUCT_CreateBinFieldExcelAndFillData@Excel@Src@Fog@@YGPAUD2BinFieldExcelStrc@@PADI@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd780	006be190	Fog::Src::Excel::TXT_ParseDataAndPutIntoStructure	Source/Fog/Src/Excel/Excel	?TXT_ParseDataAndPutIntoStructure@Excel@Src@Fog@@YGXPAUD2BinFieldExcelStrc@@PAUD2BinFieldInputStrc@@PADIH@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006be190	006be2f0	Fog::Src::DataArrays::FOG_FillArrayWithRandomInts	Source/Fog/Src/DataArrays	?FOG_FillArrayWithRandomInts@DataArrays@Src@Fog@@YIXHPAINHHH@Z	sourcemap	sourcemap DataArrays.cpp.map
-006be2f0	006be2f1	Fog::Src::_NullSubTrace	Source/Fog/Src/QServer/QServerLog	?_NullSubTrace@Src@Fog@@YAXPBD0ZZ	sourcemap	sourcemap QServerLog.cpp.map (bare name)
-006be300	006be301	Fog::Src::QSERVER_LOG	Source/Fog/Src/QServer/QServerLog	?QSERVER_LOG@Src@Fog@@YAXPAD0ZZ	sourcemap	sourcemap QServerLog.cpp.map (bare name)
-006be310	006be345	Fog::Src::_unused_SetupDefaultValues	Source/Fog/Src/QServer/QServer	?_unused_SetupDefaultValues@Src@Fog@@YGXPAH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bd490	006bd4f3	Fog::Src::Excel::CheckBytePtr	Source/Fog/Src/Excel/Excel	?CheckBytePtr@Excel@Src@Fog@@YIXPAPAUD2TxtLinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd500	006bd593	Fog::Src::Excel::ParseStringField	Source/Fog/Src/Excel/Excel	?ParseStringField@Excel@Src@Fog@@YGHPAUD2TxtLinkStrc@@PAD@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd5a0	006bd63a	Fog::Src::Excel::ParseTxtLink	Source/Fog/Src/Excel/Excel	?ParseTxtLink@Excel@Src@Fog@@YIHPAUD2TxtLinkStrc@@PAD@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd640	006bd77d	Fog::Src::Excel::CreateBinFieldExcelAndFillData	Source/Fog/Src/Excel/Excel	?CreateBinFieldExcelAndFillData@Excel@Src@Fog@@YGPAUD2BinFieldExcelStrc@@PADI@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd780	006be190	Fog::Src::Excel::ParseDataAndPutIntoStructure	Source/Fog/Src/Excel/Excel	?ParseDataAndPutIntoStructure@Excel@Src@Fog@@YGXPAUD2BinFieldExcelStrc@@PAUD2BinFieldInputStrc@@PADIH@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006be190	006be2f0	Fog::Src::DataArrays::FillArrayWithRandomInts	Source/Fog/Src/DataArrays	?FillArrayWithRandomInts@DataArrays@Src@Fog@@YIXHPAINHHH@Z	sourcemap	sourcemap DataArrays.cpp.map
+006be2f0	006be2f1	Fog::Src::TraceError	Source/Fog/Src/QServer/QServerLog	?TraceError@Src@Fog@@YAXPBD0ZZ	sourcemap	sourcemap QServerLog.cpp.map (bare name)
+006be300	006be301	Fog::Src::QServerLog	Source/Fog/Src/QServer/QServerLog	?QServerLog@Src@Fog@@YAXPAD0ZZ	sourcemap	sourcemap QServerLog.cpp.map (bare name)
+006be310	006be345	Fog::Src::InitDefaultValues	Source/Fog/Src/QServer/QServer	?InitDefaultValues@Src@Fog@@YGXPAH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be350	006be387	Fog::Src::StartListening	Source/Fog/Src/QServer/QServer	?StartListening@Src@Fog@@YGXPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be390	006be3b4	Fog::Src::SwapWorkerSlotValue	Source/Fog/Src/QServer/QServer	?SwapWorkerSlotValue@Src@Fog@@YGHPAUD2QServerStrc@@HH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be3c0	006be444	Fog::Src::ClearModePacketQueues	Source/Fog/Src/QServer/QServer	?ClearModePacketQueues@Src@Fog@@YGHPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
@@ -14536,16 +14536,16 @@ start	end	name	tu	symbol	method	detail
 006be470	006be499	Fog::Src::IsSingleplayer	Source/Fog/Src/QServer/QServer	?IsSingleplayer@Src@Fog@@YGIPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be4a0	006be4da	Fog::Src::SetPerIpConnectionLimit	Source/Fog/Src/QServer/QServer	?SetPerIpConnectionLimit@Src@Fog@@YGXPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be4e0	006be506	Fog::Src::WaitForEmptyEvent	Source/Fog/Src/QServer/QServer	?WaitForEmptyEvent@Src@Fog@@YGKPAUD2QServerStrc@@K@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006be510	006be529	Fog::Src::EnterCriticalSection_QServer	Source/Fog/Src/QServer/QServer	?EnterCriticalSection_QServer@Src@Fog@@YIPAUFogCritSectLockStrc@@PAU3@HPAU_RTL_CRITICAL_SECTION@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006be530	006be53a	Fog::Src::LeaveCriticalSection_QServer	Source/Fog/Src/QServer/QServer	?LeaveCriticalSection_QServer@Src@Fog@@YIXPAUFogCritSectLockStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006be510	006be529	Fog::Src::EnterCriticalSectionQServer	Source/Fog/Src/QServer/QServer	?EnterCriticalSectionQServer@Src@Fog@@YIPAUFogCritSectLockStrc@@PAU3@HPAU_RTL_CRITICAL_SECTION@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006be530	006be53a	Fog::Src::LeaveCriticalSectionQServer	Source/Fog/Src/QServer/QServer	?LeaveCriticalSectionQServer@Src@Fog@@YIXPAUFogCritSectLockStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be540	006be5a3	Fog::Src::FindClientByClientId	Source/Fog/Src/QServer/QServer	?FindClientByClientId@Src@Fog@@YIPAUD2QServerClientConnectionStrc@@PAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be5b0	006be631	Fog::Src::FindClientBySocket	Source/Fog/Src/QServer/QServer	?FindClientBySocket@Src@Fog@@YIPAUD2QServerClientConnectionStrc@@PAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be640	006be64b	Fog::Src::IncrementClientRefCount	Source/Fog/Src/QServer/QServer	?IncrementClientRefCount@Src@Fog@@YIXPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006be650	006be6b2	Fog::Src::NET_QServerClientPacket_FreeAllPackets	Source/Fog/Src/QServer/QServer	?NET_QServerClientPacket_FreeAllPackets@Src@Fog@@YGXPAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006be650	006be6b2	Fog::Src::QServerClientPacketFreeAllPackets	Source/Fog/Src/QServer/QServer	?QServerClientPacketFreeAllPackets@Src@Fog@@YGXPAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be6c0	006be6fa	Fog::Src::LogHackList	Source/Fog/Src/QServer/QServer	?LogHackList@Src@Fog@@YGXH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be700	006be882	Fog::Src::SweepExpiredHackEntries	Source/Fog/Src/QServer/QServer	?SweepExpiredHackEntries@Src@Fog@@YIXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006be890	006be973	Fog::Src::HACKL_RemoveIpFromHacklist	Source/Fog/Src/QServer/QServer	?HACKL_RemoveIpFromHacklist@Src@Fog@@YIXPAUD2QServerStrc@@PADII@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006be980	006be9e9	Fog::Src::HACKL_CheckAndResetHacklistEntry	Source/Fog/Src/QServer/QServer	?HACKL_CheckAndResetHacklistEntry@Src@Fog@@YIHPAUD2QServerStrc@@HI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006be890	006be973	Fog::Src::HacklRemoveIpFromHacklist	Source/Fog/Src/QServer/QServer	?HacklRemoveIpFromHacklist@Src@Fog@@YIXPAUD2QServerStrc@@PADII@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006be980	006be9e9	Fog::Src::HacklCheckAndResetHacklistEntry	Source/Fog/Src/QServer/QServer	?HacklCheckAndResetHacklistEntry@Src@Fog@@YIHPAUD2QServerStrc@@HI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006be9f0	006bea67	Fog::Src::IsPerIpLimitReached	Source/Fog/Src/QServer/QServer	?IsPerIpLimitReached@Src@Fog@@YIHPAUD2QServerStrc@@PAUin_addr@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bea70	006beacd	Fog::Src::CountQueuedPacketsInMode	Source/Fog/Src/QServer/QServer	?CountQueuedPacketsInMode@Src@Fog@@YGHPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bead0	006bebb9	Fog::Src::DequeueModePacket	Source/Fog/Src/QServer/QServer	?DequeueModePacket@Src@Fog@@YGHPAUD2QServerStrc@@HPADI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
@@ -14565,30 +14565,30 @@ start	end	name	tu	symbol	method	detail
 006bf080	006bf093	Fog::Src::SetReservedHook	Source/Fog/Src/QServer/QServer	?SetReservedHook@Src@Fog@@YGXPAUD2QServerStrc@@PAX@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf0a0	006bf0c0	Fog::Src::SetClientServerTokenByClientId	Source/Fog/Src/QServer/QServer	?SetClientServerTokenByClientId@Src@Fog@@YGXPAUD2QServerStrc@@HI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf0c0	006bf0e3	Fog::Src::GetClientServerTokenByClientId	Source/Fog/Src/QServer/QServer	?GetClientServerTokenByClientId@Src@Fog@@YGIPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bf0f0	006bf16c	Fog::Src::FreeHacklistBuckets	Source/Fog/Src/QServer/QServer	?FreeHacklistBuckets@Src@Fog@@YAXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bf170	006bf17f	Fog::Src::Unreferenced_006bf170	Source/Fog/Src/QServer/QServer	?Unreferenced_006bf170@Src@Fog@@YIXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bf180	006bf1e4	Fog::Src::IncrementPerIpConnCount	Source/Fog/Src/QServer/QServer	?IncrementPerIpConnCount@Src@Fog@@YAHPAUD2QServerStrc@@PAUin_addr@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bf1f0	006bf24e	Fog::Src::NET_QServer_DecrementPerIpConnectionCount	Source/Fog/Src/QServer/QServer	?NET_QServer_DecrementPerIpConnectionCount@Src@Fog@@YAHPAUin_addr@@PAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf0f0	006bf16c	Fog::Src::sFreeHacklistBuckets	Source/Fog/Src/QServer/QServer	?sFreeHacklistBuckets@Src@Fog@@YAXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf170	006bf17f	Fog::Src::CloseAllConnections	Source/Fog/Src/QServer/QServer	?CloseAllConnections@Src@Fog@@YIXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf180	006bf1e4	Fog::Src::sIncrementPerIpConnCount	Source/Fog/Src/QServer/QServer	?sIncrementPerIpConnCount@Src@Fog@@YAHPAUD2QServerStrc@@PAUin_addr@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf1f0	006bf24e	Fog::Src::sQServerDecrementPerIpConnectionCount	Source/Fog/Src/QServer/QServer	?sQServerDecrementPerIpConnectionCount@Src@Fog@@YAHPAUin_addr@@PAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf250	006bf253	D2Gdi::Renderer::Windowed::AdjustPerspectivePosition_Unref_006bf250	Source/D2Gdi/Renderer/Windowed	?AdjustPerspectivePosition_Unref_006bf250@Windowed@Renderer@D2Gdi@@YIXHHHPAH0@Z	sourcemap	sourcemap Windowed.cpp.map
-006bf260	006bf311	Fog::Src::PruneIpRateList	Source/Fog/Src/QServer/QServer	?PruneIpRateList@Src@Fog@@YAHPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bf320	006bf36e	Fog::Src::FreeIpRateList	Source/Fog/Src/QServer/QServer	?FreeIpRateList@Src@Fog@@YAXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bf370	006bf4d2	Fog::Src::QSERVER_EnqueueClientPacket	Source/Fog/Src/QServer/QServer	?QSERVER_EnqueueClientPacket@Src@Fog@@YGHPAUD2QServerStrc@@PADHH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf260	006bf311	Fog::Src::sPruneIpRateList	Source/Fog/Src/QServer/QServer	?sPruneIpRateList@Src@Fog@@YAHPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf320	006bf36e	Fog::Src::sFreeIpRateList	Source/Fog/Src/QServer/QServer	?sFreeIpRateList@Src@Fog@@YAXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf370	006bf4d2	Fog::Src::QServerEnqueueClientPacket	Source/Fog/Src/QServer/QServer	?QServerEnqueueClientPacket@Src@Fog@@YGHPAUD2QServerStrc@@PADHH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf4e0	006bf4f3	Fog::Src::SetHackMode	Source/Fog/Src/QServer/QServer	?SetHackMode@Src@Fog@@YGXPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf500	006bf520	Fog::Src::SendToClient	Source/Fog/Src/QServer/QServer	?SendToClient@Src@Fog@@YAHPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@PADH@Z	sourcemap	sourcemap QServer.cpp.map
-006bf520	006bf576	Fog::Src::Listen98Nt	Source/Fog/Src/QServer/QServer	?Listen98Nt@Src@Fog@@YAXPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf520	006bf576	Fog::Src::sListen98Nt	Source/Fog/Src/QServer/QServer	?sListen98Nt@Src@Fog@@YAXPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf580	006bf5e5	Fog::Src::CountAllQueuedPackets	Source/Fog/Src/QServer/QServer	?CountAllQueuedPackets@Src@Fog@@YGHPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bf5f0	006bf5f3	Fog::Src::_NullSubRet4	Source/Fog/Src/QServer/QServer	?_NullSubRet4@Src@Fog@@YGXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf5f0	006bf5f3	Fog::Src::Unknown3	Source/Fog/Src/QServer/QServer	?Unknown3@Src@Fog@@YGXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf600	006bf603	Fog::Src::_NullSubRet8	Source/Fog/Src/QServer/QServer	?_NullSubRet8@Src@Fog@@YGXPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf610	006bf65a	Fog::Src::AddGameTokenFilter	Source/Fog/Src/QServer/QServer	?AddGameTokenFilter@Src@Fog@@YIXPAUD2QServerStrc@@II@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf660	006bf6b1	Fog::Src::MatchesGameTokenFilter	Source/Fog/Src/QServer/QServer	?MatchesGameTokenFilter@Src@Fog@@YIHPAUD2QServerStrc@@HI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bf6c0	006bf6c7	Fog::Src::MatchesGameTokenFilter_Thunk	Source/Fog/Src/QServer/QServer	?MatchesGameTokenFilter_Thunk@Src@Fog@@YIHPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf6c0	006bf6c7	Fog::Src::MatchesGameTokenFilterThunk	Source/Fog/Src/QServer/QServer	?MatchesGameTokenFilterThunk@Src@Fog@@YIHPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf6d0	006bf73b	Fog::Src::CopyWorkerTelemetrySnapshot	Source/Fog/Src/QServer/QServer	?CopyWorkerTelemetrySnapshot@Src@Fog@@YIXPAUD2QServerStrc@@PAUD2QServerWorkerTelemetryStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bf740	006bf741	Fog::Src::_NullSub_Unref_006bf740	Source/Fog/Src/QServer/QServer	?_NullSub_Unref_006bf740@Src@Fog@@YAXXZ	sourcemap	sourcemap QServer.cpp.map
 006bf750	006bf751	Fog::Src::_NullSub	Source/Fog/Src/QServer/QServer	?_NullSub@Src@Fog@@YGXXZ	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bf760	006bfaca	Fog::Src::NET_QServer_Init	Source/Fog/Src/QServer/QServer	?NET_QServer_Init@Src@Fog@@YGPAUD2QServerStrc@@IHHIP6IHPAEIPAIPAH22III@ZP6IHPAU3@IPADH@Z6P6IH45I@Z@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bf760	006bfaca	Fog::Src::QSInit	Source/Fog/Src/QServer/QServer	?QSInit@Src@Fog@@YGPAUD2QServerStrc@@IHHIP6IHPAEIPAIPAH22III@ZP6IHPAU3@IPADH@Z6P6IH45I@Z@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bfad0	006bfb68	Fog::Src::BroadcastToAllClients	Source/Fog/Src/QServer/QServer	?BroadcastToAllClients@Src@Fog@@YGHPAUD2QServerStrc@@PADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bfb70	006bfcd0	Fog::Src::AddClient	Source/Fog/Src/QServer/QServer	?AddClient@Src@Fog@@YIPAUD2QServerClientContainerStrc@@PAUD2QServerStrc@@II@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006bfcd0	006bfe9e	Fog::Src::RemoveClient	Source/Fog/Src/QServer/QServer	?RemoveClient@Src@Fog@@YGXPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bfb70	006bfcd0	Fog::Src::QSrvAddClient	Source/Fog/Src/QServer/QServer	?QSrvAddClient@Src@Fog@@YIPAUD2QServerClientContainerStrc@@PAUD2QServerStrc@@II@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006bfcd0	006bfe9e	Fog::Src::sRemoveClient	Source/Fog/Src/QServer/QServer	?sRemoveClient@Src@Fog@@YGXPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bfea0	006bff9c	Fog::Src::BanIpAddress	Source/Fog/Src/QServer/QServer	?BanIpAddress@Src@Fog@@YIXPAUD2QServerStrc@@PADIH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006bffa0	006c0094	Fog::Src::CheckIpConnectionRate	Source/Fog/Src/QServer/QServer	?CheckIpConnectionRate@Src@Fog@@YIHPAUD2QServerStrc@@PAUin_addr@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c00a0	006c0139	Fog::Src::QSSpamCheck	Source/Fog/Src/QServer/QServer	?QSSpamCheck@Src@Fog@@YGHPAUD2QServerClientConnectionStrc@@PAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
@@ -14596,46 +14596,46 @@ start	end	name	tu	symbol	method	detail
 006c0170	006c0354	Fog::Src::Shutdown	Source/Fog/Src/QServer/QServer	?Shutdown@Src@Fog@@YGHPAUD2QServerStrc@@PADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c0360	006c03a0	Fog::Src::RemoveClientAndClearLog	Source/Fog/Src/QServer/QServer	?RemoveClientAndClearLog@Src@Fog@@YIXPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c03a0	006c0415	Fog::Src::SendPacketByClientId	Source/Fog/Src/QServer/QServer	?SendPacketByClientId@Src@Fog@@YGHPAUD2QServerStrc@@HPADI@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006c0420	006c0530	Fog::Src::CloseRemoteConnection	Source/Fog/Src/QServer/QServer	?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006c0530	006c05f9	Fog::Src::BanClient	Source/Fog/Src/QServer/QServer	?BanClient@Src@Fog@@YGXPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006c0600	006c06ac	Fog::Src::DisconnectAndBanIp	Source/Fog/Src/QServer/QServer	?DisconnectAndBanIp@Src@Fog@@YGXPAUD2QServerStrc@@IPADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006c06b0	006c06ca	Fog::Src::thunk_CloseRemoteConnection	Source/Fog/Src/QServer/QServer	?thunk_CloseRemoteConnection@Src@Fog@@YGXPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006c0420	006c0530	Fog::Src::QSrvCloseRemoteConnection	Source/Fog/Src/QServer/QServer	?QSrvCloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006c0530	006c05f9	Fog::Src::QSHackList	Source/Fog/Src/QServer/QServer	?QSHackList@Src@Fog@@YGXPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006c0600	006c06ac	Fog::Src::QSHackListIP	Source/Fog/Src/QServer/QServer	?QSHackListIP@Src@Fog@@YGXPAUD2QServerStrc@@IPADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006c06b0	006c06ca	Fog::Src::CloseRemoteConnectionThunk	Source/Fog/Src/QServer/QServer	?CloseRemoteConnectionThunk@Src@Fog@@YGXPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
 006c06d0	006c0764	Fog::Src::QSDisconnectIP	Source/Fog/Src/QServer/QServer	?QSDisconnectIP@Src@Fog@@YGXPAUD2QServerStrc@@Uin_addr@@PADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006c0770	006c07fe	Fog::Src::HACKL_DisconnectAndBanClient	Source/Fog/Src/QServer/QServer	?HACKL_DisconnectAndBanClient@Src@Fog@@YGXHPADHPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006c0800	006c0891	Fog::Src::CheckIfPlayerIsBannedByAddress	Source/Fog/Src/QServer/QServer	?CheckIfPlayerIsBannedByAddress@Src@Fog@@YIHPAUD2QServerStrc@@PAUin_addr@@PADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006c08a0	006c0b7c	Fog::Src::RecvForClient	Source/Fog/Src/QServer/QServer	?RecvForClient@Src@Fog@@YIXPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
-006c0b80	006c0b96	Fog::Skills::SKILLS_PushValue	Source/Fog/Skills	?SKILLS_PushValue@Skills@Fog@@YAXPAUD2CalcValueStackStrc@@H@Z	sourcemap	sourcemap Skills.cpp.map
-006c0ba0	006c0bba	Fog::Skills::SKILLS_PopValue	Source/Fog/Skills	?SKILLS_PopValue@Skills@Fog@@YIHPAUD2CalcValueStackStrc@@@Z	sourcemap	sourcemap Skills.cpp.map
-006c0bc0	006c11bc	Fog::Skills::FOG_EvaluateCalcExpression	Source/Fog/Skills	?FOG_EvaluateCalcExpression@Skills@Fog@@YGIPAIHP6IHHPAX@ZPAUD2ItemsEventMethodStrc@@H1@Z	sourcemap	sourcemap Skills.cpp.map
-006c11c0	006c17f7	Fog::Skills::SKILLS_ParseSkillDescription	Source/Fog/Skills	?SKILLS_ParseSkillDescription@Skills@Fog@@YGPADPAUD2SkillCalcOperandStackStrc@@PADPAEPAHP6IH1@ZP6IH13HH@Z@Z	sourcemap	sourcemap Skills.cpp.map
+006c0770	006c07fe	Fog::Src::HacklDisconnectAndBanClient	Source/Fog/Src/QServer/QServer	?HacklDisconnectAndBanClient@Src@Fog@@YGXHPADHPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006c0800	006c0891	Fog::Src::QSBanByAddr	Source/Fog/Src/QServer/QServer	?QSBanByAddr@Src@Fog@@YIHPAUD2QServerStrc@@PAUin_addr@@PADH@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006c08a0	006c0b7c	Fog::Src::QSrvProcessMsg	Source/Fog/Src/QServer/QServer	?QSrvProcessMsg@Src@Fog@@YIXPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServer.cpp.map (bare name)
+006c0b80	006c0b96	Fog::Skills::PushValue	Source/Fog/Skills	?PushValue@Skills@Fog@@YAXPAUD2CalcValueStackStrc@@H@Z	sourcemap	sourcemap Skills.cpp.map
+006c0ba0	006c0bba	Fog::Skills::PopValue	Source/Fog/Skills	?PopValue@Skills@Fog@@YIHPAUD2CalcValueStackStrc@@@Z	sourcemap	sourcemap Skills.cpp.map
+006c0bc0	006c11bc	Fog::Skills::EvaluateCalcExpression	Source/Fog/Skills	?EvaluateCalcExpression@Skills@Fog@@YGIPAIHP6IHHPAX@ZPAUD2ItemsEventMethodStrc@@H1@Z	sourcemap	sourcemap Skills.cpp.map
+006c11c0	006c17f7	Fog::Skills::ParseSkillDescription	Source/Fog/Skills	?ParseSkillDescription@Skills@Fog@@YGPADPAUD2SkillCalcOperandStackStrc@@PADPAEPAHP6IH1@ZP6IH13HH@Z@Z	sourcemap	sourcemap Skills.cpp.map
 006c1800	006c181f	Fog::Skills::SKILLS_PendingOpPrecedesInline	Source/Fog/Skills	?SKILLS_PendingOpPrecedesInline@Skills@Fog@@YAHEE@Z	exact	identical code, 13 insns
-006c1820	006c1896	Fog::Skills::SKILLS_GetOpcodePrecedence	Source/Fog/Skills	?SKILLS_GetOpcodePrecedence@Skills@Fog@@YIHEP6IHH@ZI@Z	sourcemap	sourcemap Skills.cpp.map
-006c18a0	006c19b2	Fog::Skills::SKILLS_EmitFormulaBytecode	Source/Fog/Skills	?SKILLS_EmitFormulaBytecode@Skills@Fog@@YGPAEPAEPAUD2SkillCalcOperandStackStrc@@0HEP6IHH@ZI@Z	sourcemap	sourcemap Skills.cpp.map
-006c19c0	006c1a4f	Fog::Skills::SKILLS_WriteValueToBuffer	Source/Fog/Skills	?SKILLS_WriteValueToBuffer@Skills@Fog@@YIPAEPAE0HPAUD2SkillCalcOperandStackStrc@@H@Z	sourcemap	sourcemap Skills.cpp.map
-006c1a50	006c1adf	Fog::Skills::SKILLS_WriteValueToBuffer2	Source/Fog/Skills	?SKILLS_WriteValueToBuffer2@Skills@Fog@@YIPAEPAE0HPAUD2SkillCalcOperandStackStrc@@H@Z	sourcemap	sourcemap Skills.cpp.map
-006c1ae0	006c1f58	Fog::Skills::SKILLS_ParseCalcExpression	Source/Fog/Skills	?SKILLS_ParseCalcExpression@Skills@Fog@@YGHPADPAEHP6IH0@ZP6IHH@ZP6IH0PAHHH@Z@Z	sourcemap	sourcemap Skills.cpp.map
-006c1f60	006c1f75	Fog::Src::D2QSQueue::D2QSQUEUE_Initialize	Source/Fog/Src/D2QSQueue	?D2QSQUEUE_Initialize@D2QSQueue@Src@Fog@@YIXPAUD2QSQueueStrc@@@Z	sourcemap	sourcemap D2QSQueue.cpp.map
+006c1820	006c1896	Fog::Skills::GetOpcodePrecedence	Source/Fog/Skills	?GetOpcodePrecedence@Skills@Fog@@YIHEP6IHH@ZI@Z	sourcemap	sourcemap Skills.cpp.map
+006c18a0	006c19b2	Fog::Skills::EmitFormulaBytecode	Source/Fog/Skills	?EmitFormulaBytecode@Skills@Fog@@YGPAEPAEPAUD2SkillCalcOperandStackStrc@@0HEP6IHH@ZI@Z	sourcemap	sourcemap Skills.cpp.map
+006c19c0	006c1a4f	Fog::Skills::WriteValueToBuffer	Source/Fog/Skills	?WriteValueToBuffer@Skills@Fog@@YIPAEPAE0HPAUD2SkillCalcOperandStackStrc@@H@Z	sourcemap	sourcemap Skills.cpp.map
+006c1a50	006c1adf	Fog::Skills::WriteValueToBuffer2	Source/Fog/Skills	?WriteValueToBuffer2@Skills@Fog@@YIPAEPAE0HPAUD2SkillCalcOperandStackStrc@@H@Z	sourcemap	sourcemap Skills.cpp.map
+006c1ae0	006c1f58	Fog::Skills::ParseCalcExpression	Source/Fog/Skills	?ParseCalcExpression@Skills@Fog@@YGHPADPAEHP6IH0@ZP6IHH@ZP6IH0PAHHH@Z@Z	sourcemap	sourcemap Skills.cpp.map
+006c1f60	006c1f75	Fog::Src::D2QSQueue::Init	Source/Fog/Src/D2QSQueue	?Init@D2QSQueue@Src@Fog@@YIXPAUD2QSQueueStrc@@@Z	sourcemap	sourcemap D2QSQueue.cpp.map
 006c1f80	006c1fc6	Fog::Src::D2QSQueue::Free	Source/Fog/Src/D2QSQueue	?Free@D2QSQueue@Src@Fog@@YIXPAUD2QSQueueStrc@@@Z	sourcemap	sourcemap D2QSQueue.cpp.map
 006c1fd0	006c1fec	Fog::Src::D2QSQueue::GetAddress	Source/Fog/Src/D2QSQueue	?GetAddress@D2QSQueue@Src@Fog@@YIIPAI@Z	sourcemap	sourcemap D2QSQueue.cpp.map
-006c1ff0	006c208c	Fog::Src::D2QSQueue::FOG_EnqueueMessage	Source/Fog/Src/D2QSQueue	?FOG_EnqueueMessage@D2QSQueue@Src@Fog@@YIXPAUD2QSQueueStrc@@PAXG@Z	sourcemap	sourcemap D2QSQueue.cpp.map
-006c2090	006c210d	Fog::Src::D2QSQueue::D2QSQUEUE_Dequeue	Source/Fog/Src/D2QSQueue	?D2QSQUEUE_Dequeue@D2QSQueue@Src@Fog@@YIIPAUD2QSQueueStrc@@PAXH@Z	sourcemap	sourcemap D2QSQueue.cpp.map
+006c1ff0	006c208c	Fog::Src::D2QSQueue::EnqueueMessage	Source/Fog/Src/D2QSQueue	?EnqueueMessage@D2QSQueue@Src@Fog@@YIXPAUD2QSQueueStrc@@PAXG@Z	sourcemap	sourcemap D2QSQueue.cpp.map
+006c2090	006c210d	Fog::Src::D2QSQueue::D2QSQueueDequeue	Source/Fog/Src/D2QSQueue	?D2QSQueueDequeue@D2QSQueue@Src@Fog@@YIIPAUD2QSQueueStrc@@PAXH@Z	sourcemap	sourcemap D2QSQueue.cpp.map
 006c2110	006c2276	Fog::Src::QServer::QServerNT::AwaitAndClose	Source/Fog/Src/QServer/QServerNT	?AwaitAndClose@QServerNT@QServer@Src@Fog@@YIXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServerNT.cpp.map
 006c2280	006c23ae	Fog::Src::QServer::QServerNT::BeginAsyncReadForClient	Source/Fog/Src/QServer/QServerNT	?BeginAsyncReadForClient@QServerNT@QServer@Src@Fog@@YGHPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServerNT.cpp.map
-006c23b0	006c2411	Fog::Src::QServer::QServerNT::NET_QServerClientPacket_CreateStructAndCopyBytesThere	Source/Fog/Src/QServer/QServerNT	?NET_QServerClientPacket_CreateStructAndCopyBytesThere@QServerNT@QServer@Src@Fog@@YGPAUD2QServerClientPacketStrc@@PAUD2QServerClientConnectionStrc@@PADI@Z	sourcemap	sourcemap QServerNT.cpp.map
-006c2420	006c275d	Fog::Src::QServer::QServerNT::AcceptConnection	Source/Fog/Src/QServer/QServerNT	?AcceptConnection@QServerNT@QServer@Src@Fog@@YGIPAUD2QServerStrc@@PAUsockaddr@@HPAH@Z	sourcemap	sourcemap QServerNT.cpp.map
+006c23b0	006c2411	Fog::Src::QServer::QServerNT::QServerClientPacketCreateStructAndCopyBytesThere	Source/Fog/Src/QServer/QServerNT	?QServerClientPacketCreateStructAndCopyBytesThere@QServerNT@QServer@Src@Fog@@YGPAUD2QServerClientPacketStrc@@PAUD2QServerClientConnectionStrc@@PADI@Z	sourcemap	sourcemap QServerNT.cpp.map
+006c2420	006c275d	Fog::Src::QServer::QServerNT::sQSNTAccept	Source/Fog/Src/QServer/QServerNT	?sQSNTAccept@QServerNT@QServer@Src@Fog@@YGIPAUD2QServerStrc@@PAUsockaddr@@HPAH@Z	sourcemap	sourcemap QServerNT.cpp.map
 006c2760	006c2802	Fog::Src::QServer::QServerNT::BeginAsyncWriteForClient	Source/Fog/Src/QServer/QServerNT	?BeginAsyncWriteForClient@QServerNT@QServer@Src@Fog@@YGHPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServerNT.cpp.map
 006c2810	006c2853	Fog::Src::QServer::QServerNT::PopAndFreeCompletedSendPacket	Source/Fog/Src/QServer/QServerNT	?PopAndFreeCompletedSendPacket@QServerNT@QServer@Src@Fog@@YGHPAUD2QServerClientConnectionStrc@@@Z	sourcemap	sourcemap QServerNT.cpp.map
 006c2860	006c2c6c	Fog::Src::QServer::QServerNT::AcceptThreadMain	Source/Fog/Src/QServer/QServerNT	?AcceptThreadMain@QServerNT@QServer@Src@Fog@@YGKPAUD2QServerWorkerThreadContextStrc@@@Z	sourcemap	sourcemap QServerNT.cpp.map
 006c2c70	006c2d6b	Fog::Src::QServer::QServerNT::SendToClientLocal	Source/Fog/Src/QServer/QServerNT	?SendToClientLocal@QServerNT@QServer@Src@Fog@@YIHPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@PADH@Z	sourcemap	sourcemap QServerNT.cpp.map
-006c2d70	006c3026	Fog::Src::QServer::QServerNT::PumpIoCompletionQueueForWorker	Source/Fog/Src/QServer/QServerNT	?PumpIoCompletionQueueForWorker@QServerNT@QServer@Src@Fog@@YIHPAUD2QServerStrc@@HI@Z	sourcemap	sourcemap QServerNT.cpp.map
+006c2d70	006c3026	Fog::Src::QServer::QServerNT::NTRdQ	Source/Fog/Src/QServer/QServerNT	?NTRdQ@QServerNT@QServer@Src@Fog@@YIHPAUD2QServerStrc@@HI@Z	sourcemap	sourcemap QServerNT.cpp.map
 006c3030	006c30c8	Fog::Src::QServer::QServerNT::IoWorkerThreadMain	Source/Fog/Src/QServer/QServerNT	?IoWorkerThreadMain@QServerNT@QServer@Src@Fog@@YGKPAUD2QServerWorkerThreadContextStrc@@@Z	sourcemap	sourcemap QServerNT.cpp.map
 006c30d0	006c3119	Fog::Src::QServer::QServerNT::PumpIoCompletionQueues	Source/Fog/Src/QServer/QServerNT	?PumpIoCompletionQueues@QServerNT@QServer@Src@Fog@@YIHPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServerNT.cpp.map
-006c3120	006c3359	Fog::Src::QServer::QServerNT::StartListening	Source/Fog/Src/QServer/QServerNT	?StartListening@QServerNT@QServer@Src@Fog@@YIIPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServerNT.cpp.map
+006c3120	006c3359	Fog::Src::QServer::QServerNT::QSNTInit	Source/Fog/Src/QServer/QServerNT	?QSNTInit@QServerNT@QServer@Src@Fog@@YIIPAUD2QServerStrc@@I@Z	sourcemap	sourcemap QServerNT.cpp.map
 006c3360	006c33c3	Fog::Src::QServer::QServerNT::CreateSocketLocal	Source/Fog/Src/QServer/QServerNT	?CreateSocketLocal@QServerNT@QServer@Src@Fog@@YIIPAUD2QServerStrc@@H@Z	sourcemap	sourcemap QServerNT.cpp.map
-006c33d0	006c3407	Fog::Src::QServer::QServer98::QSERVER_CloseAllConnections	Source/Fog/Src/QServer/QServer98	?QSERVER_CloseAllConnections@QServer98@QServer@Src@Fog@@YIXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
+006c33d0	006c3407	Fog::Src::QServer::QServer98::CloseAllConnections	Source/Fog/Src/QServer/QServer98	?CloseAllConnections@QServer98@QServer@Src@Fog@@YIXPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
 006c3410	006c343f	Fog::Src::QServer::QServer98::SendToClientOnline	Source/Fog/Src/QServer/QServer98	?SendToClientOnline@QServer98@QServer@Src@Fog@@YIHPAUD2QServerStrc@@PAUD2QServerClientConnectionStrc@@PADH@Z	sourcemap	sourcemap QServer98.cpp.map
-006c3440	006c346e	Fog::Src::QServer::QServer98::QSERVER_AllocateConnectionStruct	Source/Fog/Src/QServer/QServer98	?QSERVER_AllocateConnectionStruct@QServer98@QServer@Src@Fog@@YIXHUin_addr@@PAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
-006c3470	006c3b44	Fog::Src::QServer::QServer98::SocketThreadMain	Source/Fog/Src/QServer/QServer98	?SocketThreadMain@QServer98@QServer@Src@Fog@@YGKPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
+006c3440	006c346e	Fog::Src::QServer::QServer98::AllocConnectionStruct	Source/Fog/Src/QServer/QServer98	?AllocConnectionStruct@QServer98@QServer@Src@Fog@@YIXHUin_addr@@PAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
+006c3470	006c3b44	Fog::Src::QServer::QServer98::sServerThread	Source/Fog/Src/QServer/QServer98	?sServerThread@QServer98@QServer@Src@Fog@@YGKPAUD2QServerStrc@@@Z	sourcemap	sourcemap QServer98.cpp.map
 006c3b50	006c3cb0	Fog::Src::QServer::QServer98::CreateSocketOnline	Source/Fog/Src/QServer/QServer98	?CreateSocketOnline@QServer98@QServer@Src@Fog@@YIHPAUD2QServerStrc@@G@Z	sourcemap	sourcemap QServer98.cpp.map
 006c3cb0	006c3d11	Storm::Source::ConvertBool	Source/Storm/Source/SCMD	?ConvertBool@Source@Storm@@YIXPAUCMDDEF@@PADPAI@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006c3d20	006c3d94	Storm::Source::ConvertNumber	Source/Storm/Source/SCMD	?ConvertNumber@Source@Storm@@YGXPAUCMDDEF@@PADPAH@Z	sourcemap	sourcemap SCMD.cpp.map (bare name)
@@ -14718,7 +14718,7 @@ start	end	name	tu	symbol	method	detail
 006c7130	006c72f0	Storm::Source::SSTR::SUniConvertUTF16to8	Source/Storm/Source/SSTR	?SUniConvertUTF16to8@SSTR@Source@Storm@@YGHPAEHPAGHPAH2@Z	sourcemap	sourcemap SSTR.cpp.map
 006c72f0	006c740c	Storm::Source::SSTR::Utf8CalcUTF16Length	Source/Storm/Source/SSTR	?Utf8CalcUTF16Length@SSTR@Source@Storm@@YGHPADHPAH@Z	sourcemap	sourcemap SSTR.cpp.map
 006c7410	006c75a8	Storm::Source::SSTR::Utf8ToUTF16	Source/Storm/Source/SSTR	?Utf8ToUTF16@SSTR@Source@Storm@@YGHPA_WHPAEHPAH2@Z	sourcemap	sourcemap SSTR.cpp.map
-006c75b0	006c76bb	Storm::Source::SSTR::UTF8_DecodeNextChar	Source/Storm/Source/SSTR	?UTF8_DecodeNextChar@SSTR@Source@Storm@@YGIPAEPAH@Z	sourcemap	sourcemap SSTR.cpp.map
+006c75b0	006c76bb	Storm::Source::SSTR::Utf8DecodeNextChar	Source/Storm/Source/SSTR	?Utf8DecodeNextChar@SSTR@Source@Storm@@YGIPAEPAH@Z	sourcemap	sourcemap SSTR.cpp.map
 006c76c0	006c778f	Storm::Source::SSTR::SUniSPutUTF8	Source/Storm/Source/SSTR	?SUniSPutUTF8@SSTR@Source@Storm@@YGXIPAE@Z	sourcemap	sourcemap SSTR.cpp.map
 006c7790	006c77aa	Storm::Source::SSTR::Utf8AdvanceToCharBoundary	Source/Storm/Source/SSTR	?Utf8AdvanceToCharBoundary@SSTR@Source@Storm@@YIHPAEHH@Z	sourcemap	sourcemap SSTR.cpp.map
 006c77b0	006c77c7	Storm::Source::SSTR::Utf8StepBackOneChar	Source/Storm/Source/SSTR	?Utf8StepBackOneChar@SSTR@Source@Storm@@YGHPAEH@Z	sourcemap	sourcemap SSTR.cpp.map
@@ -14810,8 +14810,8 @@ start	end	name	tu	symbol	method	detail
 006c9a38	006c9a46	D2Hell::SSTR_StringLength	Source/D2Hell/D2HellRoot	?SSTR_StringLength@D2Hell@@YIHPAD@Z	sourcemap	sourcemap D2HellRoot.cpp.map
 006c9bf0	006c9bfb	_unwindfunclet$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z$0	Source/Fog/Src/ErrorManager	__unwindfunclet$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z$0	exact	identical code between 004095d0 and 006c9bfb
 006c9bfb	006c9c23	_ehhandler$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z	Source/Fog/Src/ErrorManager	__ehhandler$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
-006c9c30	006c9c3b	_unwindfunclet$?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z$0	Source/Fog/Src/ErrorManager	__unwindfunclet$?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z$0	exact	identical code between 006c9bfb and 006c9c3b
-006c9c3b	006c9c63	_ehhandler$?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	Source/Fog/Src/ErrorManager	__ehhandler$?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	exact	identical code, 10 insns
+006c9c30	006c9c3b	_unwindfunclet$?CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z$0	Source/Fog/Src/ErrorManager	__unwindfunclet$?CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z$0	exact	identical code between 006c9bfb and 006c9c3b
+006c9c3b	006c9c63	_ehhandler$?CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	Source/Fog/Src/ErrorManager	__ehhandler$?CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	exact	identical code, 10 insns
 006c9c70	006c9c78	_unwindfunclet$??1?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	Source/Fog/Src/LogManager	__unwindfunclet$??1?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	sourcemap	sourcemap LogManager.cpp.map
 006c9c78	006c9c93	_ehhandler$??1?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	Source/Fog/Src/LogManager	__ehhandler$??1?$LogNode@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ	sourcemap	sourcemap LogManager.cpp.map
 006c9ca0	006c9cab	_unwindfunclet$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	Source/Fog/Src/LogManager	__unwindfunclet$??0?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAE@XZ$0	sourcemap	sourcemap LogManager.cpp.map
@@ -14833,8 +14833,8 @@ start	end	name	tu	symbol	method	detail
 006c9e01	006c9e09	_unwindfunclet$?NewNode@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEPAULogMessage@234@HHI@Z$2	Source/Fog/Src/LogManager	__unwindfunclet$?NewNode@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEPAULogMessage@234@HHI@Z$2	exact	identical code between 006c9df0 and 006c9e11
 006c9e09	006c9e11	_unwindfunclet$?NewNode@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEPAULogMessage@234@HHI@Z$1	Source/Fog/Src/LogManager	__unwindfunclet$?NewNode@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEPAULogMessage@234@HHI@Z$1	exact	identical code between 006c9df0 and 006c9e11
 006c9e11	006c9e2c	_ehhandler$?NewNode@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEPAULogMessage@234@HHI@Z	Source/Fog/Src/LogManager	__ehhandler$?NewNode@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEPAULogMessage@234@HHI@Z	sourcemap	sourcemap LogManager.cpp.map
-006c9e30	006c9e38	_unwindfunclet$?LOGMANAGER_LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z$0	Source/Fog/Src/LogManager	__unwindfunclet$?LOGMANAGER_LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z$0	exact	identical code between 006c9e11 and 006c9e38
-006c9e38	006c9e53	_ehhandler$?LOGMANAGER_LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	Source/Fog/Src/LogManager	__ehhandler$?LOGMANAGER_LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	sourcemap	sourcemap LogManager.cpp.map
+006c9e30	006c9e38	_unwindfunclet$?LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z$0	Source/Fog/Src/LogManager	__unwindfunclet$?LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z$0	exact	identical code between 006c9e11 and 006c9e38
+006c9e38	006c9e53	_ehhandler$?LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	Source/Fog/Src/LogManager	__ehhandler$?LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	sourcemap	sourcemap LogManager.cpp.map
 006c9e60	006c9e6a	_unwindfunclet$??__EgLogMessageQueueHead@@YAXXZ$0	Source/Fog/Src/LogManager	__unwindfunclet$??__EgLogMessageQueueHead@@YAXXZ$0	sourcemap	sourcemap LogManager.cpp.map
 006c9e6a	006c9e85	_ehhandler$??__EgLogMessageQueueHead@@YAXXZ	Source/Fog/Src/LogManager	__ehhandler$??__EgLogMessageQueueHead@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
 006c9e90	006c9e98	_unwindfunclet$??1AUDIOSTREAM@@QAE@XZ$0	Source/Storm/Source/SFile	__unwindfunclet$??1AUDIOSTREAM@@QAE@XZ$0	sourcemap	sourcemap SFile.cpp.map
@@ -14924,8 +14924,8 @@ start	end	name	tu	symbol	method	detail
 006ca4e1	006ca4fc	_ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ	Source/D2Common/Chat/Ignorelist	__ehhandler$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAVIgnoreList@@XZ	sourcemap	sourcemap Ignorelist.cpp.map
 006ca520	006ca52a	_ehhandler$?Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z	Source/D2Direct3D/Renderer/Direct3D	__ehhandler$?Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z	sourcemap	sourcemap Direct3D.cpp.map
 006ca530	006ca53a	_ehhandler$?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z	Source/D2Direct3D/Renderer/Direct3D	__ehhandler$?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z	sourcemap	sourcemap Direct3D.cpp.map
-006ca540	006ca548	_unwindfunclet$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z$0	Source/Fog/Src/QServer/QServer	__unwindfunclet$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z$0	sourcemap	sourcemap QServer.cpp.map
-006ca548	006ca563	_ehhandler$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z	Source/Fog/Src/QServer/QServer	__ehhandler$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map
+006ca540	006ca548	_unwindfunclet$?QSrvCloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z$0	Source/Fog/Src/QServer/QServer	__unwindfunclet$?QSrvCloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z$0	sourcemap	sourcemap QServer.cpp.map
+006ca548	006ca563	_ehhandler$?QSrvCloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z	Source/Fog/Src/QServer/QServer	__ehhandler$?QSrvCloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z	sourcemap	sourcemap QServer.cpp.map
 006ca575	006ca590	_ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ	3rdparty/crashy/crashyRoot	__ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 006ca590	006ca595	_unwindfunclet$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ$0	bracket	between 006ca575 and 006ca595
 006ca595	006ca5b0	_ehhandler$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ	3rdparty/crashy/crashyRoot	__ehhandler$?WriteCrashDumpViaThread@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
@@ -14948,8 +14948,8 @@ start	end	name	tu	symbol	method	detail
 006ca6c0	006ca6c5	_unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	3rdparty/crashy/crashyRoot_StackTrace	__unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 006ca6c5	006ca6ed	_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot_StackTrace	__ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 006ca6f0	006ca6fc	Fog::_3rdparty::crashy::SetCurrentThreadId	3rdparty/crashy/crashyRoot	?SetCurrentThreadId@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
-006ca700	006ca717	Fog::Src::LogManager::StaticInit_gLogMessageQueueCS	Source/Fog/Src/LogManager	?StaticInit_gLogMessageQueueCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
-006ca720	006ca737	Fog::Src::LogManager::StaticInit_gLogFileCS	Source/Fog/Src/LogManager	?StaticInit_gLogFileCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
+006ca700	006ca717	Fog::Src::LogManager::StaticInitGLogMessageQueueCS	Source/Fog/Src/LogManager	?StaticInitGLogMessageQueueCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
+006ca720	006ca737	Fog::Src::LogManager::StaticInitGLogFileCS	Source/Fog/Src/LogManager	?StaticInitGLogFileCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
 006ca740	006ca7a5	`dynamic initializer for 'gLogMessageQueueHead'`	Source/Fog/Src/LogManager	??__EgLogMessageQueueHead@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
 006ca7b0	006ca7c8	Storm::Source::SFile::StaticInitGMpqArchiveList	Source/Storm/Source/SFile	?StaticInitGMpqArchiveList@SFile@Source@Storm@@YAXXZ	sourcemap	sourcemap SFile.cpp.map
 006ca7d0	006ca7e8	Storm::Source::SFile::StaticInitGSFileAsyncReqQueue	Source/Storm/Source/SFile	?StaticInitGSFileAsyncReqQueue@SFile@Source@Storm@@YAXXZ	sourcemap	sourcemap SFile.cpp.map
@@ -15013,8 +15013,8 @@ start	end	name	tu	symbol	method	detail
 006cb010	006cb027	D2Common::Drlg::Preset::StaticInit_CriticalSection_0096d610	Source/D2Common/Drlg/Preset	?StaticInit_CriticalSection_0096d610@Preset@Drlg@D2Common@@YAXXZ	sourcemap	sourcemap Preset.cpp.map
 006cb030	006cb048	Storm::Source::StaticInitGStormCmdListBackslash	Source/Storm/Source/SCMD	?StaticInitGStormCmdListBackslash@Source@Storm@@YAXXZ	sourcemap	sourcemap SCMD.cpp.map (bare name)
 006cb050	006cb068	Storm::Source::StaticInitGStormCmdListSlash	Source/Storm/Source/SCMD	?StaticInitGStormCmdListSlash@Source@Storm@@YAXXZ	sourcemap	sourcemap SCMD.cpp.map (bare name)
-006cb070	006cb07c	Fog::Src::LogManager::StaticFini_gLogMessageQueueCS	Source/Fog/Src/LogManager	?StaticFini_gLogMessageQueueCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
-006cb080	006cb08c	Fog::Src::LogManager::StaticFini_gLogFileCS	Source/Fog/Src/LogManager	?StaticFini_gLogFileCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
+006cb070	006cb07c	Fog::Src::LogManager::StaticFiniGLogMessageQueueCS	Source/Fog/Src/LogManager	?StaticFiniGLogMessageQueueCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
+006cb080	006cb08c	Fog::Src::LogManager::StaticFiniGLogFileCS	Source/Fog/Src/LogManager	?StaticFiniGLogFileCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
 006cb090	006cb09a	`dynamic atexit destructor for 'gLogMessageQueueHead'`	Source/Fog/Src/LogManager	??__FgLogMessageQueueHead@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
 006cb0a0	006cb0ac	Storm::Source::SFile::StaticFiniSFileCriticalSection	Source/Storm/Source/SFile	?StaticFiniSFileCriticalSection@SFile@Source@Storm@@YAXXZ	sourcemap	sourcemap SFile.cpp.map
 006cb0b0	006cb0bc	Storm::Source::SFile::StaticFiniLzwCriticalSection	Source/Storm/Source/SFile	?StaticFiniLzwCriticalSection@SFile@Source@Storm@@YAXXZ	sourcemap	sourcemap SFile.cpp.map

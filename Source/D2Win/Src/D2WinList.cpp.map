@@ -16,7 +16,7 @@
       "calledFunctions": [
         "FORMS_DestroyD2WinList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory",
         "FORMS_DestroyControl"
@@ -48,11 +48,11 @@
         "D2WINLIST_AddListItem",
         "SetAndReturnLastFont",
         "AllocClientMemory",
-        "STRING_GetWideStringLength",
-        "STRING_CopyWideString",
+        "strlen",
+        "strcpy",
         "TEXT_CalcTextDimensions",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -108,7 +108,7 @@
       "calledFunctions": [
         "D2WINLIST_GetSelectedIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -135,7 +135,7 @@
       "calledFunctions": [
         "D2WINLIST_GetEntryByIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -167,7 +167,7 @@
       "calledFunctions": [
         "D2WINLIST_GetItemCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -194,7 +194,7 @@
       "calledFunctions": [
         "D2WINLIST_LoadPentSpinCursor",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IMAGE_LoadDC6"
       ],
@@ -236,7 +236,7 @@
         "D2GFX_DrawImage",
         "DRAW_text",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -266,7 +266,7 @@
       "calledFunctions": [
         "Push",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount"
       ],
@@ -297,7 +297,7 @@
       "calledFunctions": [
         "ListCheck",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -327,7 +327,7 @@
       "calledFunctions": [
         "Key",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINMAIN_SetFocusedControl"
       ],
@@ -362,11 +362,11 @@
         "memset",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "STRING_GetWideStringLength",
+        "strlen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_CopyWideString",
+        "strcpy",
         "TEXT_CalcTextDimensions",
         "FORMS_AddControlToGlobalList"
       ],

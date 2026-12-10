@@ -448,7 +448,7 @@
       "calledFunctions": [
         "DRLGLOGIC_GetRoomCoordListAt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetGridFlags"
       ],
@@ -485,7 +485,7 @@
       "calledFunctions": [
         "DRLGLOGIC_GetRoomCoordIndexAt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetGridFlags"
       ],
@@ -521,7 +521,7 @@
       "calledFunctions": [
         "DRLG_ROOMEX_GetGridIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetGridFlags"
       ],
@@ -560,7 +560,7 @@
       "calledFunctions": [
         "DRLGLOGIC_GetCoordListFromSubtilePos",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetGridFlags"
       ],
@@ -599,7 +599,7 @@
       "calledFunctions": [
         "GetCoordList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -631,7 +631,7 @@
         "GetGridFlags",
         "InitializeDrlgCoordList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

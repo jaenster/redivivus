@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/QServer/QServer.cpp",
   "functions": [
     {
-      "name": "_NullSubRet8_Unref_004080a0",
+      "name": "Unknown1",
       "address": "004080a0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "_NullSubRet8_Unref_004080a0"
+        "Unknown1"
       ],
       "usedTypes": [
         "D2QServerStrc"
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "name": "_NullSubRet4_Unref_006bc850",
+      "name": "Unknown2",
       "address": "006bc850",
       "lines": [
         {
@@ -42,7 +42,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "_NullSubRet4_Unref_006bc850"
+        "Unknown2"
       ],
       "dh": "1b73483c",
       "paramStorage": [
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "name": "_unused_SetupDefaultValues",
+      "name": "InitDefaultValues",
       "address": "006be310",
       "lines": [
         {
@@ -63,7 +63,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "_unused_SetupDefaultValues"
+        "InitDefaultValues"
       ],
       "dh": "7e270d0e",
       "paramStorage": [
@@ -84,9 +84,9 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "StartListening",
+        "QSNTInit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -266,7 +266,7 @@
       ]
     },
     {
-      "name": "EnterCriticalSection_QServer",
+      "name": "EnterCriticalSectionQServer",
       "address": "006be510",
       "lines": [
         {
@@ -276,7 +276,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "EnterCriticalSection_QServer"
+        "EnterCriticalSectionQServer"
       ],
       "usedTypes": [
         "FogCritSectLockStrc",
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "LeaveCriticalSection_QServer",
+      "name": "LeaveCriticalSectionQServer",
       "address": "006be530",
       "lines": [
         {
@@ -305,7 +305,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "LeaveCriticalSection_QServer"
+        "LeaveCriticalSectionQServer"
       ],
       "usedTypes": [
         "FogCritSectLockStrc"
@@ -409,7 +409,7 @@
       ]
     },
     {
-      "name": "NET_QServerClientPacket_FreeAllPackets",
+      "name": "QServerClientPacketFreeAllPackets",
       "address": "006be650",
       "lines": [
         {
@@ -419,8 +419,8 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "NET_QServerClientPacket_FreeAllPackets",
-        "QSERVER_LOG",
+        "QServerClientPacketFreeAllPackets",
+        "QServerLog",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -487,7 +487,7 @@
       ]
     },
     {
-      "name": "HACKL_RemoveIpFromHacklist",
+      "name": "HacklRemoveIpFromHacklist",
       "address": "006be890",
       "lines": [
         {
@@ -497,7 +497,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "HACKL_RemoveIpFromHacklist",
+        "HacklRemoveIpFromHacklist",
         "FreeClientMemory",
         "GetTickCount",
         "LOGMANAGER_TraceToModuleLog"
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "HACKL_CheckAndResetHacklistEntry",
+      "name": "HacklCheckAndResetHacklistEntry",
       "address": "006be980",
       "lines": [
         {
@@ -534,7 +534,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "HACKL_CheckAndResetHacklistEntry"
+        "HacklCheckAndResetHacklistEntry"
       ],
       "usedTypes": [
         "D2QServerStrc",
@@ -987,7 +987,7 @@
       "calledFunctions": [
         "QSHackUnlistIP",
         "LOGMANAGER_TraceToModuleLog",
-        "HACKL_RemoveIpFromHacklist"
+        "HacklRemoveIpFromHacklist"
       ],
       "usedTypes": [
         "D2QServerStrc",
@@ -1060,7 +1060,7 @@
       "calledFunctions": [
         "SetHacklistLineHook",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1173,7 +1173,7 @@
       ]
     },
     {
-      "name": "FreeHacklistBuckets",
+      "name": "sFreeHacklistBuckets",
       "address": "006bf0f0",
       "lines": [
         {
@@ -1183,7 +1183,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "FreeHacklistBuckets",
+        "sFreeHacklistBuckets",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1200,7 +1200,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006bf170",
+      "name": "CloseAllConnections",
       "address": "006bf170",
       "lines": [
         {
@@ -1210,9 +1210,9 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "Unreferenced_006bf170",
+        "CloseAllConnections",
         "AwaitAndClose",
-        "QSERVER_CloseAllConnections"
+        "CloseAllConnections"
       ],
       "usedTypes": [
         "D2QServerStrc"
@@ -1226,7 +1226,7 @@
       ]
     },
     {
-      "name": "IncrementPerIpConnCount",
+      "name": "sIncrementPerIpConnCount",
       "address": "006bf180",
       "lines": [
         {
@@ -1236,7 +1236,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "IncrementPerIpConnCount",
+        "sIncrementPerIpConnCount",
         "AllocClientMemory"
       ],
       "usedTypes": [
@@ -1258,7 +1258,7 @@
       ]
     },
     {
-      "name": "NET_QServer_DecrementPerIpConnectionCount",
+      "name": "sQServerDecrementPerIpConnectionCount",
       "address": "006bf1f0",
       "lines": [
         {
@@ -1268,7 +1268,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "NET_QServer_DecrementPerIpConnectionCount",
+        "sQServerDecrementPerIpConnectionCount",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1289,7 +1289,7 @@
       ]
     },
     {
-      "name": "PruneIpRateList",
+      "name": "sPruneIpRateList",
       "address": "006bf260",
       "lines": [
         {
@@ -1299,7 +1299,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "PruneIpRateList",
+        "sPruneIpRateList",
         "GetTickCount",
         "FreeClientMemory"
       ],
@@ -1316,7 +1316,7 @@
       ]
     },
     {
-      "name": "FreeIpRateList",
+      "name": "sFreeIpRateList",
       "address": "006bf320",
       "lines": [
         {
@@ -1326,7 +1326,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "FreeIpRateList",
+        "sFreeIpRateList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1342,7 +1342,7 @@
       ]
     },
     {
-      "name": "QSERVER_EnqueueClientPacket",
+      "name": "QServerEnqueueClientPacket",
       "address": "006bf370",
       "lines": [
         {
@@ -1352,7 +1352,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "QSERVER_EnqueueClientPacket",
+        "QServerEnqueueClientPacket",
         "AllocClientMemory",
         "memcpy",
         "GetTickCount"
@@ -1423,7 +1423,7 @@
       "namespace": "Fog::Src"
     },
     {
-      "name": "Listen98Nt",
+      "name": "sListen98Nt",
       "address": "006bf520",
       "lines": [
         {
@@ -1433,7 +1433,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "Listen98Nt",
+        "sListen98Nt",
         "CreateSocketLocal",
         "__security_check_cookie",
         "CreateSocketOnline"
@@ -1482,7 +1482,7 @@
       ]
     },
     {
-      "name": "_NullSubRet4",
+      "name": "Unknown3",
       "address": "006bf5f0",
       "lines": [
         {
@@ -1492,7 +1492,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "_NullSubRet4"
+        "Unknown3"
       ],
       "usedTypes": [
         "D2QServerStrc"
@@ -1597,7 +1597,7 @@
       ]
     },
     {
-      "name": "MatchesGameTokenFilter_Thunk",
+      "name": "MatchesGameTokenFilterThunk",
       "address": "006bf6c0",
       "lines": [
         {
@@ -1607,7 +1607,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "MatchesGameTokenFilter_Thunk",
+        "MatchesGameTokenFilterThunk",
         "MatchesGameTokenFilter"
       ],
       "usedTypes": [
@@ -1688,7 +1688,7 @@
       "dh": "8357f95d"
     },
     {
-      "name": "NET_QServer_Init",
+      "name": "QSInit",
       "address": "006bf760",
       "lines": [
         {
@@ -1698,10 +1698,10 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "NET_QServer_Init",
+        "QSInit",
         "AllocClientMemory",
         "memset",
-        "QSERVER_LOG",
+        "QServerLog",
         "IsWindowsNT",
         "CreateSocketOnline",
         "CreateSocketLocal",
@@ -1795,7 +1795,7 @@
       ]
     },
     {
-      "name": "AddClient",
+      "name": "QSrvAddClient",
       "address": "006bfb70",
       "lines": [
         {
@@ -1805,12 +1805,12 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "AddClient",
+        "QSrvAddClient",
         "AllocClientMemory",
         "memset",
-        "LOGMGR_GetHighResolutionTime",
-        "IncrementPerIpConnCount",
-        "QSERVER_LOG"
+        "LogMgrGetHighResolutionTime",
+        "sIncrementPerIpConnCount",
+        "QServerLog"
       ],
       "usedTypes": [
         "D2QServerClientContainerStrc",
@@ -1835,7 +1835,7 @@
       ]
     },
     {
-      "name": "RemoveClient",
+      "name": "sRemoveClient",
       "address": "006bfcd0",
       "lines": [
         {
@@ -1845,14 +1845,14 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "RemoveClient",
-        "_NullSubTrace",
-        "QSERVER_LOG",
+        "sRemoveClient",
+        "TraceError",
+        "QServerLog",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "LOGMGR_GetHighResolutionTime",
-        "NET_QServer_DecrementPerIpConnectionCount"
+        "LogMgrGetHighResolutionTime",
+        "sQServerDecrementPerIpConnectionCount"
       ],
       "usedTypes": [
         "D2QServerClientConnectionStrc",
@@ -1927,7 +1927,7 @@
       "calledFunctions": [
         "CheckIpConnectionRate",
         "GetTickCount",
-        "PruneIpRateList",
+        "sPruneIpRateList",
         "AllocClientMemory"
       ],
       "usedTypes": [
@@ -2007,12 +2007,12 @@
       "calledFunctions": [
         "Shutdown",
         "BroadcastToAllClients",
-        "QSERVER_CloseAllConnections",
+        "CloseAllConnections",
         "AwaitAndClose",
-        "FreeIpRateList",
-        "FreeHacklistBuckets",
+        "sFreeIpRateList",
+        "sFreeHacklistBuckets",
         "ClearModePacketQueues",
-        "closeSocket",
+        "CloseSocket",
         "WSACleanup",
         "FreeClientMemory"
       ],
@@ -2050,8 +2050,8 @@
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
         "RemoveClientAndClearLog",
-        "RemoveClient",
-        "NET_QServerClientPacket_FreeAllPackets"
+        "sRemoveClient",
+        "QServerClientPacketFreeAllPackets"
       ],
       "usedTypes": [
         "D2QServerClientConnectionStrc",
@@ -2110,7 +2110,7 @@
       ]
     },
     {
-      "name": "CloseRemoteConnection",
+      "name": "QSrvCloseRemoteConnection",
       "address": "006c0420",
       "lines": [
         {
@@ -2120,9 +2120,9 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "CloseRemoteConnection",
+        "QSrvCloseRemoteConnection",
         "FindClientByClientId",
-        "closeSocket",
+        "CloseSocket",
         "WSAGetLastError",
         "LOGMANAGER_TraceToModuleLog",
         "RemoveClientAndClearLog"
@@ -2153,7 +2153,7 @@
       ]
     },
     {
-      "name": "BanClient",
+      "name": "QSHackList",
       "address": "006c0530",
       "lines": [
         {
@@ -2163,9 +2163,9 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "BanClient",
+        "QSHackList",
         "LOGMANAGER_TraceToModuleLog",
-        "CloseRemoteConnection",
+        "QSrvCloseRemoteConnection",
         "BanIpAddress"
       ],
       "usedTypes": [
@@ -2195,7 +2195,7 @@
       ]
     },
     {
-      "name": "DisconnectAndBanIp",
+      "name": "QSHackListIP",
       "address": "006c0600",
       "lines": [
         {
@@ -2205,9 +2205,9 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "DisconnectAndBanIp",
+        "QSHackListIP",
         "LOGMANAGER_TraceToModuleLog",
-        "CloseRemoteConnection",
+        "QSrvCloseRemoteConnection",
         "BanIpAddress"
       ],
       "usedTypes": [
@@ -2236,7 +2236,7 @@
       ]
     },
     {
-      "name": "thunk_CloseRemoteConnection",
+      "name": "CloseRemoteConnectionThunk",
       "address": "006c06b0",
       "lines": [
         {
@@ -2246,8 +2246,8 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "thunk_CloseRemoteConnection",
-        "CloseRemoteConnection"
+        "CloseRemoteConnectionThunk",
+        "QSrvCloseRemoteConnection"
       ],
       "usedTypes": [
         "D2QServerStrc"
@@ -2285,7 +2285,7 @@
       "calledFunctions": [
         "QSDisconnectIP",
         "LOGMANAGER_TraceToModuleLog",
-        "CloseRemoteConnection"
+        "QSrvCloseRemoteConnection"
       ],
       "usedTypes": [
         "D2QServerClientConnectionStrc",
@@ -2314,7 +2314,7 @@
       ]
     },
     {
-      "name": "HACKL_DisconnectAndBanClient",
+      "name": "HacklDisconnectAndBanClient",
       "address": "006c0770",
       "lines": [
         {
@@ -2324,8 +2324,8 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "HACKL_DisconnectAndBanClient",
-        "CloseRemoteConnection",
+        "HacklDisconnectAndBanClient",
+        "QSrvCloseRemoteConnection",
         "BanIpAddress"
       ],
       "usedTypes": [
@@ -2354,7 +2354,7 @@
       ]
     },
     {
-      "name": "CheckIfPlayerIsBannedByAddress",
+      "name": "QSBanByAddr",
       "address": "006c0800",
       "lines": [
         {
@@ -2364,10 +2364,10 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "CheckIfPlayerIsBannedByAddress",
+        "QSBanByAddr",
         "MatchesGameTokenFilter",
         "LOGMANAGER_TraceToModuleLog",
-        "HACKL_DisconnectAndBanClient"
+        "HacklDisconnectAndBanClient"
       ],
       "usedTypes": [
         "D2QServerClientConnectionStrc",
@@ -2397,7 +2397,7 @@
       ]
     },
     {
-      "name": "RecvForClient",
+      "name": "QSrvProcessMsg",
       "address": "006c08a0",
       "lines": [
         {
@@ -2407,15 +2407,15 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "RecvForClient",
+        "QSrvProcessMsg",
         "QSSpamCheck",
         "LOGMANAGER_TraceToModuleLog",
-        "HACKL_DisconnectAndBanClient",
+        "HacklDisconnectAndBanClient",
         "AllocClientMemory",
         "memcpy",
         "GetTickCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memmove"
       ],
@@ -2439,7 +2439,7 @@
       ]
     },
     {
-      "name": "_unwindfunclet$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z$0",
+      "name": "_unwindfunclet$?QSrvCloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z$0",
       "address": "006ca540",
       "lines": [
         {
@@ -2450,7 +2450,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?CloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z",
+      "name": "_ehhandler$?QSrvCloseRemoteConnection@Src@Fog@@YIXPAUD2QServerStrc@@HPADH@Z",
       "address": "006ca548",
       "lines": [
         {

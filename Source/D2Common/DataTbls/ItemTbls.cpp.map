@@ -132,7 +132,7 @@
       "calledFunctions": [
         "ITEMTBLS_CompileItemCodeExpression",
         "__security_check_cookie",
-        "SKILLS_ParseCalcExpression",
+        "ParseCalcExpression",
         "DATATBLS_AppendDataToBuffer"
       ],
       "usedTypes": [
@@ -180,13 +180,13 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "TXT_AllocTxt_items",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
         "AllocServerMemory",
         "memcpy",
         "UnloadBin",
         "TXT_SaveTableToBinFile",
-        "FOG_AddTxtLinkRecord",
+        "AddTxtLinkRecord",
         "memset"
       ],
       "usedTypes": [
@@ -214,7 +214,7 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "TXT_FreeTxt_Items",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "FreeServerMemory"
       ],
       "dh": "dfcf2c6a"
@@ -250,7 +250,7 @@
       "calledFunctions": [
         "DATATBLS_MapOldItemIndexToCurrent",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -278,7 +278,7 @@
       "calledFunctions": [
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -412,7 +412,7 @@
         "AllocServerMemory",
         "memcpy",
         "UnloadBin",
-        "STRTABLE_LookupString"
+        "FindString"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -474,7 +474,7 @@
       "calledFunctions": [
         "TXT_magicaffixes_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -505,7 +505,7 @@
         "AllocServerMemory",
         "memcpy",
         "UnloadBin",
-        "STRTABLE_LookupString"
+        "FindString"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -567,7 +567,7 @@
       "calledFunctions": [
         "TXT_RareAffixes_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -594,13 +594,13 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "TXT_AllocTxt_uniqueitems",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "FOG_ParseStringField",
-        "STRTABLE_LookupString"
+        "ParseStringField",
+        "FindString"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -628,7 +628,7 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "ITEMTBLS_FreeUniqueItems",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "b5088f65"
@@ -645,12 +645,12 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "TXT_AllocTxt_setitems",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
-        "FOG_ParseStringField",
-        "STRTABLE_LookupString",
+        "ParseStringField",
+        "FindString",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -681,7 +681,7 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "ITEMTBLS_FreeSetsAndSetItems",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "a28cff35"
@@ -699,7 +699,7 @@
       "calledFunctions": [
         "CompileTxt",
         "TXT_AllocTxt_qualityitems",
-        "STRTABLE_LookupString"
+        "FindString"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -761,7 +761,7 @@
       "calledFunctions": [
         "TXT_QualityItems_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -789,7 +789,7 @@
       "calledFunctions": [
         "TXT_AllocTxt_gems",
         "CompileTxt",
-        "STRTABLE_LookupString"
+        "FindString"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -849,7 +849,7 @@
       "calledFunctions": [
         "TXT_Gems_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -937,7 +937,7 @@
       "calledFunctions": [
         "TXT_Books_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -965,7 +965,7 @@
       "calledFunctions": [
         "TXT_AllocTxt_lowqualityitems",
         "CompileTxt",
-        "STRTABLE_LookupString"
+        "FindString"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -1027,7 +1027,7 @@
       "calledFunctions": [
         "TXT_LowQualityItems_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1114,7 +1114,7 @@
         "TXT_Items_CheckIfHasClass",
         "ITEMS_CheckIfUpgradeable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1177,9 +1177,9 @@
       "calledFunctions": [
         "CompileTxt",
         "TXT_AllocTxt_itemstatcost",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "qsort",
         "AllocServerMemory"
@@ -1215,7 +1215,7 @@
       "calledFunctions": [
         "ITEMTBLS_FreeItemStatCost",
         "UnloadBin",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "FreeServerMemory"
       ],
       "dh": "2b31b09e"
@@ -1232,7 +1232,7 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "TXT_AllocTxt_properties",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1260,7 +1260,7 @@
       "calledFunctions": [
         "ITEMTBLS_FreeProperties",
         "UnloadBin",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "977d3f56"
     },
@@ -1305,7 +1305,7 @@
         "AllocServerMemory",
         "GetClassIdFromName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "qsort",
         "UnloadBin"
@@ -1398,9 +1398,9 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "TXT_AllocTxt_itemtypes",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
-        "FOG_AddTxtLinkRecord",
+        "AddTxtLinkRecord",
         "AllocServerMemory",
         "memset",
         "ITEMTBLS_CheckItemTypeRecursive"
@@ -1432,7 +1432,7 @@
         "ITEMTBLS_FreeItemTypes",
         "FreeServerMemory",
         "UnloadBin",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "1dceab26"
     },
@@ -1485,12 +1485,12 @@
       "namespace": "D2Common::DATATBLS::ItemTbls",
       "calledFunctions": [
         "TXT_AllocTxt_runes",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "ITEMTBLS_CheckIfDataFileExists",
         "CompileTxt",
-        "STRTABLE_LookupString",
+        "FindString",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1520,7 +1520,7 @@
       "calledFunctions": [
         "ITEMTBLS_FreeRunes",
         "UnloadBin",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "1255a8f4"
     },
@@ -1586,7 +1586,7 @@
       "calledFunctions": [
         "ITEMTBLS_GetRunewordTxtRecord",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

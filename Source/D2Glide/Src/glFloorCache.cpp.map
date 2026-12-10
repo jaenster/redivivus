@@ -17,7 +17,7 @@
         "GLFLOOR_Initialize",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -185,7 +185,7 @@
       "calledFunctions": [
         "GLFLOOR_AllocateNode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -216,7 +216,7 @@
         "GLFLOOR_RemoveNodeByIndex",
         "GLFLOOR_AppendNodeToTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -248,7 +248,7 @@
       "calledFunctions": [
         "GLFLOOR_EvictLRU",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -278,7 +278,7 @@
         "GLFLOOR_InvalidateByIndex",
         "GLFLOOR_RemoveNodeByIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -344,7 +344,7 @@
         "GLFLOOR_AllocateNode",
         "GLFLOOR_EvictLRU",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

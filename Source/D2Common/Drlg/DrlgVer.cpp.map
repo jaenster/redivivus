@@ -75,7 +75,7 @@
       "calledFunctions": [
         "DRLGVER_CreateVerticesFromEdges",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory"
       ],

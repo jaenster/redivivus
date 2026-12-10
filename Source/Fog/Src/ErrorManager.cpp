@@ -77,43 +77,43 @@ static uint32_t gbFogErrorManagerInitialized = 0; D2_STATIC_GUARD(gbFogErrorMana
 
 namespace Fog::Src::ErrorManager {
 
-void __fastcall StubHook1_Unref_004016b0(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall Unknown1(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-BOOL __stdcall FOG_ReturnZeroCallback(char * szFileName, void * pContext) {
+BOOL __stdcall ReturnZeroCallback(char * szFileName, void * pContext) {
     return 0;
 }
 
-void __fastcall StubHook1_Unref_00403f50(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall Unknown2(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-void __fastcall StubHook1_Unref_00405a50(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall Unknown3(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-void __fastcall StubHook1_Unref_00405a60(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall Unknown4(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-void __fastcall StubHook1_Unref_004072c0(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall Unknown5(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-void __fastcall StubHook1_Unref_004072d0(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall Unknown6(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-void __fastcall StubHook1_Unref_004072e0(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall Unknown7(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-void __fastcall StubHook1_Unref_004072f0(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall Unknown8(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
-void __fastcall StubHook1_Unref_00407300(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall Unknown9(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
@@ -124,11 +124,11 @@ void __stdcall CrashGame() {
 }
 
 // 1.14d mac: 002ee3b2
-void __fastcall FILETOOLS_WriteOneStringToFile(::Report * pReport, char * szString) {
+void __fastcall FileToolsWriteOneStringToFile(::Report * pReport, char * szString) {
     pReport->Printf("%s", szString);
 }
 
-// Process, token, system-info and exception-pointer queries are Windows-only (the Mac bodies differ: WriteCrashReportProcessInfo, DumpLog and CRASH_FillupCrashTxt have their own Mac versions). They are under `#if defined(_WIN32)`.
+// Process, token, system-info and exception-pointer queries are Windows-only (the Mac bodies differ: WriteCrashReportProcessInfo, DumpLog and CrashFillupCrashTxt have their own Mac versions). They are under `#if defined(_WIN32)`.
 #if defined(_WIN32)
 DWORD __fastcall GetParentProcessId(int32_t nProcessId) {
     DWORD dwParentProcessId = 0;
@@ -169,7 +169,7 @@ uint8_t __fastcall GetModuleFileNameForProcess(DWORD nProcessId, LPSTR szText, D
 #endif
 
 #if defined(_WIN32)
-// Writes process metadata to crash report: application name, inspector tags, admin status via AllocateAndInitializeSid (SECURITY_BUILTIN_DOMAIN_RID + DOMAIN_ALIAS_RID_ADMINS), process/parent/grandparent paths, game/system locale from gaLocaleCodeStrings, and attaches log files (21 slots from InitLogFilePathPointers). Locale lookup uses MISC_GetLanguageCode and STRTABLE_GetRegistryLanguage.
+// Writes process metadata to crash report: application name, inspector tags, admin status via AllocateAndInitializeSid (SECURITY_BUILTIN_DOMAIN_RID + DOMAIN_ALIAS_RID_ADMINS), process/parent/grandparent paths, game/system locale from gaLocaleCodeStrings, and attaches log files (21 slots from InitLogFilePathPointers). Locale lookup uses GetLanguageCode and GetRegistryLanguage.
 bool __fastcall WriteCrashReportProcessInfo(::Report * pReport) {
     // Static local variables (originally global data)
     static char * gaLanguageNames[15] = {
@@ -252,9 +252,9 @@ bool __fastcall WriteCrashReportProcessInfo(::Report * pReport) {
     }
 
     pReport->Printf("<Process.GrandParentProcessName> %s\n", szProcessName);
-    uint32_t nSysLocaleIdx = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    uint32_t nSysLocaleIdx = D2Lang::StrTable::strtable::GetLanguageCode();
     pReport->Printf("<Locale.Game> %s\n", gaLanguageNames[nSysLocaleIdx]);
-    nSysLocaleIdx = D2Lang::StrTable::strtable::STRTABLE_GetRegistryLanguage();
+    nSysLocaleIdx = D2Lang::StrTable::strtable::GetRegistryLanguage();
     pReport->Printf("<Locale.System> %s\n", gaLanguageNames[nSysLocaleIdx]);
     pReport->Printf("<Game.Type> %s\n", "Client");
     pReport->Printf("<Game.Build> %s\n", "79b7ae8fe1e97d05d57ebdc4b65bf012d38c797e");
@@ -320,9 +320,9 @@ void __fastcall WriteCrashReportProcessInfo(::Report * pReport) {
     pReport->Printf("<Inspector.Priority>%s\n", "1 - Critical");
     pReport->Printf("<Inspector.PrimaryAssignment>%s\n", g_szPrimaryAssignment);
     pReport->Printf("<Inspector.Assignments>%s\n", g_szAssignments);
-    uint32_t nLocaleIdx = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    uint32_t nLocaleIdx = D2Lang::StrTable::strtable::GetLanguageCode();
     pReport->Printf("<Locale.Game> %s\n", gaMacLanguageNames[nLocaleIdx]);
-    nLocaleIdx = D2Lang::StrTable::strtable::STRTABLE_GetRegistryLanguage();
+    nLocaleIdx = D2Lang::StrTable::strtable::GetRegistryLanguage();
     pReport->Printf("<Locale.System> %s\n", gaMacLanguageNames[nLocaleIdx]);
     pReport->Printf("<Game.Type> %s\n", "Client");
     pReport->Printf("<Game.Build> %s\n", "79b7ae8fe1e97d05d57ebdc4b65bf012d38c797e");
@@ -340,12 +340,12 @@ void __fastcall WriteCrashReportProcessInfo(::Report * pReport) {
 }
 #endif
 
-uint8_t Unreferenced_00407dd0() {
+uint8_t Unknown10() {
     return '\0';
 }
 
 #if defined(_WIN32)
-void __stdcall InitializeSystemInfo() {
+void __stdcall InitSystemInfo() {
 #if D2_ARCH_X86
     _MEMORYSTATUS memoryStatus;
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
@@ -394,16 +394,16 @@ void __stdcall InitializeSystemInfo() {
 
 // Registered with atexit. Tears down the Fog error/log subsystem and deletes the two critical sections at 0074c830 and 0074d848. Takes no arguments: the earlier EAX/ESI "parameters" were a callee-save PUSH ESI / POP ESI pair misread as inputs.
 // 1.14d mac: 002ef08e
-void EXIT_AtExit() {
+void ExitAtExit() {
     if (!gbFogErrorManagerInitialized) {
       return;
     }
 
-    AsyncData::STRUCT_FreeAsyncData();
+    AsyncData::FreeAsyncData();
     Memory::FreeMemoryPool(nullptr);
-    Debug::DEBUG_UnloadStackCrawlDbgHelp();
+    Debug::UnloadStackCrawlDbgHelp();
     LogManager::ExitOrCrashCleanup();
-    LogManager::LOGMGR_DeleteHighResTimerLock();
+    LogManager::LogMgrDeleteHighResTimerLock();
     LogManager::StopLogWriterThread();
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ gbFogErrorManagerInitialized = 0;
     DeleteCriticalSection(&lpCriticalSection_0074c830);
@@ -417,27 +417,27 @@ void __fastcall ERRORMANAGER_TraceOutputLine(::Report * pReport, char * szLine) 
 
 // Registers: dwThreadId (ECX) and hThread (EDX) are passed by the callers but not read.
 // 1.14d mac: 002ef0f2
-void __fastcall StubHook1(uint32_t dwThreadId, HANDLE hThread) {
+void __fastcall RegisterThread(uint32_t dwThreadId, HANDLE hThread) {
 
 }
 
 // Registers: nReserved (ECX) is 0 at every call site and not read.
 // 1.14d mac: 002ef0f7
-void __fastcall StubHook2(int32_t nReserved) {
+void __fastcall UnregisterThread(int32_t nReserved) {
 
 }
 
-void __fastcall StubHook2_Unref_00407fa0(int32_t nReserved) {
+void __fastcall Unknown11(int32_t nReserved) {
 
 }
 
-void __fastcall StubHook2_Unref_00407fb0(int32_t nReserved) {
+void __fastcall Unknown12(int32_t nReserved) {
 
 }
 
 // Unreferenced in 1.14d. The category arrives in ECX and the text in EAX, both passed on to the
 // log call: push eax; push "%s"; push ecx.
-static void __stdcall LogStringConditional(char * szCategory, char * szText, int32_t nLogLevel) {
+static void __stdcall sLogStringConditional(char * szCategory, char * szText, int32_t nLogLevel) {
     if (nLogLevel) {
       LogManager::LogWithCategory(szCategory, "%s", szText);
       return;
@@ -445,7 +445,7 @@ static void __stdcall LogStringConditional(char * szCategory, char * szText, int
 
     LogManager::LogWithCategoryVarArgs(szCategory, "%s", szText);
 }
-static void * keep_00407fc0 = (0 ? (LogStringConditional(*(char * *)0, *(char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_00407fc0 = (0 ? (sLogStringConditional(*(char * *)0, *(char * *)0, *(int32_t *)0), (void *)0) : (void *)0);
 
 // 1.14d mac: 002ef339
 uint32_t __stdcall GetErrorState() {
@@ -479,19 +479,19 @@ char * __fastcall StripPathPrefixToRelative(char * szText) {
     return pszResult;
 }
 
-void __fastcall StubHook2_Unref_00408050(int32_t nReserved) {
+void __fastcall Unknown13(int32_t nReserved) {
 
 }
 
-void __fastcall StubHook2_Unref_00408060(int32_t nReserved) {
+void __fastcall Unknown14(int32_t nReserved) {
 
 }
 
-void __fastcall StubHook2_Unref_00408070(int32_t nReserved) {
+void __fastcall Unknown15(int32_t nReserved) {
 
 }
 
-void __fastcall StubHook2_Unref_00408080(int32_t nReserved) {
+void __fastcall Unknown16(int32_t nReserved) {
 
 }
 
@@ -500,7 +500,7 @@ void __fastcall StubHook2_Unref_00408080(int32_t nReserved) {
 //
 // Hand-written asm in the original: MOV EAX,[ESP]; RET has no frame, which a C body cannot give
 // under /Oy-. Being opaque, the call also stays where the caller wrote it instead of moving past
-// the next call in this TU (ERRORMANAGER_InitErrorManager reads it before Safesock::WSACleanup).
+// the next call in this TU (InitErrorManager reads it before Safesock::WSACleanup).
 // Elsewhere it is noinline: inlined, __builtin_return_address(0) would be the CALLER's return
 // address instead.
 #if defined(_MSC_VER) && defined(_M_IX86)
@@ -520,7 +520,7 @@ void * __stdcall GetInstructionPointer() {
 }
 
 // Formats debug output with optional timestamp and outputs to debugger/log. Supports flags: 0x04=prepend timestamp (HH:MM:SS.mmm format via GetLocalTime), 0x02=skip OutputDebugStringA, 0x01=write to LOG category via LogManager, 0x18=check CapsLock state. Uses a 4096-byte buffer for vsnprintf formatting with varargs, appending formatted text after timestamp if present.
-static void __stdcall FormatDebugOutput(int bFlags, char * szText, va_list vaArgs) {
+static void __stdcall sFormatDebugOutput(int bFlags, char * szText, va_list vaArgs) {
     char szOutputBuffer[4096];
     char cCurrent;
     szOutputBuffer[0] = '\0';
@@ -576,13 +576,13 @@ void OutputDebugStringIfCapsLock(char * szText, ...) {
 void FormatDebugOutputVariadic(int bFlags, char * szText, ...) {
     va_list __va;
     va_start(__va, szText);
-    FormatDebugOutput(bFlags, szText, __va);
+    sFormatDebugOutput(bFlags, szText, __va);
 }
 
 void FormatDebugOutputLogOnly(char * szText, ...) {
     va_list __va;
     va_start(__va, szText);
-    FormatDebugOutput(1, szText, __va);
+    sFormatDebugOutput(1, szText, __va);
 }
 
 #if defined(_WIN32)
@@ -622,25 +622,25 @@ int __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
           }
         }
         if ((D2CrashFrameStrc*)pCrashInfo->apFrameAddrs) {
-          Debug::CRASH_FormatStackTrace(pCrashInfo->dwThreadId, (D2CrashFrameStrc*)pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FILETOOLS_WriteOneStringToFile, &crashFile, '\0', '\x01');
+          Debug::CRASH_FormatStackTrace(pCrashInfo->dwThreadId, (D2CrashFrameStrc*)pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile, '\0', '\x01');
         } else {
-          Debug::CRASH_DumpThreadContext(pCrashInfo->dwThreadId, pExceptionContext, FILETOOLS_WriteOneStringToFile, &crashFile, '\0', '\x01', dwDumpFlags);
+          Debug::CRASH_DumpThreadContext(pCrashInfo->dwThreadId, pExceptionContext, FileToolsWriteOneStringToFile, &crashFile, '\0', '\x01', dwDumpFlags);
         }
 
         crashFile.Printf("<:Inspector.Assertion>\n");
         crashFile.Printf("Registers:\n");
-        File::CRASH_DumpRegisters(pCrashInfo->dwThreadId, FILETOOLS_WriteOneStringToFile, &crashFile);
+        File::CRASH_DumpRegisters(pCrashInfo->dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
         crashFile.Printf("Threads:\n");
-        File::CRASH_EnumerateThreads(FILETOOLS_WriteOneStringToFile, &crashFile, pCrashInfo->dwThreadId);
+        File::CRASH_EnumerateThreads(FileToolsWriteOneStringToFile, &crashFile, pCrashInfo->dwThreadId);
         crashFile.Printf("<Inspector.DebugModules:>\n");
-        Debug::EnumerateAndDumpAllFunctions(FILETOOLS_WriteOneStringToFile, &crashFile);
+        Debug::EnumerateAndDumpAllFunctions(FileToolsWriteOneStringToFile, &crashFile);
         crashFile.Printf("<:Inspector.DebugModules>\n");
         crashFile.Printf("<Inspector.HashBlock:>\n");
         crashFile.Printf("DBG-OPTIONS<FunctionsOnly>\n");
         if ((D2CrashFrameStrc*)pCrashInfo->apFrameAddrs) {
-          Debug::CRASH_FormatStackTrace(pCrashInfo->dwThreadId, (D2CrashFrameStrc*)pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FILETOOLS_WriteOneStringToFile, &crashFile, '\0', '\0');
+          Debug::CRASH_FormatStackTrace(pCrashInfo->dwThreadId, (D2CrashFrameStrc*)pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile, '\0', '\0');
         } else {
-          Debug::CRASH_DumpThreadContext(pCrashInfo->dwThreadId, pExceptionContext, FILETOOLS_WriteOneStringToFile, &crashFile, '\0', '\0', dwDumpFlags);
+          Debug::CRASH_DumpThreadContext(pCrashInfo->dwThreadId, pExceptionContext, FileToolsWriteOneStringToFile, &crashFile, '\0', '\0', dwDumpFlags);
         }
 
         crashFile.Printf("DBG-OPTIONS<>\n");
@@ -705,26 +705,26 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
         if (pCrashInfo->dwThreadId == CRASHY_GetCurrentThread()) {
           nSkipFrames += 2;
         }
-        CRASHY_WriteThreadBacktrace(pCrashInfo->dwThreadId, nullptr, FILETOOLS_WriteOneStringToFile, &crashFile, 0, 1, nSkipFrames);
+        CRASHY_WriteThreadBacktrace(pCrashInfo->dwThreadId, nullptr, FileToolsWriteOneStringToFile, &crashFile, 0, 1, nSkipFrames);
       } else {
         nSkipFrames = 0;
-        CRASHY_WriteFrameBacktrace(pCrashInfo->dwThreadId, pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FILETOOLS_WriteOneStringToFile, &crashFile);
+        CRASHY_WriteFrameBacktrace(pCrashInfo->dwThreadId, pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile);
       }
 
       crashFile.Printf("<:Inspector.Assertion>\n");
       crashFile.Printf("Registers:\n");
-      CRASHY_WriteThreadRegisters(pCrashInfo->dwThreadId, FILETOOLS_WriteOneStringToFile, &crashFile);
+      CRASHY_WriteThreadRegisters(pCrashInfo->dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
       crashFile.Printf("Threads:\n");
-      CRASHY_WriteOtherThreadBacktraces(FILETOOLS_WriteOneStringToFile, &crashFile, pCrashInfo->dwThreadId);
+      CRASHY_WriteOtherThreadBacktraces(FileToolsWriteOneStringToFile, &crashFile, pCrashInfo->dwThreadId);
       crashFile.Printf("<Inspector.DebugModules:>\n");
-      CRASHY_WriteModules(FILETOOLS_WriteOneStringToFile, &crashFile);
+      CRASHY_WriteModules(FileToolsWriteOneStringToFile, &crashFile);
       crashFile.Printf("<:Inspector.DebugModules>\n");
       crashFile.Printf("<Inspector.HashBlock:>\n");
       crashFile.Printf("Mac\n%s\n================================================================================\n", pCrashInfo->pszExceptionName);
       if (!pCrashInfo->apFrameAddrs) {
-        CRASHY_WriteThreadBacktrace(pCrashInfo->dwThreadId, nullptr, FILETOOLS_WriteOneStringToFile, &crashFile, 0, 0, nSkipFrames);
+        CRASHY_WriteThreadBacktrace(pCrashInfo->dwThreadId, nullptr, FileToolsWriteOneStringToFile, &crashFile, 0, 0, nSkipFrames);
       } else {
-        CRASHY_WriteFrameBacktrace(pCrashInfo->dwThreadId, pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FILETOOLS_WriteOneStringToFile, &crashFile);
+        CRASHY_WriteFrameBacktrace(pCrashInfo->dwThreadId, pCrashInfo->apFrameAddrs, pCrashInfo->nNumFrames, FileToolsWriteOneStringToFile, &crashFile);
       }
 
       crashFile.Printf("<:Inspector.HashBlock>\n");
@@ -764,8 +764,8 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
 // @evidence It is installed with SErrSetBlizzardErrorFunction, so its ABI is the pfnBlizzardError
 // slot's, and RET 0x10 confirms exactly four stack parameters, after szSummary in ECX and szReason
 // in EDX.
-// @evidence The direct caller settles the EDX slot independently of the funcdef: FOG_ErrorHandler
-// 00408900 now lifts as CRASH_FillupCrashTxt(szErrorMessageBuffer, szFormattedReasonBuffer, NULL, 0,
+// @evidence The direct caller settles the EDX slot independently of the funcdef: ErrorHandler
+// 00408900 now lifts as CrashFillupCrashTxt(szErrorMessageBuffer, szFormattedReasonBuffer, NULL, 0,
 // nLine, false) - ECX is the composed "[Type] (reason) failed at file(line)" line and EDX is the raw
 // reason.
 // @evidence The body confirms the ordering too: szSummary feeds "<Inspector.Summary:>
@@ -776,9 +776,9 @@ void __fastcall DumpLog(D2CrashReportStrc * pCrashInfo, void * pUserContext) {
 // caller puts the reason there, so the local name follows the caller. It returns bool although the
 // slot is void: AL holds ErrorReportingLaunch's result across the decrement (mov bl,al / mov al,bl),
 // and both early exits return false (xor al,al).
-bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
+bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
     // Static local variables (originally global data)
-    static int32_t lpAddend_007076bc = -0x1; D2_STATIC_GUARD(lpAddend_007076bc, "Fog::Src::ErrorManager::CRASH_FillupCrashTxt::lpAddend_007076bc");
+    static int32_t lpAddend_007076bc = -0x1; D2_STATIC_GUARD(lpAddend_007076bc, "Fog::Src::ErrorManager::CrashFillupCrashTxt::lpAddend_007076bc");
 
     ::Report crashFile;
     LONG nRecursionGuard = InterlockedIncrement((LONG*)&lpAddend_007076bc);
@@ -803,12 +803,12 @@ bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * *
 
     crashFile.Printf("<Inspector.Assertion:>\n");
     DWORD dwThreadId = GetCurrentThreadId();
-    Debug::CRASH_DumpThreadContext(dwThreadId, nullptr, FILETOOLS_WriteOneStringToFile, &crashFile, '\0', '\x01', 4);
+    Debug::CRASH_DumpThreadContext(dwThreadId, nullptr, FileToolsWriteOneStringToFile, &crashFile, '\0', '\x01', 4);
     crashFile.Printf("<:Inspector.Assertion>\n");
     crashFile.Printf("Registers:\n");
-    File::CRASH_DumpRegisters(dwThreadId, FILETOOLS_WriteOneStringToFile, &crashFile);
+    File::CRASH_DumpRegisters(dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
     crashFile.Printf("Threads:\n");
-    File::CRASH_EnumerateThreads(FILETOOLS_WriteOneStringToFile, &crashFile, dwThreadId);
+    File::CRASH_EnumerateThreads(FileToolsWriteOneStringToFile, &crashFile, dwThreadId);
     char** ppszAttachEnd = ppszAttachPaths + nAttachPathCount;
     for (char** ppszAttach = ppszAttachPaths; ppszAttach != ppszAttachEnd; ++ppszAttach) {
       crashFile.AddAttachment(*ppszAttach, '\x01');
@@ -838,8 +838,8 @@ bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * *
 #if !defined(_WIN32) && D2_MAC_CARBON
 // 1.14d mac: 002eea97
 // Same job as the Windows body; the crash writers are crashy's CRASHY_* entry points and there is no exception frame.
-bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
-    static int32_t lpAddend_003cec94 = -0x1; D2_STATIC_GUARD(lpAddend_003cec94, "Fog::Src::ErrorManager::CRASH_FillupCrashTxt::lpAddend_003cec94");
+bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
+    static int32_t lpAddend_003cec94 = -0x1; D2_STATIC_GUARD(lpAddend_003cec94, "Fog::Src::ErrorManager::CrashFillupCrashTxt::lpAddend_003cec94");
 
     D2BlizzardErrorArgument errorArg;
     ::Report crashFile;
@@ -854,12 +854,12 @@ bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * *
 
         crashFile.Printf("<Inspector.Assertion:>\n");
         DWORD dwThreadId = GetCurrentThreadId();
-        CRASHY_WriteThreadBacktrace(dwThreadId, nullptr, FILETOOLS_WriteOneStringToFile, &crashFile, 0, 1, 4);
+        CRASHY_WriteThreadBacktrace(dwThreadId, nullptr, FileToolsWriteOneStringToFile, &crashFile, 0, 1, 4);
         crashFile.Printf("<:Inspector.Assertion>\n");
         crashFile.Printf("Registers:\n");
-        CRASHY_WriteThreadRegisters(dwThreadId, FILETOOLS_WriteOneStringToFile, &crashFile);
+        CRASHY_WriteThreadRegisters(dwThreadId, FileToolsWriteOneStringToFile, &crashFile);
         crashFile.Printf("Threads:\n");
-        CRASHY_WriteOtherThreadBacktraces(FILETOOLS_WriteOneStringToFile, &crashFile, dwThreadId);
+        CRASHY_WriteOtherThreadBacktraces(FileToolsWriteOneStringToFile, &crashFile, dwThreadId);
         for (uint32_t nAttach = 0; nAttach != nAttachPathCount; nAttach++) {
           crashFile.AddAttachment(ppszAttachPaths[nAttach], '\x01');
         }
@@ -909,8 +909,8 @@ static void CRASH_WriteBacktraceLine(void * pReport, const char * szLine) {
     ((::Report*)pReport)->Printf("%s\n", szLine);
 }
 
-bool __fastcall CRASH_FillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
-    static int32_t nReportsInProgress = -0x1; D2_STATIC_GUARD(nReportsInProgress, "Fog::Src::ErrorManager::CRASH_FillupCrashTxt::nReportsInProgress");
+bool __fastcall CrashFillupCrashTxt(char * szSummary, char * szReason, char * * ppszAttachPaths, uint32_t nAttachPathCount, uint32_t nLineNumber, bool bSilentFlag) {
+    static int32_t nReportsInProgress = -0x1; D2_STATIC_GUARD(nReportsInProgress, "Fog::Src::ErrorManager::CrashFillupCrashTxt::nReportsInProgress");
 
     (void)szReason;
     (void)bSilentFlag;
@@ -955,10 +955,10 @@ BOOL __fastcall CheckErrorDuringError(char * szText, int32_t nLine, char * szRea
     return 0;
 }
 
-// Main error handling dispatcher for Fog subsystem. Validates error is not recursive via CheckErrorDuringError, logs the error category, and formats error message with file/line info. For assertion/halt/OOM errors, writes crash report via CRASH_FillupCrashTxt. Uses two 4096-byte buffers: one for vsnprintf formatting the reason (varargs), one for the final "[ErrorType] (reason) failed at file(line)" message. Sets global error state to prevent cascading errors.
+// Main error handling dispatcher for Fog subsystem. Validates error is not recursive via CheckErrorDuringError, logs the error category, and formats error message with file/line info. For assertion/halt/OOM errors, writes crash report via CrashFillupCrashTxt. Uses two 4096-byte buffers: one for vsnprintf formatting the reason (varargs), one for the final "[ErrorType] (reason) failed at file(line)" message. Sets global error state to prevent cascading errors.
 // @sourcefile .\Src\ErrorManager.cpp
 // 1.14d mac: 002ef0fe
-void FOG_ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char * szReasonFormat, ...) {
+void ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char * szReasonFormat, ...) {
     va_list __va;
     va_start(__va, szReasonFormat);
     char* szRelativeFile;
@@ -988,7 +988,7 @@ void FOG_ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, c
         nLineSaved = nLine; // steer-ok: the original saves nLine before the StripPathPrefixToRelative call
         szRelativeFile = StripPathPrefixToRelative(szFile);
         Storm::Source::SSTR::SStrPrintf(szErrorMessageBuffer, 0x1000, "[%s] (%s) failed at %s(%i)", gaErrorTypeNames[eErrorType], szFormattedReasonBuffer, szRelativeFile, nLineSaved);
-        CRASH_FillupCrashTxt(szErrorMessageBuffer, szFormattedReasonBuffer, nullptr, 0, nLine, false);
+        CrashFillupCrashTxt(szErrorMessageBuffer, szFormattedReasonBuffer, nullptr, 0, nLine, false);
       }
       if (!bIsFatalErrorType) {
         g_dwErrorState = 0;
@@ -996,37 +996,37 @@ void FOG_ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, c
     }
 }
 
-void ERROR_UnrecoverableInternalError_AssertionFailure(char * szUnused, int32_t nAddress, int32_t nLine) {
+void UnrecoverableInternalErrorAssertionFailure(char * szUnused, int32_t nAddress, int32_t nLine) {
     Safesock::WSACleanup();
-    FOG_ErrorHandler(ERROR_AssertionFailure, "", nLine, "Unrecoverable internal error %08x", nAddress);
+    ErrorHandler(ERROR_AssertionFailure, "", nLine, "Unrecoverable internal error %08x", nAddress);
     LogManager::ExitOrCrashCleanUpJmp();
 }
 
-// Tail-calls FOG_ErrorHandler(ERROR_Halt=6, "", nLine, "Unrecoverable internal error %08x", nAddress). Byte-identical to ERROR_UnrecoverableInternalError_AssertionFailure (00408a30, type 5) and _Warning (00408a90, type 7) apart from the error-type immediate, so the three share one parameter layout. Arg 2 is the call-site instruction pointer produced by GetInstructionPointer (00408090), NOT a line number; arg 3 is __LINE__. Arg 1 is the assertion message, stripped to "" (0x6cc837) in this release build and ignored by the body, which substitutes that same empty string for FOG_ErrorHandler's szFile. __cdecl: call sites clean 12 bytes with ADD ESP,0xC. Fog ordinal #10024 @ RVA 0x8A60.
-void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, int32_t nLine) {
+// Tail-calls ErrorHandler(ERROR_Halt=6, "", nLine, "Unrecoverable internal error %08x", nAddress). Byte-identical to UnrecoverableInternalErrorAssertionFailure (00408a30, type 5) and _Warning (00408a90, type 7) apart from the error-type immediate, so the three share one parameter layout. Arg 2 is the call-site instruction pointer produced by GetInstructionPointer (00408090), NOT a line number; arg 3 is __LINE__. Arg 1 is the assertion message, stripped to "" (0x6cc837) in this release build and ignored by the body, which substitutes that same empty string for ErrorHandler's szFile. __cdecl: call sites clean 12 bytes with ADD ESP,0xC. Fog ordinal #10024 @ RVA 0x8A60.
+void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t nLine) {
     // Crash report for the halt (support/d2_crash.cpp).
     D2CRASH_ReportHalt(nLine, nAddress);
     Safesock::WSACleanup();
-    FOG_ErrorHandler(ERROR_Halt, "", nLine, "Unrecoverable internal error %08x", nAddress);
+    ErrorHandler(ERROR_Halt, "", nLine, "Unrecoverable internal error %08x", nAddress);
     LogManager::ExitOrCrashCleanUpJmp();
 }
 
-void ERROR_UnrecoverableInternalError_Warning(char * szUnused, int32_t nAddress, int32_t nLine) {
+void UnrecoverableInternalErrorWarning(char * szUnused, int32_t nAddress, int32_t nLine) {
     Safesock::WSACleanup();
-    FOG_ErrorHandler(ERROR_Warning, "", nLine, "Unrecoverable internal error %08x", nAddress);
+    ErrorHandler(ERROR_Warning, "", nLine, "Unrecoverable internal error %08x", nAddress);
     LogManager::ExitOrCrashCleanUpJmp();
 }
 
-void ERROR_DeadlockedThread(DWORD pThread, int32_t nTicks) {
+void DeadlockedThread(DWORD pThread, int32_t nTicks) {
     Safesock::WSACleanup();
-    // The thread id rides in the szFile slot (the 1.14d push); FOG_ErrorHandler replaces szFile for ERROR_Deadlock.
-    FOG_ErrorHandler(ERROR_Deadlock, (char*)(uintptr_t)pThread, 0x87f, "Deadlocked in thread %X for %d ticks", pThread, nTicks);
+    // The thread id rides in the szFile slot (the 1.14d push); ErrorHandler replaces szFile for ERROR_Deadlock.
+    ErrorHandler(ERROR_Deadlock, (char*)(uintptr_t)pThread, 0x87f, "Deadlocked in thread %X for %d ticks", pThread, nTicks);
     LogManager::ExitOrCrashCleanUpJmp();
 }
 
-void ERROR_UnrecoverableInternalError_Any(eFOG_ErrorType eErrorType, uint32_t dwParam, int32_t nAddress, int32_t nLine) {
+void UnrecoverableInternalErrorAny(eFOG_ErrorType eErrorType, uint32_t dwParam, int32_t nAddress, int32_t nLine) {
     Safesock::WSACleanup();
-    FOG_ErrorHandler(eErrorType, "", nLine, "Unrecoverable internal error %08x", nAddress);
+    ErrorHandler(eErrorType, "", nLine, "Unrecoverable internal error %08x", nAddress);
     LogManager::ExitOrCrashCleanUpJmp();
 }
 
@@ -1044,7 +1044,7 @@ void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, 
     if (!szSourceFile) {
       void* pAddress = GetInstructionPointer();
       Safesock::WSACleanup();
-      FOG_ErrorHandler(ERROR_Halt, "", 0x8de, "Unrecoverable internal error %08x", pAddress);
+      ErrorHandler(ERROR_Halt, "", 0x8de, "Unrecoverable internal error %08x", pAddress);
       LogManager::ExitOrCrashCleanUpJmp();
       exit(-1);
     }
@@ -1066,8 +1066,8 @@ void __fastcall ShowUnrecoverableErrorDialog(int32_t eErrorType, char * szText, 
 }
 
 #if defined(_WIN32)
-// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via SFILE_GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LOGFILE_StoreGameStartupInfo.
-void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo) {
+// Initializes Fog error manager and debugging subsystems on first call. Sets up project metadata (ID 0x108, "Diablo II", version "D2 1.14d"), retrieves executable directory via GetExecutableDirectory into a 4096-byte buffer, initializes two critical sections for thread safety, starts the log writer thread, validates gadwBitMasks/gadwInvBitMasks lookup tables, and registers the exit handler. On subsequent calls with bLogGameStrartupInfo=TRUE, only logs startup info via LogFileStoreGameStartupInfo.
+void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo) {
     // Static local variables (originally global data)
     static char gszFogCrashReportCustomMessage[4096] = {
     '\x00',
@@ -5166,10 +5166,10 @@ void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, B
     0,
     0,
     0
-}; D2_STATIC_GUARD(gszFogCrashReportCustomMessage, "Fog::Src::ErrorManager::ERRORMANAGER_InitErrorManager::gszFogCrashReportCustomMessage");
-    static char gszFogVersionString[16] = {}; D2_STATIC_GUARD(gszFogVersionString, "Fog::Src::ErrorManager::ERRORMANAGER_InitErrorManager::gszFogVersionString");
-    static int gbFogErrorManagerPadding; D2_STATIC_GUARD_BSS(gbFogErrorManagerPadding, "Fog::Src::ErrorManager::ERRORMANAGER_InitErrorManager::gbFogErrorManagerPadding");
-    static uint64_t gFogMemoryPoolPadding = 0; D2_STATIC_GUARD(gFogMemoryPoolPadding, "Fog::Src::ErrorManager::ERRORMANAGER_InitErrorManager::gFogMemoryPoolPadding");
+}; D2_STATIC_GUARD(gszFogCrashReportCustomMessage, "Fog::Src::ErrorManager::InitErrorManager::gszFogCrashReportCustomMessage");
+    static char gszFogVersionString[16] = {}; D2_STATIC_GUARD(gszFogVersionString, "Fog::Src::ErrorManager::InitErrorManager::gszFogVersionString");
+    static int gbFogErrorManagerPadding; D2_STATIC_GUARD_BSS(gbFogErrorManagerPadding, "Fog::Src::ErrorManager::InitErrorManager::gbFogErrorManagerPadding");
+    static uint64_t gFogMemoryPoolPadding = 0; D2_STATIC_GUARD(gFogMemoryPoolPadding, "Fog::Src::ErrorManager::InitErrorManager::gFogMemoryPoolPadding");
 
     // Frame slots -4108..-8 are ONE object: &bTraceUnfreedMemory is passed out and the callee reaches the rest by byte offset.
     // Separate locals let the compiler reorder them, so the run is one struct.
@@ -5183,14 +5183,14 @@ void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, B
     void* nBadAddr;
     if (gbFogErrorManagerInitialized) {
       if (bLogGameStrartupInfo) {
-        Source::SFile::LOGFILE_StoreGameStartupInfo();
+        Source::SFile::LogFileStoreGameStartupInfo();
         return;
       }
     } else {
       int iBitIdx;
       _3rdparty::crashy::thunk_InitializeDebugSubsystem();
       File::CRASH_SetExceptionHandler(DumpLog, nullptr, 0);
-      iBitIdx = Source::SFile::SFILE_GetExecutableDirectory(__frame0.szPathBuffer, 0x1000);
+      iBitIdx = Source::SFile::GetExecutableDirectory(__frame0.szPathBuffer, 0x1000);
       if (iBitIdx) {
         _3rdparty::crashy::SYSTEM_SetGlobalString(__frame0.szPathBuffer);
       }
@@ -5217,7 +5217,7 @@ void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, B
       __frame0.bTraceUnfreedMemory = 0;
       Storm::Source::SReg::SRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &__frame0.bTraceUnfreedMemory);
       *(uint32_t*)(char*)&gFogMemoryPoolPadding = __frame0.bTraceUnfreedMemory;
-      Memory::InitializePoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
+      Memory::InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
       SMem::SMemInitPerfCounters();
       iBitIdx = 0;
       do {
@@ -5225,14 +5225,14 @@ void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, B
         if (BitBuffer::gadwBitMasks[iBitIdx] != uCookie) {
           nBadAddr = GetInstructionPointer();
           Safesock::WSACleanup();
-          FOG_ErrorHandler(ERROR_Halt, "", 0x576, "Unrecoverable internal error %08x", nBadAddr);
+          ErrorHandler(ERROR_Halt, "", 0x576, "Unrecoverable internal error %08x", nBadAddr);
           LogManager::ExitOrCrashCleanUpJmp();
           exit(-1);
         }
         if (BitBuffer::gadwInvBitMasks[iBitIdx] != ~uCookie) {
           nBadAddr = GetInstructionPointer();
           Safesock::WSACleanup();
-          FOG_ErrorHandler(ERROR_Halt, "", 0x577, "Unrecoverable internal error %08x", nBadAddr);
+          ErrorHandler(ERROR_Halt, "", 0x577, "Unrecoverable internal error %08x", nBadAddr);
           LogManager::ExitOrCrashCleanUpJmp();
           exit(-1);
         }
@@ -5240,20 +5240,20 @@ void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, B
         iBitIdx++;
       } while (iBitIdx < 0x20);
 
-      InitializeSystemInfo();
+      InitSystemInfo();
       LogManager::StartLogWriterThread();
       if (bLogGameStrartupInfo) {
-        Source::SFile::LOGFILE_StoreGameStartupInfo();
+        Source::SFile::LogFileStoreGameStartupInfo();
       }
 
-      atexit(EXIT_AtExit);
-      Debug::DEBUG_LoadStackCrawlDbgHelp();
-      Storm::Source::SErr::SErrSetBlizzardErrorFunction((pfnBlizzardError)CRASH_FillupCrashTxt);
+      atexit(ExitAtExit);
+      Debug::LoadStackCrawlDbgHelp();
+      Storm::Source::SErr::SErrSetBlizzardErrorFunction((pfnBlizzardError)CrashFillupCrashTxt);
     }
 }
 #endif
 
-void __fastcall StubHook2_Unref_004095d0(int32_t nReserved) {
+void __fastcall Unknown17(int32_t nReserved) {
 
 }
 
@@ -5320,7 +5320,7 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
     char szSharedSupportPath[0x400];
     if (gbFogErrorManagerInitialized) {
       if (bStoreStartupInfo) {
-        Source::SFile::LOGFILE_StoreGameStartupInfo();
+        Source::SFile::LogFileStoreGameStartupInfo();
       }
       return;
     }
@@ -5349,7 +5349,7 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
     InitializeCriticalSection(&lpCriticalSection_0074d848);
     gbFogErrorManagerInitialized = 1;
     LogManager::InitHighResTimer();
-    Memory::InitializePoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
+    Memory::InitPoolSystem(nullptr, "Global Pool System", 0x40000, 0x8000);
     SMem::SMemInitPerfCounters();
     for (int nBit = 0; nBit < 0x20; nBit++) {
       uint32_t nMask = 1u << nBit;
@@ -5372,25 +5372,25 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
     gSystemInfo.bInitialized = 1;
     LogManager::StartLogWriterThread();
     if (bStoreStartupInfo) {
-      Source::SFile::LOGFILE_StoreGameStartupInfo();
+      Source::SFile::LogFileStoreGameStartupInfo();
     }
 
-    atexit(EXIT_AtExit);
+    atexit(ExitAtExit);
     ERRORMANAGER_ReturnTrue();
-    SERR_SetDisplayErrorCallback((pfnBlizzardError)CRASH_FillupCrashTxt);
+    SERR_SetDisplayErrorCallback((pfnBlizzardError)CrashFillupCrashTxt);
 }
 #endif
 
 #if !defined(_WIN32) && D2_BACKEND_POSIX
 // The POSIX crash path: a fatal signal (Win32PosixShell.h) is written to the log and to
-// Crash.txt (CRASH_FillupCrashTxt), the log is flushed, and the process ends, as the Mac's
+// Crash.txt (CrashFillupCrashTxt), the log is flushed, and the process ends, as the Mac's
 // crash callback ends in CRASHY_Exit. Registers, other threads and the module list are the
 // Windows and Mac crash libraries' and are not here.
 static void ERRORMANAGER_OnPosixCrash(int nSignal, void* pFaultAddress) {
     char szSummary[0x80];
     LogManager::LOGFILE_WriteStringToFile((char*)"[CRASH] signal %d at %p", nSignal, pFaultAddress);
     snprintf(szSummary, sizeof(szSummary), "Signal %d at %p", nSignal, pFaultAddress);
-    CRASH_FillupCrashTxt(szSummary, szSummary, nullptr, 0, 0, false);
+    CrashFillupCrashTxt(szSummary, szSummary, nullptr, 0, 0, false);
     LogManager::ExitOrCrashCleanUpJmp();
     _Exit(-1);
 }
@@ -5399,12 +5399,12 @@ static void ERRORMANAGER_OnPosixCrash(int nSignal, void* pFaultAddress) {
 // of the Windows one - the report strings, the two locks, the timer, the pool system, the bit
 // mask self-check, the system record, the log writer - with the crash path above in place of
 // the crash reporter.
-void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo) {
+void __fastcall InitErrorManager(char * dwUnused1, char * szText, BOOL bLogGameStrartupInfo) {
     static char gszFogCrashReportCustomMessage[0x400] = {};
     static char gszFogVersionString[16] = {};
     if (gbFogErrorManagerInitialized) {
       if (bLogGameStrartupInfo) {
-        Source::SFile::LOGFILE_StoreGameStartupInfo();
+        Source::SFile::LogFileStoreGameStartupInfo();
       }
       return;
     }
@@ -5428,7 +5428,7 @@ void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, B
     InitializeCriticalSection(&lpCriticalSection_0074d848);
     gbFogErrorManagerInitialized = 1;
     LogManager::InitHighResTimer();
-    Memory::InitializePoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);
+    Memory::InitPoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);
     SMem::SMemInitPerfCounters();
     for (int nBit = 0; nBit < 0x20; nBit++) {
       uint32_t nMask = 1u << nBit;
@@ -5449,10 +5449,10 @@ void __fastcall ERRORMANAGER_InitErrorManager(char * dwUnused1, char * szText, B
     gSystemInfo.bInitialized = 1;
     LogManager::StartLogWriterThread();
     if (bLogGameStrartupInfo) {
-      Source::SFile::LOGFILE_StoreGameStartupInfo();
+      Source::SFile::LogFileStoreGameStartupInfo();
     }
 
-    atexit(EXIT_AtExit);
+    atexit(ExitAtExit);
 }
 #endif
 

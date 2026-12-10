@@ -3818,7 +3818,7 @@
         "MISSILE_CreateAtMonsterFacing",
         "MONSTERS_GetUpgradeSkillsAndCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "GetSkillId",

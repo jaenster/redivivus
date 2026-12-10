@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/AsyncData.cpp",
   "functions": [
     {
-      "name": "STRUCT_AllocAsyncData",
+      "name": "AllocAsyncData",
       "address": "0040a390",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "STRUCT_AllocAsyncData",
+        "AllocAsyncData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SFileSetAsyncBudget",
         "SFileSetDataChunkSize",
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "STRUCT_FreeAsyncData",
+      "name": "FreeAsyncData",
       "address": "0040a440",
       "lines": [
         {
@@ -48,7 +48,7 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "STRUCT_FreeAsyncData",
+        "FreeAsyncData",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -58,7 +58,7 @@
       "dh": "fee6a184"
     },
     {
-      "name": "ASYNCDATA_CancelAndCleanup",
+      "name": "CancelAndCleanup",
       "address": "0040a4c0",
       "lines": [
         {
@@ -68,8 +68,8 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ASYNCDATA_CancelAndCleanup",
-        "ERRORMANAGER_FCloseFile",
+        "CancelAndCleanup",
+        "ErrorManagerFCloseFile",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -84,7 +84,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_AllocSlot",
+      "name": "AllocSlot",
       "address": "0040a550",
       "lines": [
         {
@@ -94,8 +94,8 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ASYNCDATA_AllocSlot",
-        "ASYNCDATA_CancelAndCleanup"
+        "AllocSlot",
+        "CancelAndCleanup"
       ],
       "usedTypes": [
         "D2AsyncDataSlotStrc",
@@ -104,7 +104,7 @@
       "dh": "d91ec416"
     },
     {
-      "name": "STRUCT_AllocAsyncData_Line0x128",
+      "name": "AllocAsyncDataLine0x128",
       "address": "0040a620",
       "lines": [
         {
@@ -114,20 +114,20 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "STRUCT_AllocAsyncData_Line0x128",
+        "AllocAsyncDataLine0x128",
         "AllocServerMemory",
         "memset",
-        "ARCHIVE_OpenD2FileWrap",
-        "SFILE_SetFilePointerThunk",
+        "ArchiveOpenD2FileWrap",
+        "SetFilePointerThunk",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "ERRORMANAGER_FGetFileSize",
+        "ErrorManagerFGetFileSize",
         "Alloc",
-        "ERRORMANAGER_FReadFile",
-        "ASYNCDATA_CancelAndCleanup",
-        "ASYNCDATA_AllocSlot",
-        "ERRORMANAGER_FCloseFile",
+        "ErrorManagerFReadFile",
+        "CancelAndCleanup",
+        "AllocSlot",
+        "ErrorManagerFCloseFile",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -183,7 +183,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_IsComplete",
+      "name": "IsComplete",
       "address": "0040a7f0",
       "lines": [
         {
@@ -193,11 +193,11 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ASYNCDATA_IsComplete",
+        "IsComplete",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "ASYNCDATA_CancelAndCleanup"
+        "CancelAndCleanup"
       ],
       "usedTypes": [
         "D2AsyncData_Line0x128",
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_SetPriority",
+      "name": "SetPriority",
       "address": "0040a850",
       "lines": [
         {
@@ -224,9 +224,9 @@
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
         "SetRequestPriorityByBuffer",
-        "ASYNCDATA_SetPriority",
+        "SetPriority",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ASYNCDATA_HaltSetPriorityAtLine"
       ],
@@ -257,7 +257,7 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "GetInstructionPointer",
         "exit",
         "ASYNCDATA_HaltSetPriorityAtLine"
@@ -271,7 +271,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_DeferPriorityUpdates",
+      "name": "DeferPriorityUpdates",
       "address": "0040a8e0",
       "lines": [
         {
@@ -281,10 +281,10 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ASYNCDATA_DeferPriorityUpdates",
+        "DeferPriorityUpdates",
         "SetRequestPriorityByBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -299,7 +299,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_WaitForCompletion",
+      "name": "WaitForCompletion",
       "address": "0040a960",
       "lines": [
         {
@@ -309,12 +309,12 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ASYNCDATA_WaitForCompletion",
-        "ASYNCDATA_IsComplete",
+        "WaitForCompletion",
+        "IsComplete",
         "SetRequestPriorityByBuffer",
-        "ASYNCDATA_CancelAndCleanup",
+        "CancelAndCleanup",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_GetResult",
+      "name": "GetResult",
       "address": "0040a9e0",
       "lines": [
         {
@@ -341,10 +341,10 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ASYNCDATA_GetResult",
-        "ASYNCDATA_WaitForCompletion",
+        "GetResult",
+        "WaitForCompletion",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -360,7 +360,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_GetReadSize",
+      "name": "GetReadSize",
       "address": "0040aa40",
       "lines": [
         {
@@ -370,9 +370,9 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ASYNCDATA_GetReadSize",
+        "GetReadSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -388,7 +388,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_SetResult",
+      "name": "SetResult",
       "address": "0040aa80",
       "lines": [
         {
@@ -398,10 +398,10 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ASYNCDATA_SetResult",
+        "SetResult",
         "FreeServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -425,7 +425,7 @@
       ]
     },
     {
-      "name": "ASYNCDATA_Free",
+      "name": "Free",
       "address": "0040ab00",
       "lines": [
         {
@@ -435,13 +435,13 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "ASYNCDATA_Free",
-        "ASYNCDATA_IsComplete",
+        "Free",
+        "IsComplete",
         "CancelAsyncRequestNoReturn",
-        "ASYNCDATA_CancelAndCleanup",
+        "CancelAndCleanup",
         "FreeServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

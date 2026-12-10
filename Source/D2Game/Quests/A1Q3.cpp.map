@@ -137,7 +137,7 @@
         "QUEST_SetQuestRecordState",
         "QUEST_SendNpcGossipPacket",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetQuestDataByQuestNoInternal"
       ],
@@ -220,7 +220,7 @@
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QUEST_DebugPrint"
       ],
@@ -684,7 +684,7 @@
         "QUEST_SetStateFlag",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

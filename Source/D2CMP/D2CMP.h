@@ -364,10 +364,10 @@ uint32_t __stdcall SPRITECACHE_GetMemUsage();
 uint32_t __stdcall SPRITECACHE_GetCacheSize();
 int __stdcall CELDATACACHE_GetMemUsage();
 uint32_t __stdcall CELDATACACHE_GetMemLimit();
-// Counts the LRU cache blocks whose async load has not completed (ASYNCDATA_IsComplete == 0); halts on a block with no pAsyncData.
+// Counts the LRU cache blocks whose async load has not completed (IsComplete == 0); halts on a block with no pAsyncData.
 // It frees nothing, it only counts (returns nPendingCount).
 uint32_t __stdcall SPRITECACHE_CountPendingLoads();
-// TRUE when an LRU cache block keyed (eUnitType, nMode, nClassId) is still loading (ASYNCDATA_IsComplete == 0).
+// TRUE when an LRU cache block keyed (eUnitType, nMode, nClassId) is still loading (IsComplete == 0).
 // It compares the block key at +0/+4/+8 and polls.
 BOOL __stdcall SPRITECACHE_IsLoadPending(eD2UnitType eUnitType, int32_t nMode, int32_t nClassId);
 // Frees the async request of every LRU cache block whose load is still pending and clears tDecode.pAsyncData.

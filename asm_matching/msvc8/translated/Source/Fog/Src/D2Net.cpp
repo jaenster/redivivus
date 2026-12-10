@@ -19,17 +19,17 @@ static unsigned long long gnSentPacketHeaderBytes = 0; D2_STATIC_GUARD(gnSentPac
 namespace Fog { namespace Src { namespace D2Net {
 
 // 1.14d mac: 002ecd97
-void __stdcall NET_SERVER_SentPacketLog_Clear() {
+void __stdcall SentPacketLogClear() {
     gaServerSentPacketByteCounts[0] = 0;
     memcpy(&gaServerSentPacketByteCounts[1], &gaServerSentPacketByteCounts[0], sizeof(gaServerSentPacketByteCounts) - sizeof(gaServerSentPacketByteCounts[0]));
     gnSentPacketRawBytes = 0;
     gnSentPacketWireBytes = 0;
     gnSentPacketHeaderBytes = 0;
-    Source::SSComp::COMPRESS_BuildHuffmanDecodeTable(Source::SSComp::gabHuffmanCodeLengths);
+    Source::SSComp::CompressBuildHuffmanDecodeTable(Source::SSComp::gabHuffmanCodeLengths);
 }
 
 // 1.14d mac: 002ece0a
-void __fastcall NET_D2GS_SERVER_LogSentPacket(char * pBytes, uint32_t nSize) {
+void __fastcall LogSentPacket(char * pBytes, uint32_t nSize) {
     uint32_t nBitCount;
     uint32_t i;
     for (i = 0, nBitCount = 0; i < nSize; i++) {
@@ -51,7 +51,7 @@ void __fastcall NET_D2GS_SERVER_LogSentPacket(char * pBytes, uint32_t nSize) {
 }
 
 // 1.14d mac: 002ececd
-uint32_t __fastcall NET_D2GS_SERVER_CompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize) {
+uint32_t __fastcall CompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize) {
     char* pStart = pBuffer;
     int nBitsFree = 8;
     uint8_t byPending = 0;
@@ -88,7 +88,7 @@ uint32_t __fastcall NET_D2GS_SERVER_CompressPacket(char * pBuffer, uint32_t nBuf
     return pBuffer - pStart;
 }
 
-int32_t __fastcall NET_D2GS_CLIENT_DecompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize) {
+int32_t __fastcall DecompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize) {
     // Static local variables (originally global data)
     static uint32_t gadwHuffmanBitMasks[16] = {
     0x0,
@@ -107,7 +107,7 @@ int32_t __fastcall NET_D2GS_CLIENT_DecompressPacket(char * pBuffer, uint32_t nBu
     0x1fff,
     0x3fff,
     0x7fff
-}; D2_STATIC_GUARD(gadwHuffmanBitMasks, "Fog::Src::D2Net::NET_D2GS_CLIENT_DecompressPacket::gadwHuffmanBitMasks");
+}; D2_STATIC_GUARD(gadwHuffmanBitMasks, "Fog::Src::D2Net::DecompressPacket::gadwHuffmanBitMasks");
 
     char* pStart = pBuffer;
     uint32_t uBitBuffer = 0;

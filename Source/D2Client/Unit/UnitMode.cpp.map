@@ -403,7 +403,7 @@
         "UNITMODE_ExecuteSkillAction",
         "UNITMODE_CanInterruptSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetLeftSkill",
         "GetSkillId",

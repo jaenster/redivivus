@@ -135,7 +135,7 @@ void __fastcall MissileCalcLinker(char * pSrc, void * pRecord, int32_t nOffset, 
       return;
     }
 
-    nCalcCodeSize = Fog::Skills::SKILLS_ParseCalcExpression(pSrc, byCalcBuf, 0x400, (CalcGetKeyWordToNumber_t)MapMissilesTxtKeywordToNumber, nullptr, MISSILETBLS_ValidateCalcCode);
+    nCalcCodeSize = Fog::Skills::ParseCalcExpression(pSrc, byCalcBuf, 0x400, (CalcGetKeyWordToNumber_t)MapMissilesTxtKeywordToNumber, nullptr, MISSILETBLS_ValidateCalcCode);
     if ((int)nCalcCodeSize <= 0) {
       *(uint32_t*)(nOffset + (char*)pRecord) = -1;
       return;
@@ -351,7 +351,7 @@ void __fastcall TXT_AllocTxt_missiles(D2PoolManagerStrc * pMemory) {
       {"DamageRate", FIELDTYPE_INT, 0, 0x19c, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtMissilesLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MissileTbls.cpp", 0x189);
+    MonsterTbls::sgtDataTable.pTxtMissilesLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MissileTbls.cpp", 0x189);
     MonsterTbls::sgtDataTable.pTxtMissiles = (D2MissilesTxt*)DataTbls::CompileTxt(pMemory, "missiles", missiles, &MonsterTbls::sgtDataTable.nTxtMissilesSize, 0x1a4);
     for (int nMissileIdx = 0; nMissileIdx < MonsterTbls::sgtDataTable.nTxtMissilesSize; nMissileIdx++) {
       MISSILETBLS_ValidateAndClampField(1, 0, 8, 0x183, missiles, nMissileIdx);
@@ -374,7 +374,7 @@ void __stdcall MISSILETBLS_FreeTxt() {
       DataTbls::UnloadBin(MonsterTbls::sgtDataTable.pTxtMissiles);
     }
     if (MonsterTbls::sgtDataTable.pTxtMissilesLink) {
-      Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMissilesLink);
+      Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMissilesLink);
     }
 
     MonsterTbls::sgtDataTable.nTxtMissilesSize = 0;

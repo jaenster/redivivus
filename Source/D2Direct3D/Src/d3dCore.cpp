@@ -356,7 +356,7 @@ static BOOL __stdcall RENDERER_D3D_InitializeDevice(int nResolutionMode, HWND hW
     static unsigned int gdwD3DAgpTextureAvailableMemory; D2_STATIC_GUARD_BSS(gdwD3DAgpTextureAvailableMemory, "D2Direct3D::Renderer::RENDERER_D3D_InitializeDevice::gdwD3DAgpTextureAvailableMemory");
 
     if (g_bDeviceInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50f);
       exit(-1);
     }
 
@@ -575,7 +575,7 @@ BOOL __fastcall CreateWindow(HWND hWnd, int nResolutionMode) {
 
 void __fastcall EndCutScene(HWND hWnd, int nResolutionMode, int nWindowState) {
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b0);
       exit(-1);
     }
 
@@ -616,7 +616,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
       return 0;
     }
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x842);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x842);
       exit(-1);
     }
 
@@ -643,7 +643,7 @@ BOOL __fastcall EndScene1() {
       RENDERER_DIRECT3D_ErrorLog("EndScene failed!", dwHResult);
     }
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b3);
       exit(-1);
     }
 
@@ -715,7 +715,7 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
     uint8_t ddDeviceIdentifier[2128];
     IDirectDraw1* lpDD = 0;
     if (g_bD3DCoreInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x687);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x687);
       exit(-1);
     }
     if (gnD3DTextureCapFlags & Fog::BitBuffer::gadwBitMasks[0]) {

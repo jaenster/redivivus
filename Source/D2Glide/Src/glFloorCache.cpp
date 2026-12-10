@@ -27,7 +27,7 @@ int __fastcall GLFLOOR_Initialize(GlFloorCacheStrc * pCache, int nVramStart, int
     pCache->nMaxEntries = nEntryCount;
     pCache->pNodes = (GlFloorCacheNodeStrc*)D2_ALLOC_AT(nEntryCount * sizeof(GlFloorCacheNodeStrc), ".\\Src\\glFloorCache.cpp", 0x29);
     if (!pCache->pNodes) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
       exit(-1);
     }
 
@@ -201,7 +201,7 @@ static int GLFLOOR_AllocateNode(GlFloorCacheStrc * pCache) {
     }
 
     if (!pNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9f);
       exit(-1);
     }
 
@@ -219,14 +219,14 @@ void __fastcall GLFLOOR_PromoteNodeToMRU(GlFloorCacheStrc * pCache, int nNodeInd
       return;
     }
     if (!nNodeIndex1Based) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc);
       exit(-1);
     } else if (nNodeIndex1Based > pCache->nMaxEntries) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbd);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbd);
       exit(-1);
     } else {
       if (!(nNodeIndex1Based >= 1)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbe);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbe);
         exit(-1);
       }
 
@@ -267,7 +267,7 @@ void __fastcall GLFLOOR_EvictLRU(GlFloorCacheStrc * pCache) {
 
     if (pEvictNode) {
       if (!pEvictNode->pTile) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd3);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd3);
         exit(-1);
       }
 
@@ -300,7 +300,7 @@ void __fastcall GLFLOOR_InvalidateByIndex(GlFloorCacheStrc * pCache, int nNodeIn
     GlFloorCacheNodeStrc* pNode = GLFLOOR_RemoveNodeByIndex(pCache, nNodeIndex);
     if (pNode) {
       if (!pNode->pTile) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf1);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf1);
         exit(-1);
       }
 
@@ -347,7 +347,7 @@ short __fastcall GLFLOOR_EnsureCapacity(GlFloorCacheStrc * pCache) {
       GLFLOOR_EvictLRU(pCache);
       nNodeIndex = GLFLOOR_AllocateNode(pCache);
       if (!nNodeIndex) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
         exit(-1);
       }
     }

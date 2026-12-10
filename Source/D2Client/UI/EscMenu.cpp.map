@@ -1381,10 +1381,10 @@
       "calledFunctions": [
         "ESCMENU_LoadLocalizedImages",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
-        "TABLES_GetLangAbbreviation",
+        "TablesGetLangAbbreviation",
         "D2CheckExpansionGame",
         "sprintf",
         "IMAGE_LoadDC6Ex",
@@ -1418,7 +1418,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "ESCMENU_LoadLocalizedImages_HaltTail",
         "GetInstructionPointer",
         "exit"
@@ -1476,7 +1476,7 @@
       "calledFunctions": [
         "ESCMENU_FreeLoadedImages",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DC6_FreeAndDelete",
         "ESCMENU_FreeLoadedImages_HaltTail"
@@ -1509,7 +1509,7 @@
       ],
       "namespace": "D2Client::UI::EscMenu",
       "calledFunctions": [
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "ESCMENU_FreeLoadedImages_HaltTail",
         "GetInstructionPointer",
         "exit"
@@ -1673,7 +1673,7 @@
         "D2GFX_DrawImage",
         "DRAW_CheckTickRateLimiter",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

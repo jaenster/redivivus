@@ -209,7 +209,7 @@ BOOL __fastcall CheckIfObjectOrientationIs1(struct D2UnitStrc * pUnit);
 // Returns 1 if the monster unit is considered to have a shield for block/defense purposes. Hard-codes TRUE for Diablo, DoomKnight, and DiabloClone; FALSE for Wolf. For other monsters, reads the body component slot 7 code, resolves it via MONSTER_GetComponentOverlay, then looks up the item code: returns 1 if the resolved item's wType is 2 (shield base type). Returns 0 on any lookup failure.
 BOOL __fastcall HasShield(struct D2UnitStrc * pUnit);
 struct D2UnitStrc * __stdcall GetEquippedWeapon(struct D2UnitStrc * pUnit);
-void __stdcall Return(struct D2UnitStrc * pUnit, int32_t nParam);
+void __stdcall Unknown7(struct D2UnitStrc * pUnit, int32_t nParam);
 // Activates/deactivates item stat lists for dual-wield players based on the skill currently being cast (nParam). Calls GetWeaponBySkill to determine the active weapon, compares it to the equipped weapon, and calls STATLIST_SetItemStatActive to mark the correct weapon's stat list active (1) and the other inactive (0). No-ops if the unit cannot dual-wield.
 void __stdcall UpdateDualWieldStats(struct D2UnitStrc * pUnit, int32_t nParam);
 #endif // D2_MODULE_D2Common

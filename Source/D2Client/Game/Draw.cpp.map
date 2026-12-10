@@ -147,7 +147,7 @@
         "D2GFX_DrawWallTile",
         "D2GFX_DrawTransWallTile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -193,7 +193,7 @@
         "GetCurrentEngine",
         "GetTickCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRAW_CoordIsInCoord",
         "D2GFX_DrawWallTile",

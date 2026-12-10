@@ -41,7 +41,7 @@
       "calledFunctions": [
         "D2COMP_AssertNotNull",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -70,7 +70,7 @@
         "ReturnZero",
         "D2FILE_AllocAndLoadD2File",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -104,7 +104,7 @@
       "calledFunctions": [
         "D2COMP_ValidateCOFLayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -171,7 +171,7 @@
         "AllocClientMemory",
         "D2COMP_LoadAndValidateCOFFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -213,7 +213,7 @@
       "calledFunctions": [
         "D2COMP_ReleaseCOFCacheEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -245,10 +245,10 @@
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
         "D2COMP_BuildCOFFilePath",
-        "ARCHIVE_OpenD2FileWrap",
-        "ERRORMANAGER_FCloseFile",
+        "ArchiveOpenD2FileWrap",
+        "ErrorManagerFCloseFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -289,7 +289,7 @@
       "calledFunctions": [
         "D2COMP_FindCOFEntryByModeAndWeapon",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -332,7 +332,7 @@
         "AllocClientMemory",
         "D2COMP_FindOrAllocCOFCacheEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -378,7 +378,7 @@
         "D2COMP_GetOrLoadCOF",
         "D2COMP_PadStringTo4Chars",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -488,7 +488,7 @@
         "D2COMP_ValidateComponentType",
         "D2MEM_FindLowestSetBit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -521,7 +521,7 @@
       "calledFunctions": [
         "D2COMP_LoadLayerSpritesAndCalcHeight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "D2COMP_PopulateComponentFromCOF",
@@ -583,7 +583,7 @@
         "D2COMP_InitComponentEntry",
         "D2GFX_DrawShadow",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -624,7 +624,7 @@
         "D2COMP_GetPaletteTransformTable",
         "GetTickCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -662,9 +662,9 @@
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
         "D2COMP_TruncateStringToFitWidth",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "D2WINFONT_GetStringPixelWidth",
-        "STRING_CopyCharToWCharWithSetMaxSize"
+        "win2Unicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -716,9 +716,9 @@
       "calledFunctions": [
         "D2COMP_AddTextLineToLayout",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_CopyWideString",
+        "strcpy",
         "TEXT_CalcTextDimensions"
       ],
       "usedTypes": [
@@ -789,7 +789,7 @@
         "D2COMP_ValidateAndLoadCOFForUnit",
         "D2COMP_GetOrLoadCOF",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -845,7 +845,7 @@
         "D2COMP_AllocSmallClientBlock",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -870,7 +870,7 @@
         "IMAGE_FreeImage",
         "D2COMP_UnlinkCompositeUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -904,9 +904,9 @@
       "calledFunctions": [
         "D2COMP_SetUnitDisplayStrings",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "D2CharSelCompStrc",
@@ -958,7 +958,7 @@
       "calledFunctions": [
         "D2COMP_SetAnimationMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1079,14 +1079,14 @@
         "_stricmp",
         "D2COMP_LoadExcelTxtFile",
         "D2FILE_AllocAndLoadD2File",
-        "STRUCT_CreateBinFieldExcelAndFillData",
-        "TXT_GetLinesCountFromBinFieldExcel",
+        "CreateBinFieldExcelAndFillData",
+        "GetLinesCountFromBinFieldExcel",
         "AllocServerMemory",
         "memset",
-        "TXT_ParseDataAndPutIntoStructure",
-        "TXT_FreeBinFieldExcel",
+        "ParseDataAndPutIntoStructure",
+        "FreeBinFieldExcel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1137,8 +1137,8 @@
         "memcpy",
         "FreeServerMemory",
         "memset",
-        "STRUCT_CreateTxtLinkStrc",
-        "FOG_AddTxtLinkRecord"
+        "CreateTxtLinkStrc",
+        "AddTxtLinkRecord"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -1165,7 +1165,7 @@
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
         "D2COMP_LoadItemTypesTxt",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "LoadTxt"
       ],
       "usedTypes": [
@@ -1192,7 +1192,7 @@
       "namespace": "D2Win::Src::D2Comp",
       "calledFunctions": [
         "Unreferenced_005049d0",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "611f295e"
     },
@@ -1209,7 +1209,7 @@
       "calledFunctions": [
         "D2COMP_IsItemTypeDescendant",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1335,7 +1335,7 @@
         "D2COMP_ValidateAndLoadCOFForUnit",
         "D2COMP_SetAnimationMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1416,7 +1416,7 @@
       "calledFunctions": [
         "D2COMP_GetNextCompositeUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1444,7 +1444,7 @@
       "calledFunctions": [
         "D2COMP_SetAnimationSpeed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1477,7 +1477,7 @@
       "calledFunctions": [
         "D2COMP_GetNumDirections",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1506,7 +1506,7 @@
       "calledFunctions": [
         "D2COMP_GetNumFrames",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1534,7 +1534,7 @@
       "calledFunctions": [
         "D2COMP_SetCurrentFrame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1567,7 +1567,7 @@
       "calledFunctions": [
         "D2COMP_SetScreenX",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1599,7 +1599,7 @@
       "calledFunctions": [
         "D2COMP_SetScreenY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1631,7 +1631,7 @@
       "calledFunctions": [
         "D2COMP_GetFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1660,7 +1660,7 @@
       "calledFunctions": [
         "D2COMP_SetFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1693,7 +1693,7 @@
       "calledFunctions": [
         "D2COMP_LoadGuildEmblemIcon",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IMAGE_LoadDC6"
       ],
@@ -1737,7 +1737,7 @@
         "D2COMP_LoadItemPaletteFile",
         "CheckIfFileExists",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2FILE_ReadFile",
         "D2FILE_CloseFile"
@@ -1840,15 +1840,15 @@
       "calledFunctions": [
         "D2COMP_DrawUnitNameAndTitle",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_CopyWideString",
+        "strcpy",
         "D2COMP_GetTitlePrefix",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "memset",
-        "AppendToBuffer",
-        "STRING_GetWideStringLength",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
+        "strlen",
+        "toUnicode",
         "SetAndReturnLastFont",
         "D2COMP_TruncateStringToFitWidth",
         "TEXT_CalcTextDimensions",
@@ -1883,16 +1883,16 @@
         "D2WINMAIN_TestMouseInRect",
         "CONTAINER_InitializeBuffer",
         "SetAndReturnLastFont",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "D2COMP_AddTextLineToLayout",
         "memset",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
-        "AppendToBuffer",
+        "sprintf",
+        "toUnicode",
         "D2GFX_DrawSolidRectEx",
         "DRAW_text",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1925,7 +1925,7 @@
       "calledFunctions": [
         "D2COMP_AllocTxt_EverythingItems",
         "memset",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "ReturnZero",
         "LoadTxt",
         "D2COMP_AllocTxt_Items",
@@ -1961,7 +1961,7 @@
         "D2COMP_ValidateAndLoadCOFForUnit",
         "D2COMP_SetAnimationMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

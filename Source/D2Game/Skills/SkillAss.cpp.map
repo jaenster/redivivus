@@ -1987,7 +1987,7 @@
         "STATES_HasRemHitFlagState",
         "thunk_UNIT_GetStateList_StateFlags",
         "memcpy",
-        "FOG_GetLowestSetBitIndex",
+        "GetLowestSetBitIndex",
         "GetStatsByState",
         "STATLIST_RemoveAndRecalc",
         "FreeStatList",

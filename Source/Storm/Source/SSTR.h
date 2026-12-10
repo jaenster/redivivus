@@ -240,7 +240,7 @@ double __stdcall SStrToDouble(char * pStr);
 float __stdcall SStrToFloat(char * pStr);
 int __stdcall Utf16CalcUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCharsRead);
 int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRead);
-uint32_t __stdcall UTF8_DecodeNextChar(uint8_t * pbText, int * pnBytesRead);
+uint32_t __stdcall Utf8DecodeNextChar(uint8_t * pbText, int * pnBytesRead);
 void __stdcall SUniSPutUTF8(uint32_t uCodepoint, uint8_t * pbOut);
 // ECX is not an argument: neither this body nor Utf8AdvanceToCharBoundary reads it.
 int __stdcall Utf8StepBackOneChar(uint8_t * str_base, int position);

@@ -266,7 +266,7 @@ D2GamePalShiftRandTransformStrc * * __fastcall PALSHIFT_GetMonsterTransform(D2Un
           if (gbPalShiftRandTransformLoaded) {
             nPalShiftIndex -= 8;
             if (!(nPalShiftIndex >= 0 && nPalShiftIndex < 0x1e)) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
+              Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
               exit(-1);
             }
 

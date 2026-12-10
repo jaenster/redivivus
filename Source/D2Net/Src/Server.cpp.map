@@ -66,7 +66,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_CheckIfPacketSizeIsCorrect",
         "NET_D2GS_CLIENT_GetOutgoingPacketSizeFromTableAndVariableSize",
-        "MatchesGameTokenFilter_Thunk"
+        "MatchesGameTokenFilterThunk"
       ],
       "usedTypes": [
         "int32_t",
@@ -365,13 +365,13 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_SendPacketToClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer",
         "NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket",
         "__security_check_cookie",
-        "NET_D2GS_SERVER_LogSentPacket",
-        "NET_D2GS_SERVER_CompressPacket",
+        "LogSentPacket",
+        "CompressPacket",
         "SendPacketByClientId"
       ],
       "usedTypes": [
@@ -493,7 +493,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "NET_HACK_AddClientToHackList",
-        "BanClient"
+        "QSHackList"
       ],
       "usedTypes": [
         "int32_t"
@@ -526,7 +526,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "NET_HACK_CloseAndBanHackerIP",
-        "DisconnectAndBanIp"
+        "QSHackListIP"
       ],
       "usedTypes": [
         "in_addr",
@@ -628,7 +628,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "QSERVER_KillConnection",
-        "thunk_CloseRemoteConnection"
+        "CloseRemoteConnectionThunk"
       ],
       "usedTypes": [
         "int32_t"
@@ -756,9 +756,9 @@
       "calledFunctions": [
         "NET_EnqueueClientPacket",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "QSERVER_EnqueueClientPacket"
+        "QServerEnqueueClientPacket"
       ],
       "usedTypes": [
         "int32_t",
@@ -793,9 +793,9 @@
       "calledFunctions": [
         "NET_EnqueueLocalClientPacket",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "QSERVER_EnqueueClientPacket"
+        "QServerEnqueueClientPacket"
       ],
       "usedTypes": [
         "int32_t",
@@ -848,7 +848,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "_NullSub",
-        "_NullSubRet4"
+        "Unknown3"
       ],
       "dh": "a03b07c8"
     },
@@ -864,7 +864,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "_NullSubRet8",
-        "_NullSubRet4"
+        "Unknown3"
       ],
       "dh": "6ede9989",
       "paramStorage": [
@@ -926,7 +926,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "NET_D2GS_CLIENT_Send_0x70",
-        "QSERVER_EnqueueClientPacket"
+        "QServerEnqueueClientPacket"
       ],
       "usedTypes": [
         "D2QServerStrc",
@@ -985,7 +985,7 @@
       "namespace": "D2Net::Game::Server",
       "calledFunctions": [
         "QSERVER_CreateAndInit",
-        "NET_QServer_Init"
+        "QSInit"
       ],
       "usedTypes": [
         "eD2GSConnectionType",

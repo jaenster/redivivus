@@ -383,7 +383,7 @@
       "calledFunctions": [
         "D2WINMAIN_GetControlVisible",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -411,7 +411,7 @@
       "calledFunctions": [
         "D2WINMAIN_SetControlActive",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -443,7 +443,7 @@
       "calledFunctions": [
         "D2WINMAIN_IsControlActive",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -823,8 +823,8 @@
       "calledFunctions": [
         "D2WIN_SaveScreenshotToFile",
         "sprintf",
-        "thunk_CreateFileA",
-        "SFILE_Win32CloseHandle",
+        "CreateFileAThunk",
+        "Win32CloseHandle",
         "memset"
       ],
       "usedTypes": [

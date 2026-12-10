@@ -397,7 +397,7 @@
         "thunk_UNIT_GetStateList_StateFlags",
         "memcpy",
         "InitBitBuffer",
-        "FOG_GetLowestSetBitIndex",
+        "GetLowestSetBitIndex",
         "GetNextPositon",
         "WriteValueToBitBuffer",
         "GetStatsByState",
@@ -445,7 +445,7 @@
         "PLAYER_SendStateDeltaToClient",
         "STATES_AssertGetGfxFlags",
         "memcpy",
-        "FOG_GetLowestSetBitIndex",
+        "GetLowestSetBitIndex",
         "UNIT_GetUnitState",
         "NET_D2GS_SERVER_Send_0xA9_UNITSTATE_OFF_EX",
         "GetStatsByState",
@@ -799,7 +799,7 @@
       "calledFunctions": [
         "UnitQueuePacket0x9E",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "ROOM_LinkUnitToUpdateList"
@@ -841,7 +841,7 @@
       "calledFunctions": [
         "UnitQueuePacket0xA1",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "ROOM_LinkUnitToUpdateList"
@@ -1197,7 +1197,7 @@
         "INVENTORY_GetOwnerGUID",
         "FindUnitFromTable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckFlagWithMask",
         "NET_D2GS_SERVER_Send_0x74_SYNCHDEADBODY",

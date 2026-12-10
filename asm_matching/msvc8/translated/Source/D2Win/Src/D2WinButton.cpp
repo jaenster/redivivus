@@ -40,7 +40,7 @@ namespace D2Win { namespace Src { namespace D2WinButton {
 // 1.14d mac: 00043804
 BOOL __fastcall FORMS_DestroyD2WinButton(::D2WinButton * pButton) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59);
       exit(-1);
     }
 
@@ -52,7 +52,7 @@ BOOL __fastcall FORMS_DestroyD2WinButton(::D2WinButton * pButton) {
 // 1.14d mac: 00043842
 BOOL __fastcall D2WINBUTTON_IsPressed(::D2WinButton * pButton) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
       exit(-1);
     }
     if (pButton->bPressed && pButton->bPressedInside) {
@@ -67,7 +67,7 @@ BOOL __fastcall D2WINBUTTON_IsPressed(::D2WinButton * pButton) {
 // 1.14d mac: 00043890
 void __fastcall D2WINBUTTON_SetPressed(::D2WinButton * pButton, BOOL bPressed) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
     }
 
@@ -79,33 +79,33 @@ void __fastcall D2WINBUTTON_SetPressed(::D2WinButton * pButton, BOOL bPressed) {
 // 1.14d mac: 000438d9
 void __fastcall D2WINBUTTON_SetTextWithFont(::D2WinButton * pButton, int32_t nFontId, uint16_t * wszText, int32_t nTextColor) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
     }
 
     pButton->nFontId = nFontId;
     pButton->nTextColor = nTextColor;
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(pButton->wszLabel, wszText);
+    D2Lang::Unicode::UNISYS::strcpy(pButton->wszLabel, wszText);
 }
 
 // Sets button text from string table ID, font ID (field 0x18), and text color (field 0x99). Wrapper around SetTextWithFont using GetLocaleString.
 void __fastcall D2WINBUTTON_SetLocalizedTextWithFont(::D2WinButton * pButton, int32_t nFontId, uint16_t wStringId, int32_t nTextColor) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96);
       exit(-1);
     }
 
     pButton->nFontId = nFontId;
     pButton->nTextColor = nTextColor;
     uint16_t* wSource = D2Lang::StrTable::strtable::GetLocaleString(wStringId);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(pButton->wszLabel, wSource);
+    D2Lang::Unicode::UNISYS::strcpy(pButton->wszLabel, wSource);
 }
 
 // Sets button bounding box: x, y, width, height (fields 3-6).
 // 1.14d mac: 0004393a
 void __fastcall D2WINBUTTON_SetBounds(::D2WinButton * pButton, int32_t nX, int32_t nY, int32_t nWidth, int32_t nHeight) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xab);
       exit(-1);
     }
 
@@ -120,7 +120,7 @@ void __fastcall D2WINBUTTON_SetBounds(::D2WinButton * pButton, int32_t nX, int32
 void __fastcall D2WINBUTTON_InvokeClickCallback(D2ControlMsg * ppButton) {
     D2ControlStrc* pDVar1 = ppButton->pControl;
     if (pDVar1->neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbc);
       exit(-1);
     }
 
@@ -150,7 +150,7 @@ void __fastcall D2WINBUTTON_InvokeClickCallback(D2ControlMsg * ppButton) {
 // 1.14d mac: 00043a05
 void __fastcall D2WINBUTTON_SetImageIndex(::D2WinButton * pButton, int32_t nImageIndex) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd6);
       exit(-1);
     }
 
@@ -161,7 +161,7 @@ void __fastcall D2WINBUTTON_SetImageIndex(::D2WinButton * pButton, int32_t nImag
 // 1.14d mac: 00043a4b
 BOOL __fastcall D2WINBUTTON_HandleMouseWheel(::D2WinButton * pButton, int32_t nWheelDelta) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe2);
       exit(-1);
     }
 
@@ -187,7 +187,7 @@ BOOL __fastcall D2WINBUTTON_HandleMouseWheel(::D2WinButton * pButton, int32_t nW
 // 1.14d mac: 00043ae7
 void __fastcall D2WINBUTTON_SetCustomData(::D2WinButton * pButton, int32_t nCustomData) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
       exit(-1);
     }
 
@@ -254,7 +254,7 @@ static void __stdcall D2WINBUTTON_DrawText(::D2WinButton * pButton, int nOffsetY
 // 1.14d mac: 00042fc3 D2Win::Src::D2WinButton::Draw
 BOOL __fastcall Draw(::D2WinButton * pButton) {
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14d);
       exit(-1);
     }
 
@@ -352,7 +352,7 @@ BOOL __fastcall Draw(::D2WinButton * pButton) {
 BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     ::D2WinButton* pButton = (::D2WinButton*)pControlMsg->pControl;
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fd);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1fd);
       exit(-1);
     }
 
@@ -383,7 +383,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
       return 1;
     }
     if (gnFormControlCount <= 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x221);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x221);
       exit(-1);
     }
 
@@ -395,7 +395,7 @@ BOOL __stdcall Mouse(D2ControlMsg * pControlMsg) {
     BOOL bCallbackResult;
     ::D2WinButton* pButton = (::D2WinButton*)pControlMsg->pControl;
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
       exit(-1);
     }
 
@@ -413,7 +413,7 @@ BOOL __stdcall Mouse(D2ControlMsg * pControlMsg) {
         pfnOnPress = pButton->sControl.fpOnPress;
         if (pfnOnPress) {
           if (gnFormControlCount <= 0) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
             exit(-1);
           }
 
@@ -435,7 +435,7 @@ BOOL __stdcall Mouse(D2ControlMsg * pControlMsg) {
 BOOL __stdcall D2WINBUTTON_HandleHotkey(D2ControlMsg * pControlMsg) {
     ::D2WinButton* pButton = (::D2WinButton*)pControlMsg->pControl;
     if (pButton->sControl.neD2FormType != FORM_Button) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
       exit(-1);
     }
 
@@ -446,7 +446,7 @@ BOOL __stdcall D2WINBUTTON_HandleHotkey(D2ControlMsg * pControlMsg) {
       if (pPVar1) {
         pButton->nClickAnimState = 1;
         if (gnFormControlCount <= 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
           exit(-1);
         }
 
@@ -490,7 +490,7 @@ BOOL __stdcall D2WINBUTTON_HandleHotkey(D2ControlMsg * pControlMsg) {
     pNewButton->nHotkeyVK = nHotkeyVK;
     pNewButton->nCurrentImageIndex = nInitialImageIndex;
     if (wLabelStringId) {
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewButton->wszLabel, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)wLabelStringId));
+      D2Lang::Unicode::UNISYS::strcpy(pNewButton->wszLabel, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)wLabelStringId));
     }
 
     int nColumns = nSizeX + 0xff >> 8;

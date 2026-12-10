@@ -109,7 +109,7 @@
       "calledFunctions": [
         "DIALOG_HandleMouseDownEvent",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DIALOG_HandleMouseUpEvent",
         "SOUND_PlaySound"
@@ -174,7 +174,7 @@
         "MINIPANEL_IsMouseInArea",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
         "DIALOG_HandleMouseUpEvent"
@@ -208,7 +208,7 @@
       "calledFunctions": [
         "INPUT_DialogMouseDown",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
         "SMsgBreakHandlerChain",
@@ -246,7 +246,7 @@
         "DIALOG_HandleEscapeKeyEvent",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UI_UpdateCursorAnimationTimer"
       ],
@@ -306,7 +306,7 @@
       "calledFunctions": [
         "INPUT_DialogMouseWheel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UI_ScrollNpcMenuList",
         "SMsgBreakHandlerChain"
@@ -340,7 +340,7 @@
         "GetTickCount",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UI_UpdateCursorAnimationTimer"
       ],
@@ -371,7 +371,7 @@
         "INPUT_DialogNavigateUp",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UI_ScrollNpcMenuList"
       ],
@@ -403,7 +403,7 @@
         "INPUT_DialogNavigateDown",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UI_ScrollNpcMenuList"
       ],
@@ -435,7 +435,7 @@
         "INPUT_DialogPageUp",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UI_ScrollNpcMenuList"
       ],
@@ -467,7 +467,7 @@
         "INPUT_DialogPageDown",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UI_ScrollNpcMenuList"
       ],
@@ -530,7 +530,7 @@
         "INPUT_DialogEnterKey",
         "SMsgBreakHandlerChain",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DIALOG_HandleEnterKeyEvent",
         "UI_UpdateCursorAnimationTimer"
@@ -562,7 +562,7 @@
       "calledFunctions": [
         "INPUT_DialogKeyHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DIALOG_HandleEnterKeyEvent",
         "INPUT_DialogEnterKey",
@@ -657,7 +657,7 @@
       "calledFunctions": [
         "AllocDialogSub",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory"
       ],
@@ -733,7 +733,7 @@
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -794,7 +794,7 @@
         "GetHwnd",
         "MESSAGE_RegisterEventHandlerBatch",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -870,7 +870,7 @@
         "FreeClientMemory",
         "DC6_FreeAndDelete",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -906,7 +906,7 @@
         "UI_GetCursorIconDC6",
         "DRAW_text",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -937,7 +937,7 @@
       "calledFunctions": [
         "DIALOG_SetSelectedLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -969,7 +969,7 @@
       "calledFunctions": [
         "DIALOG_SetHighlightStyle",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1035,7 +1035,7 @@
         "DRAW_text0",
         "DIALOG_CenterStringLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1160,14 +1160,14 @@
       "namespace": "D2Client::UI::Dialog",
       "calledFunctions": [
         "AddStringData",
-        "STRING_GetWideStringLength",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strlen",
+        "strncpy",
         "DIALOG_CenterStringLine",
         "DIALOG_RecalculateLayout",
         "SELECT_SetExclusionRect",
         "DIALOG_SetSelectedLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

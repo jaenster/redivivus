@@ -116,7 +116,7 @@
         "DRLGPATH_TryStepWithFallbackDirections",
         "CheckCollision_BlockPlayer_Type",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -198,7 +198,7 @@
         "memset",
         "DRLGPATH_TryStepWithFallbackDirections",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGPATH_InsertWaypointsIntoBuffer"
       ],
@@ -292,7 +292,7 @@
       "calledFunctions": [
         "PATH_FindPathTowardFallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGPATH_BuildBresenhamPointList",
         "CheckCollision_BlockPlayer_Type",

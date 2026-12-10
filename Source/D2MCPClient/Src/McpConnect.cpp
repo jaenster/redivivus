@@ -128,7 +128,7 @@ void __stdcall FreeMCP() {
 // 1.14d mac: 002cca7a
 D2_INLINE int32_t __stdcall HasPeerName() {
     sockaddr sPeerAddr;
-    D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::NET_D2QSocket_GetSafesock(MCPD2QSSocket);
+    D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::D2QSocketGetSafesock(MCPD2QSSocket);
     if (!pNetData) {
       return 0;
     }
@@ -353,38 +353,38 @@ void __stdcall CopyCharListToGlobal(char * pBytes, uint32_t nSize) {
     memcpy(CharListPacket, pBytes, nSize);
     if (*pBytes == '\x17') {
       if (!(*(uint16_t*)(CharListPacket + 1) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x233);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x233);
         exit(-1);
       }
       if (!(*(uint16_t*)(CharListPacket + 3) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
         exit(-1);
       }
       if (!(*(uint16_t*)(CharListPacket + 5) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x235);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x235);
         exit(-1);
       }
       if (!(*(uint16_t*)(CharListPacket + 7) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x236);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x236);
         exit(-1);
       }
 
       return;
     } else if (*pBytes == '\x19') {
       if (!(*(uint16_t*)(CharListPacket + 1) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x242);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x242);
         exit(-1);
       }
       if (!(*(uint16_t*)(CharListPacket + 3) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x243);
         exit(-1);
       }
       if (!(*(uint16_t*)(CharListPacket + 5) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x244);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x244);
         exit(-1);
       }
       if (!(*(uint16_t*)(CharListPacket + 7) < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x245);
         exit(-1);
       }
 
@@ -400,7 +400,7 @@ void __stdcall CopyCharListToGlobal(char * pBytes, uint32_t nSize) {
 
       return;
     } else {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x254);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x254);
       exit(-1);
     }
 }
@@ -442,25 +442,25 @@ void __stdcall McpConnectionLoop(int * pnParam) {
 // 1.14d mac: 002cc84f
 uint32_t __stdcall ThreadHandler() {
     char bySendByte;
-    char* szIpAddress = Fog::Src::Safesock::NET_MakeIPV4AddressHumanFriendly(gMCPConnectionState[4]);
+    char* szIpAddress = Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(gMCPConnectionState[4]);
     D2GSJoinResult = 0;
-    D2QSSocketStrc* NET_MCP_CLIENT_D2QSSocket = Fog::Src::D2QSSocket::STRUCT_D2QSSocket_Init(szIpAddress, gMCPConnectionState[5], "clt->mcp");
+    D2QSSocketStrc* NET_MCP_CLIENT_D2QSSocket = Fog::Src::D2QSSocket::D2QSSocketInit(szIpAddress, gMCPConnectionState[5], "clt->mcp");
     MCPD2QSSocket = NET_MCP_CLIENT_D2QSSocket;
-    Fog::Src::D2QSSocket::QSSOCKET_SetCallbackHandler1(NET_MCP_CLIENT_D2QSSocket, (void*)MCPCONNECT_SocketCallback_Dispatch, nullptr);
-    Fog::Src::D2QSSocket::NET_MCP_CLIENT_CreateConnectionThread(NET_MCP_CLIENT_D2QSSocket);
+    Fog::Src::D2QSSocket::SetCallbackHandler1(NET_MCP_CLIENT_D2QSSocket, (void*)MCPCONNECT_SocketCallback_Dispatch, nullptr);
+    Fog::Src::D2QSSocket::MCPCreateConnectionThread(NET_MCP_CLIENT_D2QSSocket);
     int nSocketStatus = 0;
-    D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::NET_D2QSocket_GetSafesock(NET_MCP_CLIENT_D2QSSocket);
+    D2NetDataStrc* pNetData = Fog::Src::D2QSSocket::D2QSocketGetSafesock(NET_MCP_CLIENT_D2QSSocket);
     if (pNetData) {
       int nWsaResult;
       Fog::Src::Safesock::GetSocketStatusAndWsaResultToArguments(pNetData, &nSocketStatus, &nWsaResult);
       if (!nSocketStatus) {
         if (NET_MCP_CLIENT_D2QSSocket != MCPD2QSSocket) {
-          Fog::Src::D2QSSocket::D2QSSOCKET_BlockSocketIfValid(NET_MCP_CLIENT_D2QSSocket);
+          Fog::Src::D2QSSocket::BlockSocketIfValid(NET_MCP_CLIENT_D2QSSocket);
           return 0;
         }
 
         bySendByte = '\x01';
-        Fog::Src::D2QSSocket::QSSOCKET_SendWithTimeout(NET_MCP_CLIENT_D2QSSocket, &bySendByte, 1);
+        Fog::Src::D2QSSocket::SendWithTimeout(NET_MCP_CLIENT_D2QSSocket, &bySendByte, 1);
         McpConnectionLoop((int*)gMCPConnectionState);
         return (uint32_t)!D2GSJoinResult;
       }

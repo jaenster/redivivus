@@ -16,7 +16,7 @@
       "calledFunctions": [
         "CACHE_ComputeCRC32",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SErrSetLastError"
       ],
@@ -244,7 +244,7 @@
       "calledFunctions": [
         "CACHE_BuildFilePath",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrPack"
       ],

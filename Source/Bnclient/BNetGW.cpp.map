@@ -48,7 +48,7 @@
         "BnetLog_WriteLine",
         "SStrLen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SRegSaveData",
         "SMemFree"
@@ -263,7 +263,7 @@
       "calledFunctions": [
         "GetGatewayList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SRegLoadData",
         "SMemAlloc",
@@ -326,7 +326,7 @@
         "GetBattlenetRealmsList",
         "SFileLoadFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -355,7 +355,7 @@
         "WritingDefaultGatewayList",
         "SFileLoadFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -477,7 +477,7 @@
         "SkipToEOL",
         "SkipEOL",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -591,7 +591,7 @@
         "GetSystemTimeZone",
         "PickClosestZone",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -635,7 +635,7 @@
         "PickClosestZone",
         "Load",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

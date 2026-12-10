@@ -78,7 +78,7 @@ int __stdcall FIELDTBLS_InitFieldData(uint8_t * pExpField, uint32_t nFileSize) {
     int nSize = nWidth * nHeight;
     uint8_t* pFieldData = (uint8_t*)D2_ALLOC_POOL_AT(nullptr, nSize, ".\\DATATBLS\\FieldTbls.cpp", 0x3e);
     if (!pFieldData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
       exit(-1);
     }
 
@@ -130,7 +130,7 @@ void __stdcall FIELDTBLS_GetFieldCenterOffsets(uint32_t * pdwHalfWidth, uint32_t
 POINT * __stdcall FIELDTBLS_AllocPoint() {
     POINT* pPoint = D2_NEW_POOL_AT(nullptr, POINT, ".\\DATATBLS\\FieldTbls.cpp", 0x87);
     if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88);
       exit(-1);
     }
 
@@ -145,7 +145,7 @@ POINT * __stdcall FIELDTBLS_AllocPoint() {
 // 1.14d mac: 00140ff9
 void __stdcall FIELDTBLS_FreePoint(POINT * pPoint) {
     if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
       exit(-1);
     }
 
@@ -155,7 +155,7 @@ void __stdcall FIELDTBLS_FreePoint(POINT * pPoint) {
 // 1.14d mac: 0014105e
 void __stdcall SetXY(POINT * pPoint, LONG nX, LONG nY) {
     if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
       exit(-1);
     }
 
@@ -167,7 +167,7 @@ void __stdcall SetXY(POINT * pPoint, LONG nX, LONG nY) {
 // Used for automap or collision field lookups. Halts on null input.
 uint32_t __stdcall FIELDTBLS_GetFieldValueAtCoords(int * pnFieldOrigin, int32_t nX, int32_t nY) {
     if (!pnFieldOrigin) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb0);
       exit(-1);
     }
 
@@ -180,7 +180,7 @@ uint32_t __stdcall FIELDTBLS_GetFieldValueAtCoords(int * pnFieldOrigin, int32_t 
 // Called by: FIELDTBLS_TracePathCheckCollision, TestUnit
 uint32_t __stdcall FIELDTBLS_StepFieldTowardsPoint(POINT * pPoint, int * pX, int * pY) {
     if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbf);
       exit(-1);
     }
 

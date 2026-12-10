@@ -42,7 +42,7 @@ preprocessed output is unchanged byte for byte:
 |`UniGetCel`|the 1.10 `D2GfxDataStrc`, cel in the first word|the 1.14d record's `pDC6Block`|
 |the Bink player|refNum open, Sound Manager, OSEventAvail, dirty rectangles|HANDLE open, DirectSound, `SdlInputPending`, the whole frame (the 64-bit Bink keeps only the head: Width, Height, Frames, FrameNum)|
 |`UniDecodeSmacker`|SmackOpen on an FSSpec|SmackOpen on the path, as Windows|
-|`UniDrawString`|D2Win 1.10b font calls|the 1.14d `SetAndReturnLastFont`, `DRAW_text`, `STRING_ConvertCharToWchar`|
+|`UniDrawString`|D2Win 1.10b font calls|the 1.14d `SetAndReturnLastFont`, `DRAW_text`, `StringConvertCharToWchar`|
 |SetOption 11|`gnUniContrast = nValue`|the value's low 32 bits|
 
 Byte order: the 8-bit buffer and the palette entries are bytes; the converted frame is written as

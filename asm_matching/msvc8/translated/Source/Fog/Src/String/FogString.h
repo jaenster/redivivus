@@ -17,7 +17,7 @@
 namespace Fog { namespace Src { namespace String { namespace FogString {
 
 // Function declarations
-void __stdcall SMEM_TitleCaseString(char * pMcpData);
+void __stdcall SMemTitleCaseString(char * pMcpData);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
 void __fastcall SMemStringToUppercase(char * szText, int32_t nMaxLen);

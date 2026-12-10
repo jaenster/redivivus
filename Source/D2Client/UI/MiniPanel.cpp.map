@@ -441,13 +441,13 @@
       "calledFunctions": [
         "MINIPANEL_ShowTooltip",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "CONTAINER_InitializeBuffer",
         "CMD_GetKeyForCommand",
         "memset",
         "CMD_GetKeyNameForCommand",
-        "UNICODE_FormatWideString",
-        "AppendToBuffer",
+        "sprintf",
+        "toUnicode",
         "TEXT_TooltipSetAttributes"
       ],
       "usedTypes": [

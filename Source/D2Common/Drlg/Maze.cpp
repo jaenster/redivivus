@@ -92,11 +92,11 @@ namespace D2Common::Drlg {
 // Returns whether the room's selected preset is a single-file type.
 BOOL __fastcall DRLGMAZE_IsPresetSingleFile(D2DrlgLevelStrc * pDrlgMap) {
     if (!pDrlgMap) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c);
       exit(-1);
     } else {
       if (!pDrlgMap->pDrlgLevelData.pTxtLvlMaze) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e);
         exit(-1);
       }
 
@@ -323,7 +323,7 @@ static D2RoomExStrc * __stdcall DRLGMAZE_PickRoomPreset(D2RoomExStrc * pRoomEx, 
         nPresetIndex = gaMazePresetLookupExt[nPresetIndex][1];
         break;
       default:
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
         exit(-1);
     }
 
@@ -667,7 +667,7 @@ static void DRLGMAZE_PlaceAct5LavaPresets(D2DrlgLevelStrc * pLevel) {
     D2RoomExStrc* pSourceRoom = pLevel->pRoomExFirst;
     int32_t nSet = 2 * (D2_SeedRoll(&pSourceRoom->sSeed) & 3);
     if (nSet >= 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 683);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 683);
       exit(-1);
     }
 
@@ -1817,7 +1817,7 @@ static void ReplaceAreas(D2DrlgLevelStrc * pLevel) {
         nRoll = 3;
       break;
       default:
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x519);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x519);
       exit(-1);
     }
 
@@ -2250,7 +2250,7 @@ static void ReplaceRooms(D2DrlgLevelStrc * pLevel) {
       return;
     }
     if (nRoll == nRollMod3) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5fc);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5fc);
       exit(-1);
     }
 
@@ -2949,22 +2949,22 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
         if (pLevel->eD2LevelId == LEVEL_A3SewersLevel1) {
           DRLGMAZE_BuildRoomGrid(5, pLevel);
           if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c5, 0x2df, -1)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x849);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x849);
             exit(-1);
           }
 
           if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c6, 0x2e0, -1)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84a);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84a);
             exit(-1);
           }
 
           if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2c9, 0x2e1, -1)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84b);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84b);
             exit(-1);
           }
 
           if (!DRLGMAZE_ReplaceRoomPreset(pLevel, 0x2ca, 0x2e2, -1)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84c);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x84c);
             exit(-1);
           }
 
@@ -2983,7 +2983,7 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
         switch (pLevel->eD2LevelId) {
           case LEVEL_FrozenRiver:
             if (!pLevel->pRoomExFirst) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x85e);
+              Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x85e);
               exit(-1);
             }
 
@@ -3015,7 +3015,7 @@ void __fastcall DRLGMAZE_GenerateLevel(D2DrlgLevelStrc * pLevel) {
         DRLGMAZE_PlaceAct5LavaPresets(pLevel);
         break;
       default:
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x883);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (char*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x883);
         exit(-1);
     }
 

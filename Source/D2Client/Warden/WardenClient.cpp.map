@@ -136,7 +136,7 @@
       "calledFunctions": [
         "WARDEN_VerifyModuleSignature",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SMemCopy",
         "SMemAlloc",

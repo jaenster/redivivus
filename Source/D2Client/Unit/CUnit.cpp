@@ -262,7 +262,7 @@ static D2_INLINE D2UnitStrc * __stdcall FindUnit(D2UnitStrc * * ppUnitHashTable,
       return pCurUnit;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
     exit(-1);
 }
 
@@ -292,7 +292,7 @@ D2UnitStrc * __fastcall MISSILE_GetOwnerUnit(D2UnitStrc * pUnit) {
     D2UnitStrc* pOwnerUnit;
     eD2UnitType eOwnerType;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     }
     if (FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit)) {
@@ -319,7 +319,7 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
     return p->eUnitFlags >> 21 & 1;
 }
 
-// Inserts pUnit into the appropriate global unit hash table (server-side or client-side, selected by UNITFLAG bit 0x21). Computes bucket from nUnitGUID &amp; 0x7f and inserts in ascending GUID order. Halts (ERROR_UnrecoverableInternalError_Halt) if the unit already exists in the table. Returns 1 on successful insert, 0 if the unit was already present (duplicate path).
+// Inserts pUnit into the appropriate global unit hash table (server-side or client-side, selected by UNITFLAG bit 0x21). Computes bucket from nUnitGUID &amp; 0x7f and inserts in ascending GUID order. Halts (UnrecoverableInternalErrorHalt) if the unit already exists in the table. Returns 1 on successful insert, 0 if the unit was already present (duplicate path).
 static uint32_t InsertIntoHashTable(D2UnitStrc * pUnit) {
     if (FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
       if (FindUnit(ClientSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit))) {
@@ -327,7 +327,7 @@ static uint32_t InsertIntoHashTable(D2UnitStrc * pUnit) {
       }
 
       if (FindUnit(ClientSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit))) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9c);
         exit(-1);
       }
     } else {
@@ -336,7 +336,7 @@ static uint32_t InsertIntoHashTable(D2UnitStrc * pUnit) {
       }
 
       if (FindUnit(ServerSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit))) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
         exit(-1);
       }
     }
@@ -430,7 +430,7 @@ D2GfxInfoStrc * __fastcall GetGfxInfo(D2UnitStrc * pUnit) {
 
 void __fastcall SetGfxSequenceData(D2UnitStrc * pUnit, DWORD dwCofDataFlags) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x563);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x563);
       exit(-1);
     }
 
@@ -440,7 +440,7 @@ void __fastcall SetGfxSequenceData(D2UnitStrc * pUnit, DWORD dwCofDataFlags) {
 int32_t __fastcall GetGfxSequenceData(D2UnitStrc * pUnit) {
     int32_t nLine;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56c);
       exit(-1);
     }
 
@@ -450,7 +450,7 @@ int32_t __fastcall GetGfxSequenceData(D2UnitStrc * pUnit) {
 
 void __fastcall SetPalShiftIndex(D2UnitStrc * pUnit, int32_t nPalShiftIndex) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x575);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x575);
       exit(-1);
     }
 
@@ -460,7 +460,7 @@ void __fastcall SetPalShiftIndex(D2UnitStrc * pUnit, int32_t nPalShiftIndex) {
 int32_t __fastcall GetPalShiftIndex(D2UnitStrc * pUnit) {
     int32_t nLine;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57e);
       exit(-1);
     }
 
@@ -476,7 +476,7 @@ BOOL __fastcall WARP_IsPointInClickArea(D2UnitStrc * pUnit, int32_t nClickX, int
     int nPosY;
     int32_t nPosX;
     if (UnitGetType(pUnit) != UNIT_WARP) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58b);
       exit(-1);
     }
 
@@ -521,7 +521,7 @@ static uint32_t __stdcall CUNIT_CalculateSpriteBounds(D2UnitStrc * pUnit, uint32
         DC6Block* pDC6Block = sGfxData.pDC6Block;
         if (pDC6Block) {
           if (nFrame > sGfxData.nFrameCount) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5df);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5df);
             exit(-1);
           }
 
@@ -667,7 +667,7 @@ uint32_t __fastcall IsSelected(D2UnitStrc * pUnit) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 BOOL __fastcall CUNIT_IsPlayerOrMonster(D2UnitStrc * pUnit) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x793);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x793);
       exit(-1);
     }
     if (UnitGetType(pUnit) != UNIT_PLAYER && UnitGetType(pUnit) != UNIT_MONSTER) {
@@ -689,7 +689,7 @@ void __fastcall FacePlayer(D2UnitStrc * pUnit) {
     D2UnitStrc* pPlayer = pPlayerUnit;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f3);
       exit(-1);
     }
 
@@ -719,7 +719,7 @@ void __fastcall CLIENT_TurnPlayerToFaceUnit(D2UnitStrc * pUnit) {
 
     D2DynamicPathStrc* pDynamicPath = pPlayer->pPath.pDynamicPath;
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x802);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x802);
       exit(-1);
     }
 
@@ -849,7 +849,7 @@ void __stdcall UpdateObjectAutoLightOnPeriodChange() {
       while (pObject) {
         D2UnitStrc* const pNextObject = pObject->pListNext;
         if (UnitGetType(pObject) != UNIT_OBJECT) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88c);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x88c);
           exit(-1);
         }
 
@@ -864,7 +864,7 @@ void __stdcall UpdateObjectAutoLightOnPeriodChange() {
       while (pObject) {
         D2UnitStrc* const pNextObject = pObject->pListNext;
         if (UnitGetType(pObject) != UNIT_OBJECT) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x896);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x896);
           exit(-1);
         }
 
@@ -877,7 +877,7 @@ void __stdcall UpdateObjectAutoLightOnPeriodChange() {
 // 1.14d mac: 000ffcf0
 D2ServerCmdStrc * __fastcall GetServerCmd(D2UnitStrc * pUnit) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8a5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8a5);
       exit(-1);
     }
 
@@ -887,7 +887,7 @@ D2ServerCmdStrc * __fastcall GetServerCmd(D2UnitStrc * pUnit) {
 // 1.14d mac: 000ffd31
 void __fastcall SetServerCmd(D2UnitStrc * pUnit, D2ServerCmdStrc * pServerCmd) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8af);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8af);
       exit(-1);
     }
 
@@ -988,7 +988,7 @@ int32_t __fastcall IsAlive(D2UnitStrc * pUnit) {
 D2UnitStrc * __fastcall GetConfirmedTargetUnit(D2UnitStrc * pUnit) {
     Path::ConfirmTarget(pUnit);
     if (!pUnit->pPath.pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x946);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x946);
       exit(-1);
     }
 
@@ -1010,7 +1010,7 @@ void __fastcall FreeLightMap(D2UnitStrc * pUnit) {
 // 1.14d mac: 000fff40
 void __fastcall CUNIT_IterateServerUnitsWithCallback(fnUnitIterCallback pfnCallback) {
     if (!pfnCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x961);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x961);
       exit(-1);
     }
 
@@ -1020,7 +1020,7 @@ void __fastcall CUNIT_IterateServerUnitsWithCallback(fnUnitIterCallback pfnCallb
 // 1.14d mac: 000fffaa
 void __fastcall CUNIT_IterateMissilesWithCallback(fnUnitIterCallback pfnCallback) {
     if (!pfnCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x96c);
       exit(-1);
     }
 
@@ -1030,7 +1030,7 @@ void __fastcall CUNIT_IterateMissilesWithCallback(fnUnitIterCallback pfnCallback
 // 1.14d mac: 00100014
 void __fastcall CUNIT_IterateItemsWithCallback(fnUnitIterCallback pfnCallback) {
     if (!pfnCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x977);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x977);
       exit(-1);
     }
 
@@ -1073,7 +1073,7 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
     D2RoomStrc** pAdjacentRooms;
     uint32_t nAdjacentCount;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99d);
       exit(-1);
     }
 
@@ -1124,7 +1124,7 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
       }
       case UNIT_MONSTER: {
         uint16_t* pwszName = Player::PLAYER_GetMonsterOwnerId(pUnit);
-        if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszName)) {
+        if (!D2Lang::Unicode::UNISYS::strlen(pwszName)) {
           return D2Lang::StrTable::strtable::GetLocaleString(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit))->NameStr);
         }
 
@@ -1146,7 +1146,7 @@ uint16_t * __fastcall GetName(D2UnitStrc * pUnit) {
 // 1.14d mac: 00100295
 uint32_t __fastcall DecrementGfxTimer(D2UnitStrc * pUnit) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa19);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa19);
       exit(-1);
     }
     if (!pUnit->pGfxDataCopy) {
@@ -1161,7 +1161,7 @@ uint32_t __fastcall DecrementGfxTimer(D2UnitStrc * pUnit) {
 // 1.14d mac: 001002f5
 void __fastcall CUNIT_SetUnitFlag3(D2UnitStrc * pUnit) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa34);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa34);
       exit(-1);
     }
 
@@ -1172,7 +1172,7 @@ void __fastcall CUNIT_SetUnitFlag3(D2UnitStrc * pUnit) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 uint32_t __fastcall CUNIT_GetStartLight(D2UnitStrc * pUnit) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3f);
       exit(-1);
     }
 
@@ -1182,7 +1182,7 @@ uint32_t __fastcall CUNIT_GetStartLight(D2UnitStrc * pUnit) {
 // 1.14d mac: 00100339
 void __fastcall SetLightRadius(D2UnitStrc * pUnit, int32_t nLightRadiusX) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa4a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa4a);
       exit(-1);
     }
 
@@ -1199,7 +1199,7 @@ static uint32_t __stdcall CUNIT_IsItemInUnitInventory(D2UnitStrc * pExcludeUnit,
       for (pInvSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pContainerUnit->pInventory); pInvSlotItem; pInvSlotItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInvSlotItem)) {
         pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvSlotItem);
         if (!pCarriedItem) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5b);
           exit(-1);
         }
         if (pCarriedItem == pUnit) {
@@ -1349,7 +1349,7 @@ uint32_t __fastcall SKILL_IsTargetAlliedUnit(D2UnitStrc * pUnit, D2UnitStrc * pT
 // 1.14d mac: 000fe176
 void __fastcall CLIENT_SyncPathFromServer(D2UnitStrc * pUnit) {
     if (eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbaa);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xbaa);
       exit(-1);
     }
 
@@ -1554,7 +1554,7 @@ D2RoomStrc * __fastcall FindRoom(int32_t nX, int32_t nY) {
       pRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY);
       if (!pRoom) {
         Storm::Source::SSTR::SStrPrintf(szErrorMsg, 0x200, "Unable to find room for unit...  hControlUnit:%8x  hUnitRoom:%8x  ghAct:%8x  nX:%d  nY:%d", (uint32_t)(uintptr_t)pControlUnit, (uint32_t)(uintptr_t)pUnitRoom, (uint32_t)(uintptr_t)GAME::Game::sgpDrlgAct, nX, nY);
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13c);
         exit(-1);
       }
     }
@@ -1584,12 +1584,12 @@ void __fastcall CLIENT_TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, in
     D2RoomStrc* pRoom = FindRoom(nX, nY);
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x166);
       exit(-1);
     } else {
       uint8_t bVar1;
       if (!(!nXSaved || !nY || pRoom)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x168);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x168);
         exit(-1);
       }
       if (pUnit->eUnitFlags & UNITFLAG_ISDEAD) {
@@ -1629,7 +1629,7 @@ void __fastcall CLIENT_TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, in
           if (!pSkill || (pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill) , !pSkillsTxt) || !(pSkillsTxt->aFlagBytes[4] & (uint8_t)Fog::BitBuffer::gadwBitMasks[6])) {
             if (bWarpFade) {
               if (UnitGetType(pUnit) != UNIT_PLAYER) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17d);
+                Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17d);
                 exit(-1);
               }
 
@@ -1678,7 +1678,7 @@ void __fastcall CLIENT_TeleportUnitToPosition(D2UnitStrc * pUnit, int32_t nX, in
         D2Common::Collision::GetFreeCoordinates_WithNeighboorRooms(pRoom, &ptFreePos, nLine, 0x1c09, 1);
         nLine = D2Common::PATH::Path::PATH_GetCollisionTypeAt(pDynamicPathCast, pUnit, pRoom, ptFreePos.x, ptFreePos.y);
         if (!nLine) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a9);
           exit(-1);
         }
       }
@@ -1929,7 +1929,7 @@ void __stdcall CLIENT_UpdateUnitGfxState() {
 void __fastcall FaceTarget(D2UnitStrc * pUnit, int32_t bImmediate) {
     Path::ConfirmTarget(pUnit);
     if (!pUnit->pPath.pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x946);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x946);
       exit(-1);
     }
 
@@ -1940,7 +1940,7 @@ void __fastcall FaceTarget(D2UnitStrc * pUnit, int32_t bImmediate) {
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e2);
       exit(-1);
     }
 
@@ -2110,7 +2110,7 @@ static D2UnitStrc * FinalizeCreation(D2UnitStrc * pUnit) {
     if (!InsertIntoHashTable(pUnit)) {
       D2UnitStrc* pExisting = FindUnit(ServerSideUnitHashTables[UnitGetType(pUnit)], UnitGetId(pUnit) & 0x7f, UnitGetType(pUnit), UnitGetId(pUnit));
       if (pExisting == pUnit) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
         exit(-1);
       }
       if (pExisting) {
@@ -2173,7 +2173,7 @@ static D2UnitStrc * __stdcall InitCommonData(D2UnitStrc * pUnit, int32_t nUnitGU
         Player::JoinRoomSetup(pUnit, pRoom, nX, nY);
         break;
       case UNIT_MONSTER:
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
         exit(-1);
       case UNIT_OBJECT:
         D2Common::Units::AllocStaticPath(pUnit);
@@ -2596,7 +2596,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
     switch (eUnitType) {
       case UNIT_OBJECT:
         if (!pObjectTxt) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x741);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x741);
           exit(-1);
         }
         if (pObjectTxt->IsDoor) {
@@ -2666,7 +2666,7 @@ static D2_FORCEINLINE D2UnitStrc * UNITS_FindClientSideUnitInline(int32_t nUnitG
     }
 
     if (UnitGetType(pCurUnit) != eUnitType) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
       exit(-1);
     }
 
@@ -2677,7 +2677,7 @@ static D2_FORCEINLINE D2UnitStrc * UNITS_FindClientSideUnitInline(int32_t nUnitG
 // 1.14d mac: 0010037c
 void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa80);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa80);
       exit(-1);
     }
 
@@ -2699,14 +2699,14 @@ void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
         if (bRemove) {
           ITEM_RemoveItemStatsFromOwner(pItem, pUnit, 0, 0);
           if (!D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa92);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa92);
             exit(-1);
           }
 
           RemoveObjectFromServerObjectTable(UnitGetId(pItem), UnitGetType(pItem));
         } else {
           if (!D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa96);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa96);
             exit(-1);
           }
         }

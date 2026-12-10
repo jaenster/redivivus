@@ -28,7 +28,7 @@
         "InitUmods",
         "FreeUnitFindData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -213,7 +213,7 @@
         "UNITS_GetRoom",
         "FindUnitInNeighboredRooms",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "GetXPos",
@@ -334,7 +334,7 @@
       "calledFunctions": [
         "AI_UberTristram_CheckDeathAndDropLoot",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_RewardItemToDrop",
         "ITEMMODE_RechargeItem"

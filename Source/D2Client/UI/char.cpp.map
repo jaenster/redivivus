@@ -98,10 +98,10 @@
         "SELECT_GetConstant13_Y",
         "TXT_MonStats_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "D2WINFONT_DrawTextWithBackgroundRect"
       ],
       "usedTypes": [
@@ -170,7 +170,7 @@
         "GetPlayerUnit_UI",
         "GetDificulity",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SELECT_GetConstant13_X",
         "memset",
@@ -213,7 +213,7 @@
         "STATSEX_GetCurrentStat",
         "GetDificulity",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SELECT_GetConstant13_Y",
         "memset",
@@ -243,7 +243,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_AppendColorCodeToString",
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "WCHAR",
@@ -403,7 +403,7 @@
       "calledFunctions": [
         "UI_PrecomputeStatDescriptionWidths",
         "GetLocaleString",
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "WCHAR",
@@ -444,9 +444,9 @@
         "GetLocaleString",
         "DRAW_text",
         "SELECT_GetConstant13_X",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -496,9 +496,9 @@
         "SetAndReturnLastFont",
         "DRAW_text0",
         "DRAW_text",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "WSTRING_PutWideCharIntoBuffer",
-        "STRING_GetWideStringLength",
+        "win2Unicode",
+        "strncpy",
+        "strlen",
         "DRAW_UI_STAT_Damage",
         "SKILLDESC_GetSkillBonusText",
         "UI_GetStatValueForDisplay",
@@ -507,9 +507,9 @@
         "DRAW_UI_StatWindow_III",
         "GetBuySellBtnDC6",
         "GetPlayerRosterName",
-        "UTF8_GetStringLength",
+        "Utf8GetStringLength",
         "STATSEX_GetCurrentStat",
-        "STRTABLE_FormatNumber",
+        "FormatNumber",
         "GetClassId",
         "TXT_Experience_GetMaxLevel",
         "TXT_Experience_GetLineLevel",
@@ -518,7 +518,7 @@
         "INVENTORY_GetEquippedShield",
         "UNIT_GetUnitState",
         "STATES_HasArmRedFlagState",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "GetDificulity",
         "GetDifficultyLevels",
         "STATES_HasRfBlueFlagState",

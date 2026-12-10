@@ -20,7 +20,7 @@
         "SMsgRegisterKeyDown",
         "SMsgRegisterMessage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -63,7 +63,7 @@
         "SMsgUnregisterKeyDown",
         "SMsgUnregisterMessage",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -104,7 +104,7 @@
         "D2WIN_RegisterWindowHandlerArray",
         "D2WIN_RegisterWindowHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -141,7 +141,7 @@
         "D2WIN_UnregisterWindowHandlerArray",
         "D2WIN_UnregisterWindowHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -176,7 +176,7 @@
       "namespace": "D2Win::Forms",
       "calledFunctions": [
         "D2WINLIST_AddListItemFromCharName",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "D2WINLIST_AddListItem"
       ],
       "usedTypes": [
@@ -231,7 +231,7 @@
       "calledFunctions": [
         "PROGRESSBAR_SetProgress",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

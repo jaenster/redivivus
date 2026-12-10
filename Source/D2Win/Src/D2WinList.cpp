@@ -54,7 +54,7 @@ namespace D2Win::Src::D2WinList {
 BOOL __fastcall FORMS_DestroyD2WinList(::D2WinList * pList) {
     D2WinListEntry* pNextEntry;
     if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
       exit(-1);
     }
 
@@ -75,7 +75,7 @@ void __fastcall D2WINLIST_AddListItem(::D2WinList * pList, uint16_t * wszText, f
     int32_t nLine;
     D2WinListEntry* pTailEntry;
     if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa1);
       exit(-1);
     }
 
@@ -83,13 +83,13 @@ void __fastcall D2WINLIST_AddListItem(::D2WinList * pList, uint16_t * wszText, f
       D2WinListEntry* pNewEntry;
       D2WinFont::SetAndReturnLastFont(pList->sEntriesControl.nFontId);
       pNewEntry = D2_NEW_AT(D2WinListEntry, ".\\Src\\D2WinList.cpp", 0xa5);
-      nLine = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+      nLine = D2Lang::Unicode::UNISYS::strlen(wszText);
       if (!(nLine < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewEntry->wszText, wszText);
+      D2Lang::Unicode::UNISYS::strcpy(pNewEntry->wszText, wszText);
       D2WinFont::TEXT_CalcTextDimensions(wszText, &pTextWidth, &nTextHeight);
       pTextWidth += 8;
       if (pTextWidth > pList->sEntriesControl.nMaxTextWidth) {
@@ -138,7 +138,7 @@ void __fastcall D2WINLIST_AddListItem(::D2WinList * pList, uint16_t * wszText, f
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall D2WINLIST_GetSelectedIndex(::D2WinList * pList) {
     if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
       exit(-1);
     }
 
@@ -164,7 +164,7 @@ int __fastcall D2WINLIST_GetSelectedIndex(::D2WinList * pList) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 D2WinListEntry * __fastcall D2WINLIST_GetEntryByIndex(::D2WinList * pList, int nIndex) {
     if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
       exit(-1);
     }
 
@@ -190,7 +190,7 @@ D2WinListEntry * __fastcall D2WINLIST_GetEntryByIndex(::D2WinList * pList, int n
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 int __fastcall D2WINLIST_GetItemCount(::D2WinList * pList) {
     if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
       exit(-1);
     }
 
@@ -201,7 +201,7 @@ int __fastcall D2WINLIST_GetItemCount(::D2WinList * pList) {
 void __stdcall D2WINLIST_LoadPentSpinCursor() {
     char szPentSpinCursorPath[260];
     if (gpPentSpinCursorDC6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
       exit(-1);
     }
 
@@ -218,7 +218,7 @@ void __stdcall D2WINLIST_FreePentSpinCursor() {
 // 1.14d mac: 00049a45 D2Win::Src::D2WinList::Draw
 BOOL __fastcall Draw(::D2WinList * pList) {
     if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x119);
       exit(-1);
     }
 
@@ -277,7 +277,7 @@ BOOL __stdcall Push(D2ControlMsg * pControlMsg) {
     D2WinListEntry* pEntry;
     ::D2WinList* pList = (::D2WinList*)pControlMsg->pControl;
     if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x154);
       exit(-1);
     }
 
@@ -312,7 +312,7 @@ BOOL __stdcall ListCheck(D2ControlMsg * pList) {
     BOOL bCallbackResult;
     ::D2WinList* pControl = (::D2WinList*)pList->pControl;
     if (pControl->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x179);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x179);
       exit(-1);
     }
 
@@ -333,7 +333,7 @@ BOOL __stdcall ListCheck(D2ControlMsg * pList) {
 BOOL __stdcall Key(D2ControlMsg * pControlMsg) {
     ::D2WinList* pList = (::D2WinList*)pControlMsg->pControl;
     if (pList->sControl.neD2FormType != FORM_List) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 399);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 399);
       exit(-1);
     }
     if (pControlMsg->uMsg == 0x102) {
@@ -480,11 +480,11 @@ static_assert(sizeof(void*) != 4 || sizeof(D2WinListItemDefStrc) == 0x10, "list 
     for (const D2WinListItemDefStrc* pItemDef = (const D2WinListItemDefStrc*)pnItemArray; pItemDef->nStringId; ++pItemDef) {
       D2WinListEntry* pNewEntry = D2_NEW_AT(D2WinListEntry, ".\\Src\\D2WinList.cpp", 0x56);
       uint16_t* wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)pItemDef->nStringId);
-      if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLocaleStr) >= 0x100) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58);
+      if (D2Lang::Unicode::UNISYS::strlen(wszLocaleStr) >= 0x100) {
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x58);
         exit(-1);
       }
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewEntry->wszText, wszLocaleStr);
+      D2Lang::Unicode::UNISYS::strcpy(pNewEntry->wszText, wszLocaleStr);
 
       int nTextWidth;
       int nTextHeight;

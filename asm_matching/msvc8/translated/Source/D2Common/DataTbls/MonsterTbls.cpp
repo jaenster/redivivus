@@ -449,7 +449,7 @@ void __fastcall TXT_AllocTxt_monstats(D2PoolManagerStrc * pMemory) {
       {"SplClientEnd", FIELDTYPE_CHAR, 0, 0x1a7, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTable.pTxtMonStatsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x209);
+    sgtDataTable.pTxtMonStatsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x209);
     sgtDataTable.pTxtMonStats = (D2MonStatsTxt*)DataTbls::CompileTxt(pMemory, "monstats", monstats, &sgtDataTable.nTxtMonStatsSize, 0x1a8);
 #if !defined(_WIN32) && D2_OS_MAC
     {
@@ -459,7 +459,7 @@ void __fastcall TXT_AllocTxt_monstats(D2PoolManagerStrc * pMemory) {
     }
 #endif
     if (sgtDataTable.nTxtMonStatsSize >= 0x7fff) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21c);
       exit(-1);
     }
 
@@ -608,7 +608,7 @@ BOOL __stdcall MONSTER_CalculateLevelScaledStats(int32_t nMonStatsId, int32_t bI
 void Unreferenced_00653d30() {
     if (sgtDataTable.pTxtMonStats) {
       DataTbls::UnloadBin(sgtDataTable.pTxtMonStats);
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonStatsLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonStatsLink);
     }
 
     sgtDataTable.pTxtMonStats = 0;
@@ -616,7 +616,7 @@ void Unreferenced_00653d30() {
 
 void __stdcall MONSTER_SetVelocityByIndex(int32_t nMonStatsId, int16_t nVelocity) {
     if (!sgtDataTable.pTxtMonStats) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ef);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ef);
       exit(-1);
     }
     if (!(nMonStatsId >= 0 && nMonStatsId < sgtDataTable.nTxtMonStatsSize)) {
@@ -764,7 +764,7 @@ uint16_t * __fastcall MONSTER_GetRandomUniqueAppelation(D2UnitStrc * pUnit) {
 
 // 1.14d mac: 001481fd
 D2ParsedTreasureClassStrc * __fastcall TC_ExtendTreasureClassSize(char * szText) {
-    Fog::Src::Excel::FOG_ParseStringField(sgtDataTable.pTxtMonsterTblsLink, szText);
+    Fog::Src::Excel::ParseStringField(sgtDataTable.pTxtMonsterTblsLink, szText);
     uint32_t nAllocMask = sgtDataTable.nParsedTreasureClassSize % 16;
     if (!nAllocMask) {
       sgtDataTable.pParsedTreasureClass = (D2ParsedTreasureClassStrc*)D2_REALLOC_POOL_AT(nullptr, sgtDataTable.pParsedTreasureClass, (sgtDataTable.nParsedTreasureClassSize + 0x10) * sizeof(D2ParsedTreasureClassStrc), ".\\DATATBLS\\MonsterTbls.cpp", 0x3a2);
@@ -889,7 +889,7 @@ void __stdcall TC_GenerateAutoItemTypeTreasureClasses() {
           *(uint16_t*)(char*)&gnAutoItemTypeTCCount = (short int)gnAutoItemTypeTCCount + 1;
           nLevelStep = 3;
           do {
-            nTCLinkIdx = Fog::Src::Excel::FOG_GetTxtLinkRecord(sgtDataTable.pTxtItemTypesLink, nRecordId, szTCLinkCode);
+            nTCLinkIdx = Fog::Src::Excel::GetTxtLinkRecord(sgtDataTable.pTxtItemTypesLink, nRecordId, szTCLinkCode);
             if (nTCLinkIdx) {
               Storm::Source::SSTR::SStrPrintf(szTCName, 0x20, "%s%d", szTCLinkCode, nLevelStep);
               pNewTC = TC_ExtendTreasureClassSize(szTCName);
@@ -1179,7 +1179,7 @@ void __stdcall TXT_AllocTxt_TreasureClassEx(D2PoolManagerStrc * pMemory) {
 
 // 1.14d mac: 00149081
 void __stdcall FreeParsedTC() {
-    Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonsterTblsLink);
+    Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonsterTblsLink);
     for (int nIdx = 0; nIdx < sgtDataTable.nParsedTreasureClassSize; nIdx++) {
       if ((void*)sgtDataTable.pParsedTreasureClass[nIdx].pEntries) {
         D2_FREE_POOL_AT(nullptr, (void*)sgtDataTable.pParsedTreasureClass[nIdx].pEntries, ".\\DATATBLS\\MonsterTbls.cpp", 0x643);
@@ -1235,7 +1235,7 @@ D2ParsedTreasureClassStrc * __stdcall DATATBLS_GetChestTreasureClass(int32_t nDi
 // Body is only the halt at line 1710.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall MONSTERTBLS_Unused_HaltLine1710() {
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6ae);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6ae);
     exit(-1);
 }
 
@@ -1276,11 +1276,11 @@ D2MonItemPercentTxt * __stdcall DATATBLS_GetMonItemPercentTxtRecord(int32_t nRec
       return nullptr;
     }
     if (!pMonItemPercentTxt) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dc);
       exit(-1);
     } else {
       if (!(pMonItemPercentTxt + nRecordId)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6dd);
         exit(-1);
       }
 
@@ -1311,7 +1311,7 @@ void __fastcall TXT_AllocTxt_monumod(D2PoolManagerStrc * pMemory) {
       {"constants", FIELDTYPE_INT, 0, 0x1c, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTable.pTxtMonUmodLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x6ff);
+    sgtDataTable.pTxtMonUmodLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x6ff);
     sgtDataTable.pTxtMonUmod = (D2MonUModTxt*)DataTbls::CompileTxt(pMemory, "monumod", monumod, &sgtDataTable.nTxtMonUmodSize, 0x20);
     if (0x100 >= sgtDataTable.nTxtMonUmodSize) {
       return;
@@ -1323,7 +1323,7 @@ void __fastcall TXT_AllocTxt_monumod(D2PoolManagerStrc * pMemory) {
 // 1.14d mac: 001492bf
 void Unreferenced_006552a0() {
     if (sgtDataTable.pTxtMonUmodLink) {
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonUmodLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonUmodLink);
       sgtDataTable.pTxtMonUmodLink = 0;
     }
     if (sgtDataTable.pTxtMonUmod) {
@@ -1360,7 +1360,7 @@ void __fastcall TXT_AllocTxt_superuniques(D2PoolManagerStrc * pMemory) {
       {"TC(H)", FIELDTYPE_NAME_SHORT, 0, 0x30, &sgtDataTable.pTxtMonsterTblsLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTable.pTxtSuperUniquesLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x744);
+    sgtDataTable.pTxtSuperUniquesLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x744);
     sgtDataTable.pTxtSuperUniques = (D2SuperUniquesTxt*)DataTbls::CompileTxt(pMemory, "superuniques", superuniques, &sgtDataTable.nTxtSuperUniquesSize, 0x34);
     if (sgtDataTable.nTxtSuperUniquesSize >= 0x200) {
       sgtDataTable.nTxtSuperUniquesSize = 0x200;
@@ -1379,7 +1379,7 @@ void __fastcall TXT_AllocTxt_superuniques(D2PoolManagerStrc * pMemory) {
 
     for (int i = 0; i < (int)(sizeof(sgtDataTable.aTxtSuperUniquesHardcoded) / sizeof(sgtDataTable.aTxtSuperUniquesHardcoded[0])); i++) {
       if ((uint16_t)sgtDataTable.aTxtSuperUniquesHardcoded[i] == 0xffff) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x782);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x782);
         exit(-1);
       }
     }
@@ -1388,7 +1388,7 @@ void __fastcall TXT_AllocTxt_superuniques(D2PoolManagerStrc * pMemory) {
 // 1.14d mac: 001494bf
 void Unreferenced_006556a0() {
     if (sgtDataTable.pTxtSuperUniquesLink) {
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtSuperUniquesLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtSuperUniquesLink);
     }
     if (sgtDataTable.pTxtSuperUniques) {
       DataTbls::UnloadBin(sgtDataTable.pTxtSuperUniques);
@@ -1496,19 +1496,19 @@ void __fastcall TXT_AllocTxt_hireling(D2PoolManagerStrc * pMemory) {
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     for (int nCounter = 0; nCounter < sgtDataTable.nTxtHirelingSize; nCounter++) {
       uint16_t* pwStrLookup = 0;
-      sgtDataTable.pTxtHireling[nCounter].nNameFirst = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)sgtDataTable.pTxtHireling[nCounter].namefirst, &pwStrLookup);
-      sgtDataTable.pTxtHireling[nCounter].nNameLast = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)sgtDataTable.pTxtHireling[nCounter].namelast, &pwStrLookup);
+      sgtDataTable.pTxtHireling[nCounter].nNameFirst = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTable.pTxtHireling[nCounter].namefirst, &pwStrLookup);
+      sgtDataTable.pTxtHireling[nCounter].nNameLast = D2Lang::StrTable::strtable::FindString((uint8_t*)sgtDataTable.pTxtHireling[nCounter].namelast, &pwStrLookup);
       if (bIsExpansion) {
         if (sgtDataTable.pTxtHireling[nCounter].nNameFirst <= 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x816);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x816);
           exit(-1);
         }
         if (sgtDataTable.pTxtHireling[nCounter].nNameLast <= sgtDataTable.pTxtHireling[nCounter].nNameFirst) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x817);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x817);
           exit(-1);
         }
         if (sgtDataTable.pTxtHireling[nCounter].id >= 0x100) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x818);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x818);
           exit(-1);
         }
       }
@@ -1735,7 +1735,7 @@ void __fastcall TXT_AllocTxt_monsounds(D2PoolManagerStrc * pMemory) {
       {"CvtTgt3", FIELDTYPE_CODE_CHAR, 0, 0x8d, &sgtDataTable.pTxtMonModeLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTable.pTxtMonSoundsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x96f);
+    sgtDataTable.pTxtMonSoundsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x96f);
     sgtDataTable.pTxtMonSounds = (D2MonSoundsTxt*)DataTbls::CompileTxt(pMemory, "monsounds", monsounds, &sgtDataTable.nTxtMonSoundsSize, 0x94);
 }
 
@@ -1746,7 +1746,7 @@ void __stdcall DATATBLS_UnloadMonSoundsTxt() {
     }
 
     DataTbls::UnloadBin(sgtDataTable.pTxtMonSounds);
-    Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonSoundsLink);
+    Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonSoundsLink);
     sgtDataTable.nTxtMonSoundsSize = 0;
 }
 
@@ -1964,7 +1964,7 @@ void __fastcall TXT_AllocTxt_monstats2(D2PoolManagerStrc * pMemory) {
       {"ResurrectSkill", FIELDTYPE_NAME_SHORT, 0, 0x10c, &sgtDataTable.pTxtSkillsLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTable.pTxtMonStats2Link = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xa91);
+    sgtDataTable.pTxtMonStats2Link = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xa91);
     sgtDataTable.pTxtMonStatsEx = (D2MonStats2Txt*)DataTbls::CompileTxt(pMemory, "monstats2", monstats2, &sgtDataTable.nTxtMonStatsExSize, 0x134);
 }
 
@@ -1975,7 +1975,7 @@ void Unreferenced_00658440() {
     }
 
     DataTbls::UnloadBin(sgtDataTable.pTxtMonStatsEx);
-    Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonStats2Link);
+    Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonStats2Link);
 }
 
 // Breadth-first traversal of the monstypes.txt equiv1/equiv2/equiv3 parent-type hierarchy to test whether monster type nMonTypeId belongs to type nCheckTypeId. Returns 1 if found, 0 if not found, out-of-range, or stack depth exceeds 124. Despite its name, behaves as a monster-type membership test (analogous to ITEMTBLS_CheckItemTypeRecursive but for MonType with three equiv slots).
@@ -2029,7 +2029,7 @@ void __fastcall TXT_AllocTxt_montype(D2PoolManagerStrc * pMemory) {
       {"strplur", FIELDTYPE_KEY_WORD, 0, 10, (void*)DataTbls::DATATBLS_LookupStringId},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTable.pTxtMonTypeLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xaf6);
+    sgtDataTable.pTxtMonTypeLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xaf6);
     sgtDataTable.pTxtMonType = (D2MonTypeTxt*)DataTbls::CompileTxt(pMemory, "montype", aFieldDefs, &sgtDataTable.nTxtMonTypeSize, 0xc);
     sgtDataTable.nMonTypeEquivRowDwords = (sgtDataTable.nTxtMonTypeSize + 0x1f) / 32;
     int nBitMatrixDwords = sgtDataTable.nMonTypeEquivRowDwords * sgtDataTable.nTxtMonTypeSize;
@@ -2052,13 +2052,13 @@ void __stdcall DATATBLS_UnloadMonTypeTxt() {
     }
 
     DataTbls::UnloadBin(sgtDataTable.pTxtMonType);
-    Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonTypeLink);
+    Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonTypeLink);
     D2_FREE_POOL_AT(nullptr, sgtDataTable.pTxtMonTypeUnknown, ".\\DATATBLS\\MonsterTbls.cpp", 0xb16);
     sgtDataTable.pTxtMonType = 0;
     sgtDataTable.pTxtMonTypeLink = 0;
 }
 
-// Builds the field-descriptor table for monprop.txt and compiles it into sgtDataTable.pTxtMonProp (record stride 0x138). Declares an Id link field plus 6 property groups (prop/par/chance/min/max) for each of Normal, Nightmare (N), and Hell (H) difficulties, each prop field linked via the property linker (0x96bcd8) and an Id link strc created by STRUCT_CreateTxtLinkStrc. Allocates from gTxtCompilationMemPool; sets sgtDataTable.pTxtMonPropLink and nTxtMonPropSize as side effects.
+// Builds the field-descriptor table for monprop.txt and compiles it into sgtDataTable.pTxtMonProp (record stride 0x138). Declares an Id link field plus 6 property groups (prop/par/chance/min/max) for each of Normal, Nightmare (N), and Hell (H) difficulties, each prop field linked via the property linker (0x96bcd8) and an Id link strc created by CreateTxtLinkStrc. Allocates from gTxtCompilationMemPool; sets sgtDataTable.pTxtMonPropLink and nTxtMonPropSize as side effects.
 void __fastcall TXT_AllocTxt_monprop(D2PoolManagerStrc * pMemory) {
     D2BinFieldInputStrc monprop[92] = {
       {"Id", FIELDTYPE_NAME_I_INT, 0, 0, &sgtDataTable.pTxtMonPropLink},
@@ -2154,7 +2154,7 @@ void __fastcall TXT_AllocTxt_monprop(D2PoolManagerStrc * pMemory) {
       {"max6 (H)", FIELDTYPE_INT, 0, 0x120, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTable.pTxtMonPropLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xb89);
+    sgtDataTable.pTxtMonPropLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xb89);
     sgtDataTable.pTxtMonProp = (D2MonPropTxt*)DataTbls::CompileTxt(pMemory, "monprop", monprop, &sgtDataTable.nTxtMonPropSize, 0x138);
 }
 
@@ -2162,7 +2162,7 @@ void __fastcall TXT_AllocTxt_monprop(D2PoolManagerStrc * pMemory) {
 void Unreferenced_006594d0() {
     if (sgtDataTable.pTxtMonProp) {
       DataTbls::UnloadBin(sgtDataTable.pTxtMonProp);
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonPropLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonPropLink);
     }
 
     sgtDataTable.nTxtMonPropSize = 0;
@@ -2341,7 +2341,7 @@ void __fastcall TXT_AllocTxt_sounds(D2PoolManagerStrc * pMemory) {
       {"Sound", FIELDTYPE_NAME_I_WORD, 0, 0, &sgtDataTable.pTxtSoundsLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTable.pTxtSoundsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xc99);
+    sgtDataTable.pTxtSoundsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xc99);
     sgtDataTable.pTxtSounds = (D2SoundsTxtSmall*)DataTbls::CompileTxt(pMemory, "sounds", aSoundsFields, &sgtDataTable.nTxtSoundsSize, 2);
 }
 
@@ -2352,7 +2352,7 @@ void __stdcall TXT_FreeTxt_sounds() {
     }
 
     DataTbls::UnloadBin(sgtDataTable.pTxtSounds);
-    Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtSoundsLink);
+    Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtSoundsLink);
     sgtDataTable.nTxtSoundsSize = 0;
 }
 
@@ -2368,7 +2368,7 @@ void __fastcall TXT_AllocTxt_monseq(D2PoolManagerStrc * pMemory) {
       {"event", FIELDTYPE_CHAR, 0, 5, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    sgtDataTable.pTxtMonSeqLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xcc3);
+    sgtDataTable.pTxtMonSeqLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0xcc3);
     sgtDataTable.pTxtMonSeq = (D2MonSeqTxt*)DataTbls::CompileTxt(pMemory, "monseq", monseq, &sgtDataTable.nTxtMonSeqSize, 6);
     if (sgtDataTable.nTxtMonSeqSize <= 0) {
       return;
@@ -2400,7 +2400,7 @@ void __fastcall TXT_AllocTxt_monseq(D2PoolManagerStrc * pMemory) {
 void __stdcall DATATBLS_UnloadMonSeqTxt() {
     if (sgtDataTable.pTxtMonSeq) {
       DataTbls::UnloadBin(sgtDataTable.pTxtMonSeq);
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonSeqLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonSeqLink);
       sgtDataTable.nTxtMonSeqSize = 0;
     }
     if (!sgtDataTable.pMonSeqMonsterTbls) {
@@ -2441,7 +2441,7 @@ void __fastcall TXT_AllocTxt_MonEquip(D2PoolManagerStrc * pMemory) {
     };
     sgtDataTable.pTxtMonEquip = (D2MonEquipTxt*)DataTbls::CompileTxt(pMemory, "monequip", monequip, &sgtDataTable.nTxtMonEquipSize, 0x1c);
     if (!(sgtDataTable.nTxtMonEquipSize < 0x7fff)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd1c);
       exit(-1);
     }
 
@@ -2493,7 +2493,7 @@ void __stdcall MONSTERTBLS_UnloadMonsterTxts() {
     MONSTERTBLS_FreeHirelingTxt();
     MONSTERTBLS_FreeMonPresetTxt();
     if (sgtDataTable.pTxtSuperUniquesLink) {
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtSuperUniquesLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtSuperUniquesLink);
     }
     if (sgtDataTable.pTxtSuperUniques) {
       DataTbls::UnloadBin(sgtDataTable.pTxtSuperUniques);
@@ -2502,7 +2502,7 @@ void __stdcall MONSTERTBLS_UnloadMonsterTxts() {
 
     sgtDataTable.nTxtSuperUniquesSize = 0;
     if (sgtDataTable.pTxtMonUmodLink) {
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonUmodLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonUmodLink);
       sgtDataTable.pTxtMonUmodLink = 0;
     }
     if (sgtDataTable.pTxtMonUmod) {
@@ -2513,23 +2513,23 @@ void __stdcall MONSTERTBLS_UnloadMonsterTxts() {
     sgtDataTable.nTxtMonUmodSize = 0;
     if (sgtDataTable.pTxtMonStats) {
       DataTbls::UnloadBin(sgtDataTable.pTxtMonStats);
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonStatsLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonStatsLink);
     }
 
     sgtDataTable.pTxtMonStats = 0;
     if (sgtDataTable.pTxtMonStatsEx) {
       DataTbls::UnloadBin(sgtDataTable.pTxtMonStatsEx);
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonStats2Link);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonStats2Link);
     }
     if (sgtDataTable.pTxtMonProp) {
       DataTbls::UnloadBin(sgtDataTable.pTxtMonProp);
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonPropLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonPropLink);
     }
 
     sgtDataTable.nTxtMonPropSize = 0;
     if (sgtDataTable.pTxtMonSounds) {
       DataTbls::UnloadBin(sgtDataTable.pTxtMonSounds);
-      Fog::Src::Excel::STRUCT_FreeTxtLink(sgtDataTable.pTxtMonSoundsLink);
+      Fog::Src::Excel::FreeTxtLink(sgtDataTable.pTxtMonSoundsLink);
       sgtDataTable.nTxtMonSoundsSize = 0;
     }
 
@@ -2563,7 +2563,7 @@ void __stdcall TXT_AllocParsedTreasureClassDiffActChestABC() {
 
 // 1.14d mac: 00148494
 void __stdcall TXT_AllocItemDropData(D2PoolManagerStrc * pMemory) {
-    sgtDataTable.pTxtMonsterTblsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x60e);
+    sgtDataTable.pTxtMonsterTblsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\MonsterTbls.cpp", 0x60e);
     TC_GenerateAutoItemTypeTreasureClasses();
     TXT_AllocTxt_TreasureClassEx(pMemory);
     TXT_AllocParsedTreasureClassDiffActChestABC();
@@ -2571,7 +2571,7 @@ void __stdcall TXT_AllocItemDropData(D2PoolManagerStrc * pMemory) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x616);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x616);
     exit(-1);
 }
 

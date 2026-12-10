@@ -37,7 +37,7 @@ void __fastcall TXT_LoadArenaTxt(D2PoolManagerStrc * pMemory) {
 // 1.14d mac: 0013a06d
 D2ArenaTxt * __fastcall GetArenaTxtRecord(int32_t nArenaType) {
     if (nArenaType >= 1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x41);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x41);
       exit(-1);
     }
 
@@ -63,7 +63,7 @@ static void __stdcall TXT_BuildCharTemplateLevelIndex(D2CharTemplateTxt * pCharT
       int nLevel;
       nLevel = (int)pCharTemplateTxt[i].level;
       if (nPrevLevel > nLevel) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
         exit(-1);
       }
       if (nLevel > nPrevLevel) {
@@ -174,13 +174,13 @@ void __stdcall FreeCharTemplateTxt() {
 // 1.14d mac: 0013b1d7
 D2CharTemplateTxt * __fastcall TXT_CharTemplate_GetLine(int nTemplate, int nLevelIndex) {
     if (nTemplate <= 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf5);
       exit(-1);
     } else {
       int nTemplateRow;
       nTemplateRow = sgCharTemplateLevelIndex[nLevelIndex] - 1 + nTemplate;
       if (!(nTemplateRow < nTxtCharTemplateSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
         exit(-1);
       }
 
@@ -191,13 +191,13 @@ D2CharTemplateTxt * __fastcall TXT_CharTemplate_GetLine(int nTemplate, int nLeve
 // 1.14d mac: 0013b255
 uint32_t __fastcall GetClassFromCharTemplateTxt(int32_t nTemplate, int32_t nLevel) {
     if (nTemplate <= 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf5);
       exit(-1);
     } else {
       int nRowIdx;
       nRowIdx = sgCharTemplateLevelIndex[nLevel] - 1 + nTemplate;
       if (!(nRowIdx < nTxtCharTemplateSize)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf8);
         exit(-1);
       }
 

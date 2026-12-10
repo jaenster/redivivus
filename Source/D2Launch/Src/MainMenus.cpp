@@ -4620,7 +4620,7 @@ void __stdcall Unreferenced_0042f370() {
 // 1.14d mac: 002c42a3
 D2ControlStrc * __fastcall FORMS_CreateAnyFormFromList(int32_t nFormIndex) {
     if (FORMS_nListCount >= 0x40) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
       exit(-1);
     }
 
@@ -4652,7 +4652,7 @@ void __stdcall FORMS_DestroyList() {
 // 1.14d mac: 002c4355
 D2ControlStrc * __fastcall FORMS_CreateAnyFormFromListExEx(int32_t nFormIndex) {
     if (FORMS_nListExExCount >= 0x40) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x627);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x627);
       exit(-1);
     }
 
@@ -4710,7 +4710,7 @@ void __fastcall MAINMENU_CreateMessageBox(uint16_t * wszText1, uint16_t * wszTex
     ::D2WinTextBox* pTextBox;
     int32_t nLine;
     if (!nButton1LabelId) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x746);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x746);
       exit(-1);
     }
 
@@ -4981,7 +4981,7 @@ void __stdcall UIMENU_MainScreenBeforeMenu() {
       Storm::Source::SSTR::SStrCopy(szFound + Storm::Source::SSTR::SStrLen("2000 - 2016"), szTempBuffer, 0x7fffffff);
     }
 
-    D2Lang::UTF8_ConvertToWideChar(wszWideBuffer, szUTF8Buffer, 0x200);
+    D2Lang::toUnicode(wszWideBuffer, szUTF8Buffer, 0x200);
     D2Win::Src::D2WinTextBox::SetText(pTextControl, wszWideBuffer, 4, false, 0);
     D2Win::Src::D2WinTextBox::SetText(pTextControl, D2Lang::StrTable::strtable::GetLocaleString(0x13f1), 4, false, 0);
     D2Win::Src::D2WinMain::D2WINMAIN_SetCursorVisible(0);
@@ -5008,13 +5008,13 @@ static inline BOOL __fastcall MAINMENU_CheckFileExists(char * szFileName) {
 
 static void MAINMENU_GetLocalizedFilePath(char * szOutPath, char * szPathFormat, char * szResolution) {
     char szLangAbbrev[4];
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 0);
+    D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 0);
     sprintf(szOutPath, szPathFormat, "DATA\\LOCAL", szLangAbbrev, szResolution);
     if (MAINMENU_CheckFileExists(szOutPath)) {
       return;
     }
 
-    uint32_t nLanguageCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    uint32_t nLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (nLanguageCode) {
       sprintf(szOutPath, szPathFormat, "DATA\\LOCAL", "ENG", szResolution);
       MAINMENU_CheckFileExists(szOutPath);
@@ -5121,7 +5121,7 @@ void __fastcall MAINMENU_SetGlobalValue3(uint32_t bShowBNetRealmPanel) {
 
 // 1.14d mac: 002c57f8
 void __stdcall MAINMENU_UpdateIPAddressDisplay() {
-    char* szLocalIp = Fog::Src::Safesock::NET_GetLocalIp();
+    char* szLocalIp = Fog::Src::Safesock::GetLocalIp();
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpCtlTcpIpLocalIpTextBox);
     bool bIsLoopback = !strcmp(szLocalIp, "127.0.0.1");
     if (bIsLoopback) {
@@ -5292,7 +5292,7 @@ BOOL __stdcall MAINMENU_ScrollListExUp(D2ControlMsg * pControlMsg) {
     }
 
     if (!ppForm) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce8);
       exit(-1);
     }
 
@@ -5315,7 +5315,7 @@ BOOL __stdcall MAINMENU_ScrollListExDown(D2ControlMsg * pControlMsg) {
     }
 
     if (!pTextBox) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcff);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcff);
       exit(-1);
     }
 
@@ -5385,7 +5385,7 @@ void __stdcall MAINMENU_ValidateCharacterNameCallback() {
     bIsValid = 0;
     if (wszString) {
       int32_t nNameLength;
-      nNameLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
+      nNameLength = D2Lang::Unicode::UNISYS::strlen(wszString);
       D2Lang::WideCharToUTF8(szNameBuffer, (const UnicodeChar*)wszString, 0x20);
       if (nNameLength >= 0x2 && nNameLength <= 0xf && szNameBuffer[nNameLength - 1] != '_' && szNameBuffer[0] != '_' && szNameBuffer[nNameLength - 1] != '-' && szNameBuffer[0] != '-') {
         nSpecialCharCount = 0;
@@ -5422,8 +5422,8 @@ void __stdcall MAINMENU_ValidatePasswordChangeForm() {
     BOOL bIsValid = 0;
     if (wszString && wszString_00) {
       int32_t nAccountLen;
-      nAccountLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
-      nPasswordLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString_00);
+      nAccountLen = D2Lang::Unicode::UNISYS::strlen(wszString);
+      nPasswordLen = D2Lang::Unicode::UNISYS::strlen(wszString_00);
       if (nAccountLen >= 0x1 && nAccountLen <= 0x32 && nPasswordLen >= 0x1 && nPasswordLen <= 0xd) {
         bIsValid = 1;
       }
@@ -5553,7 +5553,7 @@ void __stdcall LAUNCHER_SetExitAppModeResult() {
 BOOL __stdcall MAINMENU_AddRealmToList(D2BNetRealmEntryStrc * pRealmEntry) {
     int i;
     if (!g_pBNetRealmList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x111f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x111f);
       exit(-1);
     }
 
@@ -5579,13 +5579,13 @@ BOOL __stdcall MAINMENU_FreeRealmList() {
         if (pList[i]) {
           pMemoryToFree = pList[i]->szDescription;
           if (!pMemoryToFree) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1139);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1139);
             exit(-1);
           }
 
           D2_FREE_AT(pMemoryToFree, ".\\Src\\MainMenus.cpp", 0x113a);
           if (!g_pBNetRealmList[i]->szName) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113b);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113b);
             exit(-1);
           }
 
@@ -5617,7 +5617,7 @@ int __stdcall MAINMENU_GetRealmCount() {
 // 1.14d mac: 002c7c2d
 char * __fastcall MAINMENU_GetRealmName(int32_t nIndex) {
     if (!g_pBNetRealmList[nIndex]) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x115c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x115c);
       exit(-1);
     }
 
@@ -5628,7 +5628,7 @@ char * __fastcall MAINMENU_GetRealmName(int32_t nIndex) {
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 char * __fastcall MAINMENU_GetRealmDescription(int nIndex) {
     if (!g_pBNetRealmList[nIndex]) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1162);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1162);
       exit(-1);
     }
 
@@ -5688,7 +5688,7 @@ void __stdcall MAINMENU_AppendCreditsEnd() {
 uint16_t * __stdcall MAINMENU_LoadCreditsFile(uint32_t * pnCharCount) {
     D2MPQFileStrc* pArchive;
     char szLangAbbrev[4];
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 0);
+    D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 0);
 #if !defined(_WIN32) && D2_OS_MAC
     char szFileNameBase[] = "MacCredits.txt";
 #else
@@ -5702,21 +5702,21 @@ uint16_t * __stdcall MAINMENU_LoadCreditsFile(uint32_t * pnCharCount) {
       Storm::Source::SSTR::SStrPrintf(szFilePath, sizeof(szFilePath), "%s\\UI\\%s\\%s", "DATA\\LOCAL", szLangAbbrev, szExpFileName);
     }
 
-    if (!Fog::Source::SFile::ARCHIVE_OpenD2FileWrap(szFilePath, &pArchive)) {
+    if (!Fog::Source::SFile::ArchiveOpenD2FileWrap(szFilePath, &pArchive)) {
       return nullptr;
     }
 
-    const int nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pArchive, nullptr);
+    const int nFileSize = Fog::Source::SFile::ErrorManagerFGetFileSize(pArchive, nullptr);
     char* pFileBuf = (char*)D2_ALLOC_AT(nFileSize, ".\\Src\\MainMenus.cpp", 0x138b);
     if (!pFileBuf) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x138c);
       exit(-1);
     }
 
     memset(pFileBuf, 0, nFileSize);
     uint16_t* pwText = nullptr;
-    Fog::Source::SFile::ERRORMANAGER_FReadFile(pArchive, pFileBuf, nFileSize, nullptr, nullptr, nullptr, 0);
-    Fog::Source::SFile::ERRORMANAGER_FCloseFile(pArchive);
+    Fog::Source::SFile::ErrorManagerFReadFile(pArchive, pFileBuf, nFileSize, nullptr, nullptr, nullptr, 0);
+    Fog::Source::SFile::ErrorManagerFCloseFile(pArchive);
     if (nFileSize <= 2) {
       *pnCharCount = 0;
     } else if (*(uint16_t*)pFileBuf == 0xfeff) {
@@ -5733,7 +5733,7 @@ uint16_t * __stdcall MAINMENU_LoadCreditsFile(uint32_t * pnCharCount) {
     } else {
       *pnCharCount = nFileSize;
       pwText = (uint16_t*)D2_ALLOC_AT(nFileSize * sizeof(uint16_t) + 1, ".\\Src\\MainMenus.cpp", 0x13c8);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwText, pFileBuf, nFileSize);
+      D2Lang::Unicode::UNISYS::win2Unicode(pwText, pFileBuf, nFileSize);
     }
 
     D2_FREE_AT(pFileBuf, ".\\Src\\MainMenus.cpp", 0x13cc);
@@ -5802,7 +5802,7 @@ int __fastcall MAINMENU_DisplayCredits(int32_t nReserved) {
       awLine[i] = L'\0';
     }
     if (!pwText) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141b);
       exit(-1);
     }
 
@@ -5819,12 +5819,12 @@ int __fastcall MAINMENU_DisplayCredits(int32_t nReserved) {
         D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairLeftTextBox, "");
         D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsiSimple(gpMainMenuCreditsPairRightTextBox, "");
         ++pwCursor;
-        if (D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLine, pwCursor)) {
+        if (D2Lang::Unicode::UNISYS::strcpy(awLine, pwCursor)) {
           D2Win::Src::D2WinTextBox::SetText(gpMainMenuCreditsLineTextBox, awLine, 1, false, 0);
         } else {
           nRemaining = 0;
         }
-        int nSkip = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLine) + 2;
+        int nSkip = D2Lang::Unicode::UNISYS::strlen(awLine) + 2;
         nRemaining -= nSkip;
         pwCursor += nSkip;
       } else {
@@ -5843,9 +5843,9 @@ int __fastcall MAINMENU_DisplayCredits(int32_t nReserved) {
           }
           awLeft[0] = L'\0';
           awRight[0] = L'\0';
-          if (*pwCursor < 0x80 && isalpha((char)*pwCursor) && D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLine, pwCursor)) {
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLeft, awLine);
-            int nSkip = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLine) + 2;
+          if (*pwCursor < 0x80 && isalpha((char)*pwCursor) && D2Lang::Unicode::UNISYS::strcpy(awLine, pwCursor)) {
+            D2Lang::Unicode::UNISYS::strcpy(awLeft, awLine);
+            int nSkip = D2Lang::Unicode::UNISYS::strlen(awLine) + 2;
             nRemaining -= nSkip;
             pwCursor += nSkip;
           } else {
@@ -5853,9 +5853,9 @@ int __fastcall MAINMENU_DisplayCredits(int32_t nReserved) {
           }
 
           if (nRemaining && *pwCursor != L'*') {
-            if (D2Lang::Unicode::UNISYS::STRING_CopyWideString(awLine, pwCursor)) {
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(awRight, awLine);
-              int nSkip = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awLine) + 2;
+            if (D2Lang::Unicode::UNISYS::strcpy(awLine, pwCursor)) {
+              D2Lang::Unicode::UNISYS::strcpy(awRight, awLine);
+              int nSkip = D2Lang::Unicode::UNISYS::strlen(awLine) + 2;
               nRemaining -= nSkip;
               pwCursor += nSkip;
             } else {
@@ -6112,7 +6112,7 @@ static void __stdcall UIMENU_PlayCutScene(char * szSceneName, D2ControlMsg * pCo
     GetAndDispatchAllPossible();
     if (D2Win::D2GFX::BeginCutSceneAtResolutionMode0()) {
       int32_t nFlags = 0;
-      if (!Fog::Src::LogManager::GetLoggerState_Stub()) {
+      if (!Fog::Src::LogManager::GetLoggerStateStub()) {
         strcpy(szResolution, "640x292");
       } else {
         nFlags = 2;
@@ -6242,22 +6242,22 @@ void __stdcall UIMENU_ShowRealmNameOnButton() {
     for (int i = 0; i < (int)_countof(awGatewayW); i++) {
       awGatewayW[i] = L'\0';
     }
-    D2Lang::UTF8_ConvertToWideChar(awGatewayW, szGateway, 0x100);
+    D2Lang::toUnicode(awGatewayW, szGateway, 0x100);
 
     uint16_t awFormat[256];
     for (int i = 0; i < (int)_countof(awFormat); i++) {
       awFormat[i] = L'\0';
     }
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(awFormat, D2Lang::StrTable::strtable::GetLocaleString(0x2b29));
+    D2Lang::Unicode::UNISYS::strcpy(awFormat, D2Lang::StrTable::strtable::GetLocaleString(0x2b29));
 
     uint16_t awButtonText[256];
     for (int i = 0; i < (int)_countof(awButtonText); i++) {
       awButtonText[i] = L'\0';
     }
     memset(awButtonText, 0, 0x100);
-    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, awButtonText, awFormat, awGatewayW);
+    D2Lang::Unicode::UNISYS::sprintf(0x100, awButtonText, awFormat, awGatewayW);
 
-    for (int i = 0; i < D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(awButtonText); i++) {
+    for (int i = 0; i < D2Lang::Unicode::UNISYS::strlen(awButtonText); i++) {
       const uint16_t wCh = awButtonText[i];
       awButtonText[i] = wCh < 0x100 ? D2Lang::Unicode::UNISYS::CharacterLookupTable[wCh] : wCh;
     }
@@ -6427,9 +6427,9 @@ BOOL __stdcall MAINMENU_CheckCharacterSaveFileExists() {
     D2Lang::WideCharToUTF8(szCharNameUtf8, (const UnicodeChar*)pwszCharName, 0x100);
     sprintf(szCharNameCopy, "%s", szCharNameUtf8);
     sprintf(szFullFilePath, "%s%s.d2s", acStack_708, szCharNameCopy);
-    HANDLE hObject = Fog::Source::SFile::thunk_CreateFileA(szFullFilePath, 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
+    HANDLE hObject = Fog::Source::SFile::CreateFileAThunk(szFullFilePath, 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (hObject != (HANDLE)-1) {
-      Fog::Source::SFile::SFILE_Win32CloseHandle(hObject);
+      Fog::Source::SFile::Win32CloseHandle(hObject);
       return 1;
     }
 
@@ -6464,14 +6464,14 @@ static void MAINMENU_SaveAccountAndPasswordToINI(D2ControlStrc * pAccountEditBox
     uint16_t* pwszValue;
     if (pAccountEditBox) {
       pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(pAccountEditBox);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(D2IniData_launcher->szLastBnetAccount, (uint16_t*)pwszValue, 0x100);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(D2IniData_launcher->szLastBnetAccount, (uint16_t*)pwszValue, 0x100);
     }
     if (!pIpEditBox) {
       return;
     }
 
     pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(pIpEditBox);
-    D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(D2IniData_launcher->szLastKnownIpTcpIp, (uint16_t*)pwszValue, 0x100);
+    D2Lang::Unicode::UNISYS::WideToMultiByte(D2IniData_launcher->szLastKnownIpTcpIp, (uint16_t*)pwszValue, 0x100);
     int nIpHash = Storm::Source::SSTR::SStrHashHT((uint8_t*)D2IniData_launcher->szLastKnownIpTcpIp);
     *(int*)D2IniData_launcher->padding_0x3C3 = nIpHash;
     uint32_t pnIpLength = Storm::Source::SSTR::SStrLen(D2IniData_launcher->szLastKnownIpTcpIp);
@@ -6538,7 +6538,7 @@ BOOL __stdcall MAINMENU_OnPressChangePassword_Unref_00432300(D2ControlMsg * pCon
 // 1.14d mac: 002c1ee2
 BOOL __stdcall MAINMENU_OnPressSaveAccountNameAndShowDisconnected(D2ControlMsg * pControlMsg) {
     uint16_t* pwszSrc = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpBnetAccountEditBox->sControl);
-    D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(D2IniData_launcher->szLastBnetAccount, (uint16_t*)pwszSrc, 0x100);
+    D2Lang::Unicode::UNISYS::WideToMultiByte(D2IniData_launcher->szLastBnetAccount, (uint16_t*)pwszSrc, 0x100);
     UIMENU_YouWereDisconnectedFromBattleNet2();
     return 1;
 }
@@ -6824,7 +6824,7 @@ BOOL __stdcall MAINMENU_OnPressDestroyFormList(D2ControlMsg * pControlMsg) {
 
 // 1.14d mac: 002cb133
 void __stdcall MAINMENU_AdjustFormsForKorean() {
-    uint32_t nLanguageCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    uint32_t nLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (nLanguageCode != 9) {
       return;
     }
@@ -6920,7 +6920,7 @@ static int __stdcall MAINMENU_SetMultilineText(uint16_t * wszText, ::D2WinTextBo
       wszBuffer[nClearCount] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszBuffer, wszText, 0x400);
+    D2Lang::Unicode::UNISYS::strncpy(wszBuffer, wszText, 0x400);
     uint16_t* pwszCursor = wszBuffer;
     uint16_t* pwszLineStart = pwszCursor;
     while (*pwszCursor) {
@@ -7073,7 +7073,7 @@ void __stdcall MAINMENU_PlayExpansionIntro() {
     long int nVerD;
     GetAndDispatchAllPossible();
     int32_t nCutSceneFlags = 0;
-    BOOL bLoggingEnabled = Fog::Src::LogManager::GetLoggerState_Stub();
+    BOOL bLoggingEnabled = Fog::Src::LogManager::GetLoggerStateStub();
     if (!bLoggingEnabled) {
       memcpy(szVidSuffix, dwIntroFrameRate_29_32, sizeof(szVidSuffix));
     } else {
@@ -7081,7 +7081,7 @@ void __stdcall MAINMENU_PlayExpansionIntro() {
       memcpy(szVidSuffix, dwIntroFrameRate_24_36, sizeof(szVidSuffix));
     }
 
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 0);
+    D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 0);
     sprintf(szVideoPath, "%s\\video\\%s\\D2x_Intro_%s.bik", "DATA\\LOCAL", szLangAbbrev, szVidSuffix);
     int nIsHighRes = Storm::Source::SFile::SFileOpenFileEx(nullptr, szVideoPath, 0, (void**)&pVideoFile);
     if (nIsHighRes) {
@@ -7107,7 +7107,7 @@ void __stdcall MAINMENU_PlayD2Intro() {
     char szResolution[8];
     GetAndDispatchAllPossible();
     int32_t nCutSceneFlags = 0;
-    if (!Fog::Src::LogManager::GetLoggerState_Stub()) {
+    if (!Fog::Src::LogManager::GetLoggerStateStub()) {
       strcpy(szResolution, "640x292");
     } else {
       nCutSceneFlags = 2;
@@ -7175,7 +7175,7 @@ BOOL __stdcall UIMENU_ShowTermsOfService() {
     char szTosFileName[128];
     gbTermsOfServiceCancelled = 0;
     UIMENU_PleaseWaitWithWorkingCancelButton();
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbrev, 2);
+    D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbrev, 2);
     Storm::Source::SSTR::SStrCopy(szTosFileName, "tos-unicode_", sizeof(szTosFileName));
     Storm::Source::SSTR::SStrPack(szTosFileName, szLangAbbrev, sizeof(szTosFileName));
     Storm::Source::SSTR::SStrPack(szTosFileName, ".txt", sizeof(szTosFileName));
@@ -7196,7 +7196,7 @@ BOOL __stdcall UIMENU_ShowTermsOfService() {
     UIMENU_BackgroundAndExpansionText();
     FORMS_CreateAnyFormFromListExEx(0x4d);
     ::D2WinTextBox* pCtlTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x4e);
-    HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(szTosFileName, 0x80000000, 0, nullptr, 3, 0x8000000, nullptr);
+    HANDLE hFile = Fog::Source::SFile::CreateFileAThunk(szTosFileName, 0x80000000, 0, nullptr, 3, 0x8000000, nullptr);
     if (hFile == INVALID_HANDLE_VALUE) {
       uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
       MAINMENU_ShowPopupDialog(pwszMessage, UIMENU_MainMenu, 1);
@@ -7206,9 +7206,9 @@ BOOL __stdcall UIMENU_ShowTermsOfService() {
     DWORD nFileSize = GetFileSize(hFile, nullptr);
     uint16_t* pFileBuffer = (uint16_t*)D2_ALLOC_AT(nFileSize, ".\\Src\\MainMenus.cpp", 0xc4d);
     DWORD nBytesRead;
-    Fog::Source::SFile::thunk_ReadFile(hFile, pFileBuffer, nFileSize, &nBytesRead, nullptr);
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
-    Fog::Source::SFile::thunk_DeleteFileA(szTosFileName);
+    Fog::Source::SFile::ReadFileThunk(hFile, pFileBuffer, nFileSize, &nBytesRead, nullptr);
+    Fog::Source::SFile::Win32CloseHandle(hFile);
+    Fog::Source::SFile::DeleteFileAThunk(szTosFileName);
     uint16_t* pwszText = 0;
     int nCharCount;
     if (nFileSize == nBytesRead && nFileSize > 2) {
@@ -7221,7 +7221,7 @@ BOOL __stdcall UIMENU_ShowTermsOfService() {
         CRYPTO_ByteSwap16Array(pwszText, nCharCount);
       } else {
         pwszText = (uint16_t*)D2_ALLOC_AT(nFileSize * sizeof(uint16_t) + 1, ".\\Src\\MainMenus.cpp", 0xc6b);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwszText, (char*)pFileBuffer, nFileSize);
+        D2Lang::Unicode::UNISYS::win2Unicode(pwszText, (char*)pFileBuffer, nFileSize);
         D2_FREE_AT(pFileBuffer, ".\\Src\\MainMenus.cpp", 0xc6d);
         pFileBuffer = pwszText;
         nCharCount = nFileSize;
@@ -7254,8 +7254,8 @@ BOOL __stdcall UIMENU_ShowTermsOfService() {
         }
 
         if (D2Win::Src::D2WinFont::DRAW_text0(wszLineBuffer) > 0x21c) {
-          int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuffer);
-          while (nLength > 1 && !D2Lang::Unicode::UNISYS::UNICODE_CheckLineBreakPosition(pwszText + nLineStart, nLength)) {
+          int nLength = D2Lang::Unicode::UNISYS::strlen(wszLineBuffer);
+          while (nLength > 1 && !D2Lang::Unicode::UNISYS::CheckLineBreakPosition(pwszText + nLineStart, nLength)) {
             nLength--;
           }
           nSrcIndex = nLineStart + nLength;
@@ -7267,7 +7267,7 @@ BOOL __stdcall UIMENU_ShowTermsOfService() {
         }
       } while (nDstIndex < 200);
 
-      int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuffer);
+      int nLength = D2Lang::Unicode::UNISYS::strlen(wszLineBuffer);
       for (int i = 0; i < nLength; i++) {
         if (wszLineBuffer[i] != L' ') {
           D2Win::Src::D2WinTextBox::SetText(pCtlTextBox, wszLineBuffer, 0, false, 0);
@@ -7523,7 +7523,7 @@ void __stdcall MAINMENU_QueryAndBuildRealmList() {
 
     gnRealmListCount = *(int*)(gpRealmQueryResultBuffer + 4);
     if (!(gnRealmListCount < 0x200)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1181);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1181);
       exit(-1);
     }
 
@@ -7789,7 +7789,7 @@ BOOL __stdcall UIMENU_ConnectToServerCallback(D2ControlStrc * pUnusedArg) {
     Storm::Source::SReg::SRegSaveString("Diablo II", "LastTcpIp", 0, gszLastTcpIpAddress);
     int nParsed = sscanf(acStack_414, "%d.%d.%d.%d", &nOctet1, &nOctet2, &nOctet3, &nOctet4);
     if (nParsed != 4) {
-      pszResolvedIp = Fog::Src::Safesock::inet_nameToIp(acStack_414);
+      pszResolvedIp = Fog::Src::Safesock::InetNameToIp(acStack_414);
       if (pszResolvedIp) {
         strcpy(acStack_414, pszResolvedIp);
       } else {
@@ -7960,11 +7960,11 @@ int __fastcall SelectedCharBnetSingleTcpIp(D2CharSelStrc * charName, eD2PlayerSt
       if (nJoinResult == 0x7b) {
         uint16_t wszPopupMsg[256];
         uint16_t wszCharName[256];
-        Fog::File::CONTAINER_InitializeBuffer(wszPopupMsg, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        Fog::File::CONTAINER_InitializeBuffer(wszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCharName, D2IniData_launcher->szNAME, 0x100);
+        Fog::File::CONTAINER_InitializeBuffer(wszPopupMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, D2IniData_launcher->szNAME, 0x100);
         D2MCPClient::McpConnect::FreeMCP();
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszPopupMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), wszCharName);
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), wszCharName);
         FORMS_DestroyList();
         void* pSavedFontParams = gaPredefinedForms[0xe0].pTypeArg2;
         gaPredefinedForms[0xe0].pTypeArg2 = gaMenuFormFontParamsFont1;
@@ -8054,7 +8054,7 @@ BOOL __stdcall UIMENU_AndOneMorePleaseWait(D2ControlMsg * pControlMsg) {
 // FORMS_CreateAnyFormFromList as the original expands it in place (forced: VC8 does not inline a callee that halts).
 static D2_FORCEINLINE D2ControlStrc * FORMS_CreateAnyFormFromListInline(int32_t nFormIndex) {
     if (FORMS_nListCount >= 0x40) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x610);
       exit(-1);
     }
 
@@ -8146,8 +8146,8 @@ BOOL __stdcall MAINMENU_HandlePasswordChange(D2ControlStrc * pControl) {
     uint16_t* wszNewPasswordRaw = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpBnetPasswordEditBox->sControl);
     uint16_t* wszConfirmPassword = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlChangePasswordInput->sControl);
     uint16_t* wszConfirmPasswordRaw = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpBnetPasswordConfirmEditBox->sControl);
-    D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(gszPasswordChangeNewPasswordMB, (uint16_t*)wszNewPasswordRaw, 0x100);
-    int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszCurrentPassword);
+    D2Lang::Unicode::UNISYS::WideToMultiByte(gszPasswordChangeNewPasswordMB, (uint16_t*)wszNewPasswordRaw, 0x100);
+    int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszCurrentPassword);
     if (nLength < 2) {
       uint16_t* wszError = D2Lang::StrTable::strtable::GetLocaleString(0x1460); // steer-ok: the original fetches the message before it pushes the popup flag argument
       MAINMENU_ShowPopupDialog(wszError, UIMENU_ChangePassword, 1);
@@ -8158,13 +8158,13 @@ BOOL __stdcall MAINMENU_HandlePasswordChange(D2ControlStrc * pControl) {
       MAINMENU_ShowPopupDialog(wszError, UIMENU_ChangePassword, 1);
       return 1;
     }
-    if (D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNoCase((uint16_t*)wszConfirmPassword, (uint16_t*)wszConfirmPasswordRaw)) {
+    if (D2Lang::Unicode::UNISYS::CompareWideStringsNoCase((uint16_t*)wszConfirmPassword, (uint16_t*)wszConfirmPasswordRaw)) {
       uint16_t* wszError = D2Lang::StrTable::strtable::GetLocaleString(0x1462); // steer-ok: the original fetches the message before it pushes the popup flag argument
       MAINMENU_ShowPopupDialog(wszError, UIMENU_ChangePassword, 1);
       return 1;
     }
 
-    nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszConfirmPassword);
+    nLength = D2Lang::Unicode::UNISYS::strlen(wszConfirmPassword);
     if (nLength < 2) {
       uint16_t* wszError = D2Lang::StrTable::strtable::GetLocaleString(0x1463); // steer-ok: the original fetches the message before it pushes the popup flag argument
       MAINMENU_ShowPopupDialog(wszError, UIMENU_ChangePassword, 1);
@@ -8220,7 +8220,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
     D2ArchiveStrc* pVideoArchive;
     int32_t nLine; // steer-ok: generated form, kept as emitted
     if (D2IniData_launcher->bMainMenuEntered) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8d4);
       exit(-1);
     }
 
@@ -8229,7 +8229,7 @@ void __stdcall PlaysBlizzardNorthCutScene() {
     GetAndDispatchAllPossible();
     DWORD bCutSceneStarted = D2Win::D2GFX::BeginCutSceneAtResolutionMode0();
     if (bCutSceneStarted) {
-      bIsExpansion = Fog::Src::LogManager::GetLoggerState_Stub();
+      bIsExpansion = Fog::Src::LogManager::GetLoggerStateStub();
       if (!bIsExpansion) {
         D2gfx::D2GFX::D2GFX_PlayCutScene("Data\\Local\\Video\\New_BLIZ640x480.bik", 0, nullptr);
         nLine = 0;
@@ -8455,8 +8455,8 @@ void __stdcall UIMENU_CreateHeroSinglePlayer() {
 int32_t __fastcall fAPPMODE_launcher_ReturnAppMode_Caller(D2IniConfigStrc * pD2IniData) {
     D2IniData_launcher = pD2IniData;
     D2Win::D2GFX::UI_Init();
-    if (!D2Lang::StrTable::strtable::TABLES_LoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, Fog::D2CheckExpansionGame())) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x125a);
+    if (!D2Lang::StrTable::strtable::TablesLoadStrings(D2Win::Src::D2WinArchive::ReturnZero(), nullptr, Fog::D2CheckExpansionGame())) {
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x125a);
       exit(-1);
     }
 
@@ -8556,7 +8556,7 @@ int32_t __fastcall fAPPMODE_launcher_ReturnAppMode_Caller(D2IniConfigStrc * pD2I
     D2Sound::Src::D2SoundFast::SOUND_FreeSoundEffectBuffers();
     FORMS_DestroyLists();
     IMAGE_FreePredefinedImages();
-    D2Lang::StrTable::strtable::STRINGTABLE_FreeStringTables();
+    D2Lang::StrTable::strtable::StringTableFreeStringTables();
     D2IniConfigStrc* pIniData = D2IniData_launcher;
     memset(pIniData->szLastKnownIpTcpIp, 0, sizeof(pIniData->szLastKnownIpTcpIp));
     D2Win::Src::D2WinMain::FreeInGameGFX();
@@ -8649,29 +8649,29 @@ void __stdcall NET_MCP_CLIENT_HandleCharCreation() {
           nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
           if (nJoinResult) {
             if (nJoinResult != 0x14) {
-              Fog::File::CONTAINER_InitializeBuffer(wszCharNameW, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              Fog::File::CONTAINER_InitializeBuffer(wszCharNameW, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               nJoinResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
               Fog::Src::LogManager::LOGFILE_WriteStringToFile("Error from MCP trying to create \'%s\' (err=%d)", D2IniData_launcher->szNAME, nJoinResult);
               D2MCPClient::McpConnect::FreeMCP();
-              Fog::File::CONTAINER_InitializeBuffer(wszErrorMsg, 2, 0xff, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              Fog::File::CONTAINER_InitializeBuffer(wszErrorMsg, 2, 0xff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145e);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszErrorMsg, wszMessage);
-              Fog::File::CONTAINER_InitializeBuffer(wszErrorSuffix, 2, 0xff, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+              D2Lang::Unicode::UNISYS::strcpy(wszErrorMsg, wszMessage);
+              Fog::File::CONTAINER_InitializeBuffer(wszErrorSuffix, 2, 0xff, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x145f);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszErrorSuffix, wszMessage);
+              D2Lang::Unicode::UNISYS::strcpy(wszErrorSuffix, wszMessage);
               sprintf(szCharName, "%s", D2IniData_launcher->szNAME);
-              D2Lang::UTF8_ConvertToWideChar(wszCharNameW, szCharName, 100);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszErrorMsg, wszCharNameW);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszErrorMsg, wszErrorSuffix);
+              D2Lang::toUnicode(wszCharNameW, szCharName, 100);
+              D2Lang::Unicode::UNISYS::toUnicode(wszErrorMsg, wszCharNameW);
+              D2Lang::Unicode::UNISYS::toUnicode(wszErrorMsg, wszErrorSuffix);
               MAINMENU_ShowPopupDialog(wszErrorMsg, UIMENU_CreateHeroSinglePlayer, 1);
               return;
             }
 
             D2MCPClient::McpConnect::FreeMCP();
-            Fog::File::CONTAINER_InitializeBuffer(wszPopupText, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            Fog::File::CONTAINER_InitializeBuffer(wszCharNameForMsg, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCharNameForMsg, D2IniData_launcher->szNAME, 0x100);
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszPopupText, D2Lang::StrTable::strtable::GetLocaleString(0x2b33), wszCharNameForMsg);
+            Fog::File::CONTAINER_InitializeBuffer(wszPopupText, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+            Fog::File::CONTAINER_InitializeBuffer(wszCharNameForMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+            D2Lang::Unicode::UNISYS::win2Unicode(wszCharNameForMsg, D2IniData_launcher->szNAME, 0x100);
+            D2Lang::Unicode::UNISYS::sprintf(0x100, wszPopupText, D2Lang::StrTable::strtable::GetLocaleString(0x2b33), wszCharNameForMsg);
             MAINMENU_ShowPopupDialog(wszPopupText, UIMENU_CreateHeroSinglePlayer, 1);
             return;
           }
@@ -8978,7 +8978,7 @@ BOOL __stdcall MAINMENU_OnSubmitCreateBattleNetAccount(D2ControlStrc * pControl)
     uint16_t* wszAccount = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpBnetAccountEditBox->sControl);
     uint16_t* wszPassword = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpBnetPasswordEditBox->sControl);
     uint16_t* wszConfirmPassword = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpBnetPasswordConfirmEditBox->sControl);
-    int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszAccount);
+    int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszAccount);
     if (nLength < 2) {
       wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x1460);
       MAINMENU_ShowPopupDialog(wszMessage, UIMENU_CreateBattleNetAccount, 1);
@@ -8989,12 +8989,12 @@ BOOL __stdcall MAINMENU_OnSubmitCreateBattleNetAccount(D2ControlStrc * pControl)
       MAINMENU_ShowPopupDialog(wszMessage, UIMENU_CreateBattleNetAccount, 1);
       return 1;
     }
-    if (D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNoCase(wszPassword, wszConfirmPassword)) {
+    if (D2Lang::Unicode::UNISYS::CompareWideStringsNoCase(wszPassword, wszConfirmPassword)) {
       wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x1462);
       MAINMENU_ShowPopupDialog(wszMessage, UIMENU_CreateBattleNetAccount, 1);
       return 1;
     }
-    nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszPassword);
+    nLength = D2Lang::Unicode::UNISYS::strlen(wszPassword);
     if (nLength < 2) {
       wszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x1463);
       MAINMENU_ShowPopupDialog(wszMessage, UIMENU_CreateBattleNetAccount, 1);
@@ -9150,8 +9150,8 @@ BOOL __stdcall MAINMENU_OnPressAcceptEmailAddress(D2ControlMsg * pControlMsg) {
 void __stdcall MAINMENU_EnterEmailCleanup() {
     uint16_t* wszEmail = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpnEmailBuffer->sControl);
     uint16_t* wszEmailConfirm = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlEnterEmailInput->sControl);
-    BOOL bVisible = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszEmail) > 0;
-    bVisible |= D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszEmailConfirm) > 0;
+    BOOL bVisible = D2Lang::Unicode::UNISYS::strlen(wszEmail) > 0;
+    bVisible |= D2Lang::Unicode::UNISYS::strlen(wszEmailConfirm) > 0;
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(gpCtlEmailConfirmButton, bVisible);
 }
 
@@ -9204,7 +9204,7 @@ BOOL __stdcall MAINMENU_EnterEmailCallback() {
 // 1.14d mac: 002bbda2
 void __stdcall MAINMENU_ShowDisconnectMessage() {
     uint16_t* pwszText = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCharSelPasswordInputControl->sControl);
-    BOOL bEnableOk = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszText) > 0;
+    BOOL bEnableOk = D2Lang::Unicode::UNISYS::strlen(pwszText) > 0;
     if (bEnableOk) {
       char szPassword[256];
       pwszText = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectDialog->sControl);
@@ -9309,7 +9309,7 @@ void __stdcall MAINMENU_ShowDisconnectMessage2() {
     char szField3[256];
     char szField2[256];
     uint16_t* pwszText = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCharSelAccountNameInputControl->sControl);
-    BOOL bVisible = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszText) > 2;
+    BOOL bVisible = D2Lang::Unicode::UNISYS::strlen(pwszText) > 2;
     if (bVisible) {
       pwszText = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectMessage1->sControl);
       D2Lang::WideCharToUTF8(szField1, (const UnicodeChar*)pwszText, 0x100);
@@ -9460,7 +9460,7 @@ BOOL __stdcall MAINMENU_OnPressSubmitEmailAddress(D2ControlMsg * pControlMsg) {
     BOOL bEmailValid;
     uint16_t* pwszEmail1 = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpnEmailBuffer->sControl);
     uint16_t* pwszEmail2 = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlEnterEmailInput->sControl);
-    int32_t nEmailCmp = D2Lang::Unicode::UNISYS::STRING_CompareWideStrings(pwszEmail1, pwszEmail2);
+    int32_t nEmailCmp = D2Lang::Unicode::UNISYS::StringCompareWideStrings(pwszEmail1, pwszEmail2);
     if (!nEmailCmp) {
       D2Lang::WideCharToUTF8(szEmail, (const UnicodeChar*)pwszEmail1, 0x100);
       bEmailValid = MAINMENU_IsValidEmailAddress(szEmail);
@@ -9524,9 +9524,9 @@ BOOL __stdcall MAINMENU_HandleEmailChange(D2ControlStrc * pControl) {
         pwszOldEmail = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectMessage1->sControl);
         pwszNewEmail1 = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectMessage3->sControl);
         pwszNewEmail2 = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlDisconnectMessage2->sControl);
-        nEmailCmp = D2Lang::Unicode::UNISYS::STRING_CompareWideStrings(pwszNewEmail1, pwszNewEmail2);
+        nEmailCmp = D2Lang::Unicode::UNISYS::StringCompareWideStrings(pwszNewEmail1, pwszNewEmail2);
         if (!nEmailCmp) {
-          nEmailCmp = D2Lang::Unicode::UNISYS::STRING_CompareWideStrings(pwszOldEmail, pwszNewEmail1);
+          nEmailCmp = D2Lang::Unicode::UNISYS::StringCompareWideStrings(pwszOldEmail, pwszNewEmail1);
           if (nEmailCmp) {
             D2Lang::WideCharToUTF8(szAccount, (const UnicodeChar*)pwszAccount, 0x100);
             D2Lang::WideCharToUTF8(szOldEmail, (const UnicodeChar*)pwszOldEmail, 0x100);
@@ -9546,10 +9546,10 @@ BOOL __stdcall MAINMENU_HandleEmailChange(D2ControlStrc * pControl) {
             return 0;
           }
 
-          Fog::File::CONTAINER_InitializeBuffer(aBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          Fog::File::CONTAINER_InitializeBuffer(aBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           nStrId = 0x2b71;
         } else {
-          Fog::File::CONTAINER_InitializeBuffer(aBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          Fog::File::CONTAINER_InitializeBuffer(aBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           nStrId = 0x2b72;
         }
 

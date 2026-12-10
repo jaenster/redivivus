@@ -41,7 +41,7 @@
       "calledFunctions": [
         "D2WINTIMER_DisableSpaceKey",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -68,7 +68,7 @@
       "calledFunctions": [
         "DrawEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount"
       ],
@@ -99,7 +99,7 @@
       "calledFunctions": [
         "D2WINTIMER_UpdateRepeating",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount"
       ],
@@ -130,7 +130,7 @@
       "calledFunctions": [
         "Key",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -194,7 +194,7 @@
       "calledFunctions": [
         "D2WINTIMER_SetRepeating",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -2394,7 +2394,7 @@ report_counts:
     return nResult;
 }
 
-uint32_t __stdcall UTF8_DecodeNextChar(uint8_t * pbText, int * pnBytesRead) {
+uint32_t __stdcall Utf8DecodeNextChar(uint8_t * pbText, int * pnBytesRead) {
     if (pnBytesRead) {
       *pnBytesRead = 0;
     }

@@ -107,13 +107,13 @@ namespace Fog { namespace Engine { namespace Application {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog) || defined(D2_MODULE_crashy)
-struct _TEB * Unreferenced_004046d0();
+struct _TEB * Unknown1();
 bool __stdcall DEBUG_IsValidDebugDirectorySize(uint32_t nDirSize);
 bool __stdcall DEBUG_EnumerateModulesViaPsapi(int * pModuleList);
 bool __fastcall DEBUG_EnumerateModulesViaPEB(int * pModuleList);
 bool __stdcall DEBUG_FormatAddressInfo(uintptr_t nAddress, struct D2FogAddressInfoStrc * pOutput);
-int Unreferenced_004067c0();
-bool __stdcall PATH_GetKnownFolderPath(LPSTR szOutPath, int32_t nBufferSize);
+int SetBasePathToCurrentDir();
+bool __stdcall PathGetKnownFolderPath(LPSTR szOutPath, int32_t nBufferSize);
 #endif // D2_MODULE_Fog
 // 11 internal functions (defined in .cpp)
 

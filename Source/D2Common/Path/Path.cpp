@@ -501,7 +501,7 @@ static BOOL PATH_FindAlternateAroundObstacle(D2PathTypeArg * pPathState) {
 
     D2DynamicPathStrc* pDynamicPath = pPathState->pDynamicPath;
     if (pDynamicPath->nFlags & 0x40000) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 199);
       exit(-1);
     }
 
@@ -860,7 +860,7 @@ uint8_t __stdcall UpdateDirection(D2DynamicPathStrc * pDynamicPath) {
 void __stdcall PATH_SetNewDirection(D2DynamicPathStrc * pDynamicPath, uint8_t bRawDirection) {
     eD2UnitType eUnitType;
     if (bRawDirection >= 0x40) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x672);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x672);
       exit(-1);
     }
 
@@ -910,7 +910,7 @@ void __stdcall SetDirectionAndNewDirection(D2DynamicPathStrc * pDynamicPath, uin
 // 1.14d mac: 00180cce
 int32_t __stdcall GetXPos(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x692);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x692);
       exit(-1);
     }
 
@@ -920,7 +920,7 @@ int32_t __stdcall GetXPos(D2DynamicPathStrc * pDynamicPath) {
 // 1.14d mac: 00180d0d
 int32_t __stdcall GetYPos(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x69d);
       exit(-1);
     }
 
@@ -929,7 +929,7 @@ int32_t __stdcall GetYPos(D2DynamicPathStrc * pDynamicPath) {
 
 int32_t __stdcall GetPrecisionX(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1704);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1704);
       exit(-1);
     }
 
@@ -938,7 +938,7 @@ int32_t __stdcall GetPrecisionX(D2DynamicPathStrc * pDynamicPath) {
 
 int32_t __stdcall GetPrecisionY(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6b3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6b3);
       exit(-1);
     }
 
@@ -1087,7 +1087,7 @@ void __stdcall SetTarget(D2DynamicPathStrc * pDynamicPath, D2UnitStrc * pUnit) {
 // 1.14d mac: 00180efa
 void __stdcall GetTargetTypeAndGUID(D2DynamicPathStrc * pDynamicPath, eD2UnitType * pUnitType, int * pTargetGUID) {
     if (!pDynamicPath->pTargetUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c0);
       exit(-1);
     }
 
@@ -1201,7 +1201,7 @@ void __stdcall PATH_SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType)
 }; D2_STATIC_GUARD(PATHTYPEFLAGS, "D2Common::PATH::DynamicPath::PATH_SetPathType::PATHTYPEFLAGS");
 
     if (!(!pDynamicPath->pOwner || UnitGetType(pDynamicPath->pOwner) != UNIT_PLAYER || ePathType != 2)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x861);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x861);
       exit(-1);
     }
 
@@ -1219,14 +1219,14 @@ void __stdcall PATH_SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType)
       pDynamicPath->ePathType = ePathType;
       pDynamicPath->nDirOffset = PATHTYPEPOINTS[ePathType];
       if (pDynamicPath->dwPrevPathType == 0xb) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x871);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x871);
         exit(-1);
       } else if (pDynamicPath->dwPrevPathType == 8) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x872);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x872);
         exit(-1);
       } else {
         if (!(ePathType != 4 || pDynamicPath->nDistMax < 0x4e)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x873);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x873);
           exit(-1);
         }
 
@@ -1238,7 +1238,7 @@ void __stdcall PATH_SetPathType(D2DynamicPathStrc * pDynamicPath, int ePathType)
 // 1.14d mac: 00180f75
 void __stdcall PATH_RestoreVelocityAndPathType(D2DynamicPathStrc * pDynamicPath) {
     if (!pDynamicPath->pOwner) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87e);
       exit(-1);
     }
     if (pDynamicPath->nFlags & 0x8000U) {
@@ -1305,7 +1305,7 @@ eCollisionFlags __stdcall GetCollisionFlag(D2DynamicPathStrc * pDynamicPath) {
 
 void __stdcall SetIdaStarVariable(D2DynamicPathStrc * pDynamicPath, uint8_t bIdaStarVal) {
     if (pDynamicPath->ePathType) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e8);
       exit(-1);
     }
 
@@ -1320,7 +1320,7 @@ void __stdcall SetIdaStarVariable(D2DynamicPathStrc * pDynamicPath, uint8_t bIda
 // 1.14d mac: 0018109b
 int32_t __stdcall GetInitCoords(D2DynamicPathStrc * pDynamicPath, D2PathPointStrc * * ppPathPoints) {
     if (!(pDynamicPath->nFlags & 0x20000U)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f4);
       exit(-1);
     }
 
@@ -1330,7 +1330,7 @@ int32_t __stdcall GetInitCoords(D2DynamicPathStrc * pDynamicPath, D2PathPointStr
 
 int32_t __stdcall GetLastInitCoordX(D2DynamicPathStrc * pDynamicPath) {
     if (!(pDynamicPath->nFlags & 0x20000U)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x902);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x902);
       exit(-1);
     }
     if (pDynamicPath->nSaveCoordsSize) {
@@ -1342,7 +1342,7 @@ int32_t __stdcall GetLastInitCoordX(D2DynamicPathStrc * pDynamicPath) {
 
 int32_t __stdcall GetLastInitCoordY(D2DynamicPathStrc * pDynamicPath) {
     if (!(pDynamicPath->nFlags & 0x20000U)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x911);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x911);
       exit(-1);
     }
     if (pDynamicPath->nSaveCoordsSize) {
@@ -1401,7 +1401,7 @@ void __stdcall SetDistanceWithChecks(D2DynamicPathStrc * pDynamicPath, uint32_t 
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x965);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x965);
     exit(-1);
 }
 
@@ -1439,7 +1439,7 @@ void __stdcall PATH_SetUnitCollisionPattern(D2UnitStrc * pUnit, int32_t nCollisi
 void __stdcall PATH_SetOrClearFlag0x2000(D2UnitStrc * pUnit, int32_t bSet) {
     D2DynamicPathStrc* pServerPath = pUnit->pPath.pDynamicPath;
     if (!pServerPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9a2);
       exit(-1);
     }
     if (bSet) {
@@ -1461,7 +1461,7 @@ void __stdcall PATH_PeriodicPathRecalc(D2UnitStrc * pUnit) {
 
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     if (!pDynamicPath) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9b5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x9b5);
       exit(-1);
     }
 
@@ -1660,7 +1660,7 @@ static int32_t PATH_CalculateMissilePath(D2DynamicPathStrc * pDynamicPath, D2Uni
         }
       default:
         {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x207);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x207);
           exit(-1);
         }
     }
@@ -1675,7 +1675,7 @@ static uint8_t PATH_AimAtDoorSide(D2PathTypeArg * pPathTypeArg) {
     D2DynamicPathStrc* pDynamicPath = pPathTypeArg->pDynamicPath;
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
     if (!Units::IsDoor(pTargetUnit)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x215);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x215);
       exit(-1);
     }
 
@@ -1762,7 +1762,7 @@ uint32_t __stdcall PATH_CalculatePath(D2DynamicPathStrc * pDynamicPath, D2UnitSt
       return 0;
     }
     if (pDynamicPath->pOwner != pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
       exit(-1);
     }
     if (pDynamicPath->nFlags & 0x40000) {
@@ -1825,7 +1825,7 @@ uint32_t __stdcall PATH_CalculatePath(D2DynamicPathStrc * pDynamicPath, D2UnitSt
               int nPathPoints = 0;
               if (bCanProceed) {
                 if (IsBadCodePtr((FARPROC)PATHTYPEFUNC[sPathTypeArg.ePathType])) {
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37e);
+                  Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37e);
                   exit(-1);
                 }
                 nPathPoints = PATHTYPEFUNC[sPathTypeArg.ePathType](&sPathTypeArg);
@@ -1833,7 +1833,7 @@ uint32_t __stdcall PATH_CalculatePath(D2DynamicPathStrc * pDynamicPath, D2UnitSt
               pDynamicPath->dwPathPoints = nPathPoints;
 
               if (sPathTypeArg.tStartCoord.nX != tStart.nX || sPathTypeArg.tStartCoord.nY != tStart.nY) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x389);
+                Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x389);
                 exit(-1);
               }
 
@@ -1930,7 +1930,7 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, D2RoomStrc * pRoom,
       case UNIT_MONSTER: {
         pDynamicPath->nCollisionFlag = COLLIDE_MONSTER;
         if (pDynamicPath->pOwner && UnitGetType(pDynamicPath->pOwner) == UNIT_PLAYER) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x861);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x861);
           exit(-1);
         }
 
@@ -1938,11 +1938,11 @@ void __stdcall AllocDynamicPath(D2PoolManagerStrc * pMemory, D2RoomStrc * pRoom,
         pDynamicPath->ePathType = PATHTYPE_TOWARD;
         pDynamicPath->nDirOffset = 0;
         if (pDynamicPath->dwPrevPathType == PATHTYPE_KNOCKBACK_CLIENT) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x871);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x871);
           exit(-1);
         }
         if (pDynamicPath->dwPrevPathType == PATHTYPE_KNOCKBACK_SERVER) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x872);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x872);
           exit(-1);
         }
 
@@ -2045,7 +2045,7 @@ void __stdcall PATH_RestoreMonsterCollision(D2UnitStrc * pUnit, int32_t bSkip) {
       return;
     }
     if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x542);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x542);
       exit(-1);
     }
 

@@ -17,7 +17,7 @@
         "DRLGACTMISC_GetWarpsIdIfExists",
         "TXT_LevelDefs_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

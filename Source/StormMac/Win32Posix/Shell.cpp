@@ -334,8 +334,8 @@ void POSIX_WriteBacktrace(POSIX_LINEPROC pfnLine, void* pContext, int nSkipFrame
     free(pszSymbols);
 }
 
-// The halt report Fog's ERROR_UnrecoverableInternalError_Halt asks for before it hands over to
-// FOG_ErrorHandler (Redivivus/d2_trace.h; Redivivus/d2_crash.cpp on Windows): the line, the
+// The halt report Fog's UnrecoverableInternalErrorHalt asks for before it hands over to
+// ErrorHandler (Redivivus/d2_trace.h; Redivivus/d2_crash.cpp on Windows): the line, the
 // call site and the halting thread's stack, on stderr. Crash.txt follows from the error handler.
 extern "C" void D2CRASH_ReportHalt(int nLine, void * nAddress) {
     fprintf(stderr, "[HALT] line %d, call site %p\n", nLine, nAddress);

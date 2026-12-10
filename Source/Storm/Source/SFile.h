@@ -311,7 +311,7 @@ BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
 // BuildDefaultOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
 // and by SFileDdaBeginEx. Nothing in D2GFX or any other graphics code touches it, so the old
-// D2GFX_ name was a straight misattribution. (2) Its single caller SFILE_InitializeFileSystem is the
+// D2GFX_ name was a straight misattribution. (2) Its single caller InitFileSystem is the
 // Storm bootstrap and issues four consecutive SFile API calls: SFileSetBasePath(".\\"), this function
 // with a plain BOOL, SFileSetIoErrorMode(0, NULL), and the seek-optimization switch. Three of the four
 // were already bound; the two unassigned SFile Enable* names on the 337 list are exactly the two
@@ -403,7 +403,7 @@ int32_t __stdcall SFileOpenFile(char * szFilename, struct D2MPQFileStrc * * ppFi
 int __stdcall SFileCloseArchive(struct D2ArchiveStrc * pArchive);
 // Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 BOOL __stdcall SFileDdaDestroy();
-// Cancels async request without returning status. Validates handle (sets ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by ASYNCDATA_Free to silently cancel pending I/O during cleanup.
+// Cancels async request without returning status. Validates handle (sets ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by Free to silently cancel pending I/O during cleanup.
 void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle);
 // Cancels all async I/O requests for a file handle. Validates handle, iterates gSFileStreamRecordList.pNext list, cancels any matching requests (including gpCurrentAsyncIORequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
 BOOL __stdcall SFileDdaEnd(struct D2MPQFileStrc * hFile);

@@ -468,7 +468,7 @@
         "D2GFX_SetupRenderFunctions",
         "atexit",
         "LOGFILE_WriteStringToFile",
-        "FOG_ErrorHandler"
+        "ErrorHandler"
       ],
       "usedTypes": [
         "ATOM",
@@ -585,7 +585,7 @@
       "calledFunctions": [
         "D2GFX_GetWindowSizeByResolutionMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -627,7 +627,7 @@
         "ShowOSCursor",
         "D2GFX_InitializeWindowSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -660,7 +660,7 @@
       "calledFunctions": [
         "D2GFX_DestroyWindow",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -718,7 +718,7 @@
       "calledFunctions": [
         "D2GFX_GetScreenSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -793,7 +793,7 @@
       "calledFunctions": [
         "D2GFX_ActivateWindow",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -820,7 +820,7 @@
       "calledFunctions": [
         "D2GFX_ResizeWindow",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_GetWindowSizeByResolutionMode",
         "D2GFX_InitializeWindowSize"
@@ -855,7 +855,7 @@
         "D2GFX_UpdateWindowSize",
         "D2GFX_GetWindowSizeByResolutionMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -898,7 +898,7 @@
       "calledFunctions": [
         "D2GFX_BeginCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -919,7 +919,7 @@
       "calledFunctions": [
         "D2GFX_PlayCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -954,7 +954,7 @@
       "calledFunctions": [
         "D2GFX_CheckCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -975,7 +975,7 @@
       "calledFunctions": [
         "D2GFX_DecodeSmacker",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1011,7 +1011,7 @@
       "calledFunctions": [
         "D2GFX_PlayerSmacker",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1039,7 +1039,7 @@
       "calledFunctions": [
         "D2GFX_CloseSmacker",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1104,7 +1104,7 @@
       "calledFunctions": [
         "D2GFX_EndCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRAW_HideTaskbarAppBars",
         "D2GFX_ResetViewport",
@@ -1148,7 +1148,7 @@
       "calledFunctions": [
         "EndCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_EndCutScene",
         "D2GFX_ResizeWindow",
@@ -2060,7 +2060,7 @@
       "calledFunctions": [
         "D2GFX_SetPerspectiveScale",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2091,7 +2091,7 @@
       "calledFunctions": [
         "D2GFX_IsInPerspectiveBounds",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2123,7 +2123,7 @@
       "calledFunctions": [
         "D2GFX_AdjustPerspectivePosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2166,7 +2166,7 @@
       "calledFunctions": [
         "D2GFX_PerspecitveScalePosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2213,7 +2213,7 @@
       "calledFunctions": [
         "D2GFX_SetDefaultPerspectiveFactor",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2754,7 +2754,7 @@
       "calledFunctions": [
         "D2GFX_InitializeLineBuffer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2822,7 +2822,7 @@
       "calledFunctions": [
         "fpDrawVisTile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy"
       ],
@@ -2860,7 +2860,7 @@
       "calledFunctions": [
         "DRAW_DrawWallTileWithLighting",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_DrawWallTileBasic",
         "D2GFX_DrawGroundTileBasic"
@@ -2905,7 +2905,7 @@
         "fpDrawVisTile",
         "DRAW_DrawWallTileWithLighting",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_DrawWallTileWithPerspective",
         "D2GFX_DrawGroundTileWithPerspective"
@@ -2948,7 +2948,7 @@
       "calledFunctions": [
         "fpDrawBlendedVisTile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2989,7 +2989,7 @@
       "calledFunctions": [
         "fpDrawRoofTile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

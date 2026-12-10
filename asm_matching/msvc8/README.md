@@ -586,7 +586,7 @@ A hypothesis about the source - "was it `x >= 0`?", "was this an assertion?"
 
 ```sh
 cp asm_matching/msvc8/build/src/Source/Fog/Src/AsyncData.cpp asm_matching/msvc8/build/scratch/try.cpp   # edit it
-asm_matching/msvc8/oracle snippet asm_matching/msvc8/build/scratch/try.cpp --func ASYNCDATA_GetReadSize
+asm_matching/msvc8/oracle snippet asm_matching/msvc8/build/scratch/try.cpp --func GetReadSize
 ```
 
 `oracle snippet` compiles the file with the baseline compiler, flags, response

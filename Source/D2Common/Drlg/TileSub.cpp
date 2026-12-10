@@ -60,7 +60,7 @@ void __fastcall InitializeDrlgFile(D2PoolManagerStrc * pMemory, D2LvlSubTxt * pL
     tDrlgCoord.nWidth = nGridWidth;
     tDrlgCoord.nHeight = nGridHeight;
     if (!pLvlSubTxtRecord->pDrlgFile->nSubstGroups) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b6);
       exit(-1);
     }
 

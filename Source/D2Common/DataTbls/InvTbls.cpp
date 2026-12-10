@@ -106,7 +106,7 @@ void __fastcall TXT_AllocTxt_inventory(D2PoolManagerStrc * pMemory) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
     exit(-1);
 }
 
@@ -120,7 +120,7 @@ void __stdcall FreeInventoryTable() {
 // 1.14d mac: 001423bb
 static D2InventoryTxt * __stdcall TXT_Inventory_GetLine(uint32_t nIndex) {
     if (!pTxtInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
     }
     if (nIndex > (uint32_t)nTxtInventorySize) {
@@ -134,13 +134,13 @@ static D2InventoryTxt * __stdcall TXT_Inventory_GetLine(uint32_t nIndex) {
 void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2InventoryScreenCoordinates * pOutput) {
     uint32_t nTxtIndex = nScreenMode * 0x10 + neInventoryPage;
     if (!pTxtInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
     } else {
       D2InventoryTxt* pTxtEntry;
       pTxtEntry = nTxtIndex > (uint32_t)nTxtInventorySize ? nullptr : pTxtInventory + nTxtIndex;
       if (!pTxtEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c);
         exit(-1);
       }
 
@@ -157,13 +157,13 @@ void __stdcall GetInvDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2
 void __stdcall GetGridDimensions(int32_t neInventoryPage, int32_t nScreenMode, D2GridScreenCoordinates * pOutput) {
     uint32_t nTxtIndex = nScreenMode * 0x10 + neInventoryPage;
     if (!pTxtInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
     } else {
       D2InventoryTxt* pTxtEntry;
       pTxtEntry = nTxtIndex > (uint32_t)nTxtInventorySize ? nullptr : pTxtInventory + nTxtIndex;
       if (!pTxtEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x97);
         exit(-1);
       }
 
@@ -179,7 +179,7 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
     uint16_t wPadCopy;
     uint32_t nTxtIndex = nScreenMode * 0x10 + neInventoryPage;
     if (!pTxtInventory) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
     }
     D2InventoryTxt* pRow;
@@ -189,12 +189,12 @@ void __stdcall GetBodyDimensions(int32_t neInventoryPage, int32_t nScreenMode, D
     pRow = pTxtInventory + nTxtIndex;
     if (!pRow) {
       bad_row:
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa3);
       exit(-1);
     }
     pDVar1 = &pRow->pBody.rArm + eBodyLoc;
     if (!pDVar1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
     }
 

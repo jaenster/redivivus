@@ -46,7 +46,7 @@
       "calledFunctions": [
         "CELCMP_GetPaletteShiftValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -115,7 +115,7 @@
         "CELCMP_GetFrameDecodeHandlerForward",
         "D2MEM_FindLowestSetBit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -148,7 +148,7 @@
         "CELCMP_GetFrameDecodeHandlerReverse",
         "D2MEM_FindLowestSetBit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -180,7 +180,7 @@
       "calledFunctions": [
         "CELCMP_ValidateCelFilePointer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -211,7 +211,7 @@
       "calledFunctions": [
         "CELCMP_AllocateDecodedCelFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory"
       ],
@@ -256,7 +256,7 @@
         "AllocClientMemory",
         "memcpy",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -293,7 +293,7 @@
         "CELCMP_ApplyPaletteToAllFrames",
         "CELCMP_ApplyColorKeyToAllPixels",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -365,7 +365,7 @@
       "calledFunctions": [
         "CELCMP_FixupPointersAndPrepare",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory",
         "memset"
@@ -417,7 +417,7 @@
       "calledFunctions": [
         "CELCMP_FreeCelFileMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -445,7 +445,7 @@
       "calledFunctions": [
         "CELCMP_InvokeFormatSpecificCleanup",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -478,7 +478,7 @@
       "calledFunctions": [
         "CELCMP_DrawCelFrame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -550,7 +550,7 @@
         "CELCMP_GetDirectionFrameTableIndex",
         "memcpy",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -592,7 +592,7 @@
       "calledFunctions": [
         "CELCMP_DrawCelFrameFromGfxData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -671,7 +671,7 @@
         "CELCMP_DrawCelFrameCentered",
         "FASTCMP_DecompressRLEWithAlpha",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -764,7 +764,7 @@
         "CELCMP_GetDC6BlockFromGfxData",
         "D2MEM_FindLowestSetBit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -794,7 +794,7 @@
       "calledFunctions": [
         "GetDC6Width",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -822,7 +822,7 @@
       "calledFunctions": [
         "GetDC6Height",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -850,7 +850,7 @@
       "calledFunctions": [
         "GetDC6OffsetX",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -878,7 +878,7 @@
       "calledFunctions": [
         "GetDC6OffsetY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -906,7 +906,7 @@
       "calledFunctions": [
         "CELCMP_GetDC6BlockDataPointer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -933,7 +933,7 @@
       "calledFunctions": [
         "CELCMP_GetDC6DirectionCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -960,7 +960,7 @@
       "calledFunctions": [
         "IMAGE_GetFramesCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1031,7 +1031,7 @@
         "DeleteCellFile",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1061,7 +1061,7 @@
       "calledFunctions": [
         "CELCMP_GetDC6BlockPixelData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1132,7 +1132,7 @@
       "calledFunctions": [
         "CELCMP_FreeCelFileAndData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DeleteCellFile",
         "FreeClientMemory"
@@ -1166,7 +1166,7 @@
         "AllocClientMemory",
         "D2MEM_CopyRows",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

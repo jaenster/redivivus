@@ -209,7 +209,7 @@
       "calledFunctions": [
         "RENDERER_WINDOWED_AllocateDIBSection",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -360,7 +360,7 @@
       "calledFunctions": [
         "EndCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "943b8e04",
@@ -392,7 +392,7 @@
       "calledFunctions": [
         "BeginScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RENDERER_WINDOWED_ClearScreen"
       ],
@@ -429,7 +429,7 @@
       "calledFunctions": [
         "EndScene1",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "ddabe323"
@@ -902,7 +902,7 @@
       "calledFunctions": [
         "RENDERER_WINDOWED_GetPalette",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -934,7 +934,7 @@
       "calledFunctions": [
         "RENDERER_WINDOWED_GetFramebufferInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "22036143",

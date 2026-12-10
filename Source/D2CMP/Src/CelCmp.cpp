@@ -613,7 +613,7 @@ uint32_t __stdcall CELCMP_GetPaletteShiftValue(uint32_t nPaletteIndex, uint32_t 
 }; D2_STATIC_GUARD(gaCelCmpPaletteShift8To16bppHigh, "D2CMP::SRC::CelCmp::CELCMP_GetPaletteShiftValue::gaCelCmpPaletteShift8To16bppHigh");
 
     if (nPaletteIndex >= nBitsPerPixel) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a0);
       exit(-1);
     }
     if (nBitsPerPixel == 8) {
@@ -1162,7 +1162,7 @@ uint32_t __stdcall CELCMP_GetFrameDecodeHandlerForward(uint32_t nGameDirection, 
 
     int32_t nErrorLine;
     if (!(nGameDirection < 0x40)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1dd);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1dd);
       exit(-1);
     }
 
@@ -1170,13 +1170,13 @@ uint32_t __stdcall CELCMP_GetFrameDecodeHandlerForward(uint32_t nGameDirection, 
       uint32_t nDirLowestBit;
       nDirLowestBit = D2Hell::D2MEM_FindLowestSetBit(nLevelOfRotation);
       if (!(nDirLowestBit < 8)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1de);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1de);
         exit(-1);
       }
 
       uint32_t nDirLowestBit2 = nLevelOfRotation >> 3 & 0x11111111;
       if (((nLevelOfRotation - (nLevelOfRotation >> 1 & 0x77777777) - (nLevelOfRotation >> 2 & 0x33333333) - nDirLowestBit2 >> 4) - (nLevelOfRotation >> 1 & 0x77777777) - (nLevelOfRotation >> 2 & 0x33333333) - nDirLowestBit2 + nLevelOfRotation & 0xf0f0f0f) % 0xff != 1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1df);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1df);
         exit(-1);
       }
 
@@ -1704,7 +1704,7 @@ uint32_t __stdcall CELCMP_GetFrameDecodeHandlerReverse(uint32_t nGameDirection, 
 
     int32_t nErrorLine;
     if (!(nGameDirection < 0x40)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ec);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ec);
       exit(-1);
     }
 
@@ -1712,13 +1712,13 @@ uint32_t __stdcall CELCMP_GetFrameDecodeHandlerReverse(uint32_t nGameDirection, 
       uint32_t nDirLowestBit;
       nDirLowestBit = D2Hell::D2MEM_FindLowestSetBit(nLevelOfRotation);
       if (!(nDirLowestBit < 8)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ed);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ed);
         exit(-1);
       }
 
       uint32_t nDirLowestBit2 = nLevelOfRotation >> 3 & 0x11111111;
       if (((nLevelOfRotation - (nLevelOfRotation >> 1 & 0x77777777) - (nLevelOfRotation >> 2 & 0x33333333) - nDirLowestBit2 >> 4) - (nLevelOfRotation >> 1 & 0x77777777) - (nLevelOfRotation >> 2 & 0x33333333) - nDirLowestBit2 + nLevelOfRotation & 0xf0f0f0f) % 0xff != 1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ee);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ee);
         exit(-1);
       }
 
@@ -1732,7 +1732,7 @@ void __stdcall CELCMP_ValidateCelFilePointer(int32_t hFile, uint32_t dwParam) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29c);
     exit(-1);
 }
 
@@ -1746,7 +1746,7 @@ uint32_t __stdcall CELCMP_AllocateDecodedCelFile(DC6 * pFile, DC6 * * ppDecodedO
     static fpCelAllocDecodedByFormat gapfnCelAllocDecodedByFormat[2] = { (fpCelAllocDecodedByFormat)&D2CMP::SRC::FastCmp::FASTCMP_ConvertDCCWithPaletteRemap, nullptr }; D2_STATIC_GUARD(gapfnCelAllocDecodedByFormat, "D2CMP::SRC::CelCmp::CELCMP_AllocateDecodedCelFile::gapfnCelAllocDecodedByFormat");
 
     if (!(pFile->nFlags & 4)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
       exit(-1);
     }
 
@@ -1771,17 +1771,17 @@ void __stdcall CELCMP_FixupOffsetsAndSerialize(int * pOldFile, uint32_t * ppSeri
     size_t nSerializedSize;
     #if D2_ARCH_X64 || D2_ARCH_ARM64
     // The serialized image is handed back through a uint32_t, and the old cel frames are relocated in 32-bit slots: an x86-only converter.
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
     exit(-1);
 #elif D2_ARCH_X86
     int* pSrcParam = pOldFile;
     if (!(pOldFile[1] & 1U)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cb);
       exit(-1);
     } else {
       int pFrameEntry;
       if (*pOldFile != 5) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cc);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2cc);
         exit(-1);
       }
 
@@ -1858,7 +1858,7 @@ void __stdcall CELCMP_ApplyPaletteToAllFrames(DC6 * pDCC, pfnTilecmpPixelCallbac
     uint32_t nDirIndex;
     uint32_t nFrameIndex;
     if (!(pDCC->nFlags & 4)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x322);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x322);
       exit(-1);
     }
 
@@ -1886,7 +1886,7 @@ void __stdcall CELCMP_ApplyPaletteToAllFrames(DC6 * pDCC, pfnTilecmpPixelCallbac
 BOOL __stdcall CELCMP_SerializeCelFileToMemory(DC6 * pDCCSrc, uint32_t * ppDCCDest, size_t * pSizeOut) {
     #if D2_ARCH_X64 || D2_ARCH_ARM64
     // The serialized image is handed back through a uint32_t, and its frame table is 32-bit file offsets: an x86-only converter.
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
     exit(-1);
 #elif D2_ARCH_X86
     uint32_t nFrameCount = pDCCSrc->nFrames * pDCCSrc->nDirections;
@@ -1963,7 +1963,7 @@ static DC6 * CELCMP_WidenDC6(DC6 * pFile) {
 
     DC6* pNative = (DC6*)D2_ALLOC_AT(nAllocSize, ".\\SRC\\CelCmp.cpp", __LINE__);
     if (!pNative) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
       exit(-1);
     }
 
@@ -2000,16 +2000,16 @@ void __stdcall CELCMP_FixupPointersAndPrepare(DC6 * pDC6, DC6 * * ppDC6Out, char
 
     uint32_t nFrameIndex = pDC6->nFlags;
     if (!(nFrameIndex & 1)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x396);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x396);
       exit(-1);
     }
     if (nExpectedFormat == -1) {
       if (pDC6->nVersion != 6) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x399);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x399);
         exit(-1);
       }
     } else if (pDC6->nVersion != nExpectedFormat) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39b);
       exit(-1);
     }
     if (nFrameIndex & 2) {
@@ -2049,7 +2049,7 @@ void __stdcall CELCMP_FixupPointersAndPrepare(DC6 * pDC6, DC6 * * ppDC6Out, char
 
 void __stdcall CELCMP_FreeCelFileMemory(void * pCelFile) {
     if (!pCelFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40d);
       exit(-1);
     }
 
@@ -2062,7 +2062,7 @@ void __stdcall CELCMP_InvokeFormatSpecificCleanup(DC6 * pDC6, BYTE * pPaletteRem
 
     uint32_t iFrame;
     if (!pDC6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x431);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x431);
       exit(-1);
     }
 
@@ -2088,22 +2088,22 @@ void __stdcall CELCMP_DrawCelFrame(D2GfxDataStrc * pGfxData, int32_t nDrawX, int
     DC6* pDC6 = pGfxData->pDC6;
     if (pDC6) {
       if (pDC6->nVersion != 6) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x452);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x452);
         exit(-1);
       }
       if (pDC6->nFlags & 4) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x453);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x453);
         exit(-1);
       }
     }
     if (!pDstBits) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x456);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x456);
       exit(-1);
     }
 
     DC6Block* pBlock = pGfxData->pDC6Block;
     if (!pBlock) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x459);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x459);
       exit(-1);
     }
 
@@ -2137,7 +2137,7 @@ void __stdcall CELCMP_DrawCelFrame(D2GfxDataStrc * pGfxData, int32_t nDrawX, int
     }
     fpCelDrawFrameByFormat pfnDraw = gaaCelDrawFuncTable[nFormat];
     if (!pfnDraw) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x481);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x481);
       exit(-1);
     }
 
@@ -2146,11 +2146,11 @@ void __stdcall CELCMP_DrawCelFrame(D2GfxDataStrc * pGfxData, int32_t nDrawX, int
 
 BOOL __stdcall CELCMP_CopyCelDataToBuffer(DC6 * pDC6, int32_t nDirection, int32_t nFrame, void * pDstBuffer) {
     if (pDC6->nVersion != 6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a0);
       exit(-1);
     }
     if (!(pDC6->nFlags & 4)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a1);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4a1);
       exit(-1);
     }
 
@@ -2163,22 +2163,22 @@ void __stdcall CELCMP_DrawCelFrameFromGfxData(D2GfxDataStrc * pGfxData, int32_t 
     DC6* pDC6 = pGfxData->pDC6;
     if (pDC6) {
       if (pDC6->nVersion != 6) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c6);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c6);
         exit(-1);
       }
       if (pDC6->nFlags & 4) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c7);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4c7);
         exit(-1);
       }
     }
     if (!pDstBits) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ca);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4ca);
       exit(-1);
     }
 
     DC6Block* pBlock = pGfxData->pDC6Block;
     if (!pBlock) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cd);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4cd);
       exit(-1);
     }
 
@@ -2202,7 +2202,7 @@ void __stdcall CELCMP_DrawCelFrameFromGfxData(D2GfxDataStrc * pGfxData, int32_t 
 
     fpCelDrawFrameByFormat pfnDraw = gaaCelDrawFuncTable[pDC6->nFormat];
     if (!pfnDraw) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4e9);
       exit(-1);
     }
 
@@ -2216,22 +2216,22 @@ void __stdcall CELCMP_DrawCelFrameCentered(D2GfxDataStrc * pGfxData, int32_t nDr
     DC6* pDVar1 = pGfxData->pDC6;
     if (pDVar1) {
       if (pDVar1->nVersion != 6) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50d);
         exit(-1);
       }
       if (pDVar1->nFlags & 4) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50e);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x50e);
         exit(-1);
       }
     }
     if (!pDstBits) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x511);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x511);
       exit(-1);
     } else {
       int nCenteredY;
       pFrameBlock = pGfxData->pDC6Block;
       if (!pFrameBlock) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x514);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x514);
         exit(-1);
       }
 
@@ -2285,12 +2285,12 @@ D2_INLINE uint32_t __stdcall CELCMP_ValidateGfxDataIndexInRange(D2GfxDataStrc * 
 
 DC6Block * __stdcall CELCMP_GetDC6BlockFromGfxData(D2GfxDataStrc * pGfxData) {
     if (!pGfxData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x566);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x566);
       exit(-1);
     }
 
     if (!CELCMP_ValidateGfxDataIndexInRange(pGfxData)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x567);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x567);
       exit(-1);
     }
 
@@ -2303,7 +2303,7 @@ DC6Block * __stdcall CELCMP_GetDC6BlockFromGfxData(D2GfxDataStrc * pGfxData) {
 
 int32_t __stdcall GetDC6Width(DC6Block * pDC6Block) {
     if (!pDC6Block) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x57b);
       exit(-1);
     }
 
@@ -2312,7 +2312,7 @@ int32_t __stdcall GetDC6Width(DC6Block * pDC6Block) {
 
 int32_t __stdcall GetDC6Height(DC6Block * pDC6Block) {
     if (!pDC6Block) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x589);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x589);
       exit(-1);
     }
 
@@ -2321,7 +2321,7 @@ int32_t __stdcall GetDC6Height(DC6Block * pDC6Block) {
 
 int32_t __stdcall GetDC6OffsetX(DC6Block * pDC6Block) {
     if (!pDC6Block) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x597);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x597);
       exit(-1);
     }
 
@@ -2330,7 +2330,7 @@ int32_t __stdcall GetDC6OffsetX(DC6Block * pDC6Block) {
 
 int32_t __stdcall GetDC6OffsetY(DC6Block * pDC6Block) {
     if (!pDC6Block) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a5);
       exit(-1);
     }
 
@@ -2339,7 +2339,7 @@ int32_t __stdcall GetDC6OffsetY(DC6Block * pDC6Block) {
 
 intptr_t __stdcall CELCMP_GetDC6BlockDataPointer(intptr_t pFrameBlock) {
     if (!pFrameBlock) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
       exit(-1);
     }
 
@@ -2348,7 +2348,7 @@ intptr_t __stdcall CELCMP_GetDC6BlockDataPointer(intptr_t pFrameBlock) {
 
 int32_t __stdcall CELCMP_GetDC6DirectionCount(int * pDC6File) {
     if (*pDC6File != 6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c2);
       exit(-1);
     }
 
@@ -2357,7 +2357,7 @@ int32_t __stdcall CELCMP_GetDC6DirectionCount(int * pDC6File) {
 
 int32_t __stdcall IMAGE_GetFramesCount(DC6 * pDC6) {
     if (pDC6->nVersion != 6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d1);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5d1);
       exit(-1);
     }
 
@@ -2378,14 +2378,14 @@ BOOL __stdcall DeleteCellFile(DC6 * pDC6) {
       return FALSE;
     }
     if (pDC6->nVersion != 6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f1);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f1);
       exit(-1);
     }
 
     void* pBackingPixels = reinterpret_cast<void*>(pDC6->pBlocks[0]->nNextBlock);
     DC6Block** ppBlock = pDC6->pBlocks;
     if (!pBackingPixels) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f5);
       exit(-1);
     }
 
@@ -2416,7 +2416,7 @@ BOOL __stdcall DeleteCellFile(DC6 * pDC6) {
 
 uint8_t * __stdcall CELCMP_GetDC6BlockPixelData(DC6Block * pDC6Block) {
     if (!pDC6Block) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x62a);
       exit(-1);
     }
 
@@ -2437,7 +2437,7 @@ uint32_t __stdcall CELCMP_RoundUpToMultiple(uint32_t nValue, uint32_t nMultiple)
 
 void __stdcall CELCMP_FreeCelFileAndData(DC6 * pDC6) {
     if (!pDC6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x41b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x41b);
       exit(-1);
     }
     if (!(pDC6->nFlags & 3U)) {
@@ -2459,12 +2459,12 @@ void __stdcall CELCMP_AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPi
     TSLink<::TCELENTRY>* uPrevHeadNode;
     ::TCELENTRY* pCacheEntry = 0;
     if (!nHeight || !dwPixelWidth) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x229);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x229);
       exit(-1);
     } else {
       ::CELLIST* pHashEntry;
       if (!(dwImageByteStride >= dwPixelWidth)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x22a);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x22a);
         exit(-1);
       }
 

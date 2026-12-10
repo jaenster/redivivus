@@ -119,7 +119,7 @@ static void DATATBLS_NormalizeCodeTo4Chars(char * szText1, char * szText2) {
 
 int32_t __fastcall DATATBLS_LookupStringId(char * szKey) {
     uint16_t* pwszResult;
-    uint32_t nStringId = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)szKey, &pwszResult);
+    uint32_t nStringId = D2Lang::StrTable::strtable::FindString((uint8_t*)szKey, &pwszResult);
     if (!(uint16_t)nStringId) {
       nStringId = 0x1506;
     }
@@ -328,7 +328,7 @@ void __fastcall DATATBLS_CompileSkillCode(char * szText, char * pRecord, int32_t
       return;
     }
 
-    nByteCodeLen = Fog::Skills::SKILLS_ParseCalcExpression(szText, aByteCodeBuf, 0x400, DATATBLS_CalcExpr_ParseTokenType, DATATBLS_CalcExpr_GetArgCount, DATATBLS_LookupCalcCode);
+    nByteCodeLen = Fog::Skills::ParseCalcExpression(szText, aByteCodeBuf, 0x400, DATATBLS_CalcExpr_ParseTokenType, DATATBLS_CalcExpr_GetArgCount, DATATBLS_LookupCalcCode);
     if ((int)nByteCodeLen <= 0) {
       *(uint32_t*)(pRecord + nOffset) = -1;
       return;
@@ -350,7 +350,7 @@ void __fastcall DATATBLS_CompileSkillDescCode(char * szText, char * pRecord, int
       return;
     }
 
-    nByteCodeLen = Fog::Skills::SKILLS_ParseCalcExpression(szText, aByteCodeBuf, 0x400, DATATBLS_CalcExpr_ParseTokenType, DATATBLS_CalcExpr_GetArgCount, DATATBLS_LookupCalcCode);
+    nByteCodeLen = Fog::Skills::ParseCalcExpression(szText, aByteCodeBuf, 0x400, DATATBLS_CalcExpr_ParseTokenType, DATATBLS_CalcExpr_GetArgCount, DATATBLS_LookupCalcCode);
     if ((int)nByteCodeLen <= 0) {
       *(uint32_t*)(pRecord + nOffset) = -1;
       return;
@@ -457,7 +457,7 @@ static void GetMonsterClassIdToName(char * szResult, uint32_t nSize, int32_t nCl
       wNameStr = pMonStatsTxt->NameStr;
       if (wNameStr != 0x1506) {
         pwszLocaleName = D2Lang::StrTable::strtable::GetLocaleString(wNameStr);
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szResult, (uint16_t*)pwszLocaleName, nSize);
+        D2Lang::Unicode::UNISYS::WideToMultiByte(szResult, (uint16_t*)pwszLocaleName, nSize);
         return;
       }
     }
@@ -486,7 +486,7 @@ static void GetItemClassIdToName(char * szResult, uint32_t nSize, int32_t nClass
     if (pTxtItem && pTxtItem->wNameStr != 0x1506) {
       uint16_t* pwszLocaleName;
       pwszLocaleName = D2Lang::StrTable::strtable::GetLocaleString(pTxtItem->wNameStr);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szResult, (uint16_t*)pwszLocaleName, nSize);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szResult, (uint16_t*)pwszLocaleName, nSize);
       return;
     }
     if ((int)nSize <= 0) {
@@ -607,17 +607,17 @@ void * __stdcall CompileTxt(D2PoolManagerStrc * pMemory, char * szTableName, D2B
         pArchiveTxt = ARCHIVE_LoadDataTables(pMemory, szTableName, ".txt", &nSize, ".\\DATATBLS\\DataTbls.cpp", 0x8c0);
       }
       if (!pArchiveTxt) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c2);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c2);
         exit(-1);
       }
 
-      pBinField = Fog::Src::Excel::STRUCT_CreateBinFieldExcelAndFillData((char*)pArchiveTxt, nSize);
-      nTxtLineCount = Fog::Src::Excel::TXT_GetLinesCountFromBinFieldExcel(pBinField);
+      pBinField = Fog::Src::Excel::CreateBinFieldExcelAndFillData((char*)pArchiveTxt, nSize);
+      nTxtLineCount = Fog::Src::Excel::GetLinesCountFromBinFieldExcel(pBinField);
       nBinAllocSize = nTxtLineCount * nEndOffset;
       pDataTable = D2_ALLOC_POOL_AT(nullptr, nBinAllocSize, ".\\DATATBLS\\DataTbls.cpp", 0x8c9);
       memset(pDataTable, 0, nBinAllocSize);
-      Fog::Src::Excel::TXT_ParseDataAndPutIntoStructure(pBinField, pBinFieldInput, (char*)pDataTable, nTxtLineCount, nEndOffset);
-      Fog::Src::Excel::TXT_FreeBinFieldExcel(pBinField);
+      Fog::Src::Excel::ParseDataAndPutIntoStructure(pBinField, pBinFieldInput, (char*)pDataTable, nTxtLineCount, nEndOffset);
+      Fog::Src::Excel::FreeBinFieldExcel(pBinField);
       strcpy(szTableNameBuf, szTableName);
       strcat(szTableNameBuf, ".bin");
       StoreDataTables(szTableNameBuf, pDataTable, nBinAllocSize, nTxtLineCount);
@@ -635,19 +635,19 @@ void * __stdcall CompileTxt(D2PoolManagerStrc * pMemory, char * szTableName, D2B
       }
     }
     if (!pArchive2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8e7);
       exit(-1);
     }
     if (gbTxtAllocCountHeader) {
       nRecordCount = *(int32_t*)pArchive2;
       pParsedData = (int32_t*)pArchive2 + 1;
     } else {
-      pBinField = Fog::Src::Excel::STRUCT_CreateBinFieldExcelAndFillData((char*)pArchive2, nSize);
-      nRecordCount = Fog::Src::Excel::TXT_GetLinesCountFromBinFieldExcel(pBinField);
+      pBinField = Fog::Src::Excel::CreateBinFieldExcelAndFillData((char*)pArchive2, nSize);
+      nRecordCount = Fog::Src::Excel::GetLinesCountFromBinFieldExcel(pBinField);
       pParsedData = D2_ALLOC_POOL_AT(nullptr, nRecordCount * nEndOffset, ".\\DATATBLS\\DataTbls.cpp", 0x904);
       memset(pParsedData, 0, nRecordCount * nEndOffset);
-      Fog::Src::Excel::TXT_ParseDataAndPutIntoStructure(pBinField, pBinFieldInput, (char*)pParsedData, nRecordCount, nEndOffset);
-      Fog::Src::Excel::TXT_FreeBinFieldExcel(pBinField);
+      Fog::Src::Excel::ParseDataAndPutIntoStructure(pBinField, pBinFieldInput, (char*)pParsedData, nRecordCount, nEndOffset);
+      Fog::Src::Excel::FreeBinFieldExcel(pBinField);
     }
     if (nTxtTableSize) {
       *nTxtTableSize = nRecordCount;
@@ -685,7 +685,7 @@ void * WidenBinTable(void * pTxtTable, int32_t nRecords, int32_t nSrcStride, siz
     size_t nAllocSize = nHeaderSize + (size_t)nRecords * nDstStride;
     char* pAlloc = (char*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\DataTbls.cpp", __LINE__);
     if (!pAlloc) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
       exit(-1);
     }
 
@@ -709,7 +709,7 @@ void * WidenBinTable(void * pTxtTable, int32_t nRecords, int32_t nSrcStride, siz
 }
 #endif
 
-// Populates the wide-string class-name field in every row of the CharStats txt table. For each row, looks up the string-table key via STRTABLE_GetStringByKey; if not found, formats a fallback like "&lt;keyname&gt;" and writes the wide string (up to nWstringSize chars) into the destination field at the computed struct offset.
+// Populates the wide-string class-name field in every row of the CharStats txt table. For each row, looks up the string-table key via GetStringByKey; if not found, formats a fallback like "&lt;keyname&gt;" and writes the wide string (up to nWstringSize chars) into the destination field at the computed struct offset.
 void __fastcall TXT_CharStats_DefineWideStringClass(D2CharStatsTxt * pTxtCharStats, int32_t nTxtCharStatsSize, int32_t nStructStride, int32_t nSrcFieldOffset, int32_t nDstFieldOffset, uint32_t nWstringSize) {
     int i;
     uint16_t wszTmpBuf[512];
@@ -725,20 +725,20 @@ void __fastcall TXT_CharStats_DefineWideStringClass(D2CharStatsTxt * pTxtCharSta
 
     memset(wszShortBuf + 16, 0, 16 * sizeof(wszShortBuf[0]));
     memset(wszShortBuf, 0, 16 * sizeof(wszShortBuf[0]));
-    D2Lang::UTF8_ConvertToWideChar(wszShortBuf + 0x10, "<", 0x10);
-    D2Lang::UTF8_ConvertToWideChar(wszShortBuf, ">", 0x10);
+    D2Lang::toUnicode(wszShortBuf + 0x10, "<", 0x10);
+    D2Lang::toUnicode(wszShortBuf, ">", 0x10);
     for (int nRow = 0; nRow < nTxtCharStatsSize; nRow++) {
       char* pRecord = (char*)pTxtCharStats + nRow * nStructStride;
       memset(pRecord + nDstFieldOffset, 0, nWstringSize);
-      uint16_t* pWideResult = D2Lang::StrTable::strtable::STRTABLE_GetStringByKey((uint8_t*)(pRecord + nSrcFieldOffset));
+      uint16_t* pWideResult = D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)(pRecord + nSrcFieldOffset));
       if (!pWideResult) {
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSrcBuf, wszShortBuf + 0x10);
-        D2Lang::UTF8_ConvertToWideChar(wszTmpBuf, pRecord + nSrcFieldOffset, nWstringSize - 1);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszSrcBuf, wszTmpBuf);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszSrcBuf, wszShortBuf);
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer((uint16_t*)(pRecord + nDstFieldOffset), wszSrcBuf, nWstringSize);
+        D2Lang::Unicode::UNISYS::strcpy(wszSrcBuf, wszShortBuf + 0x10);
+        D2Lang::toUnicode(wszTmpBuf, pRecord + nSrcFieldOffset, nWstringSize - 1);
+        D2Lang::Unicode::UNISYS::toUnicode(wszSrcBuf, wszTmpBuf);
+        D2Lang::Unicode::UNISYS::toUnicode(wszSrcBuf, wszShortBuf);
+        D2Lang::Unicode::UNISYS::strncpy((uint16_t*)(pRecord + nDstFieldOffset), wszSrcBuf, nWstringSize);
       } else {
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer((uint16_t*)(pRecord + nDstFieldOffset), pWideResult, nWstringSize);
+        D2Lang::Unicode::UNISYS::strncpy((uint16_t*)(pRecord + nDstFieldOffset), pWideResult, nWstringSize);
       }
     }
 }
@@ -751,7 +751,7 @@ static void TXT_AllocTxt_VariousSmallTables(D2PoolManagerStrc * pMemory) {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtCompCodeLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtCompCodeLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x73);
+    MonsterTbls::sgtDataTable.pTxtCompCodeLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x73);
     MonsterTbls::sgtDataTable.pTxtCompCode = (D2CompCodeTxt*)CompileTxt(pMemory, "compcode", compcode, &MonsterTbls::sgtDataTable.nTxtCompCodeSize, 4);
     if (!MonsterTbls::sgtDataTable.bUseTxt) {
       return;
@@ -761,91 +761,91 @@ static void TXT_AllocTxt_VariousSmallTables(D2PoolManagerStrc * pMemory) {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtPlayerClassLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtPlayerClassLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x84);
+    MonsterTbls::sgtDataTable.pTxtPlayerClassLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x84);
     MonsterTbls::sgtDataTable.pTxtPlayerClass = (D2PlayerClassTxt*)CompileTxt(pMemory, "playerclass", playerclass, &nLinesCount, 4);
     D2BinFieldInputStrc bodylocs[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtBodyLocsLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtBodyLocsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x90);
+    MonsterTbls::sgtDataTable.pTxtBodyLocsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x90);
     MonsterTbls::sgtDataTable.pTxtBodyLocs = (D2BodyLocsTxt*)CompileTxt(pMemory, "bodylocs", bodylocs, &nLinesCount, 4);
     D2BinFieldInputStrc storepage[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtStorePageLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtStorePageLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x9c);
+    MonsterTbls::sgtDataTable.pTxtStorePageLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x9c);
     MonsterTbls::sgtDataTable.pTxtStorePage = (D2StorePageTxt*)CompileTxt(pMemory, "storepage", storepage, &nLinesCount, 4);
     D2BinFieldInputStrc elemtypes[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtElemTypesLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtElemTypesLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xa8);
+    MonsterTbls::sgtDataTable.pTxtElemTypesLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xa8);
     MonsterTbls::sgtDataTable.pTxtElemTypes = (D2ElemTypesTxt*)CompileTxt(pMemory, "elemtypes", elemtypes, &nLinesCount, 4);
     D2BinFieldInputStrc hitclass[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtHitClassLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtHitClassLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xb8);
+    MonsterTbls::sgtDataTable.pTxtHitClassLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xb8);
     MonsterTbls::sgtDataTable.pTxtHitClass = (D2HitClassTxt*)CompileTxt(pMemory, "hitclass", hitclass, &nLinesCount, 4);
     D2BinFieldInputStrc colors[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtColorsLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtColorsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xc4);
+    MonsterTbls::sgtDataTable.pTxtColorsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xc4);
     MonsterTbls::sgtDataTable.pTxtColors = (D2ColorsTxt*)CompileTxt(pMemory, "colors", colors, &nLinesCount, 4);
     D2BinFieldInputStrc hiredesc[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtHireDescLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtHireDescLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xd0);
+    MonsterTbls::sgtDataTable.pTxtHireDescLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xd0);
     MonsterTbls::sgtDataTable.pTxtHireDesc = (D2HireDescTxt*)CompileTxt(pMemory, "hiredesc", hiredesc, &nLinesCount, 4);
     D2BinFieldInputStrc monmode[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtMonModeLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtMonModeLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xdc);
+    MonsterTbls::sgtDataTable.pTxtMonModeLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xdc);
     MonsterTbls::sgtDataTable.pTxtMonMode = (D2MonModeTxtSmall*)CompileTxt(pMemory, "monmode", monmode, &nLinesCount, 4);
     D2BinFieldInputStrc plrmode[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtPlrModeLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtPlrModeLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xe8);
+    MonsterTbls::sgtDataTable.pTxtPlrModeLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xe8);
     MonsterTbls::sgtDataTable.pTxtPlrMode = (D2PlrModeTxt*)CompileTxt(pMemory, "plrmode", plrmode, &nLinesCount, 4);
     D2BinFieldInputStrc monai[2] = {
       {"AI", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtMonAiLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtMonAiLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xf4);
+    MonsterTbls::sgtDataTable.pTxtMonAiLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0xf4);
     MonsterTbls::sgtDataTable.pTxtMonAi = (D2MonAiTxt*)CompileTxt(pMemory, "monai", monai, &MonsterTbls::sgtDataTable.nTxtMonAiSize, 2);
     D2BinFieldInputStrc monplace[2] = {
       {"code", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtMonPlaceLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtMonPlaceLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x100);
+    MonsterTbls::sgtDataTable.pTxtMonPlaceLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x100);
     MonsterTbls::sgtDataTable.pTxtMonPlace = (D2MonPlaceTxt*)CompileTxt(pMemory, "monplace", monplace, &MonsterTbls::sgtDataTable.nTxtMonPlaceSize, 2);
     D2BinFieldInputStrc skillcalc[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtSkillCalcLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtSkillCalcLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x10c);
+    MonsterTbls::sgtDataTable.pTxtSkillCalcLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x10c);
     MonsterTbls::sgtDataTable.pTxtSkillCalc = (D2SkillCalcTxt*)CompileTxt(pMemory, "skillcalc", skillcalc, &nLinesCount, 4);
     D2BinFieldInputStrc misscalc[2] = {
       {"code", FIELDTYPE_CODE4, 0, 0, &MonsterTbls::sgtDataTable.pTxtMissCalcLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtMissCalcLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x118);
+    MonsterTbls::sgtDataTable.pTxtMissCalcLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x118);
     MonsterTbls::sgtDataTable.pTxtMissCalc = (D2MissCalcTxt*)CompileTxt(pMemory, "misscalc", misscalc, &nLinesCount, 4);
     D2BinFieldInputStrc skills[2] = {
       {"skill", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x123);
+    MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x123);
     MonsterTbls::sgtDataTable.pTxtSkillsHeader = (D2SkillsHeaderTxt*)CompileTxt(pMemory, "skills", skills, &nLinesCount, 2);
     D2BinFieldInputStrc events[2] = {
       {"event", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtEventsLink},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtEventsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x12f);
+    MonsterTbls::sgtDataTable.pTxtEventsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x12f);
     MonsterTbls::sgtDataTable.pTxtEvents = (D2EventsTxt*)CompileTxt(pMemory, "events", events, &nLinesCount, 2);
 }
 
@@ -881,7 +881,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtCompCodeLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtCompCodeLink);
     if (!MonsterTbls::sgtDataTable.bUseTxt) {
       return;
     }
@@ -897,7 +897,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPlayerClassLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPlayerClassLink);
     if (MonsterTbls::sgtDataTable.pTxtBodyLocs) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -910,7 +910,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtBodyLocsLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtBodyLocsLink);
     if (MonsterTbls::sgtDataTable.pTxtStorePage) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -923,7 +923,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtStorePageLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtStorePageLink);
     if (MonsterTbls::sgtDataTable.pTxtElemTypes) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -936,7 +936,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtElemTypesLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtElemTypesLink);
     if (MonsterTbls::sgtDataTable.pTxtHitClass) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -949,7 +949,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtHitClassLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtHitClassLink);
     if (MonsterTbls::sgtDataTable.pTxtColors) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -962,7 +962,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtColorsLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtColorsLink);
     if (MonsterTbls::sgtDataTable.pTxtHireDesc) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -975,7 +975,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtHireDescLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtHireDescLink);
     if (MonsterTbls::sgtDataTable.pTxtMonMode) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -988,7 +988,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMonModeLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMonModeLink);
     if (MonsterTbls::sgtDataTable.pTxtPlrMode) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -1001,7 +1001,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPlrModeLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPlrModeLink);
     if (MonsterTbls::sgtDataTable.pTxtMonAi) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -1014,7 +1014,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMonAiLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMonAiLink);
     if (MonsterTbls::sgtDataTable.pTxtMonPlace) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -1027,7 +1027,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMonPlaceLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMonPlaceLink);
     if (MonsterTbls::sgtDataTable.pTxtSkillCalc) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -1040,7 +1040,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillCalcLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillCalcLink);
     if (MonsterTbls::sgtDataTable.pTxtMissCalc) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -1053,7 +1053,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMissCalcLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtMissCalcLink);
     if (MonsterTbls::sgtDataTable.pTxtSkillsHeader) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -1066,7 +1066,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillsHeaderLink);
     if (MonsterTbls::sgtDataTable.pTxtEvents) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
@@ -1079,7 +1079,7 @@ void __stdcall DATATBLS_FreeMiscTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtEventsLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtEventsLink);
 }
 
 // Builds the D2BinFieldInputStrc schema for charstats.txt (per-class base stats and starting gear) and compiles it via DataTbls::CompileTxt into sgtDataTable.pTxtCharStats. Schema covers base str/dex/vit/int/stamina/hpadd, per-level and per-attribute growth (Life/Mana/StaminaPerLevel, LifePerVitality, ManaPerMagic, etc.), block/to-hit/walk-run velocity, StrAllSkills/SkillTab/ClassOnly string keys (FIELDTYPE_KEY_WORD via DATATBLS_LookupStringId), 10 class skills (linked to pTxtSkillsLink), 10 starting item body-loc slots (linked to pTxtBodyLocsLink) plus item/count columns. Record stride 0xc4. Then calls TXT_CharStats_DefineWideStringClass to register the class-name wide strings.
@@ -1583,46 +1583,46 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
     if (MonsterTbls::sgtDataTable.bUseTxt) {
-      pRangeLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x51f);
-      Fog::Src::Excel::FOG_AddTxtLinkRecord(pRangeLink, 0x656e6f6e);
-      Fog::Src::Excel::FOG_AddTxtLinkRecord(pRangeLink, 0x20683268);
-      Fog::Src::Excel::FOG_AddTxtLinkRecord(pRangeLink, 0x20676e72);
-      Fog::Src::Excel::FOG_AddTxtLinkRecord(pRangeLink, 0x68746f62);
-      Fog::Src::Excel::FOG_AddTxtLinkRecord(pRangeLink, 0x20636f6c);
+      pRangeLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x51f);
+      Fog::Src::Excel::AddTxtLinkRecord(pRangeLink, 0x656e6f6e);
+      Fog::Src::Excel::AddTxtLinkRecord(pRangeLink, 0x20683268);
+      Fog::Src::Excel::AddTxtLinkRecord(pRangeLink, 0x20676e72);
+      Fog::Src::Excel::AddTxtLinkRecord(pRangeLink, 0x68746f62);
+      Fog::Src::Excel::AddTxtLinkRecord(pRangeLink, 0x20636f6c);
       D2BinFieldInputStrc monstats[2] = {
         {"Id", FIELDTYPE_NAME_I_WORD, 0, 0, &pMonStatsLink},
         {"end", FIELDTYPE_END, 0, 0, 0}
       };
-      pMonStatsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x52c);
+      pMonStatsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x52c);
       pMonStatsTable = CompileTxt(pMemory, "monstats", monstats, &nRecordCount, 2);
       D2BinFieldInputStrc skilldesc[2] = {
         {"skilldesc", FIELDTYPE_NAME_I_WORD, 0, 0, &pSkillDescLink},
         {"end", FIELDTYPE_END, 0, 0, 0}
       };
-      pSkillDescLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x535);
+      pSkillDescLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x535);
       pSkillDescTable = CompileTxt(pMemory, "skilldesc", skilldesc, &nRecordCount, 2);
     }
 
-    MonsterTbls::sgtDataTable.pTxtSkillsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x53c);
+    MonsterTbls::sgtDataTable.pTxtSkillsLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x53c);
     MonsterTbls::gpTxtSkills = (D2SkillsTxt*)CompileTxt(pMemory, "skills", skills, &MonsterTbls::gnTxtSkillsCount, 0x23c);
     if (!(MonsterTbls::gnTxtSkillsCount < 0x7fff)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53e);
       exit(-1);
     }
 
     MonsterTbls::sgtDataTable.nPassiveSkillsCount = 0;
-    MonsterTbls::sgtDataTable.pTxtSkillDescLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x542);
+    MonsterTbls::sgtDataTable.pTxtSkillDescLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x542);
     MonsterTbls::sgtDataTable.pTxtSkillDesc = (D2SkillDescTxt*)CompileTxt(pMemory, "skilldesc", pskilldesc, &MonsterTbls::sgtDataTable.nTxtSkillDescSize, 0x120);
     if (!(MonsterTbls::sgtDataTable.nTxtSkillDescSize < 0x7fff)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x544);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x544);
       exit(-1);
     }
 
     if (MonsterTbls::sgtDataTable.bUseTxt) {
-      Fog::Src::Excel::STRUCT_FreeTxtLink(pRangeLink);
-      Fog::Src::Excel::STRUCT_FreeTxtLink(pMonStatsLink);
+      Fog::Src::Excel::FreeTxtLink(pRangeLink);
+      Fog::Src::Excel::FreeTxtLink(pMonStatsLink);
       UnloadBin(pMonStatsTable);
-      Fog::Src::Excel::STRUCT_FreeTxtLink(pSkillDescLink);
+      Fog::Src::Excel::FreeTxtLink(pSkillDescLink);
       UnloadBin(pSkillDescTable);
     }
 
@@ -1745,7 +1745,7 @@ void __stdcall DATATBLS_FreeSkillsTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillsLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillsLink);
     MonsterTbls::gnTxtSkillsCount = 0;
     if (MonsterTbls::sgtDataTable.pTxtSkillDesc) {
       if (gbTxtAllocCountHeader) {
@@ -1759,7 +1759,7 @@ void __stdcall DATATBLS_FreeSkillsTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillDescLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillDescLink);
     MonsterTbls::sgtDataTable.nTxtSkillDescSize = 0;
 }
 
@@ -1795,7 +1795,7 @@ void __stdcall TXT_AllocTxt_difficultylevels(D2PoolManagerStrc * pMemory) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61f);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61f);
     exit(-1);
 }
 
@@ -1874,10 +1874,10 @@ void __fastcall TXT_AllocTxt_states(D2PoolManagerStrc * pMemory) {
       {"srvactivefunc", FIELDTYPE_SHORT, 0, 0x36, 0},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtStatesLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x6c7);
+    MonsterTbls::sgtDataTable.pTxtStatesLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x6c7);
     MonsterTbls::sgtDataTable.pTxtStates = (D2StatesTxt*)CompileTxt(pMemory, "states", states, &MonsterTbls::sgtDataTable.nTxtStatesSize, 0x3c);
     if (MonsterTbls::sgtDataTable.nTxtStatesSize >= 0x100) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c9);
       exit(-1);
     }
 
@@ -1934,7 +1934,7 @@ void __stdcall DATATBLS_FreeStatesTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtStatesLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtStatesLink);
 }
 
 // DataTbls init: builds the column descriptor list for pettype.txt and compiles it into the global pet-type table. Fills a local D2BinFieldInputStrc array describing each column (pet type id, group, basemax, the warp/range/partysend/unsummon/automap/drawhp bitflags, icontype, baseicon, mclass1-4/micon1-4, name keyword) with offsets/types into D2PetTypeTxt, creates the TxtLink, then calls CompileTxt to load the file. Stores result and row count in sgtDataTable.pTxtPetType / nTxtPetTypeSize. Halts if more than 255 rows; clamps size to 0x100. Called once during table loading.
@@ -1963,10 +1963,10 @@ void __fastcall TXT_AllocTxt_pettype(D2PoolManagerStrc * pMemory) {
       {"name", FIELDTYPE_KEY_WORD, 0, 0xc, (void*)DATATBLS_LookupStringId},
       {"end", FIELDTYPE_END, 0, 0, 0}
     };
-    MonsterTbls::sgtDataTable.pTxtPetTypeLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x729);
+    MonsterTbls::sgtDataTable.pTxtPetTypeLink = Fog::Src::Excel::CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x729);
     MonsterTbls::sgtDataTable.pTxtPetType = (D2PetTypeTxt*)CompileTxt(pMemory, "pettype", aFieldDefs, &MonsterTbls::sgtDataTable.nTxtPetTypeSize, 0xe0);
     if (MonsterTbls::sgtDataTable.nTxtPetTypeSize >= 0x100) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72b);
       exit(-1);
     }
 
@@ -1991,7 +1991,7 @@ void __stdcall DATATBLS_FreePetTypeTxtTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPetTypeLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPetTypeLink);
 }
 
 // Tears down all D2Common data tables loaded from TXT/BIN files at shutdown or reload. Calls every subsystem's dedicated Free function (skills, states, items, monsters, levels, objects, overlays, missiles, tokens, inventory, arena, cube, etc.) and directly frees CharStats, PetType, Experience, and DifficultyLevels blocks via Fog::Memory::FreeServerMemory.
@@ -2031,7 +2031,7 @@ void __stdcall FreeTables() {
       }
     }
 
-    Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPetTypeLink);
+    Fog::Src::Excel::FreeTxtLink(MonsterTbls::sgtDataTable.pTxtPetTypeLink);
     ItemTbls::TXT_FreeTxt_Items();
     ItemTbls::ITEMTBLS_FreeProperties();
     ItemTbls::ITEMTBLS_FreeMagicAffixes();

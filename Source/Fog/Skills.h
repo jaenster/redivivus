@@ -43,7 +43,7 @@ struct D2SkillCalcOperandStackStrc {
     /* 0x144 */ int32_t nPrecedenceDepth;
 };
 
-// FOG_EvaluateCalcExpression's value stack: 64 entries, then the count at +0x100.
+// EvaluateCalcExpression's value stack: 64 entries, then the count at +0x100.
 struct D2CalcValueStackStrc {
     /* 0x000 */ int aValues[64];
     /* 0x100 */ int nCount;
@@ -53,10 +53,10 @@ struct D2CalcValueStackStrc {
 namespace Fog::Skills {
 
 // Function declarations
-// Stack-based bytecode evaluator for compiled skill and missile calc formulas. The value stack is a D2CalcValueStackStrc local (64 entries, count at +0x100). SKILLS_PopValue is a file static, so consecutive calls keep the stack pointer in ECX; the arithmetic cases expand it inline, the function-table case calls it.
-uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaSize, fnSkillCalcMethod pFunction, struct D2ItemsEventMethodStrc * pFunctionArray, int32_t nFunctionArraySize, void * pContext);
+// Stack-based bytecode evaluator for compiled skill and missile calc formulas. The value stack is a D2CalcValueStackStrc local (64 entries, count at +0x100). PopValue is a file static, so consecutive calls keep the stack pointer in ECX; the arithmetic cases expand it inline, the function-table case calls it.
+uint32_t __stdcall EvaluateCalcExpression(uint32_t * pFormula, int nFormulaSize, fnSkillCalcMethod pFunction, struct D2ItemsEventMethodStrc * pFunctionArray, int32_t nFunctionArraySize, void * pContext);
 // Parse calc expression from skill desc into bytecode formula
-int __stdcall SKILLS_ParseCalcExpression(char * szExpressionString, uint8_t * pbByteCodeOutput, int nMaxOutputSize, CalcGetKeyWordToNumber_t pDescTable, CalcGetFunctionParameterCount_t pOpcodeInfo, CalcGetLinkerIndex_t pfnGetLinkerIndex);
+int __stdcall ParseCalcExpression(char * szExpressionString, uint8_t * pbByteCodeOutput, int nMaxOutputSize, CalcGetKeyWordToNumber_t pDescTable, CalcGetFunctionParameterCount_t pOpcodeInfo, CalcGetLinkerIndex_t pfnGetLinkerIndex);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
 // *pTokenType out is eD2SkillCalcToken:

@@ -9,7 +9,7 @@
 
 namespace Fog::Source::SSComp {
 
-void __fastcall COMPRESS_HeapSiftDown(int32_t * pArray, int32_t nCount, int32_t nIndex) {
+void __fastcall CompressHeapSiftDown(int32_t * pArray, int32_t nCount, int32_t nIndex) {
     int nSiftValue = pArray[nIndex];
     int nHalf = nCount / 2;
     nCount--;
@@ -29,11 +29,11 @@ void __fastcall COMPRESS_HeapSiftDown(int32_t * pArray, int32_t nCount, int32_t 
     pArray[nIndex] = nSiftValue;
 }
 
-void __fastcall COMPRESS_HeapSort(int32_t * pArray, int32_t nCount) {
+void __fastcall CompressHeapSort(int32_t * pArray, int32_t nCount) {
     int nHeapIndex = nCount / 2;
     while (nHeapIndex) {
       nHeapIndex--;
-      COMPRESS_HeapSiftDown(pArray, nCount, nHeapIndex);
+      CompressHeapSiftDown(pArray, nCount, nHeapIndex);
     }
 
     while (--nCount) {
@@ -41,11 +41,11 @@ void __fastcall COMPRESS_HeapSort(int32_t * pArray, int32_t nCount) {
       nSwapTmp = *pArray;
       *pArray = pArray[nCount];
       pArray[nCount] = nSwapTmp;
-      COMPRESS_HeapSiftDown(pArray, nCount, 0);
+      CompressHeapSiftDown(pArray, nCount, 0);
     }
 }
 
-void __fastcall COMPRESS_BuildHuffmanTree(int * pWeights, int32_t nCount) {
+void __fastcall CompressBuildHuffmanTree(int * pWeights, int32_t nCount) {
     int nWriteIndex;
     int nReadIndex;
     int nScanIndex;
@@ -108,9 +108,9 @@ void __fastcall COMPRESS_BuildHuffmanTree(int * pWeights, int32_t nCount) {
 }
 
 // 1.14d mac: 002eca6c
-BOOL __fastcall COMPRESS_BuildHuffmanDecodeTable(uint8_t * pCodeLengths) {
+BOOL __fastcall CompressBuildHuffmanDecodeTable(uint8_t * pCodeLengths) {
     // Static local variables (originally global data)
-    static uint8_t gaHuffmanDecodeBuffer[768] = {}; D2_STATIC_GUARD(gaHuffmanDecodeBuffer, "Fog::Source::SSComp::COMPRESS_BuildHuffmanDecodeTable::gaHuffmanDecodeBuffer");
+    static uint8_t gaHuffmanDecodeBuffer[768] = {}; D2_STATIC_GUARD(gaHuffmanDecodeBuffer, "Fog::Source::SSComp::CompressBuildHuffmanDecodeTable::gaHuffmanDecodeBuffer");
 
     int anOffsets[16];
     uint8_t abSortedSymbols[256];

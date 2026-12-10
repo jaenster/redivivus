@@ -534,7 +534,7 @@ BOOL __stdcall D2CheckExpansionGame() {
     char szMpqPath[MAX_PATH];
     if (!gbExpansionCheckDone) {
       gbExpansionCheckDone = 1;
-      Source::SFile::SFILE_GetInstallPath(szMpqPath, sizeof(szMpqPath));
+      Source::SFile::GetInstallPath(szMpqPath, sizeof(szMpqPath));
       Storm::Source::SSTR::SStrPack(szMpqPath, "d2exp.mpq", sizeof(szMpqPath));
       BOOL bFound = GetFileAttributesA(szMpqPath) != -1;
       if (!bFound) {
@@ -549,62 +549,62 @@ BOOL __stdcall D2CheckExpansionGame() {
     return MPQ_d2expMpq_Exists;
 }
 
-void __stdcall Return_Unref_00409c70() {
+void __stdcall Unknown1() {
 
 }
 
-void __stdcall Return_Unref_0040a030() {
+void __stdcall Unknown2() {
 
 }
 
-int32_t __stdcall FOG_GetAsyncFileCount_ReturnZero_Unref_0040a070() {
+int32_t __stdcall GetAsyncFileCountReturnZero() {
     return 0;
 }
 
 // 1.14d mac: 002eab34
-int32_t __stdcall FOG_GetAsyncFileCount_ReturnZero() {
+int32_t __stdcall GetAsyncFileCountReturnZero2() {
     return 0;
 }
 
-void __stdcall Return_Unref_0040ada0() {
+void __stdcall Unknown3() {
 
 }
 
-void __stdcall Return_Unref_0040b110() {
+void __stdcall Unknown4() {
 
 }
 
-void __stdcall Return_Unref_0040b120() {
+void __stdcall Unknown5() {
 
 }
 
 // 1.14d mac: 002f32f7
-void __stdcall Return() {
+void __stdcall Unknown7() {
 
 }
 
 // 1.14d mac: 002f32fc
-float __stdcall MATH_sinTable_f32_LookupOffset(int32_t findex) {
+float __stdcall MathSinTableF32GetOffset(int32_t findex) {
     return sinTable_f32[findex + 0x80U & 0x1ff];
 }
 
 // 1.14d mac: 002f331c
-float __stdcall MATH_sinTable_f32_Lookup(uint32_t findex) {
+float __stdcall MathSinTableF32Get(uint32_t findex) {
     return sinTable_f32[findex & 0x1ff];
 }
 
 // Element ctor/dtor for the eh-vector iterator over aTaskQueueCriticalSections.
 // The element is a CRITICAL_SECTION, but the iterator's callback slots are void (*)(void*),
 // so the parameter is void* - the specific type cannot be carried through the generic helper.
-void __fastcall THREADING_DeleteCriticalSection_Thunk(void * pElement) {
+void __fastcall ThreadingDeleteCriticalSectionThunk(void * pElement) {
     /* LPCRITICAL_SECTION lpCriticalSection for DeleteCriticalSection */ DeleteCriticalSection((LPCRITICAL_SECTION)pElement);
 }
 
-void __fastcall THREADING_EnterCriticalSection_Thunk(void * pElement) {
+void __fastcall ThreadingEnterCriticalSectionThunk(void * pElement) {
     EnterCriticalSection((LPCRITICAL_SECTION)pElement);
 }
 
-void __fastcall THREADING_LeaveCriticalSection_Thunk(void * pElement) {
+void __fastcall ThreadingLeaveCriticalSectionThunk(void * pElement) {
     LeaveCriticalSection((LPCRITICAL_SECTION)pElement);
 }
 

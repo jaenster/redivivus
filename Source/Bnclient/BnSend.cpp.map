@@ -1110,7 +1110,7 @@
         "NET_SID_CLIENT_Send",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1142,7 +1142,7 @@
         "memcpy",
         "NET_SID_CLIENT_Send",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1178,7 +1178,7 @@
         "memcpy",
         "NET_SID_CLIENT_Send",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1435,7 +1435,7 @@
         "srand",
         "rand",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrCopy"
       ],
@@ -1564,7 +1564,7 @@
       "calledFunctions": [
         "BNSEND_GetConnectionState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1847,7 +1847,7 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "Unreferenced_0051c570",
-        "WSASocket2_Send"
+        "WSASocket2Send"
       ],
       "dh": "fdcd6b34",
       "paramStorage": [
@@ -1870,7 +1870,7 @@
       "calledFunctions": [
         "NET_SID_CLIENT_Send",
         "SMemCopy",
-        "WSASocket2_Send",
+        "WSASocket2Send",
         "__security_check_cookie",
         "SID_SetReadyFlag"
       ],
@@ -1990,8 +1990,8 @@
         "BnetReadFunction",
         "__security_check_cookie",
         "GetTickCount",
-        "Safesock_PollReadReady",
-        "WSASocket2_Read",
+        "PollReadReady",
+        "WSASocket2Read",
         "SID_SetReadyFlag",
         "NET_SID_CLIENT_IncomingPacketHandlerLoop",
         "NET_SID_CLIENT_Send"
@@ -2182,8 +2182,8 @@
         "SID_GetState",
         "SID_GetReadyFlag",
         "GetPeerNameDoesReturn",
-        "SAFESOCK_SetSocketNonBlocking",
-        "WSASocket2_Send",
+        "SetSocketNonBlocking",
+        "WSASocket2Send",
         "NET_SID_CLIENT_ResetRequireResponse",
         "NET_SID_CLIENT_Send_0x50_AuthInfo",
         "NET_SID_CLIENT_WaitForPacketId",

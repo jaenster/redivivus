@@ -34,8 +34,8 @@ void * MISC_OperatorNewShim(uint32_t nSize) {
 
 // The initialisers, declared here because their headers are internal to their modules.
 namespace Fog::Src::LogManager {
-void StaticInit_gLogMessageQueueCS();
-void StaticInit_gLogFileCS();
+void StaticInitGLogMessageQueueCS();
+void StaticInitGLogFileCS();
 }
 namespace Storm::Source::SFile {
 void StaticInitGMpqArchiveList();
@@ -76,8 +76,8 @@ void __stdcall SetCurrentThreadId();
 // The entries of the 1.14d initialiser table (006cc618) that belong to the linked
 // modules, in the table's order, as Redivivus/d2_static_init.cpp lists them.
 extern "C" __attribute__((constructor(200))) void D2VideoTestRunStaticInitializers() {
-    Fog::Src::LogManager::StaticInit_gLogMessageQueueCS();
-    Fog::Src::LogManager::StaticInit_gLogFileCS();
+    Fog::Src::LogManager::StaticInitGLogMessageQueueCS();
+    Fog::Src::LogManager::StaticInitGLogFileCS();
     Storm::Source::SFile::StaticInitGMpqArchiveList();
     Storm::Source::SFile::StaticInitGSFileAsyncReqQueue();
     Storm::Source::SFile::StaticInitSFileCriticalSection();

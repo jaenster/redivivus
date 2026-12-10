@@ -382,7 +382,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2RuneTableStrc {
     /* 0x40 */ char szRuneName[64]; // rune name column (ASCII, starts here, 64 bytes)
     /* 0x80 */ char completed;
     /* 0x81 */ uint8_t server;
-    /* 0x82 */ uint16_t wNameStr; // string table ID for runeword name (STRTABLE_LookupString of name field, written post-load)
+    /* 0x82 */ uint16_t wNameStr; // string table ID for runeword name (FindString of name field, written post-load)
     /* 0x84 */ uint8_t _pad_0x84;
     /* 0x85 */ uint8_t _pad_0x85;
     /* 0x86 */ short itype1;

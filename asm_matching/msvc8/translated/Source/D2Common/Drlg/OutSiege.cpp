@@ -298,7 +298,7 @@ int32_t __fastcall DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub(D2DrlgLevelStr
 }; D2_STATIC_GUARD(gaAct5BorderPresetTable, "D2Common::Drlg::OutSiege::DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub::gaAct5BorderPresetTable");
 
     if (!(nBorderType == 0x30 || nBorderType == 0x31)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x184);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x184);
       exit(-1);
     }
 
@@ -313,7 +313,7 @@ int32_t __fastcall DRLGOUTDOOR_GetSecondaryBorderPresetFromLvlSub(D2DrlgLevelStr
       }
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a5);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a5);
     exit(-1);
 }
 
@@ -384,7 +384,7 @@ void __stdcall DRLGOUTROOM_PlaceAct5SceneryPresets(D2DrlgLevelStrc * pLevel) {
           }
         }
         if (gaAct5SceneryPresetTable_0[i][6]) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x219);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x219);
           exit(-1);
         }
       }
@@ -420,7 +420,7 @@ static void DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc *
 
     D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (!pLevelData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x234);
       exit(-1);
     }
 
@@ -459,7 +459,7 @@ static void DRLGOUTPLACE_PlaceAct5BloodyFoothillsRandomPresets(D2DrlgLevelStrc *
     }
 
     if (!(nPlacedCount >= 3)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x259);
       exit(-1);
     }
 
@@ -472,23 +472,23 @@ static void DRLGOUTPLACE_PlaceAct5SiegePresets(D2DrlgLevelStrc * pLevel) {
     int nY;
     D2DrlgLevelDataWildernessLevel* pLevelData;
     if (!pLevel) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26f);
       exit(-1);
     }
     if (pLevel->eD2LevelId != 0x6f) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x270);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x270);
       exit(-1);
     }
 
     D2LvlPrestTxt* pLvlPrest;
     pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (!pLevelData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x273);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x273);
       exit(-1);
     } else {
       pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(0x370);
       if (!pLvlPrest) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
         exit(-1);
       }
 
@@ -507,13 +507,13 @@ void __stdcall DRLGOUTPLACE_PlaceAct5WallPresets(D2DrlgLevelStrc * pLevel) {
     int nSegmentIndex;
     D2DrlgLevelDataWildernessLevel* pLevelData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
     if (!pLevelData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28a);
       exit(-1);
     } else {
       D2LvlPrestTxt* pLvlPrest;
       pLvlPrest = DATATBLS::LvlTbls::TXT_LvlPrest_GetLine(0x361);
       if (!pLvlPrest) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28d);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28d);
         exit(-1);
       } else {
         nSegmentWidth = pLvlPrest->SizeX / 8;
@@ -530,7 +530,7 @@ void __stdcall DRLGOUTPLACE_PlaceAct5WallPresets(D2DrlgLevelStrc * pLevel) {
           return;
         }
 
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x294);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x294);
         exit(-1);
       }
     }

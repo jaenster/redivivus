@@ -15,11 +15,11 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_SendChatMessageWide",
-        "STRING_GetWideStringLength",
+        "strlen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "strtok",
         "D2WINEDITBOX_SetTextWide",
         "OOGUTIL_SendChatMessage"
@@ -77,7 +77,7 @@
       "calledFunctions": [
         "OOGUTIL_GetStringEnd",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -154,7 +154,7 @@
       "calledFunctions": [
         "OOGMENU_RefreshGameListDisplay",
         "D2WINTEXTBOX_GetSelectedLineText",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "D2WINTEXTBOX_GetScrollPosition",
         "D2WINTEXTBOX_ClearAllLines",
         "HasPeerName",
@@ -594,7 +594,7 @@
       "calledFunctions": [
         "OOGUTIL_RefreshGameList",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "HasPeerName",
         "sprintf",
         "D2WINEDITBOX_SetTextFromAnsi",
@@ -620,7 +620,7 @@
       "calledFunctions": [
         "OOGUTIL_SetJoinGameError",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "D2WINMAIN_SetControlVisible"
       ],
       "usedTypes": [
@@ -782,14 +782,14 @@
         "OOGUTIL_ProcessGameListEntry",
         "D2WINMAIN_GetControlVisible",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
-        "SMEM_TitleCaseString",
+        "WideToMultiByte",
+        "SMemTitleCaseString",
         "HasPeerName",
         "OOGMENU_JoinGame",
         "UIMENU_DestroyLobbyAndJoinGameForms",
         "GetLocaleString",
         "UIMENU_PrintSmallTitleOnCenterScreen",
-        "NET_MakeIPV4AddressHumanFriendly",
+        "MakeIPV4AddressHumanFriendly",
         "OOGUTIL_HandleGameListEntry",
         "UIMENU_DrawTitleOnCenterSmaller"
       ],
@@ -1069,7 +1069,7 @@
       "calledFunctions": [
         "OOGUTIL_OnPressProfileOK",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "CHATDLG_SendProfileData",
         "OOGUTIL_CloseProfileDialog"
       ],
@@ -1145,7 +1145,7 @@
         "OOGUTIL_RequestGameListFromServer",
         "D2WINTEXTBOX_SetTextFromAnsiSimple",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "OOGUTIL_CheckCharacterLevel",
         "OOGMENU_RefreshGameListDisplay"
@@ -1250,7 +1250,7 @@
         "HasPeerName",
         "OOGUTIL_ShowGameListEntryDetails",
         "D2WINTEXTBOX_GetSelectedLineText",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "OOGUTIL_SetPendingJoinGame",
         "D2WINEDITBOX_SetTextWide",
         "D2WINMAIN_SetFocusedControl"
@@ -1334,10 +1334,10 @@
         "D2WINTEXTBOX_SetTextFromAnsi",
         "MCPSTATE_GetJoinTimestamp",
         "sprintf",
-        "UTF8_ConvertToWideChar",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "toUnicode",
+        "strcpy",
+        "toUnicode",
+        "win2Unicode",
         "CONTROL_SetEscapeButton",
         "LAUNCHER_SetGameListCacheActive"
       ],
@@ -1486,10 +1486,10 @@
         "NET_MCP_CLIENT_PrepareGameCreatePacket",
         "D2WINMAIN_GetControlVisible",
         "FORMS_TextInput_GetValue",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "HasPeerName",
         "D2WINBUTTON_IsPressed",
-        "SMEM_TitleCaseString",
+        "SMemTitleCaseString",
         "SStrCopy",
         "GetLocaleString",
         "UIMENU_PrintSmallTitleOnCenterScreen",
@@ -1497,7 +1497,7 @@
         "FORMS_DestroyListEx",
         "WideCharToUTF8",
         "SRegSaveValue",
-        "NET_GetLocalIp",
+        "GetLocalIp",
         "OOGMENU_CreateGame",
         "OOGUTIL_UpdateGameListFilter",
         "CHATDLG_CancelGameCreate",
@@ -1791,8 +1791,8 @@
       "calledFunctions": [
         "OOGUTIL_ValidateUsername1",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
-        "UNICODE_WideToMultiByte",
+        "strlen",
+        "WideToMultiByte",
         "OOGUTIL_SendChatMessage"
       ],
       "usedTypes": [
@@ -1821,8 +1821,8 @@
       "calledFunctions": [
         "OOGUTIL_ValidateUsername2",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
-        "UNICODE_WideToMultiByte",
+        "strlen",
+        "WideToMultiByte",
         "OOGUTIL_SendChatMessage"
       ],
       "usedTypes": [
@@ -1851,8 +1851,8 @@
       "calledFunctions": [
         "OOGUTIL_ValidateUsername3",
         "FORMS_TextInput_GetValue",
-        "STRING_GetWideStringLength",
-        "UNICODE_WideToMultiByte",
+        "strlen",
+        "WideToMultiByte",
         "GetTickCount",
         "sprintf",
         "OOGUTIL_SendChatMessage"
@@ -1912,12 +1912,12 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_AppendChatText",
-        "STRING_GetWideStringLength",
+        "strlen",
         "GetLocaleString",
-        "UNICODE_FindSubstring",
+        "strstr",
         "memmove",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1944,7 +1944,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "OOGUTIL_ValidateStringFilter",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "FORMS_DisplayBattleNetNews"
       ],
       "usedTypes": [

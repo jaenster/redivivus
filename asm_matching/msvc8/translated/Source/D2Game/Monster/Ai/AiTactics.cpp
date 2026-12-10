@@ -397,7 +397,7 @@ D2_INLINE void __fastcall AITACTICS_SetPathOverrides(D2UnitStrc * pUnit, int32_t
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x110);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x110);
     exit(-1);
 }
 

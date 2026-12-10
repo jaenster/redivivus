@@ -81,7 +81,7 @@ static void __stdcall D2WINFONT_BuildFontPath(char * szPathOut, int32_t nFontInd
     char* pcScan = szBasePath;
     pcScan = pcScan + strlen(pcScan) + 1;
     if (nBufferSize <= (int)(pcScan - (szBasePath + 1) + 0x14)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b);
       exit(-1);
     }
     if (gbFontIsKoreanChatMode == '\0') {
@@ -103,7 +103,7 @@ static void __stdcall GetFontTablePath(int32_t nBufSize, int32_t nFontIndex, LPS
     char* pcScan = szBasePath;
     pcScan = pcScan + strlen(pcScan) + 1;
     if (nBufSize <= (int)(pcScan - (szBasePath + 1) + 0x14)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
       exit(-1);
     }
     if (gbFontIsKoreanChatMode == '\0') {
@@ -236,7 +236,7 @@ int32_t __fastcall D2WINFONT_GetStringPixelWidth(uint16_t * pwszString, int32_t 
 
 // 1.14d mac: 00047910
 int32_t __fastcall DRAW_text0(uint16_t * wszText) {
-    int32_t nResult = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nResult = D2Lang::Unicode::UNISYS::strlen(wszText);
     nResult = D2WINFONT_GetStringPixelWidth(wszText, nResult);
     return nResult;
 }
@@ -244,13 +244,13 @@ int32_t __fastcall DRAW_text0(uint16_t * wszText) {
 // 1.14d mac: 00047ff3
 static int32_t TEXT_CalculateTextWidth(uint16_t * szBuffer) {
     if (!szBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x20d);
       exit(-1);
     }
 
     int nLineWidth = 0;
     int nMaxLineWidth = 0;
-    const int nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(szBuffer);
+    const int nStrLen = D2Lang::Unicode::UNISYS::strlen(szBuffer);
     for (int nCharPos = 0; nCharPos < nStrLen; nCharPos++) {
       const uint16_t wCharCode = *szBuffer;
       if (!wCharCode) {
@@ -269,7 +269,7 @@ static int32_t TEXT_CalculateTextWidth(uint16_t * szBuffer) {
       const int bColorCode = wCharCode < 0x100 ? wCharCode == 0xff : 0;
       if (bColorCode) {
         szBuffer++;
-        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNNoCase((const UnicodeChar*)szBuffer, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
+        if (!D2Lang::Unicode::UNISYS::CompareWideStringsNNoCase((const UnicodeChar*)szBuffer, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
           nLineWidth += (*gpfnFontGetCharWidth)(*(const int*)gnFontTableCharWidthCache)->abUnverified[1];
         }
 
@@ -292,12 +292,12 @@ static int32_t TEXT_CalculateTextWidth(uint16_t * szBuffer) {
 // 1.14d mac: 00048dea
 static int32_t D2WINFONT_GetFirstLinePixelWidth(uint16_t * pwszString) {
     if (!pwszString) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x23c);
       exit(-1);
     }
 
     int nPixelWidth = 0;
-    const int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength((uint16_t*)pwszString);
+    const int nLength = D2Lang::Unicode::UNISYS::strlen((uint16_t*)pwszString);
     for (int nCharPos = 0; nCharPos < nLength; nCharPos++) {
       const uint16_t wCharCode = *pwszString;
       if (wCharCode == L'\n') {
@@ -307,7 +307,7 @@ static int32_t D2WINFONT_GetFirstLinePixelWidth(uint16_t * pwszString) {
       const int bColorCode = wCharCode < 0x100 ? wCharCode == 0xff : 0;
       if (bColorCode) {
         pwszString++;
-        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsNNoCase((const UnicodeChar*)pwszString, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
+        if (!D2Lang::Unicode::UNISYS::CompareWideStringsNNoCase((const UnicodeChar*)pwszString, (const UnicodeChar*)gnFontTableCharWidthCache, 1)) {
           nPixelWidth += (*gpfnFontGetCharWidth)(*(const int*)gnFontTableCharWidthCache)->abUnverified[1];
         }
 
@@ -326,12 +326,12 @@ static int32_t D2WINFONT_GetFirstLinePixelWidth(uint16_t * pwszString) {
 // 1.14d mac: 000480ef
 static int32_t TEXT_CalculateTextHeight(uint16_t * szBuffer) {
     if (!szBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25e);
       exit(-1);
     }
 
     int nLineCount = 1;
-    int nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(szBuffer);
+    int nStrLen = D2Lang::Unicode::UNISYS::strlen(szBuffer);
     uint16_t* pChar = szBuffer;
     if (nStrLen > 0) {
       do {
@@ -361,7 +361,7 @@ static void __stdcall D2WINFONT_DrawSolidRectFromBottomLeft(int32_t nX, DRAWMODE
 // 1.14d mac: 0004817d
 static void __stdcall D2WINFONT_DrawWideString(uint16_t * wszText, int32_t nX, int32_t nY, int32_t nWidth, GLOBALPALLETE eGlobalPalette, int32_t bCenterHorizontally) {
     D2GfxDataStrc sGfxData;
-    int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     int nCharIndex = 0;
     int32_t nStartX = nX;
     if (bCenterHorizontally) {
@@ -380,7 +380,7 @@ static void __stdcall D2WINFONT_DrawWideString(uint16_t * wszText, int32_t nX, i
         UnicodeChar tColorCode = *(UnicodeChar*)pCurChar;
         ++nCharIndex;
         ++pCurChar;
-        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN((uint16_t*)&tColorCode, gwFontHeightDefault, 1)) {
+        if (!D2Lang::Unicode::UNISYS::CompareWideStringsN((uint16_t*)&tColorCode, gwFontHeightDefault, 1)) {
           if (nCharIndex >= nStrLen) {
             eGlobalPalette = 0;
           } else {
@@ -420,7 +420,7 @@ static void __stdcall D2WINFONT_DrawWideString(uint16_t * wszText, int32_t nX, i
 // Wide string renderer with custom draw mode (transparency, blending). Processes color codes, newlines, horizontal centering, glyph rendering. Returns pointer to last processed glyph data.
 static void __stdcall D2WINFONT_DrawWideStringWithDrawMode(uint16_t * wszText, int32_t nX, GLOBALPALLETE eGlobalPalette, int32_t nY, int32_t nWidth, int32_t bCenterHorizontally, DRAWMODE eDrawMode) {
     D2GfxDataStrc sGfxData;
-    int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     int nCharIndex = 0;
     int32_t nStartX = nX;
     if (bCenterHorizontally) {
@@ -443,7 +443,7 @@ static void __stdcall D2WINFONT_DrawWideStringWithDrawMode(uint16_t * wszText, i
         UnicodeChar tColorCode = *(UnicodeChar*)pCurChar;
         ++nCharIndex;
         ++pCurChar;
-        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN((uint16_t*)&tColorCode, gwFontHeightDefault, 1)) {
+        if (!D2Lang::Unicode::UNISYS::CompareWideStringsN((uint16_t*)&tColorCode, gwFontHeightDefault, 1)) {
           if (nCharIndex >= nStrLen) {
             eGlobalPalette = 0;
           } else {
@@ -489,7 +489,7 @@ void __fastcall D2WINFONT_DrawVerticalCroppedText(uint16_t * wszText, int32_t nX
     }
 
     eD2RendererMode eRendererMode = D2gfx::D2GFX::D2GFX_GetRendererMode();
-    int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     int nCharIndex = 0;
     int32_t nStartX = nX;
     memset(&sGfxData, 0, sizeof(sGfxData));
@@ -502,12 +502,12 @@ void __fastcall D2WINFONT_DrawVerticalCroppedText(uint16_t * wszText, int32_t nX
           UnicodeChar tCode = ((UnicodeChar*)wszText)[nCharIndex];
           ++nCharIndex;
           ++pScan;
-          if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN((uint16_t*)&tCode, gwFontHeightDefault, 1)) {
+          if (!D2Lang::Unicode::UNISYS::CompareWideStringsN((uint16_t*)&tCode, gwFontHeightDefault, 1)) {
             ++nCharIndex;
             ++pScan;
             continue;
           }
-          if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN((uint16_t*)&tCode, gnFontTableCharWidthCache, 1)) {
+          if (!D2Lang::Unicode::UNISYS::CompareWideStringsN((uint16_t*)&tCode, gnFontTableCharWidthCache, 1)) {
             uint16_t* pMarker = pScan;
             ++nCharIndex;
             ++pScan;
@@ -543,7 +543,7 @@ void __fastcall D2WINFONT_DrawVerticalCroppedText(uint16_t * wszText, int32_t nX
 // 1.14d mac: 00047bd0
 void __fastcall D2WINFONT_DrawTickerText(uint16_t * wszText, int32_t nX, int32_t nY, GLOBALPALLETE eGlobalPalette, uint32_t nScrollOffsetX, uint32_t nClipWidth) {
     D2GfxDataStrc sGfxData;
-    int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     int nCharIndex = 0;
     int32_t nStartX = nX;
     nX += nScrollOffsetX;
@@ -569,7 +569,7 @@ void __fastcall D2WINFONT_DrawTickerText(uint16_t * wszText, int32_t nX, int32_t
         UnicodeChar tColorCode = *(UnicodeChar*)pCurChar;
         ++nCharIndex;
         ++pCurChar;
-        if (!D2Lang::Unicode::UNISYS::UNICODE_CompareWideStringsN((uint16_t*)&tColorCode, gwFontHeightDefault, 1)) {
+        if (!D2Lang::Unicode::UNISYS::CompareWideStringsN((uint16_t*)&tColorCode, gwFontHeightDefault, 1)) {
           if (nCharIndex >= nStrLen) {
             nPalette = 0;
           } else {
@@ -610,7 +610,7 @@ void __fastcall D2WINFONT_DrawTickerText(uint16_t * wszText, int32_t nX, int32_t
 static void D2WINFONT_DrawWideStringSimple(int32_t nX, uint16_t * wszText, int32_t nY) {
     uint16_t* pCurChar = wszText;
     int32_t nStartX = nX;
-    int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));
     sGfxData.pDC6 = *gppDC6FontCache;
@@ -653,9 +653,9 @@ void __fastcall TEXT_TooltipSetAttributes(uint16_t * wszBuffer, int32_t nTooltip
 
     {
       int32_t nStrLen;
-      nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszBuffer);
+      nStrLen = D2Lang::Unicode::UNISYS::strlen(wszBuffer);
       if (nStrLen < 0x400) {
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(DisplayedTooltip.wszString, wszBuffer);
+        D2Lang::Unicode::UNISYS::strcpy(DisplayedTooltip.wszString, wszBuffer);
         DisplayedTooltip.nX = nTooltipX;
         DisplayedTooltip.nY = nTooltipY;
         DisplayedTooltip.nColor = nTooltipColor;
@@ -774,7 +774,7 @@ BOOL __fastcall D2WINFONT_IsFontCharacterValid(uint8_t nCharCode) {
 
     uint32_t nWord = nCharCode >> 5 & 7;
     if (nWord >= 8) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d8);
       exit(-1);
     }
 
@@ -849,7 +849,7 @@ void __fastcall IMAGE_DrawDC6ImageOnScreen(DC6 * pDC6, int32_t nPosX, int32_t nP
 // Draws text with background progress bar. If nProgressPercent is non-zero, draws filled portion in dark color. Calculates text dimensions, clamps to screen, draws layered rectangles (filled + unfilled), renders centered text.
 void __fastcall D2WINFONT_DrawTextWithProgressBar(uint16_t * wszText, int nX, int32_t nY, GLOBALPALLETE eGlobalPalette, uint32_t nAlignMode, int32_t nProgressPercent) {
     int nRest = 0;
-    if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText)) {
+    if (!D2Lang::Unicode::UNISYS::strlen(wszText)) {
       return;
     }
 
@@ -909,7 +909,7 @@ static D2_FORCEINLINE D2TextLineStrc * D2WINFONT_AllocWordWrapNodeInl(uint16_t *
 
     pNode->wszLine = (uint16_t*)D2_ALLOC_AT(nLen * sizeof(uint16_t) + sizeof(uint16_t), ".\\Src\\D2WinFont.cpp", 0x591);
     pNode->pNext = 0;
-    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pNode->wszLine, pText, nLen);
+    D2Lang::Unicode::UNISYS::strncpy(pNode->wszLine, pText, nLen);
     pNode->wszLine[nLen] = L'\0';
     return pNode;
 }
@@ -932,7 +932,7 @@ D2TextLineStrc * __stdcall D2WINFONT_AllocWordWrapNode(uint16_t * pwszText, uint
     uint16_t* pNodeText = (uint16_t*)D2_ALLOC_AT(nLen * sizeof(uint16_t) + sizeof(uint16_t), ".\\Src\\D2WinFont.cpp", 0x591);
     pNode->wszLine = pNodeText;
     pNode->pNext = 0;
-    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pNodeText, pText, nLen);
+    D2Lang::Unicode::UNISYS::strncpy(pNodeText, pText, nLen);
     pNode->wszLine[nLen] = L'\0';
     return pNode;
 }
@@ -940,7 +940,7 @@ D2TextLineStrc * __stdcall D2WINFONT_AllocWordWrapNode(uint16_t * pwszText, uint
 // @sourcefile .\Src\D2WinFont.cpp
 // 1.14d mac: 00048adb
 D2TextLineStrc * __fastcall D2WINFONT_WordWrapString(uint16_t * wszText, int * pnLineCount, int32_t nMaxWidth) {
-    int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     D2TextLineStrc* pTail = 0;
     D2TextLineStrc* pHead = 0;
     *pnLineCount = 0;
@@ -960,7 +960,7 @@ D2TextLineStrc * __fastcall D2WINFONT_WordWrapString(uint16_t * wszText, int * p
         }
       }
       for (; nSegEnd > nSegStart; --nSegEnd) {
-        if (nSegEnd == nStrLen || D2Lang::Unicode::UNISYS::UNICODE_CheckLineBreakPosition(&wszText[nSegStart], nSegEnd - nSegStart + 1)) {
+        if (nSegEnd == nStrLen || D2Lang::Unicode::UNISYS::CheckLineBreakPosition(&wszText[nSegStart], nSegEnd - nSegStart + 1)) {
           break;
         }
       }
@@ -993,7 +993,7 @@ D2TextLineStrc * __fastcall D2WINFONT_WordWrapString(uint16_t * wszText, int * p
           }
         }
         for (; nSegEnd > nSegStart; --nSegEnd) {
-          if (nSegEnd == nStrLen || D2Lang::Unicode::UNISYS::UNICODE_CheckLineBreakPosition(&wszText[nSegStart], nSegEnd - nSegStart + 1)) {
+          if (nSegEnd == nStrLen || D2Lang::Unicode::UNISYS::CheckLineBreakPosition(&wszText[nSegStart], nSegEnd - nSegStart + 1)) {
             break;
           }
         }
@@ -1057,7 +1057,7 @@ intptr_t __fastcall Unreferenced_00502c40(intptr_t param_1) {
 void __stdcall D2WINFONT_InitFontSystem() {
     char szFontPath[80];
     uint32_t nLangCode;
-    nLangCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    nLangCode = D2Lang::StrTable::strtable::GetLanguageCode();
     gbFontIsKoreanChatMode = 0;
     gnFontIdSmall = 0x10;
     gnFontIdLarge = 0x11;
@@ -1121,9 +1121,9 @@ void __stdcall D2WINFONT_InitFontSystem() {
     gppDC6FontCache = &gaFontCache[1].pFontDC6;
     memset(DisplayedTooltip.wszString, 0, sizeof(DisplayedTooltip.wszString));
     strcpy(szFontPath, "c");
-    D2Lang::UTF8_ConvertToWideChar((uint16_t*)gwFontHeightDefault, szFontPath, 2);
+    D2Lang::toUnicode((uint16_t*)gwFontHeightDefault, szFontPath, 2);
     strcpy(szFontPath, "m");
-    D2Lang::UTF8_ConvertToWideChar((uint16_t*)gnFontTableCharWidthCache, szFontPath, 2);
+    D2Lang::toUnicode((uint16_t*)gnFontTableCharWidthCache, szFontPath, 2);
 }
 
 // 1.14d mac: 000476db
@@ -1174,7 +1174,7 @@ int32_t __fastcall SetAndReturnLastFont(int32_t nFontId) {
 void __stdcall Draw_UnitNameUnderCursor() {
     int32_t nSavedFont = gnLastUsedFontId;
     int32_t nFont = gnLastUsedFontId;
-    if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(DisplayedTooltip.wszString)) {
+    if (!D2Lang::Unicode::UNISYS::strlen(DisplayedTooltip.wszString)) {
       return;
     }
 

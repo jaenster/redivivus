@@ -146,11 +146,11 @@ void __stdcall GLBLOCKS_RenderTileSubBlocks(D2TileLibraryEntryStrc * pTileEntry,
           pbDstRow += 0xe;
           nCopyWidth = 4;
           if (!nErrAddr) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa8);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa8);
             exit(-1);
           }
           if (!pbDstBuf) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa9);
             exit(-1);
           }
 
@@ -184,7 +184,7 @@ BOOL __fastcall GLBLOCKS_LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibr
       short int nCacheSlot;
       nCacheSlot = pTileLibraryEntry->nTextureCacheIndex;
       if (nCacheSlot < 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd8);
         exit(-1);
       }
       if (!nCacheSlot) {
@@ -192,11 +192,11 @@ BOOL __fastcall GLBLOCKS_LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibr
         pTileLibraryEntry->nTextureCacheIndex = glFloorCache::GLFLOOR_EnsureCapacity(&gGlideFloorTextureCache);
         nNodeIndex = pTileLibraryEntry->nTextureCacheIndex - 1;
         if (nNodeIndex < 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe5);
           exit(-1);
         }
         if (nNodeIndex >= gGlideFloorTextureCache.nMaxEntries) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
           exit(-1);
         }
 
@@ -220,7 +220,7 @@ void __fastcall GLBLOCKS_LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) 
     int nNodeIdx0;
     short int nTexCacheIdx = pSubTile->nTextureCacheIndex;
     if (nTexCacheIdx < 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x105);
       exit(-1);
     } else {
       FxU32 startAddress;
@@ -230,11 +230,11 @@ void __fastcall GLBLOCKS_LoadWallSubtileTexture(D2GroundSubTileStrc * pSubTile) 
         pSubTile->nTextureCacheIndex = (short int)nNewIndex;
         nNodeIdx0 = (short int)nNewIndex - 1;
         if (nNodeIdx0 < 0) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
           exit(-1);
         } else {
           if (!(nNodeIdx0 < gGlideSubtileTextureCache.nMaxEntries)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x113);
             exit(-1);
           }
 
@@ -280,7 +280,7 @@ void __stdcall GLBLOCKS_RenderBinkVideoFrame() {
 
     BinkDoFrame(gpBinkVideoGlide);
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x39);
       exit(-1);
     }
 

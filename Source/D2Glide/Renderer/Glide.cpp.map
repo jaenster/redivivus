@@ -16,7 +16,7 @@
       "calledFunctions": [
         "RENDERER_GLIDE_LoadLibrarySymbols",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RENDERER_GLIDE_LoadLibrarySymbols_HaltTail"
       ],
@@ -35,7 +35,7 @@
       "calledFunctions": [
         "RENDERER_GLIDE_LoadLibrarySymbols_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "07d15a8e",
@@ -418,7 +418,7 @@
       "calledFunctions": [
         "RENDERER_GLIDE_CalculateScreenBounds",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -663,7 +663,7 @@
         "RENDERER_GLIDE_DrawWallTilePerspective",
         "RENDERER_GLIDE_CalculateScreenBounds",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AdjustPerspectivePosition",
         "GLBLOCKS_LoadWallSubtileTexture",

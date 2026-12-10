@@ -129,7 +129,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_GameSetup(D2GSClientMsgEnve
 
       case 'l':
         /* D2GS_UPLOADSAVE: a total size of 0x2000 or more halts the server */ if (((D2GSGameSetupMsgUnion*)pPacket)->sUploadSave.nTotalSize >= 0x2000) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
           exit(-1);
         }
         if (Server::Return1_GameSetup_1(nClientId)) {
@@ -175,7 +175,7 @@ void __fastcall NET_D2GS_SERVER_ProcessClientMessage_InGame(char * pBytes, uint3
 
     D2ClientStrc* pClient = Clients::SERVER_GetClientFromGmeByClientId(pGame, nClientId);
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1f9);
       exit(-1);
     }
 

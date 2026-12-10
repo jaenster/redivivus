@@ -434,7 +434,7 @@ namespace Fog { namespace Debug {
 
 // Function declarations
 void __stdcall InitializeDebugSubsystem();
-int __fastcall CleanupSymbolsWithRefcount(int32_t bForceCleanup);
+int __fastcall FreeSymbolsWithRefcount(int32_t bForceCleanup);
 // @sourcefile .\Src\Exceptions.cpp
 BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize);
 // Module-private: no other module references these
@@ -442,9 +442,9 @@ BOOL __fastcall LoadPreviousCrashDump(uint8_t * pOutBuffer, int * pnBufferSize);
 void __stdcall DebugThread();
 // Loads dbghelp.dll once and resolves its 64-bit symbol APIs into globals. Returns true when the library is (already) loaded and every API resolved, in AL.
 bool __stdcall DEBUG_LoadDbgHelp64Apis();
-void __stdcall Unreferenced_00401c80();
+void __stdcall Unknown1();
 bool __stdcall InitializeDebugSymbols();
-void __stdcall Unreferenced_00401dd0();
+void __stdcall Unknown2();
 bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserContext);
 BOOL __fastcall SetSymbolSearchPath(char * szSearchPath);
 int __fastcall FindSymbolFile(void * pfnFindCallback, int, char * szSearchPath, char * szFileName, void * nId, uint32_t dwTimestamp, uint32_t nThree, uint32_t dwFlags, char * szFoundFile, void * pUserContext);
@@ -461,33 +461,33 @@ void __stdcall CleanupDebugSymbols();
 uint32_t * __fastcall ZeroStruct36Bytes(uint32_t * pStruct);
 struct D2SkillsTxt * __fastcall SKILLSTXT_ZeroOutFields(struct D2SkillsTxt * pSkillsTxt);
 int CompareUintDescending(LPCVOID pLeft, LPCVOID pRight);
-bool __fastcall Unreferenced_00402c30(struct D2FogDebugModuleEntryStrc * pSrcEntry, struct D2FogDebugModuleTableStrc * pTable);
+bool __fastcall Unknown3(struct D2FogDebugModuleEntryStrc * pSrcEntry, struct D2FogDebugModuleTableStrc * pTable);
 void __fastcall FormatAddressDebugString(struct D2CrashFrameStrc * pAddrInfo, struct D2FogAddressInfoStrc * pSymInfo, char * szOutput);
 void __fastcall EnumerateAndDumpAllFunctions(fnCrashOutputLine pOutputCallback, ::Report * pReport);
 void __fastcall CRASH_DumpThreadContext(DWORD dwThreadId, void * pContext, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo, uint32_t nMaxFrames);
 // Format stack trace for crash dump. Captures thread context if bIncludeThreadName set, iterates frames and calls callback for each formatted address line. If bIncludeStackInfo set, includes stack space usage info.
 void __fastcall CRASH_FormatStackTrace(DWORD dwThreadId, struct D2CrashFrameStrc * aFrameAddrs, int32_t nNumFrames, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo);
-int __stdcall DEBUG_UnloadStackCrawlDbgHelp();
+int __stdcall UnloadStackCrawlDbgHelp();
 void __fastcall DumpThreadContext(HANDLE hHandle);
 // @sourcefile .\Src\Exceptions.cpp
 // Frees a D2FogModuleNodeStrc list (next at +0x20c); both callers pass the module list from LoadSymbolsForAllModules/EnumerateModulesPsapi.
-void __fastcall FOG_FreeModuleList(struct D2FogModuleNodeStrc * pModuleList);
+void __fastcall FreeModuleList(struct D2FogModuleNodeStrc * pModuleList);
 // @sourcefile .\Src\Exceptions.cpp
-struct D2FogModuleNodeStrc * __stdcall EnumerateModulesToolhelp32(uint32_t dwProcessId);
+struct D2FogModuleNodeStrc * __stdcall EnumModulesToolhelp32(uint32_t dwProcessId);
 // Enumerates process modules using PSAPI library. Loads PSAPI.DLL, queries module list, retrieves module paths and base names, constructs sorted list of module information for debugging.
 // @sourcefile .\Src\Exceptions.cpp
-struct D2FogModuleNodeStrc * __stdcall EnumerateModulesPsapi(HANDLE hProcess);
+struct D2FogModuleNodeStrc * __stdcall EnumModulesPsapi(HANDLE hProcess);
 struct D2FogModuleNodeStrc * __fastcall FindModuleContainingAddress(uintptr_t nAddress, struct D2FogModuleNodeStrc * pModuleList);
 // Dumps stack memory with symbol annotations. Formats raw stack bytes as hex, identifies pointer values, and looks up module/symbol information for each dword.
 void __fastcall DumpAnnotatedStackMemory(HANDLE hSymHandle, CONTEXT * pContext, struct D2FogModuleNodeStrc * pModuleListHead);
-BOOL __fastcall FILETOOLS_GetExecutableFolderPath(LPSTR lpFilename, DWORD nSize);
+BOOL __fastcall FileToolsGetExecutableFolderPath(LPSTR lpFilename, DWORD nSize);
 // @sourcefile .\Src\Exceptions.cpp
-int __stdcall InitializeSymbolsWithRefcount();
-BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CONTEXT * pContext);
-BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext);
+int __stdcall s_DoSymInitialize();
+BOOL __fastcall QuickStackWalk(char * szLogPrefix, HANDLE hThread, CONTEXT * pContext);
+BOOL __fastcall sShowStack(HANDLE hThread, CONTEXT * pContext);
 void __fastcall WriteCrashDump(uint32_t dwHeader0, uint32_t dwHeader1, uint32_t dwRecordType, int32_t nDwordCount, void * pData);
-void HandleExceptionWithStackDump(uint32_t dwUnused, struct _EXCEPTION_POINTERS * pExceptionPointers);
-BOOL __stdcall DEBUG_LoadStackCrawlDbgHelp();
+void ExceptionHandler(uint32_t dwUnused, struct _EXCEPTION_POINTERS * pExceptionPointers);
+BOOL __stdcall LoadStackCrawlDbgHelp();
 void __fastcall TriggerManualStackDump(char * szCategory);
 #endif // D2_MODULE_Fog
 // 9 internal functions (defined in .cpp)

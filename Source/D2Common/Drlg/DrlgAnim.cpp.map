@@ -124,7 +124,7 @@
         "AllocServerMemory",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TILEPROJECT_GetAnimatedTileDataPtr",
         "DRLGROOMTILE_CreateFloorTileData",

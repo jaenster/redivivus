@@ -67,7 +67,7 @@ namespace D2CMP { namespace SRC { namespace Tilecmp {
 D2TileCmpTileNodeStrc * __stdcall TILECMP_AllocTileNode() {
     D2TileCmpTileNodeStrc* pTileNode = D2_NEW_AT(D2TileCmpTileNodeStrc, ".\\SRC\\Tilecmp.cpp", 0x23);
     if (!pTileNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24);
       exit(-1);
     }
 
@@ -78,7 +78,7 @@ D2TileCmpTileNodeStrc * __stdcall TILECMP_AllocTileNode() {
 // @sourcefile .\SRC\Tilecmp.cpp
 static void TILECMP_FreeTileNode(D2TileCmpTileNodeStrc * pTileNode) {
     if (!pTileNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31);
       exit(-1);
     }
     if (pTileNode->pPixelBuf) {
@@ -94,7 +94,7 @@ static_assert(sizeof(void*) != 4 || sizeof(D2TileCmpTileSetStrc) == 0x60, "D2_AL
 D2TileCmpTileSetStrc * __stdcall TILECMP_AllocTileSet() {
     void* pTileSet = D2_ALLOC_AT(sizeof(D2TileCmpTileSetStrc), ".\\SRC\\Tilecmp.cpp", 0x45);
     if (!pTileSet) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46);
       exit(-1);
     }
 
@@ -106,7 +106,7 @@ D2TileCmpTileSetStrc * __stdcall TILECMP_AllocTileSet() {
 static void TILECMP_FreeTileSet(D2TileCmpTileSetStrc * pTileSet) {
     D2TileCmpTileNodeStrc* pNextNode;
     if (!pTileSet) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
       exit(-1);
     }
 
@@ -128,7 +128,7 @@ static void TILECMP_FreeTileSet(D2TileCmpTileSetStrc * pTileSet) {
 void __stdcall TILECMP_AllocTileLink(uint32_t dwTileRef, uint32_t dwLinkData) {
     uint32_t* pTileLink = (uint32_t*)D2_ALLOC_AT(4 * sizeof(uint32_t), ".\\SRC\\Tilecmp.cpp", 0x6d);
     if (!pTileLink) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
       exit(-1);
     }
 
@@ -141,7 +141,7 @@ void __stdcall TILECMP_AllocTileLink(uint32_t dwTileRef, uint32_t dwLinkData) {
 void __stdcall TILECMP_FreeTileSetChain(D2TileCmpTileSetListStrc * pTileSetList) {
     D2TileCmpTileSetStrc* pNextTileSet;
     if (!pTileSetList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
       exit(-1);
     }
 
@@ -157,13 +157,13 @@ void __stdcall TILECMP_FreeTileSetChain(D2TileCmpTileSetListStrc * pTileSetList)
 
 void __stdcall TILECMP_AddTileToSet(D2TileCmpTileSetListStrc * pTileSetList, uint16_t wFlags, uint16_t wRoofHeight, uint32_t nOrientation, uint32_t nMainIndex, uint32_t nSubIndex, uint32_t nRarity, uint32_t nDirection, uint32_t * pSubTileFlags) {
     if (!pTileSetList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2);
       exit(-1);
     } else {
       D2TileCmpTileSetStrc* pDVar1;
       pDVar1 = TILECMP_AllocTileSet();
       if (!pDVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
         exit(-1);
       }
 
@@ -220,11 +220,11 @@ void __stdcall TILECMP_CacheTileData(D2TileCmpTileSetStrc * pTileMeasures, uint3
     D2TileCmpTileNodeStrc* pNewTileNode;
     void* pNodePixelBuf;
     if (!pTileMeasures) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
       exit(-1);
     }
     if (!pTilePixels) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x101);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x101);
       exit(-1);
     }
 
@@ -236,14 +236,14 @@ void __stdcall TILECMP_CacheTileData(D2TileCmpTileSetStrc * pTileMeasures, uint3
 
     pNewTileNode = TILECMP_AllocTileNode();
     if (!pNewTileNode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x109);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x109);
       exit(-1);
     } else {
       pNewTileNode->pNext = pTileMeasures->pNodeHead;
       pTileMeasures->nNodeCount++;
       pTileMeasures->pNodeHead = pNewTileNode;
       if (!(nOffsetX < 0x10000 && nOffsetY < 0x10000)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
         exit(-1);
       }
 
@@ -251,7 +251,7 @@ void __stdcall TILECMP_CacheTileData(D2TileCmpTileSetStrc * pTileMeasures, uint3
       pNewTileNode->wOffsetX = (short int)nOffsetX;
       pNodePixelBuf = D2_ALLOC_AT(0xc00, ".\\SRC\\Tilecmp.cpp", 0x119);
       if (!pNodePixelBuf) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11a);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11a);
         exit(-1);
       }
 
@@ -294,7 +294,7 @@ static BOOL __stdcall TILECMP_CheckTilePatternRLE(D2PaletteEntryStrc sColorKey, 
 static void __stdcall TILECMP_ExtractIsometricSubTile(D2TileCmpTileNodeStrc * pSubTile, void * pTileData, D2PaletteEntryStrc sColorKey, size_t nSubTileIndex, int32_t nSubTileOffset) {
     uint8_t* pSubTilePixelBuf = (uint8_t*)D2_ALLOC_AT(0x600, ".\\SRC\\Tilecmp.cpp", 0x154);
     if (!pSubTilePixelBuf) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
       exit(-1);
     }
 
@@ -457,7 +457,7 @@ static void TILECMP_Generate25SubTiles(D2TileCmpTileSetStrc * pTileSet, void * p
       if (sSubTile.wFlags & 1) {
         pNewNode = D2_NEW_AT(D2TileCmpTileNodeStrc, ".\\SRC\\Tilecmp.cpp", 0x1a7);
         if (!pNewNode) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a8);
           exit(-1);
         }
 
@@ -473,11 +473,11 @@ static void TILECMP_Generate25SubTiles(D2TileCmpTileSetStrc * pTileSet, void * p
 
 void __stdcall TILECMP_InitTileSetFromDT1(D2TileCmpTileSetStrc * pTileSet, void * nDT1Data) {
     if (!pTileSet) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c3);
       exit(-1);
     } else {
       if (!nDT1Data) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
         exit(-1);
       }
 
@@ -528,7 +528,7 @@ static void __stdcall TILECMP_SerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSe
       pSerialNodeArray = (D2GroundSubTileStrc*)D2_ALLOC_AT(nNodeArrayBytes, ".\\SRC\\Tilecmp.cpp", 0x201);
       pDstEntry->pSubTiles = pSerialNodeArray;
       if (!pSerialNodeArray) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x202);
         exit(-1);
       }
 
@@ -547,7 +547,7 @@ static void __stdcall TILECMP_SerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSe
       } while (pSrcTileNode);
     }
     if (nCopiedNodes != pDstEntry->nSubTiles) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x213);
       exit(-1);
     }
 
@@ -563,7 +563,7 @@ static uint32_t __stdcall TILECMP_ExportCacheToBuffer(D2TileCmpTileSetListStrc *
     int nSerializedTileSets;
     DWORD nSerialOffset;
     if (!pTileSetList) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x224);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x224);
       exit(-1);
     }
 
@@ -576,7 +576,7 @@ static uint32_t __stdcall TILECMP_ExportCacheToBuffer(D2TileCmpTileSetListStrc *
 
       pExportHeader = D2_NEW_AT(D2TileLibraryHeaderStrc, ".\\SRC\\Tilecmp.cpp", 0x22c);
       if (!pExportHeader) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x22d);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x22d);
         exit(-1);
       } else {
         memset(pExportHeader, 0, sizeof(*pExportHeader));
@@ -591,7 +591,7 @@ static uint32_t __stdcall TILECMP_ExportCacheToBuffer(D2TileCmpTileSetListStrc *
         pExportHeader->pTiles = pSerialTileSetArray;
         nSerialOffset = nErrLine;
         if (!pSerialTileSetArray) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x239);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x239);
           exit(-1);
         }
 
@@ -613,7 +613,7 @@ static uint32_t __stdcall TILECMP_ExportCacheToBuffer(D2TileCmpTileSetListStrc *
           } while (pCurTileSetChain);
         }
         if (nSerializedTileSets != pExportHeader->nTiles) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x247);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x247);
           exit(-1);
         }
 
@@ -633,7 +633,7 @@ void __stdcall TILECMP_FreeTileCache(D2TileLibraryHeaderStrc * pTileLibrary, int
       return;
     }
     if (!pTileLibrary) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25a);
       exit(-1);
     } else {
       SpriteCache::SPRITECACHE_TouchEntry(pTileLibrary);
@@ -642,7 +642,7 @@ void __stdcall TILECMP_FreeTileCache(D2TileLibraryHeaderStrc * pTileLibrary, int
         return;
       }
       if (pTileLibrary->dwFlags & 8U) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x267);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x267);
         exit(-1);
       }
 
@@ -681,7 +681,7 @@ void __stdcall TILECMP_FreeTileCache(D2TileLibraryHeaderStrc * pTileLibrary, int
 
 static int32_t __fastcall TILECMP_CalculateCacheSize(D2TileLibraryHeaderStrc * pTileCmpHdr) {
     if (!pTileCmpHdr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x293);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x293);
       exit(-1);
     }
 
@@ -717,33 +717,33 @@ static uint32_t TILECMP_CopyTileNodes(uint8_t * pDstBuf, D2TileLibraryEntryStrc 
 // @sourcefile .\SRC\Tilecmp.cpp
 void __fastcall TILECMP_DeserializeAndFixup(int32_t pThis, int, D2TileLibraryHeaderStrc * pTileSetData, void * * ppDstBuffer, size_t * pSizeOut) {
     if (!pTileSetData) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d9);
       exit(-1);
     } else if (!ppDstBuffer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2da);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2da);
       exit(-1);
     } else if (!pSizeOut) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2db);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2db);
       exit(-1);
     } else if (!pTileSetData->nTiles) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dc);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2dc);
       exit(-1);
     } else {
 #if D2_ARCH_X64 || D2_ARCH_ARM64
       // Writes the whole-image form: the 0x114-byte DT1 header and 0x60-byte tile records with
       // 32-bit offsets. TILECMP_FixupPointersInPlace reads that form on x86 only, so it is x86-only too.
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
       exit(-1);
 #elif D2_ARCH_X86
       size_t nSize = TILECMP_CalculateCacheSize(pTileSetData);
       if (!nSize) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e0);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e0);
         exit(-1);
       }
 
       uint8_t* pCursor = (uint8_t*)D2_ALLOC_AT(nSize, ".\\SRC\\Tilecmp.cpp", 0x2e3);
       if (!pCursor) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e4);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e4);
         exit(-1);
       }
 
@@ -794,7 +794,7 @@ static inline int TILECMP_RelocateBlockPixelData(D2TileLibraryEntryStrc * pTile,
 
 void __stdcall TILECMP_FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
     if (pTileCmpHdr->nVersion != 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x348);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x348);
       exit(-1);
     }
 
@@ -805,7 +805,7 @@ void __stdcall TILECMP_FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHd
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     // The whole-image form keeps every subtile block inline behind 32-bit records; only the
     // minimal form (TILECMP_FixupMinimalPointers, used by TileProjects::Alloc) is widened.
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
     exit(-1);
 #elif D2_ARCH_X86
     pTileCmpHdr->pTiles = (D2TileLibraryEntryStrc*)((char*)pTileCmpHdr + (intptr_t)pTileCmpHdr->pTiles);
@@ -835,14 +835,14 @@ static D2TileLibraryHeaderStrc * TILECMP_WidenTileLibrary(D2TileLibraryHeaderStr
     int32_t nTiles = *(const int32_t*)(pImage + DT1_HEADER_NTILES);
     int32_t nTilesOffset = *(const int32_t*)(pImage + DT1_HEADER_TILES_OFFSET);
     if (nTiles < 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
       exit(-1);
     }
 
     size_t nAllocSize = sizeof(D2TileLibraryHeaderStrc) + (size_t)nTiles * sizeof(D2TileLibraryEntryStrc);
     D2TileLibraryHeaderStrc* pNative = (D2TileLibraryHeaderStrc*)D2_ALLOC_AT(nAllocSize, ".\\SRC\\Tilecmp.cpp", __LINE__);
     if (!pNative) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
       exit(-1);
     }
 
@@ -863,7 +863,7 @@ static D2TileLibraryHeaderStrc * TILECMP_WidenTileLibrary(D2TileLibraryHeaderStr
 #endif
 void __stdcall TILECMP_FixupMinimalPointers(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
     if (pTileCmpHdr->nVersion != 7) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37f);
       exit(-1);
     }
     if (!(pTileCmpHdr->dwFlags & 2)) {
@@ -883,11 +883,11 @@ void __stdcall TILECMP_FixupMinimalPointers(D2TileLibraryHeaderStrc * pTileCmpHd
       D2TileLibraryEntryStrc *pTile = &pTileCmpHdr->pTiles[iTileSet];
       pTile->szFilePath = pFilename;
       if (pTile->pSubTiles) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a2);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a2);
         exit(-1);
       }
       if (pTile->pLruNode) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a3);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a3);
         exit(-1);
       }
     }
@@ -897,7 +897,7 @@ void __stdcall TILECMP_FixupMinimalPointers(D2TileLibraryHeaderStrc * pTileCmpHd
 }
 
 void __stdcall TILECMP_FixupMinimalPointers_HaltTail(int nLine) {
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }
 
@@ -907,11 +907,11 @@ D2TileLibraryHashStrc * __fastcall TILECMP_RegisterTilesForLookup(D2TileLibraryH
     int iTileIdx;
     D2TileLibraryHashStrc* pHashTable = FindTiles::FINDTILE_AllocHashTable();
     if (!pHashTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
       exit(-1);
     } else {
       if (!pTileCmpHdr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ba);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ba);
         exit(-1);
       }
 
@@ -933,7 +933,7 @@ D2TileLibraryHashStrc * __fastcall TILECMP_RegisterTilesForLookup(D2TileLibraryH
 // Provenance: 1.14d asm 0060a4e9..0060a50c (ADD [EAX+ESI+0x10],EDI with EDI = [ECX+0x54]).
 void __stdcall TILECMP_RelocateSubTilePixelData(D2TileLibraryEntryStrc * pTile) {
     if (!pTile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c9);
       exit(-1);
     }
 
@@ -991,12 +991,12 @@ void __stdcall TILECMP_ProcessAllTilePixels(D2TileLibraryHeaderStrc * pTileCmpHd
     int iNode;
     pfnTilecmpPixelCallback pPixelCallback = (pfnTilecmpPixelCallback)pNodeByteIter;
     if (!pTileCmpHdr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ea);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3ea);
       exit(-1);
     } else {
       D2TileLibraryEntryStrc* pTileEntry;
       if (!(pTileCmpHdr->dwFlags & 1)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3eb);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3eb);
         exit(-1);
       }
 
@@ -1053,11 +1053,11 @@ static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile,
     if (pDstSubTile->wFormat & 0x1000) {
       uint8_t* nRLEBufPtr = (uint8_t*)SubTile::SUBTILE_CompressToRLE((char*)pDstSubTile->pPixelData, &dwColorKey);
       if (!nRLEBufPtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x434);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x434);
         exit(-1);
       }
       if (!((int)dwColorKey < 0x10000)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x435);
         exit(-1);
       }
 
@@ -1068,7 +1068,7 @@ static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile,
     }
 
     if (!(pDstSubTile->wFormat & 0x2000)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x43b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x43b);
       exit(-1);
     }
 
@@ -1078,18 +1078,18 @@ static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile,
 // @sourcefile .\SRC\Tilecmp.cpp
 void __stdcall TILECMP_DeepCopyWithRecompression(D2TileLibraryHeaderStrc * pSrcTileCmpHdr, D2TileLibraryHeaderStrc * * ppDstTileCmpHdr, void * pPaletteContext) {
     if (!pSrcTileCmpHdr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44f);
       exit(-1);
     }
 
     if (!(pSrcTileCmpHdr->dwFlags & 1)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x450);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x450);
       exit(-1);
     }
 
     D2TileLibraryHeaderStrc* pDstHeader = D2_NEW_AT(D2TileLibraryHeaderStrc, ".\\SRC\\Tilecmp.cpp", 0x453);
     if (!pDstHeader) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x454);
       exit(-1);
     }
 
@@ -1100,7 +1100,7 @@ void __stdcall TILECMP_DeepCopyWithRecompression(D2TileLibraryHeaderStrc * pSrcT
     int nTilesSize = pDstHeader->nTiles * sizeof(D2TileLibraryEntryStrc);
     pDstHeader->pTiles = (D2TileLibraryEntryStrc*)D2_ALLOC_AT(nTilesSize, ".\\SRC\\Tilecmp.cpp", 0x45e);
     if (!pDstHeader->pTiles) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45f);
       exit(-1);
     }
 
@@ -1113,13 +1113,13 @@ void __stdcall TILECMP_DeepCopyWithRecompression(D2TileLibraryHeaderStrc * pSrcT
       if (pDstTile->nSubTiles) {
         int nSubTilesSize = pDstTile->nSubTiles * sizeof(D2GroundSubTileStrc);
         if (!nSubTilesSize) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x470);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x470);
           exit(-1);
         }
 
         pDstTile->pSubTiles = (D2GroundSubTileStrc*)D2_ALLOC_AT(nSubTilesSize, ".\\SRC\\Tilecmp.cpp", 0x472);
         if (!pDstTile->pSubTiles) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x473);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x473);
           exit(-1);
         }
 
@@ -1139,14 +1139,14 @@ void __stdcall TILECMP_ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1
     int iCount;
     size_t nAllocSize;
     if (!pSrcDt1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (D2TileLibraryHeaderStrc*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x493);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (D2TileLibraryHeaderStrc*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x493);
       exit(-1);
     } else {
       D2TileLibraryHeaderStrc* pDstBlock;
       nAllocSize = pSrcDt1->nTiles * sizeof(D2TileLibraryEntryStrc) + sizeof(D2TileLibraryHeaderStrc);
       pDstBlock = (D2TileLibraryHeaderStrc*)D2_ALLOC_AT(nAllocSize, ".\\SRC\\Tilecmp.cpp", 0x49a);
       if (!pDstBlock) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (D2TileLibraryHeaderStrc*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x49b);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (D2TileLibraryHeaderStrc*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x49b);
         exit(-1);
       }
 

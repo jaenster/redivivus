@@ -166,14 +166,14 @@ void __stdcall INPUT_HandleIMEComposition(D2UIMouseMsgStrc * pMsg) {
         szMultiByte[199] = '\0';
         MultiByteToWideChar(0, 1, szMultiByte, -1, (LPWSTR)wszWide, 32);
         wszWide[31] = L'\0';
-        const int nNewLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWide);
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(UI::Chat::gwszChatInputText) + D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcImeCompositionBuffer) < 0x7f) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(UI::Chat::gwszChatInputText, gwcImeCompositionBuffer);
-          gnChatInputTextCursorPosition += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcImeCompositionBuffer);
+        const int nNewLen = D2Lang::Unicode::UNISYS::strlen(wszWide);
+        if (D2Lang::Unicode::UNISYS::strlen(UI::Chat::gwszChatInputText) + D2Lang::Unicode::UNISYS::strlen(gwcImeCompositionBuffer) < 0x7f) {
+          D2Lang::Unicode::UNISYS::toUnicode(UI::Chat::gwszChatInputText, gwcImeCompositionBuffer);
+          gnChatInputTextCursorPosition += D2Lang::Unicode::UNISYS::strlen(gwcImeCompositionBuffer);
         }
 
-        if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(UI::Chat::gwszChatInputText) + nNewLen < 0x7f) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(UI::Chat::gwszChatInputText, wszWide);
+        if (D2Lang::Unicode::UNISYS::strlen(UI::Chat::gwszChatInputText) + nNewLen < 0x7f) {
+          D2Lang::Unicode::UNISYS::toUnicode(UI::Chat::gwszChatInputText, wszWide);
           gnChatInputTextCursorPosition += nNewLen;
         }
 
@@ -193,7 +193,7 @@ void __stdcall INPUT_HandleIMEComposition(D2UIMouseMsgStrc * pMsg) {
           if (ImmGetCompositionStringA(hImc, GCS_COMPSTR, szMultiByte, dwBufLen) > 0) {
             szMultiByte[199] = '\0';
             MultiByteToWideChar(0, 1, szMultiByte, -1, (LPWSTR)wszWide, 32);
-            const int nCompLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWide);
+            const int nCompLen = D2Lang::Unicode::UNISYS::strlen(wszWide);
             if (nCompLen < 31) {
               wszWide[nCompLen] = L'\0';
             } else {
@@ -201,11 +201,11 @@ void __stdcall INPUT_HandleIMEComposition(D2UIMouseMsgStrc * pMsg) {
             }
 
             if (nCompLen >= 32) {
-              D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(gwcIMECompositionString, wszWide, 31);
+              D2Lang::Unicode::UNISYS::strncpy(gwcIMECompositionString, wszWide, 31);
               gwcIMECompositionString[31] = L'\0';
               Sound::SOUND_PlaySound(SOUND_CURSOR_PASS, nullptr, 0, 0, 0);
             } else {
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(gwcIMECompositionString, wszWide);
+              D2Lang::Unicode::UNISYS::strcpy(gwcIMECompositionString, wszWide);
             }
           }
         }
@@ -427,7 +427,7 @@ void __stdcall CHAT_ResetIMEState(D2UIMouseMsgStrc * pMsg) {
 // 1.14d mac: 0009e9bd
 void __stdcall CHAT_InitIME() {
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagChatInit, 4);
-    gnLanguageCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    gnLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (gnLanguageCode - 6 < 4) {
       ::MAC_SetTSMInputCallback(::CHAT_OnIMEInputText);
       ::MAC_CreateTSMDocument();
@@ -436,7 +436,7 @@ void __stdcall CHAT_InitIME() {
 #else
 void __stdcall CHAT_InitIME() {
     _Message::MESSAGE_RegisterEventHandlerBatch(D2gfx::D2GFX::GetHwnd(), gUIFlagChatInit, 4);
-    gnLanguageCode = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    gnLanguageCode = D2Lang::StrTable::strtable::GetLanguageCode();
     if (gnLanguageCode != 6 && gnLanguageCode != 9 && gnLanguageCode != 8 && gnLanguageCode != 7 && gnLanguageCode != 0xc) {
       return;
     }
@@ -640,7 +640,7 @@ void __stdcall CHAT_DrawIMEComposition(int32_t nPosX, int32_t nPosY) {
     int32_t nWidthComposition = 0;
     int32_t nX = nPosX;
     int32_t nY = nPosY;
-    int32_t nLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcImeCompositionBuffer);
+    int32_t nLen = D2Lang::Unicode::UNISYS::strlen(gwcImeCompositionBuffer);
     if (nLen) {
       nWidthComposition = D2Win::Src::D2WinFont::DRAW_text0(gwcImeCompositionBuffer);
       if (nWidthComposition - 0x83 + nX > ui::ScreenSizeX - 0x109) {
@@ -652,7 +652,7 @@ void __stdcall CHAT_DrawIMEComposition(int32_t nPosX, int32_t nPosY) {
     }
 
     nLen = D2Win::Src::D2WinFont::DRAW_text0(gwcIMECompositionString);
-    int32_t nLenString = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwcIMECompositionString);
+    int32_t nLenString = D2Lang::Unicode::UNISYS::strlen(gwcIMECompositionString);
     if (nLenString) {
       if (nLen + nX - 0x83 + nWidthComposition > ui::ScreenSizeX - 0x109) {
         nX = 0x83;
@@ -702,7 +702,7 @@ void __stdcall CHAT_DrawIMECandidates() {
       memset(wszNumberPrefix, 0, sizeof(wszNumberPrefix));
       char szNumberPrefix[20];
       sprintf(szNumberPrefix, "%d: ", nDisplayNumber);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumberPrefix, szNumberPrefix, _countof(wszNumberPrefix));
+      D2Lang::Unicode::UNISYS::win2Unicode(wszNumberPrefix, szNumberPrefix, _countof(wszNumberPrefix));
       D2Win::Src::D2WinFont::DRAW_text(wszNumberPrefix, 20, nPosY + Inv::ScreenSizeY - 0x170, 0, 0);
 
       uint16_t wszCandidate[256];
@@ -728,7 +728,7 @@ void __stdcall DRAW_UI_ChatInput() {
       memset(wszModeLabel, 0, sizeof(wszModeLabel));
       switch (gnIMEInputMode) {
         case 0:
-          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszModeLabel, "Alphanumeric", _countof(wszModeLabel));
+          D2Lang::Unicode::UNISYS::win2Unicode(wszModeLabel, "Alphanumeric", _countof(wszModeLabel));
           D2Win::Src::D2WinFont::DRAW_text(wszModeLabel, 0x14, Inv::ScreenSizeY - 0x80, 0, 0);
           break;
         case 4:
@@ -763,12 +763,12 @@ void __stdcall DRAW_UI_ChatInput() {
     }
 
     int32_t nCursorLineIdx = 0;
-    if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText) > 0) {
+    if (D2Lang::Unicode::UNISYS::strlen(gwszChatInputText) > 0) {
       uint16_t wszInputCopy[257];
       for (int32_t i = 0; i < 257; ++i) {
         wszInputCopy[i] = 0;
       }
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszInputCopy, gwszChatInputText, 0x100);
+      D2Lang::Unicode::UNISYS::strncpy(wszInputCopy, gwszChatInputText, 0x100);
 
       int nLineCount;
       D2TextLineStrc* pWrapList = D2Win::Src::D2WinFont::D2WINFONT_WordWrapString(wszInputCopy, &nLineCount, ui::ScreenSizeX - 0x109);
@@ -807,7 +807,7 @@ void __stdcall DRAW_UI_ChatInput() {
 
 void __stdcall CHAT_RestoreFromHistory() {
     memcpy(gwszChatInputText, gaChatHistoryBuffer[gnChatHistoryScrollIndex], sizeof(gwszChatInputText));
-    gnChatInputTextCursorPosition = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gaChatHistoryBuffer[gnChatHistoryScrollIndex]);
+    gnChatInputTextCursorPosition = D2Lang::Unicode::UNISYS::strlen(gaChatHistoryBuffer[gnChatHistoryScrollIndex]);
 }
 
 static void __fastcall CHAT_AddToHistory(uint16_t * pwSrc) {
@@ -968,7 +968,7 @@ void __stdcall INPUT_HandleChatScroll(D2UIMouseMsgStrc * pMsg) {
 
 bool __fastcall CHAT_IsWideStringASCII(uint16_t * wszText) {
     int i;
-    int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszText);
     for (i = 0; i < nLength; i++) {
       if ((uint16_t)wszText[nLength] > 0xff) {
         return false;
@@ -1041,9 +1041,9 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
       uint16_t wszPrefixW[340];
       uint16_t wszMessageW[340];
       uint16_t wszFormatted[340];
-      Fog::File::CONTAINER_InitializeBuffer(wszPrefixW, 2, 0x154, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszMessageW, 2, 0x154, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszFormatted, 2, 0x154, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszPrefixW, 2, 0x154, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszMessageW, 2, 0x154, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszFormatted, 2, 0x154, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       int nEventId = sChatEvent.nEventId;
       char* szSender = sChatEvent.szUserAndText;
       char* szText = szSender + strlen(szSender) + 1;
@@ -1070,14 +1070,14 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
             sprintf(szSenderLabel, "%s", szWhisperPrefix);
           }
 
-          D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszPrefixW, szSenderLabel, 0x154);
-          D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszMessageW, szText, 0x154);
+          D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszPrefixW, szSenderLabel, 0x154);
+          D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszMessageW, szText, 0x154);
           wszPrefixW[0x153] = L'\0';
           wszMessageW[0x153] = L'\0';
           if (nEventId == 10) {
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x153, wszFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x14d5), wszPrefixW, wszMessageW);
+            D2Lang::Unicode::UNISYS::sprintf(0x153, wszFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x14d5), wszPrefixW, wszMessageW);
           } else {
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x153, wszFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x14d4), wszPrefixW, wszMessageW);
+            D2Lang::Unicode::UNISYS::sprintf(0x153, wszFormatted, D2Lang::StrTable::strtable::GetLocaleString(0x14d4), wszPrefixW, wszMessageW);
           }
           wszFormatted[0x153] = L'\0';
           Text::TEXT_PrintGameString(wszFormatted, 2);
@@ -1096,12 +1096,12 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
         default: {
           char szHeader[20];
           strcpy(szHeader, "<BattleNet>: ");
-          D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszPrefixW, szHeader, 0x154);
-          D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszMessageW, szText, 0x154);
+          D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszPrefixW, szHeader, 0x154);
+          D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszMessageW, szText, 0x154);
           wszPrefixW[0x153] = L'\0';
           wszMessageW[0x153] = L'\0';
-          if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszMessageW) + D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszPrefixW) >= 0x154) {
-            int nPrefixLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszPrefixW);
+          if (D2Lang::Unicode::UNISYS::strlen(wszMessageW) + D2Lang::Unicode::UNISYS::strlen(wszPrefixW) >= 0x154) {
+            int nPrefixLength = D2Lang::Unicode::UNISYS::strlen(wszPrefixW);
             if (nPrefixLength < 0x153) {
               wszMessageW[0x153 - nPrefixLength] = L'\0';
             } else {
@@ -1109,7 +1109,7 @@ BOOL __stdcall CHAT_ProcessBattleNetMessage() {
             }
           }
 
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszPrefixW, wszMessageW);
+          D2Lang::Unicode::UNISYS::toUnicode(wszPrefixW, wszMessageW);
           wszPrefixW[0x153] = L'\0';
           Text::TEXT_PrintGameString(wszPrefixW, 3);
           break;
@@ -1303,84 +1303,84 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
         D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->SavePersistentSetting(!pIgnoreList->GetPersistentSetting());
         uint16_t wszText[0x104];
-        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        D2Lang::UTF8_ConvertToWideChar(wszText, "<BattleNet>: ", 0x208);
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+        D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
         pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
         if (pIgnoreList->GetPersistentSetting()) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba1));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba1));
         } else {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba2));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba2));
         }
 
         Text::TEXT_PrintGameString(wszText, 3);
       } else if (!CHAT_CompareCaseInsensitive(pszInput, "/ignore ") || !CHAT_CompareCaseInsensitive(pszInput, "/squelch ")) {
         uint16_t wszText[0x208];
-        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         uint16_t wszLine[0x208];
-        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         uint16_t wszName[0x22];
-        Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szName[0x11];
         CHAT_ExtractCommandParameter(sizeof(szName), pszInput, szName);
         if (Storm::Source::SSTR::SStrCmpI(&szName[1], ClientModeInGame::D2IniData_client->szLastBnetAccount, 0x7fffffff)) {
-          D2Lang::UTF8_ConvertToWideChar(wszLine, "<BattleNet>: ", 0x208);
-          D2Lang::UTF8_ConvertToWideChar(wszName, szName, 0x22);
+          D2Lang::toUnicode(wszLine, "<BattleNet>: ", 0x208);
+          D2Lang::toUnicode(wszName, szName, 0x22);
           ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
           if (pIgnoreList->AddByPattern(szName)) {
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszName);
+            D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszName);
           } else {
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszName);
+            D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszName);
           }
 
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszText);
+          D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszText);
         }
 
         Text::TEXT_PrintGameString(wszLine, 3);
       } else if (!CHAT_CompareCaseInsensitive(pszInput, "/unignore ") || !CHAT_CompareCaseInsensitive(pszInput, "/unsquelch ")) {
         uint16_t wszText[0x208];
-        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         uint16_t wszLine[0x208];
-        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszLine, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         uint16_t wszName[0x22];
-        Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szName[0x11];
         CHAT_ExtractCommandParameter(sizeof(szName), pszInput, szName);
-        D2Lang::UTF8_ConvertToWideChar(wszLine, "<BattleNet>: ", 0x208);
-        D2Lang::UTF8_ConvertToWideChar(wszName, szName, 0x22);
+        D2Lang::toUnicode(wszLine, "<BattleNet>: ", 0x208);
+        D2Lang::toUnicode(wszName, szName, 0x22);
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
         if (pIgnoreList->RemoveByPattern(szName)) {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszName);
+          D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszName);
         } else {
-          D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszName);
+          D2Lang::Unicode::UNISYS::sprintf(0x208, wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszName);
         }
 
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszLine, wszText);
+        D2Lang::Unicode::UNISYS::toUnicode(wszLine, wszText);
         Text::TEXT_PrintGameString(wszLine, 3);
       } else if (!CHAT_CompareCaseInsensitive(pszInput, "/filtermsg ")) {
         uint16_t wszText[0x208];
-        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szFilter[0x104];
         CHAT_ExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
-        D2Lang::UTF8_ConvertToWideChar(wszText, "<BattleNet>: ", 0x208);
+        D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
         if (pIgnoreList->AddByAccountName(szFilter)) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba7));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba7));
         } else {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba8));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba8));
         }
 
         Text::TEXT_PrintGameString(wszText, 3);
       } else if (!CHAT_CompareCaseInsensitive(pszInput, "/unfiltermsg ")) {
         uint16_t wszText[0x104];
-        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszText, 2, 0x104, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         char szFilter[0x104];
         CHAT_ExtractCommandParameter(sizeof(szFilter), pszInput, szFilter);
-        D2Lang::UTF8_ConvertToWideChar(wszText, "<BattleNet>: ", 0x208);
+        D2Lang::toUnicode(wszText, "<BattleNet>: ", 0x208);
         ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
         if (pIgnoreList->RemoveByAccountName(szFilter)) {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba9));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2ba9));
         } else {
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2baa));
+          D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0x2baa));
         }
 
         Text::TEXT_PrintGameString(wszText, 3);
@@ -1396,7 +1396,7 @@ static void __fastcall ChatCommandProcessor(uint16_t * pwInputMessage, int, char
             pBNetCallbacks->pfnSendChatCommand((uint8_t*)pszInput);
           }
         }
-      } else if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwInputMessage) > 0) {
+      } else if (D2Lang::Unicode::UNISYS::strlen(pwInputMessage) > 0) {
         memcpy(sChatPacket.szMsg, pszInput, sizeof(sChatPacket.szMsg) - 1);
         sChatPacket.szMsg[sizeof(sChatPacket.szMsg) - 1] = '\0';
         GAME::Msg::NET_D2GS_CLIENT_Send_Chat(&sChatPacket);
@@ -1421,7 +1421,7 @@ void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
       return;
     }
 
-    int nTextLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText);
+    int nTextLength = D2Lang::Unicode::UNISYS::strlen(gwszChatInputText);
     switch (pMsg->nWParam) {
       case 8:
         if (gnChatInputTextCursorPosition > 0) {
@@ -1438,7 +1438,7 @@ void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
           nScanIdx++;
         }
 
-        if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText + nScanIdx)) {
+        if (!D2Lang::Unicode::UNISYS::strlen(gwszChatInputText + nScanIdx)) {
           ui::SetUIFlag(UI_CHATBOX, UI_RESET, 0);
           break;
         }
@@ -1446,7 +1446,7 @@ void __stdcall INPUT_HandleChatCharInput(D2UIMouseMsgStrc * pMsg) {
         CHAT_AddToHistory(gwszChatInputText + nScanIdx);
         char szMultiByteText[260];
 #if !defined(_WIN32) && D2_MAC_CARBON
-#define CHAT_INPUT_TO_MULTIBYTE() MAC_ConvertUnicodeToText((const char*)gwszChatInputText, szMultiByteText, D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(gwszChatInputText), 0x101, -0x80)
+#define CHAT_INPUT_TO_MULTIBYTE() MAC_ConvertUnicodeToText((const char*)gwszChatInputText, szMultiByteText, D2Lang::Unicode::UNISYS::strlen(gwszChatInputText), 0x101, -0x80)
 #else
 #define CHAT_INPUT_TO_MULTIBYTE() WideCharToMultiByte(0, 0x250, (LPCWSTR)gwszChatInputText, -1, szMultiByteText, 0x100, (LPCSTR)0x0, (LPBOOL)0x0)
 #endif
@@ -1543,18 +1543,18 @@ void CHAT_OnIMEInputText(const char* szText, bool bAppend, int* pnRange) {
       memset(wszBefore, 0, sizeof(D2Client::UI::Chat::gwszChatInputText));
       memset(wszRange, 0, sizeof(D2Client::UI::Chat::gwszChatInputText));
       memset(wszAfter, 0, sizeof(D2Client::UI::Chat::gwszChatInputText));
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszBefore, wszText, pnRange[0]);
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszRange, wszText + pnRange[0], pnRange[1] - pnRange[0]);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszAfter, wszText + pnRange[1]);
+      D2Lang::Unicode::UNISYS::strncpy(wszBefore, wszText, pnRange[0]);
+      D2Lang::Unicode::UNISYS::strncpy(wszRange, wszText + pnRange[0], pnRange[1] - pnRange[0]);
+      D2Lang::Unicode::UNISYS::strcpy(wszAfter, wszText + pnRange[1]);
       D2Client::UI::ui::AppendAsWideChar(wszBefore, 4);
       D2Client::UI::ui::AppendAsWideChar(wszRange, 1);
       D2Client::UI::ui::AppendAsWideChar(wszAfter, 4);
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(gwszMacIMEMarkedText, wszBefore, 0x100);
-      D2Lang::Unicode::UNISYS::UNICODE_AppendWideStringN(gwszMacIMEMarkedText, wszRange, 0x100);
-      D2Lang::Unicode::UNISYS::UNICODE_AppendWideStringN(gwszMacIMEMarkedText, wszAfter, 0x100);
+      D2Lang::Unicode::UNISYS::strncpy(gwszMacIMEMarkedText, wszBefore, 0x100);
+      D2Lang::Unicode::UNISYS::AppendWideStringN(gwszMacIMEMarkedText, wszRange, 0x100);
+      D2Lang::Unicode::UNISYS::AppendWideStringN(gwszMacIMEMarkedText, wszAfter, 0x100);
     } else {
-      D2Lang::Unicode::UNISYS::UNICODE_AppendWideStringN(D2Client::UI::Chat::gwszChatInputText, wszText, 0x100);
-      gnChatInputTextLength += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+      D2Lang::Unicode::UNISYS::AppendWideStringN(D2Client::UI::Chat::gwszChatInputText, wszText, 0x100);
+      gnChatInputTextLength += D2Lang::Unicode::UNISYS::strlen(wszText);
       gwszMacIMEMarkedText[0] = 0;
     }
 }

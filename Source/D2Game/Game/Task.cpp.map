@@ -67,7 +67,7 @@
       "calledFunctions": [
         "LINKLIST_InsertBefore",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -99,7 +99,7 @@
         "LINKLIST_InsertBefore",
         "TASK_LinkTaskToList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -131,7 +131,7 @@
       "calledFunctions": [
         "LINKLIST_AppendToList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -163,7 +163,7 @@
       "calledFunctions": [
         "TASK_UnlinkTaskFromList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -240,7 +240,7 @@
         "TASK_EnterQueueCriticalSection",
         "TASK_LeaveQueueCriticalSection",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -267,7 +267,7 @@
       "calledFunctions": [
         "TASK_InsertTaskAtTimestamp",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -306,7 +306,7 @@
         "TASK_AllocateTaskQueue",
         "TASK_MoveTasksToSlotAndLinkSlot",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -339,12 +339,12 @@
         "QSERVER_FindAndLockGame",
         "ServerGameLoop",
         "FlushAllClientPackets",
-        "LOGMGR_GetHighResolutionTime",
+        "LogMgrGetHighResolutionTime",
         "GetTickCount",
         "Unlock",
         "TASK_InsertTaskAtTimestamp",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0xB0_ConnectionTerminated",
         "SERVERCMD_SendSingleBytePacket",
@@ -404,7 +404,7 @@
       "calledFunctions": [
         "TASK_FreeAllSlots",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory"
       ],
@@ -486,7 +486,7 @@
         "TASK_GetTimestamp",
         "TASK_EnqueueGameTask",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -527,7 +527,7 @@
         "TASK_GetTimestamp",
         "TASK_UnlinkTaskFromList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -563,7 +563,7 @@
         "TASK_GetTimeUntilNextTask",
         "TASK_GetTimestamp",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -592,7 +592,7 @@
       "calledFunctions": [
         "TASK_Dispatch",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TASK_GameTickCallback"
       ],

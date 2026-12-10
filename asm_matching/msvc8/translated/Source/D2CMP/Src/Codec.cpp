@@ -613,13 +613,13 @@ int __fastcall CODEC_LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc 
     D2DccFileHeaderStrc sDccHeader;
     uint32_t nBytesRead;
     D2MPQFileStrc* pArchive;
-    Fog::Source::SFile::ARCHIVE_OpenD2FileWrap(szText, &pArchive);
+    Fog::Source::SFile::ArchiveOpenD2FileWrap(szText, &pArchive);
     if (!pArchive) {
       return 0;
     }
 
     int bLoaded = 0;
-    int bReadOk = Fog::Source::SFile::ERRORMANAGER_FReadFile(pArchive, &sDccHeader, 0xf, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
+    int bReadOk = Fog::Source::SFile::ErrorManagerFReadFile(pArchive, &sDccHeader, 0xf, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
     if (bReadOk && nBytesRead == 0xf && sDccHeader.nSignature == 't') {
       pCelEntry->dwVersion = (uint32_t)sDccHeader.nVersion;
       pCelEntry->dwFlags = sDccHeader.nTag;
@@ -631,20 +631,20 @@ int __fastcall CODEC_LoadPaletteFromFile(char * szText, D2CelFileCacheEntryStrc 
       }
 
       nOffsetsSize = (uint32_t)sDccHeader.nDirections * sizeof(DWORD);
-      bReadOk = Fog::Source::SFile::ERRORMANAGER_FReadFile(pArchive, pCelEntry->adwDirectionOffsets, nOffsetsSize, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
+      bReadOk = Fog::Source::SFile::ErrorManagerFReadFile(pArchive, pCelEntry->adwDirectionOffsets, nOffsetsSize, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
       if (bReadOk && nBytesRead == nOffsetsSize) {
         bLoaded = 1;
       }
     }
 
     if (!bLoaded) {
-      Fog::Source::SFile::ERRORMANAGER_FCloseFile(pArchive);
+      Fog::Source::SFile::ErrorManagerFCloseFile(pArchive);
       return 0;
     }
 
-    DWORD nFileSize = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pArchive, (LPDWORD)0x0);
+    DWORD nFileSize = Fog::Source::SFile::ErrorManagerFGetFileSize(pArchive, (LPDWORD)0x0);
     pCelEntry->adwDirectionOffsets[sDccHeader.nDirections] = nFileSize;
-    Fog::Source::SFile::ERRORMANAGER_FCloseFile(pArchive);
+    Fog::Source::SFile::ErrorManagerFCloseFile(pArchive);
     pCelEntry->byCacheFlags |= 2;
     return 1;
 }
@@ -882,7 +882,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
                   char szErrorMsg[0x200];
                   Fog::Src::LogManager::LOGFILE_WriteStringToFile("Sprite Decompression Error -- File:%s", szFileName);
                   sprintf(szErrorMsg, "Error decompressing sprite - Possible corruption in data file: %s", szFileName);
-                  Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x660);
+                  Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x660);
                   exit(-1);
                 }
                 pOutCursor = (DC6Block*)((uint8_t*)(pBlock + 1) + pBlock->nLength + pBlock->nAllocSize + 3);

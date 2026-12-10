@@ -66,9 +66,9 @@ namespace D2Client { namespace UI { namespace Draw {
 void __fastcall CLIENT_AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t bInitSpriteCache) {
     float fPhysMemMB;
     D2SystemInfoStrc* pStormGlobal;
-    pStormGlobal = Fog::Source::SFile::SFILE_GetGlobalPointer();
+    pStormGlobal = Fog::Source::SFile::GetGlobalPointer();
     if (!pStormGlobal) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
       exit(-1);
     }
 

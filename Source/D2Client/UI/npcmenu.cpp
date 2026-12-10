@@ -3843,7 +3843,7 @@ int __stdcall NPCMENU_ShowSelectedDialogOption() {
       int nMessageIndex = Dialog::DIALOG_GetSelectedIndex(gNpcMenuState.pGossipDialog) - nDialogBaseOffset;
       pOverheadText = Text::TEXT_GetOverheadGlobalPointer();
       if (!pOverheadText) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x710);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x710);
         exit(-1);
       }
 
@@ -4063,7 +4063,7 @@ int __stdcall NPCMENU_CainIdentifyOptionCallback() {
       gNpcMenuState.pInteractionDialog = 0;
     }
     if (gNpcMenuState.pTransactionWaitDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2d);
       exit(-1);
     }
 
@@ -4300,7 +4300,7 @@ void __stdcall NPCMENU_Cleanup() {
 // 1.14d mac: 000c6570
 void __fastcall NPCMENU_SetTransactionMode(D2GSPacketSrv0x50 * pMsg) {
     if (!pMsg) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfc6);
       exit(-1);
     }
     if (!(pMsg->nMessageType == 3 && gNpcMenuState.bInteractingWithNpc)) {
@@ -4416,7 +4416,7 @@ void __stdcall NPCMENU_ExecuteShopTransaction(int32_t bSkipConfirm, uint8_t byMo
     }
 
     if (gNpcMenuState.pTransactionWaitDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x11b6);
       exit(-1);
     }
 
@@ -4580,7 +4580,7 @@ BOOL __fastcall NPCMENU_CalculateItemTransactionCost(D2UnitStrc * pUnit, int32_t
         case 0x1ff:
           if (Inv::INV_IsRepairMode()) {
             if (!D2Common::ITEMS::Items::CheckItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0x147b, ".\\UI\\npcmenu.cpp")) {
-              D2Lang::Unicode::UNISYS::AppendToBuffer(pszBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xfb6));
+              D2Lang::Unicode::UNISYS::toUnicode(pszBuffer, D2Lang::StrTable::strtable::GetLocaleString(0xfb6));
               ui::AppendAsWideChar(pszBuffer, 1);
               return 1;
             }
@@ -4631,17 +4631,17 @@ BOOL __fastcall NPCMENU_CalculateItemTransactionCost(D2UnitStrc * pUnit, int32_t
     }
 
     uint16_t* pszCostLabel = D2Lang::StrTable::strtable::GetLocaleString(nStrTableId);
-    if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pszCostLabel) + 10 > nBufferMaxLen) {
+    if (D2Lang::Unicode::UNISYS::strlen(pszCostLabel) + 10 > nBufferMaxLen) {
       return 0;
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(pszBuffer, pszCostLabel);
+    D2Lang::Unicode::UNISYS::strcpy(pszBuffer, pszCostLabel);
     uint16_t wszCostValue[20];
-    Fog::File::CONTAINER_InitializeBuffer(wszCostValue, 2, 0x14, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+    Fog::File::CONTAINER_InitializeBuffer(wszCostValue, 2, 0x14, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     char szCostValue[20];
     wsprintfA(szCostValue, "%d", *pTransactionCost);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCostValue, szCostValue, 0x13);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(pszBuffer, wszCostValue);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszCostValue, szCostValue, 0x13);
+    D2Lang::Unicode::UNISYS::toUnicode(pszBuffer, wszCostValue);
     return 1;
 }
 
@@ -4693,7 +4693,7 @@ BOOL __stdcall NPCMENU_ConfirmTransactionCallback() {
 
       GAME::Select::ClearSelectedUnit();
       if (gNpcMenuState.eNpcUiState == NPCUI_CONFIRM_TRANSACTION) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14f9);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x14f9);
         exit(-1);
       }
     }
@@ -4718,7 +4718,7 @@ int __stdcall NPCMENU_ConfirmTransactionReturn() {
 // 1.14d mac: 000c80e7
 void __stdcall NPCMENU_ShowTransactionConfirmDialog() {
     if (gNpcMenuState.pTransactionConfirmDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x151b);
       exit(-1);
     }
 
@@ -4749,7 +4749,7 @@ void __stdcall NPCMENU_ShowTransactionConfirmDialog() {
         bShowItem = FALSE;
         break;
       default:
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1550);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1550);
         exit(-1);
     }
 
@@ -4760,9 +4760,9 @@ void __stdcall NPCMENU_ShowTransactionConfirmDialog() {
       }
 
       uint16_t wszItemName[192];
-      Fog::File::CONTAINER_InitializeBuffer(wszItemName, 2, 0xc0, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszItemName, 2, 0xc0, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       Inv::GetItemName(pItem, wszItemName, 0xbf);
-      int nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszItemName);
+      int nLength = D2Lang::Unicode::UNISYS::strlen(wszItemName);
       int i = 0;
       BOOL bDone = FALSE;
       while (!bDone) {
@@ -4781,11 +4781,11 @@ void __stdcall NPCMENU_ShowTransactionConfirmDialog() {
       gNpcMenuConfirmDialogStrings[0] = L'\0';
       NPCMENU_CalculateItemTransactionCost(pItem, bService, &nCost, gNpcMenuConfirmDialogStrings, 0x28);
       uint16_t wszCost[10];
-      Fog::File::CONTAINER_InitializeBuffer(wszCost, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszCost, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       char szCost[12];
       wsprintfA(szCost, "%d", nCost);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCost, szCost, 9);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(gNpcMenuConfirmDialogStrings, wszCost);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszCost, szCost, 9);
+      D2Lang::Unicode::UNISYS::strcpy(gNpcMenuConfirmDialogStrings, wszCost);
       Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd12), 0xf, 0, 4, 1, (fpDialogFunc)NPCMENU_ConfirmTransactionCallback, 0);
       Dialog::AddStringData(gNpcMenuState.pTransactionConfirmDialog, gNpcMenuConfirmDialogStrings, 0xf, 0, 4, 1, (fpDialogFunc)NPCMENU_ConfirmTransactionCallback, 0);
     }
@@ -5198,7 +5198,7 @@ void __fastcall NPCMENU_HandlePlayerInteractionEnd(D2UnitStrc * pUnit) {
           pCurrentSpeech->field5_0x11 = false;
           pPlayer = UNIT::Player::GetPlayerUnit_UI();
           if (!pPlayer) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfab);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xfab);
             exit(-1);
           }
 
@@ -5613,7 +5613,7 @@ int __stdcall NPCMENU_TradeDrawCallback() {
 // 1.14d mac: 000c92be
 void __stdcall NPCMENU_OpenInteractionDialog() {
     if (gNpcMenuState.pInteractionDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc74);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc74);
       exit(-1);
     }
 
@@ -5638,8 +5638,8 @@ void __stdcall NPCMENU_OpenInteractionDialog() {
       wszNpcName[nCharIdx] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNpcName, UNIT::CUnit::GetName(NPCMENU_GetInteractedNpcInline()));
-    D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszNpcName);
+    D2Lang::Unicode::UNISYS::strcpy(wszNpcName, UNIT::CUnit::GetName(NPCMENU_GetInteractedNpcInline()));
+    D2Lang::Unicode::UNISYS::strlen(wszNpcName);
     Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszNpcName, 0x15, 0, 4, 1, nullptr, 0);
     const int nMenuIndex = NPCMENU_FindMenuIndexInline(NPCMENU_GetInteractedNpcInline());
     if (nMenuIndex < 0 || nMenuIndex >= NPC::D2NpcMenuOptionsCount) {
@@ -5661,7 +5661,7 @@ void __stdcall NPCMENU_OpenInteractionDialog() {
           pwszMercName = D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nMercNameId);
         }
 
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x200, wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0x58a8), pwszMercName, D2Client::Merc::nMercReviveCost);
+        D2Lang::Unicode::UNISYS::sprintf(0x200, wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0x58a8), pwszMercName, D2Client::Merc::nMercReviveCost);
       } else if (nStringId == 0xd09) {
         const int nHitpoints = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_hitpoints, 0);
         if (nHitpoints >= D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(UNIT::Player::GetPlayerUnit_UI())) {
@@ -5673,12 +5673,12 @@ void __stdcall NPCMENU_OpenInteractionDialog() {
           nHealCost = 1;
         }
 
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
+        D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
         uint16_t wszCost[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
         char szCost[12];
         wsprintfA(szCost, "%d", nHealCost);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCost, szCost, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOptionText, wszCost);
+        D2Lang::Unicode::UNISYS::win2Unicode(wszCost, szCost, 9);
+        D2Lang::Unicode::UNISYS::toUnicode(wszOptionText, wszCost);
         if (!nHealCost) {
           bEnabled = 0;
         }
@@ -5692,16 +5692,16 @@ void __stdcall NPCMENU_OpenInteractionDialog() {
         if (nUnidentified) {
           NPC::D2NpcMenuOptions[nMenuIndex].nOptionsCount = 3;
           if (bChargeForIdentify) {
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0xfb5));
+            D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0xfb5));
             uint16_t wszCost[10];
-            Fog::File::CONTAINER_InitializeBuffer(wszCost, sizeof(wszCost[0]), 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+            Fog::File::CONTAINER_InitializeBuffer(wszCost, sizeof(wszCost[0]), 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
             char szCost[12];
             nUnidentified *= 100;
             wsprintfA(szCost, "%d", nUnidentified);
-            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCost, szCost, 9);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOptionText, wszCost);
+            D2Lang::Unicode::UNISYS::win2Unicode(wszCost, szCost, 9);
+            D2Lang::Unicode::UNISYS::toUnicode(wszOptionText, wszCost);
           } else {
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0xfb4));
+            D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(0xfb4));
           }
         } else {
           NPC::D2NpcMenuOptions[nMenuIndex].nOptionsCount = 2;
@@ -5718,9 +5718,9 @@ void __stdcall NPCMENU_OpenInteractionDialog() {
           }
         }
 
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
+        D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(NPC::D2NpcMenuOptions[nMenuIndex].nOptionStringId[nOption]));
       } else {
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
+        D2Lang::Unicode::UNISYS::strcpy(wszOptionText, D2Lang::StrTable::strtable::GetLocaleString(nStringId));
       }
 
       Dialog::AddStringData(gNpcMenuState.pInteractionDialog, wszOptionText, 0xf, 0, 0, 1, (fpDialogFunc)NPC::D2NpcMenuOptions[nMenuIndex].nOptionCallback[nOption], bEnabled);
@@ -5749,11 +5749,11 @@ int __stdcall NPCMENU_GetCurrentMenuId() {
       return 1;
     }
     if (UI::npcmenu::gNpcMenuState.nTransactionType == 6) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd55);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd55);
       exit(-1);
     } else {
       if (UI::npcmenu::gNpcMenuState.eNpcUiState == 8) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd56);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd56);
         exit(-1);
       }
 
@@ -5775,7 +5775,7 @@ void __stdcall NPCMENU_ShowMainMenuDialog() {
       return;
     }
     if (gNpcMenuState.pMainMenuDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd69);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd69);
       exit(-1);
     }
 
@@ -5791,8 +5791,8 @@ void __stdcall NPCMENU_ShowMainMenuDialog() {
       wszNpcName[nCharIdx] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszNpcName, UNIT::CUnit::GetName(gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr));
-    int nNameLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszNpcName);
+    D2Lang::Unicode::UNISYS::strcpy(wszNpcName, UNIT::CUnit::GetName(gNpcMenuState.bInteractingWithNpc ? UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER) : nullptr));
+    int nNameLength = D2Lang::Unicode::UNISYS::strlen(wszNpcName);
     for (int nCharIdx = 0; nCharIdx < nNameLength; nCharIdx++) {
       wszNpcName[nCharIdx] = ((UnicodeChar*)&wszNpcName[nCharIdx])->toLower().wChar;
     }
@@ -5837,7 +5837,7 @@ void __stdcall NPCMENU_OpenInteraction(D2UnitStrc * pUnit) {
     ui::UI_CloseActivePanels(0, 0);
     GAME::Game::UI_ResetInputState();
     if (gNpcMenuState.bInteractingWithNpc && UNIT::CUnit::UNITS_FindClientSideUnit(gNpcMenuState.nCurrentInteractedNpcGUID, UNIT_MONSTER)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdc9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdc9);
       exit(-1);
     }
 
@@ -6087,7 +6087,7 @@ void __stdcall NPCMENU_HandleTradeAccepted() {
         gNpcMenuState.eNpcUiState = NPCUI_TRANSACTION_ACCEPTED;
         Inv::INV_SetIdentifyMode();
         if (gNpcMenuState.pTradeErrorDialog) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1399);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1399);
           exit(-1);
         }
         if (gNpcMenuState.nTransactionType == 2) {
@@ -6108,7 +6108,7 @@ void __stdcall NPCMENU_HandleTradeAccepted() {
       }
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13ad);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13ad);
     exit(-1);
 }
 
@@ -6149,7 +6149,7 @@ void __stdcall NPCMENU_HandleTradeRejected() {
 
         gNpcMenuState.eNpcUiState = NPCUI_TRADE_REJECTED;
         if (gNpcMenuState.pTradeErrorDialog) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1413);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1413);
           exit(-1);
         }
 
@@ -6240,7 +6240,7 @@ void __stdcall NPCMENU_ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechId
     int32_t nAddStringEnabled;
     int32_t nErrorLine;
     if (gNpcMenuState.pGossipDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76f);
       exit(-1);
     }
 
@@ -6320,7 +6320,7 @@ void __stdcall NPCMENU_ShowTalkDialog(uint16_t nTitleStringId, int32_t nSpeechId
 void __stdcall NPCMENU_ShowNpcActionConfirmDialog(uint16_t nTitleStringId) {
     POINT sDialogPos;
     if (gNpcMenuState.pActionConfirmDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7d7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7d7);
       exit(-1);
     }
 
@@ -6398,7 +6398,7 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
     for (int i = 0; i < 300; i++) {
       wszGold[i] = 0;
     }
-    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(300, wszGold, D2Lang::StrTable::strtable::GetLocaleString(0xd24), D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0) + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0));
+    D2Lang::Unicode::UNISYS::sprintf(300, wszGold, D2Lang::StrTable::strtable::GetLocaleString(0xd24), D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_goldbank, 0) + D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(UNIT::Player::GetPlayerUnit_UI(), UNITSTAT_gold, 0));
     Dialog::AddStringData(gNpcMenuState.pMercListDialog, wszGold, 0x15, 0, 4, 1, nullptr, 0);
     Dialog::AddStringData(gNpcMenuState.pMercListDialog, D2Lang::StrTable::strtable::GetLocaleString(0xd48), 0x13b, 0, 0, 1, NPCMENU_MercListDrawCallback, 1);
 
@@ -6440,10 +6440,10 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
         if (nNameStringId == 0x421) {
           nNameStringId = 0x2b0d;
         }
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, D2Lang::StrTable::strtable::GetLocaleString(nNameStringId));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9c));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::strcpy(wszText, D2Lang::StrTable::strtable::GetLocaleString(nNameStringId));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9c));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
 
         uint16_t wszLabel[20];
         for (int i = 0; i < 20; i++) {
@@ -6461,48 +6461,48 @@ int __stdcall NPCMENU_BuildMercHireMenu() {
         wszNumber[8] = 0;
         wszNumber[9] = 0;
         char szNumber[10];
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd28), 20);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLabel);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd28), 20);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLabel);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
         wsprintfA(szNumber, "%2u", nLevel);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumber, szNumber, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumber);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd26), 20);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLabel);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, 9);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd26), 20);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLabel);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
         wsprintfA(szNumber, "%2u", nHp);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumber, szNumber, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumber);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd27), 20);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLabel);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, 9);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd27), 20);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLabel);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
         wsprintfA(szNumber, "%2u", nDefense);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumber, szNumber, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumber);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd29), 20);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszLabel);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, 9);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::strncpy(wszLabel, D2Lang::StrTable::strtable::GetLocaleString(0xd29), 20);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszLabel);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9d));
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
         wsprintfA(szNumber, "%2u", nCost);
-        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNumber, szNumber, 9);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszNumber);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszHover, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszHover, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::win2Unicode(wszNumber, szNumber, 9);
+        D2Lang::Unicode::UNISYS::toUnicode(wszText, wszNumber);
+        D2Lang::Unicode::UNISYS::toUnicode(wszHover, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
+        D2Lang::Unicode::UNISYS::toUnicode(wszHover, D2Lang::StrTable::strtable::GetLocaleString(0xf9b));
         if (D2Common::Merc::GetMercTypeString(nHireDescription)) {
           uint16_t wszDesc[150];
-          Fog::File::CONTAINER_InitializeBuffer(wszDesc, 2, 150, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          Fog::File::CONTAINER_InitializeBuffer(wszDesc, 2, 150, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
           uint16_t wszFormat[6] = { 'a', '0', ':', '%', '0', 0 };
           Inv::wsprintf(wszDesc, wszFormat, D2Common::Merc::GetMercTypeString(nHireDescription), nullptr);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszHover, wszDesc);
+          D2Lang::Unicode::UNISYS::toUnicode(wszHover, wszDesc);
         }
 
         gNpcMenuState.pMercListBox->pVtable->AddItem(gNpcMenuState.pMercListBox, wszText, wszHover, nullptr, nullptr, nullptr, nullptr, nMercIdx, 0, 1, 0xe);
@@ -7033,7 +7033,7 @@ void __fastcall UI_HandleNpcInteractionPacket(uint8_t nUpdateType, int32_t nUnit
 
     pOverheadTextPtr = Text::TEXT_GetOverheadGlobalPointer();
     if (!pOverheadTextPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 4192);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 4192);
       exit(-1);
     }
 

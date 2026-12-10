@@ -16,7 +16,7 @@
       "calledFunctions": [
         "CURSOR_IsAnimated",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "f76b6034",
@@ -40,7 +40,7 @@
       "calledFunctions": [
         "UI_GetCursorFrameOffset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -67,7 +67,7 @@
       "calledFunctions": [
         "UI_GetCursorMaxFrames",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -356,7 +356,7 @@
         "UI_GetCursorMaxFrames",
         "UI_GetCursorFrameOffset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -402,7 +402,7 @@
         "UI_AnimateCursorBackward",
         "UI_AnimateCursorForward",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "5b90e334"
@@ -468,7 +468,7 @@
         "GetDC6Width",
         "DrawItemGfx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -500,7 +500,7 @@
         "GetDC6Width",
         "DrawItemGfx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -584,7 +584,7 @@
         "IsFullscreen",
         "GetHwnd",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

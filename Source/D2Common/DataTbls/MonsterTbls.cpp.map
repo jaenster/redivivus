@@ -384,10 +384,10 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocTxt_monstats",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "MONSTERTBLS_FreeTransformArrays",
         "MONSTERTBLS_AllocateTransformArrays"
@@ -467,7 +467,7 @@
       "calledFunctions": [
         "Unreferenced_00653d30",
         "UnloadBin",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "9c2e4d89"
     },
@@ -484,7 +484,7 @@
       "calledFunctions": [
         "MONSTER_SetVelocityByIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -712,7 +712,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TC_ExtendTreasureClassSize",
-        "FOG_ParseStringField",
+        "ParseStringField",
         "ReAllocServerMemory",
         "memset"
       ],
@@ -839,7 +839,7 @@
         "TC_GenerateAutoItemTypeTreasureClasses",
         "TC_ExtendTreasureClassSize",
         "TXT_Items_GetSize",
-        "FOG_GetTxtLinkRecord",
+        "GetTxtLinkRecord",
         "SStrPrintf",
         "TXT_Items_GetLine",
         "TXT_ItemTypes_CheckEquivalence",
@@ -1000,7 +1000,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "FreeParsedTC",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "FreeServerMemory"
       ],
       "dh": "a9cb1151"
@@ -1108,7 +1108,7 @@
       "calledFunctions": [
         "MONSTERTBLS_Unused_HaltLine1710",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "4301f741"
@@ -1183,7 +1183,7 @@
       "calledFunctions": [
         "DATATBLS_GetMonItemPercentTxtRecord",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1210,7 +1210,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocTxt_monumod",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1237,7 +1237,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "Unreferenced_006552a0",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "17027b05"
@@ -1254,10 +1254,10 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocTxt_superuniques",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1286,7 +1286,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "Unreferenced_006556a0",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "d1bd8e20"
@@ -1348,9 +1348,9 @@
         "TXT_AllocTxt_hireling",
         "CompileTxt",
         "D2CheckExpansionGame",
-        "STRTABLE_LookupString",
+        "FindString",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1636,7 +1636,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocTxt_monsounds",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1664,7 +1664,7 @@
       "calledFunctions": [
         "DATATBLS_UnloadMonSoundsTxt",
         "UnloadBin",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "95ff8140"
     },
@@ -1778,7 +1778,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocTxt_monstats2",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1806,7 +1806,7 @@
       "calledFunctions": [
         "Unreferenced_00658440",
         "UnloadBin",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "a6763d72"
     },
@@ -1850,7 +1850,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocTxt_montype",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
         "AllocServerMemory",
         "memset",
@@ -1882,7 +1882,7 @@
       "calledFunctions": [
         "DATATBLS_UnloadMonTypeTxt",
         "UnloadBin",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "FreeServerMemory"
       ],
       "dh": "7eb3725a"
@@ -1899,7 +1899,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocTxt_monprop",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1927,7 +1927,7 @@
       "calledFunctions": [
         "Unreferenced_006594d0",
         "UnloadBin",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "f2b18b1e"
     },
@@ -2130,7 +2130,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocTxt_sounds",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -2158,7 +2158,7 @@
       "calledFunctions": [
         "TXT_FreeTxt_sounds",
         "UnloadBin",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "dh": "d0db020b"
     },
@@ -2174,7 +2174,7 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocTxt_monseq",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
         "AllocServerMemory",
         "memset"
@@ -2204,7 +2204,7 @@
       "calledFunctions": [
         "DATATBLS_UnloadMonSeqTxt",
         "UnloadBin",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "FreeServerMemory"
       ],
       "dh": "3b8b85c5"
@@ -2249,7 +2249,7 @@
         "CompileTxt",
         "GetClassIdFromName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2298,7 +2298,7 @@
         "UnloadBin",
         "MONSTERTBLS_FreeHirelingTxt",
         "MONSTERTBLS_FreeMonPresetTxt",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "DATATBLS_UnloadMonSeqTxt",
         "FreeParsedTC",
         "TXT_UnloadUniqueMonsterNameTables"
@@ -2342,12 +2342,12 @@
       "namespace": "D2Common::DATATBLS::MonsterTbls",
       "calledFunctions": [
         "TXT_AllocItemDropData",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "TC_GenerateAutoItemTypeTreasureClasses",
         "TXT_AllocTxt_TreasureClassEx",
         "TXT_AllocParsedTreasureClassDiffActChestABC",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

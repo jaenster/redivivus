@@ -375,7 +375,7 @@
       "calledFunctions": [
         "DispatchPlayerModeNetMsg",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -417,7 +417,7 @@
         "SendAttributeUpdate",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0x1D_0x1E_0x1F_SetAttribute",
         "NET_D2GS_SERVER_Send_0x20_STATCHANGE_PLAYER"
@@ -749,7 +749,7 @@
         "NPC_BeginInteractionFromUnit",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IsObjectInInteractRange",
         "TestCollisionBetweenInteractingUnits",
@@ -1017,7 +1017,7 @@
       "calledFunctions": [
         "SERVER_IsItemOnCursor",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "INVENTORY_GetHandItem"
@@ -1058,7 +1058,7 @@
       "calledFunctions": [
         "IsPlayerTheOwner",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "INVENTORY_CheckDoItemBelongToInventory"
@@ -1099,7 +1099,7 @@
       "calledFunctions": [
         "ItemBelongsToUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "INVENTORY_CheckDoItemBelongToInventory"
@@ -1140,7 +1140,7 @@
       "calledFunctions": [
         "ItemIsOfPlayerAndNotOnCursor",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "INVENTORY_CheckDoItemBelongToInventory",
@@ -1261,7 +1261,7 @@
       "calledFunctions": [
         "ItemBelongsToInventoryOf",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "INVENTORY_CheckDoItemBelongToInventory"
@@ -1303,7 +1303,7 @@
         "CheckIfCoordsAreInRange",
         "IsAccessableCheck",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "ItemIsOfPlayerAndNotOnCursor",
@@ -1510,7 +1510,7 @@
         "CheckIfCoordsAreInRange",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindWaypointIdByLevelId",
         "GetWaypointsForCurrentDifficulty",
@@ -1851,7 +1851,7 @@
         "GetSkillByIdAndOwner",
         "SKILL_SetParam4",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -6171,7 +6171,7 @@
         "GetTargetEx",
         "PLRMODES_MoveToLocation",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -6491,7 +6491,7 @@
         "INVENTORY_FindBeltSlotForPotion",
         "CheckItemMovePermission",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INVENTORY_RemoveItem",
         "UNITS_GetInventoryRecordId",
@@ -6595,9 +6595,9 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_HandleIncomingPacketAfterClientCheck",
         "PLRMODES_TryCancelModeAndMoveToLocation",
-        "LOGMGR_GetHighResolutionTime",
+        "LogMgrGetHighResolutionTime",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -6650,7 +6650,7 @@
         "BroadcastEventMessage",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

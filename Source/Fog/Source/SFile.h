@@ -60,7 +60,7 @@ struct D2SFileSignatureKeyStrc {
 #ifndef D2_DEFINED_D2SystemInfoStrc
 #define D2_DEFINED_D2SystemInfoStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SystemInfoStrc {
-    /* 0x00 */ int bInitialized; // set to 1 at the end of InitializeSystemInfo; SFILE_GetGlobalPointer hands out the struct only when set
+    /* 0x00 */ int bInitialized; // set to 1 at the end of InitializeSystemInfo; GetGlobalPointer hands out the struct only when set
     /* 0x04 */ uint32_t eOSType; // 0 = Win9x, 1 = NT4, 2 = 2000, 3 = XP, 4 = later (GetVersionExA)
     /* 0x08 */ float fOSVersion; // major + minor/100 from GetVersionExA
     /* 0x0C */ uint32_t dwTotalPhysicalMemory; // MEMORYSTATUS.dwTotalPhys
@@ -72,35 +72,35 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2SystemInfoStrc {
 namespace Fog::Source::SFile {
 
 // Function declarations
-void __fastcall SFILE_InitializeFileSystem(BOOL bResult, BOOL bSeekOptimization);
-int32_t __fastcall ARCHIVE_OpenD2FileWrap(char * szFilename, struct D2MPQFileStrc * * ppFile);
-void __fastcall ERRORMANAGER_FCloseFile(struct D2MPQFileStrc * pMPQFile);
+void __fastcall InitFileSystem(BOOL bResult, BOOL bSeekOptimization);
+int32_t __fastcall ArchiveOpenD2FileWrap(char * szFilename, struct D2MPQFileStrc * * ppFile);
+void __fastcall ErrorManagerFCloseFile(struct D2MPQFileStrc * pMPQFile);
 // NOTE: Register params: pFileHandle (ECX): D2MPQFileStrc *, pOutputBuffer (EDX): void *
-int __fastcall ERRORMANAGER_FReadFile(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags);
+int __fastcall ErrorManagerFReadFile(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, struct D2StormAsyncCompletionStrc * pCompletion, int dwReadFlags);
 // Thunk to Storm's SFILE_GetFileSize. PUSH EDX; PUSH ECX; CALL 00416370; RET - it tail-calls and returns that DWORD in EAX. Typed void, its callers dropped the result and tested an unassigned local, which fired the line-95 assert in the file-size path non-deterministically.
-DWORD __fastcall ERRORMANAGER_FGetFileSize(struct D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize);
+DWORD __fastcall ErrorManagerFGetFileSize(struct D2MPQFileStrc * pFileHandle, LPDWORD pdwFileSize);
 // @wasnamed SFILE_SeekFileWrapper
 // @basis internal. NOT an exported Storm symbol. Renamed only to follow its callee: a __fastcall thunk whose entire body forwards to SFileSetFilePointer (004165a0) and discards the result.
-DWORD __fastcall SFILE_SetFilePointerThunk(struct D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod);
-HANDLE __fastcall thunk_CreateFileA(LPCSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile);
-void __fastcall thunk_DeleteFileA(LPCSTR szText);
+DWORD __fastcall SetFilePointerThunk(struct D2MPQFileStrc * pFileHandle, int32_t nOffset, int * pnOffsetHigh, uint32_t dwMoveMethod);
+HANDLE __fastcall CreateFileAThunk(LPCSTR lpFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile);
+void __fastcall DeleteFileAThunk(LPCSTR szText);
 // @wasnamed CloseHandle - a function named after the Win32 API it calls, so the body read as infinite
 // recursion (bResult = ::CloseHandle(hObject)).
 // @evidence Whole body is PUSH ECX; CALL dword ptr [0x006cc134]; RET - a one-instruction forward to
 // the imported KERNEL32 CloseHandle. Same failure class as Storm's SetLastError.
 // @abi __fastcall(HANDLE hObject @ECX) -> BOOL.
-BOOL __fastcall SFILE_Win32CloseHandle(HANDLE hObject);
-BOOL __fastcall thunk_ReadFile(HANDLE hFile, LPVOID lpBuffer, DWORD nNumberOfBytesToRead, LPDWORD lpNumberOfBytesRead, LPOVERLAPPED lpOverlapped);
-BOOL __fastcall thunk_WriteFile(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfBytesToWrite, LPDWORD lpNumberOfBytesWritten, LPOVERLAPPED lpOverlapped);
+BOOL __fastcall Win32CloseHandle(HANDLE hObject);
+BOOL __fastcall ReadFileThunk(HANDLE hFile, LPVOID lpBuffer, DWORD nNumberOfBytesToRead, LPDWORD lpNumberOfBytesRead, LPOVERLAPPED lpOverlapped);
+BOOL __fastcall WriteFileThunk(HANDLE hFile, LPCVOID lpBuffer, DWORD nNumberOfBytesToWrite, LPDWORD lpNumberOfBytesWritten, LPOVERLAPPED lpOverlapped);
 // @wasnamed SetFilePointer - named after the Win32 API it calls; the body read as infinite recursion.
 // @evidence Body forwards ECX,EDX and two stack slots to the import at [0x006cc1ac] and RET 8.
 // @abi __fastcall(HANDLE hFile @ECX, LONG lDistanceToMove @EDX, PLONG lpDistanceToMoveHigh @Stack[0x4],
 // DWORD dwMoveMethod @Stack[0x8]) -> DWORD. Arity and storage were already correct; only the name was.
-DWORD __fastcall SFILE_Win32SetFilePointer(HANDLE hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod);
+DWORD __fastcall Win32SetFilePointer(HANDLE hFile, LONG lDistanceToMove, PLONG lpDistanceToMoveHigh, DWORD dwMoveMethod);
 int __fastcall SafeCreateDirectoryTree(char * szPath);
-int __fastcall SFILE_GetExecutableDirectory(char * szText, DWORD nSize);
-int __fastcall SFILE_GetInstallPath(LPSTR lpFilename, DWORD nSize);
-int __fastcall SFILE_GetBlizzardAppDataPath(char * szOutPath, uint32_t nMaxLen);
+int __fastcall GetExecutableDirectory(char * szText, DWORD nSize);
+int __fastcall GetInstallPath(LPSTR lpFilename, DWORD nSize);
+int __fastcall GetBlizzardAppDataPath(char * szOutPath, uint32_t nMaxLen);
 BOOL __stdcall GetUseDirectCommand();
 #if !(!defined(_WIN32) && (D2_MAC_CARBON || D2_BACKEND_POSIX))  // the non-Windows side runs on a Win32 layer: Win32Mac or Win32Posix
 int __fastcall GetAndCreateSavePath(char * pBuffer, uint32_t nSize);
@@ -113,23 +113,23 @@ BOOL FOG_AppendBackslash(char * szPath, size_t nSize);
 int FOG_GetSavePath(char * szPath, size_t nSize);
 #define GetAndCreateSavePath FOG_GetSavePath
 #endif
-struct D2SystemInfoStrc * __stdcall SFILE_GetGlobalPointer();
-void __fastcall FILETOOLS_SetLogFilePathWithoutDateAndExtension2(char * szSuffix);
+struct D2SystemInfoStrc * __stdcall GetGlobalPointer();
+void __fastcall FileToolsSetLogFilePathWithoutDateAndExtension2(char * szSuffix);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-int __fastcall SFILE_EnsurePathEndsWithBackslash(char * szText1, uint32_t nMaxLen);
-int __fastcall SFILE_MoveDirectoryRecursive(LPCSTR szSrcRoot, LPCSTR szDstRoot);
-uint32_t * __fastcall Unreferenced_00407260(uint32_t * pData);
-char * __fastcall Unreferenced_00407270(char * pPathStorage);
-int __fastcall Unreferenced_00407280(int param_1);
-int __fastcall Unreferenced_00407290(intptr_t param_1);
-int32_t __thiscall SFILE_CalculateBufferOffset(int32_t pThis, int32_t nBufferOffset);
-char * ERRORMANAGER_SprintfToBuffer(char * szText1, char * szText2, ...);
-char * ERRORMANAGER_SnprintfTerminated(char * szText1, size_t nSize, char * szText2, ...);
-int32_t __fastcall SFILE_JulianDayNumber(int32_t nYear, int32_t nMonth, int32_t nDay);
-void __fastcall SFILE_GregorianCalendarFromJulian(int32_t nJulianDay, int * pYear, int * pMonth, int * pDay);
-void __fastcall SFILE_DeleteOldLogFiles(char * szLogPrefix);
-void __stdcall LOGFILE_StoreGameStartupInfo();
+int __fastcall EnsurePathEndsWithBackslash(char * szText1, uint32_t nMaxLen);
+int __fastcall MoveDirectoryRecursive(LPCSTR szSrcRoot, LPCSTR szDstRoot);
+uint32_t * __fastcall Unknown1(uint32_t * pData);
+char * __fastcall Unknown2(char * pPathStorage);
+int __fastcall Unknown3(int param_1);
+int __fastcall Unknown4(intptr_t param_1);
+int32_t __thiscall CalcBufferOffset(int32_t pThis, int32_t nBufferOffset);
+char * ErrorManagerSprintfToBuffer(char * szText1, char * szText2, ...);
+char * ErrorManagerSnprintfTerminated(char * szText1, size_t nSize, char * szText2, ...);
+int32_t __fastcall JulianDayNumber(int32_t nYear, int32_t nMonth, int32_t nDay);
+void __fastcall GregorianCalendarFromJulian(int32_t nJulianDay, int * pYear, int * pMonth, int * pDay);
+void __fastcall DeleteOldLogFiles(char * szLogPrefix);
+void __stdcall LogFileStoreGameStartupInfo();
 #endif // D2_MODULE_Fog
 // 1 internal function (defined in .cpp)
 

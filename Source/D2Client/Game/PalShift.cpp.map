@@ -198,7 +198,7 @@
         "PALSHIFT_GetMonsterTransform",
         "GetPalShiftIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GAMEDATA_GetBloodFlag",
         "TXT_MonStats_GetMonStats2"

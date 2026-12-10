@@ -46,9 +46,9 @@ extern "C" void D2RunServerStaticInitializers() {
 extern "C" __attribute__((constructor(200))) void D2RunServerStaticInitializers() {
 #endif
     D2Trace("server staticinit[00] 006ca700");
-    Fog::Src::LogManager::StaticInit_gLogMessageQueueCS();
+    Fog::Src::LogManager::StaticInitGLogMessageQueueCS();
     D2Trace("server staticinit[01] 006ca720");
-    Fog::Src::LogManager::StaticInit_gLogFileCS();
+    Fog::Src::LogManager::StaticInitGLogFileCS();
     // [02] 006ca740 is the compiler's dynamic initializer of the LogList gLogMessageQueueHead
     // (Fog/Src/LogManager.cpp): the object's own constructor, run with that TU's initializers.
     D2Trace("server staticinit[03] 006ca7b0");

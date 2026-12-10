@@ -32,11 +32,11 @@ namespace Fog { namespace Src { namespace D2QSQueue {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-void __fastcall D2QSQUEUE_Initialize(struct D2QSQueueStrc * pQueue);
+void __fastcall Init(struct D2QSQueueStrc * pQueue);
 void __fastcall Free(struct D2QSQueueStrc * pPoolManager);
 uint32_t __fastcall GetAddress(uint32_t * pQueue);
-void __fastcall FOG_EnqueueMessage(struct D2QSQueueStrc * pClientSideData, void * pMessage, uint16_t wMsgSize);
-uint32_t __fastcall D2QSQUEUE_Dequeue(struct D2QSQueueStrc * pQueue, void * pOutBuffer, int nMaxSize);
+void __fastcall EnqueueMessage(struct D2QSQueueStrc * pClientSideData, void * pMessage, uint16_t wMsgSize);
+uint32_t __fastcall D2QSQueueDequeue(struct D2QSQueueStrc * pQueue, void * pOutBuffer, int nMaxSize);
 #endif // D2_MODULE_Fog
 
 }}} // namespace Fog::Src::D2QSQueue

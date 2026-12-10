@@ -238,9 +238,9 @@
       "namespace": "D2Common::Monsters::MONSTERS",
       "calledFunctions": [
         "SetSuperUniqueName",
-        "STRING_GetWideStringLength",
+        "strlen",
         "AllocClientMemory",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -603,7 +603,7 @@
         "MONSTERS_GetUpgradeSkillsAndCount",
         "MONSTERTBLS_GetUpgradeDataByMonStatsId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -708,7 +708,7 @@
         "GetXPosFromDynamicPathUnit",
         "GetYPosFromDynamicPathUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetState",
         "UNIT_GetModuloFromSeed",

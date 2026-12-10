@@ -41,7 +41,7 @@
       "calledFunctions": [
         "GetGameNpcbyClassId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -157,7 +157,7 @@
       "calledFunctions": [
         "SUNITPROXY_InitNpcTradeItems",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "memcpy"
@@ -204,7 +204,7 @@
         "TXT_Items_GetSize",
         "STRUCT_CreatePlayerInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SUNITPROXY_InitNpcTradeItems"
       ],
@@ -243,7 +243,7 @@
         "GetCarriedItem",
         "INVENTORY_GetNextItem",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_GetItemData_eD2InventoryGridType",
         "FreeServerUnit"

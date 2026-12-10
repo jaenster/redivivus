@@ -195,7 +195,7 @@
         "GFX_GetCofCacheMemUsage",
         "SPRITECACHE_GetCacheSize",
         "SPRITECACHE_GetMemUsage",
-        "FOG_GetAsyncFileCount_ReturnZero",
+        "GetAsyncFileCountReturnZero2",
         "CELDATACACHE_GetMemLimit",
         "CELDATACACHE_GetMemUsage",
         "SOUNDHDR_Nop",

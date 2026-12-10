@@ -83,7 +83,7 @@
         "SetMonsterFlags",
         "OBJECT_SetLightRGB",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -126,7 +126,7 @@
         "GetActNoFromLevelNumber",
         "GetTownLevelIdFromActNo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "OBJECT_CheckAutoLight",
         "OBJECT_SetLightRGB"
@@ -236,7 +236,7 @@
       "calledFunctions": [
         "OBJECT_ToggleDoorState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RemoveCollision_Vector",
         "GFX_LoadUnitModeCof",
@@ -268,7 +268,7 @@
       "calledFunctions": [
         "OBJECT_AnimateDoorTransition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "OBJECT_ToggleDoorState"
       ],
@@ -333,7 +333,7 @@
       "calledFunctions": [
         "OBJECT_HandlePortalOpen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ChangeAnimMode",
         "GFX_LoadUnitModeCof",
@@ -574,7 +574,7 @@
       "calledFunctions": [
         "OBJECT_UpdateShrineOverlay",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFX_RemoveOverlayById",
         "GFX_AddOverlayToUnit"
@@ -612,7 +612,7 @@
         "GetShrineTxtRecordFromObject",
         "SOUND_PlaySound",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -683,7 +683,7 @@
         "OBJECT_DispatchShrineClientFunc",
         "GetShrineTxtRecordFromObject",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -743,7 +743,7 @@
         "IsShrine",
         "OBJECT_DispatchShrineClientFunc",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "OBJECT_DispatchShrineServerActivate"
       ],
@@ -1280,7 +1280,7 @@
         "OBJECT_ExecuteClientFunction",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1313,7 +1313,7 @@
         "GetObjectPortalFlags",
         "SetObjectPortalFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -17,7 +17,7 @@
         "Alloc",
         "AllocServerMemory",
         "strncpy",
-        "MISC_GetLanguageCode"
+        "GetLanguageCode"
       ],
       "usedTypes": [
         "D2HoverTextStrc",

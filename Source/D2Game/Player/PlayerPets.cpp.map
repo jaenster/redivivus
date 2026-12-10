@@ -82,7 +82,7 @@
         "KillHandlerPet",
         "FindUnitFromTable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "MONMODE_InitModeChange",
         "GetOwnerUnit",
@@ -218,7 +218,7 @@
         "PETS_FreeOrKillPetList",
         "FreeServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -255,7 +255,7 @@
         "GetPetUidByIndex",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -322,7 +322,7 @@
         "KillHandlerPet",
         "FreeServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -450,7 +450,7 @@
         "GetOwnersPetType",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -485,7 +485,7 @@
         "PETS_ResummonPetByUnit",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetGUID",
         "IterateAllUnits"
@@ -529,7 +529,7 @@
         "GetPlayersPetData",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -700,7 +700,7 @@
         "PetsForEach",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable"
       ],
@@ -893,7 +893,7 @@
         "RemovePetByGuidAndNotify",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetOwnersPetType",
         "KillHandlerPet",
@@ -941,7 +941,7 @@
         "SERVERUNIT_RemovePetFromUnit",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetOwnersPetType",
         "RemovePetByGuidAndNotify",
@@ -991,7 +991,7 @@
         "PETS_HandleDeadPet",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetOwnersPetType"
       ],
@@ -1250,7 +1250,7 @@
         "PETS_SetMaxAndTrimExcess",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPetUidByIndex",
         "RemovePetByGuidAndNotify"
@@ -1372,7 +1372,7 @@
         "AllocPets",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreePets",
         "AllocServerMemory",
@@ -1415,7 +1415,7 @@
         "PETS_FreeOrKillPetList",
         "PETS_RecalculateAllPetLimits",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1455,7 +1455,7 @@
         "KillingPets",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1558,7 +1558,7 @@
         "KillPetOnRecast",
         "IterateAllUnits",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

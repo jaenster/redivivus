@@ -296,7 +296,7 @@ static uint32_t CACHE_ComputeCRC32(uint8_t * pbData, uint32_t nByteLen) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pbData || !nByteLen);
     if (!pbData && nByteLen) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x91);
       exit(-1);
     }
     D2_CHECKS_END(Storm::Source::SErr::SErrSetLastError(0x57), 0);
@@ -501,7 +501,7 @@ static void CACHE_BuildFilePath(LPSTR szText) {
 static void CACHE_BuildFilePath(LPSTR szText) {
     int nHResult = SHGetFolderPathA(0, 0x23, 0, 0, szText);
     if (nHResult) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x112);
       exit(-1);
     }
 

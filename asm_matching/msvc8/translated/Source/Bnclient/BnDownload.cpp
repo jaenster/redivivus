@@ -80,14 +80,14 @@ namespace Bnclient { namespace BnDownload {
 // 1.14d mac: 0005272f
 static void __stdcall BNDOWNLOAD_WriteFileWithTimestamp(LPCSTR pThis, LPCVOID pData, DWORD nNumberOfBytesToWrite, FILETIME * pFileTime) {
     DWORD nBytesWritten;
-    HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(pThis, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
+    HANDLE hFile = Fog::Source::SFile::CreateFileAThunk(pThis, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
     if (hFile == (HANDLE)-1) {
       return;
     }
 
-    Fog::Source::SFile::thunk_WriteFile(hFile, pData, nNumberOfBytesToWrite, &nBytesWritten, (LPOVERLAPPED)0x0);
+    Fog::Source::SFile::WriteFileThunk(hFile, pData, nNumberOfBytesToWrite, &nBytesWritten, (LPOVERLAPPED)0x0);
     /* FILETIME * lpLastWriteTime for SetFileTime */ /* FILETIME * lpLastAccessTime for SetFileTime */ /* FILETIME * lpCreationTime for SetFileTime */ /* HANDLE hFile for SetFileTime */ SetFileTime(hFile, pFileTime, pFileTime, pFileTime);
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+    Fog::Source::SFile::Win32CloseHandle(hFile);
 }
 
 static BOOL __stdcall NET_CopyDllFromArchive(D2ArchiveStrc * pArchive, LPSTR szText, char * pszSrcFileName) {
@@ -117,10 +117,10 @@ static BOOL __stdcall NET_CopyDllFromArchive(D2ArchiveStrc * pArchive, LPSTR szT
         lpBuffer = Storm::Source::SMem::SMemAlloc(dwFileSize, ".\\BnDownload.cpp", 0xf7, 0);
         if (lpBuffer) {
           Storm::Source::SFile::SFileReadFile(pMpqFileLocal, lpBuffer, dwFileSize, nullptr, (LPOVERLAPPED)0x0);
-          hFile = Fog::Source::SFile::thunk_CreateFileA(szText, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
+          hFile = Fog::Source::SFile::CreateFileAThunk(szText, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x80, (HANDLE)0x0);
           if (hFile != (HANDLE)-1) {
-            Fog::Source::SFile::thunk_WriteFile(hFile, lpBuffer, dwFileSize, (LPDWORD)&pArchive, (LPOVERLAPPED)0x0);
-            Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+            Fog::Source::SFile::WriteFileThunk(hFile, lpBuffer, dwFileSize, (LPDWORD)&pArchive, (LPOVERLAPPED)0x0);
+            Fog::Source::SFile::Win32CloseHandle(hFile);
             pMpqFile = 1;
           }
 
@@ -162,7 +162,7 @@ static BOOL __stdcall NET_RecvExact(SOCKET hSocket, char * pBuffer, uint32_t nLe
 // Provenance: 1.14d asm 0051e677-0051e69d (SUB/SBB against [EDI]/[EDI+4], 64-bit NEG/ADC/NEG abs, CMP 0x2625a00).
 static DWORD BNDOWNLOAD_GetCachedFileSize(LPCSTR szText, FILETIME * pftCompare) {
     _FILETIME ftLastWrite;
-    HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(szText, 0x80000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
+    HANDLE hFile = Fog::Source::SFile::CreateFileAThunk(szText, 0x80000000, 3, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (hFile == (HANDLE)-1) {
       return 0;
     }
@@ -175,11 +175,11 @@ static DWORD BNDOWNLOAD_GetCachedFileSize(LPCSTR szText, FILETIME * pftCompare) 
     }
     if (!nAgeDiff.HighPart && nAgeDiff.LowPart <= 0x2625a00) {
       DWORD dwCachedSize = GetFileSize(hFile, (LPDWORD)0x0);
-      Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+      Fog::Source::SFile::Win32CloseHandle(hFile);
       return dwCachedSize;
     }
 
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+    Fog::Source::SFile::Win32CloseHandle(hFile);
     return 0;
 }
 
@@ -259,11 +259,11 @@ static void __fastcall BNDOWNLOAD_ExtractFileFromArchive(char * szFileName, D2Ar
     DWORD nSize = Storm::Source::SFile::SFileGetFileSize(pMpqFile, nullptr);
     void* lpBuffer = Storm::Source::SMem::SMemAlloc(nSize, ".\\BnDownload.cpp", 0x583, 0);
     if (Storm::Source::SFile::SFileReadFile(pMpqFile, lpBuffer, nSize, nullptr, nullptr)) {
-      HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(szFilePath, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+      HANDLE hFile = Fog::Source::SFile::CreateFileAThunk(szFilePath, GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
       if (hFile != INVALID_HANDLE_VALUE) {
         DWORD nWritten;
-        Fog::Source::SFile::thunk_WriteFile(hFile, lpBuffer, nSize, &nWritten, nullptr);
-        Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+        Fog::Source::SFile::WriteFileThunk(hFile, lpBuffer, nSize, &nWritten, nullptr);
+        Fog::Source::SFile::Win32CloseHandle(hFile);
       }
     }
 
@@ -359,12 +359,12 @@ static int32_t __stdcall BNDOWNLOAD_RecvFileFromSocket(SOCKET hSocket, LPCSTR pT
     DWORD nNumberOfBytesToWrite;
     DWORD nBytesWritten;
     char szRecvChunk[1460];
-    HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(pThis, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 4, 0x80, (HANDLE)0x0);
+    HANDLE hFile = Fog::Source::SFile::CreateFileAThunk(pThis, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 4, 0x80, (HANDLE)0x0);
     if (hFile == (HANDLE)-1) {
       return 0;
     }
     if (nOffset) {
-      Fog::Source::SFile::SFILE_Win32SetFilePointer(hFile, nOffset, (PLONG)0x0, 0);
+      Fog::Source::SFile::Win32SetFilePointer(hFile, nOffset, (PLONG)0x0, 0);
     }
     if (nProgressMode == -0x7ffffffe) {
       gnNetworkSendState = nOffset * 100 / nTotalSize;
@@ -383,19 +383,19 @@ static int32_t __stdcall BNDOWNLOAD_RecvFileFromSocket(SOCKET hSocket, LPCSTR pT
           break;
         }
 
-        Fog::Source::SFile::thunk_WriteFile(hFile, (LPCVOID)szRecvChunk, nNumberOfBytesToWrite, &nBytesWritten, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)szRecvChunk, nNumberOfBytesToWrite, &nBytesWritten, (LPOVERLAPPED)0x0);
         /* FILETIME * lpLastWriteTime for SetFileTime */ /* FILETIME * lpLastAccessTime for SetFileTime */ /* FILETIME * lpCreationTime for SetFileTime */ /* HANDLE hFile for SetFileTime */ SetFileTime(hFile, pFileTime, pFileTime, pFileTime);
         nOffset += nNumberOfBytesToWrite;
         if (nProgressMode == -0x7ffffffe) {
           gnNetworkSendState = nOffset * 100 / nTotalSize;
         }
       } else {
-        Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+        Fog::Source::SFile::Win32CloseHandle(hFile);
         return 1;
       }
     }
 
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+    Fog::Source::SFile::Win32CloseHandle(hFile);
     return 0;
 }
 
@@ -403,7 +403,7 @@ static int32_t __stdcall BNDOWNLOAD_RecvFileFromSocket(SOCKET hSocket, LPCSTR pT
 #if defined(_WIN32) || !D2_MAC_CARBON
 int __fastcall BNDOWNLOAD_ProcessPrepatchList(int * pResultOut) {
     if (!pResultOut) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b5);
       exit(-1);
     }
 
@@ -772,7 +772,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
           break;
         }
 
-        Fog::Src::Safesock::closeSocket(hSocket);
+        Fog::Src::Safesock::CloseSocket(hSocket);
         hSocket = INVALID_SOCKET;
         if (++nRetryCount > 3) {
           bRetriesExhausted = TRUE;
@@ -824,7 +824,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
       }
 
       if (nHeaderSize >= 0x100) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ee);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ee);
         exit(-1);
       }
 
@@ -847,7 +847,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
         nCachedSize = BNDOWNLOAD_GetCachedFileSize(pHeader->szFileName, &pHeader->ftFileTime);
         if (nCachedSize != pDownloadCtx->nCachedFileSize) {
           pDownloadCtx->nCachedFileSize = nCachedSize;
-          Fog::Src::Safesock::closeSocket(hSocket);
+          Fog::Src::Safesock::CloseSocket(hSocket);
           Storm::Source::SMem::SMemFree(pHeader, ".\\BnDownload.cpp", 0x311, 0);
           pHeader = nullptr;
           goto next_attempt;
@@ -866,7 +866,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
             break;
           }
 
-          Fog::Src::Safesock::closeSocket(hSocket);
+          Fog::Src::Safesock::CloseSocket(hSocket);
           Storm::Source::SMem::SMemFree(pHeader, ".\\BnDownload.cpp", 0x331, 0);
           pHeader = nullptr;
           Debug::DEBUG_Trace("WARNING: Failed to save to disk.");
@@ -879,7 +879,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
             break;
           }
 
-          Fog::Src::Safesock::closeSocket(hSocket);
+          Fog::Src::Safesock::CloseSocket(hSocket);
           Storm::Source::SMem::SMemFree(pHeader, ".\\BnDownload.cpp", 0x34c, 0);
           pHeader = nullptr;
           Debug::DEBUG_Trace("ERROR: Failed to copy file.");
@@ -905,7 +905,7 @@ uint32_t __stdcall BnetDownloadFile_II(void * lpThreadParam) {
   cleanup:
     int nConnMode = pDownloadCtx->nConnMode;
     if (hSocket != INVALID_SOCKET) {
-      Fog::Src::Safesock::closeSocket(hSocket);
+      Fog::Src::Safesock::CloseSocket(hSocket);
     }
     if (pFileData) {
       Storm::Source::SMem::SMemFree(pFileData, ".\\BnDownload.cpp", 0x366, 0);

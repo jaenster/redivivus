@@ -4,7 +4,7 @@
   "file": "Source/Fog/Engine/Application.cpp",
   "functions": [
     {
-      "name": "Unreferenced_004067c0",
+      "name": "SetBasePathToCurrentDir",
       "address": "004067c0",
       "lines": [
         {
@@ -14,13 +14,13 @@
       ],
       "namespace": "Fog::Engine::Application",
       "calledFunctions": [
-        "Unreferenced_004067c0",
+        "SetBasePathToCurrentDir",
         "SFileSetBasePath"
       ],
       "dh": "2cee9e21"
     },
     {
-      "name": "PATH_GetKnownFolderPath",
+      "name": "PathGetKnownFolderPath",
       "address": "004067d0",
       "lines": [
         {
@@ -30,7 +30,7 @@
       ],
       "namespace": "Fog::Engine::Application",
       "calledFunctions": [
-        "PATH_GetKnownFolderPath"
+        "PathGetKnownFolderPath"
       ],
       "usedTypes": [
         "int32_t",

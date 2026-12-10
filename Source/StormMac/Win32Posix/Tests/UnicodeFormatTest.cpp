@@ -1,4 +1,4 @@
-// D2Lang's wide formatter (UNICODE_FormatWideString, Source/D2Lang/Unicode/UNISYS.cpp) on a
+// D2Lang's wide formatter (sprintf, Source/D2Lang/Unicode/UNISYS.cpp) on a
 // 64-bit target, run on the Win32Posix kernel.
 //
 //   ninja -C <modern build> d2_unicode_format_test && <modern build>/d2_unicode_format_test
@@ -10,7 +10,7 @@
 // formatter's own number buffer on the stack): a distance held in 32 bits then lands the copy
 // at an address whose upper half is the source's, not the destination's. Hovering a minipanel
 // button builds its tooltip by formatting a heap key name into a stack buffer, and crashed this
-// way on arm64 macOS (SIGBUS in UNICODE_FormatWideString).
+// way on arm64 macOS (SIGBUS in sprintf).
 //
 // The test maps one page more than 2^32 bytes away from the stack and formats pointer and number
 // arguments between the two in both directions. Exits nonzero when a check fails.
@@ -28,7 +28,7 @@
 // UNISYS.cpp's few neighbours, reduced to what the formatter asks of them.
 namespace Fog::Src::ErrorManager {
 void * __stdcall GetInstructionPointer() { return nullptr; }
-void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, int32_t nLine) {
+void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t nLine) {
     fprintf(stderr, "FAIL: D2Lang halted at line 0x%x\n", nLine);
     exit(2);
 }
@@ -42,7 +42,7 @@ void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, in
 }
 
 namespace D2Lang {
-uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, int32_t nMaxWideChars) {
+uint16_t * __fastcall toUnicode(uint16_t * wszText, char * szText, int32_t nMaxWideChars) {
     // The formatter passes ASCII digits only.
     int i = 0;
     for (; i < nMaxWideChars - 1 && szText[i]; ++i) {
@@ -55,10 +55,10 @@ uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, 
 namespace D2Lang::Unicode::UNISYS {
 uint16_t CharacterLookupTable[256];
 // Defined in strtable.cpp, which this test does not link.
-int32_t __fastcall STRING_GetWideStringLength(uint16_t *) { Unreached("STRING_GetWideStringLength"); }
+int32_t __fastcall strlen(uint16_t *) { Unreached("strlen"); }
 }  // namespace D2Lang::Unicode::UNISYS
 namespace D2Lang::StrTable::strtable {
-int32_t __stdcall MISC_GetLanguageCode() { return 0; }
+int32_t __stdcall GetLanguageCode() { return 0; }
 }  // namespace D2Lang::StrTable::strtable
 namespace Fog::File {
 void __stdcall CONTAINER_InitializeBuffer(void *, int32_t, int32_t, void (*)(void *)) { Unreached("CONTAINER_InitializeBuffer"); }
@@ -77,7 +77,7 @@ namespace D2Hell {
 void * __fastcall D2FILE_AllocAndLoadD2File(D2PoolManagerStrc *, char *, uint32_t *, char *, int32_t) { Unreached("D2FILE_AllocAndLoadD2File"); }
 }  // namespace D2Hell
 
-using D2Lang::Unicode::UNISYS::UNICODE_FormatWideString;
+using D2Lang::Unicode::UNISYS::sprintf;
 
 namespace {
 
@@ -149,12 +149,12 @@ int main() {
 
     // A heap string into a stack buffer: the minipanel tooltip's case.
     memset(wszStackDst, 0xcc, sizeof(wszStackDst));
-    UNICODE_FormatWideString(30, wszStackDst, pwszFmtKey, pwszKeyName);
+    sprintf(30, wszStackDst, pwszFmtKey, pwszKeyName);
     CHECK_WIDE(wszStackDst, " (Shift+C)", "far %s into a stack buffer");
 
     // Two pointers, a %d, a %u and a %% into a stack buffer.
     memset(wszStackDst, 0xcc, sizeof(wszStackDst));
-    UNICODE_FormatWideString(100, wszStackDst, pwszFmtTwo, pwszKeyName, pwszSecond, -42, 7u);
+    sprintf(100, wszStackDst, pwszFmtTwo, pwszKeyName, pwszSecond, -42, 7u);
     CHECK_WIDE(wszStackDst, "Shift+C hits Baal for -42 (7%)", "far pointers and numbers into a stack buffer");
 
     // Stack strings into the far buffer: the %d, %u and %% pieces come from the formatter's own
@@ -164,13 +164,13 @@ int main() {
     Widen(wszStackFmt, "%s is level %d, %u gold, 100%%");
     Widen(wszStackArg, "Sorceress");
     memset(pFarDst, 0xcc, nFarDstChars * sizeof(*pFarDst));
-    UNICODE_FormatWideString(100, pFarDst, wszStackFmt, wszStackArg, 99, 4000000000u);
+    sprintf(100, pFarDst, wszStackFmt, wszStackArg, 99, 4000000000u);
     CHECK_WIDE(pFarDst, "Sorceress is level 99, 4000000000 gold, 100%", "stack pieces into a far buffer");
 
     // Truncation keeps working: nMaxChars cuts the argument, appended to what follows the copied
     // text (the callers zero their buffers first, as the minipanel does).
     memset(wszStackDst, 0, sizeof(wszStackDst));
-    UNICODE_FormatWideString(8, wszStackDst, pwszFmtKey, pwszKeyName);
+    sprintf(8, wszStackDst, pwszFmtKey, pwszKeyName);
     CHECK_WIDE(wszStackDst, " (Shift", "a %s cut at nMaxChars");
 
     munmap(pFar, 0x10000);

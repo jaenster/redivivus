@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/QServer/QServer98.cpp",
   "functions": [
     {
-      "name": "QSERVER_CloseAllConnections",
+      "name": "CloseAllConnections",
       "address": "006c33d0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer98",
       "calledFunctions": [
-        "QSERVER_CloseAllConnections"
+        "CloseAllConnections"
       ],
       "usedTypes": [
         "D2QServerStrc"
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "QSERVER_AllocateConnectionStruct",
+      "name": "AllocConnectionStruct",
       "address": "006c3440",
       "lines": [
         {
@@ -76,8 +76,8 @@
       ],
       "namespace": "Fog::Src::QServer::QServer98",
       "calledFunctions": [
-        "QSERVER_AllocateConnectionStruct",
-        "AddClient"
+        "AllocConnectionStruct",
+        "QSrvAddClient"
       ],
       "usedTypes": [
         "D2QServerClientContainerStrc",
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "name": "SocketThreadMain",
+      "name": "sServerThread",
       "address": "006c3470",
       "lines": [
         {
@@ -111,24 +111,24 @@
       ],
       "namespace": "Fog::Src::QServer::QServer98",
       "calledFunctions": [
-        "SocketThreadMain",
+        "sServerThread",
         "SweepExpiredHackEntries",
         "IncrementClientRefCount",
         "RemoveClientAndClearLog",
-        "StubHook2",
+        "UnregisterThread",
         "WSAGetLastError",
         "sprintf",
-        "HACKL_CheckAndResetHacklistEntry",
+        "HacklCheckAndResetHacklistEntry",
         "IsPerIpLimitReached",
         "CheckIpConnectionRate",
         "LOGMANAGER_TraceToModuleLog",
         "BanIpAddress",
-        "closeSocket",
-        "AddClient",
-        "CheckIfPlayerIsBannedByAddress",
+        "CloseSocket",
+        "QSrvAddClient",
+        "QSBanByAddr",
         "FindClientBySocket",
-        "CloseRemoteConnection",
-        "RecvForClient",
+        "QSrvCloseRemoteConnection",
+        "QSrvProcessMsg",
         "SetEvent"
       ],
       "usedTypes": [
@@ -162,8 +162,8 @@
       "namespace": "Fog::Src::QServer::QServer98",
       "calledFunctions": [
         "CreateSocketOnline",
-        "closeSocket",
-        "StubHook1",
+        "CloseSocket",
+        "RegisterThread",
         "__security_check_cookie"
       ],
       "usedTypes": [

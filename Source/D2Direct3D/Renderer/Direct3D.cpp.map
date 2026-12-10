@@ -692,7 +692,7 @@
       "calledFunctions": [
         "RENDERER_D3D_InitializeCutsceneMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "DIRECTD3D_LogError",
@@ -733,7 +733,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "SetGamma",
-        "FOG_FillArrayWithRandomInts",
+        "FillArrayWithRandomInts",
         "DIRECTD3D_LogError"
       ],
       "usedTypes": [
@@ -951,7 +951,7 @@
       "calledFunctions": [
         "Direct3DCallBack",
         "memset",
-        "SFILE_GetGlobalPointer",
+        "GetGlobalPointer",
         "LOGFILE_WriteStringToFile",
         "strncpy",
         "RENDERER_DIRECT3D_ErrorLog",
@@ -1073,9 +1073,9 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "Initialize",
-        "SFILE_GetGlobalPointer",
+        "GetGlobalPointer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "BootDirect3d",
         "SRegLoadString",

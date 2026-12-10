@@ -1051,7 +1051,7 @@ void __stdcall AddCollision_Vector(D2RoomStrc * pRoom, int32_t nX, int32_t nY, u
 // 1.14d mac: 001383a6
 D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, POINT * pFieldCoords, int32_t nUnitSize, int32_t eCollisionFlag, int32_t eCollisionFlagField, BOOL bAllowNeighboorRooms, int32_t nMaxDistance, int32_t nPosIncrementValue) {
     if (!pPoint) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x726);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x726);
       exit(-1);
     }
 
@@ -1060,7 +1060,7 @@ D2RoomStrc * __stdcall GetFreeCoordinates(D2RoomStrc * pRoom, POINT * pPoint, PO
     if (pFieldCoords) {
       pFieldPath = DATATBLS::FieldTbls::FIELDTBLS_AllocPoint();
       if (!pFieldPath) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x730);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x730);
         exit(-1);
       }
 

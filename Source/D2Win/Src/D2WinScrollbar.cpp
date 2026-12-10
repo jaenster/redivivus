@@ -48,7 +48,7 @@ BOOL __fastcall FORMS_DestroyD2WinScrollbar(::D2WinScrollbar * pScrollbar) {
 // 1.14d mac: 0004cc7b
 int32_t __fastcall D2WINSCROLLBAR_GetMaxValue(::D2WinScrollbar * pScrollbar) {
     if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b);
       exit(-1);
     }
 
@@ -59,7 +59,7 @@ int32_t __fastcall D2WINSCROLLBAR_GetMaxValue(::D2WinScrollbar * pScrollbar) {
 // 1.14d mac: 0004ccba
 BOOL __fastcall D2WINSCROLLBAR_SetMaxValue(::D2WinScrollbar * pScrollbar, uint32_t nMaxValue) {
     if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x56);
       exit(-1);
     }
 
@@ -71,7 +71,7 @@ BOOL __fastcall D2WINSCROLLBAR_SetMaxValue(::D2WinScrollbar * pScrollbar, uint32
 // 1.14d mac: 0004cd0c
 BOOL __fastcall D2WINSCROLLBAR_SetPosition(::D2WinScrollbar * pScrollbar, int32_t nPosition) {
     if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x65);
       exit(-1);
     }
     if (nPosition > pScrollbar->nMaxValue) {
@@ -85,7 +85,7 @@ BOOL __fastcall D2WINSCROLLBAR_SetPosition(::D2WinScrollbar * pScrollbar, int32_
 // Returns scrollbar current position (field 0x13). Validates form type FORM_Scrollbar (5).
 int32_t __fastcall D2WINSCROLLBAR_GetPosition(::D2WinScrollbar * pScrollbar) {
     if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x74);
       exit(-1);
     }
 
@@ -96,7 +96,7 @@ int32_t __fastcall D2WINSCROLLBAR_GetPosition(::D2WinScrollbar * pScrollbar) {
 // 1.14d mac: 0004cd9e
 BOOL __fastcall D2WINSCROLLBAR_SetLinkedTextBox(::D2WinScrollbar * pScrollbar, ::D2WinTextBox * pTextBox) {
     if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f);
       exit(-1);
     }
 
@@ -107,7 +107,7 @@ BOOL __fastcall D2WINSCROLLBAR_SetLinkedTextBox(::D2WinScrollbar * pScrollbar, :
 // Sets scrollbar change callback (field 0x17). Invoked when scrollbar value changes. Validates form type FORM_Scrollbar (5).
 BOOL __fastcall D2WINSCROLLBAR_SetChangeCallback(::D2WinScrollbar * pScrollbar, fpD2WinScrollbarOnChange pCallback) {
     if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8b);
       exit(-1);
     }
 
@@ -119,7 +119,7 @@ BOOL __fastcall D2WINSCROLLBAR_SetChangeCallback(::D2WinScrollbar * pScrollbar, 
 // 1.14d mac: 0004ce34
 BOOL __fastcall D2WINSCROLLBAR_HandleMouseWheel(D2UIMouseMsgStrc * pMsg, ::D2WinScrollbar * pScrollbar, int nWheelDelta) {
     if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x99);
       exit(-1);
     }
     if (!pScrollbar->nWheelLockFlag) {
@@ -151,7 +151,7 @@ BOOL __fastcall D2WINSCROLLBAR_HandleMouseWheel(D2UIMouseMsgStrc * pMsg, ::D2Win
 // Sets scrollbar style flags (field 0x14). Validates form type FORM_Scrollbar (5).
 void __fastcall D2WINSCROLLBAR_SetStyle(::D2WinScrollbar * pScrollbar, int32_t nStyle) {
     if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xca);
       exit(-1);
     }
 
@@ -161,7 +161,7 @@ void __fastcall D2WINSCROLLBAR_SetStyle(::D2WinScrollbar * pScrollbar, int32_t n
 // Returns scrollbar style flags (field 0x14). Validates form type FORM_Scrollbar (5).
 int32_t __fastcall D2WINSCROLLBAR_GetStyle(::D2WinScrollbar * pScrollbar) {
     if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd2);
       exit(-1);
     }
 
@@ -172,7 +172,7 @@ int32_t __fastcall D2WINSCROLLBAR_GetStyle(::D2WinScrollbar * pScrollbar) {
 BOOL __stdcall Push(D2ControlMsg * pScrollbar) {
     ::D2WinScrollbar* pCtrl = (::D2WinScrollbar*)pScrollbar->pControl;
     if (pCtrl->sControl.neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12f);
       exit(-1);
     }
     if (pScrollbar->uMsg != 0x201) {
@@ -255,7 +255,7 @@ BOOL __stdcall Push(D2ControlMsg * pScrollbar) {
 BOOL __stdcall Mouse(D2ControlMsg * pScrollbar) {
     D2ControlStrc* pDVar1 = pScrollbar->pControl;
     if (pDVar1->neD2FormType != FORM_Scrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1b0);
       exit(-1);
     }
     // pDVar1[1] is the 0x40 bytes past the control header: bUpArrowPressed, bDownArrowPressed and
@@ -293,12 +293,12 @@ BOOL __fastcall Draw(::D2WinScrollbar * pScrollbar) {
     int32_t nLine;
     int nDC6;
     if (!pScrollbar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe7);
       exit(-1);
     } else {
       uint32_t nGlobalTickCount;
       if (pScrollbar->sControl.neD2FormType != FORM_Scrollbar) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe8);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe8);
         exit(-1);
       }
 

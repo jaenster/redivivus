@@ -2639,7 +2639,7 @@
         "SERVER_IsInToBeUpdatedList",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3391,7 +3391,7 @@
         "ITEM_GetBodyComponents",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3477,7 +3477,7 @@
       "calledFunctions": [
         "INVENTORY_UpdateCompositeWeaponGfx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetBodyLocation",
         "COMPOSIT_GetWeaponClassWithTransform",
@@ -3530,7 +3530,7 @@
         "INVENTORY_FindWornItemByType",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_GetItemsTxt_bComponent",
         "INVENTORY_GetAlternateGfxIndex",
@@ -4097,7 +4097,7 @@
         "SaveCharAppearance",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetBodyLocation",
         "ITEMS_CheckItemTypeEquivalence",

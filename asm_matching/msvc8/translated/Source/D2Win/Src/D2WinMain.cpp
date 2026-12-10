@@ -550,7 +550,7 @@ void __fastcall D2WINMAIN_SetControlVisible(D2ControlStrc * pControl, BOOL bVisi
 // 1.14d mac: 0004afd5
 BOOL __fastcall D2WINMAIN_GetControlVisible(D2ControlStrc * pControl) {
     if (!pControl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x33f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x33f);
       exit(-1);
     }
 
@@ -563,7 +563,7 @@ BOOL __fastcall D2WINMAIN_GetControlVisible(D2ControlStrc * pControl) {
 // 1.14d mac: 0004b01b
 void __fastcall D2WINMAIN_SetControlActive(D2ControlStrc * pControl, BOOL bActive) {
     if (!pControl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34c);
       exit(-1);
     }
     if (bActive) {
@@ -578,7 +578,7 @@ void __fastcall D2WINMAIN_SetControlActive(D2ControlStrc * pControl, BOOL bActiv
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 BOOL __fastcall D2WINMAIN_IsControlActive(D2ControlStrc * pControl) {
     if (!pControl) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35a);
       exit(-1);
     }
 
@@ -997,12 +997,12 @@ static void __stdcall D2WIN_SaveScreenshotToFile(uint8_t * pDibBytes, LPCSTR szF
         lpFileName = szAutoFilename;
       }
 
-      hObject = Fog::Source::SFile::thunk_CreateFileA(lpFileName, 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x80, (HANDLE)0x0);
+      hObject = Fog::Source::SFile::CreateFileAThunk(lpFileName, 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x80, (HANDLE)0x0);
       if (hObject == (HANDLE)-1) {
         break;
       }
 
-      Fog::Source::SFile::SFILE_Win32CloseHandle(hObject);
+      Fog::Source::SFile::Win32CloseHandle(hObject);
       if (szFileName) {
         return;
       }

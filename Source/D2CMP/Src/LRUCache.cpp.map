@@ -159,7 +159,7 @@
       "calledFunctions": [
         "LRUCACHE_Unlink",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "LRUCACHE_PopOldest"
       ],
@@ -193,7 +193,7 @@
       "calledFunctions": [
         "LRUCACHE_ForEach",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -231,7 +231,7 @@
       "calledFunctions": [
         "LRUCACHE_AllocEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -295,7 +295,7 @@
       "calledFunctions": [
         "LRUCACHE_MoveToFront",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "LRUCACHE_Unlink"
       ],
@@ -358,7 +358,7 @@
         "LRUCACHE_FreeEntry",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -61,29 +61,29 @@ union ReAlloc_Slotm10 {
 namespace Fog { namespace Memory {
 
 // Function declarations
-void InitializeMemoryManagers(struct D2PoolManagerStrc * pMemory);
+void InitMemoryManagers(struct D2PoolManagerStrc * pMemory);
 void FreeMemoryPool(struct D2PoolManagerStrc * pMemory);
-int InitializePoolSystem(struct D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused);
+int InitPoolSystem(struct D2PoolManagerStrc * * pPoolManager, char * szName, int32_t nMaxBlockSize, int nUnused);
 void SetPoolIdForMemoryManager(struct D2PoolManagerStrc * pMemory, int32_t nPoolId);
-DWORD getDwMemory(struct D2PoolManagerStrc * pMemory);
+DWORD GetMemory(struct D2PoolManagerStrc * pMemory);
 void * __fastcall AllocClientMemory(size_t nAllocSize, char * szFile, int32_t nLine, int32_t nNull);
 BOOL __fastcall FreeClientMemory(void * pMemoryToFree, char * szFile, int32_t nLine, int32_t nNull);
-// Allocates server-side memory from the pool manager. Returns void* to allocated memory. Calls FOG_ErrorHandler on allocation failure.
+// Allocates server-side memory from the pool manager. Returns void* to allocated memory. Calls ErrorHandler on allocation failure.
 void * __fastcall AllocServerMemory(struct D2PoolManagerStrc * pPoolManagerStrc, size_t nSize, char * szFile, int32_t nLine, int32_t nNull);
 BOOL __fastcall FreeServerMemory(struct D2PoolManagerStrc * pPoolManagerStrc, void * pMemoryToFree, char * szFile, int32_t nLine, int32_t nNull);
-// Reallocates server-side memory to a new size. Returns void* to reallocated memory block. Calls FOG_ErrorHandler on reallocation failure.
+// Reallocates server-side memory to a new size. Returns void* to reallocated memory block. Calls ErrorHandler on reallocation failure.
 void * __fastcall ReAllocServerMemory(struct D2PoolManagerStrc * pPoolManagerStrc, void * pMemory, size_t nNewSize, char * szFile, int nLine, int nUnused);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
 void OutOfMemoryHandler(char * format, ...);
 int32_t __fastcall FindFirstFreeBit(uint32_t dwBits);
-void * __fastcall POOL_AllocOverflowBlock(struct D2PoolManagerStrc * pMemory, int32_t nSize, char * szFile, int32_t nFileLine);
+void * __fastcall PoolAllocOverflowBlock(struct D2PoolManagerStrc * pMemory, int32_t nSize, char * szFile, int32_t nFileLine);
 void __fastcall FreeTrackedAllocation(struct D2PoolManagerStrc * nManager, void * nUserPtr, char * szFile, int32_t nLine);
 void * __fastcall ReallocTrackedAllocation(struct D2PoolManagerStrc * pManager, void * pUserPtr, int32_t nNewSize, char * szFile, int32_t nLine);
 void __fastcall Free(struct D2PoolManagerStrc * pMemory, void * * pStruct, char * szFile, int32_t Line0);
 void * __fastcall Alloc(struct D2PoolManagerStrc * pMemory, size_t MemSize, char * szFile, int32_t Line);
 void * __fastcall ReAlloc(struct D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, size_t nAllocSize, char * szFile, int32_t nLine);
-void __fastcall FOG_SetServerMemHeap(pfnBlizzardError pfnFunc);
+void __fastcall SetServerMemHeap(pfnBlizzardError pfnFunc);
 void * __fastcall ReAllocClientMemory(void * pMemory, size_t nSize, char * szFile, int32_t nLine, uint32_t nUnused);
 #endif // D2_MODULE_Fog
 // 8 internal functions (defined in .cpp)

@@ -149,7 +149,7 @@
       "calledFunctions": [
         "SaveCharacter",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetAndCreateSavePath",
         "sprintf",
@@ -335,7 +335,7 @@
         "DRLGROOM_GetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -359,7 +359,7 @@
         "DRLGROOM_GetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -392,7 +392,7 @@
         "GFX_UpdateGfxThrottled",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -423,7 +423,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x05_UnloadComplete",
         "thunk_WEATHER_FreeDC6Graphics",
-        "InitializeMemoryManagers",
+        "InitMemoryManagers",
         "GetTickCount"
       ],
       "dh": "d6c4a30b",
@@ -470,7 +470,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x07_NEWROOM",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPlayerUnit_UI",
         "UNITS_GetRoom",
@@ -503,7 +503,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x08_REMOVEROOM",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPlayerUnit_UI",
         "UNITS_GetRoom",
@@ -1276,7 +1276,7 @@
         "UNITS_FindClientSideUnit",
         "UNITS_GetRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
@@ -1320,7 +1320,7 @@
         "NET_D2GS_CLIENT_Incoming0x17_UNITPATH",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "HandleMessage"
       ],
@@ -1357,7 +1357,7 @@
         "UNITS_FindClientSideUnit",
         "PATH_MoveUnitToPoint",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1679,7 +1679,7 @@
         "NET_D2GS_CLIENT_Incoming0x19_STATCHANGE_CONTROL_GOLD_BYTE_DELTA",
         "GetPlayerUnit_Net",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "STATSEX_GetCurrentStat",
         "STATLIST_SetUnitStat",
@@ -2063,7 +2063,7 @@
         "UNITS_FindClientSideUnit",
         "GetSkillByIdAndOwner",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SKILL_SetQuantity"
       ],
@@ -2935,7 +2935,7 @@
         "NET_D2GS_CLIENT_Incoming0x5F_PORTALFLAGS",
         "GetPlayerUnit_Net",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetPlayerPortalFlags"
       ],
@@ -2966,7 +2966,7 @@
         "NET_D2GS_CLIENT_Incoming0x60_SETWARPDEST",
         "GetPlayerUnit_Net",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "WAYPOINT_HandleActivation"
       ],
@@ -3650,7 +3650,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x9",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INV_ToggleExpansionTab"
       ],
@@ -3698,7 +3698,7 @@
         "HandleItemOnGround",
         "HandleItemPutInContainer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_CLIENT_HandleItemAddQuantity",
         "HandleItemInShop",
@@ -3733,7 +3733,7 @@
       "calledFunctions": [
         "NET_D2GS_CLIENT_Incoming0x9D",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "HandleItemRemoveFromContainer",
         "HandleItemEquip",
@@ -4073,7 +4073,7 @@
         "GetServerCmd",
         "STRUCT_CreateAndPreprareServerCmd",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy"
       ],
@@ -4113,7 +4113,7 @@
         "GetTickCount",
         "NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITS_FindClientSideUnit",
         "NET_D2GS_CLIENT_PutIncomingBytesIntoServerCmdStructure",
@@ -4183,7 +4183,7 @@
         "SCMD_ProcessIncomingPacketBuffer",
         "GetServerCmd",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_CLIENT_GetIncomingPacketSizeFromTableAndVariableSize",
         "memset"

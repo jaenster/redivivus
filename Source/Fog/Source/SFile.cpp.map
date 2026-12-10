@@ -4,7 +4,7 @@
   "file": "Source/Fog/Source/SFile.cpp",
   "functions": [
     {
-      "name": "SFILE_InitializeFileSystem",
+      "name": "InitFileSystem",
       "address": "00406870",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_InitializeFileSystem",
+        "InitFileSystem",
         "SFileSetBasePath",
         "SFileEnableDirectAccess",
         "SFileSetIoErrorMode",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "ARCHIVE_OpenD2FileWrap",
+      "name": "ArchiveOpenD2FileWrap",
       "address": "004068e0",
       "lines": [
         {
@@ -47,7 +47,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "ARCHIVE_OpenD2FileWrap",
+        "ArchiveOpenD2FileWrap",
         "SFileOpenFile"
       ],
       "usedTypes": [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "ERRORMANAGER_FCloseFile",
+      "name": "ErrorManagerFCloseFile",
       "address": "004068f0",
       "lines": [
         {
@@ -77,7 +77,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "ERRORMANAGER_FCloseFile",
+        "ErrorManagerFCloseFile",
         "SFileCloseFile"
       ],
       "usedTypes": [
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "name": "ERRORMANAGER_FReadFile",
+      "name": "ErrorManagerFReadFile",
       "address": "00406900",
       "lines": [
         {
@@ -102,7 +102,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "ERRORMANAGER_FReadFile",
+        "ErrorManagerFReadFile",
         "SFileReadFileEx2"
       ],
       "usedTypes": [
@@ -144,7 +144,7 @@
       ]
     },
     {
-      "name": "ERRORMANAGER_FGetFileSize",
+      "name": "ErrorManagerFGetFileSize",
       "address": "00406930",
       "lines": [
         {
@@ -154,7 +154,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "ERRORMANAGER_FGetFileSize",
+        "ErrorManagerFGetFileSize",
         "SFileGetFileSize"
       ],
       "usedTypes": [
@@ -174,7 +174,7 @@
       ]
     },
     {
-      "name": "SFILE_SetFilePointerThunk",
+      "name": "SetFilePointerThunk",
       "address": "00406940",
       "lines": [
         {
@@ -185,7 +185,7 @@
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
         "SFileSetFilePointer",
-        "SFILE_SetFilePointerThunk"
+        "SetFilePointerThunk"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -213,7 +213,7 @@
       ]
     },
     {
-      "name": "thunk_CreateFileA",
+      "name": "CreateFileAThunk",
       "address": "00406960",
       "lines": [
         {
@@ -223,7 +223,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "thunk_CreateFileA"
+        "CreateFileAThunk"
       ],
       "usedTypes": [
         "LPSECURITY_ATTRIBUTES"
@@ -261,7 +261,7 @@
       ]
     },
     {
-      "name": "thunk_DeleteFileA",
+      "name": "DeleteFileAThunk",
       "address": "00406990",
       "lines": [
         {
@@ -271,7 +271,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "thunk_DeleteFileA"
+        "DeleteFileAThunk"
       ],
       "dh": "9207da53",
       "paramStorage": [
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "name": "SFILE_Win32CloseHandle",
+      "name": "Win32CloseHandle",
       "address": "004069a0",
       "lines": [
         {
@@ -292,7 +292,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_Win32CloseHandle"
+        "Win32CloseHandle"
       ],
       "dh": "c7439be0",
       "paramStorage": [
@@ -303,7 +303,7 @@
       ]
     },
     {
-      "name": "thunk_ReadFile",
+      "name": "ReadFileThunk",
       "address": "004069b0",
       "lines": [
         {
@@ -313,7 +313,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "thunk_ReadFile"
+        "ReadFileThunk"
       ],
       "usedTypes": [
         "LPDWORD",
@@ -344,7 +344,7 @@
       ]
     },
     {
-      "name": "thunk_WriteFile",
+      "name": "WriteFileThunk",
       "address": "004069d0",
       "lines": [
         {
@@ -354,7 +354,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "thunk_WriteFile"
+        "WriteFileThunk"
       ],
       "usedTypes": [
         "LPDWORD",
@@ -385,7 +385,7 @@
       ]
     },
     {
-      "name": "SFILE_Win32SetFilePointer",
+      "name": "Win32SetFilePointer",
       "address": "004069f0",
       "lines": [
         {
@@ -395,7 +395,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_Win32SetFilePointer"
+        "Win32SetFilePointer"
       ],
       "usedTypes": [
         "PLONG"
@@ -448,7 +448,7 @@
       ]
     },
     {
-      "name": "SFILE_EnsurePathEndsWithBackslash",
+      "name": "EnsurePathEndsWithBackslash",
       "address": "00406b20",
       "lines": [
         {
@@ -458,7 +458,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_EnsurePathEndsWithBackslash",
+        "EnsurePathEndsWithBackslash",
         "SStrLen"
       ],
       "usedTypes": [
@@ -477,7 +477,7 @@
       ]
     },
     {
-      "name": "SFILE_GetExecutableDirectory",
+      "name": "GetExecutableDirectory",
       "address": "00406b60",
       "lines": [
         {
@@ -487,7 +487,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetExecutableDirectory",
+        "GetExecutableDirectory",
         "SStrChrR"
       ],
       "dh": "20e55b9a",
@@ -503,7 +503,7 @@
       ]
     },
     {
-      "name": "SFILE_GetInstallPath",
+      "name": "GetInstallPath",
       "address": "00406ba0",
       "lines": [
         {
@@ -513,7 +513,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetInstallPath",
+        "GetInstallPath",
         "SRegLoadString",
         "SStrChrR",
         "SRegSaveString",
@@ -536,7 +536,7 @@
       ]
     },
     {
-      "name": "SFILE_GetBlizzardAppDataPath",
+      "name": "GetBlizzardAppDataPath",
       "address": "00406c40",
       "lines": [
         {
@@ -546,7 +546,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetBlizzardAppDataPath",
+        "GetBlizzardAppDataPath",
         "SStrPack",
         "SStrLen",
         "SafeCreateDirectoryTree",
@@ -584,7 +584,7 @@
       "dh": "f685f9c0"
     },
     {
-      "name": "SFILE_GetSaveGamePath",
+      "name": "sGetSaveGamePath",
       "address": "00406d30",
       "lines": [
         {
@@ -594,13 +594,13 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetSaveGamePath",
+        "sGetSaveGamePath",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "PATH_GetKnownFolderPath",
-        "SFILE_EnsurePathEndsWithBackslash",
+        "PathGetKnownFolderPath",
+        "EnsurePathEndsWithBackslash",
         "SStrPack"
       ],
       "usedTypes": [
@@ -620,7 +620,7 @@
       ]
     },
     {
-      "name": "SFILE_MoveDirectoryRecursive",
+      "name": "MoveDirectoryRecursive",
       "address": "00406de0",
       "lines": [
         {
@@ -630,7 +630,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_MoveDirectoryRecursive",
+        "MoveDirectoryRecursive",
         "SStrCopy",
         "strrchr",
         "SafeCreateDirectoryTree",
@@ -667,8 +667,8 @@
       "calledFunctions": [
         "GetAndCreateSavePath",
         "SRegLoadString",
-        "SFILE_GetSaveGamePath",
-        "SFILE_MoveDirectoryRecursive",
+        "sGetSaveGamePath",
+        "MoveDirectoryRecursive",
         "SStrLen",
         "SRegSaveString",
         "SStrCopy",
@@ -692,7 +692,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00407260",
+      "name": "Unknown1",
       "address": "00407260",
       "lines": [
         {
@@ -702,7 +702,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00407260"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -716,7 +716,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00407270",
+      "name": "Unknown2",
       "address": "00407270",
       "lines": [
         {
@@ -726,7 +726,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00407270"
+        "Unknown2"
       ],
       "dh": "ce0b356d",
       "paramStorage": [
@@ -737,7 +737,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00407280",
+      "name": "Unknown3",
       "address": "00407280",
       "lines": [
         {
@@ -747,7 +747,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00407280"
+        "Unknown3"
       ],
       "dh": "bfec597a",
       "paramStorage": [
@@ -758,7 +758,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00407290",
+      "name": "Unknown4",
       "address": "00407290",
       "lines": [
         {
@@ -768,7 +768,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00407290"
+        "Unknown4"
       ],
       "dh": "cc07008c",
       "paramStorage": [
@@ -779,7 +779,7 @@
       ]
     },
     {
-      "name": "SFILE_CalculateBufferOffset",
+      "name": "CalcBufferOffset",
       "address": "004072a0",
       "lines": [
         {
@@ -789,7 +789,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_CalculateBufferOffset"
+        "CalcBufferOffset"
       ],
       "usedTypes": [
         "int32_t"
@@ -807,7 +807,7 @@
       ]
     },
     {
-      "name": "ERRORMANAGER_SprintfToBuffer",
+      "name": "ErrorManagerSprintfToBuffer",
       "address": "00407310",
       "lines": [
         {
@@ -817,13 +817,13 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "ERRORMANAGER_SprintfToBuffer",
+        "ErrorManagerSprintfToBuffer",
         "vsprintf"
       ],
       "dh": "6997d80a"
     },
     {
-      "name": "ERRORMANAGER_SnprintfTerminated",
+      "name": "ErrorManagerSnprintfTerminated",
       "address": "00407330",
       "lines": [
         {
@@ -833,13 +833,13 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "ERRORMANAGER_SnprintfTerminated",
+        "ErrorManagerSnprintfTerminated",
         "_vsnprintf"
       ],
       "dh": "13254a47"
     },
     {
-      "name": "SFILE_GetGlobalPointer",
+      "name": "GetGlobalPointer",
       "address": "00407360",
       "lines": [
         {
@@ -849,7 +849,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetGlobalPointer"
+        "GetGlobalPointer"
       ],
       "usedTypes": [
         "D2SystemInfoStrc"
@@ -857,7 +857,7 @@
       "dh": "5ca848a3"
     },
     {
-      "name": "SFILE_JulianDayNumber",
+      "name": "JulianDayNumber",
       "address": "00407370",
       "lines": [
         {
@@ -867,7 +867,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_JulianDayNumber",
+        "JulianDayNumber",
         "CRT_Floor"
       ],
       "usedTypes": [
@@ -890,7 +890,7 @@
       ]
     },
     {
-      "name": "SFILE_GregorianCalendarFromJulian",
+      "name": "GregorianCalendarFromJulian",
       "address": "00407440",
       "lines": [
         {
@@ -900,7 +900,7 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_GregorianCalendarFromJulian"
+        "GregorianCalendarFromJulian"
       ],
       "usedTypes": [
         "int32_t"
@@ -937,7 +937,7 @@
       "namespace": "Fog::Source::SFile"
     },
     {
-      "name": "SFILE_DeleteOldLogFiles",
+      "name": "DeleteOldLogFiles",
       "address": "00407570",
       "lines": [
         {
@@ -947,12 +947,12 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "SFILE_DeleteOldLogFiles",
-        "FILETOOLS_GetExecutableFolderPath",
+        "DeleteOldLogFiles",
+        "FileToolsGetExecutableFolderPath",
         "SStrPack",
         "SafeCreateDirectoryTree",
-        "SFILE_JulianDayNumber",
-        "SFILE_GregorianCalendarFromJulian",
+        "JulianDayNumber",
+        "GregorianCalendarFromJulian",
         "SStrPrintf",
         "__security_check_cookie"
       ],
@@ -970,7 +970,7 @@
       ]
     },
     {
-      "name": "LOGFILE_StoreGameStartupInfo",
+      "name": "LogFileStoreGameStartupInfo",
       "address": "004076b0",
       "lines": [
         {
@@ -980,11 +980,11 @@
       ],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "LOGFILE_StoreGameStartupInfo",
+        "LogFileStoreGameStartupInfo",
         "LOGFILE_WriteStringToFile",
         "LogCpuInfo",
-        "FILETOOLS_GetExecutableFolderPath",
-        "NET_GetLocalIp",
+        "FileToolsGetExecutableFolderPath",
+        "GetLocalIp",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -994,12 +994,12 @@
       "dh": "52e3c4de"
     },
     {
-      "name": "FILETOOLS_SetLogFilePathWithoutDateAndExtension2",
+      "name": "FileToolsSetLogFilePathWithoutDateAndExtension2",
       "address": "00407960",
       "lines": [],
       "namespace": "Fog::Source::SFile",
       "calledFunctions": [
-        "FILETOOLS_SetLogFilePathWithoutDateAndExtension2"
+        "FileToolsSetLogFilePathWithoutDateAndExtension2"
       ],
       "paramStorage": [
         [

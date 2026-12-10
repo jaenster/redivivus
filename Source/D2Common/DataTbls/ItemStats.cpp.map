@@ -228,7 +228,7 @@
       "calledFunctions": [
         "STATES_AssertGetGfxFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "STATLIST_GetUnitGfxFlags"
       ],

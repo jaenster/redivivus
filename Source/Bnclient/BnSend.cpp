@@ -793,12 +793,12 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x59_SetEmail(char * szText) {
     char szEmailBuf[256];
     int32_t nLine;
     if (!szText) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x55d);
       exit(-1);
     } else {
       nStrLen = Storm::Source::SSTR::SStrLen(szText);
       if (!(nStrLen < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x565);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x565);
         exit(-1);
       }
 
@@ -816,11 +816,11 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5A_ResetPassword(char * szText1, char * sz
     uint32_t nSize2;
     char szPacketBuf[512];
     if (!szText1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x578);
       exit(-1);
     }
     if (*szText1 == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
       exit(-1);
     }
     if (!szText2 || *szText2 == '\0') {
@@ -830,7 +830,7 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5A_ResetPassword(char * szText1, char * sz
     nSize1 = Storm::Source::SSTR::SStrLen(szText1);
     nSize1 += 1;
     if (!(nSize1 <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x581);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x581);
       exit(-1);
     }
 
@@ -838,7 +838,7 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5A_ResetPassword(char * szText1, char * sz
     nSize2 = Storm::Source::SSTR::SStrLen(szText2);
     nSize2 += 1;
     if (!(nSize2 <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x588);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x588);
       exit(-1);
     }
 
@@ -851,11 +851,11 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5A_ResetPassword(char * szText1, char * sz
 BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szText2, char * szNewEmail) {
     char szPacketBuf[768];
     if (!szText1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x599);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x599);
       exit(-1);
     }
     if (*szText1 == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59a);
       exit(-1);
     }
     if (!szText2 || *szText2 == '\0' || !szNewEmail || *szNewEmail == '\0') {
@@ -864,7 +864,7 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
 
     uint32_t nSize1 = Storm::Source::SSTR::SStrLen(szText1) + 1;
     if (!(nSize1 <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a4);
       exit(-1);
     }
     if (nSize1 > 0x100) {
@@ -875,7 +875,7 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
     char* pCursor = szPacketBuf + nSize1;
     uint32_t nSize2 = Storm::Source::SSTR::SStrLen(szText2) + 1;
     if (!(nSize2 <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ac);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ac);
       exit(-1);
     }
     if (nSize2 > 0x100) {
@@ -886,7 +886,7 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x5B_ChangeEmail(char * szText1, char * szTe
     pCursor += nSize2;
     uint32_t nSize3 = Storm::Source::SSTR::SStrLen(szNewEmail) + 1;
     if (!(nSize3 <= 0x100)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5b4);
       exit(-1);
     }
     if (nSize3 > 0x100) {
@@ -1032,7 +1032,7 @@ DWORD __stdcall GetDnsResults(void * lpThreadParam) {
     for (int i = 0; i < nAddrCount - 1; ++i) {
       const int nSwap = rand() * (nAddrCount - 1 - i) / 0x8000 + i;
       if (i > nSwap) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ad);
         exit(-1);
       }
       Debug::DEBUG_Trace("%d <-> %d SWAP", i, nSwap);
@@ -1114,7 +1114,7 @@ void __fastcall GetBnetIp(char * szText, int32_t nBufferOutputLength) {
 // 1.14d mac: 00050e4a
 void __fastcall BNSEND_GetConnectionState(uint32_t * pdwOutState) {
     if (!pdwOutState) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x280);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x280);
       exit(-1);
     }
 
@@ -1344,8 +1344,8 @@ int __fastcall Unreferenced_0051c570(char * szText) {
     char cVar1;
     D2NetDataStrc* pNetData = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
     int nLen = (int)strlen(szText);
-    Fog::Src::Safesock::WSASocket2_Send(pNetData, szText, nLen);
-    Fog::Src::Safesock::WSASocket2_Send(pNetData, "\n", 1);
+    Fog::Src::Safesock::WSASocket2Send(pNetData, szText, nLen);
+    Fog::Src::Safesock::WSASocket2Send(pNetData, "\n", 1);
     return 1;
 }
 
@@ -1374,7 +1374,7 @@ int32_t __fastcall NET_SID_CLIENT_Send(uint8_t nPacketId, char * pBytes, uint32_
           Storm::Source::SMem::SMemCopy(chRealPacket + 4, pBytes, nSizeNoHeader);
         }
 
-        nBytesSent = Fog::Src::Safesock::WSASocket2_Send(pSafesock, chRealPacket, nPacketSize);
+        nBytesSent = Fog::Src::Safesock::WSASocket2Send(pSafesock, chRealPacket, nPacketSize);
         return nBytesSent;
       }
     }
@@ -1470,7 +1470,7 @@ DWORD __stdcall BnetReadFunction(uint32_t dwThreadParam) {
         break;
       }
 
-      nPollResult = Fog::Src::Safesock::Safesock_PollReadReady(pSafesock);
+      nPollResult = Fog::Src::Safesock::PollReadReady(pSafesock);
       /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ pSafesock = (D2NetDataStrc*)InterlockedCompareExchangePointer((PVOID*)&g_pBNetSocketData, 0, 0); // steer-ok: winbase.h InterlockedCompareExchangePointer
       /* LONG Comperand for InterlockedCompareExchange */ /* LONG Exchange for InterlockedCompareExchange */ /* LONG * Destination for InterlockedCompareExchange */ if (!pSafesock) {
         break;
@@ -1484,7 +1484,7 @@ DWORD __stdcall BnetReadFunction(uint32_t dwThreadParam) {
         break;
       }
       if (nPollResult) {
-        nBytesRead = Fog::Src::Safesock::WSASocket2_Read(pSafesock, chRecvBuf + pBufPos, 0x2000 - pBufPos);
+        nBytesRead = Fog::Src::Safesock::WSASocket2Read(pSafesock, chRecvBuf + pBufPos, 0x2000 - pBufPos);
         if (nBytesRead <= 0) {
           _net_sid::SID_SetReadyFlag();
           dwResult = 0;
@@ -1703,9 +1703,9 @@ BOOL __stdcall NET_SID_CLIENT_LogonSequence(char * szServerList) {
     g_nBNetConnectionState = 3;
     Sleep(10);
     Bnet::BnetLog_WriteLine("accessing accounts");
-    Fog::Src::Safesock::SAFESOCK_SetSocketNonBlocking(pWinner, 0);
+    Fog::Src::Safesock::SetSocketNonBlocking(pWinner, 0);
     char bProtocolByte = 1;
-    if (Fog::Src::Safesock::WSASocket2_Send(pWinner, &bProtocolByte, 1) <= 0) {
+    if (Fog::Src::Safesock::WSASocket2Send(pWinner, &bProtocolByte, 1) <= 0) {
       Debug::DEBUG_Trace("  Failed send.");
       return 0;
     }

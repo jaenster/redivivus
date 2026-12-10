@@ -64,11 +64,11 @@ static D2Utf8DecodeRowStrc gaUtf8DecodeTable[7] = {
 
 namespace D2Lang {
 
-void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen) {
+void __stdcall UIFormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen) {
     char szDigitBuf[64];
     int nCommaCounter = 0;
     if (nMaxLen <= 2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4b9);
       exit(-1);
     }
     if (nNumber < 0) {
@@ -84,7 +84,7 @@ void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, in
       wszText[nOutPos] = L'\0';
       while (nDigitCount) {
         if (!nOutPos) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d3);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d3);
           exit(-1);
         }
 
@@ -100,13 +100,13 @@ void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, in
       uint16_t wszFallback[2];
       wszFallback[0] = L'\0';
       wszFallback[1] = L'\0';
-      UTF8_ConvertToWideChar(wszFallback, "*", 2);
-      Unicode::UNISYS::STRING_CopyWideString(wszText, wszFallback);
+      toUnicode(wszFallback, "*", 2);
+      Unicode::UNISYS::strcpy(wszText, wszFallback);
     }
 }
 
 // Decodes next UTF-8 character from byte stream. Multi-byte decoding using table at gaUtf8DecodeTable. Returns character width in bytes or -1 on error. Validates continuation bytes (0x80 mask).
-static int32_t __stdcall UTF8_DecodeNextChar(uint16_t * pwCharOut, uint8_t * pUtf8, int32_t nMaxBytes) {
+static int32_t __stdcall Utf8DecodeNextChar(uint16_t * pwCharOut, uint8_t * pUtf8, int32_t nMaxBytes) {
     int nByteWidth = 0;
     if (nMaxBytes <= 0) {
       return -1;
@@ -141,7 +141,7 @@ static int32_t __stdcall UTF8_DecodeNextChar(uint16_t * pwCharOut, uint8_t * pUt
 }
 
 // Encodes a single UTF-16 code point to UTF-8 bytes. Returns number of bytes written (1-4). Uses lookup table at 0x007309b8.
-static int32_t __stdcall EncodeUTF8CodePoint(uint8_t * pDest, UnicodeChar ch) {
+static int32_t __stdcall sEncodeUTF8CodePoint(uint8_t * pDest, UnicodeChar ch) {
     int nCodePoint = ch.wChar;
     int nByteWidth = 0;
     for (D2Utf8DecodeRowStrc* pRow = gaUtf8DecodeTable; pRow->wMask; pRow++) {
@@ -160,7 +160,7 @@ static int32_t __stdcall EncodeUTF8CodePoint(uint8_t * pDest, UnicodeChar ch) {
 }
 
 // Returns byte width of next UTF-8 character without decoding. Uses same validation table as DecodeNextChar. Returns -1 on error.
-static int32_t __stdcall UTF8_GetNextCharWidth(uint8_t * pUtf8, int32_t nMaxBytes) {
+static int32_t __stdcall sUtf8GetNextCharWidth(uint8_t * pUtf8, int32_t nMaxBytes) {
     int nByteWidth = 0;
     if (nMaxBytes <= 0) {
       return -1;
@@ -195,10 +195,10 @@ static int32_t __stdcall UTF8_GetNextCharWidth(uint8_t * pUtf8, int32_t nMaxByte
 
 // Counts UTF-8 characters in string. Iterates via GetNextCharWidth, handles variable-width encoding. Returns character count (not byte count).
 // 1.14d mac: 002b8570
-int32_t __fastcall UTF8_GetStringLength(char * szUtf8, int32_t nMaxBytes) {
+int32_t __fastcall Utf8GetStringLength(char * szUtf8, int32_t nMaxBytes) {
     int32_t nCharCount = 0;
     while (nMaxBytes > 0 && *szUtf8) {
-      const int32_t nWidth = UTF8_GetNextCharWidth((uint8_t*)szUtf8, nMaxBytes);
+      const int32_t nWidth = sUtf8GetNextCharWidth((uint8_t*)szUtf8, nMaxBytes);
       if (nWidth != -1) {
         for (int32_t nBytesRead = 0; nBytesRead < nWidth; nBytesRead++) {
           if (!*szUtf8++) {
@@ -215,20 +215,20 @@ int32_t __fastcall UTF8_GetStringLength(char * szUtf8, int32_t nMaxBytes) {
     return nCharCount;
 }
 
-void __fastcall UTF8_EncodeCodePoint(uint16_t * pCodePoint) {
+void __fastcall Utf8EncodeCodePoint(uint16_t * pCodePoint) {
     uint8_t abUtf8Buf[8];
-    EncodeUTF8CodePoint(abUtf8Buf, *pCodePoint);
+    sEncodeUTF8CodePoint(abUtf8Buf, *pCodePoint);
 }
 
 // 1.14d mac: 002b83b6
-uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, int32_t nMaxWideChars) {
+uint16_t * __fastcall toUnicode(uint16_t * wszText, char * szText, int32_t nMaxWideChars) {
     int nWideCharIdx = 0;
     int nTextLen = (int)strlen(szText);
     for (int nBytesConsumed = 0; szText[nBytesConsumed] != '\0'; ) {
       if (nWideCharIdx >= nMaxWideChars - 1) {
         break;
       }
-      int32_t nCharWidth = UTF8_DecodeNextChar(&wszText[nWideCharIdx], (uint8_t*)&szText[nBytesConsumed], nTextLen - nBytesConsumed);
+      int32_t nCharWidth = Utf8DecodeNextChar(&wszText[nWideCharIdx], (uint8_t*)&szText[nBytesConsumed], nTextLen - nBytesConsumed);
       nWideCharIdx++;
       if (nCharWidth == -1) {
         break;
@@ -248,7 +248,7 @@ char * __fastcall WideCharToUTF8(char * pDest, const UnicodeChar * pSrc, int nMa
         break;
       }
 
-      int32_t nEncBytes = EncodeUTF8CodePoint((uint8_t*)(pDest + nBytesWritten), pSrc[i]);
+      int32_t nEncBytes = sEncodeUTF8CodePoint((uint8_t*)(pDest + nBytesWritten), pSrc[i]);
       if (nEncBytes == -1) {
         break;
       }
@@ -260,11 +260,11 @@ char * __fastcall WideCharToUTF8(char * pDest, const UnicodeChar * pSrc, int nMa
     return pDest;
 }
 
-int32_t __fastcall UTF8_GetEncodedLength(const UnicodeChar * pwszStr, int32_t nMaxChars) {
+int32_t __fastcall Utf8GetEncodedLength(const UnicodeChar * pwszStr, int32_t nMaxChars) {
     uint8_t abUtf8Buf[12];
     int32_t nTotalBytes = 0;
     for (int i = 0; pwszStr[i].wChar && i < nMaxChars; ++i) {
-      int32_t nEncBytes = EncodeUTF8CodePoint(abUtf8Buf, pwszStr[i]);
+      int32_t nEncBytes = sEncodeUTF8CodePoint(abUtf8Buf, pwszStr[i]);
       if (nEncBytes == -1) {
         break;
       }
@@ -275,7 +275,7 @@ int32_t __fastcall UTF8_GetEncodedLength(const UnicodeChar * pwszStr, int32_t nM
 }
 
 // Compares two characters using UI character lookup table for case-insensitive comparison. If char < 0x100, maps via CharacterLookupTable, else uses raw value. Returns 1 if equal, 0 otherwise.
-BOOL __stdcall UI_CompareCharsUsingLookupTable(uint16_t wChar1, uint16_t wChar2) {
+BOOL __stdcall UICompareCharsUsingLookupTable(uint16_t wChar1, uint16_t wChar2) {
     return (wChar1 < 0x100 ? Unicode::UNISYS::CharacterLookupTable[wChar1] : wChar1) == (wChar2 < 0x100 ? Unicode::UNISYS::CharacterLookupTable[wChar2] : wChar2);
 }
 

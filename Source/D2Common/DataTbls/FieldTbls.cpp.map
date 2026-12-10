@@ -17,7 +17,7 @@
         "FIELDTBLS_InitFieldData",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
         "FreeClientMemory"
@@ -95,7 +95,7 @@
         "FIELDTBLS_AllocPoint",
         "AllocServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -117,7 +117,7 @@
       "calledFunctions": [
         "FIELDTBLS_FreePoint",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory"
       ],
@@ -146,7 +146,7 @@
       "calledFunctions": [
         "SetXY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -182,7 +182,7 @@
       "calledFunctions": [
         "FIELDTBLS_GetFieldValueAtCoords",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -218,7 +218,7 @@
       "calledFunctions": [
         "FIELDTBLS_StepFieldTowardsPoint",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

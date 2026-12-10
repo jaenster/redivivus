@@ -42,7 +42,7 @@
       "dh": "85feed83"
     },
     {
-      "name": "ComputeSizeClassIndex",
+      "name": "sCalcSizeClassIndex",
       "address": "004091b0",
       "lines": [
         {
@@ -52,7 +52,7 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "ComputeSizeClassIndex"
+        "sCalcSizeClassIndex"
       ],
       "usedTypes": [
         "int32_t",
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "FindFreeSlotInBitmap",
+      "name": "sFindFreeSlotInBitmap",
       "address": "00409240",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "FindFreeSlotInBitmap",
+        "sFindFreeSlotInBitmap",
         "FindFirstFreeBit"
       ],
       "usedTypes": [
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "InsertBlockIntoSortedArray",
+      "name": "sInsertBlockIntoSortedArray",
       "address": "00409370",
       "lines": [
         {
@@ -143,11 +143,11 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "InsertBlockIntoSortedArray",
+        "sInsertBlockIntoSortedArray",
         "realloc",
         "OutOfMemoryHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memmove"
       ],
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "name": "RemoveBlockFromSortedArray",
+      "name": "sRemoveBlockFromSortedArray",
       "address": "00409490",
       "lines": [
         {
@@ -180,12 +180,12 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "RemoveBlockFromSortedArray",
+        "sRemoveBlockFromSortedArray",
         "memmove",
         "realloc",
         "OutOfMemoryHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "name": "AllocatePoolBlock",
+      "name": "sAllocPoolBlock",
       "address": "004095e0",
       "lines": [
         {
@@ -218,14 +218,14 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "AllocatePoolBlock",
+        "sAllocPoolBlock",
         "realloc",
         "OutOfMemoryHandler",
         "malloc",
         "memset",
-        "InsertBlockIntoSortedArray",
+        "sInsertBlockIntoSortedArray",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "name": "FindOrCreateBlockWithFreeSlots",
+      "name": "sFindOrCreateBlockWithFreeSlots",
       "address": "00409700",
       "lines": [
         {
@@ -258,9 +258,9 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "FindOrCreateBlockWithFreeSlots",
-        "AllocatePoolBlock",
-        "FindFreeSlotInBitmap"
+        "sFindOrCreateBlockWithFreeSlots",
+        "sAllocPoolBlock",
+        "sFindFreeSlotInBitmap"
       ],
       "usedTypes": [
         "D2PoolBlockStrc",
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "POOL_AllocOverflowBlock",
+      "name": "PoolAllocOverflowBlock",
       "address": "00409770",
       "lines": [
         {
@@ -296,11 +296,11 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "POOL_AllocOverflowBlock",
+        "PoolAllocOverflowBlock",
         "malloc",
         "OutOfMemoryHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -380,7 +380,7 @@
         "realloc",
         "OutOfMemoryHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -424,7 +424,7 @@
       "namespace": "Fog::Memory"
     },
     {
-      "name": "FindBlockContainingAddress",
+      "name": "sFindBlockContainingAddress",
       "address": "004099d0",
       "lines": [
         {
@@ -434,7 +434,7 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "FindBlockContainingAddress"
+        "sFindBlockContainingAddress"
       ],
       "usedTypes": [
         "CRITICAL_SECTION",
@@ -455,7 +455,7 @@
       ]
     },
     {
-      "name": "PromoteBlockToFreeListHead",
+      "name": "sPromoteBlockToFreeListHead",
       "address": "00409a60",
       "lines": [
         {
@@ -465,7 +465,7 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "PromoteBlockToFreeListHead"
+        "sPromoteBlockToFreeListHead"
       ],
       "usedTypes": [
         "D2PoolBlockStrc",
@@ -495,9 +495,9 @@
       "namespace": "Fog::Memory",
       "calledFunctions": [
         "Free",
-        "FindBlockContainingAddress",
+        "sFindBlockContainingAddress",
         "FreeTrackedAllocation",
-        "PromoteBlockToFreeListHead"
+        "sPromoteBlockToFreeListHead"
       ],
       "usedTypes": [
         "D2PoolBlockStrc",
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "name": "InitializeMemoryManagers",
+      "name": "InitMemoryManagers",
       "address": "00409b80",
       "lines": [
         {
@@ -538,8 +538,8 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "InitializeMemoryManagers",
-        "RemoveBlockFromSortedArray",
+        "InitMemoryManagers",
+        "sRemoveBlockFromSortedArray",
         "free"
       ],
       "usedTypes": [
@@ -585,7 +585,7 @@
       ]
     },
     {
-      "name": "InitializePoolSystem",
+      "name": "InitPoolSystem",
       "address": "00409dd0",
       "lines": [
         {
@@ -595,13 +595,13 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "InitializePoolSystem",
+        "InitPoolSystem",
         "memset",
         "OutOfMemoryHandler",
         "memcpy",
         "SStrCopy",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -661,7 +661,7 @@
       ]
     },
     {
-      "name": "getDwMemory",
+      "name": "GetMemory",
       "address": "0040a040",
       "lines": [
         {
@@ -671,7 +671,7 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "getDwMemory"
+        "GetMemory"
       ],
       "usedTypes": [
         "D2PoolManagerStrc"
@@ -696,12 +696,12 @@
       "namespace": "Fog::Memory",
       "calledFunctions": [
         "Alloc",
-        "InitializePoolSystem",
-        "POOL_AllocOverflowBlock",
-        "ComputeSizeClassIndex",
-        "FindOrCreateBlockWithFreeSlots",
+        "InitPoolSystem",
+        "PoolAllocOverflowBlock",
+        "sCalcSizeClassIndex",
+        "sFindOrCreateBlockWithFreeSlots",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -744,12 +744,12 @@
       "calledFunctions": [
         "ReAlloc",
         "Alloc",
-        "FindBlockContainingAddress",
+        "sFindBlockContainingAddress",
         "ReallocTrackedAllocation",
         "memcpy",
         "Free",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -783,7 +783,7 @@
       ]
     },
     {
-      "name": "FOG_SetServerMemHeap",
+      "name": "SetServerMemHeap",
       "address": "0040b370",
       "lines": [
         {
@@ -793,7 +793,7 @@
       ],
       "namespace": "Fog::Memory",
       "calledFunctions": [
-        "FOG_SetServerMemHeap"
+        "SetServerMemHeap"
       ],
       "usedTypes": [
         "pfnBlizzardError"
@@ -819,7 +819,7 @@
       "calledFunctions": [
         "AllocClientMemory",
         "Alloc",
-        "FOG_ErrorHandler"
+        "ErrorHandler"
       ],
       "usedTypes": [
         "int32_t"
@@ -894,7 +894,7 @@
       "calledFunctions": [
         "ReAllocClientMemory",
         "ReAlloc",
-        "FOG_ErrorHandler"
+        "ErrorHandler"
       ],
       "dh": "847026d1",
       "paramStorage": [
@@ -933,7 +933,7 @@
       "calledFunctions": [
         "AllocServerMemory",
         "Alloc",
-        "FOG_ErrorHandler"
+        "ErrorHandler"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -1018,7 +1018,7 @@
       "calledFunctions": [
         "ReAllocServerMemory",
         "ReAlloc",
-        "FOG_ErrorHandler"
+        "ErrorHandler"
       ],
       "usedTypes": [
         "D2PoolManagerStrc"

@@ -278,7 +278,7 @@
         "TEXT_FreeAllScreenMessages",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -354,7 +354,7 @@
       "calledFunctions": [
         "TEXT_DrawScrollingTextBox",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetAndReturnLastFont",
         "D2GFX_DrawSolidRectExBySize",
@@ -602,8 +602,8 @@
       "calledFunctions": [
         "TEXT_AllocScreenMessage",
         "AllocClientMemory",
-        "STRING_GetWideStringLength",
-        "STRING_CopyWideString"
+        "strlen",
+        "strcpy"
       ],
       "usedTypes": [
         "ScreenMessage_t",
@@ -659,11 +659,11 @@
         "SetAndReturnLastFont",
         "GetUIFlag",
         "DRAW_GetTypeOfBorder",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINFONT_GetStringPixelWidthN",
         "D2GFX_DrawSolidRectExBySize",
         "DRAW_text",
-        "STRING_CopyWideString",
+        "strcpy",
         "D2WINFONT_WordWrapString",
         "FreeClientMemory",
         "GetTickCount"
@@ -691,7 +691,7 @@
         "TEXT_DrawPartyMessages",
         "SetAndReturnLastFont",
         "GetUIFlag",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINFONT_GetStringPixelWidthN",
         "D2GFX_DrawSolidRectExBySize",
         "DRAW_text",
@@ -765,8 +765,8 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "TEXT_ConvertCharToWideWithLanguage",
-        "MISC_GetLanguageCode",
-        "STRING_CopyCharToWCharWithSetMaxSize"
+        "GetLanguageCode",
+        "win2Unicode"
       ],
       "usedTypes": [
         "uint16_t",
@@ -865,7 +865,7 @@
         "D2WINFONT_WordWrapString",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "WideCharToUTF8",
@@ -914,14 +914,14 @@
         "SetAndReturnLastFont",
         "AllocClientMemory",
         "GetTickCount",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINFONT_GetStringPixelWidthN",
-        "UNICODE_CheckLineBreakPosition",
+        "CheckLineBreakPosition",
         "WideCharToUTF8",
         "memset",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strncpy",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TEXT_InsertScreenMessage",
         "TEXT_FreeScreenMessage",
@@ -1097,12 +1097,12 @@
         "GetRosterByGUID",
         "GetPlayerUnit_UI",
         "GetRosterName",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "STRING_CopyWideString",
+        "win2Unicode",
+        "strcpy",
         "GetLocaleString",
-        "AppendToBuffer",
+        "toUnicode",
         "SOUND_PlaySound",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "GetRosterGUID",
         "GetFlag"
       ],
@@ -1140,15 +1140,15 @@
       "calledFunctions": [
         "TEXT_HandleEventMessagePacket",
         "GetLocaleString",
-        "STRING_GetWideStringLength",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strlen",
+        "win2Unicode",
+        "strcpy",
+        "toUnicode",
         "TEXT_PrintGameString",
         "GetPlayerUnit_UI",
         "GetPlayerRosterName",
         "CONTAINER_InitializeBuffer",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "TXT_MonStats_GetLine",
         "TXT_SuperUniques_GetLine",
         "TXT_Objects_GetLine",
@@ -1159,7 +1159,7 @@
         "SetShake",
         "SOUND_PlaySound",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1275,15 +1275,15 @@
         "TEXT_ConvertCharToWideWithLanguage",
         "TEXT_PrintGameString",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "UI_RemoveColorCodesFromString",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "AppendAsWideChar",
         "TEXT_SetUnitHoverText",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "CloseScrollOfWhatever"
       ],
       "usedTypes": [
@@ -1446,7 +1446,7 @@
         "GetTickCount",
         "SOUND_PlaySound",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_DrawImage"
       ],
@@ -1750,7 +1750,7 @@
       "namespace": "D2Client::UI::Text",
       "calledFunctions": [
         "TEXT_SetUnitOverheadFromSoundTable",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "sprintf",
         "TEXT_SetUnitHoverText"
       ],
@@ -1800,10 +1800,10 @@
         "TEXT_ParseMultilineString",
         "memset",
         "AllocClientMemory",
-        "STRING_GetWideStringLength",
+        "strlen",
         "WideCharToUTF8",
         "DRAW_text0",
-        "STRING_CopyWideString"
+        "strcpy"
       ],
       "usedTypes": [
         "D2TextLineStrc",
@@ -1963,7 +1963,7 @@
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TEXT_FreeTextBox",
         "FreeClientMemory"
@@ -2045,8 +2045,8 @@
         "GetLocaleString",
         "CONTAINER_InitializeBuffer",
         "memset",
-        "STRING_GetWideStringLength",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strlen",
+        "strncpy",
         "TEXT_DrawUnitOverheadText",
         "GetLanguageCode",
         "TEXT_ConvertCharToWideWithLanguage"
@@ -2084,8 +2084,8 @@
         "GetLocaleString",
         "CONTAINER_InitializeBuffer",
         "memset",
-        "STRING_GetWideStringLength",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strlen",
+        "strncpy",
         "TEXT_DrawUnitOverheadText"
       ],
       "usedTypes": [
@@ -2129,7 +2129,7 @@
         "GetHwnd",
         "MESSAGE_UnregisterEventHandlerBatch",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
         "TEXT_DrawTextBoxWithBorderCheck",
@@ -2179,7 +2179,7 @@
         "GetLocaleString",
         "TEXT_AllocTextBox",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUND_DebugPrintChannels",
         "UI_GetDialogLineCount",
@@ -2236,7 +2236,7 @@
         "GetLocaleString",
         "TEXT_AllocTextBox",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
         "GetHwnd",
@@ -2288,7 +2288,7 @@
         "AllocClientMemory",
         "D2WINFONT_WordWrapString",
         "TEXT_RecalcTextBoxDimensions",
-        "STRING_GetWideStringLength",
+        "strlen",
         "GetTickCount"
       ],
       "usedTypes": [

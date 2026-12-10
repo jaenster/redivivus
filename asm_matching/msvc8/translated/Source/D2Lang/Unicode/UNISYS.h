@@ -32,41 +32,41 @@ struct D2UnicodeKamapEntryStrc {
 namespace D2Lang { namespace Unicode { namespace UNISYS {
 
 // Function declarations
-__declspec(noinline) inline void __fastcall STRING_ZeroOneWCHAR(void * pBuffer);
-int32_t __fastcall STRING_CompareWideStrings(uint16_t * wszText1, uint16_t * wszText2);
-int32_t __fastcall UNICODE_CompareWideStringsN(uint16_t * wszFirst, uint16_t * wszSecond, int32_t nMaxChars);
-int32_t __fastcall UNICODE_CompareWideStringsNoCase(uint16_t * pwszText1, uint16_t * pwszText2);
-int32_t __fastcall UNICODE_CompareWideStringsNNoCase(const UnicodeChar * pwszText1, const UnicodeChar * pwszText2, uint32_t nMaxChars);
-uint16_t * __fastcall UNICODE_FindWideChar(uint16_t * pThis, int, uint16_t wCharToFind);
-uint16_t * __fastcall AppendToBuffer(uint16_t * wszText1, uint16_t * wszText2);
-uint16_t * __fastcall UNICODE_AppendWideStringN(uint16_t * pwszDst, uint16_t * pwszSrc, int32_t nMaxChars);
-uint16_t * __fastcall WSTRING_PutWideCharIntoBuffer(uint16_t * pDestination, uint16_t * wszChar, size_t nSizeMaybe);
-uint16_t * __fastcall STRING_CopyWideString(uint16_t * wDestination, uint16_t * wSource);
-int32_t __fastcall STRING_GetWideStringLength(uint16_t * wszString);
-uint16_t * __fastcall UNICODE_FindSubstring(uint16_t * pwszHaystack, uint16_t * pwszNeedle);
-void UNICODE_FormatWideString(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...);
-BOOL __fastcall UNICODE_CheckLineBreakPosition(uint16_t * pWszText, int32_t nPos);
-uint16_t * __fastcall STRING_ConvertCharToWchar(uint16_t * pwszBuffer, char * pszBuffer, int32_t nSize);
-uint16_t * __fastcall STRING_CopyCharToWCharWithSetMaxSize(uint16_t * pDestination, char * szSource, int32_t nSize);
-char * __fastcall UNICODE_WideToMultiByte(char * pszDst, uint16_t * pwszSrc, int32_t nSize);
-void __fastcall UNICODE_FormatPossessiveName(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang);
+__declspec(noinline) inline void __fastcall StringZeroOneWCHAR(void * pBuffer);
+int32_t __fastcall StringCompareWideStrings(uint16_t * wszText1, uint16_t * wszText2);
+int32_t __fastcall CompareWideStringsN(uint16_t * wszFirst, uint16_t * wszSecond, int32_t nMaxChars);
+int32_t __fastcall CompareWideStringsNoCase(uint16_t * pwszText1, uint16_t * pwszText2);
+int32_t __fastcall CompareWideStringsNNoCase(const UnicodeChar * pwszText1, const UnicodeChar * pwszText2, uint32_t nMaxChars);
+uint16_t * __fastcall FindWideChar(uint16_t * pThis, int, uint16_t wCharToFind);
+uint16_t * __fastcall toUnicode(uint16_t * wszText1, uint16_t * wszText2);
+uint16_t * __fastcall AppendWideStringN(uint16_t * pwszDst, uint16_t * pwszSrc, int32_t nMaxChars);
+uint16_t * __fastcall strncpy(uint16_t * pDestination, uint16_t * wszChar, size_t nSizeMaybe);
+uint16_t * __fastcall strcpy(uint16_t * wDestination, uint16_t * wSource);
+int32_t __fastcall strlen(uint16_t * wszString);
+uint16_t * __fastcall strstr(uint16_t * pwszHaystack, uint16_t * pwszNeedle);
+void sprintf(int32_t nMaxChars, uint16_t * wszDst, uint16_t * wszFmt, ...);
+BOOL __fastcall CheckLineBreakPosition(uint16_t * pWszText, int32_t nPos);
+uint16_t * __fastcall StringConvertCharToWchar(uint16_t * pwszBuffer, char * pszBuffer, int32_t nSize);
+uint16_t * __fastcall win2Unicode(uint16_t * pDestination, char * szSource, int32_t nSize);
+char * __fastcall WideToMultiByte(char * pszDst, uint16_t * pwszSrc, int32_t nSize);
+void __fastcall Personalize(uint16_t * wszText1, uint16_t * wszText2, uint16_t * wszSuffix, int32_t nMaxChars, int32_t nLang);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Lang)
-uint16_t * __fastcall UNICODE_FindSubstringNoCase(uint16_t * pwszHaystack, uint16_t * pwszNeedle);
-int __fastcall Unreferenced_00526d00(uint16_t * pChar);
-bool __fastcall UNICODE_CheckTrailingPunctuation(char * szSourceFile, int, uint16_t * pwChar);
-void UNICODE_FreeBuffer(void * pBuffer);
-void UNICODE_AllocBuffer(uint32_t nSize);
-void __fastcall UNICODE_ReadByteRange(void * pThis, int, uint8_t * pByteRange);
-uint32_t __fastcall UNICODE_CheckByteInRange(void * pThis, int, uint8_t byValue);
-void __stdcall UNICODE_FreeKamapTables();
+uint16_t * __fastcall strstri(uint16_t * pwszHaystack, uint16_t * pwszNeedle);
+int __fastcall IsLeftToRightChar(uint16_t * pChar);
+bool __fastcall CheckTrailingPunctuation(char * szSourceFile, int, uint16_t * pwChar);
+void FreeBuffer(void * pBuffer);
+void AllocBuffer(uint32_t nSize);
+void __fastcall ReadByteRange(void * pThis, int, uint8_t * pByteRange);
+uint32_t __fastcall CheckByteInRange(void * pThis, int, uint8_t byValue);
+void __stdcall unloadSysMap();
 // @sourcefile .\Unicode\UNISYS.CPP
-BOOL __fastcall UNICODE_LoadKamapFile(struct D2PoolManagerStrc * pMemory, char * szFilename);
-int UNICODE_CompareKamapEntry(LPCVOID pKey, LPCVOID pEntry);
-uint16_t * __fastcall UNICODE_ConvertMultiByteToWide(uint16_t * wszText, uint8_t * szSource, int32_t nSize);
-char * __fastcall UNICODE_ConvertWideToMultiByte(char * szDest, uint16_t * wszSource, int32_t nSize);
-int32_t __fastcall UNICODE_GetMultiByteLength(uint16_t * wszText, int32_t nMaxChars);
-int32_t __fastcall UNICODE_GetWideCharCount(char * szText, int32_t szSourceFile);
+BOOL __fastcall loadSysMap(struct D2PoolManagerStrc * pMemory, char * szFilename);
+int CompareKamapEntry(LPCVOID pKey, LPCVOID pEntry);
+uint16_t * __fastcall ConvertMultiByteToWide(uint16_t * wszText, uint8_t * szSource, int32_t nSize);
+char * __fastcall ConvertWideToMultiByte(char * szDest, uint16_t * wszSource, int32_t nSize);
+int32_t __fastcall GetMultiByteLength(uint16_t * wszText, int32_t nMaxChars);
+int32_t __fastcall unicodeWidth(char * szText, int32_t szSourceFile);
 #endif // D2_MODULE_D2Lang
 // 4 internal functions (defined in .cpp)
 

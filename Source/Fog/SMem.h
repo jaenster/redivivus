@@ -17,8 +17,8 @@
 namespace Fog::SMem {
 
 // Function declarations
-int32_t __stdcall FOG_GetLowestSetBitIndex(uint32_t dwBits);
-DWORD __stdcall GetTickCount();
+int32_t __stdcall GetLowestSetBitIndex(uint32_t dwBits);
+DWORD __stdcall SMemGetTickCount();
 uint16_t __stdcall HashForName(char * szText);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)

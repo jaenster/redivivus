@@ -22,22 +22,22 @@ namespace D2Win { namespace Forms {
 // 1.14d mac: 0004fa60
 void __fastcall D2WIN_RegisterWindowHandler(HWND hHandle, int32_t nHandlerType, int32_t nMessage, pfnSEvtHandler pCallback) {
     if (!hHandle) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13);
       exit(-1);
     }
 
     switch (nHandlerType) {
       case 0:
         if (nMessage == 0x111) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x17);
           exit(-1);
         }
         if (nMessage == 0x101) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18);
           exit(-1);
         }
         if (nMessage == 0x100) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
           exit(-1);
         }
         Storm::WindowHandle::SMsgRegisterMessage(hHandle, nMessage, pCallback);
@@ -58,22 +58,22 @@ void __fastcall D2WIN_RegisterWindowHandler(HWND hHandle, int32_t nHandlerType, 
 // 1.14d mac: 0004fb84
 void __fastcall D2WIN_UnregisterWindowHandler(HWND hHandle, int32_t nHandlerType, uint32_t nMessage, pfnSEvtHandler pCallback) {
     if (!hHandle) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x30);
       exit(-1);
     }
 
     switch (nHandlerType) {
       case 0:
         if (nMessage == 0x111) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x34);
           exit(-1);
         }
         if (nMessage == 0x101) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35);
           exit(-1);
         }
         if (nMessage == 0x100) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36);
           exit(-1);
         }
         Storm::WindowHandle::SMsgUnregisterMessage(hHandle, nMessage, pCallback);
@@ -94,7 +94,7 @@ void __fastcall D2WIN_UnregisterWindowHandler(HWND hHandle, int32_t nHandlerType
 // 1.14d mac: 0004fca8
 void __fastcall D2WIN_RegisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount) {
     if (!hHandle) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
       exit(-1);
     }
 
@@ -107,7 +107,7 @@ void __fastcall D2WIN_RegisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerSt
 // 1.14d mac: 0004fd14
 void __fastcall D2WIN_UnregisterWindowHandlerArray(HWND hHandle, D2WinWndHandlerStrc * pHandlerArray, int32_t nHandlerCount) {
     if (!hHandle) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
       exit(-1);
     }
 
@@ -125,14 +125,14 @@ void __fastcall D2WINLIST_AddListItemFromCharName(::D2WinList * pList, char * sz
       wszCharName[nStrLen] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCharName, szCharName, 0x100);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, szCharName, 0x100);
     Src::D2WinList::D2WINLIST_AddListItem(pList, wszCharName, nItemData, bItemFlags, nUserData, bPrepend, bSelect);
 }
 
 // Sets custom user data field 0x10 on D2WinTextBox. Validates form type FORM_TextBox (10).
 BOOL __stdcall PROGRESSBAR_SetProgress(::D2WinProgressBar * pProgressBar, float fProgress) {
     if (pProgressBar->sControl.neD2FormType != FORM_ProgressBar) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a);
       exit(-1);
     }
 

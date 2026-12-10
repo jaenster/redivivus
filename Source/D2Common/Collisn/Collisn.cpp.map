@@ -1669,7 +1669,7 @@
         "free",
         "GetFreeCoordinates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FIELDTBLS_AllocPoint",
         "SetXY",

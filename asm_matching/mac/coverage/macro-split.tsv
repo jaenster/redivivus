@@ -77,7 +77,7 @@ Source/D2Client/UI/Chat.cpp	401	CARBON	Mac: CHAT_ShutdownIME MAC_DisposeTSMDocum
 Source/D2Client/UI/Chat.cpp	544	CARBON	Win: CHAT_DrawIMECandidates over LPCANDIDATELIST, MultiByteToWideChar; Win32Posix declares both
 Source/D2Client/UI/Chat.cpp	1485	CARBON	Mac: MAC_ConvertUnicodeToText (MacShell); Win: WideCharToMultiByte
 Source/D2Client/UI/Chat.cpp	1579	CARBON	Mac: CHAT_OnIMEInputText, the TSM input callback (MacShell callback type), marked-text buffer
-Source/D2Client/UI/CmdTbl.cpp	1073	CARBON	Mac: thunk_CreateFileA hTemplate passed as 0 (Win32Mac HANDLE is an int32 index) vs nullptr; Win32Posix HANDLE is a pointer
+Source/D2Client/UI/CmdTbl.cpp	1073	CARBON	Mac: CreateFileAThunk hTemplate passed as 0 (Win32Mac HANDLE is an int32 index) vs nullptr; Win32Posix HANDLE is a pointer
 Source/D2Client/UI/CmdTbl.cpp	2199	MAC	Mac: CMD_DisableKeyConfigMode -> CMD_ToggleKeyConfigMode; no Carbon
 Source/D2Client/UI/CmdTbl.h	101	MAC	Mac: decl CMD_DisableKeyConfigMode
 Source/D2Client/UI/Draw.cpp	492	MAC	Mac: CMD_DisableKeyConfigMode vs Win CMD_ExitKeyConfigMode; 1.14d Mac behaviour
@@ -171,8 +171,8 @@ Source/D2Hell/D2HellRoot.cpp	3477	CARBON	Mac: PBHGetVInfoSync, EqualString \p na
 Source/D2Hell/D2HellRoot.h	38	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): declares Crypt32 types (CERT_NAME_BLOB, HCERTSTORE, HCRYPTMSG) for the WinTrust code only Windows keeps
 Source/D2Hell/D2HellRoot.h	117	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): declares _CERT_INFO (Crypt32) for the WinTrust code only Windows keeps
 Source/D2Hell/Mac/MACSEC.cpp	12	MIXED	split: Carbon.h include, StormMac TSList fault-list init, Gestalt OS check CARBON; Security.framework signature check stays MAC. Mac: SecStaticCode*/CF (MAC) + Gestalt, Carbon.h, StormMac TSLink fault-list static init (CARBON)
-Source/D2Lang/StrTable/strtable.cpp	853	NOTWIN	Win: STRTABLE_GetRegistryLanguage RegOpenKeyExA/RegQueryValueExA "Control Panel\\International"; Mac: return 0
-Source/D2Lang/StrTable/strtable.cpp	969	CARBON	Win: STRTABLE_FormatInt64 _i64toa (Win32Mac.h: no body in 1.14d), unreferenced; Win32PosixKernel.h declares _i64toa
+Source/D2Lang/StrTable/strtable.cpp	853	NOTWIN	Win: GetRegistryLanguage RegOpenKeyExA/RegQueryValueExA "Control Panel\\International"; Mac: return 0
+Source/D2Lang/StrTable/strtable.cpp	969	CARBON	Win: FormatInt64 _i64toa (Win32Mac.h: no body in 1.14d), unreferenced; Win32PosixKernel.h declares _i64toa
 Source/D2Launch/D2Launch.h	167	MAC	Mac: extern uint8_t fpInsertPlayCd vs uint32_t (1.14d Mac data size)
 Source/D2Launch/Launcher.cpp	17	MAC	Mac: #include D2gfx/Src/D2GFX.h for GetHwnd in the Mac quit path (Launcher.cpp:609)
 Source/D2Launch/Launcher.cpp	609	MAC	Mac: PostMessage(GetHwnd(), WM_CLOSE) instead of Win TerminateProcess(GetCurrentProcess()); 1.14d Mac quit behaviour
@@ -298,7 +298,7 @@ Source/D2gfx/Src/D2GFX.cpp	142	CARBON	Mac: thunk_D2GFX_ResetViewport -> FUN_002b
 Source/D2gfx/Src/D2GFX.cpp	157	CARBON	Mac: Win32Mac 1-arg UnregisterClass("Diablo II"); Win: UnregisterClassA, MessageBoxA error
 Source/D2gfx/Src/D2GFX.cpp	316	MAC	Mac: renderer selector rows; x86 OpenGL-only row (MAC), PPC Uni/RAVE rows already arch-gated
 Source/D2gfx/Src/D2GFX.cpp	356	CARBON	Mac: Win32Mac WNDCLASS/RegisterClass, int hInstance, GetSystemMetrics as brush; Win: RegisterClassA, LoadImageA icon
-Source/D2gfx/Src/D2GFX.cpp	418	MAC	Mac: first nfpInitialize failure returns 0 silently; Win: FOG_ErrorHandler; nothing Carbon
+Source/D2gfx/Src/D2GFX.cpp	418	MAC	Mac: first nfpInitialize failure returns 0 silently; Win: ErrorHandler; nothing Carbon
 Source/D2gfx/Src/D2GFX.cpp	459	MAC	Mac: Hide/ShowOSCursor with IsOSCursorHidden flag via ShowCursor; same calls both sides
 Source/D2gfx/Src/D2GFX.cpp	534	CARBON	Mac: Win32Mac CreateWindowEx (int hInstance cast), SetWindowPos; Win: CreateWindowExA, ChangeDisplaySettingsA, FindWindowA
 Source/D2gfx/Src/D2GFX.cpp	741	MAC	Mac: ShowOSCursor (IsOSCursorHidden flag); Win: inline ShowCursor loop on IsOSCursorVisible
@@ -312,7 +312,7 @@ Source/Fog/Debug.cpp	276	NOTWIN	Win: dbghelp process HANDLE global (SymInitializ
 Source/Fog/Debug.cpp	326	NOTWIN	Win: DebugThread - IsDebuggerPresent, RaiseException thread-name SEH __except; Mac: nothing
 Source/Fog/Debug.cpp	345	NOTWIN	Win: dbghelp/crash: CloseHandle, DEBUG_LoadDbgHelp64Apis, GetProcAddress, LoadLibraryW; Mac: nothing
 Source/Fog/Debug.cpp	426	NOTWIN	Win: dbghelp/crash: GetCurrentProcess, GetModuleFileNameA, GetProcessId, InitializeDebugSymbols; Mac: nothing
-Source/Fog/Debug.cpp	468	NOTWIN	Win: dbghelp/crash: Unreferenced_00401dd0; Mac: nothing
+Source/Fog/Debug.cpp	468	NOTWIN	Win: dbghelp/crash: Unknown2; Mac: nothing
 Source/Fog/Debug.cpp	479	NOTWIN	Win: dbghelp/crash: DEBUG_LoadDbgHelp64Apis, EnterCriticalSection, FOG_DBGHELP_ADDR64, GetModuleHandleA, GetModuleInfoForAddress; Mac: nothing
 Source/Fog/Debug.cpp	534	NOTWIN	Win: dbghelp/crash: DEBUG_LoadDbgHelp64Apis, EnterCriticalSection, FOG_DBGHELP_ADDR64, GetSymbolNameForAddress, InitializeDebugSymbols; Mac: nothing
 Source/Fog/Debug.cpp	591	NOTWIN	Win: dbghelp/crash: DEBUG_LoadDbgHelp64Apis, EnterCriticalSection, FOG_DBGHELP_ADDR64, GetSourceLineForAddress, InitializeDebugSymbols; Mac: nothing
@@ -333,17 +333,17 @@ Source/Fog/Debug.cpp	1226	NOTWIN	Win: dbghelp/crash: CRASH_DumpThreadContext, CR
 Source/Fog/Debug.cpp	1254	NOTWIN	Win: dbghelp/crash: CRASH_FormatStackTrace, DEBUG_FormatAddressInfo, FOG_PRINTF_U64, FormatAddressDebugString; Mac: nothing
 Source/Fog/Debug.cpp	1329	NOTWIN	Win: dbghelp/crash: DumpThreadContext, GetThreadContext, EnqueueLogMessage, LogWithCategoryVarArgs; Mac: nothing
 Source/Fog/Debug.cpp	1380	NOTWIN	Win: dbghelp/crash: CloseHandle, EnumerateModulesToolhelp32, FreeLibrary, GetProcAddress, LoadLibraryA; Mac: nothing
-Source/Fog/Debug.cpp	1468	NOTWIN	Win: dbghelp/crash: EnumerateModulesPsapi, FOG_FreeModuleList, FreeLibrary, GetLastError, GetModuleBaseNameA; Mac: nothing
-Source/Fog/Debug.cpp	1618	NOTWIN	Win: dbghelp/crash: DumpAnnotatedStackMemory, FindModuleContainingAddress, IsBadReadPtr, ERROR_UnrecoverableInternalError_Halt; Mac: nothing
+Source/Fog/Debug.cpp	1468	NOTWIN	Win: dbghelp/crash: EnumerateModulesPsapi, FreeModuleList, FreeLibrary, GetLastError, GetModuleBaseNameA; Mac: nothing
+Source/Fog/Debug.cpp	1618	NOTWIN	Win: dbghelp/crash: DumpAnnotatedStackMemory, FindModuleContainingAddress, IsBadReadPtr, UnrecoverableInternalErrorHalt; Mac: nothing
 Source/Fog/Debug.cpp	1866	NOTWIN	Win: BuildSymbolSearchPath for dbghelp (GetEnvironmentVariableA _NT_SYMBOL_PATH, GetCurrentDirectoryA); Mac: nothing
 Source/Fog/Debug.cpp	1927	NOTWIN	Win: dbghelp/crash: GetLogicalAddress, GetModuleFileNameA, GetModuleHandleA, IMAGE_FIRST_SECTION, SStrCopy; Mac: nothing
 Source/Fog/Debug.cpp	1973	NOTWIN	Win: dbghelp/crash: BuildSymbolSearchPath, EnterCriticalSection, GetCurrentProcess, GetCurrentProcessId, GetLastError; Mac: nothing
 Source/Fog/Debug.cpp	2054	NOTWIN	Win: dbghelp/crash: CleanupSymbolsWithRefcount, GetCurrentProcess, GetLastError, GetSourceLineWithRetry, InitializeSymbolsWithRefcount; Mac: nothing
-Source/Fog/Debug.cpp	2256	NOTWIN	Win: dbghelp/crash: BuildSymbolSearchPath, CloseHandle, DumpAnnotatedStackMemory, DuplicateHandle, FOG_FreeModuleList; Mac: nothing
+Source/Fog/Debug.cpp	2256	NOTWIN	Win: dbghelp/crash: BuildSymbolSearchPath, CloseHandle, DumpAnnotatedStackMemory, DuplicateHandle, FreeModuleList; Mac: nothing
 Source/Fog/Debug.cpp	2460	NOTWIN	Win: WriteCrashDump (crash-record file in My Documents logs folder, fopen/fwrite); crash machinery; Mac: nothing
 Source/Fog/Debug.cpp	2479	NOTWIN	Win: LoadPreviousCrashDump (GetFileAttributesA/DeleteFileA/fread of Crashdump file); crash machinery; Mac: nothing
 Source/Fog/Debug.cpp	2570	NOTWIN	Win: dbghelp/crash: CloseHandle, DuplicateHandle, FullStackWalkWithAnnotations, GetCurrentProcess, GetCurrentThread; Mac: nothing
-Source/Fog/Debug.cpp	2588	NOTWIN	Win: dbghelp/crash: DEBUG_LoadStackCrawlDbgHelp, FOG_DBGHELP_NAME, GetProcAddress, InitializeCriticalSection, LoadLibraryA; Mac: nothing
+Source/Fog/Debug.cpp	2588	NOTWIN	Win: dbghelp/crash: LoadStackCrawlDbgHelp, FOG_DBGHELP_NAME, GetProcAddress, InitializeCriticalSection, LoadLibraryA; Mac: nothing
 Source/Fog/Debug.cpp	2638	NOTWIN	Win: dbghelp/crash: GetCurrentThread, QuickStackWalkWithSymbols, TriggerManualStackDump; Mac: nothing
 Source/Fog/Debug.h	30	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): EXCEPTION_RECORD/CONTEXT/FLOATING_SAVE_AREA; Win32Posix.h declares the SEH types
 Source/Fog/Debug.h	353	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): struct _CONTEXT/_EXCEPTION_POINTERS; Win32Posix.h declares them (_CONTEXT opaque)
@@ -367,7 +367,7 @@ Source/Fog/Engine/Application.cpp	519	NOTWIN	Win: DEBUG_ParseNB01DebugInfo (Code
 Source/Fog/Engine/Application.cpp	539	NOTWIN	Win: DEBUG_ParseRSDSDebugInfo (CodeView RSDS/PDB in PE image); Mac: nothing
 Source/Fog/Engine/Application.cpp	555	NOTWIN	Win: DEBUG_UnwindStackFrames (SuspendThread/GetThreadContext/RtlCaptureContext stack walk); Mac: nothing
 Source/Fog/Engine/Application.cpp	684	NOTWIN	Win: DEBUG_FormatAddressInfo via dbghelp GetSymbolNameForAddress/GetSourceLineForAddress; Mac: nothing
-Source/Fog/Engine/Application.cpp	758	NOTWIN	Win: PATH_GetKnownFolderPath (Shell32 SHGetKnownFolderPath, CoTaskMemFree, WideCharToMultiByte); Mac: nothing
+Source/Fog/Engine/Application.cpp	758	NOTWIN	Win: PathGetKnownFolderPath (Shell32 SHGetKnownFolderPath, CoTaskMemFree, WideCharToMultiByte); Mac: nothing
 Source/Fog/Engine/Application.cpp	784	NOTWIN	Win: keep_ reference to DEBUG_ExtractDebugDirectory64 (PE64); Mac: nothing
 Source/Fog/File.cpp	9	NOTWIN	Mac: <sys/stat.h> for stat() in FILETOOLS_CheckIfFileExists_UTF8; Win side uses FindFirstFileW (wide-char path API)
 Source/Fog/File.cpp	35	CARBON	typedef void filter: shape of Mac DumpLog (CRASHY_Exit, crashy Mac entry points); Win int filter is SEH disposition
@@ -386,7 +386,7 @@ Source/Fog/File.cpp	606	NOTWIN	Win: GetTempPathW, WideCharToMultiByte (wide-char
 Source/Fog/File.cpp	620	NOTWIN	Win: CreateDirectoryW, GetFileAttributesW, wcsrchr (wide-char path API)
 Source/Fog/File.cpp	662	NOTWIN	Win: FILETOOLS_CreateDirectoryW, MultiByteToWideChar (wide-char path API)
 Source/Fog/File.cpp	675	NOTWIN	Win: OpenThread, SuspendThread, GetThreadContext, RtlCaptureContext (crash context capture)
-Source/Fog/File.cpp	704	NOTWIN	Win: keep-alive ref to Unreferenced_00404100 (wcsrchr wide-char helper)
+Source/Fog/File.cpp	704	NOTWIN	Win: keep-alive ref to Unknown1 (wcsrchr wide-char helper)
 Source/Fog/File.data.h	18	CARBON	typedef void filter: shape of Mac DumpLog (CRASHY_* Mac crash lib); Win int = SEH disposition
 Source/Fog/File.h	33	CARBON	typedef void filter: shape of Mac DumpLog (CRASHY_* Mac crash lib); Win int = SEH disposition
 Source/Fog/Fog.h	759	NOTWIN	Win: GetAndCreateSavePath (registry+SHGetFolderPath); Mac: FOG_GetSavePath exe dir+"Save\" LAYER (GetModuleFileNameA)
@@ -403,18 +403,18 @@ Source/Fog/Memory.cpp	719	NOTWIN	Win: call to OutOfMemoryHandler (GlobalMemorySt
 Source/Fog/Memory.cpp	722	NOTWIN	Win: RaiseException(0xe0000001) SEH on pool-system exhaustion; Mac: nothing
 Source/Fog/Memory.cpp	1038	MAC	Mac: MEMORY_HookReturnsZeroA/B, two empty 1.14d Mac hooks returning 0; plain C
 Source/Fog/Source/SFile.cpp	219	NOTWIN	Win: SHGetFolderPathA (shell folders), SafeCreateDirectoryTree
-Source/Fog/Source/SFile.cpp	261	NOTWIN	Win: SHGetFolderPathA, PATH_GetKnownFolderPath (shell folders)
-Source/Fog/Source/SFile.cpp	291	NOTWIN	Win: SFILE_MoveDirectoryRecursive (FindFirstFileA/MoveFileA/RemoveDirectoryA), only for registry save-path migration
+Source/Fog/Source/SFile.cpp	261	NOTWIN	Win: SHGetFolderPathA, PathGetKnownFolderPath (shell folders)
+Source/Fog/Source/SFile.cpp	291	NOTWIN	Win: MoveDirectoryRecursive (FindFirstFileA/MoveFileA/RemoveDirectoryA), only for registry save-path migration
 Source/Fog/Source/SFile.cpp	369	NOTWIN	Win: GetAndCreateSavePath via SRegLoadString/SRegSaveString (registry) + shell-folder save path
-Source/Fog/Source/SFile.cpp	452	NOTWIN	Mac: FOG_AppendBackslash/GetInstallPath/GetSavePath, plain C; LAYER (SFILE_GetExecutableDirectory->GetModuleFileNameA)
+Source/Fog/Source/SFile.cpp	452	NOTWIN	Mac: FOG_AppendBackslash/GetInstallPath/GetSavePath, plain C; LAYER (GetExecutableDirectory->GetModuleFileNameA)
 Source/Fog/Source/SFile.cpp	664	NOTWIN	Win: LogCpuInfo (cpuid / rdtsc benchmark, Windows-only CPU query)
-Source/Fog/Source/SFile.cpp	668	MAC	Win: logs "Application Path" via FILETOOLS_GetExecutableFolderPath (GetModuleFileNameA, in Win32Mac); 1.14d Mac omits it
+Source/Fog/Source/SFile.cpp	668	MAC	Win: logs "Application Path" via FileToolsGetExecutableFolderPath (GetModuleFileNameA, in Win32Mac); 1.14d Mac omits it
 Source/Fog/Source/SFile.cpp	678	MAC	Mac: "BOOL" declaration of bGotName, needed because the preceding block (which declares it) is omitted on Mac
 Source/Fog/Source/SFile.h	22	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): no-layer fallback _SYSTEM_INFO/_WIN32_FIND_DATAA; Win32Mac.h supplies them.
 Source/Fog/Source/SFile.h	105	NOTWIN	Win: GetAndCreateSavePath (registry+SHGetFolderPath); Mac: FOG_GetSavePath exe dir+"Save\" LAYER (GetModuleFileNameA)
-Source/Fog/Src/AsyncData.cpp	281	CARBON	Win: ASYNCDATA_SetPriority -> Storm SetRequestPriorityByBuffer; absent from Mac binary (StormMac SFilePrioritizeRequest)
-Source/Fog/Src/AsyncData.cpp	322	CARBON	Win: ASYNCDATA_HaltSetPriorityAtLine, halt tail of ASYNCDATA_SetPriority (absent from Mac binary)
-Source/Fog/Src/AsyncData.cpp	331	CARBON	Win: ASYNCDATA_DeferPriorityUpdates -> Storm SetRequestPriorityByBuffer; absent from Mac binary
+Source/Fog/Src/AsyncData.cpp	281	CARBON	Win: SetPriority -> Storm SetRequestPriorityByBuffer; absent from Mac binary (StormMac SFilePrioritizeRequest)
+Source/Fog/Src/AsyncData.cpp	322	CARBON	Win: ASYNCDATA_HaltSetPriorityAtLine, halt tail of SetPriority (absent from Mac binary)
+Source/Fog/Src/AsyncData.cpp	331	CARBON	Win: DeferPriorityUpdates -> Storm SetRequestPriorityByBuffer; absent from Mac binary
 Source/Fog/Src/AsyncData.cpp	374	CARBON	Mac: SFilePrioritizeRequest decl (StormMac/SOURCE/SFILE.CPP only)
 Source/Fog/Src/AsyncData.cpp	395	CARBON	Mac: SFilePrioritizeRequest (StormMac); Win: Storm SetRequestPriorityByBuffer
 Source/Fog/Src/D2QSSocket.cpp	11	CARBON	Mac: sizeof(D2QSSocketStrc)==0x1a8, Win32Mac CRITICAL_SECTION = pthread_mutex_t layout
@@ -422,7 +422,7 @@ Source/Fog/Src/D2QSSocket.cpp	15	CARBON	Win: sizeof(D2QSSocketStrc)==0x194 (Win 
 Source/Fog/Src/D2QSSocket.cpp	29	CARBON	Mac: D2_NEW_AT size 0x1a8, Win32Mac pthread-mutex CRITICAL_SECTION layout
 Source/Fog/Src/D2QSSocket.cpp	33	CARBON	Win: D2_NEW_AT size 0x194, other half of Win32Mac layout split
 Source/Fog/Src/D2QSSocket.cpp	300	CARBON	Mac: CreateThread with extra thread-name arg (Win32MacKernel.h signature); Win: plain CreateThread
-Source/Fog/Src/D2QSSocket.cpp	313	CARBON	Win: QSSOCKET_Initialize (CreateEventA, CreateThread, normal Win32); absent from Mac binary; Win32PosixKernel.h declares both
+Source/Fog/Src/D2QSSocket.cpp	313	CARBON	Win: Init (CreateEventA, CreateThread, normal Win32); absent from Mac binary; Win32PosixKernel.h declares both
 Source/Fog/Src/ErrorManager.cpp	21	CARBON	Mac: #include CoreServices.h + MacShell.h
 Source/Fog/Src/ErrorManager.cpp	49	CARBON	Mac: zero-init _RTL_CRITICAL_SECTION = Win32Mac pthread_mutex_t typedef
 Source/Fog/Src/ErrorManager.cpp	53	CARBON	Win: _RTL_CRITICAL_SECTION field initializer (DebugInfo/LockCount), Win layout vs Win32Mac pthread mutex
@@ -434,22 +434,22 @@ Source/Fog/Src/ErrorManager.cpp	347	NOTWIN	Win: InitializeSystemInfo: GetVersion
 Source/Fog/Src/ErrorManager.cpp	540	CARBON	Win: OutputDebugStringIfCapsLock: GetAsyncKeyState, OutputDebugStringA (in Win32Mac and Win32Posix); absent from Mac bin
 Source/Fog/Src/ErrorManager.cpp	569	NOTWIN	Win: Fog exception filter DumpLog: CRASH_DumpRegisters, CRASH_EnumerateThreads, CRASH_FormatStackTrace, CrashDumpWriterThread
 Source/Fog/Src/ErrorManager.cpp	680	CARBON	Mac: DumpLog via CRASHY_Exit/CRASHY_WriteThreadBacktrace/CRASHY_WriteModules (Mac crash library entry points)
-Source/Fog/Src/ErrorManager.cpp	764	NOTWIN	Win: CRASH_FillupCrashTxt: CRASH_DumpThreadContext, CRASH_DumpRegisters, CRASH_EnumerateThreads (crash dump)
-Source/Fog/Src/ErrorManager.cpp	873	CARBON	Mac: CRASH_FillupCrashTxt via CRASHY_WriteThreadBacktrace/Registers/OtherThreadBacktraces (Mac crash lib)
-Source/Fog/Src/ErrorManager.cpp	1075	NOTWIN	Win: InitErrorManager: DEBUG_LoadStackCrawlDbgHelp, CRASH_SetExceptionHandler, SRegLoadValue; the POSIX one is its own block after FOG_InitErrorManager (D2_BACKEND_POSIX)
+Source/Fog/Src/ErrorManager.cpp	764	NOTWIN	Win: CrashFillupCrashTxt: CRASH_DumpThreadContext, CRASH_DumpRegisters, CRASH_EnumerateThreads (crash dump)
+Source/Fog/Src/ErrorManager.cpp	873	CARBON	Mac: CrashFillupCrashTxt via CRASHY_WriteThreadBacktrace/Registers/OtherThreadBacktraces (Mac crash lib)
+Source/Fog/Src/ErrorManager.cpp	1075	NOTWIN	Win: InitErrorManager: LoadStackCrawlDbgHelp, CRASH_SetExceptionHandler, SRegLoadValue; the POSIX one is its own block after FOG_InitErrorManager (D2_BACKEND_POSIX)
 Source/Fog/Src/ErrorManager.cpp	5272	CARBON	Mac: FSFindFolder, FSGetCatalogInfo, PATH_MakeMacPathToken (Win32Mac), "\p" string
 Source/Fog/Src/ErrorManager.cpp	5295	NOTWIN	Mac: ERRORMANAGER_ReturnTrue/ReturnFalse stubs (no crash dump; Bnclient Mac caller); portable, any non-Windows build may call them
-Source/Fog/Src/ErrorManager.cpp	5308	CARBON	Mac: FOG_InitErrorManager: Gestalt, MAC_GetSharedSupportPath, CRASHY_SetCrashCallback, SERR_SetDisplayErrorCallback; its portable half is the POSIX ERRORMANAGER_InitErrorManager
+Source/Fog/Src/ErrorManager.cpp	5308	CARBON	Mac: FOG_InitErrorManager: Gestalt, MAC_GetSharedSupportPath, CRASHY_SetCrashCallback, SERR_SetDisplayErrorCallback; its portable half is the POSIX InitErrorManager
 Source/Fog/Src/ErrorManager.cpp	5463	CARBON	Mac: FOG_GetFramePointer, only used by D2gfx/Mac renderer (fp_fatal / FRAMEPOINTER_FATAL)
 Source/Fog/Src/ErrorManager.h	105	NOTWIN	Mac: void WriteCrashReportProcessInfo (portable crashy::Printf body); Win: bool (SID/process info)
 Source/Fog/Src/ErrorManager.h	140	CARBON	Mac: void DumpLog prototype = CRASHY_Exit-ending Mac filter; Win: int SEH disposition
 Source/Fog/Src/Excel/Excel.cpp	1344	MAC	Mac: EXCEL_WalkTable20, TXT_SwapTableRecords, FOG_GetStringFromLinkIndex, plain C 1.14d Mac-only functions
 Source/Fog/Src/Excel/Excel.h	82	MAC	Mac: TXT_SwapTableRecords prototype (plain C, 1.14d Mac)
-Source/Fog/Src/LogManager.cpp	5	NOTWIN	Mac: #include Debug.h for FILETOOLS_GetExecutableFolderPath in the Mac logs-folder body (portable replacement) LAYER (pairs with the Mac logs-folder body at 893)
+Source/Fog/Src/LogManager.cpp	5	NOTWIN	Mac: #include Debug.h for FileToolsGetExecutableFolderPath in the Mac logs-folder body (portable replacement) LAYER (pairs with the Mac logs-folder body at 893)
 Source/Fog/Src/LogManager.cpp	545	NOTWIN	Win: GetTimestamp = __rdtsc (Windows-only CPU query, x86)
 Source/Fog/Src/LogManager.cpp	552	NOTWIN	Win: BenchmarkCpuSpeed: QueryPerformanceCounter, rdtsc, thread priority (CPU speed query)
 Source/Fog/Src/LogManager.cpp	618	NOTWIN	Win: LogCpuInfo: DetectCpuVendor, GetCpuBrandId, cpuid (Windows-only CPU query)
-Source/Fog/Src/LogManager.cpp	893	NOTWIN	Win: SHGetFolderPathA My Documents; Mac: exe dir+"\logs\" via FILETOOLS_GetExecutableFolderPath LAYER (GetModuleFileNameA)
+Source/Fog/Src/LogManager.cpp	893	NOTWIN	Win: SHGetFolderPathA My Documents; Mac: exe dir+"\logs\" via FileToolsGetExecutableFolderPath LAYER (GetModuleFileNameA)
 Source/Fog/Src/LogManager.cpp	1722	NOTWIN	Win: EH4_EXCEPTION_REGISTRATION (SEH frame)
 Source/Fog/Src/LogManager.cpp	1726	NOTWIN	Win: SEH frame setup, _except_handler4, ExceptionList
 Source/Fog/Src/LogManager.cpp	1732	NOTWIN	Win: ExceptionList = &tSehFrame (SEH)
@@ -497,7 +497,7 @@ Source/Game/Main.cpp	661	NOTWIN	_SERVICE_STATUS static (Windows service)
 Source/Game/Main.cpp	667	NOTWIN	SERVICE_STATUS_HANDLE ghServiceCtrlHandler (Windows service)
 Source/Game/Main.cpp	681	CARBON	MISC_GetValueFromD2Ini: GetPrivateProfileIntA/StringA (D2.ini); absent from Win32Mac; Win32PosixKernel.h declares them, so the modern build reads D2.ini as Windows does
 Source/Game/Main.cpp	934	CARBON	call MISC_GetValueFromD2Ini (GetPrivateProfile*, not in Win32Mac; Win32PosixKernel.h)
-Source/Game/Main.cpp	1037	CARBON	Mac: FOG_MacGetBlizzardSupportPath (MacShell.h); Win: SFILE_GetBlizzardAppDataPath
+Source/Game/Main.cpp	1037	CARBON	Mac: FOG_MacGetBlizzardSupportPath (MacShell.h); Win: GetBlizzardAppDataPath
 Source/Game/Main.cpp	1048	CARBON	Mac: FOpenResolveMacPath (Win32Mac Win32_Paths.cpp); Win: fopen
 Source/Game/Main.cpp	1065	CARBON	Mac: FOpenResolveMacPath (Win32Mac Win32_Paths.cpp); Win: fopen
 Source/Game/Main.cpp	1080	CARBON	Mac: MAC_GetSharedSupportPath, MACSEC_IsBlizzardSigned, MAC_SpawnProcess (MacShell); Win: D2FILE_VerifyFileSignature/CreateProcess

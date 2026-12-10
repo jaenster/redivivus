@@ -1583,7 +1583,7 @@
       "calledFunctions": [
         "SKILLS_CreateMissileSpiralGrid",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "MakeMissile"
       ],
@@ -1996,7 +1996,7 @@
         "SKILL_RemoveSkillCallback",
         "SKILLS_UpdateAllPassiveSkills",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2043,7 +2043,7 @@
         "SKILL_CheckMissileCollisionAtTarget",
         "UNITS_GetRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCooordinates",
         "CheckCollision_Vector"

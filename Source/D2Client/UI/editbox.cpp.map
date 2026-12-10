@@ -73,11 +73,11 @@
         "Draw",
         "D2GFX_DrawSolidRectExBySize",
         "SetAndReturnLastFont",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "DRAW_text0",
-        "STRING_GetWideStringLength",
+        "strlen",
         "DRAW_text",
-        "STRING_CopyWideString",
+        "strcpy",
         "D2WINFONT_WordWrapString",
         "FreeClientMemory"
       ],
@@ -109,8 +109,8 @@
       "calledFunctions": [
         "SetNumber",
         "sprintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "STRING_GetWideStringLength"
+        "win2Unicode",
+        "strlen"
       ],
       "usedTypes": [
         "EditBoxImplementation",
@@ -141,8 +141,8 @@
       "namespace": "D2Client::UI::Editbox::EditBoxImplementation",
       "calledFunctions": [
         "SetText",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "STRING_GetWideStringLength"
+        "win2Unicode",
+        "strlen"
       ],
       "usedTypes": [
         "EditBoxImplementation",
@@ -172,7 +172,7 @@
       "namespace": "D2Client::UI::Editbox::EditBoxImplementation",
       "calledFunctions": [
         "GetValue",
-        "STRING_GetWideStringLength",
+        "strlen",
         "WideCharToUTF8"
       ],
       "usedTypes": [
@@ -346,11 +346,11 @@
         "SetAndReturnLastFont",
         "D2WINFONT_WordWrapString",
         "FreeClientMemory",
-        "STRING_GetWideStringLength",
+        "strlen",
         "WideCharToUTF8",
         "sprintf",
         "memset",
-        "STRING_CopyCharToWCharWithSetMaxSize"
+        "win2Unicode"
       ],
       "usedTypes": [
         "D2TextLineStrc",
@@ -1208,7 +1208,7 @@
         "AllocClientMemory",
         "memset",
         "SetAndReturnLastFont",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "DRAW_text0"
       ],
       "usedTypes": [

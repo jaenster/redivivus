@@ -284,7 +284,7 @@
       "calledFunctions": [
         "SPRITECACHE_ReleaseHashEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GFX_UnlinkCacheEntry"
       ],
@@ -468,13 +468,13 @@
         "CELDATAHASH_AllocEntry",
         "LRUCACHE_GetOrAlloc",
         "memset",
-        "ARCHIVE_OpenD2FileWrap",
-        "ERRORMANAGER_FReadFile",
-        "ERRORMANAGER_FGetFileSize",
-        "ERRORMANAGER_FCloseFile",
+        "ArchiveOpenD2FileWrap",
+        "ErrorManagerFReadFile",
+        "ErrorManagerFGetFileSize",
+        "ErrorManagerFCloseFile",
         "CODEC_LoadPaletteFromFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -551,7 +551,7 @@
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
         "SPRITECACHE_GetFrameBlock",
-        "ASYNCDATA_GetResult",
+        "GetResult",
         "SPRITECACHE_FindFrameBlock"
       ],
       "usedTypes": [
@@ -586,12 +586,12 @@
         "SPRITECACHE_LoadAndCacheDC6",
         "AllocServerMemory",
         "memset",
-        "ASYNCDATA_GetResult",
+        "GetResult",
         "SPRITECACHE_FindOrLoad",
         "SPRITECACHE_LoadDC6",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -907,7 +907,7 @@
       "calledFunctions": [
         "SPRITECACHE_RemoveFromLRU",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -940,9 +940,9 @@
       "calledFunctions": [
         "SPRITECACHE_CountPendingLoads",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "ASYNCDATA_IsComplete"
+        "IsComplete"
       ],
       "usedTypes": [
         "D2CelCacheBlockStrc",
@@ -965,9 +965,9 @@
       "calledFunctions": [
         "SPRITECACHE_IsLoadPending",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "ASYNCDATA_IsComplete"
+        "IsComplete"
       ],
       "usedTypes": [
         "D2CelCacheBlockStrc",
@@ -1003,8 +1003,8 @@
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
         "SPRITECACHE_CancelPendingLoads",
-        "ASYNCDATA_IsComplete",
-        "ASYNCDATA_Free"
+        "IsComplete",
+        "Free"
       ],
       "usedTypes": [
         "D2AsyncData_Line0x128",
@@ -1027,7 +1027,7 @@
         "SPRITECACHE_Query",
         "SPRITECACHE_EvictOldest",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1101,7 +1101,7 @@
       "calledFunctions": [
         "SPRITECACHE_AllocateMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SPRITECACHE_RemoveFromLRU",
         "GetTickCount"
@@ -1137,7 +1137,7 @@
         "SPRITECACHE_FreeMemory",
         "SPRITECACHE_EvictEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1219,11 +1219,11 @@
         "CELCMP_GetDirectionFrameTableIndex",
         "SPRITECACHE_FindOrLoad",
         "SPRITECACHE_LoadDC6",
-        "STRUCT_AllocAsyncData_Line0x128",
-        "ASYNCDATA_GetReadSize",
+        "AllocAsyncDataLine0x128",
+        "GetReadSize",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1276,9 +1276,9 @@
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
         "SPRITECACHE_LoadFromArchive",
-        "STRUCT_AllocAsyncData_Line0x128",
+        "AllocAsyncDataLine0x128",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1358,7 +1358,7 @@
       "calledFunctions": [
         "SPRITECACHE_AllocEntry2",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SPRITECACHE_Query",
         "AllocServerMemory",
@@ -1405,9 +1405,9 @@
       "calledFunctions": [
         "GFX_InitCelDataCache",
         "GFX_InitGlobalCriticalSection",
-        "SFILE_GetGlobalPointer",
+        "GetGlobalPointer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CELDATAHASH_InitHashTable",
         "LRUCACHE_FreeAll",
@@ -1488,7 +1488,7 @@
         "SPRITECACHE_LoadCelFileAndCache",
         "GFX_AllocCacheEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SPRITECACHE_LoadAndCacheDC6",
         "SPRITECACHE_GetFrameBlock"
@@ -1546,7 +1546,7 @@
         "SPRITECACHE_FreeMemory",
         "GFX_AllocCacheEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1601,7 +1601,7 @@
         "SPRITECACHE_LoadDCCAndCache",
         "SPRITECACHE_LoadCelAndCache",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1659,7 +1659,7 @@
         "CELCMP_GetDC6BlockFromGfxData",
         "SPRITECACHE_LoadDCC",
         "GFXHASH_FindEntryByGfxData",
-        "ASYNCDATA_IsComplete",
+        "IsComplete",
         "CELCMP_GetPaletteShiftValue",
         "SPRITECACHE_LoadDC6",
         "SPRITECACHE_LoadDCCAndCache",
@@ -1712,7 +1712,7 @@
         "GFXHASH_FindEntryByGfxData",
         "CELCMP_GetPaletteShiftValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SPRITECACHE_LoadDC6",
         "SPRITECACHE_LoadCelAndCache"

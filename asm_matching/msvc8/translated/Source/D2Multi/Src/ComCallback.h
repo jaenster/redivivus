@@ -53,7 +53,7 @@ struct D2ChannelUserStrc {
     /* 0x86 */ uint8_t nCharClassId; // Character class ID passed to AllocCharSelectComponent; 7=unknown
     /* 0x87 */ uint8_t pad_0x87[3]; // Padding after nCharClassId
     /* 0x8A */ uint16_t nFlags; // Bits: 0x8=moderator, 0x4=squelch, 0x20=expansion, 0x1F00=level tier
-    /* 0x8C */ int nCharLevel; // Char level/progress (low short) from SAVEFILE_ReadEncodedInt14Bit(+4)
+    /* 0x8C */ int nCharLevel; // Char level/progress (low short) from ReadEncodedInt14Bit(+4)
     /* 0x90 */ uint32_t nStatusFlags; // Bits: 0x1=DND, 0x2=away, 0x8=channel op, 0x20=friend
     /* 0x94 */ bool bIsLadder; // Is a ladder character
     /* 0x95 */ uint8_t abCharProgress[7]; // [0]=act/diff byte pbFieldPtr[7], [1]=pbFieldPtr[8] (0xff normalized to 0); [2..6] padding before pComposite

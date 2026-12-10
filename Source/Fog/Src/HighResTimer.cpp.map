@@ -20,7 +20,7 @@
         "_time32",
         "GetTickCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -31,7 +31,7 @@
       "dh": "f7e3ddd3"
     },
     {
-      "name": "LOGMGR_GetHighResolutionTime",
+      "name": "LogMgrGetHighResolutionTime",
       "address": "00410a80",
       "lines": [
         {
@@ -41,7 +41,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LOGMGR_GetHighResolutionTime",
+        "LogMgrGetHighResolutionTime",
         "GetTickCount",
         "Atomic64Load",
         "_time32",

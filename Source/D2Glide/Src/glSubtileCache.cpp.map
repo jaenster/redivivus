@@ -17,7 +17,7 @@
         "GLSUBTILE_Initialize",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -166,7 +166,7 @@
       "calledFunctions": [
         "GLSUBTILE_RemoveNodeByIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GLSUBTILE_RemoveNodeFromHead"
       ],
@@ -201,7 +201,7 @@
       "calledFunctions": [
         "GLSUBTILE_AllocateNode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -232,7 +232,7 @@
         "GLSUBTILE_RemoveNodeByIndex",
         "GLSUBTILE_AppendNodeToTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

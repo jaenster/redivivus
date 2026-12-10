@@ -20,7 +20,7 @@
       "dh": "3eb3c17d"
     },
     {
-      "name": "DecodeCpuModelName",
+      "name": "sDecodeCpuModelName",
       "address": "0040e300",
       "lines": [
         {
@@ -30,7 +30,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "DecodeCpuModelName"
+        "sDecodeCpuModelName"
       ],
       "usedTypes": [
         "int32_t",
@@ -185,7 +185,7 @@
         "DetectCpuVendor",
         "GetCpuVersionInfo",
         "GetCpuBrandId",
-        "DecodeCpuModelName",
+        "sDecodeCpuModelName",
         "LOGFILE_WriteStringToFile",
         "BenchmarkCpuSpeed",
         "__security_check_cookie"
@@ -196,7 +196,7 @@
       "dh": "e8b153bf"
     },
     {
-      "name": "GetLoggerState_Stub",
+      "name": "GetLoggerStateStub",
       "address": "0040eb10",
       "lines": [
         {
@@ -206,12 +206,12 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "GetLoggerState_Stub"
+        "GetLoggerStateStub"
       ],
       "dh": "7aa43a1d"
     },
     {
-      "name": "ReturnParam2_Stub",
+      "name": "ReturnParam2Stub",
       "address": "0040eb20",
       "lines": [
         {
@@ -221,7 +221,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "ReturnParam2_Stub"
+        "ReturnParam2Stub"
       ],
       "dh": "4201b340",
       "paramStorage": [
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "name": "LOGMANAGER_UnwindDestructor_NoOp",
+      "name": "UnwindDestructorNoOp",
       "address": "0040eb30",
       "lines": [
         {
@@ -246,12 +246,12 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LOGMANAGER_UnwindDestructor_NoOp"
+        "UnwindDestructorNoOp"
       ],
       "dh": "aebba282"
     },
     {
-      "name": "Unreferenced_0040eb40",
+      "name": "Unknown1",
       "address": "0040eb40",
       "lines": [
         {
@@ -261,7 +261,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "Unreferenced_0040eb40"
+        "Unknown1"
       ],
       "dh": "97761594",
       "paramStorage": [
@@ -449,7 +449,7 @@
         "fclose",
         "SStrLen",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "OpenLogFileWithTimestamp",
         "WriteLogFileHeader",
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder",
+      "name": "FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder",
       "address": "0040f000",
       "lines": [
         {
@@ -484,9 +484,9 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder",
+        "FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder",
         "SStrCopy",
-        "SFILE_EnsurePathEndsWithBackslash",
+        "EnsurePathEndsWithBackslash",
         "SStrPack",
         "SafeCreateDirectoryTree",
         "__security_check_cookie"
@@ -527,7 +527,7 @@
         "SStrPack",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -624,7 +624,7 @@
       ]
     },
     {
-      "name": "ComputeAbsoluteFromRelative",
+      "name": "CalcAbsoluteFromRelative",
       "address": "0040f4f0",
       "lines": [
         {
@@ -634,7 +634,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "ComputeAbsoluteFromRelative"
+        "CalcAbsoluteFromRelative"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -654,7 +654,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0040f520",
+      "name": "TSLinkNext",
       "address": "0040f520",
       "lines": [
         {
@@ -664,7 +664,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "Unreferenced_0040f520"
+        "TSLinkNext"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -678,7 +678,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0040f530",
+      "name": "LinkedListUnlinkSelf",
       "address": "0040f530",
       "lines": [
         {
@@ -688,7 +688,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0040f530"
+        "LinkedListUnlinkSelf"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -702,7 +702,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0040f580",
+      "name": "TSListInitTerminator",
       "address": "0040f580",
       "lines": [
         {
@@ -712,7 +712,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "Unreferenced_0040f580"
+        "TSListInitTerminator"
       ],
       "usedTypes": [
         "StormLinkedListStrc",
@@ -727,7 +727,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_SetLogFilePathWithoutDateAndExtension2",
+      "name": "FileToolsSetLogFilePathWithoutDateAndExtension2",
       "address": "0040f5a0",
       "lines": [
         {
@@ -737,8 +737,8 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "FILETOOLS_SetLogFilePathWithoutDateAndExtension2",
-        "FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder",
+        "FileToolsSetLogFilePathWithoutDateAndExtension2",
+        "FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder",
         "SStrPrintf",
         "__security_check_cookie"
       ],
@@ -839,7 +839,7 @@
       "calledFunctions": [
         "LogToFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrLen",
         "FindOrOpenLogFileSlot",
@@ -862,7 +862,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0040f810",
+      "name": "TSLinkConstruct",
       "address": "0040f810",
       "lines": [
         {
@@ -872,7 +872,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "Unreferenced_0040f810"
+        "TSLinkConstruct"
       ],
       "usedTypes": [
         "uint32_t"
@@ -943,7 +943,7 @@
       "calledFunctions": [
         "ExitOrCrashCleanup",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetTickCount",
         "fclose"
@@ -978,7 +978,7 @@
         "DeleteOldLogFiles",
         "GetTickCount",
         "ExitOrCrashCleanup",
-        "FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder",
+        "FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder",
         "SStrPrintf",
         "DeleteOldLogFile",
         "__security_check_cookie"
@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "name": "LOGMANAGER_LogWriterThreadProc",
+      "name": "LogWriterThreadProc",
       "address": "004101c0",
       "lines": [
         {
@@ -1402,7 +1402,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LOGMANAGER_LogWriterThreadProc",
+        "LogWriterThreadProc",
         "GetTickCount",
         "LogToFile",
         "WriteHexDumpLogEntry",
@@ -1504,7 +1504,7 @@
       "calledFunctions": [
         "LOGFILE_WriteStringToFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "EnqueueFormattedLogMessage"
       ],
@@ -1526,7 +1526,7 @@
       "calledFunctions": [
         "LOGMANAGER_TraceToModuleLog",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "EnqueueFormattedLogMessage"
       ],
@@ -1548,7 +1548,7 @@
       "calledFunctions": [
         "LogWithCategory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "EnqueueFormattedLogMessage"
       ],
@@ -1570,7 +1570,7 @@
       "calledFunctions": [
         "LogSimple",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "EnqueueFormattedLogMessage"
       ],
@@ -1592,7 +1592,7 @@
       "calledFunctions": [
         "LogWithCategoryVarArgs",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "EnqueueFormattedLogMessage"
       ],
@@ -1602,7 +1602,7 @@
       "dh": "9e987a3d"
     },
     {
-      "name": "LOGMGR_GetTime32",
+      "name": "LogMgrGetTime32",
       "address": "00410790",
       "lines": [
         {
@@ -1613,7 +1613,7 @@
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
         "_time32",
-        "LOGMGR_GetTime32"
+        "LogMgrGetTime32"
       ],
       "usedTypes": [
         "__time32_t"
@@ -1627,7 +1627,7 @@
       ]
     },
     {
-      "name": "LOGMGR_DeleteHighResTimerLock",
+      "name": "LogMgrDeleteHighResTimerLock",
       "address": "004107a0",
       "lines": [
         {
@@ -1637,7 +1637,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LOGMGR_DeleteHighResTimerLock"
+        "LogMgrDeleteHighResTimerLock"
       ],
       "dh": "c267d746"
     },
@@ -1764,7 +1764,7 @@
       "dh": "e8d20702"
     },
     {
-      "name": "LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740",
+      "name": "UnwindDestructorNoOp2",
       "address": "00413740",
       "lines": [
         {
@@ -1774,12 +1774,12 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LOGMANAGER_UnwindDestructor_NoOp_Unref_00413740"
+        "UnwindDestructorNoOp2"
       ],
       "dh": "60c4157d"
     },
     {
-      "name": "LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750",
+      "name": "UnwindDestructorNoOp3",
       "address": "00416750",
       "lines": [
         {
@@ -1789,12 +1789,12 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LOGMANAGER_UnwindDestructor_NoOp_Unref_00416750"
+        "UnwindDestructorNoOp3"
       ],
       "dh": "b6f970b6"
     },
     {
-      "name": "LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760",
+      "name": "UnwindDestructorNoOp4",
       "address": "00416760",
       "lines": [
         {
@@ -1804,7 +1804,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "LOGMANAGER_UnwindDestructor_NoOp_Unref_00416760"
+        "UnwindDestructorNoOp4"
       ],
       "dh": "da8b8945"
     },
@@ -1820,7 +1820,7 @@
       "namespace": ""
     },
     {
-      "name": "StaticInit_gLogMessageQueueCS",
+      "name": "StaticInitGLogMessageQueueCS",
       "address": "006ca700",
       "lines": [
         {
@@ -1830,13 +1830,13 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "StaticInit_gLogMessageQueueCS",
+        "StaticInitGLogMessageQueueCS",
         "atexit"
       ],
       "dh": "e874f2c1"
     },
     {
-      "name": "StaticInit_gLogFileCS",
+      "name": "StaticInitGLogFileCS",
       "address": "006ca720",
       "lines": [
         {
@@ -1846,7 +1846,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "StaticInit_gLogFileCS",
+        "StaticInitGLogFileCS",
         "atexit"
       ],
       "dh": "2bb52838"
@@ -1863,7 +1863,7 @@
       "namespace": ""
     },
     {
-      "name": "StaticFini_gLogMessageQueueCS",
+      "name": "StaticFiniGLogMessageQueueCS",
       "address": "006cb070",
       "lines": [
         {
@@ -1873,12 +1873,12 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "StaticFini_gLogMessageQueueCS"
+        "StaticFiniGLogMessageQueueCS"
       ],
       "dh": "370f926e"
     },
     {
-      "name": "StaticFini_gLogFileCS",
+      "name": "StaticFiniGLogFileCS",
       "address": "006cb080",
       "lines": [
         {
@@ -1888,7 +1888,7 @@
       ],
       "namespace": "Fog::Src::LogManager",
       "calledFunctions": [
-        "StaticFini_gLogFileCS"
+        "StaticFiniGLogFileCS"
       ],
       "dh": "a821afb9"
     },
@@ -1992,7 +1992,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?LOGMANAGER_LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z",
+      "name": "_ehhandler$?LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z",
       "address": "006c9e38",
       "lines": [
         {

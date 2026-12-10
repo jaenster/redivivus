@@ -358,7 +358,7 @@
         "ITEM_SelectRandomItemClassByType",
         "TXT_Items_GetSize",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RANDOM_RandomNumberSelector",
         "TXT_ItemTypes_CheckEquivalence",
@@ -683,7 +683,7 @@
         "AllocServerMemory",
         "GetCopyInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "STATSEX_GetCurrentStat"
       ],
@@ -798,7 +798,7 @@
         "STATSEX_GetCurrentStat",
         "ChangeGoldForPlayer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1351,7 +1351,7 @@
         "Q27_IsClassicGameCompleted",
         "CheckFlagWithMask",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Items_GetLine",
         "CheckItemFlag",

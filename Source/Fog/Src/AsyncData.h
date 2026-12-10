@@ -52,17 +52,17 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncDataSlotStrc {
 #ifndef D2_DEFINED_D2AsyncData_Line0x128
 #define D2_DEFINED_D2AsyncData_Line0x128
 D2_PACKED_BEGIN struct __attribute__((packed)) D2AsyncData_Line0x128 {
-    /* 0x00 */ struct D2MPQFileStrc * pFile; // open MPQ file handle (set by ARCHIVE_OpenD2FileWrap, read as struct D2MPQFileStrc* for seek/read/close)
+    /* 0x00 */ struct D2MPQFileStrc * pFile; // open MPQ file handle (set by ArchiveOpenD2FileWrap, read as struct D2MPQFileStrc* for seek/read/close)
     /* 0x04 */ struct D2PoolManagerStrc * pMemory;
     /* 0x08 */ _OVERLAPPED tOverlapped; // Offset = file position, hEvent = slot event (0040a77d/0040a787)
     /* 0x1C */ D2AsyncDataCallbackStrc tCallback; // copy of the caller's completion block
     /* 0x38 */ struct D2AsyncDataSlotStrc * pSlot;
-    /* 0x3C */ void * pReadBuffer; // result/read buffer; ASYNCDATA_GetResult returns this. Also the key SetRequestPriorityByBuffer matches against each Storm request's buffer base (request +0x24, IssueRequest)
+    /* 0x3C */ void * pReadBuffer; // result/read buffer; GetResult returns this. Also the key SetRequestPriorityByBuffer matches against each Storm request's buffer base (request +0x24, IssueRequest)
     /* 0x40 */ uint32_t nReadSize;
-    /* 0x44 */ int nPriority; // Storm read priority, always <= 0 here (ASYNCDATA_SetPriority halts on > 0, 0040a88d); ASYNCDATA_WaitForCompletion passes 1 directly to SetRequestPriorityByBuffer to mark the reads urgent.
+    /* 0x44 */ int nPriority; // Storm read priority, always <= 0 here (SetPriority halts on > 0, 0040a88d); WaitForCompletion passes 1 directly to SetRequestPriorityByBuffer to mark the reads urgent.
     /* 0x48 */ int nFlags;
-    /* 0x4C */ int nPriorityBeforeDefer; // nPriority saved when ASYNCDATA_SetPriority defers a change (0040a8b3); ASYNCDATA_DeferPriorityUpdates re-applies nPriority on flush only if it differs (0040a933)
-    /* 0x50 */ struct D2AsyncData_Line0x128 * pNextDeferred; // Next entry in the gpAsyncDataDeferredList list of deferred requests (nFlags & 8): pushed at 0040a8c1, unlinked by ASYNCDATA_Free (0040ab58), walked at 0040a936
+    /* 0x4C */ int nPriorityBeforeDefer; // nPriority saved when SetPriority defers a change (0040a8b3); DeferPriorityUpdates re-applies nPriority on flush only if it differs (0040a933)
+    /* 0x50 */ struct D2AsyncData_Line0x128 * pNextDeferred; // Next entry in the gpAsyncDataDeferredList list of deferred requests (nFlags & 8): pushed at 0040a8c1, unlinked by Free (0040ab58), walked at 0040a936
 }; D2_PACKED_END
 
 #endif // D2_DEFINED_D2AsyncData_Line0x128
@@ -70,35 +70,35 @@ namespace Fog::Src::AsyncData {
 
 // Function declarations
 // Registers: nEnable in ECX; nReserved (EDX) is 0 at the only call site and not read.
-void __fastcall STRUCT_AllocAsyncData(int32_t nEnable, int32_t nReserved);
-void __stdcall STRUCT_FreeAsyncData();
-struct D2AsyncData_Line0x128 * __fastcall STRUCT_AllocAsyncData_Line0x128(struct D2PoolManagerStrc * pMemory, char * szText1, int32_t bAsync, uint32_t nFileOffset, uint32_t nReadSize, void * pReadBuffer, struct D2AsyncDataCallbackStrc * pCallback, int nPriority, char * szText2, int32_t nLine);
-uint32_t __fastcall ASYNCDATA_IsComplete(struct D2AsyncData_Line0x128 * pAsyncData);
-void * __fastcall ASYNCDATA_GetResult(struct D2AsyncData_Line0x128 * pAsyncData);
-// Returns pAsyncData->nReadSize (+0x40; set by STRUCT_AllocAsyncData_Line0x128 and by the completion copy); halts on a bad tag.
+void __fastcall AllocAsyncData(int32_t nEnable, int32_t nReserved);
+void __stdcall FreeAsyncData();
+struct D2AsyncData_Line0x128 * __fastcall AllocAsyncDataLine0x128(struct D2PoolManagerStrc * pMemory, char * szText1, int32_t bAsync, uint32_t nFileOffset, uint32_t nReadSize, void * pReadBuffer, struct D2AsyncDataCallbackStrc * pCallback, int nPriority, char * szText2, int32_t nLine);
+uint32_t __fastcall IsComplete(struct D2AsyncData_Line0x128 * pAsyncData);
+void * __fastcall GetResult(struct D2AsyncData_Line0x128 * pAsyncData);
+// Returns pAsyncData->nReadSize (+0x40; set by AllocAsyncDataLine0x128 and by the completion copy); halts on a bad tag.
 // The SOUNDHDR callers add the result to their loaded-byte counters.
-uint32_t __fastcall ASYNCDATA_GetReadSize(struct D2AsyncData_Line0x128 * pAsyncData);
-void __fastcall ASYNCDATA_Free(struct D2AsyncData_Line0x128 * pAsyncData);
+uint32_t __fastcall GetReadSize(struct D2AsyncData_Line0x128 * pAsyncData);
+void __fastcall Free(struct D2AsyncData_Line0x128 * pAsyncData);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-void __fastcall ASYNCDATA_CancelAndCleanup(struct D2AsyncData_Line0x128 * pAsyncData);
-struct D2AsyncDataSlotStrc * __stdcall ASYNCDATA_AllocSlot();
+void __fastcall CancelAndCleanup(struct D2AsyncData_Line0x128 * pAsyncData);
+struct D2AsyncDataSlotStrc * __stdcall AllocSlot();
 // Sets pAsyncData->nPriority (+0x44). Halts (AsyncData.cpp lines 0x1da/0x1db/0x1dc) on NULL, a bad 0x41737960 tag in nFlags, or nPriority > 0.
 // While gnAsyncDataPriorityDeferDepth > 0 the change is queued: the first time it saves the old value in nPriorityBeforeDefer, sets nFlags |= 8 and pushes the entry on
 // gpAsyncDataDeferredList (later calls only raise nPriority). Otherwise, if the value changes, it calls SetRequestPriorityByBuffer(pReadBuffer, nPriority).
-// Entry proven by asm: aligned start after ASYNCDATA_IsComplete's RET, ECX/EDX validated before use; no static callers.
-void __fastcall ASYNCDATA_SetPriority(struct D2AsyncData_Line0x128 * pAsyncData, int nPriority);
-// Shared halt tail of ASYNCDATA_SetPriority: ERROR_UnrecoverableInternalError_Halt("", GetInstructionPointer(), nLine) then exit(-1). nLine is the word the caller pushed last (AsyncData.cpp line 0x1da/0x1db/0x1dc).
+// Entry proven by asm: aligned start after IsComplete's RET, ECX/EDX validated before use; no static callers.
+void __fastcall SetPriority(struct D2AsyncData_Line0x128 * pAsyncData, int nPriority);
+// Shared halt tail of SetPriority: UnrecoverableInternalErrorHalt("", GetInstructionPointer(), nLine) then exit(-1). nLine is the word the caller pushed last (AsyncData.cpp line 0x1da/0x1db/0x1dc).
 // Split out because the NULL path reaches it at ESP-4 but the other two after PUSH ESI at ESP-8; the two JMPs carry CALL_RETURN and nLine sits at Stack[0x0] (no return address). 1.14d: 0040a859
 void ASYNCDATA_HaltSetPriorityAtLine(int nLine);
 // bDefer != 0: increments gnAsyncDataPriorityDeferDepth. bDefer == 0: halts if the depth is not > 0 (AsyncData.cpp line 0x211), decrements it, and at 0 walks
 // gpAsyncDataDeferredList: re-applies nPriority through SetRequestPriorityByBuffer when it differs from nPriorityBeforeDefer, clears nFlags bit 8,
 // nPriorityBeforeDefer and pNextDeferred, then empties the list.
-// Entry proven by asm: starts right after ASYNCDATA_SetPriority's RET, own prologue PUSH EBX; no static callers.
-void __fastcall ASYNCDATA_DeferPriorityUpdates(BOOL bDefer);
-void __fastcall ASYNCDATA_WaitForCompletion(struct D2AsyncData_Line0x128 * pAsyncData);
+// Entry proven by asm: starts right after SetPriority's RET, own prologue PUSH EBX; no static callers.
+void __fastcall DeferPriorityUpdates(BOOL bDefer);
+void __fastcall WaitForCompletion(struct D2AsyncData_Line0x128 * pAsyncData);
 // __thiscall shape (ECX=this, RET 8). Frees the old buffer at +0x3c then stores [EBP+8]->+0x3c (pReadBuffer, void*) and [EBP+0xc]->+0x40 (nReadSize, size_t).
-void __thiscall ASYNCDATA_SetResult(struct D2AsyncData_Line0x128 * pAsyncData, void * pNewBuffer, uint32_t nNewSize);
+void __thiscall SetResult(struct D2AsyncData_Line0x128 * pAsyncData, void * pNewBuffer, uint32_t nNewSize);
 #endif // D2_MODULE_Fog
 
 } // namespace Fog::Src::AsyncData

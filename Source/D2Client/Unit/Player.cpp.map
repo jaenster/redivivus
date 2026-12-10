@@ -370,7 +370,7 @@
       "calledFunctions": [
         "CLIENT_PlayIndexedUnitSound",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UNITSND_PlayPlayerSound"
       ],
@@ -528,7 +528,7 @@
         "UNITS_GetRoom",
         "DRLGROOM_IsRoomInTown",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PATH_SetTargetUnitAndCalculate",
         "PATH_SetTargetAndCalculate",
@@ -686,7 +686,7 @@
         "UNITS_FindClientSideUnit",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPlayerUnit_UI",
         "UNIT_GetUnitState",
@@ -843,7 +843,7 @@
         "CLIENT_MovePlayerToPosition",
         "PLAYER_ExecuteModeBasedAction",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1547,7 +1547,7 @@
         "UNITS_GetRoom",
         "PATH_GetCollisionMaskAt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetDirection",
         "SetDirectionAndNewDirection",

@@ -16,7 +16,7 @@
       "calledFunctions": [
         "ClientAppModeQueue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -44,7 +44,7 @@
       "calledFunctions": [
         "CLIENTMODE_GetCurrentAppMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -490,7 +490,7 @@
       "namespace": "D2Client::ClientModeInGame",
       "calledFunctions": [
         "fAPPMODE_client_ReturnAppMode",
-        "InitializeMemoryManagers",
+        "InitMemoryManagers",
         "SetPoolIdForMemoryManager",
         "LoadDataForGameAndSetupServer",
         "CLIENT_LoadLNG",
@@ -498,15 +498,15 @@
         "INIT_SetWndProcBGlobalPointer",
         "D2CheckExpansionGame",
         "ReturnZero",
-        "TABLES_LoadStrings",
-        "TABLES_GetLangAbbreviation",
+        "TablesLoadStrings",
+        "TablesGetLangAbbreviation",
         "TXT_InitTxtFiles",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeInGameGFX",
         "FreeTables",
-        "STRINGTABLE_FreeStringTables",
+        "StringTableFreeStringTables",
         "FreeLanguage",
         "D2ProfileDump",
         "FreeQServer"

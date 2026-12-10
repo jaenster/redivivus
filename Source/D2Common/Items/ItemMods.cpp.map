@@ -27,7 +27,7 @@
       "calledFunctions": [
         "TXT_magixaffixes_GetModEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -61,7 +61,7 @@
       "calledFunctions": [
         "TXT_UniqueItems_GetModEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -92,7 +92,7 @@
       "calledFunctions": [
         "ITEMMOD_GetMaxLevelAtIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -132,7 +132,7 @@
         "TXT_magixaffixes_GetModEntry",
         "ITEMMOD_GetMaxLevelAtIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -484,7 +484,7 @@
       "calledFunctions": [
         "ITEMMODS_UnpackSkillTab",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -560,7 +560,7 @@
         "STATLIST_AttachStatListToUnit",
         "SetState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -700,7 +700,7 @@
         "STATLIST_GetBaseStatValue",
         "STATLIST_AddStatValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -769,7 +769,7 @@
         "ITEMMOD_ScaleValueForStatType",
         "ITEMMOD_GetOrCreateStatList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "STATLIST_GetBaseStatValue",
         "STATLIST_AddStatValue"
@@ -839,7 +839,7 @@
         "STATLIST_GetBaseStatValue",
         "STATLIST_AddStatValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1020,7 +1020,7 @@
       "calledFunctions": [
         "ITEMMOD_ApplySocketCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_EditItemData_eItemFlag",
         "ITEM_SetSocketCount"
@@ -1268,7 +1268,7 @@
         "RANDOM_RandomNumberSelector",
         "PropertyFunc_SimpleStat",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1338,7 +1338,7 @@
         "RANDOM_RandomNumberSelector",
         "PropertyFunc_SimpleStat",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1410,7 +1410,7 @@
         "PropertyFunc_SimpleStat",
         "ITEM_GetTxtItemTypes_throwable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1483,7 +1483,7 @@
         "PropertyFunc_SimpleStat",
         "ITEM_GetTxtItemTypes_throwable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1557,7 +1557,7 @@
         "PropertyFunc_SimpleStat",
         "ITEM_GetTxtItemTypes_throwable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1756,7 +1756,7 @@
         "ITEMMOD_GetOrCreateStatList",
         "D2AddStatToStatsListEx",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1826,7 +1826,7 @@
         "ITEM_GetTxtItemTypes_throwable",
         "ITEMMOD_GetOrCreateStatList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "STATLIST_GetBaseStatValue",
         "STATLIST_AddStatValue"
@@ -1897,7 +1897,7 @@
         "STATLIST_GetBaseStatValue",
         "STATLIST_AddStatValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2294,7 +2294,7 @@
       "calledFunctions": [
         "ITEMMOD_ApplyEtherealBonus",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_EditItemData_eItemFlag",
         "ITEMS_IsA",
@@ -4452,7 +4452,7 @@
         "ITEMMOD_ApplyPropertyToUnitStats",
         "ITEM_GetItemData_wItemVersion",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

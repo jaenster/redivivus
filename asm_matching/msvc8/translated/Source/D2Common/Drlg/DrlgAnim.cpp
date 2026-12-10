@@ -196,7 +196,7 @@ static __declspec(noinline) void __fastcall DRLGANIM_AllocAnimatedTiles(D2RoomEx
         // original its /GS cookie and its 0xc8 frame.
         char szMessage[100] = {0};
         if (!(nEntryIndex < nFrames)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
           exit(-1);
         }
 
@@ -214,7 +214,7 @@ static __declspec(noinline) void __fastcall DRLGANIM_AllocAnimatedTiles(D2RoomEx
           }
 
           if (!(nEntry < nFrames)) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcb);
             exit(-1);
           }
 

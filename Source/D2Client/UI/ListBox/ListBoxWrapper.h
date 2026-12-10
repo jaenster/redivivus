@@ -163,7 +163,7 @@ struct ListBoxImplementation;
 #ifndef D2_DEFINED_D2ListBoxItemStrc
 #define D2_DEFINED_D2ListBoxItemStrc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ListBoxItemStrc {
-    /* 0x0000 */ uint16_t wszText[6][1024]; // 6 columns of 0x400 WCHAR. WSTRING_PutWideCharIntoBuffer(row, src, 0x3ff) then a NUL word at index 0x3ff (LISTBOX_AddItem @004be500).
+    /* 0x0000 */ uint16_t wszText[6][1024]; // 6 columns of 0x400 WCHAR. strncpy(row, src, 0x3ff) then a NUL word at index 0x3ff (LISTBOX_AddItem @004be500).
     /* 0x3000 */ uint16_t field_0x3000; // not observed in any access
     /* 0x3002 */ uint32_t dwItemData; // 004be525 MOV [i*0x300e+0x300a+this]
     /* 0x3006 */ uint32_t dwValue; // 004be6d9/004be6f0 MOV [(i+1)*0x300e+this] - dwValue, or the list default when bUseDefaultValue

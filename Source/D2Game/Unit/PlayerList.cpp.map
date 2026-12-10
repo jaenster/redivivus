@@ -426,7 +426,7 @@
       "calledFunctions": [
         "PARTY_BroadcastPlayerToAllUnits",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IterateAllUnits"
       ],

@@ -16,7 +16,7 @@
       "calledFunctions": [
         "MakeRandomShrine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CreateUnit",
         "RANDOM_RandomNumberSelector",
@@ -75,7 +75,7 @@
         "GetActNoFromLevelNumber",
         "GetObjectControlSeed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CreateUnit"
       ],
@@ -186,7 +186,7 @@
         "OBJECT_CreateTombPortal",
         "A2Q6_GetNextFalseTombPortalClassIdForGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CreateUnit"
       ],
@@ -238,7 +238,7 @@
       "calledFunctions": [
         "SERVER_InitUnitObject",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -352,7 +352,7 @@
         "AllocTimer",
         "SetTimerArg",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -408,7 +408,7 @@
         "OBJECT_SelectRandomShrineType",
         "GetShrinesRng",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetObjectControlSeed",
         "TXT_Shrines_GetLine"
@@ -957,7 +957,7 @@
         "GetActNoFromLevelNumber",
         "GetTownLevelIdFromActNo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "BlockCollisionPath",
         "SetEvent"
@@ -1105,7 +1105,7 @@
         "CheckCollision_Vector",
         "CreateUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1157,7 +1157,7 @@
         "DRLGROOM_GetRoomCoordinates",
         "RANDOM_RandomNumberSelector",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckCollision_Vector",
         "CreateUnit"
@@ -1258,7 +1258,7 @@
         "RANDOM_RandomNumberSelector",
         "SEED_RollRange",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CheckCollision_Vector",
         "CreateUnit"
@@ -1328,7 +1328,7 @@
         "GetObjectControlSeed",
         "ROOM_CheckSpawnCollision",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ROOM_CheckSpawnCollisionSimple"
       ],
@@ -1385,7 +1385,7 @@
         "GetObjectControlSeed",
         "GetCoords",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CreateUnit"
       ],
@@ -1427,7 +1427,7 @@
         "DRLGROOM_GetRoomCoordinates",
         "ROOM_CheckSpawnCollision",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CreateUnit",
         "OBJECTS_SpawnFliesOnCorpse"
@@ -1482,7 +1482,7 @@
       "calledFunctions": [
         "Objects_PopulateFn3",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Objects_GetLine",
         "DRLGROOM_GetRoomCoordinates",
@@ -1537,7 +1537,7 @@
       "calledFunctions": [
         "Objects_PopulateFn9_TrappedSoul",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Objects_GetLine",
         "DRLGROOM_GetRoomCoordinates",
@@ -1640,7 +1640,7 @@
         "GetLevelIdFromPopulatedRoom",
         "OBJECTRGN_CheckPoints2Capacity",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_Objects_GetLine",
         "DRLGROOM_GetRoomCoordinates",
@@ -1702,7 +1702,7 @@
         "Objects_PopulateFn4",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetObjectControlSeed",
         "DRLGROOM_GetRoomCoordinates",
@@ -1761,7 +1761,7 @@
         "Objects_PopulateFn5_Crate",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetObjectControlSeed",
         "DRLGROOM_GetRoomCoordinates",
@@ -1858,7 +1858,7 @@
         "GetObjectControlSeed",
         "ROOM_CheckSpawnCollisionSimple",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CreateUnit"
       ],
@@ -1942,7 +1942,7 @@
         "TXT_Objects_GetLine",
         "ROOM_CheckSpawnCollision",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CreateUnit"
       ],
@@ -2150,7 +2150,7 @@
         "DRLGROOM_GetLevelIdFromRoom",
         "TXT_Levels_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "OBJECT_PopulateRoomSpecialObjects",
         "GetLevelIdFromPopulatedRoom",
@@ -2197,7 +2197,7 @@
         "GetLevelIdFromPopulatedRoom",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2240,7 +2240,7 @@
         "GetObjectControlSeed",
         "TXT_Objects_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -95,7 +95,7 @@
       "calledFunctions": [
         "FASTCMP_ConvertDCCWithPaletteRemap",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory",
         "FASTCMP_CompressToRLE",
@@ -889,7 +889,7 @@
         "FASTCMP_DecompressRLEWithBlend3AndClip",
         "FASTCMP_DecompressRLEWithBlend3",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1014,7 +1014,7 @@
       "calledFunctions": [
         "FASTCMP_DecompressRLEWithAlpha",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -1081,7 +1081,7 @@
       "calledFunctions": [
         "FASTCMP_DecompressRLEWithPaletteConversion",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FASTCMP_CompressToRLE",
         "AllocClientMemory",

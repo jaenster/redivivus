@@ -16,7 +16,7 @@
       "calledFunctions": [
         "CompileTxt",
         "TXT_AllocTxt_overlay",
-        "STRUCT_CreateTxtLinkStrc"
+        "CreateTxtLinkStrc"
       ],
       "usedTypes": [
         "D2BinFieldInputStrc",
@@ -42,7 +42,7 @@
       "namespace": "D2Common::DATATBLS::OverlayTbls",
       "calledFunctions": [
         "OVERLAYTBLS_FreeOverlayTables",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "UnloadBin"
       ],
       "dh": "89d25e19"

@@ -136,7 +136,7 @@
         "QSERVER_GetActFromFirstActiveGame",
         "QSERVER_GetFirstActiveGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "LeaveCriticalSectionLastGameServer"
       ],
@@ -167,7 +167,7 @@
         "QSERVER_CountMonstersInFirstActiveGame",
         "QSERVER_GetFirstActiveGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetNextUnit",
         "LeaveCriticalSectionLastGameServer"
@@ -191,7 +191,7 @@
         "QSERVER_FindRoomInFirstActiveGame",
         "QSERVER_GetFirstActiveGame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindRoomBySubtileCoordinates",
         "LeaveCriticalSectionLastGameServer"

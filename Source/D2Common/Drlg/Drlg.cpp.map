@@ -397,7 +397,7 @@
         "DRLGLEVEL_AdjustRoomCoordinates",
         "GetMinAndMaxCoordinatesFromLevel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -427,7 +427,7 @@
         "GetRoomOfCoord",
         "AreXYInsideCoordinates",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -778,7 +778,7 @@
       "calledFunctions": [
         "DRLGACTMISC_CheckFlag0x1",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -809,7 +809,7 @@
         "TILEPROJECT_LookupTilesInAllProjects",
         "DRLGROOMTILE_FillTileData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -192,7 +192,7 @@ struct SGAMEDATA : public TSHashObject<SGAMEDATA, HASHKEY_NONE> {
     /* 0x1DB8 */ int32_t bUpdateStatsTick; // Tick timestamp for stat update timing
     /* 0x1DBC */ int dwStatsTick;
     /* 0x1DC0 */ int dwLastUpdateTick;
-    /* 0x1DC4 */ uint32_t dwLastActivityTime; // LOGMGR_GetHighResolutionTime seconds of the last accepted client packet (0054d7ce); set at game creation, clamped to >=2 (1 is the force-close sentinel). TASK_GameTickCallback closes the game (0xB0 to every client) when it is 1 or more than 0x708 s old. Was dwThreadPriority.
+    /* 0x1DC4 */ uint32_t dwLastActivityTime; // LogMgrGetHighResolutionTime seconds of the last accepted client packet (0054d7ce); set at game creation, clamped to >=2 (1 is the force-close sentinel). TASK_GameTickCallback closes the game (0xB0 to every client) when it is 1 or more than 0x708 s old. Was dwThreadPriority.
     /* 0x1DC8 */ int dwUpdateTick;
     /* 0x1DCC */ int pQServerHashLink; // QServer game token hash chain next pointer (TSHashTable intrusive link)
     /* 0x1DD0 */ int dwUnknown;

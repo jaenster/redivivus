@@ -54,7 +54,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006cca50	9	9	.rdata	Game	s_v_d__02d_006cca50			strlit	use	string	MATCH		-1	0	9	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cca5c	9	9	.rdata	Game	s_d2server_006cca5c			strlit	use	string	MATCH		-1	0	9	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cca68	3	3	.rdata	Fog	gszSFileCurrentDirPrefix			strlit	use	char[3]	MATCH		-1	0	3	typed string, 2 code and 0 data uses in the original; 2 of 2 uses agree
-006cca6c	16	16	.rdata	Fog	GUID_006cca6c	?GUID_006cca6c@?1??PATH_GetKnownFolderPath@Application@Engine@Fog@@YG_NPADH@Z@4U_GUID@@A	Source/Fog/Engine/Application	data	name	GUID	MATCH		-1	0	16	
+006cca6c	16	16	.rdata	Fog	GUID_006cca6c	?GUID_006cca6c@?1??PathGetKnownFolderPath@Application@Engine@Fog@@YG_NPADH@Z@4U_GUID@@A	Source/Fog/Engine/Application	data	name	GUID	MATCH		-1	0	16	
 006cca7c	21	21	.rdata	Fog	s_SHGetKnownFolderPath_006cca7c			strlit	use	string	MATCH		-1	0	21	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cca94	12	12	.rdata	Fog	s_Shell32_dll_006cca94			strlit	use	string	MATCH		-1	0	12	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006ccaa0	12	12	.rdata	Fog	s_InstallPath_006ccaa0			strlit	use	string	MATCH		-1	0	12	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
@@ -193,7 +193,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006cd424	23	23	.rdata	Fog	s_total_physical_______s_006cd424			strlit	use	string	MATCH		-1	0	23	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cd43c	22	22	.rdata	Fog	s_ERROR__Out_of_memory__006cd43c			strlit	use	string	MATCH		-1	0	22	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cd454	57	57	.rdata	Fog	s___________________________________006cd454			strlit	use	string	MATCH		-1	0	57	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006cd490	132	132	.rdata	Fog	gdwFogMemoryAllocFlags	?gdwFogMemoryAllocFlags@?1??FindFreeSlotInBitmap@Memory@Fog@@YAHPAII@Z@4PAIA	Source/Fog/Memory	data	name	uint[33]	MATCH		-1	0	132	
+006cd490	132	132	.rdata	Fog	gdwFogMemoryAllocFlags	?gdwFogMemoryAllocFlags@?1??sFindFreeSlotInBitmap@Memory@Fog@@YAHPAII@Z@4PAIA	Source/Fog/Memory	data	name	uint[33]	MATCH		-1	0	132	
 006cd514	33	33	.rdata	Fog	s__1__Pool_Blocks_overflowed_at__d_006cd514			strlit	use	TerminatedCString	MATCH		-1	0	33	untyped string, 3 code and 0 data uses in the original; 3 of 3 uses agree
 006cd538	63	63	.rdata	Fog	s__2__nPoolBlocks____d__d__nBlockSi_006cd538			strlit	use	TerminatedCString	MATCH		-1	0	63	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006cd578	33	33	.rdata	Fog	s__3__Pool_Blocks_overflowed_at__d_006cd578			strlit	use	TerminatedCString	MATCH		-1	0	33	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -341,7 +341,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006ce2e8	128	128	.rdata	Fog	gadwInvBitMasks	?gadwInvBitMasks@BitBuffer@Fog@@3PAIA	Source/globals/Fog	data	name	dword[32]	MATCH		-1	0	128	
 006ce368	36	36	.rdata	Fog	gdwBitBufferSeed	_gdwBitBufferSeed	Source/Fog/BitBuffer	data	name	uint32_t[9]	MATCH		-1	0	36	
 006ce38c	12	12	.rdata	Fog	gbGameSaveFileMarker	?gbGameSaveFileMarker@?1??Read@BitBuffer@Fog@@YGHPAUD2BitBufferStrc@@H@Z@4PAEA	Source/Fog/BitBuffer	data	name	byte[12]	MATCH		-1	0	12	
-006ce398	1024	1024	.rdata	Fog	gnGameSaveDataVersion	?gnGameSaveDataVersion@?1??SAVE_CalculateChecksum@Save@Fog@@YGHPAEH@Z@4PAHA	Source/Fog/Save	data	name	int[256]	MATCH		-1	0	1024	
+006ce398	1024	1024	.rdata	Fog	gnGameSaveDataVersion	?gnGameSaveDataVersion@?1??CalcChecksum2@Save@Fog@@YGHPAEH@Z@4PAHA	Source/Fog/Save	data	name	int[256]	MATCH		-1	0	1024	
 006ce798	1280	1280	.rdata	Fog	g_SMemSizeClassTable	?gaLowestSetBitIndex@@3UD2SMemTablesStrc@@A	Source/Fog/SMem	data	datamap	D2SMemTablesStrc	MATCH		-1	0	1280	
 006cec98	7	7	.rdata	Fog	s__NULL__006cec98			strlit	use	TerminatedCString	MATCH		-1	0	7	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006ceca0	15	15	.rdata	Storm	s_Protect_Memory_006ceca0			strlit	use	TerminatedCString	MATCH		-1	0	15	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -5752,7 +5752,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006fc7ac	53	53	.rdata	Fog	s__HACKLIST___Client__d_at__s_banne_006fc7ac			strlit	use	string	MATCH		-1	0	53	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006fc7e8	70	70	.rdata	Fog	s__HACKLIST___User_at__s_banned_due_006fc7e8			strlit	use	string	MATCH		-1	0	70	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006fc830	68	68	.rdata	Fog	s__HACKLIST___User_at__s_banned_due_006fc830			strlit	use	string	MATCH		-1	0	68	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
-006fc874	24	24	.rdata	Fog	gaCalcOpcodePrecedence	?gaCalcOpcodePrecedence@?1??SKILLS_EmitFormulaBytecode@Skills@Fog@@YGPAEPAEPAUD2SkillCalcOperandStackStrc@@0HEP6IHH@ZI@Z@4PAEA	Source/Fog/Skills	data	name	byte[24]	MATCH		-1	0	24	
+006fc874	24	24	.rdata	Fog	gaCalcOpcodePrecedence	?gaCalcOpcodePrecedence@?1??EmitFormulaBytecode@Skills@Fog@@YGPAEPAEPAUD2SkillCalcOperandStackStrc@@0HEP6IHH@ZI@Z@4PAEA	Source/Fog/Skills	data	name	byte[24]	MATCH		-1	0	24	
 006fc88c	20	20	.rdata	Fog	s___Src_D2QSQueue_cpp_006fc88c			strlit	use	TerminatedCString	MATCH		-1	0	20	untyped string, 3 code and 0 data uses in the original; 3 of 3 uses agree
 006fc8a0	28	28	.rdata	Fog	s___Src_QServer_QServerNT_cpp_006fc8a0			strlit	use	TerminatedCString	MATCH		-1	0	28	untyped string, 18 code and 0 data uses in the original; 18 of 18 uses agree
 006fc8c0	64	64	.rdata	Fog	s__sQSNTAccept____________________D_006fc8c0			strlit	use	TerminatedCString	MATCH		-1	0	64	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
@@ -6299,9 +6299,9 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00706654	48	48	.data	Fog	gaErrorTypeNames	_gaErrorTypeNames	Source/Fog/Src/ErrorManager	data	name	char *[12]	MATCH		-1	0	48	
 00706684	48	48	.data	Global	gaMonthAbbreviations	?gaMonthAbbreviations@@3PAPADA	Source/globals/globals	data	name	char *[12]	MATCH		-1	0	48	
 007076b8	4	4	.data	Fog	lpAddend_007076b8	?lpAddend_007076b8@?1??DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z@4HA	Source/Fog/Src/ErrorManager	data	name	int32_t	MATCH		-1	0	4	
-007076bc	4	4	.data	Fog	lpAddend_007076bc	?lpAddend_007076bc@?1??CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YIXPAD0PAPADII_N@Z@4HA	Source/Fog/Src/ErrorManager	data	name	int32_t	MATCH		-1	0	4	
+007076bc	4	4	.data	Fog	lpAddend_007076bc	?lpAddend_007076bc@?1??CrashFillupCrashTxt@ErrorManager@Src@Fog@@YIXPAD0PAPADII_N@Z@4HA	Source/Fog/Src/ErrorManager	data	name	int32_t	MATCH		-1	0	4	
 007076c0	256	256	.data	Fog	gabHuffmanCodeLengths	?gabHuffmanCodeLengths@SSComp@Source@Fog@@3PAEA	Source/globals/Fog	data	name	byte[256]	MATCH		-1	0	256	
-007077c0	64	64	.data	Fog	gadwHuffmanBitMasks	?gadwHuffmanBitMasks@?1??NET_D2GS_CLIENT_DecompressPacket@D2Net@Src@Fog@@YIHPADI0I@Z@4PAIA	Source/Fog/Src/D2Net	data	name	uint[16]	MATCH		-1	0	64	
+007077c0	64	64	.data	Fog	gadwHuffmanBitMasks	?gadwHuffmanBitMasks@?1??DecompressPacket@D2Net@Src@Fog@@YIHPADI0I@Z@4PAIA	Source/Fog/Src/D2Net	data	name	uint[16]	MATCH		-1	0	64	
 00707800	2048	2048	.data	Fog	sinTable_f32	?sinTable_f32@@3PAMA	Source/Fog/FogRoot	data	name	float[512]	MATCH		-1	0	2048	
 00708000	4	4	.data	Fog	gpServerMemHeap	?gpServerMemHeap@Memory@Fog@@3IA	Source/Fog/Memory	data	name	undefined4	MATCH		-1	0	4	
 00708004	20	20	.data	Fog	gaCpuVendorNames	?gaCpuVendorNames@?1??LogCpuInfo@LogManager@Src@Fog@@YGXXZ@4PAPADA	Source/Fog/Src/LogManager	data	name	char *[5]	MATCH		-1	0	20	
@@ -7440,7 +7440,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0074c728	260	260	.data	Game	REGISTRY_CmdLine	?REGISTRY_CmdLine@?1??D2INIT_CheckCommandLineOrLoadItFromRegistry@Main@Game@@YIXPAPAD@Z@4PADA	Source/Game/Main	data	name	char[260]	MATCH		-1	0	260	
 0074c82c	4	4	.data	Fog	D2Ini_bUseDirect	_D2Ini_bUseDirect	Source/Fog/Source/SFile	data	name	BOOL	MATCH		-1	0	4	
 0074c830	24	24	.data	Fog	lpCriticalSection_0074c830	_lpCriticalSection_0074c830	Source/Fog/Src/ErrorManager	data	name	_RTL_CRITICAL_SECTION	MATCH		-1	0	24	
-0074c848	4096	4096	.data	Fog	gszFogCrashReportCustomMessage	?gszFogCrashReportCustomMessage@?1??ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4PADA	Source/Fog/Src/ErrorManager	data	name	char[4096]	MATCH		-1	0	4096	
+0074c848	4096	4096	.data	Fog	gszFogCrashReportCustomMessage	?gszFogCrashReportCustomMessage@?1??InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4PADA	Source/Fog/Src/ErrorManager	data	name	char[4096]	MATCH		-1	0	4096	
 0074d848	24	24	.bss	Fog	lpCriticalSection_0074d848	_lpCriticalSection_0074d848	Source/Fog/Src/ErrorManager	data	name	_RTL_CRITICAL_SECTION	MATCH		-1	0	24	
 0074d868	4	4	.bss	Fog	g_nProjectId	_g_nProjectId	Source/Fog/Src/ErrorManager	data	name	undefined4	MATCH		-1	0	4	
 0074d86c	4	4	.bss	Fog	szProduct	_szProduct	Source/Fog/Src/ErrorManager	data	name	char *	MATCH		-1	0	4	
@@ -7452,15 +7452,15 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0074d884	4	4	.bss	Fog	g_szPrimaryAssignment	_g_szPrimaryAssignment	Source/Fog/Src/ErrorManager	data	name	char *	MATCH		-1	0	4	
 0074d888	4	4	.bss	Fog	g_szAssignments	_g_szAssignments	Source/Fog/Src/ErrorManager	data	name	char *	MATCH		-1	0	4	
 0074d88c	56	56	.bss	Fog	gSystemInfo	?gSystemInfo@@3UD2SystemInfoStrc@@A	Source/Fog/Src/ErrorManager	data	name	D2SystemInfoStrc	MATCH		-1	0	56	
-0074d8c8	16	16	.bss	Fog	gszFogVersionString	?gszFogVersionString@?1??ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4PADA	Source/Fog/Src/ErrorManager	data	name	char[16]	MATCH		-1	0	16	
+0074d8c8	16	16	.bss	Fog	gszFogVersionString	?gszFogVersionString@?1??InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4PADA	Source/Fog/Src/ErrorManager	data	name	char[16]	MATCH		-1	0	16	
 0074e8c8	2048	2048	.bss	Fog	gszCrashReportProcessPath	_gszCrashReportProcessPath	Source/Fog/Src/ErrorManager	data	name	char[2048]	MATCH		-1	0	2048	
 0074f0c8	4	4	.bss	Fog	g_dwErrorState	_g_dwErrorState	Source/Fog/Src/ErrorManager	data	name	undefined4	MATCH		-1	0	4	
-0074f0cc	4	4	.bss	Fog	gbFogErrorManagerPadding	?gbFogErrorManagerPadding@?1??ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4HA	Source/Fog/Src/ErrorManager	data	name	int	MATCH		-1	0	4	
+0074f0cc	4	4	.bss	Fog	gbFogErrorManagerPadding	?gbFogErrorManagerPadding@?1??InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4HA	Source/Fog/Src/ErrorManager	data	name	int	MATCH		-1	0	4	
 0074f0d0	4	4	.bss	Fog	gbFogErrorManagerInitialized	_gbFogErrorManagerInitialized	Source/Fog/Src/ErrorManager	data	name	undefined4	MATCH		-1	0	4	
 0074f0d4	4	4	.bss	Fog	g_nPathStripOffset	?g_nPathStripOffset@?1??StripPathPrefixToRelative@ErrorManager@Src@Fog@@YIPADPAD@Z@4IA	Source/Fog/Src/ErrorManager	data	name	uint32_t	MATCH		-1	0	4	
 0074f0d8	4	4	.bss	Fog	MPQ_d2expMpq_Exists	?MPQ_d2expMpq_Exists@?1??D2CheckExpansionGame@Fog@@YGHXZ@4HA	Source/Fog/FogRoot	data	name	BOOL	MATCH		-1	0	4	
 0074f0dc	4	4	.bss	Fog	gbExpansionCheckDone	?gbExpansionCheckDone@?1??D2CheckExpansionGame@Fog@@YGHXZ@4IA	Source/Fog/FogRoot	data	name	undefined4	MATCH		-1	0	4	
-0074f0e0	8	8	.bss	Fog	gFogMemoryPoolPadding	?gFogMemoryPoolPadding@?1??ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4_KA	Source/Fog/Src/ErrorManager	data	name	undefined8	MATCH		-1	0	8	
+0074f0e0	8	8	.bss	Fog	gFogMemoryPoolPadding	?gFogMemoryPoolPadding@?1??InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4_KA	Source/Fog/Src/ErrorManager	data	name	undefined8	MATCH		-1	0	8	
 0074f0e8	48804	48804	.bss	Fog	pGlobalPoolSystem	?pGlobalPoolSystem@Memory@Fog@@3UD2MemoryManagerStrc@@A	Source/Fog/Memory	data	name	D2MemoryManagerStrc	MATCH		-1	0	48804	
 0075af8c	4	4	.bss	Fog	gnAsyncDataPriorityDeferDepth	_gnAsyncDataPriorityDeferDepth	Source/Fog/Src/AsyncData	data	name	int	MATCH		-1	0	4	
 0075af90	4	4	.bss	Fog	gpAsyncDataDeferredList	_gpAsyncDataDeferredList	Source/Fog/Src/AsyncData	data	name	D2AsyncData_Line0x128 *	MATCH		-1	0	4	
@@ -7468,14 +7468,14 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0075af98	4	4	.bss	Fog	gnAsyncDataHandleBufferSize	_gnAsyncDataHandleBufferSize	Source/Fog/Src/AsyncData	data	name	undefined4	MATCH		-1	0	4	
 0075af9c	4	4	.bss	Fog	pD2AsyncDataStrc	_pD2AsyncDataStrc	Source/Fog/Src/AsyncData	data	name	D2AsyncDataStrc *	MATCH		-1	0	4	
 0075afa0	1024	1024	.bss	Fog	gaHuffmanFastDecodeTable	?gaHuffmanFastDecodeTable@SSComp@Source@Fog@@3PAPAEA	Source/globals/Fog	data	name	uint8_t *[256]	MATCH		-1	0	1024	
-0075b3a0	768	768	.bss	Fog	gaHuffmanDecodeBuffer	?gaHuffmanDecodeBuffer@?1??COMPRESS_BuildHuffmanDecodeTable@SSComp@Source@Fog@@YIXPAE@Z@4PAEA	Source/Fog/Source/SSComp	data	name	uint8_t[768]	MATCH		-1	0	768	
+0075b3a0	768	768	.bss	Fog	gaHuffmanDecodeBuffer	?gaHuffmanDecodeBuffer@?1??CompressBuildHuffmanDecodeTable@SSComp@Source@Fog@@YIXPAE@Z@4PAEA	Source/Fog/Source/SSComp	data	name	uint8_t[768]	MATCH		-1	0	768	
 0075b6a0	256	256	.bss	Fog	gabHuffmanNextTable	?gabHuffmanNextTable@SSComp@Source@Fog@@3PAEA	Source/globals/Fog	data	name	byte[256]	MATCH		-1	0	256	
 0075b7a0	2048	2048	.bss	Fog	gaServerSentPacketByteCounts	_gaServerSentPacketByteCounts	Source/Fog/Src/D2Net	data	name	ulonglong[256]	MATCH		-1	0	2048	
 0075bfa0	8	8	.bss	Fog	gnSentPacketRawBytes	_gnSentPacketRawBytes	Source/Fog/Src/D2Net	data	name	ULONGLONG	MATCH		-1	0	8	
 0075bfa8	8	8	.bss	Fog	gnSentPacketWireBytes	_gnSentPacketWireBytes	Source/Fog/Src/D2Net	data	name	ULONGLONG	MATCH		-1	0	8	
 0075bfb0	8	8	.bss	Fog	gnSentPacketHeaderBytes	_gnSentPacketHeaderBytes	Source/Fog/Src/D2Net	data	name	ULONGLONG	MATCH		-1	0	8	
-0075bfb8	4096	4096	.bss	Fog	szDbgSymbolSearchPath	?szDbgSymbolSearchPath@?1??InitializeSymbolsWithRefcount@Debug@Fog@@YGHXZ@4PADA	Source/Fog/Debug	data	name	char[4096]	MATCH		-1	0	4096	
-0075cfb8	4	4	.bss	Fog	gnSymbolLoadState	?gnSymbolLoadState@?1??LoadSymbolsForAllModules@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAXI@Z@4IA	Source/Fog/Debug	data	name	undefined4	MATCH		-1	0	4	
+0075bfb8	4096	4096	.bss	Fog	szDbgSymbolSearchPath	?szDbgSymbolSearchPath@?1??s_DoSymInitialize@Debug@Fog@@YGHXZ@4PADA	Source/Fog/Debug	data	name	char[4096]	MATCH		-1	0	4096	
+0075cfb8	4	4	.bss	Fog	gnSymbolLoadState	?gnSymbolLoadState@?1??sLoadSymbolsForAllModules@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAXI@Z@4IA	Source/Fog/Debug	data	name	undefined4	MATCH		-1	0	4	
 0075cfbc	24	24	.bss	Fog	lpCriticalSection_0075cfbc	_lpCriticalSection_0075cfbc	Source/Fog/Debug	data	name	_RTL_CRITICAL_SECTION	MATCH		-1	0	24	
 0075cfd4	4	4	.bss	Fog	gnDbgSymInitRefcount	_gnDbgSymInitRefcount	Source/Fog/Debug	data	name	undefined4	MATCH		-1	0	4	
 0075cfd8	4	4	.bss	Fog	pDbgHelpOrImageHlp	?pDbgHelpOrImageHlp@Debug@Fog@@3PAUHINSTANCE__@@A	Source/Fog/Debug	data	name	HMODULE	MATCH		-1	0	4	
@@ -7488,14 +7488,14 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0075cff4	4	4	.bss	Fog	pSymGetSymFromAddr	?pSymGetSymFromAddr@Debug@Fog@@3P6GHPAXK00@ZA	Source/Fog/Debug	data	name	pfnSymGetSymFromAddr *	MATCH		-1	0	4	
 0075cff8	4	4	.bss	Fog	pSymInitialize	?pSymInitialize@Debug@Fog@@3P6GHPAXPADH@ZA	Source/Fog/Debug	data	name	pfnSymInitialize *	MATCH		-1	0	4	
 0075cffc	4	4	.bss	Fog	pSymLoadModule	?pSymLoadModule@Debug@Fog@@3P6GKPAX0PAD1KK@ZA	Source/Fog/Debug	data	name	pfnSymLoadModule *	MATCH		-1	0	4	
-0075d000	4	4	.bss	Fog	pSymUnloadModule	?pSymUnloadModule@?1??DEBUG_LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GHPAXK@ZA	Source/Fog/Debug	data	name	pfnSymUnloadModule *	MATCH		-1	0	4	
+0075d000	4	4	.bss	Fog	pSymUnloadModule	?pSymUnloadModule@?1??LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GHPAXK@ZA	Source/Fog/Debug	data	name	pfnSymUnloadModule *	MATCH		-1	0	4	
 0075d004	4	4	.bss	Fog	pSymSetOptions	?pSymSetOptions@Debug@Fog@@3P6GKK@ZA	Source/Fog/Debug	data	name	pfnSymSetOptions *	MATCH		-1	0	4	
 0075d008	4	4	.bss	Fog	pStackWalk	?pStackWalk@Debug@Fog@@3P6GHKPAX0000P6GPAX0K@ZP6GK0K@Z0@ZA	Source/Fog/Debug	data	name	pfnStackWalk *	MATCH		-1	0	4	
-0075d00c	4	4	.bss	Fog	pUnDecorateSymbolName	?pUnDecorateSymbolName@?1??DEBUG_LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GKPAD0KK@ZA	Source/Fog/Debug	data	name	pfnUnDecorateSymbolName *	MATCH		-1	0	4	
-0075d010	4	4	.bss	Fog	pMiniDumpWriteDump	?pMiniDumpWriteDump@?1??DEBUG_LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GHPAXK0K000@ZA	Source/Fog/Debug	data	name	pfnMiniDumpWriteDump *	MATCH		-1	0	4	
+0075d00c	4	4	.bss	Fog	pUnDecorateSymbolName	?pUnDecorateSymbolName@?1??LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GKPAD0KK@ZA	Source/Fog/Debug	data	name	pfnUnDecorateSymbolName *	MATCH		-1	0	4	
+0075d010	4	4	.bss	Fog	pMiniDumpWriteDump	?pMiniDumpWriteDump@?1??LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GHPAXK0K000@ZA	Source/Fog/Debug	data	name	pfnMiniDumpWriteDump *	MATCH		-1	0	4	
 0075d014	4	4	.bss	Fog	bBetterStackCrawls	?bBetterStackCrawls@Debug@Fog@@3HA	Source/Fog/Debug	data	name	BOOL	MATCH		-1	0	4	
-0075d018	4	4	.bss	Fog	gnStackWalkInProgress	?gnStackWalkInProgress@?1??QuickStackWalkWithSymbols@Debug@Fog@@YIHPADPAXPAU_CONTEXT@@@Z@4IA	Source/Fog/Debug	data	name	undefined4	MATCH		-1	0	4	
-0075d020	32	32	.bss	Fog	szIPV4Address	?szIPV4Address@?1??NET_MakeIPV4AddressHumanFriendly@Safesock@Src@Fog@@YIPADI@Z@4PADA	Source/Fog/Src/Safesock	data	name	char[32]	MATCH		-1	0	32	
+0075d018	4	4	.bss	Fog	gnStackWalkInProgress	?gnStackWalkInProgress@?1??QuickStackWalk@Debug@Fog@@YIHPADPAXPAU_CONTEXT@@@Z@4IA	Source/Fog/Debug	data	name	undefined4	MATCH		-1	0	4	
+0075d020	32	32	.bss	Fog	szIPV4Address	?szIPV4Address@?1??MakeIPV4AddressHumanFriendly@Safesock@Src@Fog@@YIPADI@Z@4PADA	Source/Fog/Src/Safesock	data	name	char[32]	MATCH		-1	0	32	
 0075d040	256	256	.bss	Fog	cp_0075d040	_cp_0075d040	Source/Fog/Src/Safesock	data	name	char[256]	MATCH		-1	0	256	
 0075d140	4	4	.bss	Fog	gLogMessageQueueCount	?gLogMessageQueueCount@@3HA	Source/Fog/Src/LogManager	data	name	int	MATCH		-1	0	4	
 0075d144	4	4	.bss	Fog	gLogMessageQueueTotalBytes	_gLogMessageQueueTotalBytes	Source/Fog/Src/LogManager	data	name	int	MATCH		-1	0	4	
@@ -9430,12 +9430,12 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 008829dc	4	4	.bss	D2Lang	MPQ_d2data	?MPQ_d2data@@3PAUD2FogArchiveStrc@@A	Source/globals/D2Lang	data	name	D2FogArchiveStrc *	MATCH		-1	0	4	
 008829e0	4	4	.bss	D2Lang	MPQ_patch_d2	?MPQ_patch_d2@@3PAUD2FogArchiveStrc@@A	Source/globals/D2Lang	data	name	D2FogArchiveStrc *	MATCH		-1	0	4	
 008829e4	4	4	.bss	D2Lang	MPQ_d2exp	?MPQ_d2exp@@3PAUD2FogArchiveStrc@@A	Source/globals/D2Lang	data	name	D2FogArchiveStrc *	MATCH		-1	0	4	
-008829e8	2	2	.bss	D2Lang	gwStrTableLanguageCode	?gwStrTableLanguageCode@?1??STRTABLE_LookupString@strtable@StrTable@D2Lang@@YGGPAEPAPAG@Z@4GA	Source/D2Lang/StrTable/strtable	data	name	uint16_t	MATCH		-1	0	2	
-008829ec	4	4	.bss	D2Lang	gnLanguageCode	?gnLanguageCode@?1??MISC_GetLanguageCode@strtable@StrTable@D2Lang@@YGIXZ@4HA	Source/D2Lang/StrTable/strtable	data	name	int	MATCH		-1	0	4	address claimed by 2 symbols
+008829e8	2	2	.bss	D2Lang	gwStrTableLanguageCode	?gwStrTableLanguageCode@?1??FindString@strtable@StrTable@D2Lang@@YGGPAEPAPAG@Z@4GA	Source/D2Lang/StrTable/strtable	data	name	uint16_t	MATCH		-1	0	2	
+008829ec	4	4	.bss	D2Lang	gnLanguageCode	?gnLanguageCode@?1??GetLanguageCode@strtable@StrTable@D2Lang@@YGIXZ@4HA	Source/D2Lang/StrTable/strtable	data	name	int	MATCH		-1	0	4	address claimed by 2 symbols
 008829ec	4	4	.bss	D2Client	gnLanguageCode	?gnLanguageCode@Chat@UI@D2Client@@3HA	Source/D2Client/UI/Chat	data	name	int	MATCH		-1	0	4	datamap implies 007bb5dc; address claimed by 2 symbols
-008829f0	1	1	.bss	D2Lang	gbLanguageCodeCached	?gbLanguageCodeCached@?1??MISC_GetLanguageCode@strtable@StrTable@D2Lang@@YGIXZ@4EA	Source/D2Lang/StrTable/strtable	data	name	undefined1	MATCH		-1	0	1	
-008829f8	256	256	.bss	D2Lang	gszRegistryLanguage	?gszRegistryLanguage@?1??STRTABLE_GetRegistryLanguage@strtable@StrTable@D2Lang@@YGIXZ@4PADA	Source/D2Lang/StrTable/strtable	data	name	char[256]	MATCH		-1	0	256	
-00882af8	40	40	.bss	D2Lang	szUnicodeKamapVersion	?szUnicodeKamapVersion@?1??UNICODE_LoadKamapFile@UNISYS@Unicode@D2Lang@@YIHPAUD2PoolManagerStrc@@PAD@Z@4PAEA	Source/D2Lang/Unicode/UNISYS	data	name	byte[40]	MATCH		-1	0	40	
+008829f0	1	1	.bss	D2Lang	gbLanguageCodeCached	?gbLanguageCodeCached@?1??GetLanguageCode@strtable@StrTable@D2Lang@@YGIXZ@4EA	Source/D2Lang/StrTable/strtable	data	name	undefined1	MATCH		-1	0	1	
+008829f8	256	256	.bss	D2Lang	gszRegistryLanguage	?gszRegistryLanguage@?1??GetRegistryLanguage@strtable@StrTable@D2Lang@@YGIXZ@4PADA	Source/D2Lang/StrTable/strtable	data	name	char[256]	MATCH		-1	0	256	
+00882af8	40	40	.bss	D2Lang	szUnicodeKamapVersion	?szUnicodeKamapVersion@?1??loadSysMap@UNISYS@Unicode@D2Lang@@YIHPAUD2PoolManagerStrc@@PAD@Z@4PAEA	Source/D2Lang/Unicode/UNISYS	data	name	byte[40]	MATCH		-1	0	40	
 00882b20	2	2	.bss	D2Lang	gnUnicodeKamapEntryCount	_gnUnicodeKamapEntryCount	Source/D2Lang/Unicode/UNISYS	data	name	undefined2	MATCH		-1	0	2	
 00882b22	1	2	.bss	D2Lang	gnUnicodeKamapGroupCount	_gnUnicodeKamapGroupCount	Source/D2Lang/Unicode/UNISYS	data	name	undefined1	MATCH		-1	0	1	
 00882b24	4	4	.bss	D2Lang	gpUnicodeKamapToCodeTable	_gpUnicodeKamapToCodeTable	Source/D2Lang/Unicode/UNISYS	data	name	D2UnicodeKamapEntryStrc *	MATCH		-1	0	4	

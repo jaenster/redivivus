@@ -229,7 +229,7 @@
       "calledFunctions": [
         "TRADE_HandleTradeCancel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocDialogStrc",
         "DIALOG_SetHighlightStyle",
@@ -320,7 +320,7 @@
       "namespace": "D2Client::UI::Trade",
       "calledFunctions": [
         "TRADE_HandleTradeGoldUpdate",
-        "STRING_CopyCharToWCharWithSetMaxSize"
+        "win2Unicode"
       ],
       "usedTypes": [
         "uint8_t"

@@ -32,18 +32,18 @@ struct D2Utf8DecodeRowStrc {
 namespace D2Lang {
 
 // Function declarations
-void __stdcall UI_FormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen);
+void __stdcall UIFormatNumberWithCommas(uint16_t * wszText, int32_t nNumber, int32_t nMaxLen);
 // Counts UTF-8 characters in string. Iterates via GetNextCharWidth, handles variable-width encoding. Returns character count (not byte count).
-int32_t __fastcall UTF8_GetStringLength(char * szUtf8, int32_t nMaxBytes);
-uint16_t * __fastcall UTF8_ConvertToWideChar(uint16_t * wszText, char * szText, int32_t nMaxWideChars);
+int32_t __fastcall Utf8GetStringLength(char * szUtf8, int32_t nMaxBytes);
+uint16_t * __fastcall toUnicode(uint16_t * wszText, char * szText, int32_t nMaxWideChars);
 // Converts a wide character (UTF-16) string to UTF-8. Returns pointer to destination buffer.
 char * __fastcall WideCharToUTF8(char * pDest, const UnicodeChar * pSrc, int nMaxBytes);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Lang)
-void __fastcall UTF8_EncodeCodePoint(uint16_t * pCodePoint);
-int32_t __fastcall UTF8_GetEncodedLength(const UnicodeChar * pwszStr, int32_t nMaxChars);
+void __fastcall Utf8EncodeCodePoint(uint16_t * pCodePoint);
+int32_t __fastcall Utf8GetEncodedLength(const UnicodeChar * pwszStr, int32_t nMaxChars);
 // Compares two characters using UI character lookup table for case-insensitive comparison. If char < 0x100, maps via CharacterLookupTable, else uses raw value. Returns 1 if equal, 0 otherwise.
-BOOL __stdcall UI_CompareCharsUsingLookupTable(uint16_t wChar1, uint16_t wChar2);
+BOOL __stdcall UICompareCharsUsingLookupTable(uint16_t wChar1, uint16_t wChar2);
 #endif // D2_MODULE_D2Lang
 // 3 internal functions (defined in .cpp)
 

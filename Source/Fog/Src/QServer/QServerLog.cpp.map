@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/QServer/QServerLog.cpp",
   "functions": [
     {
-      "name": "_NullSubTrace",
+      "name": "TraceError",
       "address": "006be2f0",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "_NullSubTrace"
+        "TraceError"
       ],
       "dh": "eb87dbb0"
     },
     {
-      "name": "QSERVER_LOG",
+      "name": "QServerLog",
       "address": "006be300",
       "lines": [
         {
@@ -29,7 +29,7 @@
       ],
       "namespace": "Fog::Src::QServer::QServer",
       "calledFunctions": [
-        "QSERVER_LOG"
+        "QServerLog"
       ],
       "dh": "1b69b5b7"
     }

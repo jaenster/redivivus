@@ -1465,7 +1465,7 @@ IgnoreList::IgnoreList() {
     char szExePath[260];
     pAppendFile = 0;
     nPersistentIgnore = 1;
-    Fog::Source::SFile::SFILE_GetExecutableDirectory(szExePath, sizeof(szExePath));
+    Fog::Source::SFile::GetExecutableDirectory(szExePath, sizeof(szExePath));
     Storm::Source::SMem::SMemZero(szIgnoreFilePath, sizeof(szIgnoreFilePath));
     char* pszLastBackslash = Storm::Source::SSTR::SStrChrR(szExePath, '\\');
     if (pszLastBackslash) {

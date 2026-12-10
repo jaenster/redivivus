@@ -63,7 +63,7 @@ void __fastcall DRAW_ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * 
       const double dMin = DRAW_MinChannel(dRed, DRAW_MinChannel(dGreen, dBlue));
       const double dLightness = (dMax + dMin) / 2.0;
       if (!(dLightness >= 0.0 && dLightness <= 1.0)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
         exit(-1);
       }
 
@@ -80,7 +80,7 @@ void __fastcall DRAW_ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * 
           dSaturation = dDelta / (2.0 - (dMax + dMin));
         }
         if (!(dSaturation >= 0.0 && dSaturation <= 1.0)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
           exit(-1);
         }
 
@@ -97,7 +97,7 @@ void __fastcall DRAW_ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * 
           dHue += 360.0;
         }
         if (!(dHue >= 0.0 && dHue < 360.0)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
           exit(-1);
         }
         pHSLOut->dHue = dHue;
@@ -122,7 +122,7 @@ static __attribute__((noinline)) void DRAW_ConvertPaletteRGBtoHSLLocal(uint8_t *
       const double dMin = DRAW_MinChannel(dRed, DRAW_MinChannel(dGreen, dBlue));
       const double dLightness = (dMax + dMin) / 2.0;
       if (!(dLightness >= 0.0 && dLightness <= 1.0)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f);
         exit(-1);
       }
 
@@ -139,7 +139,7 @@ static __attribute__((noinline)) void DRAW_ConvertPaletteRGBtoHSLLocal(uint8_t *
           dSaturation = dDelta / (2.0 - (dMax + dMin));
         }
         if (!(dSaturation >= 0.0 && dSaturation <= 1.0)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4d);
           exit(-1);
         }
 
@@ -156,7 +156,7 @@ static __attribute__((noinline)) void DRAW_ConvertPaletteRGBtoHSLLocal(uint8_t *
           dHue += 360.0;
         }
         if (!(dHue >= 0.0 && dHue < 360.0)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5c);
           exit(-1);
         }
         pHSLOut->dHue = dHue;
@@ -357,17 +357,17 @@ BOOL __stdcall DRAW_InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndI
     uint32_t nPaletteIndex;
     LPCSTR lpFileName = szPaletteFile;
     if (!szPaletteFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b6);
       exit(-1);
     } else if (nStartIndex > nEndIndex) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b7);
       exit(-1);
     } else if (nStartIndex < 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b8);
       exit(-1);
     } else {
       if (!(nEndIndex < 0x100)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
         exit(-1);
       }
 
@@ -795,7 +795,7 @@ LPPALETTEENTRY __stdcall DRAW_BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEn
 
     D2HSLColorStrc ahslColors[256];
     if (!pPaletteEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ab);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ab);
       exit(-1);
     }
 

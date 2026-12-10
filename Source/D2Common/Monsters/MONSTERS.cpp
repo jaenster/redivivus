@@ -347,10 +347,10 @@ void __fastcall SetSuperUniqueName(D2UnitStrc * pUnit, uint16_t * wszText) {
       return;
     }
 
-    int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     uint16_t* pNameBuf = (uint16_t*)D2_ALLOC_AT(nStrLen * sizeof(uint16_t) + sizeof(uint16_t), ".\\Monsters\\MONSTERS.CPP", 0xc3);
     pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.wszMonsterName = pNameBuf;
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.wszMonsterName, wszText);
+    D2Lang::Unicode::UNISYS::strcpy(pUnit->pUnitData.pUnitDataMonster->pPathParamOrName.wszMonsterName, wszText);
 }
 
 // The unit's UNITFLAG_ISREVIVE bit through an out parameter, as the game expanded it here: the
@@ -641,18 +641,18 @@ void __stdcall MONSTERS_GetUpgradeSkillsAndCount(D2UnitStrc * pUnit, uint32_t * 
 }; D2_STATIC_GUARD(gdwMonStatAnimFlagsTable, "D2Common::Monsters::MONSTERS::MONSTERS_GetUpgradeSkillsAndCount::gdwMonStatAnimFlagsTable");
 
     if (Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 700);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 700);
       exit(-1);
     }
 
     int32_t nUpgradeIndex;
     DATATBLS::MonsterTbls::MONSTERTBLS_GetUpgradeDataByMonStatsId(Units::GetClassIdInline(pUnit), nullptr, &nUpgradeIndex);
     if (nUpgradeIndex >= 4) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c8);
       exit(-1);
     }
     if (nUpgradeIndex < 0) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2c9);
       exit(-1);
     }
 
@@ -815,7 +815,7 @@ void __stdcall MONSTER_GetSpawnParameters(D2UnitStrc * pUnit, int * pnMonId, uin
         } else {
           *pnMonId = ValidateClassIdInline(MonsterUnitSkeleton1);
           if (!pfnCallback) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 508);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 508);
             exit(-1);
           }
         }

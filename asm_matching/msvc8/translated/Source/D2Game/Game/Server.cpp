@@ -327,13 +327,13 @@ uint32_t __fastcall SERVER_IsTokenValid(uint16_t nToken) {
 // 1.14d mac: 001abe46
 void __stdcall QSERVER_SetGlobalInstance(TSExportTableSync<::SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * pInitState) {
     if (!pQServerState) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15b);
       exit(-1);
     }
 
     gpQServerGameState = pQServerState;
     if (!pInitState) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15d);
       exit(-1);
     }
 }
@@ -358,7 +358,7 @@ void __stdcall QSERVER_PutNewGameOnTokenList(uint32_t dwGameToken, uint16_t nTok
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18a);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x18a);
     exit(-1);
 }
 
@@ -393,7 +393,7 @@ uint16_t __stdcall QSERVER_GenerateToken() {
 // Loads DRLG act and transitions client to state 2 (LoadingAct). Ensures act's dungeon generation is initialized, tells client to load act graphics/data, then advances connection state. Called after character validation during join flow.
 void __fastcall CLIENT_LoadActAndSetState2(::SGAMEDATA * pGame, D2ClientStrc * pClient) {
     if (!pClient) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c4);
       exit(-1);
     }
 
@@ -493,7 +493,7 @@ void __fastcall BroadcastPlayerJoin(::SGAMEDATA * pGame, D2ClientStrc * pClient)
     D2ClientStrc* pClientOther;
     D2UnitStrc* pUnitJoining = Clients::CLIENTS_GetControlUnit(pClient, 0);
     if (!pUnitJoining) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a1);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a1);
       exit(-1);
     }
 
@@ -658,7 +658,7 @@ BOOL __fastcall NET_D2GS_SERVER_IsValidChecks(int32_t nClientID, uint16_t nGameT
     }
     if (BattleNetServerService) {
       if (IsBadCodePtr((FARPROC)BattleNetServerService->fpFindPlayerToken)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75b);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x75b);
         exit(-1);
       }
 
@@ -1015,7 +1015,7 @@ static void InitNewRooms(::SGAMEDATA * pGame) {
     int32_t nErrorLine;
     D2DrlgActStrc* pAct;
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc60);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xc60);
       exit(-1);
     }
 
@@ -1156,7 +1156,7 @@ static void UpdateClients(::SGAMEDATA * pGame) {
       }
 
       if (!Arena::ARENA_GetClientUpdateFlag(pGame)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd31);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd31);
         exit(-1);
       }
 
@@ -1249,7 +1249,7 @@ static void UpdatePerformanceMetrics(::SGAMEDATA * pGame) {
       pGame->dwCycleCount = 0;
       pGame->dwTickCount = dwCurrentTick;
       dwCycleLastSecond = pGame->dwCycleLastSecond;
-      const uint32_t dwMemoryUsage = Fog::Memory::getDwMemory(pGame->pMemoryPool);
+      const uint32_t dwMemoryUsage = Fog::Memory::GetMemory(pGame->pMemoryPool);
       if (dwCurrentTick - maxMemoryUsageTick > 10000) {
         maxMemoryUsageTick = dwCurrentTick;
         maxMemoryUsage = dwMemoryUsage;
@@ -1317,7 +1317,7 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
       *(volatile uint8_t*)(uintptr_t)0xc0000001 = 0;
     } else {
       if (nUpdateTickMode == 3) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe1c);
         exit(-1);
       }
       if (nUpdateTickMode == 4) {
@@ -1360,7 +1360,7 @@ static void __stdcall GAME_SendPlayerVitalStats(D2ClientStrc * pClient) {
       bForceUpdate = 1;
     }
     if (UnitGetType(pPlayerUnit_lcl) != UNIT_PLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf05);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf05);
       exit(-1);
     }
 
@@ -1385,7 +1385,7 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
       return;
     }
     if (UnitGetType(pPlayerUnit_lcl) != UNIT_PLAYER) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf19);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf19);
       exit(-1);
     }
 
@@ -1396,7 +1396,7 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
         return;
       }
       if (!(nMaxUnitsToSend <= 0x37)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf23);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf23);
         exit(-1);
       }
 
@@ -1410,11 +1410,11 @@ static void GAME_SendNearbyUnitPositions(D2ClientStrc * pClient) {
 // NET_SERVER_FindGameByClientId and the disconnect and character-load handlers call Unlock instead.
 static inline void UnlockInline(::SGAMEDATA * pGame) {
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
       exit(-1);
     } else {
       if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
         exit(-1);
       }
 
@@ -1431,7 +1431,7 @@ void __fastcall Unlock(::SGAMEDATA * pGame) {
 // Body is only the halt at line 4453.
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __stdcall QSERVER_Unused_HaltLine4453() {
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1165);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1165);
     exit(-1);
 }
 
@@ -1467,7 +1467,7 @@ uint32_t __stdcall GAME_GetCycleLastSecond() {
 }
 
 void __stdcall QSERVER_GetMemoryUsage(uint32_t * pOutCurrent, uint32_t * pOutMax) {
-    DWORD dwCurrentMemory = Fog::Memory::getDwMemory(nullptr);
+    DWORD dwCurrentMemory = Fog::Memory::GetMemory(nullptr);
     *pOutCurrent = dwCurrentMemory;
     *pOutMax = maxMemoryUsage;
 }
@@ -1513,7 +1513,7 @@ uint32_t __stdcall GAME_GetUnusedServerConstant() {
 static void __stdcall GAME_TrackGameStatistics(D2Game_Line0x13af * pStatRoot, int32_t nGameToken, int32_t nNodeValue) {
     D2Game_Line0x13af* pHead = pStatRoot;
     if (!pStatRoot) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x139e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x139e);
       exit(-1);
     }
 
@@ -1584,7 +1584,7 @@ void __fastcall MonsterIdToName(char * szText, int32_t nId) {
     if (pMonStatsTxt) {
       uint16_t* pwszSrc;
       pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(pMonStatsTxt->NameStr);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szText, (uint16_t*)pwszSrc, 0x40);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szText, (uint16_t*)pwszSrc, 0x40);
       return;
     }
 
@@ -1606,7 +1606,7 @@ void __fastcall ItemIdToName(char * szText, int32_t nId) {
     if (pItemsTxt) {
       uint16_t* pwszSrc;
       pwszSrc = D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szText, (uint16_t*)pwszSrc, 0x40);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szText, (uint16_t*)pwszSrc, 0x40);
       return;
     }
 
@@ -1621,13 +1621,13 @@ void __fastcall MissileIdToname(char * szText, int32_t nId) {
 void __fastcall ForEachClient(::SGAMEDATA * pGame, fpForEachClientFn fpFunction, void * pUnit) {
     D2ClientStrc* pClientIter;
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1578);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1578);
       exit(-1);
     } else {
       BOOL bBadCodePtr;
       /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)fpFunction);
       if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1579);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1579);
         exit(-1);
       }
 
@@ -1664,7 +1664,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     D2RoomStrc* pUnitRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     D2RoomStrc* pClientRoom = pClient->pRoom;
     if (!pClientRoom) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15be);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15be);
       exit(-1);
     }
 
@@ -1674,7 +1674,7 @@ void __fastcall RemoveObject(D2ClientStrc * pClient, D2UnitStrc * pUnit) {
     for (uint32_t i = 0; i < nAdjacentCount; ++i) {
       D2RoomStrc* pRoom = pAdjacentRooms[i];
       if (!pRoom) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c3);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15c3);
         exit(-1);
       }
 
@@ -1815,12 +1815,12 @@ static void __stdcall FlushClientPackets(::SGAMEDATA * pGame, int32_t bSendStatu
     BOOL bSendFailed;
     int32_t nErrorLine;
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf37);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf37);
       exit(-1);
     } else {
       D2PacketListStrc* pPacketList;
       if (!pClient) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf38);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xf38);
         exit(-1);
       }
       if (bSendStatusUpdates && pClient->ConnectionState == 4) {
@@ -1898,14 +1898,14 @@ void __fastcall QSERVER_DestroyGameByToken(uint32_t nToken) {
       BOOL bBadCodePtr;
       /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpCloseGame);
       if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x107c);
         exit(-1);
       }
 
       BattleNetServerService->fpCloseGame(pGame->nServerToken, pGame->bExpansion ? 0x44325850 : 0x44324456, pGame->anUnitGuidCounters[0], pGame->dwGameFrame / 0x19);
     }
     if (!pGame->lpCriticalSection) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x108d);
       exit(-1);
     }
 
@@ -1929,7 +1929,7 @@ void __fastcall QSERVER_DestroyGameByToken(uint32_t nToken) {
       /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection->m_critsect);
     } else {
       if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1181);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1181);
         exit(-1);
       }
 
@@ -1980,7 +1980,7 @@ void __stdcall QSERVER_ShutdownAllGames() {
       if (nToken && nToken != 0xffffffff) {
         pGame = QSERVER_FindAndLockGame(nToken);
         if (!pGame) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1206);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1206);
           exit(-1);
         }
 
@@ -2093,7 +2093,7 @@ uint32_t __stdcall QSERVER_GetClientCountByServerId(uint16_t nServerId) {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
     ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12c6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12c6);
       exit(-1);
     } else {
       uint32_t nClientsCount;
@@ -2103,7 +2103,7 @@ uint32_t __stdcall QSERVER_GetClientCountByServerId(uint16_t nServerId) {
     }
 }
 
-// Fills a caller-supplied output buffer with a snapshot of the game instance identified by nServerId. Locks the server table to resolve the server token, then locks the game to read: token, seed, client/unit counts per type, path-timing histograms (with rolling reset after 200 samples), game name/password/description, arena flags, memory pool pointer, template/ladder flags, uptime, and cycle rate. Returns true on success; halts via ERROR_UnrecoverableInternalError_Halt if the game lock is missing.
+// Fills a caller-supplied output buffer with a snapshot of the game instance identified by nServerId. Locks the server table to resolve the server token, then locks the game to read: token, seed, client/unit counts per type, path-timing histograms (with rolling reset after 200 samples), game name/password/description, arena flags, memory pool pointer, template/ladder flags, uptime, and cycle rate. Returns true on success; halts via UnrecoverableInternalErrorHalt if the game lock is missing.
 BOOL __stdcall QSERVER_ExportGameStats(uint16_t nServerId, D2QServerGameStatsStrc * pStats) {
     int32_t nPathSampleCount;
     uint32_t nToken = 0;
@@ -2298,14 +2298,14 @@ void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatR
       }
 
       if (!pGame->lpCriticalSection) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
         exit(-1);
       }
       LeaveCriticalSection(pGame->lpCriticalSection);
 
       const uint32_t nType = nUnitId;
       if (IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[nType])) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
         exit(-1);
       }
 
@@ -2337,7 +2337,7 @@ int32_t __stdcall QSERVER_FindUnitsAndExportByServerId(uint16_t nServerId, int32
         UNIT::SUnit::GetTypeAndMode(pUnit, &pUnitTypes[nFound]);
         if (pClassIds[i] != UNIT_PLAYER) {
           if (IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[pClassIds[i]])) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1472);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1472);
             exit(-1);
           }
 
@@ -2410,7 +2410,7 @@ void __stdcall QSERVER_BroadcastPlayerMessage(int32_t nMsgType, uint32_t dwEvent
       if (nToken && nToken != 0xffffffff) {
         pGame = QSERVER_FindAndLockGame(nToken);
         if (!pGame) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1063);
           exit(-1);
         }
 
@@ -2460,7 +2460,7 @@ void __stdcall QSERVER_BroadcastChatByServerId(uint16_t nServerId, char * pMessa
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
     ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1564);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1564);
       exit(-1);
     } else {
       int nCmpResult;
@@ -2611,7 +2611,7 @@ void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwF
     if (!bNameAvailable) {
       do {
         if (nDedupeIdx >= 100) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
           exit(-1);
         }
 
@@ -2621,7 +2621,7 @@ void __fastcall SetGameName(::SGAMEDATA * pGame, char * szGameName, uint32_t dwF
       } while (!bNameAvailable);
 
       if (nDedupeIdx >= 100) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x263);
         exit(-1);
       }
     }
@@ -2661,7 +2661,7 @@ void __fastcall NET_D2GS_SERVER_SrvJoinGame(int32_t nClientId, uint16_t nGameTok
       if (BattleNetServerService && BattleNetServerService->fpUnlockDatabaseCharacter) {
         /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpUnlockDatabaseCharacter);
         if (bBadCodePtr) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b4);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7b4);
           exit(-1);
         }
 
@@ -2682,7 +2682,7 @@ void __fastcall NET_D2GS_SERVER_SrvJoinGame(int32_t nClientId, uint16_t nGameTok
       SRVLog(6, "[JOIN 2] %d clientid, %d game, Requesting char from db", nClientId, nGameTokenLocal);
       /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)BattleNetServerService->fpGetDatabaseCharacter);
       if (bBadCodePtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e7);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7e7);
         exit(-1);
       }
 
@@ -3120,14 +3120,14 @@ uint32_t __stdcall GAME_CreateBattleNetGame(char * szGameName, char * szGamePass
     ::SGAMEDATA* pGame = self->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::New(nHashToken, &self->tKey, 0, 0);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gpQServerGameState->tSync.m_critsect);
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x319);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x319);
       exit(-1);
     }
 
     LPCRITICAL_SECTION lpCriticalSection = (LPCRITICAL_SECTION)D2_ALLOC_POOL_AT(nullptr, sizeof(CRITICAL_SECTION), ".\\GAME\\Game.cpp", 0x31c);
     /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ pGame->lpCriticalSection = lpCriticalSection;
     InitializeCriticalSection(lpCriticalSection);
-    Fog::Memory::InitializePoolSystem(&pGame->pMemoryPool, szGameName, 0x8000, 0x1000);
+    Fog::Memory::InitPoolSystem(&pGame->pMemoryPool, szGameName, 0x8000, 0x1000);
     memset(pGame->pUnitList, 0, sizeof(*pGame->pUnitList));
     memset(pGame->pUnitList + 1, 0, sizeof(*(pGame->pUnitList + 1)));
     memset(pGame->pUnitList + 2, 0, sizeof(*(pGame->pUnitList + 2)));
@@ -3176,7 +3176,7 @@ uint32_t __stdcall GAME_CreateBattleNetGame(char * szGameName, char * szGamePass
     UNIT::sunitproxy::SUNITPROXY_AllocNpcControl(pGame);
     Quests::QUESTS::AllocQuestControl(pGame);
     QSERVER_PutNewGameOnTokenList(nHashToken, (uint16_t)nQServerToken);
-    uint32_t nHighResTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
+    uint32_t nHighResTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
     pGame->dwLastActivityTime = nHighResTime;
     if (nHighResTime <= 1) {
       pGame->dwLastActivityTime = 2;
@@ -3256,7 +3256,7 @@ void __fastcall GAME_CreateSingleplayerGame(int32_t nClientId, char * szGameName
     SCmd::NET_D2GS_SERVER_SendStateCommand(pClient, 0);
     Clients::CLIENT_SetConnectionState(pClient, 1);
     Clients::CLIENT_SetAct(pClient, StartingAct);
-    pGame->dwLastActivityTime = Fog::Src::LogManager::LOGMGR_GetHighResolutionTime();
+    pGame->dwLastActivityTime = Fog::Src::LogManager::LogMgrGetHighResolutionTime();
     if (pGame->dwLastActivityTime <= 1) {
       pGame->dwLastActivityTime = 2;
     }
@@ -3264,7 +3264,7 @@ void __fastcall GAME_CreateSingleplayerGame(int32_t nClientId, char * szGameName
     D2TaskNodeStrc* pTask = D2_NEW_AT(D2TaskNodeStrc, ".\\GAME\\Game.cpp", 0x55b);
     Task::TASK_EnqueueGameTask(pTask, 0, dwGameToken);
     if (BattleNetServerService && BattleNetServerService->fpGetDatabaseCharacter) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x562);
       exit(-1);
     }
 

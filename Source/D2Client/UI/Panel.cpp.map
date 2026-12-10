@@ -70,7 +70,7 @@
       "calledFunctions": [
         "LoadPanelImages",
         "ARCHIVE_LoadOverlayImageUsedInGame",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "D2CheckExpansionGame",
         "CLIENT_CheckExpansion",
         "sprintf",
@@ -386,12 +386,12 @@
       "calledFunctions": [
         "PANEL_ShowRunButtonTooltip",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "CMD_GetKeyForCommand",
         "memset",
         "CMD_GetKeyDescForCommand",
-        "UNICODE_FormatWideString",
-        "AppendToBuffer",
+        "sprintf",
+        "toUnicode",
         "TEXT_TooltipSetAttributes"
       ],
       "usedTypes": [
@@ -473,7 +473,7 @@
         "GetMouseY",
         "UNIT_GetUnitState",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "TEXT_TooltipSetAttributes"
       ],
       "usedTypes": [
@@ -647,14 +647,14 @@
         "INVENTORY_GetHandItem",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetItemName",
         "GetItemQuality",
         "SKILLDESC_AppendStatBuffText",
         "AppendAsWideChar",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "MoveArgumentToEAX",
         "INV_IsShopBuySellMode",
         "CONTAINER_InitializeBuffer",
@@ -830,8 +830,8 @@
         "PANEL_GetSmoothedStatValue",
         "STATLIST_GetMaxLifeFromUnit",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
-        "AppendToBuffer",
+        "sprintf",
+        "toUnicode",
         "DRAW_text0",
         "DRAW_text",
         "STATLIST_GetMaxManaFromUnit"
@@ -1090,7 +1090,7 @@
       "calledFunctions": [
         "PANEL_CheckEquipmentClickable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TEXT_OpenQuestScroll",
         "UNITSND_PlayPlayerSound"
@@ -1136,7 +1136,7 @@
         "INVENTORY_GetItemInBeltSlot",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PANEL_CheckEquipmentClickable",
         "PlayerIsUnInterruptable",
@@ -1325,7 +1325,7 @@
       "calledFunctions": [
         "PANEL_SetBeltPanelState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "a43907ff",
@@ -1412,7 +1412,7 @@
         "GetMouseX",
         "GetMouseY",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "TEXT_TooltipSetAttributes",
         "TXT_Experience_GetMaxLevel",
         "D2GFX_DrawLine"
@@ -1443,7 +1443,7 @@
         "ITEM_GetItemData_wType",
         "GetBeltType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetUIFlag",
         "memset",
@@ -1461,8 +1461,8 @@
         "DrawItemGfx",
         "CMD_GetKeyForCommand",
         "CMD_GetKeyDescForCommand",
-        "STRING_CopyWideString",
-        "STRING_GetWideStringLength",
+        "strcpy",
+        "strlen",
         "DRAW_text0",
         "DRAW_text",
         "CLIENT_HandleBeltSlotClick"

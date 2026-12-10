@@ -241,7 +241,7 @@ BOOL __fastcall BeginScene(BOOL bClear, BYTE nRed, BYTE nGreen, BYTE nBlue) {
 
     gbGlideInScene = 1;
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x401);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x401);
       exit(-1);
     }
 
@@ -268,7 +268,7 @@ BOOL __fastcall SetGamma(int32_t nGamma) {
         nResult = (*GLIDEDLL_grGet_12)(0x2a, 4, &nGammaBits);
         if (nResult) {
           FxU32* pGammaTable = (FxU32*)Storm::Source::SMem::SMemAlloc(nTableSize * sizeof(FxU32), ".\\Src\\glCore.cpp", 0x42f, 0);
-          Fog::Src::DataArrays::FOG_FillArrayWithRandomInts(nGamma, pGammaTable, (double)gbWINDOWED, 4, nTableSize, (1 << D2_SHIFT_COUNT(nGammaBits)) - 1);
+          Fog::Src::DataArrays::FillArrayWithRandomInts(nGamma, pGammaTable, (double)gbWINDOWED, 4, nTableSize, (1 << D2_SHIFT_COUNT(nGammaBits)) - 1);
           (*GLIDEDLL_grLoadGammaTable_16)(nTableSize, pGammaTable, pGammaTable, pGammaTable);
           return Storm::Source::SMem::SMemFree(pGammaTable, ".\\Src\\glCore.cpp", 0x43a, 0);
         }
@@ -287,7 +287,7 @@ int32_t __fastcall CheckGamma() {
 
 BOOL __fastcall EndScene1() {
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x47a);
       exit(-1);
     }
 
@@ -671,7 +671,7 @@ static BOOL RENDERER_GLIDE_InitWindow(int32_t nParam, HWND hWnd) {
     FxI32 nTMUCount;
     GrScreenRefresh_t refresh_rate;
     if (ghGlideWindow) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x143);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x143);
       exit(-1);
     }
 
@@ -801,7 +801,7 @@ BOOL __fastcall CreateWindow(HWND hWnd, int32_t nResolutionMode) {
 
 void __fastcall EndCutScene(HWND hWnd, int32_t nResolutionMode, int32_t nWindowState) {
     if (!RENDERER_SelectedRendererCore) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a3);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a3);
       exit(-1);
     }
 
@@ -858,7 +858,7 @@ BOOL __stdcall BeginCutScene() {
 
 BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc * pHelpers) {
     if (gbGlideInitialized) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a6);
       exit(-1);
     }
 

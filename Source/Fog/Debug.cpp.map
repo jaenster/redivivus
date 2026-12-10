@@ -4,7 +4,7 @@
   "file": "Source/Fog/Debug.cpp",
   "functions": [
     {
-      "name": "DEBUG_UnloadStackCrawlDbgHelp",
+      "name": "UnloadStackCrawlDbgHelp",
       "address": "0040b500",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "DEBUG_UnloadStackCrawlDbgHelp"
+        "UnloadStackCrawlDbgHelp"
       ],
       "dh": "4a76794d"
     },
@@ -47,7 +47,7 @@
       ]
     },
     {
-      "name": "GetSourceLineWithRetry",
+      "name": "sGetSourceLineWithRetry",
       "address": "0040b600",
       "lines": [
         {
@@ -57,7 +57,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "GetSourceLineWithRetry"
+        "sGetSourceLineWithRetry"
       ],
       "dh": "1f4e47e9",
       "paramStorage": [
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "name": "FOG_FreeModuleList",
+      "name": "FreeModuleList",
       "address": "0040b660",
       "lines": [
         {
@@ -90,7 +90,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "FOG_FreeModuleList",
+        "FreeModuleList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -105,7 +105,7 @@
       ]
     },
     {
-      "name": "EnumerateModulesToolhelp32",
+      "name": "EnumModulesToolhelp32",
       "address": "0040b690",
       "lines": [
         {
@@ -115,7 +115,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "EnumerateModulesToolhelp32",
+        "EnumModulesToolhelp32",
         "LOGMANAGER_TraceToModuleLog",
         "__security_check_cookie",
         "AllocClientMemory",
@@ -138,7 +138,7 @@
       ]
     },
     {
-      "name": "EnumerateModulesPsapi",
+      "name": "EnumModulesPsapi",
       "address": "0040b920",
       "lines": [
         {
@@ -148,12 +148,12 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "EnumerateModulesPsapi",
+        "EnumModulesPsapi",
         "__security_check_cookie",
         "LOGMANAGER_TraceToModuleLog",
         "AllocClientMemory",
         "memset",
-        "FOG_FreeModuleList"
+        "FreeModuleList"
       ],
       "usedTypes": [
         "D2FogModuleNodeStrc",
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "EnumerateAndLogModules",
+      "name": "sEnumAndLogModules",
       "address": "0040bc50",
       "lines": [
         {
@@ -183,9 +183,9 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "EnumerateAndLogModules",
-        "EnumerateModulesToolhelp32",
-        "EnumerateModulesPsapi",
+        "sEnumAndLogModules",
+        "EnumModulesToolhelp32",
+        "EnumModulesPsapi",
         "LOGMANAGER_TraceToModuleLog"
       ],
       "usedTypes": [
@@ -252,7 +252,7 @@
         "SStrPrintf",
         "SStrPack",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "_stricmp",
         "SMemEscapeString",
@@ -281,7 +281,7 @@
       ]
     },
     {
-      "name": "LoadSymbolsForAllModules",
+      "name": "sLoadSymbolsForAllModules",
       "address": "0040c0f0",
       "lines": [
         {
@@ -291,8 +291,8 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "LoadSymbolsForAllModules",
-        "EnumerateAndLogModules",
+        "sLoadSymbolsForAllModules",
+        "sEnumAndLogModules",
         "LOGMANAGER_TraceToModuleLog",
         "__security_check_cookie"
       ],
@@ -313,7 +313,7 @@
       ]
     },
     {
-      "name": "FILETOOLS_GetExecutableFolderPath",
+      "name": "FileToolsGetExecutableFolderPath",
       "address": "0040c220",
       "lines": [
         {
@@ -323,7 +323,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "FILETOOLS_GetExecutableFolderPath"
+        "FileToolsGetExecutableFolderPath"
       ],
       "usedTypes": [
         "int32_t"
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "BuildSymbolSearchPath",
+      "name": "sBuildSymbolSearchPath",
       "address": "0040c290",
       "lines": [
         {
@@ -351,8 +351,8 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "BuildSymbolSearchPath",
-        "FILETOOLS_GetExecutableFolderPath",
+        "sBuildSymbolSearchPath",
+        "FileToolsGetExecutableFolderPath",
         "_stricmp",
         "LOGMANAGER_TraceToModuleLog",
         "__security_check_cookie"
@@ -369,7 +369,7 @@
       ]
     },
     {
-      "name": "GetLogicalAddress",
+      "name": "sGetLogicalAddress",
       "address": "0040c520",
       "lines": [
         {
@@ -379,7 +379,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "GetLogicalAddress",
+        "sGetLogicalAddress",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -410,7 +410,7 @@
       ]
     },
     {
-      "name": "InitializeSymbolsWithRefcount",
+      "name": "s_DoSymInitialize",
       "address": "0040c620",
       "lines": [
         {
@@ -420,10 +420,10 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "InitializeSymbolsWithRefcount",
-        "BuildSymbolSearchPath",
+        "s_DoSymInitialize",
+        "sBuildSymbolSearchPath",
         "LOGMANAGER_TraceToModuleLog",
-        "LoadSymbolsForAllModules",
+        "sLoadSymbolsForAllModules",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -432,7 +432,7 @@
       "dh": "303ef136"
     },
     {
-      "name": "CleanupSymbolsWithRefcount",
+      "name": "FreeSymbolsWithRefcount",
       "address": "0040c720",
       "lines": [
         {
@@ -442,7 +442,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "CleanupSymbolsWithRefcount"
+        "FreeSymbolsWithRefcount"
       ],
       "usedTypes": [
         "int32_t"
@@ -456,7 +456,7 @@
       ]
     },
     {
-      "name": "QuickStackWalkWithSymbols",
+      "name": "QuickStackWalk",
       "address": "0040c7a0",
       "lines": [
         {
@@ -466,15 +466,15 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "QuickStackWalkWithSymbols",
+        "QuickStackWalk",
         "__security_check_cookie",
-        "InitializeSymbolsWithRefcount",
+        "s_DoSymInitialize",
         "memset",
-        "GetSourceLineWithRetry",
+        "sGetSourceLineWithRetry",
         "LOGMANAGER_TraceToModuleLog",
         "StripPathPrefixToRelative",
         "SStrLen",
-        "CleanupSymbolsWithRefcount",
+        "FreeSymbolsWithRefcount",
         "_alldiv"
       ],
       "usedTypes": [
@@ -502,7 +502,7 @@
       ]
     },
     {
-      "name": "FullStackWalkWithAnnotations",
+      "name": "sShowStack",
       "address": "0040cc10",
       "lines": [
         {
@@ -512,18 +512,18 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "FullStackWalkWithAnnotations",
+        "sShowStack",
         "SRegLoadValue",
         "LOGMANAGER_TraceToModuleLog",
         "__security_check_cookie",
-        "BuildSymbolSearchPath",
-        "LoadSymbolsForAllModules",
+        "sBuildSymbolSearchPath",
+        "sLoadSymbolsForAllModules",
         "DumpAnnotatedStackMemory",
-        "FOG_FreeModuleList",
+        "FreeModuleList",
         "ExitOrCrashCleanUpJmp",
         "memset",
-        "GetSourceLineWithRetry",
-        "GetLogicalAddress",
+        "sGetSourceLineWithRetry",
+        "sGetLogicalAddress",
         "strrchr",
         "LogWithCategory",
         "LogWithCategoryVarArgs",
@@ -562,7 +562,7 @@
       "namespace": "Fog::Debug",
       "calledFunctions": [
         "WriteCrashDump",
-        "FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder",
+        "FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder",
         "SStrPack",
         "fopen",
         "SMemCopy",
@@ -612,7 +612,7 @@
       "namespace": "Fog::Debug",
       "calledFunctions": [
         "LoadPreviousCrashDump",
-        "FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder",
+        "FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder",
         "SStrPack",
         "__security_check_cookie",
         "fopen",
@@ -643,7 +643,7 @@
       ]
     },
     {
-      "name": "HandleExceptionWithStackDump",
+      "name": "ExceptionHandler",
       "address": "0040d540",
       "lines": [
         {
@@ -653,9 +653,9 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "HandleExceptionWithStackDump",
+        "ExceptionHandler",
         "LOGMANAGER_TraceToModuleLog",
-        "FullStackWalkWithAnnotations"
+        "sShowStack"
       ],
       "usedTypes": [
         "_EXCEPTION_POINTERS"
@@ -673,7 +673,7 @@
       ]
     },
     {
-      "name": "DEBUG_LoadStackCrawlDbgHelp",
+      "name": "LoadStackCrawlDbgHelp",
       "address": "0040d5b0",
       "lines": [
         {
@@ -683,7 +683,7 @@
       ],
       "namespace": "Fog::Debug",
       "calledFunctions": [
-        "DEBUG_LoadStackCrawlDbgHelp",
+        "LoadStackCrawlDbgHelp",
         "_set_se_translator",
         "LOGFILE_WriteStringToFile"
       ],
@@ -702,7 +702,7 @@
       "calledFunctions": [
         "TriggerManualStackDump",
         "memset",
-        "QuickStackWalkWithSymbols",
+        "QuickStackWalk",
         "__security_check_cookie"
       ],
       "usedTypes": [

@@ -713,7 +713,7 @@
         "ITEMMOD_ApplyPropertyToUnitStatsExpansion",
         "SKILLASS_EquipSummonItems",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

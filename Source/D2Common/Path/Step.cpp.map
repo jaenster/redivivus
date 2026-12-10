@@ -340,7 +340,7 @@
         "PATH_CheckCollisionOnStep",
         "UpdateCollision_Type",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "RemoveGetCollision_Type"
       ],
@@ -656,7 +656,7 @@
         "PATH_MoveUnitToUnitPosition",
         "DRLGPATH_SetPathPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -821,7 +821,7 @@
         "DRLGPATH_SetPathPosition",
         "DRLGROOM_FindBetterNearbyRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PATH_ResetPathState"
       ],
@@ -868,7 +868,7 @@
         "DRLGPATH_SetPathPosition",
         "DRLGROOM_FindBetterNearbyRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PATH_ResetPathState"
       ],
@@ -1044,7 +1044,7 @@
         "DRLGROOM_FindBetterNearbyRoom",
         "PATH_ResetPathState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

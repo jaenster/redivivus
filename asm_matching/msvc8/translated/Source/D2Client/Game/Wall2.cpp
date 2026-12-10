@@ -210,7 +210,7 @@ void __fastcall WALL2_InitUnitGfx(D2UnitStrc * pUnit) {
     D2GfxInfoStrc* pGfxInfo = Engine::Gfx::AllocGfxInfo();
     pUnit->pGfxInfo = pGfxInfo;
     if (!pGfxInfo) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16);
       exit(-1);
     } else {
       switch (UnitGetType(pUnit)) {
@@ -230,7 +230,7 @@ void __fastcall WALL2_InitUnitGfx(D2UnitStrc * pUnit) {
           nLine = 0x28;
       }
 
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x28);
       exit(-1);
     }
 }
@@ -238,7 +238,7 @@ void __fastcall WALL2_InitUnitGfx(D2UnitStrc * pUnit) {
 // Debug visualisation: draws a screen-space diamond (4 lines, colour 0xFF blue) centred on pUnit's last-click screen coordinates, then renders a small solid rectangle at the unit's current world target position. Converts map coordinates to screen via CoordsMapToScreen and adjusts by world offsets. Halts with an internal error if pUnit is null.
 void __fastcall WALL2_DrawDebugUnitDiamond(D2UnitStrc * pUnit) {
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x61);
       exit(-1);
     }
 
@@ -1198,11 +1198,11 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
       nIsoX -= pWall2->nWall2GridOriginX;
       nIsoY -= pWall2->nWall2GridOriginY;
       if (nIsoX < 0 || nIsoX >= pWall2->nWall2GridDim) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
         exit(-1);
       }
       if (nIsoY < 0 || nIsoY >= pWall2->nWall2GridDim) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x301);
         exit(-1);
       }
       D2Wall2CellStrc* pCell = &pWall2->pWall2[nIsoX + pWall2->nWall2GridDim * nIsoY];
@@ -1239,7 +1239,7 @@ void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nT
     pGameView->sWall2.nWall2EntryCount = 0;
     pGameView->sWall2.dwWall2PassMask = 0;
     if (!pGameView->sWall2.pWall2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x33c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x33c);
       exit(-1);
     }
     memset(pGameView->sWall2.pWall2, 0, pGameView->sWall2.nWall2CellCount * sizeof(D2Wall2CellStrc));
@@ -1260,7 +1260,7 @@ void __fastcall WALL2_BuildSceneDrawList(D2GameViewStrc * pGameView, uint32_t nT
 
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     if (!pPlayer) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x351);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x351);
       exit(-1);
     }
 

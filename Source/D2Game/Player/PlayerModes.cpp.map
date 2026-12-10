@@ -361,7 +361,7 @@
       "calledFunctions": [
         "PLRMODES_StartPathAndChangeMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PATH_RestoreVelocityAndPathType",
         "STATSEX_GetCurrentStat",
@@ -414,7 +414,7 @@
       "calledFunctions": [
         "PLRMODES_SetTargetAndStartPath",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetTarget",
         "PLRMODES_StartPathAndChangeMode"
@@ -457,7 +457,7 @@
       "calledFunctions": [
         "PLRMODES_SetMoveTargetPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetSP1",
         "PLRMODES_StartPathAndChangeMode"
@@ -580,7 +580,7 @@
         "DROP_SpawnGoldPiles",
         "ITEM_GetItemData_wType",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetGUID",
         "ITEM_SetItemData_nPlayerGUID"
@@ -642,7 +642,7 @@
         "ITEM_ProcessSetItemEquip",
         "RefreshInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -729,7 +729,7 @@
         "UpsertToUpdateList",
         "RefreshInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PLRMODES_UnequipAndPrepareItemForDrop",
         "ITEM_CloneFromSerializedData",
@@ -858,7 +858,7 @@
         "SERVERUNIT_GoldAmmountForDeadBody",
         "NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -910,7 +910,7 @@
         "FindUnitFromTable",
         "PLAYERLIST_GetFlagsMasked",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1083,7 +1083,7 @@
       "calledFunctions": [
         "PLRMODES_StartModeWithTarget",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeCombatAndChangeAnimMode",
         "InitAnimFrame",
@@ -1171,7 +1171,7 @@
       "calledFunctions": [
         "PLRMODES_ChangeAnimModeAndResetSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeCombatAndChangeAnimMode",
         "InitAnimFrame",
@@ -1271,7 +1271,7 @@
         "PLRMODES_StartCastAtEntity",
         "FreeCombatAndChangeAnimMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetTargetUnitForDynamicUnit",
         "InitAnimFrame",
@@ -1323,7 +1323,7 @@
         "ITEMMODE_FindBestBodyLocForItem",
         "INVENTORY_GetItemByGridOffset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEMMODE_EquipStoredItem",
         "SetWeaponGUID"
@@ -1879,7 +1879,7 @@
       "calledFunctions": [
         "PLRMODES_MoveToLocation",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PLRMODES_CanInterruptCurrentMode",
         "PLRMODES_TryCancelModeAndMoveToLocation",
@@ -1936,7 +1936,7 @@
       "calledFunctions": [
         "PLRMODES_StartModeID",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FindUnitFromTable",
         "LOGGING_LogLine",
@@ -2143,7 +2143,7 @@
         "INVENTORY_GetHandItem",
         "PLRMODES_SetIdleMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "PLAYER_HandleDeathPenalties",
         "FreeCombatAndChangeAnimMode",
@@ -2210,7 +2210,7 @@
         "PLRMODES_TryCancelModeAndMoveToLocation",
         "PLRMODES_ChangeAnimModeAndResetSkill",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

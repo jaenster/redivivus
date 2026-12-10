@@ -59,7 +59,7 @@ namespace Fog::Src::ErrorManager {
 void * __stdcall GetInstructionPointer() {
     return __builtin_return_address(0);
 }
-void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, int32_t nLine) {
+void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t nLine) {
     fprintf(stderr, "halt: %s at %p line 0x%x\n", szMessage, nAddress, nLine);
     abort();
 }

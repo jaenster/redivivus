@@ -46,9 +46,9 @@ namespace Fog::Src::AsyncData {
 
 // Registers: nEnable in ECX; nReserved (EDX) is 0 at the only call site and not read.
 // 1.14d mac: 002ea169
-void __fastcall STRUCT_AllocAsyncData(int32_t nEnable, int32_t nReserved) {
+void __fastcall AllocAsyncData(int32_t nEnable, int32_t nReserved) {
     if (gbAsyncDataInitialized) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x7b);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x7b);
       exit(-1);
     }
 
@@ -60,7 +60,7 @@ void __fastcall STRUCT_AllocAsyncData(int32_t nEnable, int32_t nReserved) {
 
     pD2AsyncDataStrc = (D2AsyncDataSlotStrc*)D2_ALLOC_AT(0x400 * sizeof(D2AsyncDataSlotStrc), ".\\Src\\AsyncData.cpp", 0x88);
     if (!pD2AsyncDataStrc) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x89);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x89);
       exit(-1);
     }
 
@@ -74,7 +74,7 @@ void __fastcall STRUCT_AllocAsyncData(int32_t nEnable, int32_t nReserved) {
 }
 
 // 1.14d mac: 002ea270
-void __stdcall STRUCT_FreeAsyncData() {
+void __stdcall FreeAsyncData() {
     uint32_t nIndex;
     void* pSlot;
     if (pD2AsyncDataStrc) {
@@ -103,7 +103,7 @@ void __stdcall STRUCT_FreeAsyncData() {
 }
 
 // 1.14d mac: 002ea315
-void __fastcall ASYNCDATA_CancelAndCleanup(D2AsyncData_Line0x128 * pAsyncData) {
+void __fastcall CancelAndCleanup(D2AsyncData_Line0x128 * pAsyncData) {
     size_t nResultSize;
     if (pAsyncData->nFlags & 1) {
       return;
@@ -117,7 +117,7 @@ void __fastcall ASYNCDATA_CancelAndCleanup(D2AsyncData_Line0x128 * pAsyncData) {
       pAsyncData->pSlot = 0;
     }
     if (pAsyncData->pFile) {
-      Source::SFile::ERRORMANAGER_FCloseFile(pAsyncData->pFile);
+      Source::SFile::ErrorManagerFCloseFile(pAsyncData->pFile);
       pAsyncData->pFile = 0;
     }
 
@@ -134,7 +134,7 @@ void __fastcall ASYNCDATA_CancelAndCleanup(D2AsyncData_Line0x128 * pAsyncData) {
 }
 
 // 1.14d mac: 002ea3c8
-D2AsyncDataSlotStrc * __stdcall ASYNCDATA_AllocSlot() {
+D2AsyncDataSlotStrc * __stdcall AllocSlot() {
     DWORD dwWaitResult;
     HANDLE hEvent;
     D2AsyncDataSlotStrc* pCandidateSlot;
@@ -161,7 +161,7 @@ D2AsyncDataSlotStrc * __stdcall ASYNCDATA_AllocSlot() {
         pCandidateSlot = &pD2AsyncDataStrc[nSlotIndex];
         /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(pD2AsyncDataStrc[nSlotIndex].hEvent, 0);
         if (!dwWaitResult) {
-          ASYNCDATA_CancelAndCleanup(pCandidateSlot->pRequest);
+          CancelAndCleanup(pCandidateSlot->pRequest);
           pCandidateSlot->bFree = 0;
           return pCandidateSlot;
         }
@@ -184,14 +184,14 @@ D2AsyncDataSlotStrc * __stdcall ASYNCDATA_AllocSlot() {
 }
 
 // 1.14d mac: 002ea4ca
-D2AsyncData_Line0x128 * __fastcall STRUCT_AllocAsyncData_Line0x128(D2PoolManagerStrc * pMemory, char * szText1, int32_t bAsync, uint32_t nFileOffset, uint32_t nReadSize, void * pReadBuffer, D2AsyncDataCallbackStrc * pCallback, int nPriority, char * szText2, int32_t nLine) {
+D2AsyncData_Line0x128 * __fastcall AllocAsyncDataLine0x128(D2PoolManagerStrc * pMemory, char * szText1, int32_t bAsync, uint32_t nFileOffset, uint32_t nReadSize, void * pReadBuffer, D2AsyncDataCallbackStrc * pCallback, int nPriority, char * szText2, int32_t nLine) {
     DWORD nSeekResult;
     D2AsyncDataSlotStrc* pSlot;
     int i;
     D2AsyncData_Line0x128* pAsyncData = D2_NEW_POOL_AT(pMemory, D2AsyncData_Line0x128, ".\\Src\\AsyncData.cpp", 0x128);
     memset(pAsyncData, 0, sizeof(*pAsyncData));
     pAsyncData->nFlags = 0x41737960;
-    if (!Source::SFile::ARCHIVE_OpenD2FileWrap(szText1, &pAsyncData->pFile)) {
+    if (!Source::SFile::ArchiveOpenD2FileWrap(szText1, &pAsyncData->pFile)) {
       D2_FREE_POOL_AT(pMemory, pAsyncData, ".\\Src\\AsyncData.cpp", 0x135);
       return nullptr;
     }
@@ -201,14 +201,14 @@ D2AsyncData_Line0x128 * __fastcall STRUCT_AllocAsyncData_Line0x128(D2PoolManager
       pAsyncData->pMemory = pMemory;
       pAsyncData->nPriority = nPriority;
       if (nFileOffset) {
-        nSeekResult = Source::SFile::SFILE_SetFilePointerThunk(pAsyncData->pFile, nFileOffset, nullptr, 0);
+        nSeekResult = Source::SFile::SetFilePointerThunk(pAsyncData->pFile, nFileOffset, nullptr, 0);
         if (nSeekResult == -1) {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x142);
+          ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x142);
           exit(-1);
         }
       }
       if ((int)nReadSize <= 0) {
-        pAsyncData->nReadSize = Source::SFile::ERRORMANAGER_FGetFileSize(pAsyncData->pFile, (LPDWORD)0x0);
+        pAsyncData->nReadSize = Source::SFile::ErrorManagerFGetFileSize(pAsyncData->pFile, (LPDWORD)0x0);
       } else {
         pAsyncData->nReadSize = nReadSize;
       }
@@ -225,20 +225,20 @@ D2AsyncData_Line0x128 * __fastcall STRUCT_AllocAsyncData_Line0x128(D2PoolManager
         pCallback = &pAsyncData->tCallback;
       }
       if (!bAsync || !gbAsyncDataInitialized) {
-        Source::SFile::ERRORMANAGER_FReadFile(pAsyncData->pFile, pAsyncData->pReadBuffer, pAsyncData->nReadSize, nullptr, (LPOVERLAPPED)0x0, nullptr, nPriority);
+        Source::SFile::ErrorManagerFReadFile(pAsyncData->pFile, pAsyncData->pReadBuffer, pAsyncData->nReadSize, nullptr, (LPOVERLAPPED)0x0, nullptr, nPriority);
         if (pCallback && pCallback->pfnCallback) {
           pCallback->pfnCallback(pAsyncData->pReadBuffer, pAsyncData->nReadSize, pCallback);
         }
 
-        ASYNCDATA_CancelAndCleanup(pAsyncData);
+        CancelAndCleanup(pAsyncData);
         return pAsyncData;
       }
 
-      pSlot = ASYNCDATA_AllocSlot();
+      pSlot = AllocSlot();
       pAsyncData->pSlot = pSlot;
       if (!pSlot) {
         if (pAsyncData->pFile) {
-          Source::SFile::ERRORMANAGER_FCloseFile(pAsyncData->pFile);
+          Source::SFile::ErrorManagerFCloseFile(pAsyncData->pFile);
           pAsyncData->pFile = 0;
         }
         if (pAsyncData->nFlags & 2) {
@@ -253,25 +253,25 @@ D2AsyncData_Line0x128 * __fastcall STRUCT_AllocAsyncData_Line0x128(D2PoolManager
       pAsyncData->tOverlapped.hEvent = pAsyncData->pSlot->hEvent;
       pFileHandle = pAsyncData->pFile;
       pAsyncData->tOverlapped.Offset = nFileOffset;
-      Source::SFile::ERRORMANAGER_FReadFile(pFileHandle, pAsyncData->pReadBuffer, pAsyncData->nReadSize, nullptr, &pAsyncData->tOverlapped, (D2StormAsyncCompletionStrc*)pCallback, nPriority);
+      Source::SFile::ErrorManagerFReadFile(pFileHandle, pAsyncData->pReadBuffer, pAsyncData->nReadSize, nullptr, &pAsyncData->tOverlapped, (D2StormAsyncCompletionStrc*)pCallback, nPriority);
       return pAsyncData;
     }
 }
 
 // 1.14d mac: 002ea795
-uint32_t __fastcall ASYNCDATA_IsComplete(D2AsyncData_Line0x128 * pAsyncData) {
+uint32_t __fastcall IsComplete(D2AsyncData_Line0x128 * pAsyncData) {
     DWORD dwWaitResult;
     if (!pAsyncData) {
       return 0;
     }
     if ((pAsyncData->nFlags & 0xfffffff0U) != 0x41737960) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x1c4);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x1c4);
       exit(-1);
     }
     if (!(pAsyncData->nFlags & 1U)) {
       /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(pAsyncData->pSlot->hEvent, 0);
       if (!dwWaitResult) {
-        ASYNCDATA_CancelAndCleanup(pAsyncData);
+        CancelAndCleanup(pAsyncData);
       }
     }
 
@@ -282,20 +282,20 @@ uint32_t __fastcall ASYNCDATA_IsComplete(D2AsyncData_Line0x128 * pAsyncData) {
 // Sets pAsyncData->nPriority (+0x44). Halts (AsyncData.cpp lines 0x1da/0x1db/0x1dc) on NULL, a bad 0x41737960 tag in nFlags, or nPriority > 0.
 // While gnAsyncDataPriorityDeferDepth > 0 the change is queued: the first time it saves the old value in nPriorityBeforeDefer, sets nFlags |= 8 and pushes the entry on
 // gpAsyncDataDeferredList (later calls only raise nPriority). Otherwise, if the value changes, it calls SetRequestPriorityByBuffer(pReadBuffer, nPriority).
-// Entry proven by asm: aligned start after ASYNCDATA_IsComplete's RET, ECX/EDX validated before use; no static callers.
-void __fastcall ASYNCDATA_SetPriority(D2AsyncData_Line0x128 * pAsyncData, int nPriority) {
+// Entry proven by asm: aligned start after IsComplete's RET, ECX/EDX validated before use; no static callers.
+void __fastcall SetPriority(D2AsyncData_Line0x128 * pAsyncData, int nPriority) {
     if (!pAsyncData) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x1da);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x1da);
       exit(-1);
     }
 
     uint32_t nFlags = pAsyncData->nFlags;
     if ((nFlags & -16) != 0x41737960) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x1db);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x1db);
       exit(-1);
     }
     if (nPriority > 0) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x1dc);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x1dc);
       exit(-1);
     }
     if (gnAsyncDataPriorityDeferDepth > 0) {
@@ -320,10 +320,10 @@ void __fastcall ASYNCDATA_SetPriority(D2AsyncData_Line0x128 * pAsyncData, int nP
 #endif
 
 #if !D2_MAC_CARBON
-// Shared halt tail of ASYNCDATA_SetPriority: ERROR_UnrecoverableInternalError_Halt("", GetInstructionPointer(), nLine) then exit(-1). nLine is the word the caller pushed last (AsyncData.cpp line 0x1da/0x1db/0x1dc).
+// Shared halt tail of SetPriority: UnrecoverableInternalErrorHalt("", GetInstructionPointer(), nLine) then exit(-1). nLine is the word the caller pushed last (AsyncData.cpp line 0x1da/0x1db/0x1dc).
 // Split out because the NULL path reaches it at ESP-4 but the other two after PUSH ESI at ESP-8; the two JMPs carry CALL_RETURN and nLine sits at Stack[0x0] (no return address). 1.14d: 0040a859
 void ASYNCDATA_HaltSetPriorityAtLine(int nLine) {
-    ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), nLine);
+    ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }
 #endif
@@ -332,15 +332,15 @@ void ASYNCDATA_HaltSetPriorityAtLine(int nLine) {
 // bDefer != 0: increments gnAsyncDataPriorityDeferDepth. bDefer == 0: halts if the depth is not > 0 (AsyncData.cpp line 0x211), decrements it, and at 0 walks
 // gpAsyncDataDeferredList: re-applies nPriority through SetRequestPriorityByBuffer when it differs from nPriorityBeforeDefer, clears nFlags bit 8,
 // nPriorityBeforeDefer and pNextDeferred, then empties the list.
-// Entry proven by asm: starts right after ASYNCDATA_SetPriority's RET, own prologue PUSH EBX; no static callers.
-void __fastcall ASYNCDATA_DeferPriorityUpdates(BOOL bDefer) {
+// Entry proven by asm: starts right after SetPriority's RET, own prologue PUSH EBX; no static callers.
+void __fastcall DeferPriorityUpdates(BOOL bDefer) {
     D2AsyncData_Line0x128* pNext;
     if (bDefer) {
       gnAsyncDataPriorityDeferDepth++;
       return;
     }
     if (!(gnAsyncDataPriorityDeferDepth > 0)) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x211);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x211);
       exit(-1);
     }
 
@@ -377,17 +377,17 @@ void SFilePrioritizeRequest(void * pReadBuffer, int nPriority) __asm__("__Z22SFi
 #endif
 
 // 1.14d mac: 002ea810
-void __fastcall ASYNCDATA_WaitForCompletion(D2AsyncData_Line0x128 * pAsyncData) {
+void __fastcall WaitForCompletion(D2AsyncData_Line0x128 * pAsyncData) {
     uint32_t bIsComplete;
     DWORD dwWaitResult;
     if (!pAsyncData) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x232);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x232);
       exit(-1);
     } else if ((pAsyncData->nFlags & 0xfffffff0U) != 0x41737960) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x233);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x233);
       exit(-1);
     } else {
-      bIsComplete = ASYNCDATA_IsComplete(pAsyncData);
+      bIsComplete = IsComplete(pAsyncData);
       if (bIsComplete) {
         return;
       }
@@ -399,28 +399,28 @@ void __fastcall ASYNCDATA_WaitForCompletion(D2AsyncData_Line0x128 * pAsyncData) 
 #endif
       /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(pAsyncData->pSlot->hEvent, -1);
       if (dwWaitResult) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x248);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x248);
         exit(-1);
       }
 
-      ASYNCDATA_CancelAndCleanup(pAsyncData);
+      CancelAndCleanup(pAsyncData);
       return;
     }
 }
 
-void * __fastcall ASYNCDATA_GetResult(D2AsyncData_Line0x128 * pAsyncData) {
+void * __fastcall GetResult(D2AsyncData_Line0x128 * pAsyncData) {
     if (!pAsyncData) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x25f);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x25f);
       exit(-1);
     } else if ((pAsyncData->nFlags & 0xfffffff0U) != 0x41737960) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x260);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x260);
       exit(-1);
     } else {
       if (!(pAsyncData->nFlags & 1U)) {
-        ASYNCDATA_WaitForCompletion(pAsyncData);
+        WaitForCompletion(pAsyncData);
       }
       if (!(pAsyncData->nFlags & 1)) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x266);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x266);
         exit(-1);
       }
 
@@ -428,16 +428,16 @@ void * __fastcall ASYNCDATA_GetResult(D2AsyncData_Line0x128 * pAsyncData) {
     }
 }
 
-// Returns pAsyncData->nReadSize (+0x40; set by STRUCT_AllocAsyncData_Line0x128 and by the completion copy); halts on a bad tag.
+// Returns pAsyncData->nReadSize (+0x40; set by AllocAsyncDataLine0x128 and by the completion copy); halts on a bad tag.
 // The SOUNDHDR callers add the result to their loaded-byte counters.
 // 1.14d mac: 002ea97b
-uint32_t __fastcall ASYNCDATA_GetReadSize(D2AsyncData_Line0x128 * pAsyncData) {
+uint32_t __fastcall GetReadSize(D2AsyncData_Line0x128 * pAsyncData) {
     if (!pAsyncData) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x271);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x271);
       exit(-1);
     } else {
       if ((pAsyncData->nFlags & 0xfffffff0U) != 0x41737960) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x272);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x272);
         exit(-1);
       }
 
@@ -446,16 +446,16 @@ uint32_t __fastcall ASYNCDATA_GetReadSize(D2AsyncData_Line0x128 * pAsyncData) {
 }
 
 // __thiscall shape (ECX=this, RET 8). Frees the old buffer at +0x3c then stores [EBP+8]->+0x3c (pReadBuffer, void*) and [EBP+0xc]->+0x40 (nReadSize, size_t).
-void __thiscall ASYNCDATA_SetResult(D2AsyncData_Line0x128 * pAsyncData, void * pNewBuffer, uint32_t nNewSize) {
+void __thiscall SetResult(D2AsyncData_Line0x128 * pAsyncData, void * pNewBuffer, uint32_t nNewSize) {
     if (!pAsyncData) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x27e);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x27e);
       exit(-1);
     } else if ((pAsyncData->nFlags & 0xfffffff0U) != 0x41737960) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x27f);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x27f);
       exit(-1);
     } else {
       if (!(pAsyncData->nFlags & 1U)) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x281);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x281);
         exit(-1);
       }
 
@@ -467,15 +467,15 @@ void __thiscall ASYNCDATA_SetResult(D2AsyncData_Line0x128 * pAsyncData, void * p
 }
 
 // 1.14d mac: 002ea9e5
-void __fastcall ASYNCDATA_Free(D2AsyncData_Line0x128 * pAsyncData) {
+void __fastcall Free(D2AsyncData_Line0x128 * pAsyncData) {
     uint32_t bIsComplete;
     if (!pAsyncData) {
-      ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x290);
+      ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x290);
       exit(-1);
     } else {
       D2AsyncData_Line0x128** ppListEntry;
       if ((pAsyncData->nFlags & 0xfffffff0U) != 0x41737960) {
-        ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x291);
+        ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x291);
         exit(-1);
       }
       if (pAsyncData->nFlags & 8U) {
@@ -490,15 +490,15 @@ void __fastcall ASYNCDATA_Free(D2AsyncData_Line0x128 * pAsyncData) {
         } while (ppListEntry);
       }
 
-      bIsComplete = ASYNCDATA_IsComplete(pAsyncData);
+      bIsComplete = IsComplete(pAsyncData);
       if (!bIsComplete) {
         Storm::Source::SFile::CancelAsyncRequestNoReturn(pAsyncData->pReadBuffer);
         /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(pAsyncData->pSlot->hEvent, -1);
-        ASYNCDATA_CancelAndCleanup(pAsyncData);
+        CancelAndCleanup(pAsyncData);
       }
       if (pAsyncData->nFlags & 2) {
         if (!pAsyncData->pReadBuffer) {
-          ErrorManager::ERROR_UnrecoverableInternalError_Halt("", ErrorManager::GetInstructionPointer(), 0x2c3);
+          ErrorManager::UnrecoverableInternalErrorHalt("", ErrorManager::GetInstructionPointer(), 0x2c3);
           exit(-1);
         }
 

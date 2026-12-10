@@ -16,7 +16,7 @@
       "calledFunctions": [
         "D2WINACCOUNTLIST_FreeAllEntries",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -46,7 +46,7 @@
       "calledFunctions": [
         "D2WINACCOUNTLIST_AddAccount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory",
         "strncpy"
@@ -81,7 +81,7 @@
       "calledFunctions": [
         "D2WINACCOUNTLIST_RemoveAccount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -116,7 +116,7 @@
       "calledFunctions": [
         "D2WINACCOUNTLIST_GetSelectedAccountName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -147,7 +147,7 @@
       "calledFunctions": [
         "Push",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -178,7 +178,7 @@
       "calledFunctions": [
         "FORMS_DestroyD2WinAccountList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINACCOUNTLIST_FreeAllEntries",
         "FORMS_DestroyControl"
@@ -208,13 +208,13 @@
       "calledFunctions": [
         "Draw",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetAndReturnLastFont",
         "CONTAINER_InitializeBuffer",
         "D2WINFONT_GetCurrentFontHeight",
         "D2GFX_DrawSolidRectEx",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "DRAW_text"
       ],
       "usedTypes": [

@@ -804,7 +804,7 @@ void __stdcall CMDTBL_InvokeMouseLeftButtonHandler() {
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseLeftButtonHandler);
     if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
       exit(-1);
     }
 
@@ -819,7 +819,7 @@ void __stdcall CMD_InvokeCallback_0x1144() {
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseLeftButtonAltHandler);
     if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x345);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x345);
       exit(-1);
     }
 
@@ -834,7 +834,7 @@ void __stdcall CMD_InvokeCallback_0x1152() {
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseMiddleButtonAltHandler);
     if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x350);
       exit(-1);
     }
 
@@ -849,7 +849,7 @@ void __stdcall CMDTBL_InvokeMouseRightButtonHandler() {
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseRightButtonHandler);
     if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x35d);
       exit(-1);
     }
 
@@ -864,7 +864,7 @@ void __stdcall CMD_InvokeCallback_0x1148() {
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseRightButtonAltHandler);
     if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x369);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x369);
       exit(-1);
     }
 
@@ -879,7 +879,7 @@ void __stdcall CMDTBL_InvokeMouseMiddleButtonHandler() {
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gpfnMouseMiddleButtonHandler);
     if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x375);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x375);
       exit(-1);
     }
 
@@ -896,7 +896,7 @@ void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection) {
 
       /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)gpfnScrollUpButtonHandler);
       if (bIsBadPtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 899);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 899);
         exit(-1);
       }
 
@@ -912,7 +912,7 @@ void __fastcall CMD_InvokeCallbackByParam(int32_t nScrollDirection) {
 
       /* FARPROC lpfn for IsBadCodePtr */ bIsBadPtr = IsBadCodePtr((FARPROC)gpfnScrollDownButtonHandler);
       if (bIsBadPtr) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38b);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38b);
         exit(-1);
       }
 
@@ -1028,14 +1028,14 @@ static HANDLE GetKeyFileHandle(DWORD dwDesiredAccess, DWORD dwCreationDispositio
       Storm::Source::SSTR::SStrPrintf(szRealmDir, 0x104, "%s%s\\", szPath, RealmName);
       Fog::Source::SFile::SafeCreateDirectoryTree(szRealmDir);
       Storm::Source::SSTR::SStrPrintf(szKeyFilePath, 0x104, "%s%s.key", szRealmDir, D2Game::Save::szSaveCharacterName);
-      hFile = Fog::Source::SFile::thunk_CreateFileA(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
+      hFile = Fog::Source::SFile::CreateFileAThunk(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
       if (hFile != (HANDLE)-1) {
         return hFile;
       }
     }
 
     Storm::Source::SSTR::SStrPrintf(szKeyFilePath, 0x104, "%s%s.key", szPath, D2Game::Save::szSaveCharacterName);
-    hFile = Fog::Source::SFile::thunk_CreateFileA(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
+    hFile = Fog::Source::SFile::CreateFileAThunk(szKeyFilePath, dwDesiredAccess, 0, (LPSECURITY_ATTRIBUTES)0x0, dwCreationDisposition, 0x80, (HANDLE)0x0);
     return hFile;
 }
 
@@ -1058,14 +1058,14 @@ void __stdcall CMD_WriteKeyFile() {
     }
 
     memcpy(sKeyFile.aBindings, g_KeyBindingsTable, 0x474);
-    Fog::Source::SFile::thunk_WriteFile(hFile, &sKeyFile, 0x476, &nWritten, nullptr);
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
-    Fog::Source::SFile::SFILE_GetInstallPath(szInstallPath, 0xdc);
+    Fog::Source::SFile::WriteFileThunk(hFile, &sKeyFile, 0x476, &nWritten, nullptr);
+    Fog::Source::SFile::Win32CloseHandle(hFile);
+    Fog::Source::SFile::GetInstallPath(szInstallPath, 0xdc);
     strcat(szInstallPath, "default.key");
 #if !defined(_WIN32) && D2_MAC_CARBON
-    hFile = Fog::Source::SFile::thunk_CreateFileA(szInstallPath, 0x40000000, 0, nullptr, 2, 0x80, 0);
+    hFile = Fog::Source::SFile::CreateFileAThunk(szInstallPath, 0x40000000, 0, nullptr, 2, 0x80, 0);
 #else
-    hFile = Fog::Source::SFile::thunk_CreateFileA(szInstallPath, 0x40000000, 0, nullptr, 2, 0x80, nullptr);
+    hFile = Fog::Source::SFile::CreateFileAThunk(szInstallPath, 0x40000000, 0, nullptr, 2, 0x80, nullptr);
 #endif
     if (hFile == (HANDLE)-1) {
       return;
@@ -1074,9 +1074,9 @@ void __stdcall CMD_WriteKeyFile() {
     sKeyFileHeader.wSignature = 0x5357;
     sKeyFileHeader.wVersion = 0x25;
     sKeyFileHeader.wDataSize = 0x47a;
-    Fog::Source::SFile::thunk_WriteFile(hFile, &sKeyFileHeader, 6, &nWritten, nullptr);
-    Fog::Source::SFile::thunk_WriteFile(hFile, g_KeyBindingsTable, 0x474, &nWritten, nullptr);
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+    Fog::Source::SFile::WriteFileThunk(hFile, &sKeyFileHeader, 6, &nWritten, nullptr);
+    Fog::Source::SFile::WriteFileThunk(hFile, g_KeyBindingsTable, 0x474, &nWritten, nullptr);
+    Fog::Source::SFile::Win32CloseHandle(hFile);
 }
 
 // @sourcefile .\UI\CmdTbl.cpp
@@ -1091,14 +1091,14 @@ void __stdcall CMD_LoadDefaultKeyBindings(DWORD bUseInstallDir) {
     char szLangAbbr[4];
     char* pScan;
     uint16_t wVersion;
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(szLangAbbr, 0);
+    D2Lang::StrTable::strtable::TablesGetLangAbbreviation(szLangAbbr, 0);
     if (bUseInstallDir) {
-      Fog::Source::SFile::SFILE_GetInstallPath(szPath, 0xdc);
+      Fog::Source::SFile::GetInstallPath(szPath, 0xdc);
       strcat(szPath, "default.key");
-      hFile = Fog::Source::SFile::thunk_CreateFileA(szPath, 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x80, (HANDLE)0x0);
+      hFile = Fog::Source::SFile::CreateFileAThunk(szPath, 0x80000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x80, (HANDLE)0x0);
       if (hFile != (HANDLE)-1) {
-        Fog::Source::SFile::thunk_ReadFile(hFile, aKeyBindFileBuf, 0x47a, &bUseInstallDir, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+        Fog::Source::SFile::ReadFileThunk(hFile, aKeyBindFileBuf, 0x47a, &bUseInstallDir, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::Win32CloseHandle(hFile);
         if (bUseInstallDir == 0x47a) {
           pKeyData = D2_NEW_POOL_AT(nullptr, D2CmdTbl_Line0x50f, ".\\UI\\CmdTbl.cpp", 0x50f);
           memcpy(pKeyData, aKeyBindFileBuf, 0x47a);
@@ -1941,7 +1941,7 @@ void __stdcall WindowsKeyPressedEvent(D2UIMouseMsgStrc * pMsg) {
 
     BOOL bIsBadPtr = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nIndex].nCmdIndex].pfnHandler);
     if (bIsBadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7f6);
       exit(-1);
     }
 
@@ -1972,7 +1972,7 @@ void __stdcall INPUT_DispatchKeyCommand(D2UIMouseMsgStrc * pMsg) {
 
     BOOL bIsBadCode = IsBadCodePtr((FARPROC)gaCmdBindings[g_KeyBindingsTable[nBindingIndex].nCmdIndex].pfnAltHandler);
     if (bIsBadCode) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81c);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81c);
       exit(-1);
     }
 
@@ -2042,8 +2042,8 @@ void __stdcall CMD_LoadUserKeyBindings() {
       wFileMagic.wVersion = 0;
       memset(wFileMagic.aBindings, 0, 0x474);
       dwBytesRead = 0;
-      Fog::Source::SFile::thunk_ReadFile(hFile, &wFileMagic, 0x476, &dwBytesRead, (LPOVERLAPPED)0x0);
-      Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+      Fog::Source::SFile::ReadFileThunk(hFile, &wFileMagic, 0x476, &dwBytesRead, (LPOVERLAPPED)0x0);
+      Fog::Source::SFile::Win32CloseHandle(hFile);
       if (dwBytesRead == 0x476 && wFileMagic.wVersion == 0x25) {
         nCmdIndex = 0;
         while (true) {
@@ -2148,7 +2148,7 @@ void __fastcall CMD_InitKeyConfigUI(int32_t nFadeInDuration, int32_t nHoldDurati
     memset(&gRoomLightPulse, 0, sizeof(gRoomLightPulse));
     gRoomLightPulse.bRoomLightPulseActive = 1;
     if (!nFadeInDuration) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x67);
       exit(-1);
     }
     gRoomLightPulse.nFadeInDuration = nFadeInDuration;

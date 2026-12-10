@@ -16,7 +16,7 @@
       "calledFunctions": [
         "ARENA_TestFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -117,7 +117,7 @@
         "AllocServerMemory",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -153,7 +153,7 @@
         "FreePlayerArena",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory"
       ],
@@ -188,7 +188,7 @@
       "calledFunctions": [
         "GetTownLevelFromArenaCtrl",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -217,7 +217,7 @@
       "calledFunctions": [
         "ARENA_GetArenaTxtRecord",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -247,7 +247,7 @@
         "GetArenaTxtRecord",
         "ROOM_LinkUnitToUpdateList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -299,7 +299,7 @@
         "GetArenaTxtRecord",
         "ROOM_LinkUnitToUpdateList",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -343,7 +343,7 @@
         "ARENA_ClearScoreDirty",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -402,7 +402,7 @@
         "ARENA_IsScoreDirty",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -432,7 +432,7 @@
         "UpdatePlayerKillCount",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0x65_SCORE_UPDATE"
       ],
@@ -470,7 +470,7 @@
         "CLIENTS_GetControlUnit",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "UpdatePlayerKillCount"
       ],
@@ -578,7 +578,7 @@
       "calledFunctions": [
         "ARENA_GetClientUpdateFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -607,7 +607,7 @@
       "calledFunctions": [
         "ARENA_IsArenaLevel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -636,7 +636,7 @@
       "calledFunctions": [
         "ARENA_IsNoCubeRecipes",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -665,7 +665,7 @@
       "calledFunctions": [
         "ARENA_GetFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -694,7 +694,7 @@
       "calledFunctions": [
         "ARENA_TestFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -726,7 +726,7 @@
       "calledFunctions": [
         "ARENA_SetOrClearFlags",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -779,7 +779,7 @@
       "calledFunctions": [
         "ARENA_IsFlag0x40Set",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -806,7 +806,7 @@
       "calledFunctions": [
         "ARENA_IsFlag0x80Set",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -833,7 +833,7 @@
       "calledFunctions": [
         "ARENA_IsArenaMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -862,7 +862,7 @@
       "calledFunctions": [
         "ARENA_GetTemplate",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -891,7 +891,7 @@
       "calledFunctions": [
         "ARENA_IsFlag0x200Set",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

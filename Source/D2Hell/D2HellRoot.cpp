@@ -139,7 +139,7 @@ char __fastcall D2FILE_VerifyFileSignature(LPCSTR szText) {
 // 1.14d mac: 002b6584
 BOOL __fastcall CheckIfFileExists(D2PoolManagerStrc * pMemory, char * szFilename, D2MPQFileStrc * * ppFile, BOOL bDontLogError) {
     BOOL bFileExists;
-    int32_t hFileHandle = Fog::Source::SFile::ARCHIVE_OpenD2FileWrap(szFilename, ppFile);
+    int32_t hFileHandle = Fog::Source::SFile::ArchiveOpenD2FileWrap(szFilename, ppFile);
     if (hFileHandle) {
       bFileExists = 1;
     } else {
@@ -155,16 +155,16 @@ BOOL __fastcall CheckIfFileExists(D2PoolManagerStrc * pMemory, char * szFilename
     return bFileExists;
 }
 
-// Closes an open Storm file (ERRORMANAGER_FCloseFile) and halts on line 0x49 if pFile is null. ECX pMemory is unused; callers pass their pool or 0.
+// Closes an open Storm file (ErrorManagerFCloseFile) and halts on line 0x49 if pFile is null. ECX pMemory is unused; callers pass their pool or 0.
 // Provenance: 1.14d asm 00516e84..00516ea6.
 // 1.14d mac: 002b65dc
 void __fastcall D2FILE_CloseFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile) {
     if (!pFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49);
       exit(-1);
     }
 
-    Fog::Source::SFile::ERRORMANAGER_FCloseFile(pFile);
+    Fog::Source::SFile::ErrorManagerFCloseFile(pFile);
 }
 
 // Gets a file size from a Storm handle. Returns the size in EAX via its GuardStack tail; D2FILE_AllocAndLoadD2File reads it with MOV ESI,EAX at 005170a0 and uses it as the allocation size. Typed void, that caller allocated from an unassigned register and malloc failed.
@@ -173,13 +173,13 @@ DWORD __fastcall D2FILE_GetFileSize(D2PoolManagerStrc * pMemory, D2MPQFileStrc *
     DWORD dwFileSizeResult;
     char szArchivePath[260];
     if (!pFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x59);
       exit(-1);
     } else {
-      dwFileSizeResult = Fog::Source::SFile::ERRORMANAGER_FGetFileSize(pFile, pFileSizeOut);
+      dwFileSizeResult = Fog::Source::SFile::ErrorManagerFGetFileSize(pFile, pFileSizeOut);
       if (!dwFileSizeResult) {
         Storm::Source::SFile::SFileGetFileName(pFile, szArchivePath, 0x104);
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
         exit(-1);
       }
 
@@ -191,17 +191,17 @@ DWORD __fastcall D2FILE_GetFileSize(D2PoolManagerStrc * pMemory, D2MPQFileStrc *
 DWORD __fastcall D2FILE_SeekFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFile, int32_t nDistanceToMove, int * pnNewPos, DWORD dwMoveMethod) {
     char szArchivePath[260];
     if (!pFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x70);
       exit(-1);
     }
 
-    DWORD nNewPos = Fog::Source::SFile::SFILE_SetFilePointerThunk(pFile, nDistanceToMove, pnNewPos, dwMoveMethod);
+    DWORD nNewPos = Fog::Source::SFile::SetFilePointerThunk(pFile, nDistanceToMove, pnNewPos, dwMoveMethod);
     if (nNewPos != -1) {
       return nNewPos;
     }
 
     Storm::Source::SFile::SFileGetFileName(pFile, szArchivePath, 0x104);
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
     exit(-1);
 }
 
@@ -211,24 +211,24 @@ void __fastcall D2FILE_ReadFile(D2PoolManagerStrc * pMemory, D2MPQFileStrc * pFi
     uint32_t nBytesRead;
     char szArchivePath[260];
     if (!pFile) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x87);
       exit(-1);
     }
 
-    int bReadOk = Fog::Source::SFile::ERRORMANAGER_FReadFile(pFile, pBuffer, nBytesToRead, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
+    int bReadOk = Fog::Source::SFile::ErrorManagerFReadFile(pFile, pBuffer, nBytesToRead, &nBytesRead, (LPOVERLAPPED)0x0, nullptr, 0);
     if (!bReadOk) {
       Storm::Source::SFile::SFileGetFileName(pFile, szArchivePath, 0x104);
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
       exit(-1);
     }
     if (nBytesToRead != nBytesRead) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x92);
       exit(-1);
     }
 }
 
 void __stdcall D2FILE_ReadFile_HaltTail(int nLine) {
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }
 
@@ -237,7 +237,7 @@ uint32_t __fastcall D2FILE_OpenAndReadFile(D2PoolManagerStrc * pMemory, char * s
     CheckIfFileExists(pMemory, szText, &pFile, 0);
     DWORD dwFileSize = D2FILE_GetFileSize(pMemory, pFile, (LPDWORD)0x0);
     if (nBufSize < dwFileSize) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
     }
 
@@ -3129,7 +3129,7 @@ uint32_t __fastcall CRC32_Calculate(uint8_t * pbData, int nLen) {
 }; D2_STATIC_GUARD(CRC32_LookupTable, "D2Hell::CRC32_Calculate::CRC32_LookupTable");
 
     if (!nLen) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x40);
       exit(-1);
     }
 

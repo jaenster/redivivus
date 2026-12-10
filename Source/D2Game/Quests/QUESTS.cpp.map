@@ -130,7 +130,7 @@
       "calledFunctions": [
         "QUEST_AttachToUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory"
       ],
@@ -170,7 +170,7 @@
       "calledFunctions": [
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -229,7 +229,7 @@
       "calledFunctions": [
         "QUEST_AttachToUnitByQuestId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetQuestDataByQuestNoInternal",
         "Q04_SetRescueTrigger",
@@ -343,7 +343,7 @@
       "calledFunctions": [
         "GetQuestControlSeed",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -375,7 +375,7 @@
         "DRLGROOM_GetLevelIdFromRoom",
         "GetActNoFromLevelNumber",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -416,7 +416,7 @@
       "calledFunctions": [
         "QUEST_DispatchToUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -540,7 +540,7 @@
         "GetCarriedItem",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -789,7 +789,7 @@
       "calledFunctions": [
         "QUEST_ProcessQuestTimers",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory"
       ],
@@ -821,7 +821,7 @@
       "calledFunctions": [
         "AddQuestTimer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory"
       ],
@@ -862,7 +862,7 @@
         "QUEST_GetQuestLogDisplayState",
         "GetQuestState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1027,7 +1027,7 @@
       "calledFunctions": [
         "QUEST_SendQuestUpdateToPlayer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SUNIT_GetClient",
         "UNITS_GetRoom",
@@ -1083,7 +1083,7 @@
       "calledFunctions": [
         "QUEST_SendQuestUpdateToPlayer_HaltTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "086df2c6",
@@ -1107,7 +1107,7 @@
       "calledFunctions": [
         "QUEST_SetStateAndBroadcast",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IteratePlayerOrMonsterUnits"
       ],
@@ -1237,7 +1237,7 @@
       "calledFunctions": [
         "QUEST_ResetQuestDataForReconnect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1271,7 +1271,7 @@
       "calledFunctions": [
         "QUEST_GetQuestSpecificDataPtr",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1299,7 +1299,7 @@
       "calledFunctions": [
         "CheckIntroductionFlagByInternalQuestId",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1334,7 +1334,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD_Prepare",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "CopyQuestBitBuffer",
         "NET_D2GS_SERVER_Send_0x29_GAMEQUESTRECORD",
@@ -1375,7 +1375,7 @@
         "GetPlayerData",
         "NET_D2GS_SERVER_Send_0x8A_NpcWantsInteract",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1418,7 +1418,7 @@
       "calledFunctions": [
         "QUEST_SetQuestRecordState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetQuestState"
       ],
@@ -1457,7 +1457,7 @@
       "calledFunctions": [
         "QUEST_GetQuestRecordState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetQuestState"
       ],
@@ -1540,7 +1540,7 @@
         "QUEST_GetSistersToTheSlaughterSpecificFlag",
         "Q06_GetQuestSpecificFlag",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1802,7 +1802,7 @@
         "Objects_InitFn23_LamEsenTome",
         "Q18_InitObjectMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3138,7 +3138,7 @@
         "AllocServerMemory",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SEED_InitDefault",
         "InitSeed_Param_666",
@@ -3178,7 +3178,7 @@
       "calledFunctions": [
         "RemoveQuestTimer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory",
         "PrepareClientMessage"
@@ -3220,7 +3220,7 @@
         "NET_D2GS_SERVER_Send_0x28_PlayerQuestInfo",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QUEST_GetQuestLogDisplayState",
         "GetDenMonstersLeftToKillCount",
@@ -3281,7 +3281,7 @@
         "QUEST_ResetQuestDataForReconnect",
         "SetQuestState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3404,7 +3404,7 @@
         "QUEST_SetActNpcIntroFlags",
         "ForceStartQuest",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QUEST_RemoveQuestItemFromPlayer",
         "NET_D2GS_SERVER_Send_0x5D_QuestState"

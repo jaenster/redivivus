@@ -153,7 +153,7 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "DATATBLS_LookupStringId",
-        "STRTABLE_LookupString"
+        "FindString"
       ],
       "usedTypes": [
         "WCHAR",
@@ -416,7 +416,7 @@
       "calledFunctions": [
         "DATATBLS_CompileSkillCode",
         "__security_check_cookie",
-        "SKILLS_ParseCalcExpression",
+        "ParseCalcExpression",
         "DATATBLS_AppendDataToBuffer"
       ],
       "usedTypes": [
@@ -465,7 +465,7 @@
       "calledFunctions": [
         "DATATBLS_CompileSkillDescCode",
         "__security_check_cookie",
-        "SKILLS_ParseCalcExpression",
+        "ParseCalcExpression",
         "DATATBLS_AppendDataToBuffer"
       ],
       "usedTypes": [
@@ -714,7 +714,7 @@
       "calledFunctions": [
         "GetMonsterClassIdToName",
         "GetLocaleString",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "_snprintf"
       ],
       "usedTypes": [
@@ -788,7 +788,7 @@
         "GetItemClassIdToName",
         "TXT_Items_GetLine",
         "GetLocaleString",
-        "UNICODE_WideToMultiByte",
+        "WideToMultiByte",
         "_snprintf"
       ],
       "usedTypes": [
@@ -1030,17 +1030,17 @@
         "ARCHIVE_LoadDataTables",
         "CompileTxt",
         "_stricmp",
-        "STRUCT_CreateBinFieldExcelAndFillData",
-        "TXT_GetLinesCountFromBinFieldExcel",
+        "CreateBinFieldExcelAndFillData",
+        "GetLinesCountFromBinFieldExcel",
         "AllocServerMemory",
         "memset",
-        "TXT_ParseDataAndPutIntoStructure",
-        "TXT_FreeBinFieldExcel",
+        "ParseDataAndPutIntoStructure",
+        "FreeBinFieldExcel",
         "StoreDataTables",
         "FreeServerMemory",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1134,12 +1134,12 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "TXT_CharStats_DefineWideStringClass",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "memset",
-        "STRTABLE_GetStringByKey",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
-        "WSTRING_PutWideCharIntoBuffer",
+        "GetStringByKey",
+        "strcpy",
+        "toUnicode",
+        "strncpy",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1189,7 +1189,7 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "TXT_AllocTxt_VariousSmallTables",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt"
       ],
       "usedTypes": [
@@ -1217,7 +1217,7 @@
       "calledFunctions": [
         "DATATBLS_FreeMiscTxtTables",
         "FreeServerMemory",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "usedTypes": [
         "D2BodyLocsTxt",
@@ -1379,16 +1379,16 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "TXT_AllocTxt_skill_skilldesc",
-        "STRUCT_CreateTxtLinkStrc",
-        "FOG_AddTxtLinkRecord",
+        "CreateTxtLinkStrc",
+        "AddTxtLinkRecord",
         "CompileTxt",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "UnloadBin",
         "TXT_SaveTableToBinFile",
         "AllocServerMemory",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1445,7 +1445,7 @@
       "calledFunctions": [
         "DATATBLS_FreeSkillsTxtTables",
         "FreeServerMemory",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "usedTypes": [
         "D2SkillDescTxt",
@@ -1468,7 +1468,7 @@
         "CompileTxt",
         "TXT_AllocTxt_difficultylevels",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1496,10 +1496,10 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "TXT_AllocTxt_states",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "memset",
@@ -1536,7 +1536,7 @@
         "DATATBLS_FreeStatesTxtTables",
         "FreeServerMemory",
         "memset",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "usedTypes": [
         "D2StatesTxt",
@@ -1556,10 +1556,10 @@
       "namespace": "D2Common::DATATBLS::DataTbls",
       "calledFunctions": [
         "TXT_AllocTxt_pettype",
-        "STRUCT_CreateTxtLinkStrc",
+        "CreateTxtLinkStrc",
         "CompileTxt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1588,7 +1588,7 @@
       "calledFunctions": [
         "DATATBLS_FreePetTypeTxtTables",
         "FreeServerMemory",
-        "STRUCT_FreeTxtLink"
+        "FreeTxtLink"
       ],
       "usedTypes": [
         "D2PetTypeTxt",
@@ -1615,7 +1615,7 @@
         "DATATBLS_FreeSkillsTxtTables",
         "ITEMTBLS_FreeItemStatCost",
         "DATATBLS_FreeStatesTxtTables",
-        "STRUCT_FreeTxtLink",
+        "FreeTxtLink",
         "TXT_FreeTxt_Items",
         "ITEMTBLS_FreeProperties",
         "ITEMTBLS_FreeMagicAffixes",

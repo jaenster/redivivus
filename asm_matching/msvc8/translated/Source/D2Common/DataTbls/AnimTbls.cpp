@@ -85,13 +85,13 @@ static inline int ANIMDATA_HashName(LPSTR szName) {
 static BOOL __stdcall ANIMDATA_CompareNames(uint32_t * pdwName1, uint32_t * pdwName2) {
     uint32_t nNameLen = D2Hell::SSTR_StringLength((char*)pdwName1);
     if (!(nNameLen <= 8)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
       exit(-1);
     }
 
     nNameLen = D2Hell::SSTR_StringLength((char*)pdwName2);
     if (!(nNameLen <= 8)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
       exit(-1);
     }
     if (*pdwName1 != *pdwName2) {
@@ -133,7 +133,7 @@ static D2AnimDataRecordStrc * ANIMDATA_GetRecordByNameHash(LPSTR szCofName) {
 
       nNameLen = D2Hell::SSTR_StringLength(szRecordName->szAnimDataName);
       if (nNameLen > 8) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xda);
         exit(-1);
       }
       if (*(int*)szCofName == *(int*)szRecordName->szAnimDataName && *(int*)(szCofName + 4) == *(int*)(szRecordName->szAnimDataName + 4)) {
@@ -144,7 +144,7 @@ static D2AnimDataRecordStrc * ANIMDATA_GetRecordByNameHash(LPSTR szCofName) {
       szRecordName++;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd9);
     exit(-1);
 }
 

@@ -478,7 +478,7 @@
         "GetQuestState",
         "SERVER_ITEM_RollItemAndGetTreasureClass",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -536,7 +536,7 @@
         "TXT_MonStats_GetLine",
         "SERVER_ITEM_DecideDrops",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1666,7 +1666,7 @@
         "MONSTERAI_ExecuteLifecycleTransition",
         "UNIT_GetUnitState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetUninterruptableState",
         "CheckForModeZeroDeath",
@@ -1732,7 +1732,7 @@
       "calledFunctions": [
         "MONMODE_InitModeChange",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetCurrentSkill",
         "MONSTER_HasAnimModeSequence"

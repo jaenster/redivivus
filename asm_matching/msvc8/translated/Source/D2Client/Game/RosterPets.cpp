@@ -136,7 +136,7 @@ void __fastcall AddRosterPetMerc(DWORD nRosterGUID, int32_t nOwnerGUID, int32_t 
     pRosterPet = RosterPets::pRosterPet;
     while (true) {
       if (!pRosterPet) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x95);
         exit(-1);
       }
       if (pRosterPet->nRosterGUID == nRosterGUID) {
@@ -544,7 +544,7 @@ uint32_t __fastcall ROSTER_IsUnitHostileToPlayer(D2UnitStrc * pUnit) {
     D2UnitStrc* pPlayer = UNIT::Player::GetPlayerUnit_UI();
     const int nPlayerGUID = pPlayer ? UnitGetId(pPlayer) : -1;
     if (nPlayerGUID == -1) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x225);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x225);
       exit(-1);
     }
 

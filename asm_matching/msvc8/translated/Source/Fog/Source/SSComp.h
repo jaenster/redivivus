@@ -45,12 +45,12 @@ struct D2SSCompDeflateBlockEntryStrc {
 namespace Fog { namespace Source { namespace SSComp {
 
 // Function declarations
-BOOL __fastcall COMPRESS_BuildHuffmanDecodeTable(uint8_t * pCodeLengths);
+BOOL __fastcall CompressBuildHuffmanDecodeTable(uint8_t * pCodeLengths);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Fog)
-void __fastcall COMPRESS_HeapSiftDown(int32_t * pArray, int32_t nCount, int32_t nIndex);
-void __fastcall COMPRESS_HeapSort(int32_t * pArray, int32_t nCount);
-void __fastcall COMPRESS_BuildHuffmanTree(int * pWeights, int32_t nCount);
+void __fastcall CompressHeapSiftDown(int32_t * pArray, int32_t nCount, int32_t nIndex);
+void __fastcall CompressHeapSort(int32_t * pArray, int32_t nCount);
+void __fastcall CompressBuildHuffmanTree(int * pWeights, int32_t nCount);
 #endif // D2_MODULE_Fog
 
 }}} // namespace Fog::Source::SSComp

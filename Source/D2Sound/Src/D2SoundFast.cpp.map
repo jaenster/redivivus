@@ -17,7 +17,7 @@
         "SOUND_GetAmbientSoundEntry",
         "SOUND_GetLanguageCode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -127,7 +127,7 @@
         "SOUND_ResetAmbientSoundFlags",
         "SOUND_GetLanguageCode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -234,7 +234,7 @@
         "rand",
         "SOUND_GetLanguageCode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SOUNDSMP_Reset",
         "SOUNDSMP_SetVolume",

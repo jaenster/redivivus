@@ -69,7 +69,7 @@ void __fastcall NET_MCP_CLIENT_Send_0x18_CharUpgrade(char * szCharName);
 void __fastcall NET_MCP_CLIENT_Send_0x11_RequestLadderData(uint8_t nLadderFilterMode, uint16_t wRequestId);
 void __stdcall NET_MCP_CLIENT_Send_0x12_MOTD();
 void __stdcall NET_MCP_CLIENT_Send_0x13_CancelGameCreate();
-// Tail-calls NET_MCP_CLIENT_Send and returns that BOOL in EAX; its only caller tests EAX to decide whether the realm character-list request failed. Typed void, that decision came from an uninitialised local.
+// Tail-calls MCPSend and returns that BOOL in EAX; its only caller tests EAX to decide whether the realm character-list request failed. Typed void, that decision came from an uninitialised local.
 int __stdcall NET_MCP_CLIENT_Send_0x19_CharList2();
 void __fastcall NET_MCP_CLIENT_Send_0x16_CharRank(char * szText, uint32_t dwField1, uint32_t dwField2);
 void __fastcall MCPCONNECT_SetGameListCallbacks(pfnMCPGameListEntry pfnEntryCallback, pfnVoidNoArgCallback pfnCompleteCallback);

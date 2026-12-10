@@ -351,7 +351,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x0D_UNITCHANGE_XY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SCMD_QueuePacketForClient"
       ],
@@ -477,7 +477,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x0F_UNITCHANGE_XYPOS",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SCMD_QueuePacketForClient"
       ],
@@ -1282,7 +1282,7 @@
         "CLIENT_GetGame",
         "FindUnitFromTable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SCMD_QueuePacketForClient"
       ],
@@ -1425,7 +1425,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x1D_0x1E_0x1F_SetAttribute",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SCMD_QueuePacketForClient"
       ],
@@ -1465,7 +1465,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x9E_0x9F_0xA0_MercAttribute",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SCMD_QueuePacketForClient"
       ],
@@ -1510,7 +1510,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0xA1_0xA2_0xA0_MercExperience",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SCMD_QueuePacketForClient"
       ],
@@ -1705,7 +1705,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x20_STATCHANGE_PLAYER",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SCMD_QueuePacketForClient"
       ],
@@ -2093,7 +2093,7 @@
         "SCMD_QueuePacketForClient",
         "FreeServerMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2196,7 +2196,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x26_CHATSTART",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrCopy",
         "SCMD_QueuePacketForClient",
@@ -2234,7 +2234,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x5A_SYSTEMMSG",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SCMD_QueuePacketForClient",
         "__security_check_cookie"
@@ -2758,7 +2758,7 @@
         "SCMD_ShouldSendPartyLifeUpdate",
         "SCMD_ShouldSendPetLifeUpdate",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2799,7 +2799,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0x7F_AllyPartyInfo_0x90_PartyAutoMapInfo",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetCurrentLifePercentage",
         "UNITS_GetRoom",
@@ -2852,7 +2852,7 @@
         "Send0x9DAllSocketedItems",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2906,7 +2906,7 @@
         "Send0x9DRemoveItemFromContainer",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_GetContainingInventoryPage",
         "ITEM_GetItemData_ePreviousPage",
@@ -4381,7 +4381,7 @@
       "calledFunctions": [
         "SCMD_Unused_HaltLine2740",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "2b741f78"
@@ -5426,7 +5426,7 @@
       "calledFunctions": [
         "NET_D2GS_SERVER_Send_0xA6_DATATABLEUPDATE",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memcpy",
         "SCMD_QueuePacketForClient",
@@ -5646,7 +5646,7 @@
         "SCMD_QueuePacketForClient",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5859,7 +5859,7 @@
         "Send0x9DAllSocketedItems",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5944,7 +5944,7 @@
         "Send0x9CItemPickedFromGround",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetXForStaticUnit",
         "SetYForStaticUnit",
@@ -5990,7 +5990,7 @@
         "Send0x9CItemDroppedToGround",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
       ],
@@ -6034,7 +6034,7 @@
         "Send0x9CItemOnGround",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
       ],
@@ -6078,7 +6078,7 @@
         "Send0x9CItemPutInContainer",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
       ],
@@ -6122,7 +6122,7 @@
         "Send0x9CItemAddQuantity",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
       ],
@@ -6166,7 +6166,7 @@
         "Send0x9CItemSwapInContainer",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
       ],
@@ -6210,7 +6210,7 @@
         "Send0x9CItemPutInBelt",
         "SUNIT_GetClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "NET_D2GS_SERVER_Send_0x9C_ITEMEX"
       ],

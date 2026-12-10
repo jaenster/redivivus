@@ -217,7 +217,7 @@ symbol	address	uses	other_addresses
 ?GLIDEDLL_grTexTextureMemRequired_8@?1??RENDERER_GLIDE_LoadLibrarySymbols@Glide@Renderer@D2Glide@@YGHXZ@4P6GIIPAUGrTexInfo@@@ZA	0087eb00	1	
 ?GLIDEDLL_grVertexLayout_12@@3P6GXIHI@ZA	0087eb9c	7	
 ?GLIDEDLL_guGammaCorrectionRGB_12@Glide@Renderer@D2Glide@@3P6GIMMM@ZA	0087eabc	2	
-?GUID_006cca6c@?1??PATH_GetKnownFolderPath@Application@Engine@Fog@@YG_NPADH@Z@4U_GUID@@A	006cca6c	1	
+?GUID_006cca6c@?1??PathGetKnownFolderPath@Application@Engine@Fog@@YG_NPADH@Z@4U_GUID@@A	006cca6c	1	
 ?GameModuleOffset@?1??AppModeLauncherInit@D2Launch@@YIPAP6IHPAUD2IniConfigStrc@@@ZPAUHINSTANCE__@@@Z@4PAU4@A	00779324	1	
 ?GameSeed@@3IA	00731004	3	
 ?GemSocket@Panel@UI@D2Client@@3PAUDC6@@A	007bef14	3	
@@ -480,7 +480,7 @@ symbol	address	uses	other_addresses
 ?gEAXPropertyGuid_Reserved2@Sound@D2Sound@@3PAEA	006de460	18	
 ?gEndGameUiState@@3UD2EndGameUiState@@A	007a0600	12	
 ?gFaultHandlerList@@3UStormLinkedListStrc@@A	0072fa14	6	
-?gFogMemoryPoolPadding@?1??ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4_KA	0074f0e0	1	
+?gFogMemoryPoolPadding@?1??InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4_KA	0074f0e0	1	
 ?gFreeUnitsOrder@?1??FreeAllUnits@CUnit@UNIT@D2Client@@YGXXZ@4PAIA	006d6abc	2	
 ?gGlideDebugCharGfxHandle@?1??DrawString@Windowed@Renderer@D2Gdi@@YIXHHPAD0@Z@4IA	0074c5c0	1	
 ?gGlideFloorTextureCache@glBlocks@D2Glide@@3UGlFloorCacheStrc@@A	0087eb68	10	
@@ -927,7 +927,7 @@ symbol	address	uses	other_addresses
 ?gabSrpModulusN@?1??NET_SID_CLIENT_InitializeSRP@_net_sid@Bnclient@@YGXXZ@4PAEA	0073016c	1	
 ?gadwBitMasks@BitBuffer@Fog@@3PAIA	006ce268	433	0096f398:1
 ?gadwHealingPotionCodes@?1??ITEM_CheckIfBothItemsAreSameTypeOfPotions@Items@ITEMS@D2Common@@YGHPAUD2UnitStrc@@0@Z@4PAIA	00744684	2	
-?gadwHuffmanBitMasks@?1??NET_D2GS_CLIENT_DecompressPacket@D2Net@Src@Fog@@YIHPADI0I@Z@4PAIA	007077c0	1	
+?gadwHuffmanBitMasks@?1??DecompressPacket@D2Net@Src@Fog@@YIHPADI0I@Z@4PAIA	007077c0	1	
 ?gadwInvBitMasks@BitBuffer@Fog@@3PAIA	006ce2e8	17	
 ?gadwManaPotionCodes@?1??ITEM_CheckIfBothItemsAreSameTypeOfPotions@Items@ITEMS@D2Common@@YGHPAUD2UnitStrc@@0@Z@4PAIA	0074466c	2	
 ?gadwRejuvPotionCodes@?1??ITEM_CheckIfBothItemsAreSameTypeOfPotions@Items@ITEMS@D2Common@@YGHPAUD2UnitStrc@@0@Z@4PAIA	00744660	2	
@@ -985,7 +985,7 @@ symbol	address	uses	other_addresses
 ?gbDebugMemoryInitialized@?1??SErrReportNamedResourceLeak@SErr@Source@Storm@@YGXPAD0@Z@4IA	00779204	2	
 ?gbExitingGamePadding@?1??pfModes_EnterGame@Game@GAME@D2Client@@YGIXZ@4HA	007a0644	1	
 ?gbExpansionCheckDone@?1??D2CheckExpansionGame@Fog@@YGHXZ@4IA	0074f0dc	2	
-?gbFogErrorManagerPadding@?1??ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4HA	0074f0cc	1	
+?gbFogErrorManagerPadding@?1??InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4HA	0074f0cc	1	
 ?gbGammaRampInitialized@?1??D2GFX_CalculateGammaRamp@D2GFX@D2gfx@@YANXZ@4IA	007c9358	2	
 ?gbGammaRampInitialized_b@?1??D2GFX_EndScene@D2GFX@D2gfx@@YGHXZ@4IA	007c9370	2	
 ?gbGfxWindowCreated@D2GFX@D2Win@@3IA	007d55dc	3	
@@ -1009,7 +1009,7 @@ symbol	address	uses	other_addresses
 ?gbKeyConfigModeActiveInDialog@ui@UI@D2Client@@3IA	007a27b4	5	
 ?gbLanGameListEntryNamePadding2@OOGUtilities@D2Multi@@3PAUD2GameListEntryStrc@@A	0077bdc8	9	
 ?gbLanGameListEntryNamePadding@OOGUtilities@D2Multi@@3PAUD2GameListEntryStrc@@A	0078a440	6	
-?gbLanguageCodeCached@?1??MISC_GetLanguageCode@strtable@StrTable@D2Lang@@YGHXZ@4EA	008829f0	2	
+?gbLanguageCodeCached@?1??GetLanguageCode@strtable@StrTable@D2Lang@@YGHXZ@4EA	008829f0	2	
 ?gbLightmapColorEnabled@LightMap@Draw@D2Client@@3IA	00712b8c	4	
 ?gbLoadBarColorInitialized@?1??Draw_UI_LoadGame@Draw@UI@D2Client@@YIXH@Z@4EA	007a2a70	3	
 ?gbLoadBarOutlineColor@?1??Draw_UI_LoadGame@Draw@UI@D2Client@@YIXH@Z@4EA	007a2a71	2	
@@ -1078,7 +1078,7 @@ symbol	address	uses	other_addresses
 ?gdwDoubleClickLastTickCount@?1??MAINMENU_DetectDoubleClick@MainMenus@D2Launch@@YIIPAUD2ControlMsg@@@Z@4IA	007799a0	2	
 ?gdwFPSLastSecondTick@?1??DRAW_UI_FPSStats@Rendering@GAME@D2Client@@YGXXZ@4IA	007bb394	2	
 ?gdwFPSStatsStartTick@?1??DRAW_UI_FPSStats@Rendering@GAME@D2Client@@YGXXZ@4IA	007bb3a0	3	
-?gdwFogMemoryAllocFlags@?1??FindFreeSlotInBitmap@Memory@Fog@@YAHPAII@Z@4PAIA	006cd490	1	
+?gdwFogMemoryAllocFlags@?1??sFindFreeSlotInBitmap@Memory@Fog@@YAHPAII@Z@4PAIA	006cd490	1	
 ?gdwFontCacheLastEvictionTick@?1??SetAndReturnLastFont@D2WinFont@Src@D2Win@@YIHH@Z@4IA	00841ec0	2	
 ?gdwGameJoinRequestTick@@3IA	0077bbf0	5	
 ?gdwHostGameThreadId@?1??pfModes_EnterGame@Game@GAME@D2Client@@YGIXZ@4IA	007a05f0	1	
@@ -1255,7 +1255,7 @@ symbol	address	uses	other_addresses
 ?gnFormControlCount@D2WinButton@Src@D2Win@@3HA	007d55c4	28	
 ?gnFrameSkipCounter@?1??CLIENT_GameLoopFrame@Game@GAME@D2Client@@YGII@Z@4HA	007a0704	10	
 ?gnGameListFilterState@OOGUtilities@D2Multi@@3IA	00798cc0	3	
-?gnGameSaveDataVersion@?1??SAVE_CalculateChecksum@Save@Fog@@YGHPAEH@Z@4PAHA	006ce398	1	
+?gnGameSaveDataVersion@?1??CalcChecksum2@Save@Fog@@YGHPAEH@Z@4PAHA	006ce398	1	
 ?gnGameSelectGameState@?1??SELECT_FindTargetInFacingDirection@Select@GAME@D2Client@@YGPAUD2UnitStrc@@PAU5@PAUD2SkillsTxt@@@Z@4PAHA	006d6af4	1	
 ?gnGameSelectPathState@?1??SELECT_FindTargetInFacingDirection@Select@GAME@D2Client@@YGPAUD2UnitStrc@@PAU5@PAUD2SkillsTxt@@@Z@4PAHA	006d6b14	1	
 ?gnGfxDirectionCountCache@Gfx@Engine@D2Client@@3HA	007a8928	2	
@@ -1312,7 +1312,7 @@ symbol	address	uses	other_addresses
 ?gnItemQualityByBaseId@?1??ITEM_UpdateSetItemStates@D2Common@@YIHPAUD2UnitStrc@@I@Z@4PAHA	006ee440	1	
 ?gnItemTypeAltGfxSentinel@?1??INVENTORY_InitializeItemTypeTable@Inventory@INVENTORY@D2Common@@YGXXZ@4HA	0096d460	1	
 ?gnItemWeaponClassCodeCount@?1??ITEM_GetWeaponAnimClass@Items@ITEMS@D2Common@@YGGPAUD2UnitStrc@@@Z@4IA	007446e0	1	
-?gnLanguageCode@?1??MISC_GetLanguageCode@strtable@StrTable@D2Lang@@YGHXZ@4HA	008829ec	4	
+?gnLanguageCode@?1??GetLanguageCode@strtable@StrTable@D2Lang@@YGHXZ@4HA	008829ec	4	
 ?gnLanguageCode@Chat@UI@D2Client@@3HA	007bb5dc	15	
 ?gnLastCameraWorldX@?1??InGameDraw@Game@GAME@D2Client@@YIXH@Z@4IA	0070f55c	2	
 ?gnLastCameraWorldY@?1??InGameDraw@Game@GAME@D2Client@@YIXH@Z@4IA	0070f558	2	
@@ -1464,7 +1464,7 @@ symbol	address	uses	other_addresses
 ?gnSubMissileCount_RadialPattern18@?1??MISSILES_SpawnRadialPattern18@MissilesMode@MISSILES@D2Game@@YGXPAUSGAMEDATA@@IHHPAUD2UnitStrc@@@Z@4PAHA	006e2550	1	
 ?gnSubMissileCount_RadialPattern1@?1??MISSILES_SpawnRadialPattern@MissilesMode@MISSILES@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1IIHHHH@Z@4PAHA	006e2510	2	
 ?gnSubMissileCount_RadialPattern2@?1??MISSILES_SpawnRadialPattern@MissilesMode@MISSILES@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1IIHHHH@Z@4PAHA	006e24d0	2	
-?gnSymbolLoadState@?1??LoadSymbolsForAllModules@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAXI@Z@4IA	0075cfb8	1	
+?gnSymbolLoadState@?1??sLoadSymbolsForAllModules@Debug@Fog@@YGPAUD2FogModuleNodeStrc@@PAXI@Z@4IA	0075cfb8	1	
 ?gnTcpIpJoinId@@3FA	007a0520	2	
 ?gnTextNonOverlapRectCount@?1??TEXT_FindNonOverlappingRect@Text@UI@D2Client@@YG_NHPAUtagRECT@@@Z@4HA	00722674	2	
 ?gnTextOverheadCounter@Text@UI@D2Client@@3IA	007bf20e	3	
@@ -1718,8 +1718,8 @@ symbol	address	uses	other_addresses
 ?gszCrashLogTempDir@@3PADA	00992708	1	
 ?gszCurrentChannelName@@3PADA	00798d30	6	
 ?gszErrorStringBuffer@?1??GetString@SErr@Source@Storm@@YAPAPADH@Z@4PADA	00779100	2	
-?gszFogCrashReportCustomMessage@?1??ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4PADA	0074c848	1	
-?gszFogVersionString@?1??ERRORMANAGER_InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4PADA	0074d8c8	2	
+?gszFogCrashReportCustomMessage@?1??InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4PADA	0074c848	1	
+?gszFogVersionString@?1??InitErrorManager@ErrorManager@Src@Fog@@YIXPAD0H@Z@4PADA	0074d8c8	2	
 ?gszModuleFileName@?1??fAPPMODE_client_ReturnAppMode@ClientModeInGame@D2Client@@YGHPAUHINSTANCE__@@PAUD2IniConfigStrc@@@Z@4PADA	007a0320	1	
 ?gszOOGRequestedGameName@OOGUtilities@D2Multi@@3PADA	00798ab8	2	
 ?gszOogChatInputBuffer@OOGUtilities@D2Multi@@3PADA	0077ae40	8	
@@ -1727,7 +1727,7 @@ symbol	address	uses	other_addresses
 ?gszOogReplyCommandBuffer@@3PADA	0077b0d0	1	
 ?gszPasswordChangeNewPasswordMB@@3PADA	00779550	2	
 ?gszProfileCharacterName@OOGUtilities@D2Multi@@3PADA	00798cd4	3	
-?gszRegistryLanguage@?1??STRTABLE_GetRegistryLanguage@strtable@StrTable@D2Lang@@YGIXZ@4PADA	008829f8	4	
+?gszRegistryLanguage@?1??GetRegistryLanguage@strtable@StrTable@D2Lang@@YGIXZ@4PADA	008829f8	4	
 ?gszRendererD3DDeviceInitializationCode@?1??RENDERER_D3D_InitializeDevice@Renderer@D2Direct3D@@YGHHPAUHWND__@@@Z@4PAEA	006ff7c8	1	
 ?gszRendererDeviceName@?1??Initialize@DirectDraw@Renderer@D2DDraw@@YIHPAUHINSTANCE__@@@Z@4PADA	00881154	2	
 ?gszSLogTimeStr@?1??OutputTime@SLog@Source@Storm@@YGXHPAUD2SLogStrc@@@Z@4PADA	007792b0	3	
@@ -1738,7 +1738,7 @@ symbol	address	uses	other_addresses
 ?gwRosterCountMax@?1??ROSTER_DrawPlayerTooltip@Party@UI@D2Client@@YAXPAUD2RosterStrc@@@Z@4PAGA	00722460	2	
 ?gwRosterSizeMax@?1??ROSTER_DrawPlayerTooltip@Party@UI@D2Client@@YAXPAUD2RosterStrc@@@Z@4PAGA	00722468	2	
 ?gwSMemAllocDebugFlags@?1??HashForName@SMem@Fog@@YGGPAD@Z@4PAGA	00708140	1	
-?gwStrTableLanguageCode@?1??STRTABLE_LookupString@strtable@StrTable@D2Lang@@YGGPAEPAPAG@Z@4GA	008829e8	1	
+?gwStrTableLanguageCode@?1??FindString@strtable@StrTable@D2Lang@@YGGPAEPAPAG@Z@4GA	008829e8	1	
 ?gwZlibInflateWindow@?1??inflate@1zlib@_3rdparty@Storm@@YIHPAUz_stream@@H@Z@4PAGA	006d0b80	2	
 ?gwcIMECompositionString@@3PAGA	007bc850	26	
 ?gwcImeCompositionBuffer@@3PAGA	007bb5f8	27	
@@ -1751,7 +1751,7 @@ symbol	address	uses	other_addresses
 ?lbase@?1??inflate_table@inftrees@zlib@_3rdparty@Storm@@YIHHPAGIPAPAUinflate_code@@PAI0@Z@4PAGA	006d38a8	1	
 ?lext@?1??inflate_table@inftrees@zlib@_3rdparty@Storm@@YIHHPAGIPAPAUinflate_code@@PAI0@Z@4PAGA	006d38e8	1	
 ?lpAddend_007076b8@?1??DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z@4HA	007076b8	2	
-?lpAddend_007076bc@?1??CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z@4HA	007076bc	3	
+?lpAddend_007076bc@?1??CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z@4HA	007076bc	3	
 ?lpAddend_00883d64@?1??NET_D2GS_SERVER_ProcessClientMessage_System@Server@GAME@D2Game@@YIXPAEH@Z@4JA	00883d64	3	
 ?lpBuffer_008e8d28@?1??DRAW_InitPalette@Draw@D2CMP@@YGHPBDHH@Z@4PAEA	008e8d28	4	
 ?lpCriticalSection_0077ae28@ChatDlg@D2Multi@@3U_RTL_CRITICAL_SECTION@@A	0077ae28	13	
@@ -1878,7 +1878,7 @@ symbol	address	uses	other_addresses
 ?pMenu_partybar@Party@UI@D2Client@@3PAUDC6@@A	007bf028	4	
 ?pMenu_partyboxes@Party@UI@D2Client@@3PAUDC6@@A	007bf020	7	
 ?pMenu_partybuttons@Party@UI@D2Client@@3PAUDC6@@A	007bf01c	5	
-?pMiniDumpWriteDump@?1??DEBUG_LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GHPAXK0K000@ZA	0075d010	1	
+?pMiniDumpWriteDump@?1??LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GHPAXK0K000@ZA	0075d010	1	
 ?pNetworkUnknown@@3PAUD2BNetClientCallbacksStrc@@A	0077b09c	36	
 ?pNpcInventoryGridScreenCoordinates@Inv@UI@D2Client@@3UD2GridScreenCoordinates@@A	007bcb58	11	
 ?pNpcInventoryScreenCoordinates@Inv@UI@D2Client@@3UD2InventoryScreenCoordinates@@A	007bcbb0	12	
@@ -1897,7 +1897,7 @@ symbol	address	uses	other_addresses
 ?pSymInitialize@Debug@Fog@@3P6GHPAXPADH@ZA	0075cff8	3	
 ?pSymLoadModule@Debug@Fog@@3P6GKPAX0PAD1KK@ZA	0075cffc	3	
 ?pSymSetOptions@Debug@Fog@@3P6GKK@ZA	0075d004	3	
-?pSymUnloadModule@?1??DEBUG_LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GHPAXK@ZA	0075d000	2	
+?pSymUnloadModule@?1??LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GHPAXK@ZA	0075d000	2	
 ?pTemplateArgList@UnDecorator@@0PAVReplicator@@A	0096e244	5	
 ?pThrophyCasePageScreenCoordinates@?1??InitializeiInventoryPages@Inv@UI@D2Client@@YGXXZ@4UD2InventoryScreenCoordinates@@A	007bcac8	1	
 ?pTimerMethods@Dispatch@Event@GAME@D2Game@@3UD2TimerTypeMethodsStrc@@A	006e117c	2	
@@ -1921,7 +1921,7 @@ symbol	address	uses	other_addresses
 ?pUIGameUsername@OOGUtilities@D2Multi@@3PAUD2WinTextBox@@A	00798be0	3	
 ?pUiParty@Party@UI@D2Client@@3PAUD2UiPartyStrc@@A	007bf014	10	
 ?pUi_Panel_buysellbtn@@3PAUDC6@@A	007a287c	4	
-?pUnDecorateSymbolName@?1??DEBUG_LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GKPAD0KK@ZA	0075d00c	2	
+?pUnDecorateSymbolName@?1??LoadStackCrawlDbgHelp@Debug@Fog@@YGHXZ@4P6GKPAD0KK@ZA	0075d00c	2	
 ?pWaypoint@Waypoint@D2Client@@3PAUD2WaypointStrc@@A	007bf081	5	
 ?pWindowHandleBuffer@@3PAUIDirectDraw1@@A	00881270	13	
 ?pWndProcB@D2GFX@D2Win@@3P6GJPAUHWND__@@IIJ@ZA	007d55d8	5	
@@ -1950,8 +1950,8 @@ symbol	address	uses	other_addresses
 ?static_l_desc@?1??_tr_init@trees@zlib@_3rdparty@Storm@@YIXPAUdeflate_state@@@Z@4Ustatic_tree_desc@@A	007088f4	1	
 ?static_ltree@@3PAUct_data@@A	006d0ee0	1	
 ?szCustomSymbolSearchPath@@3PADA	0098a708	2	
-?szDbgSymbolSearchPath@?1??InitializeSymbolsWithRefcount@Debug@Fog@@YGHXZ@4PADA	0075bfb8	3	
-?szIPV4Address@?1??NET_MakeIPV4AddressHumanFriendly@Safesock@Src@Fog@@YIPADI@Z@4PADA	0075d020	2	
+?szDbgSymbolSearchPath@?1??s_DoSymInitialize@Debug@Fog@@YGHXZ@4PADA	0075bfb8	3	
+?szIPV4Address@?1??MakeIPV4AddressHumanFriendly@Safesock@Src@Fog@@YIPADI@Z@4PADA	0075d020	2	
 ?szSaveCharacterName@Save@D2Game@@3PADA	007a05c4	19	
 ?uint16_t_ARRAY_00721e88@?1??INV_FormatAttackSpeedText@Inv@UI@D2Client@@YGXPAGPAUD2UnitStrc@@@Z@4PAGA	00721e88	1	
 ?use_w@?1??_putwch_nolock@@9@9	0074b0d0	4	
@@ -2180,7 +2180,7 @@ __ehfuncinfo$??1IgnoreListImpl@@QAE@XZ	007012f0	1
 __ehfuncinfo$??1LogMessage@LogManager@Src@Fog@@QAE@XZ	00700b54	1	
 __ehfuncinfo$??1REQUEST@@QAE@XZ	00700d14	1	
 __ehfuncinfo$??_GLogMessage@LogManager@Src@Fog@@QAEPAXI@Z	00700be0	1	
-__ehfuncinfo$?CRASH_FillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	00700aa4	1	
+__ehfuncinfo$?CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z	00700aa4	1	
 __ehfuncinfo$?Clear@?$LogList@ULogMessage@LogManager@Src@Fog@@@LogManager@Src@Fog@@QAEXXZ	00700c0c	1	
 __ehfuncinfo$?Destructor@ButtonWrapper@Button@UI@D2Client@@YIXPAU1@H@Z	00700f20	1	
 __ehfuncinfo$?Destructor@EditBoxImplementation@Editbox@UI@D2Client@@YIXPAU1@H@Z	00700fac	1	
@@ -2189,7 +2189,7 @@ __ehfuncinfo$?Destructor@ListBoxWrapper@ListBox@UI@D2Client@@YIXPAU1@H@Z	0070111
 __ehfuncinfo$?Destructor@SpinnerImplementation@Spinner@UI@D2Client@@YIXPAU1@H@Z	00701064	1	
 __ehfuncinfo$?Destructor@SpinnerWrapper@Spinner@UI@D2Client@@YIXPAU1@H@Z	00701090	1	
 __ehfuncinfo$?DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z	00700a78	1	
-__ehfuncinfo$?LOGMANAGER_LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	00700c74	1	
+__ehfuncinfo$?LogWriterThreadProc@LogManager@Src@Fog@@YGKPAX@Z	00700c74	1	
 __ehfuncinfo$?MISC_GetIgnorelist@Ignorelist@Chat@D2Common@@YGPAUIgnoreList@@XZ	007013e4	1	
 __ehfuncinfo$?MISC_InitIgnorelist@Ignorelist@Chat@D2Common@@YGXXZ	007013b8	1	
 __ehfuncinfo$?NPCMENU_BuildMercHireMenu@npcmenu@UI@D2Client@@YGHXZ	00700ef4	1	

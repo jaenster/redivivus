@@ -1327,7 +1327,7 @@ int __stdcall NET_SID_CLIENT_Send_0x50_AuthInfo() {
 #endif
     sAuthInfoPacket.dwProductId = BnSend::D2CheckExpansionGame() ? 0x44325850 : 0x44324456;
     sAuthInfoPacket.dwVersion = 0xe;
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation(sAuthInfoPacket.szLangAbbrev, 3);
+    D2Lang::StrTable::strtable::TablesGetLangAbbreviation(sAuthInfoPacket.szLangAbbrev, 3);
     int nSockAddrLen;
     nSockAddrLen = 0x10;
     uint32_t bGotLocalIp;

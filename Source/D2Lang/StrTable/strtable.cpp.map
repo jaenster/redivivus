@@ -4,7 +4,7 @@
   "file": "Source/D2Lang/StrTable/strtable.cpp",
   "functions": [
     {
-      "name": "ARCHIVE_LoadMPQFiles",
+      "name": "ArchiveLoadMPQFiles",
       "address": "00524810",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "ARCHIVE_LoadMPQFiles",
+        "ArchiveLoadMPQFiles",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ARCHIVE_LoadMPQ",
         "ARCHIVE_FreeMpqFile"
@@ -27,7 +27,7 @@
       "dh": "19269ae4"
     },
     {
-      "name": "Unreferenced_005248e0",
+      "name": "FreeMpqFiles",
       "address": "005248e0",
       "lines": [
         {
@@ -37,13 +37,13 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "Unreferenced_005248e0",
+        "FreeMpqFiles",
         "ARCHIVE_FreeMpqFile"
       ],
       "dh": "8367817f"
     },
     {
-      "name": "STRTABLE_GetStringByIndex",
+      "name": "GetStringByIndex",
       "address": "00524930",
       "lines": [
         {
@@ -53,9 +53,9 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_GetStringByIndex",
+        "GetStringByIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -86,7 +86,7 @@
       ]
     },
     {
-      "name": "STRTABLE_FreeMemory",
+      "name": "StrtableFreeMemory",
       "address": "005249c0",
       "lines": [
         {
@@ -96,7 +96,7 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_FreeMemory",
+        "StrtableFreeMemory",
         "FreeClientMemory"
       ],
       "dh": "c7bff7d4",
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "name": "STRTABLE_HashString",
+      "name": "HashString",
       "address": "005249e0",
       "lines": [
         {
@@ -118,7 +118,7 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_HashString"
+        "HashString"
       ],
       "usedTypes": [
         "uint32_t"
@@ -147,9 +147,9 @@
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
         "GetLocaleString",
-        "STRTABLE_GetStringByIndex",
+        "GetStringByIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "name": "STRTABLE_GetTranslatedString",
+      "name": "GetTranslatedString",
       "address": "00524ac0",
       "lines": [
         {
@@ -176,10 +176,10 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_GetTranslatedString",
+        "GetTranslatedString",
         "AllocClientMemory",
-        "UNICODE_GetWideCharCount",
-        "UTF8_ConvertToWideChar",
+        "unicodeWidth",
+        "toUnicode",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "name": "STRTABLE_FindStringByKey",
+      "name": "sFindStringByKey",
       "address": "00524c60",
       "lines": [
         {
@@ -208,10 +208,10 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_FindStringByKey",
-        "STRTABLE_HashString",
+        "sFindStringByKey",
+        "HashString",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "STRTABLE_LookupString",
+      "name": "FindString",
       "address": "00524d30",
       "lines": [
         {
@@ -252,11 +252,11 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_LookupString",
-        "STRTABLE_FindStringByKey",
-        "STRTABLE_GetTranslatedString",
+        "FindString",
+        "sFindStringByKey",
+        "GetTranslatedString",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -279,7 +279,7 @@
       ]
     },
     {
-      "name": "STRTABLE_GetStringByKey",
+      "name": "GetStringByKey",
       "address": "00524e20",
       "lines": [
         {
@@ -289,8 +289,8 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_GetStringByKey",
-        "STRTABLE_LookupString"
+        "GetStringByKey",
+        "FindString"
       ],
       "usedTypes": [
         "WCHAR",
@@ -305,7 +305,7 @@
       ]
     },
     {
-      "name": "STRINGTABLE_FreeStringTables",
+      "name": "StringTableFreeStringTables",
       "address": "00524e40",
       "lines": [
         {
@@ -315,9 +315,9 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRINGTABLE_FreeStringTables",
+        "StringTableFreeStringTables",
         "FreeClientMemory",
-        "UNICODE_FreeKamapTables"
+        "unloadSysMap"
       ],
       "usedTypes": [
         "D2UntranslatedStringCacheNodeStrc"
@@ -325,7 +325,7 @@
       "dh": "81fa6d15"
     },
     {
-      "name": "STRTABLE_InitCRC",
+      "name": "InitCRC",
       "address": "00524fd0",
       "lines": [
         {
@@ -335,7 +335,7 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_InitCRC"
+        "InitCRC"
       ],
       "dh": "0da57d29",
       "paramStorage": [
@@ -346,7 +346,7 @@
       ]
     },
     {
-      "name": "STRTABLE_UpdateCRC",
+      "name": "UpdateCRC",
       "address": "00524fe0",
       "lines": [
         {
@@ -356,7 +356,7 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_UpdateCRC"
+        "UpdateCRC"
       ],
       "usedTypes": [
         "uint16_t",
@@ -375,7 +375,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00525010",
+      "name": "Unknown1",
       "address": "00525010",
       "lines": [
         {
@@ -385,7 +385,7 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "Unreferenced_00525010"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint16_t"
@@ -399,7 +399,7 @@
       ]
     },
     {
-      "name": "STRTABLE_CalculateCRC",
+      "name": "CalcCRC",
       "address": "00525020",
       "lines": [
         {
@@ -409,9 +409,9 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_CalculateCRC",
+        "CalcCRC",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -441,7 +441,7 @@
       ]
     },
     {
-      "name": "STRTABLE_NormalizeLanguageCode",
+      "name": "NormalizeLanguageCode",
       "address": "00525090",
       "lines": [
         {
@@ -451,7 +451,7 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_NormalizeLanguageCode",
+        "NormalizeLanguageCode",
         "_stricmp"
       ],
       "usedTypes": [
@@ -466,7 +466,7 @@
       ]
     },
     {
-      "name": "STRTABLE_GetLanguageId",
+      "name": "GetLanguageId",
       "address": "00525100",
       "lines": [
         {
@@ -476,7 +476,7 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_GetLanguageId",
+        "GetLanguageId",
         "_stricmp"
       ],
       "usedTypes": [
@@ -492,7 +492,7 @@
       ]
     },
     {
-      "name": "MISC_GetLanguageCode",
+      "name": "GetLanguageCode",
       "address": "00525150",
       "lines": [
         {
@@ -502,7 +502,7 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "D2FILE_AllocAndLoadD2File",
         "FreeClientMemory"
       ],
@@ -513,7 +513,7 @@
       "dh": "d0c6b9ea"
     },
     {
-      "name": "STRTABLE_GetRegistryLanguage",
+      "name": "GetRegistryLanguage",
       "address": "005251c0",
       "lines": [
         {
@@ -523,8 +523,8 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_GetRegistryLanguage",
-        "STRTABLE_GetLanguageId"
+        "GetRegistryLanguage",
+        "GetLanguageId"
       ],
       "usedTypes": [
         "HKEY",
@@ -534,7 +534,7 @@
       "dh": "3ddcf016"
     },
     {
-      "name": "TABLES_GetLangAbbreviation",
+      "name": "TablesGetLangAbbreviation",
       "address": "00525260",
       "lines": [
         {
@@ -544,10 +544,10 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "TABLES_GetLangAbbreviation",
-        "MISC_GetLanguageCode",
+        "TablesGetLangAbbreviation",
+        "GetLanguageCode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -567,7 +567,7 @@
       ]
     },
     {
-      "name": "STRTABLE_FormatNumber",
+      "name": "FormatNumber",
       "address": "00525350",
       "lines": [
         {
@@ -577,14 +577,14 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_FormatNumber",
+        "FormatNumber",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "_ultoa",
         "__security_check_cookie",
-        "UTF8_ConvertToWideChar",
-        "STRING_CopyWideString"
+        "toUnicode",
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR",
@@ -608,7 +608,7 @@
       ]
     },
     {
-      "name": "STRTABLE_FormatInt64",
+      "name": "FormatInt64",
       "address": "00525490",
       "lines": [
         {
@@ -618,14 +618,14 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_FormatInt64",
+        "FormatInt64",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "_i64toa",
         "__security_check_cookie",
-        "UTF8_ConvertToWideChar",
-        "STRING_CopyWideString"
+        "toUnicode",
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR",
@@ -652,7 +652,7 @@
       ]
     },
     {
-      "name": "STRTABLE_FormatUInt64WithAbbrev",
+      "name": "FormatUInt64WithAbbrev",
       "address": "005255c0",
       "lines": [
         {
@@ -662,13 +662,13 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_FormatUInt64WithAbbrev",
+        "FormatUInt64WithAbbrev",
         "_ui64toa",
-        "UTF8_ConvertToWideChar",
-        "STRING_CopyWideString",
+        "toUnicode",
+        "strcpy",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -697,7 +697,7 @@
       ]
     },
     {
-      "name": "STRTABLE_LoadAbbreviationSymbols",
+      "name": "sLoadAbbreviationSymbols",
       "address": "00525770",
       "lines": [
         {
@@ -707,12 +707,12 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_LoadAbbreviationSymbols",
-        "STRTABLE_GetStringByIndex",
-        "UNICODE_WideToMultiByte",
+        "sLoadAbbreviationSymbols",
+        "GetStringByIndex",
+        "WideToMultiByte",
         "__security_check_cookie",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -729,7 +729,7 @@
       ]
     },
     {
-      "name": "STRTABLE_LoadStringTableFile",
+      "name": "LoadStringTableFile",
       "address": "00525920",
       "lines": [
         {
@@ -739,11 +739,11 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "STRTABLE_LoadStringTableFile",
+        "LoadStringTableFile",
         "D2FILE_AllocAndLoadD2File",
-        "STRTABLE_CalculateCRC",
+        "CalcCRC",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -760,7 +760,7 @@
       ]
     },
     {
-      "name": "TABLES_LoadStrings",
+      "name": "TablesLoadStrings",
       "address": "005259c0",
       "lines": [
         {
@@ -770,21 +770,21 @@
       ],
       "namespace": "D2Lang::StrTable::strtable",
       "calledFunctions": [
-        "TABLES_LoadStrings",
+        "TablesLoadStrings",
         "__security_check_cookie",
-        "TABLES_GetLangAbbreviation",
+        "TablesGetLangAbbreviation",
         "_stricmp",
         "sprintf",
-        "UNICODE_LoadKamapFile",
+        "loadSysMap",
         "strncpy",
-        "STRTABLE_LoadStringTableFile",
+        "LoadStringTableFile",
         "AllocClientMemory",
         "memset",
-        "UNICODE_GetWideCharCount",
-        "UTF8_ConvertToWideChar",
-        "STRTABLE_LoadAbbreviationSymbols",
+        "unicodeWidth",
+        "toUnicode",
+        "sLoadAbbreviationSymbols",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -812,7 +812,7 @@
       ]
     },
     {
-      "name": "STRING_GetWideStringLength",
+      "name": "strlen",
       "address": "00526800",
       "lines": [
         {
@@ -822,7 +822,7 @@
       ],
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "WCHAR",

@@ -17,7 +17,7 @@ struct QServer;
 namespace Fog { namespace Src { namespace QServer { namespace QServer98 {
 
 // 1.14d mac: 002f5f2b
-void __fastcall QSERVER_CloseAllConnections(D2QServerStrc * pQServer) {
+void __fastcall CloseAllConnections(D2QServerStrc * pQServer) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&pQServer->csClientLifecycle);
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ pQServer->aAcceptThreadStopFlags[0] = 1;
     LeaveCriticalSection(&pQServer->csClientLifecycle);
@@ -39,15 +39,15 @@ BOOL __fastcall SendToClientOnline(D2QServerStrc * pQServer, D2QServerClientConn
 // Accepts a client: AddClient, then the accepted hook. SocketThreadMain expands it (the hook's line
 // 0x91 inside that function is this one's, so a function, not a macro). The client address is an
 // in_addr by value: the out-of-line copy (006c3440) reads it from the stack.
-static inline void __fastcall QSERVER_AllocateConnectionStruct(int nSocket, in_addr nIpAddress, D2QServerStrc * pQServerStrc) {
-    D2QServerClientContainerStrc* pClientContainer = AddClient(pQServerStrc, nSocket, nIpAddress);
+static inline void __fastcall AllocConnectionStruct(int nSocket, in_addr nIpAddress, D2QServerStrc * pQServerStrc) {
+    D2QServerClientContainerStrc* pClientContainer = QSrvAddClient(pQServerStrc, nSocket, nIpAddress);
     if (pQServerStrc->pfnOnClientAcceptedHook) {
       pQServerStrc->pfnOnClientAcceptedHook(pQServerStrc, pClientContainer->client.nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x91);
     }
 }
 
 // 1.14d mac: 002f57d3
-DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
+DWORD __stdcall sServerThread(D2QServerStrc * pQServer) {
     D2QServerClientConnectionStrc* aScannedClients[64];
     fd_set sReadSet;
     fd_set sExceptSet;
@@ -149,7 +149,7 @@ DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
         LeaveCriticalSection(&pQServer->csClientLifecycle);
         if (bStop) {
           OutputDebugStringA("Server thread close #1\n");
-          ErrorManager::StubHook2(0);
+          ErrorManager::UnregisterThread(0);
           ExitThread(0);
         }
         continue;
@@ -186,17 +186,17 @@ DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
               LeaveCriticalSection(&pQServer->csClientLifecycle);
               continue;
             }
-            if (vc8_thiscall(HACKL_CheckAndResetHacklistEntry)(pQServer, sBuffers.sClientAddr.sin_addr)) {
-              Safesock::closeSocket(hAccepted);
+            if (vc8_thiscall(HacklCheckAndResetHacklistEntry)(pQServer, sBuffers.sClientAddr.sin_addr)) {
+              Safesock::CloseSocket(hAccepted);
             } else if (IsPerIpLimitReached(pQServer, (in_addr*)&sBuffers.sClientAddr.sin_addr)) {
-              CheckIfPlayerIsBannedByAddress(pQServer, (in_addr*)&sBuffers.sClientAddr.sin_addr, ".\\Src\\QServer\\QServer98.cpp", 0x138);
-              Safesock::closeSocket(hAccepted);
+              QSBanByAddr(pQServer, (in_addr*)&sBuffers.sClientAddr.sin_addr, ".\\Src\\QServer\\QServer98.cpp", 0x138);
+              Safesock::CloseSocket(hAccepted);
             } else if (!CheckIpConnectionRate(pQServer, (in_addr*)&sBuffers.sClientAddr.sin_addr)) {
               LogManager::LOGMANAGER_TraceToModuleLog("HACK", "[HACKLIST] sServerThread(spamming server with reconnects)");
               BanIpAddress(pQServer, ".\\Src\\QServer\\QServer98.cpp", sBuffers.sClientAddr.sin_addr, 0x142);
-              Safesock::closeSocket(hAccepted);
+              Safesock::CloseSocket(hAccepted);
             } else {
-              QSERVER_AllocateConnectionStruct(hAccepted, sBuffers.sClientAddr.sin_addr, pQServer);
+              AllocConnectionStruct(hAccepted, sBuffers.sClientAddr.sin_addr, pQServer);
             }
             LeaveCriticalSection(&pQServer->csClientLifecycle);
             bDone = 1;
@@ -216,13 +216,13 @@ DWORD __stdcall SocketThreadMain(D2QServerStrc * pQServer) {
                 EnterCriticalSection(&pClient->clientLock);
                 pClient->nBytesRead += nReceived;
                 LeaveCriticalSection(&pClient->clientLock);
-                RecvForClient(pQServer, pClient);
+                QSrvProcessMsg(pQServer, pClient);
                 SetEvent(pQServer->hEmptyEvent);
               } else {
-                CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
+                QSrvCloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
               }
             } else {
-              CloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
+              QSrvCloseRemoteConnection(pQServer, pClient->nClientToken, ".\\Src\\QServer\\QServer98.cpp", 0x192);
             }
           } else {
             recv(hSocket, sBuffers.aDiscardBuf, sizeof(sBuffers.aDiscardBuf), 0);
@@ -256,25 +256,25 @@ BOOL __fastcall CreateSocketOnline(D2QServerStrc * pQServer, u_short nPort) {
     *(u_short*)bindAddr.sa_data = ntohs(nPort);
     pQServer->aListenPorts[0] = nPort;
     if (_Wrappers::bind(pQServer->aListenSockets[0], &bindAddr, 0x10) == -1) {
-      Safesock::closeSocket(s);
+      Safesock::CloseSocket(s);
       return 0;
     }
 
     if (_Wrappers::listen(s, 0x19) == -1) {
-      Safesock::closeSocket(s);
+      Safesock::CloseSocket(s);
     }
 
     pQServer->hEmptyEvent = CreateEventA(nullptr, FALSE, FALSE, nullptr);
 #if !defined(_WIN32) && D2_MAC_CARBON
-    HANDLE hThread = CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)SocketThreadMain, pQServer, 0, (LPDWORD)pQServer->aAcceptThreadIds, "sServerThread");
+    HANDLE hThread = CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)sServerThread, pQServer, 0, (LPDWORD)pQServer->aAcceptThreadIds, "sServerThread");
 #else
-    HANDLE hThread = CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)SocketThreadMain, pQServer, 0, (LPDWORD)pQServer->aAcceptThreadIds);
+    HANDLE hThread = CreateThread(nullptr, 0, (LPTHREAD_START_ROUTINE)sServerThread, pQServer, 0, (LPDWORD)pQServer->aAcceptThreadIds);
 #endif
     pQServer->aAcceptThreadHandles[0] = hThread;
-    ErrorManager::StubHook1(pQServer->aAcceptThreadIds[0], hThread);
+    ErrorManager::RegisterThread(pQServer->aAcceptThreadIds[0], hThread);
     return 1;
 }
 
-static void * keep_006c3440 = (0 ? (QSERVER_AllocateConnectionStruct(*(int *)0, *(in_addr *)0, *(D2QServerStrc * *)0), (void *)0) : (void *)0);
+static void * keep_006c3440 = (0 ? (AllocConnectionStruct(*(int *)0, *(in_addr *)0, *(D2QServerStrc * *)0), (void *)0) : (void *)0);
 
 }}}} // namespace Fog::Src::QServer::QServer98

@@ -718,13 +718,13 @@ void __cxa_guard_release(__guard *pGuard)
 // A pure virtual slot of an abstract CD2Textures: called only through a broken object.
 void __cxa_pure_virtual(void)
 {
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt(const_cast<char *>(""), __builtin_return_address(0), 0);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt(const_cast<char *>(""), __builtin_return_address(0), 0);
     ExitProcess((UINT)-1);
 }
 
 void __stack_chk_fail(void)
 {
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt(const_cast<char *>(""), __builtin_return_address(0), 0);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt(const_cast<char *>(""), __builtin_return_address(0), 0);
     ExitProcess((UINT)-1);
 }
 
@@ -738,7 +738,7 @@ void fp_fatal(char *szFormat, ...)
     void *pAddress = va_arg(args, void *);
     int nLine = va_arg(args, int);
     va_end(args);
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt(const_cast<char *>(""), pAddress, nLine);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt(const_cast<char *>(""), pAddress, nLine);
 }
 
 void MAC_WarpMouseCursorPosition(uint32_t ptPosition)
@@ -837,7 +837,7 @@ void MACDISPLAY_SetGammaRamp(CGDirectDisplayID nDisplay, int nGamma, int nContra
     if (!s_bGammaSaved && GetDeviceGammaRamp(hDC, s_awSavedGammaRamp))
         s_bGammaSaved = true;
     WORD awRamp[3][256];
-    Fog::Src::DataArrays::FOG_FillArrayWithRandomInts(nGamma, reinterpret_cast<uint32_t *>(awRamp[0]), (double)nContrast,
+    Fog::Src::DataArrays::FillArrayWithRandomInts(nGamma, reinterpret_cast<uint32_t *>(awRamp[0]), (double)nContrast,
                                                       2, 0x100, 0xffff);
     memcpy(awRamp[1], awRamp[0], sizeof(awRamp[0]));
     memcpy(awRamp[2], awRamp[0], sizeof(awRamp[0]));

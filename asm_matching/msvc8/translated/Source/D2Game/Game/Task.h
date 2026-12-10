@@ -105,7 +105,7 @@ BOOL __fastcall TASK_ReturnTrue(struct D2UnitStrc * pItem);
 // Registers: pItem (ECX) is passed by the callers but not read.
 void __fastcall TASK_Nop(struct D2UnitStrc * pItem);
 void StaticInit_CriticalSection_0088caa8();
-// Constructs the 32 task-queue critical sections in aTaskQueueCriticalSections through the compiler's array iterator, InitCriticalSection per element; THREADING_DeleteCriticalSection_Thunk is the matching destructor.
+// Constructs the 32 task-queue critical sections in aTaskQueueCriticalSections through the compiler's array iterator, InitCriticalSection per element; ThreadingDeleteCriticalSectionThunk is the matching destructor.
 void StaticInit_aTaskQueueCriticalSections();
 void StaticFini_CriticalSection_0088caa8();
 void StaticFini_aTaskQueueCriticalSections();

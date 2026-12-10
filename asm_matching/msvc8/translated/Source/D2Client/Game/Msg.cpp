@@ -83,7 +83,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x67(char * szGameName, uint32_t nArenaFlag
       packet.nCharClass = nD2PlayerClassID;
     }
 
-    bIsArena = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    bIsArena = D2Lang::StrTable::strtable::GetLanguageCode();
     packet.nLanguageCode = (uint8_t)bIsArena;
     if (!ClientModeInGame::D2IniData_client->eArenaFlags) {
       ClientModeInGame::D2IniData_client->eArenaFlags = ARENAFLAG_ClientUpdate;
@@ -206,7 +206,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x68(int16_t nGameToken, int32_t nGameHash)
     BOOL bIsExpansion = Fog::D2CheckExpansionGame();
     packet.nVersionConstant = bIsExpansion ? 0xed5dcc50 : 0x2185edd6;
     packet.nConstant = -0x6e5ae64a;
-    uint32_t nLangOrArena = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    uint32_t nLangOrArena = D2Lang::StrTable::strtable::GetLanguageCode();
     packet.nLanguageCode = (uint8_t)nLangOrArena;
     nLangOrArena = CLIENT_IsArenaMode();
     if (nLangOrArena) {
@@ -238,7 +238,7 @@ static uint8_t * MSG_ReadSaveFileToBuffer(uint32_t * pnFileSize) {
     char szFilePath[1024];
     char szFullPath[500];
     if (D2Game::Save::szSaveCharacterName[0] == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1eb);
       exit(-1);
     }
 
@@ -303,7 +303,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
     uint32_t nFileSize = 0;
     uint8_t* pReadPtr = MSG_ReadSaveFileToBuffer(&nFileSize);
     if (!pReadPtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
       exit(-1);
     }
     if (bAnimate) {
@@ -357,7 +357,7 @@ static void __stdcall NET_D2GS_CLIENT_Send(uint8_t * pBytes, int32_t nSize) {
     static unsigned int gdwLastPacketSendTick; D2_STATIC_GUARD_BSS(gdwLastPacketSendTick, "D2Client::GAME::Msg::NET_D2GS_CLIENT_Send::gdwLastPacketSendTick");
 
     if (nSize >= 0x200) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x272);
       exit(-1);
     }
 
@@ -532,7 +532,7 @@ void __fastcall NET_D2GS_CLIENT_Send_0x66(void * pData, uint32_t nLen) {
     uint8_t aPacketBuffer[0x200];
     if (nLen <= 0x1fd) {
       if (nLen + 3 > 0x200) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x453);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x453);
         exit(-1);
       }
 
@@ -544,12 +544,12 @@ void __fastcall NET_D2GS_CLIENT_Send_0x66(void * pData, uint32_t nLen) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x452);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x452);
     exit(-1);
 }
 
 void __stdcall NET_D2GS_CLIENT_Send_0x66_HaltTail(int nLine) {
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), nLine);
     exit(-1);
 }
 

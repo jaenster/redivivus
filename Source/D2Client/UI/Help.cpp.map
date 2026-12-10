@@ -356,12 +356,12 @@
       "calledFunctions": [
         "HELP_DrawHelpButtonTooltip",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "CMD_GetKeyForCommand",
         "memset",
         "CMD_GetKeyDescForCommand",
-        "UNICODE_FormatWideString",
-        "AppendToBuffer",
+        "sprintf",
+        "toUnicode",
         "DRAW_text0",
         "DRAW_text"
       ],
@@ -465,7 +465,7 @@
       "calledFunctions": [
         "HELP_CenterTextAndGetX",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0"
       ],
       "usedTypes": [
@@ -498,12 +498,12 @@
       "calledFunctions": [
         "DRAW_UI_HelpXpac",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0",
         "DRAW_text",
         "SetAndReturnLastFont",
         "CMD_GetKeyNameForCommand",
-        "UNICODE_FormatWideString"
+        "sprintf"
       ],
       "usedTypes": [
         "WCHAR",
@@ -524,12 +524,12 @@
       "calledFunctions": [
         "DRAW_UI_HelpClassic",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0",
         "DRAW_text",
         "SetAndReturnLastFont",
         "CMD_GetKeyNameForCommand",
-        "UNICODE_FormatWideString"
+        "sprintf"
       ],
       "usedTypes": [
         "WCHAR",

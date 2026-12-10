@@ -208,16 +208,16 @@ int __stdcall OOGUTIL_SendChatMessageWide(uint16_t * wszText) {
     char szTokenCopy[256];
     char szMultiByte[256];
     gnChatTabCompletionIndex = -1;
-    if (!D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText)) {
+    if (!D2Lang::Unicode::UNISYS::strlen(wszText)) {
       return 0;
     }
     if (!pNetworkUnknown) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12c2);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12c2);
       exit(-1);
     }
 
     szMultiByte[0] = '\0';
-    D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szMultiByte, wszText, 0x100);
+    D2Lang::Unicode::UNISYS::WideToMultiByte(szMultiByte, wszText, 0x100);
     strcpy(szTokenCopy, szMultiByte);
     char szSeparators[] = " ";
     if (!strtok(szTokenCopy, szSeparators)) {
@@ -237,7 +237,7 @@ int __fastcall Unreferenced_00442a70(uint32_t * pFlags, int nValue) {
 // 1.14d mac: 002d7894
 D2_INLINE char * __fastcall OOGUTIL_GetStringEnd(char * szText) {
     if (!szText) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
       exit(-1);
     }
 
@@ -294,7 +294,7 @@ void __stdcall OOGMENU_RefreshGameListDisplay() {
     uint16_t* pwszSelectedText = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpOOGGameListTextBox);
     BOOL bHasSelection = FALSE;
     if (pwszSelectedText) {
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szSelectedName, pwszSelectedText, 0x100);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szSelectedName, pwszSelectedText, 0x100);
       bHasSelection = TRUE;
     }
 
@@ -664,7 +664,7 @@ void __stdcall OOGUTIL_RefreshGameList() {
     uint16_t* pwszValue;
     pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpOogGameNameEditControl->sControl);
     if (pwszValue) {
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szValue, (uint16_t*)pwszValue, 0x10);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szValue, (uint16_t*)pwszValue, 0x10);
       int nNameLen = (int)strlen(szValue);
       if (szValue[0] != ' ' && nNameLen >= 1 && szValue[nNameLen - 1] != ' ') {
         bNameValid = 1;
@@ -674,7 +674,7 @@ void __stdcall OOGUTIL_RefreshGameList() {
     if (D2MCPClient::McpConnect::HasPeerName()) {
       pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUIGameListMaxPlayersEditBox->sControl);
       if (pwszValue) {
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szValue, (uint16_t*)pwszValue, 3);
+        D2Lang::Unicode::UNISYS::WideToMultiByte(szValue, (uint16_t*)pwszValue, 3);
         if (strlen(szValue) != 0) {
           bSelectedValid = 1;
           long int nGameCount = atoi(szValue);
@@ -687,7 +687,7 @@ void __stdcall OOGUTIL_RefreshGameList() {
 
       if (D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed(gUIGameListLevelRestrictionCheckbox)) {
         pwszValue = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szValue, (uint16_t*)pwszValue, 3);
+        D2Lang::Unicode::UNISYS::WideToMultiByte(szValue, (uint16_t*)pwszValue, 3);
         if (strlen(szValue) == 0 || atoi(szValue) < 0) {
           goto update_create_button;
         }
@@ -715,7 +715,7 @@ void __stdcall OOGUTIL_SetJoinGameError() {
     BOOL bHasPassword = 0;
     if (pwszPassword) {
       char* pszScan;
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szPassword, (uint16_t*)pwszPassword, 0xff);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szPassword, (uint16_t*)pwszPassword, 0xff);
       if (strlen(szPassword) >= 1) {
         bHasPassword = 1;
       }
@@ -845,10 +845,10 @@ int __stdcall OOGUTIL_ProcessGameListEntry(D2ControlStrc * pControl) {
     uint16_t* pwszLocaleStr = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpOogGamePasswordEditControl->sControl);
     uint16_t* pwszGameName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpCtlGameListTop->sControl);
     if (pwszLocaleStr) {
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte((char*)aPassword, (uint16_t*)pwszLocaleStr, 0x100);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(aGameName, (uint16_t*)pwszGameName, 0x100);
-      Fog::Src::String::FogString::SMEM_TitleCaseString((char*)aPassword);
-      Fog::Src::String::FogString::SMEM_TitleCaseString(aGameName);
+      D2Lang::Unicode::UNISYS::WideToMultiByte((char*)aPassword, (uint16_t*)pwszLocaleStr, 0x100);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(aGameName, (uint16_t*)pwszGameName, 0x100);
+      Fog::Src::String::FogString::SMemTitleCaseString((char*)aPassword);
+      Fog::Src::String::FogString::SMemTitleCaseString(aGameName);
       int32_t bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
       if (bHasPeerName) {
         ChatDlg::OOGMENU_JoinGame(0, (char*)aPassword, aGameName, nullptr);
@@ -864,7 +864,7 @@ int __stdcall OOGUTIL_ProcessGameListEntry(D2ControlStrc * pControl) {
         do {
           nCmp = strcmp(gbLanGameListEntryNamePadding[nEntryIdx].szName, (char*)aPassword);
           if (!nCmp) {
-            pbEntryName = Fog::Src::Safesock::NET_MakeIPV4AddressHumanFriendly(gbLanGameListEntryNamePadding[nEntryIdx].dwIpAddr);
+            pbEntryName = Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(gbLanGameListEntryNamePadding[nEntryIdx].dwIpAddr);
             ChatDlg::OOGMENU_JoinGame(gbLanGameListEntryNamePadding[nEntryIdx].nJoinId, (char*)aPassword, aGameName, pbEntryName);
             UIMENU_DestroyLobbyAndJoinGameForms();
             pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
@@ -880,7 +880,7 @@ int __stdcall OOGUTIL_ProcessGameListEntry(D2ControlStrc * pControl) {
       if (bHasPeerName) {
         nEntryIdx = strcmp(sGameEntry.szGameName, (char*)aPassword);
         if (!nEntryIdx) {
-          pbEntryName = Fog::Src::Safesock::NET_MakeIPV4AddressHumanFriendly(sGameEntry.dwIpAddress);
+          pbEntryName = Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(sGameEntry.dwIpAddress);
           ChatDlg::OOGMENU_JoinGame(sGameEntry.nPort, (char*)aPassword, aGameName, pbEntryName);
           UIMENU_DestroyLobbyAndJoinGameForms();
           pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
@@ -1109,9 +1109,9 @@ BOOL __stdcall OOGUTIL_OnPressProfileOK(D2ControlMsg * pControlMsg) {
       pwszLocation = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpProfileEditLocation->sControl);
       pwszDescription = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpProfileEditDescription->sControl);
       pszLastAccount = D2IniData_multiplayer->szLastBnetAccount;
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szSex, (uint16_t*)pwszSex, 8);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szLocation, (uint16_t*)pwszLocation, 0x28);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szDescription, (uint16_t*)pwszDescription, 200);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szSex, (uint16_t*)pwszSex, 8);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szLocation, (uint16_t*)pwszLocation, 0x28);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szDescription, (uint16_t*)pwszDescription, 200);
       nSendResult = ChatDlg::CHATDLG_SendProfileData(pszLastAccount, szSex, szLocation, szDescription);
       if (!nSendResult) {
         return 1;
@@ -1589,7 +1589,7 @@ int __stdcall OOGUTIL_HandleGameCreation(D2ControlMsg * pControlMsg) {
         uint16_t* pwszLineText = D2Win::Src::D2WinTextBox::D2WINTEXTBOX_GetSelectedLineText(gpOOGGameListTextBox);
         if (pwszLineText) {
           char szLineText[256];
-          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szLineText, pwszLineText, sizeof(szLineText));
+          D2Lang::Unicode::UNISYS::WideToMultiByte(szLineText, pwszLineText, sizeof(szLineText));
           while (++CreateJoinGameRequestId == 0) {
           }
           OOGUTIL_SetPendingJoinGame(szLineText, CreateJoinGameRequestId);
@@ -1733,18 +1733,18 @@ void __stdcall UIMENU_WaitInLine() {
 
     uint32_t dwJoinTimestamp = D2MCPClient::McpConnect::MCPSTATE_GetJoinTimestamp();
     sprintf(szTimestampBuffer, "%d ", dwJoinTimestamp);
-    D2Lang::UTF8_ConvertToWideChar(wszPositionString, szTimestampBuffer, 0x32);
+    D2Lang::toUnicode(wszPositionString, szTimestampBuffer, 0x32);
     /* locale 11026 - Your position in line is: */ pwszClearCursor = D2Lang::StrTable::strtable::GetLocaleString(0x2b12);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMessageBuffer, pwszClearCursor);
+    D2Lang::Unicode::UNISYS::strcpy(wszMessageBuffer, pwszClearCursor);
     pwszClearCursor = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszMessageBuffer, pwszClearCursor);
+    D2Lang::Unicode::UNISYS::toUnicode(wszMessageBuffer, pwszClearCursor);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wszSingleChar[0] = L'\0';
     wszSingleChar[1] = L'\0';
     wszSingleChar[2] = L'\0';
     wsprintfA(szNumberBuffer, "%d", 0);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszSingleChar, szNumberBuffer, 2);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszMessageBuffer, wszSingleChar);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszMessageBuffer, wszPositionString);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszSingleChar, szNumberBuffer, 2);
+    D2Lang::Unicode::UNISYS::toUnicode(wszMessageBuffer, wszSingleChar);
+    D2Lang::Unicode::UNISYS::toUnicode(wszMessageBuffer, wszPositionString);
     D2Win::Src::D2WinImage::D2WINTEXTBOX_SetTextW(gpCtlGameNameLabelOrQueueStatus, wszMessageBuffer);
     gpCtlCreateGameDlgCancelButton = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(&FORMS_PredefinedFormStrc_0070eb30);
     D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(gpCtlCreateGameDlgCancelButton);
@@ -1824,7 +1824,7 @@ BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) 
 
     uint16_t* pwszGameName = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpOogGameNameEditControl->sControl);
     if (pwszGameName) {
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szGameName, pwszGameName, 0xff);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szGameName, pwszGameName, 0xff);
       if (strlen(szGameName) < 1) {
         return 0;
       }
@@ -1836,22 +1836,22 @@ BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) 
         sGameCreatePacket.field_0x44 = 1;
         if (D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed(gUIGameListLevelRestrictionCheckbox)) {
           uint16_t* pwszLevelRestriction = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
-          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szNumberBuffer, pwszLevelRestriction, 3);
+          D2Lang::Unicode::UNISYS::WideToMultiByte(szNumberBuffer, pwszLevelRestriction, 3);
           // codegen-chosen: the level byte stored through an unsigned view (the original field is unsigned)
           (uint8_t&)sGameCreatePacket.nDifference = atoi(szNumberBuffer);
         } else {
           (uint8_t&)sGameCreatePacket.nDifference = 0xff;
         }
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szNumberBuffer, pwszMaxPlayers, 3);
+        D2Lang::Unicode::UNISYS::WideToMultiByte(szNumberBuffer, pwszMaxPlayers, 3);
         sGameCreatePacket.nMaxPlayers = atoi(szNumberBuffer);
       }
 
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(sGameCreatePacket.szGameName, pwszGameName, 0x10);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(sGameCreatePacket.szGamePassword, pwszPassword, 0x10);
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(sGameCreatePacket.szGameDescription, pwszDescription, 0x20);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(sGameCreatePacket.szGameName, pwszGameName, 0x10);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(sGameCreatePacket.szGamePassword, pwszPassword, 0x10);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(sGameCreatePacket.szGameDescription, pwszDescription, 0x20);
       sGameCreatePacket.nGameFlags = 0;
-      Fog::Src::String::FogString::SMEM_TitleCaseString(sGameCreatePacket.szGameName);
-      Fog::Src::String::FogString::SMEM_TitleCaseString(sGameCreatePacket.szGamePassword);
+      Fog::Src::String::FogString::SMemTitleCaseString(sGameCreatePacket.szGameName);
+      Fog::Src::String::FogString::SMemTitleCaseString(sGameCreatePacket.szGamePassword);
       sGameCreatePacket.nGameFlags = sGameCreatePacket.nGameFlags & 0b11111111111111111000111111111111U | CreateGameDifflevel << 0xc;
       if (strlen(sGameCreatePacket.szGameName) < 1) {
         return 0;
@@ -1908,7 +1908,7 @@ BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) 
         }
       }
 
-      ChatDlg::OOGMENU_CreateGame(&sGameCreatePacket, Fog::Src::Safesock::NET_GetLocalIp());
+      ChatDlg::OOGMENU_CreateGame(&sGameCreatePacket, Fog::Src::Safesock::GetLocalIp());
       if (!D2MCPClient::McpConnect::HasPeerName()) {
         ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
         OOGUTIL_UpdateGameListFilter();
@@ -2414,10 +2414,10 @@ int __stdcall OOGUTIL_ValidateUsername1(D2ControlMsg * pControlMsg) {
       return 1;
     }
 
-    int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszInput);
+    int32_t nLength = D2Lang::Unicode::UNISYS::strlen(pwszInput);
     if (nLength) {
       int nSendResult;
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szMessage, (uint16_t*)pwszInput, 0x100);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szMessage, (uint16_t*)pwszInput, 0x100);
       nSendResult = ChatDlg::OOGUTIL_SendChatMessage(szMessage, 0);
       return nSendResult;
     }
@@ -2433,10 +2433,10 @@ int __stdcall OOGUTIL_ValidateUsername2(D2ControlMsg * pControlMsg) {
       return 1;
     }
 
-    int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszInput);
+    int32_t nLength = D2Lang::Unicode::UNISYS::strlen(pwszInput);
     if (nLength) {
       int nSendResult;
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szMessage, (uint16_t*)pwszInput, 0x100);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szMessage, (uint16_t*)pwszInput, 0x100);
       nSendResult = ChatDlg::OOGUTIL_SendChatMessage(szMessage, 1);
       return nSendResult;
     }
@@ -2452,9 +2452,9 @@ int __stdcall OOGUTIL_ValidateUsername3(D2ControlMsg * pControlMsg) {
     uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gpChatDlgInputEditBox->sControl);
     if (pwszInput) {
       int32_t nLength;
-      nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszInput);
+      nLength = D2Lang::Unicode::UNISYS::strlen(pwszInput);
       if (nLength) {
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szMessage, (uint16_t*)pwszInput, 300);
+        D2Lang::Unicode::UNISYS::WideToMultiByte(szMessage, (uint16_t*)pwszInput, 300);
         if (szMessage[0] != '/') {
           dwTickNow = GetTickCount();
           if (dwTickNow >= gdwLastChatSendTick + 1000) {
@@ -2495,21 +2495,21 @@ int __stdcall OOGUTIL_ValidateUsername4(DWORD dwParam) {
 void __stdcall OOGUTIL_AppendChatText(uint16_t * wszText) {
     uint16_t* pwszMatch;
     int32_t nTotalLen;
-    int32_t nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszText);
     if (!(nLength < 500)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x300);
       exit(-1);
     }
 
     {
       uint16_t* pwszNewlineToken;
       pwszNewlineToken = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
-      nLength = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszNewlineToken);
-      pwszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::UNICODE_FindSubstring((uint16_t*)wszText, (uint16_t*)pwszNewlineToken);
+      nLength = D2Lang::Unicode::UNISYS::strlen(pwszNewlineToken);
+      pwszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::strstr((uint16_t*)wszText, (uint16_t*)pwszNewlineToken);
       while (pwszMatch && pwszMatch[nLength] != L'\0') {
-        nTotalLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszMatch);
+        nTotalLen = D2Lang::Unicode::UNISYS::strlen(pwszMatch);
         memmove(pwszMatch, pwszMatch + nLength + 1, (nTotalLen - nLength) * sizeof(uint16_t));
-        pwszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::UNICODE_FindSubstring((uint16_t*)wszText, (uint16_t*)pwszNewlineToken);
+        pwszMatch = (uint16_t*)D2Lang::Unicode::UNISYS::strstr((uint16_t*)wszText, (uint16_t*)pwszNewlineToken);
       }
 
       return;
@@ -2524,7 +2524,7 @@ int __fastcall OOGUTIL_ValidateStringFilter(DWORD dwUnused, char * szText) {
       wszNewsText[nClearCount] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNewsText, szText, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszNewsText, szText, 0x240);
     ChatDlg::FORMS_DisplayBattleNetNews(wszNewsText);
     return 1;
 }

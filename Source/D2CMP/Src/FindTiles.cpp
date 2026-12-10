@@ -34,7 +34,7 @@ namespace D2CMP::SRC::FindTiles {
 int __fastcall FINDTILE_ComputeHash(int cSubIndex, int cIndex, int cTileSubType) {
     uint32_t uVar1 = (int)(uint8_t)((char)cSubIndex * '\x02' - cTileSubType + (char)cIndex) % 128;
     if ((uint8_t)uVar1 >= 0x80) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e);
       exit(-1);
     }
 
@@ -45,7 +45,7 @@ int __fastcall FINDTILE_ComputeHash(int cSubIndex, int cIndex, int cTileSubType)
 D2TileLibraryHashStrc * __stdcall FINDTILE_AllocHashTable() {
     D2TileLibraryHashStrc* pHashTable = D2_NEW_AT(D2TileLibraryHashStrc, ".\\SRC\\FindTiles.cpp", 0x2a);
     if (!pHashTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2b);
       exit(-1);
     }
 
@@ -99,7 +99,7 @@ static void FINDTILE_AddTileToChain(D2TileLibraryHashNodeStrc * pHashNode, D2Til
 
     D2TileLibraryHashRefStrc* pNewEntry = D2_NEW_AT(D2TileLibraryHashRefStrc, ".\\SRC\\FindTiles.cpp", 0x6e);
     if (!pNewEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);
       exit(-1);
     }
 
@@ -115,7 +115,7 @@ static void FINDTILE_AddTileToChain(D2TileLibraryHashNodeStrc * pHashNode, D2Til
 static void FINDTILE_AllocHashEntry(D2TileLibraryEntryStrc * pTileData, D2TileLibraryHashNodeStrc * * ppHashSlot) {
     D2TileLibraryHashNodeStrc* pHashEntry = D2_NEW_AT(D2TileLibraryHashNodeStrc, ".\\SRC\\FindTiles.cpp", 0x82);
     if (!pHashEntry) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     } else {
       D2TileLibraryHashRefStrc* pChainEntry;
@@ -127,7 +127,7 @@ static void FINDTILE_AllocHashEntry(D2TileLibraryEntryStrc * pTileData, D2TileLi
       *ppHashSlot = pHashEntry;
       pChainEntry = D2_NEW_AT(D2TileLibraryHashRefStrc, ".\\SRC\\FindTiles.cpp", 0x8e);
       if (!pChainEntry) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8f);
         exit(-1);
       }
 
@@ -145,12 +145,12 @@ void __fastcall FINDTILE_Register(D2TileLibraryHashStrc * pHashTable, D2TileLibr
     BOOL bFound;
     bFound = TRUE;
     if (!pHashTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa5);
       exit(-1);
     } else {
       uint32_t nHashIdx;
       if (!pTileData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
         exit(-1);
       }
 
@@ -178,12 +178,12 @@ int32_t __fastcall FINDTILE_Lookup(D2TileLibraryHashStrc * pHashTable, D2TileLib
     BOOL bFound = FALSE;
     int32_t nResultCount = 0;
     if (!pHashTable) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xcf);
       exit(-1);
     }
 
     if (!pResultArray) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xd0);
       exit(-1);
     }
 

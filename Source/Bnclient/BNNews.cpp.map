@@ -16,7 +16,7 @@
       "calledFunctions": [
         "BNNEWS_SetNewsChannel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -150,7 +150,7 @@
       "calledFunctions": [
         "BNNEWS_SaveToCache",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory",
         "CACHE_WriteData",
@@ -531,7 +531,7 @@
       "calledFunctions": [
         "NET_SID_CLIENT_Incoming0x46",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "strncpy",
         "BNNEWS_SetNewsEntryCount",

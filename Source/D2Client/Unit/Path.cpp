@@ -165,14 +165,14 @@ void __fastcall ConfirmTarget(D2UnitStrc * pUnit) {
     int32_t nUnitGUID;
     eD2UnitType eUnitType;
     if (!pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x26);
       exit(-1);
     } else {
       {
         D2DynamicPathStrc* pDynamicPath;
         pDynamicPath = pUnit->pPath.pDynamicPath;
         if (!pDynamicPath) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2a);
           exit(-1);
         }
 

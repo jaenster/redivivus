@@ -114,7 +114,7 @@ uint8_t * __fastcall Unreferenced_00601de0(uint8_t * pBase, intptr_t nOffset) {
     return pBase + nOffset;
 }
 
-// Points an empty list's terminator at itself; same code as LogManager's Unreferenced_0040f580.
+// Points an empty list's terminator at itself; same code as LogManager's TSListInitTerminator.
 // 00601df0 and 00601e10 are out-of-line COMDAT copies with no callers.
 intptr_t __fastcall Unreferenced_00601df0(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
@@ -173,7 +173,7 @@ template<> TSLink<::CELLIST>* TSExplicitList<CELLIST, -572662307>::Link(::CELLIS
     return &this->m_terminator;
 }
 
-// The TSLink constructor: an unlinked link; same code as LogManager's Unreferenced_0040f810.
+// The TSLink constructor: an unlinked link; same code as LogManager's TSLinkConstruct.
 // 00602130 is an out-of-line COMDAT copy with no callers.
 uint32_t * __fastcall Unreferenced_00602130(uint32_t * pData) {
     *pData = 0;
@@ -195,7 +195,7 @@ template<> void __fastcall TSExplicitList<CELLIST, -572662307>::LINKEDLIST_Unlin
     pNode->pNext = 0;
 }
 
-// The TSLink constructor: an unlinked link; same code as LogManager's Unreferenced_0040f810.
+// The TSLink constructor: an unlinked link; same code as LogManager's TSLinkConstruct.
 // 00602180 is an out-of-line COMDAT copy with no callers.
 uint32_t * __fastcall Unreferenced_00602180(uint32_t * pData) {
     *pData = 0;
@@ -288,7 +288,7 @@ template<> void TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCrit
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&this->tSync.m_critsect);
 }
 
-// The TSLink constructor: an unlinked link; same code as LogManager's Unreferenced_0040f810.
+// The TSLink constructor: an unlinked link; same code as LogManager's TSLinkConstruct.
 // 00602420 is an out-of-line COMDAT copy with no callers.
 uint32_t * __fastcall Unreferenced_00602420(uint32_t * pData) {
     *pData = 0;

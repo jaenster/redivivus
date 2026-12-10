@@ -95,7 +95,7 @@
         "ANIMDATA_CompareNames",
         "SSTR_StringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -128,7 +128,7 @@
         "TXT_AnimTbls_Get",
         "SSTR_StringLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

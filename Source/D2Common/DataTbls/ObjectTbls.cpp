@@ -194,7 +194,7 @@ void __fastcall TXT_AllocTxt_objects(D2PoolManagerStrc * pMemory) {
       D2ObjectsTxt* pObjRow;
       pObjRow = &sgpTxtObjects[nObjIdx];
       memset(pObjRow->NameWideString, 0, sizeof(pObjRow->NameWideString));
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pObjRow->NameWideString, D2Lang::StrTable::strtable::STRTABLE_GetStringByKey((uint8_t*)pObjRow->Name), 0x40);
+      D2Lang::Unicode::UNISYS::strncpy(pObjRow->NameWideString, D2Lang::StrTable::strtable::GetStringByKey((uint8_t*)pObjRow->Name), 0x40);
       pObjRow->FrameCnt[0] <<= 8;
       pObjRow->FrameCnt[1] <<= 8;
       pObjRow->FrameCnt[2] <<= 8;
@@ -210,11 +210,11 @@ void __fastcall TXT_AllocTxt_objects(D2PoolManagerStrc * pMemory) {
 // 1.14d mac: 0014ac81
 D2ObjectsTxt * __stdcall TXT_Objects_GetLine(int32_t nClassId) {
     if (!(nClassId < nTxtObjectsSize)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xdd);
       exit(-1);
     }
     if (!(nClassId >= 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xde);
       exit(-1);
     }
 
@@ -302,11 +302,11 @@ void __fastcall TXT_AllocTxt_shrines(D2PoolManagerStrc * pMemory) {
 // 1.14d mac: 0014ae82
 D2ShrinesTxt * __stdcall TXT_Shrines_GetLine(int32_t nShrineId) {
     if (!(nShrineId < nTxtShrinesSize)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x15f);
       exit(-1);
     }
     if (!(nShrineId >= 0)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x160);
       exit(-1);
     }
 

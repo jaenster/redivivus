@@ -299,9 +299,9 @@
       "namespace": "D2Client::UI::Party",
       "calledFunctions": [
         "UI_DrawPartyMemberName",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "DRAW_text0",
-        "AppendToBuffer",
+        "toUnicode",
         "DRAW_text"
       ],
       "usedTypes": [
@@ -446,10 +446,10 @@
         "UI_DrawPlayerNameInParty",
         "GetPlayerUnit_UI",
         "GetPlayerRosterName",
-        "UTF8_GetStringLength",
+        "Utf8GetStringLength",
         "SetAndReturnLastFont",
         "AllocClientMemory",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "UI_DrawTextCentered",
         "FreeClientMemory"
       ],
@@ -536,11 +536,11 @@
       "calledFunctions": [
         "UI_DrawPartyMemberLevelName",
         "CLIENT_GetLevelNameByLevelId",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0",
-        "STRING_GetWideStringLength",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer",
+        "strlen",
+        "toUnicode",
+        "toUnicode",
         "DRAW_text"
       ],
       "usedTypes": [
@@ -659,7 +659,7 @@
       "calledFunctions": [
         "UI_CalculateCenteredTextXPosition",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0"
       ],
       "usedTypes": [
@@ -692,7 +692,7 @@
       "calledFunctions": [
         "ShowToolTipOnPartyButtons",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0",
         "D2GFX_DrawSolidRectExBySize"
       ],
@@ -742,7 +742,7 @@
         "UI_CalculateCenteredTextXPosition",
         "GetLocaleString",
         "DRAW_text",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0"
       ],
       "usedTypes": [
@@ -822,15 +822,15 @@
       "calledFunctions": [
         "ROSTER_DrawPlayerTooltip",
         "GetRosterName",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "ROSTER_HasOutgoingHostile",
         "ROSTER_HasOutgoingLoot",
         "ROSTER_HasIncomingHostile",
         "ROSTER_HasIncomingLoot",
         "RosterIsFemale",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "UNICODE_FormatWideString",
+        "strcpy",
+        "sprintf",
         "CLIENTMODE_IsHardcoreCharacter",
         "DRAW_text0",
         "D2GFX_DrawSolidRectExBySize",
@@ -873,7 +873,7 @@
         "GetRosterLevel",
         "ShowToolTipOnPartyButtons",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0",
         "DRAW_text",
         "UI_CalculateCenteredTextXPosition",
@@ -954,7 +954,7 @@
         "ClickParty_i",
         "GetRosterInPartyBool",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1119,9 +1119,9 @@
       "calledFunctions": [
         "UI_DrawPartyMemberLevel",
         "GetLocaleString",
-        "WSTRING_PutWideCharIntoBuffer",
-        "AppendToBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "strncpy",
+        "toUnicode",
+        "win2Unicode",
         "DRAW_text"
       ],
       "usedTypes": [

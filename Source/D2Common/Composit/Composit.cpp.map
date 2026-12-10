@@ -233,7 +233,7 @@
       "calledFunctions": [
         "COMPOSIT_GetBodyPartTransform",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -335,7 +335,7 @@
       "calledFunctions": [
         "COMPOSIT_GetCofPathWithTransform",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetAnimOrSeqMode",
         "SKILLS_GetStateTransformGfx",

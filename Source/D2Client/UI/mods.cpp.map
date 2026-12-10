@@ -44,9 +44,9 @@
         "STATLIST_GetItemStatBonusValues",
         "SKILLDESC_GetStatNameString",
         "SStrPrintf",
-        "UTF8_ConvertToWideChar",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "toUnicode",
+        "strcpy",
+        "toUnicode",
         "SKILLS_GetCharClassFromSkillId_Validated"
       ],
       "usedTypes": [
@@ -95,8 +95,8 @@
         "DamageToUndeadText",
         "GetLocaleString",
         "SStrPrintf",
-        "UTF8_ConvertToWideChar",
-        "AppendToBuffer"
+        "toUnicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -268,11 +268,11 @@
         "SKILLDESC_CalcStatGroupMinMax",
         "GetLocaleString",
         "SStrPrintf",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
-        "UNICODE_FormatWideString",
+        "strcpy",
+        "toUnicode",
+        "sprintf",
         "INV_GetCharStatsTxtLine",
         "SKILLDESC_GetStatNameString",
         "DRLGENV_GetPeriodOfDayFromAct",
@@ -365,10 +365,10 @@
         "GetLocaleString",
         "CONTAINER_InitializeBuffer",
         "SStrPrintf",
-        "UTF8_ConvertToWideChar",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
-        "UNICODE_FormatWideString"
+        "toUnicode",
+        "strcpy",
+        "toUnicode",
+        "sprintf"
       ],
       "usedTypes": [
         "WCHAR",
@@ -407,12 +407,12 @@
         "ITEM_GetItemData_nFileIndex",
         "STATSEX_GetCurrentStat",
         "SStrPrintf",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_CopyWideString",
-        "AppendToBuffer"
+        "strcpy",
+        "toUnicode"
       ],
       "usedTypes": [
         "D2SkillChargeDescStrc",
@@ -463,7 +463,7 @@
         "ITEMS_IsA",
         "STATLIST_UnitGetStatValueUnchecked",
         "DamageToUndeadText",
-        "AppendToBuffer",
+        "toUnicode",
         "SKILLDESC_BuildStatListDesc",
         "STATSEX_CopyStatPairsFromStatList",
         "SKILLDESC_BuildStatDescription",
@@ -540,8 +540,8 @@
       "calledFunctions": [
         "SKILLDESC_AppendStatBuffText",
         "SKILLDESC_BuildStatBuffDesc",
-        "STRING_GetWideStringLength",
-        "AppendToBuffer",
+        "strlen",
+        "toUnicode",
         "GetLocaleString"
       ],
       "usedTypes": [
@@ -678,11 +678,11 @@
         "SKILLDESC_FormatMagicPrefixDesc",
         "ApplyRuneAndGemStats",
         "SKILLDESC_AppendStatBuffText",
-        "AppendToBuffer",
+        "toUnicode",
         "GetStatListByStateOrFlagsIfNotExists",
         "STATLIST_RemoveAndRecalc",
         "FreeStatList",
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "D2GemsTxt",
@@ -737,7 +737,7 @@
         "GetStatListByStateOrFlagsIfNotExists",
         "STATLIST_RemoveAndRecalc",
         "FreeStatList",
-        "STRING_GetWideStringLength"
+        "strlen"
       ],
       "usedTypes": [
         "D2GemsTxt",
@@ -791,11 +791,11 @@
         "TXT_Items_GetLine",
         "TXT_Gems_GetLine",
         "GetLocaleString",
-        "AppendToBuffer",
+        "toUnicode",
         "SKILLDESC_FormatMagicPrefixDesc",
         "SKILLDESC_FormatMagicSuffixDesc",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

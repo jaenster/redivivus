@@ -16,7 +16,7 @@
       "calledFunctions": [
         "SPRITECACHE_LRU_FreeEntryCallback",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -70,7 +70,7 @@
         "NewLock",
         "Clear",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -112,7 +112,7 @@
       "calledFunctions": [
         "TILEPROJECT_GetSoundIndexIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -140,7 +140,7 @@
       "calledFunctions": [
         "TILEPROJECT_GetMainIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -169,7 +169,7 @@
       "calledFunctions": [
         "TILEPROJECT_GetAnimatedSubstDataPtr",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -247,7 +247,7 @@
       "calledFunctions": [
         "SUBTILE_CountRunLength",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -291,7 +291,7 @@
       "calledFunctions": [
         "SUBTILE_CountRunLengthForByte",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

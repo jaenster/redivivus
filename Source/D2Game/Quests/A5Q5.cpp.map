@@ -558,7 +558,7 @@
         "UNITS_GetRoom",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SERVER_GetUnitStat",
         "DRLGROOM_GetLevelIdFromRoom",
@@ -668,7 +668,7 @@
         "CreateUnit",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QUEST_SetStateAndBroadcast"
       ],
@@ -793,7 +793,7 @@
         "Q35_SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

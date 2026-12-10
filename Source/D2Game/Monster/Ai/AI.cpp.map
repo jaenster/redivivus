@@ -2813,7 +2813,7 @@
         "CheckForModeZeroDeath",
         "GetCollisionDistanceFromXY",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

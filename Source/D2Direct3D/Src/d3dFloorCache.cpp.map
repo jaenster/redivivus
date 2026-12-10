@@ -17,7 +17,7 @@
         "D3DFLOOR_Initialize",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "RENDERER_D3D_CreateSurfaceWithTexture"
@@ -244,7 +244,7 @@
         "D3DFLOOR_PromoteNodeToMRU",
         "D3DFLOOR_InsertNodeAtTail",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -331,7 +331,7 @@
       "calledFunctions": [
         "D3DFLOOR_Free",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -419,7 +419,7 @@
         "D3D_RenderBinkVideoFrame",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -1516,7 +1516,7 @@
       "namespace": "D2Common::Units::Missile",
       "calledFunctions": [
         "MISSILE_EvalMissileCalc",
-        "FOG_EvaluateCalcExpression"
+        "EvaluateCalcExpression"
       ],
       "usedTypes": [
         "D2MissileCalcContextStrc",
@@ -1589,7 +1589,7 @@
         "UpdateDualWieldStats",
         "AddStatsToDamage",
         "CalculateFinalDamage",
-        "Return"
+        "Unknown7"
       ],
       "usedTypes": [
         "D2MissileDamageDataStrc",

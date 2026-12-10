@@ -115,7 +115,7 @@
       "calledFunctions": [
         "STRUCT_FillPlayerUnit",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "STRUCT_CreatePlayerInventory",
         "STRUCT_CreateSkillsList",
@@ -351,7 +351,7 @@
         "GetXPosFromDynamicPathUnit",
         "SERVER_ItemToInventory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -396,7 +396,7 @@
         "GetBodyLocation",
         "SERVER_EquipItemToBodyLoc",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -437,7 +437,7 @@
         "GetXPosFromDynamicPathUnit",
         "ITEM_TryPlaceInBelt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -544,7 +544,7 @@
         "STATLIST_SetUnitStat",
         "PLAYER_EquipItemToBodyLoc",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetXPos",
         "ITEM_TryPlaceInBelt"
@@ -635,7 +635,7 @@
       "calledFunctions": [
         "PLAYER_SendAllItemsToClient",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INVENTORY_GetFirstItem",
         "INVENTORY_GetNextItem",
@@ -708,7 +708,7 @@
         "PLAYER_ClearCutsceneFlag",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -820,7 +820,7 @@
       "calledFunctions": [
         "PLAYER_PlaceCorpse",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetFreeCoordinates_WithIncrementValue",
         "FindUnitFromTable",
@@ -872,7 +872,7 @@
         "PLAYER_SetUniqueId",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -907,7 +907,7 @@
         "GetPlayerUniqueId",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -945,7 +945,7 @@
         "FreeServerUnit",
         "ToggleHasPortalFlagRoom",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -122,7 +122,7 @@ void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionS
     D2Common::Seed::InitSeed_Param_666(pSeed, nSeedLow);
     ++pMonsterRegionList;
     if (!D2Common::DATATBLS::DataTbls::GetDifficultyLevels(nDifficulty)) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
     }
 

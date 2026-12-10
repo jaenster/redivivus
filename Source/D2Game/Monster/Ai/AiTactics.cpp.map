@@ -395,7 +395,7 @@
       "calledFunctions": [
         "AITACTICS_SetPathOverrides",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "MONSTERMODE_SetPathOverrides"
       ],

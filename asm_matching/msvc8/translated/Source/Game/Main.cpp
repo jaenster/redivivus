@@ -684,7 +684,7 @@ void * MISC_OperatorNewShim(uint32_t nSize) {
 // Builds the path of D2.ini beside the executable. Expanded inline by MISC_GetValueFromD2Ini;
 // 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
 static inline void MISC_GetD2IniPath(char * szIniPath) {
-    Fog::Source::SFile::SFILE_GetExecutableDirectory(szIniPath, MAX_PATH);
+    Fog::Source::SFile::GetExecutableDirectory(szIniPath, MAX_PATH);
     Storm::Source::SSTR::SStrPack(szIniPath, "D2.ini", MAX_PATH);
 }
 
@@ -820,7 +820,7 @@ int __fastcall INI_ParseCommandLineArg(uint8_t * pbArgName, char * szCmdLine, ch
     int nConfigIdx = -1;
     int i = 0;
     if (nCmdLen >= 0x100) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x103);
       exit(-1);
     }
     while (i < nCmdLen && szCmdLine[i] != '-' && szCmdLine[i] != '\0') {
@@ -974,11 +974,11 @@ int32_t __stdcall ApplicationRunCurrentMode(D2IniConfigStrc * pD2IniData) {
     int32_t modeResult;
     if ((uint32_t)(geModState - APPMODE_client) <= 4) {
       if (!sModStateFunc[geModState].init) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x133);
         exit(-1);
       } else {
         if (!sModStateFunc[geModState].destroy) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x134);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x134);
           exit(-1);
         }
 
@@ -999,11 +999,11 @@ void __stdcall SystemSurvey_WriteProductLanugageToLocaleFile() {
     char* szBufferOutput;
     FILE* pLocaleFile;
     BOOL bIsExpansion;
-    D2Lang::StrTable::strtable::TABLES_GetLangAbbreviation((char*)&langInfo, 3);
+    D2Lang::StrTable::strtable::TablesGetLangAbbreviation((char*)&langInfo, 3);
 #if !defined(_WIN32) && D2_MAC_CARBON
     int bAppDataPathOk = FOG_MacGetBlizzardSupportPath(szLocaleFilePath, 0x104);
 #else
-    int bAppDataPathOk = Fog::Source::SFile::SFILE_GetBlizzardAppDataPath(szLocaleFilePath, 0x104);
+    int bAppDataPathOk = Fog::Source::SFile::GetBlizzardAppDataPath(szLocaleFilePath, 0x104);
 #endif
     if (bAppDataPathOk) {
       Storm::Source::SSTR::SStrPack(szLocaleFilePath, "System Survey\\ProductData\\", 0x104);
@@ -1051,7 +1051,7 @@ void __stdcall SystemSurvey_WriteProductLanugageToLocaleFile() {
       }
     }
 #else
-    Fog::Source::SFile::SFILE_GetExecutableDirectory(szExePathBuf, 0x400);
+    Fog::Source::SFile::GetExecutableDirectory(szExePathBuf, 0x400);
     Storm::Source::SSTR::SStrPack(szExePathBuf, "SystemSurvey.exe", 0x400);
     char bSignatureValid = D2Hell::D2FILE_VerifyFileSignature(szExePathBuf);
     if (bSignatureValid != '\0') {
@@ -1076,10 +1076,10 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
                          determine renderer */ geModState = eD2ApplicationModeAndRenderer;
     BOOL bSoundInit = 0;
     BOOL bWindowCreated = 0;
-    Fog::Source::SFile::SFILE_InitializeFileSystem((uint32_t)pD2IniData->bDIRECT, 0);
-    Fog::Src::AsyncData::STRUCT_AllocAsyncData(1, 0);
-    Fog::Return();
-    Fog::Src::D2Net::NET_SERVER_SentPacketLog_Clear();
+    Fog::Source::SFile::InitFileSystem((uint32_t)pD2IniData->bDIRECT, 0);
+    Fog::Src::AsyncData::AllocAsyncData(1, 0);
+    Fog::Unknown7();
+    Fog::Src::D2Net::SentPacketLogClear();
     if (geModState != APPMODE_server) {
 #if D2_TARGET_CLIENT
       bMpqLoaded = D2Win::Src::D2WinArchive::MPQ_LoadAllDataMpqFiles();
@@ -1108,7 +1108,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #endif
     }
 
-    D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    D2Lang::StrTable::strtable::GetLanguageCode();
 #if D2_OS_WIN
 #if D2_RENDERER_OPENGL
     if (pD2IniData->bOPENGL) {
@@ -1284,7 +1284,7 @@ int __fastcall ApplicationMain(HINSTANCE hInstance, D2IniConfigStrc * pD2IniData
 #error "Main.cpp: define exactly one of D2_TARGET_CLIENT or D2_TARGET_SERVER"
 #endif
 
-    Fog::Src::AsyncData::STRUCT_FreeAsyncData();
+    Fog::Src::AsyncData::FreeAsyncData();
 #if D2_TARGET_CLIENT
     D2MCPClient::McpConnect::FreeMCP();
 #elif D2_TARGET_SERVER
@@ -1628,7 +1628,7 @@ void __stdcall CreateRegedit() {
     }
 
     char szInstallPath[MAX_PATH] = "";
-    Fog::Source::SFile::SFILE_GetInstallPath(szInstallPath, sizeof(szInstallPath));
+    Fog::Source::SFile::GetInstallPath(szInstallPath, sizeof(szInstallPath));
     if (gnServiceRunning) {
       /* LPCSTR lpPathName for SetCurrentDirectoryA */ SetCurrentDirectoryA(szInstallPath);
     }
@@ -1792,8 +1792,8 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
     }
 
     Storm::Source::SSTR::SStrPrintf(szVersionString, 0x104, "v%d.%02d", 1, 0xe);
-    Fog::Source::SFile::FILETOOLS_SetLogFilePathWithoutDateAndExtension2("D2");
-    Fog::Src::ErrorManager::ERRORMANAGER_InitErrorManager("Diablo II", szVersionString, 1);
+    Fog::Source::SFile::FileToolsSetLogFilePathWithoutDateAndExtension2("D2");
+    Fog::Src::ErrorManager::InitErrorManager("Diablo II", szVersionString, 1);
 #if defined(_WIN32)
     HANDLE hDiabloOkEvent = OpenEventA(2, 1, "DIABLO_II_OK");
     if (hDiabloOkEvent) {

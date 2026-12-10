@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/DataArrays.cpp",
   "functions": [
     {
-      "name": "FOG_CreateDataArray",
+      "name": "CreateDataArray",
       "address": "006bca10",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Src::DataArrays",
       "calledFunctions": [
-        "FOG_CreateDataArray",
+        "CreateDataArray",
         "AllocClientMemory",
         "memset",
         "strncpy"
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "name": "FOG_InitDataArray",
+      "name": "InitDataArray",
       "address": "006bcac0",
       "lines": [
         {
@@ -72,9 +72,9 @@
       ],
       "namespace": "Fog::Src::DataArrays",
       "calledFunctions": [
-        "FOG_InitDataArray",
+        "InitDataArray",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "name": "FOG_GetMissileField",
+      "name": "GetMissileField",
       "address": "006bcb40",
       "lines": [
         {
@@ -99,9 +99,9 @@
       ],
       "namespace": "Fog::Src::DataArrays",
       "calledFunctions": [
-        "FOG_GetMissileField",
+        "GetMissileField",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "name": "FOG_GetDataArrayEntry",
+      "name": "GetDataArrayEntry",
       "address": "006bcc10",
       "lines": [
         {
@@ -129,9 +129,9 @@
       ],
       "namespace": "Fog::Src::DataArrays",
       "calledFunctions": [
-        "FOG_GetDataArrayEntry",
+        "GetDataArrayEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "name": "FOG_GetDataArrayEntryOrHalt",
+      "name": "GetDataArrayEntryOrHalt",
       "address": "006bcc90",
       "lines": [
         {
@@ -161,10 +161,10 @@
       ],
       "namespace": "Fog::Src::DataArrays",
       "calledFunctions": [
-        "FOG_GetDataArrayEntry",
-        "FOG_GetDataArrayEntryOrHalt",
+        "GetDataArrayEntry",
+        "GetDataArrayEntryOrHalt",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -183,7 +183,7 @@
       ]
     },
     {
-      "name": "FOG_CloseDataArray",
+      "name": "CloseDataArray",
       "address": "006bccc0",
       "lines": [
         {
@@ -193,8 +193,8 @@
       ],
       "namespace": "Fog::Src::DataArrays",
       "calledFunctions": [
-        "FOG_CloseDataArray",
-        "FOG_InitDataArray"
+        "CloseDataArray",
+        "InitDataArray"
       ],
       "usedTypes": [
         "D2DataArrayStrc"
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "name": "FOG_ArrayFreeAtIndex",
+      "name": "ArrayFreeAtIndex",
       "address": "006bccd0",
       "lines": [
         {
@@ -218,10 +218,10 @@
       ],
       "namespace": "Fog::Src::DataArrays",
       "calledFunctions": [
-        "FOG_ArrayFreeAtIndex",
-        "FOG_GetDataArrayEntry",
+        "ArrayFreeAtIndex",
+        "GetDataArrayEntry",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "name": "FOG_FillArrayWithRandomInts",
+      "name": "FillArrayWithRandomInts",
       "address": "006be190",
       "lines": [
         {
@@ -251,10 +251,10 @@
       ],
       "namespace": "Fog::Src::DataArrays",
       "calledFunctions": [
-        "FOG_FillArrayWithRandomInts",
+        "FillArrayWithRandomInts",
         "CRT_CIPow",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

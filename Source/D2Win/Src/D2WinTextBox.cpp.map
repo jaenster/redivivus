@@ -15,7 +15,7 @@
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
         "D2WINTEXTBOX_ComputeLineSpacingForLanguage",
-        "MISC_GetLanguageCode",
+        "GetLanguageCode",
         "SetAndReturnLastFont",
         "D2WINFONT_GetCurrentFontHeight"
       ],
@@ -44,7 +44,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_ClearAllLines",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeClientMemory"
       ],
@@ -74,7 +74,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_SetLinePadding",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -110,11 +110,11 @@
       "calledFunctions": [
         "D2WINTEXTBOX_SetLineCellTextW",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyWideString",
-        "STRING_GetWideStringLength",
+        "strcpy",
+        "strlen",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -157,7 +157,7 @@
         "D2WINTEXTBOX_ClearLineRow",
         "FreeClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -190,7 +190,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_GetLineCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -218,7 +218,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_GetScrollPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -246,7 +246,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_GetSelectedLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -274,7 +274,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_SetSelectedLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -307,7 +307,7 @@
         "D2WINTEXTBOX_ScrollToLine",
         "D2WINSCROLLBAR_SetPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -343,7 +343,7 @@
         "D2WINTEXTBOX_ComputeLineSpacingForLanguage",
         "D2WINFONT_GetCurrentFontHeight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -372,7 +372,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_GetSelectedLineText",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -402,7 +402,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_GetLineCellValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -440,7 +440,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_SetColumnCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -472,7 +472,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_SetColumnWidth",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -508,7 +508,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_SetColumnAlignment",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -544,7 +544,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_GetLastLineIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -574,7 +574,7 @@
         "D2WINTEXTBOX_SetActive",
         "D2WINMAIN_SetControlActive",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -605,7 +605,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_Unused_HaltLine814",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "d097d7fa"
@@ -623,7 +623,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_SetLineColor",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -660,7 +660,7 @@
       "calledFunctions": [
         "D2WINTEXTBOX_GetVisibleLinesFromScroll",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -688,7 +688,7 @@
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
         "D2WINTEXTBOX_TruncateStringToFitWidth",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINFONT_GetStringPixelWidth"
       ],
       "usedTypes": [
@@ -726,13 +726,13 @@
         "SetAndReturnLastFont",
         "D2WINFONT_GetCurrentFontHeight",
         "DRAW_text0",
-        "STRING_CopyWideString",
+        "strcpy",
         "D2WINTEXTBOX_TruncateStringToFitWidth",
         "D2WINFONT_DrawTextWithOffsetBackground",
         "DRAW_text",
         "D2WINFONT_DrawTickerText",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -769,7 +769,7 @@
         "D2WINTEXTBOX_ComputeLineSpacingForLanguage",
         "D2WINFONT_GetCurrentFontHeight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -799,7 +799,7 @@
       "calledFunctions": [
         "Key",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FORMS_GetFormTextAndEditBox",
         "D2WINTEXTBOX_GetVisibleLineCount",
@@ -834,7 +834,7 @@
         "D2WINTEXTBOX_GetScrollbarMaxValue",
         "D2WINSCROLLBAR_GetMaxValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -862,7 +862,7 @@
         "D2WINTEXTBOX_SetScrollbarMaxRange",
         "D2WINSCROLLBAR_SetMaxValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -896,7 +896,7 @@
         "D2WINTEXTBOX_RefreshScrollbar",
         "D2WINSCROLLBAR_GetPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -925,7 +925,7 @@
         "D2WINTEXTBOX_SetScrollbarPosition",
         "D2WINSCROLLBAR_SetPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -958,7 +958,7 @@
         "D2WINSCROLLBAR_SetLinkedTextBox",
         "D2WINTEXTBOX_SetScrollbarLinkedTextBox",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -992,7 +992,7 @@
         "MAINMENU_CharSelScrollbarCallback",
         "D2WINTEXTBOX_SetScrollbarCallbackB",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1026,7 +1026,7 @@
         "D2WINTEXTBOX_SetScrollbarStyle",
         "D2WINSCROLLBAR_SetStyle",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1059,7 +1059,7 @@
         "D2WINTEXTBOX_GetScrollbarStyle",
         "D2WINSCROLLBAR_GetStyle",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1166,7 +1166,7 @@
         "D2WINTEXTBOX_ClearAllLines",
         "FORMS_DestroyControl",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1193,7 +1193,7 @@
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
         "SetText",
-        "STRING_CopyWideString",
+        "strcpy",
         "isspace",
         "SetAndReturnLastFont",
         "CONTAINER_InitializeBuffer",
@@ -1201,7 +1201,7 @@
         "D2WINFONT_GetStringPixelWidth",
         "D2WINTEXTBOX_WordWrapAndSetText",
         "AllocClientMemory",
-        "STRING_GetWideStringLength",
+        "strlen",
         "D2WINTEXTBOX_GetVisibleLineCount",
         "D2WINTEXTBOX_GetVisibleLinesFromScroll",
         "D2WINSCROLLBAR_GetMaxValue",
@@ -1209,7 +1209,7 @@
         "D2WINSCROLLBAR_SetMaxValue",
         "D2WINSCROLLBAR_SetPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1255,13 +1255,13 @@
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
         "D2WINTEXTBOX_AddLines",
-        "STRING_GetWideStringLength",
+        "strlen",
         "AllocClientMemory",
-        "STRING_CopyWideString",
+        "strcpy",
         "D2WINTEXTBOX_GetVisibleLineCount",
         "D2WINSCROLLBAR_SetMaxValue",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1306,7 +1306,7 @@
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
         "D2WINTEXTBOX_SetLineCellTextA",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "D2WINTEXTBOX_SetLineCellTextW"
       ],
       "usedTypes": [
@@ -1388,14 +1388,14 @@
         "CONTAINER_InitializeBuffer",
         "DRAW_text0",
         "SMemAlloc",
-        "STRING_CopyWideString",
-        "STRING_GetWideStringLength",
+        "strcpy",
+        "strlen",
         "D2WINFONT_GetStringPixelWidth",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strncpy",
         "SMemFree",
         "SetText",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1436,9 +1436,9 @@
       "calledFunctions": [
         "D2WINTEXTBOX_SetTextFromAnsiSimple",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "SetText"
       ],
       "usedTypes": [
@@ -1471,9 +1471,9 @@
       "calledFunctions": [
         "D2WINTEXTBOX_SetTextFromAnsi",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
-        "STRING_ConvertCharToWchar",
+        "StringConvertCharToWchar",
         "SetText"
       ],
       "usedTypes": [

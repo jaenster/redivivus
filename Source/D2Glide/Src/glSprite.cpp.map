@@ -99,7 +99,7 @@
         "RENDERER_GLIDE_GetSpriteMetadata",
         "SPRITECACHE_GetOrLoadSprite",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetDC6Width",
         "GetDC6OffsetX",
@@ -168,7 +168,7 @@
         "memset",
         "CELCMP_DrawCelFrame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -562,7 +562,7 @@
       "calledFunctions": [
         "RENDERER_GLIDE_CalculateClipRect",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -774,7 +774,7 @@
         "CELCMP_SetPixelDataFreeCallback",
         "RENDERER_GLIDE_IsPerspectiveMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

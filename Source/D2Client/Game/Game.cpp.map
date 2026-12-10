@@ -1262,7 +1262,7 @@
         "DRLGROOM_GetLevelIdFromRoom",
         "TXT_Levels_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "dh": "79515c39"
@@ -1295,7 +1295,7 @@
         "DRLGROOM_GetLevelIdFromRoom",
         "TXT_Levels_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "D2GFX_BeginScene",
         "DRAW_SetOrReloadPalleteMain",
@@ -1756,7 +1756,7 @@
       "calledFunctions": [
         "GAMEDATA_GetCenteredTextX",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0"
       ],
       "usedTypes": [
@@ -1789,7 +1789,7 @@
       "calledFunctions": [
         "GAMEDATA_DrawLoadingScreenText",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DRAW_text0",
         "DRAW_text",
         "GAMEDATA_GetCenteredTextX"
@@ -1935,7 +1935,7 @@
         "ClientInit_StartingAct",
         "SetupStartingAct",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -3586,7 +3586,7 @@
       "calledFunctions": [
         "GAME_InitClientSide",
         "memset",
-        "InitializePoolSystem",
+        "InitPoolSystem",
         "HANDSHAKE_SetClientPlayerUnit",
         "GAMEDATA_CheckColorTxtOverride",
         "AllocGameView",
@@ -3736,7 +3736,7 @@
       "calledFunctions": [
         "GAMEDATA_DrawCharacterPortrait",
         "D2IniData_Getter",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "DRAW_text0",
         "DRAW_text",
         "D2COMP_GetTitleFromProgress"

@@ -17,7 +17,7 @@ comes out as `-1 < x`, `x <= 4` as `x < 5`, `a >= b` as `b <= a`. VC8
 compiles each form as written, so the binary says which one Blizzard wrote:
 the constant (`cmp x, 4` against `cmp x, 5`), the strictness of the jump
 (`jl` against `jle`) and the order of the operands. Example:
-FILETOOLS_GetUserMyDocumentsDiabloIIGameLogsFolder (0040f000), `-1 < nResult`
+FileToolsGetUserMyDocumentsDiabloIIGameLogsFolder (0040f000), `-1 < nResult`
 compiles to `cmp eax, -1; jle`, the original has `test eax, eax; jl`.
 An unsigned `x > 0` comes out as `x != 0`; where the original's `jbe`
 stands against the tree's `jne` the if/else is also the other way round,
@@ -25,10 +25,10 @@ and both are restored together (GFX_PrecacheMonsterCofSprites, 0046f650:
 `if (c == '\0') {A} else {B}` is `if ((uint32_t)c > 0) {B} else {A}`).
 
 **Assertions in front of the code they guard** (`fix_assert.py`). Blizzard's
-assertion is `if (!(cond)) { ERROR_UnrecoverableInternalError_Halt(...);
+assertion is `if (!(cond)) { UnrecoverableInternalErrorHalt(...);
 exit(-1); }` followed by the guarded code; the decompiler turns it inside out
 when the guarded code returns: `if (cond) { return x; } halt; exit(-1);`.
-ASYNCDATA_GetReadSize (0040aa40) matches once it is put back.
+GetReadSize (0040aa40) matches once it is put back.
 
 **If/else branches in the original's order** (`fix_ifelse.py`). VC8 lays an
 if/else out in source order, the then-branch falling through; where the
@@ -111,7 +111,7 @@ into one local in member order. Member order is not always it: the three
 fields D2GfxDataStrc gets after `memset(&sGfxData, 0, 0x48)` stand in all
 six orders in the tree, and which one compiles to the original's schedule
 is found by trying them (`fix_permute.py`). A global's store is part of
-such a run too: SFILE_InitializeFileSystem (00406870) matches with
+such a run too: InitFileSystem (00406870) matches with
 `D2Ini_bUseDirect = bResult` written before `dwSysOptionBuf[0] = 0x8000`.
 
 **Operators Ghidra could not fold back** (`fix_idioms.py`). The seed modulo
@@ -156,7 +156,7 @@ back into the argument list.
 
 **Allocator calls with the original's source location** (`fix_allocargs.py`).
 Fog's allocator takes the caller's file and line, and the original passes
-Blizzard's (`".\\Src\\Exceptions.cpp"`, 0x1f7 in FOG_FreeModuleList, 0040b660).
+Blizzard's (`".\\Src\\Exceptions.cpp"`, 0x1f7 in FreeModuleList, 0040b660).
 Since 1b24c75 the tree writes these calls as D2_ALLOC / D2_FREE / D2_NEW and
 their _POOL forms, which pass the reconstruction's own `__FILE__` and
 `__LINE__`; every such call then differs from the original, and most of the
@@ -169,7 +169,7 @@ for instance with macros that take the location as arguments.
 **Functions marked inline that the original calls** (`fix_uninline.py`). A
 function marked inline is decompiled into its callers; the original calls
 it. InitSeed_Param_666 (00650e40) is the clear case: its two assignments
-stand where the original has `call 00650e40`. STRING_ZeroOneWCHAR
+stand where the original has `call 00650e40`. StringZeroOneWCHAR
 (0042f530) and UNIT_GetModuloFromSeed (0045c390) are called by the original
 from functions the tree inlines them into.
 
@@ -203,7 +203,7 @@ GFX_LoadUnitModeCof (00470610) is the same: its callers load EDX with 0
 (STATES_ResetUnitGfxAndMode with 1), and the tree now passes it. Where
 callers set ECX or EDX right before calling a function that does not read
 them, the database is missing a parameter; CACHE_FreeMem (005193c0),
-STRTABLE_LoadStringTableFile (00525920), ITEM_CltRecalcAllEquippedItems
+LoadStringTableFile (00525920), ITEM_CltRecalcAllEquippedItems
 (004c1bc0) and NET_D2GS_SERVER_Send_0x8F_HEARTBEAT_PING (0053e020) still
 lack theirs.
 
@@ -233,7 +233,7 @@ IsInInventoryScreenRange and INV_IsMouseOverCloseButton take their first
 arguments in ECX and EDX (`__fastcall`). The branch restores them, and
 `fix_fastcall.py` declares `__fastcall` wherever the original takes the
 first arguments in ECX and EDX and pops what `__fastcall` leaves on the
-stack (LeaveCriticalSection_Safesock, 0040dde0). Reading a register as an
+stack (LeaveCriticalSectionSafesock, 0040dde0). Reading a register as an
 argument takes care: VC8 reserves a 4-byte local with `push ecx`, and
 `cpuid` reads ECX, so neither is evidence of an ECX argument (the classifier's
 live-in analysis discounts both; DEBUG_CrashDumpRequestThreadProc,

@@ -4,7 +4,7 @@
   "file": "Source/Fog/Src/Safesock.cpp",
   "functions": [
     {
-      "name": "closeSocket",
+      "name": "CloseSocket",
       "address": "0040d880",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "closeSocket"
+        "CloseSocket"
       ],
       "usedTypes": [
         "SOCKET"
@@ -139,7 +139,7 @@
       ]
     },
     {
-      "name": "WSASocket2_Read",
+      "name": "WSASocket2Read",
       "address": "0040dc60",
       "lines": [
         {
@@ -149,7 +149,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "WSASocket2_Read",
+        "WSASocket2Read",
         "WSAGetLastError"
       ],
       "usedTypes": [
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "WSASocket2_Send",
+      "name": "WSASocket2Send",
       "address": "0040dcc0",
       "lines": [
         {
@@ -183,7 +183,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "WSASocket2_Send",
+        "WSASocket2Send",
         "WSAGetLastError"
       ],
       "usedTypes": [
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "name": "WSASocket2_SendOrCloseOnTimeout",
+      "name": "WSASocket2SendOrCloseOnTimeout",
       "address": "0040dd80",
       "lines": [
         {
@@ -218,7 +218,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "WSASocket2_SendOrCloseOnTimeout",
+        "WSASocket2SendOrCloseOnTimeout",
         "WSAGetLastError",
         "LOGFILE_WriteStringToFile"
       ],
@@ -243,7 +243,7 @@
       ]
     },
     {
-      "name": "SAFESOCK_EnterCriticalSection",
+      "name": "SafesockEnterCriticalSection",
       "address": "0040ddd0",
       "lines": [
         {
@@ -253,7 +253,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "SAFESOCK_EnterCriticalSection"
+        "SafesockEnterCriticalSection"
       ],
       "usedTypes": [
         "D2NetDataStrc"
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "name": "LeaveCriticalSection_Safesock",
+      "name": "LeaveCriticalSectionSafesock",
       "address": "0040dde0",
       "lines": [
         {
@@ -277,7 +277,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "LeaveCriticalSection_Safesock"
+        "LeaveCriticalSectionSafesock"
       ],
       "usedTypes": [
         "D2NetDataStrc"
@@ -291,7 +291,7 @@
       ]
     },
     {
-      "name": "Safesock_PollReadReady",
+      "name": "PollReadReady",
       "address": "0040ddf0",
       "lines": [
         {
@@ -301,10 +301,10 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "Safesock_PollReadReady",
+        "PollReadReady",
         "WSAGetLastError",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -390,7 +390,7 @@
       ]
     },
     {
-      "name": "NET_GetLocalIp",
+      "name": "GetLocalIp",
       "address": "0040df60",
       "lines": [
         {
@@ -400,7 +400,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "NET_GetLocalIp",
+        "GetLocalIp",
         "sprintf",
         "WSACleanup",
         "__security_check_cookie"
@@ -415,7 +415,7 @@
       "dh": "8c3af1f1"
     },
     {
-      "name": "NET_MakeIPV4AddressHumanFriendly",
+      "name": "MakeIPV4AddressHumanFriendly",
       "address": "0040e080",
       "lines": [
         {
@@ -425,7 +425,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "NET_MakeIPV4AddressHumanFriendly"
+        "MakeIPV4AddressHumanFriendly"
       ],
       "usedTypes": [
         "uint32_t"
@@ -471,7 +471,7 @@
       ]
     },
     {
-      "name": "inet_nameToIp",
+      "name": "InetNameToIp",
       "address": "0040e0d0",
       "lines": [
         {
@@ -481,7 +481,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "inet_nameToIp",
+        "InetNameToIp",
         "sscanf",
         "WSACleanup",
         "WSAGetLastError",
@@ -499,7 +499,7 @@
       ]
     },
     {
-      "name": "SAFESOCK_SetSocketNonBlocking",
+      "name": "SetSocketNonBlocking",
       "address": "0040e1a0",
       "lines": [
         {
@@ -509,7 +509,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "SAFESOCK_SetSocketNonBlocking"
+        "SetSocketNonBlocking"
       ],
       "usedTypes": [
         "D2NetDataStrc",
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "name": "SAFESOCK_EnableNonBlocking",
+      "name": "EnableNonBlocking",
       "address": "0040e1d0",
       "lines": [
         {
@@ -538,7 +538,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "SAFESOCK_EnableNonBlocking"
+        "EnableNonBlocking"
       ],
       "usedTypes": [
         "D2NetDataStrc",
@@ -553,7 +553,7 @@
       ]
     },
     {
-      "name": "SAFESOCK_DisableNonBlocking",
+      "name": "DisableNonBlocking",
       "address": "0040e200",
       "lines": [
         {
@@ -563,7 +563,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "SAFESOCK_DisableNonBlocking"
+        "DisableNonBlocking"
       ],
       "usedTypes": [
         "D2NetDataStrc",
@@ -578,7 +578,7 @@
       ]
     },
     {
-      "name": "SAFESOCK_CreateBlocking",
+      "name": "CreateBlocking",
       "address": "0040e230",
       "lines": [
         {
@@ -588,7 +588,7 @@
       ],
       "namespace": "Fog::Src::Safesock",
       "calledFunctions": [
-        "SAFESOCK_CreateBlocking",
+        "CreateBlocking",
         "Create"
       ],
       "usedTypes": [

@@ -304,7 +304,7 @@
       "calledFunctions": [
         "DRAW_UI_CASH",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IsPlayerDead",
         "TEXT_DrawCashDisplay",
@@ -473,7 +473,7 @@
         "UI_CloseHoradricCubeWindow",
         "NPCMENU_CloseCubeUI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

@@ -16,7 +16,7 @@
       "calledFunctions": [
         "AllocObjectControl",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocServerMemory",
         "SEED_InitDefault",
@@ -59,7 +59,7 @@
       "calledFunctions": [
         "FreeObjectControl",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "FreeServerMemory"
       ],

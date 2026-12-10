@@ -76,7 +76,7 @@
         "TxtGetObjTypeModeLine",
         "TxtGetArmTypeLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -133,7 +133,7 @@
         "AllocGfxUtil",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1281,7 +1281,7 @@
         "OVERLAYTBLS_GetMonsterComponentOverlay",
         "GFXUTIL_PadTokenString",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1400,7 +1400,7 @@
       "calledFunctions": [
         "GFXUTIL_CalcMaxSpriteHeight",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "GFXUTIL_BuildCofParams",

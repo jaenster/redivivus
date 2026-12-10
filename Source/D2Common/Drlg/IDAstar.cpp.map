@@ -239,7 +239,7 @@
       "calledFunctions": [
         "DRLGPATH_FindPathAStar",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "DRLGPATH_GetPathDirectionPacked",

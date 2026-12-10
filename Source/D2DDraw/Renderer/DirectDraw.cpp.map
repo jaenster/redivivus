@@ -96,9 +96,9 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "Initialize",
-        "SFILE_GetGlobalPointer",
+        "GetGlobalPointer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SRegLoadString",
         "SRegLoadValue",
@@ -187,7 +187,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "SetPalette",
-        "FOG_FillArrayWithRandomInts"
+        "FillArrayWithRandomInts"
       ],
       "usedTypes": [
         "LPPALETTEENTRY",
@@ -553,7 +553,7 @@
         "memset",
         "LOGFILE_WriteStringToFile",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -582,7 +582,7 @@
       "calledFunctions": [
         "InternalCutsceneWindow",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "DirectDrawErrorHandler",
@@ -639,7 +639,7 @@
         "PlayCutScene",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DirectDrawErrorHandler",
         "BINK_PlayVideoFile"
@@ -677,7 +677,7 @@
       "calledFunctions": [
         "BeginScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ClearScreen",
         "memset",
@@ -721,7 +721,7 @@
         "EndScene1",
         "DirectDrawErrorHandler",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -884,7 +884,7 @@
       "calledFunctions": [
         "EndCutScene",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "InternalReleaseWindow",
         "CreateWindow"
@@ -1287,7 +1287,7 @@
       "calledFunctions": [
         "BINK_RenderVideoFrame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset"
       ],

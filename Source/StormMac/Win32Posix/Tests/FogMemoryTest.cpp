@@ -37,11 +37,11 @@ uint32_t gadwInvBitMasks[32];
 
 namespace Fog::Src::ErrorManager {
 void * __stdcall GetInstructionPointer() { return nullptr; }
-void ERROR_UnrecoverableInternalError_Halt(char * szMessage, void * nAddress, int32_t nLine) {
+void UnrecoverableInternalErrorHalt(char * szMessage, void * nAddress, int32_t nLine) {
     fprintf(stderr, "FAIL: Fog halted at line 0x%x\n", nLine);
     exit(2);
 }
-void FOG_ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char * szReasonFormat, ...) {
+void ErrorHandler(eFOG_ErrorType eErrorType, char * szFile, int32_t nLine, char * szReasonFormat, ...) {
     fprintf(stderr, "FAIL: Fog error %u at line %d: %s\n", eErrorType, nLine, szReasonFormat);
     exit(2);
 }
@@ -92,8 +92,8 @@ void TestTrackedBlockAboveTruncatedSlot() {
     }
 
     D2PoolManagerStrc* pManager = nullptr;
-    InitializePoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);
-    InitializePoolSystem(&pManager, (char*)"FogMemoryTest", 0x40000, 0x8000);
+    InitPoolSystem(nullptr, (char*)"Global Pool System", 0x40000, 0x8000);
+    InitPoolSystem(&pManager, (char*)"FogMemoryTest", 0x40000, 0x8000);
     CHECK(pManager != nullptr);
     if (!pManager) {
         return;
@@ -111,7 +111,7 @@ void TestTrackedBlockAboveTruncatedSlot() {
     // A tracked block, malloc'd. Larger than a slot, so a short copy shows.
     const int nOldSize = 0x40;
     const int nNewSize = 0x80;
-    uint8_t* pTracked = (uint8_t*)POOL_AllocOverflowBlock(pManager, nOldSize, g_szFile, __LINE__);
+    uint8_t* pTracked = (uint8_t*)PoolAllocOverflowBlock(pManager, nOldSize, g_szFile, __LINE__);
     CHECK(pTracked != nullptr);
     CHECK(IsTracked(pManager, pTracked));
     for (int i = 0; i < nOldSize; ++i) {

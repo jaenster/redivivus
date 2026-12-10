@@ -219,7 +219,7 @@ int __stdcall TRADE_GetPartnerGoldAmount() {
 
 void __stdcall TRADE_HandleTradeCancel() {
     if (Dialog::gpTradeCancelDialog) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13d);
       exit(-1);
     }
 
@@ -417,7 +417,7 @@ void __fastcall TRADE_HandleTradeGoldUpdate(uint8_t * pPacket) {
     char szTraderName[16];
     memcpy(szTraderName, pPacket + 1, 0x10);
     szTraderName[15] = 0;
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize((uint16_t*)gwszTradePartnerName, szTraderName, 0x10);
+    D2Lang::Unicode::UNISYS::win2Unicode((uint16_t*)gwszTradePartnerName, szTraderName, 0x10);
     gnTradeGoldUpdateBuffer = *(uint32_t*)(pPacket + 0x11);
 }
 

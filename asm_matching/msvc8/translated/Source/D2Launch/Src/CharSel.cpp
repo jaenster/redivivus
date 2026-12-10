@@ -258,25 +258,25 @@ static uint32_t CHARSEL_IsBetaRealm(uint16_t * wszText) {
     if (gbBetaRealmNamesInitialized == '\0') {
       gbBetaRealmNamesInitialized = '\x01';
       strcpy(szName, "Testv104");
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pBetaRealmNames[0], szName, 0xff);
+      D2Lang::Unicode::UNISYS::win2Unicode(pBetaRealmNames[0], szName, 0xff);
       strcpy(szName, "FatRealm");
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pBetaRealmNames[1], szName, 0xff);
+      D2Lang::Unicode::UNISYS::win2Unicode(pBetaRealmNames[1], szName, 0xff);
       strcpy(szName, "BetaWest");
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pBetaRealmNames[2], szName, 0xff);
+      D2Lang::Unicode::UNISYS::win2Unicode(pBetaRealmNames[2], szName, 0xff);
       strcpy(szName, "BetaEurope");
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pBetaRealmNames[3], szName, 0xff);
+      D2Lang::Unicode::UNISYS::win2Unicode(pBetaRealmNames[3], szName, 0xff);
       strcpy(szName, "BetaUSWest");
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pBetaRealmNames[4], szName, 0xff);
+      D2Lang::Unicode::UNISYS::win2Unicode(pBetaRealmNames[4], szName, 0xff);
       strcpy(szName, "BetaUSEast");
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pBetaRealmNames[5], szName, 0xff);
+      D2Lang::Unicode::UNISYS::win2Unicode(pBetaRealmNames[5], szName, 0xff);
       strcpy(szName, "BetaAsia");
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pBetaRealmNames[6], szName, 0xff);
+      D2Lang::Unicode::UNISYS::win2Unicode(pBetaRealmNames[6], szName, 0xff);
     }
 
     uint16_t (*ppwszRealmName)[256] = pBetaRealmNames;
     do {
       int32_t nRealmCmp;
-      nRealmCmp = D2Lang::Unicode::UNISYS::STRING_CompareWideStrings(wszText, *ppwszRealmName);
+      nRealmCmp = D2Lang::Unicode::UNISYS::StringCompareWideStrings(wszText, *ppwszRealmName);
       if (!nRealmCmp) {
         return 1;
       }
@@ -306,35 +306,35 @@ static void CHARSEL_GetClassNameString(int nClassId, uint16_t * wszText) {
     switch (nClassId) {
       case 0:
         pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfab);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszName);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 1:
         pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfaa);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszName);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 2:
         pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfa9);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszName);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 3:
         pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfa8);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszName);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 4:
         pwszName = D2Lang::StrTable::strtable::GetLocaleString(0xfa7);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszName);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 5:
         pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x2771);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszName);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       case 6:
         pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x2772);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszName);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
       default:
         pwszName = D2Lang::StrTable::strtable::GetLocaleString(0x1507);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, pwszName);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, pwszName);
       return;
     }
 }
@@ -386,7 +386,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen() {
     int nNavigationIndex = 0;
     for (int i = 0; i < gnCharSelScreenSlotCount; i++) {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gaCharSelScreenSlotControls[i]);
-      switch (D2Lang::StrTable::strtable::MISC_GetLanguageCode()) {
+      switch (D2Lang::StrTable::strtable::GetLanguageCode()) {
         case 7:
           D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLinePadding(gaCharSelScreenSlotControls[i], -1, -7);
           break;
@@ -472,10 +472,10 @@ void __stdcall DRAW_LocalCharsInSelectionScreen() {
           wszLevelStr[9] = 0;
 
           sprintf(szNameBuf, " %d ", pCharSel->nLevel);
-          D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevelStr, szNameBuf, 9);
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineBuf, wszLevelStr);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineBuf, wszClassName);
+          D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szNameBuf, 9);
+          D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+          D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszLevelStr);
+          D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszClassName);
           D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, 0, false, 0);
           if (pCharSel->nCharacterFlags & 0x20) {
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x58cb), 2, false, 0);
@@ -510,7 +510,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen() {
               }
             }
 
-            D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(wExpireStrIndex), nDaysUntilExpire);
+            D2Lang::Unicode::UNISYS::sprintf(100, wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(wExpireStrIndex), nDaysUntilExpire);
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, nColor, false, 0);
           }
         }
@@ -543,7 +543,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlActive(gpControlCharSelArrows, 0);
     for (int i = 0; i < gnCharSelScreenSlotCount; i++) {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gaCharSelScreenSlotControls[i]);
-      if (D2Lang::StrTable::strtable::MISC_GetLanguageCode() == 7) {
+      if (D2Lang::StrTable::strtable::GetLanguageCode() == 7) {
         D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetLinePadding(gaCharSelScreenSlotControls[i], -1, -5);
       }
     }
@@ -589,7 +589,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b3b), 1, false, 0);
           } else {
             if (pCharEntry->nEntryType) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b0);
+              Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b0);
               exit(-1);
             }
 
@@ -626,10 +626,10 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
             wszLevelStr[8] = 0;
             wszLevelStr[9] = 0;
             sprintf(szText, " %d ", (uint32_t)pCharEntry->nLevel);
-            D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevelStr, szText, 9);
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineBuf, wszLevelStr);
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineBuf, wszClassName);
+            D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szText, 9);
+            D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+            D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszLevelStr);
+            D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszClassName);
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, 0, false, 0);
             if (pCharEntry->nCharacterFlags & 0x20) {
               D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2b45), 2, false, 0);
@@ -652,7 +652,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
                   nColor = 0;
                 }
               }
-              D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(100, wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(wExpireStrIndex), nDaysLeft);
+              D2Lang::Unicode::UNISYS::sprintf(100, wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(wExpireStrIndex), nDaysLeft);
               D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], wszLineBuf, nColor, false, 0);
             }
           }
@@ -675,17 +675,17 @@ static BOOL __stdcall SAVEFILE_ParseSaveData(char * szRealmName, char * szCharac
 
     uint16_t* pwszRealmName = (uint16_t*)pNewCharSel->szCommandStringTable;
     if (szRealmName) {
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(pwszRealmName, szRealmName, 0xff);
+      D2Lang::Unicode::UNISYS::win2Unicode(pwszRealmName, szRealmName, 0xff);
     } else {
       *pwszRealmName = L'\0';
     }
 
     uint8_t* pbData = (uint8_t*)aSaveData;
-    pNewCharSel->nRealmCharCount = (uint16_t)Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbData);
+    pNewCharSel->nRealmCharCount = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
     pbData += 2;
     if (CHARSEL_IsBetaRealm(pwszRealmName)) {
       char szRealmNameAnsi[256];
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szRealmNameAnsi, pwszRealmName, 0xff);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szRealmNameAnsi, pwszRealmName, 0xff);
       Launcher::LAUNCHER_DeleteCharacterFiles(pNewCharSel, szRealmNameAnsi);
       return FALSE;
     }
@@ -709,9 +709,9 @@ static BOOL __stdcall SAVEFILE_ParseSaveData(char * szRealmName, char * szCharac
 
     pNewCharSel->pNext = 0;
     pNewCharSel->nLevel = *pbData++;
-    pNewCharSel->nCharacterFlags = (uint16_t)Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbData);
+    pNewCharSel->nCharacterFlags = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
     pbData += 2;
-    pNewCharSel->wEncodedField9 = (uint16_t)Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbData);
+    pNewCharSel->wEncodedField9 = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
     pbData += 2;
     pNewCharSel->bAct = *pbData++;
     pNewCharSel->bAct = pNewCharSel->bAct == 0xff ? 0 : pNewCharSel->bAct;
@@ -741,7 +741,7 @@ static BOOL __stdcall SAVEFILE_ParseSaveData(char * szRealmName, char * szCharac
       pNewCharSel->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, pNewCharSel->abEquipSlot1, (char*)pNewCharSel->abEquipSlot2);
     }
     if (!pNewCharSel->pCharSelCompStrc) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4be);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4be);
       exit(-1);
     }
 
@@ -1009,7 +1009,7 @@ BOOL __stdcall CHARSEL_UpdateSelectedCharDisplay() {
         gpCharSelPendingEntry->pCharSelCompStrc = D2Win::Src::D2Comp::AllocCharSelectComponent(7, 5, gpCharSelPendingEntry->abEquipSlot1, (char*)gpCharSelPendingEntry->abEquipSlot2);
       }
       if (!gpCharSelPendingEntry->pCharSelCompStrc) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x619);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x619);
         exit(-1);
       }
 
@@ -1037,7 +1037,7 @@ BOOL __stdcall CHARSEL_UpdateSelectedCharDisplay() {
       D2Win::Src::D2Comp::D2COMP_SetFlags(gpCharSelPendingEntry->pCharSelCompStrc, dwFlags);
 
       uint16_t wszClassName[100];
-      Fog::File::CONTAINER_InitializeBuffer(wszClassName, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszClassName, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       char szTmpBuf[100];
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpaCharSelectDisplay);
       if (strlen(gpCharSelPendingEntry->szGuildTag)) {
@@ -1049,14 +1049,14 @@ BOOL __stdcall CHARSEL_UpdateSelectedCharDisplay() {
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpCharSelDeleteButton);
       CHARSEL_GetClassNameString((uint32_t)gpCharSelPendingEntry->ePlayerClassID, wszClassName);
       uint16_t wszLineBuf[100];
-      Fog::File::CONTAINER_InitializeBuffer(wszLineBuf, 2, 100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszLineBuf, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       uint16_t wszLevelStr[10];
-      Fog::File::CONTAINER_InitializeBuffer(wszLevelStr, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszLevelStr, 2, 10, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       sprintf(szTmpBuf, " %d ", (uint32_t)pSelectedChar->nLevel);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevelStr, szTmpBuf, 9);
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineBuf, wszLevelStr);
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszLineBuf, wszClassName);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszLevelStr, szTmpBuf, 9);
+      D2Lang::Unicode::UNISYS::strcpy(wszLineBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd9));
+      D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszLevelStr);
+      D2Lang::Unicode::UNISYS::toUnicode(wszLineBuf, wszClassName);
       D2Win::Src::D2WinTextBox::SetText(gpCharSelDeleteButton, wszLineBuf, 0, false, 0);
       D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ClearAllLines(gpCharSelExpansionToggle);
       if (*(uint16_t*)gpCharSelPendingEntry->szCommandStringTable) {
@@ -1160,7 +1160,7 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
         }
       }
 
-      D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szRealmName, (uint16_t*)pSelectedChar->szCommandStringTable, 0xff);
+      D2Lang::Unicode::UNISYS::WideToMultiByte(szRealmName, (uint16_t*)pSelectedChar->szCommandStringTable, 0xff);
       MainMenus::SelectedCharBnetSingleTcpIp(pSelectedChar, pSelectedChar->nCharacterFlags, pSelectedChar->ePlayerClassID, szRealmName);
     }
 
@@ -1191,7 +1191,7 @@ void __fastcall UIMENU_CALLBACK_SetDificultySingleplayerTcpIp(D2ControlMsg * pCo
 
     MainMenus::D2IniData_launcher->nDifficulty = (uint8_t)byDifficulty;
     MainMenus::FORMS_DestroyList();
-    D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szRealmName, (uint16_t*)pSelectedChar->szCommandStringTable, 0xff);
+    D2Lang::Unicode::UNISYS::WideToMultiByte(szRealmName, (uint16_t*)pSelectedChar->szCommandStringTable, 0xff);
     MainMenus::SelectedCharBnetSingleTcpIp(pSelectedChar, pSelectedChar->nCharacterFlags, pSelectedChar->ePlayerClassID, szRealmName);
 }
 
@@ -1549,7 +1549,7 @@ fail:
 int __stdcall CHARSEL_CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandString, int32_t nEntryType, uint8_t ePlayerClass) {
     D2CharSelStrc* pCharSel = D2_NEW_AT(D2CharSelStrc, ".\\Src\\CharSel.cpp", 0xbaf);
     D2Lang::WideCharToUTF8(pCharSel->szCharname, (const UnicodeChar*)wszCharName, 0x100);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString((uint16_t*)pCharSel->szCommandStringTable, wszCommandString);
+    D2Lang::Unicode::UNISYS::strcpy((uint16_t*)pCharSel->szCommandStringTable, wszCommandString);
     memset(pCharSel->abEquipSlot1, 0, sizeof(pCharSel->abEquipSlot1));
     memset(pCharSel->abEquipSlot2, 0, sizeof(pCharSel->abEquipSlot2));
     pCharSel->ePlayerClassID = ePlayerClass;
@@ -2192,15 +2192,15 @@ BOOL __stdcall HandleUpdateToExpansion(D2ControlMsg * pControlMsg) {
             break;
           }
 
-          D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte((char*)aszCommandAnsi, (uint16_t*)pwszCommandString, 0xff);
+          D2Lang::Unicode::UNISYS::WideToMultiByte((char*)aszCommandAnsi, (uint16_t*)pwszCommandString, 0xff);
           if (!MainMenus::MAINMENU_UpgradeCharacterToExpansion(pSelectedCharacter, aszCommandAnsi)) {
             if (D2MCPClient::McpConnect::GetD2GSJoinResult() != 0x7b) {
               MainMenus::MAINMENU_ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(0x145b), CharSel::UIMENU_CharacterSelectAllGameTypes);
             } else {
-              Fog::File::CONTAINER_InitializeBuffer(awszFormattedMsg, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharName, pSelectedCharacter->szCharname, 0x100);
-              D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, awszFormattedMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), awszCharName);
+              Fog::File::CONTAINER_InitializeBuffer(awszFormattedMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+              Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
+              D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, pSelectedCharacter->szCharname, 0x100);
+              D2Lang::Unicode::UNISYS::sprintf(0x100, awszFormattedMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), awszCharName);
               MainMenus::MAINMENU_ShowPopupWithCancel(awszFormattedMsg, CharSel::UIMENU_CharacterSelectAllGameTypes);
             }
 
@@ -2248,7 +2248,7 @@ BOOL __stdcall LAUNCHER_StartGameWithSelectedCharacter(D2ControlMsg * pControlMs
         pbCommandAnsi = "";
       } else {
         BOOL BVar1;
-        D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte((char*)aszCommandAnsi, (uint16_t*)pbCommandAnsi, 0xff);
+        D2Lang::Unicode::UNISYS::WideToMultiByte((char*)aszCommandAnsi, (uint16_t*)pbCommandAnsi, 0xff);
         BVar1 = MainMenus::MAINMENU_DeleteCharacterOnRealm(pCharSel, aszCommandAnsi);
         if (BVar1) {
           gnCharSelCreateNewButtonClickCount++;

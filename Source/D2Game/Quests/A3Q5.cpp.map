@@ -220,7 +220,7 @@
         "GetQuestDataByQuestNoInternal",
         "FindUnitFromTable",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "DRLGROOM_GetAdjacentRoomsList",
         "SetQuestState"
@@ -419,7 +419,7 @@
         "QUEST_SetQuestRecordState",
         "QUEST_SetStateAndBroadcast",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetQuestState",
         "UnsetQuestState",
@@ -485,7 +485,7 @@
         "Q22_SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -840,7 +840,7 @@
         "GetPartyId",
         "ExecuteFunctionForEveryPartyMember",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SetupUpdateEvent_AttachEventSound"
       ],

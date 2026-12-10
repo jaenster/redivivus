@@ -139,7 +139,7 @@
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
         "HasPeerName",
-        "NET_D2QSocket_GetSafesock",
+        "D2QSocketGetSafesock",
         "GetPeerNameDoesReturn"
       ],
       "usedTypes": [
@@ -866,7 +866,7 @@
         "AllocClientMemory",
         "memcpy",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -900,7 +900,7 @@
         "McpConnectionLoop",
         "NET_MCP_CLIENT_Send_0x01_StartUp",
         "GetTickCount",
-        "NET_D2QSocket_GetSafesock",
+        "D2QSocketGetSafesock",
         "GetPeerNameDoesReturn"
       ],
       "usedTypes": [
@@ -928,14 +928,14 @@
       "namespace": "D2MCPClient::McpConnect",
       "calledFunctions": [
         "ThreadHandler",
-        "NET_MakeIPV4AddressHumanFriendly",
-        "STRUCT_D2QSSocket_Init",
-        "QSSOCKET_SetCallbackHandler1",
-        "NET_MCP_CLIENT_CreateConnectionThread",
-        "NET_D2QSocket_GetSafesock",
+        "MakeIPV4AddressHumanFriendly",
+        "D2QSSocketInit",
+        "SetCallbackHandler1",
+        "MCPCreateConnectionThread",
+        "D2QSocketGetSafesock",
         "GetSocketStatusAndWsaResultToArguments",
-        "D2QSSOCKET_BlockSocketIfValid",
-        "QSSOCKET_SendWithTimeout",
+        "BlockSocketIfValid",
+        "SendWithTimeout",
         "McpConnectionLoop"
       ],
       "usedTypes": [

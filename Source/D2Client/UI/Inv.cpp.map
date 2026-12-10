@@ -650,7 +650,7 @@
         "INV_GetInventoryPageName",
         "GetLocaleString",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -679,10 +679,10 @@
       "calledFunctions": [
         "INV_FormatEtherealSocketedText",
         "GetLocaleString",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "STRING_CopyWideString",
+        "win2Unicode",
+        "strcpy",
         "CheckItemFlag",
-        "AppendToBuffer",
+        "toUnicode",
         "ITEM_GetSocketsCount",
         "SStrPrintf"
       ],
@@ -718,10 +718,10 @@
         "CheckItemFlag",
         "GetItemQuality",
         "ITEM_GetItemData_szPlayerName",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "MISC_GetLanguageCode",
-        "UNICODE_FormatPossessiveName",
-        "STRING_CopyWideString"
+        "win2Unicode",
+        "GetLanguageCode",
+        "Personalize",
+        "strcpy"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -756,9 +756,9 @@
         "INV_FormatPlayerNameWithBase",
         "CheckItemFlag",
         "ITEM_GetItemData_szPlayerName",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "MISC_GetLanguageCode",
-        "UNICODE_FormatPossessiveName"
+        "win2Unicode",
+        "GetLanguageCode",
+        "Personalize"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -796,10 +796,10 @@
         "INV_FormatQuantityText",
         "GetLocaleString",
         "STATSEX_GetCurrentStat",
-        "STRING_CopyWideString",
+        "strcpy",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer"
+        "win2Unicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -839,11 +839,11 @@
         "STATLIST_GetMaxDurabilityFromUnit",
         "ITEM_GetTxtItemTypes_throwable",
         "STATLIST_GetStatBonusFromLists",
-        "STRING_CopyWideString",
+        "strcpy",
         "STATSEX_GetCurrentStat",
         "SStrPrintf",
-        "AppendToBuffer",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "toUnicode",
+        "win2Unicode",
         "AppendAsWideChar"
       ],
       "usedTypes": [
@@ -877,10 +877,10 @@
       "calledFunctions": [
         "INV_FormatStackCountText",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer"
+        "win2Unicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -911,10 +911,10 @@
       "calledFunctions": [
         "INV_FormatReqStrText",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer"
+        "win2Unicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -950,10 +950,10 @@
       "calledFunctions": [
         "INV_FormatReqDexText",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer"
+        "win2Unicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1053,10 +1053,10 @@
         "BARBARIAN_CheckItemData_b1or2Handed_isTrue",
         "IsTwoHanded",
         "INV_CalcWeaponDamageRange",
-        "STRING_CopyWideString",
+        "strcpy",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer",
+        "win2Unicode",
+        "toUnicode",
         "AppendAsWideChar",
         "STATLIST_GetStatBonusFromLists",
         "ITEM_GetTxtItemTypes_throwable",
@@ -1108,11 +1108,11 @@
         "GetSkillLevel",
         "SKILLS_GetParam45WithDiminishing",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "AppendAsWideChar",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "AppendToBuffer"
+        "strcpy",
+        "toUnicode"
       ],
       "usedTypes": [
         "D2CharStatsTxt",
@@ -1158,10 +1158,10 @@
         "GetSkillLevel",
         "SKILL_CalcMinDamage",
         "SKILL_CalcMaxDamage",
-        "STRING_CopyWideString",
+        "strcpy",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer"
+        "win2Unicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1208,10 +1208,10 @@
         "DRLGENV_GetPeriodOfDayFromAct",
         "ITEMMODS_GetByTimeAdjustment",
         "D2ApplyPercent",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "AppendAsWideChar"
       ],
       "usedTypes": [
@@ -1251,10 +1251,10 @@
         "GetLocaleString",
         "STATSEX_GetCurrentStat",
         "ITEM_GetMaxStack",
-        "STRING_CopyWideString",
+        "strcpy",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
-        "AppendToBuffer"
+        "win2Unicode",
+        "toUnicode"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1289,8 +1289,8 @@
         "ITEM_CalcWeaponAttackSpeed",
         "STATLIST_GetStatBonusFromLists",
         "ITEMS_IsA",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "AppendAsWideChar"
       ],
       "usedTypes": [
@@ -1326,15 +1326,15 @@
         "INV_FormatItemSpellDescText",
         "GetPlayerUnit_UI",
         "GetLocaleString",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "CONTAINER_InitializeBuffer",
         "ITEMMODS_EvaluateItemFormula",
         "ITEMS_GetBonusLifeBasedOnClass",
         "ITEMS_GetBonusManaBasedOnClass",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize"
+        "win2Unicode"
       ],
       "usedTypes": [
         "D2ItemsTxt",
@@ -1373,10 +1373,10 @@
         "GetLocaleString",
         "ITEMS_IsA",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "SKILLDESC_BuildMagicAffixDesc",
-        "AppendToBuffer"
+        "toUnicode"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1423,8 +1423,8 @@
         "ITEMS_IsA",
         "TXT_Items_GetLine",
         "TXT_Gems_GetLine",
-        "AppendToBuffer",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
+        "toUnicode",
         "INVENTORY_GetNextItem"
       ],
       "usedTypes": [
@@ -1689,7 +1689,7 @@
       "calledFunctions": [
         "INV_CalcGridCellFromMouse",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_GetItemsTxt_nWidthAndHeight",
         "GFXUTIL_GetOverlayDimensions"
@@ -2348,7 +2348,7 @@
       "calledFunctions": [
         "INV_SetRepairMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2421,7 +2421,7 @@
       "calledFunctions": [
         "INV_ExitIdentifyMode",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetPlayerUnit_UI",
         "INVENTORY_GetHandItem",
@@ -2595,7 +2595,7 @@
         "TEXT_TooltipSetAttributes",
         "DRAW_text0",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "DRAW_text",
         "D2GFX_DrawImage"
       ],
@@ -2672,7 +2672,7 @@
         "GetDificulity",
         "ITEMS_CalculateRepairAllCost",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "TEXT_TooltipSetAttributes"
       ],
       "usedTypes": [
@@ -2804,7 +2804,7 @@
         "SMsgBreakHandlerChain",
         "NPCMENU_CloseShopUI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INV_ResetHoverAndContextState",
         "ShopAction",
@@ -4263,7 +4263,7 @@
         "INV_DrawHirelingName",
         "SetAndReturnLastFont",
         "GetName",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strncpy",
         "DRAW_text0",
         "DRAW_text"
       ],
@@ -4294,7 +4294,7 @@
         "INV_DrawHirelingStatLabels",
         "SetAndReturnLastFont",
         "GetLocaleString",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strncpy",
         "UI_AppendColorCodeToString",
         "DRAW_text",
         "UI_DrawTextCentered"
@@ -4325,7 +4325,7 @@
         "GetRosterPerHPPercent",
         "IsActive",
         "SStrPrintf",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "INVENTORY_GetItemByGridOffset",
         "GetClassId",
         "IsTwoHanded",
@@ -4346,7 +4346,7 @@
         "STATES_HasRpBlueFlagState",
         "STATES_HasRpRedFlagState",
         "CLIENT_CheckExpansion",
-        "UI_FormatNumberWithCommas",
+        "UIFormatNumberWithCommas",
         "TEXT_CalcTextDimensions",
         "DRAW_text0",
         "DRAW_text",
@@ -4665,7 +4665,7 @@
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
         "CloseScrollOfWhatever",
-        "STRING_CopyWideString",
+        "strcpy",
         "SetUIFlag"
       ],
       "usedTypes": [
@@ -4776,10 +4776,10 @@
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
         "INV_ExtractTextBetweenBrackets",
-        "UNICODE_FindSubstring",
-        "STRING_GetWideStringLength",
-        "WSTRING_PutWideCharIntoBuffer",
-        "STRING_CopyWideString"
+        "strstr",
+        "strlen",
+        "strncpy",
+        "strcpy"
       ],
       "usedTypes": [
         "WCHAR",
@@ -4810,11 +4810,11 @@
       "namespace": "D2Client::UI::Inv",
       "calledFunctions": [
         "wsprintf",
-        "STRING_CopyWideString",
-        "UNICODE_FindWideChar",
+        "strcpy",
+        "FindWideChar",
         "INV_ExtractTextBetweenBrackets",
         "CONTAINER_InitializeBuffer",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strncpy",
         "INV_SubstituteFormatToken"
       ],
       "usedTypes": [
@@ -4840,9 +4840,9 @@
         "ITEM_GetItemData_wType",
         "CheckItemFlag",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyWideString",
+        "strcpy",
         "INV_SkipColorCodeSuffix",
-        "AppendToBuffer",
+        "toUnicode",
         "GetMagicPrefix",
         "AppendAsWideChar",
         "GetItemQuality",
@@ -4852,17 +4852,17 @@
         "GetMagicSuffix",
         "ITEM_GetItemData_nEarLevel",
         "SStrPrintf",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "ITEM_GetItemData_szPlayerName",
         "INV_GetInventoryPageName",
-        "MISC_GetLanguageCode",
-        "UNICODE_FormatPossessiveName",
+        "GetLanguageCode",
+        "Personalize",
         "ITEM_ItemsInItem",
         "wsprintf",
         "TXT_MonStats_GetLine",
         "TXT_magicaffixes_GetLine",
-        "UTF8_ConvertToWideChar",
-        "STRING_GetWideStringLength",
+        "toUnicode",
+        "strlen",
         "GetSetItemsLine",
         "INV_FormatPlayerNameWithBase",
         "GetRarePrefix",
@@ -4870,7 +4870,7 @@
         "GetRareSuffix",
         "INV_GetUniqueItemsTxtLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INV_FormatPlayerNameOnItem",
         "MoveArgumentToEAX",
@@ -4923,9 +4923,9 @@
       "calledFunctions": [
         "INV_FormatItemTooltipWithCost",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "CheckItemFlag",
-        "AppendToBuffer",
+        "toUnicode",
         "AppendAsWideChar",
         "NPCMENU_CalculateItemTransactionCost"
       ],
@@ -4962,16 +4962,16 @@
         "ITEM_GetItemData_wType",
         "TXT_Items_GetLine",
         "AppendQuanity",
-        "AppendToBuffer",
+        "toUnicode",
         "CONTAINER_InitializeBuffer",
         "GetItemName",
         "MoveArgumentToEAX",
         "INV_FormatItemTooltipWithCost",
-        "STRING_CopyWideString",
+        "strcpy",
         "TEXT_CalcTextDimensions",
         "TEXT_TooltipSetAttributes",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5002,13 +5002,13 @@
         "INVENTORY_GetHandItem",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_GetItemData_nFileIndex",
         "GetSetItemsLine",
         "GetSetsLine",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "ITEM_CheckEquipRequirements",
         "INV_FormatDurabilityText",
         "ITEM_GetRequiredLevel",
@@ -5079,8 +5079,8 @@
         "ITEM_CheckItemsTxt_bTransmogrify",
         "TXT_Items_GetLine",
         "ConvertItemCodeToClassIdAndGetItemsTxtLine",
-        "STRING_CopyWideString",
-        "AppendToBuffer",
+        "strcpy",
+        "toUnicode",
         "CONTAINER_InitializeBuffer",
         "GetItemName",
         "MoveArgumentToEAX",
@@ -5088,7 +5088,7 @@
         "TEXT_CalcTextDimensions",
         "TEXT_TooltipSetAttributes",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -5124,9 +5124,9 @@
         "CLIENT_CheckExpansion",
         "INV_IsMouseOverWeaponSwapSlot",
         "CONTAINER_InitializeBuffer",
-        "STRING_CopyWideString",
+        "strcpy",
         "CMD_GetKeyForCommand",
-        "AppendToBuffer",
+        "toUnicode",
         "CMD_GetKeyDescForCommand",
         "INVENTORY_GetHandItem",
         "INVENTORY_CheckDoItemBelongToInventory",
@@ -5142,7 +5142,7 @@
         "TXT_ItemTypes_GetClass",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ITEM_GetTxtItemTypes_quiver",
         "INV_FormatDurabilityText",
@@ -5175,7 +5175,7 @@
         "AppendAsWideChar",
         "INV_FormatItemTooltipWithCost",
         "MoveArgumentToEAX",
-        "STRING_GetWideStringLength",
+        "strlen",
         "TEXT_CalcTextDimensions"
       ],
       "usedTypes": [
@@ -5228,7 +5228,7 @@
         "GetStashGoldLimit",
         "CONTAINER_InitializeBuffer",
         "GetLocaleString",
-        "UNICODE_FormatWideString",
+        "sprintf",
         "DRAW_text",
         "DRAW_UI_InventoryContent",
         "GetBuySellBtnDC6",
@@ -5250,10 +5250,10 @@
         "INVENTORY_GetWeaponHandedness",
         "D2GFX_DrawShiftedImage",
         "GetPlayerRosterName",
-        "STRING_CopyCharToWCharWithSetMaxSize",
+        "win2Unicode",
         "TRADE_GetTradeWindowPtr",
-        "STRING_CopyWideString",
-        "STRING_GetWideStringLength",
+        "strcpy",
+        "strlen",
         "D2CLIENT_GetTradeAcceptedFlags",
         "SStrPrintf",
         "D2CLIENT_GetTradePlayerGoldAmount",
@@ -5318,7 +5318,7 @@
         "INVENTORY_CheckGridCollisions",
         "TXT_Items_GetLine",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "INV_CalcGridCellFromMouse",
         "ITEMS_AreStackablesEqual",

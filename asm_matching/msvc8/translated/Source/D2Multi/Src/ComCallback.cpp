@@ -360,10 +360,10 @@ static int COMCALLBACK_HandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
     if (nTempFileResult > 0) {
       HANDLE hFile;
       /* LPCSTR lpFileName for DeleteFileA */ DeleteFileA(lpFileName_00798e30);
-      hFile = Fog::Source::SFile::thunk_CreateFileA(szTempFileName, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 4, 0x8000000, (HANDLE)0x0);
+      hFile = Fog::Source::SFile::CreateFileAThunk(szTempFileName, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 4, 0x8000000, (HANDLE)0x0);
       if (hFile != (HANDLE)-1) {
-        Fog::Source::SFile::thunk_WriteFile(hFile, pBannerAdData->pFileData, pBannerAdData->dwFileSize, &dwBytesWritten, (LPOVERLAPPED)0x0);
-        Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+        Fog::Source::SFile::WriteFileThunk(hFile, pBannerAdData->pFileData, pBannerAdData->dwFileSize, &dwBytesWritten, (LPOVERLAPPED)0x0);
+        Fog::Source::SFile::Win32CloseHandle(hFile);
       }
 
       pszExtension = strrchr(pBannerAdData->szFileName, '.') + 1;
@@ -512,7 +512,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
             break;
           }
           if (nLength <= 0) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x579);
             exit(-1);
           }
 
@@ -530,7 +530,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
 
           pbRawData++;
           *pszDst = '\0';
-          Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbRawData);
+          Fog::Save::ReadEncodedInt14Bit(pbRawData);
           pbRawData += sizeof(uint16_t);
           int i;
           for (i = 0; i < 11; i++) {
@@ -554,7 +554,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
           }
 
           *(uint16_t*)(pUser->pad_0x87 + 1) = *pbRawData++;
-          pUser->nFlags = Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbRawData);
+          pUser->nFlags = Fog::Save::ReadEncodedInt14Bit(pbRawData);
           pbRawData += sizeof(uint16_t);
           uint32_t dwFlags = pUser->nFlags;
           int nExpansion = dwFlags >> 5 & 1;
@@ -573,7 +573,7 @@ static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStat
             }
           }
 
-          *(short int*)&pUser->nCharLevel = (short int)Fog::Save::SAVEFILE_ReadEncodedInt14Bit(pbRawData);
+          *(short int*)&pUser->nCharLevel = (short int)Fog::Save::ReadEncodedInt14Bit(pbRawData);
           pbRawData += sizeof(uint16_t);
           // bIsLadder is a raw byte here: the original stores it and then folds 0xff to 0.
           *(uint8_t*)&pUser->bIsLadder = *pbRawData++;
@@ -682,7 +682,7 @@ static void COMCALLBACK_FormatChannelUserData(D2ChannelUserStrc * pChannelUser) 
     }
 
     if (pChannelUser->szUsername[0] == '*') {
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszDisplayName, pszUsername, 0x32);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszDisplayName, pszUsername, 0x32);
       wszClanNameW[0] = 0;
     } else {
       char* pszClanSep;
@@ -705,14 +705,14 @@ static void COMCALLBACK_FormatChannelUserData(D2ChannelUserStrc * pChannelUser) 
         pCharName = pszUsername;
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszCharName, pCharName, 0x32);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszDisplayName, "*", 0x32);
-      D2Lang::Unicode::UNISYS::UNICODE_AppendWideStringN((uint16_t*)wszDisplayName, (uint16_t*)wszCharName, 0x32);
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszClanNameW, szClanName, 0x10);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszCharName, pCharName, 0x32);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszDisplayName, "*", 0x32);
+      D2Lang::Unicode::UNISYS::AppendWideStringN((uint16_t*)wszDisplayName, (uint16_t*)wszCharName, 0x32);
+      D2Lang::Unicode::UNISYS::win2Unicode(wszClanNameW, szClanName, 0x10);
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszRealmName, (char*)(pChannelUser->abCharProgress + 2), 0x32);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszClanTag, pChannelUser->szFormattedName + 0x10, 0x20);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszRealmName, (char*)(pChannelUser->abCharProgress + 2), 0x32);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszClanTag, pChannelUser->szFormattedName + 0x10, 0x20);
     nProductTag = pChannelUser->nSortRank;
     uint16_t wCharLevel = 0;
     if (nProductTag == 0x44324456 || nProductTag == 0x44325354 || nProductTag == 0x44325850) {
@@ -873,7 +873,7 @@ void __stdcall COMCALLBACK_ClearChannelUserList() {
     bVisible = 0;
     if (wszString) {
       int32_t nLen;
-      nLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszString);
+      nLen = D2Lang::Unicode::UNISYS::strlen(wszString);
       if (nLen) {
         bVisible = 1;
       }
@@ -926,22 +926,22 @@ void __fastcall COMCALLBACK_FormatWhisperFrom(uint16_t * wszText, int szSenderNa
     wszConverted[1] = 0;
     wszConverted[2] = 0;
     uint16_t* pStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszBuffer, pStr);
+    D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pStr);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatted, "%d", szSenderName);
-    D2Lang::UTF8_ConvertToWideChar(wszConverted, szFormatted, 2);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszBuffer, wszConverted);
+    D2Lang::toUnicode(wszConverted, szFormatted, 2);
+    D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszConverted);
     if (*wszText == L'\0') {
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszBuffer);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, wszBuffer);
       return;
     }
 
-    int32_t nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int32_t nTextLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     if (nTextLen >= 500) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb7d);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb7d);
       exit(-1);
     }
 
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszText, wszBuffer);
+    D2Lang::Unicode::UNISYS::toUnicode(wszText, wszBuffer);
 }
 
 // 1.14d mac: 002d6cae
@@ -958,26 +958,26 @@ void __fastcall COMCALLBACK_FormatWhisperTo(uint16_t * wszText, int szTargetName
     wszConverted[1] = 0;
     wszConverted[2] = 0;
     uint16_t* pStr = D2Lang::StrTable::strtable::GetLocaleString(0xf9a);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszBuffer, pStr);
+    D2Lang::Unicode::UNISYS::strcpy(wszBuffer, pStr);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szFormatted, "%d", szTargetName);
-    D2Lang::UTF8_ConvertToWideChar(wszConverted, szFormatted, 2);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszBuffer, wszConverted);
+    D2Lang::toUnicode(wszConverted, szFormatted, 2);
+    D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszConverted);
     if (*wszText == L'\0') {
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszBuffer);
+      D2Lang::Unicode::UNISYS::strcpy(wszText, wszBuffer);
       return;
     }
 
     {
       int32_t nTextLen;
-      nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+      nTextLen = D2Lang::Unicode::UNISYS::strlen(wszText);
       if (nTextLen >= 500) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9b);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb9b);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::AppendToBuffer(wszBuffer, wszText);
+      D2Lang::Unicode::UNISYS::toUnicode(wszBuffer, wszText);
     }
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszBuffer);
+    D2Lang::Unicode::UNISYS::strcpy(wszText, wszBuffer);
 }
 
 // 1.14d mac: 002d4861
@@ -1025,7 +1025,7 @@ static int __fastcall PrintChannelText(char * szText, int32_t nColor) {
       wszText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszText, szText, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szText, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszText);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, nColor);
     return 1;
@@ -1045,13 +1045,13 @@ static void __stdcall COMCALLBACK_AppendChatWithUser(char * szUsername, char * s
       wszMessage[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszMain, szUsername, 0x240);
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszMessage, szMessage, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszMain, szUsername, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszMessage, szMessage, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszMain);
     OOGUtilities::OOGUTIL_AppendChatText(wszMessage);
     COMCALLBACK_FormatWhisperTo(wszMain, dwToTarget);
     COMCALLBACK_FormatWhisperFrom(wszMain, nColor);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszMain, wszMessage);
+    D2Lang::Unicode::UNISYS::toUnicode(wszMain, wszMessage);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszMain, nColor);
 }
 
@@ -1239,7 +1239,7 @@ void __stdcall COMCALLBACK_ClearChannelListView() {
     uint32_t dwFlags;
     if (gpCurrentChatRoomContext) {
       if (!gpCurrentChatRoomContext->pComposite) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85a);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x85a);
         exit(-1);
       }
 
@@ -1283,7 +1283,7 @@ BOOL __stdcall COMCALLBACK_AppendServerMessage(uint32_t dwParam, char * szText) 
       wszText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszText, szText, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szText, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszText);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 0);
     return 1;
@@ -1415,7 +1415,7 @@ BOOL __fastcall COMCALLBACK_AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbA
       wszText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszText, szText, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szText, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszText);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 3);
     return 1;
@@ -1430,7 +1430,7 @@ BOOL __fastcall COMCALLBACK_AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbAr
       wszText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszText, szText, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szText, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszText);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 1);
     return 1;
@@ -1447,7 +1447,7 @@ BOOL __fastcall COMCALLBACK_HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbA
       wszText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszText, szFormatted, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szFormatted, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszText);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 1);
     return 1;
@@ -1464,7 +1464,7 @@ BOOL __fastcall COMCALLBACK_HandleInfoRequest2(uint32_t dwCbArg1, uint32_t dwCbA
       wszText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszText, szFormatted, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szFormatted, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszText);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 1);
     return 1;
@@ -1480,7 +1480,7 @@ static void __fastcall COMCALLBACK_ValidateWhisperTarget(char * szUsername, char
       wszText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszText, szFormatted, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szFormatted, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszText);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 5);
 }
@@ -1557,7 +1557,7 @@ static void __stdcall COMCALLBACK_FormatWhisperReply(uint8_t * pbReplyText, uint
       wszUnicode[nCmp] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszUnicode, szFormatted, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszUnicode, szFormatted, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszUnicode);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszUnicode, 2);
 }
@@ -1613,7 +1613,7 @@ static void __fastcall COMCALLBACK_ValidateEmoteTarget(char * szPlayerName, char
       aWStack_678[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(aWStack_678, szFormatted, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(aWStack_678, szFormatted, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(aWStack_678);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(aWStack_678, 2);
 }
@@ -1729,7 +1729,7 @@ BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
         for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
           if (nIndex == nUserIndex) {
             if (!pUser->pComposite) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x135);
+              Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x135);
               exit(-1);
             }
 
@@ -1877,7 +1877,7 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
     }
 
     if (!pUser->pComposite) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x708);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x708);
       exit(-1);
     }
 
@@ -1911,7 +1911,7 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
       wszChannelTitleBuffer[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszChannelTitleBuffer, szChannelUserCount, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszChannelTitleBuffer, szChannelUserCount, 0x240);
     ChatDlg::FORMS_DisplayBattleNetNews(wszChannelTitleBuffer);
     COMCALLBACK_ScrollChannelUserList(0);
     COMCALLBACK_UpdateChannelUserList();
@@ -1998,7 +1998,7 @@ void __stdcall COMCALLBACK_RemoveChannelUser(char * szUsername) {
       wszChannelTitleBuffer[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszChannelTitleBuffer, szChannelUserCount, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszChannelTitleBuffer, szChannelUserCount, 0x240);
     ChatDlg::FORMS_DisplayBattleNetNews(wszChannelTitleBuffer);
     COMCALLBACK_ScrollChannelUserList(0);
     COMCALLBACK_UpdateChannelUserList();
@@ -2038,7 +2038,7 @@ void __stdcall COMCALLBACK_ClearAllChannelUsers() {
       wszUserCountText[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszUserCountText, szChannelUserCount, 0x240);
+    D2Lang::Unicode::UNISYS::win2Unicode(wszUserCountText, szChannelUserCount, 0x240);
     ChatDlg::FORMS_DisplayBattleNetNews(wszUserCountText);
     gnChannelUserListScrollOffset = 0;
     COMCALLBACK_ScrollChannelUserList(0);
@@ -2062,7 +2062,7 @@ BOOL __fastcall COMCALLBACK_HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCb
       wszChannelMsg[i] = L'\0';
     }
 
-    D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(wszChannelMsg, szFormatted, 0x240);
+    D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszChannelMsg, szFormatted, 0x240);
     OOGUtilities::OOGUTIL_AppendChatText(wszChannelMsg);
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszChannelMsg, 5);
     strcpy((char*)gszCurrentChannelName, szChannelName);

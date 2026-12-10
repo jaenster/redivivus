@@ -45,7 +45,7 @@
         "GetSequenceId",
         "MERC_GetWeaponAnimIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "TXT_MonStats_GetLine",
         "GetMonsterSequenceTableByIndex"

@@ -46,7 +46,7 @@ namespace D2Game { namespace Objects { namespace ObjectsRgn {
 // 1.14d mac: 001f556c
 int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x29);
       exit(-1);
     }
 
@@ -104,7 +104,7 @@ int32_t __fastcall AllocObjectControl(::SGAMEDATA * pGame) {
 void __fastcall FreeObjectControl(::SGAMEDATA * pGame) {
     D2ObjectControlSub0x1110* pPrevSub;
     if (!pGame) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb6);
       exit(-1);
     }
 

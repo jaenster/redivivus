@@ -582,7 +582,7 @@ BOOL __fastcall DRLGROOMEX_TestCanUntile(D2RoomExStrc * pRoomEx) {
     D2DrlgStrc* pDrlg = Drlg::DrlgRoom::GetDrlgFromRoomEx(pRoomEx);
     BOOL bIsFlagSet = Drlg::DRLGACTMISC_CheckFlag0x1(pDrlg);
     if (bIsFlagSet) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e7);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e7);
       exit(-1);
     }
     if (pRoomEx->fRoomStatus <= 1) {

@@ -187,7 +187,7 @@ void __stdcall LoadGameRecordFromFile() {
         if (lpBuffer_007a2768.nLastBlockEntries <= 0x1f4) {
           gsGameRecordContext.nEntrySize = lpBuffer_007a2768.nLastBlockEntries;
           if (nBlockIndex + 1 != lpBuffer_007a2768.nBlockCount) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x100);
             exit(-1);
           }
         } else {
@@ -232,7 +232,7 @@ void __fastcall GAME_ReplayRecordedWindowMessage(D2GameRecordEntryStrc * pIndex)
     __frame0.nOutResult2 = 0;
     int32_t nEntryIndex = Game::GetEntryIndex();
     if (pIndex->nGameIndex != nEntryIndex) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12a);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x12a);
       exit(-1);
     }
 
@@ -316,7 +316,7 @@ void __stdcall RecordCurrentStep() {
 
     int nPlaybackPos = gpCurrentGameRecord->nPlaybackIndex;
     if (nPlaybackPos >= 500) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x189);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x189);
       exit(-1);
     }
     if (!(gpCurrentGameRecord->pNext || gpCurrentGameRecord->nEntrySize != nPlaybackPos)) {

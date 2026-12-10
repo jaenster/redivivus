@@ -83,7 +83,7 @@ static void __stdcall SOUNDINST_StopChannel(D2SoundChannelStrc * pSoundInst) {
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
     exit(-1);
 }
 
@@ -100,7 +100,7 @@ static void SOUND_ReleaseChannel(D2SoundChannelStrc * pChannel) {
       GAME::Sound::SOUND_StopAndDetach(pChannel->pClientChannel);
     }
     if (pChannel->pClientChannel) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
       exit(-1);
     }
 
@@ -298,7 +298,7 @@ static void SOUND_Calculate3DPosition(D2SoundChannelStrc * pChannel, D2SoundPosi
       return;
     }
 
-    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
+    Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a6);
     exit(-1);
 }
 
@@ -535,7 +535,7 @@ uint32_t __fastcall SOUND_GetCurrentMusic(int32_t nSoundId) {
       if (pChannel->nChannelHandle == nSoundId) {
         D2ClientSoundChannelStrc* pChan = pChannel->pClientChannel;
         if (!pChan) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45a);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45a);
           exit(-1);
         }
 
@@ -680,7 +680,7 @@ void __fastcall SOUND_StopChannelGracefully(int32_t nSoundId, int32_t nFadeTarge
 
     if (!nFadeDuration) {
       if (nFadeDelay) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25c);
         exit(-1);
       }
 
@@ -750,7 +750,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
         if (pChannel->nPlayMode == 1) {
           GAME::Sound::SOUND_StopAndDetach(pChannel->pClientChannel);
           if (pChannel->pClientChannel) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
             exit(-1);
           }
         }
@@ -768,7 +768,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
 
       if (pChannel->nPlayMode == 2) {
         if (pChannel->pClientChannel) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x349);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x349);
           exit(-1);
         }
         if (pSoundsTxt->Loop && !pSoundsTxt->Duration && !pChannel->bStopFlag) {
@@ -799,7 +799,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
         for (D2SoundListNodeStrc* pUnitNode = pChannel->pUnitList; pUnitNode; pUnitNode = pUnitNode->pNext) {
           D2UnitStrc* pUnit = (D2UnitStrc*)pUnitNode->nItemKey;
           if (!pUnit) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36c);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x36c);
             exit(-1);
           }
 
@@ -840,7 +840,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
       if (!pChannel->nPlayMode && nFrameTime >= pChannel->nScheduledTime && pChannel->nPriority) {
         if (bAudible && pChannel->fPanResult <= fFalloffMaxSq) {
           if (pChannel->pClientChannel) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a1);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3a1);
             exit(-1);
           }
 
@@ -910,7 +910,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
 
       if (pChannel->nPlayMode == 1) {
         if (!pChannel->pClientChannel) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f3);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3f3);
           exit(-1);
         }
         if ((!pSoundsTxt->Duration || nFrameTime - pChannel->nScheduledTime <= (uint32_t)(uint16_t)pSoundsTxt->Duration) && bAudible && !(pChannel->fPanResult > fFalloffMaxSq)) {
@@ -921,7 +921,7 @@ void __fastcall SOUND_UpdateAllChannels(uint32_t nFrameTime) {
         } else {
           GAME::Sound::SOUND_StopAndDetach(pChannel->pClientChannel);
           if (pChannel->pClientChannel) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
+            Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x93);
             exit(-1);
           }
         }
@@ -986,7 +986,7 @@ void __fastcall SOUND_StopUnitSoundByIndex(int32_t nChannelHandle, D2UnitStrc * 
     BOOL bForceStopNeeded;
     D2SoundChannelStrc* nChanDataPtr;
     if (!nChannelHandle || !pUnit) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xce);
       exit(-1);
     }
 
@@ -1236,7 +1236,7 @@ static __forceinline void SOUND_StopChannelGracefullyInline(int32_t nSoundId, in
 
     if (!nFadeDuration) {
       if (nFadeDelay) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25c);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25c);
         exit(-1);
       }
 

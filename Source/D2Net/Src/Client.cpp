@@ -86,7 +86,7 @@ DWORD __stdcall CLIENT_ServerConnectionThread_lpStartAddress(void * lpThreadPara
     gClientSockAddr.sin_family = AF_INET;
     u_short wPortNetOrder = ntohs(4000);
     gClientSockAddr.sin_port = wPortNetOrder;
-    char* szResolvedIp = Fog::Src::Safesock::inet_nameToIp((char*)lpThreadParam);
+    char* szResolvedIp = Fog::Src::Safesock::InetNameToIp((char*)lpThreadParam);
     /* char * cp for inet_addr */ gClientSockAddr.sin_addr = inet_addr(szResolvedIp);
     int nConnectResult = connect(::D2Net::SRC::Client::CLIENT_SocketToServer, (sockaddr*)&gClientSockAddr, sizeof(gClientSockAddr));
     if (nConnectResult == -1) {
@@ -148,7 +148,7 @@ void __stdcall NET_CLIENT_ShutdownConnection() {
       return;
     }
 
-    int nCloseSocketResult = Fog::Src::Safesock::closeSocket(::D2Net::SRC::Client::CLIENT_SocketToServer);
+    int nCloseSocketResult = Fog::Src::Safesock::CloseSocket(::D2Net::SRC::Client::CLIENT_SocketToServer);
     ::D2Net::SRC::Client::CLIENT_SocketToServer = -1;
     if (nCloseSocketResult != -1) {
       return;
@@ -181,7 +181,7 @@ int __stdcall NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues() {
         break;
       }
       if (nPacketSize > sizeof(pNewPacket->pBytes)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
         exit(-1);
       }
       if (nPacketSize > (int)nRemaining) {
@@ -206,7 +206,7 @@ int __stdcall NET_D2GS_CLIENT_ParseRecvBufferIntoPacketQueues() {
             pHighNibble += 2;
           }
 
-          Fog::Source::SSComp::COMPRESS_BuildHuffmanDecodeTable(aHuffmanTable);
+          Fog::Source::SSComp::CompressBuildHuffmanDecodeTable(aHuffmanTable);
         }
       } else if (pCursor[0] == -0x71) {
         *(DWORD*)(pNewPacket->pBytes + 0xd) = GetTickCount();
@@ -311,7 +311,7 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
 
                 const int nHeaderSize = nPacketSize < 0xf0 ? 1 : 2;
                 const int nUsedBytes = pD2PacketsClientBuffer->nCount;
-                nResult = Fog::Src::D2Net::NET_D2GS_CLIENT_DecompressPacket(&pD2PacketsClientBuffer->pBytes[nUsedBytes], (int)sizeof(pD2PacketsClientBuffer->pBytes) - nUsedBytes, (char*)&aCompressedBuf[nHeaderSize + nOffset], nPacketSize - nHeaderSize);
+                nResult = Fog::Src::D2Net::DecompressPacket(&pD2PacketsClientBuffer->pBytes[nUsedBytes], (int)sizeof(pD2PacketsClientBuffer->pBytes) - nUsedBytes, (char*)&aCompressedBuf[nHeaderSize + nOffset], nPacketSize - nHeaderSize);
                 nBuffered -= nPacketSize;
                 nOffset += nPacketSize;
                 if (nResult > 0) {
@@ -359,7 +359,7 @@ DWORD __stdcall ThreadClientToServer(void * lpThreadParam) {
 // Sends packet to server. Validates packet size <= 0x204 bytes, forwards to NET_SendPacketToClient (misnomer in callee name).
 void __fastcall NET_CLIENT_SendPacketToServer(void * pUnused, uint16_t nPacketSize, char * pPacket) {
     if (nPacketSize > 0x204) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
       exit(-1);
     }
 
@@ -394,7 +394,7 @@ uint32_t __stdcall NET_D2GS_CLIENT_SendPacketAfterChecks(uint32_t nSize, int32_t
     BOOL BVar1 = ::D2Net::Game::Server::NET_D2GS_CLIENT_CheckIfConnectionTypeIsSinglePlayer();
     if (BVar1) {
       if ((uint16_t)nSize > 0x204) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c6);
         exit(-1);
       }
 
@@ -416,11 +416,11 @@ void __fastcall NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(char * pByte
         break;
       }
       if (nPacketSize > sizeof(pNewPacket->pBytes)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x203);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x203);
         exit(-1);
       }
       if (nPacketSize <= 0) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x204);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x204);
         exit(-1);
       }
 
@@ -436,7 +436,7 @@ void __fastcall NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(char * pByte
       } else if (byOpcode < 0xb5) {
         pTail = pD2PacketClient_from_0xAF;
       } else {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x217);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x217);
         exit(-1);
       }
 
@@ -446,7 +446,7 @@ void __fastcall NET_D2GS_CLIENT_HandleIncomingBufferAndCreatePacket(char * pByte
         } else if (byOpcode < 0xb5) {
           pD2PacketClient_from_0xAF = pNewPacket;
         } else {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21e);
+          Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x21e);
           exit(-1);
         }
       } else {

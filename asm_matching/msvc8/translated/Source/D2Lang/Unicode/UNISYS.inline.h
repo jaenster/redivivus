@@ -18,7 +18,7 @@ namespace D2Lang { namespace Unicode { namespace UNISYS {
 
 #ifndef D2_DEFINED_INLINE_0042f530
 #define D2_DEFINED_INLINE_0042f530
-__declspec(noinline) inline void __fastcall STRING_ZeroOneWCHAR(void * pBuffer) {
+__declspec(noinline) inline void __fastcall StringZeroOneWCHAR(void * pBuffer) {
     *(uint16_t*)pBuffer = 0;
 }
 #endif // D2_DEFINED_INLINE_0042f530

@@ -46,7 +46,7 @@
       "calledFunctions": [
         "D2WINIMAGE_SetCellFileAndHitAreas",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -84,7 +84,7 @@
       "calledFunctions": [
         "D2WINIMAGE_SetPosition",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -171,7 +171,7 @@
         "IMAGE_GetFramesCount",
         "D2WINIMAGE_SetFrame",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -203,7 +203,7 @@
       "calledFunctions": [
         "D2WINIMAGE_SetDrawModeSolid",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -236,7 +236,7 @@
       "calledFunctions": [
         "D2WINIMAGE_GetFrameCount",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "IMAGE_GetFramesCount"
       ],
@@ -265,7 +265,7 @@
       "calledFunctions": [
         "Draw",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "D2GFX_DrawImage"
@@ -331,7 +331,7 @@
         "memset",
         "D2WinImage_Draw",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -390,7 +390,7 @@
       "calledFunctions": [
         "Push",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

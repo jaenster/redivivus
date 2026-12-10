@@ -49,9 +49,9 @@ using Fog::Src::LogManager::LOGFILE_WriteStringToFile;
 int GetApplicationInformation(void* pName, FSSpec* pFileSpec, uint32_t* pdwSignature, uint64_t* pPSN);
 namespace Fog::Source::SFile {
 // 1.14d mac: 002ef3d4
-void SFILE_InitializeFileSystem(int nArg1, int nArg2);
+void InitFileSystem(int nArg1, int nArg2);
 }
-using Fog::Source::SFile::SFILE_InitializeFileSystem;
+using Fog::Source::SFile::InitFileSystem;
 // 1.14d mac: 000136ea
 // 1.14d mac: 0001e564
 int FPMessageBox(const char* szText, const char* szCaption, uint32_t dwType);
@@ -189,7 +189,7 @@ Boolean FUN_0019bed3(void) {
         return 0;
     }
     EnterMovies();
-    SFILE_InitializeFileSystem(0, 0);
+    InitFileSystem(0, 0);
     void* hSounds = NULL;
     void* hExpansion = NULL;
     void* hPatch = NULL;

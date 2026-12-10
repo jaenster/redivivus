@@ -12,7 +12,7 @@ namespace D2Client::_SkillHelpers {
 // 1.14d mac: 000ab474
 uint16_t * __fastcall INV_SkipColorCodeSuffix(uint16_t * wszText) {
     int nCharIndex;
-    for (nCharIndex = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText); nCharIndex > 0; nCharIndex--) {
+    for (nCharIndex = D2Lang::Unicode::UNISYS::strlen(wszText); nCharIndex > 0; nCharIndex--) {
       if (wszText[nCharIndex] == L']') {
         goto skip_color_code;
       }
@@ -36,17 +36,17 @@ void __fastcall INV_SubstituteFormatToken(uint16_t * wszText, int32_t nTokenInde
         wszWorkBuffer[i] = L'\0';
     }
     int nTokenChar = nTokenIndex + L'0';
-    int nTextLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszText);
+    int nTextLen = D2Lang::Unicode::UNISYS::strlen(wszText);
     for (int i = 0; i < nTextLen - 1; i++) {
         if (wszText[i] == L'%' && wszText[i + 1] == nTokenChar) {
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, wszReplacement);
-            uint16_t* pWorkEnd = &wszWorkBuffer[D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszWorkBuffer) - 1];
+            D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuffer, wszReplacement);
+            uint16_t* pWorkEnd = &wszWorkBuffer[D2Lang::Unicode::UNISYS::strlen(wszWorkBuffer) - 1];
             if (*pWorkEnd == L' ' && wszText[i + 2] == L' ') {
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, &wszText[i + 3]);
+                D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuffer, &wszText[i + 3]);
             } else {
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszWorkBuffer, &wszText[i + 2]);
+                D2Lang::Unicode::UNISYS::toUnicode(wszWorkBuffer, &wszText[i + 2]);
             }
-            D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszText, wszWorkBuffer);
+            D2Lang::Unicode::UNISYS::strcpy(wszText, wszWorkBuffer);
             return;
         }
         wszWorkBuffer[i] = wszText[i];

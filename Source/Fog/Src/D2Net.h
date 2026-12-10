@@ -17,9 +17,9 @@
 namespace Fog::Src::D2Net {
 
 // Function declarations
-void __stdcall NET_SERVER_SentPacketLog_Clear();
-void __fastcall NET_D2GS_SERVER_LogSentPacket(char * pBytes, uint32_t nSize);
-uint32_t __fastcall NET_D2GS_SERVER_CompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize);
-int32_t __fastcall NET_D2GS_CLIENT_DecompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize);
+void __stdcall SentPacketLogClear();
+void __fastcall LogSentPacket(char * pBytes, uint32_t nSize);
+uint32_t __fastcall CompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize);
+int32_t __fastcall DecompressPacket(char * pBuffer, uint32_t nBufferSize, char * pBytes, uint32_t nBytesSize);
 
 } // namespace Fog::Src::D2Net

@@ -308,7 +308,7 @@ void __stdcall RENDERER_GLIDE_GenerateDebugFont() {
     tagRECT rcGlyph;
     SetRect(&rcGlyph, 0, 0, DEBUG_GLYPH_WIDTH, DEBUG_GLYPH_HEIGHT);
     if (gpGlideDebugFontTexture) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x98);
       exit(-1);
     }
 

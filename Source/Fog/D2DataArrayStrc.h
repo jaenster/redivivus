@@ -27,7 +27,7 @@ struct D2DataArrayStrc {
     /* 0x114 */ int nUsedCount; // Zeroed on init
     /* 0x118 */ short nMagic; // Set to 0x8000 on init
     /* 0x11A */ short pad_0x11A; // Padding
-    /* 0x11C */ uint8_t * pData; // Points to inline data buffer (allocated at this+1 in FOG_CreateDataArray)
+    /* 0x11C */ uint8_t * pData; // Points to inline data buffer (allocated at this+1 in CreateDataArray)
 };
 
 #endif // D2_DEFINED_D2DataArrayStrc

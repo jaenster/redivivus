@@ -58,7 +58,7 @@
         "GetPlayerUnit_UI",
         "GetRosterPlayerByGUID",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -245,7 +245,7 @@
       "calledFunctions": [
         "GetRosterName",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1013,7 +1013,7 @@
         "ROSTER_TogglePlayerFlag",
         "GetPlayerUnit_UI",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocPlayerListSub",
         "GetFlag",
@@ -1146,7 +1146,7 @@
         "ROSTER_RebuildPlayerParty",
         "ResetPartyUi",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1176,7 +1176,7 @@
         "GetPlayerUnit_UI",
         "GetRosterPlayerByGUID",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ROSTER_RebuildPlayerParty",
         "ResetPartyUi"
@@ -1550,7 +1550,7 @@
         "GetRosterPlayerByGUID",
         "GetPlayerData",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -1801,7 +1801,7 @@
         "AllocClientMemory",
         "memset",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -2144,7 +2144,7 @@
       "calledFunctions": [
         "ROSTER_AllocOrUpdatePlayer",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetRosterByGuidOrName",
         "AllocClientMemory",
@@ -2263,7 +2263,7 @@
       "calledFunctions": [
         "PlayerLeft",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "ROSTER_RebuildPlayerParty",
         "ResetPartyUi",

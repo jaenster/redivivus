@@ -163,7 +163,7 @@
         "GetQuestState",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QUEST_DebugPrint"
       ],
@@ -206,7 +206,7 @@
         "QUEST_SendNpcGossipPacket",
         "GetQuestState",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QUEST_SetStateAndBroadcast",
         "SetQuestState",
@@ -536,7 +536,7 @@
         "Q01_Callback08_MonsterKilled",
         "ReturnMonsterRegionEntryForLevel",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "QUESTGUID_SearchForValueInIntArray32",
         "QUESTGUID_AddPlayerToList",
@@ -669,7 +669,7 @@
         "Q01_SequenceFilter",
         "GetQuestDataByQuestNoInternal",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [

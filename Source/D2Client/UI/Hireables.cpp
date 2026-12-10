@@ -190,9 +190,9 @@ static void __stdcall GetAndDrawHirelingName(int32_t nX, int32_t nY, int32_t nPe
       return;
     }
 
-    Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x20, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+    Fog::File::CONTAINER_InitializeBuffer(wszName, 2, 0x20, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
     uint16_t* pwszName = D2Lang::StrTable::strtable::GetLocaleString(pPetTypeTxt->name);
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszName, pwszName);
+    D2Lang::Unicode::UNISYS::strcpy(wszName, pwszName);
     DrawHirelingName(nX, nY, 0, wszName);
 }
 
@@ -202,7 +202,7 @@ static void __fastcall UI_DrawHirelingNameFromString(char * szText, int32_t nX, 
       szString[iFill] = L'\0';
     }
 
-    D2Lang::UTF8_ConvertToWideChar(szString, szText, 0x20);
+    D2Lang::toUnicode(szString, szText, 0x20);
     DrawHirelingName(nX, nY, 0, szString);
 }
 
@@ -220,10 +220,10 @@ void __stdcall UI_DrawSummonCount(int32_t nSummonCount, int32_t nDrawPositionX) 
 
     sprintf(szSummonCountStr, "%d", nSummonCount);
     memset(wszSummonCountText, 0, 0x40);
-    D2Lang::UTF8_ConvertToWideChar(wszConverted, szSummonCountStr, 0x20);
-    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszSummonCountText, wszConverted, 0x20);
+    D2Lang::toUnicode(wszConverted, szSummonCountStr, 0x20);
+    D2Lang::Unicode::UNISYS::strncpy(wszSummonCountText, wszConverted, 0x20);
     wszSummonCountText[31] = 0;
-    int32_t nStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszSummonCountText);
+    int32_t nStrLen = D2Lang::Unicode::UNISYS::strlen(wszSummonCountText);
     uint16_t* pwszTrunc = wszSummonCountText + nStrLen;
     int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(wszSummonCountText);
     while (nTextWidth > 0x2e) {
@@ -639,7 +639,7 @@ static void __stdcall UI_DrawHirelingNameFromUnit(D2UnitStrc * pUnit, int32_t nX
     }
 
     memset(wszName, 0, 0x40);
-    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszName, UNIT::CUnit::GetName(pUnit), 0x20);
+    D2Lang::Unicode::UNISYS::strncpy(wszName, UNIT::CUnit::GetName(pUnit), 0x20);
     wszName[0x1f] = L'\0';
     DrawHirelingName(nX, nY, 0, wszName);
 }
@@ -859,14 +859,14 @@ void __stdcall UI_DrawHireableIcons() {
 
       if (gnHireIconHoverY && gnHireIconHoverX) {
         uint16_t wszTooltip[0x100];
-        Fog::File::CONTAINER_InitializeBuffer(wszTooltip, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(wszTooltip, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         wszTooltip[0] = L'\0';
         uint16_t* pwszSuffix = D2Lang::StrTable::strtable::GetLocaleString(0x58a2);
         uint16_t* pwszFormat = D2Lang::StrTable::strtable::GetLocaleString(0x58a3);
         uint16_t* pwszMiddle = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x100, wszTooltip, pwszFormat, CmdTbl::CMD_GetKeyDescForCommand(0x36, 1));
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pwszMiddle);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltip, pwszSuffix);
+        D2Lang::Unicode::UNISYS::sprintf(0x100, wszTooltip, pwszFormat, CmdTbl::CMD_GetKeyDescForCommand(0x36, 1));
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszMiddle);
+        D2Lang::Unicode::UNISYS::toUnicode(wszTooltip, pwszSuffix);
         D2Win::Src::D2WinFont::TEXT_TooltipSetAttributes(wszTooltip, gnHireIconDrawX, gnHireIconDrawY + 0x24, 0, 0);
       }
     } else {

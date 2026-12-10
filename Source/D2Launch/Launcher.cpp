@@ -56,7 +56,7 @@ int __fastcall LAUNCHER_InitNetworkLobbyQueue(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->pBNetClientCallbacks) {
       gpBNetCallbacks = Bnclient::BNCLIENT_GetCallbacks();
       if (!gpBNetCallbacks) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x94);
         exit(-1);
       }
 
@@ -235,16 +235,16 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       case OOG_ERROR_CHAR_NAME_DIALOG:
 
       case OOG_ERROR_CHAR_NAME_DIALOG_2:
-        Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x200, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x200, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       if (!pErrorData->pCustomData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
+        Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ad);
         exit(-1);
       }
 
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(awszCharName, (char*)pErrorData->pCustomData, 0x200);
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), 0x200);
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(awszBody, D2Lang::StrTable::strtable::GetLocaleString(pErrorData->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), 0x200);
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(awszFooter, D2Lang::StrTable::strtable::GetLocaleString(0x1451), 0x200);
+      D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, (char*)pErrorData->pCustomData, 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(pErrorData->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString(0x1451), 0x200);
       MainMenus::UIMENU_CrashingCantTestIt(awszTitle, awszBody, awszCharName, awszFooter, MainMenus::UIMENU_MainMenu);
       return 0;
       case OOG_ERROR_11:
@@ -365,8 +365,8 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       nPopupType = 1;
       break;
       case OOG_ERROR_CUSTOM_MESSAGE:
-        D2Lang::Unicode::UNISYS::STRING_ConvertCharToWchar(awszBody, (char*)pErrorData->pCustomData, 0x200);
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147c), 0x200);
+        D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)pErrorData->pCustomData, 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147c), 0x200);
       MainMenus::UIMENU_CreatePopupWithContent(awszTitle, awszBody, MainMenus::UIMENU_MainMenuAgain);
       return 0;
       default:
@@ -376,12 +376,12 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       nPopupType = 2;
     }
 
-    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(awszBody, D2Lang::StrTable::strtable::GetLocaleString(nBodyStrId), 0x200);
+    D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(nBodyStrId), 0x200);
     if (nFooterStrId != -1) {
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(awszFooter, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nFooterStrId), 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nFooterStrId), 0x200);
     }
     if (nTitleStrId != -1) {
-      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(awszTitle, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nTitleStrId), 0x200);
+      D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nTitleStrId), 0x200);
     }
     if (!nPopupType) {
       MainMenus::MAINMENU_ShowPopupWithCancel(awszBody, pfnOnClose);
@@ -420,7 +420,7 @@ uint32_t __stdcall CLIENT_ConnectToBattleNet() {
       return 0;
     }
     if (gnBNetConnectInProgress) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x128);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x128);
       exit(-1);
     }
 
@@ -673,7 +673,7 @@ void __fastcall LAUNCHER_InitNewCharacterSaveFile(char * szCharacterName, BYTE n
       SAVEFILE.dwCharacterStatus |= 0x20;
     }
 
-    Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pAppearanceBuffer, 0xe);
+    Fog::Save::WriteEncodedInt14Bit(pAppearanceBuffer, 0xe);
     uint8_t* pbWritePtr = pAppearanceBuffer + 2;
     memcpy(SAVEFILE.pAppearance1, gaNewCharDefaultAppearance, sizeof(SAVEFILE.pAppearance1));
     for (int i = 0; i < 0xb; i++) {
@@ -685,9 +685,9 @@ void __fastcall LAUNCHER_InitNewCharacterSaveFile(char * szCharacterName, BYTE n
     pbWritePtr += 0xb;
     uint32_t nSavedStatus = (uint16_t)SAVEFILE.dwCharacterStatus;
     *pbWritePtr++ = 1;
-    Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pbWritePtr, nSavedStatus);
+    Fog::Save::WriteEncodedInt14Bit(pbWritePtr, nSavedStatus);
     pbWritePtr += 2;
-    Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pbWritePtr, 0);
+    Fog::Save::WriteEncodedInt14Bit(pbWritePtr, 0);
     pbWritePtr += 2;
     *pbWritePtr++ = 0xff;
     *pbWritePtr++ = 0xff;
@@ -712,14 +712,14 @@ uint32_t __fastcall LAUNCHER_WriteSaveFileToD2s(char * szCharacterName) {
     uint32_t dwBytesWritten;
     Fog::Source::SFile::GetAndCreateSavePath(szSavePathBuffer, 0x400);
     sprintf(szFullFilePath, "%s%s.d2s", szSavePathBuffer, szCharacterName);
-    HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(szFullFilePath, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x8000000, (HANDLE)0x0);
+    HANDLE hFile = Fog::Source::SFile::CreateFileAThunk(szFullFilePath, 0x40000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 2, 0x8000000, (HANDLE)0x0);
     if (!hFile) {
       return 0;
     }
 
-    SAVEFILE.dwChecksum = Fog::Save::CalculateChecksum((uint8_t*)&SAVEFILE, 0x14f);
-    Fog::Source::SFile::thunk_WriteFile(hFile, (LPCVOID)&SAVEFILE, 0x14f, (LPDWORD)&dwBytesWritten, (LPOVERLAPPED)0x0);
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+    SAVEFILE.dwChecksum = Fog::Save::CalcChecksum((uint8_t*)&SAVEFILE, 0x14f);
+    Fog::Source::SFile::WriteFileThunk(hFile, (LPCVOID)&SAVEFILE, 0x14f, (LPDWORD)&dwBytesWritten, (LPOVERLAPPED)0x0);
+    Fog::Source::SFile::Win32CloseHandle(hFile);
     return 1;
 }
 
@@ -732,7 +732,7 @@ void __fastcall LAUNCHER_DeleteCharacterFiles(D2CharSelStrc * pCharSel, char * s
     _WIN32_FIND_DATAA findData;
     char szSavePath[260];
     if (pCharSel->szCharname[0] == '\0') {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaf);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xaf);
       exit(-1);
     }
 
@@ -789,7 +789,7 @@ static_assert(offsetof(D2SaveFileHeaderV47Strc, abAppearance2) == 0x36, "the 0x4
 uint32_t __fastcall LAUNCHER_LoadCharacterAppearanceFromD2s(char * szCharacterName, uint8_t * pOutputBuffer) {
     uint32_t nResult = 0;
     if (!*szCharacterName) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
       exit(-1);
     }
 
@@ -833,7 +833,7 @@ uint32_t __fastcall LAUNCHER_LoadCharacterAppearanceFromD2s(char * szCharacterNa
         nStatus = (uint16_t)sSaveFile.sHeader.dwCharacterStatus;
       }
 
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0xe);
+      Fog::Save::WriteEncodedInt14Bit(pOutputBuffer, 0xe);
       pOutputBuffer += 2;
       if (!*pEquipment) {
         for (int i = 0; i < SAVE_PREVIEW_APPEARANCE_LEN; ++i) {
@@ -847,9 +847,9 @@ uint32_t __fastcall LAUNCHER_LoadCharacterAppearanceFromD2s(char * szCharacterNa
       memcpy(pOutputBuffer, pVisual, SAVE_PREVIEW_APPEARANCE_LEN);
       pOutputBuffer += SAVE_PREVIEW_APPEARANCE_LEN;
       *pOutputBuffer++ = nLevel;
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, nStatus);
+      Fog::Save::WriteEncodedInt14Bit(pOutputBuffer, nStatus);
       pOutputBuffer += 2;
-      Fog::Save::SAVEFILE_WriteEncodedInt14Bit(pOutputBuffer, 0);
+      Fog::Save::WriteEncodedInt14Bit(pOutputBuffer, 0);
       pOutputBuffer += 2;
       *pOutputBuffer++ = 0xff;
       *pOutputBuffer++ = 0xff;
@@ -879,12 +879,12 @@ BOOL __fastcall UpdateSaveFileToExpansion(char * szCharname) {
     char szFilePath[500];
     Fog::Source::SFile::GetAndCreateSavePath(szSavePathBuffer, 0x400);
     sprintf(szFilePath, "%s%s.d2s", szSavePathBuffer, szCharname);
-    HANDLE hFile = Fog::Source::SFile::thunk_CreateFileA(szFilePath, 0xc0000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
+    HANDLE hFile = Fog::Source::SFile::CreateFileAThunk(szFilePath, 0xc0000000, 0, (LPSECURITY_ATTRIBUTES)0x0, 3, 0x8000000, (HANDLE)0x0);
     if (!hFile) {
       return 0;
     }
 
-    Fog::Source::SFile::thunk_ReadFile(hFile, &sSaveFile, 0x2000, &__frame0.dwBytesRead, (LPOVERLAPPED)0x0);
+    Fog::Source::SFile::ReadFileThunk(hFile, &sSaveFile, 0x2000, &__frame0.dwBytesRead, (LPOVERLAPPED)0x0);
     if (__frame0.dwBytesRead < 8 || sSaveFile.sHeader.dwHeader != 0xaa55aa55) {
       return 0;
     }
@@ -896,8 +896,8 @@ BOOL __fastcall UpdateSaveFileToExpansion(char * szCharname) {
       }
 
       __frame0.dwExpansionFlag = *(uint32_t*)((char*)&sSaveFile.sHeader.szCharacterName + 4) | 0x20;
-      Fog::Source::SFile::SFILE_Win32SetFilePointer(hFile, 0x18, (PLONG)0x0, 0);
-      bWriteSuccess = Fog::Source::SFile::thunk_WriteFile(hFile, &__frame0.dwExpansionFlag, 4, &__frame0.dwBytesWritten, nullptr);
+      Fog::Source::SFile::Win32SetFilePointer(hFile, 0x18, (PLONG)0x0, 0);
+      bWriteSuccess = Fog::Source::SFile::WriteFileThunk(hFile, &__frame0.dwExpansionFlag, 4, &__frame0.dwBytesWritten, nullptr);
     } else {
       if (__frame0.dwBytesRead < 0x14f) {
         return 0;
@@ -905,12 +905,12 @@ BOOL __fastcall UpdateSaveFileToExpansion(char * szCharname) {
 
       sSaveFile.sHeader.dwCharacterStatus |= 0x20;
       sSaveFile.sHeader.dwChecksum = 0;
-      sSaveFile.sHeader.dwChecksum = Fog::Save::CalculateChecksum((uint8_t*)&sSaveFile, __frame0.dwBytesRead);
-      Fog::Source::SFile::SFILE_Win32SetFilePointer(hFile, 0, (PLONG)0x0, 0);
-      bWriteSuccess = Fog::Source::SFile::thunk_WriteFile(hFile, &sSaveFile, __frame0.dwBytesRead, &__frame0.dwBytesWritten, nullptr);
+      sSaveFile.sHeader.dwChecksum = Fog::Save::CalcChecksum((uint8_t*)&sSaveFile, __frame0.dwBytesRead);
+      Fog::Source::SFile::Win32SetFilePointer(hFile, 0, (PLONG)0x0, 0);
+      bWriteSuccess = Fog::Source::SFile::WriteFileThunk(hFile, &sSaveFile, __frame0.dwBytesRead, &__frame0.dwBytesWritten, nullptr);
     }
 
-    Fog::Source::SFile::SFILE_Win32CloseHandle(hFile);
+    Fog::Source::SFile::Win32CloseHandle(hFile);
     return bWriteSuccess;
 }
 

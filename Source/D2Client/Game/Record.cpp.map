@@ -126,7 +126,7 @@
         "LoadGameRecordFromFile",
         "AllocClientMemory",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit"
       ],
       "usedTypes": [
@@ -169,7 +169,7 @@
         "GAME_ReplayRecordedWindowMessage",
         "GetEntryIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GetHwnd",
         "SMsgDispatchMessage"
@@ -354,7 +354,7 @@
         "RecordCurrentStep",
         "GetEntryIndex",
         "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
+        "UnrecoverableInternalErrorHalt",
         "exit",
         "GAME_ReplayRecordedWindowMessage"
       ],

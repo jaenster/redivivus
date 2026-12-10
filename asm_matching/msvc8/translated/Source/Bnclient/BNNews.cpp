@@ -48,7 +48,7 @@ namespace Bnclient { namespace BnSend {
 // 1.14d mac: 0005c273
 void __fastcall BNNEWS_SetNewsChannel(int bIsClassic) {
     if (g_pfnNewsChannelCallback) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2f);
       exit(-1);
     }
 
@@ -117,7 +117,7 @@ BOOL __stdcall BNNEWS_SaveToCache() {
     uint32_t nCount = g_nNewsMaxCacheSize.nCount;
     uint32_t nSaved = nCount - nFirst;
     if (nSaved >= 0x100) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13b);
       exit(-1);
     }
 
@@ -373,7 +373,7 @@ BOOL __fastcall NET_SID_CLIENT_Incoming0x46(char * pBytes, uint32_t nSize) {
     const uint32_t dwNewestNewsTimestamp = *(const uint32_t*)pCursor;
     pCursor += 4;
     if (nEntryCount > 0x100) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
+      Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
       exit(-1);
     }
 

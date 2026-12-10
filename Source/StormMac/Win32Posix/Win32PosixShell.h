@@ -36,7 +36,7 @@ const char* POSIX_GetSystemRelease(void);
 // The fatal signals (SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT) call pfnCrash once, on an
 // alternate stack, with the signal number and the faulting address: where SEH's exception
 // filter and the Mac's Mach exception server stand. Fog's error manager installs it
-// (ERRORMANAGER_InitErrorManager).
+// (InitErrorManager).
 typedef void (*POSIX_CRASHPROC)(int nSignal, void* pFaultAddress);
 void POSIX_SetCrashHandler(POSIX_CRASHPROC pfnCrash);
 // The calling thread's stack, one line per frame (module, address, symbol + offset, without a

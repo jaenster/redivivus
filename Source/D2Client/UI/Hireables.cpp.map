@@ -174,7 +174,7 @@
         "GetAndDrawHirelingName",
         "CONTAINER_InitializeBuffer",
         "GetLocaleString",
-        "STRING_CopyWideString",
+        "strcpy",
         "DrawHirelingName"
       ],
       "usedTypes": [
@@ -210,7 +210,7 @@
       "namespace": "D2Client::UI::Hireables",
       "calledFunctions": [
         "UI_DrawHirelingNameFromString",
-        "UTF8_ConvertToWideChar",
+        "toUnicode",
         "DrawHirelingName"
       ],
       "usedTypes": [
@@ -247,9 +247,9 @@
         "UI_DrawSummonCount",
         "sprintf",
         "memset",
-        "UTF8_ConvertToWideChar",
-        "WSTRING_PutWideCharIntoBuffer",
-        "STRING_GetWideStringLength",
+        "toUnicode",
+        "strncpy",
+        "strlen",
         "DRAW_text0",
         "SetAndReturnLastFont",
         "DRAW_text"
@@ -638,7 +638,7 @@
         "UI_DrawHirelingNameFromUnit",
         "memset",
         "GetName",
-        "WSTRING_PutWideCharIntoBuffer",
+        "strncpy",
         "DrawHirelingName"
       ],
       "usedTypes": [
@@ -930,8 +930,8 @@
         "CONTAINER_InitializeBuffer",
         "GetLocaleString",
         "CMD_GetKeyDescForCommand",
-        "UNICODE_FormatWideString",
-        "AppendToBuffer",
+        "sprintf",
+        "toUnicode",
         "TEXT_TooltipSetAttributes"
       ],
       "usedTypes": [
