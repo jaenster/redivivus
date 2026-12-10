@@ -932,10 +932,9 @@ static D2UnitStrc * __stdcall ForEachCallType2(::SGAMEDATA * pGame, D2MonsterAiP
 
     D2Common::DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pRoom, &ppRoomList, (int*)&nRoomCount);
     for (nRoomIndex = 0; nRoomIndex < nRoomCount; nRoomIndex++) {
-      bIsTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(ppRoomList[nRoomIndex]);
-      D2RoomStrc* pAdjRoom = ppRoomList[nRoomIndex];
-      if (!bIsTown && pAdjRoom->nClientsCount) {
-        for (pOther = pAdjRoom->pUnitList; pOther; pOther = pOther->pRoomNext) {
+      // codegen-chosen: the room re-read from the list and its client count tested against itself
+      if (!D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(ppRoomList[nRoomIndex]) && (ppRoomList[nRoomIndex]->nClientsCount & ppRoomList[nRoomIndex]->nClientsCount)) {
+        for (pOther = ppRoomList[nRoomIndex]->pUnitList; pOther; pOther = pOther->pRoomNext) {
           nCallbackResult = (*pFunc)(pGame, pUnit, pOther, pParams);
           if (nCallbackResult) {
             return nCallbackResult;
@@ -948,13 +947,19 @@ static D2UnitStrc * __stdcall ForEachCallType2(::SGAMEDATA * pGame, D2MonsterAiP
 }
 
 void __fastcall ForEachMinion(D2UnitStrc * nUnitParam, D2MinionForEachCtx * ppCallbackCtx, D2UnitStrc ** pResult) {
-    if (*pResult) {
+    // codegen-chosen: the result slot and the context fields copied into locals
+    D2UnitStrc** ppResult = pResult;
+    if (*ppResult) {
       return;
     }
 
-    D2UnitStrc* pFound = ppCallbackCtx->pfnCallback(ppCallbackCtx->pGame, ppCallbackCtx->pUnit, nUnitParam, ppCallbackCtx->pParams);
+    ::SGAMEDATA* pGame = ppCallbackCtx->pGame;
+    D2UnitStrc* pOwner = ppCallbackCtx->pUnit;
+    fpMonsterAiForEach pfnCallback = ppCallbackCtx->pfnCallback;
+    D2MonsterAiParameterStruct* pParams = ppCallbackCtx->pParams;
+    D2UnitStrc* pFound = pfnCallback(pGame, pOwner, nUnitParam, pParams);
     if (pFound) {
-      *pResult = pFound;
+      *ppResult = pFound;
     }
 }
 

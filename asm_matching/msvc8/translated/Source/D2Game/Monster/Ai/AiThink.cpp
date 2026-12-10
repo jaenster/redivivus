@@ -433,45 +433,36 @@ BOOL __fastcall MonsterNeedsToOpenDoor(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 // AI tick for summoned monsters: verifies the owning unit is still alive and reachable. If owner is dead or not found, clears nOwnerGUID and returns 0. If alive and close (dist &lt; 2 and owner is player), walks toward owner; if distant (&gt;= 0x15) applies combat stat 7 and walks randomly around owner. Returns 1 when the summon moved, 0 otherwise.
 // 1.14d mac: 001a4689
 BOOL __fastcall SUMMON_CheckOwnerAlive(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    BOOL bOwnerDead;
-    int32_t nMonsterId;
+    // codegen-chosen: the AI block re-read through a volatile view of its local, the owner id read volatile once
+    int32_t nOwnerGUID = 0;
     D2AiGeneralStrc* pAi = pAiParam->pMonsterAiGeneral;
-    if (pAi->nOwnerGUID == -1) {
+    nOwnerGUID = *(volatile int32_t*)&pAi->nOwnerGUID;
+    if (nOwnerGUID == -1) {
       return 0;
     }
-    if (!pUnit) {
-      nMonsterId = -1;
-    } else {
-      nMonsterId = UnitGetClass(pUnit);
-    }
-
-    uint32_t bHasOwnerFlag = D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(nMonsterId, 2);
-    if (!bHasOwnerFlag) {
+    if (!D2Common::DATATBLS::MonsterTbls::GetSomeMonsterStatFlag(!pUnit ? -1 : UnitGetClass(pUnit), 2)) {
       pAi->nOwnerGUID = -1;
       return 0;
     }
 
-    D2UnitStrc* pOwner;
-    pOwner = UNIT::SUnit::FindUnitFromTable(pGame, pAi->eOwnerType, pAi->nOwnerGUID);
+    nOwnerGUID = pAi->nOwnerGUID;
+    D2UnitStrc* pOwner = UNIT::SUnit::FindUnitFromTable(pGame, !pAi ? (eD2UnitType)6 : pAi->eOwnerType, nOwnerGUID);
     if (!pOwner) {
-      pAi->nOwnerGUID = -1;
+      (*(D2AiGeneralStrc* volatile*)&pAi)->nOwnerGUID = -1;
+      return 0;
+    }
+    if (UNIT::SUnit::CheckForModeZeroDeath(pOwner)) {
+      (*(D2AiGeneralStrc* volatile*)&pAi)->nOwnerGUID = -1;
       return 0;
     }
 
-    bOwnerDead = UNIT::SUnit::CheckForModeZeroDeath(pOwner);
-    if (bOwnerDead) {
-      pAi->nOwnerGUID = -1;
-      return 0;
-    }
-
-    nMonsterId = AI::GetDistance(pUnit, pOwner);
-    if (nMonsterId <= 1 && pAi->eOwnerType == UNIT_PLAYER) {
-      nMonsterId = WalkTowardsUnitOffset(pGame, pUnit, pOwner, '\x13', 1);
-      if (nMonsterId) {
+    const int32_t nDistance = AI::GetDistance(pUnit, pOwner);
+    if (nDistance <= 1 && (*(D2AiGeneralStrc* volatile*)&pAi)->eOwnerType == UNIT_PLAYER) {
+      if (WalkTowardsUnitOffset(pGame, pUnit, pOwner, '\x13', 1)) {
         return 1;
       }
     } else {
-      if (nMonsterId <= 0x14) {
+      if (nDistance <= 0x14) {
         return 0;
       }
 

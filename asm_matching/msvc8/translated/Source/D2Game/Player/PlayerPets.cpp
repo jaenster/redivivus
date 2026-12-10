@@ -1072,6 +1072,28 @@ void __fastcall SendAllyInfo(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 }
 
+// The body of SERVER_GetUnitPetByTypeId, expanded where the original expands it.
+// codegen-chosen: forced-inline twin of an out-of-line function
+static D2_FORCEINLINE D2UnitStrc * PLAYERPETS_GetFirstPetInline(::SGAMEDATA * pGame, D2UnitStrc * pUnit, ePetType nePetType, int32_t bIncludeDead) {
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+    if (!(pPlayerData && (int)nePetType >= 0 && (int)nePetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize && pPlayerData->pPets)) {
+      return nullptr;
+    }
+
+    D2PetListStrc* pPetList = pPlayerData->pPets->pPetList + nePetType;
+    if (!pPetList) {
+      return nullptr;
+    }
+
+    for (D2PetStrc* pPet = pPetList->pPets; pPet; pPet = pPet->pNext) {
+      if (bIncludeDead || !(pPet->nFlags & 1)) {
+        return UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pPet->nPetGUID);
+      }
+    }
+
+    return nullptr;
+}
+
 // Removes all existing pets that share the same PetType group as the incoming pet type nParam. Iterates every PetType entry; for each whose group field matches and whose index differs from nParam, calls SERVER_GetUnitPetByTypeId and then RemovePetByGuidAndNotify in a loop until no more pets of that type remain. Enforces the "only one pet per group" constraint before a new summon is registered.
 static void __stdcall PLAYERPETS_RemoveConflictingPetsByGroup(ePetType nPetType, ::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER) {
@@ -1092,18 +1114,9 @@ static void __stdcall PLAYERPETS_RemoveConflictingPetsByGroup(ePetType nPetType,
       if (nOtherPetType != nPetType) {
         D2PetTypeTxt* pOtherPetTypeTxt = nOtherPetType >= 0 && nOtherPetType < D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtPetType[nOtherPetType] : nullptr;
         if (pOtherPetTypeTxt && pOtherPetTypeTxt->group == nGroup) {
-          D2UnitStrc* pOtherPet = SERVER_GetUnitPetByTypeId(pGame, pUnit, (ePetType)nOtherPetType, 1);
-          while (pOtherPet) {
-            RemovePetByGuidAndNotify(pGame, pUnit, UnitGetId(pOtherPet), 1);
-            D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-            if (!pPlayerData || nOtherPetType >= D2Common::ITEMS::Items::sgptDataTable->nTxtPetTypeSize || !pPlayerData->pPets) {
-              break;
-            }
-            D2PetListStrc* pPetList = &pPlayerData->pPets->pPetList[nOtherPetType];
-            if (!pPetList || !pPetList->pPets) {
-              break;
-            }
-            pOtherPet = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_MONSTER, pPetList->pPets->nPetGUID);
+          for (D2UnitStrc* pOtherPet = SERVER_GetUnitPetByTypeId(pGame, pUnit, (ePetType)nOtherPetType, 1); pOtherPet; pOtherPet = PLAYERPETS_GetFirstPetInline(pGame, pUnit, (ePetType)nOtherPetType, 1)) {
+            // codegen-chosen: the id read keeps its null guard
+            RemovePetByGuidAndNotify(pGame, pUnit, !pOtherPet ? -1 : UnitGetId(pOtherPet), 1);
           }
         }
       }

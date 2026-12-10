@@ -552,8 +552,10 @@ int32_t __fastcall TASK_DequeueReadyTask(uint32_t nSlotToken, D2TaskNodeStrc * *
       return nResult;
     }
 
-    PD2TaskNodeLink pReadyTask = pQueueSlot->sTaskList.pPrev;
-    if (pReadyTask != &pQueueSlot->sTaskList && pReadyTask) {
+    // codegen-chosen: the list head held in a local
+    PD2TaskNodeLink const pListHead = &pQueueSlot->sTaskList;
+    PD2TaskNodeLink pReadyTask = pListHead->pPrev;
+    if (pReadyTask != pListHead && pReadyTask) {
       D2TaskNodeStrc* pTask = (D2TaskNodeStrc*)((char*)pReadyTask - offsetof(D2TaskNodeStrc, sLink));
       uint32_t nNow = TASK_GetTimestamp();
       nResult = pTask->dwTimestamp - nNow;
@@ -575,8 +577,10 @@ int __fastcall TASK_GetTimeUntilNextTask(uint32_t nQueueSlot) {
       return nTimeDelta;
     }
 
-    PD2TaskNodeLink pFirstTask = pTaskSlot->sTaskList.pPrev;
-    if (pFirstTask != &pTaskSlot->sTaskList && pFirstTask) {
+    // codegen-chosen: the list head held in a local
+    PD2TaskNodeLink const pListHead = &pTaskSlot->sTaskList;
+    PD2TaskNodeLink pFirstTask = pListHead->pPrev;
+    if (pFirstTask != pListHead && pFirstTask) {
       uint32_t nNow = TASK_GetTimestamp();
       nTimeDelta = ((D2TaskNodeStrc*)((char*)pFirstTask - offsetof(D2TaskNodeStrc, sLink)))->dwTimestamp - nNow;
     }

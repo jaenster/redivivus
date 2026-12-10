@@ -324,7 +324,10 @@ void __fastcall PLAYER_CreateStarterItems(::SGAMEDATA * pGame, D2UnitStrc * pUni
         }
 
         BOOL bBadParams;
-        if (!ITEMS::ItemMode::ITEM_TryPlaceInBelt(pGame, pUnit, UnitGetId(pItem), D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem), 1, &bBadParams)) {
+        // codegen-chosen: position and id read into locals first, in this order
+        const int32_t nXPos = D2Common::Units::GetXPosFromDynamicPathUnitInline(pItem);
+        const int32_t nItemId = UnitGetId(pItem);
+        if (!ITEMS::ItemMode::ITEM_TryPlaceInBelt(pGame, pUnit, nItemId, nXPos, 1, &bBadParams)) {
           PLAYER_PlaceItemInInventory(pGame, 1, pUnit, pItem);
         }
       } else if (pCharItem->nBodyLoc) {

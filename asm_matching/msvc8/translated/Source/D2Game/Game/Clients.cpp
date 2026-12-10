@@ -1942,36 +1942,43 @@ void __fastcall CLIENTS_FillCharacterPreviewInfo(D2ClientStrc * pClient, uint8_t
     }
 }
 
+#if defined(_M_IX86)
+// fpLeaveGame with the experience as the one 64-bit argument it is (two stack slots on x86).
+typedef void (__fastcall *LeaveGameWithExperienceFn)(uint32_t *, int, int, int, int64_t, int, void *, void *, int, int, int, void *, int, int, int, int, int, int, void *);
+#endif
+
 // Removes client from game and cleans up all resources. Optionally saves player (bSavePlayer), removes from hash tables (by ID and name), broadcasts 0x5A PlayerLeave event, frees player unit and pets, notifies quests, frees memory pools. Called on disconnect, timeout, or kick.
 // @sourcefile .\GAME\Clients.cpp
 // 1.14d mac: 001a8e10
 void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t bSavePlayer) {
+    // codegen-chosen: the client id carried as a pointer-sized handle, as the original's parameter
+    void* hClientId = (void*)(uintptr_t)nClientId;
     if (!pGame) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x49f);
       exit(-1);
     }
 
-    D2ClientStrc* pClient = SERVER_GetClientFromGmeByClientId(pGame, nClientId);
+    D2ClientStrc* pClient = SERVER_GetClientFromGmeByClientId(pGame, (int)(intptr_t)hClientId);
     if (pClient) {
       CLIENTS_FillCharacterPreviewInfo(pClient, (uint8_t*)&pClient->nStartSkill);
     }
     if (bSavePlayer == 1) {
-      Server::SavePlayerOnCleanUp(SERVER_GetClientFromGmeByClientId(pGame, nClientId), pGame);
+      Server::SavePlayerOnCleanUp(SERVER_GetClientFromGmeByClientId(pGame, (int)(intptr_t)hClientId), pGame);
     }
 
     char szCharName[16];
     szCharName[0] = '\0';
-    const int nIdBucket = nClientId & 0xff;
+    const int nIdBucket = (int)(intptr_t)hClientId & 0xff;
     if (gQServerClientTablesInitialized) {
       EnterCriticalSection(&gQServerClientByIdCs);
       D2ClientStrc* pBucketClient = QServerClientBucketById[nIdBucket];
       if (pBucketClient) {
-        if (pBucketClient->nClientNo == nClientId) {
+        if (pBucketClient->nClientNo == (int)(intptr_t)hClientId) {
           strcpy(szCharName, pBucketClient->szCharName);
           QServerClientBucketById[nIdBucket] = pBucketClient->pServerNext;
         } else {
           D2ClientStrc* pPrevious = QServerClientBucketById[nIdBucket];
-          while (pPrevious->pServerNext->nClientNo != nClientId) {
+          while (pPrevious->pServerNext->nClientNo != (int)(intptr_t)hClientId) {
             pPrevious = pPrevious->pServerNext;
           }
           if (!pPrevious->pServerNext) {
@@ -1988,11 +1995,11 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
     pClient = nullptr;
     D2ClientStrc* pCurrent = pGame->pClient;
     if (pCurrent) {
-      if (pCurrent->nClientNo == nClientId) {
+      if (pCurrent->nClientNo == (int)(intptr_t)hClientId) {
         pClient = pCurrent;
         pGame->pClient = pCurrent->pNext;
       } else {
-        while (pCurrent->pNext && pCurrent->pNext->nClientNo != nClientId) {
+        while (pCurrent->pNext && pCurrent->pNext->nClientNo != (int)(intptr_t)hClientId) {
           pCurrent = pCurrent->pNext;
         }
         if (pCurrent->pNext) {
@@ -2045,7 +2052,8 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
       PLAYER::PlayerTrade::PLRTRADE_AbortTrade(pGame, pUnit);
       D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
       if (pRoom) {
-        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, UnitGetType(pUnit), UnitGetId(pUnit));
+        // codegen-chosen: the unit's type and id through their null-guarded reads
+        D2Common::DUNGEON::Dungeon::AllocDrlgDelete(pRoom, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? (uint32_t)-1 : UnitGetId(pUnit));
       }
 
       UNIT::SUnit::FreeServerUnit(pClient->pGame, pUnit);
@@ -2057,7 +2065,12 @@ void __fastcall CleanUpClient(::SGAMEDATA * pGame, uint32_t nClientId, int32_t b
           exit(-1);
         }
         if (BattleNetServerService->fpLeaveGame) {
+#if defined(_M_IX86)
+          // codegen-chosen: the experience passed as one 64-bit argument (x86 only: the same two stack slots)
+          ((LeaveGameWithExperienceFn)BattleNetServerService->fpLeaveGame)(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, nExperience, (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+#else
           BattleNetServerService->fpLeaveGame(&pClient->pRealm, (int)pGame->nServerToken, nClassId, nLevel, (int)nExperience, (int)(nExperience >> 32), (int)pClient->nCharacterStatus, pClient->szCharName, (uint8_t*)&pClient->nStartSkill, pClient->dwSave, 0, 0, pClient->szAccName, pClient->dwPlayerData, 0, 0, 0, 0, 0, (uint8_t*)&pClient->ftFileTime);
+#endif
         }
       }
     } else if (BattleNetServerService) {

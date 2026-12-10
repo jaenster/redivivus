@@ -237,17 +237,19 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 
 namespace D2Glide { namespace Renderer { namespace Glide {
 
-int32_t __fastcall RENDERER_GLIDE_InitDebugFont(FxU32 dwTexMemStart, int32_t nTexMemAlignment) {
-    const uint32_t nSizeMask = nTexMemAlignment - 1;
-    int nTexStride = 0x80;
-    if (nSizeMask & 0x80) {
-      nTexStride = (nSizeMask | 0x80) + 1;
+// Rounds a texture-memory address up to the next multiple of nAlignment (a power of two).
+// codegen-chosen: one forced-inline helper for both roundings keeps the original register split
+static D2_FORCEINLINE uint32_t RENDERER_GLIDE_AlignTexAddress(uint32_t dwAddress, int32_t nAlignment) {
+    if (dwAddress & (nAlignment - 1)) {
+      dwAddress = (dwAddress | (nAlignment - 1)) + 1;
     }
+    return dwAddress;
+}
 
+int32_t __fastcall RENDERER_GLIDE_InitDebugFont(FxU32 dwTexMemStart, int32_t nTexMemAlignment) {
+    const int nTexStride = (int)RENDERER_GLIDE_AlignTexAddress(0x80, nTexMemAlignment);
     const int nTotalSize = nTexStride * 0x60;
-    if (dwTexMemStart & nSizeMask) {
-      dwTexMemStart = (nSizeMask | dwTexMemStart) + 1;
-    }
+    dwTexMemStart = RENDERER_GLIDE_AlignTexAddress(dwTexMemStart, nTexMemAlignment);
 
     void* pTexBuf = D2_ALLOC_AT(DEBUG_GLYPH_WIDTH * DEBUG_GLYPH_HEIGHT, ".\\Src\\glDebugFont.cpp", 0x62);
     gTexInfoDebugFontGlide.data = pTexBuf;

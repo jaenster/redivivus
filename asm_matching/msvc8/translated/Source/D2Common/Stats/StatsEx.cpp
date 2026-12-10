@@ -53,8 +53,8 @@ namespace D2Common { namespace Stats { namespace StatsEx {
 // Binary search for a stat entry by ID in a sorted stat array. Takes stat ID in EDI and pointer to stat array descriptor in EAX. Returns index on success, -1 if not found.
 static inline long STATLIST_BinarySearchStatById(int32_t nStatKey, D2StatInfoStrc * pStatInfo) {
     const D2StatStrc* pEntries = pStatInfo->pStatInfo;
-    int nHi = pStatInfo->wStatCount;
     int nLo = 0;
+    int nHi = pStatInfo->wStatCount;
     while (nLo < nHi) {
       int nMid = nLo + (nHi - nLo) / 2;
       int32_t nEntryKey = pEntries[nMid].uKey.nPackedStatId;
@@ -2106,7 +2106,8 @@ void __stdcall STATLIST_RemoveAllStats(D2StatListExStrc * pStatList) {
     }
 
     while (pStatList->sStatList.sBaseStats.wStatCount > 0) {
-      STATLIST_SetStatValue(pStatList, (eD2UnitStat)pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wStatIndex, 0, pStatList->sStatList.sBaseStats.pStatInfo->uKey.sKey.wSubIndex);
+      D2StatInfoStrc* pBaseStats = &pStatList->sStatList.sBaseStats;
+      STATLIST_SetStatValue(pStatList, (eD2UnitStat)pBaseStats->pStatInfo->uKey.sKey.wStatIndex, 0, pBaseStats->pStatInfo->uKey.sKey.wSubIndex);
     }
 }
 

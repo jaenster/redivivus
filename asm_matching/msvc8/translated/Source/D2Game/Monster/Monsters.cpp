@@ -1002,16 +1002,17 @@ static int32_t __stdcall MONUMOD_RollRandomModifier(::SGAMEDATA * pGame, D2UnitS
 // Rolls and assigns unique-modifier (UMod) enchantments to a newly spawned monster. If bResult is set, first rolls against the champion threshold (MonUMod.txt constants row 0) to potentially make the monster a champion instead; if champion, calls MONSTER_SelectChampionMod and returns. Otherwise rolls 1+difficulty extra UMod slots, calls MONUMOD_RollRandomModifier up to that count (avoiding already-assigned mods via a local dedup table), and appends each selected UMod ID to pUnitDataMonster->MonUModList. Guards against stack overflow via security cookie.
 // [override: patch]
 // 1.14d mac: 001e3a71
-void __fastcall MONSTER_RollAndAssignUMods(D2UnitStrc * pThis, int, ::SGAMEDATA * pGame, BOOL bResult) {
+// codegen-chosen: file-local with pGame first; the compiler then passes pUnit in ECX, as the original does
+static void __stdcall MONSTER_RollAndAssignUMods(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOOL bResult) {
     uint8_t aUsedUmodTable[256];
     if (!pGame || pGame->nDifficulty >= 3) {
       return;
     }
-    if (D2Common::Units::GetTypeInline(pThis) != UNIT_MONSTER) {
+    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
 
-    D2UnitDataMonsterStrc* pMonsterData = pThis->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
     if (!pMonsterData) {
       return;
     }
@@ -1026,7 +1027,7 @@ void __fastcall MONSTER_RollAndAssignUMods(D2UnitStrc * pThis, int, ::SGAMEDATA 
       return;
     }
 
-    D2SeedStrc* pSeed = &pThis->sSeed;
+    D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pSeed) {
       return;
     }
@@ -1044,8 +1045,8 @@ void __fastcall MONSTER_RollAndAssignUMods(D2UnitStrc * pThis, int, ::SGAMEDATA 
         }
       }
       if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < nChance) {
-        MONSTER_SetMonsterDataFlags(pThis, 4, 1);
-        MONSTER_AddEnchantmentToList((uint8_t)MONSTER_SelectChampionMod(pThis, pGame), pThis);
+        MONSTER_SetMonsterDataFlags(pUnit, 4, 1);
+        MONSTER_AddEnchantmentToList((uint8_t)MONSTER_SelectChampionMod(pUnit, pGame), pUnit);
         return;
       }
     }
@@ -1063,7 +1064,7 @@ void __fastcall MONSTER_RollAndAssignUMods(D2UnitStrc * pThis, int, ::SGAMEDATA 
 
     pUModList += nActiveUMods;
     while (nNumRolls) {
-      const int nUMod = MONUMOD_RollRandomModifier(pGame, pThis, aUsedUmodTable);
+      const int nUMod = MONUMOD_RollRandomModifier(pGame, pUnit, aUsedUmodTable);
       if (!nUMod) {
         break;
       }
@@ -3298,7 +3299,7 @@ D2UnitStrc * __fastcall SpawnUniquePack(::SGAMEDATA * pGame, D2RoomStrc * pRoom,
       return nullptr;
     }
 
-    vc8_thiscall(MONSTER_RollAndAssignUMods)(pUnit, pGame, bMostOfTimesTrue);
+    MONSTER_RollAndAssignUMods(pGame, pUnit, bMostOfTimesTrue);
     UMOD_ApplyEnchantmentsToMonster(pGame, pCoordList, pUnit, 1, 3, 6);
     return pUnit;
 }
@@ -3542,7 +3543,7 @@ void __fastcall MONSTER_PromoteToUnique(::SGAMEDATA * pGame, D2UnitStrc * pUnit)
     }
 
     SetUniqueMonsterType(pGame, pUnit);
-    vc8_thiscall(MONSTER_RollAndAssignUMods)(pUnit, pGame, 1);
+    MONSTER_RollAndAssignUMods(pGame, pUnit, 1);
     D2Common::Units::UNITS_GetRoom(pUnit);
     UMOD_ApplyEnchantmentsToMonster(pGame, nullptr, pUnit, 0, 0, 0);
     pUnit->eUnitFlags |= UNITFLAG_SUMMONER;

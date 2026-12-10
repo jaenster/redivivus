@@ -324,21 +324,34 @@ void __fastcall MONSTER_InitLevelDifficultyScaling(::SGAMEDATA * pGame, D2Monste
     pMonsterLevelData->nDifficulty = (uint32_t)pGame->nDifficulty;
 }
 
+// The monster's component bytes, or null for a missing unit, a non-monster or no monster data.
+// codegen-chosen: forced-inline getter with its own null-unit test
+static D2_FORCEINLINE uint8_t * MonsterComponentsOrNull(D2UnitStrc * pUnit) {
+    if (!pUnit || UnitGetType(pUnit) != UNIT_MONSTER) {
+      return nullptr;
+    }
+    D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+    if (!pMonsterData) {
+      return nullptr;
+    }
+    return pMonsterData->Components;
+}
+
 // Randomises the 16 visual component slots of a monster unit. Two paths: if pMonRegionField is 0 or its byte[3] is 0, iterates all 16 component indices via GetComponentsData and seeds each slot by RNG (power-of-two fast-path uses bitmask; otherwise modulo). Writes results into pUnitData->szCharName+4. If pMonRegionField has a count in byte[3], uses RANDOM_RandomNumberSelector to pick one appearance entry from the pMonRegionField table and writes it into pUnitData->sSeed/nPlayerGUID/nModSeed fields. No-ops on null unit or non-monster.
 // 1.14d mac: 001d7ef2
 void __fastcall MONSTER_RollComponentAppearance(D2MonsterRegionFieldStrc * pMonRegionField, D2UnitStrc * pUnit) {
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
+    if ((!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) != UNIT_MONSTER) {
       return;
     }
 
     if (pMonRegionField && pMonRegionField->pad > 0) {
       D2MonsterRegionFieldSubStrc* pVariant = &pMonRegionField->aArray[D2Common::Seed::RANDOM_RandomNumberSelector(&pUnit->sSeed, (uint32_t)pMonRegionField->pad)];
-      D2MonsterRegionFieldSubStrc* pComponents = (D2MonsterRegionFieldSubStrc*)(UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->Components : nullptr);
+      D2MonsterRegionFieldSubStrc* pComponents = (D2MonsterRegionFieldSubStrc*)MonsterComponentsOrNull(pUnit);
       if (pComponents) {
         *pComponents = *pVariant;
       }
     } else {
-      uint8_t* pComponents = UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster ? pUnit->pUnitData.pUnitDataMonster->Components : nullptr;
+      uint8_t* pComponents = MonsterComponentsOrNull(pUnit);
       int32_t nComponent = 0;
       int32_t nCount = 16;
       do {

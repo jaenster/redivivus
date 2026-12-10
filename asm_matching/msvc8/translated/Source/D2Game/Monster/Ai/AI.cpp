@@ -4331,6 +4331,8 @@ void __fastcall AITHINK_Fn1_FrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     const int32_t bEngagedInCombat = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
+    // codegen-chosen: the seed address in a local, the emerge cast of state 0 a copy placed after state 1
+    D2SeedStrc* pSeed = &pUnit->sSeed;
     if (!pAiGeneral->nArgs[2]) {
       if (pMonStats->aSkill[0] >= 0 && nTargetDistance > 12) {
         SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (eD2Skills)pMonStats->aSkill[0], pAiParam->pTarget, 0, 0);
@@ -4341,9 +4343,7 @@ void __fastcall AITHINK_Fn1_FrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       }
 
       if (pMonStats->aSkill[1] >= 0 && AI_Monster_ShrinkCollisionSize(pGame, pUnit)) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (eD2Skills)pMonStats->aSkill[1], pUnit, 0, 0);
-        pAiGeneral->nArgs[2] = 2;
-        return;
+        goto emerge_from_state0;
       }
 
       if (!D2Common::Collision::CheckCollision_BlockPlayerMissile(D2Common::Units::UNITS_GetRoom(pUnit), D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit), D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit), PLAYER_COLLISION_WW)) {
@@ -4372,6 +4372,11 @@ void __fastcall AITHINK_Fn1_FrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       ++pAiGeneral->nArgs[1];
       pAiGeneral->nArgs[2] = 1;
       return;
+
+    emerge_from_state0:
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (eD2Skills)pMonStats->aSkill[1], pUnit, 0, 0);
+      pAiGeneral->nArgs[2] = 2;
+      return;
     }
 
     if (!pTarget) {
@@ -4380,43 +4385,41 @@ void __fastcall AITHINK_Fn1_FrogDemon(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
     }
 
     if (bEngagedInCombat) {
-      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[1][pGame->nDifficulty]) {
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[1][pGame->nDifficulty]) {
         AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
         return;
       }
 
-      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[0][pGame->nDifficulty]) {
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[0][pGame->nDifficulty]) {
         AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack1, pTarget);
         return;
       }
 
-      const uint8_t nDifficulty = pGame->nDifficulty;
-      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[2][nDifficulty]) {
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[2][pGame->nDifficulty]) {
         SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 3, 0);
         return;
       }
 
-      RestartAiThink(pGame, pUnit, pMonStats->aip[6][nDifficulty]);
+      RestartAiThink(pGame, pUnit, pMonStats->aip[6][pGame->nDifficulty]);
       return;
     }
 
     if (nTargetDistance < pMonStats->aip[5][pGame->nDifficulty]) {
-      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[4][pGame->nDifficulty]) {
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[4][pGame->nDifficulty]) {
         AI_ChangeModeAndTargetUnit(pGame, pUnit, eD2MonsterAnimMode_ns::Attack2, pTarget);
         return;
       }
 
-      const uint8_t nDifficulty = pGame->nDifficulty;
-      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[3][nDifficulty]) {
+      if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
         SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 4, 0);
         return;
       }
 
-      RestartAiThink(pGame, pUnit, pMonStats->aip[6][nDifficulty]);
+      RestartAiThink(pGame, pUnit, pMonStats->aip[6][pGame->nDifficulty]);
       return;
     }
 
-    if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
+    if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < pMonStats->aip[3][pGame->nDifficulty]) {
       SetCombatStateAndApproachTarget(pGame, pUnit, pTarget, 3, 0);
       return;
     }
