@@ -86,8 +86,8 @@ export type RecordDb = {
 };
 
 // The directories the Windows and the modern Mac builds both leave off the include path, and
-// TelnetD and D2VideoTest, opt-in programs of their own that are no part of the game.
-export const EXCLUDED_HEADERS = /^Source\/(D2OpenGL|MacSpecific|StormMac|D2Rave|D2Uni|D2Server|TelnetD|D2VideoTest)\//;
+// TelnetD, D2VideoTest and Launcher, opt-in programs of their own that are no part of the game.
+export const EXCLUDED_HEADERS = /^Source\/(D2OpenGL|MacSpecific|StormMac|D2Rave|D2Uni|D2Server|TelnetD|D2VideoTest|Launcher)\//;
 
 // --- tokens ----------------------------------------------------------------------------------------------
 

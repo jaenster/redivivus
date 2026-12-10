@@ -87,6 +87,10 @@ option(REDIVIVUS_MODS
     "Mods: the mod runtime (Redivivus/Lua, on LuaJIT from 3rdparty/luajit) built, every unit compiled with D2_FEATURE_MODS=1." OFF)
 option(REDIVIVUS_TELNETD
     "Build TelnetD.dll, the 1.07 beta telnet console (Source/TelnetD), linked with the tree's Storm. Not part of the 1.14d build." OFF)
+option(REDIVIVUS_LAUNCHER
+    "Build Diablo II.exe, the launcher that starts Game.exe (Source/Launcher), reconstructed from the LoD 1.07 build. A standalone program; nothing of the game build changes." OFF)
+set(REDIVIVUS_LAUNCHER_ICON "" CACHE FILEPATH
+    "An .ico file to give the rebuilt Diablo II.exe as icon group 101 (the original's icon is not in the tree). Empty: no icon.")
 option(REDIVIVUS_TOOLS
     "Also build Blizzard's MPQ tools (tools/MoPaq: the Mopaq-API library, mopaq, modump, mocheck, moextract, mounpaq, mpqcmp, mpqcrc) Signature (tools/Signature) and the Diablo II installer INSTALL.EXE and uninstaller DIIUnin.exe (tools/DiabInst), linked against the tree's own 1.14d Storm. Nothing of the game build changes either way." OFF)
 if(REDIVIVUS_MODS AND D2_ARCH_X64)
@@ -148,6 +152,8 @@ foreach(list D2_SOURCES D2_HEADERS)
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/TelnetD/")
     # D2VideoTest (the 1.13d video test, D2VidTst.exe) is its own executable below.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/D2VideoTest/")
+    # Launcher (Diablo II.exe, the stub that starts Game.exe) is its own executable below.
+    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Source/Launcher/")
     # The dedicated-server host (Redivivus/Server) is its own executable below.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Server/")
     # Our own tools (Redivivus/tools: scripts, and the difftest host with its trampoline,
@@ -512,6 +518,31 @@ if(D2VIDEOTEST_SOURCES AND WIN32 AND REDIVIVUS_MODULE_LIBRARIES AND NOT MSVC
         kernel32 user32 gdi32 advapi32 shell32 ole32 winmm ws2_32 version imagehlp psapi
         dbghelp crypt32 wintrust ddraw)
     target_link_options(d2videotest PRIVATE -static -static-libgcc -static-libstdc++)
+endif()
+
+# ---------------------------------------------------------------------------
+# Launcher: Diablo II.exe (Source/Launcher), the stub that starts Game.exe and waits for it,
+# reconstructed from the LoD 1.07 build. A program of its own on the plain Win32 API and the
+# C runtime; it links nothing of the tree. Built only with -DREDIVIVUS_LAUNCHER=ON:
+#   cmake --build build --target launcher
+# ---------------------------------------------------------------------------
+if(REDIVIVUS_LAUNCHER)
+    if(NOT WIN32 OR MSVC OR D2_ARCH_X64)
+        message(FATAL_ERROR "REDIVIVUS_LAUNCHER needs the 32-bit mingw build (cmake/mingw-i686.cmake).")
+    endif()
+    enable_language(RC)
+    add_executable(launcher WIN32
+        "${D2_ROOT}/Source/Launcher/Launcher.cpp"
+        "${D2_ROOT}/Source/Launcher/Launcher.rc")
+    set_target_properties(launcher PROPERTIES OUTPUT_NAME "Diablo II")
+    target_compile_features(launcher PRIVATE cxx_std_17)
+    target_compile_options(launcher PRIVATE
+        "$<$<COMPILE_LANGUAGE:CXX>:-Wall;-Wextra;-Wpedantic;-Werror>")
+    if(REDIVIVUS_LAUNCHER_ICON)
+        target_compile_definitions(launcher PRIVATE "LAUNCHER_ICON=\"${REDIVIVUS_LAUNCHER_ICON}\"")
+    endif()
+    target_link_libraries(launcher PRIVATE kernel32 user32)
+    target_link_options(launcher PRIVATE -static -static-libgcc -static-libstdc++)
 endif()
 
 # ---------------------------------------------------------------------------
