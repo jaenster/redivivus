@@ -254,7 +254,8 @@ static inline uint32_t SBIG_ExtractLowPart(uint64_t * pnAccum) {
     return nLow;
 }
 // The same for a borrow: the remaining high part is sign-extended.
-// 00420f00 is the out-of-line copy, with no callers; BigBuffer_Sub_Ui and BigBuffer_Sub expand it.
+// 00420f00 is the out-of-line copy, with no callers; BigBuffer_Sub_Ui expands it (BigBuffer_Sub its
+// reference-taking twin SBigSubLowPart).
 static inline uint32_t SBIG_ExtractLowPartSigned(uint64_t * pnAccum) {
     uint32_t nLow = (uint32_t)*pnAccum;
     *pnAccum >>= 32;
@@ -1765,60 +1766,102 @@ static void __stdcall BigBuffer_Sub_Ui(BigBuffer * pResult, BigBuffer * pSrc, ui
     pResult->nCount = nEnd;
 }
 
+// BigBuffer as Sub sees it: the digit array {alloc, count, data, chunk} with the count a one-field
+// struct, then the start offset, and the container members inline.
+// codegen-chosen: a view of BigBuffer with the count in a one-field struct, the borrow loop
+// written through the container's inline members
+struct SBigSubCount {
+    uint32_t n;
+};
+
+struct SBigSubDigits {
+    uint32_t nCapacity;
+    SBigSubCount tCount;
+    uint32_t * pData;
+    uint32_t nGrowStep;
+
+    static uint32_t __stdcall RoundToChunk(uint32_t nValue, uint32_t nChunk) {
+        uint32_t nRemainder = nValue % nChunk;
+        if (nRemainder) {
+          nValue += nChunk - nRemainder;
+        }
+        return nValue;
+    }
+    void Reserve(uint32_t nCount, BOOL bRound) {
+        nCount += tCount.n;
+        if (nCount > nCapacity) {
+          if (bRound) {
+            uint32_t nChunk = nGrowStep;
+            if (!nChunk) {
+              nChunk = ((TSGrowableArray<uint32_t>*)this)->CalcChunkSize(nCount);
+            }
+            nCount = RoundToChunk(nCount, nChunk);
+          }
+          TSFixedArray_Ui_ReallocData((BigBuffer*)this, nCount);
+        }
+    }
+    void SetCount(uint32_t nCount) {
+        if (nCount > tCount.n) {
+          Reserve(nCount - tCount.n, TRUE);
+        }
+        tCount.n = nCount;
+    }
+    void GrowToFit(uint32_t nIndex, BOOL bZero) {
+        if (nIndex < tCount.n) {
+          return;
+        }
+        Reserve(nIndex - tCount.n + 1, TRUE);
+        if (bZero) {
+          SMem::SMemZero(&pData[tCount.n], (nIndex - tCount.n + 1) * sizeof(uint32_t));
+        }
+        tCount.n = nIndex + 1;
+    }
+};
+
+struct SBigSubNum {
+    SBigSubDigits tDigits;
+    uint32_t nStart;
+
+    BOOL IsUsed(uint32_t nIndex) const {
+        const SBigSubCount tCount = tDigits.tCount;
+        return nIndex + nStart < tCount.n;
+    }
+    uint32_t operator[](uint32_t nIndex) const {
+        return nIndex + nStart < tDigits.tCount.n ? tDigits.pData[nStart + nIndex] : 0;
+    }
+    D2_FORCEINLINE uint32_t & operator[](uint32_t nIndex) {
+        tDigits.GrowToFit(nStart + nIndex, TRUE);
+        return tDigits.pData[nStart + nIndex];
+    }
+    void SetCount(uint32_t nCount) {
+        tDigits.SetCount(nStart + nCount);
+    }
+};
+
+// The low limb of a borrow accumulator, the remaining high part sign-extended.
+static inline uint32_t SBigSubLowPart(uint64_t & nBorrow) {
+    uint32_t nLow = (uint32_t)nBorrow;
+    nBorrow >>= 32;
+    if (nBorrow >= 0x80000000) {
+      nBorrow |= 0xFFFFFFFF00000000ULL;
+    }
+    return nLow;
+}
+
 // @renamed-from SBIG_Sub (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .Sub__FR9BigBufferRC9BigBufferRC9BigBuffer @1009bd70 -- sole target of SBigSub's forwarder; also called by .Div, .InvMod and .FindPrime.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBuffer_Sub(BigBuffer * pResult, BigBuffer * pLhs, BigBuffer * pRhs) {
-    uint32_t dwLhsWord;
-    uint32_t nChunkSize;
-    uint32_t nAlignedCount;
-    uint32_t dwResultWord;
-    uint32_t dwRhsWord;
-    int i;
+    SBigSubNum & tResult = *(SBigSubNum*)pResult;
+    const SBigSubNum & tLhs = *(const SBigSubNum*)pLhs;
+    const SBigSubNum & tRhs = *(const SBigSubNum*)pRhs;
     uint64_t nBorrow = 0;
-    for (i = 0; pLhs->nStartWord + i < pLhs->nCount || pRhs->nStartWord + i < pRhs->nCount; i++) {
-      dwLhsWord = pLhs->nStartWord + i;
-      if (dwLhsWord < pLhs->nCount) {
-        dwLhsWord = pLhs->pData[dwLhsWord];
-      } else {
-        dwLhsWord = 0;
-      }
-
-      dwRhsWord = pRhs->nStartWord + i;
-      if (dwRhsWord < pRhs->nCount) {
-        dwRhsWord = pRhs->pData[dwRhsWord];
-      } else {
-        dwRhsWord = 0;
-      }
-
-      nBorrow += (uint64_t)dwLhsWord - dwRhsWord;
-      dwResultWord = SBIG_ExtractLowPartSigned(&nBorrow);
-
-      dwLhsWord = pResult->nStartWord + i;
-      if (dwLhsWord >= pResult->nCount) {
-        dwRhsWord = dwLhsWord + 1;
-        if (dwRhsWord > pResult->nCapacity) {
-          nChunkSize = pResult->nGrowStep;
-          if (!nChunkSize) {
-            nChunkSize = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(dwRhsWord);
-          }
-
-          nAlignedCount = dwRhsWord;
-          if (dwRhsWord % nChunkSize) {
-            nAlignedCount = nChunkSize - dwRhsWord % nChunkSize + dwRhsWord;
-          }
-
-          TSFixedArray_Ui_ReallocData(pResult, nAlignedCount);
-        }
-
-        SMem::SMemZero(pResult->pData + pResult->nCount, (dwLhsWord + 1 - pResult->nCount) * sizeof(*pResult->pData));
-        pResult->nCount = dwRhsWord;
-      }
-
-      pResult->pData[pResult->nStartWord + i] = dwResultWord;
+    uint32_t i = 0;
+    for (; tLhs.IsUsed(i) || tRhs.IsUsed(i); i++) {
+      nBorrow += (uint64_t)tLhs[i] - tRhs[i];
+      tResult[i] = SBigSubLowPart(nBorrow);
     }
-
-    BigBuffer_SetCount(pResult, i);
+    tResult.SetCount(i);
 }
 
 // @renamed-from SBIG_BitwiseXor (2026-08-28, Storm PowerPC oracle pass 4)
