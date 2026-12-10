@@ -97,6 +97,16 @@ cmake -S . -B build-telnetd -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cma
 cmake --build build-telnetd --target TelnetD
 ```
 
+`-DREDIVIVUS_LAUNCHER=ON` adds `Diablo II.exe`, the stub that starts `Game.exe` and waits
+for it, reconstructed from the LoD 1.07 build (`Source/Launcher`, see its README). It links
+nothing of the tree, only the C runtime, kernel32 and user32. It is off by default and does
+not change `d2.exe`:
+
+```sh
+cmake -S . -B build-launcher -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_LAUNCHER=ON
+cmake --build build-launcher --target launcher
+```
+
 `-DREDIVIVUS_TOOLS=ON` adds Blizzard's MPQ tools (`tools/MoPaq`: the Mopaq-API library and
 `mopaq`, `modump`, `mocheck`, `moextract`, `mounpaq`, `mpqcmp`, `mpqcrc`) and `Signature`
 (`tools/Signature`) and the Diablo II 1.00 installer and uninstaller (`tools/DiabInst`: `diabinst`

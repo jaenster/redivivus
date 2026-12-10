@@ -11,6 +11,7 @@ source paths show where the binaries record them (for example `D2Game/Quests/`, 
 |`Source/StormMac/`|Storm's Mac layer, built only for the Mac comparison (`cmake/mac.cmake`)|
 |`Source/TelnetD/`|the 1.07 beta telnet console DLL, reconstructed by hand, built with `-DREDIVIVUS_TELNETD=ON` (`Source/TelnetD/README.md`)|
 |`Source/D2VideoTest/`|the 1.13d video test (`D2VidTst.exe`), reconstructed by hand, its own opt-in target `d2videotest`|
+|`Source/Launcher/`|`Diablo II.exe`, the stub that starts `Game.exe`, reconstructed by hand from the LoD 1.07 build, built with `-DREDIVIVUS_LAUNCHER=ON` (`Source/Launcher/README.md`)|
 |`Source/D2Headers/`|the shared headers `d2_platform.h` and `d2_enums.h`|
 |`Source/globals/`|the game's global data, generated|
 |`3rdparty/crashy/`|the crash-report library, generated|
