@@ -40,7 +40,7 @@ D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollStaffModSkills", ::D2Game::SKILL
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.STAFFMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_STAFFMOD_RollStaffModSkills, "vwnnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.StaffMod", ::D2Game::SKILLS::Items::d2lua_ov_StaffMod, "vwp");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixLegacy", ::D2Game::SKILLS::Items::d2lua_ov_ITEMMOD_RollMagicAffixLegacy, "nwnnnnn");
-D2LUA_OV_CHECK("D2Game.SKILLS.Items.HasSufixOrPrefix", ::D2Game::SKILLS::Items::d2lua_ov_HasSufixOrPrefix, "nnw");
+D2LUA_OV_CHECK("D2Game.SKILLS.Items.HasSufixOrPrefix", ::D2Game::SKILLS::Items::d2lua_ov_HasSufixOrPrefix, "nwn");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffix", ::D2Game::SKILLS::Items::d2lua_ov_ITEMMOD_RollMagicAffix, "nwnnnnnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_ITEMMOD_RollMagicAffixVersioned, "nwnnnnn");
 D2LUA_OV_CHECK("D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersionedEx", ::D2Game::SKILLS::Items::d2lua_ov_ITEMMOD_RollMagicAffixVersionedEx, "nwnnnnnn");
@@ -69,7 +69,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::SKILLS::Items::d2lua_ovid_STAFFMOD_RollStaffModSkills, "D2Game.SKILLS.Items.STAFFMOD_RollStaffModSkills", ::D2Game::SKILLS::Items::d2lua_ov_STAFFMOD_RollStaffModSkills, 2, "vwnnn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::SKILLS::Items::d2lua_ovid_StaffMod, "D2Game.SKILLS.Items.StaffMod", ::D2Game::SKILLS::Items::d2lua_ov_StaffMod, 2, "vwp", "D2UnitStrc|D2ItemGenContextStrc"),
     D2LUA_OV(::D2Game::SKILLS::Items::d2lua_ovid_ITEMMOD_RollMagicAffixLegacy, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixLegacy", ::D2Game::SKILLS::Items::d2lua_ov_ITEMMOD_RollMagicAffixLegacy, 2, "nwnnnnn", "D2UnitStrc"),
-    D2LUA_OV(::D2Game::SKILLS::Items::d2lua_ovid_HasSufixOrPrefix, "D2Game.SKILLS.Items.HasSufixOrPrefix", ::D2Game::SKILLS::Items::d2lua_ov_HasSufixOrPrefix, 2, "nnw", "D2UnitStrc"),
+    D2LUA_OV(::D2Game::SKILLS::Items::d2lua_ovid_HasSufixOrPrefix, "D2Game.SKILLS.Items.HasSufixOrPrefix", ::D2Game::SKILLS::Items::d2lua_ov_HasSufixOrPrefix, 2, "nwn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::SKILLS::Items::d2lua_ovid_ITEMMOD_RollMagicAffix, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffix", ::D2Game::SKILLS::Items::d2lua_ov_ITEMMOD_RollMagicAffix, 2, "nwnnnnnn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::SKILLS::Items::d2lua_ovid_ITEMMOD_RollMagicAffixVersioned, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersioned", ::D2Game::SKILLS::Items::d2lua_ov_ITEMMOD_RollMagicAffixVersioned, 2, "nwnnnnn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::SKILLS::Items::d2lua_ovid_ITEMMOD_RollMagicAffixVersionedEx, "D2Game.SKILLS.Items.ITEMMOD_RollMagicAffixVersionedEx", ::D2Game::SKILLS::Items::d2lua_ov_ITEMMOD_RollMagicAffixVersionedEx, 2, "nwnnnnnn", "D2UnitStrc"),

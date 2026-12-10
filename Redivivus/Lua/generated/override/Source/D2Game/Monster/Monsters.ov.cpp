@@ -151,7 +151,7 @@ D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyFanatic", ::D2Game::Monsters::
 D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyPossessed", ::D2Game::Monsters::Umod::d2lua_ov_MONUMOD_ApplyPossessed, "vwnn");
 D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_ApplyBerserk", ::D2Game::Monsters::Umod::d2lua_ov_MONUMOD_ApplyBerserk, "vwnn");
 D2LUA_OV_CHECK("D2Game.Monsters.Umod.MONUMOD_SetEventTimer", ::D2Game::Monsters::Umod::d2lua_ov_MONUMOD_SetEventTimer, "vwnn");
-D2LUA_OV_CHECK("D2Game.Monsters.Umod.MagicResist", ::D2Game::Monsters::Umod::d2lua_ov_MagicResist, "vwnn");
+D2LUA_OV_CHECK("D2Game.Monsters.Umod.MagicResist", ::D2Game::Monsters::Umod::d2lua_ov_MagicResist, "nwnn");
 D2LUA_OV_CHECK("D2Game.Monsters.Umod.TeleHeal", ::D2Game::Monsters::Umod::d2lua_ov_TeleHeal, "vwnn");
 D2LUA_OV_CHECK("D2Game.Monsters.Umod.AuraEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_AuraEnchanted, "vwnn");
 D2LUA_OV_CHECK("D2Game.Monsters.Umod.ExtraStrong", ::D2Game::Monsters::Umod::d2lua_ov_ExtraStrong, "vwnn");
@@ -260,7 +260,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::Monsters::Umod::d2lua_ovid_MONUMOD_ApplyPossessed, "D2Game.Monsters.Umod.MONUMOD_ApplyPossessed", ::D2Game::Monsters::Umod::d2lua_ov_MONUMOD_ApplyPossessed, 2, "vwnn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::Monsters::Umod::d2lua_ovid_MONUMOD_ApplyBerserk, "D2Game.Monsters.Umod.MONUMOD_ApplyBerserk", ::D2Game::Monsters::Umod::d2lua_ov_MONUMOD_ApplyBerserk, 2, "vwnn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::Monsters::Umod::d2lua_ovid_MONUMOD_SetEventTimer, "D2Game.Monsters.Umod.MONUMOD_SetEventTimer", ::D2Game::Monsters::Umod::d2lua_ov_MONUMOD_SetEventTimer, 2, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(::D2Game::Monsters::Umod::d2lua_ovid_MagicResist, "D2Game.Monsters.Umod.MagicResist", ::D2Game::Monsters::Umod::d2lua_ov_MagicResist, 2, "vwnn", "D2UnitStrc"),
+    D2LUA_OV(::D2Game::Monsters::Umod::d2lua_ovid_MagicResist, "D2Game.Monsters.Umod.MagicResist", ::D2Game::Monsters::Umod::d2lua_ov_MagicResist, 2, "nwnn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::Monsters::Umod::d2lua_ovid_TeleHeal, "D2Game.Monsters.Umod.TeleHeal", ::D2Game::Monsters::Umod::d2lua_ov_TeleHeal, 2, "vwnn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::Monsters::Umod::d2lua_ovid_AuraEnchanted, "D2Game.Monsters.Umod.AuraEnchanted", ::D2Game::Monsters::Umod::d2lua_ov_AuraEnchanted, 2, "vwnn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::Monsters::Umod::d2lua_ovid_ExtraStrong, "D2Game.Monsters.Umod.ExtraStrong", ::D2Game::Monsters::Umod::d2lua_ov_ExtraStrong, 2, "vwnn", "D2UnitStrc"),

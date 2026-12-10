@@ -198,7 +198,7 @@ D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.MONSTER_FindNearbyAllyUnit", ::D2Game::P
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CheckIfCanBeSkilled", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_CheckIfCanBeSkilled, "nwn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PLRMSG_CheckOwnedSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_PLRMSG_CheckOwnedSkill, "nwnn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.OrficeStaffCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_OrficeStaffCheck, "nnnwnp");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PlayerCanInteractWithWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_PlayerCanInteractWithWaypoint, "npnnw");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.PlayerCanInteractWithWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_PlayerCanInteractWithWaypoint, "npnwn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.CheckIfInrangeAndReassign", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_CheckIfInrangeAndReassign, "npnppwp");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.SCMD_0x01_WalkToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_SCMD_0x01_WalkToLocation, "npwpn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerMsg.AnyPacketClickOnMap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_AnyPacketClickOnMap, "npnppwp");
@@ -354,7 +354,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::PLAYER::PlayerMsg::d2lua_ovid_CheckIfCanBeSkilled, "D2Game.PLAYER.PlayerMsg.CheckIfCanBeSkilled", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_CheckIfCanBeSkilled, 2, "nwn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerMsg::d2lua_ovid_PLRMSG_CheckOwnedSkill, "D2Game.PLAYER.PlayerMsg.PLRMSG_CheckOwnedSkill", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_PLRMSG_CheckOwnedSkill, 2, "nwnn", "D2UnitStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerMsg::d2lua_ovid_OrficeStaffCheck, "D2Game.PLAYER.PlayerMsg.OrficeStaffCheck", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_OrficeStaffCheck, 2, "nnnwnp", "D2UnitStrc|SGAMEDATA"),
-    D2LUA_OV(::D2Game::PLAYER::PlayerMsg::d2lua_ovid_PlayerCanInteractWithWaypoint, "D2Game.PLAYER.PlayerMsg.PlayerCanInteractWithWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_PlayerCanInteractWithWaypoint, 2, "npnnw", "SGAMEDATA|D2UnitStrc"),
+    D2LUA_OV(::D2Game::PLAYER::PlayerMsg::d2lua_ovid_PlayerCanInteractWithWaypoint, "D2Game.PLAYER.PlayerMsg.PlayerCanInteractWithWaypoint", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_PlayerCanInteractWithWaypoint, 2, "npnwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerMsg::d2lua_ovid_CheckIfInrangeAndReassign, "D2Game.PLAYER.PlayerMsg.CheckIfInrangeAndReassign", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_CheckIfInrangeAndReassign, 2, "npnppwp", "SGAMEDATA|uint16_t|uint16_t|D2UnitStrc|uint8_t"),
     D2LUA_OV(::D2Game::PLAYER::PlayerMsg::d2lua_ovid_SCMD_0x01_WalkToLocation, "D2Game.PLAYER.PlayerMsg.SCMD_0x01_WalkToLocation", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_SCMD_0x01_WalkToLocation, 2, "npwpn", "SGAMEDATA|D2UnitStrc|D2GSPacketClt0x01_WalkToLocation"),
     D2LUA_OV(::D2Game::PLAYER::PlayerMsg::d2lua_ovid_AnyPacketClickOnMap, "D2Game.PLAYER.PlayerMsg.AnyPacketClickOnMap", ::D2Game::PLAYER::PlayerMsg::d2lua_ov_AnyPacketClickOnMap, 2, "npnppwp", "SGAMEDATA|eD2UnitType|uint32_t|D2UnitStrc|uint8_t"),

@@ -9941,7 +9941,7 @@ export interface NS_D2Game_Monsters_Spawn<T extends Tier> {
     readonly "CheckIfBaseIsFallenOrScarabAndSet": EngineFunction<(this: void, nMonstatId: number) => number>;
     readonly "CheckWarpSpawnCoords": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, nX: number, nY: number) => number>;
     readonly "GetRoomCorners": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pnRight: P<T, "int"> | undefined, pnLeft: P<T, "int"> | undefined, pnTop: P<T, "int"> | undefined, pnBottom: P<T, "int"> | undefined, pCoordList: P<T, "D2RoomCoordListStrc"> | undefined) => void>;
-    readonly "MONSTER_CanSpawnInRoom": EngineFunction<(this: void, pRoom: P<T, "D2RoomStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
+    readonly "MONSTER_CanSpawnInRoom": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => number>;
     readonly "MONSTER_InitWanderingForLevel": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, eLevel: number, pRoom: P<T, "D2RoomStrc"> | undefined, pLevelsTxt: P<T, "D2LevelsTxt"> | undefined) => void>;
     readonly "MONSTER_InitWanderingMonsterRegion": EngineFunction<(this: void, pMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pLevelsTxt: P<T, "D2LevelsTxt"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined) => void>;
     readonly "MONSTER_SetMinionsForBoss": EngineFunction<(this: void, pRoomCoordList: P<T, "D2RoomCoordListStrc"> | undefined, nMinionClassId: number, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
@@ -9974,7 +9974,7 @@ export interface NS_D2Game_Monsters_Umod<T extends Tier> {
     readonly "MONUMOD_ApplyPossessed": EngineFunction<(this: void, pUnit: U<T> | undefined, nIndex: number, bUnique: number) => void>;
     readonly "MONUMOD_RollNameSeed": EngineFunction<(this: void, pUnit: U<T> | undefined, nIndex: number, bUnique: number) => void>;
     readonly "MONUMOD_SetEventTimer": EngineFunction<(this: void, pUnit: U<T> | undefined, nIndex: number, bUnused: number) => void>;
-    readonly "MagicResist": EngineFunction<(this: void, pUnit: U<T> | undefined, nIndex: number, bUnknown: number) => void>;
+    readonly "MagicResist": EngineFunction<(this: void, pUnit: U<T> | undefined, nIndex: number, bUnknown: number) => number>;
     readonly "ManaBurn": EngineFunction<(this: void, pUnit: U<T> | undefined, nIndex: number, bUnique: number) => void>;
     readonly "PoisonEnchanted": EngineFunction<(this: void, pUnit: U<T> | undefined, nIndex: number, bUnique: number) => void>;
     readonly "TeleHeal": EngineFunction<(this: void, pUnit: U<T> | undefined, nIndex: number, bUnique: number) => void>;
@@ -10363,7 +10363,7 @@ export interface NS_D2Game_PLAYER_PlayerMsg<T extends Tier> {
     readonly "PLRMSG_Cmd0x39_ReturnBadParams": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pBytes: P<T, "char"> | undefined, nSize: number) => number>;
     readonly "PLRMSG_Cmd0x66_WardenResponse_ReturnOk": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pPacket: P<T, "D2GSPacketClt0x66_WardenStub"> | undefined, nSize: number) => number>;
     readonly "PLRMSG_SendPlayerStopToOtherClient": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, nModeIndex: number) => void>;
-    readonly "PlayerCanInteractWithWaypoint": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nAreaId: number, nGid: number, pUnit: U<T> | undefined) => number>;
+    readonly "PlayerCanInteractWithWaypoint": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nAreaId: number, pUnit: U<T> | undefined, nGid: number) => number>;
     readonly "PrepareClientMessage": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, szMessage: P<T, "char"> | undefined, nColor: number) => void>;
     readonly "RelocateAndApplySyncWarp": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nX: number, nY: number) => number>;
     readonly "SCMD_0x01_WalkToLocation": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pPacket: P<T, "D2GSPacketClt0x01_WalkToLocation"> | undefined, nSize: number) => number>;
@@ -10566,7 +10566,7 @@ export interface NS_D2Game_PLAYER_PlayerSave2<T extends Tier> {
     readonly "LoadPlayerIntro": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, ppReadPos: P<T, "short"> | undefined, pEndBuf: P<T, "short"> | undefined, dwParam: number) => number>;
     readonly "MakeSaveFile": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSaveBuffer: P<T, "uint8_t"> | undefined, nStartOffset: P<T, "int"> | undefined, nBufferSize: number, bUnk1: number, bUnk2: number) => number>;
     readonly "PLAYERSAVE2_LoadOldSavegame_ReturnZero": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
-    readonly "PLAYERSAVE_CreateNewCharacter": EngineFunction<(this: void, pSaveContext: P<T, "D2ClientStrc"> | undefined, pGameStrc: P<T, "SGAMEDATA"> | undefined, dwArg1: P<T, "D2UnitStrc"> | undefined) => number>;
+    readonly "PLAYERSAVE_CreateNewCharacter": EngineFunction<(this: void, pGameStrc: P<T, "SGAMEDATA"> | undefined, pSaveContext: P<T, "D2ClientStrc"> | undefined, dwArg1: P<T, "D2UnitStrc"> | undefined) => number>;
     readonly "PLAYERSAVE_LinkPlayerToUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "PLAYERSAVE_LoadModernFormat": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, pSaveHeader: P<T, "D2SaveFileHeaderStrc"> | undefined, nSaveDataOffset: number, ppUnit: P<T, "D2UnitStrc"> | undefined, dwParam6: P<T, "D2RoomStrc"> | undefined, dwParam7: number, dwParam8: number) => number>;
     readonly "PLAYERSAVE_ParseHeaderAndCreateUnit": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, ppSaveFileHeader: P<T, "D2SaveFileHeaderStrc"> | undefined, pHeader: P<T, "D2SaveFileHeaderStrc"> | undefined, pOutUnit: P<T, "D2UnitStrc"> | undefined) => number>;
@@ -11760,7 +11760,7 @@ export interface NS_D2Game_SKILLS<T extends Tier> {
 }
 export interface NS_D2Game_SKILLS_Items<T extends Tier> {
     readonly "GetMaxToRoll": EngineFunction<(this: void, pThis: number, pUnit: U<T> | undefined) => number>;
-    readonly "HasSufixOrPrefix": EngineFunction<(this: void, nGroupId: number, pUnit: U<T> | undefined) => number>;
+    readonly "HasSufixOrPrefix": EngineFunction<(this: void, pUnit: U<T> | undefined, nGroupId: number) => number>;
     readonly "ITEMMOD_ApplyCrudeQuality": EngineFunction<(this: void, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => number>;
     readonly "ITEMMOD_ApplyCrudeQualityClassic": EngineFunction<(this: void, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => number>;
     readonly "ITEMMOD_ApplyCrudeQualityVersioned": EngineFunction<(this: void, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => number>;
