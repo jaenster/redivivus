@@ -1,5 +1,6 @@
 // prepatch.h (ours): the Prepatch stub v2.70 (Sep 9 2003) in front of the classic D2Patch_110..114d
-// executables, C:\Src\Battle.net\Patcher\Prepatch\. The stub opens its own exe as an archive, runs
+// executables, and with PREPATCH_LOD in front of the LODPatch_110..114d ones (patchreg.cpp),
+// C:\Src\Battle.net\Patcher\Prepatch\. The stub opens its own exe as an archive, runs
 // prepatch.lst (extract BNUpdate.exe and Patch.txt, execute BNUpdate), writes the Patch registry key
 // BNUpdate reads and starts the collected command lines. Four units in link order: main.cpp (ours),
 // prepatch.cpp (attested, lines 277 and 511), patchreg.cpp (ours), resultdlg.cpp (ours); then the

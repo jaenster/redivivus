@@ -1,7 +1,8 @@
 # tools/Battle.net/Patcher: Blizzard's Battle.net patcher, reconstructed from the 2003 builds that
 # Diablo II 1.10 to 1.14d ship. Built here: BNUpdate.exe (bnupdate/, common/, Mopaq2003/) and the
-# Prepatch stub that fronts every D2Patch_*.exe and LODPatch_*.exe (Prepatch/, common/). Both link
-# Storm, which is the tree's own 1.14d Storm through the MoPaq tools' storm114 layer and compat/.
+# Prepatch stub that fronts every D2Patch_*.exe (prepatch) and LODPatch_*.exe (prepatch_lod), from
+# Prepatch/ and common/. All link Storm, which is the tree's own 1.14d Storm through the MoPaq tools'
+# storm114 layer and compat/.
 # compat/ is ours, not original (compat/README.md).
 #
 # Standalone:  cmake -S tools/Battle.net/Patcher -B build-patcher -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
@@ -79,3 +80,12 @@ set_target_properties(prepatch PROPERTIES OUTPUT_NAME Prepatch)
 patcher_unit_flags(prepatch)
 target_link_libraries(prepatch PRIVATE PatcherCompat ${PATCHER_LIBS})
 target_link_options(prepatch PRIVATE -static -static-libgcc -static-libstdc++)
+
+# The Lord of Destruction stub (LODPatch_110..114d): the same sources with the LoD product name and
+# source archives (PREPATCH_LOD, Prepatch/patchreg.cpp).
+add_executable(prepatch_lod WIN32 ${_prepatch})
+set_target_properties(prepatch_lod PROPERTIES OUTPUT_NAME PrepatchLoD)
+patcher_unit_flags(prepatch_lod)
+target_compile_definitions(prepatch_lod PRIVATE PREPATCH_LOD)
+target_link_libraries(prepatch_lod PRIVATE PatcherCompat ${PATCHER_LIBS})
+target_link_options(prepatch_lod PRIVATE -static -static-libgcc -static-libstdc++)

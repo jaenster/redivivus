@@ -14,11 +14,26 @@
 // The stub of the Lord of Destruction patches (LODPatch_110..114d) is the same code with two
 // strings changed: GetProductName returns "Diablo II Expansion", and the SrcData files of
 // g_patchFiles[0] are "d2exp.mpq;d2char.mpq". The install path is read from the "Diablo II" key in
-// both. This file is the classic one (D2Patch_110..114d).
+// both. PREPATCH_LOD selects the LoD strings; without it this is the classic stub (D2Patch_110..114d).
+// A definition, not a second unit: both strings are this unit's own data (the product name follows
+// its +inf constant in .rdata, the file list is g_patchFiles in its .data), the LoD stub's code is the
+// classic one's apart from addresses into .rdata, its resources are the same, and the two Rich
+// headers list the same objects. The LoD stub was
+// linked 2 min 9 s before the classic one (PE time stamps 2003-09-10 00:28:10 and 00:30:19); its
+// .rdata is 8 bytes longer, the longer product name, and everything after it moves by 8. The macro's
+// name is ours.
 //
 // The unit's `dynamic initializer for inf' (2003 Prepatch: 0x402680, body 0x402690) is the
 // compiler's, from common/common.h's s_inf.
 #include "Prepatch/prepatch.h"
+
+#ifdef PREPATCH_LOD
+#define PREPATCH_PRODUCT "Diablo II Expansion"
+#define PREPATCH_SRCDATA "d2exp.mpq;d2char.mpq"
+#else
+#define PREPATCH_PRODUCT "Diablo II"
+#define PREPATCH_SRCDATA "d2data.mpq;d2sfx.mpq"
+#endif
 
 // The value names are pointer variables (.data 0x41f708-0x41f72c), which is what makes
 // g_patchFiles need a dynamic initialiser. The set-2 and set-3 names are not used by the stub,
@@ -45,7 +60,7 @@ static char s_installPathValue[32] = "InstallPath";         // 2003 Prepatch: 0x
 // names are variables: the compiler initialises an aggregate statically only up to its first
 // member that is not constant. Entries 3-7 are empty; the first 0 value name ends the table.
 PATCHFILES g_patchFiles[8] = {                              // 2003 Prepatch: 0x41f790
-    { "InstallPath", "d2data.mpq;d2sfx.mpq", s_srcDataValue },
+    { "InstallPath", PREPATCH_SRCDATA, s_srcDataValue },
     { "InstallPath", "Patch_D2.mpq", s_dstDataValue },
     { "InstallPath", "Diablo II.exe", s_launcherValue },
 };
@@ -55,7 +70,7 @@ static BOOL NextListItem(const char **cursor, char *buffer, unsigned buffersize)
 // What the log header says is being patched. A constant array (.rdata 0x41c280), not a literal.
 // 2003 Prepatch: 0x4023d0
 const char *GetProductName() {
-    static const char s_productName[] = "Diablo II";
+    static const char s_productName[] = PREPATCH_PRODUCT;
     return s_productName;
 }
 
