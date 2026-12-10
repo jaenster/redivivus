@@ -2530,10 +2530,11 @@ retry:
             int nSeen = 0;
             int bRemoved = 0;
             for (y = 0; y < nCellsY && !bRemoved; y++) {
+                int nRow = (nGridY + y) * nGridW + nGridX;
                 for (x = 0; x < nCellsX && !bRemoved; x++) {
-                    if (pExitMap[(nGridY + y) * nGridW + nGridX + x] == 2) {
+                    if (pExitMap[nRow + x] == 2) {
                         if (nPick == nSeen) {
-                            pExitMap[(nGridY + y) * nGridW + nGridX + x] = 0;
+                            pExitMap[nRow + x] = 0;
                             bRemoved = 1;
                             nExits--;
                         }
