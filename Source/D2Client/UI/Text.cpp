@@ -2959,17 +2959,20 @@ static bool __stdcall TEXT_FindNonOverlappingRect(int32_t nRectCount, RECT * pRe
 // out-of-line copy (keep_ below).
 static inline bool Unreferenced_0049e250(uint32_t nLanguage) {
     const uint32_t nCurLanguage = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
-    if (nCurLanguage == nLanguage) {
-      return true;
-    }
-    if (nCurLanguage == 7) {
-      if (nLanguage == 0xc) {
-        return true;
+    // codegen-chosen: the mismatch branch holds every test and the shared true return comes last
+    if (nCurLanguage != nLanguage) {
+      if (nCurLanguage == 7) {
+        if (nLanguage == 0xc) {
+          return true;
+        }
+      } else if (nCurLanguage == 0xc) {
+        if (nLanguage == 7) {
+          return true;
+        }
       }
-    } else if (nCurLanguage == 0xc && nLanguage == 7) {
-      return true;
+      return false;
     }
-    return false;
+    return true;
 }
 
 // 1.14d mac: 000efda3
