@@ -516,8 +516,7 @@ Source/D2Common/Drlg/Drlg	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Common/Drlg/DrlgGrid	D2Common::Drlg::DrlgGrid::AlterGridFlagInline	12 insns
 Source/D2Common/Drlg/DrlgLogic	D2Common::Drlg::DrlgLogic::DRLGLOGIC_SetTileCoordListInline	18 insns
 Source/D2Common/Drlg/DrlgLogic	D2Common::Drlg::DrlgLogic::DRLGLOGIC_IsPlainWallTileInline	13 insns
-Source/D2Common/Drlg/DrlgRoom	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
-Source/D2Common/Drlg/DrlgRoom	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
+Source/D2Common/Drlg/DrlgRoom	D2Common::Drlg::DrlgRoom::DRLGSPAWN_RollSeedLimited	36 insns
 Source/D2Common/Drlg/DrlgWarp	D2Common::Drlg::DrlgRoom::DRLGROOMEX_FindWarpPresetUnitInline	11 insns
 Source/D2Common/Drlg/IDAstar	D2DrlgRoomAStarNodeStrc::D2DrlgRoomAStarNodeStrc	2 insns
 Source/D2Common/Drlg/IDAstar	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
@@ -750,6 +749,8 @@ Source/D2Game/Game/SCmd	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Game/SCmd	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Game/SCmd	D2Game::GAME::SCmd::FlagBit_D2UnitStrc_eUnitFlags_9	7 insns
 Source/D2Game/Game/SCmd	D2Game::GAME::SCmd::FlagBit_D2UnitStrc_eUnitFlagsEx_10	7 insns
+Source/D2Game/Game/SCmd	D2Game::GAME::SCmd::UnitIdOrMinusOne	6 insns
+Source/D2Game/Game/SCmd	D2Game::GAME::SCmd::AddMonster_GetItemStatCostTxt	10 insns
 Source/D2Game/Game/SCmd	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Game/SCmd	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Game/SCmd	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
@@ -773,6 +774,9 @@ Source/D2Game/Game/Task	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@
 Source/D2Game/Game/stpl_SGAMEDATA	D2_StormNextLink	12 insns
 Source/D2Game/Game/stpl_SGAMEDATA	SGAMEDATA_ListHead	7 insns
 Source/D2Game/Game/stpl_SGAMEDATA	SGAMEDATA_ListRawNext	8 insns
+Source/D2Game/Game/stpl_SGAMEDATA	SlotLinkNext	7 insns
+Source/D2Game/Game/stpl_SGAMEDATA	SlotListHead	7 insns
+Source/D2Game/Game/stpl_SGAMEDATA	SlotListLinkToTail	28 insns
 Source/D2Game/Game/stpl_SGAMEDATA	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Game/stpl_SGAMEDATA	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Game/stpl_SGAMEDATA	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
@@ -919,6 +923,8 @@ Source/D2Game/Monster/Ai/AiThink4	D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInl
 Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::MONSTERAI_ValidateMonStatsId	7 insns
 Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::ValidateMonStatsIdInline	7 insns
 Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_30	7 insns
+Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::MonStatsLineSplitChecks	10 insns
+Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::MonStatsGenericSpawnFlag	13 insns
 Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::BaalThroneGetWaveClass	8 insns
 Source/D2Game/Monster/Ai/AiThink4	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Ai/AiThink4	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
@@ -976,6 +982,7 @@ Source/D2Game/Monster/Create	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKE
 Source/D2Game/Monster/Create	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
 Source/D2Game/Monster/Monster	D2_StormNextLink	12 insns
 Source/D2Game/Monster/Monster	D2Game::Monster::dummy_ClampIndex	7 insns
+Source/D2Game/Monster/Monster	D2Game::Monster::MonsterComponentsOrNull	11 insns
 Source/D2Game/Monster/Monster	D2Game::Monster::MONSTER_GetMonStats2Txt	17 insns
 Source/D2Game/Monster/Monster	D2Game::Monster::MONSTER_GetUnitType	6 insns
 Source/D2Game/Monster/Monster	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
@@ -1134,6 +1141,7 @@ Source/D2Game/Player/PlayerPets	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Player/PlayerPets	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Player/PlayerPets	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Player/PlayerPets	D2Game::PLAYER::PlayerPets::FlagBit_D2UnitStrc_eUnitFlagsEx_8	7 insns
+Source/D2Game/Player/PlayerPets	D2Game::PLAYER::PlayerPets::PLAYERPETS_GetFirstPetInline	39 insns
 Source/D2Game/Player/PlayerPets	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Player/PlayerPets	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Player/PlayerPets	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
@@ -1651,6 +1659,7 @@ Source/D2Glide/Renderer/Glide	D2GfxLightStrc::operator?B	2 insns
 Source/D2Glide/Renderer/Glide	D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols_HaltTail	12 insns
 Source/D2Glide/Renderer/Glide	D2Glide::Renderer::Glide::RENDERER_GLIDE_SetGroundVertex	24 insns
 Source/D2Glide/Renderer/Glide	UD2GfxLightStrc::$d2_bits_of::operator?	2 insns
+Source/D2Glide/Src/glDebugFont	D2Glide::Renderer::Glide::RENDERER_GLIDE_AlignTexAddress	7 insns
 Source/D2Glide/Src/glSmack	D2Glide::Renderer::Glide::GLSMACK_PackRgb565	14 insns
 Source/D2Glide/Src/glSubtileCache	D2Glide::glSubtileCache::GLSUBTILE_RemoveNodeFromHeadInline	22 insns
 Source/D2Hell/D2HellRoot	operator?_U	7 insns
