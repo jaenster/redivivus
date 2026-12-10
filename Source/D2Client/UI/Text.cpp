@@ -2954,6 +2954,24 @@ static bool __stdcall TEXT_FindNonOverlappingRect(int32_t nRectCount, RECT * pRe
     return true;
 }
 
+// Whether text in nLanguage reads in the game's language: the same one, or 7 and 0xc either way.
+// TEXT_ConvertCharToWideWithLanguage makes the same test inline; 1.14d also keeps this unreferenced
+// out-of-line copy (keep_ below).
+static inline bool Unreferenced_0049e250(uint32_t nLanguage) {
+    const uint32_t nCurLanguage = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
+    if (nCurLanguage == nLanguage) {
+      return true;
+    }
+    if (nCurLanguage == 7) {
+      if (nLanguage == 0xc) {
+        return true;
+      }
+    } else if (nCurLanguage == 0xc && nLanguage == 7) {
+      return true;
+    }
+    return false;
+}
+
 // 1.14d mac: 000efda3
 static bool TEXT_ConvertCharToWideWithLanguage(uint32_t nLanguage, uint16_t * pwszDest, char * szText) {
     if (nLanguage != 7 && nLanguage != 0xc && nLanguage != 6 && nLanguage != 9) {
@@ -7029,5 +7047,6 @@ void StaticInit_gnTextBoxExclusionX() {
 
 static void * keep_0049d3b0 = (0 ? (TEXT_ResetScrollRate(*(D2TextBoxStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0049d590 = (0 ? (Unreferenced_0049d590(*(int *)0), (void *)0) : (void *)0);
+static void * keep_0049e250 = (0 ? (Unreferenced_0049e250(*(uint32_t *)0), (void *)0) : (void *)0);
 
 } // namespace D2Client::UI::Text
