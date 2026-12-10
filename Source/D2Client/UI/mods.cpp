@@ -1684,101 +1684,93 @@ static int __stdcall SKILLDESC_BuildStatDescription(eD2UnitStat eUnitStat, uint1
     return bAppend;
 }
 
+// codegen-chosen: one UTF-16 unit with a clearing constructor, so every text buffer below starts zeroed as the original's do
+struct ChargeDescCharStrc {
+    uint16_t wChar;
+    D2_FORCEINLINE ChargeDescCharStrc() : wChar(0) {}
+};
+
 static void __stdcall SKILLDESC_BuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, D2SkillChargeDescStrc * pnStatData) {
     // Static local variables (originally global data)
     static uint32_t gnSkillChargeDescCount = 0x6; D2_STATIC_GUARD(gnSkillChargeDescCount, "D2Client::UI::SkillDesc::SKILLDESC_BuildChargeSkillDesc::gnSkillChargeDescCount");
 
-    int nStatValue;
-    uint16_t wDescStrId;
-    int nInitCount;
-    uint16_t* pInitDst;
-    uint16_t wszTooltipLine[128];
-    uint16_t wszValueFormatted[128];
-    uint16_t wszValueStr[10];
-    uint32_t nChargeSkillIndex;
-    uint16_t* wszSkillName;
-    int nFileIndex;
-    for (nInitCount = 0; nInitCount < 0x80; nInitCount++) {
-      wszTooltipLine[nInitCount] = L'\0';
-    }
+    // codegen-chosen: the locals are grouped in structs, which fixes their frame order to the original's
+    struct {
+      int nTableDelta;
+      uint16_t* wszPlus;
+      uint16_t* wszNewline;
+      int nFileIndex;
+      uint16_t* wszSpace;
+    } sLocals;
+    struct {
+      ChargeDescCharStrc wszTooltipLine[128];
+      ChargeDescCharStrc wszValueFormatted[128];
+    } sText;
+    sLocals.wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    sLocals.wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    sLocals.wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
+    sLocals.nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
 
-    for (nInitCount = 0; nInitCount < 0x80; nInitCount++) {
-      wszValueFormatted[nInitCount] = L'\0';
-    }
-
-    uint16_t* wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    uint16_t* wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* wszPlus = D2Lang::StrTable::strtable::GetLocaleString(0xfa2);
-    nInitCount = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-    for (nChargeSkillIndex = 0; nChargeSkillIndex < gnSkillChargeDescCount; nChargeSkillIndex++) {
-      char szValueBuffer[12];
-      if (pnStatData[nChargeSkillIndex].nFileIndex == nInitCount) {
-        wszTooltipLine[0] = L'\0';
-        wszValueFormatted[0] = L'\0';
-        nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_value, 0);
-        nFileIndex = pnStatData[nChargeSkillIndex].nFileIndex;
-        if (nFileIndex == 8 || nFileIndex == 9) {
-          nStatValue >>= 8;
-        }
-        if (nFileIndex == 6 || nFileIndex == 7) {
-          nStatValue >>= 8;
-        }
-        if (nFileIndex == 10 || nFileIndex == 0xb) {
-          nStatValue >>= 8;
-        }
-
-        wszSkillName = 0;
-        if (nStatValue > 0) {
-          wDescStrId = pnStatData[nChargeSkillIndex].wDescStrPos;
-          wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(wDescStrId);
-        } else {
-          if (nStatValue < 0) {
-            wDescStrId = pnStatData[nChargeSkillIndex].wDescStrNeg;
-            wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(wDescStrId);
+    uint32_t nChargeSkillIndex = 0;
+    if (nChargeSkillIndex < gnSkillChargeDescCount) {
+      // codegen-chosen: the description value is read from the global table through its distance from the current entry
+      sLocals.nTableDelta = (char*)&gaSkillChargeDescTable[0].nDescVal - (char*)pnStatData;
+      do {
+        if (pnStatData->nFileIndex == sLocals.nFileIndex) {
+          sText.wszTooltipLine[0].wChar = 0;
+          sText.wszValueFormatted[0].wChar = 0;
+          int nStatValue = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_value, 0);
+          const int nFileIndex = pnStatData->nFileIndex;
+          if (nFileIndex == 8 || nFileIndex == 9) {
+            nStatValue >>= 8;
           }
-        }
-        if (nStatValue) {
-          wszValueStr[0] = L'\0';
-          wszValueStr[1] = 0;
-          wszValueStr[2] = 0;
-          wszValueStr[3] = 0;
-          wszValueStr[4] = 0;
-          wszValueStr[5] = 0;
-          wszValueStr[6] = 0;
-          wszValueStr[7] = 0;
-          wszValueStr[8] = 0;
-          wszValueStr[9] = 0;
-          Storm::Source::SSTR::SStrPrintf(szValueBuffer, 10, "%i", nStatValue);
-          D2Lang::UTF8_ConvertToWideChar(wszValueStr, szValueBuffer, 9);
-          switch (pnStatData[nChargeSkillIndex].nDescFunc) {
-            default:
-              {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
-                exit(-1);
-              }
-            case 1:
-              {
+          if (nFileIndex == 6 || nFileIndex == 7) {
+            nStatValue >>= 8;
+          }
+          if (nFileIndex == 10 || nFileIndex == 0xb) {
+            nStatValue >>= 8;
+          }
+
+          uint16_t* wszSkillName = 0;
+          if (nStatValue > 0) {
+            wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(pnStatData->wDescStrPos);
+          } else if (nStatValue < 0) {
+            wszSkillName = D2Lang::StrTable::strtable::GetLocaleString(pnStatData->wDescStrNeg);
+          }
+
+          if (nStatValue) {
+            ChargeDescCharStrc wszValueStrBuf[10];
+            uint16_t* const wszValueStr = (uint16_t*)wszValueStrBuf;
+            char szValueBuffer[10];
+            Storm::Source::SSTR::SStrPrintf(szValueBuffer, 10, "%i", nStatValue);
+            D2Lang::UTF8_ConvertToWideChar(wszValueStr, szValueBuffer, 9);
+            switch (pnStatData->nDescFunc) {
+              case 1:
                 if (nStatValue > 0) {
-                  D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValueFormatted, wszPlus);
-                  D2Lang::Unicode::UNISYS::AppendToBuffer(wszValueFormatted, wszValueStr);
+                  D2Lang::Unicode::UNISYS::STRING_CopyWideString((uint16_t*)sText.wszValueFormatted, sLocals.wszPlus);
+                  D2Lang::Unicode::UNISYS::AppendToBuffer((uint16_t*)sText.wszValueFormatted, wszValueStr);
                 } else {
-                  D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszValueFormatted, wszValueStr);
+                  D2Lang::Unicode::UNISYS::STRING_CopyWideString((uint16_t*)sText.wszValueFormatted, wszValueStr);
                 }
-                if (((int*)((char*)&gaSkillChargeDescTable + 12))[nChargeSkillIndex * 4] != 2) {
+
+                if (*(int*)((char*)pnStatData + sLocals.nTableDelta) == 2) {
+                  D2Lang::Unicode::UNISYS::STRING_CopyWideString((uint16_t*)sText.wszTooltipLine, wszSkillName);
+                  D2Lang::Unicode::UNISYS::AppendToBuffer((uint16_t*)sText.wszTooltipLine, sLocals.wszSpace);
+                  D2Lang::Unicode::UNISYS::AppendToBuffer((uint16_t*)sText.wszTooltipLine, (uint16_t*)sText.wszValueFormatted);
+                  D2Lang::Unicode::UNISYS::AppendToBuffer((uint16_t*)sText.wszTooltipLine, sLocals.wszNewline);
+                  D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, (uint16_t*)sText.wszTooltipLine);
+                } else {
                   Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x13d);
                   exit(-1);
                 }
-
-                D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszTooltipLine, wszSkillName);
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszText2);
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszValueFormatted);
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszTooltipLine, wszNewline);
-                D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszTooltipLine);
                 break;
-              }
+              default:
+                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
+                exit(-1);
+            }
           }
         }
-      }
+      } while (++pnStatData, ++nChargeSkillIndex < gnSkillChargeDescCount);
     }
 }
 
