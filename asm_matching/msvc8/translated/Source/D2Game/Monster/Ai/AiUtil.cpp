@@ -1226,20 +1226,28 @@ D2UnitStrc * __fastcall AI_FindUnitAtPositionByBaseId(uint32_t nUnused, D2RoomSt
       exit(-1);
     }
 
-    D2RoomStrc* pBestRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
-    if (!pBestRoom) {
+    // codegen-chosen: the better room replaces the parameter
+    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nTargetX, nTargetY);
+    if (!pRoom) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7a4);
       exit(-1);
     }
 
-    for (D2UnitStrc* pUnitIter = pBestRoom->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
+    for (D2UnitStrc* pUnitIter = pRoom->pUnitList; pUnitIter; pUnitIter = pUnitIter->pRoomNext) {
       if (D2Common::Units::GetTypeInline(pUnitIter) != UNIT_MONSTER) {
         continue;
       }
       D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(UnitGetClass(pUnitIter));
-      const int nBaseId = pMonStatsTxt ? pMonStatsTxt->BaseId : UnitGetClass(pUnitIter);
-      if (nBaseId != nBaseIdFilter) {
-        continue;
+      const int nBaseId = !pMonStatsTxt ? UnitGetClass(pUnitIter) : pMonStatsTxt->BaseId;
+      // codegen-chosen: a dead test of the class id with two identical arms, as the original compiles it
+      if (UnitGetClass(pUnitIter)) {
+        if (nBaseId != nBaseIdFilter) {
+          continue;
+        }
+      } else {
+        if (nBaseId != nBaseIdFilter) {
+          continue;
+        }
       }
       if (D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnitIter) == nTargetX && D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnitIter) == nTargetY) {
         return pUnitIter;

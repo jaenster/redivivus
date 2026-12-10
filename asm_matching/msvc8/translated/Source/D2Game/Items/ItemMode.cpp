@@ -987,7 +987,8 @@ static void __stdcall ITEMMODE_GetItemPageForUnit(int32_t nUpdateType, D2UnitStr
     UNIT::SUnit::SetupUpdateEvent_AttachEventSound(pUnit, nUpdateType, pUnit);
 }
 
-D2_INLINE uint32_t __fastcall ITEMMODE_CheckQuestItemCodePair(D2ItemsTxt * pItemsTxt1, D2ItemsTxt * pItemsTxt2, int32_t nCode1, int32_t nCode2) {
+// codegen-chosen: an ordinary external definition, so its callers here may rely on the registers it leaves alone
+uint32_t __fastcall ITEMMODE_CheckQuestItemCodePair(D2ItemsTxt * pItemsTxt1, D2ItemsTxt * pItemsTxt2, int32_t nCode1, int32_t nCode2) {
     if (!(pItemsTxt1->dwCode != nCode1 || pItemsTxt2->dwCode != nCode2)) {
       return 1;
     }
@@ -998,13 +999,45 @@ D2_INLINE uint32_t __fastcall ITEMMODE_CheckQuestItemCodePair(D2ItemsTxt * pItem
     return 0;
 }
 
+// codegen-chosen: ITEMMODE_CheckQuestItemCodePair as the original expands it at its first five call sites
+static D2_FORCEINLINE uint32_t ITEMMODE_CheckQuestItemCodePairInline(D2ItemsTxt * pItemsTxt1, D2ItemsTxt * pItemsTxt2, int32_t nCode1, int32_t nCode2) {
+    if (!(pItemsTxt1->dwCode != nCode1 || pItemsTxt2->dwCode != nCode2)) {
+      return 1;
+    }
+    if (!(pItemsTxt1->dwCode != nCode2 || pItemsTxt2->dwCode != nCode1)) {
+      return 1;
+    }
+
+    return 0;
+}
+
+// codegen-chosen: the quest index read with its own null guard, forced inline as the original expands it
+static D2_FORCEINLINE uint8_t ITEMMODE_GetQuestIndexInline(const D2ItemsTxt * pItemsTxt) {
+    uint8_t nQuest = 0;
+    if (pItemsTxt) {
+      nQuest = pItemsTxt->bQuest;
+    }
+    return nQuest;
+}
+
+// codegen-chosen: the unique-items row and the item test, forced inline as the original expands them
+static D2_FORCEINLINE D2UniqueItemsTxt * ITEMMODE_GetUniqueItemsLineInline(int32_t nFileIndex) {
+    if (nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nFileIndex];
+    }
+    return nullptr;
+}
+
+static D2_FORCEINLINE BOOL ITEMMODE_IsItemInline(D2UnitStrc * pUnit) {
+    return pUnit && UnitGetType(pUnit) == UNIT_ITEM;
+}
+
 // Scans a unit's carried-item list (pUnit2 chain via INVENTORY_GetNextItem) to detect whether picking up the quest/unique item pUnit would create a forbidden duplicate. Returns 1 if a duplicate is found, 0 otherwise. Matches on (a) the same unique-item id (when pUnit is a carry-restricted unique, quality 7), or (b) quest-item code collisions against the txt row pointed to by nParam, including a hardcoded table of equivalent/exclusive 4-char quest item codes (e.g. j33/g33 keys, bks/bkd books, htsh/msf/pivt scrolls) and the fq2-pair checks via ITEMMODE_CheckQuestItemCodePair. Skips corpse-page items. Stops when reaching pUnit itself in the chain.
 // 1.14d mac: 001b70a4
 static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2ItemsTxt * pOtherItemsTxt, D2UnitStrc * pUnit2) {
     int32_t nUniqueId = -1;
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && D2Common::ITEMS::Items::GetItemQuality(pUnit) == QUALITY_UNIQUE && D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit) >= 0) {
-      const int32_t nFileIndex = D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit);
-      D2UniqueItemsTxt* pUniqueTxt = nFileIndex >= 0 && nFileIndex < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize ? &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nFileIndex] : nullptr;
+      D2UniqueItemsTxt* pUniqueTxt = ITEMMODE_GetUniqueItemsLineInline(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit));
       if (pUniqueTxt && pUniqueTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) {
         nUniqueId = pUniqueTxt->wId;
       }
@@ -1017,7 +1050,7 @@ static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2Ite
         break;
       }
 
-      if (!pInvItem || UnitGetType(pInvItem) != UNIT_ITEM) {
+      if (!ITEMMODE_IsItemInline(pInvItem)) {
         pUnit2 = pNext;
         continue;
       }
@@ -1027,13 +1060,13 @@ static BOOL __stdcall ITEMMODE_CheckDuplicateQuestItem(D2UnitStrc * pUnit, D2Ite
       }
 
       D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pInvItem));
-      if (pItemsTxt->bQuest && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pInvItem) != INVPAGE_TRADEGRID1 && pItemsTxt->bQuest == pOtherItemsTxt->bQuest) {
+      if (pItemsTxt->bQuest && D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pInvItem) != INVPAGE_TRADEGRID1 && ITEMMODE_GetQuestIndexInline(pItemsTxt) == pOtherItemsTxt->bQuest) {
         if (pOtherItemsTxt->dwCode == pItemsTxt->dwCode
-          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x2034336a, 0x20343367)
-          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20736b62, 0x20646b62)
-          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20333364, 0x20333367)
-          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20747368, 0x2066736d)
-          || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20747368, 0x20706976)
+          || ITEMMODE_CheckQuestItemCodePairInline(pOtherItemsTxt, pItemsTxt, 0x2034336a, 0x20343367)
+          || ITEMMODE_CheckQuestItemCodePairInline(pOtherItemsTxt, pItemsTxt, 0x20736b62, 0x20646b62)
+          || ITEMMODE_CheckQuestItemCodePairInline(pOtherItemsTxt, pItemsTxt, 0x20333364, 0x20333367)
+          || ITEMMODE_CheckQuestItemCodePairInline(pOtherItemsTxt, pItemsTxt, 0x20747368, 0x2066736d)
+          || ITEMMODE_CheckQuestItemCodePairInline(pOtherItemsTxt, pItemsTxt, 0x20747368, 0x20706976)
           || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20316671)
           || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20726871)
           || ITEMMODE_CheckQuestItemCodePair(pOtherItemsTxt, pItemsTxt, 0x20326671, 0x20796571)

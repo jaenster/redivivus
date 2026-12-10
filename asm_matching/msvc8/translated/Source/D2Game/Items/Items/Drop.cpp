@@ -378,7 +378,8 @@ static void ITEM_SetBaseDamageStats(D2UnitStrc * pUnit) {
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_item_throw_maxdamage, (uint32_t)pItemsTxt->nMaxMisDam, 0);
 }
 
-static inline uint32_t ITEM_CheckUniqueBitmask(uint32_t nUniqueFileIndex, ::SGAMEDATA * pGame) {
+// codegen-chosen: the game comes first, which decides this static's register order
+static inline uint32_t ITEM_CheckUniqueBitmask(::SGAMEDATA * pGame, uint32_t nUniqueFileIndex) {
     if (!pGame) {
       return 0;
     }
@@ -471,6 +472,8 @@ static BOOL __stdcall ITEM_RollMagicPrefixSuffix(D2ItemGenContextStrc * pItemGen
 
 // Drop-time roller that promotes an item to a Unique. Looks up the item's itemstxt line; if durability-bearing and version 0, scales current/max durability x5 (capped 255). For modern items, scans uniqueitems.txt building a weighted candidate list (matching item code, enabled flag, qlvl<=ilvl, ladder/version gating), then picks one via seeded RollBetweenMinAndMax over the rarity-weight total (or a forced index from pItemGenCtx+0x40). Records the unique into the player's found-uniques bitmask (ITEM_MarkUniqueAsDropped) unless quest/already-found, sets the item's nFileIndex, clears IDENTIFIED, and applies unique mods via ApplyRuneAndGemStats. Returns 1 if the item became unique, 0 otherwise.
 BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2ItemGenContextStrc * pItemGenContext) {
+    // codegen-chosen: the host game type is read through a pointer taken up front, which keeps pGame reloaded in the scans
+    const eD2HostGameType* const pnGameType = &pGame->nGameType;
     D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
     if (!pItemsTxt) {
       return 0;
@@ -504,15 +507,20 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
     if (!wItemVersion) {
       for (int nUniqueIdx = 0; nUniqueIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtUniqueItemsSize; nUniqueIdx++) {
         D2UniqueItemsTxt* pRecord = &D2Common::ITEMS::Items::sgptDataTable->pTxtUniqueItems[nUniqueIdx];
-        if ((uint16_t)pRecord->version < 100
-            && Fog::BitBuffer::gadwBitMasks[0] & pRecord->aFlagBytes[0]
-            && (!GAME_IsSinglePlayer(pGame) || !(Fog::BitBuffer::gadwBitMasks[3] & pRecord->aFlagBytes[0]))
-            && pItemsTxt->dwCode == pRecord->dwItemCode
-            && (!ITEM_CheckUniqueBitmask(nUniqueIdx, pGame) || pItemsTxt->bQuest)) {
-          D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, nUniqueIdx);
-          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
-          D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(3, nullptr, pUnit, nullptr, 0, 0);
-          return 1;
+        // codegen-chosen: one nested test per condition, as the original compiles the scan
+        if ((uint16_t)pRecord->version < 100) {
+          if (pRecord->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[0]) {
+            if (*pnGameType != SGAMETYPE_BNET_HOST || pGame->eGameType != GAMETYPE_SINGLEPLAYER || !(pRecord->aFlagBytes[0] & Fog::BitBuffer::gadwBitMasks[3])) {
+              if (pItemsTxt->dwCode == pRecord->dwItemCode) {
+                if (!ITEM_CheckUniqueBitmask(pGame, nUniqueIdx) || pItemsTxt->bQuest) {
+                  D2Common::ITEMS::Items::ITEM_SetItemData_nFileIndex(pUnit, nUniqueIdx);
+                  D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pUnit, ITEMFLAG_IDENTIFIED, 0);
+                  D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(3, nullptr, pUnit, nullptr, 0, 0);
+                  return 1;
+                }
+              }
+            }
+          }
         }
       }
 
@@ -567,7 +575,7 @@ BOOL __stdcall ITEM_RollUniqueItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2It
       nUniqueId = nSelected;
     }
 
-    if (pItemsTxt->bQuest || !ITEM_CheckUniqueBitmask(nUniqueId, pGame)) {
+    if (pItemsTxt->bQuest || !ITEM_CheckUniqueBitmask(pGame, nUniqueId)) {
       D2UniqueItemsTxt* pChosenTxt = D2Common::DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(nUniqueId);
       if (!pChosenTxt || pItemsTxt->dwCode != pChosenTxt->dwItemCode) {
         return 0;

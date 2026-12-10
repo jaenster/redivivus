@@ -404,7 +404,7 @@ uint32_t __fastcall QSERVER_TestGameFlags(uint8_t * pObject, int, uint32_t nFlag
 BOOL __fastcall QSERVER_HasActiveTaskQueue(uint8_t * pObject);
 void * __fastcall QSERVER_GetTaskQueuePointer(uint8_t * pObject);
 void __fastcall SendSaveFileToClient(::SGAMEDATA * pGame);
-void __fastcall FlushAllClientPackets(::SGAMEDATA * pGame);
+void __fastcall FlushAllClientPackets(::SGAMEDATA * pGame, int32_t nUnused);
 // Destroys a game by token using lock escalation. Locks csGameHash, looks up game, optionally notifies BattleNet service (fpCloseGame callback with player count and game time in seconds), acquires per-game lock, calls GAME_DestroyGame to tear down all units/rooms/quests, then frees game from hash-map and releases all locks.
 void __fastcall QSERVER_DestroyGameByToken(uint32_t nToken);
 // Locks global csGameHash, looks up game by token in hash-map, acquires per-game critical section, then releases global lock. Returns locked SGAMEDATA pointer or NULL if not found. Lock escalation pattern: global -> per-game -> release global, ensuring deadlock-free access to individual game state.

@@ -2304,15 +2304,13 @@ void __fastcall AITHINK_Fn1_WillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
       }
 
       if (pGame->dwGameFrame % 67) {
-        PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
-        return;
+        goto lIdleFormationTest;
       }
 
       if (pAiGeneral->nArgs[1] < 3) {
         if (!anFormationStrike[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][0] && !anFormationStrike[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][1]) {
           ++pAiGeneral->nArgs[1];
-          PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
-          return;
+          goto lIdleFormationSkip;
         }
 
         int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anFormationStrike[pAiGeneral->nArgs[0] - 6][pAiGeneral->nArgs[2] - 1][0];
@@ -2350,39 +2348,55 @@ void __fastcall AITHINK_Fn1_WillOWisp(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D
         return;
       }
 
-      int32_t nX = anCirclePos[pAiGeneral->nArgs[2] - 1][0] + D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
-      int32_t nY = anCirclePos[pAiGeneral->nArgs[2] - 1][1] + D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
-      if (MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
-        if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 34) {
-          WalkRandomOffset(pGame, pUnit, 4);
+      {
+        int32_t nX = anCirclePos[pAiGeneral->nArgs[2] - 1][0] + D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+        int32_t nY = anCirclePos[pAiGeneral->nArgs[2] - 1][1] + D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+        if (MONSTERAI_GetDistanceToCoords(pUnit, nX, nY) > 3) {
+          if ((int32_t)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 34) {
+            WalkRandomOffset(pGame, pUnit, 4);
+            return;
+          }
+
+          MONSTERAI_CommandSkillInPlace(pGame, pUnit, nX, nY, 2);
           return;
         }
-
-        MONSTERAI_CommandSkillInPlace(pGame, pUnit, nX, nY, 2);
-        return;
       }
 
       if (pGame->dwGameFrame % 67) {
-        PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
-        return;
+        goto lIdleCircleTest;
       }
 
       if (pAiGeneral->nArgs[1] < 3) {
         if (!anCircleStrike[pAiGeneral->nArgs[2] - 1][0] && !anCircleStrike[pAiGeneral->nArgs[2] - 1][1]) {
           ++pAiGeneral->nArgs[1];
-          PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
-          return;
+          goto lIdleCircleSkip;
         }
 
-        int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][0];
-        int32_t nStrikeY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][1];
-        MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 7, nStrikeX, nStrikeY);
+        {
+          int32_t nStrikeX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][0];
+          int32_t nStrikeY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget) + anCircleStrike[pAiGeneral->nArgs[2] - 1][1];
+          MONSTERAI_CommandSkillAtPosition(pGame, pUnit, 7, nStrikeX, nStrikeY);
+        }
         ++pAiGeneral->nArgs[1];
         return;
       }
 
       pAiGeneral->nArgs[0] = 2;
       pAiGeneral->nArgs[2] = pGame->dwGameFrame + 1800;
+      PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
+      return;
+
+      // codegen-chosen: the four idle waits of the formation and circle steps sit at the end of the circle step
+lIdleFormationTest:
+      PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
+      return;
+lIdleFormationSkip:
+      PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
+      return;
+lIdleCircleTest:
+      PlanNextAiMove(pGame, pUnit, 67 - pGame->dwGameFrame % 67);
+      return;
+lIdleCircleSkip:
       PlanNextAiMove(pGame, pUnit, 337 - pGame->dwGameFrame % 337);
       return;
     }
@@ -4068,14 +4082,21 @@ void __fastcall AITHINK_Fn1_Mephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
       }
     } else if (nDistanceToTarget > 20) {
       nState = 4;
-    } else if (!nState) {
-      if (nLifePct <= 20 && nDistanceToTarget < 5 && (int32_t)(D2_SeedRoll(pSeed) % 100) < 40) {
-        nState = 1;
-      } else if ((int32_t)(D2_SeedRoll(pSeed) % 100) < nInjury + 50) {
-        nState = 2;
-        pAiGeneral->nArgs[0] = D2_SeedRoll(pSeed) % 3 + 3;
-      } else {
-        goto approach_or_idle;
+    } else {
+      // codegen-chosen: a dead re-test of the state loops back to the idle choice, as the original's block order shows
+pick_idle_state:
+      if (!nState) {
+        if (nLifePct <= 20 && nDistanceToTarget < 5 && (int32_t)(D2_SeedRoll(pSeed) % 100) < 40) {
+          nState = 1;
+        } else if ((int32_t)(D2_SeedRoll(pSeed) % 100) < nInjury + 50) {
+          nState = 2;
+          pAiGeneral->nArgs[0] = D2_SeedRoll(pSeed) % 3 + 3;
+        } else {
+          if (nState) {
+            goto pick_idle_state;
+          }
+          goto approach_or_idle;
+        }
       }
     }
 
@@ -4103,8 +4124,10 @@ void __fastcall AITHINK_Fn1_Mephisto(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
           ++pAiGeneral->nArgs[1];
           pTarget = DecideMephistoAlternateTarget(pGame, pUnit, pMonStats, pTarget);
           int32_t nSkillCount = 0;
+          // codegen-chosen: the index is declared ahead of the skill cursor
+          int32_t i = 0;
           short* pSkill = pMonStats->aSkill;
-          for (int32_t i = 0; i < 8; ++i) {
+          for (; i < 8; ++i) {
             if (*pSkill < 0) {
               break;
             }
@@ -4735,6 +4758,11 @@ void __fastcall AI_Fn1_TentacleHead(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     PlanNextAiMove(pGame, pUnit, pMonStats->aip[4][pGame->nDifficulty]);
 }
 
+// codegen-chosen: a forced-inline branching absolute value, as the original expands it; the abs intrinsic compiles to cdq/xor/sub
+static D2_FORCEINLINE int GargoyleAbs(int nValue) {
+    return nValue < 0 ? -nValue : nValue;
+}
+
 // Monster AI Function1 for a stationary gargoyle-trap monster. If a cooldown is pending (dwArg0>0) it just re-plans for that many frames and clears the cooldown. Otherwise it targets pAiParam->pTarget, computes target vs self tile coords, picks the dominant axis, and faces the target by mapping the direction through the gaGargoyleTrapDirToOctant/gaGargoyleTrapDirRemap lookup tables (SetDirectionAndNewDirection). If the target is within range (not both deltas >5) and within the MonStats range column, and an RNG roll passes, it casts Skill1 (Sk1mode) at the target and sets the next cooldown from the difficulty-indexed MonStats shorts; otherwise re-plans the next think.
 // 1.14d mac: 00298fa8
 void __fastcall AI_Fn1_GargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
@@ -4807,18 +4835,10 @@ void __fastcall AI_Fn1_GargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     0x0
 }; D2_STATIC_GUARD(gaGargoyleTrapDirToOctant, "D2Game::Monster::AI::AI_Fn1_GargoyleTrap::gaGargoyleTrapDirToOctant");
 
-    int32_t nTargetX;
-    int nTargetY;
-    int nSelfY;
-    int nAiParam;
-    D2UnitStrc* pTargetUnit;
-    pTargetUnit = pAiParam->pTarget;
-    int nDistance;
-    nDistance = pAiParam->nDistanceToTarget;
-    D2AiGeneralStrc* pAiGeneral;
-    pAiGeneral = pAiParam->pMonsterAiGeneral;
-    D2MonStatsTxt* pMonStats;
-    pMonStats = pAiParam->pMonStats;
+    D2UnitStrc* pTargetUnit = pAiParam->pTarget;
+    const int nDistance = pAiParam->nDistanceToTarget;
+    D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
+    D2AiGeneralStrc* pAiGeneral = pAiParam->pMonsterAiGeneral;
     if (pAiGeneral->nArgs[0] > 0) {
       PlanNextAiMove(pGame, pUnit, pAiGeneral->nArgs[0]);
       pAiGeneral->nArgs[0] = 0;
@@ -4826,88 +4846,29 @@ void __fastcall AI_Fn1_GargoyleTrap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2A
     }
 
     D2Common::Units::SetTargetUnitForDynamicUnit(pUnit, pTargetUnit);
-    eD2UnitType eUnitType;
-    eUnitType = UnitGetType(pTargetUnit);
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetX = pTargetUnit->pPath.pStaticPath->nPosX;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetX = D2Common::PATH::DynamicPath::GetXPos(pTargetUnit->pPath.pDynamicPath);
+    const int nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTargetUnit);
+    const int nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTargetUnit);
+    const int nSelfX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
+    const int nSelfY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
+    // codegen-chosen: the facing point is a copy of the target, one axis taken from the trap itself
+    int nFaceX = nTargetX;
+    int nFaceY = nTargetY;
+    if (GargoyleAbs(nTargetX - nSelfX) < GargoyleAbs(nTargetY - nSelfY)) {
+      nFaceX = nSelfX;
     } else {
-      nTargetX = 0;
+      nFaceY = nSelfY;
     }
 
-    eUnitType = UnitGetType(pTargetUnit);
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nTargetY = pTargetUnit->pPath.pStaticPath->nPosY;
-    } else if (pTargetUnit->pPath.pDynamicPath) {
-      nTargetY = D2Common::PATH::DynamicPath::GetYPos(pTargetUnit->pPath.pDynamicPath);
-    } else {
-      nTargetY = 0;
+    const uint8_t nDirection = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, nFaceX, nFaceY);
+    D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, gaGargoyleTrapDirRemap[gaGargoyleTrapDirToOctant[nDirection]]);
+    if ((GargoyleAbs(nTargetX - nSelfX) < 6 || GargoyleAbs(nTargetY - nSelfY) < 6)
+        && pMonStats->aSkill[0] >= 0 && nDistance < pMonStats->aip[0][pGame->nDifficulty]
+        && (int)(D2_SeedRoll(&pUnit->sSeed) % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
+      SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTargetUnit, 0, 0);
+      pAiGeneral->nArgs[0] = (int)pMonStats->aip[2][pGame->nDifficulty];
+      return;
     }
 
-    eUnitType = UnitGetType(pUnit);
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nAiParam = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nAiParam = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nAiParam = 0x0;
-    }
-
-    eUnitType = UnitGetType(pUnit);
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nSelfY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nSelfY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nSelfY = 0;
-    }
-
-    int nDeltaX;
-    nDeltaX = nTargetX - nAiParam;
-    int nAbsDeltaX;
-    nAbsDeltaX = nDeltaX;
-    if (nDeltaX < 0) {
-      nAbsDeltaX = -nDeltaX;
-    }
-
-    int nDeltaY;
-    nDeltaY = nTargetY - nSelfY;
-    int nAbsDeltaY;
-    nAbsDeltaY = nDeltaY;
-    if (nDeltaY < 0) {
-      nAbsDeltaY = -nDeltaY;
-    }
-    if (nAbsDeltaX < nAbsDeltaY) {
-      nTargetX = nAiParam;
-      nSelfY = nTargetY;
-    }
-
-    uint32_t nDirection;
-    nDirection = D2Common::Units::GetDirectionToCoords(pUnit, nTargetX, nSelfY);
-    D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pUnit->pPath.pDynamicPath, gaGargoyleTrapDirRemap[gaGargoyleTrapDirToOctant[(uint8_t)nDirection]]);
-    if (nDeltaX < 0) {
-      nDeltaX = -nDeltaX;
-    }
-    if (nDeltaX >= 6) {
-      if (nDeltaY < 0) {
-        nDeltaY = -nDeltaY;
-      }
-      if (nDeltaY >= 6) {
-        goto wait_next_think;
-      }
-    }
-    if (pMonStats->aSkill[0] >= 0 && nDistance < pMonStats->aip[0][pGame->nDifficulty]) {
-      uint32_t DVar1;
-      DVar1 = D2_SeedRoll(&pUnit->sSeed);
-      if ((int)(DVar1 % 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-        SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], pTargetUnit, 0, 0);
-        pAiGeneral->nArgs[0] = (int)pMonStats->aip[2][pGame->nDifficulty];
-        return;
-      }
-    }
-
-    wait_next_think:
     PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[3][pGame->nDifficulty]);
 }
 
