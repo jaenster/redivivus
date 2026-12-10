@@ -6873,7 +6873,7 @@ export interface NS_D2Common_ITEMS_Items<T extends Tier> {
     readonly "ITEMS_SetPlayerName": EngineFunction<(this: void, pItem: U<T> | undefined, szName: P<T, "char"> | undefined) => void>;
     readonly "ITEMS_SumSocketedItemStats": EngineFunction<(this: void, eUnitStat: number, pOutTotal: P<T, "int"> | undefined, pItem: U<T> | undefined) => void>;
     readonly "ITEMS_ValidateItemQualityCode": EngineFunction<(this: void, nCode: number, nQuality: number) => number>;
-    readonly "ITEMS_WriteClampedValueToBitBuffer": EngineFunction<(this: void, nBits: number, nValue: number, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined) => void>;
+    readonly "ITEMS_WriteClampedValueToBitBuffer": EngineFunction<(this: void, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, nValue: number, nBits: number) => void>;
     readonly "ITEMTYPE_IsAutostack": EngineFunction<(this: void, nItemType: number) => number>;
     readonly "ITEMTYPE_IsQuiver": EngineFunction<(this: void, nItemType: number) => number>;
     readonly "ITEM_AddStatCostsToPrices": EngineFunction<(this: void, pItem: U<T> | undefined, pnSellPrice: P<T, "int"> | undefined, pnBuyPrice: P<T, "int"> | undefined, pnRepairPrice: P<T, "int"> | undefined, nDivisor: number) => void>;

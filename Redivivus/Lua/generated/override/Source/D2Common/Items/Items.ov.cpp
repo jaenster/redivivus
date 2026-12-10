@@ -332,7 +332,7 @@ D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_CountContainerItems", ::D2Common::ITE
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_DeserializeItemHeader", ::D2Common::ITEMS::Items::d2lua_ov_ITEMS_DeserializeItemHeader, "nnnwp");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_DeserializeSingleStat", ::D2Common::ITEMS::Items::d2lua_ov_ITEMS_DeserializeSingleStat, "vpppnnn");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ReadInfoFromStreamVersioned", ::D2Common::ITEMS::Items::d2lua_ov_ReadInfoFromStreamVersioned, "npnnpn");
-D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_WriteClampedValueToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_ITEMS_WriteClampedValueToBitBuffer, "vnnp");
+D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEMS_WriteClampedValueToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_ITEMS_WriteClampedValueToBitBuffer, "vpnn");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.SerializeSimpleItem", ::D2Common::ITEMS::Items::d2lua_ov_SerializeSimpleItem, "vwpp");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetTxtSetItems_setIndex", ::D2Common::ITEMS::Items::d2lua_ov_ITEM_GetTxtSetItems_setIndex, "nw");
 D2LUA_OV_CHECK("D2Common.ITEMS.Items.ITEM_GetItemData_wType", ::D2Common::ITEMS::Items::d2lua_ov_ITEM_GetItemData_wType, "nw");
@@ -527,7 +527,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::ITEMS::Items::d2lua_ovid_ITEMS_DeserializeItemHeader, "D2Common.ITEMS.Items.ITEMS_DeserializeItemHeader", ::D2Common::ITEMS::Items::d2lua_ov_ITEMS_DeserializeItemHeader, 6, "nnnwp", "D2UnitStrc|D2BitBufferStrc"),
     D2LUA_OV(::D2Common::ITEMS::Items::d2lua_ovid_ITEMS_DeserializeSingleStat, "D2Common.ITEMS.Items.ITEMS_DeserializeSingleStat", ::D2Common::ITEMS::Items::d2lua_ov_ITEMS_DeserializeSingleStat, 6, "vpppnnn", "D2BitBufferStrc|D2StatListExStrc|D2ItemStatCostTxt"),
     D2LUA_OV(::D2Common::ITEMS::Items::d2lua_ovid_ReadInfoFromStreamVersioned, "D2Common.ITEMS.Items.ReadInfoFromStreamVersioned", ::D2Common::ITEMS::Items::d2lua_ov_ReadInfoFromStreamVersioned, 6, "npnnpn", "uint8_t|D2UnitDataItemDetailsStrc"),
-    D2LUA_OV(::D2Common::ITEMS::Items::d2lua_ovid_ITEMS_WriteClampedValueToBitBuffer, "D2Common.ITEMS.Items.ITEMS_WriteClampedValueToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_ITEMS_WriteClampedValueToBitBuffer, 6, "vnnp", "D2BitBufferStrc"),
+    D2LUA_OV(::D2Common::ITEMS::Items::d2lua_ovid_ITEMS_WriteClampedValueToBitBuffer, "D2Common.ITEMS.Items.ITEMS_WriteClampedValueToBitBuffer", ::D2Common::ITEMS::Items::d2lua_ov_ITEMS_WriteClampedValueToBitBuffer, 6, "vpnn", "D2BitBufferStrc"),
     D2LUA_OV(::D2Common::ITEMS::Items::d2lua_ovid_SerializeSimpleItem, "D2Common.ITEMS.Items.SerializeSimpleItem", ::D2Common::ITEMS::Items::d2lua_ov_SerializeSimpleItem, 6, "vwpp", "D2UnitStrc|D2BitBufferStrc|D2StatListExStrc"),
     D2LUA_OV(::D2Common::ITEMS::Items::d2lua_ovid_ITEM_GetTxtSetItems_setIndex, "D2Common.ITEMS.Items.ITEM_GetTxtSetItems_setIndex", ::D2Common::ITEMS::Items::d2lua_ov_ITEM_GetTxtSetItems_setIndex, 6, "nw", "D2UnitStrc"),
     D2LUA_OV(::D2Common::ITEMS::Items::d2lua_ovid_ITEM_GetItemData_wType, "D2Common.ITEMS.Items.ITEM_GetItemData_wType", ::D2Common::ITEMS::Items::d2lua_ov_ITEM_GetItemData_wType, 6, "nw", "D2UnitStrc"),
