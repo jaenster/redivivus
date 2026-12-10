@@ -131,7 +131,9 @@ fn run(module: []const u8, units: []const Unit, others: []const []const u8, work
         var chosen: std.StringArrayHashMapUnmanaged(void) = .empty;
         for (try parseMap(m, units.len)) |ms| {
             if (ms.unit == null or !ms.func) continue;
-            if (root_all and !ms.static) try roots.put(gpa, ms.name, {});
+            // An inline function is no root: link.exe keeps it only where something references it,
+            // so its out-of-line copy (an unwind funclet's destructor) is the code generator's to shape.
+            if (root_all and !ms.static and !ms.inl) try roots.put(gpa, ms.name, {});
             const donor = outside.inline_defs.get(ms.name) orelse continue;
             try chosen.put(gpa, donor, {});
         }
@@ -391,6 +393,8 @@ const MapSym = struct {
     name: []const u8,
     func: bool,
     static: bool,
+    /// The map flags it `i`: an inline function, a COMDAT link.exe keeps only where it is referenced.
+    inl: bool,
     /// Index into units, when the map names one of the inputs as its object.
     unit: ?usize,
     /// The map gives no object but the code generator's ("CIL library: CIL module"): a
@@ -419,10 +423,12 @@ fn parseMap(text: []const u8, nunits: usize) ![]MapSym {
         const vas = tok.next() orelse continue;
         const va = std.fmt.parseInt(u32, vas, 16) catch continue;
         var func = false;
+        var inl = false;
         var obj: []const u8 = "";
         while (tok.next()) |t| {
             if (t.len == 1 and (t[0] == 'f' or t[0] == 'i')) {
                 if (t[0] == 'f') func = true;
+                if (t[0] == 'i') inl = true;
                 continue;
             }
             obj = line[@intFromPtr(t.ptr) - @intFromPtr(line.ptr) ..];
@@ -437,7 +443,7 @@ fn parseMap(text: []const u8, nunits: usize) ![]MapSym {
         }
         const rank: u8 = if (statics) 2 else if (unit != null) 0 else 1;
         const cil = std.mem.startsWith(u8, obj, "CIL ");
-        try out.append(gpa, .{ .va = va, .name = try gpa.dupe(u8, name), .func = func, .static = statics, .unit = unit, .cil = cil, .rank = rank });
+        try out.append(gpa, .{ .va = va, .name = try gpa.dupe(u8, name), .func = func, .static = statics, .inl = inl, .unit = unit, .cil = cil, .rank = rank });
     }
     std.mem.sort(MapSym, out.items, {}, struct {
         fn lt(_: void, a: MapSym, b: MapSym) bool {
