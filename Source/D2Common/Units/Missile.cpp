@@ -1068,10 +1068,9 @@ int32_t __stdcall MISSILE_EvalMissileCalc(D2UnitStrc * pMissile, D2UnitStrc * pO
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     // rand() in a missile calc (GetRandomNumberInRange) takes its seed 0x20 bytes into the context.
     // The 32-bit context is the 0x10 bytes below the frame pointer, so the original draws from, and
-    // steps, its own nCalcExpression and nMissileId arguments. Here they are the context's seed.
+    // steps, its own nCalcExpression and nMissileId arguments. Here they are the context's seed,
+    // filled in below once nMissileId has its class fixup, as the 32-bit argument slot has by then.
     D2MissileRandCalcStrc sCalcCtx;
-    sCalcCtx.pSeed.nSeedLow = nCalcExpression;
-    sCalcCtx.pSeed.nSeedHigh = nMissileId;
 #else
     D2MissileCalcContextStrc sCalcCtx;
 #endif
@@ -1097,6 +1096,10 @@ int32_t __stdcall MISSILE_EvalMissileCalc(D2UnitStrc * pMissile, D2UnitStrc * pO
       return 0;
     }
 
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+    sCalcCtx.pSeed.nSeedLow = nCalcExpression;
+    sCalcCtx.pSeed.nSeedHigh = nMissileId;
+#endif
     sCalcCtx.pMissile = pMissile;
     sCalcCtx.pOwner = pOwner;
     sCalcCtx.nMissileId = nMissileId;
