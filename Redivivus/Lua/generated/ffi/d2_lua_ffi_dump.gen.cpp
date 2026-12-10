@@ -115,6 +115,7 @@
 #include "Source/D2Client/Engine.h"
 #include "Source/D2Client/Engine/Cursor.h"
 #include "Source/D2Client/Engine/Gfx.h"
+#include "Source/D2Client/Engine/Gfx.inline.h"
 #include "Source/D2Client/Engine/GfxUtil.h"
 #include "Source/D2Client/Engine/Particle.h"
 #include "Source/D2Client/Game/Draw.h"
