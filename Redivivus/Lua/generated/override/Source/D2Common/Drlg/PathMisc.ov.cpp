@@ -10,7 +10,6 @@ template <> struct D2LuaOv::Record<::D2PathPointStrc> {
     template <class V> static void Each(::D2PathPointStrc& r, V&& v) { v("nX", r.nX); v("nY", r.nY); }
 };
 
-namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_StepPathWithCollisionCheck = &DRLGPATH_StepPathWithCollisionCheck; static int d2lua_ovid_DRLGPATH_StepPathWithCollisionCheck = -1; }
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_ApplyMissileOffset = &DRLGPATH_ApplyMissileOffset; static int d2lua_ovid_DRLGPATH_ApplyMissileOffset = -1; }
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_GetMissileTargetPosition = &DRLGPATH_GetMissileTargetPosition; static int d2lua_ovid_DRLGPATH_GetMissileTargetPosition = -1; }
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_GetWeightedDistancePacked = &DRLGPATH_GetWeightedDistancePacked; static int d2lua_ovid_DRLGPATH_GetWeightedDistancePacked = -1; }
@@ -32,7 +31,6 @@ namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_ScaleVelocityV
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_CheckRayCollisionToTarget = &DRLGPATH_CheckRayCollisionToTarget; static int d2lua_ovid_DRLGPATH_CheckRayCollisionToTarget = -1; }
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_ValidateFullPath = &DRLGPATH_ValidateFullPath; static int d2lua_ovid_DRLGPATH_ValidateFullPath = -1; }
 
-D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_StepPathWithCollisionCheck, "npp");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ApplyMissileOffset", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_ApplyMissileOffset, "vp");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetMissileTargetPosition", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_GetMissileTargetPosition, "vpp");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetWeightedDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_GetWeightedDistancePacked, "nnn");
@@ -55,7 +53,6 @@ D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_CheckRayCollisionToTarget", ::D2Comm
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_ValidateFullPath", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_ValidateFullPath, "np");
 
 static const D2LuaOvEntry s_aEntries[] = {
-    D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_StepPathWithCollisionCheck, "D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_StepPathWithCollisionCheck, 6, "npp", "D2PathTypeArg|D2PathSegmentStrc"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_ApplyMissileOffset, "D2Common.Drlg.Path.DRLGPATH_ApplyMissileOffset", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_ApplyMissileOffset, 6, "vp", "D2DynamicPathStrc"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_GetMissileTargetPosition, "D2Common.Drlg.Path.DRLGPATH_GetMissileTargetPosition", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_GetMissileTargetPosition, 6, "vpp", "D2PathPointStrc|D2DynamicPathStrc"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_GetWeightedDistancePacked, "D2Common.Drlg.Path.DRLGPATH_GetWeightedDistancePacked", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_GetWeightedDistancePacked, 6, "nnn", ""),

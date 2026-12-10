@@ -48,6 +48,7 @@ namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTDOOR_ApplyLvlSubTileDa
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTDOOR_MatchSubTileTypes = &DRLGOUTDOOR_MatchSubTileTypes; static int d2lua_ovid_DRLGOUTDOOR_MatchSubTileTypes = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_CheckAll = &CheckAll; static int d2lua_ovid_CheckAll = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DoNotCheckAll = &DoNotCheckAll; static int d2lua_ovid_DoNotCheckAll = -1; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_SubTypeWpShrine = &SubTypeWpShrine; static int d2lua_ovid_SubTypeWpShrine = -1; }
 
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGANIM_PropagateAnimationData", ::D2Common::Drlg::d2lua_ov_DRLGANIM_PropagateAnimationData, "vpp");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLG_FindHTile", ::D2Common::Drlg::d2lua_ov_DRLG_FindHTile, "ppnn");
@@ -92,6 +93,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_ApplyLvlSubTileData", ::D2Common::Drlg
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTDOOR_MatchSubTileTypes", ::D2Common::Drlg::d2lua_ov_DRLGOUTDOOR_MatchSubTileTypes, "nnnppp");
 D2LUA_OV_CHECK("D2Common.Drlg.CheckAll", ::D2Common::Drlg::d2lua_ov_CheckAll, "vpp");
 D2LUA_OV_CHECK("D2Common.Drlg.DoNotCheckAll", ::D2Common::Drlg::d2lua_ov_DoNotCheckAll, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.SubTypeWpShrine", ::D2Common::Drlg::d2lua_ov_SubTypeWpShrine, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGANIM_PropagateAnimationData, "D2Common.Drlg.DRLGANIM_PropagateAnimationData", ::D2Common::Drlg::d2lua_ov_DRLGANIM_PropagateAnimationData, 6, "vpp", "D2RoomExStrc|D2RoomExStrc"),
@@ -137,6 +139,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTDOOR_MatchSubTileTypes, "D2Common.Drlg.DRLGOUTDOOR_MatchSubTileTypes", ::D2Common::Drlg::d2lua_ov_DRLGOUTDOOR_MatchSubTileTypes, 6, "nnnppp", "D2DrlgWallLayerGridsStrc|D2LvlSubTxt|int"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_CheckAll, "D2Common.Drlg.CheckAll", ::D2Common::Drlg::d2lua_ov_CheckAll, 6, "vpp", "D2DrlgWallLayerGridsStrc|D2LvlSubTxt"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DoNotCheckAll, "D2Common.Drlg.DoNotCheckAll", ::D2Common::Drlg::d2lua_ov_DoNotCheckAll, 6, "vpp", "D2DrlgWallLayerGridsStrc|D2LvlSubTxt"),
+    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_SubTypeWpShrine, "D2Common.Drlg.SubTypeWpShrine", ::D2Common::Drlg::d2lua_ov_SubTypeWpShrine, 6, "vp", "D2DrlgWallLayerGridsStrc"),
     D2LUA_OV_REFUSED(nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_RoomTile = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

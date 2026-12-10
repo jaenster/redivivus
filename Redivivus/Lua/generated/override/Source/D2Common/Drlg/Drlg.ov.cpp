@@ -45,7 +45,6 @@ namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLG_FreeInactiveLevelData = 
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLG_ReturnZero_Unref_00643600 = &DRLG_ReturnZero_Unref_00643600; static int d2lua_ovid_DRLG_ReturnZero_Unref_00643600 = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGTILESUB_FreeDrlgFile = &DRLGTILESUB_FreeDrlgFile; static int d2lua_ovid_DRLGTILESUB_FreeDrlgFile = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGROOMEX_RollLevelSubstitutionMask = &DRLGROOMEX_RollLevelSubstitutionMask; static int d2lua_ovid_DRLGROOMEX_RollLevelSubstitutionMask = -1; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_SubTypeWpShrine = &SubTypeWpShrine; static int d2lua_ovid_SubTypeWpShrine = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGGRID_OrFlagOnCellList = &DRLGGRID_OrFlagOnCellList; static int d2lua_ovid_DRLGGRID_OrFlagOnCellList = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGROOMEX_InitializeOutdoorRoom = &DRLGROOMEX_InitializeOutdoorRoom; static int d2lua_ovid_DRLGROOMEX_InitializeOutdoorRoom = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_HasOutdoorBorderFlag = &DRLGOUTROOM_HasOutdoorBorderFlag; static int d2lua_ovid_DRLGOUTROOM_HasOutdoorBorderFlag = -1; }
@@ -114,7 +113,6 @@ D2LUA_OV_CHECK("D2Common.Drlg.DRLG_FreeInactiveLevelData", ::D2Common::Drlg::d2l
 D2LUA_OV_CHECK("D2Common.Drlg.DRLG_ReturnZero_Unref_00643600", ::D2Common::Drlg::d2lua_ov_DRLG_ReturnZero_Unref_00643600, "n");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGTILESUB_FreeDrlgFile", ::D2Common::Drlg::d2lua_ov_DRLGTILESUB_FreeDrlgFile, "vp");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_RollLevelSubstitutionMask", ::D2Common::Drlg::d2lua_ov_DRLGROOMEX_RollLevelSubstitutionMask, "npnn");
-D2LUA_OV_CHECK("D2Common.Drlg.SubTypeWpShrine", ::D2Common::Drlg::d2lua_ov_SubTypeWpShrine, "vp");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGGRID_OrFlagOnCellList", ::D2Common::Drlg::d2lua_ov_DRLGGRID_OrFlagOnCellList, "vppn");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGROOMEX_InitializeOutdoorRoom", ::D2Common::Drlg::d2lua_ov_DRLGROOMEX_InitializeOutdoorRoom, "vp");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_HasOutdoorBorderFlag", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_HasOutdoorBorderFlag, "np");
@@ -184,7 +182,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLG_ReturnZero_Unref_00643600, "D2Common.Drlg.DRLG_ReturnZero_Unref_00643600", ::D2Common::Drlg::d2lua_ov_DRLG_ReturnZero_Unref_00643600, 6, "n", ""),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGTILESUB_FreeDrlgFile, "D2Common.Drlg.DRLGTILESUB_FreeDrlgFile", ::D2Common::Drlg::d2lua_ov_DRLGTILESUB_FreeDrlgFile, 6, "vp", "D2LvlSubTxt"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGROOMEX_RollLevelSubstitutionMask, "D2Common.Drlg.DRLGROOMEX_RollLevelSubstitutionMask", ::D2Common::Drlg::d2lua_ov_DRLGROOMEX_RollLevelSubstitutionMask, 6, "npnn", "D2RoomExStrc"),
-    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_SubTypeWpShrine, "D2Common.Drlg.SubTypeWpShrine", ::D2Common::Drlg::d2lua_ov_SubTypeWpShrine, 6, "vp", "D2DrlgWallLayerGridsStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGGRID_OrFlagOnCellList, "D2Common.Drlg.DRLGGRID_OrFlagOnCellList", ::D2Common::Drlg::d2lua_ov_DRLGGRID_OrFlagOnCellList, 6, "vppn", "D2DrlgGridStrc|D2DrlgVertexStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGROOMEX_InitializeOutdoorRoom, "D2Common.Drlg.DRLGROOMEX_InitializeOutdoorRoom", ::D2Common::Drlg::d2lua_ov_DRLGROOMEX_InitializeOutdoorRoom, 6, "vp", "D2RoomExStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_HasOutdoorBorderFlag, "D2Common.Drlg.DRLGOUTROOM_HasOutdoorBorderFlag", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_HasOutdoorBorderFlag, 6, "np", "D2RoomExStrc"),

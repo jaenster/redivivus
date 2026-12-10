@@ -24,6 +24,7 @@ namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_GetDirectionTr
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_GetDirectionTripletPacked = &DRLGPATH_GetDirectionTripletPacked; static int d2lua_ovid_DRLGPATH_GetDirectionTripletPacked = -1; }
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_UpdatePathVelocityAndDirection = &DRLGPATH_UpdatePathVelocityAndDirection; static int d2lua_ovid_DRLGPATH_UpdatePathVelocityAndDirection = -1; }
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_NormalizeFixedPointPair = &DRLGPATH_NormalizeFixedPointPair; static int d2lua_ovid_DRLGPATH_NormalizeFixedPointPair = -1; }
+namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_StepPathWithCollisionCheck = &DRLGPATH_StepPathWithCollisionCheck; static int d2lua_ovid_DRLGPATH_StepPathWithCollisionCheck = -1; }
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_PATH_FindPathAStar = &PATH_FindPathAStar; static int d2lua_ovid_PATH_FindPathAStar = -1; }
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_GetSimpleDistancePacked2 = &DRLGPATH_GetSimpleDistancePacked2; static int d2lua_ovid_DRLGPATH_GetSimpleDistancePacked2 = -1; }
 namespace D2Common::Drlg::Path { constexpr auto d2lua_ov_DRLGPATH_FindNodeInOpenList = &DRLGPATH_FindNodeInOpenList; static int d2lua_ovid_DRLGPATH_FindNodeInOpenList = -1; }
@@ -52,6 +53,7 @@ D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionTriplet", ::D2Common::Dr
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_GetDirectionTripletPacked, "vpnn");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_UpdatePathVelocityAndDirection", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_UpdatePathVelocityAndDirection, "np");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_NormalizeFixedPointPair", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_NormalizeFixedPointPair, "vpp");
+D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_StepPathWithCollisionCheck, "npp");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.PATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_PATH_FindPathAStar, "np");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked2", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_GetSimpleDistancePacked2, "nnn");
 D2LUA_OV_CHECK("D2Common.Drlg.Path.DRLGPATH_FindNodeInOpenList", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_FindNodeInOpenList, "ppc");
@@ -81,6 +83,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_GetDirectionTripletPacked, "D2Common.Drlg.Path.DRLGPATH_GetDirectionTripletPacked", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_GetDirectionTripletPacked, 6, "vpnn", "uint32_t"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_UpdatePathVelocityAndDirection, "D2Common.Drlg.Path.DRLGPATH_UpdatePathVelocityAndDirection", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_UpdatePathVelocityAndDirection, 6, "np", "D2PathSegmentStrc"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_NormalizeFixedPointPair, "D2Common.Drlg.Path.DRLGPATH_NormalizeFixedPointPair", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_NormalizeFixedPointPair, 6, "vpp", "int|int"),
+    D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_StepPathWithCollisionCheck, "D2Common.Drlg.Path.DRLGPATH_StepPathWithCollisionCheck", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_StepPathWithCollisionCheck, 6, "npp", "D2PathTypeArg|D2PathSegmentStrc"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_PATH_FindPathAStar, "D2Common.Drlg.Path.PATH_FindPathAStar", ::D2Common::Drlg::Path::d2lua_ov_PATH_FindPathAStar, 6, "np", "D2PathTypeArg"),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_GetSimpleDistancePacked2, "D2Common.Drlg.Path.DRLGPATH_GetSimpleDistancePacked2", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_GetSimpleDistancePacked2, 6, "nnn", ""),
     D2LUA_OV(::D2Common::Drlg::Path::d2lua_ovid_DRLGPATH_FindNodeInOpenList, "D2Common.Drlg.Path.DRLGPATH_FindNodeInOpenList", ::D2Common::Drlg::Path::d2lua_ov_DRLGPATH_FindNodeInOpenList, 6, "ppc", "D2DrlgPathNodeStrc|D2DrlgPathSearchCtxStrc"),
