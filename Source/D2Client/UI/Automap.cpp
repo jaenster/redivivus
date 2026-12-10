@@ -1519,129 +1519,145 @@ void __stdcall AUTOMAP_RevealTownCallback(eD2LevelId eLevel, uint32_t nCellNo, i
     -0x1
 }; D2_STATIC_GUARD(gaLuthGoleinTownCells, "D2Client::UI::Automap::AUTOMAP_RevealTownCallback::gaLuthGoleinTownCells");
 
-    uint32_t* pnSkipCells;
-    int nPixelY;
-    int nPixelX;
-    int nOriginX;
-    int nCol;
-    int nPrevLayer;
-    int nRow;
-    short int wPixelY;
-    uint32_t nCellNoCheck;
-    uint32_t* pnSkipCellList;
-    int nRowCount;
-    int nStepY;
+    const int nPrevLayer = sgpAutomapLayerEx ? sgpAutomapLayerEx->nLayer : -1;
+    D2AutomapLayerStrc* pLayer = AUTOMAP_AddLayer(D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(eLevel)->Layer);
+    // codegen-chosen: the town layout picked by a switch; the skip list walked with a more flag
     int nStepX;
-    if (sgpAutomapLayerEx) {
-      nPrevLayer = sgpAutomapLayerEx->nLayer;
-    } else {
-      nPrevLayer = -1;
-    }
-
-    D2LevelDefsTxt* pLevelDefs;
-    pLevelDefs = D2Common::DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(eLevel);
-    D2AutomapLayerStrc* pLayer;
-    pLayer = AUTOMAP_AddLayer(pLevelDefs->Layer);
-    if (eLevel != LEVEL_LutGholein) {
-      if (eLevel != LEVEL_ThePandemoniumFortress) {
-        if (eLevel != LEVEL_Harrogath) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x751);
-          exit(-1);
+    int nStepY;
+    int nRowCount;
+    const int* pnSkipCellList;
+    int nColCount;
+    int nOriginX;
+    int nOriginY;
+    int nCellNoStart;
+    switch (eLevel) {
+      case LEVEL_LutGholein:
+        pLayer->fSaved = 1;
+        // codegen-chosen: the minimap size picks the first cell; both sizes number the town cells alike
+        switch ((int)MiniMapType) {
+          case 1:
+            nCellNoStart = nCellNo != 1 ? 0x14 : 0;
+            break;
+          default:
+            nCellNoStart = nCellNo != 1 ? 0x14 : 0;
+            break;
         }
+        pnSkipCellList = gaLuthGoleinTownCells;
+        nColCount = 5;
+        nRowCount = 4;
+        nOriginX = 0x35;
+        nOriginY = -0x51;
+        nStepX = 0xa0;
+        nStepY = 100;
+        nCellNo = nCellNoStart;
+        break;
 
-        pLayer->fSaved = 3;
-        pnSkipCellList = 0;
-        eLevel = LEVEL_ColdPlains;
-        nRowCount = 2;
-        nOriginX = -0x14;
-        nPixelY = -0x9b;
-        nStepX = 0xb4;
-        nStepY = 0xaa;
-        nCellNo = 0;
-      } else {
+      case LEVEL_ThePandemoniumFortress:
         pLayer->fSaved = 2;
-        pnSkipCellList = 0;
-        eLevel = LEVEL_BloodMoor;
+        pnSkipCellList = nullptr;
+        nColCount = 2;
         nRowCount = 2;
         nOriginX = -3;
-        nPixelY = -0x32;
+        nOriginY = -0x32;
         nStepX = 0x88;
         nStepY = 0x5a;
-        nCellNo = 0;
-      }
-    } else {
-      pLayer->fSaved = 1;
-      nCellNo = nCellNo != 1 ? 0x14 : 0;
-      pnSkipCellList = (uint32_t*)gaLuthGoleinTownCells;
-      eLevel = LEVEL_DarkWood;
-      nRowCount = 4;
-      nOriginX = 0x35;
-      nPixelY = -0x51;
-      nStepX = 0xa0;
-      nStepY = 100;
+        switch ((int)MiniMapType) {
+          case 1:
+            nCellNoStart = 0;
+            break;
+          default:
+            nCellNoStart = 0;
+            break;
+        }
+        nCellNo = nCellNoStart;
+        break;
+
+      case LEVEL_Harrogath:
+        pLayer->fSaved = 3;
+        pnSkipCellList = nullptr;
+        nColCount = 3;
+        nRowCount = 2;
+        nOriginX = -0x14;
+        nOriginY = -0x9b;
+        nStepX = 0xb4;
+        nStepY = 0xaa;
+        switch ((int)MiniMapType) {
+          case 1:
+            nCellNoStart = 0;
+            break;
+          default:
+            nCellNoStart = 0;
+            break;
+        }
+        nCellNo = nCellNoStart;
+        break;
+
+      default:
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x751);
+        exit(-1);
     }
 
     D2Common::Drlg::Transform::CoordsMiniMapToScreen(&nX, &nY);
-    int nBaseX;
-    nBaseX = nX / 10;
+    nX /= 10;
     nY /= 10;
-    nPixelY = nY - (uint32_t)(nStepY * nRowCount) / 2 - nPixelY;
-    nRow = 0;
-    nX = nBaseX;
-    if (nRowCount) {
-      D2AutomapCellStrc* pCell;
-      do {
-        nPixelX = nBaseX - (nStepX * eLevel / 2 + nOriginX);
-        nCol = 0;
-        if (eLevel != LEVEL_None) {
-          nCellNoCheck = nCellNo + 0x8000;
-          do {
-            pnSkipCells = pnSkipCellList;
-            if (pnSkipCellList) {
-              for (; *pnSkipCells != -1; pnSkipCells++) {
-                if (*pnSkipCells == nCellNo) {
-                  goto next_cell;
-                }
-              }
+    const int nHalfWidth = nStepX * nColCount / 2 + nOriginX;
+    int nPixelY = nY - nStepY * nRowCount / 2 - nOriginY;
+    for (int nRow = 0; nRow < nRowCount; nRow++) {
+      int nPixelX = nX - nHalfWidth;
+      for (int nCol = 0; nCol < nColCount; nCol++) {
+        {
+          const int* pnSkip = pnSkipCellList;
+          int nSkipCell;
+          int bMore;
+          if (pnSkip) {
+            nSkipCell = *pnSkip;
+            bMore = 1;
+          } else {
+            bMore = 0;
+          }
+          while (bMore) {
+            if (nSkipCell == -1) {
+              bMore = 0;
+            } else if (nSkipCell == (int)nCellNo) {
+              goto next_cell;
+            } else {
+              pnSkip++;
+              nSkipCell = *pnSkip;
             }
-            if (nPixelX < -0x8000 || nPixelX > 0x7fff) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x777);
-              exit(-1);
-            }
-            if (nPixelY < -0x8000 || nPixelY > 0x7fff) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x778);
-              exit(-1);
-            }
-            if (nCellNoCheck > 0xffff) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x779);
-              exit(-1);
-            }
-
-            pCell = AUTOMAP_AllocCell();
-            wPixelY = (short int)nPixelY;
-            pCell->yPixel = wPixelY;
-            *(uint32_t*)pCell = 0;
-            pCell->nCellNo = (short int)nCellNo;
-            pCell->xPixel = (short int)nPixelX;
-            AUTOMAP_InsertCellIntoTree(pCell, &pLayer->pExtras);
-            next_cell:
-            nCellNoCheck++;
-            nPixelX += nStepX;
-            nCellNo++;
-            nCol++;
-            nBaseX = nX;
-          } while (nCol < (int)eLevel);
+          }
         }
 
-        nPixelY += nStepY;
-        nRow++;
-      } while (nRow < nRowCount);
-    }
-    if (nPrevLayer == -1) {
-      return;
+        if (nPixelX < -0x8000 || nPixelX > 0x7fff) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x777);
+          exit(-1);
+        }
+        if (nPixelY < -0x8000 || nPixelY > 0x7fff) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x778);
+          exit(-1);
+        }
+        if ((int)nCellNo < -0x8000 || (int)nCellNo > 0x7fff) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x779);
+          exit(-1);
+        }
+
+        {
+          D2AutomapCellStrc* pCell = AUTOMAP_AllocCell();
+          *(uint32_t*)pCell = 0;
+          pCell->nCellNo = (short)nCellNo;
+          pCell->xPixel = (short)nPixelX;
+          pCell->yPixel = (short)nPixelY;
+          AUTOMAP_InsertCellIntoTree(pCell, &pLayer->pExtras);
+        }
+      next_cell:
+        nCellNo++;
+        nPixelX += nStepX;
+      }
+      nPixelY += nStepY;
     }
 
-    AUTOMAP_AddLayer(nPrevLayer);
+    if (nPrevLayer != -1) {
+      AUTOMAP_AddLayer(nPrevLayer);
+    }
 }
 
 // The absolute value. Unreferenced in 1.14d: AUTOMAP_DrawCellTree expands it.
