@@ -5054,68 +5054,69 @@ namespace D2Multi::ChatDlg {
 
 // Handles the /reply command for out-of-game chat. Parses the reply target from gszOogReplyCommandBuffer, validates token count is exactly 2 (command + message), and formats a whisper message ("/w *target message") to send via the network interface. Shows error messages if no reply target exists or if command syntax is incorrect.
 // 1.14d mac: 002d42cf
-static uint32_t OOGUTIL_HandleReplyCommand(char * szText1, char * szText2) {
-    BOOL BVar1;
-    int nTokenCount;
-    uint16_t* pwszErrorMsg;
-    char szCommandBuffer[256];
-    uint16_t wszOutputBuffer[256];
-    char szTokenBuffer[256];
-    char szMessageBuffer[260];
-    char szDelimiter[4];
-    char* pcScan;
-    int nStrLen;
-    nStrLen = (int)strlen(szText1);
-    int32_t nCmdCmp = someStrCompare(szText2, szText1);
-    if (!nCmdCmp && (szText2[(int)nStrLen] == ' ' || szText2[(int)nStrLen] == '\0')) {
-      char* pcEnd;
-      pcScan = gszOogReplyCommandBuffer;
-      pcEnd = pcScan + strlen(pcScan);
-      pcScan = pcEnd + 1;
-      if (pcEnd == gszOogReplyCommandBuffer) {
-        pwszErrorMsg = wszOutputBuffer;
-        for (nTokenCount = 0x80; nTokenCount; nTokenCount--) {
-          pwszErrorMsg[0] = L'\0';
-          pwszErrorMsg[1] = L'\0';
-          pwszErrorMsg += 2;
-        }
+// The second space-separated token of the typed line, located in a scratch copy and mapped back
+// into the line; 0 when the line has fewer than two tokens.
+// codegen-chosen: a forceinline token helper, as the reply handler inlines it
+static __forceinline int OOGUTIL_FindReplyMessage(char * szText, char * szCopy, char ** ppMessage) {
+    strcpy(szCopy, szText);
+    char szDelimiter[2] = " ";
+    char* pToken = strtok(szCopy, szDelimiter);
+    int nTokenCount = 0;
+    while (pToken) {
+      if (++nTokenCount == 2) {
+        *ppMessage = szText + (pToken - szCopy);
+        return 1;
+      }
 
-        sprintf(szMessageBuffer, "Nobody to reply to!");
-      } else {
-        sprintf(szCommandBuffer, "%s ", szText1);
-        strcpy(szTokenBuffer, szText2);
-        szDelimiter[0] = ' ';
-        szDelimiter[1] = '\0';
-        pcScan = strtok(szTokenBuffer, szDelimiter);
-        nTokenCount = 0;
-        while (pcScan) {
-          nTokenCount++;
-          if (nTokenCount == 2) {
-            BVar1 = pNetworkUnknown->pfnIsSocketConnected();
-            if (!BVar1) {
-              pwszErrorMsg = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
-              UIMENU_DrawTitleOnCenterSmaller(pwszErrorMsg, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
-              return 1;
-            }
+      pToken = strtok(nullptr, szDelimiter);
+    }
 
-            sprintf(szMessageBuffer, "/w *%s %s", gszOogReplyCommandBuffer, szText2 + ((intptr_t)pcScan - (intptr_t)szTokenBuffer));
-            pNetworkUnknown->pfnSendChatCommand((uint8_t*)szMessageBuffer);
-            return 1;
+    return 0;
+}
+
+// codegen-chosen: the typed line first and the command second, the original's register order
+static uint32_t OOGUTIL_HandleReplyCommand(char * szText, char * szCommand) {
+    const size_t nCommandLen = strlen(szCommand);
+    if (!someStrCompare(szText, szCommand)) {
+      if (szText[nCommandLen] == ' ' || !szText[nCommandLen]) {
+        char szMessageBuffer[260];
+        if (!strlen(gszOogReplyCommandBuffer)) {
+          // codegen-chosen: an array of self-clearing wide characters, which VC8 clears with rep stosd
+          ChatDlgWideChar aOutput[0x100];
+          uint16_t* wszOutputBuffer = &aOutput[0].wChar;
+          sprintf(szMessageBuffer, "Nobody to reply to!");
+          D2Lang::UTF8_ConvertToWideChar(wszOutputBuffer, szMessageBuffer, 0x100);
+          if (gpChatMessagesTextBox) {
+            D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszOutputBuffer, 1, false, 1);
           }
 
-          pcScan = strtok(nullptr, szDelimiter);
+          return 1;
         }
 
-        Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        sprintf(szMessageBuffer, "Correct usage is: %s (message)", szText1);
-      }
+        char szCommandBuffer[0x100];
+        sprintf(szCommandBuffer, "%s ", szCommand);
+        char szTokenBuffer[0x100];
+        char* szMessage;
+        if (!OOGUTIL_FindReplyMessage(szText, szTokenBuffer, &szMessage)) {
+          uint16_t wszOutputBuffer[0x100];
+          Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          sprintf(szMessageBuffer, "Correct usage is: %s (message)", szCommand);
+          D2Lang::UTF8_ConvertToWideChar(wszOutputBuffer, szMessageBuffer, 0x100);
+          if (gpChatMessagesTextBox) {
+            D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszOutputBuffer, 1, false, 1);
+          }
 
-      D2Lang::UTF8_ConvertToWideChar(wszOutputBuffer, szMessageBuffer, 0x100);
-      if (gpChatMessagesTextBox) {
-        D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszOutputBuffer, 1, false, 1);
-      }
+          return 1;
+        }
+        if (!pNetworkUnknown->pfnIsSocketConnected()) {
+          UIMENU_DrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+          return 1;
+        }
 
-      return 1;
+        sprintf(szMessageBuffer, "/w *%s %s", gszOogReplyCommandBuffer, szMessage);
+        pNetworkUnknown->pfnSendChatCommand((uint8_t*)szMessageBuffer);
+        return 1;
+      }
     }
 
     return 0;
@@ -5167,12 +5168,12 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
     char* szPattern;
     CHATDLG_AppendChatToHistory(szText);
     uint32_t nHandled;
-    nHandled = OOGUTIL_HandleReplyCommand("/r", szText);
+    nHandled = OOGUTIL_HandleReplyCommand(szText, "/r");
     if (nHandled) {
       return;
     }
 
-    nHandled = OOGUTIL_HandleReplyCommand("/reply", szText);
+    nHandled = OOGUTIL_HandleReplyCommand(szText, "/reply");
     if (nHandled) {
       return;
     }
