@@ -9,6 +9,29 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Common/Chat/Ignorelist/IgnoreList.h"
 #include "Source/D2Common/Drlg/DrlgGrid.h"
+#if defined(_MSC_VER) && _MSC_VER < 1800
+namespace D2Common::DATATBLS::MonsterTbls {
+// VC8: the table's storage in address order, with the skills table pointer (+0xB98) and
+// count (+0xBA0) as globals of their own (see Source/D2Common/DataTbls/DataTbls.cpp).
+// VC8 lays an object's .bss out first-fit in definition order, a 4-byte item filling the
+// first hole an 8-aligned array left: defined first in the file, before any other data,
+// the parts are contiguous (head 0, pointer +0xB98, link, count +0xBA0, then the rest,
+// split at +0xBA8 where the array alignment would leave a hole). The full table's name is
+// bound to the first part for the linker.
+// codegen-chosen: separate symbols for two members of sgtDataTable
+typedef char sgtDataTableSkillsAt0xB98[offsetof(D2DataTableTxtStrc, pTxtSkills) == 0xB98 && offsetof(D2DataTableTxtStrc, nTxtSkillsCount) == 0xBA0 ? 1 : -1];
+namespace Parts {
+// The table's own name for the first part, which the data audit pairs by name.
+uint32_t sgtDataTable[0xB98 / 4] = {};
+} // namespace Parts
+D2SkillsTxt * gpTxtSkills = 0;
+uint32_t sgtDataTableSkillsLink[1] = {};
+int gnTxtSkillsCount = 0;
+uint32_t sgtDataTableTail0[1] = {};
+uint32_t sgtDataTableTail[(sizeof(D2DataTableTxtStrc) - 0xBA8) / 4] = {};
+#pragma comment(linker, "/alternatename:?sgtDataTable@MonsterTbls@DATATBLS@D2Common@@3UD2DataTableTxtStrc@@A=?sgtDataTable@Parts@MonsterTbls@DATATBLS@D2Common@@3PAIA")
+} // namespace D2Common::DATATBLS::MonsterTbls
+#endif
 
 namespace Storm::Source::SFile {
 extern uint8_t RTTI_Type_Descriptor;
@@ -4006,7 +4029,9 @@ namespace D2Common::DATATBLS::MonsterTbls {
 // Initialized data (arrays, structs, tables)
 // =============================================================================
 
+#if !(defined(_MSC_VER) && _MSC_VER < 1800)
 D2DataTableTxtStrc sgtDataTable = {}; D2_GLOBAL_GUARD(sgtDataTable, "D2Common::DATATBLS::MonsterTbls::sgtDataTable");
+#endif
 
 // =============================================================================
 // Initialized scalars
