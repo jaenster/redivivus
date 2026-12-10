@@ -1036,13 +1036,29 @@ int __fastcall PLRSAVE_LoadItemsFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 0;
 }
 
+#if defined(_MSC_VER)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PLRSAVE2_COMPILER_BARRIER() _ReadWriteBarrier()
+#else
+#define PLRSAVE2_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
+#endif
+
 // Deserializes the player's saved corpse(s) from the .d2s save stream during game/character load. ppCorpseList points at the current read cursor; validates the 'JM' (0x4D4A) corpse block header and a count <2 (at most one corpse). For each corpse: creates a UNIT_PLAYER unit of the loading player's class, clears CANBEATTACKED, binds the owning client, copies the char name, seeds it from the game seed, sets STATE_playerbody, links its inventory owner GUID to the player, then loads the corpse's items via PLRSAVE_LoadItemsFromBuffer. Registers an inventory notification and sends the 0x8E corpse-assign packet. Advances *ppCorpseList past the consumed bytes. Returns 0 on success or 0x15 on error; on error writes a granular error code (0x65-0x6A or the item-load error) into *pnParam when non-null.
 // @sourcefile .\PLAYER\PlrSave2.cpp
 // 1.14d mac: 0020ca5f
 int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * ppCorpseList, uint8_t * pOwnerUnit, uint32_t dwFileVersion, int * pnErrorCode) {
+    // codegen-chosen: the loop bounds, the item error, the client and the item cursor share one frame record in the original's slot order
+    struct {
+      int nCorpseCount;
+      int nItemLoadError;
+      int nCorpseIdx;
+      D2ClientStrc* pClient;
+      uint8_t* pItemData;
+    } sFrame;
     uint8_t* pReadPtr = *ppCorpseList;
-    D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x733);
-    if (!pClient) {
+    sFrame.pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrSave2.cpp", 0x733);
+    if (!sFrame.pClient) {
       if (pnErrorCode) {
         *pnErrorCode = 0x65;
       }
@@ -1075,7 +1091,7 @@ int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pU
       return 0x15;
     }
 
-    for (int nCorpseIdx = 0; nCorpseIdx < wCorpseCount; ++nCorpseIdx) {
+    for (sFrame.nCorpseIdx = 0, sFrame.nCorpseCount = wCorpseCount; sFrame.nCorpseIdx < sFrame.nCorpseCount; ++sFrame.nCorpseIdx) {
       if (pReadPtr + 12 > pOwnerUnit) {
         if (pnErrorCode) {
           *pnErrorCode = 0x69;
@@ -1084,7 +1100,7 @@ int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pU
         return 0x15;
       }
 
-      uint8_t* pItemData = pReadPtr + 12;
+      sFrame.pItemData = pReadPtr + 12;
       D2UnitStrc* pCorpseUnit = UNIT::SUnit::CreateUnit(UNIT_PLAYER, D2Common::Units::GetClassId(pUnit), 0, 0, pGame, nullptr, 1, 0x11, 0);
       if (!pCorpseUnit) {
         if (pnErrorCode) {
@@ -1095,24 +1111,27 @@ int __fastcall PLRSAVE_LoadCorpseFromBuffer(::SGAMEDATA * pGame, D2UnitStrc * pU
       }
 
       pCorpseUnit->eUnitFlags &= ~UNITFLAG_CANBEATTACKED;
-      UNIT::SUnit::SetClient(pCorpseUnit, pClient);
-      D2Common::Units::SetNameInPlayerData(pCorpseUnit, GAME::Clients::GetCharName(pClient));
+      UNIT::SUnit::SetClient(pCorpseUnit, sFrame.pClient);
+      D2Common::Units::SetNameInPlayerData(pCorpseUnit, GAME::Clients::GetCharName(sFrame.pClient));
       UNIT::SUnit::SetSeed(pCorpseUnit, &pGame->pGameSeed);
       D2Common::DATATBLS::ItemStats::SetState(pCorpseUnit, STATE_playerbody, 1);
       pCorpseUnit->eUnitFlags &= ~UNITFLAG_INITSEEDSET;
       D2Common::INVENTORY::Inventory::INVENTORY_SetOwnerGUID(pCorpseUnit->pInventory, D2Common::Units::GetGUID(pUnit));
-      int nItemLoadError = 0;
-      if (PLRSAVE_LoadItemsFromBuffer(pGame, pCorpseUnit, &pItemData, pOwnerUnit, dwFileVersion, 1, &nItemLoadError)) {
+      sFrame.nItemLoadError = 0;
+      if (PLRSAVE_LoadItemsFromBuffer(pGame, pCorpseUnit, &sFrame.pItemData, pOwnerUnit, dwFileVersion, 1, &sFrame.nItemLoadError)) {
         if (pnErrorCode) {
-          *pnErrorCode = nItemLoadError;
+          *pnErrorCode = sFrame.nItemLoadError;
         }
 
         return 0x15;
       }
 
       D2Common::INVENTORY::Inventory::INVENTORY_AddCorpse(pUnit->pInventory, D2Common::Units::GetGUIDInline(pCorpseUnit), 0, UNIT_MONSTER);
-      GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, D2Common::Units::GetGUID(pUnit), UnitGetId(pCorpseUnit), (bool)1);
-      pReadPtr = pItemData;
+      // codegen-chosen: the corpse id read before the packet's arguments and held past the GUID call by a compiler barrier
+      const int nCorpseId = UnitGetId(pCorpseUnit);
+      PLRSAVE2_COMPILER_BARRIER();
+      GAME::SCmd::NET_D2GS_SERVER_Send_0x8E_CorpseAssign_Sender(pGame, D2Common::Units::GetGUID(pUnit), nCorpseId, (bool)1);
+      pReadPtr = sFrame.pItemData;
     }
 
     *ppCorpseList = pReadPtr;
