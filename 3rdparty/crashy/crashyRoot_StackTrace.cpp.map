@@ -1,0 +1,221 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/crashyRoot_StackTrace.cpp",
+  "functions": [
+    {
+      "name": "GetModuleInfoForAddress",
+      "address": "00401df0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401df0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "GetModuleInfoForAddress",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols",
+        "memset",
+        "strncpy_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "IMAGEHLP_MODULE",
+        "pfnEHHandlerRoutine",
+        "pfnSymGetModuleInfo64",
+        "uint32_t"
+      ],
+      "dh": "6e7a617a"
+    },
+    {
+      "name": "GetSymbolNameForAddress",
+      "address": "00401f10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00401f10"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "GetSymbolNameForAddress",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols",
+        "memset",
+        "strncpy_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2ImagehlpSymbol64BufStrc",
+        "IMAGEHLP_MODULE",
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "8f1ba7a0"
+    },
+    {
+      "name": "GetSourceLineForAddress",
+      "address": "004020d0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "004020d0"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "GetSourceLineForAddress",
+        "DEBUG_LoadDbgHelp64Apis",
+        "InitializeDebugSymbols",
+        "strncpy_s"
+      ],
+      "usedTypes": [
+        "IMAGEHLP_LINE",
+        "pfnEHHandlerRoutine",
+        "uint32_t"
+      ],
+      "dh": "e7b21ce5"
+    },
+    {
+      "name": "FormatAddressDebugString",
+      "address": "00402d60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402d60"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "FormatAddressDebugString",
+        "__snprintf_s",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2CrashFrameStrc",
+        "uint32_t"
+      ],
+      "dh": "7edbf882"
+    },
+    {
+      "name": "CRASH_FormatStackTrace",
+      "address": "00403100",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00403100"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "CRASH_FormatStackTrace",
+        "strncpy_s",
+        "SYSTEM_CaptureThreadContext",
+        "__snprintf_s",
+        "DEBUG_FormatAddressInfo",
+        "FormatAddressDebugString",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "D2CrashFrameStrc",
+        "Report",
+        "fnCrashOutputLine",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "459cc8d0"
+    },
+    {
+      "name": "DEBUG_FormatAddressInfo",
+      "address": "00405250",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00405250"
+        }
+      ],
+      "namespace": "Fog::Engine::Application",
+      "calledFunctions": [
+        "DEBUG_FormatAddressInfo",
+        "GetModuleInfoForAddress",
+        "strrchr",
+        "strncpy_s",
+        "GetSymbolNameForAddress",
+        "GetSourceLineForAddress",
+        "__security_check_cookie"
+      ],
+      "usedTypes": [
+        "uint32_t"
+      ],
+      "dh": "84f1360b"
+    },
+    {
+      "name": "_unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0",
+      "address": "006ca670",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca670"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z",
+      "address": "006ca675",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca675"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z$0",
+      "address": "006ca690",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca690"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z",
+      "address": "006ca695",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca695"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z$0",
+      "address": "006ca6c0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca6c0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z",
+      "address": "006ca6c5",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006ca6c5"
+        }
+      ],
+      "namespace": ""
+    }
+  ]
+}

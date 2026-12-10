@@ -717,123 +717,6 @@
       "dh": "27315543"
     },
     {
-      "name": "GetModuleInfoForAddress",
-      "address": "00401df0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00401df0"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "GetModuleInfoForAddress",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols",
-        "memset",
-        "strncpy_s",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "IMAGEHLP_MODULE",
-        "pfnEHHandlerRoutine",
-        "pfnSymGetModuleInfo64",
-        "uint32_t"
-      ],
-      "dh": "6e7a617a",
-      "paramStorage": [
-        [
-          "dwQueryAddr",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pdwModuleBase",
-          "EDI:4"
-        ],
-        [
-          "szModuleName",
-          "ESI:4"
-        ]
-      ]
-    },
-    {
-      "name": "GetSymbolNameForAddress",
-      "address": "00401f10",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00401f10"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "GetSymbolNameForAddress",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols",
-        "memset",
-        "strncpy_s",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "D2ImagehlpSymbol64BufStrc",
-        "IMAGEHLP_MODULE",
-        "pfnEHHandlerRoutine",
-        "uint32_t"
-      ],
-      "dh": "8f1ba7a0",
-      "paramStorage": [
-        [
-          "dwQueryAddr",
-          "EDI:4"
-        ],
-        [
-          "szSymbolName",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pdwSymDisplacement",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
-      "name": "GetSourceLineForAddress",
-      "address": "004020d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004020d0"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "GetSourceLineForAddress",
-        "DEBUG_LoadDbgHelp64Apis",
-        "InitializeDebugSymbols",
-        "strncpy_s"
-      ],
-      "usedTypes": [
-        "IMAGEHLP_LINE",
-        "pfnEHHandlerRoutine",
-        "uint32_t"
-      ],
-      "dh": "e7b21ce5",
-      "paramStorage": [
-        [
-          "dwQueryAddr",
-          "Stack[0x4]:4"
-        ],
-        [
-          "szFileName",
-          "EDI:4"
-        ],
-        [
-          "pdwLineNumber",
-          "ESI:4"
-        ]
-      ]
-    },
-    {
       "name": "EnumerateLoadedModules",
       "address": "004021d0",
       "lines": [
@@ -1300,41 +1183,6 @@
       ]
     },
     {
-      "name": "FormatAddressDebugString",
-      "address": "00402d60",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00402d60"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "FormatAddressDebugString",
-        "__snprintf_s",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "D2CrashFrameStrc",
-        "uint32_t"
-      ],
-      "dh": "7edbf882",
-      "paramStorage": [
-        [
-          "pAddrInfo",
-          "ECX:4"
-        ],
-        [
-          "pSymInfo",
-          "EDX:4"
-        ],
-        [
-          "szOutput",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "CONTAINER_InitializeBuffer",
       "address": "00403040",
       "lines": [
@@ -1422,64 +1270,6 @@
         [
           "nMaxFrames",
           "Stack[0x14]:4"
-        ]
-      ]
-    },
-    {
-      "name": "CRASH_FormatStackTrace",
-      "address": "00403100",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00403100"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "CRASH_FormatStackTrace",
-        "strncpy_s",
-        "SYSTEM_CaptureThreadContext",
-        "__snprintf_s",
-        "DEBUG_FormatAddressInfo",
-        "FormatAddressDebugString",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "D2CrashFrameStrc",
-        "Report",
-        "fnCrashOutputLine",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "459cc8d0",
-      "paramStorage": [
-        [
-          "dwThreadId",
-          "ECX:4"
-        ],
-        [
-          "aFrameAddrs",
-          "EDX:4"
-        ],
-        [
-          "nNumFrames",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pOutputCallback",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pReport",
-          "Stack[0xc]:4"
-        ],
-        [
-          "bIncludeThreadName",
-          "Stack[0x10]:1"
-        ],
-        [
-          "bIncludeStackInfo",
-          "Stack[0x14]:1"
         ]
       ]
     },
@@ -2582,40 +2372,6 @@
       ]
     },
     {
-      "name": "DEBUG_FormatAddressInfo",
-      "address": "00405250",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00405250"
-        }
-      ],
-      "namespace": "Fog::Engine::Application",
-      "calledFunctions": [
-        "DEBUG_FormatAddressInfo",
-        "GetModuleInfoForAddress",
-        "strrchr",
-        "strncpy_s",
-        "GetSymbolNameForAddress",
-        "GetSourceLineForAddress",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "uint32_t"
-      ],
-      "dh": "84f1360b",
-      "paramStorage": [
-        [
-          "nAddress",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pOutput",
-          "EBX:4"
-        ]
-      ]
-    },
-    {
       "name": "_ehhandler$?CleanupDebugSymbols@Debug@Fog@@YGXXZ",
       "address": "006ca575",
       "lines": [
@@ -2699,39 +2455,6 @@
         {
           "line": 1,
           "address": "006ca655"
-        }
-      ],
-      "namespace": ""
-    },
-    {
-      "name": "_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z",
-      "address": "006ca675",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca675"
-        }
-      ],
-      "namespace": ""
-    },
-    {
-      "name": "_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z",
-      "address": "006ca695",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca695"
-        }
-      ],
-      "namespace": ""
-    },
-    {
-      "name": "_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z",
-      "address": "006ca6c5",
-      "lines": [
-        {
-          "line": 1,
-          "address": "006ca6c5"
         }
       ],
       "namespace": ""
