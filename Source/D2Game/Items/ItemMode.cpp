@@ -948,7 +948,8 @@ static void __stdcall PickingGold(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Uni
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER) {
       UNIT::Party::ChangeGoldForPlayer(pUnit2, UNITSTAT_gold, nPicked);
-    } else if (UNIT::SUnit::GetPartyId(pUnit2) != 0xffff) {
+    // codegen-chosen: the party id read as a signed short against -1 (same test as 0xffff)
+    } else if ((int16_t)UNIT::SUnit::GetPartyId(pUnit2) != -1) {
       nOverflow = UNIT::Party::PARTY_SplitGoldToPartyMembers(pGame, pUnit2, nPileGold);
     } else if (pUnit2) {
       const int32_t nNewGold = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_gold, 0) + nPicked;
