@@ -149,6 +149,7 @@ Source/D2Client/Game/SCmd	D2Client::GAME::SCmd::FlagBit_D2UnitStrc_eUnitFlags_9	
 Source/D2Client/Game/SCmd	D2Client::GAME::SCmd::SCMD_GetMonStats2TxtInline	17 insns
 Source/D2Client/Game/SCmd	D2Client::GAME::SCmd::SCMD_ComponentBitsInline	23 insns
 Source/D2Client/Game/SCmd	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
+Source/D2Client/Game/SCmd	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Client/Game/Select	D2CoordUnsignedStrc::D2CoordUnsignedStrc	2 insns
 Source/D2Client/Game/Select	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/Game/Select	D2Common::Units::GetClassIdInline	6 insns

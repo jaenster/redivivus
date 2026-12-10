@@ -2570,7 +2570,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0045c340	0045c363	D2Client::Archive::ReadByteOrShort	Source/D2Client/D2Hell/Src/Archive	sourcemap	17	17	0	1.000	MATCH		35	0
 0045c370	0045c38c	D2Game::Archive::RollRandomSeed	Source/D2Game/Archive	sourcemap	14	14	0	1.000	MATCH		28	0
 0045c390	0045c3db	D2Common::Seed::UNIT_GetModuloFromSeed	Source/D2Client/Source/ClientEngine	sourcemap	40	40	0	1.000	MATCH		75	0
-0045c3e0	0045c42b	D2Common::Seed::RANDOM_RandomNumberSelector	Source/D2Client/Game/SCmd	sourcemap	40	40	51	0.650	INSN_COUNT_MATCH		45	4
+0045c3e0	0045c42b	D2Common::Seed::RANDOM_RandomNumberSelector	Source/D2Client/Game/SCmd	sourcemap	40	40	0	1.000	MATCH		75	0
 0045c430	0045c453	D2Client::GAME::SCmd::SCMD_SetOrClearBitFlag	Source/D2Client/Game/SCmd	sourcemap	13	13	0	1.000	MATCH		35	0
 0045c460	0045c46c	D2Client::GAME::SCmd::GetTxtMonStatsSize	Source/D2Client/Game/SCmd	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
 0045c470	0045c4a4	D2Client::GAME::SCmd::SCMD_ClearPlayerTradeFields	Source/D2Client/Game/SCmd	sourcemap	16	16	0	1.000	MATCH		52	0
@@ -4078,7 +4078,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0049c760	0049c7ec	D2Client::UI::Waypoint::Waypoint_SetWaypointArea	Source/D2Client/UI/Waypoint	sourcemap	44	44	0	1.000	MATCH	2 refs unverified	123	0
 0049c7f0	0049c974	D2Client::UI::Waypoint::WAYPOINT_PopulateList	Source/D2Client/UI/Waypoint	sourcemap	112	112	0	0.982	MATCH	29 refs unverified	379	0
 0049c980	0049c9bf	D2Client::UI::Waypoint::Unreferenced_0049c980	Source/D2Client/UI/Waypoint	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	63	0
-0049c9c0	0049cebc	D2Client::UI::Waypoint::DRAW_UI_Waypoint	Source/D2Client/UI/Waypoint	sourcemap	374	374	1	0.997	INSN_MATCH	48 refs unverified	1251	7
+0049c9c0	0049cebc	D2Client::UI::Waypoint::DRAW_UI_Waypoint	Source/D2Client/UI/Waypoint	sourcemap	374	374	0	1.000	MATCH	48 refs unverified	1258	0
 0049cec0	0049cf43	D2Client::UI::Waypoint::INPUT_WaypointTravel	Source/D2Client/UI/Waypoint	sourcemap	39	39	0	1.000	MATCH	3 refs unverified	131	0
 0049cf50	0049cf88	D2Client::UI::Waypoint::WAYPOINT_SendOpenPacket	Source/D2Client/UI/Waypoint	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	56	0
 0049cf90	0049d00c	D2Client::UI::Waypoint::WAYPOINT_Init	Source/D2Client/UI/Waypoint	sourcemap	39	39	0	1.000	MATCH	4 refs unverified	124	0
