@@ -686,7 +686,8 @@ static uint8_t __stdcall SYSTEM_GetStackRegion(LPCVOID * ppStackBase, LPCVOID pA
 }
 
 // NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
-static char __stdcall SYSTEM_CaptureThreadContext(LPCVOID * pnStackTop, DWORD dwThreadId, int * pStackSize, LPCVOID * ppEsp) {
+static char __stdcall SYSTEM_CaptureThreadContext(int * pStackSize, DWORD dwThreadId, LPCVOID * pnStackTop, LPCVOID * ppEsp) {
+    // codegen-chosen: the size first and the top third, the original's parameter order
     CONTEXT ctx;
     HANDLE hThread = (HANDLE)0x0;
     ctx.ContextFlags = 0x10001;
@@ -1759,7 +1760,7 @@ void __fastcall CRASH_FormatStackTrace(DWORD dwThreadId, D2CrashFrameStrc * aFra
         __frame0.szThreadName[0] = '\0';
       }
 
-      cTmp = _3rdparty::crashy::SYSTEM_CaptureThreadContext(&pThreadStackBase, dwThreadId, (int*)&__frame0.dwStackBytesUsed, &pThreadEsp);
+      cTmp = _3rdparty::crashy::SYSTEM_CaptureThreadContext((int*)&__frame0.dwStackBytesUsed, dwThreadId, &pThreadStackBase, &pThreadEsp);
       nWritten = __snprintf_s(__frame0.szLineBuffer, 0x400, -1, "Thread 0x%08x", dwThreadId);
       if (__frame0.szThreadName[0] != '\0') {
         nChunkLen = __snprintf_s(__frame0.szLineBuffer + nWritten, 0x400 - nWritten, -1, " \"%s\"", __frame0.szThreadName);
@@ -2981,8 +2982,11 @@ static uint8_t DEBUG_ParseRSDSDebugInfo(CV_INFO_PDB70 * pDebugRecord, D2FogDebug
 #if defined(_WIN32)
 // Unwinds stack frames for crash dumps. Walks EBP chain up to 128 frames, validates stack pointers, skips first N frames. Captures EIP, ESP, EBP for each frame. Handles current thread or remote thread via OpenThread/SuspendThread.
 static int __stdcall DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadId, D2CrashFrameStrc * pFrameArray, uint32_t nSkipFrames) {
+    // codegen-chosen: an output cursor copy, the frame limit in a variable and the frame count started
+    // after the context is taken
+    D2CrashFrameStrc* pOut = pFrameArray;
+    uint32_t nMaxFrames = 0x80;
     CONTEXT tContext;
-    uint32_t nFrames = 0;
     HANDLE hThread = NULL;
     if (pContext) {
       tContext = *pContext;
@@ -2993,7 +2997,10 @@ static int __stdcall DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadI
       } else {
         tContext.ContextFlags = FOG_CONTEXT_CONTROL;
         hThread = OpenThread(0x4a, FALSE, dwThreadId);
-        if (!hThread || SuspendThread(hThread) == (DWORD)-1) {
+        if (!hThread) {
+          return 0;
+        }
+        if (SuspendThread(hThread) == (DWORD)-1) {
           return 0;
         }
         if (!GetThreadContext(hThread, &tContext)) {
@@ -3004,13 +3011,14 @@ static int __stdcall DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadI
       }
     }
 
+    uint32_t nFrames = 0;
     uintptr_t nEip = D2_CONTEXT_FIELD(tContext, Eip);
     uintptr_t nEbp = D2_CONTEXT_FIELD(tContext, Ebp);
     uintptr_t nEsp = D2_CONTEXT_FIELD(tContext, Esp);
-    LPCVOID pStackTop;
     int nStackSize;
+    LPCVOID pStackTop;
     LPCVOID pStackEsp;
-    if (!_3rdparty::crashy::SYSTEM_CaptureThreadContext(&pStackTop, dwThreadId, &nStackSize, &pStackEsp)) {
+    if (!_3rdparty::crashy::SYSTEM_CaptureThreadContext(&nStackSize, dwThreadId, &pStackTop, &pStackEsp)) {
       if (hThread) {
         ResumeThread(hThread);
         CloseHandle(hThread);
@@ -3020,14 +3028,13 @@ static int __stdcall DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadI
 
     // A frame chain read from a foreign stack can point anywhere: a fault ends the walk.
     D2_SEH_TRY
-      for (uint32_t nWalk = 0; nWalk < 0x80; nWalk++) {
+      for (uint32_t nWalk = 0; nWalk < nMaxFrames; nWalk++) {
         if (nWalk >= nSkipFrames) {
-          D2CrashFrameStrc* pFrame = &pFrameArray[nFrames];
-          pFrame->dwReturnAddr = nEip;
-          pFrame->dw08 = nEsp;
-          pFrame->dw04 = nEbp;
+          pOut[nFrames].dwReturnAddr = nEip;
+          pOut[nFrames].dw08 = nEsp;
+          pOut[nFrames].dw04 = nEbp;
           nFrames++;
-          if (nFrames >= 0x80) {
+          if (nFrames >= nMaxFrames) {
             break;
           }
         }
@@ -3038,8 +3045,8 @@ static int __stdcall DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadI
         if ((nNextEbp & 3) != 0 || nNextEbp <= nEbp) {
           break;
         }
+        nEip = *(uintptr_t*)(nEbp + sizeof(uintptr_t));
         nEsp = nEbp + sizeof(uintptr_t);
-        nEip = *(uintptr_t*)nEsp;
         nEbp = nNextEbp;
       }
     D2_SEH_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
