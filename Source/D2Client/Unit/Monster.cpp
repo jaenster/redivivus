@@ -507,6 +507,11 @@ static void MONSTER_SpawnRandomAttachedMissile(D2UnitStrc * pUnit) {
     pMissileUnit->eUnitFlagsEx |= UNITFLAGEX_NODRAW;
 }
 
+struct MonsterDirectionArgStrc {
+    uint8_t nDirection;
+};
+typedef void (__stdcall * pfnSetDirectionByArg)(D2DynamicPathStrc * pDynamicPath, MonsterDirectionArgStrc tDirection);
+
 // Performs class-ID-specific post-spawn setup for special/unique monsters. Handles: gnMonsterSpecialType pointer (0x96), collision-pattern reset for large monsters (0x9d/0x9e/0x13f), player targeting/facing (0x14b), BladeCreeper missile cast with owner assignment (0x19d), random attached missile (0x1f1/0x1f2/499/500), Baal teleport missile (0x23a), and random direction seeded from player RNG (0x158).
 // 1.14d mac: 001188c5
 static void MONSTER_InitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
@@ -530,10 +535,13 @@ static void MONSTER_InitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
         break;
       case 0x158: {
         D2UnitStrc* pPlayer = Player::GetPlayerUnit_UI();
-        uint8_t nDirection = D2_SeedRoll(&pPlayer->sSeed) & 0x3f;
+        // codegen-chosen: the direction travels as a one-byte struct by value, as the original passes it: a
+        // byte slot in the frame, pushed as a whole dword (same argument slot as the uint8_t parameter)
+        MonsterDirectionArgStrc tDirection;
+        tDirection.nDirection = D2_SeedRoll(&pPlayer->sSeed) & 0x3f;
         D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
         D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pDynamicPath, 1);
-        D2Common::PATH::DynamicPath::SetDirectionAndNewDirection(pDynamicPath, nDirection);
+        ((pfnSetDirectionByArg)&D2Common::PATH::DynamicPath::SetDirectionAndNewDirection)(pDynamicPath, tDirection);
         D2Common::PATH::DynamicPath::SetUnsetFlags0x40(pDynamicPath, 0);
         break;
       }
