@@ -784,7 +784,12 @@ export interface NS_D2CMP_SRC_SubTile<T extends Tier> {
         peBlue: number;
         peFlags: number;
     }) => void>;
-    readonly "SUBTILE_ConvertRGBToIndexed": EngineFunction<(this: void, pSrcRGBData: P<T, "char"> | undefined, nRGBDataSize: number, dwColorKey: number, pfnGetPaletteIndex: P<T, "pfnRGBToPaletteIndex"> | undefined) => P<T, "char"> | undefined>;
+    readonly "SUBTILE_ConvertRGBToIndexed": EngineFunction<(this: void, pSrcRGBData: P<T, "char"> | undefined, nRGBDataSize: number, tColorKey: {
+        peRed: number;
+        peGreen: number;
+        peBlue: number;
+        peFlags: number;
+    }, pfnGetPaletteIndex: P<T, "pfnRGBToPaletteIndex"> | undefined) => P<T, "char"> | undefined>;
     readonly "SUBTILE_ConvertToIndexed": EngineFunction<(this: void, pDstFrame: P<T, "D2GroundSubTileStrc"> | undefined, pSrcFrame: P<T, "D2GroundSubTileStrc"> | undefined, dwColorKey: number, pfnGetPaletteIndex: P<T, "pfnRGBToPaletteIndex"> | undefined) => void>;
     readonly "SUBTILE_CountRunLength": EngineFunction<(this: void, byRunValue: number, pCur: P<T, "char"> | undefined, pEnd: P<T, "char"> | undefined, nMaxRunLen: number, pbAtEnd: P<T, "BOOL"> | undefined, pbExactMatch: P<T, "uint32_t"> | undefined) => number>;
     readonly "SUBTILE_ExtractIsometricPixels": EngineFunction<(this: void, pSubTileEntry: P<T, "D2GroundSubTileStrc"> | undefined, pSrcPixelData: P<T, "uint8_t"> | undefined) => void>;

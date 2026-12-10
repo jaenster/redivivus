@@ -27,7 +27,7 @@ D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_CountRunLength", ::D2CMP::SRC::SubTile
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_CompressToRLE", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_CompressToRLE, "ppp");
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_AllocAndCompress", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_AllocAndCompress, "vpn");
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_ConvertToIndexed", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_ConvertToIndexed, "vppnp");
-D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_ConvertRGBToIndexed", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_ConvertRGBToIndexed, "ppnnp");
+D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_ConvertRGBToIndexed", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_ConvertRGBToIndexed, "ppncp");
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.Unreferenced_0060d7c0", ::D2CMP::SRC::SubTile::d2lua_ov_Unreferenced_0060d7c0, "np");
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_CheckIfIsometricEmpty", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_CheckIfIsometricEmpty, "np");
 D2LUA_OV_CHECK("D2CMP.SRC.SubTile.SUBTILE_CompressIsometricShape", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_CompressIsometricShape, "vpp");
@@ -41,7 +41,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2CMP::SRC::SubTile::d2lua_ovid_SUBTILE_CompressToRLE, "D2CMP.SRC.SubTile.SUBTILE_CompressToRLE", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_CompressToRLE, 6, "ppp", "char|char|uint32_t"),
     D2LUA_OV(::D2CMP::SRC::SubTile::d2lua_ovid_SUBTILE_AllocAndCompress, "D2CMP.SRC.SubTile.SUBTILE_AllocAndCompress", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_AllocAndCompress, 6, "vpn", "uint32_t"),
     D2LUA_OV(::D2CMP::SRC::SubTile::d2lua_ovid_SUBTILE_ConvertToIndexed, "D2CMP.SRC.SubTile.SUBTILE_ConvertToIndexed", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_ConvertToIndexed, 6, "vppnp", "D2GroundSubTileStrc|D2GroundSubTileStrc|pfnRGBToPaletteIndex"),
-    D2LUA_OV(::D2CMP::SRC::SubTile::d2lua_ovid_SUBTILE_ConvertRGBToIndexed, "D2CMP.SRC.SubTile.SUBTILE_ConvertRGBToIndexed", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_ConvertRGBToIndexed, 6, "ppnnp", "char|char|pfnRGBToPaletteIndex"),
+    D2LUA_OV(::D2CMP::SRC::SubTile::d2lua_ovid_SUBTILE_ConvertRGBToIndexed, "D2CMP.SRC.SubTile.SUBTILE_ConvertRGBToIndexed", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_ConvertRGBToIndexed, 6, "ppncp", "char|char|pfnRGBToPaletteIndex"),
     D2LUA_OV(::D2CMP::SRC::SubTile::d2lua_ovid_Unreferenced_0060d7c0, "D2CMP.SRC.SubTile.Unreferenced_0060d7c0", ::D2CMP::SRC::SubTile::d2lua_ov_Unreferenced_0060d7c0, 6, "np", "uint8_t"),
     D2LUA_OV(::D2CMP::SRC::SubTile::d2lua_ovid_SUBTILE_CheckIfIsometricEmpty, "D2CMP.SRC.SubTile.SUBTILE_CheckIfIsometricEmpty", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_CheckIfIsometricEmpty, 6, "np", "uint8_t"),
     D2LUA_OV(::D2CMP::SRC::SubTile::d2lua_ovid_SUBTILE_CompressIsometricShape, "D2CMP.SRC.SubTile.SUBTILE_CompressIsometricShape", ::D2CMP::SRC::SubTile::d2lua_ov_SUBTILE_CompressIsometricShape, 6, "vpp", "D2GroundSubTileStrc|char"),
