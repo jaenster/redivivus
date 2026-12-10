@@ -9500,7 +9500,7 @@ BOOL __stdcall thunk_UIMENU_YouWereDisconnectedFromBattleNet3(D2ControlMsg * pCo
 }
 
 // 1.14d mac: 002bc5a9
-BOOL __stdcall MAINMENU_HandleEmailChange(int32_t bSubmit) {
+BOOL __stdcall MAINMENU_HandleEmailChange(D2ControlStrc * pControl) {
     uint16_t* pwszOldEmail;
     uint16_t* pwszNewEmail1;
     uint16_t* pwszNewEmail2;
@@ -9516,7 +9516,7 @@ BOOL __stdcall MAINMENU_HandleEmailChange(int32_t bSubmit) {
     int32_t nMsgBoxArg7;
     int32_t nMsgBoxArg8;
     OnPress pfnBtn2Press;
-    if (!bSubmit) {
+    if (!pControl) {
       UIMENU_YouWereDisconnectedFromBattleNet2();
     } else {
       uint16_t* pwszAccount;
@@ -9570,7 +9570,7 @@ BOOL __stdcall MAINMENU_HandleEmailChange(int32_t bSubmit) {
 }
 
 // 1.14d mac: 002bbe39
-BOOL __stdcall MAINMENU_OnSubmitResetPassword(int32_t bSubmit) {
+BOOL __stdcall MAINMENU_OnSubmitResetPassword(D2ControlStrc * pControl) {
     uint16_t* pwszPassword;
     BOOL bResult;
     char szAccount[256];
@@ -9581,7 +9581,7 @@ BOOL __stdcall MAINMENU_OnSubmitResetPassword(int32_t bSubmit) {
     int32_t nMsgBoxArg8;
     int32_t nMsgBoxTitleId;
     OnPress pfnBtn2Press;
-    if (!bSubmit) {
+    if (!pControl) {
       UIMENU_YouWereDisconnectedFromBattleNet2();
     } else {
       uint16_t* pwszAccount;
