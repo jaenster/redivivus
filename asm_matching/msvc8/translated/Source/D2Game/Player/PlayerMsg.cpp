@@ -1632,77 +1632,58 @@ static eD2ServerIncomingStatus __stdcall OrficeStaffCheck(uint32_t pUid, uint16_
 }
 
 // Validates whether a player can interact with a waypoint object. Returns 1 if waypoint GID not found, 2 if waypoint is in a different act, nonzero range error if player is too far (range 10, or 22 for Sorceress). If in range and nAreaId is provided, looks up the waypoint ID for that level and checks whether the player already has it unlocked; returns 0 if activating new waypoint, 2 if already owned, 3 if level has no waypoint entry.
-static int32_t __stdcall PlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uint16_t nAreaId, DWORD nGid, D2UnitStrc * pUnit) {
-    bool bHasWaypoint;
-    int32_t nWpY;
-    BOOL bFound;
-    int16_t eWaypointId;
-    int nWpX;
-    uint32_t nWaypointCheck;
-    int32_t nRangeOrStatus;
+static int32_t __stdcall PlayerCanInteractWithWaypoint(::SGAMEDATA * pGame, uint16_t nAreaId, D2UnitStrc * pUnit, DWORD nGid) {
     D2UnitStrc* pWaypointObj = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, nGid);
     if (!pWaypointObj) {
       return 1;
     }
 
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActUnit = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    pRoom = D2Common::Units::UNITS_GetRoom(pWaypointObj);
-    eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
-    eAct eActUnit2 = D2Common::Drlg::GetActNoFromLevelNumber(eLevelId);
-    if (eActUnit != eActUnit2) {
+    const uint8_t nUnitAct = (uint8_t)D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pUnit)));
+    if (nUnitAct != D2Common::Drlg::GetActNoFromLevelNumber(D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(D2Common::Units::UNITS_GetRoom(pWaypointObj)))) {
       return 2;
     }
 
-    eD2UnitType eWpUnitType = UnitGetType(pWaypointObj);
-    if (eWpUnitType == UNIT_OBJECT || (int)eWpUnitType > 3 && (int)eWpUnitType <= 5) {
-      nWpX = pWaypointObj->pPath.pStaticPath->nPosX;
-    } else if (pWaypointObj->pPath.pDynamicPath) {
-      nWpX = D2Common::PATH::DynamicPath::GetXPos(pWaypointObj->pPath.pDynamicPath);
-    } else {
-      nWpX = 0;
+    // codegen-chosen: the waypoint number and the x share one local struct, which gives the original's 8-byte frame.
+    struct {
+      int16_t eWaypointId;
+      int nX;
+    } frame;
+    switch ((int)UnitGetType(pWaypointObj)) {
+      case UNIT_OBJECT:
+      case UNIT_ITEM:
+      case UNIT_WARP:
+        frame.nX = pWaypointObj->pPath.pStaticPath->nPosX;
+        break;
+      default:
+        frame.nX = pWaypointObj->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pWaypointObj->pPath.pDynamicPath) : 0;
+        break;
     }
 
-    eWpUnitType = UnitGetType(pWaypointObj);
-    if (eWpUnitType == UNIT_OBJECT || (int)eWpUnitType > 3 && (int)eWpUnitType <= 5) {
-      nWpY = pWaypointObj->pPath.pStaticPath->nPosY;
-    } else if (pWaypointObj->pPath.pDynamicPath) {
-      nRangeOrStatus = D2Common::PATH::DynamicPath::GetYPos(pWaypointObj->pPath.pDynamicPath);
-      nWpY = nRangeOrStatus;
-    } else {
-      nWpY = 0;
-    }
-
-    nRangeOrStatus = 10;
+    const int nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pWaypointObj);
+    int nMaxDistance = 10;
     if (pUnit && UnitGetClass(pUnit) == 1) {
-      nRangeOrStatus = 0x16;
+      nMaxDistance = 0x16;
     }
 
-    eD2ServerIncomingStatus eVar1 = CheckIfCoordsAreInRange(pUnit, nRangeOrStatus, (uint16_t)nWpX, nWpY);
-    if (eVar1 != SERVERSTATUS_OK) {
-      return eVar1;
+    const eD2ServerIncomingStatus eRangeStatus = CheckIfCoordsAreInRange(pUnit, nMaxDistance, (uint16_t)frame.nX, (uint16_t)nY);
+    if (eRangeStatus != SERVERSTATUS_OK) {
+      return eRangeStatus;
     }
     if (!nAreaId) {
       return 0;
     }
-    if ((int)(uint32_t)nAreaId < D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
-      D2UnitDataPlayerStrc* pPlayerData;
-      pPlayerData = D2Common::Units::GetPlayerData(pUnit);
-      if (!pPlayerData) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x632);
-        exit(-1);
-      }
-
-      bFound = D2Common::Waypoints::FindWaypointIdByLevelId((eD2LevelId)nAreaId, &eWaypointId);
-      if (bFound) {
-        nWaypointCheck = D2Common::Waypoints::CheckWaypoint(GetWaypointsForCurrentDifficulty(pGame, pUnit), eWaypointId);
-        return nWaypointCheck ? 0 : 2;
-      }
+    if (nAreaId >= D2Common::ITEMS::Items::sgptDataTable->nTxtLevelsSize) {
+      return SERVERSTATUS_BAD_PARAMS;
+    }
+    if (!D2Common::Units::GetPlayerData(pUnit)) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x632);
+      exit(-1);
+    }
+    if (D2Common::Waypoints::FindWaypointIdByLevelId((eD2LevelId)nAreaId, &frame.eWaypointId)) {
+      return D2Common::Waypoints::CheckWaypoint(GetWaypointsForCurrentDifficulty(pGame, pUnit), frame.eWaypointId) ? 0 : 2;
     }
 
-    eVar1 = SERVERSTATUS_BAD_PARAMS;
-    return eVar1;
+    return SERVERSTATUS_BAD_PARAMS;
 }
 
 // Movement-packet range validator with anti-cheat reassign. Reads target (nX, nY) from raw packet bytes, calls CheckIfCoordsAreInRange(range=0x32). If out of range and more than 25 frames have elapsed since last frame-stamp, sends packet 0x15 (ReassignPlayer) to snap the client back to the server-authoritative position. If in range, stamps nGameFrame and writes nX/nY to outNx/outNy for further processing. Returns SERVERSTATUS_OK on success.
@@ -4068,7 +4049,7 @@ eD2ServerIncomingStatus __fastcall SCMD_0x49_TakeWaypoint(::SGAMEDATA * pGame, D
       return SERVERSTATUS_BAD_TARGET;
     }
 
-    const int32_t nCanInteractResult = PlayerCanInteractWithWaypoint(pGame, nWaypointId, dwWaypointGUID, pUnit);
+    const int32_t nCanInteractResult = PlayerCanInteractWithWaypoint(pGame, nWaypointId, pUnit, dwWaypointGUID);
     if (nCanInteractResult) {
       D2UnitStrc* pInteractedNpc = UNIT::SUnit::GetInteractedNpc(pGame, pUnit);
       D2UnitStrc* pWaypointUnit = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, dwWaypointGUID);

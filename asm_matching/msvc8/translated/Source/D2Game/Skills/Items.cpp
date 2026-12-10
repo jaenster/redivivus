@@ -284,19 +284,19 @@ uint16_t __stdcall ITEMMOD_RollMagicAffixLegacy(D2UnitStrc * pUnit, int32_t bSpa
       if (nForcedAffix > 0) {
         nForcedAffix += nBaseIndex;
         if (nForcedAffix > 0) {
-          int i;
-          for (i = 0; i < nCandidates; i++) {
-            if (aCandidates[i].nAffixIndex == nForcedAffix - 1) {
-              nAffixIndex = aCandidates[i].nAffixIndex;
-              pCandidate = &aCandidates[i];
-              break;
+          // codegen-chosen: a found candidate leaves the search through a goto past the not-found reset, as the original lays it out.
+          for (int i = 0; i < nCandidates; i++) {
+            D2MagicAffixCandidateStrc* pCurrent = &aCandidates[i];
+            if (pCurrent->nAffixIndex == nForcedAffix - 1) {
+              nAffixIndex = pCurrent->nAffixIndex;
+              pCandidate = pCurrent;
+              goto ApplyStats;
             }
           }
-          if (i >= nCandidates) {
-            nAffixIndex = -1;
-          }
+          nAffixIndex = -1;
         }
       }
+ApplyStats:
       if (bApplyStats) {
         D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats(0, nullptr, pUnit, pCandidate->pAffixTxt, 0, 0);
       }
@@ -305,7 +305,7 @@ uint16_t __stdcall ITEMMOD_RollMagicAffixLegacy(D2UnitStrc * pUnit, int32_t bSpa
 }
 
 // Returns 1 if pUnit (an item) has any magic prefix or suffix whose affix group ID matches nGroupId, else 0. Iterates up to 3 prefix slots then up to 3 suffix slots, looking up each affix ID via TXT_magicaffixes_GetLine and comparing the group field. Used to gate skill behavior on item modifier groups.
-static BOOL HasSufixOrPrefix(int32_t nGroupId, D2UnitStrc * pUnit) {
+static BOOL HasSufixOrPrefix(D2UnitStrc * pUnit, int32_t nGroupId) {
     for (int iSlot = 0; iSlot < 3; ++iSlot) {
       D2MagicAffixTxt* pAffixTxt = D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine(
         static_cast<uint16_t>(D2Common::ITEMS::Items::GetMagicPrefix(pUnit, iSlot)));
@@ -335,6 +335,10 @@ static BOOL HasSufixOrPrefix(int32_t nGroupId, D2UnitStrc * pUnit) {
 // The last five arguments are INTEGERS. They were typed D2ItemsTxt *, which is not merely cosmetic: the decompiler then wrote the loop counter's increment as `pBaseItemTxt->szFlippyFile + 1`, so the emitted C++ advanced it by offsetof(szFlippyFile)+1 instead of by 1, and the group compare became `&pExclude2[-1].pad422 + 1`. Every caller passes small literals - ITEMMOD_GenerateRareAffixes passes 1, 0, and a group id read out of the item's own affix table - which is what gave it away.
 // bSpawnableOnly (argument 2) skips rows whose spawnable byte is 0 (row+0x54, tested at 005c16d3); it is not a suffix selector.
 // 1.14d mac: 001c835c
+// codegen-chosen: file-local under VC8, which lets it keep the item in EDI across the group test as the original does.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+static
+#endif
 uint16_t __stdcall ITEMMOD_RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnableOnly, int32_t bForceRoll, int32_t bApplyAffixStats, int32_t bIsPrefix, int32_t nForcedAffix, int32_t nAutoMagicGroup) {
     D2MagicAffixTableStrc* pTableInfo = D2Common::DATATBLS::ItemTbls::TXT_MagicAffixes_GetTableInfo();
     if (!pTableInfo) {
@@ -430,7 +434,7 @@ uint16_t __stdcall ITEMMOD_RollMagicAffix(D2UnitStrc * pItem, int32_t bSpawnable
         if (pAffix->classspecific != -1 && D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem) != CLASS_COUNT && (uint8_t)pAffix->classspecific != D2Common::ITEMS::Items::TXT_ItemTypes_GetClass(pItem)) {
           continue;
         }
-        if (HasSufixOrPrefix(pAffix->group, pItem)) {
+        if (HasSufixOrPrefix(pItem, pAffix->group)) {
           continue;
         }
         if (bForced) {

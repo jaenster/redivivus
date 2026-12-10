@@ -268,19 +268,24 @@ static void __stdcall Q14_SetDurielComplete(::SGAMEDATA * pQuestControl, D2UnitS
 // 1.14d mac: 0022ae6c
 BOOL __fastcall Q14_CheckDurielLairAndComplete(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2BitBufferStrc* pQuestRecord = GetQuestBitBuffer(pGame, pUnit);
-    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    if (!pRoom) {
+    // codegen-chosen: the room and the quest data share one local struct, which fixes their frame slots.
+    struct {
+      D2RoomStrc* pRoom;
+      D2QuestDataStrc* pQuestData;
+    } frame;
+    frame.pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+    if (!frame.pRoom) {
       return 0;
     }
 
-    D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
-    if (!pQuestData) {
+    frame.pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
+    if (!frame.pQuestData) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x191);
       exit(-1);
     }
 
     bool bInDurielsLair = false;
-    if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom) == LEVEL_DurielsLair) {
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(frame.pRoom) == LEVEL_DurielsLair) {
       bInDurielsLair = true;
     }
 

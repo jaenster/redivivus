@@ -769,6 +769,17 @@ static uint32_t MONSTER_HasAnimModeSequence(D2UnitStrc * pUnit, eD2MonsterAnimMo
     return 0;
 }
 
+// codegen-chosen: the target point is written through pointers by a forced-inline helper, which keeps both coordinates in frame slots as the original does.
+static D2_FORCEINLINE void MISSILE_GetMaggotTargetCoords(D2UnitStrc * pTarget, D2DynamicPathStrc * pDynamicPath, int * pX, int * pY) {
+    if (!pTarget) {
+      *pX = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
+      *pY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
+    } else {
+      *pX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
+      *pY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
+    }
+}
+
 // Spawns a burst of missiles from a Sand Maggot (BaseId 0x3f) monster. Temporarily clears the unit's path target, seeds an RNG from the unit GUID, then fires a number of missiles (from MonStats TreasureClass field scaled by difficulty) each at a randomly perturbed ±5-tile offset around the target or saved path SP1 position. Restores the original path target after the loop.
 void __stdcall MISSILE_SpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eMissilesId eMissileId) {
     const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline(pUnit);
@@ -780,13 +791,7 @@ void __stdcall MISSILE_SpawnFromMaggot(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
     int nTargetX;
     int nTargetY;
-    if (!pTarget) {
-      nTargetX = D2Common::PATH::DynamicPath::GetXSP1(pDynamicPath);
-      nTargetY = D2Common::PATH::DynamicPath::GetYSP1(pDynamicPath);
-    } else {
-      nTargetX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pTarget);
-      nTargetY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pTarget);
-    }
+    MISSILE_GetMaggotTargetCoords(pTarget, pDynamicPath, &nTargetX, &nTargetY);
 
     int nSpreadX = 5;
     int nSpreadY = 5;

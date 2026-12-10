@@ -685,7 +685,7 @@ void __fastcall PLAYERSAVE_LinkPlayerToUnit(::SGAMEDATA * pGame, D2UnitStrc * pU
 }
 
 // Bootstraps a brand-new player unit for a connecting client: creates the unit, links it to the client, sends the init packet, places starting items, sets default left/right skills to Attack, then selects the class-specific start skill from CharStats.txt if present. Fires QUEST_OnPlayerJoinGame for act-0 quests. Outputs the created unit pointer.
-static int32_t __stdcall PLAYERSAVE_CreateNewCharacter(D2ClientStrc * pSaveContext, ::SGAMEDATA * pGameStrc, D2UnitStrc * * dwArg1) {
+static int32_t __stdcall PLAYERSAVE_CreateNewCharacter(::SGAMEDATA * pGameStrc, D2ClientStrc * pSaveContext, D2UnitStrc * * dwArg1) {
     D2SkillStrc* pDVar1;
     uint32_t nActId;
     int32_t nClassIdx;
@@ -1517,13 +1517,15 @@ int32_t __fastcall PLAYERSAVE_LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc
     int nLoadError;
     int nSavedHitpoints;
     int nSavedMana;
+    // codegen-chosen: success kept in a flag of its own, tested after the chain as the original does.
+    BOOL bLoaded = 0;
     if (!pClient) {
       nLoadError = 3;
     } else {
       nLoadError = PLAYERSAVE_ParseHeaderAndCreateUnit(pGame, pClient, (D2SaveFileHeaderStrc**)&pReadPos, (D2SaveFileHeaderStrc*)pBufEnd, ppUnit);
       if (nLoadError) {
         if (nLoadError == 2 && pReadPos == pBufEnd) {
-          return PLAYERSAVE_CreateNewCharacter(pClient, pGame, ppUnit);
+          return PLAYERSAVE_CreateNewCharacter(pGame, pClient, ppUnit);
         }
       } else {
         pUnit = *ppUnit;
@@ -1553,6 +1555,9 @@ int32_t __fastcall PLAYERSAVE_LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc
                         }
 
                         nLoadError = LoadGolem(pGame, pUnit, &pReadPos, pBufEnd, dwFileVersion);
+                        if (!nLoadError) {
+                          bLoaded = 1;
+                        }
                       }
                     }
                   }
@@ -1564,7 +1569,7 @@ int32_t __fastcall PLAYERSAVE_LoadModernFormat(::SGAMEDATA * pGame, D2ClientStrc
       }
     }
 
-    if (nLoadError) {
+    if (!bLoaded) {
       if (nLoadError < 0 || nLoadError >= 27) {
         nLoadError = 1;
       }

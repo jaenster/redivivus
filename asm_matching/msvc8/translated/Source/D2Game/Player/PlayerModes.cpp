@@ -1624,43 +1624,73 @@ void __fastcall PLRMODES_BroadcastAllyAndPartyInfo(::SGAMEDATA * pGame, D2UnitSt
 
 // Per-frame server mode tick for a player in Walk/Run mode. Refreshes target, runs Blaze trail if STATE_blaze is set, drains stamina (downgrading Run->Walk on empty), and advances movement via UNITS_ProcessUnitMovement. Maintains the anti-teleport-hack trail: every ~25ms it records the player's path coords into a ring of 20 slots and, if movement exceeded a distance threshold, advances the slot. When movement completes (mode==2) it resolves any pending interact/queued skill: with no queued skill -> idle + SERVER_InteractOrPick on the target unit; with a queued skill -> GetSkill/GetSkillMode then PLRMODES_StartModeID to begin the skill. Clears bHasPendingInteract. Returns the resulting mode code.
 // 1.14d mac: 001fbe38
-int32_t __fastcall PLRMODES_ModeCallback_WalkRunBlock(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
-    int nPosY;
-    eD2UnitType eTargetUnitType;
-    uint32_t uuid;
-    int32_t nPosX;
-    uint8_t byPrevSlot;
-    uint8_t byHistoryIndex;
-    UNIT::SUnit::GetTarget(pGame, pUnit);
-    BOOL eState;
-    eState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_blaze);
-    if (eState) {
-      SKILLS::SkillSor::BlazePath(pGame, pUnit);
-    }
-    if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run) {
-      eState = PLRMODES_DrainStamina(pUnit);
-      if (!eState) {
-        PLRMODES_StartPathAndChangeMode(pGame, Walk, pUnit);
+// codegen-chosen: forced-inline reads of the pending interaction, in the shapes the original expands.
+static D2_FORCEINLINE BOOL PLRMODES_HasPendingInteract(D2UnitStrc * pUnit) {
+    if (pUnit) {
+      switch (UnitGetType(pUnit)) {
+        case UNIT_PLAYER:
+          if (pUnit->pUnitData.pUnitDataPlayer) {
+            return pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract;
+          }
+          break;
+        case UNIT_MONSTER:
+        case UNIT_OBJECT:
+        case UNIT_MISSILE:
+        case UNIT_ITEM:
+        case UNIT_WARP:
+          return 0;
       }
     }
+    return 0;
+}
 
-    int32_t nSkillMode;
-    nSkillMode = UNIT::SUnit::UNITS_ProcessUnitMovement(pGame, pUnit);
-    DWORD dwTickCount;
-    dwTickCount = GetTickCount();
-    D2UnitDataPlayerStrc* pPlayerData;
-    pPlayerData = D2Common::Units::GetPlayerData(pUnit);
+static D2_FORCEINLINE int32_t PLRMODES_GetQueuedSkill(D2UnitStrc * pUnit) {
+    return UnitGetType(pUnit) == UNIT_PLAYER ? (int32_t)pUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId : 0;
+}
+
+static D2_FORCEINLINE uint32_t PLRMODES_GetPendingTargetType(D2UnitStrc * pUnit) {
+    return UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType : 0;
+}
+
+static D2_FORCEINLINE uint32_t PLRMODES_GetPendingTargetGUID(D2UnitStrc * pUnit) {
+    return UnitGetType(pUnit) == UNIT_PLAYER ? (pUnit->pUnitData.pUnitDataPlayer ? pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID : 0) : 0;
+}
+
+static D2_FORCEINLINE void PLRMODES_ClearPendingInteract(D2UnitStrc * pUnit) {
+    if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
+      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
+    }
+}
+
+int32_t __fastcall PLRMODES_ModeCallback_WalkRunBlock(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t nArg1, int32_t nArg2) {
+    UNIT::SUnit::GetTarget(pGame, pUnit);
+    if (D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_blaze)) {
+      SKILLS::SkillSor::BlazePath(pGame, pUnit);
+    }
+    if (pUnit && pUnit->eAnimMode.ePlayerMode == eD2PlayerAnimMode_ns::Run && !PLRMODES_DrainStamina(pUnit)) {
+      PLRMODES_StartPathAndChangeMode(pGame, Walk, pUnit);
+    }
+
+    int32_t nPathResult = UNIT::SUnit::UNITS_ProcessUnitMovement(pGame, pUnit);
+    const DWORD dwTickCount = GetTickCount();
+    D2UnitDataPlayerStrc* pPlayerData = D2Common::Units::GetPlayerData(pUnit);
     if (dwTickCount > pPlayerData->dwPosHistoryTick + 0x19) {
-      int32_t nDistance;
-      byHistoryIndex = pPlayerData->nPosHistoryIndex;
+      const uint8_t byHistoryIndex = pPlayerData->nPosHistoryIndex;
+      uint8_t byPrevSlot;
       if (!byHistoryIndex) {
         byPrevSlot = 0x13;
       } else {
-        byPrevSlot = byHistoryIndex - 1;
+        // codegen-chosen: duplicated arms
+        if (nPathResult) {
+          byPrevSlot = byHistoryIndex - 1;
+        } else {
+          byPrevSlot = byHistoryIndex - 1;
+        }
       }
 
-      eTargetUnitType = UnitGetType(pUnit);
-      if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
+      int32_t nPosX;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
+      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosX = pUnit->pPath.pStaticPath->nPosX;
       } else if (pUnit->pPath.pDynamicPath) {
         nPosX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
@@ -1668,8 +1698,9 @@ int32_t __fastcall PLRMODES_ModeCallback_WalkRunBlock(::SGAMEDATA * pGame, D2Uni
         nPosX = 0;
       }
 
-      eTargetUnitType = UnitGetType(pUnit);
-      if (eTargetUnitType == UNIT_OBJECT || (int)eTargetUnitType > 3 && (int)eTargetUnitType <= 5) {
+      int32_t nPosY;
+      eUnitType = UnitGetType(pUnit);
+      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
         nPosY = pUnit->pPath.pStaticPath->nPosY;
       } else if (pUnit->pPath.pDynamicPath) {
         nPosY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
@@ -1677,72 +1708,53 @@ int32_t __fastcall PLRMODES_ModeCallback_WalkRunBlock(::SGAMEDATA * pGame, D2Uni
         nPosY = 0;
       }
 
-      nDistance = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nPosX, nPosY, pPlayerData->aPosHistory[byPrevSlot].nX, pPlayerData->aPosHistory[byPrevSlot].nY);
-      if (nDistance > 0x2d) {
+      const int32_t nPrevX = pPlayerData->aPosHistory[byPrevSlot].nX;
+      const int32_t nPrevY = pPlayerData->aPosHistory[byPrevSlot].nY;
+      if (D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nPosX, nPosY, nPrevX, nPrevY) > 0x2d) {
         pPlayerData->aPosHistory[byHistoryIndex].nX = nPosX;
         pPlayerData->aPosHistory[byHistoryIndex].nY = nPosY;
-        pPlayerData->nPosHistoryIndex += '\x01';
         pPlayerData->dwPosHistoryTick = dwTickCount;
+        ++pPlayerData->nPosHistoryIndex;
         if (pPlayerData->nPosHistoryIndex >= 0x14) {
-          pPlayerData->nPosHistoryIndex = '\0';
+          pPlayerData->nPosHistoryIndex = 0;
         }
       }
     }
-    if (nSkillMode != 2) {
-      return nSkillMode;
-    }
-    if (!pUnit || UnitGetType(pUnit) != UNIT_PLAYER || (pPlayerData = pUnit->pUnitData.pUnitDataPlayer , !pPlayerData) || !pPlayerData->bHasPendingInteract) {
-      PLRMODES_SetIdleMode(pGame, pUnit, 1, 0, 0);
-      return 2;
-    }
 
-    nSkillMode = 2;
-    eD2Skills eSkill;
-    eSkill = pPlayerData->eQueuedSkillId;
-    if ((int)eSkill < 0) {
-      PLRMODES_SetIdleMode(pGame, pUnit, 1, 0, 0);
-      if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-        uuid = pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID;
-      } else {
-        uuid = 0;
-      }
-      if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-        eTargetUnitType = pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType;
-      } else {
-        eTargetUnitType = UNIT_PLAYER;
-      }
+    if (nPathResult == 2) {
+      if (PLRMODES_HasPendingInteract(pUnit)) {
+        int32_t nResult;
+        const int32_t nSkillId = PLRMODES_GetQueuedSkill(pUnit);
+        if (nSkillId >= 0) {
+          D2SkillStrc* pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, (eD2Skills)nSkillId);
+          if (pSkill) {
+            const int32_t nSkillMode = D2Common::Skills::GetSkillMode(pUnit, pSkill);
+            PLRMODES_StartModeID(pGame, pUnit, pSkill, nSkillMode, (eD2UnitType)PLRMODES_GetPendingTargetType(pUnit), PLRMODES_GetPendingTargetGUID(pUnit), 0);
+            nPathResult = 1;
+          } else {
+            PLRMODES_SetIdleMode(pGame, pUnit, 1, 0, 0);
+          }
+          nResult = nPathResult;
+        } else {
+          PLRMODES_SetIdleMode(pGame, pUnit, 1, 0, 0);
+          PlayerMsg::SERVER_InteractOrPick(pUnit, (eD2UnitType)PLRMODES_GetPendingTargetType(pUnit), PLRMODES_GetPendingTargetGUID(pUnit), (uint32_t)(nSkillId == -2), pGame);
+          // codegen-chosen: volatile read of the path result
+          nResult = *(volatile int32_t*)&nPathResult;
+        }
 
-      PlayerMsg::SERVER_InteractOrPick(pUnit, eTargetUnitType, uuid, (uint32_t)(eSkill == ~SKILL_Kick), pGame);
-      goto clear_pending_interact;
-    }
-
-    D2SkillStrc* pSkill;
-    pSkill = D2Common::Skills::SKILLS_GetSkillByEnum(pUnit, eSkill);
-    if (pSkill) {
-      nPosY = D2Common::Skills::GetSkillMode(pUnit, pSkill);
-      if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-        dwTickCount = pUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID;
-      } else {
-        dwTickCount = 0;
-      }
-      if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-        eTargetUnitType = pUnit->pUnitData.pUnitDataPlayer->eTargetUnitType;
-      } else {
-        eTargetUnitType = UNIT_PLAYER;
+        // codegen-chosen: duplicated arms
+        if (nPathResult) {
+          PLRMODES_ClearPendingInteract(pUnit);
+        } else {
+          PLRMODES_ClearPendingInteract(pUnit);
+        }
+        return nResult;
       }
 
-      PLRMODES_StartModeID(pGame, pUnit, pSkill, nPosY, eTargetUnitType, dwTickCount, 0);
-      nSkillMode = 1;
-    } else {
       PLRMODES_SetIdleMode(pGame, pUnit, 1, 0, 0);
     }
 
-    clear_pending_interact:
-    if (UnitGetType(pUnit) == UNIT_PLAYER && pUnit->pUnitData.pUnitDataPlayer) {
-      pUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 0;
-      return nSkillMode;
-    }
-    return nSkillMode;
+    return nPathResult;
 }
 
 // Server-side player death handler. Removes all progressive states (e.g. Necromancer bone armor); if any were removed and unit is a Necromancer with no cursor item, transitions to idle mode instead of proceeding. Applies death penalties (PLAYER_HandleDeathPenalties), clears combat/animation, sets HP to 0, recalculates stats, filters states, attaches corpse collision, fires periodic skill/stat timer events, and re-arms animation timers. Handles PvP ear drop (ITEM_DropEarOnPvpDeath) and PvP kill tracking (ARENA_HandlePvpDeath/SERVER_ARENA_KillHandler). Ends player interaction.

@@ -206,10 +206,18 @@ void __fastcall Q15_Callback00_NpcActivate(D2QuestDataStrc * pQuestData, D2Quest
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     if (!D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_Act2Guard4Gossip, QUESTSTATE_Completed)) {
-      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed)
-          || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_JustCompleted)
-          || D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits)
-          || QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_RadamentsLair, 0xd)) {
+      // codegen-chosen: one test per Radament state, each jumping to its own roll, as the original lays it out.
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_Completed)) {
+        goto RollPostRadament;
+      }
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_JustCompleted)) {
+        goto RollPostRadament;
+      }
+      if (D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_RadamentsLair, QUESTSTATE_RewardAwaits)) {
+        goto RollPostRadament;
+      }
+      if (QUEST_GetQuestRecordState(pQuestArgs->pGame, QUEST_RadamentsLair, 0xd)) {
+RollPostRadament:
         AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0x179, D2_SeedRoll(&pQuestArgs->pPlayer->sSeed) % 3 + 2);
         return;
       }

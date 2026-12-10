@@ -746,11 +746,13 @@ BOOL __fastcall Skills_SrvDoFunc_024_FireWall(::SGAMEDATA * pGame, D2UnitStrc * 
     }
 
     D2UnitStrc* pTarget = UNIT::SUnit::GetTargetEx(pGame, pUnit);
-    int32_t nX;
-    int32_t nY;
+    // codegen-chosen: zero-initialised coordinates and the target's x read into a temporary, as the original orders them.
+    int32_t nX = 0;
+    int32_t nY = 0;
     if (pTarget) {
-      nX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
+      const int32_t nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pTarget);
       nY = D2Common::Units::GetYPosFromDynamicPathUnit(pTarget);
+      nX = nTargetX;
     } else {
       nX = D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath);
       nY = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);

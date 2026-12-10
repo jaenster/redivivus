@@ -963,7 +963,8 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
               nOwnerGUID = UnitGetId(pOwner);
             }
 
-            GAME::SCmd::NET_D2GS_SERVER_Send_0x82_PortalOwnership(pGame, pClient, D2Common::Units::GetGUIDInline(pUnit), nOwnerGUID);
+            const int32_t nPortalGUID = D2Common::Units::GetGUIDInline(pUnit);
+            GAME::SCmd::NET_D2GS_SERVER_Send_0x82_PortalOwnership(pGame, pClient, nPortalGUID, nOwnerGUID);
           }
         }
         break;
@@ -997,7 +998,8 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
         }
         break;
       case UNIT_MISSILE:
-        MISSILES::Missiles::MISSILES_SendMissilePacket(pClient, pGame, pUnit, D2Common::PATH::DynamicPath::GetVelocity(pUnit->pPath.pDynamicPath));
+        // codegen-chosen: the path (and the owner lookup's inventory below) read through null guards, as the original's accessors write them.
+        MISSILES::Missiles::MISSILES_SendMissilePacket(pClient, pGame, pUnit, D2Common::PATH::DynamicPath::GetVelocity(!pUnit ? nullptr : pUnit->pPath.pDynamicPath));
         break;
       default:
         GAME::SCmd::NET_D2GS_SERVER_Send_0x09_NEWUNIT(pClient, 0x09, UnitGetType(pUnit), UnitGetId(pUnit), UnitGetClass(pUnit), ptCoords.x, ptCoords.y);
@@ -1008,7 +1010,7 @@ void __fastcall SERVER_SendInitUnitPacket(::SGAMEDATA * pGame, D2UnitStrc * pUni
       case UNIT_PLAYER:
         PLAYER::PlayerMsg::SendInitUpdateAttributes(pUnit, pClient);
         if (SUnit::CheckForModeZeroDeath(pUnit) && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_playerbody)) {
-          D2UnitStrc* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(pUnit->pInventory));
+          D2UnitStrc* pOwner = SUnit::FindUnitFromTable(pGame, UNIT_PLAYER, D2Common::INVENTORY::Inventory::INVENTORY_GetOwnerGUID(!pUnit ? nullptr : pUnit->pInventory));
           if (!pOwner) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb8);
             exit(-1);
