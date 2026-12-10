@@ -192,7 +192,7 @@ fpUmodInit aUmodInitTable[43] = {
     &D2Game::Monsters::Umod::ExtraStrong,
     &D2Game::Monsters::Umod::ExtraFast,
     nullptr,
-    &D2Game::Monsters::Umod::MagicResist,
+    (fpUmodInit)&D2Game::Monsters::Umod::MagicResist,
     &D2Game::Monsters::Umod::FireEnchanted,
     nullptr,
     nullptr,
@@ -211,8 +211,8 @@ fpUmodInit aUmodInitTable[43] = {
     nullptr,
     &D2Game::Monsters::Umod::ManaBurn,
     &D2Game::Monsters::Umod::TeleHeal,
-    &D2Game::Monsters::Umod::MagicResist,
-    &D2Game::Monsters::Umod::MagicResist,
+    (fpUmodInit)&D2Game::Monsters::Umod::MagicResist,
+    (fpUmodInit)&D2Game::Monsters::Umod::MagicResist,
     nullptr,
     &D2Game::Monsters::Umod::AuraEnchanted,
     nullptr,
@@ -1511,97 +1511,103 @@ void __fastcall MONUMOD_SetEventTimer(D2UnitStrc * pUnit, int32_t nIndex, BOOL b
 
 // Monster unique-modifier handler that grants resistances. For a monster unit (when bUnknown is set), dispatched by nIndex (modifier id): index 0x1c doubles armorclass and adds 0x32 to damageresist; 8 ("Stone Skin") and 0x1b raise cold/fire/light resist (+0x28 / +0x14) but bail once two or more resists are already capped (>99); single-element mods 9/0x12/0x11/0x17 add +0x4b to fire/cold/light/poison resist, 0x19 adds +0x14 magicresist. Modifies the unit's resist stats in place via STATLIST_SetUnitStat.
 // 1.14d mac: 001e558b
-void __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
-    if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER || !bUnknown) {
-      return;
-    }
+UMOD_MAGICRESIST_RESULT __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
+    // codegen-chosen: the body nested under the type and immunity tests instead of early returns, since the VC8 form returns int.
+    if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && bUnknown) {
+      if (nIndex == 0x1c) {
+        const int nDefense = 2 * D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nDefense, 0);
+      }
 
-    if (nIndex == 0x1c) {
-      const int nDefense = 2 * D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_armorclass, nDefense, 0);
-    }
-
-    int nImmunities = 0;
-    const int nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
-    const int nLightRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lightresist, 0);
-    const int nColdRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldresist, 0);
-    const int nPoisonRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonresist, 0);
-    const int nDmgRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
-    const int nMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
-    if (nFireRes >= 100) {
-      ++nImmunities;
-    }
-    if (nLightRes >= 100) {
-      ++nImmunities;
-    }
-    if (nColdRes >= 100) {
-      ++nImmunities;
-    }
-    if (nPoisonRes >= 100) {
-      ++nImmunities;
-    }
-    if (nDmgRes >= 100) {
-      ++nImmunities;
-    }
-    if (nMagicRes >= 100) {
-      ++nImmunities;
-    }
-    if (nImmunities >= 2) {
-      return;
-    }
-
-    if (nIndex == 8) {
-      if (nColdRes < 100) {
-        const int nNewColdRes = nColdRes + 40;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
-        if (nNewColdRes >= 100) {
-          ++nImmunities;
-        }
+      int nImmunities = 0;
+      const int nFireRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_fireresist, 0);
+      const int nLightRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_lightresist, 0);
+      const int nColdRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_coldresist, 0);
+      const int nPoisonRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonresist, 0);
+      const int nDmgRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damageresist, 0);
+      const int nMagicRes = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_magicresist, 0);
+      if (nFireRes >= 100) {
+        ++nImmunities;
+      }
+      if (nLightRes >= 100) {
+        ++nImmunities;
+      }
+      if (nColdRes >= 100) {
+        ++nImmunities;
+      }
+      if (nPoisonRes >= 100) {
+        ++nImmunities;
+      }
+      if (nDmgRes >= 100) {
+        ++nImmunities;
+      }
+      if (nMagicRes >= 100) {
+        ++nImmunities;
       }
       if (nImmunities < 2) {
-        if (nFireRes < 100) {
-          const int nNewFireRes = nFireRes + 40;
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
-          if (nNewFireRes >= 100) {
-            ++nImmunities;
+
+        if (nIndex == 8) {
+          if (nColdRes < 100) {
+            const int nNewColdRes = nColdRes + 40;
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+            if (nNewColdRes >= 100) {
+              ++nImmunities;
+            }
           }
-        }
-        if (nImmunities < 2 && nLightRes < 100) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 40, 0);
-        }
-      }
-    } else if (nIndex == 9) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 75, 0);
-    } else if (nIndex == 0x12) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 75, 0);
-    } else if (nIndex == 0x11) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 75, 0);
-    } else if (nIndex == 0x17) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 75, 0);
-    } else if (nIndex == 0x19) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, nMagicRes + 20, 0);
-    } else if (nIndex == 0x1b) {
-      if (nColdRes < 75) {
-        const int nNewColdRes = nColdRes + 20;
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
-        if (nNewColdRes >= 100) {
-          ++nImmunities;
-        }
-      }
-      if (nImmunities < 2) {
-        if (nFireRes < 75) {
-          const int nNewFireRes = nFireRes + 20;
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
-          if (nNewFireRes >= 100) {
-            ++nImmunities;
+          if (nImmunities < 2) {
+            if (nFireRes < 100) {
+              const int nNewFireRes = nFireRes + 40;
+              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+              if (nNewFireRes >= 100) {
+                ++nImmunities;
+              }
+            }
+            if (nImmunities < 2 && nLightRes < 100) {
+              const int nNewLightRes = nLightRes + 40;
+              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
+              if (nNewLightRes >= 100) {
+                UMOD_MAGICRESIST_RETURN(nImmunities + 1);
+              }
+            }
           }
-        }
-        if (nImmunities < 2 && nLightRes < 75) {
-          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 20, 0);
+        } else if (nIndex == 9) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nFireRes + 75, 0);
+        } else if (nIndex == 0x12) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nColdRes + 75, 0);
+        } else if (nIndex == 0x11) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nLightRes + 75, 0);
+        } else if (nIndex == 0x17) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_poisonresist, nPoisonRes + 75, 0);
+        } else if (nIndex == 0x19) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_magicresist, nMagicRes + 20, 0);
+        } else if (nIndex == 0x1b) {
+          if (nColdRes < 75) {
+            const int nNewColdRes = nColdRes + 20;
+            D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_coldresist, nNewColdRes, 0);
+            if (nNewColdRes >= 100) {
+              ++nImmunities;
+            }
+          }
+          if (nImmunities < 2) {
+            if (nFireRes < 75) {
+              const int nNewFireRes = nFireRes + 20;
+              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_fireresist, nNewFireRes, 0);
+              if (nNewFireRes >= 100) {
+                ++nImmunities;
+              }
+            }
+            if (nImmunities < 2 && nLightRes < 75) {
+              const int nNewLightRes = nLightRes + 20;
+              D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
+              if (nNewLightRes >= 100) {
+                UMOD_MAGICRESIST_RETURN(nImmunities + 1);
+              }
+            }
+          }
+        } else if (nIndex == 0x1c) {
+          D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, nDmgRes + 50, 0);
         }
       }
-    } else if (nIndex == 0x1c) {
-      D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_damageresist, nDmgRes + 50, 0);
     }
 }
 
@@ -2732,48 +2738,49 @@ void __fastcall MONSTER_StealPotionFromBelt(::SGAMEDATA * pGame, D2UnitStrc * pU
 // Routes a monster's death event to its boss-specific handler based on nClassId. Handles Bloodraven (ranged special), Radament (ring attack), Mephisto (death missile), Izual (melee skill), Andariel (ranged short), Overseer (ranged normal), Uber Mephisto/Baal/Diablo (loot drop check), and no-op uber variants. Only triggers the handler if the unit is actually in Death anim mode (except Overseer/Uber which check null too).
 // 1.14d mac: 001e7ef2
 void __fastcall MONSTER_DispatchSpecialDeath(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint32_t dwUnused1, int32_t dwUnused2) {
-    switch (!pUnit ? -1 : UnitGetClass(pUnit)) {
+    // codegen-chosen: the class id switched on unsigned and every arm tests the mode through a null guard, as the original does.
+    switch (!pUnit ? (uint32_t)-1 : (uint32_t)UnitGetClass(pUnit)) {
       case MonsterUnitAndariel:
-        if (pUnit->eAnimMode.ePlayerMode == Death) {
+        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
           Monster::AI::QUESTFX_AndarielDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitRadament:
-        if (pUnit->eAnimMode.ePlayerMode == Death) {
+        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
           Monster::AI::QUESTFX_RadamentDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitMephisto:
-        if (pUnit->eAnimMode.ePlayerMode == Death) {
+        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
           Monster::AI::AI_Mephisto_SpawnDeathMissile(pGame, pUnit);
         }
         break;
       case MonsterUnitIzual:
-        if (pUnit->eAnimMode.ePlayerMode == Death) {
+        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
           Monster::AI::QUESTFX_IzualDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitBloodraven:
-        if (pUnit->eAnimMode.ePlayerMode == Death) {
+        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
           Monster::AI::QUESTFX_BloodRavenDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitTownguard2 | MonsterUnitHorror:
       case MonsterUnitTownguard2 | MonsterUnitZombie:
       case MonsterUnitTownguard2 | MonsterUnitHungryDead:
-        if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
+        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
           Monster::AI::MONSTERAI_Noop();
         }
         break;
       case MonsterUnitOverSeer:
-        if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
+        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
           Monster::AI::QUESTFX_ShenkDeath(pGame, pUnit);
         }
         break;
       case MonsterUnitUberMephisto:
       case MonsterUnitUberDiablo:
       case MonsterUnitUberBaal:
-        if (!pUnit || pUnit->eAnimMode.ePlayerMode == Death) {
+        if ((!pUnit ? Death : pUnit->eAnimMode.ePlayerMode) == Death) {
           Monster::AI::AI_UberTristram_CheckDeathAndDropLoot(pGame, pUnit);
         }
         break;
