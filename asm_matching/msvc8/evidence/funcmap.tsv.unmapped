@@ -489,6 +489,7 @@ Source/D2Common/Drlg/DrlgLogic	D2Common::Drlg::DrlgLogic::DRLGLOGIC_SetTileCoord
 Source/D2Common/Drlg/DrlgLogic	D2Common::Drlg::DrlgLogic::DRLGLOGIC_IsPlainWallTileInline	13 insns
 Source/D2Common/Drlg/DrlgRoom	D2Common::Drlg::DrlgRoom::DRLGSPAWN_RollSeedLimited	36 insns
 Source/D2Common/Drlg/DrlgWarp	D2Common::Drlg::DrlgRoom::DRLGROOMEX_FindWarpPresetUnitInline	11 insns
+Source/D2Common/Drlg/IDAstar	D2Common::Drlg::Path::DRLGPATH_IsOutsideSearchArea	18 insns
 Source/D2Common/Drlg/IDAstar	D2DrlgRoomAStarNodeStrc::D2DrlgRoomAStarNodeStrc	2 insns
 Source/D2Common/Drlg/IDAstar	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Common/Drlg/IDAstar	D2DrlgAStarContextStrc::D2DrlgAStarContextStrc	2 insns
@@ -864,8 +865,10 @@ Source/D2Game/Monster/MonsterMode	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/MonsterRegion	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Game/Monster/MonsterRegion	D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline	7 insns
 Source/D2Game/Monster/MonsterRegion	D2Common::Units::GetClassIdInline	6 insns
+Source/D2Game/Monster/MonsterRegion	D2Game::Monster::MonsterRegion::MONREGION_RollSeed	14 insns
+Source/D2Game/Monster/MonsterRegion	D2Game::Monster::MonsterRegion::MONREGION_RollSeedLimited	51 insns
+Source/D2Game/Monster/MonsterRegion	D2Game::Monster::MonsterRegion::MONREGION_TestMonStatsFlag	12 insns
 Source/D2Game/Monster/MonsterRegion	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
-Source/D2Game/Monster/MonsterRegion	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Monster/Monsters	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Game/Monster/Monsters	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Game/Monster/Monsters	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
