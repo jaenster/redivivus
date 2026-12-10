@@ -436,12 +436,22 @@ D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Ce
         exit(-1);
       }
 
-      if (pTileData->nTransitionFlags & 2) {
-        if (bIs3DEngine && dwTickCount < (uint32_t)pTileData->nFadeEndTime) {
-          pTileData->nCurrentAlpha = pTileData->nAlphaStart + (int)((pTileData->nAlphaEnd - pTileData->nAlphaStart) * (dwTickCount - pTileData->nFadeEndTime + 500)) / 500;
+      const uint32_t dwTransition = pTileData->nTransitionFlags;
+      if (dwTransition & 2) {
+        // codegen-chosen: the settle arm written out twice, once per failed test, storing the alpha
+        // through a pointer
+        if (bIs3DEngine) {
+          if (dwTickCount < (uint32_t)pTileData->nFadeEndTime) {
+            pTileData->nCurrentAlpha = pTileData->nAlphaStart + (pTileData->nAlphaEnd - pTileData->nAlphaStart) * (int)(dwTickCount - pTileData->nFadeEndTime + 500) / 500;
+          } else {
+            uint8_t* pAlpha = &pTileData->nCurrentAlpha;
+            *pAlpha = pTileData->nAlphaEnd;
+            pTileData->nTransitionFlags = dwTransition & ~2;
+          }
         } else {
-          pTileData->nCurrentAlpha = pTileData->nAlphaEnd;
-          pTileData->nTransitionFlags &= ~2;
+          uint8_t* pAlpha = &pTileData->nCurrentAlpha;
+          *pAlpha = pTileData->nAlphaEnd;
+          pTileData->nTransitionFlags = dwTransition & ~2;
         }
         if (!pTileData->nCurrentAlpha) {
           pTileData->nFlags |= 0x400;
@@ -460,23 +470,18 @@ D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Ce
         continue;
       }
 
-      const int nDirection = pTileData->pTileLibraryEntry->nDirection;
-      const uint32_t nLightCount = gnIntensityTableModes[nDirection];
-      int32_t* pOffsets;
-      if (pTileData->nTransitionFlags & 1) {
-        pOffsets = &aIntensityTable_Mode1[nDirection * 12];
-      } else {
-        pOffsets = &aIntensityTable_Mode0[nDirection * 12];
-      }
-      D2GfxLightStrc aLights[8];
-      for (uint32_t i = 0; i < nLightCount; i++) {
+      int nLightCount;
+      int32_t* pOffsets = DRAW_GetIntensityTableForModeInline(&nLightCount, pTileData->nTransitionFlags & 1, &pTileData->pTileLibraryEntry->nDirection);
+      // codegen-chosen: the lights as one struct of eight colour words
+      struct { uint32_t aColor[8]; } tLights;
+      for (uint32_t i = 0; i < (uint32_t)nLightCount; i++) {
         uint8_t nIntensity;
         uint8_t nRed;
         uint8_t nGreen;
         uint8_t nBlue;
         View::DRAW_CoordIsInCoord(pEntry->nX + 8 * pOffsets[i * 2], pEntry->nY + 8 * pOffsets[i * 2 + 1], &nIntensity, &nRed, &nGreen, &nBlue);
         nIntensity = nIntensity > 0 ? nIntensity : 0;
-        aLights[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
+        tLights.aColor[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
       }
 
       const uint8_t nAlpha = pTileData->nCurrentAlpha;
@@ -491,9 +496,9 @@ D2_INLINE void __stdcall WALL2_DrawWallTilesWithAlpha(D2Wall2CellStrc * pWall2Ce
       }
       BOOL bDrawn;
       if (nAlpha != 0xff) {
-        bDrawn = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType, nAlpha);
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType, nAlpha);
       } else {
-        bDrawn = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType);
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType);
       }
       if (bDrawn) {
         pTileData->nFlags |= 0x20000;
