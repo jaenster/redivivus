@@ -186,6 +186,7 @@ static int gArmTypeTokens[3] = {}; D2_STATIC_GUARD(gArmTypeTokens, "gArmTypeToke
 // The shared unit getters, included beside their only users: the header's own note explains why
 // its unused statics stay out of the rest of the TU.
 #include "Source/D2Common/Units/Units.twin.inline.h"
+#include "Source/D2Client/Engine/Gfx.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 namespace D2Client::Engine::GfxUtil {

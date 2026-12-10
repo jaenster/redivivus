@@ -257,6 +257,8 @@ static uint32_t gnCofCacheMemUsage = 0; D2_STATIC_GUARD(gnCofCacheMemUsage, "gnC
 static int gnCofCacheMemLimit = 0; D2_STATIC_GUARD(gnCofCacheMemLimit, "gnCofCacheMemLimit");
 static int gnGfxThrottleUpdateFrameCountDynamic = 0; D2_STATIC_GUARD(gnGfxThrottleUpdateFrameCountDynamic, "gnGfxThrottleUpdateFrameCountDynamic");
 
+#include "Source/D2Client/Engine/Gfx.inline.h"
+
 namespace D2Client::Engine::Gfx {
 
 // The flag bit as the original's header getter returns it: a value of its own, tested in a register.
@@ -265,37 +267,6 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_3(D2UnitStrc * p)
         return 0;
     }
     return p->eUnitFlagsEx >> 3 & 1;
-}
-
-D2InventoryStrc * __fastcall CLIENT_GetEffectiveInventory(D2UnitStrc * pUnit, int * pUnit2) {
-    D2UnitStrc* pOwnerUnit;
-    if (!(pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit))) {
-      if (pUnit2) {
-        *pUnit2 = 0;
-      }
-
-      return pUnit->pInventory;
-    }
-
-    {
-      BOOL bHasStateFlag;
-      bHasStateFlag = D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25);
-      if (bHasStateFlag) {
-        pOwnerUnit = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit);
-        if (pOwnerUnit) {
-          if (pUnit2) {
-            *pUnit2 = 1;
-          }
-
-          return pOwnerUnit->pInventory;
-        }
-      }
-    }
-    if (pUnit2) {
-      *pUnit2 = 0;
-    }
-
-    return pUnit->pInventory;
 }
 
 // 1.14d mac: 000695f4
