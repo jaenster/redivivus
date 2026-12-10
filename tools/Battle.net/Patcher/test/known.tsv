@@ -1,0 +1,6 @@
+# Expected differences between two sides: <regex on the report key> TAB <class> TAB <cause>.
+# Classes: noise = differs between two runs of the same exe (README.md, noise floor); wine = only under wine;
+# input = the program under test itself; orig-bug = an original defect that cannot come out the same;
+# ours = a reconstruction defect.
+^[a-z0-9-]+-bnupdate:file:C:\\D2Install\\BNUpdate\.exe$	input	the -bnupdate cases put the side's own BNUpdate.exe there (the end-to-end cases extract the archive's, the same on both sides)
+^[a-z0-9-]+:file:C:\\patch\\D2Patch_[0-9a-z]+\.exe$	input	the end-to-end cases' patch executable is the side's stub (padded to 512) + the archive; the -bnupdate cases always use the original stub
