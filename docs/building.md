@@ -111,8 +111,8 @@ cmake --build build-launcher --target launcher
 `mopaq`, `modump`, `mocheck`, `moextract`, `mounpaq`, `mpqcmp`, `mpqcrc`) and `Signature`
 (`tools/Signature`), the Diablo II 1.00 installer and uninstaller (`tools/DiabInst`: `diabinst`
 builds `INSTALL.exe`, `diiunin` builds `DIIUnin.exe`) and the Battle.net patcher of 1.10-1.14d
-(`tools/Battle.net/Patcher`: `bnupdate` builds `BNUpdate.exe`, `prepatch` the patch executables' stub
-`Prepatch.exe`; 32-bit only), linked against their own static copy of the tree's 1.14d Storm. It
+(`tools/Battle.net/Patcher`: `bnupdate` builds `BNUpdate.exe`, `prepatch` and `prepatch_lod` the patch
+executables' stubs `Prepatch.exe` and `PrepatchLoD.exe`; 32-bit only), linked against their own static copy of the tree's 1.14d Storm. It
 also compiles the classic Mac OS Diablo II 1.00 installer (`tools/StarInstaller`: `starinstaller`,
 an object library). That one is object files only: it is classic Mac OS Toolbox code, and nothing
 here can link or run it (`tools/StarInstaller/README.md`). The option is off by default and does
@@ -120,7 +120,7 @@ not change `d2.exe`:
 
 ```sh
 cmake -S . -B build-tools -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON
-cmake --build build-tools --target mopaq modump mocheck moextract mounpaq mpqcmp mpqcrc Signature diabinst diiunin starinstaller bnupdate prepatch
+cmake --build build-tools --target mopaq modump mocheck moextract mounpaq mpqcmp mpqcrc Signature diabinst diiunin starinstaller bnupdate prepatch prepatch_lod
 ```
 
 The module table is `project.json` (`modules`): each module's directory, kind, dependencies

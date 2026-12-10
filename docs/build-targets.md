@@ -35,6 +35,9 @@ clone ([.github/workflows/](../.github/workflows/)).
   D2Hell; opt-in, `cmake --build build --target d2videotest`, needs the module libraries).
   `diabinst` and `diiunin` (`INSTALL.exe` and `DIIUnin.exe`, the Diablo II 1.00 installer and
   uninstaller from `tools/DiabInst/`; opt-in with `-DREDIVIVUS_TOOLS=ON`, [tools/DiabInst/README.md](../tools/DiabInst/README.md)).
+  `bnupdate`, `prepatch` and `prepatch_lod` (`BNUpdate.exe` and the classic and Lord of Destruction
+  Prepatch stubs, the Battle.net patcher of 1.10-1.14d from `tools/Battle.net/Patcher/`; opt-in with
+  `-DREDIVIVUS_TOOLS=ON`, [tools/Battle.net/Patcher/README.md](../tools/Battle.net/Patcher/README.md)).
   `launcher` (`Diablo II.exe`, the stub that starts `Game.exe`, rebuilt from the LoD 1.07
   build out of `Source/Launcher/`; opt-in with `-DREDIVIVUS_LAUNCHER=ON`, [Source/Launcher/README.md](../Source/Launcher/README.md)).
   `Redivivus/tools/check-build.sh` builds from a clean clone and checks the result.

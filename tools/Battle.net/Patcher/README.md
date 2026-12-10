@@ -13,6 +13,7 @@ Blizzard's bugs are kept and marked where they occur.
 |-|-|-|
 |`bnupdate`|`BNUpdate.exe`|`bnupdate/`, `common/`, `Mopaq2003/`, `compat/`, `bnupdate/bnupdate.rc`|
 |`prepatch`|`Prepatch.exe`|`Prepatch/`, `common/`, `compat/`, `Prepatch/prepatch.rc`|
+|`prepatch_lod`|`PrepatchLoD.exe`|the same, compiled with `PREPATCH_LOD`: the Lord of Destruction stub|
 
 Both are 32-bit Windows programs built with i686 mingw-w64. i686 is required: the patch records, the patcher's structures and the Storm it calls are 32-bit. A 64-bit configure skips both targets with a message (`tools/Battle.net/Patcher is 32-bit only; skipped in this 64-bit build`); a configure for anything but mingw-w64 stops with an error. Both build with `-Wall -Wextra -Werror` and link statically.
 
@@ -20,7 +21,7 @@ The targets are off by default. From the tree's root:
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON
-cmake --build build --target bnupdate prepatch
+cmake --build build --target bnupdate prepatch prepatch_lod
 ```
 
 Standalone:
@@ -91,7 +92,7 @@ BNUpdate has no file argument. Everything it is to patch arrives in `Software\Ba
 
 `Patches2`, `SrcData2`, `DstData2` and so on describe further patch sets, run one after the other. BNUpdate's load wrappers try the machine hive first, then Storm's default search (user, then machine). The whole key is deleted from both hives at the end of every run, success or not.
 
-The Lord of Destruction stub (`LODPatch_110` to `114d`) is the same code with two strings changed: the product key is `Diablo II Expansion` and `SrcData` is `d2exp.mpq;d2char.mpq`. The install path is read from the `Diablo II` key in both. The stub here is the classic one.
+The Lord of Destruction stub (`LODPatch_110` to `114d`) is the same code with two strings changed: the product name (the log's "This program patches ...") is `Diablo II Expansion` and `SrcData` is `d2exp.mpq;d2char.mpq`. The install path is read from the `Diablo II` key in both. `prepatch_lod` builds it from the same sources with `PREPATCH_LOD` defined (`Prepatch/patchreg.cpp`). A definition rather than a unit of its own, because both strings are `patchreg.cpp`'s own data (the product name follows the unit's +inf constant in `.rdata`, the file list is its `g_patchFiles` in `.data`); otherwise the two stubs have the same code apart from addresses into `.rdata`, the same resources and the same Rich header, and they were linked two minutes apart (2003-09-10 00:28:10 and 00:30:19). The LoD archive's `prepatch.lst` starts with `mustexist d2exp.mpq`.
 
 ### BNUpdate's command line
 
@@ -524,7 +525,7 @@ It ran 15 cases: the 1.10 and 1.14d patches end to end (rebuilt stub, the archiv
 - **Byte identity of the programs.** Only behaviour was compared.
 - **Storm.** The programs run on the 1.14d Storm. The 2003 crash log under `Errors\` is not written.
 - **Not covered by the harness:** patch sets beyond the first (`mpqs.lst` containers, `Patches2`...), `patch.lst` lines with an `archive:` prefix, the command-line switches as a whole run, `-q`, the disk-space, game-running and files-open dialogs, the CD-ROM search for a source archive, the Windows 9x truncation of the history text, `PrepWar3xBeta`. The shipped Diablo II patches use none of them.
-- **The Lord of Destruction stub.** It differs from the classic one in two strings and is not built.
+- **The Lord of Destruction patch end to end.** The harness runs the LoD stub on the classic 1.00 install (its `mustexist` failure, and the unpack with a placeholder `d2exp.mpq`); there is no LoD install to apply the patch to.
 - **The 1.14c/1.14d manifest.** The rebuilt `BNUpdate.exe` does not ask for elevation.
 - **Signing.** `SIGN.CPP` is rebuilt but never runs in BNUpdate, and no archive was signed with it.
 
