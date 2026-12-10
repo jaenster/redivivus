@@ -459,37 +459,40 @@ static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, ui
     grTexInfo.format = 5;
     grTexInfo.data = gpGlideSpriteBuffer;
 
-    if (!pCellNode->aModes[nMode].nSizeClass) {
+    // codegen-chosen: the mode's slot through a pointer, except in the cache-hit test, which indexes it again
+    D2GfxCellModeCacheStrc* pSlot = &pCellNode->aModes[nMode];
+    if (!pSlot->nSizeClass) {
         if (pTexInfo->nTexArea <= 0x1000) {
-            pCellNode->aModes[nMode].nSizeClass = 3;
+            pSlot->nSizeClass = 3;
         } else if (pTexInfo->nTexArea <= 0x4000) {
-            pCellNode->aModes[nMode].nSizeClass = 2;
+            pSlot->nSizeClass = 2;
         } else if (pTexInfo->nTexArea <= 0x10000) {
-            pCellNode->aModes[nMode].nSizeClass = 1;
+            pSlot->nSizeClass = 1;
         } else {
             return 0;
         }
     }
 
-    int nSizeClass = pCellNode->aModes[nMode].nSizeClass;
-    GlTextureCacheStrc* pCache = &gGlideVertex0.aTextureCache[nSizeClass - 1];
+    int nSizeClass = pSlot->nSizeClass;
+    // codegen-chosen: the caches indexed by size class from one before the first, as the original addresses them
+    GlTextureCacheStrc* pCache = &(&gGlideVertex0.aTextureCache[-1])[nSizeClass];
     if (gnGlideSpriteSecondaryTMUEnabled) {
         gnGlideTMUIndex = nSizeClass == 1;
     }
 
     uint32_t dwTmuAddress;
     if (pCellNode->aModes[nMode].nCacheNode && (*(BYTE**)&pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].field_0x10 == pPalette || nRequestedMode == 4)) {
-        glTextureCache::GLTEXCACHE_PromoteNodeToMRU(pCache, pCellNode->aModes[nMode].nCacheNode);
-        dwTmuAddress = pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].dwAddress;
+        glTextureCache::GLTEXCACHE_PromoteNodeToMRU(&(&gGlideVertex0.aTextureCache[-1])[nSizeClass], pSlot->nCacheNode);
+        dwTmuAddress = pCache->pNodes[pSlot->nCacheNode - 1].dwAddress;
     } else {
-        if (!pCellNode->aModes[nMode].nCacheNode) {
-            pCellNode->aModes[nMode].nCacheNode = glTextureCache::GLTEXCACHE_EnsureCapacity(pCache);
+        if (!pSlot->nCacheNode) {
+            pSlot->nCacheNode = glTextureCache::GLTEXCACHE_EnsureCapacity(pCache);
         }
 
-        pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].pHashTable = pCellNode;
-        pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].nHashIndex = nMode;
-        *(BYTE**)&pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].field_0x10 = pPalette;
-        dwTmuAddress = pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].dwAddress;
+        pCache->pNodes[pSlot->nCacheNode - 1].pHashTable = pCellNode;
+        pCache->pNodes[pSlot->nCacheNode - 1].nHashIndex = nMode;
+        *(BYTE**)&pCache->pNodes[pSlot->nCacheNode - 1].field_0x10 = pPalette;
+        dwTmuAddress = pCache->pNodes[pSlot->nCacheNode - 1].dwAddress;
 
         uint8_t* pBuffer = gpGlideSpriteBuffer;
         if (!pBuffer) {
