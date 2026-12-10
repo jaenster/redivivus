@@ -1053,51 +1053,41 @@ static void BigBuffer_EncodeDataBytes(uint32_t nValue, TSGrowableArray_Uc * pByt
 
 // @oracle 2026-08-28 pass 5. MODULE FILING FIX. This function was filed under D2Client::WindowHandle with a WND_ name. It is not window code: it sits in the contiguous run 00420eb0-00421d80, and every function in that run that has any caller at all is called only from Storm::Source::SBig (BigBuffer_*, SBIG_*, SBig* wrappers). The run is address-adjacent to SBIG_Constructor 00421e10 and is MSVC's COMDAT block for the template containers that SBig.cpp instantiates. The PPC oracle names those templates: TSGrowableArray<Ui,TSCD<Ui>> for the limb array (.SetCount__29TSGrowableArray<Ui,8TSCD<Ui>>FUi @1009b120), TSBaseArray<Ui> for element access (.__vc__15TSBaseArray<Ui>FUi @1009b390, .Top__15TSBaseArray<Ui>Fv @1009c580), TSGrowableArray<Uc,TSCD<Uc>> for the byte output arrays, plus TSFixedArray/TSCD, with methods Reserve(Ui,i), SetCount(Ui), ReallocData(Ui), RoundToChunk(Ui,Ui) const, CalcChunkSize(Ui), operator[](Ui), Top(), New(), NewElement(). Moved to Storm::Source::SBig and re-prefixed SBIG_. THE DESCRIPTIVE TAIL OF THE NAME IS UNCHANGED AND UNVERIFIED - only the module claim was corrected. Mapping the tails onto the TS* method names above is the obvious next pass.
 // @oracle-name ToBinaryAppend(TSGrowableArray<unsigned char>&, const BigBuffer&). PPC mangled symbol ".ToBinaryAppend__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBuffer" @1009ab90. Established in pass 4 as BigBuffer_ToBinary's sole callee and one of BigBuffer_ToStream's; the filing is what was left undone. Free function, not a member - hence the BigBuffer_ disambiguator prefix used throughout this module.
-void __stdcall BigBuffer_ToBinaryAppend(TSGrowableArray_Uc * pByteBuffer, BigBuffer * pBignum) {
-    uint8_t byOut;
-    uint32_t nOffsetWords = pBignum->nStartWord;
-    uint32_t nWordValue = pBignum->nCount;
-    uint32_t nWordCount = nWordValue - nOffsetWords;
-    uint32_t nByteIndex = 0;
-    if ((uint32_t)(nWordCount & 0x3fffffff) <= 0) {
-      return;
+// BigBuffer::Count: the digits past the start offset.
+static D2_FORCEINLINE uint32_t SBigCount(BigBuffer * pBignum) {
+    return pBignum->nCount - pBignum->nStartWord;
+}
+
+// BigBuffer::operator[]: digit nIndex past the start offset, 0 beyond the stored digits.
+static D2_FORCEINLINE uint32_t SBigDigit(BigBuffer * pBignum, uint32_t nIndex) {
+    nIndex += pBignum->nStartWord;
+    return nIndex < pBignum->nCount ? pBignum->pData[nIndex] : 0;
+}
+
+// TSGrowableArray<unsigned char>::New calling CalcChunkSize: room for one more byte, then its address.
+// codegen-chosen: forced inline
+static D2_FORCEINLINE uint8_t * SBigUcNewCalled(TSGrowableArray_Uc * pArray) {
+    uint32_t nCount = pArray->nLen + 1;
+    if (nCount > pArray->nCapacity) {
+      uint32_t nChunk = pArray->nGrowStep;
+      if (!nChunk) {
+        nChunk = TSGrowableArray_Uc_CalcChunkSize((BigBuffer*)pArray, nCount);
+      }
+      nCount = SBigUcRoundUp(nCount, nChunk);
+      TSFixedArray_Uc_ReallocData(pArray, nCount);
     }
+    return &pArray->pData[pArray->nLen++];
+}
 
-    do {
-      uint32_t nWordIndex;
-      nWordIndex = nOffsetWords + (nByteIndex >> 2);
-      if (nWordIndex < nWordValue) {
-        nWordValue = pBignum->pData[nWordIndex];
-      } else {
-        nWordValue = 0;
+void __stdcall BigBuffer_ToBinaryAppend(TSGrowableArray_Uc * pByteBuffer, BigBuffer * pBignum) {
+    for (uint32_t nByteIndex = 0; nByteIndex < 4 * SBigCount(pBignum); ++nByteIndex) {
+      uint32_t nDigit = nByteIndex / 4;
+      uint32_t nShift = nByteIndex % 4;
+      uint32_t nValue = SBigDigit(pBignum, nDigit) >> (8 * nShift);
+      if (nValue || nDigit + 1 < SBigCount(pBignum)) {
+        *SBigUcNewCalled(pByteBuffer) = (uint8_t)nValue;
       }
-
-      nWordValue >>= ((uint8_t)nByteIndex & 3) * '\b';
-      if (nWordValue || (nByteIndex >> 2) + 1 < nWordCount) {
-        nOffsetWords = pByteBuffer->nLen + 1;
-        if (nOffsetWords > pByteBuffer->nCapacity) {
-          nWordCount = pByteBuffer->nGrowStep;
-          if (!nWordCount) {
-            nWordCount = TSGrowableArray_Uc_CalcChunkSize((BigBuffer*)pByteBuffer, nOffsetWords);
-          }
-          if (nOffsetWords % nWordCount) {
-            nOffsetWords = nWordCount - nOffsetWords % nWordCount + nOffsetWords;
-          }
-
-          TSFixedArray_Uc_ReallocData(pByteBuffer, nOffsetWords);
-        }
-
-        nOffsetWords = pByteBuffer->nLen;
-        pByteBuffer->nLen = nOffsetWords + 1;
-        byOut = (uint8_t)nWordValue;
-        pByteBuffer->pData[nOffsetWords] = byOut;
-      }
-
-      nOffsetWords = pBignum->nStartWord;
-      nWordValue = pBignum->nCount;
-      nWordCount = nWordValue - nOffsetWords;
-      nByteIndex++;
-    } while (nByteIndex < nWordCount * 4);
+    }
 }
 
 
