@@ -426,7 +426,11 @@ static inline uint32_t COMCALLBACK_GetUserSortRank(D2ChannelUserStrc * pUser) {
     if (dwFlags & 1) {
       return 2;
     }
-    return (uint32_t)(uint8_t)dwFlags >> 2 & 1;
+    // codegen-chosen: the squelch bit tested on the low byte, as the list refresh expands it
+    if ((uint8_t)dwFlags & 4) {
+      return 1;
+    }
+    return 0;
 }
 
 // Whether the portrait for a character class is male: the dead-hardcore ghost is 8 for a male and

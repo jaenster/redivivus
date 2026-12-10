@@ -105,6 +105,27 @@
       ]
     },
     {
+      "name": "COMCALLBACK_GetUserSortRank",
+      "address": "00446d30",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00446d30"
+        }
+      ],
+      "namespace": "D2Multi::ComCallback",
+      "calledFunctions": [
+        "COMCALLBACK_GetUserSortRank"
+      ],
+      "usedTypes": [],
+      "paramStorage": [
+        [
+          "pUser",
+          "EAX:4"
+        ]
+      ]
+    },
+    {
       "name": "COMCALLBACK_CreateChannelUser",
       "address": "00446d90",
       "lines": [
