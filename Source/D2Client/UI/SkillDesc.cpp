@@ -3358,6 +3358,13 @@ static BOOL SKILLDESC_IsSkillGrantedOnly(D2UnitStrc * pUnit, eD2Skills eSkill) {
     return FALSE;
 }
 
+// codegen-chosen: a self-clearing wide character, so VC8 clears the name buffer the way the original does
+struct SkillDescWideChar {
+    uint16_t wChar;
+
+    SkillDescWideChar(uint16_t wValue = 0) : wChar(wValue) {}
+};
+
 // Draws skill tooltip info panel with 3 sections: skill name, damage description (via gSkillDamageDescFuncTable dispatch), and attack rating text (via gpSkillDescAttackFuncTable dispatch). Layout positions from int32_t_ARRAY_ARRAY_0072d840. Validates descdam/descatt indices (<144/<72) and checks CanUseSkill result (0/1/6/8) to enable/disable sections.
 // @sourcefile .\UI\SkillDesc.cpp
 // 1.14d mac: 000e6927
@@ -3374,10 +3381,8 @@ void __fastcall SKILLDESC_DrawSkillInfo(D2UnitStrc * pPlayerUnit, D2SkillStrc * 
     }
 
     D2Win::Src::D2WinFont::SetAndReturnLastFont(6);
-    uint16_t wszSkillName[32];
-    for (int i = 0; i < 32; i++) {
-      wszSkillName[i] = L'\0';
-    }
+    SkillDescWideChar aSkillName[32];
+    uint16_t* wszSkillName = &aSkillName[0].wChar;
     D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszSkillName, D2Lang::StrTable::strtable::GetLocaleString(GetAltSkillDescription(eSkillId)));
     ui::UI_TranslateWideCharacterLookup(wszSkillName);
     int nIndex = nLayoutIndex;
