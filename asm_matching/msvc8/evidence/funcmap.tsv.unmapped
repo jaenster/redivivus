@@ -484,6 +484,9 @@ Source/D2Client/Utils	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Common/Chat/Ignorelist	HASHKEY_STRI::Constructor	3 insns
 Source/D2Common/Chat/Ignorelist	HASHKEY_STRI::HASHKEY_STRI	12 insns
 Source/D2Common/Chat/Ignorelist	D2_RoundUp	11 insns
+Source/D2Common/Chat/Ignorelist	D2Common::Chat::Ignorelist::IgnoreList::IGNORELIST_LinkNext	7 insns
+Source/D2Common/Chat/Ignorelist	D2Common::Chat::Ignorelist::IgnoreList::IGNORELIST_NextNode	7 insns
+Source/D2Common/Chat/Ignorelist	D2Common::Chat::Ignorelist::IgnoreList::IGNORELIST_Head	7 insns
 Source/D2Common/Chat/Ignorelist	D2_StormNextLink	12 insns
 Source/D2Common/Chat/Ignorelist	ChatIgnoreList::operator?3	12 insns
 Source/D2Common/Chat/Ignorelist	TSLink<>::Unlink	20 insns
@@ -528,6 +531,7 @@ Source/D2Common/Drlg/DrlgWarp	D2Common::Drlg::DrlgRoom::DRLGROOMEX_FindWarpPrese
 Source/D2Common/Drlg/IDAstar	D2DrlgRoomAStarNodeStrc::D2DrlgRoomAStarNodeStrc	2 insns
 Source/D2Common/Drlg/IDAstar	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Common/Drlg/IDAstar	D2DrlgAStarContextStrc::D2DrlgAStarContextStrc	2 insns
+Source/D2Common/Drlg/Maze	D2Common::Drlg::Maze::DRLGMAZE_AllocSpecialPresetRoom	52 insns
 Source/D2Common/Drlg/Maze	D2Common::Drlg::Maze::DRLGMAZE_SetRoomPreset	5 insns
 Source/D2Common/Drlg/Maze	D2Common::Drlg::Maze::DRLGMAZE_ReplaceRoomPreset	27 insns
 Source/D2Common/Drlg/Maze	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
@@ -564,6 +568,7 @@ Source/D2Common/Drlg/Preset	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Common/Drlg/Preset	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Common/Drlg/RoomTile	D2Common::Drlg::DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline	14 insns
 Source/D2Common/Drlg/RoomTile	D2Common::Drlg::Outdoors::DRLGOUTDOOR_GetPrimaryWallGridFlagsInline	14 insns
+Source/D2Common/Drlg/RoomTile	D2Common::Drlg::RoomTile::DRLGROOMTILE_IsDoorWallType	8 insns
 Source/D2Common/Drlg/RoomTile	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Common/Drlg/RoomTile	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Common/Drlg/TileSub	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
