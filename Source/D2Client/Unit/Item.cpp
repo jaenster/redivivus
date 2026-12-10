@@ -1834,77 +1834,53 @@ void __fastcall HandleItemEquip(uint8_t * pBytes) {
 // @sourcefile .\UNIT\Item.cpp
 // 1.14d mac: 00102582
 void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
-    eD2BodyLoc iBodyLoc;
-    int iBodyLocSaved;
-    uint32_t nItemComponent;
-    BOOL bIsBroken;
-    D2UnitStrc* pNewItem;
-    uint32_t bResult;
-    uint32_t nSwappedBodyLoc;
-    bool bNeedsGfxReload;
     D2UnitDataItemDetailsStrc stItemDetails;
-    D2UnitStrc* pLocalPlayer;
-    D2UnitStrc* pRemovedItem;
-    uint8_t byWeaponHand;
-    uint8_t* pBytesPacket;
-    uint8_t* pBytesSaved = pBytes;
     D2Common::ITEMS::Items::ExtractItemDetails(pBytes + 0xd, pBytes[2] - 0xd, 0, &stItemDetails);
-    pLocalPlayer = Player::GetPlayerUnit_UI();
-    D2UnitStrc* pCharmItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
-    if (!pCharmItem) {
+    D2UnitStrc* pLocalPlayer = Player::GetPlayerUnit_UI();
+    D2UnitStrc* pOwnerUnit = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 9), (eD2UnitType)pBytes[8]);
+    if (!pOwnerUnit) {
       return;
     }
 
-    D2UnitStrc* pOwnerUnit = pCharmItem;
-    Units::IfPlayer(pCharmItem);
+    Units::IfPlayer(pOwnerUnit);
+    uint32_t nSwappedBodyLoc;
     switch (stItemDetails.nBodyLoc) {
       case 5:
-
+        nSwappedBodyLoc = 4;
+        break;
+      case 4:
+        nSwappedBodyLoc = 5;
+        break;
       case 0xc:
         nSwappedBodyLoc = 4;
-      break;
-      case 6:
-
-      case 7:
-
-      case 8:
-
-      case 9:
-
-      case 10:
-        return;
-      default:
-        return;
-      case 4:
-
+        break;
       case 0xb:
         nSwappedBodyLoc = 5;
-      break;
+        break;
+      default:
+        return;
     }
 
-    D2InventoryStrc* pInvTmp = pCharmItem->pInventory;
-    D2InventoryStrc* pInventory2 = pInvTmp;
-    D2UnitStrc* pSwappedOutItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInvTmp, nSwappedBodyLoc);
+    D2InventoryStrc* pInventory = pOwnerUnit->pInventory;
+    D2UnitStrc* pSwappedOutItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nSwappedBodyLoc);
     if (!pSwappedOutItem) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5ef);
       exit(-1);
-    } else {
-      D2UnitStrc* pUnit;
-      D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pInvTmp, pSwappedOutItem);
-      *(uint8_t*)(char*)&nItemComponent = D2Common::Units::GetItemComponent(pCharmItem, pSwappedOutItem);
-      nItemComponent = (uint32_t)(uint8_t)nItemComponent;
-      Engine::Gfx::GFX_ClearAllModeFlags(pCharmItem, nItemComponent);
-      D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pCharmItem, pInvTmp, &pSwappedOutItem, nSwappedBodyLoc);
-      pRemovedItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInvTmp, pSwappedOutItem);
-      if (!(pRemovedItem && pRemovedItem == pSwappedOutItem)) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f7);
-        exit(-1);
-      }
-      ITEM_RemoveItemStatsFromOwner(pRemovedItem, pCharmItem, 0, 0);
+    }
 
-      D2Common::INVENTORY::Inventory::NullSub_2Arg(pInvTmp, nSwappedBodyLoc);
-      Engine::Gfx::GFX_LoadUnitModeCof(pCharmItem, 0);
-      if (pCharmItem == pLocalPlayer) {
+    D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pInventory, pSwappedOutItem);
+    Engine::Gfx::GFX_ClearAllModeFlags(pOwnerUnit, (uint8_t)D2Common::Units::GetItemComponent(pOwnerUnit, pSwappedOutItem));
+    D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pOwnerUnit, pInventory, &pSwappedOutItem, nSwappedBodyLoc);
+
+    // codegen-chosen: the removal result is kept in a flag tested after the block, as the original checks it last
+    BOOL bRemoved = FALSE;
+    D2UnitStrc* pRemovedItem = D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pSwappedOutItem);
+    if (pRemovedItem && pRemovedItem == pSwappedOutItem) {
+      bRemoved = TRUE;
+      ITEM_RemoveItemStatsFromOwner(pRemovedItem, pOwnerUnit, 0, 0);
+      D2Common::INVENTORY::Inventory::NullSub_2Arg(pInventory, nSwappedBodyLoc);
+      Engine::Gfx::GFX_LoadUnitModeCof(pOwnerUnit, 0);
+      if (pOwnerUnit == pLocalPlayer) {
         UI::Inv::INV_ResetHoverAndContextState();
         if (stItemDetails.nBodyLoc == BODYLOC_R_ARM) {
           gnWeaponHandClassId_Right = 0;
@@ -1914,65 +1890,70 @@ void __fastcall HandleItemIndirectSwapBodyItem(uint8_t * pBytes) {
 
         ITEM_DropItemToGroundWithMode(pSwappedOutItem, 0, 0, eD2ItemAnimMode_ns::Cursor, 0, stItemDetails.nInvPage);
         D2Common::ITEMS::Items::SetBodyLoc(pSwappedOutItem, BODYLOC_NONE);
-        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInvTmp, pSwappedOutItem);
-        pNewItem = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInvTmp);
-        Cursor::ITEM_SetItemOnHand(pNewItem);
+        D2Common::INVENTORY::Inventory::INVENTORY_SetCursorItem(pInventory, pSwappedOutItem);
+        Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
       }
+    }
 
-      ITEM_RemoveUninterruptableState(pSwappedOutItem);
-      pBytesPacket = pBytesSaved;
-      pNewItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytesSaved + 4), UNIT_ITEM);
-      if (pNewItem) {
-        bResult = D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD);
-        if (bResult) {
-          CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytesPacket + 4), UNIT_ITEM);
-          pNewItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pBytesPacket, &stItemDetails);
-          if (!pNewItem) {
-            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x618);
-            exit(-1);
-          }
-        } else {
-          ITEM_DropItemToGroundWithMode(pNewItem, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
-          pCharmItem = pOwnerUnit;
-        }
-      } else {
-        pNewItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pBytesPacket, &stItemDetails);
-      }
-
-      D2Common::ITEMS::Items::SetBodyLoc(pNewItem, stItemDetails.nBodyLoc);
-      pInvTmp = pInventory2;
-      bIsBroken = D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory2, pNewItem, stItemDetails.nBodyLoc == BODYLOC_SWAPPED_R_ARM || stItemDetails.nBodyLoc == BODYLOC_SWAPPED_L_ARM ? 4 : 3);
-      if (!bIsBroken) {
-        return;
-      }
-
-      bResult = ITEM_SetItemInBodyLocation(pInvTmp, pNewItem, (uint32_t)stItemDetails.nBodyLoc);
-      if (!bResult) {
-        return;
-      }
-
-      D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInvTmp, pNewItem);
-      Engine::Gfx::GFX_SetAllGfxInfoFlags(pCharmItem, '\0');
-      if (!(UnitGetType(pCharmItem) > UNIT_MONSTER)) {
-        byWeaponHand = pBytesSaved[3];
-        if (!byWeaponHand || byWeaponHand == 1) {
-          Engine::Gfx::GFX_ClearAllModeFlags(pCharmItem, (uint32_t)byWeaponHand);
-        }
-
-        Engine::Gfx::GFX_LoadUnitModeCof(pCharmItem, 0);
-        ITEM_SaveWeaponHandClassId(pNewItem, stItemDetails.nBodyLoc);
-        ITEM_ApplySocketableAndEquipStats(pNewItem, pCharmItem, 0);
-        pUnit = pOwnerUnit;
-        ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
-        ITEM_RecalcAllEquippedItems_EBX(pUnit);
-        UI::ui::UI_SendMouseMoveMessage();
-        ITEM_RemoveUninterruptableState(pNewItem);
-        return;
-      }
-
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x641);
+    if (!bRemoved) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f7);
       exit(-1);
     }
+
+    ITEM_RemoveUninterruptableState(pSwappedOutItem);
+    D2UnitStrc* pNewItem = CUnit::UNITS_FindClientSideUnit(*(int32_t*)(pBytes + 4), UNIT_ITEM);
+    if (pNewItem) {
+      if (D2Common::ITEMS::Items::ITEMFLAG_CheckFlag(stItemDetails.flags, ITEMFLAG_RELOAD)) {
+        CUnit::RemoveObjectFromServerObjectTable(*(uint32_t*)(pBytes + 4), UNIT_ITEM);
+        pNewItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pBytes, &stItemDetails);
+        if (!pNewItem) {
+          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x618);
+          exit(-1);
+        }
+      } else {
+        ITEM_DropItemToGroundWithMode(pNewItem, 0, 0, (uint32_t)stItemDetails.nAnimMode, 0, stItemDetails.nInvPage);
+      }
+    } else {
+      pNewItem = ITEM_CreateItemFromBodyPacket(0, 0, 0, pBytes, &stItemDetails);
+    }
+
+    D2Common::ITEMS::Items::SetBodyLoc(pNewItem, stItemDetails.nBodyLoc);
+    int nInvRecord = 3;
+    if (stItemDetails.nBodyLoc == BODYLOC_SWAPPED_R_ARM || stItemDetails.nBodyLoc == BODYLOC_SWAPPED_L_ARM) {
+      nInvRecord = 4;
+    }
+
+    if (!D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pNewItem, nInvRecord)) {
+      return;
+    }
+
+    if (!ITEM_SetItemInBodyLocation(pInventory, pNewItem, (uint32_t)stItemDetails.nBodyLoc)) {
+      return;
+    }
+
+    D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pNewItem);
+    Engine::Gfx::GFX_SetAllGfxInfoFlags(pOwnerUnit, '\0');
+    switch (UnitGetType(pOwnerUnit)) {
+      case UNIT_PLAYER:
+      case UNIT_MONSTER:
+        break;
+      default:
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x641);
+        exit(-1);
+    }
+
+    const uint8_t byWeaponHand = pBytes[3];
+    if (byWeaponHand == 0 || byWeaponHand == 1) {
+      Engine::Gfx::GFX_ClearAllModeFlags(pOwnerUnit, byWeaponHand);
+    }
+
+    Engine::Gfx::GFX_LoadUnitModeCof(pOwnerUnit, 0);
+    ITEM_SaveWeaponHandClassId(pNewItem, stItemDetails.nBodyLoc);
+    ITEM_ApplySocketableAndEquipStats(pNewItem, pOwnerUnit, 0);
+    ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
+    ITEM_RecalcAllEquippedItems_EBX(pOwnerUnit);
+    UI::ui::UI_SendMouseMoveMessage();
+    ITEM_RemoveUninterruptableState(pNewItem);
 }
 
 
