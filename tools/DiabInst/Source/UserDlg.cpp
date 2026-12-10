@@ -52,7 +52,7 @@ char g_szKeyText2[0x1000];          // 0x1453d80
 char g_szKeyText3[0x1000];          // 0x1454d80
 char g_szKeyText4[0x1000];          // 0x1455d80
 
-// The CD-key alphabet: each of "246789BCEFGHJKMNPRTVWXZ" (either case) maps to 0-23, everything
+// The CD-key alphabet: each of "246789BCDEFGHJKMNPRTVWXZ" (either case) maps to 0-23, everything
 // else to -1. 1.00 INSTALL: 0043f750
 static const signed char s_KeyMap[256] = {
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
