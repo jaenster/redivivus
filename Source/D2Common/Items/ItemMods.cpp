@@ -105,8 +105,11 @@ static intptr_t ITEMMOD_GetPropertyFromAffix(D2MagicAffixTxt * pMagicAffixLine, 
         }
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x81);
       exit(-1);
+      // codegen-chosen: the gem arm written twice; the second use of nGemModType makes VC8 pass it in EDX
+      // as the original does, and the two arms are merged again in the object
       case 2:
-
+        pAffixMod = ITEMMOD_GetMaxLevelAtIndex((D2GemsTxt*)pMagicAffixLine, nGemModType, nNumber);
+      return (intptr_t)pAffixMod;
       case 5:
         pAffixMod = ITEMMOD_GetMaxLevelAtIndex((D2GemsTxt*)pMagicAffixLine, nGemModType, nNumber);
       return (intptr_t)pAffixMod;
@@ -3347,6 +3350,22 @@ static void __stdcall ITEMMOD_ApplyPropertyToUnitStats(uint32_t nType, D2UnitStr
     return;
 }
 
+// codegen-chosen: the partial-set flag and state each read through a helper that returns early when
+// addFunc is clear; expanded in ApplyRuneAndGemStats they give the original's single test
+static __forceinline uint32_t SetBonusStatListFlags(const D2SetItemsTxt* pSetItemLine, const uint32_t* pFlags, int nIndex) {
+    if (!pSetItemLine->addFunc) {
+      return 0x40;
+    }
+    return pFlags[nIndex];
+}
+
+static __forceinline int SetBonusState(const D2SetItemsTxt* pSetItemLine, const int* pStates, int nIndex) {
+    if (!pSetItemLine->addFunc) {
+      return 0;
+    }
+    return pStates[nIndex];
+}
+
 // Applies socketed-item / affix property modifiers onto a unit's stat list, dispatched by dwParam1 (property source: 0/2/5=3 props, 1=2 props from a magic affix via ITEMMOD_GetPropertyFromAffix; 3=unique item's 12 sEntry props; 4=set item's sEntry props plus the 10 partial-set bonus entries from sEntryEx keyed by item version). For affix cases it loops over the affix's property list, stopping at a negative fcode, calling ITEMMOD_ApplyPropertyToUnitStats for each. pUnit is the item being applied; pUnit2 the affected owner unit. No return value.
 // 1.14d mac: 0016af95
 void __stdcall ApplyRuneAndGemStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitStrc * pUnit, D2MagicAffixTxt * pMagicAffixLine, uint32_t nGemModType, uint32_t bClearStat) {
@@ -3394,15 +3413,8 @@ void __stdcall ApplyRuneAndGemStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitS
 
         for (int nBonus = 0; nBonus < 10; ++nBonus) {
           const int nIndex = nBonus / 2 + 2;
-          uint32_t dwFlags;
-          int nState;
-          if (pSetItemLine->addFunc) {
-            dwFlags = gdwPropertyFunctionCountByVersion[nIndex];
-            nState = gnPropertyFunctionIndexByCode[nIndex];
-          } else {
-            dwFlags = 0x40;
-            nState = 0;
-          }
+          const uint32_t dwFlags = SetBonusStatListFlags(pSetItemLine, gdwPropertyFunctionCountByVersion, nIndex);
+          const int nState = SetBonusState(pSetItemLine, gnPropertyFunctionIndexByCode, nIndex);
           ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, &((D2SetsTxtFStrc*)pSetItemLine->sEntryEx)[nBonus], pUnit, nullptr, 0, 0, bClearStat, nState, dwFlags, nullptr);
         }
         return;
