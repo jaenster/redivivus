@@ -399,6 +399,14 @@ char * __thiscall FindKey(D2BNetGatewayAccessStr * pGatewayAccess, char * szText
     return nullptr;
 }
 
+#if defined(_MSC_VER)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define BNETGW_COMPILER_BARRIER() _ReadWriteBarrier()
+#else
+#define BNETGW_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
+#endif
+
 // 1.14d mac: 00054d3a
 void __thiscall PickClosestZone(D2BNetGatewayAccessStr * pThis, int32_t nGmtMinutes) {
     /* 0x118580  15  ?PickClosestZone@BNGatewayAccess@@AAEXH@Z */ Bnet::BNET_LogIndent(2, 4);
@@ -415,6 +423,8 @@ void __thiscall PickClosestZone(D2BNetGatewayAccessStr * pThis, int32_t nGmtMinu
 
     const int nBestGmt = GMT(pThis, nBestGatewayIdx);
     const char* szBestEntry = Nth(pThis, nBestGatewayIdx);
+    // codegen-chosen: a compiler barrier keeps the name lookup ahead of the log call's arguments
+    BNETGW_COMPILER_BARRIER();
     Bnet::BnetLog_WriteLine("Gateway %d (%s at GMT %02d) is closest to %02d.%02d", nBestGatewayIdx, szBestEntry, nBestGmt, nGmtMinutes / 60, nGmtMinutes % 60);
     Bnet::BNET_LogIndent(2, -4);
     if (pThis->pGatewayData && nBestGatewayIdx >= 1 && nBestGatewayIdx <= pThis->nGatewayCount) {
