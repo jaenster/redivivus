@@ -101,6 +101,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00404c60	00404dbe	Fog::Engine::Application::DEBUG_EnumerateModulesViaPsapi	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	109	109	0	1.000	MATCH	4 refs unverified	342	0
 00404dc0	00404e5f	Fog::Engine::Application::DEBUG_EnumerateModulesViaToolhelp32	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	54	54	0	1.000	MATCH	4 refs unverified	159	0
 00404e60	00404f15	Fog::Engine::Application::DEBUG_EnumerateModulesViaPEB	3rdparty/crashy/crashyRoot	sourcemap	67	67	0	0.985	MATCH	3 refs unverified	181	0
+00404f20	00404f40	Fog::Engine::Application::DEBUG_EnumerateModules	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	14	14	0	1.000	MATCH		32	0
 00404f40	00404f60	Fog::Engine::Application::DEBUG_ExtractDebugDirectory64	3rdparty/crashy/crashyRoot	sourcemap	11	11	0	1.000	MATCH		32	0
 00404f60	00404f80	Fog::Engine::Application::DEBUG_ExtractDebugDirectory32	3rdparty/crashy/crashyRoot	sourcemap	11	11	0	1.000	MATCH		32	0
 00404f80	00404fef	Fog::Engine::Application::DEBUG_ParseNB01DebugInfo	3rdparty/crashy/crashyRoot	sourcemap	36	36	0	1.000	MATCH		111	0
