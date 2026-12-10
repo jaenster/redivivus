@@ -107,12 +107,12 @@ cmake -S . -B build-launcher -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cm
 cmake --build build-launcher --target launcher
 ```
 
-`-DREDIVIVUS_TOOLS=ON` adds Blizzard's MPQ tools (`tools/MoPaq2024`: the Mopaq-API library and
-`mopaq`, `modump`, `mocheck`, `moextract`, `mounpaq`, `mpqcmp`, `mpqcrc`) and `Signature`
-(`tools/Signature`), the Diablo II 1.00 installer and uninstaller (`tools/DiabInst`: `diabinst`
-builds `INSTALL.exe`, `diiunin` builds `DIIUnin.exe`) and the Battle.net patcher of 1.10-1.14d
+`-DREDIVIVUS_TOOLS=ON` adds Blizzard's Mopaq-API as BNUpdate 2.72 links it (`tools/MoPaq`, the
+library `MoPaqApi`), the 2024 MPQ tools (`tools/MoPaq2024`: their Mopaq-API and `mopaq`, `modump`,
+`mocheck`, `moextract`, `mounpaq`, `mpqcmp`, `mpqcrc`) and `Signature` (`tools/Signature`), the Diablo II
+1.00 installer and uninstaller (`tools/DiabInst`: `diabinst` builds `INSTALL.exe`, `diiunin` builds `DIIUnin.exe`) and the Battle.net patcher of 1.10-1.14d
 (`tools/Battle.net/Patcher`: `bnupdate` builds `BNUpdate.exe`, `prepatch` and `prepatch_lod` the patch
-executables' stubs `Prepatch.exe` and `PrepatchLoD.exe`; 32-bit only), linked against their own static copy of the tree's 1.14d Storm. It
+executables' stubs `Prepatch.exe` and `PrepatchLoD.exe`; 32-bit only), linked against one static copy of the tree's 1.14d Storm (`tools/compat`). It
 also compiles the classic Mac OS Diablo II 1.00 installer (`tools/StarInstaller`: `starinstaller`,
 an object library). That one is object files only: it is classic Mac OS Toolbox code, and nothing
 here can link or run it (`tools/StarInstaller/README.md`). The option is off by default and does

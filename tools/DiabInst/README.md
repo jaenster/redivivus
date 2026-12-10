@@ -128,7 +128,7 @@ gem changes nothing on a run that does not crash. `GemInitialize` reads one Stor
 
 The installer writes into MPQ archives in one place, `MpqAddData` (`MpqUtil.cpp`): it opens the archive with `MPQCreateArchive`, adds one member with `MPQCreateFileFromMemory`, and closes it unsigned. It uses this for the encrypted CD-key members and for the backup copies of files in `d2sfx.mpq`.
 
-The tree's `tools/MoPaq2024` is the 2024 descendant of the same API. It cannot reproduce the archives the installer writes, so the installer's own copy is rebuilt from `INSTALL.EXE` as `Mopaq2000/`. The differences that matter:
+The tree's `tools/MoPaq2024` is the 2024 descendant of the same API, and `tools/MoPaq` the 2003 revision the patcher links ([its README](../MoPaq/README.md) compares the 2000 and 2003 copies function by function). Neither can reproduce the archives the installer writes, so the installer's own copy is rebuilt from `INSTALL.EXE` as `Mopaq2000/`. The differences that matter:
 
 |Point|1.00 installer's Mopaq-API|`tools/MoPaq2024`|
 |-|-|-|

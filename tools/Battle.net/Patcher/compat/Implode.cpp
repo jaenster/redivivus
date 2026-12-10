@@ -1,7 +1,8 @@
 // Ours: the PKWARE Data Compression Library 1.11 implode that the 2003 Mopaq-API calls directly
 // (tools/MoPaq/src/mpqimports.h; BNUpdate 0x4177a0, inside the statically linked Storm). It
 // forwards to the PKWARE implode the tree carries (Source/Storm/3rdparty/PKWARE). The Mopaq-API
-// test (tools/MoPaq/test) compared the two on every member of the 1.10 and 1.14d patches: the output is the same.
+// test (tools/MoPaq/test) compared the two on every member of the 1.10 and 1.14d patches: the
+// output is the same.
 #include <stdint.h>
 
 #include "tools/MoPaq/src/mpqimports.h"

@@ -1,4 +1,4 @@
-# tools/MoPaq2024: Blizzard's Mopaq-API (h/, src/) and the MPQ tools built on it or on Storm's SFile
+# tools/MoPaq2024: Blizzard's 2024 Mopaq-API (h/, src/) and the MPQ tools built on it or on Storm's SFile
 # (mopaq, modump, mocheck, moextract, mounpaq, MpqCmp), linked against Redivivus's own Storm
 # (Source/Storm, the 1.14d Storm), never a newer one. compat/ is ours, not original: the 2024
 # Storm/OsClient/bc surface the tools were written against, mapped onto that Storm, Win32 and the CRT

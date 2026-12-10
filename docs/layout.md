@@ -19,7 +19,9 @@ source paths show where the binaries record them (for example `D2Game/Quests/`, 
 |`Redivivus/Lua/`|the mod host and its runtime, built with `-DREDIVIVUS_MODS=ON` (`Redivivus/Lua/README.md`)|
 |`3rdparty/libbacktrace/`, `3rdparty/implibs/`|vendored code and the import-library definitions|
 |`3rdparty/luajit/`|LuaJIT 2.1, vendored unmodified for the mod host (`3rdparty/luajit/PROVENANCE`)|
-|`tools/MoPaq2024/`, `tools/Signature/`|Blizzard's MPQ tools and the map signer, built with `-DREDIVIVUS_TOOLS=ON` against the tree's Storm|
+|`tools/MoPaq/`|Blizzard's Mopaq-API (the MPQ writer) as the 2003 patcher links it, built with `-DREDIVIVUS_TOOLS=ON` (`tools/MoPaq/README.md` lists every revision in the tree)|
+|`tools/MoPaq2024/`, `tools/Signature/`|the 2024 MPQ tools, their Mopaq-API and the map signer, built with `-DREDIVIVUS_TOOLS=ON` against the tree's Storm|
+|`tools/compat/`|ours: the tree's 1.14d Storm built once for the tools, and `storm114`, the one layer that sees its headers|
 |`tools/DiabInst/`|the Diablo II 1.00 installer `INSTALL.EXE` and uninstaller `DIIUnin.exe`, built with `-DREDIVIVUS_TOOLS=ON` (`tools/DiabInst/README.md`)|
 |`tools/StarInstaller/`|the classic Mac OS Diablo II 1.00 installer (StarInstaller, PowerPC) and its launcher, compiled to object files only with `-DREDIVIVUS_TOOLS=ON` (`tools/StarInstaller/README.md`)|
 |`tools/Battle.net/Patcher/`|the Battle.net patcher of 1.10-1.14d, `BNUpdate.exe` and the `Prepatch` stub of the patch executables, built with `-DREDIVIVUS_TOOLS=ON` (`tools/Battle.net/Patcher/README.md`)|

@@ -1,6 +1,7 @@
 # tools/Signature: Blizzard's map-signing tool (Engine/Tools/Signature plus Engine/Source/Crypt/Signature),
-# built on the MoPaq compat layer (tools/MoPaq2024/compat), which maps the Storm, OsClient, bc and blz calls
-# it makes onto Redivivus's own 1.14d Storm.
+# part of the 2024 set with tools/MoPaq2024 (its README). Built on that tree's compat layer
+# (tools/MoPaq2024/compat), which maps the Storm, OsClient, bc and blz calls it makes onto
+# Redivivus's own 1.14d Storm.
 #
 # Standalone:  cmake -S tools/Signature -B build-signature -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
 # From root:   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON

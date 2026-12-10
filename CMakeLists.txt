@@ -92,7 +92,7 @@ option(REDIVIVUS_LAUNCHER
 set(REDIVIVUS_LAUNCHER_ICON "" CACHE FILEPATH
     "An .ico file to give the rebuilt Diablo II.exe as icon group 101 (the original's icon is not in the tree). Empty: no icon.")
 option(REDIVIVUS_TOOLS
-    "Also build Blizzard's MPQ tools (tools/MoPaq2024: the Mopaq-API library, mopaq, modump, mocheck, moextract, mounpaq, mpqcmp, mpqcrc) Signature (tools/Signature), the Diablo II installer INSTALL.EXE and uninstaller DIIUnin.exe (tools/DiabInst) and the Battle.net patcher BNUpdate.exe and Prepatch stub (tools/Battle.net/Patcher), linked against the tree's own 1.14d Storm, and compile the classic Mac OS installer (tools/StarInstaller, object files only). Nothing of the game build changes either way." OFF)
+    "Also build Blizzard's Mopaq-API as the 2003 patcher links it (tools/MoPaq), the 2024 MPQ tools (tools/MoPaq2024: their Mopaq-API, mopaq, modump, mocheck, moextract, mounpaq, mpqcmp, mpqcrc) and Signature (tools/Signature), the Diablo II installer INSTALL.EXE and uninstaller DIIUnin.exe (tools/DiabInst) and the Battle.net patcher BNUpdate.exe and Prepatch stub (tools/Battle.net/Patcher), linked against the tree's own 1.14d Storm (tools/compat), and compile the classic Mac OS installer (tools/StarInstaller, object files only). Nothing of the game build changes either way." OFF)
 if(REDIVIVUS_MODS AND D2_ARCH_X64)
     message(FATAL_ERROR "REDIVIVUS_MODS is 32-bit only: a 64-bit build with mods has never "
         "been verified. Configure it with cmake/mingw-i686.cmake, or turn REDIVIVUS_MODS off.")
