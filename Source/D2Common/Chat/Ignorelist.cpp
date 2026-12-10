@@ -796,6 +796,11 @@ template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::~TSHashTable() {
     return pThis;
 }
 
+::HASHKEY_STRI * __thiscall Unreferenced_0060fe40(::HASHKEY_STRI * pThis) {
+    pThis->szString = 0;
+    return pThis;
+}
+
 template TSHashObject<::StringEntryNode, ::HASHKEY_STRI>* TSHashObject<StringEntryNode, HASHKEY_STRI>::Constructor();
 
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {
