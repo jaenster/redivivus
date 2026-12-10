@@ -43,16 +43,17 @@ target_link_libraries(PatcherCompat114 PUBLIC ToolsStorm ToolsStormSupport)
 file(GLOB _patcher_compat CONFIGURE_DEPENDS LIST_DIRECTORIES false "${PATCHER_DIR}/compat/*.cpp")
 add_library(PatcherCompat STATIC ${_patcher_compat})
 target_compile_features(PatcherCompat PUBLIC cxx_std_17)
-target_include_directories(PatcherCompat PUBLIC "${PATCHER_DIR}/compat" PRIVATE "${PATCHER_DIR}" "${D2_ROOT}")
+# compat/storm.h and common/stpl.h build on the Storm declarations and list templates of the
+# Mopaq-API (tools/MoPaq/h/storm).
+set(PATCHER_MOPAQ_H "${D2_ROOT}/tools/MoPaq/h")
+target_include_directories(PatcherCompat PUBLIC "${PATCHER_DIR}/compat" "${PATCHER_MOPAQ_H}" PRIVATE "${PATCHER_DIR}" "${D2_ROOT}")
 target_compile_options(PatcherCompat PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${PATCHER_WARN}>")
 target_link_libraries(PatcherCompat PUBLIC PatcherCompat114
     "$<LINK_GROUP:RESCAN,ToolsStorm114,ToolsStorm,ToolsStormSupport>")
 
-# The Mopaq-API BNUpdate links statically: tools/MoPaq (MoPaqApi). It takes its Storm declarations
-# (compat/storm.h) and list templates (common/stpl.h) from here, and PatcherCompat supplies their
-# implementation and the implode (compat/Implode.cpp).
+# The Mopaq-API BNUpdate links statically: tools/MoPaq (MoPaqApi). PatcherCompat supplies the Storm
+# calls it declares and the implode (compat/Implode.cpp).
 if(NOT TARGET MoPaqApi)
-    set(MOPAQ_HOST_DIR "${PATCHER_DIR}")
     add_subdirectory("${D2_ROOT}/tools/MoPaq" "${CMAKE_CURRENT_BINARY_DIR}/MoPaq" EXCLUDE_FROM_ALL)
 endif()
 
@@ -62,7 +63,7 @@ set(PATCHER_LIBS user32 gdi32 advapi32 shell32 comctl32 version ole32)
 # bare file name, as the logs show it from the original's full path.
 function(patcher_unit_flags t)
     target_compile_features(${t} PRIVATE cxx_std_17)
-    target_include_directories(${t} PRIVATE "${PATCHER_DIR}" "${PATCHER_DIR}/compat")
+    target_include_directories(${t} PRIVATE "${PATCHER_DIR}" "${PATCHER_DIR}/compat" "${PATCHER_MOPAQ_H}")
     target_compile_options(${t} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${PATCHER_WARN};-fmacro-prefix-map=${PATCHER_DIR}/bnupdate/=;-fmacro-prefix-map=${PATCHER_DIR}/common/=;-fmacro-prefix-map=${PATCHER_DIR}/Prepatch/=>")
 endfunction()
 

@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <string.h>
 #include "mpqimports.h"
-#include "common/stpl.h"
+#include "storm/stpl.h"
 #include "mpqapi.h"
 #include "md5.h"
 
@@ -2706,7 +2706,7 @@ BOOL MPQAPI MPQCloseArchive(HARCHIVE handle, BOOL writeAttributes, LPCSTR keyfil
 // - Names that are ours: attrib_flags (0x42e920), readAttributes and writeAttributes, MPQMD5,
 //   BLOCKENTRYFILE. The 2024 names are used for everything the descendant has.
 // - The archive list's constructor and atexit destructor (0x420a00-0x420a35) come from the
-//   definition of archivelist; the list templates are the patcher's common/stpl.h.
+//   definition of archivelist; the list templates are h/storm/stpl.h.
 // - AddFile: the binary leaves the CRC and the MD5 uninitialised when the attribute flags do not ask
 //   for them; they are zeroed here. Nothing reads them unless "(attributes)" is written, and then
 //   the flags that select them are the same ones that computed them.

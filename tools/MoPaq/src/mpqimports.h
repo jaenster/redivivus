@@ -1,16 +1,15 @@
 // What the Mopaq-API (MPQAPI.cpp, Encrypt.cpp, SIGN.CPP) calls outside itself.
 //
 // Storm: BNUpdate links a static Storm (0x4089f0-0x420a40), not rebuilt. The calls (SErrSetLastError,
-// SMemAlloc, SMemFree, SStrChrR, SStrCopy, SStrLen, SCompCompress, SCompDecompress, VALIDATE) are the
-// patcher's compat/storm.h, with the 2003 conventions: SStrChrR is __fastcall (read_file at 0x4215ad
-// passes the string in ecx and '\\' in dl), the rest __stdcall.
+// SMemAlloc, SMemFree, SStrChrR, SStrCopy, SStrLen, SCompCompress, SCompDecompress, VALIDATE) are
+// declared in h/storm/storm.h, with the 2003 conventions.
 //
-// What compat/storm.h does not declare is here: the PKWARE implode, Storm's object new and delete,
+// What that header does not declare is here: the PKWARE implode, Storm's object new and delete,
 // and the compression type constant.
 #pragma once
 #include <windows.h>
 #include <stddef.h>
-#include "compat/storm.h"
+#include "storm/storm.h"
 
 // SComp's PKWARE codec, the type ProcessBuffer passes (0x42e91c).
 #define SCOMP_TYPE_PKWARE 0x08

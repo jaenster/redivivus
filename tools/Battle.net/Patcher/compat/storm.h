@@ -6,19 +6,18 @@
 // Storm (Source/Storm) through tools/compat/storm114 and compat/storm114/Patcher114.
 // README.md lists each function, what the 2003 one does and how it maps.
 //
+// The calls the Mopaq-API makes too, STORMAPI and Storm's argument checks are the library's
+// (tools/MoPaq/h/storm/storm.h), included here; this header adds the rest.
+//
 // Calling conventions are the 2003 library's. Everything is __stdcall except SStrPrintf (__cdecl) and
 // SStrChr, SStrChrR, SStrStr and SStrStrI, which the 2003 library passes in ecx/edx (__fastcall);
 // the 1.14d Storm exports SStrChr and SStrChrR as __stdcall.
 #pragma once
 #include <windows.h>
-
-#define STORMAPI __stdcall
+#include "storm/storm.h"
 
 typedef HANDLE HSARCHIVE;
 typedef HANDLE HSFILE;
-
-// SMemAlloc's flag that zero-fills the block.
-#define SMEM_FLAG_ZEROMEMORY 0x00000008
 
 // SFileAuthenticateArchive results (*authresult).
 #define SFILE_AUTH_UNCHECKED        0           // the handle was not an archive
@@ -46,23 +45,17 @@ BOOL STORMAPI SErrDisplayError(DWORD errorcode, LPCSTR filename, int linenumber,
                                BOOL recoverable, UINT exitcode);
 BOOL STORMAPI SErrGetErrorStr(DWORD errorcode, LPSTR buffer, DWORD bufferchars);
 DWORD STORMAPI SErrGetLastError();
-void STORMAPI SErrSetLastError(DWORD errorcode);
 
 // SMem
-void *STORMAPI SMemAlloc(unsigned bytes, const char *filename, int linenumber, unsigned flags);
 BOOL STORMAPI SMemDestroy();
-BOOL STORMAPI SMemFree(void *ptr, const char *filename, int linenumber, unsigned flags);
 void *STORMAPI SMemReAlloc(void *ptr, unsigned bytes, const char *filename, int linenumber, unsigned flags);
 
 // SStr
 LPSTR __fastcall SStrChr(LPCSTR string, char ch);
-LPSTR __fastcall SStrChrR(LPCSTR string, char ch);
 int STORMAPI SStrCmp(LPCSTR string1, LPCSTR string2, DWORD maxchars);
 int STORMAPI SStrCmpI(LPCSTR string1, LPCSTR string2, DWORD maxchars);
-DWORD STORMAPI SStrCopy(LPSTR dest, LPCSTR source, DWORD destsize);
 LPSTR STORMAPI SStrDup(LPCSTR string, const char *filename, int linenumber);
 DWORD STORMAPI SStrHashHT(LPCSTR string);
-DWORD STORMAPI SStrLen(LPCSTR string);
 DWORD STORMAPI SStrPack(LPSTR dest, LPCSTR append, DWORD destsize);
 DWORD __cdecl SStrPrintf(LPSTR dest, DWORD destsize, LPCSTR format, ...);
 LPCSTR __fastcall SStrStr(LPCSTR string, LPCSTR search);
@@ -94,20 +87,3 @@ BOOL STORMAPI SRegSaveData(LPCSTR keyname, LPCSTR valuename, DWORD flags, LPCVOI
 BOOL STORMAPI SRegSaveString(LPCSTR keyname, LPCSTR valuename, DWORD flags, LPCSTR string);
 BOOL STORMAPI SRegSaveValue(LPCSTR keyname, LPCSTR valuename, DWORD flags, DWORD value);
 
-// SComp, called by the patcher's copy of the Mopaq-API (MPQAPI.cpp), not by the patcher's own units.
-BOOL STORMAPI SCompCompress(LPVOID dest, LPDWORD destsize, LPCVOID source, DWORD sourcesize, DWORD compressiontypes,
-                            DWORD hint, DWORD optimization);
-BOOL STORMAPI SCompDecompress(LPVOID dest, LPDWORD destsize, LPCVOID source, DWORD sourcesize);
-
-// Storm's argument checks as the release build expands them: every check is evaluated, and if any
-// fails the function sets ERROR_INVALID_PARAMETER and returns 0 (VALIDATEENDVOID: returns). The
-// checks accumulate an all-ones mask, as the 2003 binaries show: `or reg,-1` for the start and
-// `neg; sbb; and` per check (BNUpdate 0x401e40, 0x4041e0, 0x424a90; Prepatch 0x401d80).
-// VALIDATEANDBLANK also stores 0 through a pointer that is given, so a caller's out value is
-// cleared whether or not the call fails (`or eax,-1; test; jne; xor eax,eax; jmp; mov [ecx],0` at
-// BNUpdate 0x4041e0 and 0x424940, Prepatch 0x4023e0).
-#define VALIDATEBEGIN       { int storm_valid = -1;
-#define VALIDATE(x)         storm_valid &= (x) ? -1 : 0;
-#define VALIDATEANDBLANK(x) if (!(x)) storm_valid = 0; else *(x) = 0;
-#define VALIDATEEND         if (!storm_valid) { SErrSetLastError(ERROR_INVALID_PARAMETER); return 0; } }
-#define VALIDATEENDVOID     if (!storm_valid) { SErrSetLastError(ERROR_INVALID_PARAMETER); return; } }

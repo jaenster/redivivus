@@ -49,19 +49,19 @@ ST=$OUT/stage
 CXX=${CXX:-i686-w64-mingw32-g++}
 FLAGS=(-std=c++17 -g -O2 -Wall -Wextra -Werror)
 for f in MPQAPI.cpp Encrypt.cpp CRC.cpp SIGN.CPP; do
-  "$CXX" "${FLAGS[@]}" -Wno-stringop-truncation -fmacro-prefix-map="$LIB/src/"= -x c++ -I"$LIB/h" -I"$PATCHER" \
+  "$CXX" "${FLAGS[@]}" -Wno-stringop-truncation -fmacro-prefix-map="$LIB/src/"= -x c++ -I"$LIB/h" \
     -c "$LIB/src/$f" -o "$ST/obj/$f.o"
 done
 "$CXX" -std=c++17 -g -O2 -w -I"$LIB/h" -c "$LIB/src/md5c.cpp" -o "$ST/obj/md5c.o"
 # The patcher's compat as its target builds it: Storm.cpp plain, storm114 under the game's flags.
-"$CXX" -std=c++17 -g -O2 -I"$PATCHER/compat" -I"$ROOT" -c "$PATCHER/compat/Storm.cpp" -o "$ST/obj/compat-Storm.o"
+"$CXX" -std=c++17 -g -O2 -I"$PATCHER/compat" -I"$LIB/h" -I"$ROOT" -c "$PATCHER/compat/Storm.cpp" -o "$ST/obj/compat-Storm.o"
 for f in "$PATCHER/compat/storm114/"*.cpp; do
   "$CXX" -std=c++17 -g -O2 -w -fms-extensions -fwrapv -include "$ROOT/Source/D2Headers/d2_platform.h" \
     -include "$ROOT/Redivivus/d2_hand.h" -DD2_OS_WIN=1 -DD2_TARGET_CLIENT=1 -DD2_ARCH_X86=1 -I"$ROOT" \
     -c "$f" -o "$ST/obj/compat114-$(basename "$f" .cpp).o"
 done
-"$CXX" "${FLAGS[@]}" -I"$LIB/src" -I"$LIB/h" -I"$PATCHER" -c "$HERE/implode.cpp" -o "$ST/obj/implode.o"
-"$CXX" "${FLAGS[@]}" -I"$LIB/h" -I"$PATCHER" -c "$HERE/mopaq2003test.cpp" -o "$ST/obj/mopaq2003test.o"
+"$CXX" "${FLAGS[@]}" -I"$LIB/src" -I"$LIB/h" -c "$HERE/implode.cpp" -o "$ST/obj/implode.o"
+"$CXX" "${FLAGS[@]}" -I"$LIB/h" -c "$HERE/mopaq2003test.cpp" -o "$ST/obj/mopaq2003test.o"
 "$CXX" -o "$ST/mopaq2003test.exe" "$ST/obj/"*.o -Wl,--image-base,0x400000 -Wl,--section-start=.bnimg=0x401000 -Wl,-Ttext=0x448000 -Wl,--disable-dynamicbase -static -static-libgcc -static-libstdc++ \
   -Wl,--start-group "$BUILD/libToolsStorm114.a" "$BUILD/libToolsStorm.a" "$BUILD/libToolsStormSupport.a" -Wl,--end-group \
   -lwinmm -lgdi32 -luser32 -ladvapi32 -lversion -lole32 -lcomctl32 -lshlwapi

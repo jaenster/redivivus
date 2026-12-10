@@ -51,9 +51,9 @@ The shipped executables have the MPQ at 0x29000, where the stub's last section e
 |Path|What it is|
 |-|-|
 |`bnupdate/`|BNUpdate's own units, `bnupdate.h`, `filelist.h` and `bnupdate.rc` (dialogs, string table, version block 2,72,0,0, `BLIZZARDKEY`)|
-|`common/`|the units both programs link from `C:\Src\Battle.net\Patcher\common` (`logfile.cpp`, `util.cpp`, `registry.cpp`, `path.cpp`), the first object of both links (`shared.cpp`), `common.h`, and `stpl.h`: ours, Storm's list and array templates in their 2003 shape|
+|`common/`|the units both programs link from `C:\Src\Battle.net\Patcher\common` (`logfile.cpp`, `util.cpp`, `registry.cpp`, `path.cpp`), the first object of both links (`shared.cpp`), `common.h`, and `stpl.h`: ours, Storm's explicit list and growable array in their 2003 shape, on top of the `TSLink` and `TSList` of the Mopaq-API (`tools/MoPaq/h/storm/stpl.h`)|
 |`Prepatch/`|the stub's units, `prepatch.h` and `prepatch.rc` (the failure dialog, version block 2,70,0,0, `BLIZZARDKEY`, Storm's message table)|
-|`compat/`|ours, not original: the 2003 Storm API over the 1.14d Storm (`storm.h`, `Storm.cpp`, `storm114/Patcher114.cpp`) and the PKWARE implode forwarder (`Implode.cpp`). [compat/README.md](compat/README.md) maps every call|
+|`compat/`|ours, not original: the 2003 Storm API over the 1.14d Storm (`storm.h`, which adds the patcher's calls to the Mopaq-API's `tools/MoPaq/h/storm/storm.h`; `Storm.cpp`, which implements both; `storm114/Patcher114.cpp`) and the PKWARE implode forwarder (`Implode.cpp`). [compat/README.md](compat/README.md) maps every call|
 |`test/`|the wine harness that runs the original and the rebuild on real patches ([test/README.md](test/README.md))|
 
 The resource scripts carry no art: the icons of both programs are Blizzard artwork and are left out. BNUpdate's message table belongs to its static Storm and is left out too. The 1.14c/1.14d copy of BNUpdate is the same code with an application manifest (`requireAdministrator`) and an Authenticode signature; the manifest is not carried. Compiled with windres, every resource equals the original byte for byte except two: windres upper-cases dialog 116's class name and writes an empty version string as one NUL.
@@ -374,7 +374,7 @@ In link order, which is address order in the 2003 `BNUpdate.exe`. The range runs
 |`common/path.cpp`|0x424d10-0x424e30|6|ours. Own +inf and static-init slot; the stub links it before `util.cpp`, which is why it is a unit of its own|
 |CRT helpers, imports, EH funclets|0x424e30-0x425193|-|library, not rebuilt (below)|
 
-The Mopaq-API rows count the `// 2003 BNUpdate:` markers in each file; the list templates the Mopaq-API instantiates come from `common/stpl.h`.
+The Mopaq-API rows count the `// 2003 BNUpdate:` markers in each file; the list templates the Mopaq-API instantiates come from `tools/MoPaq/h/storm/stpl.h`.
 
 `common/` was linked from a library: in BNUpdate it lands after Storm and the Mopaq-API, in the stub straight after the stub's own units, and its four units come in a different order in the two programs.
 

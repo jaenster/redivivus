@@ -24,6 +24,8 @@ builds and live in [`tools/MoPaq2024`](../MoPaq2024/README.md), with the 2024 li
 |`src/pch.h`|ours: a stand-in for the precompiled header `md5c.cpp` includes|
 |`h/mpqapi.h`|the API: `MPQCreateArchive`, `MPQCreateFileFromMemory`, `MPQCloseArchive`, ... File name and place as in the 2024 tree (`Tools\MoPaq\h`)|
 |`h/md5.h`|`MD5_CTX` and the three MD5 calls|
+|`h/storm/storm.h`|ours: the Storm calls the library makes, with the 2003 signatures and conventions, and Storm's argument checks (`VALIDATE`)|
+|`h/storm/stpl.h`|ours: Storm's `TSLink` and `TSList` in their 2003 shape. The binary attests Storm's header as `..\..\..\storm\h\stpl.h`, in allocation tags of the patcher's `filelist.cpp`; the real header is not in the binaries|
 |`test/`|the byte-for-byte test against the functions inside `BNUpdate.exe` (below)|
 
 `md5c.cpp` is a file of this library, not borrowed: BNUpdate links it inside the library's address
@@ -51,11 +53,11 @@ cmake --build build-mopaq
 The target is the static library `MoPaqApi`, i686 only, built with `-Wall -Wextra -Werror`
 (`md5c.cpp` with `-w`, as the 2024 tree builds it). A 64-bit configure skips it with a message.
 
-The library has no Storm of its own. As in 2003, its Storm calls, its list templates and the PKWARE
-implode come from whatever links it: `src/mpqimports.h` includes `compat/storm.h`, and `MPQAPI.cpp`
-includes `common/stpl.h`, both looked up under `MOPAQ_HOST_DIR`. The only host is the patcher, so
-`MOPAQ_HOST_DIR` defaults to `tools/Battle.net/Patcher`, whose `compat/` maps those calls onto the
-tree's 1.14d Storm and whose `compat/Implode.cpp` supplies the implode.
+The library has no Storm of its own. It declares the Storm calls it makes and the list templates it
+uses (`h/storm/`); as in 2003, whatever links it supplies those functions and the PKWARE implode.
+In the tree that is the patcher: its `compat/storm.h` and `common/stpl.h` add the rest of the Storm
+it calls on top of `h/storm/`, its `compat/` maps every call onto the tree's 1.14d Storm, and its
+`compat/Implode.cpp` supplies the implode.
 
 ## Verification
 

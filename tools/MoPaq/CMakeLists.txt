@@ -3,10 +3,9 @@
 # The library only: src/ (MPQAPI.cpp, Encrypt.cpp, md5c.cpp, CRC.cpp, SIGN.CPP) and h/ (mpqapi.h,
 # md5.h). The other revisions in the tree are listed in README.md.
 #
-# The library has no Storm of its own. Its Storm and PKWARE calls (src/mpqimports.h) are declared by
-# the host's compat/storm.h and its list templates are the host's common/stpl.h, both found under
-# MOPAQ_HOST_DIR; the target that links MoPaqApi supplies their implementation and the implode. The
-# only host is the patcher, so MOPAQ_HOST_DIR defaults to tools/Battle.net/Patcher.
+# The library has no Storm of its own. It declares the Storm calls it makes and the list templates it
+# uses itself (h/storm/storm.h, h/storm/stpl.h); the target that links MoPaqApi supplies those
+# functions and the PKWARE implode (src/mpqimports.h). In the tree that is the patcher.
 #
 # Standalone:  cmake -S tools/MoPaq -B build-mopaq -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
 # From root:   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON
@@ -27,9 +26,6 @@ if(TARGET MoPaqApi)
     return()
 endif()
 set(MOPAQ_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-if(NOT DEFINED MOPAQ_HOST_DIR)
-    get_filename_component(MOPAQ_HOST_DIR "${MOPAQ_DIR}/../Battle.net/Patcher" ABSOLUTE)
-endif()
 
 # __FILE__ is the bare name, as the lines passed to SMemAlloc are the binary's.
 add_library(MoPaqApi STATIC
@@ -40,9 +36,7 @@ add_library(MoPaqApi STATIC
     "${MOPAQ_DIR}/src/SIGN.CPP")
 set_source_files_properties("${MOPAQ_DIR}/src/SIGN.CPP" PROPERTIES LANGUAGE CXX)
 target_compile_features(MoPaqApi PRIVATE cxx_std_17)
-target_include_directories(MoPaqApi
-    PUBLIC "${MOPAQ_DIR}/h"
-    PRIVATE "${MOPAQ_HOST_DIR}")
+target_include_directories(MoPaqApi PUBLIC "${MOPAQ_DIR}/h")
 target_compile_options(MoPaqApi PRIVATE
     "$<$<COMPILE_LANGUAGE:CXX>:-g;-Wall;-Wextra;-Werror;-fmacro-prefix-map=${MOPAQ_DIR}/src/=>")
 # GetSectorSize bounds its strncpy by the whole buffer, as the original does.
