@@ -1388,50 +1388,61 @@ void __stdcall thunk_D2GFX_GetColorFromPalette_C() {
 }
 
 void __stdcall SPELLSEL_DrawTabHighlight(int32_t nCurrentTab) {
-    int nCurMouseX = Cursor::GetMouseX();
-    int nCurMouseY = Cursor::GetMouseY();
-    int nHighlightY = 0;
-    BOOL bTopTabHovered = FALSE;
+    const int nCurMouseX = Cursor::GetMouseX();
+    const int nCurMouseY = Cursor::GetMouseY();
+    BOOL bTabHovered = FALSE;
     BOOL bBottomTabHovered = FALSE;
     BOOL bMiddleTabHovered = FALSE;
-    BOOL bAnyTabHovered = FALSE;
+    BOOL bTopTabHovered = FALSE;
+    int nHighlightY = 0;
+
+    // codegen-chosen: the three hover results share their tails through labels, as the original lays them out once each
+    // codegen-chosen: the re-tests of nCurrentTab before each tail are never true; they jump back to recompute and set the block order
+recompute:
     gnSpellSelTabHighlightColor = D2Win::Src::D2WinPalette::D2GFX_GetColorFromCurrentPallete(0, 0, 0);
     if (nCurMouseX >= ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59 && nCurMouseX <= ui::ScreenSizeX - Inv::gnPanelOffsetX + 1) {
       if (nCurrentTab == 1) {
-        if (nCurMouseY <= Inv::gnPanelOffsetY - 0x9c + Inv::ScreenSizeY && nCurMouseY >= Inv::gnPanelOffsetY - 0x108 + Inv::ScreenSizeY) {
+        if (nCurMouseY <= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x9c && nCurMouseY >= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x108) {
           bMiddleTabHovered = TRUE;
-          nHighlightY = Inv::gnPanelOffsetY - 0x108 + Inv::ScreenSizeY;
+          if (nCurrentTab != 1) goto recompute;
+          goto middle_tab;
+        } else if (nCurMouseY <= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x108 && nCurMouseY >= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x174) {
+        top_tab:
           bTopTabHovered = TRUE;
-        } else if (nCurMouseY <= Inv::gnPanelOffsetY - 0x108 + Inv::ScreenSizeY && nCurMouseY >= Inv::gnPanelOffsetY - 0x174 + Inv::ScreenSizeY) {
-          bAnyTabHovered = TRUE;
-          nHighlightY = Inv::gnPanelOffsetY - 0x174 + Inv::ScreenSizeY;
-          bTopTabHovered = TRUE;
+          nHighlightY = Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x174;
+          bTabHovered = TRUE;
+          goto draw;
         }
+        if (nCurrentTab != 1) goto recompute;
+        goto draw;
       } else if (nCurrentTab == 2) {
-        if (nCurMouseY <= Inv::gnPanelOffsetY - 0x108 + Inv::ScreenSizeY && nCurMouseY >= Inv::gnPanelOffsetY - 0x174 + Inv::ScreenSizeY) {
-          bAnyTabHovered = TRUE;
-          nHighlightY = Inv::gnPanelOffsetY - 0x174 + Inv::ScreenSizeY;
-          bTopTabHovered = TRUE;
-        } else if (nCurMouseY <= Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY && nCurMouseY >= Inv::gnPanelOffsetY - 0x9c + Inv::ScreenSizeY) {
+        if (nCurMouseY <= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x108 && nCurMouseY >= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x174) {
+          goto top_tab;
+        } else if (nCurMouseY <= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x30 && nCurMouseY >= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x9c) {
           bBottomTabHovered = TRUE;
-          nHighlightY = Inv::gnPanelOffsetY - 0x9c + Inv::ScreenSizeY;
-          bTopTabHovered = TRUE;
+          if (nCurrentTab != 2) goto recompute;
+          goto bottom_tab;
         }
       } else if (nCurrentTab == 3) {
-        if (nCurMouseY <= Inv::gnPanelOffsetY - 0x9c + Inv::ScreenSizeY && nCurMouseY >= Inv::gnPanelOffsetY - 0x108 + Inv::ScreenSizeY) {
+        if (nCurMouseY <= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x9c && nCurMouseY >= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x108) {
           bMiddleTabHovered = TRUE;
-          nHighlightY = Inv::gnPanelOffsetY - 0x108 + Inv::ScreenSizeY;
-          bTopTabHovered = TRUE;
-        } else if (nCurMouseY <= Inv::gnPanelOffsetY - 0x30 + Inv::ScreenSizeY && nCurMouseY >= Inv::gnPanelOffsetY - 0x9c + Inv::ScreenSizeY) {
+        middle_tab:
+          nHighlightY = Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x108;
+          bTabHovered = TRUE;
+          goto draw;
+        } else if (nCurMouseY <= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x30 && nCurMouseY >= Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x9c) {
           bBottomTabHovered = TRUE;
-          nHighlightY = Inv::gnPanelOffsetY - 0x9c + Inv::ScreenSizeY;
-          bTopTabHovered = TRUE;
+        bottom_tab:
+          nHighlightY = Inv::gnPanelOffsetY + Inv::ScreenSizeY - 0x9c;
+          bTabHovered = TRUE;
+          goto draw;
         }
       }
     }
 
+draw:
     D2Win::Src::D2WinFont::SetAndReturnLastFont(1);
-    if (!bTopTabHovered) {
+    if (!bTabHovered) {
       return;
     }
 
@@ -1442,11 +1453,9 @@ void __stdcall SPELLSEL_DrawTabHighlight(int32_t nCurrentTab) {
     if (bMiddleTabHovered) {
       ui::UI_DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1081), 0);
     }
-    if (!bAnyTabHovered) {
-      return;
+    if (bTopTabHovered) {
+      ui::UI_DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1080), 0);
     }
-
-    ui::UI_DrawTextCentered(ui::ScreenSizeX - Inv::gnPanelOffsetX - 0x59, nHighlightY + 0x14, 0x5a, D2Lang::StrTable::strtable::GetLocaleString(0x1080), 0);
 }
 
 void __stdcall SKILLTREE_DrawBackground() {
