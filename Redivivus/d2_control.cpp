@@ -553,7 +553,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             nLayers, nFloors, nWalls, nObjects, nExtras, nMaxDepth,
             (unsigned)(uintptr_t)D2Client::UI::Automap::sgpAutomapLayer, (unsigned)(uintptr_t)D2Client::UI::Automap::AUTOMAP_GetCurrentLayerForDebug(),
             (int)D2Client::UI::Automap::AUTOMAP_GetFade(), (int)D2Client::UI::Automap::nAutoMapZoomDivisor,
-            (int)D2Client::UI::Automap::nAutoMapScrollX, (int)D2Client::UI::Automap::nAutoMapScrollY);
+            (int)D2Client::UI::Automap::nAutoMapScrollX, D2Client::UI::Automap::AUTOMAP_GetScrollY());
         lstrcpynA(reply, amOut, replyMax);
         return;
     }
