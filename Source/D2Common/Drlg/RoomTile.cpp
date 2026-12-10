@@ -685,6 +685,11 @@ static D2DrlgTileDataStrc * __stdcall DRLGROOMTILE_AddTileData(D2PoolManagerStrc
     return pTileData;
 }
 
+// Wall tile types 8 and 9 carry a door.
+static D2_FORCEINLINE bool DRLGROOMTILE_IsDoorWallType(int nTileType) {
+    return nTileType == 9 || nTileType == 8;
+}
+
 // Resolves and applies the final tile 'type' for one DRLG room tile when stitching a room against its neighbors. Maps the incoming layer to a tile type (via gnRoomTileMappingByTypeAndLayer / transition table), with special handling for wall types 8/9 at room edges and roof-edge cases. Allocates/links extra map-link tile data for type-3 (roof) tiles, updates collision via TileLibrary_UpdateCollision when the library entry changes, swaps in the new tile library entry, and finally calls DRLGROOMTILE_SetWallTileFlags. Side effects: mutates pTileData->nTileType/flags/pTileLibraryEntry, allocates from the server pool, updates room collision. Register/stack params (note: callee-saved ESI param inferred). Server-side D2Common DRLG room-tile generation.
 // @sourcefile .\DRLG\RoomTile.cpp
 static void __stdcall DRLGROOMTILE_UpdateTileType(D2DrlgTileDataStrc * pTileData, D2RoomExStrc * pRoomExStrc, D2PoolManagerStrc * pPoolManager, D2RoomExStrc * pNeighborRoom, int nTileLayer, uint32_t nGridFlags, int nPosX, int32_t nPosY) {
@@ -757,76 +762,75 @@ static void __stdcall DRLGROOMTILE_UpdateTileType(D2DrlgTileDataStrc * pTileData
     -0x1
 }; D2_STATIC_GUARD(gnRoomTileMappingByTypeAndLayer, "D2Common::Drlg::RoomTile::DRLGROOMTILE_UpdateTileType::gnRoomTileMappingByTypeAndLayer");
 
-    D2DrlgTileLinkStrc* pTileLink;
-    D2TileLibraryEntryStrc* nTileTypeMapping;
-    int32_t nTileIndex;
-    bool bNeedUpdate;
-    int iVar1;
-    iVar1 = gnRoomTileMappingByTypeAndLayer[nTileLayer];
+    int nNewTileType;
+    const int nRemapIndex = gnRoomTileMappingByTypeAndLayer[nTileLayer];
     if (pTileData->nFlags & 1U) {
-      iVar1 = pTileData->nTileType;
-      if (iVar1 != 9 && iVar1 != 8) {
-        return;
+      if (DRLGROOMTILE_IsDoorWallType(pTileData->nTileType)) {
+        DRLGROOMTILE_SetWallTileFlags(pRoomExStrc, pTileData, nGridFlags, pTileData->nTileType, nPosX, nPosY);
       }
 
-      DRLGROOMTILE_SetWallTileFlags(pRoomExStrc, pTileData, nGridFlags, iVar1, nPosX, nPosY);
       return;
     }
+
+    // codegen-chosen: the edge tests as differences from the room origin, a remap flag and a jump to the chosen type, as the original lays them out
     if (!(nGridFlags & 0x80)) {
-      if (nTileLayer == 9 || nTileLayer == 8) {
-        if (nPosX == pRoomExStrc->sCoords.WorldPosition.x || nPosY == pRoomExStrc->sCoords.WorldPosition.y) {
-          goto apply_tile_type;
-        }
-      } else if (pTileData->nTileType == 9 || pTileData->nTileType == 8) {
-        if (nPosX == pNeighborRoom->sCoords.WorldPosition.x) {
+      int bRemap = 0;
+      if (!DRLGROOMTILE_IsDoorWallType(nTileLayer)) {
+        if (DRLGROOMTILE_IsDoorWallType(pTileData->nTileType) && (nPosX - pNeighborRoom->sCoords.WorldPosition.x == 0 || nPosY - pNeighborRoom->sCoords.WorldPosition.y == 0)) {
           return;
         }
-        if (nPosY == pNeighborRoom->sCoords.WorldPosition.y) {
-          return;
-        }
+
+        bRemap = 1;
       }
-      if (iVar1 < 0 || pTileData->nTileType > 7) {
-        if (iVar1 != -1) {
-          return;
+
+      if (bRemap || nPosX - pRoomExStrc->sCoords.WorldPosition.x != 0 && nPosY - pRoomExStrc->sCoords.WorldPosition.y != 0) {
+        const bool bNormalWallOrFloor = pTileData->nTileType <= 7;
+        if (nRemapIndex < 0 || !bNormalWallOrFloor) {
+          if (nRemapIndex != -1) {
+            return;
+          }
+        } else {
+          nNewTileType = gnRoomTileMappingTransitionByType[nRemapIndex * 7 + pTileData->nTileType];
+          goto tile_type_chosen;
         }
-      } else {
-        nTileLayer = gnRoomTileMappingTransitionByType[iVar1 * 7 + pTileData->nTileType];
       }
     }
 
-    apply_tile_type:
-    if (pTileData->nTileType == 3) {
-      if (nTileLayer != 3) {
-        pTileData->pNext->nFlags |= 8;
-        Collision::TileLibrary_UpdateCollision(pNeighborRoom->pRoom, pTileData->pNext, nullptr);
-      }
-    } else if (nTileLayer == 3) {
-      pTileData->nFlags |= 0xc008;
-      Collision::TileLibrary_UpdateCollision(pNeighborRoom->pRoom, pTileData, nullptr);
-      for (pTileLink = pRoomExStrc->pRoomTiles->pMapLinks; pTileLink; pTileLink = pTileLink->pNext) {
-        if (!*(int*)pTileLink) {
-          goto add_wall_tile;
+    nNewTileType = nTileLayer;
+
+tile_type_chosen:
+    if (pTileData->nTileType != 3) {
+      if (nNewTileType == 3) {
+        pTileData->nFlags |= 0xc008;
+        Collision::TileLibrary_UpdateCollision(pNeighborRoom->pRoom, pTileData, nullptr);
+        D2DrlgTileLinkStrc* pTileLink;
+        for (pTileLink = pRoomExStrc->pRoomTiles->pMapLinks; pTileLink; pTileLink = pTileLink->pNext) {
+          if (!*(int*)pTileLink) {
+            break;
+          }
         }
+
+        if (!pTileLink) {
+          pTileLink = DRLGROOMTILE_AllocTileLink(pPoolManager, pRoomExStrc, 0);
+        }
+
+        D2TileLibraryEntryStrc* pWallEntry = DRLG_FindHTile(pRoomExStrc, 3, nGridFlags);
+        DRLGROOMTILE_CreateWallTileData(pRoomExStrc, &pTileLink->pTileData, nPosX, nPosY, nGridFlags, pWallEntry, 3);
+      }
+    } else if (nNewTileType != 3) {
+      pTileData->pNext->nFlags |= 8;
+      Collision::TileLibrary_UpdateCollision(pNeighborRoom->pRoom, pTileData->pNext, nullptr);
+    }
+
+    const int bBlankFloor = pTileData->nTileType == 0 && D2CMP::DUNGEON::Dungeon::GetIndex(pTileData->pTileLibraryEntry) == 0x1e && D2CMP::DUNGEON::Dungeon::GetSubIndex(pTileData->pTileLibraryEntry) == 0;
+    if (nNewTileType != pTileData->nTileType || bBlankFloor) {
+      D2TileLibraryEntryStrc* pEntry = DRLG_FindHTile(pNeighborRoom, nNewTileType, nGridFlags);
+      pTileData->nTileType = nNewTileType;
+      if (pEntry != pTileData->pTileLibraryEntry && pNeighborRoom->pRoom) {
+        Collision::TileLibrary_UpdateCollision(pNeighborRoom->pRoom, pTileData, pEntry);
       }
 
-      pTileLink = DRLGROOMTILE_AllocTileLink(pPoolManager, pRoomExStrc, 0);
-      add_wall_tile:
-      nTileTypeMapping = DRLG_FindHTile(pRoomExStrc, 3, nGridFlags);
-      DRLGROOMTILE_CreateWallTileData(pRoomExStrc, &pTileLink->pTileData, nPosX, nPosY, nGridFlags, nTileTypeMapping, 3);
-    }
-    if (!pTileData->nTileType && (nTileIndex = D2CMP::DUNGEON::Dungeon::GetIndex(pTileData->pTileLibraryEntry) , nTileIndex == 0x1e) && (nTileIndex = D2CMP::DUNGEON::Dungeon::GetSubIndex(pTileData->pTileLibraryEntry) , !nTileIndex)) {
-      bNeedUpdate = true;
-    } else {
-      bNeedUpdate = false;
-    }
-    if (nTileLayer != pTileData->nTileType || bNeedUpdate) {
-      nTileTypeMapping = DRLG_FindHTile(pNeighborRoom, nTileLayer, nGridFlags);
-      pTileData->nTileType = nTileLayer;
-      if (nTileTypeMapping != pTileData->pTileLibraryEntry && pNeighborRoom->pRoom) {
-        Collision::TileLibrary_UpdateCollision(pNeighborRoom->pRoom, pTileData, nTileTypeMapping);
-      }
-
-      pTileData->pTileLibraryEntry = nTileTypeMapping;
+      pTileData->pTileLibraryEntry = pEntry;
     }
 
     DRLGROOMTILE_SetWallTileFlags(pRoomExStrc, pTileData, nGridFlags, pTileData->nTileType, nPosX, nPosY);
