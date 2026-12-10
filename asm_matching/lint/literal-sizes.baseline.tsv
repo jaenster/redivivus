@@ -70,6 +70,7 @@
 2	Source/D2Common/Drlg/Path.cpp
 1	Source/D2Common/Drlg/Preset.cpp
 1	Source/D2Common/Dungeon/Dungeon.cpp
+6	Source/D2Common/Inventory/Inventory.cpp
 4	Source/D2Common/QuestRecord/QuestRecord.cpp
 2	Source/D2Common/Text/Text.cpp
 1	Source/D2Common/Units/Missile.cpp
