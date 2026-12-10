@@ -630,6 +630,16 @@ void __fastcall ClearAISub(::SGAMEDATA * pGame, D2UnitStrc * pUnit, fpAiClear fp
     pMonsterAi->pAiSub = 0;
 }
 
+// codegen-chosen: a forced-inline component setter testing the null-guarded type first, as the original's accessor writes it.
+static D2_FORCEINLINE void MERC_SetMonsterComponent(D2UnitStrc * pUnit, int nComponent, uint8_t nValue) {
+    if ((!pUnit ? 6 : (int)UnitGetType(pUnit)) == UNIT_MONSTER) {
+      D2UnitDataMonsterStrc* pMonsterData = pUnit->pUnitData.pUnitDataMonster;
+      if (pMonsterData) {
+        pMonsterData->Components[nComponent] = nValue;
+      }
+    }
+}
+
 // Hires a new mercenary unit for a player, replacing any existing one. Removes the current hired merc (fires 0x9B revive-cost packet, unassigns ownership, frees the unit), then rolls new merc stats via RollMercStats, assigns ownership and pet slot, applies level stats, and zeros name-record fields in the new merc's monster data. bSkipUnitNodeCreate skips adding the unit to the room node list (used during game-join restore).
 // @sourcefile .\MONSTER\MonsterAI.cpp
 // 1.14d mac: 001d8214
@@ -648,8 +658,9 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     if (pExistingMerc) {
       GAME::SCmd::NET_D2GS_SERVER_Send_0x9B_MercReviveCost(UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\MONSTER\\MonsterAI.cpp", 0x52), 0xffff, 0);
       Ai::AiGeneral::AssignMinionOwner(pGame, pExistingMerc, -1, UNIT_MONSTER, 0, 0);
-      PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit, UnitGetId(pExistingMerc), 0);
-      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pExistingMerc), UNIT_MONSTER, UnitGetId(pExistingMerc));
+      // codegen-chosen: the GUID reads keep the original accessor's null guard.
+      PLAYER::PlayerPets::RemovePetByGuidAndNotify(pGame, pUnit, !pExistingMerc ? -1 : UnitGetId(pExistingMerc), 0);
+      D2Common::DUNGEON::Dungeon::AllocDrlgDelete(D2Common::Units::UNITS_GetRoom(pExistingMerc), UNIT_MONSTER, !pExistingMerc ? -1 : UnitGetId(pExistingMerc));
       UNIT::SUnit::FreeServerUnit(pGame, pExistingMerc);
     }
 
@@ -658,17 +669,20 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     sPetData.nSeed = pHireInfo->nSeed;
     sPetData.nNameId = (int)pHireInfo->nNameStringId;
     const int32_t nAct = D2Common::Merc::GetMercAct(pGame->bExpansion, 0, pHireInfo->nNameStringId);
-    if (!D2Common::Merc::RollMercStats(pGame->bExpansion, pUnit, pHireInfo->nSeed, nAct, (uint32_t)pGame->nDifficulty, &sMercHireData)) {
+    // codegen-chosen: the difficulty and the hireling id read into locals ahead of their calls.
+    const int32_t nDifficulty = pGame->nDifficulty;
+    if (!D2Common::Merc::RollMercStats(pGame->bExpansion, pUnit, pHireInfo->nSeed, nAct, (uint32_t)nDifficulty, &sMercHireData)) {
       return;
     }
 
     sPetData.nType = sMercHireData.nId;
     PLAYER::PlayerPets::RecastPetAndAssign(pGame, pUnit, pMinion, 7, &sPetData);
     pMinion->eUnitFlags |= UNITFLAG_ISREVIVE;
-    Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, UnitGetId(pUnit), UnitGetType(pUnit), 0, 0);
+    Ai::AiGeneral::AssignMinionOwner(pGame, pMinion, UnitGetId(pUnit), !pUnit ? (eD2UnitType)6 : UnitGetType(pUnit), 0, 0);
     if (nMercLevelOverride == 0xffff) {
       const int32_t nLevel = sMercHireData.nLevel;
-      if (!D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, (uint16_t)sMercHireData.nId, nLevel)) {
+      const int32_t nHirelingId = (uint16_t)sMercHireData.nId;
+      if (!D2Common::DATATBLS::MonsterTbls::GetHirelingText(pGame->bExpansion, nHirelingId, sMercHireData.nLevel)) {
         return;
       }
 
@@ -678,11 +692,11 @@ void __fastcall MERC_HireAndReplaceMerc(::SGAMEDATA * pGame, D2UnitStrc * pUnit,
     }
 
     Monsters::InitUmods(pGame, pMinion, 0x13, 0);
-    UNIT::Monster::SetComponent(pMinion, 0, 0);
-    UNIT::Monster::SetComponent(pMinion, 5, 0);
-    UNIT::Monster::SetComponent(pMinion, 6, 0);
-    UNIT::Monster::SetComponent(pMinion, 7, 0);
-    UNIT::Monster::SetComponent(pMinion, 1, 0);
+    MERC_SetMonsterComponent(pMinion, 0, 0);
+    MERC_SetMonsterComponent(pMinion, 5, 0);
+    MERC_SetMonsterComponent(pMinion, 6, 0);
+    MERC_SetMonsterComponent(pMinion, 7, 0);
+    MERC_SetMonsterComponent(pMinion, 1, 0);
 }
 
 } // namespace D2Game::Monster::MonsterAI
