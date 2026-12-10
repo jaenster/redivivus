@@ -91,7 +91,7 @@ namespace D2Common::ITEMS::ItemMods { constexpr auto d2lua_ov_ITEMMOD_ApplyRunew
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.TXT_magixaffixes_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_TXT_magixaffixes_GetModEntry, "ppn");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.TXT_UniqueItems_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_TXT_UniqueItems_GetModEntry, "ppn");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_GetMaxLevelAtIndex", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_GetMaxLevelAtIndex, "ppnn");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_GetPropertyFromAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_GetPropertyFromAffix, "npnnn");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_GetPropertyFromAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_GetPropertyFromAffix, "nnpnn");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMODS_UnpackSkillAndLevel, "vnpp");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMODS_UnpackChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMODS_UnpackChargedSkill, "vnpppp");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_FindChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_FindChargedSkill, "nwnnpp");
@@ -165,7 +165,7 @@ D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_RandLevelAsLayer", ::D2
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithMaxDurabilityReset", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMPROP_AddStat_WithMaxDurabilityReset, "nnwwpnnnnnnw");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMPROP_ApplyEthereal", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMPROP_ApplyEthereal, "nnwwpnnnnnnw");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStatsExpansion", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_ApplyPropertyToUnitStatsExpansion, "vnwwpnnpnnw");
-D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_ApplyPropertyToUnitStats, "vnwpwpnnnnnw");
+D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_ApplyPropertyToUnitStats, "vnwwpnnnpnnw");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ApplyRuneAndGemStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_ApplyRuneAndGemStats, "vnwwpnn");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.RollRunewordMostlikely", ::D2Common::ITEMS::ItemMods::d2lua_ov_RollRunewordMostlikely, "nwwn");
 D2LUA_OV_CHECK("D2Common.ITEMS.ItemMods.ITEMMOD_ApplySetBonuses", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_ApplySetBonuses, "vwwn");
@@ -175,7 +175,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_TXT_magixaffixes_GetModEntry, "D2Common.ITEMS.ItemMods.TXT_magixaffixes_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_TXT_magixaffixes_GetModEntry, 6, "ppn", "D2MagixAffixModStrc|D2MagicAffixTxt"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_TXT_UniqueItems_GetModEntry, "D2Common.ITEMS.ItemMods.TXT_UniqueItems_GetModEntry", ::D2Common::ITEMS::ItemMods::d2lua_ov_TXT_UniqueItems_GetModEntry, 6, "ppn", "void|void"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMOD_GetMaxLevelAtIndex, "D2Common.ITEMS.ItemMods.ITEMMOD_GetMaxLevelAtIndex", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_GetMaxLevelAtIndex, 6, "ppnn", "D2MagixAffixModStrc|D2GemsTxt"),
-    D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMOD_GetPropertyFromAffix, "D2Common.ITEMS.ItemMods.ITEMMOD_GetPropertyFromAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_GetPropertyFromAffix, 6, "npnnn", "D2MagicAffixTxt"),
+    D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMOD_GetPropertyFromAffix, "D2Common.ITEMS.ItemMods.ITEMMOD_GetPropertyFromAffix", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_GetPropertyFromAffix, 6, "nnpnn", "D2MagicAffixTxt"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMODS_UnpackSkillAndLevel, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackSkillAndLevel", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMODS_UnpackSkillAndLevel, 6, "vnpp", "uint32_t|uint32_t"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMODS_UnpackChargedSkill, "D2Common.ITEMS.ItemMods.ITEMMODS_UnpackChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMODS_UnpackChargedSkill, 6, "vnpppp", "uint32_t|uint32_t|uint32_t|uint32_t"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMOD_FindChargedSkill, "D2Common.ITEMS.ItemMods.ITEMMOD_FindChargedSkill", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_FindChargedSkill, 6, "nwnnpp", "D2UnitStrc|int32_t|D2StatListExStrc"),
@@ -249,7 +249,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMPROP_AddStat_WithMaxDurabilityReset, "D2Common.ITEMS.ItemMods.ITEMPROP_AddStat_WithMaxDurabilityReset", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMPROP_AddStat_WithMaxDurabilityReset, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMPROP_ApplyEthereal, "D2Common.ITEMS.ItemMods.ITEMPROP_ApplyEthereal", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMPROP_ApplyEthereal, 6, "nnwwpnnnnnnw", "D2UnitStrc|D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMOD_ApplyPropertyToUnitStatsExpansion, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStatsExpansion", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_ApplyPropertyToUnitStatsExpansion, 6, "vnwwpnnpnnw", "D2UnitStrc|D2UnitStrc|void|D2SetsTxtFStrc|D2UnitStrc"),
-    D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMOD_ApplyPropertyToUnitStats, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_ApplyPropertyToUnitStats, 6, "vnwpwpnnnnnw", "D2UnitStrc|D2SetsTxtFStrc|D2UnitStrc|void|D2UnitStrc"),
+    D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMOD_ApplyPropertyToUnitStats, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplyPropertyToUnitStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_ApplyPropertyToUnitStats, 6, "vnwwpnnnpnnw", "D2UnitStrc|D2UnitStrc|void|D2SetsTxtFStrc|D2UnitStrc"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ApplyRuneAndGemStats, "D2Common.ITEMS.ItemMods.ApplyRuneAndGemStats", ::D2Common::ITEMS::ItemMods::d2lua_ov_ApplyRuneAndGemStats, 6, "vnwwpnn", "D2UnitStrc|D2UnitStrc|D2MagicAffixTxt"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_RollRunewordMostlikely, "D2Common.ITEMS.ItemMods.RollRunewordMostlikely", ::D2Common::ITEMS::ItemMods::d2lua_ov_RollRunewordMostlikely, 6, "nwwn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Common::ITEMS::ItemMods::d2lua_ovid_ITEMMOD_ApplySetBonuses, "D2Common.ITEMS.ItemMods.ITEMMOD_ApplySetBonuses", ::D2Common::ITEMS::ItemMods::d2lua_ov_ITEMMOD_ApplySetBonuses, 6, "vwwn", "D2UnitStrc|D2UnitStrc"),

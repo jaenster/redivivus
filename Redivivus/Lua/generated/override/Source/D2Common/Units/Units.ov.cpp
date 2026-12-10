@@ -222,10 +222,10 @@ D2LUA_OV_CHECK("D2Common.Units.SetFrameNonRate", ::D2Common::Units::d2lua_ov_Set
 D2LUA_OV_CHECK("D2Common.Units.UNITS_GetBaseWalkVelocity", ::D2Common::Units::d2lua_ov_UNITS_GetBaseWalkVelocity, "nnn");
 D2LUA_OV_CHECK("D2Common.Units.UNITS_GetAnimFrameTime", ::D2Common::Units::d2lua_ov_UNITS_GetAnimFrameTime, "nnnn");
 D2LUA_OV_CHECK("D2Common.Units.UNITS_GetAnimTableEntry", ::D2Common::Units::d2lua_ov_UNITS_GetAnimTableEntry, "pnn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_CanAnimModeUseVelocityModifier", ::D2Common::Units::d2lua_ov_UNITS_CanAnimModeUseVelocityModifier, "nwnnn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_CanAnimModeUseVelocityModifier", ::D2Common::Units::d2lua_ov_UNITS_CanAnimModeUseVelocityModifier, "nnnwn");
 D2LUA_OV_CHECK("D2Common.Units.UNITS_CanAnimModeUseAttackRate", ::D2Common::Units::d2lua_ov_UNITS_CanAnimModeUseAttackRate, "nnnwn");
 D2LUA_OV_CHECK("D2Common.Units.UNITS_IsAnimModeSpeedFixed", ::D2Common::Units::d2lua_ov_UNITS_IsAnimModeSpeedFixed, "nnnn");
-D2LUA_OV_CHECK("D2Common.Units.UNITS_IsAnimSpeedSetByCastRate", ::D2Common::Units::d2lua_ov_UNITS_IsAnimSpeedSetByCastRate, "nwnn");
+D2LUA_OV_CHECK("D2Common.Units.UNITS_IsAnimSpeedSetByCastRate", ::D2Common::Units::d2lua_ov_UNITS_IsAnimSpeedSetByCastRate, "nnnw");
 D2LUA_OV_CHECK("D2Common.Units.GetDiminishedStat", ::D2Common::Units::d2lua_ov_GetDiminishedStat, "nwn");
 D2LUA_OV_CHECK("D2Common.Units.SetAnimationSpeed", ::D2Common::Units::d2lua_ov_SetAnimationSpeed, "vwn");
 D2LUA_OV_CHECK("D2Common.Units.IsAtEndOfFrameCycle", ::D2Common::Units::d2lua_ov_IsAtEndOfFrameCycle, "nw");
@@ -378,10 +378,10 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Units::d2lua_ovid_UNITS_GetBaseWalkVelocity, "D2Common.Units.UNITS_GetBaseWalkVelocity", ::D2Common::Units::d2lua_ov_UNITS_GetBaseWalkVelocity, 6, "nnn", ""),
     D2LUA_OV(::D2Common::Units::d2lua_ovid_UNITS_GetAnimFrameTime, "D2Common.Units.UNITS_GetAnimFrameTime", ::D2Common::Units::d2lua_ov_UNITS_GetAnimFrameTime, 6, "nnnn", ""),
     D2LUA_OV(::D2Common::Units::d2lua_ovid_UNITS_GetAnimTableEntry, "D2Common.Units.UNITS_GetAnimTableEntry", ::D2Common::Units::d2lua_ov_UNITS_GetAnimTableEntry, 6, "pnn", "uint8_t"),
-    D2LUA_OV(::D2Common::Units::d2lua_ovid_UNITS_CanAnimModeUseVelocityModifier, "D2Common.Units.UNITS_CanAnimModeUseVelocityModifier", ::D2Common::Units::d2lua_ov_UNITS_CanAnimModeUseVelocityModifier, 6, "nwnnn", "D2UnitStrc"),
+    D2LUA_OV(::D2Common::Units::d2lua_ovid_UNITS_CanAnimModeUseVelocityModifier, "D2Common.Units.UNITS_CanAnimModeUseVelocityModifier", ::D2Common::Units::d2lua_ov_UNITS_CanAnimModeUseVelocityModifier, 6, "nnnwn", "D2UnitStrc"),
     D2LUA_OV(::D2Common::Units::d2lua_ovid_UNITS_CanAnimModeUseAttackRate, "D2Common.Units.UNITS_CanAnimModeUseAttackRate", ::D2Common::Units::d2lua_ov_UNITS_CanAnimModeUseAttackRate, 6, "nnnwn", "D2UnitStrc"),
     D2LUA_OV(::D2Common::Units::d2lua_ovid_UNITS_IsAnimModeSpeedFixed, "D2Common.Units.UNITS_IsAnimModeSpeedFixed", ::D2Common::Units::d2lua_ov_UNITS_IsAnimModeSpeedFixed, 6, "nnnn", ""),
-    D2LUA_OV(::D2Common::Units::d2lua_ovid_UNITS_IsAnimSpeedSetByCastRate, "D2Common.Units.UNITS_IsAnimSpeedSetByCastRate", ::D2Common::Units::d2lua_ov_UNITS_IsAnimSpeedSetByCastRate, 6, "nwnn", "D2UnitStrc"),
+    D2LUA_OV(::D2Common::Units::d2lua_ovid_UNITS_IsAnimSpeedSetByCastRate, "D2Common.Units.UNITS_IsAnimSpeedSetByCastRate", ::D2Common::Units::d2lua_ov_UNITS_IsAnimSpeedSetByCastRate, 6, "nnnw", "D2UnitStrc"),
     D2LUA_OV(::D2Common::Units::d2lua_ovid_GetDiminishedStat, "D2Common.Units.GetDiminishedStat", ::D2Common::Units::d2lua_ov_GetDiminishedStat, 6, "nwn", "D2UnitStrc"),
     D2LUA_OV(::D2Common::Units::d2lua_ovid_SetAnimationSpeed, "D2Common.Units.SetAnimationSpeed", ::D2Common::Units::d2lua_ov_SetAnimationSpeed, 6, "vwn", "D2UnitStrc"),
     D2LUA_OV(::D2Common::Units::d2lua_ovid_IsAtEndOfFrameCycle, "D2Common.Units.IsAtEndOfFrameCycle", ::D2Common::Units::d2lua_ov_IsAtEndOfFrameCycle, 6, "nw", "D2UnitStrc"),

@@ -5972,7 +5972,7 @@ export interface NS_D2Common_Drlg<T extends Tier> {
     readonly "DRLGOUTROOM_PathSearchStep": EngineFunction<(this: void, ppNodeList: P<T, "D2DrlgOutRoomPathPoolStrc"> | undefined, nMaxFCost: number, pLevelCtx: P<T, "D2DrlgLevelStrc"> | undefined, pnTargetPos: P<T, "int"> | undefined) => P<T, "D2DrlgOutRoomPathNodeStrc"> | undefined>;
     readonly "DRLGOUTROOM_SetupRoomCoordsFromTable": EngineFunction<(this: void, pOutCoords: P<T, "D2DrlgCoordsStrc"> | undefined, pSrcCoords: P<T, "D2DrlgCoordsStrc"> | undefined, nDirection: number, nTableRow: number) => void>;
     readonly "DRLGOUTROOM_SlideGridNeighborBuffer": EngineFunction<(this: void, pGrid: P<T, "D2DrlgGridStrc"> | undefined, nRow: number, nCol: number, pNeighborBuffer: P<T, "int"> | undefined) => void>;
-    readonly "DRLGOUTROOM_SnapVertexToGrid": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, pOutCoords: P<T, "int"> | undefined, pVertex: P<T, "int"> | undefined) => number>;
+    readonly "DRLGOUTROOM_SnapVertexToGrid": EngineFunction<(this: void, pLevel: P<T, "D2DrlgLevelStrc"> | undefined, pVertex: P<T, "int"> | undefined, pOutCoords: P<T, "int"> | undefined) => number>;
     readonly "DRLGOUTROOM_ValidatePathStep": EngineFunction<(this: void, pTargetCoords: P<T, "int"> | undefined, nX: number, nY: number, pLevelCtx: P<T, "D2DrlgLevelStrc"> | undefined, pVisitedList: P<T, "D2DrlgOutRoomPathNodeStrc"> | undefined) => number>;
     readonly "DRLGPLACE_ACT1_ValidatePlacementList1": EngineFunction<(this: void, pLevelUnknown: P<T, "D2DrlgLevelPlacementStrc"> | undefined, nIndexMax: number) => number>;
     readonly "DRLGPLACE_ACT1_ValidatePlacementList2WithGap": EngineFunction<(this: void, pLevelUnknown: P<T, "D2DrlgLevelPlacementStrc"> | undefined, nIndexMax: number) => number>;
@@ -6688,7 +6688,7 @@ export interface NS_D2Common_ITEMS_ItemMods<T extends Tier> {
     readonly "ITEMMOD_AddStatToItem": EngineFunction<(this: void, pUnit2: U<T> | undefined, dwFlags: number, pUnit: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, bSet: number, nStatId: number, nSubIndex: number, nValue: number, nState: number) => number>;
     readonly "ITEMMOD_ApplyEtherealBonus": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "ITEMMOD_ApplyIndestructible": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pItemUnit: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, eStatCode: number, bClearStat: number, nState: number, dwStatListFlags: number, pContextUnit: U<T> | undefined) => number>;
-    readonly "ITEMMOD_ApplyPropertyToUnitStats": EngineFunction<(this: void, nType: number, pUnit2: U<T> | undefined, pSetsTxtF: P<T, "D2SetsTxtFStrc"> | undefined, pUnit: U<T> | undefined, dwParam2: P<T, "void"> | undefined, dwParam3: number, dwParam4: number, bClearStat: number, nState: number, dwStatListFlags: number, pContextUnit: U<T> | undefined) => void>;
+    readonly "ITEMMOD_ApplyPropertyToUnitStats": EngineFunction<(this: void, nType: number, pUnit2: U<T> | undefined, pUnit: U<T> | undefined, dwParam2: P<T, "void"> | undefined, dwParam3: number, dwParam4: number, bClearStat: number, pSetsTxtF: P<T, "D2SetsTxtFStrc"> | undefined, nState: number, dwStatListFlags: number, pContextUnit: U<T> | undefined) => void>;
     readonly "ITEMMOD_ApplyPropertyToUnitStatsExpansion": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, dwParam2: P<T, "void"> | undefined, dwParam3: number, dwParam4: number, pSetsTxtF: P<T, "D2SetsTxtFStrc"> | undefined, nState: number, dwStatListFlags: number, pContextUnit: U<T> | undefined) => void>;
     readonly "ITEMMOD_ApplyRandomStatValue": EngineFunction<(this: void, nType: number, pUnit: U<T> | undefined, pItem: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, eUnitStat: number, bClearStat: number, bMaximize: number, nState: number, dwStatListFlags: number) => number>;
     readonly "ITEMMOD_ApplyRunewordProperties": EngineFunction<(this: void, pUnit: U<T> | undefined, pProperty: P<T, "D2SetsTxtFStrc"> | undefined, bExpansion: number) => void>;
@@ -6700,7 +6700,7 @@ export interface NS_D2Common_ITEMS_ItemMods<T extends Tier> {
     readonly "ITEMMOD_FindChargedSkill": EngineFunction<(this: void, pUnit: U<T> | undefined, nSkillId: number, nSkillLevel: number, pnCharges: P<T, "int32_t"> | undefined, ppStatList: P<T, "D2StatListExStrc"> | undefined) => number>;
     readonly "ITEMMOD_GetMaxLevelAtIndex": EngineFunction<(this: void, pMagixAffixLine: P<T, "D2GemsTxt"> | undefined, nIndex: number, nModIndex: number) => P<T, "D2MagixAffixModStrc"> | undefined>;
     readonly "ITEMMOD_GetOrCreateStatList": EngineFunction<(this: void, pUnit: U<T> | undefined, pItem: U<T> | undefined, nState: number, nFlags: number) => P<T, "D2StatListExStrc"> | undefined>;
-    readonly "ITEMMOD_GetPropertyFromAffix": EngineFunction<(this: void, pMagicAffixLine: P<T, "D2MagicAffixTxt"> | undefined, nGemModType: number, nNumber: number, nSelector: number) => number>;
+    readonly "ITEMMOD_GetPropertyFromAffix": EngineFunction<(this: void, nSelector: number, pMagicAffixLine: P<T, "D2MagicAffixTxt"> | undefined, nNumber: number, nGemModType: number) => number>;
     readonly "ITEMMOD_MatchesRepairType": EngineFunction<(this: void, pUnit: U<T> | undefined, szRepairModes: P<T, "char"> | undefined) => number>;
     readonly "ITEMMOD_MaximizeStatForEnhanced": EngineFunction<(this: void, eEnhancedProp: number, pUnit: U<T> | undefined) => void>;
     readonly "ITEMMOD_RollGemRuneType": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
@@ -7768,7 +7768,7 @@ export interface NS_D2Common_Units<T extends Tier> {
     readonly "TestCollisionWithUnit": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, eCollisionFlag: number) => number>;
     readonly "UNITS_AddRunVelocityBonus": EngineFunction<(this: void, pUnit: U<T> | undefined, ePlayerClassId: number) => void>;
     readonly "UNITS_CanAnimModeUseAttackRate": EngineFunction<(this: void, nAnimMode: number, eUnitType: number, pUnit: U<T> | undefined, nClassId: number) => number>;
-    readonly "UNITS_CanAnimModeUseVelocityModifier": EngineFunction<(this: void, pUnit: U<T> | undefined, nClassId: number, eUnitType: number, nAnimMode: number) => number>;
+    readonly "UNITS_CanAnimModeUseVelocityModifier": EngineFunction<(this: void, eUnitType: number, nAnimMode: number, pUnit: U<T> | undefined, nClassId: number) => number>;
     readonly "UNITS_GetAnimFrameTime": EngineFunction<(this: void, eUnitType: number, nClassId: number, nAnimMode: number) => number>;
     readonly "UNITS_GetAnimTableEntry": EngineFunction<(this: void, nClassId: number, nAnimMode: number) => P<T, "uint8_t"> | undefined>;
     readonly "UNITS_GetBaseWalkVelocity": EngineFunction<(this: void, eUnitType: number, nClassId: number) => number>;
@@ -7776,8 +7776,8 @@ export interface NS_D2Common_Units<T extends Tier> {
     readonly "UNITS_GetHealingCost": EngineFunction<(this: void, nMpDeficit: U<T> | undefined) => number>;
     readonly "UNITS_GetInventoryRecordId": EngineFunction<(this: void, pUnit: U<T> | undefined, nInvPage: number, bLoD: number) => number>;
     readonly "UNITS_GetRoom": EngineFunction<(this: void, pUnit: U<T> | undefined) => P<T, "D2RoomStrc"> | undefined>;
-    readonly "UNITS_IsAnimModeSpeedFixed": EngineFunction<(this: void, nAnimMode: number, nClassId: number, eUnitType: number) => number>;
-    readonly "UNITS_IsAnimSpeedSetByCastRate": EngineFunction<(this: void, pUnit: U<T> | undefined, eUnitType: number, nAnimMode: number) => number>;
+    readonly "UNITS_IsAnimModeSpeedFixed": EngineFunction<(this: void, eUnitType: number, nAnimMode: number, nClassId: number) => number>;
+    readonly "UNITS_IsAnimSpeedSetByCastRate": EngineFunction<(this: void, eUnitType: number, nAnimMode: number, pUnit: U<T> | undefined) => number>;
     readonly "UNITS_SetWarpStaticPathCoords": EngineFunction<(this: void, pUnit: U<T> | undefined, nPosX: number, nPosY: number, nUnkX: number, nUnkY: number) => void>;
     readonly "UpdateAnimSpeed": EngineFunction<(this: void, pUnit: U<T> | undefined, szFile: P<T, "char"> | undefined, nLine: number) => void>;
     readonly "UpdateDirectionAndSpeed": EngineFunction<(this: void, pUnit: U<T> | undefined, nX: number, nY: number) => void>;
@@ -8793,7 +8793,7 @@ export interface NS_D2Game_GAME_Server_ServerCmd<T extends Tier> {
     readonly "Unreferenced_0053b140": EngineFunction<(this: void, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, nValue: number) => void>;
     readonly "Unreferenced_0053b180": EngineFunction<(this: void, pUnit: U<T> | undefined) => P<T, "int"> | undefined>;
     readonly "WriteValueBySize": EngineFunction<(this: void, pBitBuffer: P<T, "D2BitBufferStrc"> | undefined, nValue: number) => void>;
-    readonly "thunk_NET_D2GS_SERVER_SendPacketToClient": EngineFunction<(this: void, szText: P<T, "char"> | undefined, nSize: number) => void>;
+    readonly "thunk_NET_D2GS_SERVER_SendPacketToClient": EngineFunction<(this: void, nClientId: number, szText: P<T, "char"> | undefined, nSize: number) => void>;
 }
 export interface NS_D2Game_GAME_Targets<T extends Tier> {
     readonly "AddNodeToTable": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pNodeUnknown: P<T, "D2NodeUnkownStrc"> | undefined, nNodeTableIndex: number) => void>;
@@ -9745,7 +9745,7 @@ export interface NS_D2Game_Monster_MonsterRegion<T extends Tier> {
     readonly "IncreaseMonKillCount": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "IncreaseMonsterSpawnCount": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, pUnit: U<T> | undefined, bIsSummoner: number) => void>;
     readonly "InitializeSpawnCount": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, pUnit: U<T> | undefined) => P<T, "D2MonsterRegionFieldStrc"> | undefined>;
-    readonly "MONREGION_PopulateMonsterTypes": EngineFunction<(this: void, pSeed: P<T, "D2SeedStrc"> | undefined, pMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, pTxtLevels: P<T, "D2LevelsTxt"> | undefined, bIsNotNormalDifficulty: number) => void>;
+    readonly "MONREGION_PopulateMonsterTypes": EngineFunction<(this: void, pSeed: P<T, "D2SeedStrc"> | undefined, bIsNotNormalDifficulty: number, pTxtLevels: P<T, "D2LevelsTxt"> | undefined, pMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined) => void>;
     readonly "ReturnMonsterRegionEntryForLevel": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, eLevel: number) => P<T, "D2MonsterRegionStrc"> | undefined>;
     readonly "UpdateMonsterRegion": EngineFunction<(this: void, ppMonsterRegion: P<T, "D2MonsterRegionStrc"> | undefined, eLevel: number, eLevel2: number, nMonFlags: number, bIsDead: number, nParam: number, pUnit: U<T> | undefined) => void>;
 }
@@ -10166,7 +10166,7 @@ export interface NS_D2Game_PLAYER_PlayerModes<T extends Tier> {
     readonly "PLRMODES_CheckSwapWeaponSkill": EngineFunction<(this: void, peSkillId: P<T, "eD2Skills"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "PLRMODES_CheckWeaponQuantityAndDurability": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "PLRMODES_CleanupInvalidCorpses": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnitRaw: U<T> | undefined) => number>;
-    readonly "PLRMODES_ClearCursorAndDeleteItem": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined) => void>;
+    readonly "PLRMODES_ClearCursorAndDeleteItem": EngineFunction<(this: void, pUnit2: U<T> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "PLRMODES_ClearModeAndSetDead": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "PLRMODES_CreateDeadBody": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nX: number, nY: number, pRoom: P<T, "D2RoomStrc"> | undefined) => U<T> | undefined>;
     readonly "PLRMODES_Death": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nModeIndex: number, pTargetUnit: U<T> | undefined) => void>;
@@ -10207,7 +10207,7 @@ export interface NS_D2Game_PLAYER_PlayerModes<T extends Tier> {
     readonly "PLRMODES_StartModeWithTarget": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nAnimMode: number, nPosX: number, nPosY: number) => void>;
     readonly "PLRMODES_StartPathAndChangeMode": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, eAnimMode: number, pUnit: U<T> | undefined) => void>;
     readonly "PLRMODES_TryCancelModeAndMoveToLocation": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nModeIndex: number, bCheckInterrupt: number, pSkill: P<T, "D2SkillStrc"> | undefined) => number>;
-    readonly "PLRMODES_UnequipAndPrepareItemForDrop": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nBodyLoc: number) => void>;
+    readonly "PLRMODES_UnequipAndPrepareItemForDrop": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nBodyLoc: number, pUnit2: U<T> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "PacketUpdateForClient": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pClient: P<T, "D2ClientStrc"> | undefined, bSendItems: number) => void>;
     readonly "SERVERUNIT_GoldAmmountForDeadBody": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pDeadBody: U<T> | undefined, nGoldAmmount: number, nGoldPileCount: number) => void>;
 }

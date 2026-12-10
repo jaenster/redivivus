@@ -44,7 +44,6 @@ namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_KillPetOnRecast =
 namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_SKILL_ResummonPet = &SKILL_ResummonPet; static int d2lua_ovid_SKILL_ResummonPet = -1; }
 namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_RecastPetAndAssign = &RecastPetAndAssign; static int d2lua_ovid_RecastPetAndAssign = -1; }
 namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_GetCarry1FlagOfitem = &GetCarry1FlagOfitem; static int d2lua_ovid_GetCarry1FlagOfitem = -1; }
-namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_GetHirelingNamesAndSize = &GetHirelingNamesAndSize; static int d2lua_ovid_GetHirelingNamesAndSize = -1; }
 
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetPetTypeTxtById", ::D2Game::PLAYER::PlayerPets::d2lua_ov_GetPetTypeTxtById, "pn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.Send0x7aSummonLog", ::D2Game::PLAYER::PlayerPets::d2lua_ov_Send0x7aSummonLog, "vpwp");
@@ -85,7 +84,6 @@ D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.KillPetOnRecast", ::D2Game::PLAYER::Pla
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.SKILL_ResummonPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_SKILL_ResummonPet, "vpwwnn");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.RecastPetAndAssign", ::D2Game::PLAYER::PlayerPets::d2lua_ov_RecastPetAndAssign, "vpwwnp");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetCarry1FlagOfitem", ::D2Game::PLAYER::PlayerPets::d2lua_ov_GetCarry1FlagOfitem, "nw");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetHirelingNamesAndSize", ::D2Game::PLAYER::PlayerPets::d2lua_ov_GetHirelingNamesAndSize, "npnppp");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::PLAYER::PlayerPets::d2lua_ovid_GetPetTypeTxtById, "D2Game.PLAYER.PlayerPets.GetPetTypeTxtById", ::D2Game::PLAYER::PlayerPets::d2lua_ov_GetPetTypeTxtById, 2, "pn", "D2PetTypeTxt"),
@@ -127,7 +125,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::PLAYER::PlayerPets::d2lua_ovid_SKILL_ResummonPet, "D2Game.PLAYER.PlayerPets.SKILL_ResummonPet", ::D2Game::PLAYER::PlayerPets::d2lua_ov_SKILL_ResummonPet, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerPets::d2lua_ovid_RecastPetAndAssign, "D2Game.PLAYER.PlayerPets.RecastPetAndAssign", ::D2Game::PLAYER::PlayerPets::d2lua_ov_RecastPetAndAssign, 2, "vpwwnp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2PetDataStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerPets::d2lua_ovid_GetCarry1FlagOfitem, "D2Game.PLAYER.PlayerPets.GetCarry1FlagOfitem", ::D2Game::PLAYER::PlayerPets::d2lua_ov_GetCarry1FlagOfitem, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(::D2Game::PLAYER::PlayerPets::d2lua_ovid_GetHirelingNamesAndSize, "D2Game.PLAYER.PlayerPets.GetHirelingNamesAndSize", ::D2Game::PLAYER::PlayerPets::d2lua_ov_GetHirelingNamesAndSize, 2, "npnppp", "SGAMEDATA|int|int|int"),
     D2LUA_OV_REFUSED(nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Game_Player_PlayerPets = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

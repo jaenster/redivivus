@@ -5,6 +5,9 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_FindWarpExitInColumn = &DRLGOUTROOM_FindWarpExitInColumn; static int d2lua_ovid_DRLGOUTROOM_FindWarpExitInColumn = -1; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_FindLeftExitPosition = &DRLGOUTROOM_FindLeftExitPosition; static int d2lua_ovid_DRLGOUTROOM_FindLeftExitPosition = -1; }
+namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_FindRightExitPosition = &DRLGOUTROOM_FindRightExitPosition; static int d2lua_ovid_DRLGOUTROOM_FindRightExitPosition = -1; }
 namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_DRLGOUTROOM_IsGridColumnEmpty = &DRLGOUTROOM_IsGridColumnEmpty; static int d2lua_ovid_DRLGOUTROOM_IsGridColumnEmpty = -1; }
 namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_DRLGOUTROOM_GetPresetVariantFromGridCell = &DRLGOUTROOM_GetPresetVariantFromGridCell; static int d2lua_ovid_DRLGOUTROOM_GetPresetVariantFromGridCell = -1; }
 namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_DRLGOUTROOM_PlaceRiverCrossingPreset = &DRLGOUTROOM_PlaceRiverCrossingPreset; static int d2lua_ovid_DRLGOUTROOM_PlaceRiverCrossingPreset = -1; }
@@ -18,6 +21,9 @@ namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_DRLGOUTROOM_SpawnRan
 namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_DRLGOUTROOM_SpawnAct1LevelPresets = &DRLGOUTROOM_SpawnAct1LevelPresets; static int d2lua_ovid_DRLGOUTROOM_SpawnAct1LevelPresets = -1; }
 namespace D2Common::Drlg::OutWild { constexpr auto d2lua_ov_InitAct1OutdoorLevel = &InitAct1OutdoorLevel; static int d2lua_ovid_InitAct1OutdoorLevel = -1; }
 
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindWarpExitInColumn", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindWarpExitInColumn, "vpnpp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindLeftExitPosition", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindLeftExitPosition, "vppp");
+D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindRightExitPosition", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindRightExitPosition, "vppp");
 D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_IsGridColumnEmpty", ::D2Common::Drlg::OutWild::d2lua_ov_DRLGOUTROOM_IsGridColumnEmpty, "npn");
 D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_GetPresetVariantFromGridCell", ::D2Common::Drlg::OutWild::d2lua_ov_DRLGOUTROOM_GetPresetVariantFromGridCell, "nnnn");
 D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_PlaceRiverCrossingPreset", ::D2Common::Drlg::OutWild::d2lua_ov_DRLGOUTROOM_PlaceRiverCrossingPreset, "vpn");
@@ -32,6 +38,9 @@ D2LUA_OV_CHECK("D2Common.Drlg.OutWild.DRLGOUTROOM_SpawnAct1LevelPresets", ::D2Co
 D2LUA_OV_CHECK("D2Common.Drlg.OutWild.InitAct1OutdoorLevel", ::D2Common::Drlg::OutWild::d2lua_ov_InitAct1OutdoorLevel, "vp");
 
 static const D2LuaOvEntry s_aEntries[] = {
+    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_FindWarpExitInColumn, "D2Common.Drlg.DRLGOUTROOM_FindWarpExitInColumn", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindWarpExitInColumn, 6, "vpnpp", "D2DrlgLevelStrc|int|int"),
+    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_FindLeftExitPosition, "D2Common.Drlg.DRLGOUTROOM_FindLeftExitPosition", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindLeftExitPosition, 6, "vppp", "D2DrlgLevelStrc|int|int"),
+    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_FindRightExitPosition, "D2Common.Drlg.DRLGOUTROOM_FindRightExitPosition", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindRightExitPosition, 6, "vppp", "D2DrlgLevelStrc|int|int"),
     D2LUA_OV(::D2Common::Drlg::OutWild::d2lua_ovid_DRLGOUTROOM_IsGridColumnEmpty, "D2Common.Drlg.OutWild.DRLGOUTROOM_IsGridColumnEmpty", ::D2Common::Drlg::OutWild::d2lua_ov_DRLGOUTROOM_IsGridColumnEmpty, 6, "npn", "D2DrlgLevelStrc"),
     D2LUA_OV(::D2Common::Drlg::OutWild::d2lua_ovid_DRLGOUTROOM_GetPresetVariantFromGridCell, "D2Common.Drlg.OutWild.DRLGOUTROOM_GetPresetVariantFromGridCell", ::D2Common::Drlg::OutWild::d2lua_ov_DRLGOUTROOM_GetPresetVariantFromGridCell, 6, "nnnn", ""),
     D2LUA_OV(::D2Common::Drlg::OutWild::d2lua_ovid_DRLGOUTROOM_PlaceRiverCrossingPreset, "D2Common.Drlg.OutWild.DRLGOUTROOM_PlaceRiverCrossingPreset", ::D2Common::Drlg::OutWild::d2lua_ov_DRLGOUTROOM_PlaceRiverCrossingPreset, 6, "vpn", "D2DrlgLevelStrc"),

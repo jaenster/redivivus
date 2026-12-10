@@ -5,6 +5,7 @@
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
+namespace D2Game::PLAYER::PlayerPets { constexpr auto d2lua_ov_GetHirelingNamesAndSize = &GetHirelingNamesAndSize; static int d2lua_ovid_GetHirelingNamesAndSize = -1; }
 namespace D2Game::UNIT::SUNITNPC { constexpr auto d2lua_ov_SUNITNPC_InitNpcInventory = &SUNITNPC_InitNpcInventory; static int d2lua_ovid_SUNITNPC_InitNpcInventory = -1; }
 namespace D2Game::UNIT::SUNITNPC { constexpr auto d2lua_ov_SUNITNPC_RepairItem = &SUNITNPC_RepairItem; static int d2lua_ovid_SUNITNPC_RepairItem = -1; }
 namespace D2Game::UNIT::SUNITNPC { constexpr auto d2lua_ov_SUNITNPC_RepairAllItemCallback = &SUNITNPC_RepairAllItemCallback; static int d2lua_ovid_SUNITNPC_RepairAllItemCallback = -1; }
@@ -59,6 +60,7 @@ namespace D2Game::UNIT::SUNITNPC { constexpr auto d2lua_ov_SUNITNPC_ResurrectHir
 namespace D2Game::UNIT::SUNITNPC { constexpr auto d2lua_ov_SUNITNPC_ResurrectMerc = &SUNITNPC_ResurrectMerc; static int d2lua_ovid_SUNITNPC_ResurrectMerc = -1; }
 namespace D2Game::UNIT::SUNITNPC { constexpr auto d2lua_ov_UseMenu = &UseMenu; static int d2lua_ovid_UseMenu = -1; }
 
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerPets.GetHirelingNamesAndSize", ::D2Game::PLAYER::PlayerPets::d2lua_ov_GetHirelingNamesAndSize, "npnppp");
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.SUNITNPC_InitNpcInventory", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_InitNpcInventory, "vpnp");
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.SUNITNPC_RepairItem", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_RepairItem, "vpww");
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.SUNITNPC_RepairAllItemCallback", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_RepairAllItemCallback, "vpww");
@@ -114,6 +116,7 @@ D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.SUNITNPC_ResurrectMerc", ::D2Game::UNIT::SU
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.UseMenu", ::D2Game::UNIT::SUNITNPC::d2lua_ov_UseMenu, "npwnnn");
 
 static const D2LuaOvEntry s_aEntries[] = {
+    D2LUA_OV(::D2Game::PLAYER::PlayerPets::d2lua_ovid_GetHirelingNamesAndSize, "D2Game.PLAYER.PlayerPets.GetHirelingNamesAndSize", ::D2Game::PLAYER::PlayerPets::d2lua_ov_GetHirelingNamesAndSize, 2, "npnppp", "SGAMEDATA|int|int|int"),
     D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_SUNITNPC_InitNpcInventory, "D2Game.UNIT.SUNITNPC.SUNITNPC_InitNpcInventory", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_InitNpcInventory, 2, "vpnp", "SGAMEDATA|D2GameNpcStrc"),
     D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_SUNITNPC_RepairItem, "D2Game.UNIT.SUNITNPC.SUNITNPC_RepairItem", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_RepairItem, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_SUNITNPC_RepairAllItemCallback, "D2Game.UNIT.SUNITNPC.SUNITNPC_RepairAllItemCallback", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_RepairAllItemCallback, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),

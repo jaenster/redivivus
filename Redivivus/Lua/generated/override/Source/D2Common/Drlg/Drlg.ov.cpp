@@ -52,9 +52,6 @@ namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_SetupRoomCoordsFr
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGPLACE_OrientedFixedOffset = &DRLGPLACE_OrientedFixedOffset; static int d2lua_ovid_DRLGPLACE_OrientedFixedOffset = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGPLACE_OrientedAbsolutePos = &DRLGPLACE_OrientedAbsolutePos; static int d2lua_ovid_DRLGPLACE_OrientedAbsolutePos = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGPLACE_OrientedTableLookup = &DRLGPLACE_OrientedTableLookup; static int d2lua_ovid_DRLGPLACE_OrientedTableLookup = -1; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_FindWarpExitInColumn = &DRLGOUTROOM_FindWarpExitInColumn; static int d2lua_ovid_DRLGOUTROOM_FindWarpExitInColumn = -1; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_FindLeftExitPosition = &DRLGOUTROOM_FindLeftExitPosition; static int d2lua_ovid_DRLGOUTROOM_FindLeftExitPosition = -1; }
-namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_FindRightExitPosition = &DRLGOUTROOM_FindRightExitPosition; static int d2lua_ovid_DRLGOUTROOM_FindRightExitPosition = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_SlideGridNeighborBuffer = &DRLGOUTROOM_SlideGridNeighborBuffer; static int d2lua_ovid_DRLGOUTROOM_SlideGridNeighborBuffer = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGOUTROOM_InitGridNeighborBuffer = &DRLGOUTROOM_InitGridNeighborBuffer; static int d2lua_ovid_DRLGOUTROOM_InitGridNeighborBuffer = -1; }
 namespace D2Common::Drlg { constexpr auto d2lua_ov_DRLGGRID_SetOutRoomEdgeFlags = &DRLGGRID_SetOutRoomEdgeFlags; static int d2lua_ovid_DRLGGRID_SetOutRoomEdgeFlags = -1; }
@@ -120,9 +117,6 @@ D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SetupRoomCoordsFromTable", ::D2Common:
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedFixedOffset", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedFixedOffset, "np");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedAbsolutePos", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedAbsolutePos, "np");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGPLACE_OrientedTableLookup", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedTableLookup, "np");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindWarpExitInColumn", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindWarpExitInColumn, "vpnpp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindLeftExitPosition", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindLeftExitPosition, "vppp");
-D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_FindRightExitPosition", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindRightExitPosition, "vppp");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_SlideGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_SlideGridNeighborBuffer, "vpnnp");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGOUTROOM_InitGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_InitGridNeighborBuffer, "vnnpp");
 D2LUA_OV_CHECK("D2Common.Drlg.DRLGGRID_SetOutRoomEdgeFlags", ::D2Common::Drlg::d2lua_ov_DRLGGRID_SetOutRoomEdgeFlags, "vpp");
@@ -189,9 +183,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGPLACE_OrientedFixedOffset, "D2Common.Drlg.DRLGPLACE_OrientedFixedOffset", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedFixedOffset, 6, "np", "D2DrlgLevelPlacementStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGPLACE_OrientedAbsolutePos, "D2Common.Drlg.DRLGPLACE_OrientedAbsolutePos", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedAbsolutePos, 6, "np", "D2DrlgLevelPlacementStrc"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGPLACE_OrientedTableLookup, "D2Common.Drlg.DRLGPLACE_OrientedTableLookup", ::D2Common::Drlg::d2lua_ov_DRLGPLACE_OrientedTableLookup, 6, "np", "D2DrlgLevelPlacementStrc"),
-    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_FindWarpExitInColumn, "D2Common.Drlg.DRLGOUTROOM_FindWarpExitInColumn", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindWarpExitInColumn, 6, "vpnpp", "D2DrlgLevelStrc|int|int"),
-    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_FindLeftExitPosition, "D2Common.Drlg.DRLGOUTROOM_FindLeftExitPosition", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindLeftExitPosition, 6, "vppp", "D2DrlgLevelStrc|int|int"),
-    D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_FindRightExitPosition, "D2Common.Drlg.DRLGOUTROOM_FindRightExitPosition", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_FindRightExitPosition, 6, "vppp", "D2DrlgLevelStrc|int|int"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_SlideGridNeighborBuffer, "D2Common.Drlg.DRLGOUTROOM_SlideGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_SlideGridNeighborBuffer, 6, "vpnnp", "D2DrlgGridStrc|int"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGOUTROOM_InitGridNeighborBuffer, "D2Common.Drlg.DRLGOUTROOM_InitGridNeighborBuffer", ::D2Common::Drlg::d2lua_ov_DRLGOUTROOM_InitGridNeighborBuffer, 6, "vnnpp", "D2DrlgGridStrc|eD2GridCellFlags"),
     D2LUA_OV(::D2Common::Drlg::d2lua_ovid_DRLGGRID_SetOutRoomEdgeFlags, "D2Common.Drlg.DRLGGRID_SetOutRoomEdgeFlags", ::D2Common::Drlg::d2lua_ov_DRLGGRID_SetOutRoomEdgeFlags, 6, "vpp", "D2DrlgLevelStrc|D2RoomExStrc"),

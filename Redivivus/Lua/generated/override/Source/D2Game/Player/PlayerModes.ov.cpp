@@ -73,7 +73,7 @@ D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_SetMoveTargetPosition", ::D2G
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_DrainStamina", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_DrainStamina, "nw");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ClearModeAndSetDead", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_ClearModeAndSetDead, "vpw");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.SERVERUNIT_GoldAmmountForDeadBody", ::D2Game::PLAYER::PlayerModes::d2lua_ov_SERVERUNIT_GoldAmmountForDeadBody, "vpwwnn");
-D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_UnequipAndPrepareItemForDrop", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_UnequipAndPrepareItemForDrop, "vpwwn");
+D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_UnequipAndPrepareItemForDrop", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_UnequipAndPrepareItemForDrop, "vpnww");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_ClearCursorAndDeleteItem", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_ClearCursorAndDeleteItem, "vww");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_DropAllEquipmentAndGold", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_DropAllEquipmentAndGold, "vpw");
 D2LUA_OV_CHECK("D2Game.PLAYER.PlayerModes.PLRMODES_CleanupInvalidCorpses", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_CleanupInvalidCorpses, "npw");
@@ -126,7 +126,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::PLAYER::PlayerModes::d2lua_ovid_PLRMODES_DrainStamina, "D2Game.PLAYER.PlayerModes.PLRMODES_DrainStamina", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_DrainStamina, 2, "nw", "D2UnitStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerModes::d2lua_ovid_PLRMODES_ClearModeAndSetDead, "D2Game.PLAYER.PlayerModes.PLRMODES_ClearModeAndSetDead", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_ClearModeAndSetDead, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerModes::d2lua_ovid_SERVERUNIT_GoldAmmountForDeadBody, "D2Game.PLAYER.PlayerModes.SERVERUNIT_GoldAmmountForDeadBody", ::D2Game::PLAYER::PlayerModes::d2lua_ov_SERVERUNIT_GoldAmmountForDeadBody, 2, "vpwwnn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(::D2Game::PLAYER::PlayerModes::d2lua_ovid_PLRMODES_UnequipAndPrepareItemForDrop, "D2Game.PLAYER.PlayerModes.PLRMODES_UnequipAndPrepareItemForDrop", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_UnequipAndPrepareItemForDrop, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(::D2Game::PLAYER::PlayerModes::d2lua_ovid_PLRMODES_UnequipAndPrepareItemForDrop, "D2Game.PLAYER.PlayerModes.PLRMODES_UnequipAndPrepareItemForDrop", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_UnequipAndPrepareItemForDrop, 2, "vpnww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerModes::d2lua_ovid_PLRMODES_ClearCursorAndDeleteItem, "D2Game.PLAYER.PlayerModes.PLRMODES_ClearCursorAndDeleteItem", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_ClearCursorAndDeleteItem, 2, "vww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerModes::d2lua_ovid_PLRMODES_DropAllEquipmentAndGold, "D2Game.PLAYER.PlayerModes.PLRMODES_DropAllEquipmentAndGold", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_DropAllEquipmentAndGold, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(::D2Game::PLAYER::PlayerModes::d2lua_ovid_PLRMODES_CleanupInvalidCorpses, "D2Game.PLAYER.PlayerModes.PLRMODES_CleanupInvalidCorpses", ::D2Game::PLAYER::PlayerModes::d2lua_ov_PLRMODES_CleanupInvalidCorpses, 2, "npw", "SGAMEDATA|D2UnitStrc"),
