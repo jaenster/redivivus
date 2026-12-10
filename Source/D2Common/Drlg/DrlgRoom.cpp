@@ -165,6 +165,27 @@ void __fastcall DRLGWARP_UpdateWarpRoomExDeselect(D2RoomExStrc * pRoomEx, eD2Lev
     }
 }
 
+// The seed roll of SEED_RollLimitedRandomNumber, written with the high word read first.
+// codegen-chosen: this operand order decides the spawn point walk's registers below
+static D2_FORCEINLINE uint32_t DRLGSPAWN_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
+    if (nMax <= 0) {
+      return 0;
+    }
+
+    const uint32_t nHigh = pSeed->nSeedHigh;
+    if ((nMax - 1) & nMax) {
+      const uint64_t lSeed = nHigh + 0x6AC690C5ull * (uint32_t)pSeed->nSeedLow;
+      pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
+      pSeed->nSeedLow = (uint32_t)lSeed;
+      return (uint32_t)lSeed % nMax;
+    }
+
+    const uint64_t lSeed = nHigh + 0x6AC690C5ull * (uint32_t)pSeed->nSeedLow;
+    pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
+    pSeed->nSeedLow = (uint32_t)lSeed;
+    return (uint32_t)lSeed & (nMax - 1);
+}
+
 // Picks a random spawn point from the level's preset unit array.
 // Counts entries matching the given type (or its group via gaSpawnPointGroupTable),
 // rolls a seeded random index, then outputs the X/Y coordinates.
@@ -213,7 +234,7 @@ D2RoomExStrc * __thiscall DRLGSPAWN_GetRandomPresetSpawnPoint(D2DrlgLevelStrc * 
 
     int nSelected;
     if (nMatchingCount) {
-      nSelected = D2_SeedRollLimited(&pLevel->sSeed, nMatchingCount) + 1;
+      nSelected = DRLGSPAWN_RollSeedLimited(&pLevel->sSeed, nMatchingCount) + 1;
     } else {
       nSelected = 0;
     }
