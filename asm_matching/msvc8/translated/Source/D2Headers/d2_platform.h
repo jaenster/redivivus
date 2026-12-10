@@ -887,6 +887,13 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #define D2_VC8_OPTIMIZE_END
 #endif
 
+// An 8-byte aligned local: VC8 realigns the frame (and esp, -8) and addresses the frame through ESP.
+#if defined(_MSC_VER)
+#define D2_ALIGN8 __declspec(align(8))
+#else
+#define D2_ALIGN8 __attribute__((aligned(8)))
+#endif
+
 // D2_FORCEINLINE for a function other modules call through its export: VC8 expands it at every site
 // in its own file and still emits the out-of-line copy the export needs. Elsewhere a plain function,
 // for the same reason as D2_INLINE.
