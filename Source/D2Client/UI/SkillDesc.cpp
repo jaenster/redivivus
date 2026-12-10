@@ -404,47 +404,43 @@ int __stdcall SKILLDESC_AccumulateAuraBonusDmg(D2UnitStrc * pUnit, int * pnMinDm
     return 1;
 }
 
+// codegen-chosen: a forced-inline twin of SKILLDESC_ElemTypeToColorIndex, which SKILLDESC_CalcSkillElemDamage expands
+static D2_FORCEINLINE uint32_t SKILLDESC_ElemTypeToColorIndexInline(int nElemType) {
+    switch (nElemType) {
+      case ELEMENTAL_FIRE:
+        return 1;
+      case ELEMENTAL_LIGHTNING:
+        return 9;
+      case ELEMENTAL_MAGIC:
+      case ELEMENTAL_COLD:
+        return 3;
+      case ELEMENTAL_POISON:
+        return 2;
+    }
+    return 0;
+}
+
 // 1.14d mac: 000e879f
 static void __stdcall SKILLDESC_CalcSkillElemDamage(D2UnitStrc * pUnit, int * pnMinDmgAcc, int * pnMaxDmgAcc, int32_t * pdwColorIdx, D2SkillsTxt * pSkillDescTxt, int32_t nSkillLevel) {
-    int32_t nMinDmgRaw;
-    int nMaxDmg;
     int nMinDmg;
+    int nMaxDmg;
     if (pSkillDescTxt->EType == ELEMENTAL_POISON) {
-      int32_t nSynergyMul;
-      nSynergyMul = D2Common::Skills::SKILLS_GetElementalLength(pUnit, (int)pSkillDescTxt->skill, nSkillLevel, 1);
+      // codegen-chosen: the raw minimum is stored through a reference to the minimum, as the original reuses its slot
+      int& nMinDmgRaw = nMinDmg;
+      const int32_t nSynergyMul = D2Common::Skills::SKILLS_GetElementalLength(pUnit, (int)pSkillDescTxt->skill, nSkillLevel, 1);
       *pdwColorIdx = 2;
       nMinDmgRaw = D2Common::Skills::SERVER_MinDamage(pUnit, (int)pSkillDescTxt->skill, nSkillLevel, 1);
-      nMinDmg = nSynergyMul * nMinDmgRaw;
-      nMinDmgRaw = D2Common::Skills::SERVER_MaxDamage(pUnit, (int)pSkillDescTxt->skill, nSkillLevel, 1);
-      nMaxDmg = nMinDmgRaw * nSynergyMul;
+      nMinDmg = nSynergyMul * nMinDmgRaw >> 8;
+      nMaxDmg = D2Common::Skills::SERVER_MaxDamage(pUnit, (int)pSkillDescTxt->skill, nSkillLevel, 1) * nSynergyMul >> 8;
     } else {
-      nMinDmg = D2Common::Skills::SERVER_MinDamage(pUnit, (int)pSkillDescTxt->skill, nSkillLevel, 1);
-      nMaxDmg = D2Common::Skills::SERVER_MaxDamage(pUnit, (int)pSkillDescTxt->skill, nSkillLevel, 1);
+      nMinDmg = D2Common::Skills::SERVER_MinDamage(pUnit, (int)pSkillDescTxt->skill, nSkillLevel, 1) >> 8;
+      nMaxDmg = D2Common::Skills::SERVER_MaxDamage(pUnit, (int)pSkillDescTxt->skill, nSkillLevel, 1) >> 8;
     }
 
-    nMinDmg >>= 8;
-    nMaxDmg >>= 8;
     if (pdwColorIdx) {
-      switch (pSkillDescTxt->EType) {
-        case ELEMENTAL_FIRE:
-          *pdwColorIdx = 1;
-        *pnMinDmgAcc += nMinDmg;
-        *pnMaxDmgAcc += nMaxDmg;
-        return;
-        case ELEMENTAL_LIGHTNING:
-          *pdwColorIdx = 9;
-        *pnMinDmgAcc += nMinDmg;
-        *pnMaxDmgAcc += nMaxDmg;
-        return;
-        case ELEMENTAL_MAGIC:
-
-        case ELEMENTAL_COLD:
-          *pdwColorIdx = 3;
-        *pnMinDmgAcc += nMinDmg;
-        *pnMaxDmgAcc += nMaxDmg;
-        return;
-        case ELEMENTAL_POISON:
-          *pdwColorIdx = 2;
+      const uint32_t nColorIdx = SKILLDESC_ElemTypeToColorIndexInline(pSkillDescTxt->EType);
+      if (nColorIdx) {
+        *pdwColorIdx = nColorIdx;
       }
     }
 
