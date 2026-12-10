@@ -255,8 +255,8 @@ D2BitStreamWriterStrc * __thiscall LINKEDLIST_InsertAfter(D2BitStreamWriterStrc 
     return pList;
 }
 
-int32_t __fastcall BITBUFFER_GetRemainingBits(int * pBitStream) {
-    return pBitStream[2] - *pBitStream;
+int32_t __fastcall BITBUFFER_GetRemainingBits(D2BitStreamWriterStrc * pBitStream) {
+    return (int32_t)(pBitStream->pOutPtr - pBitStream->pOutStart);
 }
 
 void __thiscall BITSTREAM_WriteBits(D2BitStreamWriterStrc * pBitStream, int32_t nBitsValue, int32_t nBitCount) {
@@ -3968,7 +3968,7 @@ int __thiscall COMPRESS_EncodeBuffer(D2CompressEncoderStrc * pHuffCtx, D2BitStre
 
     BITSTREAM_WriteLiteralByte(pHuffCtx, pBitStream, 0x100);
     BITSTREAM_Flush(pBitStream);
-    return BITBUFFER_GetRemainingBits((int*)pBitStream);
+    return BITBUFFER_GetRemainingBits(pBitStream);
 }
 
 D2CompressEncoderStrc * __fastcall HUFFMAN_Constructor(D2CompressEncoderStrc * pEncoder) {

@@ -1033,7 +1033,7 @@ void GenAscTabs(TDcmpStruct * pState) {
 
       pHuffCodeWidthEntry--;
       nSymbolIndex--;
-    } while (gaCRT_PKWareLitLenBitsTableC + 0xff < (unsigned char*)pHuffCodeWidthEntry);
+    } while (pHuffCodeWidthEntry >= gaCRT_PKWareHuffCodeWidths);
 }
 
 void lmemcpy(uint32_t * pDst, uint32_t * pSrc, uint32_t nSize) {

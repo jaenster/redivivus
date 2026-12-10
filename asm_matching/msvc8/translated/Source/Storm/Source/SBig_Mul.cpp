@@ -49,7 +49,7 @@ struct SBigMulCount {
     uint32_t n;
 };
 
-struct SBigMulDigits {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct SBigMulDigits {
     uint32_t nCapacity;
     SBigMulCount tCount;
     uint32_t * pData;
@@ -88,7 +88,7 @@ struct SBigMulDigits {
         }
         tCount.n = nIndex + 1;
     }
-};
+}; __pragma(pack(pop)) D2_PACKED_END
 
 struct SBigMulNum {
     SBigMulDigits tDigits;
@@ -124,6 +124,10 @@ struct SBigMulStack {
         return bRequired ? Alloc() : tOrig;
     }
 };
+
+// the digit array is packed so that a 64-bit target adds no tail padding before the start offset
+static_assert(sizeof(SBigMulNum) == sizeof(BigBuffer) && offsetof(SBigMulNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigMulNum is a view of BigBuffer");
+static_assert(sizeof(SBigMulStack) == sizeof(BigStack) && offsetof(SBigMulStack, nUsed) == offsetof(BigStack, nUsed), "SBigMulStack is a view of BigStack");
 
 // SBIG_BigBuffer_GetWord lives in this file with Mul: VC8 compiles it first and, knowing its body,
 // leaves the registers it does not touch live across Mul's call (an unused thiscall slot is not

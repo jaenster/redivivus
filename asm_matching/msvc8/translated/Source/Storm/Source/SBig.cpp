@@ -8,6 +8,7 @@
 static_assert(sizeof(void*) != 4 || sizeof(BigData) == 0x168, "SMemAlloc(sizeof(BigData)): the 32-bit layout must be the 0x168 bytes 1.14d allocates");
 static_assert(sizeof(void*) != 4 || sizeof(BigBuffer) == 0x14, "eh vector iterator sizeof(BigBuffer): the 32-bit layout must be the 0x14-byte element 1.14d steps by");
 static_assert(sizeof(void*) != 4 || offsetof(TSGrowableArray_Ui, pData) == 8, "TSFixedArray and TSGrowableArray share the {alloc, count, data} header");
+static_assert(offsetof(TSGrowableArray_Ui, pData) == offsetof(BigBuffer, pData) && offsetof(TSGrowableArray_Ui, nGrowStep) == offsetof(BigBuffer, nGrowStep), "BigBuffer begins with its digit array on every target");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
@@ -759,12 +760,12 @@ void __fastcall Unreferenced_00421840(TSGrowableArray_Ui * pArray) {
     SMem::SMemFree(pArray->pData, s__E_00708880, -2, 0);
 }
 
-uint32_t * __fastcall Unreferenced_00421860(uint32_t * pData) {
-    *pData = 0;
-    pData[1] = 0;
-    pData[2] = 0;
-    pData[3] = 0;
-    return pData;
+TSGrowableArray_Ui * __fastcall Unreferenced_00421860(TSGrowableArray_Ui * pArray) {
+    pArray->nCapacity = 0;
+    pArray->nLen = 0;
+    pArray->pData = nullptr;
+    pArray->nGrowStep = 0;
+    return pArray;
 }
 
 // @was SBIG_ArrayDwordCopyAssign (pass 6, 2026.08.28)
@@ -919,14 +920,14 @@ void __fastcall TSBaseArray_UcAlt_Copy(TSGrowableArray_Uc * pArray, int, uint32_
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method CONFIRMED. Same structure as TSGrowableArray_Uc_Reserve 00421630, dword elements.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-void __fastcall TSGrowableArray_Ui_Reserve(uint32_t * pArray, int, uint32_t nAdditional, int32_t bAlignToGranularity) {
-    nAdditional = nAdditional + pArray[1];
-    if (nAdditional <= *pArray) {
+void __fastcall TSGrowableArray_Ui_Reserve(TSGrowableArray_Ui * pArray, int, uint32_t nAdditional, int32_t bAlignToGranularity) {
+    nAdditional = nAdditional + pArray->nLen;
+    if (nAdditional <= pArray->nCapacity) {
       return;
     }
     if (bAlignToGranularity) {
       uint32_t nGranularity;
-      nGranularity = pArray[3];
+      nGranularity = pArray->nGrowStep;
       if (!nGranularity) {
         nGranularity = ((TSGrowableArray<uint32_t>*)pArray)->CalcChunkSize(nAdditional);
       }
@@ -963,19 +964,19 @@ void __fastcall TSGrowableArray_UcAlt_Reserve(TSGrowableArray_Uc * pArray, int, 
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method CONFIRMED, and verified by hand this pass. Body is 'if (this != &src) Copy(src.m_count, src.m_data); this->m_chunk = src.m_chunk; return this'. The trailing chunk-field copy after the element copy is present ONLY in the oracle's .__as__ @100395e0 and is what identifies operator= rather than a plain copy helper. Its call to 004215c0 is also what establishes that function as TSBaseArray::Copy.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-void * __fastcall TSGrowableArray_Ui_Assign(uint32_t * pDest, int, TSGrowableArray_Ui * pSource) {
-    if ((TSGrowableArray_Ui*)pDest != pSource) {
-      vc8_thiscall(TSBaseArray_Ui_Copy)((TSGrowableArray_Ui*)pDest, pSource->nLen, pSource->pData);
+void * __fastcall TSGrowableArray_Ui_Assign(TSGrowableArray_Ui * pDest, int, TSGrowableArray_Ui * pSource) {
+    if (pDest != pSource) {
+      vc8_thiscall(TSBaseArray_Ui_Copy)(pDest, pSource->nLen, pSource->pData);
     }
 
-    pDest[3] = pSource->nGrowStep;
+    pDest->nGrowStep = pSource->nGrowStep;
     return pDest;
 }
 
 // The digit array and BigBuffer as ToBinaryAppend reads them, and the byte array it appends to,
 // with the containers' members inline.
 // codegen-chosen: view structs with nested Count members and an inline New
-struct SBigBinDigits {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct SBigBinDigits {
     uint32_t nCapacity;
     uint32_t nCount;
     uint32_t * pData;
@@ -984,7 +985,7 @@ struct SBigBinDigits {
     uint32_t Count() const {
         return nCount;
     }
-};
+}; __pragma(pack(pop)) D2_PACKED_END
 
 struct SBigBinNum {
     SBigBinDigits tDigits;
@@ -998,6 +999,8 @@ struct SBigBinNum {
         return nIndex < tDigits.Count() ? tDigits.pData[nIndex] : 0;
     }
 };
+// the digit array is packed so that a 64-bit target adds no tail padding before the start offset
+static_assert(sizeof(SBigBinNum) == sizeof(BigBuffer) && offsetof(SBigBinNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigBinNum is a view of BigBuffer");
 
 struct SBigBinBytes {
     uint32_t nCapacity;
@@ -1278,13 +1281,13 @@ void __fastcall SBIG_TrimLeadingZeros(BigBuffer * pDwordArray) {
     }
 }
 
-void * __fastcall SBIG_CopyAssign(uint32_t * pDest, int, BigBuffer * pSource) {
-    if ((BigBuffer*)pDest != pSource) {
+void * __fastcall SBIG_CopyAssign(BigBuffer * pDest, int, BigBuffer * pSource) {
+    if (pDest != pSource) {
       vc8_thiscall(TSBaseArray_Ui_Copy)((TSGrowableArray_Ui*)pDest, pSource->nCount, pSource->pData);
     }
 
-    pDest[3] = pSource->nGrowStep;
-    pDest[4] = pSource->nStartWord;
+    pDest->nGrowStep = pSource->nGrowStep;
+    pDest->nStartWord = pSource->nStartWord;
     return pDest;
 }
 
@@ -1799,7 +1802,7 @@ struct SBigSubCount {
     uint32_t n;
 };
 
-struct SBigSubDigits {
+D2_PACKED_BEGIN __pragma(pack(push, 1)) struct SBigSubDigits {
     uint32_t nCapacity;
     SBigSubCount tCount;
     uint32_t * pData;
@@ -1841,7 +1844,7 @@ struct SBigSubDigits {
         }
         tCount.n = nIndex + 1;
     }
-};
+}; __pragma(pack(pop)) D2_PACKED_END
 
 struct SBigSubNum {
     SBigSubDigits tDigits;
@@ -1862,6 +1865,9 @@ struct SBigSubNum {
         tDigits.SetCount(nStart + nCount);
     }
 };
+
+// the digit array is packed so that a 64-bit target adds no tail padding before the start offset
+static_assert(sizeof(SBigSubNum) == sizeof(BigBuffer) && offsetof(SBigSubNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigSubNum is a view of BigBuffer");
 
 // The low limb of a borrow accumulator, the remaining high part sign-extended.
 static inline uint32_t SBigSubLowPart(uint64_t & nBorrow) {

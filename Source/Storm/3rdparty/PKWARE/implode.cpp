@@ -776,7 +776,7 @@ uint32_t implode(pfnPkwareRead pfnRead, pfnPkwareWrite pfnWrite, TCmpStruct * pW
               *psCodeTable = *pDistCodeEntry * 2;
               psCodeTable++;
               pDistCodeEntry = pNextDistCodeEntry;
-            } while (pNextDistCodeEntry < (short*)s_PKWARE_Data_Compression_Library_f_0074be60);
+            } while (pNextDistCodeEntry < gaPKWARE_DistCodeTable + _countof(gaPKWARE_DistCodeTable));
           } else {
             sCodeValue = 0;
             nCodeIndex = 0;
@@ -969,11 +969,11 @@ int FindRep(TCmpStruct * pCmpState, uint8_t * pbSrcPos) {
     int nBestLen = 1;
     uint32_t nHashIdx = (uint32_t)pCmpState->phash_to_index[(uint32_t)pbSrcPos[1] * 5 + (uint32_t)*pbSrcPos * 4];
     uint16_t* pChainLinkEntry = pCmpState->phash_offs + nHashIdx;
-    if ((uintptr_t)*pChainLinkEntry < (uintptr_t)(pbSrcPos + (-(intptr_t)pCmpState - pCmpState->dsize_bytes - 0x27cb))) {
+    if ((uintptr_t)*pChainLinkEntry < (uintptr_t)(pbSrcPos - pCmpState->work_buff - pCmpState->dsize_bytes + 1)) {
       do {
         pChainLinkEntry++;
         nHashIdx++;
-      } while ((uintptr_t)*pChainLinkEntry < (uintptr_t)(pbSrcPos + (-(intptr_t)pCmpState - pCmpState->dsize_bytes - 0x27cb)));
+      } while ((uintptr_t)*pChainLinkEntry < (uintptr_t)(pbSrcPos - pCmpState->work_buff - pCmpState->dsize_bytes + 1));
 
       pCmpState->phash_to_index[(uint32_t)pbSrcPos[1] * 5 + (uint32_t)*pbSrcPos * 4] = (uint16_t)nHashIdx;
     }
@@ -1226,7 +1226,7 @@ void SortBuffer(TCmpStruct * pCmp, uint8_t * pbStart, uint8_t * pbEnd) {
     short int wScanPos;
     uint16_t* pCountTableCursor = pCmp->phash_to_index;
     uint16_t nCumulativeCount = 0;
-    uint32_t nClearDwordCount = (uint32_t)((intptr_t)pCmp + (0x1fcb - (intptr_t)pCountTableCursor)) >> 2;
+    uint32_t nClearDwordCount = (uint32_t)((intptr_t)&pCmp->phash_to_index_end + (3 - (intptr_t)pCountTableCursor)) >> 2;
     uint16_t* puVar1 = pCountTableCursor;
     if (nClearDwordCount <= 1) {
       nClearDwordCount = 1;
@@ -1260,7 +1260,7 @@ void SortBuffer(TCmpStruct * pCmp, uint8_t * pbStart, uint8_t * pbEnd) {
       pbScan--;
       nSlotIndex = pCmp->phash_to_index[(uint32_t)*pbNext * 5 + (uint32_t)bCurByte * 4] - 1;
       pCmp->phash_to_index[(uint32_t)*pbNext * 5 + (uint32_t)bCurByte * 4] = nSlotIndex;
-      pCmp->phash_offs[nSlotIndex] = wScanPos - (short int)(uintptr_t)pCmp + 0xd834;
+      pCmp->phash_offs[nSlotIndex] = wScanPos - (short int)(uintptr_t)pCmp->work_buff;
     } while (pbStart <= pbScan);
 }
 
