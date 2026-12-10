@@ -69,12 +69,9 @@ namespace Fog::Debug { constexpr auto d2lua_ov_CleanupDebugSymbols = &CleanupDeb
 #if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_DEBUG_SetCurrentProcessHandle = &DEBUG_SetCurrentProcessHandle; static int d2lua_ovid_DEBUG_SetCurrentProcessHandle = -1; }
 #endif
-namespace Fog::Debug { constexpr auto d2lua_ov_ZeroStruct36Bytes = &ZeroStruct36Bytes; static int d2lua_ovid_ZeroStruct36Bytes = -1; }
 namespace Fog::Debug { constexpr auto d2lua_ov_ZeroStruct16Bytes = &ZeroStruct16Bytes; static int d2lua_ovid_ZeroStruct16Bytes = -1; }
 namespace Fog::Debug { constexpr auto d2lua_ov_ZeroStruct16BytesDuplicate = &ZeroStruct16BytesDuplicate; static int d2lua_ovid_ZeroStruct16BytesDuplicate = -1; }
-namespace Fog::Debug { constexpr auto d2lua_ov_SKILLSTXT_ZeroOutFields = &SKILLSTXT_ZeroOutFields; static int d2lua_ovid_SKILLSTXT_ZeroOutFields = -1; }
 namespace Fog::Debug { constexpr auto d2lua_ov_CompareUintDescending = &CompareUintDescending; static int d2lua_ovid_CompareUintDescending = -1; }
-namespace Fog::Debug { constexpr auto d2lua_ov_Unreferenced_00402c30 = &Unreferenced_00402c30; static int d2lua_ovid_Unreferenced_00402c30 = -1; }
 namespace Fog::Debug { constexpr auto d2lua_ov_FormatModuleDebugString = &FormatModuleDebugString; static int d2lua_ovid_FormatModuleDebugString = -1; }
 namespace Fog::Debug { constexpr auto d2lua_ov_FormatAddressDebugString = &FormatAddressDebugString; static int d2lua_ovid_FormatAddressDebugString = -1; }
 #if defined(_WIN32)
@@ -262,12 +259,9 @@ D2LUA_OV_CHECK("Fog.Debug.CleanupDebugSymbols", ::Fog::Debug::d2lua_ov_CleanupDe
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.DEBUG_SetCurrentProcessHandle", ::Fog::Debug::d2lua_ov_DEBUG_SetCurrentProcessHandle, "vp");
 #endif
-D2LUA_OV_CHECK("Fog.Debug.ZeroStruct36Bytes", ::Fog::Debug::d2lua_ov_ZeroStruct36Bytes, "pp");
 D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_ZeroStruct16Bytes, "vp");
 D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_ZeroStruct16BytesDuplicate, "vp");
-D2LUA_OV_CHECK("Fog.Debug.SKILLSTXT_ZeroOutFields", ::Fog::Debug::d2lua_ov_SKILLSTXT_ZeroOutFields, "pp");
 D2LUA_OV_CHECK("Fog.Debug.CompareUintDescending", ::Fog::Debug::d2lua_ov_CompareUintDescending, "npp");
-D2LUA_OV_CHECK("Fog.Debug.Unreferenced_00402c30", ::Fog::Debug::d2lua_ov_Unreferenced_00402c30, "bpp");
 D2LUA_OV_CHECK("Fog.Debug.FormatModuleDebugString", ::Fog::Debug::d2lua_ov_FormatModuleDebugString, "vpp");
 D2LUA_OV_CHECK("Fog.Debug.FormatAddressDebugString", ::Fog::Debug::d2lua_ov_FormatAddressDebugString, "vppp");
 #if defined(_WIN32)
@@ -456,12 +450,9 @@ static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
     D2LUA_OV(::Fog::Debug::d2lua_ovid_DEBUG_SetCurrentProcessHandle, "Fog.Debug.DEBUG_SetCurrentProcessHandle", ::Fog::Debug::d2lua_ov_DEBUG_SetCurrentProcessHandle, 6, "vp", "HANDLE"),
 #endif
-    D2LUA_OV(::Fog::Debug::d2lua_ovid_ZeroStruct36Bytes, "Fog.Debug.ZeroStruct36Bytes", ::Fog::Debug::d2lua_ov_ZeroStruct36Bytes, 6, "pp", "uint32_t|uint32_t"),
     D2LUA_OV(::Fog::Debug::d2lua_ovid_ZeroStruct16Bytes, "Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_ZeroStruct16Bytes, 6, "vp", "void"),
     D2LUA_OV(::Fog::Debug::d2lua_ovid_ZeroStruct16BytesDuplicate, "Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_ZeroStruct16BytesDuplicate, 6, "vp", "void"),
-    D2LUA_OV(::Fog::Debug::d2lua_ovid_SKILLSTXT_ZeroOutFields, "Fog.Debug.SKILLSTXT_ZeroOutFields", ::Fog::Debug::d2lua_ov_SKILLSTXT_ZeroOutFields, 6, "pp", "D2SkillsTxt|D2SkillsTxt"),
     D2LUA_OV(::Fog::Debug::d2lua_ovid_CompareUintDescending, "Fog.Debug.CompareUintDescending", ::Fog::Debug::d2lua_ov_CompareUintDescending, 6, "npp", "LPCVOID|LPCVOID"),
-    D2LUA_OV(::Fog::Debug::d2lua_ovid_Unreferenced_00402c30, "Fog.Debug.Unreferenced_00402c30", ::Fog::Debug::d2lua_ov_Unreferenced_00402c30, 6, "bpp", "D2FogDebugModuleEntryStrc|D2FogDebugModuleTableStrc"),
     D2LUA_OV(::Fog::Debug::d2lua_ovid_FormatModuleDebugString, "Fog.Debug.FormatModuleDebugString", ::Fog::Debug::d2lua_ov_FormatModuleDebugString, 6, "vpp", "char|D2FogDebugModuleEntryStrc"),
     D2LUA_OV(::Fog::Debug::d2lua_ovid_FormatAddressDebugString, "Fog.Debug.FormatAddressDebugString", ::Fog::Debug::d2lua_ov_FormatAddressDebugString, 6, "vppp", "D2CrashFrameStrc|D2FogAddressInfoStrc|char"),
 #if defined(_WIN32)
