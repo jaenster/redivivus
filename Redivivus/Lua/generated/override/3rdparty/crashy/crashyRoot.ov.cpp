@@ -527,7 +527,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_IsValidNtHeaders, "Fog.Engine.Application.DEBUG_IsValidNtHeaders", ::Fog::Engine::Application::d2lua_ov_DEBUG_IsValidNtHeaders, 6, "bp", "IMAGE_NT_HEADERS32"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_ParsePEDebugDirectory, "Fog.Engine.Application.DEBUG_ParsePEDebugDirectory", ::Fog::Engine::Application::d2lua_ov_DEBUG_ParsePEDebugDirectory, 6, "bppp", "uint32_t|int|short"),
+    D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_ParsePEDebugDirectory, "Fog.Engine.Application.DEBUG_ParsePEDebugDirectory", ::Fog::Engine::Application::d2lua_ov_DEBUG_ParsePEDebugDirectory, 6, "bppp", "short|int|uint32_t"),
 #endif
     D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_IsValidDebugDirectorySize, "Fog.Engine.Application.DEBUG_IsValidDebugDirectorySize", ::Fog::Engine::Application::d2lua_ov_DEBUG_IsValidDebugDirectorySize, 6, "bn", ""),
 #if defined(_WIN32)

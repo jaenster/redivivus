@@ -14629,7 +14629,7 @@ export interface NS_Fog_Engine_Application<T extends Tier> {
     readonly "DEBUG_ParseDebugInfoFromMemory": EngineFunction<(this: void, nDataSize: number, pDebugData: P<T, "uint32_t"> | undefined, pModuleInfoOut: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
     readonly "DEBUG_ParseModuleHeaders": EngineFunction<(this: void, ppModuleBase: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pModuleBase: P<T, "short"> | undefined) => number>;
     readonly "DEBUG_ParseNB01DebugInfo": EngineFunction<(this: void, pDebugRecord: P<T, "CV_INFO_PDB20"> | undefined, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
-    readonly "DEBUG_ParsePEDebugDirectory": EngineFunction<(this: void, pnSize: P<T, "uint32_t"> | undefined, pnRVA: P<T, "int"> | undefined, pOptHeader: P<T, "short"> | undefined) => boolean>;
+    readonly "DEBUG_ParsePEDebugDirectory": EngineFunction<(this: void, pOptHeader: P<T, "short"> | undefined, pnRVA: P<T, "int"> | undefined, pnSize: P<T, "uint32_t"> | undefined) => boolean>;
     readonly "DEBUG_ParseRSDSDebugInfo": EngineFunction<(this: void, pDebugRecord: P<T, "CV_INFO_PDB70"> | undefined, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => number>;
     readonly "DEBUG_SetNB10Signature": EngineFunction<(this: void, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pDebugRecord: P<T, "CV_INFO_PDB20"> | undefined) => void>;
     readonly "DEBUG_SetRSDSSignature": EngineFunction<(this: void, pModuleInfo: P<T, "D2FogDebugModuleEntryStrc"> | undefined, pDebugRecord: P<T, "CV_INFO_PDB70"> | undefined) => void>;
