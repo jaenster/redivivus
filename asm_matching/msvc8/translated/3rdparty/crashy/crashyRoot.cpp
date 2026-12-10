@@ -2553,6 +2553,7 @@ static uint8_t __stdcall DEBUG_ParseDebugDataDirectory(uint32_t nCount, uint8_t 
     return 0;
 }
 
+#if defined(_WIN32)
 // codegen-chosen: forced-inline twins of DEBUG_IsValidDosHeader and DEBUG_IsValidNtHeaders, which the
 // original expands into DEBUG_ParseModuleHeaders with a return block of its own after each
 static __forceinline bool DEBUG_IsValidDosHeaderInline(IMAGE_DOS_HEADER * pDosHeader) {
@@ -2582,6 +2583,7 @@ static __forceinline bool DEBUG_IsValidNtHeadersInline(IMAGE_NT_HEADERS32 * pNtH
     }
     return true;
 }
+#endif
 
 #if defined(_WIN32)
 static uint8_t __stdcall DEBUG_ParseModuleHeaders(D2FogDebugModuleEntryStrc * ppModuleBase, short * pModuleBase) {
