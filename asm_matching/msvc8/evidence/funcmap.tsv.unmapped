@@ -39,6 +39,7 @@ Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_ReadBitsInline	48 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_ReadSignedBits	10 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_AlignBitStateToByte	11 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_SkipBits	16 insns
+Source/D2CMP/Src/SpriteCache	D2CMP::SRC::SpriteCache::SPRITECACHE_BuildFlatPath	17 insns
 Source/D2CMP/Src/SpriteCache	D2CMP::SRC::SpriteCache::SPRITECACHE_ShouldLoadConverted	32 insns
 Source/D2CMP/Src/Tilecmp	D2PaletteEntryStrc::operator?B	2 insns
 Source/D2CMP/Src/Tilecmp	D2CMP::SRC::Tilecmp::TILECMP_FixupMinimalPointers_HaltTail	12 insns
@@ -1691,11 +1692,15 @@ Source/D2Launch/Src/MainMenus	abs	8 insns
 Source/D2Launch/Src/MainMenus	D2Launch::MainMenus::FORMS_CreateAnyFormFromListInline	20 insns
 Source/D2Multi/OOGUtilities	strchr	4 insns
 Source/D2Multi/OOGUtilities	D2Multi::OOGUtilities::OOGUTIL_IsGameListDoubleClick	13 insns
+Source/D2Multi/Src/ChatDlg	D2Multi::ChatDlg::ChatDlgWideChar::ChatDlgWideChar	3 insns
 Source/D2Multi/Src/ChatDlg	D2Multi::ChatDlg::CHATDLG_PrintChatText	8 insns
 Source/D2Multi/Src/ChatDlg	D2Multi::OOGUtilities::OOGUTIL_IsChannelListDoubleClick	13 insns
+Source/D2Multi/Src/ChatDlg	D2Multi::ChatDlg::OOGUTIL_FindReplyMessage	46 insns
 Source/D2Multi/Src/ChatDlg	U_FILETIME::$d2_bits_as::operator?	3 insns
 Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetUserSortRank	16 insns
 Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetAccountName	10 insns
+Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetStatusRank	17 insns
+Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetTitleTier	28 insns
 Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_SkipCharacterName	10 insns
 Source/D2Net/Src/Server	D2Net::Game::Server::NET_D2GS_NextPacketString	4 insns
 Source/D2Sound/D2SoundUntil	D2Sound::Src::D2SoundSmp::SOUNDSMP_SqrtF	8 insns

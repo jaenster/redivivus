@@ -1654,7 +1654,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0043dc50	0043dcd7	D2Multi::ChatDlg::LAUNCHER_AllocCharSelectComponent	Source/D2Multi/Src/ChatDlg	sourcemap	41	41	0	1.000	MATCH	4 refs unverified	135	0
 0043dce0	0043dcfc	D2Multi::ChatDlg::Unreferenced_0043dce0	Source/D2Multi/Src/ChatDlg	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	28	0
 0043dd00	0043ddc4	D2Multi::ChatDlg::LAUNCHER_GetDifficultyNameStringId	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH		168	0
-0043ddd0	0043e124	D2Multi::ChatDlg::UIMENU_CantTestItBeacuseItCrash	Source/D2Multi/Src/ChatDlg	sourcemap	238	233	0	0.786	OUR-5		679	100
+0043ddd0	0043e124	D2Multi::ChatDlg::UIMENU_CantTestItBeacuseItCrash	Source/D2Multi/Src/ChatDlg	sourcemap	238	238	0	0.996	MATCH	49 refs unverified	852	0
 0043e130	0043e171	D2Multi::ChatDlg::CHATDLG_DestroyLobbyChatForms	Source/D2Multi/Src/ChatDlg	sourcemap	17	17	0	1.000	MATCH	5 refs unverified	65	0
 0043e180	0043e19e	D2Multi::ChatDlg::CHATDLG_UnixTimeToFileTime	Source/D2Multi/Src/ChatDlg	exact	11	11	0	1.000	MATCH		30	0
 0043e1a0	0043e22c	D2Multi::ChatDlg::CHATDLG_AddMultiLineText	Source/D2Multi/Src/ChatDlg	sourcemap	56	56	0	0.964	MATCH	2 refs unverified	140	0
@@ -1757,10 +1757,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00441a90	00441b6f	D2Multi::OOGUtilities::OOGMENU_RestoreMCPConnection	Source/D2Multi/Src/ChatDlg	sourcemap	60	60	0	1.000	MATCH	7 refs unverified	223	0
 00441b70	00442141	D2Multi::ChatDlg::CHATDLG_RunChatLobbyScreen	Source/D2Multi/Src/ChatDlg	sourcemap	376	376	0	0.995	MATCH	89 refs unverified	1486	0
 00442150	00442178	D2Multi::OOGUtilities::fAPPMODE_multiplayer_ReturnAppMode_Caller	Source/D2Multi/Src/ChatDlg	sourcemap	12	12	0	1.000	MATCH	2 refs unverified	40	0
-00442180	00442346	D2Multi::ChatDlg::OOGUTIL_HandleReplyCommand	Source/D2Multi/Src/ChatDlg	sourcemap	150	160	0	0.484	OUR+10		227	56
+00442180	00442346	D2Multi::ChatDlg::OOGUTIL_HandleReplyCommand	Source/D2Multi/Src/ChatDlg	sourcemap	150	150	0	1.000	MATCH	5 refs unverified	451	0
 00442350	0044236e	D2Multi::ChatDlg::CHATDLG_OnPressLadderClassicHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	30	0
 00442370	004423a9	D2Multi::CHATDLG_DestroyFormsAndOpenChannelDialog	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
-004423b0	0044280e	D2Multi::ChatDlg::OOGUTIL_HandleChatCommands	Source/D2Multi/Src/ChatDlg	sourcemap	373	361	0	0.853	OUR-12		947	85
+004423b0	0044280e	D2Multi::ChatDlg::OOGUTIL_HandleChatCommands	Source/D2Multi/Src/ChatDlg	sourcemap	373	373	0	1.000	MATCH	3 refs unverified	1118	0
 00442810	004428a9	D2Multi::OOGUtilities::CHAT_SendOutOfGameMessage	Source/D2Multi/Src/ChatDlg	sourcemap	41	41	0	1.000	MATCH	10 refs unverified	153	0
 004428b0	004428c2	D2Multi::OOGUtilities::OOGUTIL_OnPressChatWarningOk	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
 004428d0	0044299f	D2Multi::ChatDlg::OOGUTIL_SendChatMessage	Source/D2Multi/Src/ChatDlg	sourcemap	70	70	0	1.000	MATCH	6 refs unverified	207	0
@@ -1863,7 +1863,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00447a90	00447aa2	D2Multi::ComCallback::CHATDLG_OpenChatCommandsDialogRestoreFocus2	Source/D2Multi/Src/ComCallback	sourcemap	4	4	0	1.000	MATCH		18	0
 00447ab0	00447aff	D2Multi::ComCallback::PrintChannelText	Source/D2Multi/Src/ComCallback	sourcemap	22	22	0	1.000	MATCH		79	0
 00447b00	00447ba1	D2Multi::ComCallback::COMCALLBACK_AppendChatWithUser	Source/D2Multi/Src/ComCallback	sourcemap	40	40	0	1.000	MATCH		161	0
-00447bb0	00447fca	D2Multi::ComCallback::COMCALLBACK_UpdateChannelUserList	Source/D2Multi/Src/ComCallback	sourcemap	308	315	0	0.302	OUR+7		339	523
+00447bb0	00447fca	D2Multi::ComCallback::COMCALLBACK_UpdateChannelUserList	Source/D2Multi/Src/ComCallback	sourcemap	308	308	0	0.987	MATCH	40 refs unverified	1050	0
 00447fd0	0044804a	D2Multi::ComCallback::COMCALLBACK_AddUserToChannelList	Source/D2Multi/Src/ComCallback	sourcemap	45	45	0	1.000	MATCH		122	0
 00448050	004480cb	D2Multi::ComCallback::COMCALLBACK_ClearChannelListView	Source/D2Multi/Src/ComCallback	sourcemap	30	30	0	0.967	MATCH	6 refs unverified	123	0
 004480d0	00448141	D2Multi::ComCallback::COMCALLBACK_HandleChannelJoin	Source/D2Multi/Src/ComCallback	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	110	0
@@ -6727,9 +6727,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005183c0	005183eb	Bnclient::BNGatewayAccess::SkipEOL	Source/Bnclient/BNetGW	sourcemap	19	19	0	1.000	MATCH		43	0
 005183f0	005184b7	Bnclient::BNGatewayAccess::FindSection	Source/Bnclient/BNetGW	sourcemap	84	84	0	0.988	MATCH	1 refs unverified	199	0
 005184c0	00518572	Bnclient::BNGatewayAccess::FindKey	Source/Bnclient/BNetGW	sourcemap	80	80	0	1.000	MATCH		175	0
-00518580	005186c6	Bnclient::BNGatewayAccess::PickClosestZone	Source/Bnclient/BNetGW	sourcemap	123	121	0	0.918	OUR-2		308	1
+00518580	005186c6	Bnclient::BNGatewayAccess::PickClosestZone	Source/Bnclient/BNetGW	sourcemap	123	123	0	1.000	MATCH		326	0
 005186d0	00518850	Bnclient::BNGatewayAccess::Load	Source/Bnclient/BNetGW	sourcemap	126	126	0	0.992	MATCH	1 refs unverified	384	0
-00518850	00518b59	Bnclient::BNGatewayAccess::UpdateGatewaysFromIni	Source/Bnclient/BNetGW	sourcemap	272	264	0	0.563	OUR-8		444	227
+00518850	00518b59	Bnclient::BNGatewayAccess::UpdateGatewaysFromIni	Source/Bnclient/BNetGW	sourcemap	272	272	0	0.996	MATCH	2 refs unverified	774	0
 00518b60	00518b79	Bnclient::BNCLIENT_InitFilestream	Source/Bnclient/BNetGW	sourcemap	13	13	0	1.000	MATCH		25	0
 00518b80	00518b89	Storm::Source::SSignature::SSIG_FreeBigNum_Unref_00518b80	Source/Storm/Source/SSignature	sourcemap	4	4	0	1.000	MATCH		9	0
 00518b90	00518b93	D2Game::Monster::AI::ReturnFirstArgument_Unref_00518b90	Source/D2Game/Monster/Ai/AiThink	sourcemap	2	2	0	1.000	MATCH		3	0
@@ -6866,7 +6866,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0051d7a0	0051d7ee	Bnclient::BnSend::BNNEWS_AllocateNewsEntry	Source/Bnclient/BNNews	sourcemap	34	34	0	1.000	MATCH		78	0
 0051d7f0	0051d807	Bnclient::BnSend::BNNEWS_EnsureCapacity	Source/Bnclient/BNNews	sourcemap	10	10	0	1.000	MATCH		23	0
 0051d810	0051d859	Bnclient::BnSend::BNNEWS_SetNewsEntryCount	Source/Bnclient/BNNews	sourcemap	36	36	0	1.000	MATCH		73	0
-0051d860	0051da2b	Bnclient::BnSend::NET_SID_CLIENT_Incoming0x46	Source/Bnclient/BNNews	sourcemap	141	147	0	0.361	OUR+6		173	85
+0051d860	0051da2b	Bnclient::BnSend::NET_SID_CLIENT_Incoming0x46	Source/Bnclient/BNNews	sourcemap	141	141	0	0.993	MATCH	16 refs unverified	456	0
 0051da30	0051dbed	Bnclient::BnSend::BNNEWS_LoadCachedNews	Source/Bnclient/BNNews	sourcemap	144	144	0	0.993	MATCH	22 refs unverified	441	0
 0051dbf0	0051dc6e	Bnclient::BnSend::NET_SID_CLIENT_Send_0x46_NewsInfo	Source/Bnclient/BnSend	sourcemap	36	36	0	0.972	MATCH	11 refs unverified	126	0
 0051dc70	0051dc7a	Bnclient::BnSend::BNSEND_GetTime32	Source/Bnclient/BnSend	sourcemap	4	4	0	1.000	MATCH		10	0
@@ -8676,7 +8676,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0056a6f0	0056a70e	D2Game::PLAYER::PlayerSave2::PLRSAVE_SetSkillIfNonZero	Source/D2Game/Player/PlayerSave2	sourcemap	13	13	0	1.000	MATCH		30	0
 0056a710	0056a7db	D2Game::PLAYER::PlayerSave2::LoadHardSkills	Source/D2Game/Player/PlayerSave2	sourcemap	82	82	0	1.000	MATCH		203	0
 0056a7e0	0056a82e	D2Game::PLAYER::PlayerSave2::PLRSAVE_LoadItemsFromBuffer	Source/D2Game/Player/PlayerSave2	sourcemap	36	36	0	1.000	MATCH		78	0
-0056a830	0056aa4b	D2Game::PLAYER::PlayerSave2::PLRSAVE_LoadCorpseFromBuffer	Source/D2Game/Player/PlayerSave2	sourcemap	198	198	12	0.939	INSN_MATCH		507	32
+0056a830	0056aa4b	D2Game::PLAYER::PlayerSave2::PLRSAVE_LoadCorpseFromBuffer	Source/D2Game/Player/PlayerSave2	sourcemap	198	198	0	1.000	MATCH		539	0
 0056aa50	0056ac0e	D2Game::PLAYER::PlayerSave2::LoadMerc	Source/D2Game/Player/PlayerSave2	sourcemap	165	165	0	1.000	MATCH		446	0
 0056ac10	0056acda	D2Game::PLAYER::PlayerSave2::LoadMerc2	Source/D2Game/Player/PlayerSave2	sourcemap	87	87	0	1.000	MATCH		202	0
 0056ace0	0056ae49	D2Game::PLAYER::PlayerSave2::CreateItemIronGolemItem	Source/D2Game/Player/PlayerSave2	sourcemap	141	141	0	1.000	MATCH		359	0
@@ -10767,7 +10767,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005ce8e0	005ce9e9	D2Game::SKILLS::SkillPal::Skills_SrvDoFunc_064_Sacrifice	Source/D2Game/Skills/SkillPal	sourcemap	105	105	0	1.000	MATCH	1 refs unverified	265	0
 005ce9f0	005cec48	D2Game::SKILLS::SkillPal::Skills_SrvDoFunc_150_Smite	Source/D2Game/Skills/SkillPal	sourcemap	215	215	0	1.000	MATCH	1 refs unverified	600	0
 005cec50	005cec84	D2Game::SKILLS::SkillPal::SKILLPAL_OnAuraExpire	Source/D2Game/Skills/SkillPal	sourcemap	21	21	0	1.000	MATCH		52	0
-005cec90	005cedb9	D2Game::SKILLS::SkillPal::SKILLPAL_ReducePoisonAndCurseDuration	Source/D2Game/Skills/SkillPal	sourcemap	101	101	38	0.960	INSN_COUNT_MATCH	4 refs differ; 2 refs unverified	280	0
+005cec90	005cedb9	D2Game::SKILLS::SkillPal::SKILLPAL_ReducePoisonAndCurseDuration	Source/D2Game/Skills/SkillPal	sourcemap	101	101	0	1.000	MATCH	2 refs unverified	288	0
 005cedc0	005cf00e	D2Game::SKILLS::SkillPal::SKILLPAL_ApplyAuraStateToTarget	Source/D2Game/Skills/SkillPal	sourcemap	209	209	0	1.000	MATCH	3 refs unverified	587	0
 005cf010	005cf278	D2Game::SKILLS::SkillPal::Skills_SrvDoFunc_065_Prayer	Source/D2Game/Skills/SkillPal	sourcemap	213	213	0	1.000	MATCH	4 refs unverified	616	0
 005cf280	005cf294	D2Game::SKILLS::SkillPal::SKILLPAL_IsUnitOutsideTown	Source/D2Game/Skills/SkillPal	sourcemap	8	8	0	1.000	MATCH		20	0
@@ -11345,7 +11345,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005fe210	005fe272	D2CMP::SRC::SpriteCache::SPRITECACHE_BuildPath	Source/D2CMP/Src/SpriteCache	sourcemap	40	40	0	1.000	MATCH	3 refs unverified	98	0
 005fe280	005fe2ad	D2CMP::SRC::SpriteCache::SetCompressedDataGlobalAndSaveItToRegistry	Source/D2CMP/Src/SpriteCache	sourcemap	12	12	0	1.000	MATCH	2 refs unverified	45	0
 005fe2b0	005fe602	D2CMP::SRC::SpriteCache::SPRITECACHE_FindOrLoad	Source/D2CMP/Src/SpriteCache	sourcemap	169	169	0	1.000	MATCH	3 refs unverified	501	0
-005fe610	005fe98e	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDC6	Source/D2CMP/Src/SpriteCache	sourcemap	191	193	0	0.734	OUR+2	10 table entries differ	439	58
+005fe610	005fe98e	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDC6	Source/D2CMP/Src/SpriteCache	sourcemap	191	191	0	0.995	MATCH	3 refs unverified	575	0
 005fe990	005feb80	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDCC	Source/D2CMP/Src/SpriteCache	sourcemap	167	167	0	0.994	MATCH	8 refs unverified	488	0
 005feb80	005fec43	D2CMP::SRC::SpriteCache::SPRITECACHE_FindFrameBlock	Source/D2CMP/Src/SpriteCache	sourcemap	86	86	0	1.000	MATCH		195	0
 005fec50	005fec8a	D2CMP::SRC::SpriteCache::SPRITECACHE_GetFrameBlock	Source/D2CMP/Src/SpriteCache	sourcemap	23	23	0	1.000	MATCH		58	0
