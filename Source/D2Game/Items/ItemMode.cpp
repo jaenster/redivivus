@@ -4136,7 +4136,12 @@ BOOL __fastcall SERVER_Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
 
     D2UnitStrc* pBodyLocItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, nBodyLoc);
     D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &pBodyLocItem, nBodyLoc);
-    if (!pBodyLocItem || pBodyLocItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
+    // codegen-chosen: the two failure tests share one block through a goto
+    if (!pBodyLocItem) {
+      goto lFailed;
+    }
+    if (pBodyLocItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
+lFailed:
       *pbBadParams = 1;
       return 0;
     }
@@ -4179,29 +4184,30 @@ BOOL __fastcall SERVER_Swap2HandItem(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DW
     }
 
     D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pBodyLocItem);
-    if (!D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pInventory, pItem, nBodyLoc)) {
+    // codegen-chosen: both placements nested, each with its own failure tail
+    if (D2Common::INVENTORY::Inventory::INVENTORY_GetItemAtBodyLoc(pInventory, pItem, nBodyLoc)) {
+      if (D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 3)) {
+        D2Common::ITEMS::Items::SetBodyLoc(pItem, eTargetBodyLoc);
+        D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pItem);
+        ITEMMODE_AddStatsList(pGame, pItem, pUnit, 0);
+        pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
+        D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Equipment);
+        D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_ADDED, 1);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM, 1);
+        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
+        if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0xd12, ".\\ITEMS\\ItemMode.cpp")) {
+          D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_DISABLED, 0);
+        }
+
+        D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
+        ITEMMODE_ValidateWeaponSkills(pUnit);
+        ITEMS_RecalcEquippedItemStates(pGame, pUnit, 0);
+        return 1;
+      }
       *pbBadParams = 1;
       return 0;
-    }
-    if (D2Common::INVENTORY::Inventory::PutItemInInventory(pInventory, pItem, 3)) {
-      D2Common::ITEMS::Items::SetBodyLoc(pItem, eTargetBodyLoc);
-      D2Common::INVENTORY::Inventory::INVENTORY_UpdatePrimaryWeapon(pInventory, pItem);
-      ITEMMODE_AddStatsList(pGame, pItem, pUnit, 0);
-      pItem->eUnitFlags &= ~UNITFLAG_TARGETABLE;
-      D2Common::Units::ChangeAnimMode(pItem, eD2ItemAnimMode_ns::Equipment);
-      D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_None);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_ADDED, 1);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eD2ItemCmd(pItem, ITEMCMD_BODYLOC_EXCHANGE_ITEM, 1);
-      D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_RELOAD, 1);
-      if (D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_DISABLED, 0xd12, ".\\ITEMS\\ItemMode.cpp")) {
-        D2Common::ITEMS::Items::ITEM_EditItemData_eItemFlag(pItem, ITEMFLAG_DISABLED, 0);
-      }
-
-      D2Common::INVENTORY::Inventory::UpsertToUpdateList(pInventory, pItem);
-      ITEMMODE_ValidateWeaponSkills(pUnit);
-      ITEMS_RecalcEquippedItemStates(pGame, pUnit, 0);
-      return 1;
     }
 
     *pbBadParams = 1;
