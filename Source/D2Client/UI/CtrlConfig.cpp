@@ -887,45 +887,32 @@ void CONTROLCONFIG_RevertAndClose() {
 }
 
 // 1.14d mac: 000cc609
-void __stdcall CONTROLCONFIG_CalculateColumnBounds() {
-    int32_t nTextWidth;
-    uint32_t nColumnWidth;
-    int nColumnCenterX;
-    int nLeftEdge;
-    int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
-    uint32_t nColumnByteOffset = 0;
-    int nColumnIndex = 0;
-    do {
-      uint16_t* pwColumnLabel;
-      pwColumnLabel = D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[nColumnByteOffset].nLabelStringId);
-      nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(pwColumnLabel);
-      nLeftEdge = (ScreenSizeX - 0x26c) / 2;
-      nColumnWidth = (uint32_t)(ScreenSizeX + nLeftEdge * -2) / 3;
-      nColumnCenterX = nColumnWidth * nColumnIndex + nLeftEdge + nColumnWidth / 2;
-      g_UIConfigTabTable[nColumnByteOffset].aBounds[1] = nTextWidth / 2 + 10 + nColumnCenterX;
-      nLeftEdge = WindowSizeY - 0x1a4;
-      g_UIConfigTabTable[nColumnByteOffset].aBounds[0] = nColumnCenterX - nTextWidth / 2 - 10;
-      nLeftEdge /= 2;
-      g_UIConfigTabTable[nColumnByteOffset].aBounds[2] = nLeftEdge + 0x149;
-      g_UIConfigTabTable[nColumnByteOffset].aBounds[3] = nLeftEdge + 0x16f;
-      nColumnByteOffset++;
-      nColumnIndex++;
-    } while (nColumnByteOffset < 3);
-
-    D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
-    nLeftEdge = 0;
-    nColumnIndex = gnUICtrlConfigTotalRows;
-    do {
-      nColumnIndex--;
-      if (nColumnIndex <= 0) {
-        nColumnIndex = 0;
-        break;
+// codegen-chosen: a forced-inline twin of UI_GetControlConfigRowCount, which the original expands here
+static __forceinline int UI_GetControlConfigRowCountInline() {
+    int nRows = gnUICtrlConfigTotalRows;
+    for (int i = 0; i < UI_GetConfigVisibleLines(); i++) {
+      if (--nRows <= 0) {
+        return 0;
       }
+    }
 
-      nLeftEdge++;
-    } while (nLeftEdge < 0xf);
+    return nRows;
+}
 
-    gnUICtrlConfigScrollPosition = (gnUICtrlConfigScrollMaxLines * -0xc + 0xf6) * gnUICtrlConfigScrollOffset / nColumnIndex + 0x2f + (WindowSizeY - 0x1a4) / 2;
+void __stdcall CONTROLCONFIG_CalculateColumnBounds() {
+    const int32_t nPrevFont = D2Win::Src::D2WinFont::SetAndReturnLastFont(0xd);
+    // codegen-chosen: the panel geometry recomputed per column; the column count divides unsigned
+    for (uint32_t i = 0; i < 3; i++) {
+      const int nTextWidth = D2Win::Src::D2WinFont::DRAW_text0(D2Lang::StrTable::strtable::GetLocaleString(g_UIConfigTabTable[i].nLabelStringId));
+      const int nColumnWidth = (UI_GetConfigPanelRight() - UI_GetConfigPanelLeft()) / (sizeof(g_UIConfigTabTable) / sizeof(g_UIConfigTabTable[0]));
+      g_UIConfigTabTable[i].aBounds[0] = nColumnWidth * i + UI_GetConfigPanelLeft() + nColumnWidth / 2 - nTextWidth / 2 - 10;
+      g_UIConfigTabTable[i].aBounds[1] = nColumnWidth * i + UI_GetConfigPanelLeft() + nColumnWidth / 2 + nTextWidth / 2 + 10;
+      g_UIConfigTabTable[i].aBounds[2] = UI_GetConfigListTop() + 0x149;
+      g_UIConfigTabTable[i].aBounds[3] = UI_GetConfigListTop() + 0x16f;
+    }
+    D2Win::Src::D2WinFont::SetAndReturnLastFont(nPrevFont);
+
+    gnUICtrlConfigScrollPosition = (UI_GetConfigListRows() * 0x12 - gnUICtrlConfigScrollMaxLines * 12 - 0x4e) * gnUICtrlConfigScrollOffset / UI_GetControlConfigRowCountInline() + UI_GetConfigListTop() + 0x2f;
 }
 
 // 1.14d mac: 000cc533
