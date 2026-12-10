@@ -284,6 +284,7 @@ Source/D2Client/UI/Hireables	D2Client::UI::Hireables::HIRELING_IsPointInBox	16 i
 Source/D2Client/UI/Inv	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/UI/Inv	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/Inv	D2Client::UI::Inv::INV_IsPointInBox	16 insns
+Source/D2Client/UI/Inv	D2Client::UI::Inv::INV_IsShopPageInline	9 insns
 Source/D2Client/UI/ListBox/ListBoxImplementation	D2Client::UI::ListBox::ListBoxImplementation::IsMouseInBoundsInline	25 insns
 Source/D2Client/UI/ListBox/ListBoxImplementation	D2Client::UI::ListBox::ListBoxImplementation::LISTBOX_DrawScrollBarTiles	30 insns
 Source/D2Client/UI/ListBox/ListBoxWrapper	D2Client::UI::ListBox::ListBoxWrapper::?1??Destructor::EhState0::EhState0	8 insns
@@ -297,6 +298,8 @@ Source/D2Client/UI/QuestLog	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/UI/ShowItems	D2Client::UI::ShowItems::FlagBit_D2UnitStrc_eUnitFlagsEx_7	7 insns
 Source/D2Client/UI/SkillDesc	D2Common::DATATBLS::DataTbls::D2ApplyPercentInline	50 insns
 Source/D2Client/UI/SkillDesc	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
+Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_ElemTypeToColorIndexInline	14 insns
+Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_AddPoisonDamage	168 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetPassivePct	10 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetSkillsTxt	10 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetSkillDescTxt	20 insns
@@ -312,6 +315,8 @@ Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$?Destructor@SpinnerWrap
 Source/D2Client/UI/Text	D2CoordStrc::D2CoordStrc	2 insns
 Source/D2Client/UI/Text	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/Text	D2Client::UI::Text::TEXT_FreeTextBoxInline	10 insns
+Source/D2Client/UI/Text	D2Client::UI::Text::TextLineCharStrc::TextLineCharStrc	7 insns
+Source/D2Client/UI/Text	D2Client::UI::Text::TEXT_ReadTextLine	60 insns
 Source/D2Client/UI/UseItem	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/char	D2_StormNextLink	12 insns
 Source/D2Client/UI/char	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
@@ -325,6 +330,8 @@ Source/D2Client/UI/editbox	D2Client::UI::Editbox::EditBoxImplementation::?2??Des
 Source/D2Client/UI/editbox	_unwindfunclet$?Destructor@EditBoxWrapper@Editbox@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
 Source/D2Client/UI/editbox	_unwindfunclet$?Destructor@EditBoxImplementation@Editbox@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
 Source/D2Client/UI/mods	D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline	10 insns
+Source/D2Client/UI/mods	D2Client::UI::SkillDesc::ChargeDescCharStrc::ChargeDescCharStrc	3 insns
+Source/D2Client/UI/mods	D2Client::UI::SkillDesc::?2??SKILLDESC_BuildChargeSkillDesc::<unnamed-tag>::<unnamed-tag>	12 insns
 Source/D2Client/UI/npcmenu	D2_StormNextLink	12 insns
 Source/D2Client/UI/npcmenu	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Client/UI/npcmenu	D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline	15 insns
@@ -361,8 +368,10 @@ Source/D2Client/Unit/CUnit	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/Unit/CUnit	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline	17 insns
 Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::FlagBit_D2UnitStrc_eUnitFlagsEx_10	7 insns
 Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::FlagBit_D2UnitStrc_eUnitFlags_21	7 insns
+Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::CUNIT_IsActiveInline	20 insns
 Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::FlagBit_D2UnitStrc_eUnitFlags_1	7 insns
 Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::FlagBit_D2UnitStrc_eUnitFlagsEx_7	7 insns
+Source/D2Client/Unit/CUnit	D2Client::UNIT::CUnit::UNITS_FindClientSideUnitInline	29 insns
 Source/D2Client/Unit/CUnit	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Unit/Item	D2_StormNextLink	12 insns
 Source/D2Client/Unit/Item	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
@@ -400,6 +409,9 @@ Source/D2Client/Unit/MonUnique	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Unit/MonUnique	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/Unit/MonUnique	D2Client::UNIT::MonUnique::MONUNIQUE_GetNameSeedInline	11 insns
 Source/D2Client/Unit/MonUnique	D2Client::UNIT::MonUnique::MONUNIQUE_GetBossIdInline	11 insns
+Source/D2Client/Unit/MonUnique	D2Client::UNIT::MonUnique::MONUNIQUE_GetUnitTypeOrCount	5 insns
+Source/D2Client/Unit/MonUnique	D2Client::UNIT::MonUnique::MONUNIQUE_GetMonsterDataOfType	8 insns
+Source/D2Client/Unit/MonUnique	D2Client::UNIT::MonUnique::MONUNIQUE_TestMonTypeFlag	19 insns
 Source/D2Client/Unit/MonUnique	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Unit/Monster	D2_StormNextLink	12 insns
 Source/D2Client/Unit/Monster	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
@@ -437,6 +449,11 @@ Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_CheckSkillUsability_E
 Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_ValidateSkillMessage_Extern	11 insns
 Source/D2Client/Unit/Player	D2Client::UNIT::Player::FlagBit_D2UnitStrc_eUnitFlags_6	7 insns
 Source/D2Client/Unit/Player	D2Client::UNIT::Player::CLIENT_MovePlayerToPosition_Extern	12 insns
+Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_GetMonStatsLineInline	10 insns
+Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_GetQueuedSkill	11 insns
+Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_GetQueuedTargetType	11 insns
+Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_GetQueuedTargetGUID	11 insns
+Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_ClearQueuedSkill	16 insns
 Source/D2Client/Unit/Player	D2Client::UNIT::Player::FlagBit_D2UnitStrc_eUnitFlags_14	7 insns
 Source/D2Client/Unit/Player	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Unit/Player	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns

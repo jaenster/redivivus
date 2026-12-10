@@ -2776,7 +2776,7 @@ start	end	name	tu	symbol	method	detail
 004611f0	00461244	D2Client::UNIT::Player::PLAYER_ApplyCurrentSkillFlags	Source/D2Client/Unit/Player	?PLAYER_ApplyCurrentSkillFlags@Player@UNIT@D2Client@@YGXHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 00461250	004616fe	D2Client::UNIT::Player::PlayerMessage	Source/D2Client/Unit/Player	?PlayerMessage@Player@UNIT@D2Client@@YIHHPAUD2UnitStrc@@PAUD2ServerMessageHandleStrc@@H@Z	sourcemap	sourcemap Player.cpp.map
 00461700	00461834	D2Client::UNIT::Player::PLAYER_ExecuteModeBasedAction	Source/D2Client/Unit/Player	?PLAYER_ExecuteModeBasedAction@Player@UNIT@D2Client@@YGXHPAUD2UnderMouseStrc@@@Z	sourcemap	sourcemap Player.cpp.map
-00461840	00461889	D2Client::UNIT::Player::CLIENT_MovePlayerToPosition	Source/D2Client/Unit/Player	?CLIENT_MovePlayerToPosition@Player@UNIT@D2Client@@YGHHHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
+00461840	00461889	D2Client::UNIT::Player::CLIENT_MovePlayerToPosition	Source/D2Client/Unit/Player	?CLIENT_MovePlayerToPosition@Player@UNIT@D2Client@@YGHHPAUD2UnitStrc@@HH@Z	sourcemap	sourcemap Player.cpp.map
 00461890	004619d4	D2Client::UNIT::Player::PLAYER_InteractWithObject	Source/D2Client/Unit/Player	?PLAYER_InteractWithObject@Player@UNIT@D2Client@@YGXHPAUD2UnderMouseStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 004619e0	00461a6a	D2Client::UNIT::Player::PLAYER_InteractWithUnit	Source/D2Client/Unit/Player	?PLAYER_InteractWithUnit@Player@UNIT@D2Client@@YAXPAUD2UnderMouseStrc@@H@Z	sourcemap	sourcemap Player.cpp.map
 00461a70	00461ab6	D2Client::UNIT::Player::PLAYER_InteractAtTarget	Source/D2Client/Unit/Player	?PLAYER_InteractAtTarget@Player@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
@@ -4056,7 +4056,7 @@ start	end	name	tu	symbol	method	detail
 0049b030	0049b327	D2Client::UI::Party::ROSTER_DrawPlayerTooltip	Source/D2Client/UI/Party	?ROSTER_DrawPlayerTooltip@Party@UI@D2Client@@YAXPAUD2RosterStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 0049b330	0049b989	D2Client::UI::Party::UI_HandlePartyButtonTooltips	Source/D2Client/UI/Party	?UI_HandlePartyButtonTooltips@Party@UI@D2Client@@YGXXZ	sourcemap	sourcemap Party.cpp.map
 0049b990	0049bac4	D2Client::UI::Party::ClickParty_II	Source/D2Client/UI/Party	?ClickParty_II@Party@UI@D2Client@@YAIPAUD2RosterStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
-0049bad0	0049bb38	D2Client::UI::Party::UI_HandlePartyButtonClick	Source/D2Client/UI/Party	?UI_HandlePartyButtonClick@Party@UI@D2Client@@YAXPAUD2UiPartyStrc@@PAUD2RosterStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
+0049bad0	0049bb38	D2Client::UI::Party::UI_HandlePartyButtonClick	Source/D2Client/UI/Party	?UI_HandlePartyButtonClick@Party@UI@D2Client@@YAXPAUD2UiPartyStrc@@HPAUD2RosterStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 0049bb40	0049bb53	D2Client::UI::Party::UI_ShowPartyButtonPressed	Source/D2Client/UI/Party	?UI_ShowPartyButtonPressed@Party@UI@D2Client@@YAXPAUD2UiPartyStrc@@H@Z	sourcemap	sourcemap Party.cpp.map
 0049bb60	0049bdcb	D2Client::UI::Party::INPUT_PartyScreenLeftClick	Source/D2Client/UI/Party	?INPUT_PartyScreenLeftClick@Party@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Party.cpp.map
 0049bdd0	0049c09b	D2Client::UI::Party::INPUT_PartyScreenMouseUp	Source/D2Client/UI/Party	?INPUT_PartyScreenMouseUp@Party@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Party.cpp.map
