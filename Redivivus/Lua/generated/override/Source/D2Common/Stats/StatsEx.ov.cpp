@@ -125,7 +125,7 @@ namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_MATH_RandomRange = 
 namespace D2Common::Stats::StatsEx { constexpr auto d2lua_ov_UNITS_GetStatValueByType = &UNITS_GetStatValueByType; static int d2lua_ovid_UNITS_GetStatValueByType = -1; }
 
 D2LUA_OV_CHECK("D2Common.Stats.StatsEx.SKILLS_ValidateSkillDescIndex", ::D2Common::Stats::StatsEx::d2lua_ov_SKILLS_ValidateSkillDescIndex, "nn");
-D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchStatById", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_BinarySearchStatById, "nnp");
+D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchStatById", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_BinarySearchStatById, "npn");
 D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_BinarySearchInsertPos, "nnp");
 D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_BinarySearchStatInfoArray", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_BinarySearchStatInfoArray, "nnp");
 D2LUA_OV_CHECK("D2Common.Stats.StatsEx.STATLIST_InsertStatIntoArray", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_InsertStatIntoArray, "ppnp");
@@ -245,7 +245,7 @@ D2LUA_OV_CHECK("D2Common.Stats.StatsEx.UNITS_GetStatValueByType", ::D2Common::St
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Stats::StatsEx::d2lua_ovid_SKILLS_ValidateSkillDescIndex, "D2Common.Stats.StatsEx.SKILLS_ValidateSkillDescIndex", ::D2Common::Stats::StatsEx::d2lua_ov_SKILLS_ValidateSkillDescIndex, 6, "nn", ""),
-    D2LUA_OV(::D2Common::Stats::StatsEx::d2lua_ovid_STATLIST_BinarySearchStatById, "D2Common.Stats.StatsEx.STATLIST_BinarySearchStatById", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_BinarySearchStatById, 6, "nnp", "D2StatInfoStrc"),
+    D2LUA_OV(::D2Common::Stats::StatsEx::d2lua_ovid_STATLIST_BinarySearchStatById, "D2Common.Stats.StatsEx.STATLIST_BinarySearchStatById", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_BinarySearchStatById, 6, "npn", "D2StatInfoStrc"),
     D2LUA_OV(::D2Common::Stats::StatsEx::d2lua_ovid_STATLIST_BinarySearchInsertPos, "D2Common.Stats.StatsEx.STATLIST_BinarySearchInsertPos", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_BinarySearchInsertPos, 6, "nnp", "D2StatInfoStrc"),
     D2LUA_OV(::D2Common::Stats::StatsEx::d2lua_ovid_STATLIST_BinarySearchStatInfoArray, "D2Common.Stats.StatsEx.STATLIST_BinarySearchStatInfoArray", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_BinarySearchStatInfoArray, 6, "nnp", "D2StatInfoStrc"),
     D2LUA_OV(::D2Common::Stats::StatsEx::d2lua_ovid_STATLIST_InsertStatIntoArray, "D2Common.Stats.StatsEx.STATLIST_InsertStatIntoArray", ::D2Common::Stats::StatsEx::d2lua_ov_STATLIST_InsertStatIntoArray, 6, "ppnp", "D2StatStrc|D2StatInfoStrc|D2PoolManagerStrc"),

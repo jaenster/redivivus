@@ -7387,7 +7387,7 @@ export interface NS_D2Common_Stats_StatsEx<T extends Tier> {
     readonly "STATLIST_AttachStatListToUnit": EngineFunction<(this: void, pOp45Owner: U<T> | undefined, pStatsEx: P<T, "D2StatListExStrc"> | undefined, bActive: number) => void>;
     readonly "STATLIST_BinarySearchChangedInsertPos": EngineFunction<(this: void, pStatInfo: P<T, "D2ChangedStatArrayStrc"> | undefined, nStatKey: number) => number>;
     readonly "STATLIST_BinarySearchInsertPos": EngineFunction<(this: void, nStatKey: number, pStatInfo: P<T, "D2StatInfoStrc"> | undefined) => number>;
-    readonly "STATLIST_BinarySearchStatById": EngineFunction<(this: void, nStatKey: number, pStatInfo: P<T, "D2StatInfoStrc"> | undefined) => number>;
+    readonly "STATLIST_BinarySearchStatById": EngineFunction<(this: void, pStatInfo: P<T, "D2StatInfoStrc"> | undefined, nStatKey: number) => number>;
     readonly "STATLIST_BinarySearchStatInfoArray": EngineFunction<(this: void, nStatKey: number, pStatInfo: P<T, "D2StatInfoStrc"> | undefined) => number>;
     readonly "STATLIST_CalcCombinedStatValue": EngineFunction<(this: void, pStatList: P<T, "D2StatListExStrc"> | undefined, nStatShifted: number) => number>;
     readonly "STATLIST_CalcFullStatFromChildren": EngineFunction<(this: void, nStatId: number, pTxtItemStatCostLine: P<T, "D2ItemStatCostTxt"> | undefined, pStatListEx: P<T, "D2StatListExStrc"> | undefined) => number>;
