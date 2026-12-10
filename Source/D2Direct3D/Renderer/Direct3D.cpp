@@ -83,6 +83,20 @@ inline LONG CRegKey::Close() {
     return lRes;
 }
 
+LONG CRegKey::Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr, LPDWORD lpdwDisposition) {
+    DWORD dwDisposition;
+    HKEY hKey = NULL;
+    LONG lRes = RegCreateKeyExA(hKeyParent, lpszKeyName, 0, lpszClass, dwOptions, samDesired, lpSecAttr, &hKey, &dwDisposition);
+    if (lpdwDisposition != NULL) {
+      *lpdwDisposition = dwDisposition;
+    }
+    if (lRes == ERROR_SUCCESS) {
+      lRes = Close();
+      m_hKey = hKey;
+    }
+    return lRes;
+}
+
 } // namespace ATL
 
 static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
