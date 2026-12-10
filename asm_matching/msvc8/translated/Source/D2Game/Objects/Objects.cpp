@@ -142,6 +142,9 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
+// codegen-chosen: an unused declaration sets VC8's symbol phase for OBJECT_PopulateGridObjects's load order
+extern int gnObjectsSymbolPhase0;
+
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 #ifndef D2_ALLOC_POOL_AT

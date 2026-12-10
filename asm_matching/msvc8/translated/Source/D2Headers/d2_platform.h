@@ -857,6 +857,14 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #endif
 #endif
 
+// A member specialization VC8 must know cannot throw, so its callers keep fewer EH states, as
+// the original's do. Other compilers require the template's own exception specification.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#define D2_VC8_NOTHROW throw()
+#else
+#define D2_VC8_NOTHROW
+#endif
+
 // One function's code generation as VC8 built it where its module's flags (the oracle's
 // flags.tsv) do not give it: D2_VC8_OPTIMIZE(list, on|off) ahead of the function and
 // D2_VC8_OPTIMIZE_END after it, as #pragma optimize takes them: "y" frame-pointer omission

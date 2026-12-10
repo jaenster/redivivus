@@ -91,7 +91,7 @@ void __fastcall Destructor_Unreferenced(::CELLIST * pThis, int) {
     pThis->Destructor();
 }
 
-template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor() {
+template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor() D2_VC8_NOTHROW {
     TSExplicitList<::CELLIST, -572662307>* pBucketSlot;
     TSLink<::CELLIST>* nNext;
     uint32_t nBucketIdx = 0;
@@ -243,7 +243,6 @@ template<> ::CELLIST * TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*
 }
 
 template<> TSHashTable<CELLIST, HASHKEY_NONE>::~TSHashTable() {
-    this->pVtable = (TSHashTable<::CELLIST, HASHKEY_NONE>::Vtable*)(void*)TSHashTable<::CELLIST, HASHKEY_NONE>::vftable;
     this->InternalClear(1);
 }
 
@@ -283,7 +282,7 @@ template<> ::CELLIST * TSExplicitList<CELLIST, -572662307>::NewNode(uint32_t nLo
 }
 
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalNew (STORM.H)
-template<> ::CELLIST * __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, int, TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
+template<> ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
     ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
     ::CELLIST* pNewEntry;
     if (pAlloc) {
@@ -304,7 +303,7 @@ template<> ::CELLIST * __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::InternalNe
 }
 
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::InternalDelete (STORM.H)
-template<> void __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::InternalDelete(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, int, ::CELLIST * pNode) {
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::InternalDelete(::CELLIST * pNode) {
     pNode->Destructor();
     Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
 }
@@ -326,25 +325,15 @@ template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Clear() {
 }
 
 // @blizzard TSHashTable<CELLIST,HASHKEY_NONE>::Destroy (STORM.H)
-template<> void __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::Destroy(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, int) {
-    pThis->InternalClear(1);
-    pThis->nFullnessIndicator = 0;
-    pThis->nSlotMask = 0;
-    TSGrowableArray<TSExplicitList<CELLIST, -572662307>>* pArray = &pThis->tSlotListArray;
+template<> void TSHashTable<CELLIST, HASHKEY_NONE>::Destroy() {
+    this->InternalClear(1);
+    this->nFullnessIndicator = 0;
+    this->nSlotMask = 0;
+    TSGrowableArray<TSExplicitList<CELLIST, -572662307>>* pArray = &this->tSlotListArray;
     pArray->Destructor();
     pArray->m_alloc = 0;
     pArray->m_count = 0;
     pArray->m_data = 0;
-}
-
-// @blizzard TSHashTable<CELLIST,HASHKEY_NONE> scalar deleting destructor (STORM.H)
-template<> TSHashTable<::CELLIST, HASHKEY_NONE>* __fastcall TSHashTable<CELLIST, HASHKEY_NONE>::ScalarDeletingDestructor(TSHashTable<::CELLIST, HASHKEY_NONE>* pThis, int, uint32_t dwFlags) {
-    pThis->~TSHashTable();
-    if (dwFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
 }
 
 template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSHashObjectChunk<CELLIST, HASHKEY_NONE>::ScalarDeletingDestructor(uint32_t dwFlags) {
@@ -377,7 +366,7 @@ template void __fastcall TSGrowableArray<CELLIST>::CopyConstructElement(::CELLIS
 
 // Free a pool node: flush its active CelList, unlink from free list, unlink both entries, then SMemFree
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalDelete (STORM.H)
-template<> void __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int, ::CELLIST * pNode) {
+template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDelete(::CELLIST * pNode) {
     pNode->Destructor();
     Storm::Source::SMem::SMemFree(pNode, D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, 0);
 }
@@ -503,7 +492,7 @@ template<> TSHashObjectChunk<::CELLIST, HASHKEY_NONE>* TSExplicitList<TSHashObje
 }
 
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::InternalNew (STORM.H)
-template<> ::CELLIST * __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int, TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
+template<> ::CELLIST * TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalNew(TSExplicitList<::CELLIST, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
     ::CELLIST* pAlloc = (::CELLIST*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::CELLIST), D2CMP::SRC::CelCmp::CELLIST::s___AUCELLIST___00741f2c, -2, dwFlags | 8);
     ::CELLIST* pNewEntry;
     if (pAlloc) {
@@ -562,20 +551,10 @@ template<> __declspec(noinline) inline int32_t TSHashTable<CELLIST, HASHKEY_NONE
 
 // Clear all bucket chains and free all CelList chunk pools
 // @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0>::Destroy (STORM.H)
-template<> void __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destroy(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int) {
-    pThis->InternalClear(0);
-    pThis->tChunkList.Clear();
-    pThis->tReuseList.Clear();
-}
-
-// @blizzard TSHashTableReuse<CELLIST,HASHKEY_NONE,0> scalar deleting destructor (STORM.H)
-template<> TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::ScalarDeletingDestructor(TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>* pThis, int, uint32_t dwFlags) {
-    pThis->~TSHashTableReuse();
-    if (dwFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
+template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::Destroy() {
+    this->InternalClear(0);
+    this->tChunkList.Clear();
+    this->tReuseList.Clear();
 }
 
 template TSExportTableSimple<CELLIST, HCELLIST__*, 0>::TSExportTableSimple();
@@ -590,7 +569,7 @@ template<> __declspec(noinline) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_
     }
 
     TSExplicitList<::CELLIST, -572662307>* pSlotList = this->tSlotListArray.m_data + nBucketIndex; // steer-ok: the original computes the slot list argument before loading nExtraBytes and dwFlags (TSHashTable::New argument order)
-    ::CELLIST* pNewEntry = vc8_thiscall(this->pVtable->InternalNew)(this, pSlotList, nExtraBytes, dwFlags);
+    ::CELLIST* pNewEntry = this->InternalNew(pSlotList, nExtraBytes, dwFlags);
     if (pNewEntry) {
       ppBucketSlot = (TSLink<::CELLIST>*)((intptr_t)&pNewEntry->m_hashval + this->tFullList.m_linkoffset);
     } else {
@@ -618,7 +597,7 @@ template<> __declspec(noinline) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_
 }
 
 template<> void TSGrowableArray<TSExplicitList<CELLIST, -572662307>>::Destructor_UnwindThunk_Unref_00604800() {
-    ((TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>*)this)->~TSHashTableReuse();
+    ((TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>*)this)->TSHashTableReuse<::CELLIST, HASHKEY_NONE, 0>::~TSHashTableReuse();
 }
 
 template TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::TSExportTableSync();
@@ -631,18 +610,6 @@ template<> ::CELLIST * TSExportTableSimple<CELLIST, HCELLIST__*, 0>::New(uint32_
     return pCVar1;
 }
 
-// @blizzard TSExportTableSimple<CELLIST,HCELLIST__*,0> scalar deleting destructor (STORM.H)
-template<> TSExportTableSimple<::CELLIST, HCELLIST__*, 0>* __fastcall TSExportTableSimple<CELLIST, HCELLIST__*, 0>::ScalarDeletingDestructor(TSExportTableSimple<::CELLIST, HCELLIST__*, 0>* pThis, int, uint32_t dwFlags) {
-    pThis->~TSExportTableSimple();
-    if (dwFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
-}
-
-template TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::~TSExportTableSync();
-
 // Tail-calls TSHASH_InsertCelListEntry and returns straight through; that callee computes pNewEntry via a vtable factory call and leaves it in EAX at its own RET, so this wrapper's real EAX at exit is the new cel-list entry pointer.
 // 1.14d mac: 001aefdc
 template<> ::CELLIST * TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::NewLock(uint32_t * pHandle, int32_t * pLockedHandle) {
@@ -654,12 +621,3 @@ template<> ::CELLIST * TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*
     return pCVar1;
 }
 
-// @blizzard TSExportTableSync<CELLIST,HCELLIST__*,HLOCKEDCELLIST__*,CCritSect,0> scalar deleting destructor (STORM.H)
-template<> TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>* __fastcall TSExportTableSync<CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>::ScalarDeletingDestructor(TSExportTableSync<::CELLIST, HCELLIST__*, HLOCKEDCELLIST__*, CCritSect, 0>* pThis, int, uint32_t dwFlags) {
-    pThis->~TSExportTableSync();
-    if (dwFlags & 1 && pThis) {
-      Storm::Source::SMem::SMemFree(pThis, "delete", -1, 0);
-    }
-
-    return pThis;
-}

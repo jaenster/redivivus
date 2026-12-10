@@ -2520,6 +2520,14 @@ void __stdcall CELCMP_AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPi
     }
 }
 
+// STORM.H's inline TSHashTable::Delete expanded on the cache: unlink, then free through the
+// vtable. codegen-chosen: a forced-inline helper, since VC8 binds a virtual call on the global
+// itself statically and the original calls through the vtable.
+static D2_FORCEINLINE void CelCmpCacheDelete(TSHashTable<::CELLIST, HASHKEY_NONE>* pTable, ::CELLIST* pEntry) {
+    pTable->Unlink(pEntry);
+    pTable->InternalDelete(pEntry);
+}
+
 void __stdcall CELCMP_FreeCachedCelFrame(uint32_t dwHashVal) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gCelCmpCacheHandler.tSync.m_critsect);
     int bLockAcquired = -1;
@@ -2535,8 +2543,7 @@ void __stdcall CELCMP_FreeCachedCelFrame(uint32_t dwHashVal) {
     }
 
     pHashEntry->m_frames.Clear();
-    gCelCmpCacheHandler.Unlink(pHashEntry);
-    vc8_thiscall(gCelCmpCacheHandler.pVtable->InternalDelete)(&gCelCmpCacheHandler, pHashEntry);
+    CelCmpCacheDelete(&gCelCmpCacheHandler, pHashEntry);
     if (!bLockAcquired) {
       return;
     }

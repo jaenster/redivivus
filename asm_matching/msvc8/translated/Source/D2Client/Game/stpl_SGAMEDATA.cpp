@@ -459,13 +459,10 @@ template<> TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* TSExplicitList<TSHashOb
 
 // JMP thunk
 template<> void TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Unreferenced_00451160() {
-    this->~TSHashTableReuse();
+    this->TSHashTableReuse::~TSHashTableReuse();
 }
 
 template TSExportTableSimple<SGAMEDATA, HSGAMEDATA__*, 0>::TSExportTableSimple();
-
-// @blizzard TSExportTableSimple<SGAMEDATA,HSGAMEDATA__*,0> scalar deleting destructor (STORM.H)
-template TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::~TSExportTableSync();
 
 template TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::TSExportTableSync();
 

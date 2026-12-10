@@ -80,4 +80,3 @@ uint8_t * __fastcall Unreferenced_0060e280(uint8_t * pBase, intptr_t nOffset) {
 
 // Static data members
 
-template<> void * TSHashTable<StringEntryNode, HASHKEY_STRI>::vftable[4] = { (void*)&TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalDelete, (void*)&TSHashTable<StringEntryNode, HASHKEY_STRI>::InternalNew, (void*)&TSHashTable<StringEntryNode, HASHKEY_STRI>::ScalarDeletingDestructor, (void*)&TSHashTable<StringEntryNode, HASHKEY_STRI>::Destroy };
