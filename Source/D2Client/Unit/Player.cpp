@@ -844,7 +844,8 @@ static void __stdcall PLAYER_ExecuteModeBasedAction(int32_t nActionContext, D2Un
     }
 }
 
-static BOOL __stdcall CLIENT_MovePlayerToPosition(int32_t nSkillActionMode, int nX, int nY, D2UnitStrc * pUnit) {
+// codegen-chosen: the unit comes before the coordinates, which sets this static's register convention
+static BOOL __stdcall CLIENT_MovePlayerToPosition(int32_t nSkillActionMode, D2UnitStrc * pUnit, int nX, int nY) {
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     D2Common::PATH::DynamicPath::SetSP1(pDynamicPath, nX, nY);
     uint32_t bHasPath = D2Common::PATH::DynamicPath::PATH_CalculatePath(pDynamicPath, pUnit, 0);
@@ -860,7 +861,7 @@ static BOOL __stdcall CLIENT_MovePlayerToPosition(int32_t nSkillActionMode, int 
 
 // Extern entry for hand-written callers: CLIENT_MovePlayerToPosition itself keeps its unit's linkage.
 BOOL __stdcall CLIENT_MovePlayerToPosition_Extern(D2UnitStrc * pUnit, int16_t nX, int16_t nY, int32_t nSkillActionMode) {
-    return ::D2Client::UNIT::Player::CLIENT_MovePlayerToPosition(nSkillActionMode, nX, nY, pUnit);
+    return ::D2Client::UNIT::Player::CLIENT_MovePlayerToPosition(nSkillActionMode, pUnit, nX, nY);
 }
 
 // Client-side handler for a player attempting to interact with a world object (by unit ID nParam1). Looks up the object, checks the just_portaled curse state for waypoints (classId 0x3b). If within range and line-of-sight, executes UNITMODEACTION_ITEM_INTERACT; otherwise moves the player toward the object's tile position. Stores last skill hit via D2Client for the interaction. Returns without action if object not found.
@@ -889,7 +890,7 @@ static void __stdcall PLAYER_InteractWithObject(int32_t nObjectGUID, D2UnderMous
 
     int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnderMouse->pTarget);
     int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnderMouse->pTarget);
-    CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, nX, nY, pUnderMouse->pPlayer);
+    CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, nX, nY);
     if (bCanInteract) {
       D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, UNIT_OBJECT, nObjectGUID);
     }
@@ -998,7 +999,7 @@ static int PLAYER_ExecuteSkillWithAura(D2UnderMouseStrc * pUnderMouse, eD2UnitTy
         nDstY = nDstY * nStepsRemaining / nTotalDist;
         nDstX = nDstX * nStepsRemaining / nTotalDist;
         nSrcYPos += nDstY;
-        CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, nDstX + nSrcXPos, nSrcYPos, pUnderMouse->pPlayer);
+        CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, nDstX + nSrcXPos, nSrcYPos);
         return 1;
       }
     }
@@ -1078,185 +1079,135 @@ BOOL __stdcall PLAYER_CheckPendingInteraction(int32_t nTargetType, int32_t nTarg
     return 0;
 }
 
+// codegen-chosen: the monstats line lookup as the original expands it in the shared range check
+static D2_FORCEINLINE D2MonStatsTxt * PLAYER_GetMonStatsLineInline(int nClassId) {
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+    }
+    return 0;
+}
+
 // Client-side: resolve and act on the local player's pending interaction with a target unit, dispatching on the target's unit type. PLAYER: if out of melee range or blocked, walk toward it (ExecuteSkillAction), else attack. MONSTER: NPCs (interact/npc flag) send the 0x59 NPC-interact request and face the player; non-interactive monsters fall through to a generic ranged/melee skill action with range 5. OBJECT: range/collision-checked interaction (with a special just_portaled guard for type-0x3B objects), moving the player into range or executing the interact skill. ITEM: pickup-range interact or move-to. WARP: rate-limited (500-tick cooldown via GAMEDATA_Get/SetValue007a04c8) move-or-use-portal. Common path issues NET_D2GS_CLIENT skill/interact messages and StoreLastSkillHit. Param: pSkillCtx (EAX) carries the interacting unit (dwStartLight), target (nPaletteIndex), and skill ticks. __thiscall-ish custom-reg convention.
 static void __stdcall PLAYER_InteractWithUnitByType(eD2UnitType eTargetUnitType, int32_t nTargetGUID, D2UnderMouseStrc * pUnderMouse) {
-    eD2States eCurseState;
-    BOOL bCollides;
-    uint32_t nNowTick;
-    uint32_t nNextAllowedTick;
-    D2MonStatsTxt* pMonStatsTxt;
-    uint32_t uVar2;
-    int32_t nTargetY;
-    int32_t nTargetX;
-    int nClassId;
-    eD2UnitType nUnitType;
+    D2UnitStrc* pPlayerUnit = GetPlayerUnit_UI();
     int nInteractRange;
-    BOOL bCanInteract;
-    D2UnitStrc* pUnit;
-    pUnit = GetPlayerUnit_UI();
-    D2UnitStrc* pTargetUnit;
-    pTargetUnit = pUnderMouse->pTarget;
-    if (!pTargetUnit || false) {
-      use_default_range:
-      nInteractRange = 5;
-      approach_or_interact:
-      if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit && (nClassId = UnitGetClass(pTargetUnit) , nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) && D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId && (uVar2 = (uint32_t)(uint8_t)D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId].aFlagBytes[1] , Fog::BitBuffer::gadwBitMasks[1] & uVar2 && Fog::BitBuffer::gadwBitMasks[0] & uVar2)) {
-        if (pTargetUnit->pPath.pDynamicPath) {
-          D2Common::PATH::DynamicPath::ZeroPathPointsSize(pTargetUnit->pPath.pDynamicPath);
-        }
-
-        pTargetUnit = pUnderMouse->pTarget;
-        if (!pTargetUnit) {
-          nClassId = -1;
-        } else {
-          nClassId = UnitGetId(pTargetUnit);
-        }
-
-        nUnitType = UNIT_COUNT;
-        if (pTargetUnit) {
-          nUnitType = UnitGetType(pTargetUnit);
-        }
-
-        nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
-        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x59, nUnitType, nClassId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pTarget), nTargetY);
-        pTargetUnit = pUnderMouse->pTarget;
-        if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit->pUnitData.pUnitDataMonster) {
-          pTargetUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= 1;
-        }
-
-        UnitMode::UNITMODE_SetAnimMode(pUnderMouse->pTarget, eD2PlayerAnimMode_ns::Neutral);
-      }
-      nTargetY = D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer);
-      if (nTargetY > nInteractRange) {
-        UnitMode::UNITMODE_ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
-        pTargetUnit = pUnderMouse->pPlayer;
-        if (!pTargetUnit) {
-          return;
-        }
-        if (UnitGetType(pTargetUnit) != UNIT_PLAYER) {
-          return;
-        }
-        if (!pTargetUnit->pUnitData.pUnitDataPlayer) {
-          return;
-        }
-
-        pTargetUnit->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
-        pTargetUnit->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0x13;
-        pTargetUnit->pUnitData.pUnitDataPlayer->eTargetUnitType = eTargetUnitType;
-        pTargetUnit->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nTargetGUID;
-        return;
-      }
-
-      UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
-    } else {
-      switch (UnitGetType(pTargetUnit)) {
-        case UNIT_OBJECT:
-          if (!(*(uint8_t*)&pUnderMouse->flags & 8)) {
-            if (!pTargetUnit) {
-              nClassId = -1;
-            } else {
-              nClassId = UnitGetClass(pTargetUnit);
-            }
-
-            D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(nClassId);
-            bCanInteract = TRUE;
-            if (pUnderMouse->pTarget && UnitGetClass(pUnderMouse->pTarget) == 0x3b) {
-              eCurseState = D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pUnit, STATE_just_portaled);
-              if (eCurseState != STATE_none) {
-                bCanInteract = FALSE;
-              }
-            }
-
-            bCollides = D2Common::Units::IsObjectInInteractRange(pUnderMouse->pPlayer, pUnderMouse->pTarget);
-            if (!bCollides || (bCollides = D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804) , bCollides != 0)) {
-              bCollides = PLAYER_CheckPendingInteraction(eTargetUnitType, nTargetGUID);
-              if (!bCollides) {
-                nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->pTarget);
-                nTargetX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pTarget);
-                CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, nTargetX, nTargetY, pUnderMouse->pPlayer);
-                if (bCanInteract) {
-                  D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
-                  GAME::Game::GAME_SetMouseButtonEventPending();
-                  return;
-                }
-              }
-            } else if (bCanInteract) {
-              UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
-              GAME::Game::GAME_SetMouseButtonEventPending();
+    D2UnitStrc* pTarget = pUnderMouse->pTarget;
+    D2UnitStrc* pTargetUnit = pUnderMouse->pTarget;
+    if (pTarget) {
+      switch (UnitGetType(pTarget)) {
+        case UNIT_OBJECT: {
+          if (*(uint8_t*)&pUnderMouse->flags & 8) {
+            return;
+          }
+          D2Common::DATATBLS::ObjectTbls::TXT_Objects_GetLine(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
+          BOOL bCanInteract = TRUE;
+          if (pUnderMouse->pTarget && UnitGetClass(pUnderMouse->pTarget) == 0x3b && D2Common::DATATBLS::ItemStats::UNIT_GetUnitState(pPlayerUnit, STATE_just_portaled) != STATE_none) {
+            bCanInteract = FALSE;
+          }
+          if (!D2Common::Units::IsObjectInInteractRange(pUnderMouse->pPlayer, pUnderMouse->pTarget) || D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804)) {
+            if (PLAYER_CheckPendingInteraction(eTargetUnitType, nTargetGUID)) {
               return;
             }
-          }
-        break;
-        default:
-          goto use_default_range;
-        case UNIT_ITEM:
-          if (!(*(uint8_t*)&pUnderMouse->flags & 8)) {
-            nTargetY = D2Common::Collision::GetDistanceBetweenUnits(pTargetUnit, pUnderMouse->pPlayer);
-            if (nTargetY <= 4) {
-              bCollides = D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804);
-              if (!bCollides) {
-                UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
-                GAME::Game::GAME_SetMouseButtonEventPending();
-                return;
-              }
-            }
-
-            bCollides = PLAYER_CheckPendingInteraction(eTargetUnitType, nTargetGUID);
-            if (!bCollides) {
-              UnitMode::UNITMODE_ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
+            const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnderMouse->pTarget);
+            CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->pPlayer, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pTarget), nTargetY);
+            if (bCanInteract) {
               D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
               GAME::Game::GAME_SetMouseButtonEventPending();
+            }
+            return;
+          }
+          if (bCanInteract) {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
+            GAME::Game::GAME_SetMouseButtonEventPending();
+          }
+          return;
+        }
+        case UNIT_ITEM: {
+          if (*(uint8_t*)&pUnderMouse->flags & 8) {
+            return;
+          }
+          if (D2Common::Collision::GetDistanceBetweenUnits(pTarget, pUnderMouse->pPlayer) > 4 || D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804)) {
+            if (PLAYER_CheckPendingInteraction(eTargetUnitType, nTargetGUID)) {
               return;
             }
+            UnitMode::UNITMODE_ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
+            D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
+            GAME::Game::GAME_SetMouseButtonEventPending();
+            return;
           }
-        break;
-        case UNIT_PLAYER:
-          nTargetY = D2Common::Collision::GetDistanceBetweenUnits(pTargetUnit, pUnderMouse->pPlayer);
-        if (nTargetY > 4 || (bCollides = D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804) , bCollides != 0)) {
+          UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
+          GAME::Game::GAME_SetMouseButtonEventPending();
+          return;
+        }
+        case UNIT_PLAYER: {
+          if (D2Common::Collision::GetDistanceBetweenUnits(pTarget, pUnderMouse->pPlayer) <= 4 && !D2Common::Units::TestCollisionBetweenInteractingUnits(pUnderMouse->pPlayer, pUnderMouse->pTarget, 0x804)) {
+            UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
+            return;
+          }
           UnitMode::UNITMODE_ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
           D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
           return;
         }
-
-        UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
-        break;
-        case UNIT_WARP:
-          nNowTick = GAME::Game::GAMEDATA_GetGlobalTickCount();
-        nNextAllowedTick = GAME::Game::GAME_GetSyncTickCount();
-        if (nNowTick >= nNextAllowedTick) {
-          nTargetY = D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer);
-          if (nTargetY > 4) {
+        case UNIT_WARP: {
+          if (GAME::Game::GAMEDATA_GetGlobalTickCount() < GAME::Game::GAME_GetSyncTickCount()) {
+            return;
+          }
+          if (D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer) > 4) {
             UnitMode::UNITMODE_ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
             D2Common::Skills::StoreLastSkillHit(0x13, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID);
           } else {
             UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
           }
-
-          nNowTick = GAME::Game::GAMEDATA_GetGlobalTickCount();
-          GAME::Game::GAME_SetSyncTickCount(nNowTick + 500);
+          GAME::Game::GAME_SetSyncTickCount(GAME::Game::GAMEDATA_GetGlobalTickCount() + 500);
           return;
         }
-
-        break;
-        case UNIT_MONSTER:
-          if (!pTargetUnit) {
-            nClassId = -1;
+        case UNIT_MONSTER: {
+          D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
+          if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+            nInteractRange = 2;
           } else {
-            nClassId = UnitGetClass(pTargetUnit);
+            nInteractRange = 5;
           }
-        pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(nClassId);
-        if (!pMonStatsTxt) {
-          goto use_default_range;
+          // codegen-chosen: the monster case joins the shared range check by jump, past the default range
+          goto check_range;
         }
-
-        nInteractRange = 2;
-        if (!(pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
-          goto use_default_range;
-        }
-
-        goto approach_or_interact;
       }
     }
+
+    nInteractRange = 5;
+check_range:
+    if (pTarget && UnitGetType(pTarget) == UNIT_MONSTER) {
+      D2MonStatsTxt* pMonStatsTxt = PLAYER_GetMonStatsLineInline(!pTargetUnit ? -1 : UnitGetClass(pTargetUnit));
+      if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) && (pMonStatsTxt->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[0])) {
+        if (pTarget->pPath.pDynamicPath) {
+          D2Common::PATH::DynamicPath::ZeroPathPointsSize(pTarget->pPath.pDynamicPath);
+        }
+        pTargetUnit = pUnderMouse->pTarget;
+        const int nUnitId = !pTargetUnit ? -1 : UnitGetId(pTargetUnit);
+        const eD2UnitType eUnitType = !pUnderMouse->pTarget ? UNIT_COUNT : UnitGetType(pUnderMouse->pTarget);
+        const int32_t nTargetY = D2Common::Units::GetYPosFromDynamicPathUnit(pTargetUnit);
+        GAME::Msg::NET_D2GS_CLIENT_Send_INT_INT_INT_INT(0x59, eUnitType, nUnitId, D2Common::Units::GetXPosFromDynamicPathUnit(pUnderMouse->pTarget), nTargetY);
+        pTargetUnit = pUnderMouse->pTarget;
+        if (pTargetUnit && UnitGetType(pTargetUnit) == UNIT_MONSTER && pTargetUnit->pUnitData.pUnitDataMonster) {
+          pTargetUnit->pUnitData.pUnitDataMonster->pAiGeneralOrClientFlags.wClientFlags |= 1;
+        }
+        UnitMode::UNITMODE_SetAnimMode(pUnderMouse->pTarget, eD2PlayerAnimMode_ns::Neutral);
+      }
+    }
+
+    if (D2Common::Collision::GetDistanceBetweenUnits(pUnderMouse->pTarget, pUnderMouse->pPlayer) > nInteractRange) {
+      UnitMode::UNITMODE_ExecuteSkillAction(pUnderMouse->nAttackActionType, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
+      D2UnitStrc* pPlayer = pUnderMouse->pPlayer;
+      if (pPlayer && UnitGetType(pPlayer) == UNIT_PLAYER && pPlayer->pUnitData.pUnitDataPlayer) {
+        pPlayer->pUnitData.pUnitDataPlayer->bHasPendingInteract = 1;
+        pPlayer->pUnitData.pUnitDataPlayer->eQueuedSkillId = 0x13;
+        pPlayer->pUnitData.pUnitDataPlayer->eTargetUnitType = eTargetUnitType;
+        pPlayer->pUnitData.pUnitDataPlayer->nTargetUnitGUID = nTargetGUID;
+      }
+      return;
+    }
+
+    UnitMode::UNITMODE_ExecuteSkillAction(UNITMODEACTION_ITEM_INTERACT, pUnderMouse->pPlayer, eTargetUnitType, nTargetGUID, 0);
 }
 
 // codegen-chosen: the queued-skill accessors are forced inline and each tests the unit afresh, as the original expands them
@@ -1379,7 +1330,7 @@ static void INPUT_ContinuePlayerMovement(D2UnderMouseStrc * pMouse) {
         return;
     }
 
-    CLIENT_MovePlayerToPosition(nSkillActionMode, pMouse->nX, pMouse->nY, pUnit);
+    CLIENT_MovePlayerToPosition(nSkillActionMode, pUnit, pMouse->nX, pMouse->nY);
 }
 
 // Computes the effective movement target for a player unit given the current mouse context. Reads the player's current tile position (static or dynamic path), computes the X/Y delta to the mouse cursor, clamps the minimum step distance based on mouse context flags (e.g. run/walk/attack modifiers), and writes the adjusted target back into pMouseCtx. Returns 1 if the movement should be committed (delta large enough and run-frame throttle not exceeded), 0 otherwise.
@@ -1553,7 +1504,7 @@ static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
 
       bRoomInTown = PLAYER_CalculateMovementTarget(pUnderMouse->pPlayer, pUnderMouse);
       if (bRoomInTown) {
-        CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, pUnderMouse->nX, pUnderMouse->nY, pPlayerUnit_lcl);
+        CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, pPlayerUnit_lcl, pUnderMouse->nX, pUnderMouse->nY);
         GAME::Select::SELECT_UpdateUnitSelection(nullptr);
         return;
       }
