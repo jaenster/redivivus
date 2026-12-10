@@ -7349,10 +7349,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0052e5b0	0052e5cf	TSExportTableSimple<>::Delete	Source/D2Game/Game/stpl_SGAMEDATA	sourcemap	17	17	0	1.000	MATCH		31	0
 0052e5d0	0052e5ff	TSExportTableSync<>::DeleteUnlock	Source/D2Game/Game/stpl_SGAMEDATA	sourcemap	22	22	0	1.000	MATCH		47	0
 0052e600	0052e644	TSExplicitList<>::DeleteNode	Source/D2Game/Game/stpl_SGAMEDATA	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	68	0
-0052e650	0052e6a5	TSHashTable<>::Ptr	Source/D2Game/Game/stpl_SGAMEDATA	sourcemap	36	27	0	0.476	OUR-9		31	26
+0052e650	0052e6a5	TSHashTable<>::Ptr	Source/D2Game/Game/stpl_SGAMEDATA	sourcemap	36	36	0	1.000	MATCH		85	0
 0052e6b0	0052e6c4	TSExportTableSimple<>::Ptr	Source/D2Game/Game/stpl_SGAMEDATA	sourcemap	9	9	0	1.000	MATCH		20	0
 0052e6d0	0052e709	TSExportTableSimple<>::GenerateUniqueHandle	Source/D2Game/Game/stpl_SGAMEDATA	sourcemap	23	23	0	1.000	MATCH		57	0
-0052e710	0052e762	TSExportTableSync<>::Lock	Source/D2Game/Game/stpl_SGAMEDATA	sourcemap	35	37	0	0.611	OUR+2		53	17
+0052e710	0052e762	TSExportTableSync<>::Lock	Source/D2Game/Game/stpl_SGAMEDATA	sourcemap	35	35	0	1.000	MATCH		82	0
 0052e770	0052e853	D2Game::GAME::Server::QSERVER_DestroyGameByToken	Source/D2Game/Game/Server	sourcemap	79	79	0	0.987	MATCH	5 refs unverified	227	0
 0052e860	0052e8e0	D2Game::GAME::Server::QSERVER_FindAndLockGame	Source/D2Game/Game/Server	sourcemap	51	51	0	0.980	MATCH	3 refs unverified	128	0
 0052e8e0	0052e9a9	D2Game::GAME::Server::RequestHostedGames	Source/D2Game/Game/Server	sourcemap	69	69	0	0.971	MATCH	5 refs unverified	201	0
@@ -7742,7 +7742,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0053d0f0	0053d108	D2Game::GAME::SCmd::Send0x9DItemSwapBodyItem	Source/D2Game/Game/SCmd	sourcemap	11	11	0	1.000	MATCH		24	0
 0053d110	0053d128	D2Game::GAME::SCmd::Send0x9DItemWeaponSwitch	Source/D2Game/Game/SCmd	sourcemap	11	11	0	1.000	MATCH		24	0
 0053d130	0053d217	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x3E_UpdateItemStats	Source/D2Game/Game/SCmd	sourcemap	87	87	0	1.000	MATCH	1 refs unverified	231	0
-0053d220	0053d270	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x3F_SETSPELLICON	Source/D2Game/Game/SCmd	sourcemap	33	35	0	0.676	OUR+2		56	24
+0053d220	0053d270	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x3F_SETSPELLICON	Source/D2Game/Game/SCmd	sourcemap	33	33	0	1.000	MATCH		80	0
 0053d270	0053d2b8	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x40_ITEMSETFLAG	Source/D2Game/Game/SCmd	sourcemap	29	29	0	1.000	MATCH		72	0
 0053d2c0	0053d2d8	D2Game::GAME::SCmd::Send0x9DItemAutoUnequip	Source/D2Game/Game/SCmd	sourcemap	11	11	0	1.000	MATCH		24	0
 0053d2e0	0053d323	D2Game::GAME::SCmd::NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM	Source/D2Game/Game/SCmd	sourcemap	28	28	0	1.000	MATCH		67	0
@@ -7826,7 +7826,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0053ef30	0053efbd	D2Game::GAME::SCmd::Send0x9CItemHandleInShop	Source/D2Game/Game/SCmd	sourcemap	59	59	0	1.000	MATCH		141	0
 0053efc0	0053efeb	D2Game::GAME::SCmd::STRING_CheckIfStringLengthDoNotExceedSize	Source/D2Game/Game/SCmd	sourcemap	19	19	0	1.000	MATCH		43	0
 0053eff0	0053f0f7	D2Game::GAME::CCmd::IsTokenFirstGame	Source/D2Game/Game/CCmd	sourcemap	99	99	0	1.000	MATCH		263	0
-0053f100	0053f3c4	D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_GameSetup	Source/D2Game/Game/CCmd	sourcemap	253	253	12	0.929	INSN_COUNT_MATCH	1 refs differ; 3 refs unverified; 11 table entries differ	647	11
+0053f100	0053f3c4	D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_GameSetup	Source/D2Game/Game/CCmd	sourcemap	253	253	0	0.996	MATCH	3 refs unverified	665	0
 0053f3d0	0053f46c	D2Game::GAME::CCmd::NET_D2GS_SERVER_ProcessClientMessage_InGame	Source/D2Game/Game/CCmd	sourcemap	63	63	0	0.984	MATCH	1 refs unverified	156	0
 0053f470	0053f4a9	D2Game::GAME::Arena::ARENA_TestFlag	Source/D2Game/Game/Arena	sourcemap	20	20	0	0.950	MATCH	1 refs unverified	57	0
 0053f4b0	0053f4f3	D2Game::GAME::Arena::AllocArenaControl	Source/D2Game/Game/Arena	sourcemap	23	23	0	1.000	MATCH		67	0
@@ -8386,7 +8386,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005564d0	00556523	D2Game::ITEMS::Items::Drop::ITEM_IsUniqueAlreadyDropped	Source/D2Game/Items/Items/Drop	sourcemap	37	37	0	1.000	MATCH	1 refs unverified	83	0
 00556530	005565d7	D2Game::ITEMS::Items::Drop::ITEM_MarkUniqueAsDropped	Source/D2Game/Items/Items/Drop	sourcemap	57	57	0	1.000	MATCH	3 refs unverified	167	0
 005565e0	005566aa	D2Game::ITEMS::Items::Drop::ITEM_RollMagicPrefixSuffix	Source/D2Game/Items/Items/Drop	sourcemap	80	80	0	1.000	MATCH		202	0
-005566b0	00556a5e	D2Game::ITEMS::Items::Drop::ITEM_RollUniqueItem	Source/D2Game/Items/Items/Drop	sourcemap	315	312	0	0.817	OUR-3		815	90
+005566b0	00556a5e	D2Game::ITEMS::Items::Drop::ITEM_RollUniqueItem	Source/D2Game/Items/Items/Drop	sourcemap	315	315	0	1.000	MATCH	13 refs unverified	942	0
 00556a60	00556b59	D2Game::ITEMS::Items::Drop::ITEM_RollForcedMagicAffix	Source/D2Game/Items/Items/Drop	sourcemap	98	98	0	0.990	MATCH	1 refs unverified	249	0
 00556b60	00556c94	D2Game::ITEMS::Items::Drop::ITEM_RollSocketCount	Source/D2Game/Items/Items/Drop	sourcemap	105	105	0	1.000	MATCH		308	0
 00556ca0	00556d75	D2Game::ITEMS::Items::Drop::ITEM_ApplyEthereal	Source/D2Game/Items/Items/Drop	sourcemap	73	73	0	1.000	MATCH		213	0
@@ -8484,7 +8484,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0055c850	0055c997	D2Game::ITEMS::ItemMode::PickingGold	Source/D2Game/Items/ItemMode	sourcemap	127	127	30	0.803	INSN_MATCH		270	44
 0055c9a0	0055c9f2	D2Game::ITEMS::ItemMode::ITEMMODE_GetItemPageForUnit	Source/D2Game/Items/ItemMode	sourcemap	30	30	0	1.000	MATCH		82	0
 0055ca00	0055ca39	D2Game::ITEMS::ItemMode::ITEMMODE_CheckQuestItemCodePair	Source/D2Game/Items/ItemMode	sourcemap	22	22	0	1.000	MATCH		57	0
-0055ca40	0055cc83	D2Game::ITEMS::ItemMode::ITEMMODE_CheckDuplicateQuestItem	Source/D2Game/Items/ItemMode	sourcemap	165	164	0	0.413	OUR-1		202	134
+0055ca40	0055cc83	D2Game::ITEMS::ItemMode::ITEMMODE_CheckDuplicateQuestItem	Source/D2Game/Items/ItemMode	sourcemap	165	165	0	1.000	MATCH	2 refs unverified	579	0
 0055cc90	0055cf48	D2Game::ITEMS::ItemMode::SERVER_CheckIfPickable	Source/D2Game/Items/ItemMode	sourcemap	248	248	0	1.000	MATCH	3 refs unverified	688	0
 0055cf50	0055d0c8	D2Game::ITEMS::ItemMode::SERVER_PickToCursor	Source/D2Game/Items/ItemMode	sourcemap	133	133	0	0.992	MATCH	1 refs unverified	376	0
 0055d0d0	0055d363	D2Game::ITEMS::ItemMode::ITEMMODE_AutoStackItem	Source/D2Game/Items/ItemMode	sourcemap	240	240	0	0.996	MATCH	1 refs unverified	652	0
@@ -8588,7 +8588,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005643c0	005643fc	D2Game::GAME::Task::TASK_LeaveQueueCriticalSection	Source/D2Game/Game/Task	sourcemap	18	18	0	0.944	MATCH	2 refs unverified	60	0
 00564400	0056445a	D2Game::GAME::Task::TASK_InsertTaskAtTimestamp	Source/D2Game/Game/Task	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	90	0
 00564460	005645dd	D2Game::GAME::Task::TASK_MoveTasksToSlotAndLinkSlot	Source/D2Game/Game/Task	sourcemap	130	130	0	0.992	MATCH	12 refs unverified	381	0
-005645e0	0056486b	D2Game::GAME::Task::TASK_GameTickCallback	Source/D2Game/Game/Task	sourcemap	187	189	0	0.569	OUR+2		378	67
+005645e0	0056486b	D2Game::GAME::Task::TASK_GameTickCallback	Source/D2Game/Game/Task	sourcemap	187	187	0	0.995	MATCH	16 refs unverified	645	0
 00564870	00564881	D2Game::GAME::Task::thunk_QueryPerformanceFrequency_B	Source/D2Game/Game/Task	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	17	0
 00564890	00564940	D2Game::GAME::Task::TASK_FreeAllSlots	Source/D2Game/Game/Task	sourcemap	53	53	0	0.981	MATCH	9 refs unverified	173	0
 00564940	00564941	D2Game::GAME::Task::TASK_Nop_Unref_00564940	Source/D2Game/Game/Task	sourcemap	1	1	0	1.000	MATCH		1	0
@@ -10173,7 +10173,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005aeda0	005aef65	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn13_BoneWallMaker	Source/D2Game/Missiles/MissilesMode	sourcemap	171	171	0	1.000	MATCH	1 refs unverified	453	0
 005aef70	005af021	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn14_GrimWard	Source/D2Game/Missiles/MissilesMode	sourcemap	79	79	0	1.000	MATCH	1 refs unverified	177	0
 005af030	005af16b	D2Game::MISSILES::MissilesMode::MISSMODE_SrvDoFn15_FrozenOrb	Source/D2Game/Missiles/MissilesMode	sourcemap	113	113	0	1.000	MATCH	3 refs unverified	315	0
-005af170	005af240	D2Game::MISSILES::MissilesMode::MISSMODE_SrvDoFn16_FrozenOrbNova	Source/D2Game/Missiles/MissilesMode	sourcemap	88	87	0	0.926	OUR-1		193	9
+005af170	005af240	D2Game::MISSILES::MissilesMode::MISSMODE_SrvDoFn16_FrozenOrbNova	Source/D2Game/Missiles/MissilesMode	sourcemap	88	88	0	1.000	MATCH	1 refs unverified	208	0
 005af240	005af2f3	D2Game::MISSILES::MissilesMode::MISSMODE_SrvDoFn17_CairnStones	Source/D2Game/Missiles/MissilesMode	sourcemap	72	72	0	1.000	MATCH	1 refs unverified	179	0
 005af300	005af537	D2Game::MISSILES::MissilesMode::MISSMODE_SrvDoFn18_TowerChestSpawner	Source/D2Game/Missiles/MissilesMode	sourcemap	165	165	0	1.000	MATCH	2 refs unverified	567	0
 005af540	005af58f	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn20_BladeCreeper	Source/D2Game/Missiles/MissilesMode	sourcemap	32	32	0	1.000	MATCH		79	0
@@ -10183,7 +10183,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005af880	005af97b	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn25_EruptionCenter	Source/D2Game/Missiles/MissilesMode	sourcemap	88	88	0	1.000	MATCH	2 refs unverified	251	0
 005af980	005afa23	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn26_Vines	Source/D2Game/Missiles/MissilesMode	sourcemap	60	60	0	1.000	MATCH	1 refs unverified	163	0
 005afa30	005afb7c	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn27_Tornado	Source/D2Game/Missiles/MissilesMode	sourcemap	121	121	0	1.000	MATCH	2 refs unverified	332	0
-005afb80	005afd6b	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn28_Volcano	Source/D2Game/Missiles/MissilesMode	sourcemap	163	163	24	0.933	INSN_COUNT_MATCH	2 refs unverified	457	21
+005afb80	005afd6b	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn28_Volcano	Source/D2Game/Missiles/MissilesMode	sourcemap	163	163	0	1.000	MATCH	2 refs unverified	491	0
 005afd70	005afeb4	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn29_RecyclerDelay	Source/D2Game/Missiles/MissilesMode	sourcemap	117	117	0	1.000	MATCH	3 refs unverified	324	0
 005afec0	005b0004	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn33_VineRecyclerDelay	Source/D2Game/Missiles/MissilesMode	sourcemap	117	117	0	1.000	MATCH	3 refs unverified	324	0
 005b0010	005b01ea	D2Game::MISSILES::MissilesMode::MISSILESMODE_SrvDoFn30_RabiesPlague	Source/D2Game/Missiles/MissilesMode	sourcemap	149	149	0	1.000	MATCH	2 refs unverified	474	0
@@ -10981,7 +10981,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005dd2b0	005dd2c8	D2Game::Monster::AI::MONSTERAI_IsMonsterAttacking	Source/D2Game/Monster/Ai/AiUtil	sourcemap	9	9	0	1.000	MATCH		24	0
 005dd2d0	005dd32d	D2Game::Monster::AI::MONSTERAI_HasSkillInSlots	Source/D2Game/Monster/Ai/AiUtil	sourcemap	34	34	0	1.000	MATCH	1 refs unverified	90	0
 005dd330	005dd368	D2Game::Monster::AI::MONSTERAI_SetOwnerGUIDAndType	Source/D2Game/Monster/Ai/AiUtil	sourcemap	21	21	0	1.000	MATCH		56	0
-005dd370	005dd478	D2Game::Monster::AI::AI_FindUnitAtPositionByBaseId	Source/D2Game/Monster/Ai/AiUtil	sourcemap	98	95	0	0.601	OUR-3		187	47
+005dd370	005dd478	D2Game::Monster::AI::AI_FindUnitAtPositionByBaseId	Source/D2Game/Monster/Ai/AiUtil	sourcemap	98	98	0	0.990	MATCH	2 refs unverified	264	0
 005dd480	005dd503	D2Game::Monster::AI::MONSTERAI_CanSwitchAi	Source/D2Game/Monster/Ai/AiUtil	sourcemap	53	53	0	1.000	MATCH		131	0
 005dd510	005dd604	D2Game::Monster::AI::MONSTERAI_ValidateSwitchTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	95	95	0	1.000	MATCH		244	0
 005dd610	005dd7e8	D2Game::Monster::AI::MONSTERAI_FindSwitchAiTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	167	167	0	1.000	MATCH		454	0
@@ -11024,7 +11024,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005def80	005defa6	D2Game::Monster::AI::MONSTERAI_CommandWalkToUnitMinStep	Source/D2Game/Monster/Ai/AiTactics	sourcemap	16	16	0	1.000	MATCH		38	0
 005defb0	005defd6	D2Game::Monster::AI::MONSTERAI_CommandRunToUnitMinStep	Source/D2Game/Monster/Ai/AiTactics	sourcemap	16	16	0	1.000	MATCH		38	0
 005defe0	005df136	D2Game::Monster::AI::WalkTowardsUnitOffset	Source/D2Game/Monster/Ai/AiTactics	sourcemap	141	141	0	1.000	MATCH		342	0
-005df140	005df29b	D2Game::Monster::AI::MONSTERAI_CommandRunAwayFromUnit	Source/D2Game/Monster/Ai/AiTactics	sourcemap	140	141	0	0.484	OUR+1		226	100
+005df140	005df29b	D2Game::Monster::AI::MONSTERAI_CommandRunAwayFromUnit	Source/D2Game/Monster/Ai/AiTactics	sourcemap	140	140	0	1.000	MATCH		347	0
 005df2a0	005df3f4	D2Game::Monster::AI::MONSTERAI_CommandWalkAwayFromUnit	Source/D2Game/Monster/Ai/AiTactics	sourcemap	132	132	0	1.000	MATCH		340	0
 005df400	005df530	D2Game::Monster::AI::MONSTERAI_CommandWalkRandomOffset	Source/D2Game/Monster/Ai/AiTactics	sourcemap	121	121	0	1.000	MATCH		304	0
 005df530	005df676	D2Game::Monster::AI::WalkRandomOffsetAroundUnit	Source/D2Game/Monster/Ai/AiTactics	sourcemap	133	133	0	1.000	MATCH		326	0
@@ -11194,7 +11194,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005ef1f0	005ef20b	D2Game::Monster::AI::AI_SetClearFlags	Source/D2Game/Monster/Ai/AiThink4	sourcemap	12	12	0	1.000	MATCH		27	0
 005ef210	005ef309	D2Game::Monster::AI::BaalThroneClearFunc	Source/D2Game/Monster/Ai/AiThink4	sourcemap	93	93	0	0.989	MATCH	1 refs unverified	249	0
 005ef310	005ef313	D2Game::Monster::AI::AITHINK_Fn0_BaalThrone	Source/D2Game/Monster/Ai/AiThink4	sourcemap	1	1	0	1.000	MATCH		3	0
-005ef320	005ef5dd	D2Game::Monster::AI::AI_Fn1_BaalThrone	Source/D2Game/Monster/Ai/AiThink4	sourcemap	244	243	0	0.883	OUR-1		659	40
+005ef320	005ef5dd	D2Game::Monster::AI::AI_Fn1_BaalThrone	Source/D2Game/Monster/Ai/AiThink4	sourcemap	244	244	0	0.992	MATCH	4 refs unverified	701	0
 005ef5e0	005ef61e	D2Game::Monster::AI::Baal::AI_Baal_IsPortalInRange	Source/D2Game/Monster/Ai/AiThink4	sourcemap	27	27	0	1.000	MATCH		62	0
 005ef620	005ef70b	D2Game::Monster::AI::AITHINK_Fn1_BaalToStairs	Source/D2Game/Monster/Ai/AiThink4	sourcemap	91	91	0	1.000	MATCH		235	0
 005ef710	005ef817	D2Game::Monster::AI::AITHINK_Fn1_BaalTaunt	Source/D2Game/Monster/Ai/AiThink4	sourcemap	106	106	0	1.000	MATCH		263	0
@@ -11234,7 +11234,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005f3170	005f372b	D2Game::Monster::AI::AITHINK_Fn1_Vulture	Source/D2Game/Monster/Ai/AI	sourcemap	537	537	0	1.000	MATCH		1467	0
 005f3730	005f3953	D2Game::Monster::AI::AITHINK_Fn1_Mosquito	Source/D2Game/Monster/Ai/AI	sourcemap	207	207	0	1.000	MATCH		547	0
 005f3960	005f39a1	D2Game::Monster::AI::MONSTERAI_IsSpecificMonsterAlive	Source/D2Game/Monster/Ai/AI	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	65	0
-005f39b0	005f4504	D2Game::Monster::AI::AITHINK_Fn1_WillOWisp	Source/D2Game/Monster/Ai/AI	sourcemap	754	755	0	0.941	OUR+1		2785	78
+005f39b0	005f4504	D2Game::Monster::AI::AITHINK_Fn1_WillOWisp	Source/D2Game/Monster/Ai/AI	sourcemap	754	754	0	1.000	MATCH		2900	0
 005f4510	005f484e	D2Game::Monster::AI::AITHINK_Fn1_Arach	Source/D2Game/Monster/Ai/AI	sourcemap	311	311	0	1.000	MATCH		830	0
 005f4850	005f4a61	D2Game::Monster::AI::AITHINK_Fn1_ThornHulk	Source/D2Game/Monster/Ai/AI	sourcemap	195	195	0	1.000	MATCH		529	0
 005f4a70	005f4fcf	D2Game::Monster::AI::AITHINK_Fn1_Vampire	Source/D2Game/Monster/Ai/AI	sourcemap	468	468	0	1.000	MATCH		1375	0
@@ -11261,7 +11261,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005f72d0	005f76f5	D2Game::Monster::AI::AITHINK_Fn1_ZakarumPriest	Source/D2Game/Monster/Ai/AI	sourcemap	353	353	0	1.000	MATCH		1061	0
 005f7700	005f77b5	D2Game::Monster::AI::CollectMephistoTargetInfo	Source/D2Game/Monster/Ai/AI	sourcemap	69	69	0	1.000	MATCH		181	0
 005f77c0	005f78a6	D2Game::Monster::AI::DecideMephistoAlternateTarget	Source/D2Game/Monster/Ai/AI	sourcemap	87	87	0	1.000	MATCH		230	0
-005f78b0	005f7f04	D2Game::Monster::AI::AITHINK_Fn1_Mephisto	Source/D2Game/Monster/Ai/AI	sourcemap	559	560	0	0.804	OUR+1	6 table entries differ	1309	90
+005f78b0	005f7f04	D2Game::Monster::AI::AITHINK_Fn1_Mephisto	Source/D2Game/Monster/Ai/AI	sourcemap	559	559	0	1.000	MATCH		1597	0
 005f7f10	005f800d	D2Game::Monster::AI::AI_UberBoss_SpawnMinion	Source/D2Game/Monster/Ai/AI	sourcemap	89	89	0	1.000	MATCH		253	0
 005f8010	005f81b1	D2Game::Monster::AI::AI_BAAL_FindRandomTargetPlayer	Source/D2Game/Monster/Ai/AI	sourcemap	137	137	0	0.993	MATCH	1 refs unverified	417	0
 005f81c0	005f81c3	D2Game::Monster::AI::AITHINK_Fn1_UberMephisto	Source/D2Game/Monster/Ai/AI	sourcemap	1	1	0	1.000	MATCH		3	0
@@ -11272,7 +11272,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005f8c80	005f8f78	D2Game::Monster::AI::AI_Fn1_UberIzual	Source/D2Game/Monster/Ai/AI	sourcemap	274	274	0	1.000	MATCH	1 refs unverified	760	0
 005f8f80	005f9267	D2Game::Monster::AI::AI_Fn1_Tentacle	Source/D2Game/Monster/Ai/AI	sourcemap	255	255	0	1.000	MATCH		743	0
 005f9270	005f9482	D2Game::Monster::AI::AI_Fn1_TentacleHead	Source/D2Game/Monster/Ai/AI	sourcemap	185	185	0	1.000	MATCH		530	0
-005f9490	005f96b3	D2Game::Monster::AI::AI_Fn1_GargoyleTrap	Source/D2Game/Monster/Ai/AI	sourcemap	207	208	0	0.583	OUR+1		363	119
+005f9490	005f96b3	D2Game::Monster::AI::AI_Fn1_GargoyleTrap	Source/D2Game/Monster/Ai/AI	sourcemap	207	207	0	1.000	MATCH	2 refs unverified	547	0
 005f96c0	005f994b	D2Game::Monster::AI::AI_Fn1_SkeletonMage	Source/D2Game/Monster/Ai/AI	sourcemap	246	246	0	1.000	MATCH		651	0
 005f9950	005f999c	D2Game::Monster::AI::FetishShamanAi_ClearInfernoState	Source/D2Game/Monster/Ai/AI	sourcemap	36	36	0	1.000	MATCH		76	0
 005f99a0	005f9a77	D2Game::Monster::AI::AI_FetishShaman_FindFetishCallback	Source/D2Game/Monster/Ai/AI	sourcemap	78	78	0	1.000	MATCH		215	0
@@ -11316,7 +11316,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005fd200	005fd203	D2Game::Monster::AI::Baal::AI_Fn1_UberBaal	Source/D2Game/Monster/Ai/Baal	sourcemap	1	1	0	1.000	MATCH		3	0
 005fd210	005fd346	D2Game::Monster::AI::Baal::AI_Fn1_BaalCrabClone	Source/D2Game/Monster/Ai/Baal	sourcemap	124	124	0	1.000	MATCH		310	0
 005fd350	005fd46d	D2Game::Monster::AI::MONSTERAI_CanSpawnMonsterAt	Source/D2Game/Monster/Ai/AiTailA	sourcemap	112	112	0	1.000	MATCH	1 refs unverified	285	0
-005fd470	005fd7ac	D2Game::Monster::AI::AI_Monster_ValidateSkillAtPosition	Source/D2Game/Monster/Ai/AiTailA	sourcemap	311	312	0	0.925	OUR+1		740	72
+005fd470	005fd7ac	D2Game::Monster::AI::AI_Monster_ValidateSkillAtPosition	Source/D2Game/Monster/Ai/AiTailA	sourcemap	311	311	0	1.000	MATCH	2 refs unverified	828	0
 005fd7b0	005fd846	D2Game::Monster::AI::MONSTERAI_GetResurrectMode	Source/D2Game/Monster/Ai/AiTailA	sourcemap	49	49	0	1.000	MATCH	1 refs unverified	150	0
 005fd850	005fd9b7	D2Game::Monster::AI::MONSTERAI_FindRandomWalkPoint	Source/D2Game/Monster/Ai/AiTailB	sourcemap	144	144	0	1.000	MATCH		359	0
 005fd9c0	005fda10	D2Game::Monster::AI::AI_Monster_FindAndTargetCorpse	Source/D2Game/Monster/Ai/AiTailB	sourcemap	38	38	0	1.000	MATCH		80	0

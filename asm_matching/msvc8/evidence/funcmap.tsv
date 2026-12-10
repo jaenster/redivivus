@@ -7339,7 +7339,7 @@ start	end	name	tu	symbol	method	detail
 0052e260	0052e293	D2Game::GAME::Server::GAME_SendPendingSaveFile	Source/D2Game/Game/Server	?GAME_SendPendingSaveFile@Server@GAME@D2Game@@YAXPAUSGAMEDATA@@PAUD2ClientStrc@@@Z	sourcemap	sourcemap Server.cpp.map
 0052e2a0	0052e31f	D2Game::GAME::Server::SendSaveFileToClient	Source/D2Game/Game/Server	?SendSaveFileToClient@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052e320	0052e43e	D2Game::GAME::Server::FlushClientPackets	Source/D2Game/Game/Server	?FlushClientPackets@Server@GAME@D2Game@@YGXPAUSGAMEDATA@@HPAUD2ClientStrc@@@Z	sourcemap	sourcemap Server.cpp.map
-0052e440	0052e467	D2Game::GAME::Server::FlushAllClientPackets	Source/D2Game/Game/Server	?FlushAllClientPackets@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
+0052e440	0052e467	D2Game::GAME::Server::FlushAllClientPackets	Source/D2Game/Game/Server	?FlushAllClientPackets@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@H@Z	sourcemap	sourcemap Server.cpp.map
 0052e470	0052e487	TSExportTableSync<>::SyncLeaveLock	Source/D2Game/Game/stpl_SGAMEDATA	?SyncLeaveLock@?$TSExportTableSync@USGAMEDATA@@PAUHSGAMEDATA__@@PAUHSGAMEDATALOCK__@@VCCritSect@@$0A@@@QAEXH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 0052e490	0052e509	TSHashTable<>::Unlink	Source/D2Game/Game/stpl_SGAMEDATA	?Unlink@?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAEXPAUSGAMEDATA@@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 0052e510	0052e52c	TSExplicitList<>::RawNext	Source/D2Game/Game/stpl_SGAMEDATA	?RawNext@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@QAEPAUSGAMEDATA@@PAU2@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
@@ -8382,7 +8382,7 @@ start	end	name	tu	symbol	method	detail
 00556240	0055635f	D2Game::ITEMS::Items::Drop::ITEMDROP_RollItemClassByLevel	Source/D2Game/Items/Items/Drop	?ITEMDROP_RollItemClassByLevel@Drop@Items@ITEMS@D2Game@@YGHPAUSGAMEDATA@@PAUD2SeedStrc@@HHHI@Z	sourcemap	sourcemap Drop.cpp.map
 00556360	005563ca	D2Game::ITEMS::Items::Drop::ITEM_RollBaseArmorClass	Source/D2Game/Items/Items/Drop	?ITEM_RollBaseArmorClass@Drop@Items@ITEMS@D2Game@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 005563d0	0055649d	D2Game::ITEMS::Items::Drop::ITEM_SetBaseDamageStats	Source/D2Game/Items/Items/Drop	?ITEM_SetBaseDamageStats@Drop@Items@ITEMS@D2Game@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
-005564a0	005564ca	D2Game::ITEMS::Items::Drop::ITEM_CheckUniqueBitmask	Source/D2Game/Items/Items/Drop	?ITEM_CheckUniqueBitmask@Drop@Items@ITEMS@D2Game@@YAIIPAUSGAMEDATA@@@Z	sourcemap	sourcemap Drop.cpp.map
+005564a0	005564ca	D2Game::ITEMS::Items::Drop::ITEM_CheckUniqueBitmask	Source/D2Game/Items/Items/Drop	?ITEM_CheckUniqueBitmask@Drop@Items@ITEMS@D2Game@@YAIPAUSGAMEDATA@@I@Z	sourcemap	sourcemap Drop.cpp.map
 005564d0	00556523	D2Game::ITEMS::Items::Drop::ITEM_IsUniqueAlreadyDropped	Source/D2Game/Items/Items/Drop	?ITEM_IsUniqueAlreadyDropped@Drop@Items@ITEMS@D2Game@@YIIPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 00556530	005565d7	D2Game::ITEMS::Items::Drop::ITEM_MarkUniqueAsDropped	Source/D2Game/Items/Items/Drop	?ITEM_MarkUniqueAsDropped@Drop@Items@ITEMS@D2Game@@YGHPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map
 005565e0	005566aa	D2Game::ITEMS::Items::Drop::ITEM_RollMagicPrefixSuffix	Source/D2Game/Items/Items/Drop	?ITEM_RollMagicPrefixSuffix@Drop@Items@ITEMS@D2Game@@YGHPAUD2ItemGenContextStrc@@PAPAUD2UnitStrc@@@Z	sourcemap	sourcemap Drop.cpp.map

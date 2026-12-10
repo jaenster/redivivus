@@ -739,10 +739,13 @@ Source/D2Game/Game/Targets	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_
 Source/D2Game/Game/Targets	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Game/Targets	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
 Source/D2Game/Game/Task	D2_StormNextLink	12 insns
+Source/D2Game/Game/Task	D2Game::GAME::Task::TASK_IsEmptyGameExpired	27 insns
 Source/D2Game/Game/Task	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Game/Task	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Game/Task	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
 Source/D2Game/Game/stpl_SGAMEDATA	D2_StormNextLink	12 insns
+Source/D2Game/Game/stpl_SGAMEDATA	SGAMEDATA_ListHead	7 insns
+Source/D2Game/Game/stpl_SGAMEDATA	SGAMEDATA_ListRawNext	8 insns
 Source/D2Game/Game/stpl_SGAMEDATA	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Game/stpl_SGAMEDATA	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Game/stpl_SGAMEDATA	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
@@ -757,6 +760,10 @@ Source/D2Game/Items/ItemMode	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::FlagBit_D2UnitStrc_eUnitFlags_4	7 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::FlagBit_D2UnitStrc_eUnitFlags_12	7 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_GetInventoryInline	5 insns
+Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_CheckQuestItemCodePairInline	13 insns
+Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_GetQuestIndexInline	5 insns
+Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_GetUniqueItemsLineInline	10 insns
+Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_IsItemInline	8 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::FlagBit_D2UnitStrc_eUnitFlags_9	7 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_GetAlternateBodyLocItemInline	14 insns
 Source/D2Game/Items/ItemMode	D2Game::ITEMS::ItemMode::ITEMMODE_ItemToInventoryInline	188 insns
@@ -820,6 +827,7 @@ Source/D2Game/Monster/Ai/AI	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_2	7 insns
 Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_1	7 insns
 Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::MONSTERAI_DieInline	8 insns
+Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::GargoyleAbs	4 insns
 Source/D2Game/Monster/Ai/AI	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_9	7 insns
 Source/D2Game/Monster/Ai/AI	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Ai/AI	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
@@ -831,6 +839,8 @@ Source/D2Game/Monster/Ai/AiTactics	D2Common::Units::GetYPosFromDynamicPathUnitIn
 Source/D2Game/Monster/Ai/AiTactics	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Monster/Ai/AiTactics	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Monster/Ai/AiTactics	D2Game::Monster::AI::MonStatsFlagBit	17 insns
+Source/D2Game/Monster/Ai/AiTactics	D2Game::Monster::AI::RunAwayGetX	18 insns
+Source/D2Game/Monster/Ai/AiTactics	D2Game::Monster::AI::RunAwayGetY	18 insns
 Source/D2Game/Monster/Ai/AiTactics	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Ai/AiTactics	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Monster/Ai/AiTactics	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
@@ -882,6 +892,7 @@ Source/D2Game/Monster/Ai/AiThink4	D2Game::Ai::AiGeneral::GetAiGeneralFromUnitInl
 Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::MONSTERAI_ValidateMonStatsId	7 insns
 Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::ValidateMonStatsIdInline	7 insns
 Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::FlagBit_D2UnitStrc_eUnitFlags_30	7 insns
+Source/D2Game/Monster/Ai/AiThink4	D2Game::Monster::AI::BaalThroneGetWaveClass	8 insns
 Source/D2Game/Monster/Ai/AiThink4	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/Ai/AiThink4	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Monster/Ai/AiThink4	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
