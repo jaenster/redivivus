@@ -460,27 +460,40 @@ static D2_INLINE D2RoomExStrc * __stdcall DRLGMAZE_AllocRoomAndPickPreset(D2Room
 }
 
 // Scans the level's room list for the first non-preset room, allocates a new RoomEx at the maze tile size, attempts to place it adjacent in nDirection via ReplaceRoomWithNewRoom, and on success links both rooms, adds the new room to the level, assigns nPresetIndex/nVariant, and marks it as having a preset DS1. Returns the new room pointer or NULL on failure.
+// codegen-chosen: the room setup as an expanded helper, so the search loop leaves by break
+static D2_FORCEINLINE D2RoomExStrc * DRLGMAZE_AllocSpecialPresetRoom(D2RoomExStrc * pRoomEx, int32_t nDirection, int32_t nPresetIndex, int32_t nVariant) {
+    D2RoomExStrc* pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
+    D2LvlMazeTxt* pMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
+    pNewRoom->sCoords.WorldSize.x = pMazeTxt->SizeX;
+    pNewRoom->sCoords.WorldSize.y = pMazeTxt->SizeY;
+    if (!DRLGMAZE_PlaceRoomAdjacent(pRoomEx, nDirection, pNewRoom)) {
+      DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
+      pNewRoom = 0;
+    } else {
+      DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pNewRoom, nDirection);
+      DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pNewRoom);
+      DRLGMAZE_PickRoomPreset(pRoomEx, 1);
+      D2DrlgPresetRoomStrc* pPreset = pNewRoom->pRoomExData.pRoomExDataPreset;
+      pPreset->nLevelPrest = nPresetIndex;
+      pPreset->nPickedFile = nVariant;
+      pPreset->nFlags |= 2;
+    }
+
+    return pNewRoom;
+}
+
 static D2RoomExStrc * __stdcall DRLGMAZE_AddSpecialPreset(int32_t nDirection, int32_t nPresetIndex, int32_t nVariant, D2DrlgLevelStrc * pLevel) {
+    D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst;
     D2RoomExStrc* pNewRoom = 0;
-    for (D2RoomExStrc* pRoomEx = pLevel->pRoomExFirst; pRoomEx && !pNewRoom; pRoomEx = pRoomEx->pRoomExNext) {
+    while (pRoomEx) {
       if (DRLGMAZE_IsPresetUnsetInline(pRoomEx)) {
-        pNewRoom = DrlgRoom::DRLGROOMEX_AllocRoomEx(pRoomEx->pLevel, 2);
-        D2LvlMazeTxt* pMazeTxt = pNewRoom->pLevel->pDrlgLevelData.pTxtLvlMaze;
-        pNewRoom->sCoords.WorldSize.x = pMazeTxt->SizeX;
-        pNewRoom->sCoords.WorldSize.y = pMazeTxt->SizeY;
-        if (!DRLGMAZE_PlaceRoomAdjacent(pRoomEx, nDirection, pNewRoom)) {
-          DrlgRoom::DRLGROOMEX_FreeDrlgRoomEx(pNewRoom);
-          pNewRoom = 0;
-        } else {
-          DrlgRoom::DRLGROOMEX_AllocNodesForBothRoomEx(pRoomEx, pNewRoom, nDirection);
-          DrlgRoom::AddRoomExToLevel(pRoomEx->pLevel, pNewRoom);
-          DRLGMAZE_PickRoomPreset(pRoomEx, 1);
-          D2DrlgPresetRoomStrc* pPreset = pNewRoom->pRoomExData.pRoomExDataPreset;
-          pPreset->nFlags |= 2;
-          pPreset->nLevelPrest = nPresetIndex;
-          pPreset->nPickedFile = nVariant;
+        pNewRoom = DRLGMAZE_AllocSpecialPresetRoom(pRoomEx, nDirection, nPresetIndex, nVariant);
+        if (pNewRoom) {
+          break;
         }
       }
+
+      pRoomEx = pRoomEx->pRoomExNext;
     }
 
     return pNewRoom;
