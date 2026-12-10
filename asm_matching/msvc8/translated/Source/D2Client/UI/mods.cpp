@@ -1878,7 +1878,9 @@ void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOu
     }
 
     if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      D2ItemsTxt* pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit));
+      // codegen-chosen: the class id read into a local first
+      const int nItemClassId = UnitGetClass(pUnit);
+      D2ItemsTxt* pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nItemClassId);
       if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0) <= 0 && !D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pUnit)) {
         uint16_t* const wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x52f8);
         if (bHasLine && !bAppendNewline) {

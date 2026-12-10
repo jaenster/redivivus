@@ -214,131 +214,125 @@ int Unreferenced_004804d0() {
 }
 
 // Client-side: requests a unit to move toward a clicked subtile (nX,nY low words), with eMoveType selecting an arrival threshold (1=walk:10, 2=run:0, else ping-scaled for the local player, or per-monster-anim for others). Records the click coords on the unit. Suppresses the move if already within the threshold or (for eMoveType 0) the previous target is closer than the click and the endpoints are on-screen. Otherwise finds the destination room (nearby or by subtile) and either: for the local player sends move packet 0x5f with current X/Y; for other players warps and continues the move; else updates the dynamic path collision flags. No return.
+// codegen-chosen: the animation mode read through a forced-inline null-tested accessor, as the original expands it
+static D2_FORCEINLINE int32_t PATH_GetAnimModeForced(D2UnitStrc * pUnit) {
+    if (pUnit) {
+      return (int32_t)pUnit->eAnimMode.ePlayerMode;
+    }
+    return 0;
+}
+
+// codegen-chosen: written top to bottom in the original's order; the threshold takes its base per mode and the ping once
 void __fastcall PATH_MoveUnitToPoint(D2UnitStrc * pUnit, uint16_t nX, uint16_t nY, uint32_t eMoveType, int32_t nPrevTargetX, int32_t nPrevTargetY) {
-    D2UnitStrc* pPlayerUnit_lcl;
-    int32_t nDistToClick;
-    int32_t nDistToPrevTarget;
-    uint32_t bOnScreen;
-    int nArriveThreshold;
-    if (!(nX && (uint16_t)nY)) {
+    if (!nX || !nY) {
       return;
     }
-
-    int nDeltaX = CUnit::IsActive(pUnit);
-    if (nDeltaX) {
+    if (CUnit::IsActive(pUnit)) {
       return;
     }
 
     pUnit->uSideData.pClientSide.nLastClickX = nX;
-    pUnit->uSideData.pClientSide.nLastClickY = (uint16_t)nY;
+    pUnit->uSideData.pClientSide.nLastClickY = nY;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    uint32_t nCurX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-    uint32_t nCurY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t bMove = 0;
+    const int32_t nCurX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+    const int32_t nCurY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+    int32_t nArriveThreshold;
     switch (eMoveType) {
       case 1:
-        {
-          nArriveThreshold = 10;
-          break;
-        }
+        nArriveThreshold = 10;
+        break;
       case 2:
-        {
-          nArriveThreshold = 0;
-          break;
-        }
+        nArriveThreshold = 0;
+        break;
       default:
-        {
-          pPlayerUnit_lcl = Player::GetPlayerUnit_UI();
-          if (pUnit == pPlayerUnit_lcl) {
-            switch (pUnit->eAnimMode.ePlayerMode) {
-              case eD2PlayerAnimMode_ns::Neutral:
-                {
-                  bOnScreen = GAME::Game::GetPing();
-                  nArriveThreshold = (bOnScreen + 0x32 >> 7) + 3;
-                  break;
-                }
+        if (pUnit == Player::GetPlayerUnit_UI()) {
+          switch (PATH_GetAnimModeForced(pUnit)) {
+            case eD2PlayerAnimMode_ns::Neutral:
+              nArriveThreshold = 3;
+              break;
+            case eD2PlayerAnimMode_ns::Run:
+              nArriveThreshold = 7;
+              break;
+            default:
+              nArriveThreshold = 5;
+              break;
+          }
+          nArriveThreshold += (GAME::Game::GetPing() + 0x32) >> 7;
+        } else {
+          nArriveThreshold = 0xf;
+          if (UnitGetType(pUnit) == UNIT_MONSTER) {
+            switch (PATH_GetAnimModeForced(pUnit)) {
               case eD2PlayerAnimMode_ns::Run:
-                {
-                  bOnScreen = GAME::Game::GetPing();
-                  nArriveThreshold = (bOnScreen + 0x32 >> 7) + 7;
-                  break;
-                }
-              default:
-                {
-                  bOnScreen = GAME::Game::GetPing();
-                  nArriveThreshold = (bOnScreen + 0x32 >> 7) + 5;
-                }
-            }
-          } else {
-            nArriveThreshold = 0xf;
-            if (UnitGetType(pUnit) == UNIT_MONSTER) {
-              switch (pUnit->eAnimMode.ePlayerMode) {
-                case eD2PlayerAnimMode_ns::Run:
-
-                case eD2PlayerAnimMode_ns::GetHit:
-
-                case TownNeutral:
-                  nArriveThreshold = 5;
+              case eD2PlayerAnimMode_ns::GetHit:
+              case TownNeutral:
+                nArriveThreshold = 5;
                 break;
-                case TownWalk:
-
-                case eD2PlayerAnimMode_ns::Attack1:
-
-                case eD2PlayerAnimMode_ns::Attack2:
-
-                case eD2PlayerAnimMode_ns::Block:
-
-                case eD2PlayerAnimMode_ns::Cast:
-
-                case Throw:
-                  nArriveThreshold = 7;
-              }
+              case TownWalk:
+              case eD2PlayerAnimMode_ns::Attack1:
+              case eD2PlayerAnimMode_ns::Attack2:
+              case eD2PlayerAnimMode_ns::Block:
+              case eD2PlayerAnimMode_ns::Cast:
+              case Throw:
+                nArriveThreshold = 7;
+                break;
             }
           }
         }
+        break;
     }
 
-    int32_t nClickYSaved = nY;
-    uint32_t nSendX = (uint32_t)nX;
-    nDeltaX = nSendX - nCurX;
-    if (nDeltaX < 0) {
-      nDeltaX = -nDeltaX;
+    int32_t nDeltaX = nX - nCurX;
+    if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) > nArriveThreshold) {
+      bMove = 1;
+    }
+    int32_t nDeltaY = nY - nCurY;
+    if ((nDeltaY < 0 ? -nDeltaY : nDeltaY) > nArriveThreshold) {
+      bMove = 1;
     }
 
-    uint32_t nClickY = nY & 0xffff;
-    int nDeltaY = nClickY - nCurY;
-    if (nDeltaY < 0) {
-      nDeltaY = -nDeltaY;
+    if (bMove) {
+      if (!eMoveType && nPrevTargetX > 0) {
+        const int32_t nDistToClick = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nX, nY);
+        if (nDistToClick < 100 && D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nPrevTargetX, nPrevTargetY) < nDistToClick) {
+          bMove = 0;
+        }
+      }
     }
-    if (nDeltaY <= nArriveThreshold && nDeltaX <= nArriveThreshold || !eMoveType && nPrevTargetX > 0 && (nDistToClick = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nSendX, nClickY) , nDistToClick < 100) && (nDistToPrevTarget = D2Common::PATH::DynamicPath::GetDistanceSquaredXY(nCurX, nCurY, nPrevTargetX, nPrevTargetY) , nDistToPrevTarget < nDistToClick)) {
-      nPrevTargetY = D2Common::Units::GetScreenX(pUnit);
-      nPrevTargetX = D2Common::Units::GetScreenY(pUnit);
-      int32_t nScreenY = nClickY;
-      eMoveType = nSendX;
-      D2Common::Drlg::Transform::CoordsMapToScreen((int32_t*)&eMoveType, &nScreenY);
-      if ((nSendX == nCurX || nClickY == nCurY || (bOnScreen = Engine::GfxUtil::GFXUTIL_IsUnitSpriteOnScreen(pUnit, nPrevTargetY, nPrevTargetX) , bOnScreen != 0) || (bOnScreen = Engine::GfxUtil::GFXUTIL_IsUnitSpriteOnScreen(pUnit, eMoveType, nScreenY) , bOnScreen != 0)) && true) {
+
+    if (!bMove) {
+      const int32_t nUnitScreenX = D2Common::Units::GetScreenX(pUnit);
+      const int32_t nUnitScreenY = D2Common::Units::GetScreenY(pUnit);
+      int32_t nScreenX = nX;
+      int32_t nScreenY = nY;
+      D2Common::Drlg::Transform::CoordsMapToScreen(&nScreenX, &nScreenY);
+      if (nX != nCurX && nY != nCurY && !Engine::GfxUtil::GFXUTIL_IsUnitSpriteOnScreen(pUnit, nUnitScreenX, nUnitScreenY) && !Engine::GfxUtil::GFXUTIL_IsUnitSpriteOnScreen(pUnit, nScreenX, nScreenY)) {
+        bMove = 1;
+      }
+      if (!bMove) {
         return;
       }
     }
 
-    pRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nSendX, nClickY);
-    if (!(pRoom || (pRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nSendX, nClickY) , pRoom != 0))) {
+    D2RoomStrc* pNewRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
+    if (!pNewRoom) {
+      pNewRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(GAME::Game::sgpDrlgAct, nX, nY);
+      if (!pNewRoom) {
+        return;
+      }
+    }
+
+    if (pUnit == Player::GetPlayerUnit_UI()) {
+      GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT(0x5f, (int16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), (int16_t)D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
       return;
     }
 
-    pPlayerUnit_lcl = Player::GetPlayerUnit_UI();
-    if (pUnit == pPlayerUnit_lcl) {
-      int16_t nSendY;
-      nClickYSaved = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      nSendY = (int16_t)nClickYSaved;
-      GAME::Msg::NET_D2GS_CLIENT_Send_SHORT_SHORT(0x5f, (int16_t)D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nSendY);
-      return;
-    }
     if (UnitGetType(pUnit) == UNIT_PLAYER) {
-      Player::CLIENT_WarpPlayerAndContinueMove(pUnit, pRoom, nX, (uint16_t)nClickYSaved);
-      return;
+      // codegen-chosen: the coordinates go out as full words through a cast of the callee; it reads only the low half
+      ((void (__fastcall *)(D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&Player::CLIENT_WarpPlayerAndContinueMove)(pUnit, pNewRoom, nX, nY);
+    } else {
+      ((BOOL (__stdcall *)(D2DynamicPathStrc *, D2UnitStrc *, D2RoomStrc *, int32_t, int32_t))&D2Common::PATH::Path::PATH_MoveUnitToRoomPosition)(pUnit->pPath.pDynamicPath, pUnit, pNewRoom, nX, nY);
     }
-
-    D2Common::PATH::Path::PATH_MoveUnitToRoomPosition(pUnit->pPath.pDynamicPath, pUnit, pRoom, nX, (uint16_t)nClickYSaved);
 }
 
 // 1.14d mac: 00127a5c

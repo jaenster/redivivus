@@ -873,39 +873,46 @@ void __fastcall MONSTER_TransformToClassId(D2UnitStrc * pUnit, int32_t nClassId)
     CUnit::SetPalShiftIndex(pUnit, nPalShiftIdx);
 }
 
+static D2_FORCEINLINE D2MonStatsTxt * MONSTER_GetMonStatsLineForced(int32_t nClassId) {
+    if (nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId;
+    }
+    return nullptr;
+}
+
 // Spawns a spread of missiles for Fetish monsters (BaseId 0x3f). Reads the difficulty-scaled count from MonStatsTxt TreasureClass, seeds an RNG from the unit GUID, and fires nMissileId missiles at alternating X/Y offsets (±5 tiles) around (nTargetX, nTargetY) via MakeMissile.
 void __stdcall MONSTER_SpawnFetishMissileSpread(D2UnitStrc * pUnit, eMissilesId nMissileId, int32_t nTargetX, int32_t nTargetY) {
     if (D2Common::Units::GetTypeInline(pUnit) != UNIT_MONSTER) {
       return;
     }
 
-    int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit));
+    const int32_t nBaseId = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline(UnitGetClass(pUnit));
     if (nBaseId < 0 || nBaseId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize || nBaseId != MonsterUnitQuillRat1) {
       return;
-    }
-
-    int nClassId = UnitGetClass(pUnit);
-    D2MonStatsTxt* pMonStatsTxt = nClassId >= 0 && nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats + nClassId : nullptr;
-    if (!pMonStatsTxt) {
-      return;
-    }
-
-    int nOffsetX = 5;
-    int nOffsetY = 5;
-    D2SeedStrc sSeed;
-    D2Common::Seed::SEED_InitDefault(&sSeed);
-    D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
-    sSeed.nSeedHigh = UnitGetId(pUnit);
-    for (int nCount = pMonStatsTxt->aip[2][GAME::Game::GetDificulity()]; nCount > 0; nCount--) {
-      if (D2_SeedRoll(&sSeed) & 1) {
-        nOffsetX = -nOffsetX;
+    } else {
+      // codegen-chosen: the else arm of the base test and a forced-inline record lookup; VC8 then re-reads the table size
+      D2MonStatsTxt* pMonStatsTxt = MONSTER_GetMonStatsLineForced(UnitGetClass(pUnit));
+      if (!pMonStatsTxt) {
+        return;
       }
 
-      if (D2_SeedRoll(&sSeed) & 1) {
-        nOffsetY = -nOffsetY;
-      }
+      int nOffsetX = 5;
+      int nOffsetY = 5;
+      D2SeedStrc sSeed;
+      D2Common::Seed::SEED_InitDefault(&sSeed);
+      D2Common::Seed::InitSeed_Param_666(&sSeed, 0x53454953);
+      sSeed.nSeedHigh = UnitGetId(pUnit);
+      for (int nCount = pMonStatsTxt->aip[2][GAME::Game::GetDificulity()]; nCount > 0; nCount--) {
+        if (D2_SeedRoll(&sSeed) & 1) {
+          nOffsetX = -nOffsetX;
+        }
 
-      Missile::MakeMissileAtXY(pUnit, nMissileId, nTargetX + nOffsetX, nTargetY + nOffsetY, SKILL_Attack, 1);
+        if (D2_SeedRoll(&sSeed) & 1) {
+          nOffsetY = -nOffsetY;
+        }
+
+        Missile::MakeMissileAtXY(pUnit, nMissileId, nTargetX + nOffsetX, nTargetY + nOffsetY, SKILL_Attack, 1);
+      }
     }
 }
 
