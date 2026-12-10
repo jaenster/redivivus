@@ -1072,10 +1072,9 @@ static BOOL __stdcall SKILLDESC_DescLine1_SkillParams(D2SkillsTxt * pSkillsTxt, 
 }
 
 // 1.14d mac: 000e7b1e
-static BOOL __stdcall SKILLDESC_CalcWeaponDamageRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, int32_t nFlatDamageBonus, D2SkillStrc * pSkill, uint32_t nSrcDamage, D2UnitStrc * pUnit2, int32_t bUseWeaponStatList, int32_t nDamagePctBonus) {
-    int nMinDmg;
-    int nMaxDmg;
-    int nAttrStat;
+// codegen-chosen: the unit is the ninth parameter and the body follows the original's order; the
+// parameter order sets this static's register convention
+static BOOL __stdcall SKILLDESC_CalcWeaponDamageRange(int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, int32_t nFlatDamageBonus, D2SkillStrc * pSkill, int32_t nSrcDamage, D2UnitStrc * pUnit2, int32_t bUseWeaponStatList, D2UnitStrc * pUnit, int32_t nDamagePctBonus) {
     if (!pSkill) {
       return 0;
     }
@@ -1089,98 +1088,91 @@ static BOOL __stdcall SKILLDESC_CalcWeaponDamageRange(D2UnitStrc * pUnit, int * 
     if (!pInventory) {
       return 0;
     }
+
     if (!pUnit2) {
       pUnit2 = D2Common::INVENTORY::Inventory::GetEquipedWeapon(pInventory);
     }
+
+    int nMinDmg;
+    int nMaxDmg;
     if (pUnit2) {
-      D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit2));
+      // codegen-chosen: the class read keeps the null test the original's accessor carries
+      D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit2 ? -1 : (int32_t)UnitGetClass(pUnit2));
       if (bUseWeaponStatList) {
         nMinDmg = D2Common::Stats::StatsEx::STATLIST_GetStatForDamageCalc(pUnit, pUnit2, UNITSTAT_mindamage);
         nMaxDmg = D2Common::Stats::StatsEx::STATLIST_GetStatForDamageCalc(pUnit, pUnit2, UNITSTAT_maxdamage);
+      } else if (D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pInventory) != 2) {
+        nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
+        nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
       } else {
-        nMinDmg = D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pUnit, pInventory);
-        if (nMinDmg != 2) {
-          nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
-          nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
-        } else {
-          nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
-          nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
-        }
+        nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_mindamage, 0);
+        nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_secondary_maxdamage, 0);
       }
     } else {
-      nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0);
-      nMinDmg++;
-      nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0);
-      nMaxDmg += 2;
+      nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_mindamage, 0) + 1;
+      nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_maxdamage, 0) + 2;
     }
+
     if (!nSrcDamage) {
-      nSrcDamage = (uint32_t)pSkillsTxt->SrcDam;
+      nSrcDamage = pSkillsTxt->SrcDam;
     }
+
     if (nSrcDamage != 0x80) {
-      nMinDmg = (int)(nMinDmg * nSrcDamage) / 128;
-      nMaxDmg = (int)(nMaxDmg * nSrcDamage) / 128;
+      nMinDmg = nMinDmg * nSrcDamage / 128;
+      nMaxDmg = nMaxDmg * nSrcDamage / 128;
     }
+
     if (nSrcDamage) {
       if (nMinDmg < 1) {
         nMinDmg = 1;
       }
-
       *pnMinDamage += nMinDmg;
       if (nMaxDmg < 2) {
         nMaxDmg = 2;
       }
-
       *pnMaxDamage += nMaxDmg;
     }
 
     nDamagePctBonus += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0);
     nDamagePctBonus += D2Common::Skills::SKILLS_GetItemBonusDamage(pUnit, pUnit2, pSkill, 1);
-    nMinDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
-    nMaxDmg = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
+    const int nMinPctBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
+    const int nMaxPctBonus = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
     if (pSkillsTxt->aFlagBytes[0] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-      int32_t nAuraBonus = SKILLDESC_GetAuraBonusDamage();
+      const int32_t nAuraBonus = SKILLDESC_GetAuraBonusDamage();
       if (nAuraBonus) {
         nDamagePctBonus += nAuraBonus;
         *pnColor = 3;
       }
     }
 
-    int32_t nItemBonusMin = 0;
+    int32_t nItemBonus = 0;
     if (pUnit2) {
-      int sAttrBonus;
-      sAttrBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pUnit2);
-      if (sAttrBonus) {
-        nAttrStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
-        nDamagePctBonus += nAttrStat * sAttrBonus / 100;
+      int nAttrBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wStrBonus(pUnit2);
+      if (nAttrBonus) {
+        nDamagePctBonus += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0) * nAttrBonus / 100;
       }
-
-      sAttrBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pUnit2);
-      if (sAttrBonus) {
-        nAttrStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0);
-        nDamagePctBonus += nAttrStat * sAttrBonus / 100;
+      nAttrBonus = D2Common::ITEMS::Items::ITEM_GetItemsTxt_wDexBonus(pUnit2);
+      if (nAttrBonus) {
+        nDamagePctBonus += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_dexterity, 0) * nAttrBonus / 100;
       }
-
-      nItemBonusMin = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_normaldamage, 0);
+      nItemBonus = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit2, UNITSTAT_item_normaldamage, 0);
     } else {
-      nAttrStat = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
-      nDamagePctBonus += nAttrStat;
+      nDamagePctBonus += D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_strength, 0);
     }
 
-    BOOL bHasAttackSpeedState = D2Common::DATATBLS::ItemStats::STATES_HasDamBlueFlagState(pUnit);
-    if (bHasAttackSpeedState) {
+    if (D2Common::DATATBLS::ItemStats::STATES_HasDamBlueFlagState(pUnit)) {
       *pnColor = 3;
     }
-
-    bHasAttackSpeedState = D2Common::DATATBLS::ItemStats::STATES_HasDamRedFlagState(pUnit);
-    if (bHasAttackSpeedState) {
+    if (D2Common::DATATBLS::ItemStats::STATES_HasDamRedFlagState(pUnit)) {
       *pnColor = 1;
     }
+
     if (nDamagePctBonus <= -0x5a) {
       nDamagePctBonus = -0x5a;
     }
 
-    *pnMinDamage = (nMinDmg + 100 + nDamagePctBonus) * *pnMinDamage / 100 + nItemBonusMin + nFlatDamageBonus;
-    *pnMaxDamage = (nMaxDmg + 100 + nDamagePctBonus) * *pnMaxDamage / 100 + nItemBonusMin + nFlatDamageBonus;
+    *pnMinDamage = (nMinPctBonus + nDamagePctBonus + 100) * *pnMinDamage / 100 + nItemBonus + nFlatDamageBonus;
+    *pnMaxDamage = (nMaxPctBonus + nDamagePctBonus + 100) * *pnMaxDamage / 100 + nItemBonus + nFlatDamageBonus;
     return 1;
 }
 
@@ -1702,7 +1694,7 @@ void __fastcall SKILLDESC_CalcDualWieldSimple(D2UnitStrc * pUnit, D2SkillStrc * 
 
 // 1.14d mac: 000e7ab4
 void __fastcall SKILLDESC_DrawDamageWithRange(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, int32_t nDamagePctBonus, int32_t nFlatDamageBonus, D2SkillStrc * pSkill, uint32_t nSrcDamage, D2UnitStrc * pUnit2) {
-    SKILLDESC_CalcWeaponDamageRange(pUnit, pnMinDamage, pnMaxDamage, pnColor, nFlatDamageBonus, pSkill, nSrcDamage, pUnit2, 0, nDamagePctBonus);
+    SKILLDESC_CalcWeaponDamageRange(pnMinDamage, pnMaxDamage, pnColor, nFlatDamageBonus, pSkill, nSrcDamage, pUnit2, 0, pUnit, nDamagePctBonus);
     SKILLDESC_CalcElemDamageRange(pUnit, pnMinDamage, pnMaxDamage, (uint32_t*)pnColor, pSkill);
 }
 
@@ -1714,7 +1706,7 @@ static void __stdcall SKILLDESC_DrawElemDamageWithRange(D2UnitStrc * pUnit, int 
 
     int nCalcMinDmg = 0;
     int nCalcMaxDmg = 0;
-    SKILLDESC_CalcWeaponDamageRange(pUnit, &nCalcMinDmg, &nCalcMaxDmg, pnColor, 0, pSkill, 0x80, pUnit2, 0, 0);
+    SKILLDESC_CalcWeaponDamageRange(&nCalcMinDmg, &nCalcMaxDmg, pnColor, 0, pSkill, 0x80, pUnit2, 0, pUnit, 0);
     SKILLDESC_CalcElemDamageRange(pUnit, &nCalcMinDmg, &nCalcMaxDmg, (uint32_t*)pnColor, pSkill);
     *pnMinDamage += nCalcMinDmg * nSrcDamage / 128;
     *pnMaxDamage += nCalcMaxDmg * nSrcDamage / 128;
@@ -1925,7 +1917,7 @@ void __fastcall SKILLDESC_DrawSkillDmgWithElem(D2UnitStrc * pUnit, D2SkillStrc *
     uint32_t uDamCalc1 = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0x98c), nDamageShifted);
     nDamageShifted = nSkillLevel;
     uint32_t uDamCalc2 = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0x98d), nDamageShifted);
-    SKILLDESC_CalcWeaponDamageRange(pUnit, &nMinDamage, &nMaxDamage, &nElemType, uDamCalc2, pSkill, 0x80, nullptr, 0, uDamCalc1);
+    SKILLDESC_CalcWeaponDamageRange(&nMinDamage, &nMaxDamage, &nElemType, uDamCalc2, pSkill, 0x80, nullptr, 0, pUnit, uDamCalc1);
     SKILLDESC_CalcElemDamageRange(pUnit, &nMinDamage, &nMaxDamage, (uint32_t*)&nElemType, pSkill);
     uint8_t byDmgShiftFactor = pSkillsTxt->SrcDam;
     if (byDmgShiftFactor != 0x80) {
@@ -2358,7 +2350,7 @@ void __fastcall SKILLDESC_DrawSkillDmgRanged(D2UnitStrc * pUnit, D2SkillStrc * p
     nPhysMaxDmg = 0;
     int32_t nPhysColorIdx;
     nPhysColorIdx = 0;
-    SKILLDESC_CalcWeaponDamageRange(pUnit, &nPhysMinDmg, &nPhysMaxDmg, &nPhysColorIdx, 0, pSkill, 0x80, nullptr, 0, 0);
+    SKILLDESC_CalcWeaponDamageRange(&nPhysMinDmg, &nPhysMaxDmg, &nPhysColorIdx, 0, pSkill, 0x80, nullptr, 0, pUnit, 0);
     SKILLDESC_CalcElemDamageRange(pUnit, &nPhysMinDmg, &nPhysMaxDmg, (uint32_t*)&nPhysColorIdx, pSkill);
     int nElemMinDmg;
     nElemMinDmg = 0;
@@ -2602,7 +2594,7 @@ void __fastcall SKILLDESC_DrawSkillDmgTrap(D2UnitStrc * pUnit, D2SkillStrc * pSk
     int nMinDmgAccum = 0;
     int nSkillsTxt = 0x0;
     int32_t nElemType = 0;
-    SKILLDESC_CalcWeaponDamageRange(pUnit, &nMinDmgAccum, &nSkillsTxt, &nElemType, 0, pSkill, 0, nullptr, 0, 0);
+    SKILLDESC_CalcWeaponDamageRange(&nMinDmgAccum, &nSkillsTxt, &nElemType, 0, pSkill, 0, nullptr, 0, pUnit, 0);
     eD2Skills eSkillId = D2Common::Skills::GetSkillId(pSkill, ".\\UI\\SkillDesc.cpp", 0xd40);
     D2SkillsTxt* pSkillsTxt2 = (int)eSkillId >= 0 && (int)eSkillId < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount ? D2Common::ITEMS::Items::sgptDataTable->pTxtSkills + eSkillId : nullptr;
     if (!pSkillsTxt2) {
@@ -2744,7 +2736,7 @@ void __fastcall SKILLDESC_DrawSkillDmgProgressive(D2UnitStrc * pUnit, D2SkillStr
     int32_t nPhysColorIdx = 0;
     int nDamCalc1 = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc1, eSkill, nSkillLevel);
     int nDamCalc2 = D2Common::Skills::SKILLS_EvalDescCalcBytecode(pUnit, pSkillDescTxt->ddamCalc2, eSkill, nSkillLevel);
-    SKILLDESC_CalcWeaponDamageRange(pUnit, &nPhysMinDmg, &nPhysMaxDmg, &nPhysColorIdx, nDamCalc2, pSkill, 0x80, nullptr, 0, nDamCalc1);
+    SKILLDESC_CalcWeaponDamageRange(&nPhysMinDmg, &nPhysMaxDmg, &nPhysColorIdx, nDamCalc2, pSkill, 0x80, nullptr, 0, pUnit, nDamCalc1);
     SKILLDESC_CalcElemDamageRange(pUnit, &nPhysMinDmg, &nPhysMaxDmg, (uint32_t*)&nPhysColorIdx, pSkill);
     int nElemMinDmg = 0;
     int nElemMaxDmg = 0;
