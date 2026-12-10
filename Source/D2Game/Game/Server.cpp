@@ -1871,7 +1871,8 @@ static void __stdcall FlushClientPackets(::SGAMEDATA * pGame, int32_t bSendStatu
     }
 }
 
-void __fastcall FlushAllClientPackets(::SGAMEDATA * pGame) {
+// Registers: nUnused in EDX is passed by the task tick (always 0) but not read.
+void __fastcall FlushAllClientPackets(::SGAMEDATA * pGame, int32_t nUnused) {
     D2ClientStrc* pClient = pGame->pClient;
     while (pClient) {
       D2ClientStrc* pNextClient;
