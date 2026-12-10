@@ -3383,9 +3383,9 @@ D2_INLINE int __stdcall INV_EnterShopMode() {
     gaNpcShopButtons[2].nDrawCallback = 0;
     gaNpcShopButtons[3].nDrawCallback = 0;
     g_nCurrentInventoryPage = 1;
-    D2UnitStrc* pCursorItem_lcl = UNIT::Player::GetPlayerUnit_UI();
-    pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pCursorItem_lcl->pInventory);
-    Cursor::ITEM_SetItemOnHand(pCursorItem_lcl);
+    // codegen-chosen: the inventory held in its own local
+    D2InventoryStrc* pInventory = UNIT::Player::GetPlayerUnit_UI()->pInventory;
+    Cursor::ITEM_SetItemOnHand(D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pInventory));
     return 1;
 }
 
@@ -4023,39 +4023,44 @@ void __stdcall INV_HandleShopRightClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000b7947
 void __stdcall INV_HandleShopReturnAction() {
-    int nItemType;
-    int32_t nInteractedUnitGuid;
     if (!INV_CanReturnToShop()) {
       return;
     }
 
     INV_EnterShopMode();
-    nItemType = gnInvShopButton;
+    // codegen-chosen: the button index re-read from the global at each use, the tail as nested tests
     if (gnInvShopButton >= 0 && gnInvShopButton < gaNpcShopButtonTable[0] && gaNpcShopButtons[gnInvShopButton].wStringId != 0x276f) {
       INV_UpdateNpcButtonHighlightState(gnInvShopButton2);
-      g_nCurrentInventoryPage = gaNpcShopButtons[nItemType].nActionType;
-      Cursor::UI_SetCursorToSpecialIcon(gaNpcShopButtons[nItemType].nIconId, 0);
+      // codegen-chosen: the icon read through volatile so the page store waits for it
+      const int nActionType = gaNpcShopButtons[gnInvShopButton].nActionType;
+      const int nIconId = *(volatile int32_t*)&gaNpcShopButtons[gnInvShopButton].nIconId;
+      g_nCurrentInventoryPage = nActionType;
+      Cursor::UI_SetCursorToSpecialIcon(nIconId, 0);
     }
 
-    BOOL bHasInteractedUnit = npcmenu::GetInteractedUnitGuid(&nInteractedUnitGuid);
-    if (!bHasInteractedUnit) {
-      return;
+    int32_t nInteractedUnitGuid;
+    if (npcmenu::GetInteractedUnitGuid(&nInteractedUnitGuid)) {
+      D2UnitStrc* pNpc = UNIT::CUnit::UNITS_FindClientSideUnit(nInteractedUnitGuid, UNIT_MONSTER);
+      if (pNpc) {
+        const int32_t nMouseX = Cursor::GetMouseX();
+        const int32_t nMouseY = Cursor::GetMouseY();
+        if (nMouseX >= pNpcInventoryGridScreenCoordinates.nPixelLeft && nMouseX <= pNpcInventoryGridScreenCoordinates.nRight && nMouseY >= pNpcInventoryGridScreenCoordinates.nTop && nMouseY <= pNpcInventoryGridScreenCoordinates.nBottom) {
+          INV_UpdateItemUnderCursor(pNpc, pNpc->pInventory, nullptr, nMouseX, nMouseY, (uint32_t)CurrentInventoryPage, &pNpcInventoryGridScreenCoordinates);
+          gnItemDescTitleMaxWidth = 0;
+        }
+      }
     }
-
-    D2UnitStrc* pCursorItem_lcl = UNIT::CUnit::UNITS_FindClientSideUnit(nInteractedUnitGuid, UNIT_MONSTER);
-    if (!pCursorItem_lcl) {
-      return;
-    }
-
-    int32_t nMouseX = Cursor::GetMouseX();
-    nItemType = Cursor::GetMouseY();
-    if (!(nMouseX >= pNpcInventoryGridScreenCoordinates.nPixelLeft && nMouseX <= pNpcInventoryGridScreenCoordinates.nRight && nItemType >= pNpcInventoryGridScreenCoordinates.nTop && nItemType <= pNpcInventoryGridScreenCoordinates.nBottom)) {
-      return;
-    }
-
-    INV_UpdateItemUnderCursor(pCursorItem_lcl, pCursorItem_lcl->pInventory, nullptr, nMouseX, nItemType, (uint32_t)CurrentInventoryPage, &pNpcInventoryGridScreenCoordinates);
-    gnItemDescTitleMaxWidth = 0;
 }
+
+// codegen-chosen: an unused enum moves VC8's symbol phase back into the window INV_DrawRecipeScroll needs
+enum eInvSymbolPhasePad {
+    INV_SYMBOL_PHASE_PAD_0, INV_SYMBOL_PHASE_PAD_1, INV_SYMBOL_PHASE_PAD_2, INV_SYMBOL_PHASE_PAD_3, INV_SYMBOL_PHASE_PAD_4, INV_SYMBOL_PHASE_PAD_5, INV_SYMBOL_PHASE_PAD_6, INV_SYMBOL_PHASE_PAD_7,
+    INV_SYMBOL_PHASE_PAD_8, INV_SYMBOL_PHASE_PAD_9, INV_SYMBOL_PHASE_PAD_10, INV_SYMBOL_PHASE_PAD_11, INV_SYMBOL_PHASE_PAD_12, INV_SYMBOL_PHASE_PAD_13, INV_SYMBOL_PHASE_PAD_14, INV_SYMBOL_PHASE_PAD_15,
+    INV_SYMBOL_PHASE_PAD_16, INV_SYMBOL_PHASE_PAD_17, INV_SYMBOL_PHASE_PAD_18, INV_SYMBOL_PHASE_PAD_19, INV_SYMBOL_PHASE_PAD_20, INV_SYMBOL_PHASE_PAD_21, INV_SYMBOL_PHASE_PAD_22, INV_SYMBOL_PHASE_PAD_23,
+    INV_SYMBOL_PHASE_PAD_24, INV_SYMBOL_PHASE_PAD_25, INV_SYMBOL_PHASE_PAD_26, INV_SYMBOL_PHASE_PAD_27, INV_SYMBOL_PHASE_PAD_28, INV_SYMBOL_PHASE_PAD_29, INV_SYMBOL_PHASE_PAD_30, INV_SYMBOL_PHASE_PAD_31,
+    INV_SYMBOL_PHASE_PAD_32, INV_SYMBOL_PHASE_PAD_33, INV_SYMBOL_PHASE_PAD_34, INV_SYMBOL_PHASE_PAD_35, INV_SYMBOL_PHASE_PAD_36, INV_SYMBOL_PHASE_PAD_37, INV_SYMBOL_PHASE_PAD_38, INV_SYMBOL_PHASE_PAD_39,
+    INV_SYMBOL_PHASE_PAD_40, INV_SYMBOL_PHASE_PAD_41, INV_SYMBOL_PHASE_PAD_42, INV_SYMBOL_PHASE_PAD_43
+};
 
 BOOL __stdcall INV_HandleInventoryMouseMove(D2UIMouseMsgStrc * pMsg) {
     int nX = pMsg->uLParam.sMousePos.nMouseX;
