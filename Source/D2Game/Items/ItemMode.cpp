@@ -4413,15 +4413,20 @@ BOOL __fastcall ITEMMODE_WeaponSwap(::SGAMEDATA * pGame, D2UnitStrc * pUnit, BOO
     D2Common::Units::InitSwitchLeftSkill(pUnit);
 
     int i;
-    for (i = 0; i < 4; ++i) {
-      aSwapSlots[i].pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, aSwapSlots[i].eSourceBodyLoc);
-      if (aSwapSlots[i].pItem) {
-        D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &aSwapSlots[i].pItem, aSwapSlots[i].eSourceBodyLoc);
-        if (!aSwapSlots[i].pItem || aSwapSlots[i].pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
-          *pbSwapDone = 1;
-          return 0;
+    // codegen-chosen: the first walk as a guarded do-while
+    i = 0;
+    if (i < 4) {
+      do {
+        aSwapSlots[i].pItem = D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pInventory, aSwapSlots[i].eSourceBodyLoc);
+        if (aSwapSlots[i].pItem) {
+          D2Common::INVENTORY::Inventory::GetCurrentItemOnBodyLocation(pUnit, pInventory, &aSwapSlots[i].pItem, aSwapSlots[i].eSourceBodyLoc);
+          if (!aSwapSlots[i].pItem || aSwapSlots[i].pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
+            *pbSwapDone = 1;
+            return 0;
+          }
         }
-      }
+        ++i;
+      } while (i < 4);
     }
 
     if (aSwapSlots[0].pItem) {
