@@ -192,7 +192,9 @@ void __fastcall SUBTILE_ConvertToIndexed(D2GroundSubTileStrc * pDstFrame, D2Grou
     }
 }
 
-char * __stdcall SUBTILE_ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSize, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex) {
+// File-local, with the colour key passed as the palette entry it is: VC8 then divides the size
+// straight from its stack slot, as the original does. codegen-chosen: static, key by value
+static char * __stdcall SUBTILE_ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSize, PALETTEENTRY tColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex) {
     int nPixelCount = nRGBDataSize / 3;
     uint8_t* pIndexedBuf = (uint8_t*)D2_ALLOC_AT(nPixelCount, ".\\SRC\\SubTile.cpp", 0xd8);
     if (!pIndexedBuf) {
@@ -205,7 +207,7 @@ char * __stdcall SUBTILE_ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSiz
     uint8_t* pSrcRGB = (uint8_t*)pSrcRGBData;
     for (int nPixel = 0; nPixel < nPixelCount; nPixel++) {
       uint8_t nIndex;
-      if (pSrcRGB[0] == ((uint8_t*)&dwColorKey)[0] && pSrcRGB[1] == ((uint8_t*)&dwColorKey)[1] && pSrcRGB[2] == ((uint8_t*)&dwColorKey)[2]) {
+      if (pSrcRGB[0] == tColorKey.peRed && pSrcRGB[1] == tColorKey.peGreen && pSrcRGB[2] == tColorKey.peBlue) {
         nIndex = 0;
       } else {
         nIndex = (*pfnGetPaletteIndex)(pSrcRGB[0], pSrcRGB[1], pSrcRGB[2]);
@@ -361,7 +363,7 @@ void __stdcall SUBTILE_ExtractIsometricPixels(D2GroundSubTileStrc * pSubTileEntr
 }
 
 static void __stdcall SUBTILE_CompressWithColorKey(pfnRGBToPaletteIndex pfnGetPaletteIndex, D2GroundSubTileStrc * pSrcSubTile, D2GroundSubTileStrc * pDstSubTile, PALETTEENTRY tColorKey) {
-    uint8_t* pPixels = (uint8_t*)SUBTILE_ConvertRGBToIndexed((char*)pSrcSubTile->pPixelData, (uint32_t)pSrcSubTile->wDataLength, *(uint32_t*)&tColorKey, pfnGetPaletteIndex);
+    uint8_t* pPixels = (uint8_t*)SUBTILE_ConvertRGBToIndexed((char*)pSrcSubTile->pPixelData, (uint32_t)pSrcSubTile->wDataLength, tColorKey, pfnGetPaletteIndex);
     if (Unreferenced_0060d7c0(pPixels)) {
       pDstSubTile->wFormat = 0;
       pDstSubTile->wDataLength = 0;
