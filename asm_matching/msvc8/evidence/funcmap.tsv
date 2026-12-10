@@ -50,12 +50,12 @@ start	end	name	tu	symbol	method	detail
 00402a90	00402ad6	Fog::Debug::DEBUG_GetDbgHelpModuleRange	3rdparty/crashy/crashyRoot	?DEBUG_GetDbgHelpModuleRange@Debug@Fog@@YG_NPAPAXPAK@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402ae0	00402b4a	Fog::Debug::CleanupDebugSymbols	3rdparty/crashy/crashyRoot	?CleanupDebugSymbols@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00402b50	00402b56	Fog::Debug::DEBUG_SetCurrentProcessHandle	3rdparty/crashy/crashyRoot	?DEBUG_SetCurrentProcessHandle@Debug@Fog@@YAXPAX@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00402b60	00402b7f	Fog::Debug::ZeroStruct36Bytes	3rdparty/crashy/crashyRoot	?ZeroStruct36Bytes@Debug@Fog@@YIPAIPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402b60	00402b7f	Fog::Debug::ZeroStruct36Bytes	3rdparty/crashy/crashyRoot_ZeroStruct36Bytes	?ZeroStruct36Bytes@Debug@Fog@@YIPAIPAI@Z	sourcemap	sourcemap crashyRoot_ZeroStruct36Bytes.cpp.map
 00402b80	00402b93	Fog::Debug::ZeroStruct16Bytes	3rdparty/crashy/crashyRoot	?ZeroStruct16Bytes@Debug@Fog@@YGXPAX@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402ba0	00402bb3	Fog::Debug::ZeroStruct16BytesDuplicate	3rdparty/crashy/crashyRoot	?ZeroStruct16BytesDuplicate@Debug@Fog@@YGXPAX@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	3rdparty/crashy/crashyRoot	?SKILLSTXT_ZeroOutFields@Debug@Fog@@YIPAUD2SkillsTxt@@PAU3@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	3rdparty/crashy/crashyRoot_SKILLSTXT_ZeroOutFields	?SKILLSTXT_ZeroOutFields@Debug@Fog@@YIPAUD2SkillsTxt@@PAU3@@Z	sourcemap	sourcemap crashyRoot_SKILLSTXT_ZeroOutFields.cpp.map
 00402c10	00402c2c	Fog::Debug::CompareUintDescending	3rdparty/crashy/crashyRoot	?CompareUintDescending@Debug@Fog@@YAHPBX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot	?Unreferenced_00402c30@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot_Unreferenced_00402c30	?Unreferenced_00402c30@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap crashyRoot_Unreferenced_00402c30.cpp.map
 00402c60	00402d52	Fog::Debug::FormatModuleDebugString	3rdparty/crashy/crashyRoot	?FormatModuleDebugString@Debug@Fog@@YAXPADPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot	?FormatAddressDebugString@Debug@Fog@@YIXPAUD2CrashFrameStrc@@PAUD2FogAddressInfoStrc@@PAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot	?EnumerateAndDumpAllFunctions@Debug@Fog@@YIXP6IXPAVReport@@PAD@Z0@Z	sourcemap	sourcemap crashyRoot.cpp.map

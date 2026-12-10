@@ -50,12 +50,12 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00402a90	00402ad6	Fog::Debug::DEBUG_GetDbgHelpModuleRange	3rdparty/crashy/crashyRoot	sourcemap	29	29	0	1.000	MATCH	2 refs unverified	70	0
 00402ae0	00402b4a	Fog::Debug::CleanupDebugSymbols	3rdparty/crashy/crashyRoot	sourcemap	28	28	0	1.000	MATCH	7 refs unverified	106	0
 00402b50	00402b56	Fog::Debug::DEBUG_SetCurrentProcessHandle	3rdparty/crashy/crashyRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00402b60	00402b7f	Fog::Debug::ZeroStruct36Bytes	3rdparty/crashy/crashyRoot	sourcemap	12	11	0	0.957	OUR-1		29	0
+00402b60	00402b7f	Fog::Debug::ZeroStruct36Bytes	3rdparty/crashy/crashyRoot_ZeroStruct36Bytes	sourcemap	12	12	0	1.000	MATCH		31	0
 00402b80	00402b93	Fog::Debug::ZeroStruct16Bytes	3rdparty/crashy/crashyRoot	sourcemap	7	7	0	1.000	MATCH		19	0
 00402ba0	00402bb3	Fog::Debug::ZeroStruct16BytesDuplicate	3rdparty/crashy/crashyRoot	sourcemap	7	7	0	1.000	MATCH		19	0
-00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	3rdparty/crashy/crashyRoot	sourcemap	16	15	0	0.968	OUR-1		73	0
+00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	3rdparty/crashy/crashyRoot_SKILLSTXT_ZeroOutFields	sourcemap	16	16	0	1.000	MATCH		75	0
 00402c10	00402c2c	Fog::Debug::CompareUintDescending	3rdparty/crashy/crashyRoot	sourcemap	14	14	0	1.000	MATCH		28	0
-00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot	sourcemap	20	19	0	0.513	OUR-1		18	25
+00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot_Unreferenced_00402c30	sourcemap	20	20	0	1.000	MATCH		47	0
 00402c60	00402d52	Fog::Debug::FormatModuleDebugString	3rdparty/crashy/crashyRoot	sourcemap	77	77	0	1.000	MATCH	4 refs unverified	242	0
 00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot	sourcemap	137	137	0	1.000	MATCH	8 refs unverified	373	0
 00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot	sourcemap	71	71	239	0.521	INSN_COUNT_MATCH	14 refs differ; 1 refs unverified	114	131
