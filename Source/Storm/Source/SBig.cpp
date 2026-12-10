@@ -1040,41 +1040,77 @@ static void BigBuffer_EncodeDataBytes(uint32_t nValue, TSGrowableArray_Uc * pByt
     *pLast = 0xff;
 }
 
+// The digit array and BigBuffer as ToBinaryAppend reads them, and the byte array it appends to,
+// with the containers' members inline.
+// codegen-chosen: view structs with nested Count members and an inline New
+struct SBigBinDigits {
+    uint32_t nCapacity;
+    uint32_t nCount;
+    uint32_t * pData;
+    uint32_t nGrowStep;
+
+    uint32_t Count() const {
+        return nCount;
+    }
+};
+
+struct SBigBinNum {
+    SBigBinDigits tDigits;
+    uint32_t nStart;
+
+    uint32_t Count() const {
+        return tDigits.Count() - nStart;
+    }
+    uint32_t operator[](uint32_t nIndex) const {
+        nIndex += nStart;
+        return nIndex < tDigits.Count() ? tDigits.pData[nIndex] : 0;
+    }
+};
+
+struct SBigBinBytes {
+    uint32_t nCapacity;
+    uint32_t nLen;
+    uint8_t * pData;
+    uint32_t nGrowStep;
+
+    uint32_t RoundUp(uint32_t nValue, uint32_t nChunk) {
+        uint32_t nRemainder = nValue % nChunk;
+        if (nRemainder) {
+          nValue += nChunk - nRemainder;
+        }
+        return nValue;
+    }
+    void Reserve(uint32_t nCount, BOOL bRound) {
+        nCount += nLen;
+        if (nCount > nCapacity) {
+          if (bRound) {
+            uint32_t nChunk = nGrowStep;
+            if (!nChunk) {
+              nChunk = TSGrowableArray_Uc_CalcChunkSize((BigBuffer*)this, nCount);
+            }
+            nCount = RoundUp(nCount, nChunk);
+          }
+          TSFixedArray_Uc_ReallocData((TSGrowableArray_Uc*)this, nCount);
+        }
+    }
+    uint8_t * New() {
+        Reserve(1, TRUE);
+        return &pData[nLen++];
+    }
+};
+
 // @oracle 2026-08-28 pass 5. MODULE FILING FIX. This function was filed under D2Client::WindowHandle with a WND_ name. It is not window code: it sits in the contiguous run 00420eb0-00421d80, and every function in that run that has any caller at all is called only from Storm::Source::SBig (BigBuffer_*, SBIG_*, SBig* wrappers). The run is address-adjacent to SBIG_Constructor 00421e10 and is MSVC's COMDAT block for the template containers that SBig.cpp instantiates. The PPC oracle names those templates: TSGrowableArray<Ui,TSCD<Ui>> for the limb array (.SetCount__29TSGrowableArray<Ui,8TSCD<Ui>>FUi @1009b120), TSBaseArray<Ui> for element access (.__vc__15TSBaseArray<Ui>FUi @1009b390, .Top__15TSBaseArray<Ui>Fv @1009c580), TSGrowableArray<Uc,TSCD<Uc>> for the byte output arrays, plus TSFixedArray/TSCD, with methods Reserve(Ui,i), SetCount(Ui), ReallocData(Ui), RoundToChunk(Ui,Ui) const, CalcChunkSize(Ui), operator[](Ui), Top(), New(), NewElement(). Moved to Storm::Source::SBig and re-prefixed SBIG_. THE DESCRIPTIVE TAIL OF THE NAME IS UNCHANGED AND UNVERIFIED - only the module claim was corrected. Mapping the tails onto the TS* method names above is the obvious next pass.
 // @oracle-name ToBinaryAppend(TSGrowableArray<unsigned char>&, const BigBuffer&). PPC mangled symbol ".ToBinaryAppend__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBuffer" @1009ab90. Established in pass 4 as BigBuffer_ToBinary's sole callee and one of BigBuffer_ToStream's; the filing is what was left undone. Free function, not a member - hence the BigBuffer_ disambiguator prefix used throughout this module.
-// BigBuffer::Count: the digits past the start offset.
-static D2_FORCEINLINE uint32_t SBigCount(BigBuffer * pBignum) {
-    return pBignum->nCount - pBignum->nStartWord;
-}
-
-// BigBuffer::operator[]: digit nIndex past the start offset, 0 beyond the stored digits.
-static D2_FORCEINLINE uint32_t SBigDigit(BigBuffer * pBignum, uint32_t nIndex) {
-    nIndex += pBignum->nStartWord;
-    return nIndex < pBignum->nCount ? pBignum->pData[nIndex] : 0;
-}
-
-// TSGrowableArray<unsigned char>::New calling CalcChunkSize: room for one more byte, then its address.
-// codegen-chosen: forced inline
-static D2_FORCEINLINE uint8_t * SBigUcNewCalled(TSGrowableArray_Uc * pArray) {
-    uint32_t nCount = pArray->nLen + 1;
-    if (nCount > pArray->nCapacity) {
-      uint32_t nChunk = pArray->nGrowStep;
-      if (!nChunk) {
-        nChunk = TSGrowableArray_Uc_CalcChunkSize((BigBuffer*)pArray, nCount);
-      }
-      nCount = SBigUcRoundUp(nCount, nChunk);
-      TSFixedArray_Uc_ReallocData(pArray, nCount);
-    }
-    return &pArray->pData[pArray->nLen++];
-}
-
-void __stdcall BigBuffer_ToBinaryAppend(TSGrowableArray_Uc * pByteBuffer, BigBuffer * pBignum) {
-    for (uint32_t nByteIndex = 0; nByteIndex < 4 * SBigCount(pBignum); ++nByteIndex) {
+// codegen-chosen: internal linkage; extern, VC8 allocates its registers differently
+static void __stdcall BigBuffer_ToBinaryAppend(TSGrowableArray_Uc * pByteBuffer, BigBuffer * pBignum) {
+    SBigBinBytes * pOut = (SBigBinBytes*)pByteBuffer;
+    const SBigBinNum * pIn = (const SBigBinNum*)pBignum;
+    for (uint32_t nByteIndex = 0; nByteIndex < 4 * pIn->Count(); ++nByteIndex) {
       uint32_t nDigit = nByteIndex / 4;
       uint32_t nShift = nByteIndex % 4;
-      uint32_t nValue = SBigDigit(pBignum, nDigit) >> (8 * nShift);
-      if (nValue || nDigit + 1 < SBigCount(pBignum)) {
-        *SBigUcNewCalled(pByteBuffer) = (uint8_t)nValue;
+      uint32_t nValue = (*pIn)[nDigit] >> (8 * nShift);
+      if (nValue || nDigit + 1 < pIn->Count()) {
+        *pOut->New() = (uint8_t)nValue;
       }
     }
 }
