@@ -2091,7 +2091,7 @@ int32_t __fastcall MISSILE_CltHitFn09_HolyBolt(D2UnitStrc * pUnit, D2UnitStrc * 
     }
 
     D2UnitStrc* pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-    if (pMissileTxt->cHitPar1 && pOwner && (CUnit::SKILL_IsTargetOwnedPet(pOwner, (int*)pTarget) || CUnit::SKILL_IsTargetAlliedUnit(pOwner, (int*)pTarget))) {
+    if (pMissileTxt->cHitPar1 && pOwner && (CUnit::SKILL_IsTargetOwnedPet(pOwner, pTarget) || CUnit::SKILL_IsTargetAlliedUnit(pOwner, pTarget))) {
       if (pMissileTxt->ProgOverlay > 0) {
         Engine::Gfx::GFX_AddOverlayToUnit(pTarget, pMissileTxt->ProgOverlay, 2, 0, 0, 0, 0, 0);
         return 1;

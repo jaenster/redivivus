@@ -5172,7 +5172,7 @@ void __stdcall UIMENU_TCPIPOptions() {
     D2ControlStrc* pFormFourth = FORMS_CreateAnyFormFromListExEx(0x10a);
     D2Win::Src::D2WinMain::CONTROL_SetEscapeButton(pFormFourth);
     gpMainMenuTcpIpTimerControl = (::D2WinTimer*)FORMS_CreateAnyFormFromListExEx(0x10b);
-    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey((int*)gpMainMenuTcpIpTimerControl);
+    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey(gpMainMenuTcpIpTimerControl);
     D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating(gpMainMenuTcpIpTimerControl);
     gpCtlTcpIpLocalIpTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(0x105);
     MAINMENU_UpdateIPAddressDisplay();
@@ -5904,7 +5904,7 @@ BOOL __stdcall MAINMENU_InitCreditsScreen(D2ControlMsg * pControlMsg) {
 
     gpMainMenuCreditsLineTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListExEx(nFormIndex);
     gpMainMenuCreditTimerControl = FORMS_CreateAnyFormFromListExEx(0x2e);
-    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey((int*)gpMainMenuCreditTimerControl);
+    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey((::D2WinTimer*)gpMainMenuCreditTimerControl);
     D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating((::D2WinTimer*)gpMainMenuCreditTimerControl);
     MAINMENU_DisplayCredits(0);
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_ScrollToLine(gpMainMenuCreditsLineTextBox, 0x14);
@@ -6348,7 +6348,7 @@ BOOL __stdcall UIMENU_TCPIPAddressInput(D2ControlMsg * pControlMsg) {
 BOOL __stdcall MAINMENU_OnPressStartTcpIpTimer(D2ControlMsg * pControlMsg) {
     FORMS_DestroyList();
     gpMainMenuTcpIpTimerControl = (::D2WinTimer*)FORMS_CreateAnyFormFromListExEx(0x10b);
-    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey((int*)gpMainMenuTcpIpTimerControl);
+    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey(gpMainMenuTcpIpTimerControl);
     D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating(gpMainMenuTcpIpTimerControl);
     return 1;
 }
@@ -9498,7 +9498,7 @@ BOOL __stdcall thunk_UIMENU_YouWereDisconnectedFromBattleNet3(D2ControlMsg * pCo
 }
 
 // 1.14d mac: 002bc5a9
-BOOL __stdcall MAINMENU_HandleEmailChange(int32_t bSubmit) {
+BOOL __stdcall MAINMENU_HandleEmailChange(D2ControlStrc * pControl) {
     uint16_t* pwszOldEmail;
     uint16_t* pwszNewEmail1;
     uint16_t* pwszNewEmail2;
@@ -9514,7 +9514,7 @@ BOOL __stdcall MAINMENU_HandleEmailChange(int32_t bSubmit) {
     int32_t nMsgBoxArg7;
     int32_t nMsgBoxArg8;
     OnPress pfnBtn2Press;
-    if (!bSubmit) {
+    if (!pControl) {
       UIMENU_YouWereDisconnectedFromBattleNet2();
     } else {
       uint16_t* pwszAccount;
@@ -9568,7 +9568,7 @@ BOOL __stdcall MAINMENU_HandleEmailChange(int32_t bSubmit) {
 }
 
 // 1.14d mac: 002bbe39
-BOOL __stdcall MAINMENU_OnSubmitResetPassword(int32_t bSubmit) {
+BOOL __stdcall MAINMENU_OnSubmitResetPassword(D2ControlStrc * pControl) {
     uint16_t* pwszPassword;
     BOOL bResult;
     char szAccount[256];
@@ -9579,7 +9579,7 @@ BOOL __stdcall MAINMENU_OnSubmitResetPassword(int32_t bSubmit) {
     int32_t nMsgBoxArg8;
     int32_t nMsgBoxTitleId;
     OnPress pfnBtn2Press;
-    if (!bSubmit) {
+    if (!pControl) {
       UIMENU_YouWereDisconnectedFromBattleNet2();
     } else {
       uint16_t* pwszAccount;

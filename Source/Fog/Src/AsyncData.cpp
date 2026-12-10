@@ -87,7 +87,7 @@ void __stdcall STRUCT_FreeAsyncData() {
           if (pSlot && *(HANDLE*)pSlot) {
             /* HANDLE hObject for CloseHandle */ CloseHandle(*(HANDLE*)pSlot);
             pMemoryToFree = pD2AsyncDataStrc;
-            *(uint32_t*)pSlot = 0;
+            *(HANDLE*)pSlot = 0;
           }
 
           nIndex++;

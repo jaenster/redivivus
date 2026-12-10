@@ -168,7 +168,7 @@ int __fastcall Unreferenced_0041d8a0(struct D2BitStreamReader32Strc * pReader);
 uint32_t __thiscall BITBUFFER_PeekBits(struct D2BitStreamReaderStrc * pBitBuf, uint32_t nBits, uint32_t nMask);
 void __thiscall LINKEDLIST_Clear(uint8_t * pBitBuffer, int32_t nBits);
 struct D2BitStreamWriterStrc * __thiscall LINKEDLIST_InsertAfter(struct D2BitStreamWriterStrc * pList, uint8_t * pNode, int32_t pNewNode);
-int32_t __fastcall BITBUFFER_GetRemainingBits(int * pBitStream);
+int32_t __fastcall BITBUFFER_GetRemainingBits(struct D2BitStreamWriterStrc * pBitStream);
 void __thiscall BITSTREAM_WriteBits(struct D2BitStreamWriterStrc * pBitStream, int32_t nBitsValue, int32_t nBitCount);
 void __fastcall BITSTREAM_Flush(struct D2BitStreamWriterStrc * pBitStream);
 void __thiscall BITSTREAM_WriteLiteralByte(struct D2CompressEncoderStrc * pHuffState, struct D2BitStreamWriterStrc * pBitStream, int32_t nSymbol);

@@ -355,7 +355,7 @@ void __stdcall WEATHER_FreeDC6Graphics() {
       }
 
       ppBubbleDC6Cur++;
-    } while ((intptr_t)ppBubbleDC6Cur < (intptr_t)&DC6_UncompOverlays_Rain + 16);
+    } while ((intptr_t)ppBubbleDC6Cur < (intptr_t)&DC6_UncompOverlays_Rain[4]);
 
     ppBubbleDC6Cur = DC6_UncompOverlays_bubble;
     do {

@@ -18,6 +18,7 @@
 // Forward declarations
 struct D2ControlMsg;
 struct D2IniConfigStrc;
+struct D2WinEditBox;
 struct D2WinTextBox;
 struct DC6;
 struct mcp0x03data;
@@ -255,7 +256,7 @@ void __stdcall CHATDLG_FreePlayerNameList();
 int __stdcall CHATDLG_CancelGameCreate();
 void __stdcall CHATDLG_DestroyAllForms();
 BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback);
-int __stdcall CHATDLG_HandleTabCompletion(uint32_t nKeyCode, size_t nSize, char * szText);
+int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, char * szText);
 int __fastcall UIMENU_DrawSpecificJoinGameError(uint16_t * wszText, ChatDlgCallback pfnCallback);
 void __stdcall CHATDLG_ResetButtonsAndForms();
 void __stdcall CHATDLG_CreateAllForms();

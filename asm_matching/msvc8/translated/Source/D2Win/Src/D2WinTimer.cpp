@@ -37,13 +37,13 @@ BOOL __fastcall FORMS_DestroyD2WinTimer(::D2WinTimer * pTimer) {
 }
 
 // 1.14d mac: 0004f950
-void __fastcall D2WINTIMER_DisableSpaceKey(int * pTimer) {
-    if (*pTimer != 8) {
+void __fastcall D2WINTIMER_DisableSpaceKey(::D2WinTimer * pTimer) {
+    if (pTimer->sControl.neD2FormType != FORM_Timer) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b);
       exit(-1);
     }
 
-    pTimer[0xc] = 0;
+    pTimer->sControl.fpKey = 0;
 }
 
 // 1.14d mac: 0004f851

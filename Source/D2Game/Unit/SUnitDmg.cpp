@@ -1622,7 +1622,7 @@ static void __stdcall DAMAGE_AddDamageListEntry(::SGAMEDATA * nGamePtr, D2Damage
     }
 
     D2CombatEntryStrc* pNewCombatEntry = D2_NEW_POOL_AT(nGamePtr->pMemoryPool, D2CombatEntryStrc, ".\\UNIT\\SUnitDmg.cpp", 0x7cb);
-    pNewCombatEntry->field_0 = (uint32_t)(uintptr_t)nGamePtr;
+    pNewCombatEntry->field_0 = nGamePtr;
     pNewCombatEntry->eAttackerType = UnitGetType(pAttacker);
     pNewCombatEntry->nAttackerGUID = UnitGetId(pAttacker);
     pNewCombatEntry->eDefenderType = UnitGetType(pDefender);

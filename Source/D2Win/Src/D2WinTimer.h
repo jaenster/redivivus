@@ -25,7 +25,7 @@ typedef BOOL (__stdcall *OnPress)(struct D2ControlMsg * pControlMsg);
 namespace D2Win::Src::D2WinTimer {
 
 // Function declarations
-void __fastcall D2WINTIMER_DisableSpaceKey(int * pTimer);
+void __fastcall D2WINTIMER_DisableSpaceKey(::D2WinTimer * pTimer);
 BOOL __fastcall DrawEx(::D2WinTimer * pTimer);
 BOOL __stdcall Key(struct D2ControlMsg * pTimer);
 // @sourcefile .\Src\D2WinTimer.cpp

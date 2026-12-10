@@ -397,8 +397,8 @@ void __stdcall UIMENU_ConnectinToBattleNetWitProgressDots();
 BOOL __stdcall MAINMENU_OnPressSubmitEmailAddress(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2(struct D2ControlMsg * pControlMsg);
 BOOL __stdcall thunk_UIMENU_YouWereDisconnectedFromBattleNet3(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall MAINMENU_HandleEmailChange(int32_t bSubmit);
-BOOL __stdcall MAINMENU_OnSubmitResetPassword(int32_t bSubmit);
+BOOL __stdcall MAINMENU_HandleEmailChange(struct D2ControlStrc * pControl);
+BOOL __stdcall MAINMENU_OnSubmitResetPassword(struct D2ControlStrc * pControl);
 // Returns dwFlags & 0x20.
 // Provenance: asm 004379d0..004379d5; unreferenced in 1.14d.
 uint32_t __fastcall MAINMENU_TestFlag0x20(uint32_t dwFlags);

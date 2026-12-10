@@ -289,7 +289,7 @@ static void __stdcall Q33_SpawnAnyaAndPortal(D2QuestDataStrc * pQuestData, D2Que
 // fires AITHINK timer, sets hitpoints=0, applies Dead skill + lifecycle transition, relinks to update list.
 // Used to despawn quest monsters (frozen/rescued Anya placeholders).
 // 1.14d mac: 0023cd94
-static void __fastcall A5Q3_KillMonsterInstantly(D2UnitStrc * pUnitStrc, ::SGAMEDATA * * pGameStrc) {
+static void __fastcall A5Q3_KillMonsterInstantly(D2UnitStrc * pUnitStrc, D2QuestDataStrc * pQuestData) {
     D2MonsterAiStrc* pMonsterAi;
     D2ModeChangeStrc sKillInfo;
     if (!pUnitStrc || UnitGetType(pUnitStrc) != UNIT_MONSTER || !pUnitStrc->pUnitData.pUnitDataMonster) {
@@ -300,16 +300,16 @@ static void __fastcall A5Q3_KillMonsterInstantly(D2UnitStrc * pUnitStrc, ::SGAME
 
     BOOL bHasAiSub = Monster::MonsterAI::HasAiSub(pMonsterAi);
     if (bHasAiSub) {
-      Monster::MonsterAI::ClearAISub(pGameStrc[1], pUnitStrc, nullptr, false);
+      Monster::MonsterAI::ClearAISub(pQuestData->pGame, pUnitStrc, nullptr, false);
     }
 
     D2Common::PATH::DynamicPath::ZeroPathPointsSize(pUnitStrc->pPath.pDynamicPath);
-    GAME::Event::EVENT_RemoveUnitTimersByType(pGameStrc[1], pUnitStrc, UNITEVENTCALLBACK_AITHINK, 0);
+    GAME::Event::EVENT_RemoveUnitTimersByType(pQuestData->pGame, pUnitStrc, UNITEVENTCALLBACK_AITHINK, 0);
     D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnitStrc, UNITSTAT_hitpoints, 0, 0);
     Monster::MonsterMode::MONMODE_InitModeChange(pUnitStrc, eD2MonsterAnimMode_ns::Dead, &sKillInfo);
     sKillInfo.nTargetX = 0;
     sKillInfo.nTargetY = 0;
-    Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pGameStrc[1], &sKillInfo, 1);
+    Monster::MonsterMode::MONSTERAI_ExecuteLifecycleTransition(pQuestData->pGame, &sKillInfo, 1);
     D2Common::Unit::ROOM_LinkUnitToUpdateList(pUnitStrc);
     pUnitStrc->eUnitFlags |= UNITFLAG_DOUPDATE;
 }
@@ -354,7 +354,7 @@ static void Q33_CleanupQuestMonsters(D2QuestDataStrc * pQuestData) {
     if (pSpecificData->bAnyaMonsterAlive) {
       pAnyaUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_MONSTER, pSpecificData->nAnyaCorpseGUID);
       if (pAnyaUnit) {
-        A5Q3_KillMonsterInstantly(pAnyaUnit, (::SGAMEDATA**)pQuestData);
+        A5Q3_KillMonsterInstantly(pAnyaUnit, pQuestData);
         pAnyaUnit = UNIT::SUnit::FindUnitFromTable(pQuestData->pGame, UNIT_OBJECT, pSpecificData->nNihlathakObjectGUID);
         if (pAnyaUnit) {
           GAME::Event::SetEvent(pQuestData->pGame, pAnyaUnit, 7, pQuestData->pGame->dwGameFrame + 1, 0, 0);
@@ -388,7 +388,7 @@ void __fastcall Q33_KillAnyaMonsterTimer(::SGAMEDATA * pGame) {
       return;
     }
 
-    A5Q3_KillMonsterInstantly(pUnit, (::SGAMEDATA**)pQuestData);
+    A5Q3_KillMonsterInstantly(pUnit, pQuestData);
 }
 #endif
 void __fastcall Q33_KillAnyaMonsterTimer(::SGAMEDATA * pGame, D2UnitStrc * pObject) {
@@ -404,7 +404,7 @@ void __fastcall Q33_KillAnyaMonsterTimer(::SGAMEDATA * pGame, D2UnitStrc * pObje
       return;
     }
 
-    A5Q3_KillMonsterInstantly(pUnit, (::SGAMEDATA**)pQuestData);
+    A5Q3_KillMonsterInstantly(pUnit, pQuestData);
 }
 
 // Q33_Callback_11 (PrisonOfIce, state-0xb / Malah+Anya dialog handler). Holds the per-difficulty class-specific

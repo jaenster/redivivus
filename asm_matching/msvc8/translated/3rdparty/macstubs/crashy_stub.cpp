@@ -16,7 +16,7 @@
 
 typedef void (*CrashyWriteLine)(Report*, char*);
 
-extern "C" void D2CRASH_ReportHalt(int nLine, unsigned nAddress) {
+extern "C" void D2CRASH_ReportHalt(int nLine, void * nAddress) {
     (void)nLine; (void)nAddress;
 }
 

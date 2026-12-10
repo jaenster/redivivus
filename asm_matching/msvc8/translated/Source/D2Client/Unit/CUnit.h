@@ -86,10 +86,10 @@ void __fastcall SetLightRadius(struct D2UnitStrc * pUnit, int32_t nLightRadiusX)
 // "UnitDoOverlay" is a descriptive name taken from the Blizzard packet verb SCMD_UNIT_DOOVERLAY, which names opcode 0x11, whose handler NET_D2GS_CLIENT_Incoming0x11_UnitDoOverlay (0045d11c) is one of this function's six callers.
 void __fastcall UnitDoOverlay(struct D2UnitStrc * pUnit, eOverlayId eOverlay, uint32_t nDuration);
 // @sourcefile .\UNIT\CUnit.cpp
-uint32_t __fastcall SKILL_IsTargetOwnedPet(struct D2UnitStrc * pUnit, int * pnSkillParams);
+uint32_t __fastcall SKILL_IsTargetOwnedPet(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 // Returns 1 if pUnit has an allied-targeting skill (flags4 bit 2 set in skills.txt) equipped in either hand AND the skill target (pnSkillParams[3]) is in the same party/owned-by the caster. Returns 0 for non-player units unless pnSkillParams[1] matches. Used by skill targeting logic to allow friendly-fire bypass.
 // @sourcefile .\UNIT\CUnit.cpp
-uint32_t __fastcall SKILL_IsTargetAlliedUnit(struct D2UnitStrc * pUnit, int * pnSkillParams);
+uint32_t __fastcall SKILL_IsTargetAlliedUnit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pTarget);
 // Single-player only (halts otherwise): copies an incoming server-authoritative dynamic path snapshot onto the corresponding local client unit's path. Resolves the local unit by type/GUID via QSERVER_FindUnitInFirstActiveGame, then bulk-copies coords, screen pos, path points, target/prev/saved targets, velocity/acceleration, distance, direction vectors and the 0x20 path flags from the local path into the server-path buffer (pServerPath), fixing up the room via DRLGROOM_FindBetterNearbyRoom + PATH_GetCollisionTypeAt if the tile changed. Then reconciles animation mode (Neutral/Walk/Run/Town* transitions, town-awareness) and skill-cast flags between the two paths and triggers a unit update. Clears the path's 0x2000 flag on exit. Effectively the SP-loopback bridge keeping client and 'server' unit paths in sync.
 void __fastcall CLIENT_SyncPathFromServer(struct D2UnitStrc * pDynamicPath);
 int16_t __fastcall GetPlayerUnitPartyId(struct D2UnitStrc * pUnit);

@@ -1506,7 +1506,7 @@ BOOL __stdcall CHARSEL_InitRealmSelection() {
       if (nRealmCount != -1) {
         if (nRealmCount != 0) {
           ::D2WinTimer* pTimerForm = (::D2WinTimer*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x7a);
-          D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey((int*)pTimerForm);
+          D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey(pTimerForm);
           D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating(pTimerForm);
           gpCharSelStatusTextBox = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x94);
           gnCharSelScrollOffset = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x95);
@@ -2036,7 +2036,7 @@ void __stdcall UIMENU_CharacterSelectAllGameTypes() {
     gnCharSelBNetLoadState = 0;
     ::D2WinTimer* pTimerControl;
     pTimerControl = (::D2WinTimer*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x7a);
-    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey((int*)pTimerControl);
+    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey(pTimerControl);
     D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating(pTimerControl);
     MainMenus::D2IniData_launcher->nDifficulty = 0;
     gpCharSelExitButton = MainMenus::FORMS_CreateAnyFormFromListExEx(0x7c);

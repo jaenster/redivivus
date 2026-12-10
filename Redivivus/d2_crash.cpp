@@ -699,7 +699,7 @@ LONG CALLBACK CrashVectoredHandler(EXCEPTION_POINTERS* pExc) {
 // stack starts at this function, then the halt, then the code that halted.
 // Writing the report takes the "own" slot: the fall-off-the-end ud2 that follows
 // a halt in a non-void caller is the same failure, and is not reported again.
-extern "C" D2CRASH_NOINLINE void D2CRASH_ReportHalt(int nLine, unsigned nAddress) {
+extern "C" D2CRASH_NOINLINE void D2CRASH_ReportHalt(int nLine, void * nAddress) {
     if (InterlockedCompareExchange(&g_nBusy, 1, 0) != 0) return;
     if (InterlockedExchange(&g_nOwnReported, 1) == 0) {
         static CONTEXT s_ctx;
@@ -707,10 +707,10 @@ extern "C" D2CRASH_NOINLINE void D2CRASH_ReportHalt(int nLine, unsigned nAddress
         memset(&s_ctx, 0, sizeof(s_ctx));
         memset(&s_rec, 0, sizeof(s_rec));
         RtlCaptureContext(&s_ctx);
-        s_rec.ExceptionAddress = (PVOID)(UINT_PTR)nAddress;
+        s_rec.ExceptionAddress = nAddress;
         EXCEPTION_POINTERS exc = { &s_rec, &s_ctx };
         CollectFrames(&s_ctx);
-        HaltInfo halt = { nLine, (DWORD)nAddress };
+        HaltInfo halt = { nLine, (ADDR)(UINT_PTR)nAddress };
         WriteReport(&exc, false, GetCurrentThreadId(), &halt);
     }
     InterlockedExchange(&g_nBusy, 0);

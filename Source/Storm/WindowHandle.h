@@ -94,7 +94,7 @@ struct StormWndRecStrc * __fastcall SMSG_FindWindow(HWND nHandle);
 int Unreferenced_00420ae0();
 // Storm's registered window procedure; dispatches through SMsgDispatchMessage.
 // Name from the PowerPC 1.13c Storm traceback table (GenericWndProc @10026f30).
-LRESULT __stdcall GenericWndProc(HWND hWnd, uint32_t nMsg, uint32_t nWParam, LPARAM lParam);
+LRESULT __stdcall GenericWndProc(HWND hWnd, uint32_t nMsg, WPARAM nWParam, LPARAM lParam);
 uint8_t * __stdcall WND_GetWndProc(int32_t nResourceId);
 int __fastcall Unreferenced_00420d80(uint32_t * pData);
 int __fastcall Unreferenced_00420da0(struct BigBuffer * pBigBuffer);

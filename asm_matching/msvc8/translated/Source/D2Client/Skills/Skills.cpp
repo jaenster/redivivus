@@ -1423,7 +1423,7 @@ static int32_t __stdcall SKILLS_CastSkillClient(D2UnitStrc * pUnit, eD2Skills eS
     }
 
     D2UnitStrc* pTarget = UNIT::CUnit::GetConfirmedTargetUnit(pUnit);
-    if (pTarget && !(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UNIT::CUnit::SKILL_IsTargetAlliedUnit(pUnit, (int*)pTarget)) {
+    if (pTarget && !(pSkillTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[2]) && UNIT::CUnit::SKILL_IsTargetAlliedUnit(pUnit, pTarget)) {
       return 0;
     }
 

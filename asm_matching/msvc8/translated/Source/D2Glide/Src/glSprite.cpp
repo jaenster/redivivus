@@ -481,7 +481,7 @@ static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, ui
     }
 
     uint32_t dwTmuAddress;
-    if (pCellNode->aModes[nMode].nCacheNode && (*(BYTE**)&pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].field_0x10 == pPalette || nRequestedMode == 4)) {
+    if (pCellNode->aModes[nMode].nCacheNode && (pCache->pNodes[pCellNode->aModes[nMode].nCacheNode - 1].pPalette == pPalette || nRequestedMode == 4)) {
         glTextureCache::GLTEXCACHE_PromoteNodeToMRU(&(&gGlideVertex0.aTextureCache[-1])[nSizeClass], pSlot->nCacheNode);
         dwTmuAddress = pCache->pNodes[pSlot->nCacheNode - 1].dwAddress;
     } else {
@@ -491,7 +491,7 @@ static int32_t __stdcall RENDERER_GLIDE_UploadTextureToCache(BYTE * pPalette, ui
 
         pCache->pNodes[pSlot->nCacheNode - 1].pHashTable = pCellNode;
         pCache->pNodes[pSlot->nCacheNode - 1].nHashIndex = nMode;
-        *(BYTE**)&pCache->pNodes[pSlot->nCacheNode - 1].field_0x10 = pPalette;
+        pCache->pNodes[pSlot->nCacheNode - 1].pPalette = pPalette;
         dwTmuAddress = pCache->pNodes[pSlot->nCacheNode - 1].dwAddress;
 
         uint8_t* pBuffer = gpGlideSpriteBuffer;

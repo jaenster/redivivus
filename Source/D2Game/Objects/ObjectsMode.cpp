@@ -3324,7 +3324,7 @@ void __stdcall OBJMODE_FinalizePortalLink_HaltTail(int nLine) {
 }
 
 // 1.14d mac: 001f3a53
-void __stdcall OBJECT_HandleUnitRevival(D2UnitStrc * pUnit, bool * pbRevived) {
+void __fastcall OBJECT_HandleUnitRevival(::SGAMEDATA * pGame, D2UnitStrc * pOwner, D2UnitStrc * pUnit, bool * pbRevived) {
     int nCurHp = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_hitpoints, 0);
     int32_t nValue = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pUnit);
     if (nCurHp < nValue) {

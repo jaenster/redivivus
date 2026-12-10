@@ -111,7 +111,7 @@ namespace D2Client::UI::npcmenu {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 int __stdcall NPCMENU_EmptyDialogDrawHandler_Unref_00486e00();
-int32_t __stdcall NPCMENU_GetMonsterSpecialType();
+struct D2UnitStrc * __stdcall NPCMENU_GetMonsterSpecialType();
 struct D2UnitStrc * __stdcall GetInteractedUnit();
 int32_t __stdcall GetInteractedUnitClassId();
 void __stdcall NPCMENU_SelectRandomDialogOption(struct D2NPCSpeechStrc * pSpeech);

@@ -20,7 +20,7 @@ struct D2ControlStrc;
 struct D2FogArchiveStrc;
 struct D2ItemsTxt;
 struct D2WinEditBox;
-typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, uint32_t param_3, LPARAM param_4);
+typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, WPARAM param_3, LPARAM param_4);
 
 namespace D2Win::Src::D2WinMain {
 extern POINT gptMouse;

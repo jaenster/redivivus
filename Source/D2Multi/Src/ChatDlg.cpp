@@ -3510,7 +3510,7 @@ BOOL __stdcall CHATDLG_DestroyFormsAndShowLadder(D2ControlMsg * pControlMsg) {
 namespace D2Multi::ChatDlg {
 
 // 1.14d mac: 002d0c53
-int __stdcall CHATDLG_HandleTabCompletion(uint32_t nKeyCode, size_t nSize, char * szText) {
+int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, char * szText) {
     if (*szText == '\x0e') {
       char szInputText[256];
       char szChannelName[256];
@@ -3974,7 +3974,7 @@ void __stdcall UIMENU_LadderBoard_PrintClassesAndTableHeaders() {
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnAlignment(g_pLadderBoardTextBox, 4, 0x10);
     CHATDLG_ClearLadderBoard();
     ::D2WinTimer* pTimer = (::D2WinTimer*)FORMS_CreateAnyFormFromListEx(0x80);
-    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey((int*)pTimer);
+    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey(pTimer);
     D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating(pTimer);
     gszLadderCharNameFilter[0] = '\0';
 }
@@ -5007,7 +5007,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
 
       ppFormIter->pLobbyForm0 = 0;
       ppFormIter = (D2LobbyControlsStrc*)&ppFormIter->pLobbyForm1;
-    } while ((intptr_t)ppFormIter < (intptr_t)&gpLobbyForm0 + 68);
+    } while ((intptr_t)ppFormIter < (intptr_t)((char*)&gpLobbyForm0 + sizeof(gpLobbyForm0)));
 
     if (!OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
       pForm = gpCtlLobbyChat;

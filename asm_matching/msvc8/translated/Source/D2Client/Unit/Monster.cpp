@@ -531,7 +531,7 @@ static void MONSTER_InitSpecialMonster(D2UnitStrc * pUnit, int32_t nClassId) {
         D2Common::PATH::DynamicPath::PATH_SetMoveTestCollisionMask(pUnit->pPath.pDynamicPath, 0);
         break;
       case MonsterUnitKashya:
-        UI::npcmenu::gnMonsterSpecialType = (uint32_t)(uintptr_t)pUnit;
+        UI::npcmenu::gnMonsterSpecialType = pUnit;
         break;
       case 0x158: {
         D2UnitStrc* pPlayer = Player::GetPlayerUnit_UI();

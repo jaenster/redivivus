@@ -510,7 +510,7 @@ void __fastcall DrawSolidSquare(POINT * pPoint, BYTE nSize, BYTE nPaletteIndex) 
 
 void __fastcall ClearScreen(BOOL bPartial) {
     DDBLTFX ddBltFx;
-    ddBltFx.dwSize = 100;
+    ddBltFx.dwSize = sizeof(ddBltFx);
     memset(&ddBltFx.dwDDFX, 0, sizeof(ddBltFx) - sizeof(ddBltFx.dwSize));
     ddBltFx.dwFillColor = 0;
     if (!pDirectDrawSurface) {

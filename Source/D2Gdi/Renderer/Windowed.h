@@ -198,7 +198,7 @@ int * __fastcall GetRendererStatistics();
 // Unreferenced in 1.14d (entry: aligned start after padding); was undefined code hidden by a CALL_RETURN override on its halt call. Lines from docs/data/win-assert-oracle.tsv.
 void __fastcall RENDERER_WINDOWED_GetPalette(HPALETTE * phPalette, RGBQUAD * * ppRgbQuad);
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_GetFramebufferInfo(uint32_t * ppvBitsOut, uint32_t * pnHeightOut, uint32_t * pnWidthOut);
+void __fastcall RENDERER_WINDOWED_GetFramebufferInfo(BYTE * * ppvBitsOut, uint32_t * pnHeightOut, uint32_t * pnWidthOut);
 HBITMAP __stdcall RENDERER_WINDOWED_GetInitFunctionsStrc();
 // Windowed renderer: returns palette pointer for the specified render mode. Reads from gpPaletteTable offsets 0x0-0x10C based on the nDrawMode index (0-6).
 BYTE * __fastcall RENDERER_WINDOWED_GetPalettePointer(int nDrawMode, uint32_t * pdwStateOut);

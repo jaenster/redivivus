@@ -3628,7 +3628,7 @@ int __stdcall NPCMENU_EmptyDialogDrawHandler_Unref_00486e00() {
     return 0;
 }
 
-int32_t __stdcall NPCMENU_GetMonsterSpecialType() {
+D2UnitStrc * __stdcall NPCMENU_GetMonsterSpecialType() {
     return gnMonsterSpecialType;
 }
 

@@ -207,8 +207,8 @@ static void (__fastcall *g_pfnRealFillY)(void*, int, int, int) = nullptr;
 
 static void __fastcall FillYTrampoline(void* ppvBits, int nWidth, int nHeight, int a4) {
     void* pRet = __builtin_return_address(0);
-    D2TraceFmt("FILLY caller=%08X bits=%08X w=%d h=%d a4=%d  clipYMin=%d clipBottom=%d",
-               (unsigned)(uintptr_t)pRet, (unsigned)(uintptr_t)ppvBits, nWidth, nHeight, a4,
+    D2TraceFmt("FILLY caller=%p bits=%p w=%d h=%d a4=%d  clipYMin=%d clipBottom=%d",
+               (void*)pRet, (void*)(uintptr_t)ppvBits, nWidth, nHeight, a4,
                D2gfx::gnTileClipYMin, D2gfx::D2GFX::gnTileClipBottom);
     if (g_pfnRealFillY) g_pfnRealFillY(ppvBits, nWidth, nHeight, a4);
     D2TraceFmt("FILLY done  clipYMin=%d clipBottom=%d", D2gfx::gnTileClipYMin, D2gfx::D2GFX::gnTileClipBottom);
@@ -241,7 +241,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             }
         }
         ResumeThread(g_gameThread);
-        used += wsprintfA(out + used, "{\"base\":\"0x%X\",\"rva\":[", (unsigned)g_imageBase);
+        used += wsprintfA(out + used, "{\"base\":\"0x%p\",\"rva\":[", (void*)g_imageBase);
         for (int i = 0; i < n && used < 400; i++)
             used += wsprintfA(out + used, "%s\"0x%X\"", i ? "," : "", (unsigned)rvas[i]);
         wsprintfA(out + used, "]}");
@@ -322,7 +322,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 "%s{\"tbl\":%d,\"mode\":%d,\"x\":%d,\"y\":%d,\"tx\":%d,\"ty\":%d,"
                 "\"stx\":%d,\"sty\":%d,\"pts\":%d,\"idx\":%d,\"savedpts\":%d,"
                 "\"ptype\":%d,\"prevptype\":%d,\"flags\":\"0x%X\",\"collflag\":\"0x%X\","
-                "\"collpat\":\"0x%X\",\"collres\":\"0x%X\",\"size\":%d,\"dir\":%d,\"room\":\"0x%X\"}",
+                "\"collpat\":\"0x%X\",\"collres\":\"0x%X\",\"size\":%d,\"dir\":%d,\"room\":\"0x%p\"}",
                 i ? "," : "", i, (int)pUnit->eAnimMode.field_1c,
                 (int)pPath->Coords.tSubtile.nPosX, (int)pPath->Coords.tSubtile.nPosY,
                 (int)pPath->tTargetCoord.nX, (int)pPath->tTargetCoord.nY,
@@ -331,7 +331,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 (int)pPath->ePathType, (int)pPath->dwPrevPathType,
                 (unsigned)pPath->nFlags, (unsigned)pPath->nCollisionFlag,
                 (unsigned)pPath->nCollisionPattern, (unsigned)(unsigned short)pPath->eCollisionFlag,
-                (int)pPath->nUnitSize, (int)pPath->nDirection, (unsigned)(uintptr_t)pPath->pRoom);
+                (int)pPath->nUnitSize, (int)pPath->nDirection, (void*)pPath->pRoom);
         }
         wsprintfA(posOut + u, "]}");
         lstrcpynA(reply, posOut, replyMax);
@@ -467,16 +467,16 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // when TXT_npc_GetLine returns null, so the size and the .npc column are what to look at.
     if (!strncmp(line, "npctbl", 6)) {
         static char ntOut[2048];
-        int u = wsprintfA(ntOut, "{\"size\":%d,\"ptr\":\"0x%X\",\"npc\":[",
+        int u = wsprintfA(ntOut, "{\"size\":%d,\"ptr\":\"0x%p\",\"npc\":[",
                           D2Common::ITEMS::Items::sgptDataTable ? (int)D2Common::ITEMS::Items::sgptDataTable->nTxtNpcSize : -1,
-                          D2Common::ITEMS::Items::sgptDataTable ? (unsigned)(uintptr_t)D2Common::ITEMS::Items::sgptDataTable->pTxtNpc : 0);
+                          D2Common::ITEMS::Items::sgptDataTable ? (void*)D2Common::ITEMS::Items::sgptDataTable->pTxtNpc : nullptr);
         int n = 0;
         if (D2Common::ITEMS::Items::sgptDataTable && D2Common::ITEMS::Items::sgptDataTable->pTxtNpc) {
             for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nTxtNpcSize && i < 48 && u < (int)sizeof(ntOut) - 40; i++)
                 u += wsprintfA(ntOut + u, "%s%d", n++ ? "," : "", (int)D2Common::ITEMS::Items::sgptDataTable->pTxtNpc[i].npc);
         }
-        u += wsprintfA(ntOut + u, "],\"lookup178\":\"0x%X\"}",
-            (unsigned)(uintptr_t)D2Common::DATATBLS::MonsterTbls::TXT_npc_GetLine(178));
+        u += wsprintfA(ntOut + u, "],\"lookup178\":\"0x%p\"}",
+            (void*)(uintptr_t)D2Common::DATATBLS::MonsterTbls::TXT_npc_GetLine(178));
         lstrcpynA(reply, ntOut, replyMax);
         return;
     }
@@ -515,20 +515,28 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     // here as a count of 0 or 1 where the original has hundreds.
     if (!strncmp(line, "sizes", 5)) {
         static char szOut[4096];
-        int u = wsprintfA(szOut, "{\"base\":\"0x%X\",\"sizes\":{", (unsigned)(uintptr_t)&D2Common::DATATBLS::MonsterTbls::sgtDataTable);
-        struct { const char* name; int off; } kSizes[] = {
-            {"CompCode",0x084},{"MonAi",0x090},{"Properties",0x0AC},{"States",0x0C4},
-            {"Sounds",0x19C},{"Hireling",0x1A4},{"Npc",0x9AC},{"TreasureClass",0x9C0},
-            {"MonStats",0xA80},{"MonSounds",0xA8C},{"MonStatsEx",0xA98},{"MonPlace",0xAA4},
-            {"SuperUniques",0xADC},{"Missiles",0xB6C},{"MonLvl",0xB74},{"MonSeq",0xB80},
-            {"SkillDesc",0xB94},{"Overlay",0xBC0},{"CharStats",0xBC8},{"ItemStatCost",0xBD4},
-            {"MonEquip",0xBE4},{"PetType",0xBF0},{"ItemTypes",0xBFC},{"Sets",0xC10},
-            {"SetItems",0xC1C},{"UniqueItems",0xC28},{"MonProp",0xC34},{"MonType",0xC40},
-            {"MonUmod",0xC54},{"Levels",0xC5C},{"LvlPrest",0xC68},{"DifficultyLevels",0xC80},
+        int u = wsprintfA(szOut, "{\"base\":\"0x%p\",\"sizes\":{", (void*)(uintptr_t)&D2Common::DATATBLS::MonsterTbls::sgtDataTable);
+        const D2DataTableTxtStrc& tbl = D2Common::DATATBLS::MonsterTbls::sgtDataTable;
+        const struct { const char* name; int size; } kSizes[] = {
+            {"CompCode", tbl.nTxtCompCodeSize}, {"MonAi", tbl.nTxtMonAiSize},
+            {"Properties", tbl.nTxtPropertiesSize}, {"States", tbl.nTxtStatesSize},
+            {"Sounds", tbl.nTxtSoundsSize}, {"Hireling", tbl.nTxtHirelingSize},
+            {"Npc", tbl.nTxtNpcSize}, {"TreasureClass", tbl.nParsedTreasureClassSize},
+            {"MonStats", tbl.nTxtMonStatsSize}, {"MonSounds", tbl.nTxtMonSoundsSize},
+            {"MonStatsEx", tbl.nTxtMonStatsExSize}, {"MonPlace", tbl.nTxtMonPlaceSize},
+            {"SuperUniques", tbl.nTxtSuperUniquesSize}, {"Missiles", tbl.nTxtMissilesSize},
+            {"MonLvl", tbl.nTxtMonLvlSize}, {"MonSeq", tbl.nTxtMonSeqSize},
+            {"SkillDesc", tbl.nTxtSkillDescSize}, {"Overlay", tbl.nTxtOverlaySize},
+            {"CharStats", tbl.nTxtCharStatsSize}, {"ItemStatCost", tbl.nTxtItemStatCostSize},
+            {"MonEquip", tbl.nTxtMonEquipSize}, {"PetType", tbl.nTxtPetTypeSize},
+            {"ItemTypes", tbl.nTxtItemTypesSize}, {"Sets", tbl.nTxtSetsSize},
+            {"SetItems", tbl.nTxtSetItemsSize}, {"UniqueItems", tbl.nTxtUniqueItemsSize},
+            {"MonProp", tbl.nTxtMonPropSize}, {"MonType", tbl.nTxtMonTypeSize},
+            {"MonUmod", tbl.nTxtMonUmodSize}, {"Levels", tbl.nTxtLevelsSize},
+            {"LvlPrest", tbl.nTxtLvlPrestSize}, {"DifficultyLevels", tbl.nTxtDifficultyLevelsSize},
         };
-        for (int i = 0; i < (int)(sizeof(kSizes)/sizeof(kSizes[0])); i++) {
-            int v = *(int*)((char*)&D2Common::DATATBLS::MonsterTbls::sgtDataTable + kSizes[i].off);
-            u += wsprintfA(szOut + u, "%s\"%s\":%d", i ? "," : "", kSizes[i].name, v);
+        for (int i = 0; i < (int)D2C_COUNTOF(kSizes); i++) {
+            u += wsprintfA(szOut + u, "%s\"%s\":%d", i ? "," : "", kSizes[i].name, kSizes[i].size);
         }
         u += wsprintfA(szOut + u, "}}");
         lstrcpynA(reply, szOut, replyMax);
@@ -549,9 +557,9 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         }
         wsprintfA(amOut,
             "{\"layers\":%d,\"floors\":%d,\"walls\":%d,\"objects\":%d,\"extras\":%d,\"maxdepth\":%d,"
-            "\"head\":\"0x%X\",\"cur\":\"0x%X\",\"fade\":%d,\"zoom\":%d,\"scrollx\":%d,\"scrolly\":%d}",
+            "\"head\":\"0x%p\",\"cur\":\"0x%p\",\"fade\":%d,\"zoom\":%d,\"scrollx\":%d,\"scrolly\":%d}",
             nLayers, nFloors, nWalls, nObjects, nExtras, nMaxDepth,
-            (unsigned)(uintptr_t)D2Client::UI::Automap::sgpAutomapLayer, (unsigned)(uintptr_t)D2Client::UI::Automap::AUTOMAP_GetCurrentLayerForDebug(),
+            (void*)D2Client::UI::Automap::sgpAutomapLayer, (void*)D2Client::UI::Automap::AUTOMAP_GetCurrentLayerForDebug(),
             (int)D2Client::UI::Automap::AUTOMAP_GetFade(), (int)D2Client::UI::Automap::nAutoMapZoomDivisor,
             (int)D2Client::UI::Automap::nAutoMapScrollX, D2Client::UI::Automap::AUTOMAP_GetScrollY());
         lstrcpynA(reply, amOut, replyMax);
@@ -591,7 +599,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                 u += wsprintfA(aiOut + u,
                     "%s{\"cls\":%d,\"guid\":%d,\"mode\":%d,\"x\":%d,\"y\":%d,\"tx\":%d,\"ty\":%d,"
                     "\"pts\":%d,\"idx\":%d,\"ptype\":%d,\"uf\":\"0x%X\","
-                    "\"ai\":\"0x%X\",\"aifn\":\"0x%X\",\"aiid\":%d,\"aicmd\":\"0x%X\",\"n\":\"%s\"}",
+                    "\"ai\":\"0x%p\",\"aifn\":\"0x%p\",\"aiid\":%d,\"aicmd\":\"0x%p\",\"n\":\"%s\"}",
                     nEmitted ? "," : "", (int)pUnit->nClassId, (int)pUnit->nUnitGUID, nMode,
                     pPath ? (int)pPath->Coords.tSubtile.nPosX : -1,
                     pPath ? (int)pPath->Coords.tSubtile.nPosY : -1,
@@ -599,10 +607,10 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     nPts, pPath ? (int)pPath->nPathPointIndex : -1,
                     pPath ? (int)pPath->ePathType : -1,
                     (unsigned)pUnit->eUnitFlags,
-                    (unsigned)(uintptr_t)pAi,
-                    (unsigned)(uintptr_t)(pAi ? (void*)pAi->fpFunction : 0),
+                    (void*)pAi,
+                    (void*)(uintptr_t)(pAi ? (void*)pAi->fpFunction : 0),
                     pAi ? (int)pAi->nFunctionId : -1,
-                    (unsigned)(uintptr_t)(pAi ? (void*)pAi->pCmdCurrent : 0),
+                    (void*)(uintptr_t)(pAi ? (void*)pAi->pCmdCurrent : 0),
                     szName);
                 nEmitted++;
             }
@@ -640,11 +648,11 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         }
         wsprintfA(wOut,
             "{\"alloc\":%u,\"entries\":%u,\"dim\":%u,\"width\":%d,\"originx\":%d,\"originy\":%d,"
-            "\"grid\":\"0x%X\",\"cells\":%d,\"cellsused\":%d,\"heads\":[%d,%d,%d,%d,%d,%d,%d,%d,%d]}",
+            "\"grid\":\"0x%p\",\"cells\":%d,\"cellsused\":%d,\"heads\":[%d,%d,%d,%d,%d,%d,%d,%d,%d]}",
             (unsigned)pView->sWall2.dwWall2PassMask, (unsigned)pView->sWall2.nWall2EntryCount,
             (unsigned)pView->sWall2.nWall2GridDim, (int)pView->sWall2.nWall2GridWidth,
             (int)pView->sWall2.nWall2GridOriginX, (int)pView->sWall2.nWall2GridOriginY,
-            (unsigned)(uintptr_t)pGrid, nCells, nUsed,
+            (void*)pGrid, nCells, nUsed,
             aHead[0], aHead[1], aHead[2], aHead[3], aHead[4],
             aHead[5], aHead[6], aHead[7], aHead[8]);
         lstrcpynA(reply, wOut, replyMax);
@@ -803,12 +811,12 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int u = wsprintfA(oo, "{\"file\":\"%s\",\"layers\":[", szWant);
         int nEmitted = 0;
         for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
-             pN && !IsBadReadPtr(pN, 0x110); pN = pN->pNext) {
+             pN && !IsBadReadPtr(pN, sizeof(*pN)); pN = pN->pNext) {
             const char* nm = pN->szName; const char* base = nm;
             for (const char* q = nm; *q; q++) if (*q == '\\' || *q == '/') base = q + 1;
             if (!strstr(base, szWant)) continue;
             D2DrlgFileStrc* pF = pN->pDrlgFile;
-            if (!pF || IsBadReadPtr(pF, 0x5c)) continue;
+            if (!pF || IsBadReadPtr(pF, sizeof(*pF))) continue;
             int nCells = (pF->nHeight + 1) * (pF->nWidth + 1);
             if (nCells < 0 || nCells > 1 << 20) break;
             for (int L = 0; L < pF->nWallLayers && L < 4; L++) {
@@ -850,7 +858,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             D2UnitStrc** pT = pBase[UNIT_OBJECT];
             for (int b = 0; b < 128 && u < (int)sizeof(og) - 120; b++) {
                 for (D2UnitStrc* pU = pT[b];
-                     pU && !IsBadReadPtr(pU, 0x60); pU = pU->pListNext) {
+                     pU && !IsBadReadPtr(pU, sizeof(*pU)); pU = pU->pListNext) {
                     int cls = (int)pU->nClassId;
                     if (cls != 409 && cls != 408) continue;
                     u += wsprintfA(og + u,
@@ -937,7 +945,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                     if (pMap && !IsBadReadPtr(pMap, offsetof(D2DrlgMapStrc, pDrlgFile) + sizeof(pMap->pDrlgFile))) {
                         const void* pDF = pMap->pDrlgFile;
                         for (D2DrlgFileCacheNodeStrc* pC = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
-                             pC && !IsBadReadPtr(pC, 0x110); pC = pC->pNext)
+                             pC && !IsBadReadPtr(pC, sizeof(*pC)); pC = pC->pNext)
                             if ((const void*)pC->pDrlgFile == pDF) {
                                 nm = pC->szName;
                                 for (const char* q = pC->szName; *q; q++)
@@ -1152,9 +1160,9 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int u = wsprintfA(do_, "{\"files\":[");
         int n = 0, nOneLayer = 0;
         for (D2DrlgFileCacheNodeStrc* pN = D2Common::Drlg::Preset::DRLGPRESET_GetFileCacheHead();
-             pN && n < 40 && !IsBadReadPtr(pN, 0x110); pN = pN->pNext) {
+             pN && n < 40 && !IsBadReadPtr(pN, sizeof(*pN)); pN = pN->pNext) {
             D2DrlgFileStrc* pF = pN->pDrlgFile;
-            if (!pF || IsBadReadPtr(pF, 0x5c)) continue;
+            if (!pF || IsBadReadPtr(pF, sizeof(*pF))) continue;
             if (pF->nWallLayers <= 1) nOneLayer++;
             if (u < (int)sizeof(do_) - 160) {
                 const char* nm = pN->szName;
@@ -1176,7 +1184,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
     if (!strncmp(line, "pal", 3)) {
         static char po[768];
         const uint8_t* base = (const uint8_t*)D2gfx::D2GFX::gaPaletteColorLUT;
-        int u = wsprintfA(po, "{\"base\":\"0x%X\",\"rows\":{", (unsigned)(uintptr_t)base);
+        int u = wsprintfA(po, "{\"base\":\"0x%p\",\"rows\":{", (void*)(uintptr_t)base);
         int rows[4] = { 0, 1, 17, 31 };
         int nNonZeroRows = 0;
         for (int r = 0; r < 49; r++) {
@@ -1217,8 +1225,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             g_pfnRealFillY = (void (__fastcall *)(void*, int, int, int))pF->nfpFillYBufferTable;
             pF->nfpFillYBufferTable = FillYTrampoline;
         }
-        wsprintfA(reply, "{\"hooked\":1,\"real\":\"%08X\",\"tramp\":\"%08X\"}",
-                  (unsigned)(uintptr_t)g_pfnRealFillY, (unsigned)(uintptr_t)FillYTrampoline);
+        wsprintfA(reply, "{\"hooked\":1,\"real\":\"%p\",\"tramp\":\"%p\"}",
+                  (void*)(uintptr_t)g_pfnRealFillY, (void*)(uintptr_t)FillYTrampoline);
         return;
     }
     if (!strncmp(line, "hwbp", 4)) {
@@ -1252,14 +1260,14 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             } while (Thread32Next(hSnap, &te));
         }
         if (hSnap != INVALID_HANDLE_VALUE) CloseHandle(hSnap);
-        D2TraceFmt("HWBP armed addr=%08X threads=%d/%d", (unsigned)nAddr, nSet, nSeen);
-        wsprintfA(reply, "{\"hwbp\":\"0x%X\",\"armed\":%d,\"threads\":%d,\"value\":%d}",
-                  (unsigned)nAddr, nSet, nSeen, D2gfx::gnTileClipYMin);
+        D2TraceFmt("HWBP armed addr=%p threads=%d/%d", (void*)nAddr, nSet, nSeen);
+        wsprintfA(reply, "{\"hwbp\":\"0x%p\",\"armed\":%d,\"threads\":%d,\"value\":%d}",
+                  (void*)nAddr, nSet, nSeen, D2gfx::gnTileClipYMin);
         return;
     }
     if (!strncmp(line, "watch", 5)) {
-        unsigned nAddr = 0;
-        if (sscanf(line, "watch %x", &nAddr) == 1 && nAddr) g_pHwbpTarget = (void*)(uintptr_t)nAddr;
+        unsigned long long nAddr = 0;
+        if (sscanf(line, "watch %llx", &nAddr) == 1 && nAddr) g_pHwbpTarget = (void*)(uintptr_t)nAddr;
         EnterCriticalSection(&g_cs);
         int nextW = (g_qTail + 1) % MAXQ;
         if (nextW != g_qHead) {
@@ -1269,15 +1277,15 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             g_qTail = nextW;
         }
         LeaveCriticalSection(&g_cs);
-        wsprintfA(reply, "{\"watch\":\"0x%X\",\"value\":\"0x%X\"}",
-                  (unsigned)(uintptr_t)g_pHwbpTarget, *(unsigned*)(uintptr_t)g_pHwbpTarget);
+        wsprintfA(reply, "{\"watch\":\"0x%p\",\"value\":\"0x%X\"}",
+                  (void*)g_pHwbpTarget, *(unsigned*)(uintptr_t)g_pHwbpTarget);
         return;
     }
     if (!strncmp(line, "gaddr", 5)) {
         // The status table pointer is file-static in Gfx.cpp; entry 0 is the table itself.
-        wsprintfA(reply, "{\"value\":\"0x%X\",\"gameView\":\"0x%X\"}",
-                  (unsigned)(uintptr_t)D2Client::Engine::Gfx::GFX_GetModeStatusEntry(0),
-                  (unsigned)(uintptr_t)D2Client::GAME::Game::D2GameView);
+        wsprintfA(reply, "{\"value\":\"0x%p\",\"gameView\":\"0x%p\"}",
+                  (void*)(uintptr_t)D2Client::Engine::Gfx::GFX_GetModeStatusEntry(0),
+                  (void*)(uintptr_t)D2Client::GAME::Game::D2GameView);
         return;
     }
     if (!strncmp(line, "guard", 5)) {
@@ -1289,10 +1297,10 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         sscanf(line, "guard %d", &bOn);
         BOOL bOk = VirtualProtect((void*)nPage, si.dwPageSize,
                                   bOn ? PAGE_READONLY : PAGE_READWRITE, &dwOld);
-        D2TraceFmt("GUARD %s addr=%08X page=%08X ok=%d old=%X",
-                   bOn ? "ON" : "OFF", (unsigned)(uintptr_t)pAddr, (unsigned)nPage, (int)bOk, (unsigned)dwOld);
-        wsprintfA(reply, "{\"guard\":%d,\"addr\":\"0x%X\",\"page\":\"0x%X\",\"ok\":%d,\"oldProt\":\"0x%X\"}",
-                  bOn, (unsigned)(uintptr_t)pAddr, (unsigned)nPage, (int)bOk, (unsigned)dwOld);
+        D2TraceFmt("GUARD %s addr=%p page=%p ok=%d old=%X",
+                   bOn ? "ON" : "OFF", (void*)pAddr, (void*)nPage, (int)bOk, (unsigned)dwOld);
+        wsprintfA(reply, "{\"guard\":%d,\"addr\":\"0x%p\",\"page\":\"0x%p\",\"ok\":%d,\"oldProt\":\"0x%X\"}",
+                  bOn, (void*)pAddr, (void*)nPage, (int)bOk, (unsigned)dwOld);
         return;
     }
     if (!strncmp(line, "lmap", 4)) {
@@ -1310,11 +1318,11 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             D2GfxHelperStrc* pF = D2GfxRendereInitFunctionsStrc;
             if (!pF) lstrcpynA(szFns, "TABLE NULL", sizeof(szFns));
             else wsprintfA(szFns,
-                "fillY=%08X visTile=%08X unk=%08X ground=%08X wall=%08X blend=%08X roof=%08X",
-                (unsigned)(uintptr_t)pF->nfpFillYBufferTable, (unsigned)(uintptr_t)pF->nfpDrawVisTile,
-                (unsigned)(uintptr_t)pF->nfpDrawVisTileLit, (unsigned)(uintptr_t)pF->nfpDrawGroundTile,
-                (unsigned)(uintptr_t)pF->nfpDrawWallTile, (unsigned)(uintptr_t)pF->nfpDrawBlendedVisTile,
-                (unsigned)(uintptr_t)pF->nfpDrawRoofTile);
+                "fillY=%p visTile=%p unk=%p ground=%p wall=%p blend=%p roof=%p",
+                (void*)pF->nfpFillYBufferTable, (void*)pF->nfpDrawVisTile,
+                (void*)pF->nfpDrawVisTileLit, (void*)pF->nfpDrawGroundTile,
+                (void*)pF->nfpDrawWallTile, (void*)pF->nfpDrawBlendedVisTile,
+                (void*)pF->nfpDrawRoofTile);
         }
         // nClipBottom for every wall blit is RENDERER_nWindowHeight + 0x20. If that global
         // is 0 the walls clip to the top 32 pixels while floors, which do not use this
@@ -1426,25 +1434,25 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         if (!pPl) { lstrcpynA(reply, "{\"err\":\"no player\"}", replyMax); return; }
         void* apCand[3] = { (void*)pPl->pAnimData, (void*)pPl->pGfxInfo, (void*)pPl->pGfxDataCopy };
         const char* aszName[3] = { "pAnimData", "pGfxInfo", "pGfxDataCopy" };
-        int u = wsprintfA(cfOut, "{\"unit\":\"%08X\",\"cand\":[", (unsigned)(uintptr_t)pPl);
+        int u = wsprintfA(cfOut, "{\"unit\":\"%p\",\"cand\":[", (void*)pPl);
         for (int i = 0; i < (int)D2C_COUNTOF(apCand); i++) {
             char* p = (char*)apCand[i];
             int ok = p && !IsBadReadPtr(p, offsetof(D2CharSelCompStrc, pGuildEmblemImage) + sizeof(void*));
-            u += wsprintfA(cfOut + u, "%s{\"n\":\"%s\",\"p\":\"%08X\"", i ? "," : "",
-                           aszName[i], (unsigned)(uintptr_t)p);
+            u += wsprintfA(cfOut + u, "%s{\"n\":\"%s\",\"p\":\"%p\"", i ? "," : "",
+                           aszName[i], (void*)p);
             if (ok) {
                 // Read each candidate as the composite unit the COF loader takes (D2CharSelCompStrc).
                 const D2CharSelCompStrc* pComp = (const D2CharSelCompStrc*)p;
                 int cls = (int)pComp->nPlayerClassId, mode = pComp->nAnimMode, wc = pComp->nWeaponClass;
-                u += wsprintfA(cfOut + u, ",\"cls\":%d,\"mode\":%d,\"wc\":%d,\"cof\":\"%08X\",\"tok\":\"%08X\"",
-                               cls, mode, wc, (unsigned)(uintptr_t)pComp->ppCofCacheEntries,
+                u += wsprintfA(cfOut + u, ",\"cls\":%d,\"mode\":%d,\"wc\":%d,\"cof\":\"%p\",\"tok\":\"%08X\"",
+                               cls, mode, wc, (void*)pComp->ppCofCacheEntries,
                                (wc >= 0 && wc < 15) ? (unsigned)D2Win::Src::D2Comp::gaCompWeaponClassTokens[wc] : 0xDEADBEEF);
             }
             u += wsprintfA(cfOut + u, "}");
         }
-        u += wsprintfA(cfOut + u, "],\"tbl1\":\"%08X\",\"tbladdr\":\"%08X\"}",
+        u += wsprintfA(cfOut + u, "],\"tbl1\":\"%08X\",\"tbladdr\":\"%p\"}",
                        (unsigned)D2Win::Src::D2Comp::gaCompWeaponClassTokens[1],
-                       (unsigned)(uintptr_t)&D2Win::Src::D2Comp::gaCompWeaponClassTokens[0]);
+                       (void*)(uintptr_t)&D2Win::Src::D2Comp::gaCompWeaponClassTokens[0]);
         lstrcpynA(reply, cfOut, replyMax);
         return;
     }
@@ -1465,8 +1473,8 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int32_t nScratch = 0;
         uint32_t nRes = D2Common::COMPOSIT::Composit::COMPOSIT_ResolveWeaponClass(
             pPl, 0, pPl->nClassId, nMode, pPl->pInventory, &nScratch);
-        int u = wsprintfA(cnOut, "{\"mode\":%d,\"cls\":%d,\"inv\":\"%08X\",\"cof\":\"",
-                          nMode, (int)pPl->nClassId, (unsigned)(uintptr_t)pPl->pInventory);
+        int u = wsprintfA(cnOut, "{\"mode\":%d,\"cls\":%d,\"inv\":\"%p\",\"cof\":\"",
+                          nMode, (int)pPl->nClassId, (void*)pPl->pInventory);
         for (int i = 0; i < 12 && szCof[i]; i++)
             u += wsprintfA(cnOut + u, "%02X", (unsigned char)szCof[i]);
         D2UnitStrc* pRight = pPl->pInventory
@@ -1474,14 +1482,14 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         D2UnitStrc* pLeft = pPl->pInventory
             ? D2Common::INVENTORY::Inventory::INVENTORY_GetItemByGridOffset(pPl->pInventory, 5) : nullptr;
         wsprintfA(cnOut + u, "\",\"wc\":\"%08X\",\"resolve\":\"%08X\",\"scratch\":\"%08X\","
-                  "\"r\":\"%08X\",\"rcomp\":%d,\"rwcl\":\"%08X\",\"rwcl2h\":\"%08X\","
-                  "\"l\":\"%08X\",\"lcomp\":%d,\"hand\":%d}",
+                  "\"r\":\"%p\",\"rcomp\":%d,\"rwcl\":\"%08X\",\"rwcl2h\":\"%08X\","
+                  "\"l\":\"%p\",\"lcomp\":%d,\"hand\":%d}",
                   (unsigned)nWc, (unsigned)nRes, (unsigned)nScratch,
-                  (unsigned)(uintptr_t)pRight,
+                  (void*)pRight,
                   pRight ? (int)D2Common::ITEMS::Items::ITEM_GetItemsTxt_bComponent(pRight) : -1,
                   pRight ? (unsigned)D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwWClass(pRight) : 0,
                   pRight ? (unsigned)D2Common::ITEMS::Items::ITEM_GetItemsTxt_dw2HandedWClass(pRight) : 0,
-                  (unsigned)(uintptr_t)pLeft,
+                  (void*)pLeft,
                   pLeft ? (int)D2Common::ITEMS::Items::ITEM_GetItemsTxt_bComponent(pLeft) : -1,
                   pPl->pInventory ? (int)D2Common::INVENTORY::Inventory::INVENTORY_GetWeaponHandedness(pPl, pPl->pInventory) : -1);
         lstrcpynA(reply, cnOut, replyMax);
@@ -1500,10 +1508,10 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         D2SkillStrc* pR = D2Common::Units::GetRightSkill(pSrv);
         D2SkillStrc* pL = D2Common::Units::GetLeftSkill(pSrv);
         wsprintfA(svOut,
-            "{\"unit\":\"%08X\",\"mode\":%d,"
+            "{\"unit\":\"%p\",\"mode\":%d,"
             "\"right\":{\"id\":%d,\"canuse\":%d,\"skillmode\":%d,\"txt\":%d},"
             "\"left\":{\"id\":%d,\"canuse\":%d,\"skillmode\":%d,\"txt\":%d}}",
-            (unsigned)(uintptr_t)pSrv, (int)pSrv->eAnimMode.ePlayerMode,
+            (void*)pSrv, (int)pSrv->eAnimMode.ePlayerMode,
             pR ? (int)D2Common::Skills::GetSkillId(pR, "", 0) : -1,
             pR ? (int)D2Common::Skills::SKILLS_CanUseSkill(pSrv, pR) : -1,
             pR ? (int)D2Common::Skills::GetSkillMode(pSrv, pR) : -1,
@@ -1534,9 +1542,9 @@ static void HandleLine(char* line, char* reply, int replyMax) {
         int nMode = pR ? (int)D2Common::Skills::GetSkillMode(pSrv, pR) : -1;
         int nCanInt = (int)D2Game::PLAYER::PlayerModes::PLRMODES_CanInterruptCurrentMode_Extern((uint32_t)nMode, pGame, pSrv);
         wsprintfA(scOut,
-            "{\"game\":\"%08X\",\"unit\":\"%08X\",\"skillmode\":%d,\"caninterrupt\":%d,"
+            "{\"game\":\"%p\",\"unit\":\"%p\",\"skillmode\":%d,\"caninterrupt\":%d,"
             "\"cancel\":%d,\"cast\":%d,\"before\":[%d,%d]}",
-            (unsigned)(uintptr_t)pGame, (unsigned)(uintptr_t)pSrv, nMode, nCanInt,
+            (void*)pGame, (void*)pSrv, nMode, nCanInt,
             (int)D2Game::PLAYER::PlayerModes::PLRMODES_TryCancelModeAndMoveToLocation(pGame, pSrv, nMode, 1, pR),
             pR ? (int)D2Game::PLAYER::PlayerMsg::CastSkillOnLocation_Extern(pSrv, pGame, wx, wy, pR) : -1,
             (int)(pSrv->pPath.pDynamicPath ? pSrv->pPath.pDynamicPath->Coords.tSubtile.nPosX : -1),
@@ -1561,12 +1569,12 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                                  : D2Common::Units::GetLeftSkill(pPl);
         wsprintfA(cdOut,
             "{\"screen\":[%d,%d],\"world\":[%d,%d],\"self\":[%d,%d],"
-            "\"caninterrupt\":%d,\"skill\":%08X,\"id\":%d,\"owner\":%d}",
+            "\"caninterrupt\":%d,\"skill\":%p,\"id\":%d,\"owner\":%d}",
             sx, sy, wx, wy,
             (int)D2Common::Units::GetScreenX(pPl),
             (int)D2Common::Units::GetScreenY(pPl),
             (int)D2Client::UNIT::UnitMode::UNITMODE_CanInterruptSkill_Extern(pPl),
-            (unsigned)(uintptr_t)pSk,
+            (void*)pSk,
             pSk ? (int)D2Common::Skills::GetSkillId(pSk, "", 0) : -1,
             pSk ? (int)D2Common::Skills::GetOwnerGUID(pSk) : -1);
         // The packet only goes out if the CLIENT-side cast returns non-zero
@@ -1773,8 +1781,8 @@ extern "C" void D2ProbeArmClipGuard(void) {
     DWORD dwOld = 0;
     if (VirtualProtect((void*)nPage, si.dwPageSize, PAGE_READONLY, &dwOld)) {
         g_bGuardArmed = 1;
-        D2TraceFmt("GUARDARM page=%08X target=%08X value=%08X",
-                   (unsigned)nPage, (unsigned)(uintptr_t)g_pHwbpTarget, *(unsigned*)(uintptr_t)g_pHwbpTarget);
+        D2TraceFmt("GUARDARM page=%p target=%p value=%08X",
+                   (void*)nPage, (void*)g_pHwbpTarget, *(unsigned*)(uintptr_t)g_pHwbpTarget);
     }
 }
 
@@ -1792,15 +1800,15 @@ static LONG CALLBACK GuardVeh(EXCEPTION_POINTERS* pEx) {
     DWORD dwOld = 0;
     VirtualProtect((void*)nPage, si.dwPageSize, PAGE_READWRITE, &dwOld);
     if (nHit == nWant) {
-        D2TraceFmt("GUARDHIT *** TARGET *** addr=%08X eip=%08X value=%08X",
-                   (unsigned)nHit, (unsigned)(uintptr_t)D2_CONTEXT_FIELD(*pEx->ContextRecord, Eip),
+        D2TraceFmt("GUARDHIT *** TARGET *** addr=%p eip=%p value=%08X",
+                   (void*)nHit, (void*)(uintptr_t)D2_CONTEXT_FIELD(*pEx->ContextRecord, Eip),
                    *(unsigned*)(uintptr_t)g_pHwbpTarget);
     } else {
         static LONG nOther = 0;
         LONG n = InterlockedIncrement(&nOther);
         if (n <= 40)
-            D2TraceFmt("GUARDOTHER addr=%08X eip=%08X (n=%d)", (unsigned)nHit,
-                       (unsigned)(uintptr_t)D2_CONTEXT_FIELD(*pEx->ContextRecord, Eip), (int)n);
+            D2TraceFmt("GUARDOTHER addr=%p eip=%p (n=%d)", (void*)nHit,
+                       (void*)(uintptr_t)D2_CONTEXT_FIELD(*pEx->ContextRecord, Eip), (int)n);
     }
     // Single-step over the faulting store, then re-protect on the trap so the watch is
     // continuous instead of one-shot.
@@ -1829,16 +1837,16 @@ static LONG CALLBACK HwbpVeh(EXCEPTION_POINTERS* pEx) {
         pEx->ContextRecord->Dr7 &= ~(DWORD)0x000F0003;
         pEx->ContextRecord->Dr7 |= 0x1u | (0x1u << 16) | (0x3u << 18);
         pEx->ContextRecord->ContextFlags |= CONTEXT_DEBUG_REGISTERS;
-        D2TraceFmt("HWBPARM target=%08X value=%08X", (unsigned)nAddr, *(unsigned*)nAddr);
+        D2TraceFmt("HWBPARM target=%p value=%08X", (void*)nAddr, *(unsigned*)nAddr);
         return EXCEPTION_CONTINUE_EXECUTION;
     }
     if (pEx->ExceptionRecord->ExceptionCode != EXCEPTION_SINGLE_STEP) return EXCEPTION_CONTINUE_SEARCH;
     if (!(pEx->ContextRecord->Dr6 & 0x1)) return EXCEPTION_CONTINUE_SEARCH;
-    D2TraceFmt("HWBP WRITE target=%08X eip=%08X value=%08X ret0=%08X",
-               (unsigned)(uintptr_t)g_pHwbpTarget,
-               (unsigned)(uintptr_t)D2_CONTEXT_FIELD(*pEx->ContextRecord, Eip),
+    D2TraceFmt("HWBP WRITE target=%p eip=%p value=%08X ret0=%p",
+               (void*)g_pHwbpTarget,
+               (void*)(uintptr_t)D2_CONTEXT_FIELD(*pEx->ContextRecord, Eip),
                *(unsigned*)(uintptr_t)g_pHwbpTarget,
-               (unsigned)*(uintptr_t*)(uintptr_t)D2_CONTEXT_FIELD(*pEx->ContextRecord, Esp));
+               *(void**)(uintptr_t)D2_CONTEXT_FIELD(*pEx->ContextRecord, Esp));
     // The writer is often a CRT memcpy or user32 SetRect, so eip alone names nothing.
     // Walk the stack for the first few words that land inside a module's image and
     // print them as module+offset: the first one inside d2recon is the caller.
@@ -1926,8 +1934,8 @@ extern "C" void D2ProbeArmClipHwbpAllThreads(void) {
                                                        DUPLICATE_SAME_ACCESS)) {
                             g_nWatched = n + 1;
                         }
-                        D2TraceFmt("HWBPARM thread=%u target=%08X", (unsigned)te.th32ThreadID,
-                                   (unsigned)nAddr);
+                        D2TraceFmt("HWBPARM thread=%u target=%p", (unsigned)te.th32ThreadID,
+                                   (void*)nAddr);
                     }
                 }
                 ResumeThread(hT);
@@ -1976,8 +1984,8 @@ static void ReportIfCovers(const char* pszApi, const void* pBuf, size_t nLen, vo
     uintptr_t nLo  = (uintptr_t)pBuf;
     if (!nLo) return;
     if (nTgt >= nLo && nTgt < nLo + nLen)
-        D2TraceFmt("KWRITE *** %s covers target *** buf=%08X len=%u ret=%08X",
-                   pszApi, (unsigned)nLo, (unsigned)nLen, (unsigned)(uintptr_t)pRet);
+        D2TraceFmt("KWRITE *** %s covers target *** buf=%p len=%u ret=%p",
+                   pszApi, (void*)nLo, (unsigned)nLen, (void*)pRet);
 }
 
 static int WSAAPI HookRecv(SOCKET s, char* pBuf, int nLen, int nFlags) {
@@ -2049,8 +2057,8 @@ static DWORD WINAPI ArmedThreadTrampoline(LPVOID pRaw) {
     D2ThreadSeed seed = *(D2ThreadSeed*)pRaw;
     HeapFree(GetProcessHeap(), 0, pRaw);
     D2ProbeArmClipHwbpSelf();
-    D2TraceFmt("KTHREAD armed at entry tid=%u start=%08X", (unsigned)GetCurrentThreadId(),
-               (unsigned)(uintptr_t)seed.pfnStart);
+    D2TraceFmt("KTHREAD armed at entry tid=%u start=%p", (unsigned)GetCurrentThreadId(),
+               (void*)(uintptr_t)seed.pfnStart);
     return seed.pfnStart(seed.pParam);
 }
 
@@ -2073,8 +2081,8 @@ static unsigned __stdcall ArmedBeginThreadTrampoline(void* pRaw) {
     D2BtSeed seed = *(D2BtSeed*)pRaw;
     HeapFree(GetProcessHeap(), 0, pRaw);
     D2ProbeArmClipHwbpSelf();
-    D2TraceFmt("BTARM tid=%u start=%08X", (unsigned)GetCurrentThreadId(),
-               (unsigned)(uintptr_t)seed.pfnStart);
+    D2TraceFmt("BTARM tid=%u start=%p", (unsigned)GetCurrentThreadId(),
+               (void*)(uintptr_t)seed.pfnStart);
     return seed.pfnStart(seed.pArg);
 }
 
@@ -2114,18 +2122,18 @@ static void DumpAllThreadsAt(const char* pszWhy) {
                 CONTEXT ctx; ZeroMemory(&ctx, sizeof(ctx));
                 ctx.ContextFlags = CONTEXT_FULL;
                 if (GetThreadContext(hT, &ctx)) {
-                    D2TraceFmt("FREEZE %s tid=%u eip=%08X esp=%08X ebp=%08X",
-                               pszWhy, (unsigned)te.th32ThreadID, (unsigned)D2_CONTEXT_FIELD(ctx, Eip),
-                               (unsigned)D2_CONTEXT_FIELD(ctx, Esp), (unsigned)D2_CONTEXT_FIELD(ctx, Ebp));
+                    D2TraceFmt("FREEZE %s tid=%u eip=%p esp=%p ebp=%p",
+                               pszWhy, (unsigned)te.th32ThreadID, (void*)(uintptr_t)D2_CONTEXT_FIELD(ctx, Eip),
+                               (void*)(uintptr_t)D2_CONTEXT_FIELD(ctx, Esp), (void*)(uintptr_t)D2_CONTEXT_FIELD(ctx, Ebp));
                     // Walk a few EBP frames so a thread parked in a kernel wait still shows
                     // the game code that led there.
                     uintptr_t nFp = (uintptr_t)D2_CONTEXT_FIELD(ctx, Ebp);
                     for (int d = 0; d < 8 && nFp; d++) {
-                        if (IsBadReadPtr((void*)nFp, 8)) break;
+                        if (IsBadReadPtr((void*)nFp, 2 * sizeof(uintptr_t))) break;
                         uintptr_t nRet = *(uintptr_t*)(nFp + sizeof(uintptr_t));
                         if (!nRet) break;
-                        D2TraceFmt("FREEZE   tid=%u frame%d ret=%08X", (unsigned)te.th32ThreadID, d,
-                                   (unsigned)nRet);
+                        D2TraceFmt("FREEZE   tid=%u frame%d ret=%p", (unsigned)te.th32ThreadID, d,
+                                   (void*)nRet);
                         uintptr_t nNext = *(uintptr_t*)nFp;
                         if (nNext <= nFp) break;
                         nFp = nNext;
@@ -2140,7 +2148,7 @@ static void DumpAllThreadsAt(const char* pszWhy) {
 }
 
 static DWORD WINAPI ClipArmerThread(LPVOID) {
-    D2TraceFmt("IMGBASE %08X", (unsigned)(uintptr_t)GetModuleHandleA(0));
+    D2TraceFmt("IMGBASE %p", (void*)(uintptr_t)GetModuleHandleA(0));
     for (;;) {
         D2ProbeArmClipHwbpAllThreads();
         Sleep(1);
@@ -2165,14 +2173,14 @@ static DWORD WINAPI ClipWatchThread(LPVOID) {
                     CONTEXT ctx; ZeroMemory(&ctx, sizeof(ctx));
                     ctx.ContextFlags = CONTEXT_FULL;
                     if (!GetThreadContext(g_ahWatched[i], &ctx)) continue;
-                    D2TraceFmt("FROZE idx=%d eip=%08X ebp=%08X", (int)i, (unsigned)D2_CONTEXT_FIELD(ctx, Eip),
-                               (unsigned)D2_CONTEXT_FIELD(ctx, Ebp));
+                    D2TraceFmt("FROZE idx=%d eip=%p ebp=%p", (int)i, (void*)(uintptr_t)D2_CONTEXT_FIELD(ctx, Eip),
+                               (void*)(uintptr_t)D2_CONTEXT_FIELD(ctx, Ebp));
                     uintptr_t nFp = (uintptr_t)D2_CONTEXT_FIELD(ctx, Ebp);
                     for (int d = 0; d < 10 && nFp; d++) {
-                        if (IsBadReadPtr((void*)nFp, 8)) break;
+                        if (IsBadReadPtr((void*)nFp, 2 * sizeof(uintptr_t))) break;
                         uintptr_t nRet = *(uintptr_t*)(nFp + sizeof(uintptr_t));
                         if (!nRet) break;
-                        D2TraceFmt("FROZE   idx=%d f%d ret=%08X", (int)i, d, (unsigned)nRet);
+                        D2TraceFmt("FROZE   idx=%d f%d ret=%p", (int)i, d, (void*)nRet);
                         uintptr_t nNext = *(uintptr_t*)nFp;
                         if (nNext <= nFp) break;
                         nFp = nNext;
@@ -2447,10 +2455,10 @@ static int UnitsReply(char* out, int outMax, int nWantType) {
                     if (pwsz) { int k = 0; for (; k < 32 && pwsz[k]; k++) szName[k] = (char)(pwsz[k] & 0x7f); szName[k] = 0; }
                 }
                 used += wsprintfA(out + used,
-                    "%s{\"tbl\":%d,\"t\":%d,\"cls\":%d,\"guid\":%d,\"x\":%d,\"y\":%d,\"p\":\"0x%X\",\"room\":%d,"
+                    "%s{\"tbl\":%d,\"t\":%d,\"cls\":%d,\"guid\":%d,\"x\":%d,\"y\":%d,\"p\":\"0x%p\",\"room\":%d,"
                     "\"npc\":%d,\"intr\":%d,\"town\":%d,\"uf\":\"0x%X\",\"isatt\":%d,\"issel\":%d,\"page\":%d,\"shrine\":%d,\"name\":\"%s\"}",
                     nFound ? "," : "", nTable, (int)pUnit->eUnitType, (int)pUnit->nClassId,
-                    (int)pUnit->nUnitGUID, nX, nY, (unsigned)(UINT_PTR)pUnit,
+                    (int)pUnit->nUnitGUID, nX, nY, (void*)pUnit,
                     D2Common::Units::UNITS_GetRoom(pUnit) ? 1 : 0, bNpc, bInteract, bInTown,
                     (unsigned)pUnit->eUnitFlags, bIsAtt, bIsSel, nPage, bShrine, szName);
                 nFound++;
@@ -2587,8 +2595,8 @@ extern "C" void D2CONTROL_Pump(void) {
             GetFileAttributesA("test\\watchview") != INVALID_FILE_ATTRIBUTES) {
             bViewWatchTried = true;
             g_pHwbpTarget = (void*)&D2Client::GAME::Game::D2GameView->pView.bottom;
-            D2TraceFmt("VIEWWATCH arming on %08X (D2GameView=%08X)", (unsigned)(uintptr_t)g_pHwbpTarget,
-                       (unsigned)(uintptr_t)D2Client::GAME::Game::D2GameView);
+            D2TraceFmt("VIEWWATCH arming on %p (D2GameView=%p)", (void*)g_pHwbpTarget,
+                       (void*)(uintptr_t)D2Client::GAME::Game::D2GameView);
             D2ProbeArmClipHwbpSelf();
         }
     }
@@ -2612,10 +2620,10 @@ extern "C" void D2CONTROL_Pump(void) {
     // actually loaded into a game rather than sitting in a menu.
     EnterCriticalSection(&g_cs);
     wsprintfA(g_state,
-        "{\"frame\":%ld,\"hwnd\":\"0x%X\",\"appmode\":%d,"
-        "\"player\":\"0x%X\",\"ingame\":%d,\"enter\":%ld,\"chars\":%u,\"lvl\":%d,\"act\":%d,\"loaded\":%d,\"note\":\"%s\"}",
-        frame, (unsigned)(UINT_PTR)hWnd, (int)D2Client::ClientModeInGame::gdwAppMode,
-        (unsigned)(UINT_PTR)D2Client::UNIT::CUnit::pPlayerUnit, D2Client::UNIT::CUnit::pPlayerUnit ? 1 : 0,
+        "{\"frame\":%ld,\"hwnd\":\"0x%p\",\"appmode\":%d,"
+        "\"player\":\"0x%p\",\"ingame\":%d,\"enter\":%ld,\"chars\":%u,\"lvl\":%d,\"act\":%d,\"loaded\":%d,\"note\":\"%s\"}",
+        frame, (void*)hWnd, (int)D2Client::ClientModeInGame::gdwAppMode,
+        (void*)(uintptr_t)D2Client::UNIT::CUnit::pPlayerUnit, D2Client::UNIT::CUnit::pPlayerUnit ? 1 : 0,
         g_enterStep, D2CONTROL_CountCharSelEntries(),
         nPlayerLevelId, nPlayerAct, (int)D2Client::GAME::Game::ServerLoadingComplete, g_enterNote);
     LeaveCriticalSection(&g_cs);
@@ -2688,7 +2696,7 @@ extern "C" void D2CONTROL_Pump(void) {
             // what was rendered - no PrintWindow, no foreground, no DPI scaling to undo.
             D2Win::Src::D2WinMain::D2WIN_TakeThrottledScreenshot(a.path);
         } else {
-            D2Win::Src::D2WinMain::WndProc(hWnd, a.msg, (uint32_t)a.wp, a.lp);
+            D2Win::Src::D2WinMain::WndProc(hWnd, a.msg, a.wp, a.lp);
         }
     }
 

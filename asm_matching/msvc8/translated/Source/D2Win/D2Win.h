@@ -75,7 +75,7 @@ typedef BOOL (__stdcall *Push)(struct D2ControlMsg * pControlMsg);
 #endif
 #ifndef RECON_FPTD_WndProcB
 #define RECON_FPTD_WndProcB
-typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, uint32_t param_3, LPARAM param_4);
+typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, WPARAM param_3, LPARAM param_4);
 #endif
 #ifndef RECON_FPTD_fpD2WinAnimImageNotify
 #define RECON_FPTD_fpD2WinAnimImageNotify
@@ -604,7 +604,7 @@ void __fastcall D2WINTEXTBOX_SetTextFromAnsiSimple(::D2WinTextBox * pTextBox, ch
 void __fastcall D2WINTEXTBOX_SetTextFromAnsi(::D2WinTextBox * pTextBox, char * szText, int32_t nLineStyle);
 }}} // namespace D2Win::Src::D2WinTextBox
 namespace D2Win { namespace Src { namespace D2WinTimer {
-void __fastcall D2WINTIMER_DisableSpaceKey(int * pTimer);
+void __fastcall D2WINTIMER_DisableSpaceKey(::D2WinTimer * pTimer);
 BOOL __fastcall DrawEx(::D2WinTimer * pTimer);
 BOOL __stdcall Key(struct D2ControlMsg * pTimer);
 // @sourcefile .\Src\D2WinTimer.cpp

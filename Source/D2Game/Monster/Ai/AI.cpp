@@ -1034,7 +1034,7 @@ D2UnitStrc * __fastcall MONSTERAI_FindFallenForRevival(::SGAMEDATA * pGame, D2Un
 // Per-tick server AI for the Fallen Shaman monster. Uses the unit's LCG seed (nSeedLow*0x6ac690c5 + nSeedHigh) plus difficulty-indexed parameter words read from MonStats (offsets off TreasureClass) as percentage rolls to decide behavior: chance to break off combat (CalledOnEndAiFunction1); ForEach scan (radius from params) using MONSTERAI_FindFallenForRevival to locate a dead/fallen unit to resurrect; chance to summon a minion (CreateMinion); if a revival target was found and validated (AI_Monster_ValidateSkillAtPosition) cast Skill1 on it (MONSTERAI_CommandSkillSequence); otherwise pick the current or a newly-found target and cast Skill2 (SERVER_UNIT_CastSkill), or fall through to PlanNextAiMove / SetCombatStateAndApproachTarget. Mutates pUnit->sSeed each roll.
 // 1.14d mac: 0028f030
 void __fastcall AITHINK_Fn1_FallenShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2MonsterAiParameterStruct DStack_60;
+    D2AiCorpseScanStrc DStack_60;
     uint32_t nSeedHighScratch;
     D2UnitStrc* pReviveTarget;
     uint32_t sNewSeed;
@@ -1052,17 +1052,17 @@ void __fastcall AITHINK_Fn1_FallenShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       }
     }
 
-    DStack_60.pBestUnit = 0;
-    DStack_60.nBestDistance = 0;
+    DStack_60.pCorpse = 0;
+    DStack_60.nCorpseCount = 0;
     int nScanRadius;
     nScanRadius = (int)pMonStats->aip[3][pGame->nDifficulty];
     DStack_60.nMaxScanRadius = nScanRadius * nScanRadius;
     uint32_t nMonsterTypeFlag;
     nMonsterTypeFlag = Monsters::CheckMonsterType(pUnit, 8);
     if (!nMonsterTypeFlag || (nMonsterTypeFlag = Monsters::CheckMonsterType(pUnit, 4) , nMonsterTypeFlag != 0)) {
-      ForEach(pGame, pUnit, &DStack_60, 0, 9);
+      ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&DStack_60, 0, 9);
     } else {
-      ForEach(pGame, pUnit, &DStack_60, (fpMonsterAiForEach)MONSTERAI_FindFallenForRevival, 1);
+      ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&DStack_60, (fpMonsterAiForEach)MONSTERAI_FindFallenForRevival, 1);
     }
 
     sNewSeed = D2_SeedRoll(&pUnit->sSeed);
@@ -1072,11 +1072,11 @@ void __fastcall AITHINK_Fn1_FallenShaman(::SGAMEDATA * pGame, D2UnitStrc * pUnit
       Ai::AiGeneral::CreateMinion(pGame, pUnit, &sAiCmdArgs);
     }
 
-    pReviveTarget = DStack_60.pBestUnit;
-    if (DStack_60.pBestUnit && DStack_60.nBestDistance) {
+    pReviveTarget = DStack_60.pCorpse;
+    if (DStack_60.pCorpse && DStack_60.nCorpseCount) {
       sNewSeed = D2_SeedRoll(&pUnit->sSeed);
       if ((int)(sNewSeed % 100) < (int)pMonStats->aip[0][pGame->nDifficulty]) {
-        nMonsterTypeFlag = AI_Monster_ValidateSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[0], DStack_60.pBestUnit, 0, 0);
+        nMonsterTypeFlag = AI_Monster_ValidateSkillAtPosition(pGame, pUnit, (int)pMonStats->aSkill[0], DStack_60.pCorpse, 0, 0);
         if (nMonsterTypeFlag) {
           MONSTERAI_CommandSkillSequence(pGame, pUnit, (int)pMonStats->aSkill[0], pReviveTarget, 0, 0);
           return;
@@ -3888,7 +3888,7 @@ D2UnitStrc * __fastcall AI_ZakarumPriest_FindWoundedAllyCallback(::SGAMEDATA * p
 void __fastcall AITHINK_Fn1_ZakarumPriest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
     BOOL bIsAttacking;
     uint32_t uRandResult;
-    D2MonsterAiParameterStruct DStack_50;
+    D2AiWoundedAllyScanStrc DStack_50;
     uint32_t sNewSeed;
     D2MonStatsTxt* pMonStats;
     pMonStats = pAiParam->pMonStats;
@@ -3934,17 +3934,17 @@ void __fastcall AITHINK_Fn1_ZakarumPriest(::SGAMEDATA * pGame, D2UnitStrc * pUni
       }
     }
 
-    DStack_50.pBestUnit = 0;
-    DStack_50.nBestDistance = 0;
-    DStack_50.pLOSFlagOrSecondary = (D2UnitStrc*)0x7fffffff;
+    DStack_50.pWoundedAlly = 0;
+    DStack_50.nWoundedCount = 0;
+    DStack_50.nLifePctThreshold = 0x7fffffff;
     int nScanRadius;
     nScanRadius = (int)pMonStats->aip[5][pGame->nDifficulty];
     DStack_50.nMaxScanRadius = nScanRadius * nScanRadius;
-    ForEach(pGame, pSelf, &DStack_50, (fpMonsterAiForEach)AI_ZakarumPriest_FindWoundedAllyCallback, 1);
-    if (pMonStats->aSkill[0] >= 0 && DStack_50.pBestUnit) {
+    ForEach(pGame, pSelf, (D2MonsterAiParameterStruct*)&DStack_50, (fpMonsterAiForEach)AI_ZakarumPriest_FindWoundedAllyCallback, 1);
+    if (pMonStats->aSkill[0] >= 0 && DStack_50.pWoundedAlly) {
       sNewSeed = D2_SeedRoll(pSeed);
       if ((int32_t)(sNewSeed % 100) < 0x19) {
-        SERVER_UNIT_CastSkill(pGame, pSelf, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], DStack_50.pBestUnit, 0, 0);
+        SERVER_UNIT_CastSkill(pGame, pSelf, pMonStats->aSkMode[0], (int)pMonStats->aSkill[0], DStack_50.pWoundedAlly, 0, 0);
         return;
       }
     }

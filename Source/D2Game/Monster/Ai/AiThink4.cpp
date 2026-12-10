@@ -385,7 +385,7 @@ void __fastcall AI_Fn1_HighPriest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     // Static local variables (originally global data)
     static int gItemPower_t_PropertyTypeId2[8] = { -0x5, -0x5, 0x5, -0x5, 0x5, 0x5, -0x5, 0x5 }; D2_STATIC_GUARD(gItemPower_t_PropertyTypeId2, "D2Game::Monster::AI::AI_Fn1_HighPriest::gItemPower_t_PropertyTypeId2");
 
-    D2MonsterAiParameterStruct sHealParam;
+    D2AiAllyHealScanStrc sHealParam;
     uint32_t nDistToTarget = pAiParam->nDistanceToTarget;
     int bEngagedInCombat = pAiParam->bEngagedInCombat;
     D2UnitStrc* pTarget = pAiParam->pTarget;
@@ -405,11 +405,11 @@ void __fastcall AI_Fn1_HighPriest(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       }
       if (pMonStats->aSkill[1] >= 0 && pGame->dwGameFrame > pAiGeneral->nArgs[1]) {
         if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < (int)pMonStats->aip[1][pGame->nDifficulty]) {
-          sHealParam.pBestUnit = 0;
-          sHealParam.nBestDistance = 0x4b;
-          sHealParam.pLOSFlagOrSecondary = (D2UnitStrc*)0x9c4;
-          ForEach(pGame, pUnit, &sHealParam, (fpMonsterAiForEach)MONSTERAI_FindAlliedMonsterToHeal, 1);
-          D2UnitStrc* pHealTarget = sHealParam.pBestUnit;
+          sHealParam.pHealTarget = 0;
+          sHealParam.nLowestLifePct = 0x4b;
+          sHealParam.nMaxDistance = 0x9c4;
+          ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sHealParam, (fpMonsterAiForEach)MONSTERAI_FindAlliedMonsterToHeal, 1);
+          D2UnitStrc* pHealTarget = sHealParam.pHealTarget;
           if (pHealTarget) {
             pAiGeneral->nArgs[1] = (int)pMonStats->aip[2][pGame->nDifficulty] + pGame->dwGameFrame;
             SERVER_UNIT_CastSkill(pGame, pUnit, pMonStats->aSkMode[1], (int)pMonStats->aSkill[1], pHealTarget, 0, 0);
@@ -969,14 +969,14 @@ void __fastcall MONSTERAI_UpdateClosestTarget(D2UnitStrc * pUnit, D2UnitStrc * p
 
 // 1.14d mac: 0029def3
 void __fastcall AI_Fn1_SiegeTower(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
-    D2MonsterAiParameterStruct sParam;
+    D2AiImpScanStrc sParam;
     D2UnitStrc* pTarget = pAiParam->pTarget;
     D2MonStatsTxt* pMonStats = pAiParam->pMonStats;
     D2UnitStrc* pOwner = UNIT::SUnit::GetOwnerUnit(pGame, pUnit);
     if ((!pOwner || UNIT::SUnit::CheckForModeZeroDeath(pOwner)) && pTarget) {
-      sParam.pBestUnit = (D2UnitStrc*)0x190;
-      sParam.nBestDistance = 0;
-      D2UnitStrc* pImp = (D2UnitStrc*)ForEach(pGame, pUnit, &sParam, (fpMonsterAiForEach)MONSTERAI_FindUnassignedImpInRange, 1);
+      sParam.nMaxDistSq = 0x190;
+      sParam.nUnused04 = 0;
+      D2UnitStrc* pImp = (D2UnitStrc*)ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sParam, (fpMonsterAiForEach)MONSTERAI_FindUnassignedImpInRange, 1);
       if (pImp) {
         MONSTERAI_UpdateClosestTarget(pImp, pUnit);
         PlanNextAiMove(pGame, pUnit, (int)pMonStats->aip[0][pGame->nDifficulty]);
@@ -8557,14 +8557,14 @@ void __fastcall AI_Fn1_BaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
       return;
     }
 
-    D2MonsterAiParameterStruct sScan;
+    D2AiNearbyAllyScanStrc sScan;
     int32_t nWave = pAiGeneral->nArgs[0];
-    sScan.pBestUnit = nullptr;
+    sScan.pNearestAlly = nullptr;
     sScan.nMaxScanRadius = 0x40;
-    sScan.pLOSFlagOrSecondary = nullptr;
-    sScan.nBestDistance = 0x40;
-    ForEach(pGame, pUnit, &sScan, nullptr, 3);
-    if (!sScan.pLOSFlagOrSecondary) {
+    sScan.nAllyCount = 0;
+    sScan.nNearestDistance = 0x40;
+    ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sScan, nullptr, 3);
+    if (!sScan.nAllyCount) {
       if (!(pAiParam->pMonsterAiGeneral->nArgs[1] & 1)) {
         if ((uint32_t)nWave <= 4) {
           // codegen-chosen: the wave index is reused for the wave's monster class, -1 when the row is missing

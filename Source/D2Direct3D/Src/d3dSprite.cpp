@@ -99,17 +99,17 @@ void __stdcall RENDERER_D3D_ReleaseTexturePools() {
       pSpriteTexture = *(IDirect3DTexture2**)((char*)gD3DGenericTextureCache.apSpriteTextures + nByteOffset);
       if (pSpriteTexture) {
         pSpriteTexture->Release();
-        *(uint32_t*)((char*)gD3DGenericTextureCache.apSpriteTextures + nByteOffset) = 0;
+        *(IDirect3DTexture2**)((char*)gD3DGenericTextureCache.apSpriteTextures + nByteOffset) = 0;
       }
 
       pSpriteSurface = *(IDirectDrawSurface7**)((char*)gD3DGenericTextureCache.apSpriteSurfaces + nByteOffset);
       if (pSpriteSurface) {
         pSpriteSurface->Release();
-        *(uint32_t*)((char*)gD3DGenericTextureCache.apSpriteSurfaces + nByteOffset) = 0;
+        *(IDirectDrawSurface7**)((char*)gD3DGenericTextureCache.apSpriteSurfaces + nByteOffset) = 0;
       }
 
-      nByteOffset += 4;
-    } while (nByteOffset < 0xc);
+      nByteOffset += sizeof(gD3DGenericTextureCache.apSpriteTextures[0]);
+    } while (nByteOffset < (int)sizeof(gD3DGenericTextureCache.apSpriteTextures));
 }
 
 void __fastcall D3D_PixelDataFreeCallback_ClearCacheNodes(int * pCacheIndices) {

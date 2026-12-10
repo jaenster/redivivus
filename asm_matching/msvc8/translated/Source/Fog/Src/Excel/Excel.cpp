@@ -403,30 +403,23 @@ int32_t __stdcall GetLinkNodeIndex(D2TxtLinkStrc * pLink, char * szItemCode, uin
 }
 
 // 1.14d mac: 002f2858
-static void __fastcall FOG_ValidateBytePtr(uint8_t * pbyte, uint8_t * pKey) {
-    int nCmpResult = *(int*)pbyte;
-    do {
-      uint8_t* pbVar1;
-      if (!nCmpResult) {
-        *(uint8_t**)pbyte = (uint8_t*)pKey;
-        return;
-      }
-
-      pbVar1 = *(uint8_t**)pbyte;
-      nCmpResult = strcmp((char*)pKey, (char*)pbVar1);
+static void __fastcall FOG_ValidateBytePtr(D2TxtLinkNodeStrc * * ppNode, D2TxtLinkNodeStrc * pKey) {
+    while (*ppNode) {
+      D2TxtLinkNodeStrc* pNode = *ppNode;
+      int nCmpResult = strcmp(pKey->szText, pNode->szText);
       if (nCmpResult < 0) {
-        pbyte = pbVar1 + offsetof(D2TxtLinkNodeStrc, pPrevious);
+        ppNode = &pNode->pPrevious;
       } else {
         if (nCmpResult <= 0) {
           D2_FREE_POOL_AT(nullptr, pKey, ".\\Src\\Excel\\Excel.cpp", 0x4a7);
           return;
         }
 
-        pbyte = pbVar1 + offsetof(D2TxtLinkNodeStrc, pNext);
+        ppNode = &pNode->pNext;
       }
+    }
 
-      nCmpResult = *(int*)pbyte;
-    } while (true);
+    *ppNode = pKey;
 }
 
 // @sourcefile .\Src\Excel\Excel.cpp
@@ -448,7 +441,7 @@ int __stdcall FOG_ParseStringField(D2TxtLinkStrc * pTxtLink, char * szText) {
       Storm::Source::SSTR::SStrCopy(((D2TxtLinkNodeStrc*)pKey)->szText, szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
       String::FogString::SMemStringToUppercase(((D2TxtLinkNodeStrc*)pKey)->szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
       ((D2TxtLinkNodeStrc*)pKey)->nLinkIndex = pTxtLink->nRecords;
-      FOG_ValidateBytePtr((uint8_t*)&pTxtLink->pTxtLinkNode, pKey);
+      FOG_ValidateBytePtr(&pTxtLink->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
       nRecordIndex = pTxtLink->nRecords;
       pTxtLink->nRecords = nRecordIndex + 1;
       return nRecordIndex;
@@ -475,7 +468,7 @@ int __fastcall FOG_ParseTxtLink(D2TxtLinkStrc * pTxtLink, char * szText) {
         Storm::Source::SSTR::SStrCopy(((D2TxtLinkNodeStrc*)pKey)->szText, szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
         String::FogString::SMemStringToUppercase(((D2TxtLinkNodeStrc*)pKey)->szText, sizeof(((D2TxtLinkNodeStrc*)pKey)->szText));
         ((D2TxtLinkNodeStrc*)pKey)->nLinkIndex = pTxtLink->nRecords;
-        FOG_ValidateBytePtr((uint8_t*)&pTxtLink->pTxtLinkNode, pKey);
+        FOG_ValidateBytePtr(&pTxtLink->pTxtLinkNode, (D2TxtLinkNodeStrc*)pKey);
         nRecordIndex = pTxtLink->nRecords;
         pTxtLink->nRecords = nRecordIndex + 1;
       }

@@ -33,7 +33,7 @@ struct D2DifficultyLevelsTxt;
 // Data types
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Game)
 D2_PACKED_BEGIN struct __attribute__((packed)) D2CombatEntryStrc {
-    /* 0x00 */ uint32_t field_0; // unread by dmg cluster
+    /* 0x00 */ struct SGAMEDATA * field_0; // owning game, written on insert and never read
     /* 0x04 */ eD2UnitType eAttackerType; // attacker unit type
     /* 0x08 */ int nAttackerGUID; // attacker GUID
     /* 0x0C */ eD2UnitType eDefenderType; // defender unit type

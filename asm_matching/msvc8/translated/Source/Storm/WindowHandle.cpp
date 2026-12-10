@@ -597,7 +597,7 @@ void __stdcall SMsgUnregisterMessage(HWND hWnd, uint32_t dwKey, pfnSEvtHandler p
 
 // Storm's registered window procedure; dispatches through SMsgDispatchMessage.
 // Name from the PowerPC 1.13c Storm traceback table (GenericWndProc @10026f30).
-LRESULT __stdcall GenericWndProc(HWND hWnd, uint32_t nMsg, uint32_t nWParam, LPARAM lParam) {
+LRESULT __stdcall GenericWndProc(HWND hWnd, uint32_t nMsg, WPARAM nWParam, LPARAM lParam) {
     BOOL bHandled = 0;
     LRESULT lOutResult = 0;
     BOOL bDispatched = SMsgDispatchMessage(hWnd, nMsg, nWParam, lParam, &bHandled, &lOutResult);

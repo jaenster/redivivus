@@ -26,6 +26,7 @@
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 #endif
 static_assert(sizeof(void*) != 4 || sizeof(DDBLTFX) == 0x64, "DDBLTFX: dwSize and the clear after it must be the 0x64 bytes 1.14d uses");
+static_assert(sizeof(void*) != 8 || (sizeof(DDBLTFX) == 0x80 && offsetof(DDBLTFX, dwFillColor) == 0x68), "DDBLTFX: the 64-bit ddraw.h layout");
 static_assert(sizeof(void*) != 4 || sizeof(DDSURFACEDESC) == 0x6c, "DDSURFACEDESC: dwSize and the clear after it must be the 0x6c bytes 1.14d uses");
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -546,7 +547,7 @@ void __fastcall PlayCutScene(char * szFile, int32_t nResolutionMode, void * fpFr
     }
 
     gnCutSceneActiveFlag = 1;
-    ddBltFx.dwSize = 100;
+    ddBltFx.dwSize = sizeof(ddBltFx);
     memset(&ddBltFx.dwDDFX, 0, sizeof(ddBltFx) - sizeof(ddBltFx.dwSize));
     ddBltFx.dwFillColor = 0;
     if (!gpDDrawPrimarySurface) {
