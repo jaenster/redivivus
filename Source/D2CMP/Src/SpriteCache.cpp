@@ -383,7 +383,21 @@ static BOOL SPRITECACHE_FindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
     return 0;
 }
 
+static const char gszSpriteCacheItemsFormat[] = "%s\\items\\%s.dc6";
+
+// Writes the flat path of a missile or overlay sprite, as .dcc when compressed data is in use.
+static D2_FORCEINLINE BOOL SPRITECACHE_BuildFlatPath(LPSTR szOut, const char* szDir, const char* szName, D2GfxDataStrc * pGfxData) {
+    if (gbUseCompressedData) {
+      wsprintfA(szOut, "%s\\%s.dcc", szDir, szName);
+      pGfxData->dwRenderFlags |= 1;
+    } else {
+      wsprintfA(szOut, "%s\\%s.dc6", szDir, szName);
+    }
+    return 1;
+}
+
 static BOOL __stdcall SPRITECACHE_LoadDC6(char * szText, D2GfxDataStrc * pGfxData, LPSTR szText2) {
+    // codegen-chosen: every unhandled case breaks to the one failure tail, as the original lays out its blocks
     if (!szText[0]) {
       *szText2 = '\0';
       return 0;
@@ -394,22 +408,21 @@ static BOOL __stdcall SPRITECACHE_LoadDC6(char * szText, D2GfxDataStrc * pGfxDat
         if (!pGfxData->szFilename) {
           break;
         }
-        if (gbUseCompressedData) {
-          wsprintfA(szText2, "%s\\%s.dcc", "DATA\\GLOBAL\\MISSILES", pGfxData->szFilename);
-          pGfxData->dwRenderFlags |= 1;
-          return 1;
-        }
-        wsprintfA(szText2, "%s\\%s.dc6", "DATA\\GLOBAL\\MISSILES", pGfxData->szFilename);
-        return 1;
+        return SPRITECACHE_BuildFlatPath(szText2, "DATA\\GLOBAL\\MISSILES", pGfxData->szFilename, pGfxData);
 
       case UNIT_ITEM:
         {
-          const int nMode = pGfxData->nMode;
           if (!pGfxData->szFilename) {
             break;
           }
+          const int nMode = pGfxData->nMode;
           if (nMode == 4) {
-            wsprintfA(szText2, "%s\\items\\%s.dc6", "DATA\\GLOBAL", szText);
+            // codegen-chosen: the inventory arm formats through the named format string, which keeps its argument pushes apart from the mode 3 arm
+            if (pGfxData->dwFlags & 2) {
+              wsprintfA(szText2, gszSpriteCacheItemsFormat, "DATA\\GLOBAL", szText);
+              return 1;
+            }
+            wsprintfA(szText2, gszSpriteCacheItemsFormat, "DATA\\GLOBAL", szText);
             return 1;
           }
           if (nMode == 3) {
@@ -421,20 +434,13 @@ static BOOL __stdcall SPRITECACHE_LoadDC6(char * szText, D2GfxDataStrc * pGfxDat
 
       case UNIT_COUNT:
         if (!(pGfxData->dwFlags & 2)) {
-          *szText2 = '\0';
-          return 0;
+          break;
         }
-        if (pGfxData->nOverlayId != 0x7a) {
-          if (gbUseCompressedData) {
-            wsprintfA(szText2, "%s\\%s.dcc", "DATA\\GLOBAL\\OVERLAYS", szText);
-            pGfxData->dwRenderFlags |= 1;
-            return 1;
-          }
+        if (pGfxData->nOverlayId == 0x7a) {
           wsprintfA(szText2, "%s\\%s.dc6", "DATA\\GLOBAL\\OVERLAYS", szText);
           return 1;
         }
-        wsprintfA(szText2, "%s\\%s.dc6", "DATA\\GLOBAL\\OVERLAYS", szText);
-        return 1;
+        return SPRITECACHE_BuildFlatPath(szText2, "DATA\\GLOBAL\\OVERLAYS", szText, pGfxData);
 
       default:
         {
@@ -461,9 +467,11 @@ static BOOL __stdcall SPRITECACHE_LoadDC6(char * szText, D2GfxDataStrc * pGfxDat
                 case 0x23a:
                 case 0x2c1:
                 case 0x2c5:
-                  if (pGfxData->nMode) {
-                    break;
+                  if (!pGfxData->nMode) {
+                    bUseCompressed = 0;
                   }
+                  break;
+
                 case 0xf2:
                 case 0xfb:
                 case 0x16f:
@@ -482,8 +490,7 @@ static BOOL __stdcall SPRITECACHE_LoadDC6(char * szText, D2GfxDataStrc * pGfxDat
               break;
 
             default:
-              *szText2 = '\0';
-              return 0;
+              goto fail;
           }
 
           char szUnitToken[4];
@@ -499,13 +506,14 @@ static BOOL __stdcall SPRITECACHE_LoadDC6(char * szText, D2GfxDataStrc * pGfxDat
           if (bUseCompressed) {
             wsprintfA(szText2, "%s\\%s\\%s\\%s.dcc", szBasePath, szUnitToken, szCompositToken, szText);
             pGfxData->dwRenderFlags |= 1;
-            return 1;
+          } else {
+            wsprintfA(szText2, "%s\\%s\\%s\\%s.dc6", szBasePath, szUnitToken, szCompositToken, szText);
           }
-          wsprintfA(szText2, "%s\\%s\\%s\\%s.dc6", szBasePath, szUnitToken, szCompositToken, szText);
           return 1;
         }
     }
 
+fail:
     *szText2 = '\0';
     return 0;
 }
