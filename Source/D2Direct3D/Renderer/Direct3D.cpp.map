@@ -64,6 +64,21 @@
       "usedTypes": []
     },
     {
+      "name": "operator?B",
+      "address": "006b1a60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b1a60"
+        }
+      ],
+      "namespace": "ATL::CRegKey",
+      "calledFunctions": [
+        "operator?B"
+      ],
+      "usedTypes": []
+    },
+    {
       "name": "D3D_EnumTextureFormatsCallback",
       "address": "006b1b60",
       "lines": [

@@ -70,6 +70,10 @@ public:
 CRegKey::CRegKey() : m_hKey(NULL) {
 }
 
+CRegKey::operator HKEY() const {
+    return m_hKey;
+}
+
 } // namespace ATL
 
 static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
