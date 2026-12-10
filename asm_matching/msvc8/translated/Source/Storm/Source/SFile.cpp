@@ -2398,20 +2398,17 @@ void __fastcall TSList_UnlinkNode_00417e90(StormLinkedListStrc * pThis, int, Sto
     pLink->pNext = 0;
 }
 
+// The first node of a Storm list, or null when the head link holds the end marker (a non-positive value).
+static D2_FORCEINLINE uint32_t * SFILE_ListFirstNode(StormLinkStrc * pHead) {
+    return (uint32_t*)(pHead->pNext <= 0 ? 0 : pHead->pNext);
+}
+
 // Whether a record's key at +0x24 is unset or differs from the key of the first node of the list
 // its first field leads to. Unreferenced in 1.14d (keep_ below).
 static BOOL Unreferenced_00417ee0(uint32_t * pRecord) {
-    const uint32_t dwKey = pRecord[9];
-    if (dwKey) {
-      StormLinkStrc* pHead = **(StormLinkStrc***)pRecord;
-      if (pHead->pNext > 0) {
-        // codegen-chosen: the first node re-reached from the record, so the head test is not folded away
-        StormLinkStrc* pList = **(StormLinkStrc***)pRecord;
-        uint32_t* pFirst = (uint32_t*)(pList->pNext <= 0 ? 0 : pList->pNext);
-        if (dwKey == pFirst[9]) {
-          return 0;
-        }
-      }
+    // codegen-chosen: the first node is fetched twice through the helper, as the test and as the key source
+    if (pRecord[9] && SFILE_ListFirstNode(**(StormLinkStrc***)pRecord) && pRecord[9] == SFILE_ListFirstNode(**(StormLinkStrc***)pRecord)[9]) {
+      return 0;
     }
     return 1;
 }
