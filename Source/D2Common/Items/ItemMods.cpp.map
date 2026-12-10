@@ -4,6 +4,17 @@
   "file": "Source/D2Common/Items/ItemMods.cpp",
   "functions": [
     {
+      "name": "Unreferenced_0065c5d0",
+      "address": "0065c5d0",
+      "lines": [
+        {
+          "line": 3539,
+          "address": "0065c5d0"
+        }
+      ],
+      "namespace": "D2Common::ITEMS::ItemMods"
+    },
+    {
       "name": "TXT_magixaffixes_GetModEntry",
       "address": "0065c660",
       "lines": [

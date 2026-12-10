@@ -4,6 +4,17 @@
   "file": "Source/D2Client/UI/QuestLog.cpp",
   "functions": [
     {
+      "name": "Unreferenced_004a18e0",
+      "address": "004a18e0",
+      "lines": [
+        {
+          "line": 1031,
+          "address": "004a18e0"
+        }
+      ],
+      "namespace": "D2Client::UI::QuestLog"
+    },
+    {
       "name": "QUESTLOG_ResetQuestSelections_Unref_004a18f0",
       "address": "004a18f0",
       "lines": [

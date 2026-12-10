@@ -297,6 +297,17 @@
           "Stack[0x8]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_0059fff0",
+      "address": "0059fff0",
+      "lines": [
+        {
+          "line": 367,
+          "address": "0059fff0"
+        }
+      ],
+      "namespace": "D2Game::MISSILES::Missiles"
     }
   ]
 }

@@ -654,7 +654,7 @@ start	end	name	tu	symbol	method	detail
 00417e30	00417e50	Storm::Source::SFile::SFILE_CompareFileRecord3	Source/Storm/Source/SFile	?SFILE_CompareFileRecord3@SFile@Source@Storm@@YIIPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00417e50	00417e82	Storm::Source::SFile::LINKEDLIST_UnlinkSelf_Unref_00417e50	Source/Storm/Source/SFile	?LINKEDLIST_UnlinkSelf_Unref_00417e50@SFile@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
 00417e90	00417ed2	Storm::Source::SFile::TSList_UnlinkNode_00417e90	Source/Storm/Source/SFile	?TSList_UnlinkNode_00417e90@SFile@Source@Storm@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap SFile.cpp.map
-00417ee0	00417f0e	Storm::Source::SFile::Unreferenced_00417ee0	Source/Storm/Source/SFile	?Unreferenced_00417ee0@SFile@Source@Storm@@YAHPAI@Z	name	name Unreferenced_00417ee0
+00417ee0	00417f0e	Storm::Source::SFile::Unreferenced_00417ee0	Source/Storm/Source/SFile	?Unreferenced_00417ee0@SFile@Source@Storm@@YAHPAI@Z	sourcemap	sourcemap SFile.cpp.map
 00417f10	0041813c	Storm::Source::SFile::SFILE_GetFileBlockEntry	Source/Storm/Source/SFile	?SFILE_GetFileBlockEntry@SFile@Source@Storm@@YGHPAUD2ArchiveStrc@@PADIPAPAU4@PAPAUD2MPQBlockEntryStrc@@1@Z	sourcemap	sourcemap SFile.cpp.map
 00418140	004181e9	Storm::Source::SFile::SFileDdaGetPos	Source/Storm/Source/SFile	?SFileDdaGetPos@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@PAI1@Z	sourcemap	sourcemap SFile.cpp.map
 004181f0	004182cf	Storm::Source::SFile::SFileDdaGetVolume	Source/Storm/Source/SFile	?SFileDdaGetVolume@SFile@Source@Storm@@YGHPAUD2MPQFileStrc@@PAH1@Z	sourcemap	sourcemap SFile.cpp.map
@@ -842,7 +842,7 @@ start	end	name	tu	symbol	method	detail
 0041d8d0	0041d8fe	Storm::Source::SComp::BITBUFFER_PeekBits	Source/Storm/Source/SComp	?BITBUFFER_PeekBits@SComp@Source@Storm@@YIIPAUD2BitStreamReaderStrc@@HII@Z	sourcemap	sourcemap SComp.cpp.map
 0041d900	0041d912	Storm::Source::SComp::LINKEDLIST_Clear	Source/Storm/Source/SComp	?LINKEDLIST_Clear@SComp@Source@Storm@@YIXPAEHH@Z	sourcemap	sourcemap SComp.cpp.map
 0041d920	0041d93f	Storm::Source::SComp::LINKEDLIST_InsertAfter	Source/Storm/Source/SComp	?LINKEDLIST_InsertAfter@SComp@Source@Storm@@YIPAUD2BitStreamWriterStrc@@PAU4@HPAEH@Z	sourcemap	sourcemap SComp.cpp.map
-0041d940	0041d946	Storm::Source::SComp::BITBUFFER_GetRemainingBits	Source/Storm/Source/SComp	?BITBUFFER_GetRemainingBits@SComp@Source@Storm@@YIHPAH@Z	sourcemap	sourcemap SComp.cpp.map
+0041d940	0041d946	Storm::Source::SComp::BITBUFFER_GetRemainingBits	Source/Storm/Source/SComp	?BITBUFFER_GetRemainingBits@SComp@Source@Storm@@YIHPAUD2BitStreamWriterStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041d950	0041d99b	Storm::Source::SComp::BITSTREAM_WriteBits	Source/Storm/Source/SComp	?BITSTREAM_WriteBits@SComp@Source@Storm@@YIXPAUD2BitStreamWriterStrc@@HHH@Z	sourcemap	sourcemap SComp.cpp.map
 0041d9a0	0041d9d9	Storm::Source::SComp::BITSTREAM_Flush	Source/Storm/Source/SComp	?BITSTREAM_Flush@SComp@Source@Storm@@YIXPAUD2BitStreamWriterStrc@@@Z	sourcemap	sourcemap SComp.cpp.map
 0041d9e0	0041da2b	Storm::Source::SComp::BITSTREAM_WriteLiteralByte	Source/Storm/Source/SComp	?BITSTREAM_WriteLiteralByte@SComp@Source@Storm@@YIXPAUD2CompressEncoderStrc@@HPAUD2BitStreamWriterStrc@@H@Z	sourcemap	sourcemap SComp.cpp.map
@@ -994,9 +994,9 @@ start	end	name	tu	symbol	method	detail
 00420e10	00420e39	Storm::WindowHandle::WND_EntryArray_AllocOrReuse	Source/Storm/WindowHandle	?WND_EntryArray_AllocOrReuse@WindowHandle@Storm@@YIPAUBigBuffer@@PAUBigStack@@HPAU3@H@Z	sourcemap	sourcemap WindowHandle.cpp.map
 00420e40	00420e43	D2Client::UI::ui::MoveArgumentToEAX_Unref_00420e40	Source/D2Client/UI/ui	?MoveArgumentToEAX_Unref_00420e40@ui@UI@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap ui.cpp.map
 00420e50	00420e53	D2Client::UI::ui::MoveArgumentToEAX_Unref_00420e50	Source/D2Client/UI/ui	?MoveArgumentToEAX_Unref_00420e50@ui@UI@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap ui.cpp.map
-00420e60	00420e64	Storm::Source::SBig::Unreferenced_00420e60	Source/Storm/Source/SBig	?Unreferenced_00420e60@SBig@Source@Storm@@YIPAUBigStack@@PAUBigData@@H@Z	name	name Unreferenced_00420e60
-00420e70	00420e74	Storm::Source::SBig::Unreferenced_00420e70	Source/Storm/Source/SBig	?Unreferenced_00420e70@SBig@Source@Storm@@YIPAUBigStack@@PAUBigData@@H@Z	name	name Unreferenced_00420e70
-00420e80	00420e87	Storm::Source::SBig::Unreferenced_00420e80	Source/Storm/Source/SBig	?Unreferenced_00420e80@SBig@Source@Storm@@YIPAUTSGrowableArray_Uc@@PAUBigData@@H@Z	name	name Unreferenced_00420e80
+00420e60	00420e64	Storm::Source::SBig::Unreferenced_00420e60	Source/Storm/Source/SBig	?Unreferenced_00420e60@SBig@Source@Storm@@YIPAUBigStack@@PAUBigData@@H@Z	sourcemap	sourcemap SBig.cpp.map
+00420e70	00420e74	Storm::Source::SBig::Unreferenced_00420e70	Source/Storm/Source/SBig	?Unreferenced_00420e70@SBig@Source@Storm@@YIPAUBigStack@@PAUBigData@@H@Z	sourcemap	sourcemap SBig.cpp.map
+00420e80	00420e87	Storm::Source::SBig::Unreferenced_00420e80	Source/Storm/Source/SBig	?Unreferenced_00420e80@SBig@Source@Storm@@YIPAUTSGrowableArray_Uc@@PAUBigData@@H@Z	sourcemap	sourcemap SBig.cpp.map
 00420e90	00420ea8	Storm::Source::SBig::SBIG_ExtractLowPart	Source/Storm/Source/SBig	?SBIG_ExtractLowPart@SBig@Source@Storm@@YAIPA_K@Z	exact	identical code, 11 insns
 00420eb0	00420ef4	Storm::Source::SBig::SBIG_Accumulator_AddWithCarry	Source/Storm/Source/SBig	?SBIG_Accumulator_AddWithCarry@SBig@Source@Storm@@YGI_KPA_K@Z	sourcemap	sourcemap SBig.cpp.map
 00420f00	00420f2c	Storm::Source::SBig::SBIG_ExtractLowPartSigned	Source/Storm/Source/SBig	?SBIG_ExtractLowPartSigned@SBig@Source@Storm@@YAIPA_K@Z	sourcemap	sourcemap SBig.cpp.map
@@ -1050,7 +1050,7 @@ start	end	name	tu	symbol	method	detail
 00421810	00421827	BigBuffer::~BigBuffer	Source/Storm/Source/SBig	??1BigBuffer@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
 00421830	00421840	Storm::Source::SBig::Unreferenced_00421830	Source/Storm/Source/SBig	?Unreferenced_00421830@SBig@Source@Storm@@YIXPAX@Z	sourcemap	sourcemap SBig.cpp.map
 00421840	00421857	Storm::Source::SBig::Unreferenced_00421840	Source/Storm/Source/SBig	?Unreferenced_00421840@SBig@Source@Storm@@YIXPAUTSGrowableArray_Ui@@@Z	sourcemap	sourcemap SBig.cpp.map
-00421860	00421870	Storm::Source::SBig::Unreferenced_00421860	Source/Storm/Source/SBig	?Unreferenced_00421860@SBig@Source@Storm@@YIPAIPAI@Z	sourcemap	sourcemap SBig.cpp.map
+00421860	00421870	Storm::Source::SBig::Unreferenced_00421860	Source/Storm/Source/SBig	?Unreferenced_00421860@SBig@Source@Storm@@YIPAUTSGrowableArray_Ui@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
 00421870	00421893	Storm::Source::SBig::TSFixedArray_Ui_Assign	Source/Storm/Source/SBig	?TSFixedArray_Ui_Assign@SBig@Source@Storm@@YIPAXPAIHPAX@Z	sourcemap	sourcemap SBig.cpp.map
 004218a0	004218b0	Storm::Source::SBig::Unreferenced_004218a0	Source/Storm/Source/SBig	?Unreferenced_004218a0@SBig@Source@Storm@@YIPAUTSGrowableArray_Ui@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
 004218b0	00421927	Storm::Source::SBig::SBIG_ArrayByteAppendData	Source/Storm/Source/SBig	?SBIG_ArrayByteAppendData@SBig@Source@Storm@@YIHPAUTSGrowableArray_Uc@@HIPAE@Z	sourcemap	sourcemap SBig.cpp.map
@@ -1059,11 +1059,11 @@ start	end	name	tu	symbol	method	detail
 004219d0	004219e2	Storm::Source::SBig::SBIG_ArrayByteAppendByte	Source/Storm/Source/SBig	?SBIG_ArrayByteAppendByte@SBig@Source@Storm@@YIXPAIHPAE@Z	sourcemap	sourcemap SBig.cpp.map
 004219f0	00421a43	Storm::Source::SBig::TSBaseArray_Uc_Copy	Source/Storm/Source/SBig	?TSBaseArray_Uc_Copy@SBig@Source@Storm@@YIXPAUTSGrowableArray_Uc@@HIPAE@Z	sourcemap	sourcemap SBig.cpp.map
 00421a50	00421aa3	Storm::Source::SBig::TSBaseArray_UcAlt_Copy	Source/Storm/Source/SBig	?TSBaseArray_UcAlt_Copy@SBig@Source@Storm@@YIXPAUTSGrowableArray_Uc@@HIPAE@Z	sourcemap	sourcemap SBig.cpp.map
-00421ab0	00421af6	Storm::Source::SBig::TSGrowableArray_Ui_Reserve	Source/Storm/Source/SBig	?TSGrowableArray_Ui_Reserve@SBig@Source@Storm@@YIXPAIHIH@Z	sourcemap	sourcemap SBig.cpp.map
+00421ab0	00421af6	Storm::Source::SBig::TSGrowableArray_Ui_Reserve	Source/Storm/Source/SBig	?TSGrowableArray_Ui_Reserve@SBig@Source@Storm@@YIXPAUTSGrowableArray_Ui@@HIH@Z	sourcemap	sourcemap SBig.cpp.map
 00421b00	00421b46	Storm::Source::SBig::TSGrowableArray_UcAlt_Reserve	Source/Storm/Source/SBig	?TSGrowableArray_UcAlt_Reserve@SBig@Source@Storm@@YIXPAUTSGrowableArray_Uc@@HIH@Z	sourcemap	sourcemap SBig.cpp.map
 00421b50	00421b63	BigBuffer::BigBuffer	Source/Storm/Source/SBig	??0BigBuffer@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
 00421b70	00421b95	BigStack::BigStack	Source/Storm/Source/SBig	??0BigStack@@QAE@XZ	exact	identical code, 12 insns
-00421ba0	00421bcb	Storm::Source::SBig::TSGrowableArray_Ui_Assign	Source/Storm/Source/SBig	?TSGrowableArray_Ui_Assign@SBig@Source@Storm@@YIPAXPAIHPAUTSGrowableArray_Ui@@@Z	sourcemap	sourcemap SBig.cpp.map
+00421ba0	00421bcb	Storm::Source::SBig::TSGrowableArray_Ui_Assign	Source/Storm/Source/SBig	?TSGrowableArray_Ui_Assign@SBig@Source@Storm@@YIPAXPAUTSGrowableArray_Ui@@H0@Z	sourcemap	sourcemap SBig.cpp.map
 00421bd0	00421cad	Storm::Source::SBig::BigBuffer_EncodeDataBytes	Source/Storm/Source/SBig	?BigBuffer_EncodeDataBytes@SBig@Source@Storm@@YAXIPAUTSGrowableArray_Uc@@@Z	sourcemap	sourcemap SBig.cpp.map
 00421cb0	00421d7e	Storm::Source::SBig::BigBuffer_ToBinaryAppend	Source/Storm/Source/SBig	?BigBuffer_ToBinaryAppend@SBig@Source@Storm@@YGXPAUTSGrowableArray_Uc@@PAUBigBuffer@@@Z	sourcemap	sourcemap SBig.cpp.map
 00421d80	00421e01	BigData::~BigData	Source/Storm/Source/SBig	??1BigData@@QAE@XZ	sourcemap	sourcemap SBig.cpp.map
@@ -1077,7 +1077,7 @@ start	end	name	tu	symbol	method	detail
 004220d0	0042211c	Storm::Source::SBig::SBIG_GrowToIndexNoZero	Source/Storm/Source/SBig	?SBIG_GrowToIndexNoZero@SBig@Source@Storm@@YIXPAUBigBuffer@@HH@Z	sourcemap	sourcemap SBig.cpp.map
 00422120	00422138	Storm::Source::SBig::SBIG_SetOffset	Source/Storm/Source/SBig	?SBIG_SetOffset@SBig@Source@Storm@@YIXPAUBigBuffer@@HH@Z	sourcemap	sourcemap SBig.cpp.map
 00422140	004221a3	Storm::Source::SBig::SBIG_TrimLeadingZeros	Source/Storm/Source/SBig	?SBIG_TrimLeadingZeros@SBig@Source@Storm@@YIXPAUBigBuffer@@@Z	sourcemap	sourcemap SBig.cpp.map
-004221b0	004221e1	Storm::Source::SBig::SBIG_CopyAssign	Source/Storm/Source/SBig	?SBIG_CopyAssign@SBig@Source@Storm@@YIPAXPAIHPAUBigBuffer@@@Z	sourcemap	sourcemap SBig.cpp.map
+004221b0	004221e1	Storm::Source::SBig::SBIG_CopyAssign	Source/Storm/Source/SBig	?SBIG_CopyAssign@SBig@Source@Storm@@YIPAXPAUBigBuffer@@H0@Z	sourcemap	sourcemap SBig.cpp.map
 004221f0	004222fb	Storm::Source::SBig::BigBuffer_Add_Ui	Source/Storm/Source/SBig	?BigBuffer_Add_Ui@SBig@Source@Storm@@YGXPAUBigBuffer@@0I@Z	sourcemap	sourcemap SBig.cpp.map
 00422300	00422435	Storm::Source::SBig::BigBuffer_Add	Source/Storm/Source/SBig	?BigBuffer_Add@SBig@Source@Storm@@YGXPAUBigBuffer@@00@Z	sourcemap	sourcemap SBig.cpp.map
 00422440	00422561	Storm::Source::SBig::BigBuffer_And	Source/Storm/Source/SBig	?BigBuffer_And@SBig@Source@Storm@@YGXPAUBigBuffer@@00@Z	sourcemap	sourcemap SBig.cpp.map
@@ -1535,12 +1535,12 @@ start	end	name	tu	symbol	method	detail
 00437620	00437705	D2Launch::MainMenus::MAINMENU_OnPressSubmitEmailAddress	Source/D2Launch/Src/MainMenus	?MAINMENU_OnPressSubmitEmailAddress@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap MainMenus.cpp.map
 00437710	0043771d	D2Launch::MainMenus::MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2	Source/D2Launch/Src/MainMenus	?MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap MainMenus.cpp.map
 00437720	0043772d	D2Launch::MainMenus::thunk_UIMENU_YouWereDisconnectedFromBattleNet3	Source/D2Launch/Src/MainMenus	?thunk_UIMENU_YouWereDisconnectedFromBattleNet3@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap MainMenus.cpp.map
-00437730	004378cd	D2Launch::MainMenus::MAINMENU_HandleEmailChange	Source/D2Launch/Src/MainMenus	?MAINMENU_HandleEmailChange@MainMenus@D2Launch@@YGHH@Z	sourcemap	sourcemap MainMenus.cpp.map
-004378d0	004379b9	D2Launch::MainMenus::MAINMENU_OnSubmitResetPassword	Source/D2Launch/Src/MainMenus	?MAINMENU_OnSubmitResetPassword@MainMenus@D2Launch@@YGHH@Z	sourcemap	sourcemap MainMenus.cpp.map
+00437730	004378cd	D2Launch::MainMenus::MAINMENU_HandleEmailChange	Source/D2Launch/Src/MainMenus	?MAINMENU_HandleEmailChange@MainMenus@D2Launch@@YGHPAUD2ControlStrc@@@Z	sourcemap	sourcemap MainMenus.cpp.map
+004378d0	004379b9	D2Launch::MainMenus::MAINMENU_OnSubmitResetPassword	Source/D2Launch/Src/MainMenus	?MAINMENU_OnSubmitResetPassword@MainMenus@D2Launch@@YGHPAUD2ControlStrc@@@Z	sourcemap	sourcemap MainMenus.cpp.map
 004379c0	004379ca	D2Launch::MainMenus::MAINMENU_GetTime32	Source/D2Launch/Src/MainMenus	?MAINMENU_GetTime32@MainMenus@D2Launch@@YGJPAJ@Z	sourcemap	sourcemap MainMenus.cpp.map
 004379d0	004379d6	D2Launch::MainMenus::MAINMENU_TestFlag0x20	Source/D2Launch/Src/MainMenus	?MAINMENU_TestFlag0x20@MainMenus@D2Launch@@YIII@Z	sourcemap	sourcemap MainMenus.cpp.map
 004379e0	004379e9	D2Launch::MainMenus::MAINMENU_GetFlagBits8To12	Source/D2Launch/Src/MainMenus	?MAINMENU_GetFlagBits8To12@MainMenus@D2Launch@@YIII@Z	sourcemap	sourcemap MainMenus.cpp.map
-004379f0	004379f5	D2Launch::MainMenus::Unreferenced_004379f0	Source/D2Launch/Src/MainMenus	?Unreferenced_004379f0@MainMenus@D2Launch@@YGXXZ	name	name Unreferenced_004379f0
+004379f0	004379f5	D2Launch::MainMenus::Unreferenced_004379f0	Source/D2Launch/Src/MainMenus	?Unreferenced_004379f0@MainMenus@D2Launch@@YGXXZ	sourcemap	sourcemap MainMenus.cpp.map
 00437a00	00437a13	D2Launch::CharSel::MAINMENU_GetRealmNameIfValid	Source/D2Launch/Src/CharSel	?MAINMENU_GetRealmNameIfValid@CharSel@D2Launch@@YGPADH@Z	sourcemap	sourcemap CharSel.cpp.map
 00437a20	00437a57	D2Launch::CharSel::CHARSEL_FindRealmByName	Source/D2Launch/Src/CharSel	?CHARSEL_FindRealmByName@CharSel@D2Launch@@YAHPAD@Z	sourcemap	sourcemap CharSel.cpp.map
 00437a60	00437a65	D2Launch::CharSel::Unreferenced_00437a60	Source/D2Launch/Src/CharSel	?Unreferenced_00437a60@CharSel@D2Launch@@YAXXZ	sourcemap	sourcemap CharSel.cpp.map
@@ -1719,7 +1719,7 @@ start	end	name	tu	symbol	method	detail
 0043f8c0	0043f92d	D2Multi::ChatDlg::CHATDLG_DestroyAllForms	Source/D2Multi/Src/ChatDlg	?CHATDLG_DestroyAllForms@ChatDlg@D2Multi@@YGXXZ	sourcemap	sourcemap ChatDlg.cpp.map
 0043f930	0043f96f	D2Multi::ChatDlg::CHATDLG_SetDestroyCallback	Source/D2Multi/Src/ChatDlg	?CHATDLG_SetDestroyCallback@ChatDlg@D2Multi@@YGHIP6GHPAUD2ControlMsg@@@Z@Z	sourcemap	sourcemap ChatDlg.cpp.map
 0043f970	0043f9a9	D2Multi::CHATDLG_DestroyFormsAndShowLadder	Source/D2Multi/Src/ChatDlg	?CHATDLG_DestroyFormsAndShowLadder@D2Multi@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap ChatDlg.cpp.map
-0043f9b0	0043fb45	D2Multi::ChatDlg::CHATDLG_HandleTabCompletion	Source/D2Multi/Src/ChatDlg	?CHATDLG_HandleTabCompletion@ChatDlg@D2Multi@@YGHIIPAD@Z	sourcemap	sourcemap ChatDlg.cpp.map
+0043f9b0	0043fb45	D2Multi::ChatDlg::CHATDLG_HandleTabCompletion	Source/D2Multi/Src/ChatDlg	?CHATDLG_HandleTabCompletion@ChatDlg@D2Multi@@YGHPAUD2WinEditBox@@HPAD@Z	sourcemap	sourcemap ChatDlg.cpp.map
 0043fb50	0043fbc6	D2Multi::ChatDlg::UIMENU_DrawSpecificJoinGameError	Source/D2Multi/Src/ChatDlg	?UIMENU_DrawSpecificJoinGameError@ChatDlg@D2Multi@@YIHPAGP6GHPAUD2ControlMsg@@@Z@Z	sourcemap	sourcemap ChatDlg.cpp.map
 0043fbd0	0043fc14	D2Multi::ChatDlg::CHATDLG_ResetButtonsAndForms	Source/D2Multi/Src/ChatDlg	?CHATDLG_ResetButtonsAndForms@ChatDlg@D2Multi@@YGXXZ	sourcemap	sourcemap ChatDlg.cpp.map
 0043fc20	0043fe39	D2Multi::ChatDlg::CHATDLG_CreateAllForms	Source/D2Multi/Src/ChatDlg	?CHATDLG_CreateAllForms@ChatDlg@D2Multi@@YGXXZ	sourcemap	sourcemap ChatDlg.cpp.map
@@ -2182,20 +2182,20 @@ start	end	name	tu	symbol	method	detail
 0044dd20	0044dd5a	D2Client::GAME::Game::GAMEDATA_RegisterEventHandlers	Source/D2Client/Game/Game	?GAMEDATA_RegisterEventHandlers@Game@GAME@D2Client@@YGXXZ	sourcemap	sourcemap Game.cpp.map
 0044dd60	0044dd81	D2Client::GAME::Game::D2CLIENT_ExitGame	Source/D2Client/Game/Game	?D2CLIENT_ExitGame@Game@GAME@D2Client@@YIXH@Z	sourcemap	sourcemap Game.cpp.map
 0044dd90	0044ddb4	TSLink<>::NextLink	Source/D2Client/Game/stpl_SGAMEDATA	?NextLink@?$TSLink@USGAMEDATA@@@@QAEPAV1@H@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
-0044ddc0	0044ddd0	Unreferenced_0044ddc0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044ddc0@@YIPAUSGAMEDATA@@PAV?$TSLink@USGAMEDATA@@@@@Z	name	name Unreferenced_0044ddc0
+0044ddc0	0044ddd0	Unreferenced_0044ddc0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044ddc0@@YIPAUSGAMEDATA@@PAV?$TSLink@USGAMEDATA@@@@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044ddd0	0044de02	TSLink<>::LINKEDLIST_UnlinkSelf_Unref_0044ddd0	Source/D2Client/Game/stpl_SGAMEDATA	?LINKEDLIST_UnlinkSelf_Unref_0044ddd0@?$TSLink@USGAMEDATA@@@@SIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 0044de10	0044de23	USGAMEDATA::TSGrowableArray<>::OperatorIndex	Source/D2Client/Game/stpl_SGAMEDATA	?OperatorIndex@?$TSGrowableArray@V?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@@@QAEPAV?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@I@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
-0044de30	0044de40	Unreferenced_0044de30	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044de30@@YIPAUSGAMEDATA@@PAV?$TSLink@USGAMEDATA@@@@@Z	name	name Unreferenced_0044de30
+0044de30	0044de40	Unreferenced_0044de30	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044de30@@YIPAUSGAMEDATA@@PAV?$TSLink@USGAMEDATA@@@@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044de40	0044de46	USGAMEDATA::TSGrowableArray<>::Unreferenced_0044de40	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044de40@?$TSGrowableArray@V?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@@@SAHXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 0044de50	0044de5e	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_0044de50	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_0044de50@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
 0044de60	0044de84	NextLink_Unreferenced	Source/D2Client/Game/stpl_SGAMEDATA	?NextLink_Unreferenced@@YIPAV?$TSLink@USGAMEDATA@@@@PAV1@HH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044de90	0044dec2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_0044de90	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_0044de90@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
-0044ded0	0044ded4	Unreferenced_0044ded0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044ded0@@YIPAEPAEH@Z	name	name Unreferenced_0044ded0
+0044ded0	0044ded4	Unreferenced_0044ded0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044ded0@@YIPAEPAEH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044dee0	0044deee	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_0044dee0	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_0044dee0@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
-0044def0	0044def4	Unreferenced_0044def0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044def0@@YIPAEPAEH@Z	name	name Unreferenced_0044def0
-0044df00	0044df0b	Unreferenced_0044df00	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044df00@@YIHPAUStormLinkedListStrc@@@Z	name	name Unreferenced_0044df00
+0044def0	0044def4	Unreferenced_0044def0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044def0@@YIPAEPAEH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
+0044df00	0044df0b	Unreferenced_0044df00	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044df00@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044df10	0044df1d	Storm::Source::SBig::TSBaseArray_UcAlt_Constructor_Unref_0044df10	Source/Storm/Source/SBig	?TSBaseArray_UcAlt_Constructor_Unref_0044df10@SBig@Source@Storm@@YIPAUBigBuffer@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
-0044df20	0044df2b	Unreferenced_0044df20	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044df20@@YIHPAUStormLinkedListStrc@@@Z	name	name Unreferenced_0044df20
+0044df20	0044df2b	Unreferenced_0044df20	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044df20@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044df30	0044df69	USGAMEDATA::TSGrowableArray<>::CalcChunkSize	Source/D2Client/ClientModeInGame	?CalcChunkSize@?$TSGrowableArray@V?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@@@QAEII@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 0044df70	0044df8f	USGAMEDATA::TSGrowableArray<>::RoundToMultiple	Source/D2Client/Game/stpl_SGAMEDATA	?RoundToMultiple@?$TSGrowableArray@V?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@@@SGIII@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 0044df90	0044dfa8	TSExplicitList<>::Assign	Source/D2Client/Game/stpl_SGAMEDATA	?Assign@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@QAEXPAV1@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
@@ -2235,13 +2235,13 @@ start	end	name	tu	symbol	method	detail
 0044f8e0	0044f922	TSExplicitList<>::UnlinkAll	Source/D2Client/ClientModeInGame	?UnlinkAll@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 0044f930	0044f972	USGAMEDATA::TSExplicitList<>::UnlinkAll	Source/D2Client/ClientModeInGame	?UnlinkAll@?$TSExplicitList@V?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@$0BA@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 0044f980	0044f9a5	TSExplicitList<>::ChangeLinkOffset	Source/D2Client/ClientModeInGame	?ChangeLinkOffset@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@QAEXH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
-0044f9b0	0044f9d0	Unreferenced_0044f9b0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044f9b0@@YIPAUStormLinkedListStrc@@PAU1@@Z	name	name Unreferenced_0044f9b0
+0044f9b0	0044f9d0	Unreferenced_0044f9b0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044f9b0@@YIPAUStormLinkedListStrc@@PAU1@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044f9d0	0044f9f0	TSExplicitList<>::Unreferenced_0044f9d0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044f9d0@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@SIPAUStormLinkedListStrc@@PAU2@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 0044f9f0	0044f9f5	TSExplicitList<>::Unreferenced_0044f9f0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044f9f0@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 0044fa00	0044fa8e	TSHashTable<>::InternalClear	Source/D2Client/ClientModeInGame	?InternalClear@?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAEXH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 0044fa90	0044facc	Destructor_Unreferenced	Source/D2Client/Game/stpl_SGAMEDATA	?Destructor_Unreferenced@@YIXPAV?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@H@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044fad0	0044fb0c	USGAMEDATA::TSExplicitList<>::Destructor	Source/D2Client/Game/stpl_SGAMEDATA	?Destructor@?$TSExplicitList@V?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@$0BA@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/Game/stpl_SGAMEDATA)
-0044fb10	0044fb30	Unreferenced_0044fb10	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044fb10@@YIPAUStormLinkedListStrc@@PAU1@@Z	name	name Unreferenced_0044fb10
+0044fb10	0044fb30	Unreferenced_0044fb10	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044fb10@@YIPAUStormLinkedListStrc@@PAU1@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044fb30	0044fb50	USGAMEDATA::TSExplicitList<>::Constructor	Source/D2Client/ClientModeInGame	?Constructor@?$TSExplicitList@V?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@$0BA@@@QAEPAV1@XZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 0044fb50	0044fb72	TSExplicitList<>::Unreferenced_0044fb50	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_0044fb50@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 0044fb80	0044fba7	CopyConstructor_Unreferenced	Source/D2Client/Game/stpl_SGAMEDATA	?CopyConstructor_Unreferenced@@YIPAV?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@PAV1@H0@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
@@ -2251,7 +2251,7 @@ start	end	name	tu	symbol	method	detail
 0044fc60	0044fce7	TSExplicitList<>::Clear	Source/D2Client/ClientModeInGame	?Clear@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 0044fcf0	0044fd50	TSExplicitList<>::ScalarDeletingDestructor	Source/D2Client/Game/Game/stpl_SGAMEDATA	?ScalarDeletingDestructor@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@QAEPAV1@I@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/Game/Game/stpl_SGAMEDATA)
 0044fd50	0044fd55	TSExplicitList<>::Unreferenced_0044fd50	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Unreferenced_0044fd50@?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
-0044fd60	0044fd80	Unreferenced_0044fd60	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Unreferenced_0044fd60@@YIXPAUStormLinkedListStrc@@PAH@Z	name	name Unreferenced_0044fd60
+0044fd60	0044fd80	Unreferenced_0044fd60	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Unreferenced_0044fd60@@YIXPAUStormLinkedListStrc@@PAH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044fd80	0044fdc2	TSGrowableArray<>::Destructor	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Destructor@?$TSGrowableArray@USGAMEDATA@@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/Game/Game/stpl_SGAMEDATA)
 0044fdd0	0044fe0c	Destructor_Unreferenced2	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Destructor_Unreferenced2@@YIXPAV?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@H@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 0044fe10	0044ff55	USGAMEDATA::TSGrowableArray<>::ReallocData	Source/D2Client/ClientModeInGame	?ReallocData@?$TSGrowableArray@V?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@@@QAEXI@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
@@ -2279,24 +2279,24 @@ start	end	name	tu	symbol	method	detail
 00450690	004506a4	TSHashTableReuse<>::InternalDestroy	Source/D2Client/Game/Game/stpl_SGAMEDATA	?InternalDestroy@?$TSHashTableReuse@USGAMEDATA@@VHASHKEY_NONE@@$0A@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 004506b0	0045075b	TSHashTable<>::TSHashTable<>	Source/D2Client/ClientModeInGame	??0?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 00450760	004507fd	TSHashTableReuse<>::~TSHashTableReuse<>	Source/D2Client/ClientModeInGame	??1?$TSHashTableReuse@USGAMEDATA@@VHASHKEY_NONE@@$0A@@@UAE@XZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
-00450800	00450806	Unreferenced_00450800	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Unreferenced_00450800@@YIHPBH@Z	name	name Unreferenced_00450800
+00450800	00450806	Unreferenced_00450800	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Unreferenced_00450800@@YIHPBH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 00450810	00450849	TSGrowableArray<>::CalcChunkSize	Source/D2Client/Game/Game/stpl_SGAMEDATA	?CalcChunkSize@?$TSGrowableArray@USGAMEDATA@@@@QAEII@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 00450850	0045086f	TSGrowableArray<>::RoundToMultiple	Source/D2Client/Game/Game/stpl_SGAMEDATA	?RoundToMultiple@?$TSGrowableArray@USGAMEDATA@@@@SGIII@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 00450870	0045087d	Storm::Source::SBig::TSBaseArray_UcAlt_Constructor_Unref_00450870	Source/Storm/Source/SBig	?TSBaseArray_UcAlt_Constructor_Unref_00450870@SBig@Source@Storm@@YIPAUBigBuffer@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
-00450880	00450893	Unreferenced_00450880	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Unreferenced_00450880@@YIPAXPAXHH@Z	name	name Unreferenced_00450880
+00450880	00450893	Unreferenced_00450880	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Unreferenced_00450880@@YIPAXPAXHH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 004508a0	0045094b	USGAMEDATA::TSExplicitList<>::LinkNode	Source/D2Client/Game/Game/stpl_SGAMEDATA	?LinkNode@?$TSExplicitList@V?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@$0BA@@@QAEXPAV?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@I0@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/Game/Game/stpl_SGAMEDATA)
 00450950	00450d20	D2Client::GAME::Game::CopyConstructor	Source/D2Client/Game/Game/SGAMEDATA	?CopyConstructor@Game@GAME@D2Client@@YIPAUSGAMEDATA@@PAU4@H0@Z	sourcemap	sourcemap SGAMEDATA.cpp.map (bare name)
 00450d20	00450d28	TSHashTable<>::Clear	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Clear@?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/Game/Game/stpl_SGAMEDATA)
-00450d30	00450d43	Unreferenced_00450d30	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Unreferenced_00450d30@@YIXPAI@Z	name	name Unreferenced_00450d30
+00450d30	00450d43	Unreferenced_00450d30	Source/D2Client/Game/Game/stpl_SGAMEDATA	?Unreferenced_00450d30@@YIXPAI@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 00450d50	00450d5b	D2Client::GAME::Game::GAME_TryCopyFrom	Source/D2Client/Game/Game	?GAME_TryCopyFrom@Game@GAME@D2Client@@YIXPAUSGAMEDATA@@0@Z	sourcemap	sourcemap Game.cpp.map
 00450d60	00450d82	TSHashTableReuse<>::InternalDelete	Source/D2Client/ClientModeInGame	?InternalDelete@?$TSHashTableReuse@USGAMEDATA@@VHASHKEY_NONE@@$0A@@@UAEXPAUSGAMEDATA@@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 00450d90	00450e61	TSGrowableArray<>::ReallocData	Source/D2Client/Game/stpl_SGAMEDATA	?ReallocData@?$TSGrowableArray@USGAMEDATA@@@@QAEXI@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 00450e70	00450eb6	TSGrowableArray<>::Reserve	Source/D2Client/Game/stpl_SGAMEDATA	?Reserve@?$TSGrowableArray@USGAMEDATA@@@@QAEXIH@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
-00450ec0	00450ed0	Unreferenced_00450ec0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_00450ec0@@YIPAV?$TSGrowableArray@USGAMEDATA@@@@PAV1@@Z	name	name Unreferenced_00450ec0
+00450ec0	00450ed0	Unreferenced_00450ec0	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_00450ec0@@YIPAV?$TSGrowableArray@USGAMEDATA@@@@PAV1@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 00450ed0	00450f48	TSGrowableArray<>::New	Source/D2Client/Game/stpl_SGAMEDATA	?New@?$TSGrowableArray@USGAMEDATA@@@@QAEPAUSGAMEDATA@@XZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 00450f50	00450f67	TSGrowableArray<>::ReserveNoRound	Source/D2Client/Game/stpl_SGAMEDATA	?ReserveNoRound@?$TSGrowableArray@USGAMEDATA@@@@QAEXI@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 00450f70	00450f75	USGAMEDATA::TSGrowableArray<>::Destructor_UnwindThunk_Unref_00450f70	Source/D2Client/Game/stpl_SGAMEDATA	?Destructor_UnwindThunk_Unref_00450f70@?$TSGrowableArray@V?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@@@QAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
-00450f80	00450f96	Unreferenced_00450f80	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_00450f80@@YIPAV?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@PAV1@@Z	name	name Unreferenced_00450f80
+00450f80	00450f96	Unreferenced_00450f80	Source/D2Client/Game/stpl_SGAMEDATA	?Unreferenced_00450f80@@YIPAV?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@PAV1@@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map
 00450fa0	00450ff7	USGAMEDATA::TSExplicitList<>::NewNode	Source/D2Client/Game/stpl_SGAMEDATA	?NewNode@?$TSExplicitList@V?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@$0BA@@@QAEPAV?$TSHashObjectChunk@USGAMEDATA@@VHASHKEY_NONE@@@@III@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (bare name)
 00451000	004510aa	TSHashTableReuse<>::InternalNew	Source/D2Client/ClientModeInGame	?InternalNew@?$TSHashTableReuse@USGAMEDATA@@VHASHKEY_NONE@@$0A@@@UAEPAUSGAMEDATA@@PAV?$TSExplicitList@USGAMEDATA@@$0?CCCCCCCD@@@II@Z	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
 004510b0	004510cb	TSHashTableReuse<>::Destroy	Source/D2Client/ClientModeInGame	?Destroy@?$TSHashTableReuse@USGAMEDATA@@VHASHKEY_NONE@@$0A@@@UAEXXZ	sourcemap	sourcemap stpl_SGAMEDATA.cpp.map (the copy the link keeps, Source/D2Client/ClientModeInGame)
@@ -2465,7 +2465,7 @@ start	end	name	tu	symbol	method	detail
 004577e0	004577e6	D2Client::UI::Automap::AUTOMAP_GetPartyNames	Source/D2Client/UI/Automap	?AUTOMAP_GetPartyNames@Automap@UI@D2Client@@YGHXZ	sourcemap	sourcemap Automap.cpp.map
 004577f0	0045780f	D2Client::UI::Automap::AUTOMAP_SetPartyNames	Source/D2Client/UI/Automap	?AUTOMAP_SetPartyNames@Automap@UI@D2Client@@YIHH@Z	sourcemap	sourcemap Automap.cpp.map
 00457810	00457821	D2Client::UI::Automap::AUTOMAP_SubtractScroll	Source/D2Client/UI/Automap	?AUTOMAP_SubtractScroll@Automap@UI@D2Client@@YAXPAH0@Z	sourcemap	sourcemap Automap.cpp.map
-00457830	0045785c	D2Client::UI::Automap::Unreferenced_00457830	Source/D2Client/UI/Automap	?Unreferenced_00457830@Automap@UI@D2Client@@YAXPAH0@Z	name	name Unreferenced_00457830
+00457830	0045785c	D2Client::UI::Automap::Unreferenced_00457830	Source/D2Client/UI/Automap	?Unreferenced_00457830@Automap@UI@D2Client@@YAXPAH0@Z	sourcemap	sourcemap Automap.cpp.map
 00457860	004578a1	D2Client::UI::Automap::AUTOMAP_RotateCellRight	Source/D2Client/UI/Automap	?AUTOMAP_RotateCellRight@Automap@UI@D2Client@@YIXIPAPAUD2AutomapCellStrc@@@Z	sourcemap	sourcemap Automap.cpp.map
 004578b0	004578f1	D2Client::UI::Automap::AUTOMAP_RotateCellLeft	Source/D2Client/UI/Automap	?AUTOMAP_RotateCellLeft@Automap@UI@D2Client@@YIXIPAPAUD2AutomapCellStrc@@@Z	sourcemap	sourcemap Automap.cpp.map
 00457900	004579d3	D2Client::UI::Automap::AUTOMAP_RebalanceTreeRight	Source/D2Client/UI/Automap	?AUTOMAP_RebalanceTreeRight@Automap@UI@D2Client@@YGXPAPAUD2AutomapCellStrc@@@Z	sourcemap	sourcemap Automap.cpp.map
@@ -2556,7 +2556,7 @@ start	end	name	tu	symbol	method	detail
 0045bb30	0045bb41	D2Client::Archive::ARCHIVE_GetNodeOrDefault	Source/D2Client/D2Hell/Src/Archive	?ARCHIVE_GetNodeOrDefault@Archive@D2Client@@YIHHHH@Z	sourcemap	sourcemap Archive.cpp.map
 0045bb50	0045bb70	D2Client::Archive::ARCHIVE_GetNodeValue	Source/D2Client/D2Hell/Src/Archive	?ARCHIVE_GetNodeValue@Archive@D2Client@@YIIPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap Archive.cpp.map
 0045bb70	0045bbb2	D2Client::Archive::ARCHIVE_UnlinkNode	Source/D2Client/D2Hell/Src/Archive	?ARCHIVE_UnlinkNode@Archive@D2Client@@YIXPAUStormLinkedListStrc@@HPAH@Z	sourcemap	sourcemap Archive.cpp.map
-0045bbc0	0045bbe0	D2Client::Archive::Unreferenced_0045bbc0	Source/D2Client/D2Hell/Src/Archive	?Unreferenced_0045bbc0@Archive@D2Client@@YIPAUStormLinkedListStrc@@PAU3@@Z	name	name Unreferenced_0045bbc0
+0045bbc0	0045bbe0	D2Client::Archive::Unreferenced_0045bbc0	Source/D2Client/D2Hell/Src/Archive	?Unreferenced_0045bbc0@Archive@D2Client@@YIPAUStormLinkedListStrc@@PAU3@@Z	sourcemap	sourcemap Archive.cpp.map
 0045bbe0	0045bc81	D2Client::Archive::ARCHIVE_LinkNode	Source/D2Client/D2Hell/Src/Archive	?ARCHIVE_LinkNode@Archive@D2Client@@YIXPAUStormLinkedListStrc@@HPAUStormLinkStrc@@H1@Z	sourcemap	sourcemap Archive.cpp.map
 0045bc90	0045bca8	D2Client::Archive::ARCHIVE_GetNodeSize	Source/D2Client/D2Hell/Src/Archive	?ARCHIVE_GetNodeSize@Archive@D2Client@@YIHPAUStormLinkedListStrc@@HPAUStormLinkStrc@@@Z	sourcemap	sourcemap Archive.cpp.map
 0045bcb0	0045bcc0	D2Client::Archive::Unreferenced_0045bcb0	Source/D2Client/D2Hell/Src/Archive	?Unreferenced_0045bcb0@Archive@D2Client@@YIPAUStormLinkStrc@@PAU3@@Z	sourcemap	sourcemap Archive.cpp.map
@@ -2884,8 +2884,8 @@ start	end	name	tu	symbol	method	detail
 00464d90	00464e12	D2Client::UNIT::CUnit::CUNIT_IsItemInAnyInventory	Source/D2Client/Unit/CUnit	?CUNIT_IsItemInAnyInventory@CUnit@UNIT@D2Client@@YGIPAUD2UnitStrc@@0@Z	sourcemap	sourcemap CUnit.cpp.map
 00464e20	00464e4b	D2Client::UNIT::CUnit::CUNIT_PlayOverlaySound	Source/D2Client/Unit/CUnit	?CUNIT_PlayOverlaySound@CUnit@UNIT@D2Client@@YAXPAUD2UnitStrc@@I@Z	sourcemap	sourcemap CUnit.cpp.map
 00464e50	00464eb6	D2Client::UNIT::CUnit::UnitDoOverlay	Source/D2Client/Unit/CUnit	?UnitDoOverlay@CUnit@UNIT@D2Client@@YIXPAUD2UnitStrc@@II@Z	sourcemap	sourcemap CUnit.cpp.map
-00464ec0	00464f6f	D2Client::UNIT::CUnit::SKILL_IsTargetOwnedPet	Source/D2Client/Unit/CUnit	?SKILL_IsTargetOwnedPet@CUnit@UNIT@D2Client@@YIIPAUD2UnitStrc@@PAH@Z	sourcemap	sourcemap CUnit.cpp.map
-00464f70	00465063	D2Client::UNIT::CUnit::SKILL_IsTargetAlliedUnit	Source/D2Client/Unit/CUnit	?SKILL_IsTargetAlliedUnit@CUnit@UNIT@D2Client@@YIIPAUD2UnitStrc@@PAH@Z	sourcemap	sourcemap CUnit.cpp.map
+00464ec0	00464f6f	D2Client::UNIT::CUnit::SKILL_IsTargetOwnedPet	Source/D2Client/Unit/CUnit	?SKILL_IsTargetOwnedPet@CUnit@UNIT@D2Client@@YIIPAUD2UnitStrc@@0@Z	sourcemap	sourcemap CUnit.cpp.map
+00464f70	00465063	D2Client::UNIT::CUnit::SKILL_IsTargetAlliedUnit	Source/D2Client/Unit/CUnit	?SKILL_IsTargetAlliedUnit@CUnit@UNIT@D2Client@@YIIPAUD2UnitStrc@@0@Z	sourcemap	sourcemap CUnit.cpp.map
 00465070	004653f6	D2Client::UNIT::CUnit::CLIENT_SyncPathFromServer	Source/D2Client/Unit/CUnit	?CLIENT_SyncPathFromServer@CUnit@UNIT@D2Client@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap CUnit.cpp.map
 00465400	00465413	D2Client::UNIT::CUnit::GetPlayerUnitPartyId	Source/D2Client/Unit/CUnit	?GetPlayerUnitPartyId@CUnit@UNIT@D2Client@@YIFPAUD2UnitStrc@@@Z	sourcemap	sourcemap CUnit.cpp.map
 00465420	004654bd	D2Client::UNIT::CUnit::FindRoom	Source/D2Client/Unit/CUnit	?FindRoom@CUnit@UNIT@D2Client@@YIPAUD2RoomStrc@@HH@Z	sourcemap	sourcemap CUnit.cpp.map
@@ -4114,7 +4114,7 @@ start	end	name	tu	symbol	method	detail
 0049dc40	0049ded1	D2Client::UI::Text::TEXT_DrawChatMessages	Source/D2Client/UI/Text	?TEXT_DrawChatMessages@Text@UI@D2Client@@YGXXZ	sourcemap	sourcemap Text.cpp.map
 0049dee0	0049e06e	D2Client::UI::Text::TEXT_DrawPartyMessages	Source/D2Client/UI/Text	?TEXT_DrawPartyMessages@Text@UI@D2Client@@YGXXZ	sourcemap	sourcemap Text.cpp.map
 0049e070	0049e245	D2Client::UI::Text::TEXT_FindNonOverlappingRect	Source/D2Client/UI/Text	?TEXT_FindNonOverlappingRect@Text@UI@D2Client@@YG_NHPAUtagRECT@@@Z	sourcemap	sourcemap Text.cpp.map
-0049e250	0049e273	D2Client::UI::Text::Unreferenced_0049e250	Source/D2Client/UI/Text	?Unreferenced_0049e250@Text@UI@D2Client@@YA_NI@Z	name	name Unreferenced_0049e250
+0049e250	0049e273	D2Client::UI::Text::Unreferenced_0049e250	Source/D2Client/UI/Text	?Unreferenced_0049e250@Text@UI@D2Client@@YA_NI@Z	sourcemap	sourcemap Text.cpp.map
 0049e280	0049e300	D2Client::UI::Text::TEXT_ConvertCharToWideWithLanguage	Source/D2Client/UI/Text	?TEXT_ConvertCharToWideWithLanguage@Text@UI@D2Client@@YA_NIPAGPAD@Z	sourcemap	sourcemap Text.cpp.map
 0049e300	0049e332	D2Client::UI::Text::TEXT_FreeStaticTextBox	Source/D2Client/UI/Text	?TEXT_FreeStaticTextBox@Text@UI@D2Client@@YGXXZ	sourcemap	sourcemap Text.cpp.map
 0049e340	0049e387	D2Client::UI::Text::TEXT_DrawAllMessageLog	Source/D2Client/UI/Text	?TEXT_DrawAllMessageLog@Text@UI@D2Client@@YGXXZ	sourcemap	sourcemap Text.cpp.map
@@ -4174,7 +4174,7 @@ start	end	name	tu	symbol	method	detail
 004a17d0	004a1867	D2Client::UI::Text::INPUT_TextClickHandler	Source/D2Client/UI/Text	?INPUT_TextClickHandler@Text@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Text.cpp.map
 004a1870	004a18b7	D2Client::UI::Text::INPUT_TextKeyHandler	Source/D2Client/UI/Text	?INPUT_TextKeyHandler@Text@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Text.cpp.map
 004a18c0	004a18d6	D2Client::UI::Text::INPUT_TextKeyFilter	Source/D2Client/UI/Text	?INPUT_TextKeyFilter@Text@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Text.cpp.map
-004a18e0	004a18e6	D2Client::UI::QuestLog::Unreferenced_004a18e0	Source/D2Client/UI/QuestLog	?Unreferenced_004a18e0@QuestLog@UI@D2Client@@YAXI@Z	name	name Unreferenced_004a18e0
+004a18e0	004a18e6	D2Client::UI::QuestLog::Unreferenced_004a18e0	Source/D2Client/UI/QuestLog	?Unreferenced_004a18e0@QuestLog@UI@D2Client@@YAXI@Z	sourcemap	sourcemap QuestLog.cpp.map
 004a18f0	004a190d	D2Client::UI::QuestLog::QUESTLOG_ResetQuestSelections_Unref_004a18f0	Source/D2Client/UI/QuestLog	?QUESTLOG_ResetQuestSelections_Unref_004a18f0@QuestLog@UI@D2Client@@YGXXZ	sourcemap	sourcemap QuestLog.cpp.map
 004a1910	004a192d	D2Client::UI::QuestLog::QUESTLOG_FindQuestIndexById	Source/D2Client/UI/QuestLog	?QUESTLOG_FindQuestIndexById@QuestLog@UI@D2Client@@YIHH@Z	sourcemap	sourcemap QuestLog.cpp.map
 004a1930	004a194d	D2Client::UI::QuestLog::QUESTLOG_FindQuestIndexByQuestId	Source/D2Client/UI/QuestLog	?QUESTLOG_FindQuestIndexByQuestId@QuestLog@UI@D2Client@@YAHH@Z	sourcemap	sourcemap QuestLog.cpp.map
@@ -4307,7 +4307,7 @@ start	end	name	tu	symbol	method	detail
 004a7ae0	004a7cfe	D2Client::UI::ui::DRAW_UI_StatWindow_II	Source/D2Client/UI/char	?DRAW_UI_StatWindow_II@ui@UI@D2Client@@YGXHHHH@Z	sourcemap	sourcemap char.cpp.map
 004a7d00	004a89c8	D2Client::UI::ui::DRAW_UI_StatWindow_I	Source/D2Client/UI/char	?DRAW_UI_StatWindow_I@ui@UI@D2Client@@YGXXZ	sourcemap	sourcemap char.cpp.map
 004a89d0	004a8a15	D2Common::Skills::GetSkillDescription	Source/D2Client/UI/SkillDesc	?GetSkillDescription@Skills@D2Common@@YIPAUD2SkillDescTxt@@I@Z	sourcemap	sourcemap Skills.cpp.map (the copy the link keeps, Source/D2Client/UI/SkillDesc)
-004a8a20	004a8a26	D2Client::UI::SpellSel::Unreferenced_004a8a20	Source/D2Client/UI/SpellSel	?Unreferenced_004a8a20@SpellSel@UI@D2Client@@YAHXZ	name	name Unreferenced_004a8a20
+004a8a20	004a8a26	D2Client::UI::SpellSel::Unreferenced_004a8a20	Source/D2Client/UI/SpellSel	?Unreferenced_004a8a20@SpellSel@UI@D2Client@@YAHXZ	sourcemap	sourcemap SpellSel.cpp.map
 004a8a30	004a8bf4	D2Client::UI::SpellSel::SPELLSEL_Initialize	Source/D2Client/UI/SpellSel	?SPELLSEL_Initialize@SpellSel@UI@D2Client@@YGXXZ	sourcemap	sourcemap SpellSel.cpp.map
 004a8c00	004a8c74	D2Client::UI::SpellSel::SPELLSEL_Cleanup	Source/D2Client/UI/SpellSel	?SPELLSEL_Cleanup@SpellSel@UI@D2Client@@YGXXZ	sourcemap	sourcemap SpellSel.cpp.map
 004a8c80	004a8cda	D2Client::UI::SpellSel::ARCHIVE_LoadSpellsClassSkillicon	Source/D2Client/UI/SpellSel	?ARCHIVE_LoadSpellsClassSkillicon@SpellSel@UI@D2Client@@YIPAUDC6@@PAF@Z	sourcemap	sourcemap SpellSel.cpp.map
@@ -4437,7 +4437,7 @@ start	end	name	tu	symbol	method	detail
 004afc10	004afcdf	D2Client::UNIT::Monster::MONSTER_SpawnDeathEffectMissiles	Source/D2Client/Unit/Monster	?MONSTER_SpawnDeathEffectMissiles@Monster@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Monster.cpp.map
 004afce0	004aff59	D2Client::UNIT::Monster::MONSTER_HandleBurrowTransition	Source/D2Client/Unit/Monster	?MONSTER_HandleBurrowTransition@Monster@UNIT@D2Client@@YAXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Monster.cpp.map
 004aff60	004b1018	D2Client::UNIT::Monster::MonsterMessage	Source/D2Client/Unit/Monster	?MonsterMessage@Monster@UNIT@D2Client@@YIXHPAUD2UnitStrc@@PAUD2ServerMessageHandleStrc@@@Z	sourcemap	sourcemap Monster.cpp.map
-004b1020	004b1026	D2Client::UI::npcmenu::NPCMENU_GetMonsterSpecialType	Source/D2Client/UI/npcmenu	?NPCMENU_GetMonsterSpecialType@npcmenu@UI@D2Client@@YGHXZ	sourcemap	sourcemap npcmenu.cpp.map
+004b1020	004b1026	D2Client::UI::npcmenu::NPCMENU_GetMonsterSpecialType	Source/D2Client/UI/npcmenu	?NPCMENU_GetMonsterSpecialType@npcmenu@UI@D2Client@@YGPAUD2UnitStrc@@XZ	sourcemap	sourcemap npcmenu.cpp.map
 004b1030	004b1050	D2Client::UNIT::Monster::Unreferenced_004b1030	Source/D2Client/Unit/Monster	?Unreferenced_004b1030@Monster@UNIT@D2Client@@YIPAUD2UnitStrc@@PAU4@@Z	sourcemap	sourcemap Monster.cpp.map
 004b1050	004b108a	D2Client::UNIT::Monster::NPCMENU_ParseSpeechData	Source/D2Client/Unit/Monster	?NPCMENU_ParseSpeechData@Monster@UNIT@D2Client@@YIIPAUD2UnitStrc@@PAEPAH@Z	sourcemap	sourcemap Monster.cpp.map
 004b1090	004b11ea	D2Client::UNIT::Monster::MERC_InitializeFromPacket	Source/D2Client/Unit/Monster	?MERC_InitializeFromPacket@Monster@UNIT@D2Client@@YIXPAUD2UnitStrc@@PAUD2MercInitArgStrc@@@Z	sourcemap	sourcemap Monster.cpp.map
@@ -4675,7 +4675,7 @@ start	end	name	tu	symbol	method	detail
 004b9b20	004b9b45	D2Client::Sound::SOUND_SetMasterVolume	Source/D2Client/Sound/SoundInst	?SOUND_SetMasterVolume@Sound@D2Client@@YIHH@Z	sourcemap	sourcemap SoundInst.cpp.map
 004b9b50	004b9b75	D2Client::Sound::SOUND_SetChannelPriority	Source/D2Client/Sound/SoundInst	?SOUND_SetChannelPriority@Sound@D2Client@@YIXHH@Z	sourcemap	sourcemap SoundInst.cpp.map
 004b9b80	004b9ba5	D2Client::Sound::SOUND_PlayItemSound	Source/D2Client/Sound/SoundInst	?SOUND_PlayItemSound@Sound@D2Client@@YIXPAUD2SoundChannelStrc@@HHH@Z	sourcemap	sourcemap SoundInst.cpp.map
-004b9bb0	004b9bb4	D2Client::Sound::Unreferenced_004b9bb0	Source/D2Client/Sound/SoundInst	?Unreferenced_004b9bb0@Sound@D2Client@@YAHPAUD2SoundChannelStrc@@@Z	name	name Unreferenced_004b9bb0
+004b9bb0	004b9bb4	D2Client::Sound::Unreferenced_004b9bb0	Source/D2Client/Sound/SoundInst	?Unreferenced_004b9bb0@Sound@D2Client@@YAHPAUD2SoundChannelStrc@@@Z	sourcemap	sourcemap SoundInst.cpp.map
 004b9bc0	004b9bd5	D2Client::Sound::SOUND_IsFadingToSilence	Source/D2Client/Sound/SoundInst	?SOUND_IsFadingToSilence@Sound@D2Client@@YAHPAUD2SoundChannelStrc@@@Z	exact	identical code, 8 insns
 004b9be0	004b9c14	D2Client::Sound::SOUND_GetSoundChannel	Source/D2Client/Sound/SoundInst	?SOUND_GetSoundChannel@Sound@D2Client@@YIHH@Z	sourcemap	sourcemap SoundInst.cpp.map
 004b9c20	004b9c58	D2Client::Sound::SOUND_IsMusicPlaying	Source/D2Client/Sound/SoundInst	?SOUND_IsMusicPlaying@Sound@D2Client@@YGHXZ	sourcemap	sourcemap SoundInst.cpp.map
@@ -4903,7 +4903,7 @@ start	end	name	tu	symbol	method	detail
 004bf650	004bf8be	ListBoxImplementationClass::ListBoxImplementationClass	Source/D2Client/UI/ListBox/ListBoxImplementation	??0ListBoxImplementationClass@@QAE@HHHHHHHP6AXXZ_N@Z	sourcemap	sourcemap ListBoxImplementation.cpp.map
 004bf8c0	004bf8e8	D2Client::UI::ListBox::ListBoxImplementation::ScalarDeletingDestructor	Source/D2Client/UI/ListBox/ListBoxImplementation	?ScalarDeletingDestructor@ListBoxImplementation@ListBox@UI@D2Client@@YIPAU1@PAU1@HI@Z	sourcemap	sourcemap ListBoxImplementation.cpp.map
 004bf8f0	004bf981	ListBoxWrapperClass::ListBoxWrapperClass	Source/D2Client/UI/ListBox/ListBoxWrapper	??0ListBoxWrapperClass@@QAE@HHHHHHHP6AXXZ_N@Z	sourcemap	sourcemap ListBoxWrapper.cpp.map
-004bf990	004bf9a6	D2Client::Unreferenced_004bf990	Source/D2Client/D2ClientRoot	?Unreferenced_004bf990@D2Client@@YGPAUD2UnitStrc@@XZ	name	name Unreferenced_004bf990
+004bf990	004bf9a6	D2Client::Unreferenced_004bf990	Source/D2Client/D2ClientRoot	?Unreferenced_004bf990@D2Client@@YGPAUD2UnitStrc@@XZ	sourcemap	sourcemap D2ClientRoot.cpp.map
 004bf9b0	004bf9b3	D2Client::TEXT_EmptyCallback	Source/D2Client/D2ClientRoot	?TEXT_EmptyCallback@D2Client@@YGHXZ	sourcemap	sourcemap D2ClientRoot.cpp.map
 004bf9c0	004bf9c1	D2Client::UI::ui::CHAR_FreePanelAssets_NoOp_Unref_004bf9c0	Source/D2Client/UI/ui	?CHAR_FreePanelAssets_NoOp_Unref_004bf9c0@ui@UI@D2Client@@YGXXZ	sourcemap	sourcemap ui.cpp.map
 004bf9d0	004bfa27	D2Client::TEXT_InitializeTextSystem	Source/D2Client/D2ClientRoot	?TEXT_InitializeTextSystem@D2Client@@YGXXZ	sourcemap	sourcemap D2ClientRoot.cpp.map
@@ -5005,7 +5005,7 @@ start	end	name	tu	symbol	method	detail
 004c4aa0	004c4c6a	D2Client::UNIT::ITEM_HandleItemMoveToBodyLoc	Source/D2Client/Unit/Item	?ITEM_HandleItemMoveToBodyLoc@UNIT@D2Client@@YIXPAE@Z	sourcemap	sourcemap Item.cpp.map (bare name)
 004c4c70	004c51aa	D2Client::UNIT::HandleItemUpdateStats	Source/D2Client/Unit/Item	?HandleItemUpdateStats@UNIT@D2Client@@YIPAUD2UnitStrc@@PAE@Z	sourcemap	sourcemap Item.cpp.map (bare name)
 004c51b0	004c51c8	D2Client::UNIT::ITEM_HandleServerItemAction	Source/D2Client/Unit/Item	?ITEM_HandleServerItemAction@UNIT@D2Client@@YIXPAUD2GSPacketSrv0x7C@@@Z	sourcemap	sourcemap Item.cpp.map (bare name)
-004c51d0	004c51dc	D2Client::SKILLS::Skills::Unreferenced_004c51d0	Source/D2Client/Skills/Skills	?Unreferenced_004c51d0@Skills@SKILLS@D2Client@@YAHXZ	name	name Unreferenced_004c51d0
+004c51d0	004c51dc	D2Client::SKILLS::Skills::Unreferenced_004c51d0	Source/D2Client/Skills/Skills	?Unreferenced_004c51d0@Skills@SKILLS@D2Client@@YAHXZ	sourcemap	sourcemap Skills.cpp.map
 004c51e0	004c52d8	D2Client::SKILLS::Skills::GetPositionNextToPlayerDirection	Source/D2Client/Skills/Skills	?GetPositionNextToPlayerDirection@Skills@SKILLS@D2Client@@YIXPAUD2UnitStrc@@PAH1@Z	sourcemap	sourcemap Skills.cpp.map
 004c52e0	004c5382	D2Client::SKILLS::Skills::GetCooordinates	Source/D2Client/Skills/Skills	?GetCooordinates@Skills@SKILLS@D2Client@@YIHPAUD2UnitStrc@@PAH1@Z	sourcemap	sourcemap Skills.cpp.map
 004c5390	004c53ce	D2Client::SKILLS::Skills::SKILL_ScaleUpVelocityVector	Source/D2Client/Skills/Skills	?SKILL_ScaleUpVelocityVector@Skills@SKILLS@D2Client@@YIXPAH0@Z	sourcemap	sourcemap Skills.cpp.map
@@ -5059,7 +5059,7 @@ start	end	name	tu	symbol	method	detail
 004c7bd0	004c7bda	D2Client::SKILLS::Skills::GetMeleeRangePlusFour	Source/D2Client/Skills/Skills	?GetMeleeRangePlusFour@Skills@SKILLS@D2Client@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Skills.cpp.map
 004c7be0	004c7c33	D2Client::SKILLS::Skills::SKILLS_CltAllocStatListForSkill	Source/D2Client/Skills/Skills	?SKILLS_CltAllocStatListForSkill@Skills@SKILLS@D2Client@@YIXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Skills.cpp.map
 004c7c40	004c7c78	D2Client::SKILLS::Skills::AttachClientStateHandler	Source/D2Client/Skills/Skills	?AttachClientStateHandler@Skills@SKILLS@D2Client@@YIPAUD2CUnitEventStrc@@PAUD2UnitStrc@@HHHIHH@Z	sourcemap	sourcemap Skills.cpp.map
-004c7c80	004c7c8c	D2Client::SKILLS::Skills::Unreferenced_004c7c80	Source/D2Client/Skills/Skills	?Unreferenced_004c7c80@Skills@SKILLS@D2Client@@YAHXZ	name	name Unreferenced_004c7c80
+004c7c80	004c7c8c	D2Client::SKILLS::Skills::Unreferenced_004c7c80	Source/D2Client/Skills/Skills	?Unreferenced_004c7c80@Skills@SKILLS@D2Client@@YAHXZ	sourcemap	sourcemap Skills.cpp.map
 004c7c90	004c7cab	D2Client::SKILLS::SkillsBar::Skills_CltStFunc_CheckTargetCorpseForRevive	Source/D2Client/Skills/SkillsBar	?Skills_CltStFunc_CheckTargetCorpseForRevive@SkillsBar@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillsBar.cpp.map
 004c7cb0	004c7ce2	D2Client::SKILLS::SkillsBar::Skills_CltDoFunc_Bar_BloodParticlesOnTarget	Source/D2Client/Skills/SkillsBar	?Skills_CltDoFunc_Bar_BloodParticlesOnTarget@SkillsBar@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillsBar.cpp.map
 004c7cf0	004c7d44	D2Client::SKILLS::SkillsBar::Skills_CltStFunc_AllocStatListByCltCalc	Source/D2Client/Skills/SkillsBar	?Skills_CltStFunc_AllocStatListByCltCalc@SkillsBar@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillsBar.cpp.map
@@ -6130,7 +6130,7 @@ start	end	name	tu	symbol	method	detail
 004fd6c0	004fd762	D2Win::#0Src::D2WinImage	Source/D2Win/Src/D2WinImage	?D2WinImage@0Src@D2Win@@YIPAU0@HHHHPAUDC6@@P6GHPAUD2ControlMsg@@@ZPAUD2WinImageHitArea@@2@Z	sourcemap	sourcemap D2WinImage.cpp.map (bare name)
 004fd770	004fd818	D2Win::Src::D2WinImage::D2WINIMAGE_CreateImageEx	Source/D2Win/Src/D2WinImage	?D2WINIMAGE_CreateImageEx@D2WinImage@Src@D2Win@@YIPAUD2WinImageEx@@HHHHPAUDC6@@HH@Z	sourcemap	sourcemap D2WinImage.cpp.map
 004fd820	004fd827	D2Win::Src::D2WinTimer::FORMS_DestroyD2WinTimer	Source/D2Win/Src/D2WinTimer	?FORMS_DestroyD2WinTimer@D2WinTimer@Src@D2Win@@YIHPAU1@@Z	sourcemap	sourcemap D2WinTimer.cpp.map
-004fd830	004fd859	D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey	Source/D2Win/Src/D2WinTimer	?D2WINTIMER_DisableSpaceKey@D2WinTimer@Src@D2Win@@YIXPAH@Z	sourcemap	sourcemap D2WinTimer.cpp.map
+004fd830	004fd859	D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey	Source/D2Win/Src/D2WinTimer	?D2WINTIMER_DisableSpaceKey@D2WinTimer@Src@D2Win@@YIXPAU1@@Z	sourcemap	sourcemap D2WinTimer.cpp.map
 004fd860	004fd8e6	D2Win::Src::D2WinTimer::DrawEx	Source/D2Win/Src/D2WinTimer	?DrawEx@D2WinTimer@Src@D2Win@@YIHPAU1@@Z	sourcemap	sourcemap D2WinTimer.cpp.map
 004fd8f0	004fd96b	D2Win::Src::D2WinTimer::D2WINTIMER_UpdateRepeating	Source/D2Win/Src/D2WinTimer	?D2WINTIMER_UpdateRepeating@D2WinTimer@Src@D2Win@@YIHPAU1@@Z	sourcemap	sourcemap D2WinTimer.cpp.map
 004fd970	004fd9c4	D2Win::Src::D2WinTimer::Key	Source/D2Win/Src/D2WinTimer	?Key@D2WinTimer@Src@D2Win@@YGHPAUD2ControlMsg@@@Z	sourcemap	sourcemap D2WinTimer.cpp.map
@@ -6848,7 +6848,7 @@ start	end	name	tu	symbol	method	detail
 0051d0a0	0051d1be	Bnclient::BnSend::BattleConnectFastest	Source/Bnclient/BnSend	?BattleConnectFastest@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BnSend.cpp.map
 0051d1c0	0051d253	Bnclient::BnSend::ConnectingToBattleNet	Source/Bnclient/BnSend	?ConnectingToBattleNet@BnSend@Bnclient@@YIPAXXZ	sourcemap	sourcemap BnSend.cpp.map
 0051d260	0051d29e	Bnclient::BnSend::BNNEWS_SetNewsChannel	Source/Bnclient/BNNews	?BNNEWS_SetNewsChannel@BnSend@Bnclient@@YIXH@Z	sourcemap	sourcemap BNNews.cpp.map
-0051d2a0	0051d2b3	Bnclient::BnSend::BNNEWS_GetNewsEntryByIndex	Source/Bnclient/BNNews	?BNNEWS_GetNewsEntryByIndex@BnSend@Bnclient@@YIHPAHHH@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d2a0	0051d2b3	Bnclient::BnSend::BNNEWS_GetNewsEntryByIndex	Source/Bnclient/BNNews	?BNNEWS_GetNewsEntryByIndex@BnSend@Bnclient@@YIPAUD2BnNewsEntryStrc@@PAUD2BnNewsTableStrc@@HH@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d2c0	0051d2cd	Storm::Source::SBig::TSBaseArray_UcAlt_Constructor_Unref_0051d2c0	Source/Storm/Source/SBig	?TSBaseArray_UcAlt_Constructor_Unref_0051d2c0@SBig@Source@Storm@@YIPAUBigBuffer@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
 0051d2d0	0051d2d1	Bnclient::Debug::DEBUG_Trace_Unref_0051d2d0	Source/Bnclient/Debug	?DEBUG_Trace_Unref_0051d2d0@Debug@Bnclient@@YAXPAD@Z	sourcemap	sourcemap Debug.cpp.map
 0051d2e0	0051d2e1	Bnclient::Debug::DEBUG_Trace_Unref_0051d2e0	Source/Bnclient/Debug	?DEBUG_Trace_Unref_0051d2e0@Debug@Bnclient@@YAXPAD@Z	sourcemap	sourcemap Debug.cpp.map
@@ -6857,17 +6857,17 @@ start	end	name	tu	symbol	method	detail
 0051d350	0051d364	Bnclient::BnSend::Unreferenced_0051d350	Source/Bnclient/BNNews	?Unreferenced_0051d350@BnSend@Bnclient@@YIXPAI0@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d370	0051d50e	Bnclient::BnSend::BNNEWS_SaveToCache	Source/Bnclient/BNNews	?BNNEWS_SaveToCache@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BNNews.cpp.map
 0051d510	0051d567	Bnclient::BnSend::BNNEWS_InvokeCallbacks	Source/Bnclient/BNNews	?BNNEWS_InvokeCallbacks@BnSend@Bnclient@@YGXXZ	sourcemap	sourcemap BNNews.cpp.map
-0051d570	0051d587	Bnclient::BnSend::TSFixedArray_Ui_Destructor_Unref_0051d570	Source/Bnclient/BNNews	?TSFixedArray_Ui_Destructor_Unref_0051d570@BnSend@Bnclient@@YIXPAX@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d570	0051d587	Bnclient::BnSend::TSFixedArray_Ui_Destructor_Unref_0051d570	Source/Bnclient/BNNews	?TSFixedArray_Ui_Destructor_Unref_0051d570@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d590	0051d5c8	Bnclient::BnSend::BNNEWS_DestroyNewsTable	Source/Bnclient/BNNews	?BNNEWS_DestroyNewsTable@BnSend@Bnclient@@YIPAXPAUD2BnNewsTableStrc@@HE@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d5d0	0051d66a	Bnclient::BnSend::BNNEWS_ReallocateNewsTable	Source/Bnclient/BNNews	?BNNEWS_ReallocateNewsTable@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@HI@Z	sourcemap	sourcemap BNNews.cpp.map
-0051d670	0051d687	Bnclient::BnSend::TSFixedArray_Ui_Destructor_Unref_0051d670	Source/Bnclient/BNNews	?TSFixedArray_Ui_Destructor_Unref_0051d670@BnSend@Bnclient@@YIXPAX@Z	sourcemap	sourcemap BNNews.cpp.map
-0051d690	0051d6a0	Bnclient::BnSend::Unreferenced_0051d690	Source/Bnclient/BNNews	?Unreferenced_0051d690@BnSend@Bnclient@@YIPAIPAI@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d670	0051d687	Bnclient::BnSend::TSFixedArray_Ui_Destructor_Unref_0051d670	Source/Bnclient/BNNews	?TSFixedArray_Ui_Destructor_Unref_0051d670@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d690	0051d6a0	Bnclient::BnSend::Unreferenced_0051d690	Source/Bnclient/BNNews	?Unreferenced_0051d690@BnSend@Bnclient@@YIPAUD2BnNewsTableStrc@@PAU3@@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d6a0	0051d6cf	Bnclient::BnSend::BNNEWS_ClearNewsTable	Source/Bnclient/BNNews	?BNNEWS_ClearNewsTable@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@@Z	sourcemap	sourcemap BNNews.cpp.map
-0051d6d0	0051d716	Bnclient::BnSend::BNNEWS_EnsureCapacityWithGrowth	Source/Bnclient/BNNews	?BNNEWS_EnsureCapacityWithGrowth@BnSend@Bnclient@@YIXPAIHIH@Z	sourcemap	sourcemap BNNews.cpp.map
-0051d720	0051d730	Bnclient::BnSend::Unreferenced_0051d720	Source/Bnclient/BNNews	?Unreferenced_0051d720@BnSend@Bnclient@@YIPAIPAI@Z	sourcemap	sourcemap BNNews.cpp.map
-0051d730	0051d747	Bnclient::BnSend::Unreferenced_0051d730	Source/Bnclient/BNNews	?Unreferenced_0051d730@BnSend@Bnclient@@YIXPAX@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d6d0	0051d716	Bnclient::BnSend::BNNEWS_EnsureCapacityWithGrowth	Source/Bnclient/BNNews	?BNNEWS_EnsureCapacityWithGrowth@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@HIH@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d720	0051d730	Bnclient::BnSend::Unreferenced_0051d720	Source/Bnclient/BNNews	?Unreferenced_0051d720@BnSend@Bnclient@@YIPAUD2BnNewsTableStrc@@PAU3@@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d730	0051d747	Bnclient::BnSend::Unreferenced_0051d730	Source/Bnclient/BNNews	?Unreferenced_0051d730@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d750	0051d795	Bnclient::BnSend::BNNEWS_Shutdown	Source/Bnclient/BNNews	?BNNEWS_Shutdown@BnSend@Bnclient@@YGHXZ	sourcemap	sourcemap BNNews.cpp.map
-0051d7a0	0051d7ee	Bnclient::BnSend::BNNEWS_AllocateNewsEntry	Source/Bnclient/BNNews	?BNNEWS_AllocateNewsEntry@BnSend@Bnclient@@YIHPAI@Z	sourcemap	sourcemap BNNews.cpp.map
+0051d7a0	0051d7ee	Bnclient::BnSend::BNNEWS_AllocateNewsEntry	Source/Bnclient/BNNews	?BNNEWS_AllocateNewsEntry@BnSend@Bnclient@@YIPAUD2BnNewsEntryStrc@@PAUD2BnNewsTableStrc@@@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d7f0	0051d807	Bnclient::BnSend::BNNEWS_EnsureCapacity	Source/Bnclient/BNNews	?BNNEWS_EnsureCapacity@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@HI@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d810	0051d859	Bnclient::BnSend::BNNEWS_SetNewsEntryCount	Source/Bnclient/BNNews	?BNNEWS_SetNewsEntryCount@BnSend@Bnclient@@YIXPAUD2BnNewsTableStrc@@HI@Z	sourcemap	sourcemap BNNews.cpp.map
 0051d860	0051da2b	Bnclient::BnSend::NET_SID_CLIENT_Incoming0x46	Source/Bnclient/BNNews	?NET_SID_CLIENT_Incoming0x46@BnSend@Bnclient@@YIHPADI@Z	sourcemap	sourcemap BNNews.cpp.map
@@ -7288,7 +7288,7 @@ start	end	name	tu	symbol	method	detail
 0052ca10	0052cae4	D2Game::GAME::Server::SaveAllPlayers	Source/D2Game/Game/Server	?SaveAllPlayers@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@@Z	sourcemap	sourcemap Server.cpp.map
 0052caf0	0052cba6	D2Game::GAME::Server::SERVER_DisconnectClient	Source/D2Game/Game/Server	?SERVER_DisconnectClient@Server@GAME@D2Game@@YIXPAUSGAMEDATA@@PAUD2ClientStrc@@E@Z	sourcemap	sourcemap Server.cpp.map
 0052cbb0	0052cbc4	D2Game::CLIENT_GetSaveCompleteClient	Source/D2Game/D2GameRoot	?CLIENT_GetSaveCompleteClient@D2Game@@YIXPAUD2ClientStrc@@PAPAU2@@Z	sourcemap	sourcemap D2GameRoot.cpp.map
-0052cbd0	0052cbd8	D2Game::CLIENT_GetFirstActiveClient	Source/D2Game/D2GameRoot	?CLIENT_GetFirstActiveClient@D2Game@@YIXHPAH@Z	sourcemap	sourcemap D2GameRoot.cpp.map
+0052cbd0	0052cbd8	D2Game::CLIENT_GetFirstActiveClient	Source/D2Game/D2GameRoot	?CLIENT_GetFirstActiveClient@D2Game@@YIXPAUD2ClientStrc@@PAPAU2@@Z	sourcemap	sourcemap D2GameRoot.cpp.map
 0052cbe0	0052cc0c	D2Game::GAME::Server::FindMe_6E_Handler	Source/D2Game/Game/Server	?FindMe_6E_Handler@Server@GAME@D2Game@@YIHH@Z	sourcemap	sourcemap Server.cpp.map
 0052cc10	0052cc20	D2Game::GAME::Server::KillConnection	Source/D2Game/Game/Server	?KillConnection@Server@GAME@D2Game@@YIXH@Z	sourcemap	sourcemap Server.cpp.map
 0052cc20	0052cfdd	D2Game::GAME::Server::NET_D2GS_SERVER_ProcessClientMessage_System	Source/D2Game/Game/Server	?NET_D2GS_SERVER_ProcessClientMessage_System@Server@GAME@D2Game@@YIXPAEH@Z	sourcemap	sourcemap Server.cpp.map
@@ -7429,7 +7429,7 @@ start	end	name	tu	symbol	method	detail
 00532be0	00532c6c	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart2	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart2@PlayerSave@PLAYER@D2Game@@YIHPAUD2UnitStrc@@PAHIPAI@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00532c70	00532d00	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart3	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart3@PlayerSave@PLAYER@D2Game@@YIHPAUD2UnitStrc@@PAII1@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00532d00	00532d8c	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart4	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart4@PlayerSave@PLAYER@D2Game@@YIHPAUD2UnitStrc@@PAII1@Z	sourcemap	sourcemap PlayerSave.cpp.map
-00532d90	00532d99	D2Game::PLAYER::PlayerSave::Unreferenced_00532d90	Source/D2Game/Player/PlayerSave	?Unreferenced_00532d90@PlayerSave@PLAYER@D2Game@@YAHPAI@Z	name	name Unreferenced_00532d90
+00532d90	00532d99	D2Game::PLAYER::PlayerSave::Unreferenced_00532d90	Source/D2Game/Player/PlayerSave	?Unreferenced_00532d90@PlayerSave@PLAYER@D2Game@@YAHPAI@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00532da0	00532e6e	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart5	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart5@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAEHIPAH@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00532e70	00532e8f	D2Game::PLAYER::PlayerSave::PLAYERSAVE_RestoreSkillLevel	Source/D2Game/Player/PlayerSave	?PLAYERSAVE_RestoreSkillLevel@PlayerSave@PLAYER@D2Game@@YGXPAUD2UnitStrc@@IE@Z	sourcemap	sourcemap PlayerSave.cpp.map
 00532e90	00532f2a	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart6	Source/D2Game/Player/PlayerSave	?_oldSaveGameLoadingPart6@PlayerSave@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2ClientStrc@@PAUD2UnitStrc@@PAEIIPAI@Z	sourcemap	sourcemap PlayerSave.cpp.map
@@ -7456,7 +7456,7 @@ start	end	name	tu	symbol	method	detail
 005346c0	00534721	D2Game::QSERVER_CountMonstersInFirstActiveGame	Source/D2Game/D2GameRoot	?QSERVER_CountMonstersInFirstActiveGame@D2Game@@YGHXZ	sourcemap	sourcemap D2GameRoot.cpp.map
 00534730	00534786	D2Game::QSERVER_FindRoomInFirstActiveGame	Source/D2Game/D2GameRoot	?QSERVER_FindRoomInFirstActiveGame@D2Game@@YGPAUD2RoomStrc@@EHH@Z	sourcemap	sourcemap D2GameRoot.cpp.map
 00534790	00534795	D2Game::GAME_ClearGlobalFlag_Thunk	Source/D2Game/D2GameRoot	?GAME_ClearGlobalFlag_Thunk@D2Game@@YGXXZ	sourcemap	sourcemap D2GameRoot.cpp.map
-005347a0	005347a6	D2Game::Unreferenced_005347a0	Source/D2Game/D2GameRoot	?Unreferenced_005347a0@D2Game@@YIPADPAXPAD@Z	name	name Unreferenced_005347a0
+005347a0	005347a6	D2Game::Unreferenced_005347a0	Source/D2Game/D2GameRoot	?Unreferenced_005347a0@D2Game@@YIPADPAXPAD@Z	sourcemap	sourcemap D2GameRoot.cpp.map
 005347b0	005347b3	D2Game::nullsub	Source/D2Game/D2GameRoot	?nullsub@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1HH@Z	sourcemap	sourcemap D2GameRoot.cpp.map
 005347c0	005347c3	D2Game::SUNITDMG_DebugTraceAvoidRoll	Source/D2Game/D2GameRoot	?SUNITDMG_DebugTraceAvoidRoll@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1IIPAD@Z	sourcemap	sourcemap D2GameRoot.cpp.map
 005347d0	005347d3	D2Game::nullsub_7Arg	Source/D2Game/D2GameRoot	?nullsub_7Arg@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1IIIIPADI@Z	sourcemap	sourcemap D2GameRoot.cpp.map
@@ -8578,7 +8578,7 @@ start	end	name	tu	symbol	method	detail
 00563d20	00563fd5	D2Game::ITEMS::ItemMode::ITEMMODE_EquipItemToSwapBodyLoc	Source/D2Game/Items/ItemMode	?ITEMMODE_EquipItemToSwapBodyLoc@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@KEHPAH@Z	sourcemap	sourcemap ItemMode.cpp.map
 00563fe0	005641c0	D2Game::ITEMS::ItemMode::Transmorgify	Source/D2Game/Items/ItemMode	?Transmorgify@ItemMode@ITEMS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap ItemMode.cpp.map
 005641c0	005641c6	D2Game::ITEMS::ItemMode::Unreferenced_005641c0	Source/D2Game/Items/ItemMode	?Unreferenced_005641c0@ItemMode@ITEMS@D2Game@@YIXPAX@Z	sourcemap	sourcemap ItemMode.cpp.map
-005641d0	005641d9	D2Game::GAME::Task::Unreferenced_005641d0	Source/D2Game/Game/Task	?Unreferenced_005641d0@Task@GAME@D2Game@@YIHPAUD2LinkNodeStrc@@@Z	name	name Unreferenced_005641d0
+005641d0	005641d9	D2Game::GAME::Task::Unreferenced_005641d0	Source/D2Game/Game/Task	?Unreferenced_005641d0@Task@GAME@D2Game@@YIHPAUD2LinkNodeStrc@@@Z	sourcemap	sourcemap Task.cpp.map
 005641e0	005641e3	D2Client::Engine::GfxUtil::GFXUTIL_Identity_Unref_005641e0	Source/D2Client/Engine/GfxUtil	?GFXUTIL_Identity_Unref_005641e0@GfxUtil@Engine@D2Client@@YIPAXPAX@Z	sourcemap	sourcemap GfxUtil.cpp.map
 005641f0	005641fe	D2Game::GAME::Task::LINKLIST_GetLast	Source/D2Game/Game/Task	?LINKLIST_GetLast@Task@GAME@D2Game@@YIPAUD2LinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Task.cpp.map
 00564200	0056420b	D2Game::GAME::Task::LINKLIST_GetFirst	Source/D2Game/Game/Task	?LINKLIST_GetFirst@Task@GAME@D2Game@@YIPAUD2LinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Task.cpp.map
@@ -8596,7 +8596,7 @@ start	end	name	tu	symbol	method	detail
 00564870	00564881	D2Game::GAME::Task::thunk_QueryPerformanceFrequency_B	Source/D2Game/Game/Task	?thunk_QueryPerformanceFrequency_B@Task@GAME@D2Game@@YGXXZ	sourcemap	sourcemap Task.cpp.map
 00564890	00564940	D2Game::GAME::Task::TASK_FreeAllSlots	Source/D2Game/Game/Task	?TASK_FreeAllSlots@Task@GAME@D2Game@@YGXXZ	sourcemap	sourcemap Task.cpp.map
 00564940	00564941	D2Game::GAME::Task::TASK_Nop_Unref_00564940	Source/D2Game/Game/Task	?TASK_Nop_Unref_00564940@Task@GAME@D2Game@@YIXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Task.cpp.map
-00564950	00564957	D2Game::GAME::Task::Unreferenced_00564950	Source/D2Game/Game/Task	?Unreferenced_00564950@Task@GAME@D2Game@@YIXPAXPAI@Z	name	name Unreferenced_00564950
+00564950	00564957	D2Game::GAME::Task::Unreferenced_00564950	Source/D2Game/Game/Task	?Unreferenced_00564950@Task@GAME@D2Game@@YIXPAXPAI@Z	sourcemap	sourcemap Task.cpp.map
 00564960	005649fd	D2Game::GAME::Task::TASK_AllocateTaskQueue	Source/D2Game/Game/Task	?TASK_AllocateTaskQueue@Task@GAME@D2Game@@YGIXZ	sourcemap	sourcemap Task.cpp.map
 00564a00	00564b1e	D2Game::GAME::Task::TASK_EnqueueGameTask	Source/D2Game/Game/Task	?TASK_EnqueueGameTask@Task@GAME@D2Game@@YIHPAUD2TaskNodeStrc@@II@Z	sourcemap	sourcemap Task.cpp.map
 00564b20	00564bd8	D2Game::GAME::Task::TASK_DequeueReadyTask	Source/D2Game/Game/Task	?TASK_DequeueReadyTask@Task@GAME@D2Game@@YIHIPAPAUD2TaskNodeStrc@@@Z	sourcemap	sourcemap Task.cpp.map
@@ -8649,7 +8649,7 @@ start	end	name	tu	symbol	method	detail
 00568760	00568765	D2Game::PLAYER::PlayerTrade::thunk_PLRTRADE_AbortTrade	Source/D2Game/Player/PlayerTrade	?thunk_PLRTRADE_AbortTrade@PlayerTrade@PLAYER@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap PlayerTrade.cpp.map
 00568770	005689d0	D2Game::PLAYER::PlayerTrade::PLRTRADE_AddItemToTrade	Source/D2Game/Player/PlayerTrade	?PLRTRADE_AddItemToTrade@PlayerTrade@PLAYER@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap PlayerTrade.cpp.map
 005689d0	00568d08	D2Game::PLAYER::PlayerTrade::PLRTRADE_ProcessTradeStateTick	Source/D2Game/Player/PlayerTrade	?PLRTRADE_ProcessTradeStateTick@PlayerTrade@PLAYER@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2UnitDataPlayerStrc@@2@Z	sourcemap	sourcemap PlayerTrade.cpp.map
-00568d10	00568d5c	D2Game::PLAYER::PlayerTrade::Unreferenced_00568d10	Source/D2Game/Player/PlayerTrade	?Unreferenced_00568d10@PlayerTrade@PLAYER@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	name	name Unreferenced_00568d10
+00568d10	00568d5c	D2Game::PLAYER::PlayerTrade::Unreferenced_00568d10	Source/D2Game/Player/PlayerTrade	?Unreferenced_00568d10@PlayerTrade@PLAYER@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap PlayerTrade.cpp.map
 00568d60	00568d6a	D2Game::PLAYER::PlayerSave2::PLRSAVE_GetTime32	Source/D2Game/Player/PlayerSave2	?PLRSAVE_GetTime32@PlayerSave2@PLAYER@D2Game@@YGJPAJ@Z	sourcemap	sourcemap PlayerSave2.cpp.map
 00568d70	00568d7c	D2Game::PLAYER::PlayerSave2::Unreferenced_00568d70	Source/D2Game/Player/PlayerSave2	?Unreferenced_00568d70@PlayerSave2@PLAYER@D2Game@@YAHXZ	sourcemap	sourcemap PlayerSave2.cpp.map
 00568d80	00568dae	D2Game::PLAYER::PlayerSave2::FindEndOfString	Source/D2Game/Player/PlayerSave2	?FindEndOfString@PlayerSave2@PLAYER@D2Game@@YIHPADH@Z	sourcemap	sourcemap PlayerSave2.cpp.map
@@ -8797,7 +8797,7 @@ start	end	name	tu	symbol	method	detail
 00570420	00570523	D2Game::SKILLS::SkillsServer::SKILL_ApplyStunState	Source/D2Game/Skills/SkillsServer	?SKILL_ApplyStunState@SkillsServer@SKILLS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1I@Z	sourcemap	sourcemap SkillsServer.cpp.map
 00570530	00570586	D2Game::SKILLS::SkillsServer::SKILL_StunExpireAndRestoreAi	Source/D2Game/Skills/SkillsServer	?SKILL_StunExpireAndRestoreAi@SkillsServer@SKILLS@D2Game@@YIXPAUD2UnitStrc@@IPAUD2StatListExStrc@@@Z	sourcemap	sourcemap SkillsServer.cpp.map
 00570590	00570679	D2Game::SKILLS::SkillsServer::SKILL_CreateTimedAuraStatList	Source/D2Game/Skills/SkillsServer	?SKILL_CreateTimedAuraStatList@SkillsServer@SKILLS@D2Game@@YIPAUD2StatListStrc@@PAUSGAMEDATA@@PAUD2UnitStrc@@1IIH@Z	sourcemap	sourcemap SkillsServer.cpp.map
-00570680	00570686	D2Game::SKILLS::SkillsServer::Unreferenced_00570680	Source/D2Game/Skills/SkillsServer	?Unreferenced_00570680@SkillsServer@SKILLS@D2Game@@YAHXZ	name	name Unreferenced_00570680
+00570680	00570686	D2Game::SKILLS::SkillsServer::Unreferenced_00570680	Source/D2Game/Skills/SkillsServer	?Unreferenced_00570680@SkillsServer@SKILLS@D2Game@@YAHXZ	sourcemap	sourcemap SkillsServer.cpp.map
 00570690	00570693	D2Game::ITEMS::ItemMode::ITEMMODE_ReturnZero3_Unref_00570690	Source/D2Game/Items/ItemMode	?ITEMMODE_ReturnZero3_Unref_00570690@ItemMode@ITEMS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@I@Z	sourcemap	sourcemap ItemMode.cpp.map
 005706a0	005706d0	D2Game::UNIT::SUnitMsg::PLAYER_SetStartingLevelForAct	Source/D2Game/Unit/SUnitMsg	?PLAYER_SetStartingLevelForAct@SUnitMsg@UNIT@D2Game@@YGXEPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap SUnitMsg.cpp.map
 005706d0	0057084b	D2Game::UNIT::SUnitMsg::PLAYER_InitBaseStats	Source/D2Game/Unit/SUnitMsg	?PLAYER_InitBaseStats@SUnitMsg@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@E@Z	sourcemap	sourcemap SUnitMsg.cpp.map
@@ -8966,7 +8966,7 @@ start	end	name	tu	symbol	method	detail
 00578ae0	00578b2d	D2Game::UNIT::SUNITNPC::SUNITNPC_ValidateNpcInteraction	Source/D2Game/Unit/SUNITNPC	?SUNITNPC_ValidateNpcInteraction@SUNITNPC@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1PAUD2GameNpcStrc@@@Z	sourcemap	sourcemap SUNITNPC.cpp.map
 00578b30	00578c11	D2Game::UNIT::SUNITNPC::SUNITNPC_ProcessNpcAction	Source/D2Game/Unit/SUNITNPC	?SUNITNPC_ProcessNpcAction@SUNITNPC@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1H@Z	sourcemap	sourcemap SUNITNPC.cpp.map
 00578c20	00578c91	D2Game::UNIT::SUNITNPC::SUNITNPC_RemoveCurableStates	Source/D2Game/Unit/SUNITNPC	?SUNITNPC_RemoveCurableStates@SUNITNPC@UNIT@D2Game@@YIHPAUD2UnitStrc@@@Z	sourcemap	sourcemap SUNITNPC.cpp.map
-00578ca0	00578d21	D2Game::UNIT::SUNITNPC::HealByPlayerPetsByNPC	Source/D2Game/Unit/SUNITNPC	?HealByPlayerPetsByNPC@SUNITNPC@UNIT@D2Game@@YGXPAUD2UnitStrc@@PAH@Z	sourcemap	sourcemap SUNITNPC.cpp.map
+00578ca0	00578d21	D2Game::UNIT::SUNITNPC::HealByPlayerPetsByNPC	Source/D2Game/Unit/SUNITNPC	?HealByPlayerPetsByNPC@SUNITNPC@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1PAH@Z	sourcemap	sourcemap SUNITNPC.cpp.map
 00578d30	00578e65	D2Game::UNIT::SUNITNPC::HealByPlayerByNPC	Source/D2Game/Unit/SUNITNPC	?HealByPlayerByNPC@SUNITNPC@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap SUNITNPC.cpp.map
 00578e70	00578ecb	D2Game::UNIT::SUNITNPC::SUNITNPC_OnInteractHeal	Source/D2Game/Unit/SUNITNPC	?SUNITNPC_OnInteractHeal@SUNITNPC@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap SUNITNPC.cpp.map
 00578ed0	0057902e	D2Game::UNIT::SUNITNPC::ExecutePrayUnused	Source/D2Game/Unit/SUNITNPC	?ExecutePrayUnused@SUNITNPC@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@K@Z	sourcemap	sourcemap SUNITNPC.cpp.map
@@ -9026,7 +9026,7 @@ start	end	name	tu	symbol	method	detail
 0057d3d0	0057d4e6	D2Game::UNIT::SUnitDmg::DAMAGE_ReduceEquipmentDurability	Source/D2Game/Unit/SUnitDmg	?DAMAGE_ReduceEquipmentDurability@SUnitDmg@UNIT@D2Game@@YGXPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057d4f0	0057d686	D2Game::UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry	Source/D2Game/Unit/SUnitDmg	?DAMAGE_ProcessCombatQueueEntry@SUnitDmg@UNIT@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1I@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057d690	0057d6fc	D2Game::UNIT::SUnitDmg::DAMAGE_FindCombatEntry	Source/D2Game/Unit/SUnitDmg	?DAMAGE_FindCombatEntry@SUnitDmg@UNIT@D2Game@@YIPAUD2DamageStrc@@PAUD2UnitStrc@@0@Z	sourcemap	sourcemap SUnitDmg.cpp.map
-0057d700	0057d754	D2Game::UNIT::SUnitDmg::Unreferenced_0057d700	Source/D2Game/Unit/SUnitDmg	?Unreferenced_0057d700@SUnitDmg@UNIT@D2Game@@YIGPAUD2UnitStrc@@0@Z	name	name Unreferenced_0057d700
+0057d700	0057d754	D2Game::UNIT::SUnitDmg::Unreferenced_0057d700	Source/D2Game/Unit/SUnitDmg	?Unreferenced_0057d700@SUnitDmg@UNIT@D2Game@@YIGPAUD2UnitStrc@@0@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057d760	0057d80c	D2Game::UNIT::SUnitDmg::DAMAGE_RollMinMaxDamageRange	Source/D2Game/Unit/SUnitDmg	?DAMAGE_RollMinMaxDamageRange@SUnitDmg@UNIT@D2Game@@YGIPAUD2UnitStrc@@PAI1@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057d810	0057d89a	D2Game::UNIT::SUnitDmg::DAMAGE_CheckPreventHealAndSetState	Source/D2Game/Unit/SUnitDmg	?DAMAGE_CheckPreventHealAndSetState@SUnitDmg@UNIT@D2Game@@YAXPAUD2UnitStrc@@0@Z	sourcemap	sourcemap SUnitDmg.cpp.map
 0057d8a0	0057d9a5	D2Game::UNIT::SUnitDmg::DAMAGE_ApplyIgnoreAndFractionalAC	Source/D2Game/Unit/SUnitDmg	?DAMAGE_ApplyIgnoreAndFractionalAC@SUnitDmg@UNIT@D2Game@@YGXPAH0PAUD2UnitStrc@@1@Z	sourcemap	sourcemap SUnitDmg.cpp.map
@@ -9196,7 +9196,7 @@ start	end	name	tu	symbol	method	detail
 005854d0	00585544	D2Game::Objects::ObjectsMode::OBJMODE_HandleObjectDeactivation	Source/D2Game/Objects/ObjectsMode	?OBJMODE_HandleObjectDeactivation@ObjectsMode@Objects@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1@Z	sourcemap	sourcemap ObjectsMode.cpp.map
 00585550	0058557b	D2Game::Objects::ObjectsMode::OBJMODE_OnWaypointFinish	Source/D2Game/Objects/ObjectsMode	?OBJMODE_OnWaypointFinish@ObjectsMode@Objects@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap ObjectsMode.cpp.map
 00585580	00585699	D2Game::Objects::ObjectsMode::OBJMODE_FinalizePortalLink	Source/D2Game/Objects/ObjectsMode	?OBJMODE_FinalizePortalLink@ObjectsMode@Objects@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@KI@Z	sourcemap	sourcemap ObjectsMode.cpp.map
-005856a0	00585712	D2Game::Objects::ObjectsMode::OBJECT_HandleUnitRevival	Source/D2Game/Objects/ObjectsMode	?OBJECT_HandleUnitRevival@ObjectsMode@Objects@D2Game@@YGXPAUD2UnitStrc@@PA_N@Z	sourcemap	sourcemap ObjectsMode.cpp.map
+005856a0	00585712	D2Game::Objects::ObjectsMode::OBJECT_HandleUnitRevival	Source/D2Game/Objects/ObjectsMode	?OBJECT_HandleUnitRevival@ObjectsMode@Objects@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@1PA_N@Z	sourcemap	sourcemap ObjectsMode.cpp.map
 00585720	0058589e	D2Game::Objects::ObjectsMode::OBJMODE_ApplyWellHealing	Source/D2Game/Objects/ObjectsMode	?OBJMODE_ApplyWellHealing@ObjectsMode@Objects@D2Game@@YGHPAUSGAMEDATA@@PAUD2ObjectsTxt@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap ObjectsMode.cpp.map
 005858a0	00585961	D2Game::Objects::ObjectsMode::OBJOP_ActivateHealingWell	Source/D2Game/Objects/ObjectsMode	?OBJOP_ActivateHealingWell@ObjectsMode@Objects@D2Game@@YIHPAUD2ObjectOperateFnArg@@@Z	sourcemap	sourcemap ObjectsMode.cpp.map
 00585970	00585a7c	D2Game::Objects::ObjectsMode::SpawnDrop	Source/D2Game/Objects/ObjectsMode	?SpawnDrop@ObjectsMode@Objects@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAU4@II@Z	sourcemap	sourcemap ObjectsMode.cpp.map
@@ -9279,7 +9279,7 @@ start	end	name	tu	symbol	method	detail
 005890b0	00589153	D2Game::Quests::QUESTS::A5Q3::Q33_OnFrozenAnyaKilled	Source/D2Game/Quests/A5Q3	?Q33_OnFrozenAnyaKilled@A5Q3@QUESTS@Quests@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@PAX@Z	sourcemap	sourcemap A5Q3.cpp.map
 00589160	005891cf	D2Game::Quests::QUESTS::A5Q3::Q33_SequenceFilter	Source/D2Game/Quests/A5Q3	?Q33_SequenceFilter@A5Q3@QUESTS@Quests@D2Game@@YI_NPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A5Q3.cpp.map
 005891d0	0058933b	D2Game::Quests::QUESTS::A5Q3::Q33_SpawnAnyaAndPortal	Source/D2Game/Quests/A5Q3	?Q33_SpawnAnyaAndPortal@A5Q3@QUESTS@Quests@D2Game@@YGXPAUD2QuestDataStrc@@PAUD2QuestDataA5Q3Strc@@@Z	sourcemap	sourcemap A5Q3.cpp.map
-00589340	005893d3	D2Game::Quests::QUESTS::A5Q3::A5Q3_KillMonsterInstantly	Source/D2Game/Quests/A5Q3	?A5Q3_KillMonsterInstantly@A5Q3@QUESTS@Quests@D2Game@@YIXPAUD2UnitStrc@@PAPAUSGAMEDATA@@@Z	sourcemap	sourcemap A5Q3.cpp.map
+00589340	005893d3	D2Game::Quests::QUESTS::A5Q3::A5Q3_KillMonsterInstantly	Source/D2Game/Quests/A5Q3	?A5Q3_KillMonsterInstantly@A5Q3@QUESTS@Quests@D2Game@@YIXPAUD2UnitStrc@@PAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A5Q3.cpp.map
 005893e0	0058953b	D2Game::Quests::QUESTS::A5Q3::Q33_CleanupQuestMonsters	Source/D2Game/Quests/A5Q3	?Q33_CleanupQuestMonsters@A5Q3@QUESTS@Quests@D2Game@@YAXPAUD2QuestDataStrc@@@Z	sourcemap	sourcemap A5Q3.cpp.map
 00589540	00589577	D2Game::Quests::QUESTS::A5Q3::Q33_KillAnyaMonsterTimer	Source/D2Game/Quests/A5Q3	?Q33_KillAnyaMonsterTimer@A5Q3@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@@Z	sourcemap	sourcemap A5Q3.cpp.map
 00589580	00589a48	D2Game::Quests::QUESTS::A5Q3::Q33_Callback11_ScrollMessage	Source/D2Game/Quests/A5Q3	?Q33_Callback11_ScrollMessage@A5Q3@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z	sourcemap	sourcemap A5Q3.cpp.map
@@ -9866,7 +9866,7 @@ start	end	name	tu	symbol	method	detail
 0059f940	0059fa28	D2Game::MISSILES::Missiles::CalculatePierce	Source/D2Game/Missiles/Missiles	?CalculatePierce@Missiles@MISSILES@D2Game@@YGXPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Missiles.cpp.map
 0059fa30	0059fed1	D2Game::MISSILES::Missiles::CreatingMissile	Source/D2Game/Missiles/Missiles	?CreatingMissile@Missiles@MISSILES@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2SkillArgStrc@@@Z	sourcemap	sourcemap Missiles.cpp.map
 0059fee0	0059ffef	D2Game::MISSILES::Missiles::MISSILES_SendMissilePacket	Source/D2Game/Missiles/Missiles	?MISSILES_SendMissilePacket@Missiles@MISSILES@D2Game@@YIXPAUD2ClientStrc@@PAUSGAMEDATA@@PAUD2UnitStrc@@H@Z	sourcemap	sourcemap Missiles.cpp.map
-0059fff0	0059fff4	D2Game::MISSILES::Missiles::Unreferenced_0059fff0	Source/D2Game/Missiles/Missiles	?Unreferenced_0059fff0@Missiles@MISSILES@D2Game@@YIGG@Z	name	name Unreferenced_0059fff0
+0059fff0	0059fff4	D2Game::MISSILES::Missiles::Unreferenced_0059fff0	Source/D2Game/Missiles/Missiles	?Unreferenced_0059fff0@Missiles@MISSILES@D2Game@@YIGG@Z	sourcemap	sourcemap Missiles.cpp.map
 005a0000	005a0025	D2Game::Monsters::GetMonLvlTxt	Source/D2Game/Monster/Monsters	?GetMonLvlTxt@Monsters@D2Game@@YIPAUD2MonLvlTxt@@H@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
 005a0030	005a003c	D2Game::Monsters::Unreferenced_005a0030	Source/D2Game/Monster/Monsters	?Unreferenced_005a0030@Monsters@D2Game@@YAHXZ	sourcemap	sourcemap Monsters.cpp.map (bare name)
 005a0040	005a005d	D2Game::Monsters::Unreferenced_005a0040	Source/D2Game/Monster/Monsters	?Unreferenced_005a0040@Monsters@D2Game@@YIPAUD2MonUModTxt@@H@Z	sourcemap	sourcemap Monsters.cpp.map (bare name)
@@ -10590,7 +10590,7 @@ start	end	name	tu	symbol	method	detail
 005c2af0	005c2d35	D2Game::SKILLS::Items::ITEMMOD_ApplyCrudeQuality	Source/D2Game/Skills/Items	?ITEMMOD_ApplyCrudeQuality@Items@SKILLS@D2Game@@YIHPAUD2UnitStrc@@PAUD2ItemGenContextStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 005c2d40	005c2fa1	D2Game::SKILLS::Items::ITEMMOD_ApplyCrudeQualityClassic	Source/D2Game/Skills/Items	?ITEMMOD_ApplyCrudeQualityClassic@Items@SKILLS@D2Game@@YIHPAUD2UnitStrc@@PAUD2ItemGenContextStrc@@@Z	sourcemap	sourcemap Items.cpp.map
 005c2fb0	005c2fd2	D2Game::SKILLS::Items::ITEMMOD_ApplyCrudeQualityVersioned	Source/D2Game/Skills/Items	?ITEMMOD_ApplyCrudeQualityVersioned@Items@SKILLS@D2Game@@YIHPAUD2UnitStrc@@PAUD2ItemGenContextStrc@@@Z	sourcemap	sourcemap Items.cpp.map
-005c2fe0	005c2fe6	D2Game::SKILLS::Items::Unreferenced_005c2fe0	Source/D2Game/Skills/Items	?Unreferenced_005c2fe0@Items@SKILLS@D2Game@@YAHXZ	name	name Unreferenced_005c2fe0
+005c2fe0	005c2fe6	D2Game::SKILLS::Items::Unreferenced_005c2fe0	Source/D2Game/Skills/Items	?Unreferenced_005c2fe0@Items@SKILLS@D2Game@@YAHXZ	sourcemap	sourcemap Items.cpp.map
 005c2ff0	005c3068	D2Game::SKILLS::SkillNec::SKILLNEC_ApplyBloodCost	Source/D2Game/Skills/SkillNec	?SKILLNEC_ApplyBloodCost@SkillNec@SKILLS@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@II@Z	sourcemap	sourcemap SkillNec.cpp.map
 005c3070	005c309f	D2Game::SKILLS::SkillNec::Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown	Source/D2Game/Skills/SkillNec	?Skills_SrvStFunc_15_IsConsumableCorpseOutsideTown@SkillNec@SKILLS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillNec.cpp.map
 005c30a0	005c31bc	D2Game::SKILLS::SkillNec::Skills_SrvStFunc_16_ApplyHitAndDamage	Source/D2Game/Skills/SkillNec	?Skills_SrvStFunc_16_ApplyHitAndDamage@SkillNec@SKILLS@D2Game@@YIHPAUSGAMEDATA@@PAUD2UnitStrc@@IH@Z	sourcemap	sourcemap SkillNec.cpp.map
@@ -11438,25 +11438,25 @@ start	end	name	tu	symbol	method	detail
 00601bc0	00601be4	TSLink<>::NextLink	Source/D2CMP/Src/stpl_CELLIST	?NextLink@?$TSLink@UCELLIST@@@@QAEPAV1@H@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00601bf0	00601c22	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_00601bf0	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_00601bf0@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00601c30	00601c54	NextLink_Unreferenced	Source/D2CMP/Src/stpl_CELLIST	?NextLink_Unreferenced@@YIPAV?$TSLink@UCELLIST@@@@PAV1@HH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
-00601c60	00601c70	Unreferenced_00601c60	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601c60@@YIPAUCELLIST@@PAV?$TSLink@UCELLIST@@@@@Z	name	name Unreferenced_00601c60
+00601c60	00601c70	Unreferenced_00601c60	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601c60@@YIPAUCELLIST@@PAV?$TSLink@UCELLIST@@@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00601c70	00601ca2	TSLink<>::LINKEDLIST_UnlinkSelf_Unref_00601c70	Source/D2CMP/Src/stpl_CELLIST	?LINKEDLIST_UnlinkSelf_Unref_00601c70@?$TSLink@UCELLIST@@@@SIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00601cb0	00601cc0	TSExportTableSync<>::IsForWriting	Source/D2CMP/Src/stpl_CELLIST	?IsForWriting@?$TSExportTableSync@UCELLIST@@PAUHCELLIST__@@PAUHLOCKEDCELLIST__@@VCCritSect@@$0A@@@QAEHH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00601cc0	00601cd3	UCELLIST::TSGrowableArray<>::OperatorIndex	Source/D2CMP/Src/stpl_CELLIST	?OperatorIndex@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEPAV?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@I@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-00601ce0	00601cf0	Unreferenced_00601ce0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601ce0@@YIPAUCELLIST@@PAV?$TSLink@UCELLIST@@@@@Z	name	name Unreferenced_00601ce0
+00601ce0	00601cf0	Unreferenced_00601ce0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601ce0@@YIPAUCELLIST@@PAV?$TSLink@UCELLIST@@@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00601cf0	00601cf3	UCELLIST::TSGrowableArray<>::Unreferenced_00601cf0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601cf0@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEPAV1@XZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00601d00	00601d0d	TSHashTable<>::ComputeSlot	Source/D2CMP/Src/stpl_CELLIST	?ComputeSlot@?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@QAEII@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-00601d10	00601d16	Unreferenced_00601d10	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601d10@@YAHXZ	name	name Unreferenced_00601d10
+00601d10	00601d16	Unreferenced_00601d10	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601d10@@YAHXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00601d20	00601d2e	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_00601d20	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_00601d20@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
 00601d30	00601d54	NextLink_Unreferenced2	Source/D2CMP/Src/stpl_CELLIST	?NextLink_Unreferenced2@@YIPAV?$TSLink@UCELLIST@@@@PAV1@HH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00601d60	00601d92	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_00601d60	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_00601d60@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
-00601da0	00601da4	Unreferenced_00601da0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601da0@@YIPAEPAEH@Z	name	name Unreferenced_00601da0
+00601da0	00601da4	Unreferenced_00601da0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601da0@@YIPAEPAEH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00601db0	00601dbe	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_00601db0	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_00601db0@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
 00601dc0	00601dc9	D2Game::GAME::Server::QSERVER_HasActiveTaskQueue_Unref_00601dc0	Source/D2Game/Game/Server	?QSERVER_HasActiveTaskQueue_Unref_00601dc0@Server@GAME@D2Game@@YIHPAE@Z	sourcemap	sourcemap Server.cpp.map
 00601dd0	00601dd4	D2Game::GAME::Server::QSERVER_GetTaskQueuePointer_Unref_00601dd0	Source/D2Game/Game/Server	?QSERVER_GetTaskQueuePointer_Unref_00601dd0@Server@GAME@D2Game@@YIPAXPAE@Z	sourcemap	sourcemap Server.cpp.map
-00601de0	00601de4	Unreferenced_00601de0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601de0@@YIPAEPAEH@Z	name	name Unreferenced_00601de0
-00601df0	00601dfb	Unreferenced_00601df0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601df0@@YIHPAUStormLinkedListStrc@@@Z	name	name Unreferenced_00601df0
+00601de0	00601de4	Unreferenced_00601de0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601de0@@YIPAEPAEH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
+00601df0	00601dfb	Unreferenced_00601df0	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601df0@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00601e00	00601e0d	Storm::Source::SBig::TSBaseArray_UcAlt_Constructor_Unref_00601e00	Source/Storm/Source/SBig	?TSBaseArray_UcAlt_Constructor_Unref_00601e00@SBig@Source@Storm@@YIPAUBigBuffer@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
-00601e10	00601e1b	Unreferenced_00601e10	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601e10@@YIHPAUStormLinkedListStrc@@@Z	name	name Unreferenced_00601e10
+00601e10	00601e1b	Unreferenced_00601e10	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00601e10@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00601e20	00601e59	UCELLIST::TSGrowableArray<>::CalcChunkSize	Source/D2CMP/Src/stpl_CELLIST	?CalcChunkSize@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEII@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/stpl_CELLIST)
 00601e60	00601e7f	D2CMP::SRC::CelCmp::CELCMP_RoundUpToMultiple	Source/D2CMP/Src/CelCmp	?CELCMP_RoundUpToMultiple@CelCmp@SRC@D2CMP@@YGIII@Z	sourcemap	sourcemap CelCmp.cpp.map
 00601e80	00601e98	TSExplicitList<>::Assign	Source/D2CMP/Src/stpl_CELLIST	?Assign@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@QAEXPAV1@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/stpl_CELLIST)
@@ -11473,9 +11473,9 @@ start	end	name	tu	symbol	method	detail
 006020c0	006020d0	Storm::Source::SEVT::Unreferenced_006020c0	Source/Storm/Source/SEVT	?Unreferenced_006020c0@SEVT@Source@Storm@@YIIPAH@Z	sourcemap	sourcemap SEVT.cpp.map
 006020d0	00602102	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_006020d0	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_006020d0@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 00602110	00602129	TSExplicitList<>::Link	Source/D2CMP/Src/stpl_CELLIST	?Link@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@QAEPAV?$TSLink@UCELLIST@@@@PAUCELLIST@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-00602130	00602140	Unreferenced_00602130	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602130@@YIPAIPAI@Z	name	name Unreferenced_00602130
+00602130	00602140	Unreferenced_00602130	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602130@@YIPAIPAI@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00602140	00602172	TSExplicitList<>::LINKEDLIST_UnlinkSelf_Unref_00602140	Source/D2CMP/Src/stpl_CELLIST	?LINKEDLIST_UnlinkSelf_Unref_00602140@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@SIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-00602180	00602190	Unreferenced_00602180	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602180@@YIPAIPAI@Z	name	name Unreferenced_00602180
+00602180	00602190	Unreferenced_00602180	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602180@@YIPAIPAI@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00602190	006021d2	TSList<>::UnlinkNode	Source/D2CMP/Src/stpl_TCELENTRY	?UnlinkNode@?$TSList@UTCELENTRY@@V?$TSGetLink@UTCELENTRY@@@@@@QAEXPAUTCELENTRY@@@Z	sourcemap	sourcemap stpl_TCELENTRY.cpp.map (bare name)
 006021e0	00602259	TSHashTable<>::Unlink	Source/D2CMP/Src/stpl_CELLIST	?Unlink@?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@QAEXPAUCELLIST@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/stpl_CELLIST)
 00602260	0060227c	TSExplicitList<>::RawNext	Source/D2CMP/Src/stpl_CELLIST	?RawNext@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@QAEPAUCELLIST@@PAU2@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
@@ -11489,7 +11489,7 @@ start	end	name	tu	symbol	method	detail
 006023b0	006023d7	TSExplicitList<>::CopyConstructor	Source/D2CMP/Src/stpl_CELLIST	?CopyConstructor@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@QAEPAV1@PAV1@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/stpl_CELLIST)
 006023e0	006023f8	TSList<>::RawNext	Source/D2CMP/Src/stpl_TCELENTRY	?RawNext@?$TSList@UTCELENTRY@@V?$TSGetLink@UTCELENTRY@@@@@@QAEPAUTCELENTRY@@PAU2@@Z	sourcemap	sourcemap stpl_TCELENTRY.cpp.map (bare name)
 00602400	00602417	TSExportTableSync<>::SyncLeaveLock	Source/D2CMP/Src/stpl_CELLIST	?SyncLeaveLock@?$TSExportTableSync@UCELLIST@@PAUHCELLIST__@@PAUHLOCKEDCELLIST__@@VCCritSect@@$0A@@@QAEXH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-00602420	00602430	Unreferenced_00602420	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602420@@YIPAIPAI@Z	name	name Unreferenced_00602420
+00602420	00602430	Unreferenced_00602420	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602420@@YIPAIPAI@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00602430	0060249a	TSHashObject<>::Destructor	Source/D2CMP/Src/stpl_CELLIST	?Destructor@?$TSHashObject@UCELLIST@@VHASHKEY_NONE@@@@QAEXXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/stpl_CELLIST)
 006024a0	006024d2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_006024a0	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_006024a0@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 006024e0	0060258b	TSExplicitList<>::LinkNode	Source/D2CMP/Src/stpl_CELLIST	?LinkNode@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@QAEXPAUCELLIST@@I0@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/stpl_CELLIST)
@@ -11499,7 +11499,7 @@ start	end	name	tu	symbol	method	detail
 00602640	00602682	TSExplicitList<>::UnlinkAll	Source/D2CMP/Src/stpl_CELLIST	?UnlinkAll@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/stpl_CELLIST)
 00602690	006026d2	UCELLIST::TSExplicitList<>::UnlinkAll	Source/D2CMP/Src/stpl_CELLIST	?UnlinkAll@?$TSExplicitList@V?$TSHashObjectChunk@UCELLIST@@VHASHKEY_NONE@@@@$0BA@@@QAEXXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/stpl_CELLIST)
 006026e0	00602705	TSExplicitList<>::ChangeLinkOffset	Source/D2CMP/Src/stpl_CELLIST	?ChangeLinkOffset@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@QAEXH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-00602710	00602730	Unreferenced_00602710	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602710@@YIPAUStormLinkedListStrc@@PAU1@@Z	name	name Unreferenced_00602710
+00602710	00602730	Unreferenced_00602710	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602710@@YIPAUStormLinkedListStrc@@PAU1@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00602730	00602750	TSExplicitList<>::Unreferenced_00602730	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602730@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@SIPAUStormLinkedListStrc@@PAU2@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00602750	00602760	TSExplicitList<>::Unreferenced_00602750	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00602750@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@SIPAIPAI@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00602760	00602792	TSExplicitList<>::LINKEDLIST_UnlinkSelf_Unref_00602760	Source/D2CMP/Src/stpl_CELLIST	?LINKEDLIST_UnlinkSelf_Unref_00602760@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@SIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
@@ -11531,20 +11531,20 @@ start	end	name	tu	symbol	method	detail
 00603060	006030e0	UCELLIST::TSGrowableArray<>::Destructor	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Destructor@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEXXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
 006030e0	00603135	TSHashTable<>::Ptr	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Ptr@?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@QAEPAUCELLIST@@IPAVHASHKEY_NONE@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
 00603140	006031d9	TSGrowableArray<>::Destructor	Source/D2CMP/Src/stpl_CELLIST	?Destructor@?$TSGrowableArray@UCELLIST@@@@QAEXXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/stpl_CELLIST)
-006031e0	006031f0	Unreferenced_006031e0	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_006031e0@@YIPAV?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@PAV1@@Z	name	name Unreferenced_006031e0
+006031e0	006031f0	Unreferenced_006031e0	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_006031e0@@YIPAV?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@PAV1@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 006031f0	00603236	UCELLIST::TSGrowableArray<>::Reserve	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Reserve@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEXIH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
 00603240	00603245	Destructor_UnwindThunk	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Destructor_UnwindThunk@@YIXPAV?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@H@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00603250	00603264	TSExportTableSimple<>::Ptr	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Ptr@?$TSExportTableSimple@UCELLIST@@PAUHCELLIST__@@$0A@@@QAEPAUCELLIST@@I@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
 00603270	00603275	UCELLIST::TSGrowableArray<>::Destructor_UnwindThunk_Unref_00603270	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Destructor_UnwindThunk_Unref_00603270@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEXXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00603280	006032b9	TSExportTableSimple<>::GenerateUniqueHandle	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?GenerateUniqueHandle@?$TSExportTableSimple@UCELLIST@@PAUHCELLIST__@@$0A@@@QAEIXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-006032c0	006032fb	Unreferenced_006032c0	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_006032c0@@YIXPAV?$TSHashObjectChunk@UCELLIST@@VHASHKEY_NONE@@@@@Z	name	name Unreferenced_006032c0
+006032c0	006032fb	Unreferenced_006032c0	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_006032c0@@YIXPAV?$TSHashObjectChunk@UCELLIST@@VHASHKEY_NONE@@@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00603300	006033f7	UCELLIST::TSGrowableArray<>::SetCount	Source/D2CMP/Src/stpl_CELLIST	?SetCount@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEXI@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00603400	00603452	TSExportTableSync<>::Lock	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Lock@?$TSExportTableSync@UCELLIST@@PAUHCELLIST__@@PAUHLOCKEDCELLIST__@@VCCritSect@@$0A@@@QAEPAUCELLIST@@IPAHH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00603460	006034f2	TSHashTable<>::~TSHashTable<>	Source/D2CMP/Src/CelCmp/stpl_CELLIST	??1?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@UAE@XZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-00603500	0060350b	Unreferenced_00603500	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_00603500@@YIHPAUStormLinkedListStrc@@@Z	name	name Unreferenced_00603500
+00603500	0060350b	Unreferenced_00603500	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_00603500@@YIHPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00603510	00603521	D2Client::GAME::Game::TSIntrusiveList_Clear_Unreferenced_Unref_00603510	Source/D2Client/Game/Game	?TSIntrusiveList_Clear_Unreferenced_Unref_00603510@Game@GAME@D2Client@@YIXPAUStormLinkedListStrc@@@Z	sourcemap	sourcemap Game.cpp.map
-00603530	00603541	Unreferenced_00603530	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00603530@@YIPAIPAI@Z	name	name Unreferenced_00603530
-00603550	00603570	Unreferenced_00603550	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00603550@@YIPAUStormLinkedListStrc@@PAU1@@Z	name	name Unreferenced_00603550
+00603530	00603541	Unreferenced_00603530	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00603530@@YIPAIPAI@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
+00603550	00603570	Unreferenced_00603550	Source/D2CMP/Src/stpl_CELLIST	?Unreferenced_00603550@@YIPAUStormLinkedListStrc@@PAU1@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00603570	00603591	D2Client::GAME::Game::Unreferenced_00603570	Source/D2Client/Game/Game	?Unreferenced_00603570@Game@GAME@D2Client@@YIPAUCELLIST@@PAU4@@Z	sourcemap	sourcemap Game.cpp.map
 006035a0	00603602	TSExplicitList<>::NewNode	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?NewNode@?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@QAEPAUCELLIST@@III@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
 00603610	006036c7	TSHashTable<>::InternalNew	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?InternalNew@?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@UAEPAUCELLIST@@PAV?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@II@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
@@ -11578,11 +11578,11 @@ start	end	name	tu	symbol	method	detail
 00604150	006041b0	TSHashTableReuse<>::InternalDelete	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?InternalDelete@?$TSHashTableReuse@UCELLIST@@VHASHKEY_NONE@@$0A@@@UAEXPAUCELLIST@@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
 006041b0	00604341	TSGrowableArray<>::ReallocData	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?ReallocData@?$TSGrowableArray@UCELLIST@@@@QAEXI@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00604350	00604396	TSGrowableArray<>::Reserve	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Reserve@?$TSGrowableArray@UCELLIST@@@@QAEXIH@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
-006043a0	006043b0	Unreferenced_006043a0	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_006043a0@@YIPAV?$TSGrowableArray@UCELLIST@@@@PAV1@@Z	name	name Unreferenced_006043a0
+006043a0	006043b0	Unreferenced_006043a0	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_006043a0@@YIPAV?$TSGrowableArray@UCELLIST@@@@PAV1@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 006043b0	0060443a	TSGrowableArray<>::New	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?New@?$TSGrowableArray@UCELLIST@@@@QAEPAUCELLIST@@XZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
 00604440	00604457	TSGrowableArray<>::ReserveNoRound	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?ReserveNoRound@?$TSGrowableArray@UCELLIST@@@@QAEXI@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
 00604460	00604465	UCELLIST::TSGrowableArray<>::Destructor_UnwindThunk_Unref_00604460	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Destructor_UnwindThunk_Unref_00604460@?$TSGrowableArray@V?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@@@QAEXXZ	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
-00604470	00604486	Unreferenced_00604470	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_00604470@@YIPAV?$TSHashObjectChunk@UCELLIST@@VHASHKEY_NONE@@@@PAV1@@Z	name	name Unreferenced_00604470
+00604470	00604486	Unreferenced_00604470	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?Unreferenced_00604470@@YIPAV?$TSHashObjectChunk@UCELLIST@@VHASHKEY_NONE@@@@PAV1@@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map
 00604490	006044e7	UCELLIST::TSExplicitList<>::NewNode	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?NewNode@?$TSExplicitList@V?$TSHashObjectChunk@UCELLIST@@VHASHKEY_NONE@@@@$0BA@@@QAEPAV?$TSHashObjectChunk@UCELLIST@@VHASHKEY_NONE@@@@III@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
 006044f0	006045a7	TSHashTableReuse<>::InternalNew	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?InternalNew@?$TSHashTableReuse@UCELLIST@@VHASHKEY_NONE@@$0A@@@UAEPAUCELLIST@@PAV?$TSExplicitList@UCELLIST@@$0?CCCCCCCD@@@II@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (the copy the link keeps, Source/D2CMP/Src/CelCmp/stpl_CELLIST)
 006045b0	00604640	TSHashTable<>::MonitorFullness	Source/D2CMP/Src/CelCmp/stpl_CELLIST	?MonitorFullness@?$TSHashTable@UCELLIST@@VHASHKEY_NONE@@@@QAEHI@Z	sourcemap	sourcemap stpl_CELLIST.cpp.map (bare name)
@@ -11732,8 +11732,8 @@ start	end	name	tu	symbol	method	detail
 0060b160	0060b177	D2CMP::SRC::CelCmp::BITSTREAM_CopyState	Source/D2CMP/Src/CelCmp	?BITSTREAM_CopyState@CelCmp@SRC@D2CMP@@YIXPAUD2CodecBitStateStrc@@0@Z	sourcemap	sourcemap CelCmp.cpp.map
 0060b180	0060b193	D2CMP::SRC::CelCmp::BITSTREAM_GetByteOffset	Source/D2CMP/Src/CelCmp	?BITSTREAM_GetByteOffset@CelCmp@SRC@D2CMP@@YIPAEPAUD2CodecBitStateStrc@@@Z	sourcemap	sourcemap CelCmp.cpp.map
 0060b1a0	0060b1c5	D2CMP::SRC::CelCmp::BITSTREAM_AdvanceBits	Source/D2CMP/Src/CelCmp	?BITSTREAM_AdvanceBits@CelCmp@SRC@D2CMP@@YIXPAUD2CodecBitStateStrc@@HH@Z	sourcemap	sourcemap CelCmp.cpp.map
-0060b1d0	0060b1ec	D2CMP::SRC::CelCmp::BITSTREAM_AlignToByte_Unref_0060b1d0	Source/D2CMP/Src/CelCmp	?BITSTREAM_AlignToByte_Unref_0060b1d0@CelCmp@SRC@D2CMP@@YIXPAUD2CodecBitStateStrc@@@Z	name	name BITSTREAM_AlignToByte_Unref_0060b1d0
-0060b1f0	0060b1ff	D2CMP::SRC::CelCmp::BITSTREAM_GetBitPosition_Unref_0060b1f0	Source/D2CMP/Src/CelCmp	?BITSTREAM_GetBitPosition_Unref_0060b1f0@CelCmp@SRC@D2CMP@@YIHPAUD2CodecBitStateStrc@@@Z	name	name BITSTREAM_GetBitPosition_Unref_0060b1f0
+0060b1d0	0060b1ec	D2CMP::SRC::CelCmp::BITSTREAM_AlignToByte_Unref_0060b1d0	Source/D2CMP/Src/CelCmp	?BITSTREAM_AlignToByte_Unref_0060b1d0@CelCmp@SRC@D2CMP@@YIXPAUD2CodecBitStateStrc@@@Z	sourcemap	sourcemap CelCmp.cpp.map
+0060b1f0	0060b1ff	D2CMP::SRC::CelCmp::BITSTREAM_GetBitPosition_Unref_0060b1f0	Source/D2CMP/Src/CelCmp	?BITSTREAM_GetBitPosition_Unref_0060b1f0@CelCmp@SRC@D2CMP@@YIHPAUD2CodecBitStateStrc@@@Z	sourcemap	sourcemap CelCmp.cpp.map
 0060b200	0060b280	D2CMP::SRC::Codec::CODEC_ReadBits	Source/D2CMP/Src/Codec	?CODEC_ReadBits@Codec@SRC@D2CMP@@YAIPAUD2CodecBitStateStrc@@H@Z	sourcemap	sourcemap Codec.cpp.map
 0060b280	0060b2af	D2CMP::SRC::Codec::CODEC_ReadBitsWithTransparency	Source/D2CMP/Src/Codec	?CODEC_ReadBitsWithTransparency@Codec@SRC@D2CMP@@YGIIPAUD2CodecBitStateStrc@@HH@Z	sourcemap	sourcemap Codec.cpp.map
 0060b2b0	0060b473	D2CMP::SRC::Codec::CODEC_AdvanceFrameIterator	Source/D2CMP/Src/Codec	?CODEC_AdvanceFrameIterator@Codec@SRC@D2CMP@@YAHPAUD2CodecFrameBoundsStrc@@PAUD2CodecFrameIterStrc@@@Z	sourcemap	sourcemap Codec.cpp.map
@@ -11774,7 +11774,7 @@ start	end	name	tu	symbol	method	detail
 0060da80	0060db11	D2CMP::SRC::SubTile::SUBTILE_CompressWithColorKey	Source/D2CMP/Src/SubTile	?SUBTILE_CompressWithColorKey@SubTile@SRC@D2CMP@@YGXP6GEEEE@ZPAUD2GroundSubTileStrc@@1UtagPALETTEENTRY@@@Z	sourcemap	sourcemap SubTile.cpp.map
 0060db20	0060db59	D2CMP::SRC::SubTile::SUBTILE_RecompressExisting	Source/D2CMP/Src/SubTile	?SUBTILE_RecompressExisting@SubTile@SRC@D2CMP@@YIXPAUD2GroundSubTileStrc@@@Z	sourcemap	sourcemap SubTile.cpp.map
 0060db60	0060dc25	D2CMP::SRC::SubTile::CELCMP_CompressAllFramesWithColorKey	Source/D2CMP/Src/SubTile	?CELCMP_CompressAllFramesWithColorKey@SubTile@SRC@D2CMP@@YIXPAUD2TileLibraryEntryStrc@@0IPAE@Z	sourcemap	sourcemap SubTile.cpp.map
-0060dc30	0060dc64	D2CMP::SRC::SubTile::Unreferenced_0060dc30	Source/D2CMP/Src/SubTile	?Unreferenced_0060dc30@SubTile@SRC@D2CMP@@YIXPAUD2GroundSubTileStrc@@P6GXI@Z@Z	name	name Unreferenced_0060dc30
+0060dc30	0060dc64	D2CMP::SRC::SubTile::Unreferenced_0060dc30	Source/D2CMP/Src/SubTile	?Unreferenced_0060dc30@SubTile@SRC@D2CMP@@YIXPAUD2GroundSubTileStrc@@P6GXI@Z@Z	sourcemap	sourcemap SubTile.cpp.map
 0060dc70	0060dc88	Constructor_Unreferenced	Source/D2Common/stpl_HASHKEY_STRI	?Constructor_Unreferenced@@YIPAVHASHKEY_STRI@@PAV1@HPAD@Z	sourcemap	sourcemap stpl_HASHKEY_STRI.cpp.map
 0060dc90	0060dca9	HASHKEY_STRI::Destructor_Unref_0060dc90	Source/D2Common/stpl_HASHKEY_STRI	?Destructor_Unref_0060dc90@HASHKEY_STRI@@QAEXXZ	sourcemap	sourcemap stpl_HASHKEY_STRI.cpp.map
 0060dcb0	0060dce2	Assign_Unreferenced	Source/D2Common/stpl_HASHKEY_STRI	?Assign_Unreferenced@@YIPAVHASHKEY_STRI@@PAV1@H0@Z	sourcemap	sourcemap stpl_HASHKEY_STRI.cpp.map
@@ -11795,13 +11795,13 @@ start	end	name	tu	symbol	method	detail
 0060dff0	0060e0a8	D2Common::Chat::Ignorelist::IGNORELIST_ParsePattern	Source/D2Common/Chat/Ignorelist_ParsePattern	?IGNORELIST_ParsePattern@Ignorelist@Chat@D2Common@@YIHPAVIgnoreList@@HPAD1H@Z	sourcemap	sourcemap Ignorelist_ParsePattern.cpp.map
 0060e0b0	0060e0b4	D2Game::GAME::Server::Unreferenced_0060e0b0	Source/D2Game/Game/Server	?Unreferenced_0060e0b0@Server@GAME@D2Game@@YIPAXPAE@Z	sourcemap	sourcemap Server.cpp.map
 0060e0c0	0060e0c9	D2Game::GAME::Server::QSERVER_HasActiveTaskQueue_Unref_0060e0c0	Source/D2Game/Game/Server	?QSERVER_HasActiveTaskQueue_Unref_0060e0c0@Server@GAME@D2Game@@YIHPAE@Z	sourcemap	sourcemap Server.cpp.map
-0060e0d0	0060e0d6	Unreferenced_0060e0d0	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e0d0@@YIHXZ	name	name Unreferenced_0060e0d0
+0060e0d0	0060e0d6	Unreferenced_0060e0d0	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e0d0@@YIHXZ	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
 0060e0e0	0060e0f3	UStringEntryNode::TSGrowableArray<>::OperatorIndex	Source/D2Common/Chat/stpl_StringEntryNode	?OperatorIndex@?$TSGrowableArray@V?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@@QAEPAV?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@I@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
-0060e100	0060e106	Unreferenced_0060e100	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e100@@YIHXZ	name	name Unreferenced_0060e100
+0060e100	0060e106	Unreferenced_0060e100	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e100@@YIHXZ	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
 0060e110	0060e123	UMappingEntryNode::TSGrowableArray<>::OperatorIndex	Source/D2Common/Chat/stpl_MappingEntryNode	?OperatorIndex@?$TSGrowableArray@V?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@@@QAEPAV?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@I@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e130	0060e162	HASHKEY_STRI::Assign	Source/D2Common/Chat/stpl_HASHKEY_STRI	?Assign@HASHKEY_STRI@@QAEPAV1@PAV1@@Z	sourcemap	sourcemap stpl_HASHKEY_STRI.cpp.map
 0060e170	0060e194	TSLink<>::NextLink	Source/D2Common/Chat/stpl_StringEntryNode	?NextLink@?$TSLink@UStringEntryNode@@@@QAEPAV1@H@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
-0060e1a0	0060e1b0	Unreferenced_0060e1a0	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e1a0@@YIPAUStringEntryNode@@PAV?$TSLink@UStringEntryNode@@@@@Z	name	name Unreferenced_0060e1a0
+0060e1a0	0060e1b0	Unreferenced_0060e1a0	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e1a0@@YIPAUStringEntryNode@@PAV?$TSLink@UStringEntryNode@@@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
 0060e1b0	0060e1be	TSLink<>::Constructor	Source/D2Common/Chat/Ignorelist	?Constructor@?$TSLink@UStringEntryNode@@@@QAEXXZ	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060e1c0	0060e1e4	TSLink<>::NextLink	Source/D2Common/Chat/stpl_MappingEntryNode	?NextLink@?$TSLink@UMappingEntryNode@@@@QAEPAV1@H@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e1f0	0060e1fd	TSHashTable<>::ComputeSlot	Source/D2Common/Chat/stpl_StringEntryNode	?ComputeSlot@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEII@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
@@ -11809,17 +11809,17 @@ start	end	name	tu	symbol	method	detail
 0060e210	0060e21d	TSHashTable<>::ComputeSlot	Source/D2Common/Chat/stpl_MappingEntryNode	?ComputeSlot@?$TSHashTable@UMappingEntryNode@@VHASHKEY_STRI@@@@QAEII@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e220	0060e22d	Storm::Source::SBig::TSBaseArray_UcAlt_Constructor_Unref_0060e220	Source/Storm/Source/SBig	?TSBaseArray_UcAlt_Constructor_Unref_0060e220@SBig@Source@Storm@@YIPAUBigBuffer@@PAU4@@Z	sourcemap	sourcemap SBig.cpp.map
 0060e230	0060e234	D2Game::GAME::Server::QSERVER_GetTaskQueuePointer_Unref_0060e230	Source/D2Game/Game/Server	?QSERVER_GetTaskQueuePointer_Unref_0060e230@Server@GAME@D2Game@@YIPAXPAE@Z	sourcemap	sourcemap Server.cpp.map
-0060e240	0060e250	Unreferenced_0060e240	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e240@@YIPAUStringEntryNode@@PAV?$TSLink@UStringEntryNode@@@@@Z	name	name Unreferenced_0060e240
+0060e240	0060e250	Unreferenced_0060e240	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e240@@YIPAUStringEntryNode@@PAV?$TSLink@UStringEntryNode@@@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
 0060e250	0060e254	D2Game::GAME::Server::Unreferenced_0060e250	Source/D2Game/Game/Server	?Unreferenced_0060e250@Server@GAME@D2Game@@YIIPAX@Z	sourcemap	sourcemap Server.cpp.map
-0060e260	0060e26b	Unreferenced_0060e260	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e260@@YIHPAV?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@Z	name	name Unreferenced_0060e260
-0060e270	0060e27b	Unreferenced_0060e270	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e270@@YIHPAV?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@Z	name	name Unreferenced_0060e270
-0060e280	0060e284	Unreferenced_0060e280	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e280@@YIPAEPAEH@Z	name	name Unreferenced_0060e280
+0060e260	0060e26b	Unreferenced_0060e260	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e260@@YIHPAV?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
+0060e270	0060e27b	Unreferenced_0060e270	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e270@@YIHPAV?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
+0060e280	0060e284	Unreferenced_0060e280	Source/D2Common/Chat/stpl_StringEntryNode	?Unreferenced_0060e280@@YIPAEPAEH@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
 0060e290	0060e29e	D2Common::Drlg::DrlgGrid::ResetGrid_Unref_0060e290	Source/D2Common/Drlg/DrlgGrid	?ResetGrid_Unref_0060e290@DrlgGrid@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@@Z	sourcemap	sourcemap DrlgGrid.cpp.map
 0060e2a0	0060e2d9	UStringEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Chat/Ignorelist	?CalcChunkSize@?$TSGrowableArray@V?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@@QAEII@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060e2e0	0060e2ff	UStringEntryNode::TSGrowableArray<>::RoundToMultiple	Source/D2Common/Drlg/stpl_StringEntryNode	?RoundToMultiple@?$TSGrowableArray@V?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@@@SGIII@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
 0060e300	0060e339	UMappingEntryNode::TSGrowableArray<>::CalcChunkSize	Source/D2Common/Chat/Ignorelist	?CalcChunkSize@?$TSGrowableArray@V?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@@@QAEII@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060e340	0060e35f	UMappingEntryNode::TSGrowableArray<>::RoundToMultiple	Source/D2Common/Drlg/stpl_MappingEntryNode	?RoundToMultiple@?$TSGrowableArray@V?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@@@SGIII@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
-0060e360	0060e364	Unreferenced_0060e360	Source/D2Common/Drlg/stpl_MappingEntryNode	?Unreferenced_0060e360@@YIPAEPAEH@Z	name	name Unreferenced_0060e360
+0060e360	0060e364	Unreferenced_0060e360	Source/D2Common/Drlg/stpl_MappingEntryNode	?Unreferenced_0060e360@@YIPAEPAEH@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map
 0060e370	0060e388	TSExplicitList<>::Assign	Source/D2Common/Drlg/stpl_StringEntryNode	?Assign@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEXPAV1@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
 0060e390	0060e3a8	TSExplicitList<>::Assign	Source/D2Common/Drlg/stpl_MappingEntryNode	?Assign@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEXPAV1@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e3b0	0060e3e2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_0060e3b0	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_0060e3b0@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
@@ -11839,14 +11839,14 @@ start	end	name	tu	symbol	method	detail
 0060e630	0060e649	TSExplicitList<>::Link	Source/D2Common/Drlg/stpl_MappingEntryNode	?Link@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEPAV?$TSLink@UMappingEntryNode@@@@PAUMappingEntryNode@@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e650	0060e687	TSExplicitList<>::Next	Source/D2Common/Drlg/stpl_StringEntryNode	?Next@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEPAUStringEntryNode@@PAU2@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Drlg/stpl_StringEntryNode)
 0060e690	0060e6c2	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_0060e690	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_0060e690@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
-0060e6d0	0060e6e0	Unreferenced_0060e6d0	Source/D2Common/Drlg/stpl_StringEntryNode	?Unreferenced_0060e6d0@@YIPAUStringEntryNode@@PAV?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@@Z	name	name Unreferenced_0060e6d0
+0060e6d0	0060e6e0	Unreferenced_0060e6d0	Source/D2Common/Drlg/stpl_StringEntryNode	?Unreferenced_0060e6d0@@YIPAUStringEntryNode@@PAV?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
 0060e6e0	0060e759	TSHashTable<>::Unlink	Source/D2Common/Drlg/stpl_StringEntryNode	?Unlink@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEXPAUStringEntryNode@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
 0060e760	0060e792	Storm::Source::SEVT::LINKEDLIST_UnlinkSelf_Unref_0060e760	Source/Storm/Source/SEVT	?LINKEDLIST_UnlinkSelf_Unref_0060e760@SEVT@Source@Storm@@YIXPAUStormLinkStrc@@@Z	sourcemap	sourcemap SEVT.cpp.map
 0060e7a0	0060e7bf	TSHashTable<>::Delete	Source/D2Common/Drlg/stpl_StringEntryNode	?Delete@?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@QAEXPAUStringEntryNode@@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (bare name)
 0060e7c0	0060e7f7	TSExplicitList<>::Next	Source/D2Common/Drlg/stpl_MappingEntryNode	?Next@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEPAUMappingEntryNode@@PAU2@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Drlg/stpl_MappingEntryNode)
-0060e800	0060e820	Unreferenced_0060e800	Source/D2Common/Drlg/stpl_MappingEntryNode	?Unreferenced_0060e800@@YIPAUStormLinkedListStrc@@PAU1@@Z	name	name Unreferenced_0060e800
+0060e800	0060e820	Unreferenced_0060e800	Source/D2Common/Drlg/stpl_MappingEntryNode	?Unreferenced_0060e800@@YIPAUStormLinkedListStrc@@PAU1@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map
 0060e820	0060e862	TSExplicitList<>::UnlinkAll	Source/D2Common/Chat/Ignorelist	?UnlinkAll@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEXXZ	sourcemap	sourcemap stpl_StringEntryNode.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
-0060e870	0060e890	Unreferenced_0060e870	Source/D2Common/Drlg/stpl_StringEntryNode	?Unreferenced_0060e870@@YIPAUStormLinkedListStrc@@PAU1@@Z	name	name Unreferenced_0060e870
+0060e870	0060e890	Unreferenced_0060e870	Source/D2Common/Drlg/stpl_StringEntryNode	?Unreferenced_0060e870@@YIPAUStormLinkedListStrc@@PAU1@@Z	sourcemap	sourcemap stpl_StringEntryNode.cpp.map
 0060e890	0060e93b	TSExplicitList<>::LinkNode	Source/D2Common/Drlg/stpl_MappingEntryNode	?LinkNode@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEXPAUMappingEntryNode@@I0@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e940	0060e95c	TSExplicitList<>::RawNext	Source/D2Common/Drlg/stpl_MappingEntryNode	?RawNext@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEPAUMappingEntryNode@@PAU2@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
 0060e960	0060e9a8	TSExplicitList<>::UnlinkNode	Source/D2Common/Drlg/stpl_MappingEntryNode	?UnlinkNode@?$TSExplicitList@UMappingEntryNode@@$0?CCCCCCCD@@@QAEXPAUMappingEntryNode@@@Z	sourcemap	sourcemap stpl_MappingEntryNode.cpp.map (bare name)
@@ -11907,8 +11907,8 @@ start	end	name	tu	symbol	method	detail
 0060fc40	0060fd4a	IgnoreList::CheckAccountNameIgnored	Source/D2Common/Chat/Ignorelist	?CheckAccountNameIgnored@IgnoreList@@UAEHPAD@Z	sourcemap	sourcemap Ignorelist.cpp.map (bare name)
 0060fd50	0060fd8b	D2Common::Chat::Ignorelist::IgnoreList::CheckCharNameIgnored	Source/D2Common/Chat/Ignorelist	?CheckCharNameIgnored@IgnoreList@Ignorelist@Chat@D2Common@@YIHPAV1@HPAD@Z	sourcemap	sourcemap Ignorelist.cpp.map
 0060fd90	0060fe22	TSHashTable<>::~TSHashTable<>	Source/D2Common/Chat/Ignorelist	??1?$TSHashTable@UStringEntryNode@@VHASHKEY_STRI@@@@UAE@XZ	sourcemap	sourcemap Ignorelist.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
-0060fe30	0060fe39	Unreferenced_0060fe30	Source/D2Common/Chat/Ignorelist	?Unreferenced_0060fe30@@YIPAVHASHKEY_STRI@@PAV1@H@Z	name	name Unreferenced_0060fe30
-0060fe40	0060fe49	Unreferenced_0060fe40	Source/D2Common/Chat/Ignorelist	?Unreferenced_0060fe40@@YIPAVHASHKEY_STRI@@PAV1@H@Z	name	name Unreferenced_0060fe40
+0060fe30	0060fe39	Unreferenced_0060fe30	Source/D2Common/Chat/Ignorelist	?Unreferenced_0060fe30@@YIPAVHASHKEY_STRI@@PAV1@H@Z	sourcemap	sourcemap Ignorelist.cpp.map
+0060fe40	0060fe49	Unreferenced_0060fe40	Source/D2Common/Chat/Ignorelist	?Unreferenced_0060fe40@@YIPAVHASHKEY_STRI@@PAV1@H@Z	sourcemap	sourcemap Ignorelist.cpp.map
 0060fe50	0060fe64	TSHashObject<>::Constructor	Source/D2Common/Chat/Ignorelist	?Constructor@?$TSHashObject@UStringEntryNode@@VHASHKEY_STRI@@@@QAEPAV1@XZ	sourcemap	sourcemap Ignorelist.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
 0060fe70	0060fe84	D2Common::Chat::Ignorelist::StringEntryNode::Constructor	Source/D2Common/Chat/Ignorelist/StringEntryNode	?Constructor@StringEntryNode@Ignorelist@Chat@D2Common@@YIPAU1@PAU1@H@Z	sourcemap	sourcemap StringEntryNode.cpp.map
 0060fe90	0060fee5	TSExplicitList<>::NewNode	Source/D2Common/Chat/Ignorelist	?NewNode@?$TSExplicitList@UStringEntryNode@@$0?CCCCCCCD@@@QAEPAUStringEntryNode@@III@Z	sourcemap	sourcemap Ignorelist.cpp.map (the copy the link keeps, Source/D2Common/Chat/Ignorelist)
@@ -11961,7 +11961,7 @@ start	end	name	tu	symbol	method	detail
 00611650	0061165e	D2Common::Logging::ProfCore::Unreferenced_00611650	Source/D2Common/Logging/ProfCore	?Unreferenced_00611650@ProfCore@Logging@D2Common@@YAHXZ	sourcemap	sourcemap ProfCore.cpp.map
 00611660	006116a6	D2Common::Logging::ProfCore::PROFCORE_AccumulateTime	Source/D2Common/Logging/ProfCore	?PROFCORE_AccumulateTime@ProfCore@Logging@D2Common@@YIXHT_LARGE_INTEGER@@@Z	sourcemap	sourcemap ProfCore.cpp.map
 006116b0	0061172a	D2Common::Logging::ProfCore::D2ProfileDump	Source/D2Common/Logging/ProfCore	?D2ProfileDump@ProfCore@Logging@D2Common@@YGXXZ	sourcemap	sourcemap ProfCore.cpp.map
-00611730	00611753	D2Common::Logging::ProfCore::Unreferenced_00611730	Source/D2Common/Logging/ProfCore	?Unreferenced_00611730@ProfCore@Logging@D2Common@@YGXXZ	name	name Unreferenced_00611730
+00611730	00611753	D2Common::Logging::ProfCore::Unreferenced_00611730	Source/D2Common/Logging/ProfCore	?Unreferenced_00611730@ProfCore@Logging@D2Common@@YGXXZ	sourcemap	sourcemap ProfCore.cpp.map
 00611760	006117ab	D2Common::DATATBLS::DataTbls::DATATBLS_NormalizeCodeTo4Chars	Source/D2Common/DataTbls/DataTbls	?DATATBLS_NormalizeCodeTo4Chars@DataTbls@DATATBLS@D2Common@@YAXPAD0@Z	sourcemap	sourcemap DataTbls.cpp.map
 006117b0	006117cf	D2Common::DATATBLS::DataTbls::DATATBLS_LookupStringId	Source/D2Common/DataTbls/DataTbls	?DATATBLS_LookupStringId@DataTbls@DATATBLS@D2Common@@YIHPAD@Z	sourcemap	sourcemap DataTbls.cpp.map
 006117d0	006117f1	D2Common::DATATBLS::DataTbls::DATATBLS_GetCompCodeByIndex	Source/D2Common/DataTbls/DataTbls	?DATATBLS_GetCompCodeByIndex@DataTbls@DATATBLS@D2Common@@YGIH@Z	sourcemap	sourcemap DataTbls.cpp.map
@@ -12168,7 +12168,7 @@ start	end	name	tu	symbol	method	detail
 0061c3b0	0061c44c	D2Common::Environment::DRLGENV_SetNextTimeRate	Source/D2Common/Environment	?DRLGENV_SetNextTimeRate@Environment@D2Common@@YGXPAUD2DrlgActStrc@@PAUD2RoomStrc@@@Z	sourcemap	sourcemap Environment.cpp.map (bare name)
 0061c450	0061c4c1	D2Common::Environment::DRLGENV_TaintedSunBegin	Source/D2Common/Environment	?DRLGENV_TaintedSunBegin@Environment@D2Common@@YGXPAUD2DrlgActStrc@@@Z	sourcemap	sourcemap Environment.cpp.map (bare name)
 0061c4d0	0061c52c	D2Common::Environment::DRLGENV_TaintedSunEnd	Source/D2Common/Environment	?DRLGENV_TaintedSunEnd@Environment@D2Common@@YGXPAUD2DrlgActStrc@@@Z	sourcemap	sourcemap Environment.cpp.map (bare name)
-0061c530	0061c53c	D2Common::DATATBLS::LvlTbls::Unreferenced_0061c530	Source/D2Common/DataTbls/LvlTbls	?Unreferenced_0061c530@LvlTbls@DATATBLS@D2Common@@YAHXZ	name	name Unreferenced_0061c530
+0061c530	0061c53c	D2Common::DATATBLS::LvlTbls::Unreferenced_0061c530	Source/D2Common/DataTbls/LvlTbls	?Unreferenced_0061c530@LvlTbls@DATATBLS@D2Common@@YAHXZ	sourcemap	sourcemap LvlTbls.cpp.map
 0061c540	0061db6e	D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_levels	Source/D2Common/DataTbls/LvlTbls	?TXT_AllocTxt_levels@LvlTbls@DATATBLS@D2Common@@YIXPAUD2PoolManagerStrc@@@Z	sourcemap	sourcemap LvlTbls.cpp.map
 0061db70	0061db9e	D2Common::DATATBLS::LvlTbls::TXT_Levels_GetLine	Source/D2Common/DataTbls/LvlTbls	?TXT_Levels_GetLine@LvlTbls@DATATBLS@D2Common@@YGPAUD2LevelsTxt@@I@Z	sourcemap	sourcemap LvlTbls.cpp.map
 0061dba0	0061dbd2	D2Common::DATATBLS::LvlTbls::LEVEL_CanHaveRain	Source/D2Common/DataTbls/LvlTbls	?LEVEL_CanHaveRain@LvlTbls@DATATBLS@D2Common@@YGEI@Z	sourcemap	sourcemap LvlTbls.cpp.map
@@ -12961,7 +12961,7 @@ start	end	name	tu	symbol	method	detail
 00642740	00642743	D2Common::Drlg::DRLG_ReturnZero	Source/D2Common/Drlg/Drlg	?DRLG_ReturnZero@Drlg@D2Common@@YIHI@Z	sourcemap	sourcemap Drlg.cpp.map (bare name)
 00642750	00642762	D2Common::Drlg::TXT_LevelDefs_GetLevelType	Source/D2Common/Drlg/Drlg	?TXT_LevelDefs_GetLevelType@Drlg@D2Common@@YGHI@Z	sourcemap	sourcemap Drlg.cpp.map (bare name)
 00642770	00642779	D2Common::Drlg::Unreferenced_00642770	Source/D2Common/Drlg/Drlg	?Unreferenced_00642770@Drlg@D2Common@@YIHI@Z	sourcemap	sourcemap Drlg.cpp.map (bare name)
-00642780	0064279b	D2Common::Drlg::Unreferenced_00642780	Source/D2Common/Drlg/Drlg	?Unreferenced_00642780@Drlg@D2Common@@YAXPAUD2DrlgStrc@@@Z	name	name Unreferenced_00642780
+00642780	0064279b	D2Common::Drlg::Unreferenced_00642780	Source/D2Common/Drlg/Drlg	?Unreferenced_00642780@Drlg@D2Common@@YAXPAUD2DrlgStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 006427a0	006427e4	D2Common::Drlg::GetRoomByCoordsByLevel	Source/D2Common/Drlg/Drlg	?GetRoomByCoordsByLevel@Drlg@D2Common@@YIHPAUD2DrlgStrc@@HH@Z	sourcemap	sourcemap Drlg.cpp.map (bare name)
 006427f0	0064281e	D2Common::Drlg::GetActNoFromLevelNumber	Source/D2Common/Drlg/Drlg	?GetActNoFromLevelNumber@Drlg@D2Common@@YGEI@Z	sourcemap	sourcemap Drlg.cpp.map (bare name)
 00642820	00642835	D2Common::Drlg::TXT_LevelDefs_GetSaveMonsters	Source/D2Common/Drlg/Drlg	?TXT_LevelDefs_GetSaveMonsters@Drlg@D2Common@@YGHI@Z	sourcemap	sourcemap Drlg.cpp.map (bare name)
@@ -13549,7 +13549,7 @@ start	end	name	tu	symbol	method	detail
 0065c4d0	0065c556	D2Common::QuestRecord::ReadQuestRecordFromBuffer	Source/D2Common/QuestRecord/QuestRecord	?ReadQuestRecordFromBuffer@QuestRecord@D2Common@@YGXPAUD2BitBufferStrc@@PADFH@Z	sourcemap	sourcemap QuestRecord.cpp.map (bare name)
 0065c560	0065c5a0	D2Common::QuestRecord::CopyQuestBitBuffer	Source/D2Common/QuestRecord/QuestRecord	?CopyQuestBitBuffer@QuestRecord@D2Common@@YGXPAUD2BitBufferStrc@@PAEFI@Z	sourcemap	sourcemap QuestRecord.cpp.map (bare name)
 0065c5a0	0065c5c1	D2Common::QuestRecord::Unreferenced_0065c5a0	Source/D2Common/QuestRecord/QuestRecord	?Unreferenced_0065c5a0@QuestRecord@D2Common@@YIPAUD2PropertiesTxt@@H@Z	sourcemap	sourcemap QuestRecord.cpp.map
-0065c5d0	0065c5dc	D2Common::ITEMS::ItemMods::Unreferenced_0065c5d0	Source/D2Common/Items/ItemMods	?Unreferenced_0065c5d0@ItemMods@ITEMS@D2Common@@YAHXZ	name	name Unreferenced_0065c5d0
+0065c5d0	0065c5dc	D2Common::ITEMS::ItemMods::Unreferenced_0065c5d0	Source/D2Common/Items/ItemMods	?Unreferenced_0065c5d0@ItemMods@ITEMS@D2Common@@YAHXZ	sourcemap	sourcemap ItemMods.cpp.map
 0065c5e0	0065c61a	D2Common::ITEMS::ItemMods::ITEMMODS_RollPropertyValueInline	Source/D2Common/Items/ItemMods	?ITEMMODS_RollPropertyValueInline@ItemMods@ITEMS@D2Common@@YAHPAUD2UnitStrc@@HH@Z	exact	identical code, 28 insns
 0065c620	0065c65a	D2Common::ITEMMOD_RollRandomInRange	Source/D2Common/D2CommonRoot	?ITEMMOD_RollRandomInRange@D2Common@@YGHHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap D2CommonRoot.cpp.map
 0065c660	0065c691	D2Common::ITEMS::ItemMods::TXT_magixaffixes_GetModEntry	Source/D2Common/Items/ItemMods	?TXT_magixaffixes_GetModEntry@ItemMods@ITEMS@D2Common@@YAPAUD2MagixAffixModStrc@@PAUD2MagicAffixTxt@@I@Z	sourcemap	sourcemap ItemMods.cpp.map
@@ -14339,7 +14339,7 @@ start	end	name	tu	symbol	method	detail
 006b3800	006b389f	D2Direct3D::Renderer::RENDERER_D3D_ClearBackbuffer	Source/D2Direct3D/Renderer/Direct3D	?RENDERER_D3D_ClearBackbuffer@Renderer@D2Direct3D@@YGXXZ	sourcemap	sourcemap Direct3D.cpp.map (bare name)
 006b38a0	006b39ab	D2Direct3D::Renderer::RENDERER_D3D_CopySurfacePixels	Source/D2Direct3D/Renderer/Direct3D	?RENDERER_D3D_CopySurfacePixels@Renderer@D2Direct3D@@YIXPAUIDirectDrawSurface7@@0H@Z	sourcemap	sourcemap Direct3D.cpp.map (bare name)
 006b39b0	006b3fc4	D2Direct3D::Renderer::RENDERER_DIRECT3D_ErrorLog	Source/D2Direct3D/Renderer/Direct3D	?RENDERER_DIRECT3D_ErrorLog@Renderer@D2Direct3D@@YIXPADK@Z	sourcemap	sourcemap Direct3D.cpp.map (bare name)
-006b3fd0	006b42eb	D2Direct3D::Renderer::RENDERER_D3D_EnumDisplayModeCallback	Source/D2Direct3D/Renderer/Direct3D	?RENDERER_D3D_EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAHPAUD2D3DDeviceSlotStrc@@@Z	sourcemap	sourcemap Direct3D.cpp.map (bare name)
+006b3fd0	006b42eb	D2Direct3D::Renderer::RENDERER_D3D_EnumDisplayModeCallback	Source/D2Direct3D/Renderer/Direct3D	?RENDERER_D3D_EnumDisplayModeCallback@Renderer@D2Direct3D@@YGJPAUDDSURFACEDESC2@@PAUD2D3DDeviceSlotStrc@@@Z	sourcemap	sourcemap Direct3D.cpp.map (bare name)
 006b42f0	006b4c86	D2Direct3D::Renderer::Direct3DCallBack	Source/D2Direct3D/Renderer/Direct3D	?Direct3DCallBack@Renderer@D2Direct3D@@YGHPAU_GUID@@PAD1PAX@Z	sourcemap	sourcemap Direct3D.cpp.map (bare name)
 006b4c90	006b4e76	D2Direct3D::Renderer::BootDirect3d	Source/D2Direct3D/Renderer/Direct3D	?BootDirect3d@Renderer@D2Direct3D@@YGHPAUHINSTANCE__@@@Z	sourcemap	sourcemap Direct3D.cpp.map (bare name)
 006b4e80	006b4fc6	D2Direct3D::Renderer::Initialize	Source/D2Direct3D/Renderer/Direct3D	?Initialize@Renderer@D2Direct3D@@YIHPAUHINSTANCE__@@@Z	sourcemap	sourcemap Direct3D.cpp.map (bare name)
@@ -14520,7 +14520,7 @@ start	end	name	tu	symbol	method	detail
 006bd330	006bd37b	Fog::Src::Excel::FOG_GetRecordField	Source/Fog/Src/Excel/Excel	?FOG_GetRecordField@Excel@Src@Fog@@YIPADPAUD2TxtLinkNodeStrc@@H@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bd380	006bd3c0	Fog::Src::Excel::FOG_ParseIntField	Source/Fog/Src/Excel/Excel	?FOG_ParseIntField@Excel@Src@Fog@@YGPADPAUD2TxtLinkStrc@@HH@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bd3c0	006bd484	Fog::Src::Excel::GetLinkNodeIndex	Source/Fog/Src/Excel/Excel	?GetLinkNodeIndex@Excel@Src@Fog@@YGHPAUD2TxtLinkStrc@@PADI@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
-006bd490	006bd4f3	Fog::Src::Excel::FOG_ValidateBytePtr	Source/Fog/Src/Excel/Excel	?FOG_ValidateBytePtr@Excel@Src@Fog@@YIXPAE0@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
+006bd490	006bd4f3	Fog::Src::Excel::FOG_ValidateBytePtr	Source/Fog/Src/Excel/Excel	?FOG_ValidateBytePtr@Excel@Src@Fog@@YIXPAPAUD2TxtLinkNodeStrc@@PAU4@@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bd500	006bd593	Fog::Src::Excel::FOG_ParseStringField	Source/Fog/Src/Excel/Excel	?FOG_ParseStringField@Excel@Src@Fog@@YGHPAUD2TxtLinkStrc@@PAD@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bd5a0	006bd63a	Fog::Src::Excel::FOG_ParseTxtLink	Source/Fog/Src/Excel/Excel	?FOG_ParseTxtLink@Excel@Src@Fog@@YIHPAUD2TxtLinkStrc@@PAD@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
 006bd640	006bd77d	Fog::Src::Excel::STRUCT_CreateBinFieldExcelAndFillData	Source/Fog/Src/Excel/Excel	?STRUCT_CreateBinFieldExcelAndFillData@Excel@Src@Fog@@YGPAUD2BinFieldExcelStrc@@PADI@Z	sourcemap	sourcemap Excel.cpp.map (bare name)
@@ -14766,7 +14766,7 @@ start	end	name	tu	symbol	method	detail
 006c8110	006c8183	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_FindNearestPaletteIndex	Source/D2Gdi/Renderer/Windowed	?RENDERER_WINDOWED_FindNearestPaletteIndex@Windowed@Renderer@D2Gdi@@YIEHHH@Z	sourcemap	sourcemap Windowed.cpp.map
 006c8190	006c8193	D2Gdi::Renderer::Windowed::GetRendererStatistics	Source/D2Gdi/Renderer/Windowed	?GetRendererStatistics@Windowed@Renderer@D2Gdi@@YIPAHXZ	sourcemap	sourcemap Windowed.cpp.map
 006c81a0	006c81dc	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetPalette	Source/D2Gdi/Renderer/Windowed	?RENDERER_WINDOWED_GetPalette@Windowed@Renderer@D2Gdi@@YIXPAPAUHPALETTE__@@PAPAUtagRGBQUAD@@@Z	sourcemap	sourcemap Windowed.cpp.map
-006c81e0	006c823d	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetFramebufferInfo	Source/D2Gdi/Renderer/Windowed	?RENDERER_WINDOWED_GetFramebufferInfo@Windowed@Renderer@D2Gdi@@YIXPAI00@Z	sourcemap	sourcemap Windowed.cpp.map
+006c81e0	006c823d	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetFramebufferInfo	Source/D2Gdi/Renderer/Windowed	?RENDERER_WINDOWED_GetFramebufferInfo@Windowed@Renderer@D2Gdi@@YIXPAPAEPAI1@Z	sourcemap	sourcemap Windowed.cpp.map
 006c8240	006c8246	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetInitFunctionsStrc	Source/D2Gdi/Renderer/Windowed	?RENDERER_WINDOWED_GetInitFunctionsStrc@Windowed@Renderer@D2Gdi@@YGPAUHBITMAP__@@XZ	sourcemap	sourcemap Windowed.cpp.map
 006c8250	006c82c8	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_GetPalettePointer	Source/D2Gdi/Src/gdiSprite	?RENDERER_WINDOWED_GetPalettePointer@Windowed@Renderer@D2Gdi@@YIPAEHPAI@Z	sourcemap	sourcemap gdiSprite.cpp.map
 006c82d0	006c8301	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_UpdateScaleFactor	Source/D2Gdi/Src/gdiSprite	?RENDERER_WINDOWED_UpdateScaleFactor@Windowed@Renderer@D2Gdi@@YIXH@Z	sourcemap	sourcemap gdiSprite.cpp.map

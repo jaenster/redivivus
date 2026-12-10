@@ -743,6 +743,17 @@
       ]
     },
     {
+      "name": "Unreferenced_0049e250",
+      "address": "0049e250",
+      "lines": [
+        {
+          "line": 2960,
+          "address": "0049e250"
+        }
+      ],
+      "namespace": "D2Client::UI::Text"
+    },
+    {
       "name": "TEXT_ConvertCharToWideWithLanguage",
       "address": "0049e280",
       "lines": [

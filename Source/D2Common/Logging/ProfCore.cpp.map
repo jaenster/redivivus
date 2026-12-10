@@ -109,6 +109,17 @@
       "dh": "fc2a7c61"
     },
     {
+      "name": "Unreferenced_00611730",
+      "address": "00611730",
+      "lines": [
+        {
+          "line": 2655,
+          "address": "00611730"
+        }
+      ],
+      "namespace": "D2Common::Logging::ProfCore"
+    },
+    {
       "name": "TXT_FreeParsedTC_Thunk",
       "address": "00654ef0",
       "lines": [

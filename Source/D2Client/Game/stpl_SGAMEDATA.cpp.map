@@ -29,6 +29,17 @@
       ]
     },
     {
+      "name": "Unreferenced_0044ddc0",
+      "address": "0044ddc0",
+      "lines": [
+        {
+          "line": 27,
+          "address": "0044ddc0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "LINKEDLIST_UnlinkSelf_Unref_0044ddd0",
       "address": "0044ddd0",
       "lines": [
@@ -79,6 +90,17 @@
       ]
     },
     {
+      "name": "Unreferenced_0044de30",
+      "address": "0044de30",
+      "lines": [
+        {
+          "line": 53,
+          "address": "0044de30"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "Unreferenced_0044de40",
       "address": "0044de40",
       "lines": [
@@ -122,6 +144,50 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_0044ded0",
+      "address": "0044ded0",
+      "lines": [
+        {
+          "line": 78,
+          "address": "0044ded0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_0044def0",
+      "address": "0044def0",
+      "lines": [
+        {
+          "line": 82,
+          "address": "0044def0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_0044df00",
+      "address": "0044df00",
+      "lines": [
+        {
+          "line": 88,
+          "address": "0044df00"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_0044df20",
+      "address": "0044df20",
+      "lines": [
+        {
+          "line": 95,
+          "address": "0044df20"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "CalcChunkSize",
@@ -556,6 +622,17 @@
       ]
     },
     {
+      "name": "Unreferenced_0044f9b0",
+      "address": "0044f9b0",
+      "lines": [
+        {
+          "line": 240,
+          "address": "0044f9b0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "Unreferenced_0044f9d0",
       "address": "0044f9d0",
       "lines": [
@@ -676,6 +753,17 @@
         "intptr_t"
       ],
       "dh": "4d47f8c4"
+    },
+    {
+      "name": "Unreferenced_0044fb10",
+      "address": "0044fb10",
+      "lines": [
+        {
+          "line": 289,
+          "address": "0044fb10"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "Constructor",
@@ -836,6 +924,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00450ec0",
+      "address": "00450ec0",
+      "lines": [
+        {
+          "line": 388,
+          "address": "00450ec0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "New",
       "address": "00450ed0",
       "lines": [
@@ -901,6 +1000,17 @@
         "TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>"
       ],
       "dh": "1063c1da"
+    },
+    {
+      "name": "Unreferenced_00450f80",
+      "address": "00450f80",
+      "lines": [
+        {
+          "line": 434,
+          "address": "00450f80"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "NewNode",

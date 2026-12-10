@@ -230,6 +230,17 @@
       ]
     },
     {
+      "name": "Unreferenced_006031e0",
+      "address": "006031e0",
+      "lines": [
+        {
+          "line": 151,
+          "address": "006031e0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "Reserve",
       "address": "006031f0",
       "lines": [
@@ -346,6 +357,17 @@
       "dh": "54f5aba7"
     },
     {
+      "name": "Unreferenced_006032c0",
+      "address": "006032c0",
+      "lines": [
+        {
+          "line": 217,
+          "address": "006032c0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "Lock",
       "address": "00603400",
       "lines": [
@@ -402,6 +424,17 @@
         "pfnEHHandlerRoutine"
       ],
       "dh": "3ae18c40"
+    },
+    {
+      "name": "Unreferenced_00603500",
+      "address": "00603500",
+      "lines": [
+        {
+          "line": 251,
+          "address": "00603500"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "NewNode",
@@ -781,6 +814,17 @@
       ]
     },
     {
+      "name": "Unreferenced_006043a0",
+      "address": "006043a0",
+      "lines": [
+        {
+          "line": 418,
+          "address": "006043a0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "New",
       "address": "006043b0",
       "lines": [
@@ -846,6 +890,17 @@
         "TSGrowableArray<TSExplicitList<CELLIST, -572662307>>"
       ],
       "dh": "567130ca"
+    },
+    {
+      "name": "Unreferenced_00604470",
+      "address": "00604470",
+      "lines": [
+        {
+          "line": 468,
+          "address": "00604470"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "NewNode",

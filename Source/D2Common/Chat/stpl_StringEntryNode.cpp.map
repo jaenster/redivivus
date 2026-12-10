@@ -4,6 +4,17 @@
   "file": "Source/D2Common/Chat/stpl_StringEntryNode.cpp",
   "functions": [
     {
+      "name": "Unreferenced_0060e0d0",
+      "address": "0060e0d0",
+      "lines": [
+        {
+          "line": 18,
+          "address": "0060e0d0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "OperatorIndex",
       "address": "0060e0e0",
       "lines": [
@@ -30,6 +41,17 @@
       ]
     },
     {
+      "name": "Unreferenced_0060e100",
+      "address": "0060e100",
+      "lines": [
+        {
+          "line": 22,
+          "address": "0060e100"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "NextLink",
       "address": "0060e170",
       "lines": [
@@ -53,6 +75,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_0060e1a0",
+      "address": "0060e1a0",
+      "lines": [
+        {
+          "line": 41,
+          "address": "0060e1a0"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "Constructor",
@@ -96,6 +129,50 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_0060e240",
+      "address": "0060e240",
+      "lines": [
+        {
+          "line": 55,
+          "address": "0060e240"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_0060e260",
+      "address": "0060e260",
+      "lines": [
+        {
+          "line": 61,
+          "address": "0060e260"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_0060e270",
+      "address": "0060e270",
+      "lines": [
+        {
+          "line": 68,
+          "address": "0060e270"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_0060e280",
+      "address": "0060e280",
+      "lines": [
+        {
+          "line": 77,
+          "address": "0060e280"
+        }
+      ],
+      "namespace": ""
     }
   ]
 }

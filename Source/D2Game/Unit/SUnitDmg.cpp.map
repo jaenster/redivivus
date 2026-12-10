@@ -1829,6 +1829,17 @@
       ]
     },
     {
+      "name": "Unreferenced_0057d700",
+      "address": "0057d700",
+      "lines": [
+        {
+          "line": 2357,
+          "address": "0057d700"
+        }
+      ],
+      "namespace": "D2Game::UNIT::SUnitDmg"
+    },
+    {
       "name": "DAMAGE_RollMinMaxDamageRange",
       "address": "0057d760",
       "lines": [

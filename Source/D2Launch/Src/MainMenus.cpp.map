@@ -6325,6 +6325,17 @@
       ]
     },
     {
+      "name": "Unreferenced_004379f0",
+      "address": "004379f0",
+      "lines": [
+        {
+          "line": 9636,
+          "address": "004379f0"
+        }
+      ],
+      "namespace": "D2Launch::MainMenus"
+    },
+    {
       "name": "LAUNCHER_PollBNConnectionPump",
       "address": "0043b890",
       "lines": [

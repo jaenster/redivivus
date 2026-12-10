@@ -4921,6 +4921,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00570680",
+      "address": "00570680",
+      "lines": [
+        {
+          "line": 4409,
+          "address": "00570680"
+        }
+      ],
+      "namespace": "D2Game::SKILLS::SkillsServer"
+    },
+    {
       "name": "SKILLS_CallD2UpdateStateWithOne",
       "address": "005c6cb0",
       "lines": [

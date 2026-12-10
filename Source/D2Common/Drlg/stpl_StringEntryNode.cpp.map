@@ -251,6 +251,17 @@
       ]
     },
     {
+      "name": "Unreferenced_0060e6d0",
+      "address": "0060e6d0",
+      "lines": [
+        {
+          "line": 118,
+          "address": "0060e6d0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "Unlink",
       "address": "0060e6e0",
       "lines": [
@@ -324,6 +335,17 @@
         "intptr_t"
       ],
       "dh": "a6a623c9"
+    },
+    {
+      "name": "Unreferenced_0060e870",
+      "address": "0060e870",
+      "lines": [
+        {
+          "line": 157,
+          "address": "0060e870"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "CopyConstructor",

@@ -235,6 +235,17 @@
       "dh": "a830af27"
     },
     {
+      "name": "Unreferenced_005347a0",
+      "address": "005347a0",
+      "lines": [
+        {
+          "line": 120,
+          "address": "005347a0"
+        }
+      ],
+      "namespace": "D2Game"
+    },
+    {
       "name": "nullsub",
       "address": "005347b0",
       "lines": [

@@ -638,6 +638,17 @@
       ]
     },
     {
+      "name": "Unreferenced_004b9bb0",
+      "address": "004b9bb0",
+      "lines": [
+        {
+          "line": 700,
+          "address": "004b9bb0"
+        }
+      ],
+      "namespace": "D2Client::Sound"
+    },
+    {
       "name": "SOUND_GetSoundChannel",
       "address": "004b9be0",
       "lines": [

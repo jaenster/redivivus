@@ -1918,6 +1918,17 @@
           "Stack[0x8]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_00568d10",
+      "address": "00568d10",
+      "lines": [
+        {
+          "line": 2477,
+          "address": "00568d10"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerTrade"
     }
   ]
 }

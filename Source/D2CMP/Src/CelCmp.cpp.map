@@ -1448,6 +1448,28 @@
       ]
     },
     {
+      "name": "BITSTREAM_AlignToByte_Unref_0060b1d0",
+      "address": "0060b1d0",
+      "lines": [
+        {
+          "line": 2635,
+          "address": "0060b1d0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp"
+    },
+    {
+      "name": "BITSTREAM_GetBitPosition_Unref_0060b1f0",
+      "address": "0060b1f0",
+      "lines": [
+        {
+          "line": 2642,
+          "address": "0060b1f0"
+        }
+      ],
+      "namespace": "D2CMP::SRC::CelCmp"
+    },
+    {
       "name": "GFX_InitGlobalCriticalSection",
       "address": "0060cd30",
       "lines": [

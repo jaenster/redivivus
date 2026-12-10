@@ -4,6 +4,17 @@
   "file": "Source/D2Client/UI/SpellSel.cpp",
   "functions": [
     {
+      "name": "Unreferenced_004a8a20",
+      "address": "004a8a20",
+      "lines": [
+        {
+          "line": 128,
+          "address": "004a8a20"
+        }
+      ],
+      "namespace": "D2Client::UI::SpellSel"
+    },
+    {
       "name": "SPELLSEL_Initialize",
       "address": "004a8a30",
       "lines": [

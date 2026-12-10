@@ -1218,6 +1218,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00532d90",
+      "address": "00532d90",
+      "lines": [
+        {
+          "line": 1321,
+          "address": "00532d90"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerSave"
+    },
+    {
       "name": "_oldSaveGameLoadingPart5",
       "address": "00532da0",
       "lines": [

@@ -308,6 +308,17 @@
       ]
     },
     {
+      "name": "Unreferenced_0045bbc0",
+      "address": "0045bbc0",
+      "lines": [
+        {
+          "line": 136,
+          "address": "0045bbc0"
+        }
+      ],
+      "namespace": "D2Client::Archive"
+    },
+    {
       "name": "ARCHIVE_LinkNode",
       "address": "0045bbe0",
       "lines": [

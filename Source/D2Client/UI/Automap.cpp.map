@@ -395,6 +395,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00457830",
+      "address": "00457830",
+      "lines": [
+        {
+          "line": 512,
+          "address": "00457830"
+        }
+      ],
+      "namespace": "D2Client::UI::Automap"
+    },
+    {
       "name": "AUTOMAP_RotateCellRight",
       "address": "00457860",
       "lines": [

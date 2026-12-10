@@ -4,6 +4,17 @@
   "file": "Source/D2Client/Skills/Skills.cpp",
   "functions": [
     {
+      "name": "Unreferenced_004c51d0",
+      "address": "004c51d0",
+      "lines": [
+        {
+          "line": 480,
+          "address": "004c51d0"
+        }
+      ],
+      "namespace": "D2Client::SKILLS::Skills"
+    },
+    {
       "name": "GetPositionNextToPlayerDirection",
       "address": "004c51e0",
       "lines": [
@@ -2169,6 +2180,17 @@
           "Stack[0x14]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_004c7c80",
+      "address": "004c7c80",
+      "lines": [
+        {
+          "line": 2416,
+          "address": "004c7c80"
+        }
+      ],
+      "namespace": "D2Client::SKILLS::Skills"
     }
   ]
 }

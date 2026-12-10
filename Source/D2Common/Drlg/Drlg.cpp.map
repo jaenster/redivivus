@@ -543,6 +543,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00642780",
+      "address": "00642780",
+      "lines": [
+        {
+          "line": 726,
+          "address": "00642780"
+        }
+      ],
+      "namespace": "D2Common::Drlg"
+    },
+    {
       "name": "GetRoomByCoordsByLevel",
       "address": "006427a0",
       "lines": [

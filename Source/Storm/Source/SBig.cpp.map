@@ -4,6 +4,39 @@
   "file": "Source/Storm/Source/SBig.cpp",
   "functions": [
     {
+      "name": "Unreferenced_00420e60",
+      "address": "00420e60",
+      "lines": [
+        {
+          "line": 238,
+          "address": "00420e60"
+        }
+      ],
+      "namespace": "Storm::Source::SBig"
+    },
+    {
+      "name": "Unreferenced_00420e70",
+      "address": "00420e70",
+      "lines": [
+        {
+          "line": 242,
+          "address": "00420e70"
+        }
+      ],
+      "namespace": "Storm::Source::SBig"
+    },
+    {
+      "name": "Unreferenced_00420e80",
+      "address": "00420e80",
+      "lines": [
+        {
+          "line": 247,
+          "address": "00420e80"
+        }
+      ],
+      "namespace": "Storm::Source::SBig"
+    },
+    {
       "name": "SBIG_Accumulator_AddWithCarry",
       "address": "00420eb0",
       "lines": [

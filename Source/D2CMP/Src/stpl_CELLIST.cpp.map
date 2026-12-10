@@ -87,6 +87,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00601c60",
+      "address": "00601c60",
+      "lines": [
+        {
+          "line": 49,
+          "address": "00601c60"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "LINKEDLIST_UnlinkSelf_Unref_00601c70",
       "address": "00601c70",
       "lines": [
@@ -162,6 +173,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00601ce0",
+      "address": "00601ce0",
+      "lines": [
+        {
+          "line": 77,
+          "address": "00601ce0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "Unreferenced_00601cf0",
       "address": "00601cf0",
       "lines": [
@@ -205,6 +227,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00601d10",
+      "address": "00601d10",
+      "lines": [
+        {
+          "line": 90,
+          "address": "00601d10"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "NextLink_Unreferenced2",
       "address": "00601d30",
       "lines": [
@@ -232,6 +265,50 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_00601da0",
+      "address": "00601da0",
+      "lines": [
+        {
+          "line": 109,
+          "address": "00601da0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_00601de0",
+      "address": "00601de0",
+      "lines": [
+        {
+          "line": 113,
+          "address": "00601de0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_00601df0",
+      "address": "00601df0",
+      "lines": [
+        {
+          "line": 119,
+          "address": "00601df0"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_00601e10",
+      "address": "00601e10",
+      "lines": [
+        {
+          "line": 126,
+          "address": "00601e10"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "CalcChunkSize",
@@ -335,6 +412,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00602130",
+      "address": "00602130",
+      "lines": [
+        {
+          "line": 178,
+          "address": "00602130"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "LINKEDLIST_UnlinkSelf_Unref_00602140",
       "address": "00602140",
       "lines": [
@@ -357,6 +445,17 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_00602180",
+      "address": "00602180",
+      "lines": [
+        {
+          "line": 200,
+          "address": "00602180"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "Unlink",
@@ -602,6 +701,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00602420",
+      "address": "00602420",
+      "lines": [
+        {
+          "line": 293,
+          "address": "00602420"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "Destructor",
       "address": "00602430",
       "lines": [
@@ -805,6 +915,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_00602710",
+      "address": "00602710",
+      "lines": [
+        {
+          "line": 439,
+          "address": "00602710"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "Unreferenced_00602730",
@@ -1176,6 +1297,28 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_00603530",
+      "address": "00603530",
+      "lines": [
+        {
+          "line": 870,
+          "address": "00603530"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_00603550",
+      "address": "00603550",
+      "lines": [
+        {
+          "line": 877,
+          "address": "00603550"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "Clear",

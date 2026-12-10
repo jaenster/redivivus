@@ -1707,6 +1707,17 @@
       ]
     },
     {
+      "name": "Unreferenced_004bf990",
+      "address": "004bf990",
+      "lines": [
+        {
+          "line": 1057,
+          "address": "004bf990"
+        }
+      ],
+      "namespace": "D2Client"
+    },
+    {
       "name": "TEXT_EmptyCallback",
       "address": "004bf9b0",
       "lines": [

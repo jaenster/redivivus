@@ -4,6 +4,17 @@
   "file": "Source/D2Common/DataTbls/LvlTbls.cpp",
   "functions": [
     {
+      "name": "Unreferenced_0061c530",
+      "address": "0061c530",
+      "lines": [
+        {
+          "line": 94,
+          "address": "0061c530"
+        }
+      ],
+      "namespace": "D2Common::DATATBLS::LvlTbls"
+    },
+    {
       "name": "TXT_AllocTxt_levels",
       "address": "0061c540",
       "lines": [

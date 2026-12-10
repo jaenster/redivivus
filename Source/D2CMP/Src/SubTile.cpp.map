@@ -444,6 +444,17 @@
           "Stack[0x8]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_0060dc30",
+      "address": "0060dc30",
+      "lines": [
+        {
+          "line": 430,
+          "address": "0060dc30"
+        }
+      ],
+      "namespace": "D2CMP::SRC::SubTile"
     }
   ]
 }

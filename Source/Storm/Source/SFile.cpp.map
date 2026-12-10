@@ -3182,6 +3182,17 @@
       ]
     },
     {
+      "name": "Unreferenced_00417ee0",
+      "address": "00417ee0",
+      "lines": [
+        {
+          "line": 2413,
+          "address": "00417ee0"
+        }
+      ],
+      "namespace": "Storm::Source::SFile"
+    },
+    {
       "name": "SFILE_GetFileBlockEntry",
       "address": "00417f10",
       "lines": [

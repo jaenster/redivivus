@@ -57,6 +57,17 @@
       ]
     },
     {
+      "name": "Unreferenced_0060e360",
+      "address": "0060e360",
+      "lines": [
+        {
+          "line": 23,
+          "address": "0060e360"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "Assign",
       "address": "0060e390",
       "lines": [
@@ -159,6 +170,17 @@
           "Stack[0x4]:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_0060e800",
+      "address": "0060e800",
+      "lines": [
+        {
+          "line": 53,
+          "address": "0060e800"
+        }
+      ],
+      "namespace": ""
     },
     {
       "name": "LinkNode",

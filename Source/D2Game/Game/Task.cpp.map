@@ -4,6 +4,17 @@
   "file": "Source/D2Game/Game/Task.cpp",
   "functions": [
     {
+      "name": "Unreferenced_005641d0",
+      "address": "005641d0",
+      "lines": [
+        {
+          "line": 48,
+          "address": "005641d0"
+        }
+      ],
+      "namespace": "D2Game::GAME::Task"
+    },
+    {
       "name": "LINKLIST_GetLast",
       "address": "005641f0",
       "lines": [
@@ -428,6 +439,17 @@
           "ECX:4"
         ]
       ]
+    },
+    {
+      "name": "Unreferenced_00564950",
+      "address": "00564950",
+      "lines": [
+        {
+          "line": 456,
+          "address": "00564950"
+        }
+      ],
+      "namespace": "D2Game::GAME::Task"
     },
     {
       "name": "TASK_AllocateTaskQueue",

@@ -1359,6 +1359,28 @@
       "dh": "a08e5238"
     },
     {
+      "name": "Unreferenced_0060fe30",
+      "address": "0060fe30",
+      "lines": [
+        {
+          "line": 794,
+          "address": "0060fe30"
+        }
+      ],
+      "namespace": ""
+    },
+    {
+      "name": "Unreferenced_0060fe40",
+      "address": "0060fe40",
+      "lines": [
+        {
+          "line": 799,
+          "address": "0060fe40"
+        }
+      ],
+      "namespace": ""
+    },
+    {
       "name": "NewNode",
       "address": "0060fe90",
       "lines": [
