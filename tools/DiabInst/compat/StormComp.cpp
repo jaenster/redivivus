@@ -1,11 +1,11 @@
 // Ours, not original: the compression calls of the installer's Mopaq-API (Mopaq2000/mpqimports.h),
-// forwarded to the tree's 1.14d Storm through tools/MoPaq2024/compat/storm114. SCompCompress goes
+// forwarded to the tree's 1.14d Storm through tools/compat/storm114. SCompCompress goes
 // straight to the 1.14d SComp, which implodes type 8 (SCOMP_TYPE_PKWARE) as the 1.00 one does.
 // implode is the PKWARE Data Compression Library the tree carries in Source/Storm/3rdparty/PKWARE.
 // Only the installer links this file; the uninstaller makes none of these calls.
 #include <stdint.h>
 #include "mpqimports.h"
-#include "tools/MoPaq2024/compat/storm114/Storm114.h"
+#include "tools/compat/storm114/Storm114.h"
 
 struct TCmpStruct;
 namespace Storm::_3rdparty::PKWARE::implode {

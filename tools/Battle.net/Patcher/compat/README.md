@@ -5,13 +5,13 @@ static Storm (BNUpdate's is built 2003-10-11, like the 1.10f Storm.dll). That St
 code and is not reconstructed. The patcher calls it through `storm.h`, and `Storm.cpp` forwards each call to the
 tree's own 1.14d Storm (`Source/Storm`):
 
-- most calls go through `tools/MoPaq2024/compat/storm114`;
+- most calls go through `tools/compat/storm114`;
 - the calls that layer does not expose (SReg, SStrHashHT, SStrChr, SStrCmp, SMemDestroy,
   SErrDisplayError) go through `storm114/Patcher114.cpp`.
 
 `Patcher114.cpp` is the only unit here that includes `Source/Storm` headers. Build it like the MoPaq
-`storm114` unit, with `MOPAQ_D2_FLAGS`, the D2 defines and the tree root on the include path. Link
-`$<LINK_GROUP:RESCAN,MoPaqCompat114,MoPaqStorm,MoPaqStormSupport>` the way `tools/DiabInst` does.
+`storm114` unit, with `TOOLS_D2_FLAGS`, the D2 defines and the tree root on the include path. Link
+`$<LINK_GROUP:RESCAN,ToolsStorm114,ToolsStorm,ToolsStormSupport>` the way `tools/DiabInst` does.
 
 ## Which calls the patcher makes
 

@@ -1,9 +1,9 @@
 # tools/DiabInst: Blizzard's installer engine, reconstructed from the Diablo II 1.00 retail build.
 # Built here: the installer INSTALL.EXE (Source/, Install.rc) and the uninstaller DIIUnin.exe
 # (Uninstall/, DIIUnin.rc). The uninstaller was linked from older revisions of the shared units, so
-# it keeps its own copies. Both link Storm, which is the tree's own 1.14d Storm through the MoPaq
-# tools' storm114 layer; the installer also links the 2000 Mopaq-API (Mopaq2000/). compat/ is ours, not
-# original (README.md).
+# it keeps its own copies. Both link Storm, which is the tree's own 1.14d Storm through the shared
+# storm114 layer (tools/compat); the installer also links the 2000 Mopaq-API (Mopaq2000/).
+# compat/ is ours, not original (README.md).
 #
 # Standalone:  cmake -S tools/DiabInst -B build-diabinst -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
 # From root:   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON
@@ -26,9 +26,9 @@ endif()
 if(NOT WIN32 OR MSVC)
     message(FATAL_ERROR "DiabInst targets Windows with mingw-w64. Configure with cmake/mingw-i686.cmake.")
 endif()
-# Storm (MoPaqStorm, MoPaqStormSupport) and its storm114 layer (MoPaqCompat114) come from tools/MoPaq2024.
-if(NOT TARGET MoPaqCompat114)
-    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../MoPaq2024" "${CMAKE_CURRENT_BINARY_DIR}/MoPaq" EXCLUDE_FROM_ALL)
+# Storm (ToolsStorm, ToolsStormSupport) and its storm114 layer (ToolsStorm114) come from tools/compat.
+if(NOT TARGET ToolsStorm114)
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../compat" "${CMAKE_CURRENT_BINARY_DIR}/compat" EXCLUDE_FROM_ALL)
 endif()
 
 set(DIABINST_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -44,7 +44,7 @@ target_include_directories(diiunin PRIVATE "${DIABINST_DIR}/Uninstall" "${DIABIN
 target_compile_options(diiunin PRIVATE
     "$<$<COMPILE_LANGUAGE:CXX>:-g;-Wall;-Wextra;-Werror;-fmacro-prefix-map=${DIABINST_DIR}/Uninstall/=>")
 target_link_libraries(diiunin PRIVATE
-    "$<LINK_GROUP:RESCAN,MoPaqCompat114,MoPaqStorm,MoPaqStormSupport>"
+    "$<LINK_GROUP:RESCAN,ToolsStorm114,ToolsStorm,ToolsStormSupport>"
     user32 gdi32 advapi32 shell32 winmm version ole32 comctl32 shlwapi)
 target_link_options(diiunin PRIVATE -static -static-libgcc -static-libstdc++)
 
@@ -87,7 +87,7 @@ target_compile_options(diabinst PRIVATE
     "$<$<COMPILE_LANGUAGE:CXX>:-g;-Wall;-Wextra;-Werror;-fmacro-prefix-map=${DIABINST_DIR}/Source/=>")
 target_link_libraries(diabinst PRIVATE
     DiabInstMopaq2000
-    "$<LINK_GROUP:RESCAN,MoPaqCompat114,MoPaqStorm,MoPaqStormSupport>"
+    "$<LINK_GROUP:RESCAN,ToolsStorm114,ToolsStorm,ToolsStormSupport>"
     DiabInstBink
     user32 gdi32 advapi32 shell32 winmm version ole32 comctl32 comdlg32 shlwapi)
 target_link_options(diabinst PRIVATE -static -static-libgcc -static-libstdc++)

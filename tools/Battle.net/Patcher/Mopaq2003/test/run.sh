@@ -9,8 +9,8 @@
 #   --patch        a patch archive (D2Patch_110.mpq, ...): its patch.lst lines with a locale field are
 #                  the members BNUpdate puts into Patch_D2.mpq, its members their data. The first
 #                  patch builds a fresh archive; each further one is applied to the result before it
-#   --mopaq-build  the build directory of tools/MoPaq2024 (libMoPaqCompat114.a, libMoPaqStorm.a,
-#                  libMoPaqStormSupport.a: the tree's 1.14d Storm and PKWARE implode), under the
+#   --mopaq-build  the build directory of tools/compat (libToolsStorm114.a, libToolsStorm.a,
+#                  libToolsStormSupport.a: the tree's 1.14d Storm and PKWARE implode), under the
 #                  patcher's compat (compat/Storm.cpp, compat/storm114), which is built here
 #   --mpqcat       an MPQ extractor taking <archive> <member> <outfile>
 #   --out          a directory for the stage and the results
@@ -63,7 +63,7 @@ done
 "$CXX" "${FLAGS[@]}" -I"$LIB" -I"$PATCHER" -c "$HERE/implode.cpp" -o "$ST/obj/implode.o"
 "$CXX" "${FLAGS[@]}" -I"$LIB" -I"$PATCHER" -c "$HERE/mopaq2003test.cpp" -o "$ST/obj/mopaq2003test.o"
 "$CXX" -o "$ST/mopaq2003test.exe" "$ST/obj/"*.o -Wl,--image-base,0x400000 -Wl,--section-start=.bnimg=0x401000 -Wl,-Ttext=0x448000 -Wl,--disable-dynamicbase -static -static-libgcc -static-libstdc++ \
-  -Wl,--start-group "$BUILD/libMoPaqCompat114.a" "$BUILD/libMoPaqStorm.a" "$BUILD/libMoPaqStormSupport.a" -Wl,--end-group \
+  -Wl,--start-group "$BUILD/libToolsStorm114.a" "$BUILD/libToolsStorm.a" "$BUILD/libToolsStormSupport.a" -Wl,--end-group \
   -lwinmm -lgdi32 -luser32 -ladvapi32 -lversion -lole32 -lcomctl32 -lshlwapi
 cp "$BN" "$ST/BNUpdate-2003.exe"
 

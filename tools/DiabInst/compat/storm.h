@@ -3,7 +3,7 @@
 //
 // DIIUnin.exe and INSTALL.EXE link a static Storm (DIIUnin 0x405890-0x407840; INSTALL 0x41e1a0-
 // 0x431b50). It is library code and is not reconstructed here; Storm.cpp forwards these calls to
-// the tree's own 1.14d Storm (Source/Storm) through tools/MoPaq2024/compat/storm114.
+// the tree's own 1.14d Storm (Source/Storm) through tools/compat/storm114.
 //
 // Some of the installer's calls have nothing to forward to: the tree has no SDraw, SVid or SRgn
 // and no SErrDestroy or SMsgDestroy. Storm.cpp supplies them as follows.

@@ -14,7 +14,7 @@ and the row below says so.
 
 |Part|What it is|
 |-|-|
-|`storm114/`|The only code that includes `Source/Storm` headers. It is built with the game's flags and exposes the 1.14d calls under neutral names (`namespace storm114`). It also runs Storm's C++ static initialisers (critical sections and list heads), which the game runs from `Redivivus/d2_static_init.cpp`.|
+|`../../compat/storm114/` (shared)|Not in this directory any more: `tools/compat` (its README). The only code that includes `Source/Storm` headers, built with the game's flags; it exposes the 1.14d calls under neutral names (`namespace storm114`), which the units below build the 2024 API on. The installer and the patcher use it too.|
 |`storm.h`, `Storm.cpp`, `SCmd.cpp`, `SFile.cpp`, `STPL.h`|The 2024 Storm API: SMem, SErr, SStr, SCmd, SComp, CRC, SFile, MD5 and the TSList templates.|
 |`Os.h`, `Os.cpp`|The 2024 OsClient file and path calls, written over Win32.|
 |`bc/`, `bc.cpp`, `StormStartup.h`|`bc`: wmain/`_bcMain`, BC_ASSERT/VALIDATE, path helpers, `bcFunction`, array and string helpers.|

@@ -1,9 +1,9 @@
-// Ours, not original: the 1.14d Storm calls the patcher needs that tools/MoPaq2024/compat/storm114 does
+// Ours, not original: the 1.14d Storm calls the patcher needs that tools/compat/storm114 does
 // not expose, under neutral names and neutral types.
 //
-// Like tools/MoPaq2024/compat/storm114, Patcher114.cpp is the only patcher unit that includes Source/Storm
+// Like tools/compat/storm114, Patcher114.cpp is the only patcher unit that includes Source/Storm
 // headers, and it is built with the game's flags. Everything else in compat sees this header and
-// tools/MoPaq2024/compat/storm114/Storm114.h only.
+// tools/compat/storm114/Storm114.h only.
 #pragma once
 #include <stdint.h>
 

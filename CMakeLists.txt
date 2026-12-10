@@ -855,6 +855,7 @@ endif()
 # The MPQ tools, Signature, the installer, the uninstaller, the patcher and the Mac installer's objects (REDIVIVUS_TOOLS).
 # Their own targets only; the game's are untouched.
 if(REDIVIVUS_TOOLS)
+    add_subdirectory(tools/compat)
     add_subdirectory(tools/MoPaq2024)
     add_subdirectory(tools/Signature)
     add_subdirectory(tools/DiabInst)

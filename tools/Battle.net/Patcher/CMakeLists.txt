@@ -1,8 +1,8 @@
 # tools/Battle.net/Patcher: Blizzard's Battle.net patcher, reconstructed from the 2003 builds that
 # Diablo II 1.10 to 1.14d ship. Built here: BNUpdate.exe (bnupdate/, common/, Mopaq2003/) and the
 # Prepatch stub that fronts every D2Patch_*.exe (prepatch) and LODPatch_*.exe (prepatch_lod), from
-# Prepatch/ and common/. All link Storm, which is the tree's own 1.14d Storm through the MoPaq tools'
-# storm114 layer and compat/.
+# Prepatch/ and common/. All link Storm, which is the tree's own 1.14d Storm through the shared
+# storm114 layer (tools/compat) and its own compat/.
 # compat/ is ours, not original (compat/README.md).
 #
 # Standalone:  cmake -S tools/Battle.net/Patcher -B build-patcher -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
@@ -25,10 +25,10 @@ endif()
 if(NOT DEFINED D2_ROOT)
     get_filename_component(D2_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
 endif()
-# Storm (MoPaqStorm, MoPaqStormSupport), its storm114 layer (MoPaqCompat114) and mopaq_d2_unit come
-# from tools/MoPaq2024.
-if(NOT TARGET MoPaqCompat114)
-    add_subdirectory("${D2_ROOT}/tools/MoPaq2024" "${CMAKE_CURRENT_BINARY_DIR}/MoPaq" EXCLUDE_FROM_ALL)
+# Storm (ToolsStorm, ToolsStormSupport), its storm114 layer (ToolsStorm114) and tools_d2_unit come
+# from tools/compat.
+if(NOT TARGET ToolsStorm114)
+    add_subdirectory("${D2_ROOT}/tools/compat" "${CMAKE_CURRENT_BINARY_DIR}/compat" EXCLUDE_FROM_ALL)
 endif()
 
 set(PATCHER_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -37,16 +37,16 @@ set(PATCHER_WARN -g -Wall -Wextra -Werror)
 # compat: the 2003 Storm API over the 1.14d Storm. storm114/Patcher114.cpp is the only unit that
 # sees Source/Storm headers, so it is built with the game's flags.
 add_library(PatcherCompat114 STATIC "${PATCHER_DIR}/compat/storm114/Patcher114.cpp")
-mopaq_d2_unit(PatcherCompat114)
-target_link_libraries(PatcherCompat114 PUBLIC MoPaqStorm MoPaqStormSupport)
+tools_d2_unit(PatcherCompat114)
+target_link_libraries(PatcherCompat114 PUBLIC ToolsStorm ToolsStormSupport)
 
 file(GLOB _patcher_compat CONFIGURE_DEPENDS LIST_DIRECTORIES false "${PATCHER_DIR}/compat/*.cpp")
 add_library(PatcherCompat STATIC ${_patcher_compat})
 target_compile_features(PatcherCompat PUBLIC cxx_std_17)
-target_include_directories(PatcherCompat PUBLIC "${PATCHER_DIR}/compat" PRIVATE "${PATCHER_DIR}" "${D2_ROOT}" "${D2_ROOT}/tools/MoPaq2024/compat")
+target_include_directories(PatcherCompat PUBLIC "${PATCHER_DIR}/compat" PRIVATE "${PATCHER_DIR}" "${D2_ROOT}")
 target_compile_options(PatcherCompat PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${PATCHER_WARN}>")
 target_link_libraries(PatcherCompat PUBLIC PatcherCompat114
-    "$<LINK_GROUP:RESCAN,MoPaqCompat114,MoPaqStorm,MoPaqStormSupport>")
+    "$<LINK_GROUP:RESCAN,ToolsStorm114,ToolsStorm,ToolsStormSupport>")
 
 # The Mopaq-API BNUpdate links statically (Mopaq2003/: MPQAPI.cpp, SIGN.CPP, ...).
 include("${PATCHER_DIR}/Mopaq2003/CMakeLists.txt")

@@ -3,7 +3,7 @@
 //
 // Both binaries link a static Storm (BNUpdate 0x4089f0-0x420a40, Prepatch 0x403240-0x41b680). It is
 // library code and is not reconstructed here; Storm.cpp forwards these calls to the tree's own 1.14d
-// Storm (Source/Storm) through tools/MoPaq2024/compat/storm114 and compat/storm114/Patcher114.
+// Storm (Source/Storm) through tools/compat/storm114 and compat/storm114/Patcher114.
 // README.md lists each function, what the 2003 one does and how it maps.
 //
 // Calling conventions are the 2003 library's. Everything is __stdcall except SStrPrintf (__cdecl) and

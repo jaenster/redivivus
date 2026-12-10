@@ -1,8 +1,9 @@
-// Ours, not original: the 2024 Storm/OsClient/bc API the MoPaq tools were written against, mapped
-// onto Redivivus's 1.14d Storm.
+// Ours, not original: the tree's 1.14d Storm (Source/Storm) under neutral names, shared by the
+// tools: the 2024 MoPaq compat (tools/MoPaq2024/compat), the installer (tools/DiabInst/compat) and the
+// patcher (tools/Battle.net/Patcher/compat).
 //
 // The one unit that includes Source/Storm headers. Each function forwards to the 1.14d Storm with
-// casts only; the 2024 semantics are built on top of these in the other compat units.
+// casts only; each tool's compat builds its own Storm revision's semantics on top of these.
 #include "Source/Storm/Storm.h"
 #include "Source/Storm/SCMD.h"
 #include "Source/Storm/Source/SCMD.h"

@@ -23,60 +23,24 @@ endif()
 # mocheck carries a resource script (the key SFileAuthenticateArchive reads).
 enable_language(RC)
 set(MOPAQ2024_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-set(MOPAQ2024_X64 OFF)
-if(CMAKE_SIZEOF_VOID_P EQUAL 8)
-    set(MOPAQ2024_X64 ON)
-endif()
 
-# Units that see Storm's 1.14d headers (Storm itself, its globals, and compat/storm114) compile with
-# the game build's flags. The tools' own units and the rest of compat/ compile without them.
-set(MOPAQ_D2_FLAGS -g -w -fms-extensions -fwrapv
-    "SHELL:-include ${D2_ROOT}/Source/D2Headers/d2_platform.h"
-    "SHELL:-include ${D2_ROOT}/Redivivus/d2_hand.h")
-if(MOPAQ2024_X64)
-    set(MOPAQ_D2_DEFS D2_OS_WIN=1 D2_TARGET_CLIENT=1 D2_ARCH_X64=1)
-    list(APPEND MOPAQ_D2_FLAGS -fpermissive)    # as the 64-bit game build (docs/building-x64.md)
-else()
-    set(MOPAQ_D2_DEFS D2_OS_WIN=1 D2_TARGET_CLIENT=1 D2_ARCH_X86=1)
+# Storm, the 1.14d one, and storm114/ (the neutral 1.14d calls the compat units below build on) are
+# the shared tools/compat.
+if(NOT TARGET ToolsStorm114)
+    add_subdirectory("${D2_ROOT}/tools/compat" "${CMAKE_CURRENT_BINARY_DIR}/compat" EXCLUDE_FROM_ALL)
 endif()
-function(mopaq_d2_unit t)
-    target_compile_features(${t} PRIVATE cxx_std_17)
-    target_include_directories(${t} PRIVATE "${D2_ROOT}")
-    target_compile_options(${t} PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${MOPAQ_D2_FLAGS}>")
-    target_compile_definitions(${t} PRIVATE ${MOPAQ_D2_DEFS})
-endfunction()
 
 # The tools' own units: the original was built with UNICODE (the W APIs are called by name, and the
 # PDB names mpqapi's static MoveFile as MoveFileW).
 set(MOPAQ2024_TOOL_DEFS UNICODE _UNICODE)
 set(MOPAQ2024_TOOL_FLAGS -g -w)
 
-# Storm, the 1.14d one. Its globals are in Source/globals (the game's d2_root) and its EH vector
-# iterators in Redivivus/d2_crt_impl.cpp, so those units come along.
-# Built here with the flags above even inside the root build, so the tools never depend on how the
-# game's module libraries are laid out.
-file(GLOB_RECURSE _storm CONFIGURE_DEPENDS LIST_DIRECTORIES false "${D2_ROOT}/Source/Storm/*.cpp")
-add_library(MoPaqStorm STATIC ${_storm})
-mopaq_d2_unit(MoPaqStorm)
-set(MOPAQ_STORM MoPaqStorm)
-add_library(MoPaqStormSupport STATIC
-    "${D2_ROOT}/Source/globals/Storm.cpp"
-    "${D2_ROOT}/Source/globals/globals.cpp"
-    "${D2_ROOT}/Redivivus/d2_crt_impl.cpp")
-mopaq_d2_unit(MoPaqStormSupport)
-
-# compat (ours). storm114/ is the only place that includes Source/Storm headers; it exposes the
-# 1.14d calls under neutral names to the rest of compat, which implements the 2024 API.
-file(GLOB _compat114 CONFIGURE_DEPENDS LIST_DIRECTORIES false "${MOPAQ2024_DIR}/compat/storm114/*.cpp")
-add_library(MoPaqCompat114 STATIC ${_compat114})
-mopaq_d2_unit(MoPaqCompat114)
-target_link_libraries(MoPaqCompat114 PUBLIC ${MOPAQ_STORM} MoPaqStormSupport)
-
+# compat (ours): the 2024 Storm/OsClient/bc API over tools/compat/storm114.
 file(GLOB _compat CONFIGURE_DEPENDS LIST_DIRECTORIES false "${MOPAQ2024_DIR}/compat/*.cpp")
 add_library(MoPaq2024Compat STATIC ${_compat} "${D2_ROOT}/3rdparty/blast/blast.c")
 target_compile_features(MoPaq2024Compat PUBLIC cxx_std_17)
 target_include_directories(MoPaq2024Compat PUBLIC "${MOPAQ2024_DIR}/compat")
-target_include_directories(MoPaq2024Compat PRIVATE "${D2_ROOT}/3rdparty/blast")
+target_include_directories(MoPaq2024Compat PRIVATE "${D2_ROOT}/3rdparty/blast" "${D2_ROOT}/tools/compat")
 target_compile_definitions(MoPaq2024Compat PUBLIC ${MOPAQ2024_TOOL_DEFS})
 # The release tools (mopaq.exe, ...) have BC_ASSERT compiled out; ON gives the assert-enabled shape of
 # mopaqae.exe and friends (compat/bc/debug.h).
@@ -88,7 +52,7 @@ target_compile_options(MoPaq2024Compat PRIVATE -g)
 # Storm's units and the support units reference each other and the Win32 libraries in both
 # directions; a link group keeps the order out of it.
 target_link_libraries(MoPaq2024Compat PUBLIC
-    "$<LINK_GROUP:RESCAN,MoPaqCompat114,${MOPAQ_STORM},MoPaqStormSupport>"
+    "$<LINK_GROUP:RESCAN,ToolsStorm114,ToolsStorm,ToolsStormSupport>"
     winmm gdi32 user32 advapi32 version ole32 comctl32 shlwapi)
 
 # Mopaq-API (Tools\MoPaq\h + src: MPQAPI.cpp encrypt.cpp sign.cpp WAV.cpp, plus md5c.cpp). MpqImpl.cpp

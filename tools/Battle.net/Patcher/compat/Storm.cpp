@@ -1,5 +1,5 @@
 // Ours, not original: the Storm calls of BNUpdate.exe and the Prepatch stub, forwarded to the tree's
-// 1.14d Storm through tools/MoPaq2024/compat/storm114 and compat/storm114/Patcher114 (the only units that
+// 1.14d Storm through tools/compat/storm114 and compat/storm114/Patcher114 (the only units that
 // include Source/Storm headers). Where the 1.14d function does what the 2003 one does, the call is
 // forwarded; the rest is written here from the 2003 code. README.md has the table.
 #include <stdarg.h>
@@ -8,7 +8,7 @@
 #include <string.h>
 #include "storm.h"
 #include "storm114/Patcher114.h"
-#include "tools/MoPaq2024/compat/storm114/Storm114.h"
+#include "tools/compat/storm114/Storm114.h"
 
 // --- Storm ---------------------------------------------------------------------------------------
 

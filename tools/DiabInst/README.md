@@ -107,7 +107,7 @@ In link order, which is address order in the 1.00 `INSTALL.EXE`. The range runs 
 |Library|In the original|Here|
 |-|-|-|
 |MSVC 6 CRT|statically linked|the mingw CRT|
-|Storm 1.00|statically linked (SErr, SMem, SFile, SStr, SMsg, SBmp, SEvt, SDraw, SVid, SComp, SRgn)|`compat/Storm.cpp` forwards to the tree's 1.14d Storm through `tools/MoPaq2024/compat/storm114`|
+|Storm 1.00|statically linked (SErr, SMem, SFile, SStr, SMsg, SBmp, SEvt, SDraw, SVid, SComp, SRgn)|`compat/Storm.cpp` forwards to the tree's 1.14d Storm through `tools/compat/storm114`|
 |PKWARE implode|inside Storm's SComp|`compat/StormComp.cpp`: `SCompCompress`/`SCompDecompress` go to the 1.14d SComp, which implodes type 8 as the 1.00 one does; implode is the PKWARE code the tree carries|
 |Bink|`binkw32.dll` on the disc, imported|an import library generated with dlltool from `compat/binkw32.def`. The eight imports have the original's decorated names. No Bink code is built or linked|
 |gem crash logger|statically linked|`compat/gem.cpp`: empty `GemInitialize`, `GemShutdown` and `GemInstallExceptionFilter`|
