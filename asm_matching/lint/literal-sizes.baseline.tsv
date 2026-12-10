@@ -64,7 +64,7 @@
 2	Source/D2Common/DataTbls/MonsterTbls.cpp
 1	Source/D2Common/Drlg/IDAstar.cpp
 2	Source/D2Common/Drlg/OutJung.cpp
-3	Source/D2Common/Drlg/OutPlace.cpp
+2	Source/D2Common/Drlg/OutPlace.cpp
 2	Source/D2Common/Drlg/Path.cpp
 1	Source/D2Common/Drlg/Preset.cpp
 1	Source/D2Common/Dungeon/Dungeon.cpp
