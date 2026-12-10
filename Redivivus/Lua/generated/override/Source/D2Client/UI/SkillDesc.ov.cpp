@@ -165,7 +165,7 @@ D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_AppendLongDescription", ::D2Clie
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.DistanceToYardsText", ::D2Client::UI::SkillDesc::d2lua_ov_DistanceToYardsText, "nnpn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_FormatSkillCalcValue", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_FormatSkillCalcValue, "nnp");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_DescLine1_SkillParams", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_DescLine1_SkillParams, "nppnnnn");
-D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcWeaponDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_CalcWeaponDamageRange, "nwpppnpnwnn");
+D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcWeaponDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_CalcWeaponDamageRange, "npppnpnwnwn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcElemDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_CalcElemDamageRange, "nwpppp");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.AdjustDamageByType", ::D2Client::UI::SkillDesc::d2lua_ov_AdjustDamageByType, "vwppn");
 D2LUA_OV_CHECK("D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateBonus", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_CalcAttackRateBonus, "nppnpww");
@@ -287,7 +287,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::UI::SkillDesc::d2lua_ovid_DistanceToYardsText, "D2Client.UI.SkillDesc.DistanceToYardsText", ::D2Client::UI::SkillDesc::d2lua_ov_DistanceToYardsText, 4, "nnpn", "uint16_t"),
     D2LUA_OV(::D2Client::UI::SkillDesc::d2lua_ovid_SKILLDESC_FormatSkillCalcValue, "D2Client.UI.SkillDesc.SKILLDESC_FormatSkillCalcValue", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_FormatSkillCalcValue, 4, "nnp", "uint16_t"),
     D2LUA_OV(::D2Client::UI::SkillDesc::d2lua_ovid_SKILLDESC_DescLine1_SkillParams, "D2Client.UI.SkillDesc.SKILLDESC_DescLine1_SkillParams", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_DescLine1_SkillParams, 4, "nppnnnn", "D2SkillsTxt|uint16_t"),
-    D2LUA_OV(::D2Client::UI::SkillDesc::d2lua_ovid_SKILLDESC_CalcWeaponDamageRange, "D2Client.UI.SkillDesc.SKILLDESC_CalcWeaponDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_CalcWeaponDamageRange, 4, "nwpppnpnwnn", "D2UnitStrc|int|int|int32_t|D2SkillStrc|D2UnitStrc"),
+    D2LUA_OV(::D2Client::UI::SkillDesc::d2lua_ovid_SKILLDESC_CalcWeaponDamageRange, "D2Client.UI.SkillDesc.SKILLDESC_CalcWeaponDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_CalcWeaponDamageRange, 4, "npppnpnwnwn", "int|int|int32_t|D2SkillStrc|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Client::UI::SkillDesc::d2lua_ovid_SKILLDESC_CalcElemDamageRange, "D2Client.UI.SkillDesc.SKILLDESC_CalcElemDamageRange", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_CalcElemDamageRange, 4, "nwpppp", "D2UnitStrc|int|int|uint32_t|D2SkillStrc"),
     D2LUA_OV(::D2Client::UI::SkillDesc::d2lua_ovid_AdjustDamageByType, "D2Client.UI.SkillDesc.AdjustDamageByType", ::D2Client::UI::SkillDesc::d2lua_ov_AdjustDamageByType, 4, "vwppn", "D2UnitStrc|int|int"),
     D2LUA_OV(::D2Client::UI::SkillDesc::d2lua_ovid_SKILLDESC_CalcAttackRateBonus, "D2Client.UI.SkillDesc.SKILLDESC_CalcAttackRateBonus", ::D2Client::UI::SkillDesc::d2lua_ov_SKILLDESC_CalcAttackRateBonus, 4, "nppnpww", "int|int32_t|D2SkillStrc|D2UnitStrc|D2UnitStrc"),
