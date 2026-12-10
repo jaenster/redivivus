@@ -642,6 +642,15 @@ GetWord match with only its declaration. `/GS-` on the whole of SBig.cpp changes
 SBig functions that differ and loses BigData's constructor and destructor and SBigNew with their
 EH handlers.
 
+`/Ob2` for a whole file with `#pragma auto_inline(off)`: SFileReadFileEx2 (0041aad0) loads its output
+buffer (EDI) before the overlapped pointer (EDX) where the read-ahead target is set, only under `/Ob2`,
+though nothing more is expanded into it (379 instructions either way). `/Ob2` on the whole of
+SFile.cpp loses about 60 of its functions to automatic inlining; with `#pragma auto_inline(off)` at
+the top of the file none is lost and SFileReadFileEx2 matches (`/GS-` alone: 7 lost, no gain).
+So `/Ob2` decides more than what gets expanded, and the pragma keeps its inlining to what `/Ob1`
+does. This gives `/Ob2` to one function without a file of its own, provided the rest of its file
+matches the same way.
+
 What did match: the original's unoptimised functions, written out in the form `/Od` keeps -
 PALETTE_LoadFromFile (006009c0) and PALSHIFT_LoadMonsterPalShift (00477170) - and
 TriggerManualStackDump (0040d7d0), whose register capture is inline assembly. Under `/Od` the
