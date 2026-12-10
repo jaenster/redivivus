@@ -2418,215 +2418,6 @@ void __thiscall SBIG_CopyBigNumToTemp(BigStack * pStack, BigBuffer * pDest, BigB
     }
 }
 
-// Big integer division with modulo: divides pDividend by pDivisor, writing quotient and remainder.
-// @renamed-from SBIG_DivMod (2026-08-28, Storm PowerPC oracle pass 4)
-// @oracle Mac PPC 1.10b Storm mangled symbol .Div__FR9BigBufferR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009f6a0 -- 5 args (quot, rem, a, b, stack); callee set {SetZero, Div_Ux, Shl, 64-bit divide, Mul_Ux, Sub, Shr} matches .Div one for one. Was SBIG_DivMod.
-// @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-static void __stdcall BigBuffer_Div(BigBuffer * pQuotient, BigBuffer * pRemainder, BigBuffer * pDivisor, BigStack * pStack, BigBuffer * pDividend) {
-    BigBuffer* pResult_00;
-    uint32_t nNormShift;
-    int nTopIndex;
-    uint32_t nDivisorHigh;
-    int32_t nCmpResult;
-    uint32_t nAlignChunk;
-    uint32_t uBitIter;
-    uint32_t uBitIter2;
-    uint32_t nShift;
-    int64_t nDividend64;
-    uint64_t uAligned;
-    uint32_t nBitMask;
-    uint32_t* pDividendData;
-    BigBuffer* pSubOperand;
-    uint32_t* pTopWordData;
-    uint32_t uNeeded;
-    SBIG_TrimLeadingZeros(pDividend);
-    SBIG_TrimLeadingZeros(pDivisor);
-    uint32_t uVar1;
-    uVar1 = pDivisor->nStartWord;
-    uint32_t nDividendLen;
-    nDividendLen = pDividend->nCount - pDividend->nStartWord;
-    uint32_t nDivisorLen;
-    nDivisorLen = pDivisor->nCount - uVar1;
-    if (nDivisorLen > nDividendLen) {
-      BigBuffer_Assign(pRemainder, pDividend);
-      BigBuffer_SetZero(pQuotient);
-      return;
-    }
-    if (nDivisorLen > 1) {
-      BigBuffer* pResult;
-      uVar1 = pStack->nUsed;
-      pResult = pStack->aBuffers + uVar1;
-      pResult_00 = pStack->aBuffers + (uVar1 + 1);
-      pStack->nUsed = uVar1 + 3;
-      nDivisorHigh = SBIG_BigBuffer_FindHighestBit(pDivisor);
-      nNormShift = 0x1f - (nDivisorHigh & 0x1f);
-      BigBuffer_Shl(pResult, pDividend, nNormShift);
-      BigBuffer_Shl(pResult_00, pDivisor, nNormShift);
-      nTopIndex = nDivisorLen - 1;
-      SBIG_GrowToIndex(pResult_00, nTopIndex);
-      nDivisorHigh = pResult_00->pData[pResult_00->nStartWord + nTopIndex] + 1;
-      nShift = nDividendLen - nDivisorLen + 1;
-      SBIG_GrowToIndexNoZero(pQuotient, nShift);
-      while (nShift) {
-        nShift--;
-        pQuotient->nStartWord = nShift;
-        if (nShift) {
-          SBIG_GrowToIndex(pQuotient, -1);
-        }
-
-        pResult->nStartWord = nShift;
-        if (nShift) {
-          SBIG_GrowToIndex(pResult, -1);
-        }
-
-        SBIG_GrowToIndex(pResult, nDivisorLen);
-        if (!nDivisorHigh) {
-          nAlignChunk = pResult->nStartWord;
-          pDividendData = pResult->pData;
-          SBIG_GrowToIndex(pQuotient, 0);
-          nAlignChunk = pDividendData[nAlignChunk + nDivisorLen];
-        } else {
-          nAlignChunk = pResult->nStartWord;
-          pDividendData = pResult->pData;
-          SBIG_GrowToIndex(pResult, nTopIndex);
-          uBitIter = pResult->nStartWord;
-          pTopWordData = pResult->pData;
-          nDividend64 = _allmul(pDividendData[nAlignChunk + nDivisorLen], 0, 0, 1);
-          nDividend64 += (uint64_t)pTopWordData[uBitIter + nTopIndex];
-          SBIG_GrowToIndex(pQuotient, 0);
-          uAligned = (uint64_t)nDividend64 / nDivisorHigh;
-          nAlignChunk = (uint32_t)uAligned;
-        }
-
-        pQuotient->pData[pQuotient->nStartWord] = nAlignChunk;
-        SBIG_GrowToIndex(pQuotient, 0);
-        if (!pQuotient->pData[pQuotient->nStartWord]) {
-          goto correct_quotient_digit;
-        }
-
-        SBIG_GrowToIndex(pQuotient, 0);
-        BigBuffer_Mul_Ux(pStack->aBuffers + (uVar1 + 2), pResult_00, pQuotient->pData[pQuotient->nStartWord]);
-        pSubOperand = pStack->aBuffers + (uVar1 + 2);
-        while (true) {
-          BigBuffer_Sub(pResult, pResult, pSubOperand);
-          correct_quotient_digit:
-          nDividendLen = pResult->nStartWord + nDivisorLen;
-          if (nDividendLen >= pResult->nCount) {
-            uNeeded = nDividendLen + 1;
-            if (uNeeded > pResult->nCapacity) {
-              nAlignChunk = pResult->nGrowStep;
-              if (!nAlignChunk) {
-                if (uNeeded < 0x40) {
-                  nAlignChunk = uNeeded;
-                  for (uBitIter2 = nDividendLen & uNeeded; uBitIter2; uBitIter2 = uBitIter2 - 1 & uBitIter2) {
-                    nAlignChunk = uBitIter2;
-                  }
-
-                  if (nAlignChunk < 1) {
-                    nAlignChunk = 1;
-                  }
-                } else {
-                  pResult->nGrowStep = 0x40;
-                  nAlignChunk = 0x40;
-                }
-              }
-
-              uBitIter = uNeeded;
-              if (uNeeded % nAlignChunk) {
-                uBitIter = nAlignChunk - uNeeded % nAlignChunk + uNeeded;
-              }
-
-              TSFixedArray_Ui_ReallocData(pResult, uBitIter);
-            }
-
-            SMem::SMemZero(pResult->pData + pResult->nCount, (nDividendLen + 1 - pResult->nCount) * sizeof(*pResult->pData));
-            pResult->nCount = uNeeded;
-          }
-          if (!pResult->pData[pResult->nStartWord + nDivisorLen]) {
-            nCmpResult = BigBuffer_Compare(pResult, pResult_00);
-            if (nCmpResult < 0) {
-              break;
-            }
-          }
-
-          nDividendLen = pQuotient->nStartWord;
-          if (nDividendLen >= pQuotient->nCount) {
-            uNeeded = nDividendLen + 1;
-            if (uNeeded > pQuotient->nCapacity) {
-              uBitIter2 = pQuotient->nGrowStep;
-              if (!uBitIter2) {
-                if (uNeeded < 0x40) {
-                  uBitIter2 = uNeeded;
-                  for (nBitMask = nDividendLen & uNeeded; nBitMask; nBitMask = nBitMask - 1 & nBitMask) {
-                    uBitIter2 = nBitMask;
-                  }
-
-                  if (uBitIter2 < 1) {
-                    uBitIter2 = 1;
-                  }
-                } else {
-                  pQuotient->nGrowStep = 0x40;
-                  uBitIter2 = 0x40;
-                }
-              }
-
-              nAlignChunk = uNeeded;
-              if (uNeeded % uBitIter2) {
-                nAlignChunk = uBitIter2 - uNeeded % uBitIter2 + uNeeded;
-              }
-
-              TSFixedArray_Ui_ReallocData(pQuotient, nAlignChunk);
-            }
-
-            SMem::SMemZero(pQuotient->pData + pQuotient->nCount, (nDividendLen + 1 - pQuotient->nCount) * sizeof(*pQuotient->pData));
-            pQuotient->nCount = uNeeded;
-          }
-
-          pQuotient->pData[pQuotient->nStartWord]++;
-          pSubOperand = pResult_00;
-        }
-      }
-
-      BigBuffer_Shr(pRemainder, pResult, nNormShift);
-      SBIG_TrimLeadingZeros(pRemainder);
-      pStack->nUsed -= 3;
-      return;
-    }
-    if (uVar1 < pDivisor->nCount) {
-      nShift = pDivisor->pData[uVar1];
-    } else {
-      nShift = 0;
-    }
-
-    SBIG_GrowToIndex(pRemainder, 0);
-    BigBuffer_Div_Ux(pRemainder->pData + pRemainder->nStartWord, pDividend, nShift, pQuotient);
-    SBIG_GrowToIndexNoZero(pRemainder, 1);
-}
-
-// @renamed-from SBIG_GCD (2026-08-28, Storm PowerPC oracle pass 4)
-// @oracle Mac PPC 1.10b Storm mangled symbol .Gcd__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009ec60 -- 4 args; callee set {Div, IsZero} matches .Gcd exactly. Was SBIG_GCD.
-// @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-static void __stdcall BigBuffer_Gcd(BigBuffer * pnA, BigStack * pStack, BigBuffer * pnB, BigBuffer * pnResult) {
-    BigBuffer* pnRemainder = &pStack->aBuffers[pStack->nUsed++];
-    BigBuffer* pnNext = &pStack->aBuffers[pStack->nUsed++];
-    if (BigBuffer_Compare(pnA, pnB) > 0) {
-      BigBuffer_AssignView(pnResult, pnA);
-      BigBuffer_AssignView(pnNext, pnB);
-    } else {
-      BigBuffer_AssignView(pnResult, pnB);
-      BigBuffer_AssignView(pnNext, pnA);
-    }
-    while (!BigBuffer_IsZero(pnNext)) {
-      BigBuffer_Div(pnResult, pnRemainder, pnNext, pStack, pnResult);
-      BigBuffer_AssignView(pnResult, pnNext);
-      BigBuffer_AssignView(pnNext, pnRemainder);
-    }
-    pStack->nUsed -= 2;
-}
-
-// @renamed-from SBIG_MontgomeryMulHelper (2026-08-28, Storm PowerPC oracle pass 4)
-// @oracle Mac PPC 1.10b Storm mangled symbol .Mul__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009d720 -- 4 args; like .Mul it calls no other bignum routine, only array growth. Called by .Rand, .Pow, .PowMod, .InvMod, .IsPrime exactly where 1.14d calls this. There is NO Montgomery arithmetic anywhere in Storm's bignum - was SBIG_MontgomeryMulHelper, an invention.
-// @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 // The used count of a BigBuffer held in a one-field struct, so it is copied before the offset is read.
 struct SBigCountCopy {
     uint32_t nCount;
@@ -2696,6 +2487,104 @@ struct SBigDigitView {
     uint32_t nCount;
 };
 
+// BigBuffer's digit nIndex for writing, grown through the out-of-line GrowToIndex.
+static inline uint32_t & SBigRef(BigBuffer * pBig, int nIndex) {
+    SBIG_GrowToIndex(pBig, nIndex);
+    return pBig->pData[pBig->nStartWord + nIndex];
+}
+
+// BigBuffer::SetStart: move the offset, growing the array to cover the digit below it.
+static inline void SBigSetStart(BigBuffer * pBig, uint32_t nStart) {
+    pBig->nStartWord = nStart;
+    if (nStart) {
+      SBIG_GrowToIndex(pBig, -1);
+    }
+}
+
+// Big integer division with modulo: divides pDividend by pDivisor, writing quotient and remainder.
+// @renamed-from SBIG_DivMod (2026-08-28, Storm PowerPC oracle pass 4)
+// @oracle Mac PPC 1.10b Storm mangled symbol .Div__FR9BigBufferR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009f6a0 -- 5 args (quot, rem, a, b, stack); callee set {SetZero, Div_Ux, Shl, 64-bit divide, Mul_Ux, Sub, Shr} matches .Div one for one. Was SBIG_DivMod.
+// @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
+static void __stdcall BigBuffer_Div(BigBuffer * pQuotient, BigBuffer * pRemainder, BigBuffer * pDivisor, BigStack * pStack, BigBuffer * pDividend) {
+    SBIG_TrimLeadingZeros(pDividend);
+    SBIG_TrimLeadingZeros(pDivisor);
+    uint32_t nDividendLen = BigBuffer_Count(pDividend);
+    uint32_t nDivisorLen = BigBuffer_Count(pDivisor);
+    if (nDivisorLen > nDividendLen) {
+      BigBuffer_Assign(pRemainder, pDividend);
+      BigBuffer_SetZero(pQuotient);
+      return;
+    }
+    if (nDivisorLen <= 1) {
+      BigBuffer_Div_Ux(&SBigRef(pRemainder, 0), pDividend, BigBuffer_Get(pDivisor, 0), pQuotient);
+      SBIG_GrowToIndexNoZero(pRemainder, 1);
+      return;
+    }
+    D2_ASSUME(pStack->nUsed < 16);
+    BigBuffer* pnRem = &pStack->aBuffers[pStack->nUsed++];
+    D2_ASSUME(pStack->nUsed < 16);
+    BigBuffer* pnDiv = &pStack->aBuffers[pStack->nUsed++];
+    D2_ASSUME(pStack->nUsed < 16);
+    BigBuffer* pnProduct = &pStack->aBuffers[pStack->nUsed++];
+    uint32_t nShift = 31 - (SBIG_BigBuffer_FindHighestBit(pDivisor) & 31);
+    BigBuffer_Shl(pnRem, pDividend, nShift);
+    BigBuffer_Shl(pnDiv, pDivisor, nShift);
+    uint32_t nLastDigit = nDivisorLen - 1;
+    uint32_t nTop = SBigRef(pnDiv, nLastDigit) + 1;
+    uint32_t i = nDividendLen - nDivisorLen + 1;
+    SBIG_GrowToIndexNoZero(pQuotient, i);
+    while (i) {
+      --i;
+      SBigSetStart(pQuotient, i);
+      SBigSetStart(pnRem, i);
+      if (!nTop) {
+        SBigRef(pQuotient, 0) = SBigRef(pnRem, nDivisorLen);
+      } else {
+        const uint32_t & nHigh = SBigRef(pnRem, nDivisorLen);
+        const uint32_t & nLow = SBigRef(pnRem, nLastDigit);
+        uint64_t nWide = (uint64_t)nHigh * 0x100000000ULL;
+        nWide += nLow;
+        SBigRef(pQuotient, 0) = (uint32_t)(nWide / nTop);
+      }
+      if (SBigRef(pQuotient, 0)) {
+        BigBuffer_Mul_Ux(pnProduct, pnDiv, SBigRef(pQuotient, 0));
+        BigBuffer_Sub(pnRem, pnRem, pnProduct);
+      }
+      while (SBigAtExpanded(pnRem, nDivisorLen) || BigBuffer_Compare(pnRem, pnDiv) >= 0) {
+        SBigAtExpanded(pQuotient, 0)++;
+        BigBuffer_Sub(pnRem, pnRem, pnDiv);
+      }
+    }
+    BigBuffer_Shr(pRemainder, pnRem, nShift);
+    SBIG_TrimLeadingZeros(pRemainder);
+    D2_ASSUME(3 <= pStack->nUsed);
+    pStack->nUsed -= 3;
+}
+
+// @renamed-from SBIG_GCD (2026-08-28, Storm PowerPC oracle pass 4)
+// @oracle Mac PPC 1.10b Storm mangled symbol .Gcd__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009ec60 -- 4 args; callee set {Div, IsZero} matches .Gcd exactly. Was SBIG_GCD.
+// @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
+static void __stdcall BigBuffer_Gcd(BigBuffer * pnA, BigStack * pStack, BigBuffer * pnB, BigBuffer * pnResult) {
+    BigBuffer* pnRemainder = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnNext = &pStack->aBuffers[pStack->nUsed++];
+    if (BigBuffer_Compare(pnA, pnB) > 0) {
+      BigBuffer_AssignView(pnResult, pnA);
+      BigBuffer_AssignView(pnNext, pnB);
+    } else {
+      BigBuffer_AssignView(pnResult, pnB);
+      BigBuffer_AssignView(pnNext, pnA);
+    }
+    while (!BigBuffer_IsZero(pnNext)) {
+      BigBuffer_Div(pnResult, pnRemainder, pnNext, pStack, pnResult);
+      BigBuffer_AssignView(pnResult, pnNext);
+      BigBuffer_AssignView(pnNext, pnRemainder);
+    }
+    pStack->nUsed -= 2;
+}
+
+// @renamed-from SBIG_MontgomeryMulHelper (2026-08-28, Storm PowerPC oracle pass 4)
+// @oracle Mac PPC 1.10b Storm mangled symbol .Mul__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009d720 -- 4 args; like .Mul it calls no other bignum routine, only array growth. Called by .Rand, .Pow, .PowMod, .InvMod, .IsPrime exactly where 1.14d calls this. There is NO Montgomery arithmetic anywhere in Storm's bignum - was SBIG_MontgomeryMulHelper, an invention.
+// @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 // BigStack::MakeDistinct: a scratch buffer when the result aliases an operand, else the result itself.
 static D2_FORCEINLINE BigBuffer * SBigMakeDistinct(BigStack * pStack, BigBuffer * pOrig, int bRequired) {
     return bRequired ? &pStack->aBuffers[pStack->nUsed++] : pOrig;
@@ -2801,12 +2690,6 @@ static inline void SBigSetCountChunked(BigBuffer * pBig, uint32_t nCount) {
       }
     }
     pBig->nCount = nLength;
-}
-
-// BigBuffer's digit nIndex for writing, grown through the out-of-line GrowToIndex.
-static inline uint32_t & SBigRef(BigBuffer * pBig, int nIndex) {
-    SBIG_GrowToIndex(pBig, nIndex);
-    return pBig->pData[pBig->nStartWord + nIndex];
 }
 
 // @renamed-from SBIG_MontgomeryMul (2026-08-28, Storm PowerPC oracle pass 4)
