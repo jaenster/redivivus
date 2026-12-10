@@ -371,7 +371,7 @@ void __fastcall RENDERER_WINDOWED_GetPalette(HPALETTE * phPalette, RGBQUAD * * p
 }
 
 // Windowed GDI renderer helper functions - DIB section allocation, palette conversion, line drawing (Bresenham), crop rect calculation, Smacker video blitting
-void __fastcall RENDERER_WINDOWED_GetFramebufferInfo(uint32_t * ppvBitsOut, uint32_t * pnHeightOut, uint32_t * pnWidthOut) {
+void __fastcall RENDERER_WINDOWED_GetFramebufferInfo(BYTE * * ppvBitsOut, uint32_t * pnHeightOut, uint32_t * pnWidthOut) {
     if (!ppvBitsOut) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x230);
       exit(-1);
@@ -384,7 +384,7 @@ void __fastcall RENDERER_WINDOWED_GetFramebufferInfo(uint32_t * ppvBitsOut, uint
         exit(-1);
       }
 
-      *ppvBitsOut = (uint32_t)(uintptr_t)gpRenderBackBufferBits;
+      *ppvBitsOut = gpRenderBackBufferBits;
       *pnHeightOut = RENDERER_nWindowHeight;
       *pnWidthOut = RENDERER_nWindowWidth;
       return;
