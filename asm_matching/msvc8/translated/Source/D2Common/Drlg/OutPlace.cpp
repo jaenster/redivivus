@@ -2354,756 +2354,489 @@ static BOOL __stdcall Unreferenced_00677870(void * pFirst, void * pSecond) {
 
 // Server-side DRLG out-of-placement generator for the Spider Forest level (LEVEL_SpiderForest). Places three procedurally-connected sub-levels (ids 0x4c..0x4e) inside the forest using the drlg RNG seed: picks non-overlapping room placements (FreeRoomEx), allocates four scratch tile maps from the level memory pool, carves a maze of connecting paths/exits between sub-levels (flood/adjacency passes building per-cell connection-flag bitmasks 0x10/0x20/0x40/0x80), maps cell flags to tile codes via the gdwOutPlaceMap* lookup tables, writes the resulting grids back into each sub-level, sorts the three sub-levels, then GetLevelAndAllocs each and stores coords/size/automap. Frees the scratch maps and returns the last allocated sub-level. Halts via Fog ErrorManager on overflow/invalid tile. pLevel passed in EAX (custom convention); mutates pDrlg->nSeed throughout.
 static D2DrlgLevelStrc * DRLGLEVEL_FixDrlgLevelForSpiderForest(D2DrlgLevelStrc * pLevel) {
-    // The values VC8 kept in pExitCount's one frame slot, one member each: a frame object reaches the slot.
-    union pExitCount_u {
-      D2DrlgSubLevelPlaceStrc** pExitCount2;
-      int32_t* pCellRow;
-      int nExitCount;
-      int nExitCount2;
-      uint32_t nDirBits;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(pExitCount_u) == 4, "pExitCount_u must stay one 4-byte frame slot");
-    // The values VC8 kept in nSubIdx's one frame slot, one member each: a frame object reaches the slot.
-    union nSubIdx_u {
-      int32_t nSubIdx2;
-      int* pSubIdx;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(nSubIdx_u) == 4, "nSubIdx_u must stay one 4-byte frame slot");
-    size_t nSize;
-    int bNoOverlap;
-    uint32_t nConnFlags;
-    int32_t* pSubLevelMap;
-    int32_t* pDistWorkMap;
-    int32_t* pDistMap;
-    int32_t* pSubLevelDistMap;
-    int32_t* pSubGridData;
-    int nExitDistIdx;
-    int* pAdjPtr;
-    uint32_t* pConnFlags;
+    D2DrlgSubLevelPlaceStrc aSubLevels[3];
+    D2DrlgSubLevelPlaceStrc sSwap;
+    D2SeedStrc sSeed;
     D2DrlgLevelStrc* pSubLevel;
-    uint32_t uVar4;
-    int nBottomRow;
-    uint32_t* pRowPtr;
-    int nGridX;
-    uint32_t uVar5;
-    int nCellIdx;
-    D2DrlgSubLevelPlaceStrc* pCoords1;
-    int nAdjIdx;
-    bool bSwapped;
-    D2DrlgSubLevelPlaceStrc aSwapBuffer;
-    D2DrlgSubLevelPlaceStrc aSubLevelRecords[3];
-    int* pSubLevelRowPtr;
-    int nRandExitIdx;
-    uint32_t nFlipState;
-    int nSortPass;
-    int nSubOffset;
-    uint32_t nRandIdx;
-    int nExitCol;
-    int nRowIter;
-    pExitCount_u pExitCount;
-    uint32_t* pFlagsRow;
-    bool bFoundExit;
-    D2SeedStrc sNewSeed;
-    uint64_t uSeedHigh64;
-    uint32_t nCellPtr;
-    intptr_t nCellPtr2;
-    D2LevelDefsTxt* pSpiderForestDefs;
-    pSpiderForestDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(LEVEL_SpiderForest);
-    D2DrlgStrc* pDrlg;
-    pDrlg = pLevel->pDrlg;
-    int iVar3;
-    iVar3 = pSpiderForestDefs->SizeY[pDrlg->nDifficulty];
-    D2PoolManagerStrc* pPoolManagerStrc;
-    pPoolManagerStrc = pDrlg->pMemoryPool;
-    int nWidth;
-    nWidth = pSpiderForestDefs->SizeX[pDrlg->nDifficulty];
-    int iVar1;
-    iVar1 = nWidth / 32;
-    int nMinX;
-    nMinX = pLevel->sCoordinatesAndSize.WorldPosition.x;
-    int iVar2;
-    iVar2 = iVar3 / 32;
-    int nGridY;
-    nGridY = pLevel->sCoordinatesAndSize.WorldPosition.y;
-    int nMaxX;
-    nMaxX = nMinX + nWidth;
-    int nMinY;
-    nMinY = nGridY - iVar3;
-    uint32_t nSubLevelCount;
-    nSubLevelCount = 1;
-    memset(aSubLevelRecords, 0, sizeof(aSubLevelRecords));
-    aSubLevelRecords[0].sCoords.WorldPosition.x = pLevel->sCoordinatesAndSize.WorldPosition.x;
-    aSubLevelRecords[0].sCoords.WorldPosition.y = pLevel->sCoordinatesAndSize.WorldPosition.y - iVar3;
-    aSubLevelRecords[0].nDirection = 0;
-    D2DrlgSubLevelPlaceStrc* pSwapSrc;
-    pSwapSrc = aSubLevelRecords + 1;
-    aSubLevelRecords[0].sCoords.WorldSize.x = nWidth;
-    aSubLevelRecords[0].sCoords.WorldSize.y = iVar3;
-    do {
-      nSubIdx_u nSubIdx;
-      if ((int)nSubLevelCount <= 0) {
-        nRandIdx = 0;
-      } else {
-        nConnFlags = pDrlg->nSeed.nSeedLow;
-        uSeedHigh64 = (uint64_t)pDrlg->nSeed.nSeedHigh;
-        if (nSubLevelCount & nSubLevelCount - 1) {
-          sNewSeed = (D2SeedStrc)((uint64_t)nConnFlags * 0x6ac690c5 + uSeedHigh64);
-          pDrlg->nSeed.nSeedHigh = sNewSeed.nSeedHigh;
-          pDrlg->nSeed.nSeedLow = sNewSeed.nSeedLow;
-          nRandIdx = (uint32_t)(sNewSeed.nSeedLow % nSubLevelCount);
-        } else {
-          sNewSeed = (D2SeedStrc)((uint64_t)nConnFlags * 0x6ac690c5 + uSeedHigh64);
-          nRandIdx = nSubLevelCount - 1 & sNewSeed.nSeedLow;
-          pDrlg->nSeed.nSeedHigh = sNewSeed.nSeedHigh;
-          pDrlg->nSeed.nSeedLow = sNewSeed.nSeedLow;
-        }
-      }
+    int i;
+    int x;
+    int y;
+    int j;
 
-      sNewSeed = D2_SEED_NEXT(pDrlg->nSeed);
-      pDrlg->nSeed = sNewSeed;
-      DRLGOUTPLACE_CalcSubLevelPlacement(iVar3, nWidth, pSwapSrc, aSubLevelRecords + nRandIdx, sNewSeed.nSeedLow % 5);
-      nGridX = 0;
-      if ((int)nSubLevelCount > 0) {
-        pCoords1 = aSubLevelRecords;
-        do {
-          bNoOverlap = DrlgRoom::DRLGROOM_CoordsWithinDistance(&pCoords1->sCoords, &pSwapSrc->sCoords, 0);
-          if (!bNoOverlap) {
-            if (nGridX < (int)nSubLevelCount) {
-              goto check_all_placed;
+    D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(LEVEL_SpiderForest);
+    D2DrlgStrc* pDrlg = pLevel->pDrlg;
+    int nSizeY = pLevelDefs->SizeY[pDrlg->nDifficulty];
+    D2PoolManagerStrc* pMemPool = pDrlg->pMemoryPool;
+    int nSizeX = pLevelDefs->SizeX[pDrlg->nDifficulty];
+    int nCellsX = nSizeX / 32;
+    int nCellsY = nSizeY / 32;
+    int nMinX = pLevel->sCoordinatesAndSize.WorldPosition.x;
+    int nMaxX = pLevel->sCoordinatesAndSize.WorldPosition.x + nSizeX;
+    int nMaxY = pLevel->sCoordinatesAndSize.WorldPosition.y;
+    int nMinY = pLevel->sCoordinatesAndSize.WorldPosition.y - nSizeY;
+    int nPlaced = 1;
+
+    memset(aSubLevels, 0, sizeof(aSubLevels));
+    aSubLevels[0].sCoords.WorldPosition.x = pLevel->sCoordinatesAndSize.WorldPosition.x;
+    aSubLevels[0].sCoords.WorldPosition.y = pLevel->sCoordinatesAndSize.WorldPosition.y - nSizeY;
+    aSubLevels[0].sCoords.WorldSize.x = nSizeX;
+    aSubLevels[0].sCoords.WorldSize.y = nSizeY;
+    aSubLevels[0].nDirection = 0;
+
+    D2DrlgSubLevelPlaceStrc* pNew = &aSubLevels[1];
+    while (nPlaced < 3) {
+        int nParent = D2_SeedRollLimited(&pDrlg->nSeed, nPlaced);
+        DRLGOUTPLACE_CalcSubLevelPlacement(nSizeY, nSizeX, pNew, &aSubLevels[nParent], D2_SeedRoll(&pDrlg->nSeed) % 5);
+
+        for (i = 0; i < nPlaced; i++) {
+            if (!DrlgRoom::DRLGROOM_CoordsWithinDistance(&aSubLevels[i].sCoords, &pNew->sCoords, 0)) {
+                break;
             }
+        }
+        if (i < nPlaced) {
+            continue;
+        }
 
-            break;
-          }
+        aSubLevels[nParent].apLinks[aSubLevels[nParent].nLinkCount] = pNew;
+        pNew->pParent = &aSubLevels[nParent];
+        aSubLevels[nParent].nLinkCount++;
+        if (aSubLevels[nParent].nLinkCount > 3) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x63e);
+            exit(-1);
+        }
 
-          nGridX++;
-          pCoords1++;
-        } while (nGridX < (int)nSubLevelCount);
-      }
+        if (nMinX > pNew->sCoords.WorldPosition.x) {
+            nMinX = pNew->sCoords.WorldPosition.x;
+        }
+        if (nMinY > pNew->sCoords.WorldPosition.y) {
+            nMinY = pNew->sCoords.WorldPosition.y;
+        }
+        if (nMaxX < pNew->sCoords.WorldPosition.x + pNew->sCoords.WorldSize.x) {
+            nMaxX = pNew->sCoords.WorldPosition.x + pNew->sCoords.WorldSize.x;
+        }
 
-      pSubGridData = &aSubLevelRecords[nRandIdx].nLinkCount;
-      aSubLevelRecords[nRandIdx].apLinks[*pSubGridData] = pSwapSrc;
-      pSwapSrc->pParent = aSubLevelRecords + nRandIdx;
-      (*pSubGridData)++;
-      if (*pSubGridData > 3) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x63e);
+        nPlaced++;
+        pNew++;
+    }
+
+    if ((nMaxX - nMinX) % 32) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64d);
         exit(-1);
-      }
+    }
+    if ((nMaxY - nMinY) % 32) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64e);
+        exit(-1);
+    }
 
-      nGridX = pSwapSrc->sCoords.WorldPosition.x;
-      if (nMinX > nGridX) {
-        nMinX = nGridX;
-      }
+    int nGridW = (nMaxX - nMinX) / 32 + 2;
+    int nGridH = (nMaxY - nMinY) / 32 + 2;
+    size_t nSize = nGridH * nGridW * sizeof(int32_t);
+    int32_t* pRegionMap = (int32_t*)D2_ALLOC_POOL_AT(pMemPool, nSize, ".\\DRLG\\OutPlace.cpp", 0x658);
+    int32_t* pOrderMap = (int32_t*)D2_ALLOC_POOL_AT(pMemPool, nSize, ".\\DRLG\\OutPlace.cpp", 0x659);
+    int32_t* pExitMap = (int32_t*)D2_ALLOC_POOL_AT(pMemPool, nSize, ".\\DRLG\\OutPlace.cpp", 0x65a);
+    int32_t* pFlagMap = (int32_t*)D2_ALLOC_POOL_AT(pMemPool, nSize, ".\\DRLG\\OutPlace.cpp", 0x65b);
 
-      bNoOverlap = pSwapSrc->sCoords.WorldPosition.y;
-      if (nMinY > bNoOverlap) {
-        nMinY = bNoOverlap;
-      }
+    // Building the grids starts over when a cell gets no connection at all.
+retry:
+    memset(pRegionMap, 0, nSize);
+    memset(pOrderMap, 0, nSize);
+    memset(pExitMap, 0, nSize);
+    memset(pFlagMap, 0, nSize);
 
-      nGridX += pSwapSrc->sCoords.WorldSize.x;
-      if (nMaxX < nGridX) {
-        nMaxX = nGridX;
-      }
+    for (i = 0; i < 3; i++) {
+        int nGridX = (aSubLevels[i].sCoords.WorldPosition.x - nMinX) / 32 + 1;
+        int nGridY = (aSubLevels[i].sCoords.WorldPosition.y - nMinY) / 32 + 1;
+        aSubLevels[i].nGridX = nGridX;
+        aSubLevels[i].nGridY = nGridY;
+        aSubLevels[i].pCellMap = (int32_t*)D2_ALLOC_POOL_AT(pMemPool, nCellsY * nCellsX * sizeof(int32_t), ".\\DRLG\\OutPlace.cpp", 0x66f);
 
-      nSubLevelCount++;
-      pSwapSrc++;
-      check_all_placed:
-      if ((int)nSubLevelCount >= 3) {
-        nConnFlags = nMaxX - nMinX;
-        uVar4 = nConnFlags & 0x8000001f;
-        bSwapped = !uVar4;
-        if ((int)uVar4 < 0) {
-          bSwapped = (uVar4 - 1 | -32) == -1;
-        }
-        if (!bSwapped) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64d);
-          exit(-1);
-        }
-
-        uVar5 = nGridY - nMinY;
-        uVar4 = uVar5 & 0x8000001f;
-        bSwapped = !uVar4;
-        if ((int)uVar4 < 0) {
-          bSwapped = (uVar4 - 1 | -32) == -1;
-        }
-        if (!bSwapped) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x64e);
-          exit(-1);
+        int bRight;
+        if (i == 0) {
+            bRight = D2_SeedRoll(&pDrlg->nSeed) & 1;
+        } else {
+            bRight = aSubLevels[i].nDirection % 2 == 1;
         }
 
-        iVar3 = (int)uVar5 / 32 + 2;
-        nWidth = (int)nConnFlags / 32 + 2;
-        nSize = iVar3 * nWidth * 4;
-        pSubLevelMap = (int32_t*)D2_ALLOC_POOL_AT(pPoolManagerStrc, nSize, ".\\DRLG\\OutPlace.cpp", 0x658);
-        pDistWorkMap = (int32_t*)D2_ALLOC_POOL_AT(pPoolManagerStrc, nSize, ".\\DRLG\\OutPlace.cpp", 0x659);
-        pDistMap = (int32_t*)D2_ALLOC_POOL_AT(pPoolManagerStrc, nSize, ".\\DRLG\\OutPlace.cpp", 0x65a);
-        pSubLevelDistMap = (int32_t*)D2_ALLOC_POOL_AT(pPoolManagerStrc, nSize, ".\\DRLG\\OutPlace.cpp", 0x65b);
-        build_grids:
-        memset(pSubLevelMap, 0, nSize);
-        memset(pDistWorkMap, 0, nSize);
-        memset(pDistMap, 0, nSize);
-        memset(pSubLevelDistMap, 0, nSize);
-        nSubIdx.nSubIdx2 = 0;
+        int nBottom = nGridY + nCellsY - 1;
+        int nExits;
         do {
-          nGridY = aSubLevelRecords[nSubIdx.nSubIdx2].sCoords.WorldPosition.x - nMinX;
-          nGridX = aSubLevelRecords[nSubIdx.nSubIdx2].sCoords.WorldPosition.y - nMinY;
-          nGridY = nGridY / 32 + 1;
-          nGridX = nGridX / 32;
-          bNoOverlap = nGridX + 1;
-          aSubLevelRecords[nSubIdx.nSubIdx2].nGridX = nGridY;
-          aSubLevelRecords[nSubIdx.nSubIdx2].nGridY = bNoOverlap;
-          pSubGridData = (int32_t*)D2_ALLOC_POOL_AT(pPoolManagerStrc, iVar2 * iVar1 * sizeof(int), ".\\DRLG\\OutPlace.cpp", 0x66f);
-          aSubLevelRecords[nSubIdx.nSubIdx2].pCellMap = pSubGridData;
-          if (!nSubIdx.nSubIdx2) {
-            sNewSeed = D2_SEED_NEXT(pDrlg->nSeed);
-            nConnFlags = sNewSeed.nSeedLow & 1;
-            pDrlg->nSeed = sNewSeed;
-          } else {
-            nConnFlags = aSubLevelRecords[nSubIdx.nSubIdx2].nDirection % 2;
-            nConnFlags = (uint32_t)(nConnFlags == 1);
-          }
-
-          nBottomRow = nGridX + iVar2;
-          nFlipState = nConnFlags;
-          do {
-            if (iVar2 > 0) {
-              pExitCount.pCellRow = pDistWorkMap + (bNoOverlap * nWidth + nGridY);
-              nSubOffset = iVar2;
-              do {
-                if (iVar1 > 0) {
-                  nCellPtr2 = (intptr_t)pExitCount.pCellRow;
-                  nAdjIdx = iVar1;
-                  do {
-                    *(int32_t*)((intptr_t)pSubLevelMap - (intptr_t)pDistWorkMap + nCellPtr2) = nSubIdx.nSubIdx2 + 1;
-                    *(int32_t*)nCellPtr2 = 0;
-                    *(uint32_t*)((intptr_t)pDistMap - (intptr_t)pDistWorkMap + nCellPtr2) = 0;
-                    *(uint32_t*)((intptr_t)pSubLevelDistMap - (intptr_t)pDistWorkMap + nCellPtr2) = 0;
-                    nCellPtr2 += 4;
-                    nAdjIdx--;
-                    nConnFlags = nFlipState;
-                  } while (nAdjIdx);
+            for (y = 0; y < nCellsY; y++) {
+                for (x = 0; x < nCellsX; x++) {
+                    pRegionMap[(nGridY + y) * nGridW + nGridX + x] = i + 1;
+                    pOrderMap[(nGridY + y) * nGridW + nGridX + x] = 0;
+                    pExitMap[(nGridY + y) * nGridW + nGridX + x] = 0;
+                    pFlagMap[(nGridY + y) * nGridW + nGridX + x] = 0;
                 }
-
-                pExitCount.pCellRow += nWidth;
-                nSubOffset--;
-              } while (nSubOffset);
             }
 
-            nExitCol = nConnFlags + nGridY;
-            if (nSubIdx.nSubIdx2) {
-              pDistMap[nWidth * nBottomRow + nExitCol] = 1;
-              pDistMap[(uint32_t)!nConnFlags * 2 - 1 + nWidth * nBottomRow + nExitCol] = 2;
+            x = nGridX + bRight;
+            if (i != 0) {
+                pExitMap[nGridW * nBottom + x] = 1;
+                pExitMap[(bRight ? -1 : 1) + nGridW * nBottom + x] = 2;
             }
 
-            nSubOffset = 0;
-            if (aSubLevelRecords[nSubIdx.nSubIdx2].nLinkCount > 0) {
-              pExitCount.pExitCount2 = aSubLevelRecords[nSubIdx.nSubIdx2].apLinks;
-              do {
-                switch ((*pExitCount.pExitCount2)->nDirection) {
-                  case 0:
-                    pDistMap[bNoOverlap * nWidth + nGridY] = 1;
-                  break;
-                  case 1:
-                    pDistMap[(nGridX + 4) * nWidth + nGridY] = 1;
-                  break;
-                  case 2:
-                    nAdjIdx = nGridX + 4;
-                  pDistMap[nAdjIdx * nWidth + nGridY + 1] = 1;
-                  break;
-                  case 3:
-                    pDistMap[(nGridX + 2) * nWidth + nGridY] = 1;
-                  break;
-                  case 4:
-                    nAdjIdx = nGridX + 2;
-                  pDistMap[nAdjIdx * nWidth + nGridY + 1] = 1;
-                }
-
-                pExitCount.pExitCount2++;
-                nSubOffset++;
-              } while (nSubOffset < aSubLevelRecords[nSubIdx.nSubIdx2].nLinkCount);
-            }
-
-            pExitCount.nExitCount2 = 0x0;
-            nRandIdx = (uint32_t)(nSubIdx.nSubIdx2 != 0);
-            if (nBottomRow >= bNoOverlap) {
-              nCellIdx = nWidth * nBottomRow;
-              nAdjIdx = (nSubIdx.nSubIdx2 + 1) * 100;
-              nRowIter = nBottomRow;
-              do {
-                pDistWorkMap[nExitCol + nCellIdx] = nAdjIdx;
-                nAdjIdx++;
-                if (!pExitCount.nExitCount2 || nRowIter == bNoOverlap) {
-                  step_up_row:
-                  pExitCount.nExitCount2++;
-                  if (pExitCount.nExitCount2 >= 2 && 1 < nRowIter) {
-                    nExitDistIdx = (uint32_t)!nConnFlags * 2 - 1 + nCellIdx + nExitCol;
-                    if (!pDistMap[nExitDistIdx]) {
-                      nRandIdx++;
-                      pDistMap[nExitDistIdx] = 2;
-                    }
-                  }
-
-                  nRowIter--;
-                  nCellIdx -= nWidth;
-                } else {
-                  sNewSeed = D2_SEED_NEXT(pDrlg->nSeed);
-                  pDrlg->nSeed.nSeedHigh = sNewSeed.nSeedHigh;
-                  pDrlg->nSeed.nSeedLow = sNewSeed.nSeedLow;
-                  nConnFlags = nFlipState;
-                  if (sNewSeed.nSeedLow % 3) {
-                    goto step_up_row;
-                  }
-
-                  pExitCount.nExitCount2 = 0x0;
-                  if (nFlipState) {
-                    nExitCol--;
-                    nConnFlags = (uint32_t)pExitCount.nExitCount2;
-                    nFlipState = (uint32_t)pExitCount.nExitCount2;
-                  } else {
-                    nConnFlags = 1;
-                    nExitCol++;
-                    nFlipState = 1;
-                  }
-                }
-              } while (nRowIter >= bNoOverlap);
-            }
-          } while ((int)nRandIdx < 2);
-
-          trim_exit_candidates:
-          if ((int)nRandIdx > 3) {
-            nRandExitIdx = D2_SeedRollLimited(&pDrlg->nSeed, nRandIdx);
-            bSwapped = false;
-            pExitCount.nExitCount = 0x0;
-            nRowIter = 0;
-            if (iVar2 > 0) {
-              nGridX = bNoOverlap * nWidth + nGridY;
-              do {
-                if (bSwapped) {
-                  break;
-                }
-
-                for (nBottomRow = 0; nBottomRow < iVar1 && !bSwapped; nBottomRow++) {
-                  if (pDistMap[nGridX + nBottomRow] == 2) {
-                    if (nRandExitIdx == pExitCount.nExitCount) {
-                      pDistMap[nGridX + nBottomRow] = 0;
-                      bSwapped = true;
-                      nRandIdx--;
-                    }
-
-                    pExitCount.nExitCount++;
-                  }
-                }
-
-                nGridX += nWidth;
-                nRowIter++;
-              } while (nRowIter < iVar2);
-            }
-
-            goto trim_exit_candidates;
-          }
-          nSubIdx.nSubIdx2++;
-        } while (nSubIdx.nSubIdx2 < 3);
-
-        for (nRowIter = 0; nRowIter < iVar3; nRowIter++) {
-          nExitCol = 0;
-          if (nWidth > 0) {
-            nGridY = nWidth * nRowIter;
-            pSubLevelRowPtr = pSubLevelMap + nGridY;
-            nSubIdx.pSubIdx = pDistWorkMap + (nGridY + 1);
-            pFlagsRow = (uint32_t*)(pSubLevelDistMap + (nGridY - 1));
-            do {
-              nGridY = *pSubLevelRowPtr;
-              nCellPtr = 0x0;
-              nRandExitIdx = 0x7fffffff;
-              pExitCount.nDirBits = 0;
-              if (*(int*)((intptr_t)pDistMap - (intptr_t)pSubLevelMap + (char*)pSubLevelRowPtr) == 1) {
-                bNoOverlap = (nRowIter - 1) * nWidth + nExitCol;
-                nGridX = pDistWorkMap[bNoOverlap];
-                if (nGridX && nGridX < 0x7fffffff && pSubLevelMap[bNoOverlap] == nGridY) {
-                  nCellPtr = 0x8;
-                  pExitCount.nDirBits = 0x8;
-                  nRandExitIdx = nGridX;
-                }
-
-                nBottomRow = (nRowIter + 1) * nWidth + nExitCol;
-                nGridX = pDistWorkMap[nBottomRow];
-                if (nGridX && nGridX < nRandExitIdx) {
-                  nCellPtr = pExitCount.nDirBits;
-                  if (pSubLevelMap[nBottomRow] == nGridY) {
-                    pExitCount.nDirBits = 0x4;
-                    nCellPtr = 4;
-                    nRandExitIdx = nGridX;
-                  }
-                }
-
-                nGridX = *nSubIdx.pSubIdx;
-                if (nGridX && nGridX < nRandExitIdx) {
-                  nCellPtr = pExitCount.nDirBits;
-                  if (*(int*)((char*)pSubLevelMap + ((intptr_t)nSubIdx.pSubIdx - (intptr_t)pDistWorkMap)) == nGridY) {
-                    nRandExitIdx = nGridX;
-                    nCellPtr = 2;
-                  }
-                }
-
-                nGridX = *(int*)((intptr_t)pDistWorkMap - (intptr_t)pSubLevelDistMap + (char*)pFlagsRow);
-                if (nGridX && nGridX < nRandExitIdx && *(int*)((intptr_t)pSubLevelMap - (intptr_t)pSubLevelDistMap + (char*)pFlagsRow) == nGridY) {
-                  nCellPtr = 0x1;
-                }
-                if (nCellPtr & 8) {
-                  pSubLevelDistMap[bNoOverlap] |= 4;
-                }
-                if (nCellPtr & 4) {
-                  pSubLevelDistMap[nBottomRow] |= 8;
-                }
-                if (nCellPtr & 2) {
-                  pFlagsRow[2] |= 1;
-                }
-                if (nCellPtr & 1) {
-                  *pFlagsRow |= 2;
-                }
-                if (pDistMap[bNoOverlap] == 1 && pSubLevelMap[bNoOverlap] != nGridY) {
-                  nCellPtr |= 8;
-                }
-                if (pDistMap[nBottomRow] == 1 && pSubLevelMap[nBottomRow] != nGridY) {
-                  nCellPtr |= 4;
-                }
-
-                pAdjPtr = (int*)((char*)pSubLevelMap + ((intptr_t)nSubIdx.pSubIdx - (intptr_t)pDistWorkMap));
-                if (*(int*)((char*)pAdjPtr + ((intptr_t)pDistMap - (intptr_t)pSubLevelMap)) == 1 && *pAdjPtr != nGridY) {
-                  nCellPtr |= 2;
-                }
-                if (*(int*)((intptr_t)pDistMap - (intptr_t)pSubLevelDistMap + (char*)pFlagsRow) == 1 && *(int*)((intptr_t)pSubLevelMap - (intptr_t)pSubLevelDistMap + (char*)pFlagsRow) != nGridY) {
-                  nCellPtr |= 1;
-                }
-              }
-
-              nGridY = *(int*)((char*)nSubIdx.pSubIdx - 4);
-              if (nGridY) {
-                nGridX = nGridY - pDistWorkMap[(nRowIter - 1) * nWidth + nExitCol];
-                if (nGridX < 0) {
-                  nGridX = -nGridX;
-                }
-                if (nGridX == 1) {
-                  nCellPtr |= 8;
-                }
-
-                nGridX = nGridY - pDistWorkMap[(nRowIter + 1) * nWidth + nExitCol];
-                if (nGridX < 0) {
-                  nGridX = -nGridX;
-                }
-                if (nGridX == 1) {
-                  nCellPtr |= 4;
-                }
-
-                nGridX = nGridY - *nSubIdx.pSubIdx;
-                if (nGridX < 0) {
-                  nGridX = -nGridX;
-                }
-                if (nGridX == 1) {
-                  nCellPtr |= 2;
-                }
-
-                nGridY -= *(int*)((intptr_t)pDistWorkMap - (intptr_t)pSubLevelDistMap + (char*)pFlagsRow);
-                if (nGridY < 0) {
-                  nGridY = -nGridY;
-                }
-                if (nGridY == 1) {
-                  nCellPtr |= 1;
-                }
-              }
-
-              pFlagsRow[1] |= nCellPtr;
-              pSubLevelRowPtr++;
-              nSubIdx.pSubIdx += 1;
-              nExitCol++;
-              pFlagsRow++;
-            } while (nExitCol < nWidth);
-          }
-        }
-
-        for (nGridY = 0; nGridY < iVar3; nGridY++) {
-          nExitCol = 0;
-          if (nWidth > 0) {
-            pConnFlags = (uint32_t*)(pSubLevelDistMap + nWidth * nGridY);
-            intptr_t nSubMapDelta = (intptr_t)pSubLevelMap - (intptr_t)pDistMap;
-            do {
-              nConnFlags = *pConnFlags;
-              pAdjPtr = (int*)((intptr_t)pDistMap - (intptr_t)pSubLevelDistMap + (char*)pConnFlags);
-              bNoOverlap = *(int*)((char*)pAdjPtr + nSubMapDelta);
-              sNewSeed = D2_SEED_NEXT(pDrlg->nSeed);
-              uVar4 = sNewSeed.nSeedLow & 3;
-              bSwapped = !nConnFlags;
-              pDrlg->nSeed = sNewSeed;
-              if (*pAdjPtr == 2) {
-                nSubIdx.nSubIdx2 = 0;
-                bFoundExit = true;
-                do {
-                  if (!bFoundExit) {
+            for (j = 0; j < aSubLevels[i].nLinkCount; j++) {
+                switch (aSubLevels[i].apLinks[j]->nDirection) {
+                case 0:
+                    pExitMap[nGridY * nGridW + nGridX] = 1;
                     break;
-                  }
+                case 1:
+                    pExitMap[(nGridY + 3) * nGridW + nGridX] = 1;
+                    break;
+                case 2:
+                    pExitMap[(nGridY + 3) * nGridW + nGridX + 1] = 1;
+                    break;
+                case 3:
+                    pExitMap[(nGridY + 1) * nGridW + nGridX] = 1;
+                    break;
+                case 4:
+                    pExitMap[(nGridY + 1) * nGridW + nGridX + 1] = 1;
+                    break;
+                }
+            }
 
-                  uVar5 = nSubIdx.nSubIdx2 + uVar4 & 0x80000003;
-                  if ((int)uVar5 < 0) {
-                    uVar5 = (uVar5 - 1 | -4) + 1;
-                  }
+            nExits = i != 0;
+            int nRun = 0;
+            int nStep = 0;
+            y = nBottom;
+            while (y >= nGridY) {
+                pOrderMap[x + y * nGridW] = (i + 1) * 100 + nStep;
+                nStep++;
+                if (nRun != 0 && y != nGridY && D2_SeedRoll(&pDrlg->nSeed) % 3 == 0) {
+                    nRun = 0;
+                    if (bRight) {
+                        x--;
+                        bRight = 0;
+                    } else {
+                        x++;
+                        bRight = 1;
+                    }
+                    continue;
+                }
 
-                  switch (uVar5) {
+                nRun++;
+                if (nRun >= 2 && y > 1) {
+                    if (pExitMap[(bRight ? -1 : 1) + y * nGridW + x] == 0) {
+                        nExits++;
+                        pExitMap[(bRight ? -1 : 1) + y * nGridW + x] = 2;
+                    }
+                }
+                y--;
+            }
+        } while (nExits < 2);
+
+        while (nExits > 3) {
+            int nPick = D2_SeedRollLimited(&pDrlg->nSeed, nExits);
+            int nSeen = 0;
+            int bRemoved = 0;
+            for (y = 0; y < nCellsY && !bRemoved; y++) {
+                int nRow = (nGridY + y) * nGridW + nGridX;
+                for (x = 0; x < nCellsX && !bRemoved; x++) {
+                    if (pExitMap[nRow + x] == 2) {
+                        if (nPick == nSeen) {
+                            pExitMap[nRow + x] = 0;
+                            bRemoved = 1;
+                            nExits--;
+                        }
+                        nSeen++;
+                    }
+                }
+            }
+        }
+    }
+
+    for (y = 0; y < nGridH; y++) {
+        for (x = 0; x < nGridW; x++) {
+            int nRegion = pRegionMap[y * nGridW + x];
+            int nBits = 0;
+            int nBest = 0x7fffffff;
+            if (pExitMap[y * nGridW + x] == 1) {
+                if (pOrderMap[(y - 1) * nGridW + x] && pOrderMap[(y - 1) * nGridW + x] < nBest && pRegionMap[(y - 1) * nGridW + x] == nRegion) {
+                    nBits = 8;
+                    nBest = pOrderMap[(y - 1) * nGridW + x];
+                }
+                if (pOrderMap[(y + 1) * nGridW + x] && pOrderMap[(y + 1) * nGridW + x] < nBest && pRegionMap[(y + 1) * nGridW + x] == nRegion) {
+                    nBits = 4;
+                    nBest = pOrderMap[(y + 1) * nGridW + x];
+                }
+                if (pOrderMap[y * nGridW + x + 1] && pOrderMap[y * nGridW + x + 1] < nBest && pRegionMap[y * nGridW + x + 1] == nRegion) {
+                    nBits = 2;
+                    nBest = pOrderMap[y * nGridW + x + 1];
+                }
+                if (pOrderMap[y * nGridW + x - 1] && pOrderMap[y * nGridW + x - 1] < nBest && pRegionMap[y * nGridW + x - 1] == nRegion) {
+                    nBits = 1;
+                }
+
+                if (nBits & 8) {
+                    pFlagMap[(y - 1) * nGridW + x] |= 4;
+                }
+                if (nBits & 4) {
+                    pFlagMap[(y + 1) * nGridW + x] |= 8;
+                }
+                if (nBits & 2) {
+                    pFlagMap[y * nGridW + x + 1] |= 1;
+                }
+                if (nBits & 1) {
+                    pFlagMap[y * nGridW + x - 1] |= 2;
+                }
+
+                if (pExitMap[(y - 1) * nGridW + x] == 1 && pRegionMap[(y - 1) * nGridW + x] != nRegion) {
+                    nBits |= 8;
+                }
+                if (pExitMap[(y + 1) * nGridW + x] == 1 && pRegionMap[(y + 1) * nGridW + x] != nRegion) {
+                    nBits |= 4;
+                }
+                if (pExitMap[y * nGridW + x + 1] == 1 && pRegionMap[y * nGridW + x + 1] != nRegion) {
+                    nBits |= 2;
+                }
+                if (pExitMap[y * nGridW + x - 1] == 1 && pRegionMap[y * nGridW + x - 1] != nRegion) {
+                    nBits |= 1;
+                }
+            }
+
+            int nOrder = pOrderMap[y * nGridW + x];
+            if (nOrder) {
+                int nDiff = nOrder - pOrderMap[(y - 1) * nGridW + x];
+                if (nDiff < 0) {
+                    nDiff = -nDiff;
+                }
+                if (nDiff == 1) {
+                    nBits |= 8;
+                }
+                nDiff = nOrder - pOrderMap[(y + 1) * nGridW + x];
+                if (nDiff < 0) {
+                    nDiff = -nDiff;
+                }
+                if (nDiff == 1) {
+                    nBits |= 4;
+                }
+                nDiff = nOrder - pOrderMap[y * nGridW + x + 1];
+                if (nDiff < 0) {
+                    nDiff = -nDiff;
+                }
+                if (nDiff == 1) {
+                    nBits |= 2;
+                }
+                nOrder -= pOrderMap[y * nGridW + x - 1];
+                if (nOrder < 0) {
+                    nOrder = -nOrder;
+                }
+                if (nOrder == 1) {
+                    nBits |= 1;
+                }
+            }
+
+            pFlagMap[y * nGridW + x] |= nBits;
+        }
+    }
+
+    for (y = 0; y < nGridH; y++) {
+        for (x = 0; x < nGridW; x++) {
+            int nBits = pFlagMap[y * nGridW + x];
+            int nRegion = pRegionMap[y * nGridW + x];
+            sSeed = D2_SEED_NEXT(pDrlg->nSeed);
+            pDrlg->nSeed = sSeed;
+            int nStart = sSeed.nSeedLow & 3;
+            int bTryLink = nBits == 0;
+            if (pExitMap[y * nGridW + x] == 2) {
+                int bSearching = 1;
+                for (i = 0; i < 4 && bSearching; i++) {
+                    switch ((i + nStart) % 4) {
                     case 0:
-                      nBottomRow = (nGridY - 1) * nWidth + nExitCol;
-                    if (pSubLevelMap[nBottomRow] == bNoOverlap && pSubLevelDistMap[nBottomRow] && pSubLevelDistMap[nBottomRow] < 0xf) {
-                      nConnFlags |= 0x80;
-                      stop_same_region_search:
-                      bFoundExit = false;
-                    }
-
-                    break;
+                        if (pRegionMap[(y - 1) * nGridW + x] == nRegion && pFlagMap[(y - 1) * nGridW + x] && pFlagMap[(y - 1) * nGridW + x] < 15) {
+                            nBits |= 0x80;
+                            bSearching = 0;
+                        }
+                        break;
                     case 1:
-                      nBottomRow = (nGridY + 1) * nWidth + nExitCol;
-                    if (pSubLevelMap[nBottomRow] == bNoOverlap && pSubLevelDistMap[nBottomRow] && pSubLevelDistMap[nBottomRow] < 0xf) {
-                      nConnFlags |= 0x40;
-                      goto stop_same_region_search;
-                    }
-
-                    break;
+                        if (pRegionMap[(y + 1) * nGridW + x] == nRegion && pFlagMap[(y + 1) * nGridW + x] && pFlagMap[(y + 1) * nGridW + x] < 15) {
+                            nBits |= 0x40;
+                            bSearching = 0;
+                        }
+                        break;
                     case 2:
-                      if (*(int*)((char*)pAdjPtr + (nSubMapDelta + 4)) == bNoOverlap && pConnFlags[1] && (int)pConnFlags[1] < 0xf) {
-                        nConnFlags |= 0x20;
-                        goto stop_same_region_search;
-                      }
-                    break;
+                        if (pRegionMap[y * nGridW + x + 1] == nRegion && pFlagMap[y * nGridW + x + 1] && pFlagMap[y * nGridW + x + 1] < 15) {
+                            nBits |= 0x20;
+                            bSearching = 0;
+                        }
+                        break;
                     case 3:
-                      if (*(int*)((char*)pAdjPtr + (nSubMapDelta - 4)) == bNoOverlap && pConnFlags[-1] && (int)pConnFlags[-1] < 0xf) {
-                        nConnFlags |= 0x10;
-                        goto stop_same_region_search;
-                      }
-                  }
-
-                  nSubIdx.nSubIdx2++;
-                } while (nSubIdx.nSubIdx2 < 4);
-
-                if (!nConnFlags) {
-                  goto build_grids;
-                }
-                if (bSwapped) {
-                  nSubIdx.nSubIdx2 = 0;
-                  bSwapped = true;
-                  do {
-                    if (!bSwapped) {
-                      break;
-                    }
-
-                    uVar5 = nSubIdx.nSubIdx2 + uVar4 & 0x80000003;
-                    if ((int)uVar5 < 0) {
-                      uVar5 = (uVar5 - 1 | -4) + 1;
-                    }
-
-                    switch (uVar5) {
-                      case 0:
-                        nBottomRow = (nGridY - 1) * nWidth + nExitCol;
-                      if (pSubLevelMap[nBottomRow] != bNoOverlap && pDistMap[nBottomRow] == 2) {
-                        nConnFlags |= 0x80;
-                        stop_other_region_search:
-                        bSwapped = false;
-                      }
-
-                      break;
-                      case 1:
-                        nBottomRow = (nGridY + 1) * nWidth + nExitCol;
-                      if (pSubLevelMap[nBottomRow] != bNoOverlap && pDistMap[nBottomRow] == 2) {
-                        nConnFlags |= 0x40;
-                        goto stop_other_region_search;
-                      }
-
-                      break;
-                      case 2:
-                        if (*(int*)((char*)pAdjPtr + (nSubMapDelta + 4)) != bNoOverlap && pAdjPtr[1] == 2) {
-                          nConnFlags |= 0x20;
-                          goto stop_other_region_search;
+                        if (pRegionMap[y * nGridW + x - 1] == nRegion && pFlagMap[y * nGridW + x - 1] && pFlagMap[y * nGridW + x - 1] < 15) {
+                            nBits |= 0x10;
+                            bSearching = 0;
                         }
-                      break;
-                      case 3:
-                        if (*(int*)((char*)pAdjPtr + (nSubMapDelta - 4)) != bNoOverlap && pAdjPtr[-1] == 2) {
-                          nConnFlags |= 0x10;
-                          goto stop_other_region_search;
+                        break;
+                    }
+                }
+
+                if (!nBits) {
+                    goto retry;
+                }
+
+                if (bTryLink) {
+                    bSearching = 1;
+                    for (i = 0; i < 4 && bSearching; i++) {
+                        switch ((i + nStart) % 4) {
+                        case 0:
+                            if (pRegionMap[(y - 1) * nGridW + x] != nRegion && pExitMap[(y - 1) * nGridW + x] == 2) {
+                                nBits |= 0x80;
+                                bSearching = 0;
+                            }
+                            break;
+                        case 1:
+                            if (pRegionMap[(y + 1) * nGridW + x] != nRegion && pExitMap[(y + 1) * nGridW + x] == 2) {
+                                nBits |= 0x40;
+                                bSearching = 0;
+                            }
+                            break;
+                        case 2:
+                            if (pRegionMap[y * nGridW + x + 1] != nRegion && pExitMap[y * nGridW + x + 1] == 2) {
+                                nBits |= 0x20;
+                                bSearching = 0;
+                            }
+                            break;
+                        case 3:
+                            if (pRegionMap[y * nGridW + x - 1] != nRegion && pExitMap[y * nGridW + x - 1] == 2) {
+                                nBits |= 0x10;
+                                bSearching = 0;
+                            }
+                            break;
                         }
                     }
 
-                    nSubIdx.nSubIdx2++;
-                  } while (nSubIdx.nSubIdx2 < 4);
-
-                  sNewSeed = D2_SEED_NEXT_VAL(sNewSeed);
-                  pDrlg->nSeed.nSeedHigh = sNewSeed.nSeedHigh;
-                  pDrlg->nSeed.nSeedLow = sNewSeed.nSeedLow;
-                  if (!(sNewSeed.nSeedLow & 1) || (bFoundExit = true , !bSwapped)) {
-                    bFoundExit = false;
-                  }
-
-                  sNewSeed = D2_SEED_NEXT_VAL(sNewSeed);
-                  pDrlg->nSeed = sNewSeed;
-                  nSubIdx.nSubIdx2 = 0;
-                  do {
-                    if (!bFoundExit) {
-                      break;
-                    }
-
-                    uVar4 = (sNewSeed.nSeedLow & 3) + nSubIdx.nSubIdx2 & 0x80000003;
-                    if ((int)uVar4 < 0) {
-                      uVar4 = (uVar4 - 1 | -4) + 1;
-                    }
-
-                    switch (uVar4) {
-                      case 0:
-                        if (pSubLevelDistMap[(nGridY - 1) * nWidth + nExitCol] && pSubLevelDistMap[(nGridY - 1) * nWidth + nExitCol] < 0xf && !(nConnFlags & 0x80)) {
-                          nConnFlags |= 0x80;
-                          stop_extra_link_search:
-                          bFoundExit = false;
-                        }
-                      break;
-                      case 1:
-                        if (pSubLevelDistMap[(nGridY + 1) * nWidth + nExitCol] && pSubLevelDistMap[(nGridY + 1) * nWidth + nExitCol] < 0xf && !(nConnFlags & 0x40)) {
-                          nConnFlags |= 0x40;
-                          goto stop_extra_link_search;
-                        }
-                      break;
-                      case 2:
-                        if (pConnFlags[1] && (int)pConnFlags[1] < 0xf && !(nConnFlags & 0x20)) {
-                          nConnFlags |= 0x20;
-                          goto stop_extra_link_search;
-                        }
-                      break;
-                      case 3:
-                        if (pConnFlags[-1] && (int)pConnFlags[-1] < 0xf && !(nConnFlags & 0x10)) {
-                          nConnFlags |= 0x10;
-                          goto stop_extra_link_search;
+                    sSeed = D2_SEED_NEXT(sSeed);
+                    pDrlg->nSeed = sSeed;
+                    bTryLink = (sSeed.nSeedLow & 1) && bSearching;
+                    sSeed = D2_SEED_NEXT(sSeed);
+                    pDrlg->nSeed = sSeed;
+                    nStart = sSeed.nSeedLow & 3;
+                    for (i = 0; i < 4 && bTryLink; i++) {
+                        switch ((nStart + i) % 4) {
+                        case 0:
+                            if (pFlagMap[(y - 1) * nGridW + x] && pFlagMap[(y - 1) * nGridW + x] < 15 && !(nBits & 0x80)) {
+                                nBits |= 0x80;
+                                bTryLink = 0;
+                            }
+                            break;
+                        case 1:
+                            if (pFlagMap[(y + 1) * nGridW + x] && pFlagMap[(y + 1) * nGridW + x] < 15 && !(nBits & 0x40)) {
+                                nBits |= 0x40;
+                                bTryLink = 0;
+                            }
+                            break;
+                        case 2:
+                            if (pFlagMap[y * nGridW + x + 1] && pFlagMap[y * nGridW + x + 1] < 15 && !(nBits & 0x20)) {
+                                nBits |= 0x20;
+                                bTryLink = 0;
+                            }
+                            break;
+                        case 3:
+                            if (pFlagMap[y * nGridW + x - 1] && pFlagMap[y * nGridW + x - 1] < 15 && !(nBits & 0x10)) {
+                                nBits |= 0x10;
+                                bTryLink = 0;
+                            }
+                            break;
                         }
                     }
-
-                    nSubIdx.nSubIdx2++;
-                  } while (nSubIdx.nSubIdx2 < 4);
-                }
-                if (nConnFlags & 0x80) {
-                  pSubLevelDistMap[(nGridY - 1) * nWidth + nExitCol] |= 0x40;
-                }
-                if (nConnFlags & 0x40) {
-                  pSubLevelDistMap[(nGridY + 1) * nWidth + nExitCol] |= 0x80;
-                }
-                if (nConnFlags & 0x20) {
-                  pConnFlags[1] |= 0x10;
-                }
-                if (nConnFlags & 0x10) {
-                  pConnFlags[-1] |= 0x20;
                 }
 
-                *pAdjPtr = 0;
-              }
+                if (nBits & 0x80) {
+                    pFlagMap[(y - 1) * nGridW + x] |= 0x40;
+                }
+                if (nBits & 0x40) {
+                    pFlagMap[(y + 1) * nGridW + x] |= 0x80;
+                }
+                if (nBits & 0x20) {
+                    pFlagMap[y * nGridW + x + 1] |= 0x10;
+                }
+                if (nBits & 0x10) {
+                    pFlagMap[y * nGridW + x - 1] |= 0x20;
+                }
+                pExitMap[y * nGridW + x] = 0;
+            }
 
-              *pConnFlags |= nConnFlags;
-              nExitCol++;
-              pConnFlags++;
-            } while (nExitCol < nWidth);
-          }
+            pFlagMap[y * nGridW + x] |= nBits;
         }
+    }
 
-        nGridY = 0;
-        pConnFlags = (uint32_t*)pSubLevelDistMap;
-        if (iVar3 > 0) {
-          do {
-            nGridX = 0;
-            pRowPtr = pConnFlags;
-            if (nWidth > 0) {
-              do {
-                nConnFlags = *pRowPtr;
-                uVar4 = (int)nConnFlags % 16;
-                if (uVar4) {
-                  if ((int)nConnFlags >= 0x10) {
-                    if (nConnFlags & 0x10) {
-                      uVar4 = gaWildernessLevelSeedOffsets[uVar4 * 4 + 0x66];
+    for (y = 0; y < nGridH; y++) {
+        for (x = 0; x < nGridW; x++) {
+            int nBits = pFlagMap[y * nGridW + x];
+            int nTile = nBits % 16;
+            if (nTile) {
+                if (nBits >= 0x10) {
+                    if (nBits & 0x10) {
+                        nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x66];
                     }
-                    if (nConnFlags & 0x20) {
-                      uVar4 = gaWildernessLevelSeedOffsets[uVar4 * 4 + 0x67];
+                    if (nBits & 0x20) {
+                        nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x67];
                     }
-                    if (nConnFlags & 0x40) {
-                      uVar4 = gaWildernessLevelSeedOffsets[uVar4 * 4 + 0x68];
+                    if (nBits & 0x40) {
+                        nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x68];
                     }
-                    if (nConnFlags & 0x80) {
-                      uVar4 = gaWildernessLevelSeedOffsets[uVar4 * 4 + 0x69];
+                    if (nBits & 0x80) {
+                        nTile = gaWildernessLevelSeedOffsets[nTile * 4 + 0x69];
                     }
-                    if (!uVar4) {
-                      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78c);
-                      exit(-1);
+                    if (!nTile) {
+                        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x78c);
+                        exit(-1);
                     }
-                  } else {
-                    uVar4 += 0x211;
-                  }
                 } else {
-                  if ((int)nConnFlags >= 0x10) {
-                    uVar4 = gaWildernessLevelSeedOffsets[((int)nConnFlags >> 4) + 0x59];
-                    if (!uVar4) {
-                      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x799);
-                      exit(-1);
-                    }
-                  }
+                    nTile += 0x211;
                 }
-
-                *pRowPtr = uVar4;
-                nGridX++;
-                pRowPtr++;
-              } while (nGridX < nWidth);
-            }
-
-            nGridY++;
-            pConnFlags += nWidth;
-          } while (nGridY < iVar3);
-        }
-
-        for (int nRecord = 0; nRecord < (int)_countof(aSubLevelRecords); nRecord++) {
-          D2DrlgSubLevelPlaceStrc* pRecord = &aSubLevelRecords[nRecord];
-          iVar3 = 0;
-          for (nGridY = 0; nGridY < iVar2; nGridY++) {
-            nGridX = 0;
-            if (iVar1 > 0) {
-              do {
-                pRecord->pCellMap[iVar3] = pSubLevelDistMap[(pRecord->nGridY + nGridY) * nWidth + nGridX + pRecord->nGridX];
-                if (pRecord->pCellMap[iVar3] > 0x23e) {
-                  (*(int32_t*)&pRecord->field_0x34)++;
+            } else if (nBits >= 0x10) {
+                nTile = gaWildernessLevelSeedOffsets[(nBits >> 4) + 0x59];
+                if (!nTile) {
+                    Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x799);
+                    exit(-1);
                 }
-
-                nGridX++;
-                iVar3++;
-              } while (nGridX < iVar1);
             }
-          }
+            pFlagMap[y * nGridW + x] = nTile;
         }
+    }
 
-        do {
-          bSwapped = false;
-          for (nSortPass = 0; nSortPass < 2; nSortPass++) {
-            if (aSubLevelRecords[nSortPass + 1].sCoords.WorldPosition.y > aSubLevelRecords[nSortPass].sCoords.WorldPosition.y) {
-              aSwapBuffer = aSubLevelRecords[nSortPass + 1];
-              aSubLevelRecords[nSortPass + 1] = aSubLevelRecords[nSortPass];
-              aSubLevelRecords[nSortPass] = aSwapBuffer;
-              bSwapped = true;
+    for (int nSub = 0; nSub < 3; nSub++) {
+        int nCell = 0;
+        for (y = 0; y < nCellsY; y++) {
+            for (x = 0; x < nCellsX; x++) {
+                aSubLevels[nSub].pCellMap[nCell] = pFlagMap[(aSubLevels[nSub].nGridY + y) * nGridW + x + aSubLevels[nSub].nGridX];
+                if (aSubLevels[nSub].pCellMap[nCell] > 0x23e) {
+                    (*(int32_t*)&aSubLevels[nSub].field_0x34)++;
+                }
+                nCell++;
             }
-          }
-        } while (bSwapped);
-
-        for (iVar3 = 0; iVar3 < (int)_countof(aSubLevelRecords); iVar3++) {
-          D2DrlgSubLevelPlaceStrc* pRecord = &aSubLevelRecords[iVar3];
-          pSubLevel = GetLevelAndAlloc(pDrlg, iVar3 + 0x4c);
-          pSubLevel->pAutomapEx = pRecord->pCellMap;
-          pSubLevel->nSpecialPresetCellCount = *(uint32_t*)&pRecord->field_0x34;
-          pSubLevel->sCoordinatesAndSize.WorldPosition.x = pRecord->sCoords.WorldPosition.x;
-          pSubLevel->sCoordinatesAndSize.WorldPosition.y = pRecord->sCoords.WorldPosition.y;
-          pSubLevel->sCoordinatesAndSize.WorldSize.x = pRecord->sCoords.WorldSize.x;
-          pSubLevel->sCoordinatesAndSize.WorldSize.y = pRecord->sCoords.WorldSize.y;
         }
+    }
 
-        D2_FREE_POOL_AT(pPoolManagerStrc, pSubLevelMap, ".\\DRLG\\OutPlace.cpp", 0x7d2);
-        D2_FREE_POOL_AT(pPoolManagerStrc, pDistWorkMap, ".\\DRLG\\OutPlace.cpp", 0x7d3);
-        D2_FREE_POOL_AT(pPoolManagerStrc, pDistMap, ".\\DRLG\\OutPlace.cpp", 0x7d4);
-        D2_FREE_POOL_AT(pPoolManagerStrc, pSubLevelDistMap, ".\\DRLG\\OutPlace.cpp", 0x7d5);
-        return pSubLevel;
-      }
-    } while (true);
+    int bSwapped;
+    do {
+        bSwapped = 0;
+        for (i = 0; i < 2; i++) {
+            if (aSubLevels[i + 1].sCoords.WorldPosition.y > aSubLevels[i].sCoords.WorldPosition.y) {
+                // codegen-chosen: the swap through memcpy keeps VC8 from unrolling the pass loop, as in the original
+                memcpy(&sSwap, &aSubLevels[i + 1], sizeof(sSwap));
+                memcpy(&aSubLevels[i + 1], &aSubLevels[i], sizeof(sSwap));
+                memcpy(&aSubLevels[i], &sSwap, sizeof(sSwap));
+                bSwapped = 1;
+            }
+        }
+    } while (bSwapped);
+
+    for (int nSub = 0; nSub < 3; nSub++) {
+        pSubLevel = GetLevelAndAlloc(pDrlg, nSub + 0x4c);
+        pSubLevel->pAutomapEx = aSubLevels[nSub].pCellMap;
+        pSubLevel->nSpecialPresetCellCount = *(uint32_t*)&aSubLevels[nSub].field_0x34;
+        pSubLevel->sCoordinatesAndSize.WorldPosition.x = aSubLevels[nSub].sCoords.WorldPosition.x;
+        pSubLevel->sCoordinatesAndSize.WorldPosition.y = aSubLevels[nSub].sCoords.WorldPosition.y;
+        pSubLevel->sCoordinatesAndSize.WorldSize.x = aSubLevels[nSub].sCoords.WorldSize.x;
+        pSubLevel->sCoordinatesAndSize.WorldSize.y = aSubLevels[nSub].sCoords.WorldSize.y;
+    }
+
+    D2_FREE_POOL_AT(pMemPool, pRegionMap, ".\\DRLG\\OutPlace.cpp", 0x7d2);
+    D2_FREE_POOL_AT(pMemPool, pOrderMap, ".\\DRLG\\OutPlace.cpp", 0x7d3);
+    D2_FREE_POOL_AT(pMemPool, pExitMap, ".\\DRLG\\OutPlace.cpp", 0x7d4);
+    D2_FREE_POOL_AT(pMemPool, pFlagMap, ".\\DRLG\\OutPlace.cpp", 0x7d5);
+    return pSubLevel;
 }
 
 D2DrlgLevelStrc * __stdcall DRLGLEVEL_FixDrlgLevelForLowerKurast(D2DrlgLevelStrc * pLevel) {
