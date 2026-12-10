@@ -2342,24 +2342,18 @@ static void LAUNCHER_GetDifficultyNameStringId(int32_t nDifficulty, uint16_t * w
     }
 }
 
+// A wide character that starts out cleared.
+struct ChatDlgWideChar {
+    uint16_t wChar;
+    ChatDlgWideChar() : wChar(0) {}
+};
+
 void __stdcall UIMENU_CantTestItBeacuseItCrash() {
-    gpLobbyForm0.pLobbyForm0 = 0;
-    gpLobbyForm0.pLobbyForm1 = 0;
-    gpLobbyForm0.pLobbyForm2 = 0;
-    gpLobbyForm0.pLobbyForm3 = 0;
-    gpLobbyForm0.pLobbyForm4 = 0;
-    gpLobbyForm0.pLobbyForm5 = 0;
-    gpLobbyForm0.pCtlLobbyCreateButton = 0;
-    gpLobbyForm0.pCtlLobbyChannelButton = 0;
-    gpLobbyForm0.pCtlLobbyJoinButton = 0;
-    gpLobbyForm0.pCtlLobbyLadderButton = 0;
-    gpLobbyForm0.pCtlLobbyGameModePanel = 0;
-    gpLobbyForm0.pCtlLobbyUserListPrevPageButton = 0;
-    gpLobbyForm0.pCtlLobbyUserListNextPageButton = 0;
-    gpLobbyForm0.pCtlLobbyUserListPrevLineButton = 0;
-    gpLobbyForm0.pCtlLobbyUserListNextLineButton = 0;
-    gpLobbyForm0.pCtlLobbyUnknownPanel = 0;
-    gpLobbyForm0.pCtlLobbyLadderMode = 0;
+    // codegen-chosen: the seventeen control slots cleared as one dword array, as the original loops over them
+    void** apLobbySlots = (void**)&gpLobbyForm0;
+    for (int i = 0; i < 17; i++) {
+      apLobbySlots[i] = 0;
+    }
     gpLobbyForm0.pCtlLobbyCreateButton = (::D2WinButton*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 6);
     gpLobbyForm0.pCtlLobbyChannelButton = (::D2WinButton*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 7);
     gpLobbyForm0.pCtlLobbyJoinButton = (::D2WinButton*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 8);
@@ -2369,19 +2363,24 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
     gpLobbyForm0.pCtlLobbyLadderMode = (::D2WinSmack*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x10);
     D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, 0);
     FORMS_PredefinedFormStrc* pFormDef = OOGUtilities::gaPredefinedForms_b + 0x11;
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i <= 1; i++) {
       gpCtlLobbyChat[i] = D2Win::Src::D2WinMain::FORMS_CreateAnyForm(pFormDef);
       pFormDef++;
     }
 
     gpCtlConfirmDialog = (::D2WinTextBox*)D2Win::Src::D2WinMain::FORMS_CreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x13);
-    uint16_t wszClassName[100];
-    for (int i = 0; i < 100; i++) {
-      wszClassName[i] = 0;
-    }
+    // codegen-chosen: the character record read once, ahead of the buffers, for the title lookup
+    D2IniConfigStrc* pCharData = OOGUtilities::D2IniData_multiplayer;
+    // codegen-chosen: wide buffers of a one-field character type whose constructor clears it, as the original's arrays are
+    ChatDlgWideChar aClassName[100];
+    uint16_t* wszClassName = &aClassName[0].wChar;
     char szText[100];
     szText[0] = '\0';
-    char* szTitle = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus >> 8 & 0x1f, OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore, OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion);
+    // codegen-chosen: the status masks taken into locals, expansion first
+    const int nExpansionMask = pCharData->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion;
+    const int nHardcoreMask = pCharData->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore;
+    const int nProgress = pCharData->eCTEMP_eD2PlayerStatus >> 8 & 0x1f;
+    char* szTitle = D2Win::Src::D2WinSmack::D2COMP_GetTitleFromProgress(pCharData->eCTEMP_eD2PlayerClassID, nProgress, nHardcoreMask, nExpansionMask);
     if (szTitle) {
       strcat(szText, szTitle);
     }
@@ -2389,14 +2388,10 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
     strcat(szText, OOGUtilities::D2IniData_multiplayer->szNAME);
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetTextFromAnsi(gpCtlConfirmDialog, szText, OOGUtilities::D2IniData_multiplayer->neD2PlayerStatus >> 2 & 1);
     LAUNCHER_GetDifficultyNameStringId(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, wszClassName);
-    uint16_t wszLevelLine[100];
-    for (int i = 0; i < 100; i++) {
-      wszLevelLine[i] = 0;
-    }
-    uint16_t wszLevel[10];
-    for (int i = 0; i < 10; i++) {
-      wszLevel[i] = 0;
-    }
+    ChatDlgWideChar aLevelLine[100];
+    uint16_t* wszLevelLine = &aLevelLine[0].wChar;
+    ChatDlgWideChar aLevel[10];
+    uint16_t* wszLevel = &aLevel[0].wChar;
     uint8_t nLevel = OOGUtilities::D2IniData_multiplayer->nSelCharLevel;
     sprintf(szText, " %d ", nLevel ? nLevel : 1);
     D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszLevel, szText, 9);
@@ -2405,8 +2400,8 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
     D2Lang::Unicode::UNISYS::AppendToBuffer(wszLevelLine, wszClassName);
     D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, wszLevelLine, 0, false, 0);
     /* Last Difficulty Setting Completed: */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x2b74), 0, false, 0);
-    const eD2PlayerStatus eStatus = OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
-    switch ((eStatus >> 8 & 0x1f) / (eStatus & PLAYERSTATUS_Expansion ? 5 : 4)) {
+    // codegen-chosen: the status read twice from the record in the switch, without a local
+    switch ((OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus >> 8 & 0x1f) / (OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion ? 5 : 4)) {
       case 0:
         /* None */ D2Win::Src::D2WinTextBox::SetText(gpCtlConfirmDialog, D2Lang::StrTable::strtable::GetLocaleString(0x2b75), 0, false, 0);
         break;
