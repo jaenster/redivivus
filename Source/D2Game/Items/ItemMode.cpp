@@ -2080,7 +2080,8 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       return 0;
     }
 
-    if (UnitGetType(pItem) != UNIT_ITEM || D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pUnit->pInventory)) {
+    // codegen-chosen: the null-guarded inventory and class reads, folded but they set the register choice
+    if (UnitGetType(pItem) != UNIT_ITEM || D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(!pUnit ? nullptr : pUnit->pInventory)) {
       return 0;
     }
 
@@ -2137,7 +2138,7 @@ BOOL __fastcall SpecialItemsBonuses(::SGAMEDATA * pGame, D2UnitStrc * pUnit, DWO
       return 1;
     }
 
-    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pItem));
+    D2ItemsTxt* pItemTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pItem ? -1 : UnitGetClass(pItem));
     D2BitBufferStrc* pQuestRecord = Quests::QUESTS::GetQuestBitBuffer(pGame, pUnit);
     if (pItemTxt->dwCode == 0x20737361) {
       SERVER_ITEM_SendStackableUsagePackets(pUnit, ".\\ITEMS\\ItemMode.cpp", 0x10d5);
