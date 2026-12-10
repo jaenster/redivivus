@@ -38,7 +38,6 @@
 #include "Source/D2Game/D2GameRoot.h"
 #include "Source/D2Game/Game/Server.data.h"
 #include "Source/D2Game/Objects/Objects.data.h"
-#include "Redivivus/Lua/d2_lua_hooks.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetTypeInline;
@@ -689,7 +688,6 @@ static inline void GAME_ClearGameToken(uint32_t nGameToken) {
 // 1.14d mac: 001acf33
 void __fastcall GAME_DestroyGame(uint32_t nGameToken, ::SGAMEDATA * pGame) {
     GAME_ClearGameToken(nGameToken);
-    D2LUA_GAME_END(pGame);
     Monster::MonsterRegion::FreeMonsterRegion(pGame->pMemoryPool, pGame->pMonsterRegion);
     Objects::ObjectsRgn::FreeObjectControl(pGame);
     Quests::QUESTS::FreeQuestControl(pGame);
@@ -1309,7 +1307,7 @@ void __fastcall UpdateActEnvironments(::SGAMEDATA * pGame) {
 // Core 25 FPS server game loop. Updates environment→metrics→rooms→timers(missiles/players/monsters/objects/items)→clients→unit flags. Periodic cleanup: quests every 20 frames, idle rooms every 12 frames, dungeon levels every 11 frames, dropped items every 1500 frames (60 seconds). Debug modes 1-4 trigger crashes/allocs for testing. Called from QSERVER_TickAllGames (cooperative loop) or TASK_GameTickCallback (BNet task scheduler).
 // @sourcefile .\GAME\Game.cpp
 // 1.14d mac: 001ae017
-void __fastcall ServerGameLoop(::SGAMEDATA * pGame) { D2LUA_GAME_SCOPE_BEGIN(pGame);
+void __fastcall ServerGameLoop(::SGAMEDATA * pGame) {
     int nUpdateTickMode = pGame->dwUpdateTick;
     pGame->dwGameFrame++;
     /* This is most likely something from the server, as sets 0 to a nullptr which
@@ -1331,7 +1329,6 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) { D2LUA_GAME_SCOPE_BEGIN(pGa
     UpdatePerformanceMetrics(pGame);
     InitNewRooms(pGame);
     Event::EVENT_DispatchAllTimers(pGame);
-    D2LUA_TICK(pGame);
     UpdateClients(pGame);
     Level::ProcessUnitUpdateFlags(pGame);
     Clients::FreePendingDrlgDeletes(pGame);
@@ -1345,7 +1342,7 @@ void __fastcall ServerGameLoop(::SGAMEDATA * pGame) { D2LUA_GAME_SCOPE_BEGIN(pGa
       GAME_FreeActDungeons(pGame);
     }
 
-    /* Every 1500 frames (60 seconds) */ GAME_FreeUnusedItemsPeriodic(pGame); D2LUA_GAME_SCOPE_END();
+    /* Every 1500 frames (60 seconds) */ GAME_FreeUnusedItemsPeriodic(pGame);
 }
 
 // Sends player vital stats (life/mana/stamina/position). The client arrives in ESI - 0052d982 MOV ECX,ESI reads it on entry. Modelled as a local, the reconstruction read it uninitialised and faulted on the server thread before the packet flush, so no 0x04 SCMD_STARTACT ever reached the client.

@@ -2,7 +2,7 @@
 #
 # d2_add_test(<name> <target> [WORKING_DIRECTORY <dir>] [ENV <VAR=value>...] [ARGS <arg>...])
 #   registers <target> as test <name>, run in <dir> (default: the build directory). A Windows program built on another host runs under wine
-#   (REDIVIVUS_TEST_WINE, found on PATH), as the i686 Lua host test always has. Every test gets
+#   (REDIVIVUS_TEST_WINE, found on PATH). Every test gets
 #   RD_TEST_DATA_DIR, the directory of the 1.14d MPQs (REDIVIVUS_TEST_DATA_DIR, from the
 #   environment's RD_TEST_DATA_DIR or D2_MPQ_DIR at configure time); a test that needs the tables
 #   says it skipped without them. The targets stay outside `all`: build them, then run ctest.

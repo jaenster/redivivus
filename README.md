@@ -13,8 +13,8 @@ At this commit (Ghidra database v2139):
 
 - Builds strict (`-std=c++17`, no `-fpermissive`) and links with no undefined symbol.
 - Single player works. A full playthrough has been completed on the Visual C++ 2005 build.
-- Functions whose machine code is identical to 1.14d, compiled with Visual C++ 2005 SP1: 14,870 of 14,887 (99.89%), of which 3,205 hand-written.
-- Code bytes identical: 2,597,601 of 2,612,819 (99.42%).
+- Functions whose machine code is identical to 1.14d, compiled with Visual C++ 2005 SP1: 14,871 of 14,887 (99.89%), of which 3,205 hand-written.
+- Code bytes identical: 2,597,789 of 2,612,819 (99.42%).
 - Initialised data identical (tables, globals, initialisers): 342,236 of 345,098 bytes (99.17%), 1,716 of 1,951 symbols.
 - A 64-bit build links (mingw x86-64, strict); its dedicated server loads the game data and shuts down cleanly under Wine. 7 pointer-width casts left, from 7,955.
 - The game server is also a library with a C API (`redivivus_server`, [docs/server-api.md](docs/server-api.md)): a host brings its own realm through callbacks. Built for Linux, macOS and Windows (mingw); the Linux tarball ships the header, the libraries and a pkg-config file.
@@ -68,9 +68,7 @@ databases and applied with you as the git author. The rules, the tools and which
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Vendored code keeps its own license: `3rdparty/libbacktrace/`, and
-`3rdparty/luajit/` (LuaJIT, MIT, see its `COPYRIGHT`). The TypeScriptToLua runtime library the mod
-host embeds is MIT, see `Redivivus/Lua/generated/lualib_bundle.LICENSE`.
+MIT, see [LICENSE](LICENSE). Vendored code keeps its own license: `3rdparty/libbacktrace/`.
 
 The `.cpp.map` files map every function and line back to its address in 1.14d `Game.exe`. They
 are part of this work under the same license: if you use them, credit Redivivus and link here.

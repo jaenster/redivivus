@@ -11,7 +11,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Win/D2WinScrollbar.h"
 #include "Source/D2Win/Src/D2WinPalette.data.h"
-#include "Redivivus/Lua/d2_lua_hooks.h"
 #include "Source/D2Headers/D2MinMax.h"
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
@@ -179,7 +178,6 @@ BOOL __stdcall D2WINPAL_LoadPaletteFiles(char * szText1, char * szText2) {
     D2gfx::D2GFX::D2GFX_SetPalette(MostLikelyCurrentPalletePtr);
     D2_FREE_AT(pDatFile, ".\\Src\\D2WinPalette.cpp", 0x96);
     D2_FREE_AT(pTables, ".\\Src\\D2WinPalette.cpp", 0x99);
-    D2LUA_PALETTE_LOADED();
     return 1;
 }
 

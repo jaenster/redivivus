@@ -31,6 +31,7 @@ Source/D2CMP/Draw	D2PaletteEntryStrc::D2PaletteEntryStrc	2 insns
 Source/D2CMP/Draw	D2PaletteEntryStrc::D2PaletteEntryStrc	7 insns
 Source/D2CMP/Draw	D2CMP::Draw::DRAW_MaxChannel	14 insns
 Source/D2CMP/Draw	D2CMP::Draw::DRAW_MinChannel	14 insns
+Source/D2CMP/Draw	D2CMP::Draw::DRAW_ConvertPaletteRGBtoHSLLocal	187 insns
 Source/D2CMP/Src/CelCmp	D2CMP::SRC::CelCmp::CELCMP_GetCellCountInl	3 insns
 Source/D2CMP/Src/CelCmp	D2_StormNextLink	12 insns
 Source/D2CMP/Src/CelCmp	D2CMP::SRC::CelCmp::CelCmpCacheDelete	9 insns

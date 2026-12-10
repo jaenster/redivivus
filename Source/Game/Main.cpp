@@ -27,7 +27,6 @@ static_assert(sizeof(void*) != 4 || sizeof(D2IniConfigStrc) == 0x3cd, "D2IniConf
 #else
 #error "Main.cpp: define exactly one of D2_TARGET_CLIENT or D2_TARGET_SERVER"
 #endif
-#include "Redivivus/Lua/d2_lua.h"
 #if !defined(_WIN32) && D2_BACKEND_POSIX && D2_OS_LINUX && D2_RENDERER_OPENGL && D2_TARGET_CLIENT
 #include "Source/D2OpenGL/Src/oglSdl.h"
 #endif
@@ -1795,7 +1794,6 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
     Storm::Source::SSTR::SStrPrintf(szVersionString, 0x104, "v%d.%02d", 1, 0xe);
     Fog::Source::SFile::FILETOOLS_SetLogFilePathWithoutDateAndExtension2("D2");
     Fog::Src::ErrorManager::ERRORMANAGER_InitErrorManager("Diablo II", szVersionString, 1);
-    D2LUA_Boot();
 #if defined(_WIN32)
     HANDLE hDiabloOkEvent = OpenEventA(2, 1, "DIABLO_II_OK");
     if (hDiabloOkEvent) {
@@ -1832,7 +1830,6 @@ void __fastcall PreInitApplication(int32_t argc, char * * argv) {
 #endif
 
     ApplicationMain(WinMain_hInstance, &pD2IniData, eAppMode);
-    D2LUA_Shutdown();
 }
 
 #endif

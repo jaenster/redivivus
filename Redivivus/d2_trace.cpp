@@ -146,11 +146,6 @@ static LONG CALLBACK TraceVectoredHandler(EXCEPTION_POINTERS* pExc) {
         dwCode == 0x406D1388 /* thread-name */) {
         return EXCEPTION_CONTINUE_SEARCH;
     }
-    // LuaJIT raises its errors as exceptions 0xE24C4A00 | errcode (lj_err_throw) and catches
-    // them in its own handler; each is a script error the mod host reports, not a fault.
-    if ((dwCode ^ 0xE24C4A00UL) <= 0xFF) {
-        return EXCEPTION_CONTINUE_SEARCH;
-    }
     // The watchpoint trap must always be answered, or the store it follows would be fatal.
     if (dwCode == EXCEPTION_SINGLE_STEP && g_watchAddr) {
         return TraceReport(pExc);
