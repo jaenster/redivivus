@@ -273,7 +273,7 @@ D2LUA_OV_CHECK("Fog.Debug.FormatAddressDebugString", ::Fog::Debug::d2lua_ov_Form
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.EnumerateAndDumpAllFunctions", ::Fog::Debug::d2lua_ov_EnumerateAndDumpAllFunctions, "vpp");
 #endif
-D2LUA_OV_CHECK("Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_InitializeDebugInfoTable, "vp");
+D2LUA_OV_CHECK("Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_InitializeDebugInfoTable, "pp");
 D2LUA_OV_CHECK("Fog.File.CONTAINER_InitializeBuffer", ::Fog::File::d2lua_ov_CONTAINER_InitializeBuffer, "vpnnp");
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.CRASH_DumpThreadContext", ::Fog::Debug::d2lua_ov_CRASH_DumpThreadContext, "vnpppnnn");
@@ -467,7 +467,7 @@ static const D2LuaOvEntry s_aEntries[] = {
 #if defined(_WIN32)
     D2LUA_OV(::Fog::Debug::d2lua_ovid_EnumerateAndDumpAllFunctions, "Fog.Debug.EnumerateAndDumpAllFunctions", ::Fog::Debug::d2lua_ov_EnumerateAndDumpAllFunctions, 6, "vpp", "fnCrashOutputLine|Report"),
 #endif
-    D2LUA_OV(::Fog::Debug::d2lua_ovid_InitializeDebugInfoTable, "Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_InitializeDebugInfoTable, 6, "vp", "D2FogDebugModuleTableStrc"),
+    D2LUA_OV(::Fog::Debug::d2lua_ovid_InitializeDebugInfoTable, "Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_InitializeDebugInfoTable, 6, "pp", "D2FogDebugModuleTableStrc|D2FogDebugModuleTableStrc"),
     D2LUA_OV(::Fog::File::d2lua_ovid_CONTAINER_InitializeBuffer, "Fog.File.CONTAINER_InitializeBuffer", ::Fog::File::d2lua_ov_CONTAINER_InitializeBuffer, 6, "vpnnp", "void|CONTAINER_TypeInitialValue"),
 #if defined(_WIN32)
     D2LUA_OV(::Fog::Debug::d2lua_ovid_CRASH_DumpThreadContext, "Fog.Debug.CRASH_DumpThreadContext", ::Fog::Debug::d2lua_ov_CRASH_DumpThreadContext, 6, "vnpppnnn", "void|fnCrashOutputLine|Report"),

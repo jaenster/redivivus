@@ -639,7 +639,8 @@ export interface NS_D2CMP_SRC_CelDataHash<T extends Tier> {
 export interface NS_D2CMP_SRC_Codec<T extends Tier> {
     readonly "CODEC_AdvanceFrameIterator": EngineFunction<(this: void, pFrameBounds: P<T, "D2CodecFrameBoundsStrc"> | undefined, pIterState: P<T, "D2CodecFrameIterStrc"> | undefined) => number>;
     readonly "CODEC_BeginFrameIterator": EngineFunction<(this: void, pFrameBounds: P<T, "D2CodecFrameBoundsStrc"> | undefined, pIterState: P<T, "D2CodecFrameIterStrc"> | undefined) => number>;
-    readonly "CODEC_BuildInversePalette": EngineFunction<(this: void, pInversePalette: P<T, "D2CodecPaletteMapStrc"> | undefined, pUsedFlags: P<T, "uint8_t"> | undefined, pPaletteData: P<T, "D2CodecPaletteMapStrc"> | undefined) => void>;
+    /** Cannot be overridden: a parameter or its result is a record passed by value. */
+    readonly "CODEC_BuildInversePalette": RefusedFunction;
     readonly "CODEC_BuildInversePaletteFromBitmask": EngineFunction<(this: void, pPaletteData: P<T, "D2CodecPaletteMapStrc"> | undefined, pUsedColourBits: P<T, "uint32_t"> | undefined, pInversePalette: P<T, "D2CodecPaletteMapStrc"> | undefined) => void>;
     readonly "CODEC_CalculateFrameBounds": EngineFunction<(this: void, pFrameData: P<T, "uint32_t"> | undefined, pFrameArray: P<T, "D2CodecFrameComponentStrc"> | undefined, pOutBounds: P<T, "D2CodecFrameBoundsStrc"> | undefined, nMaxXAccum: number) => void>;
     readonly "CODEC_DecodeFramePixels": EngineFunction<(this: void, pCurIterState: P<T, "D2CodecPixelBufferEntryStrc"> | undefined, pEqualCellStream: P<T, "D2CodecBitStateStrc"> | undefined, nBitStream2: P<T, "D2CodecBitStateStrc"> | undefined, pPrevIterState: P<T, "D2CodecPixelBufferEntryStrc"> | undefined, ppPixelValues: P<T, "uint8_t"> | undefined) => void>;
@@ -735,7 +736,7 @@ export interface NS_D2CMP_SRC_SpriteCache<T extends Tier> {
     readonly "SPRITECACHE_EvictEntry": EngineFunction<(this: void, pGfxMemory: P<T, "D2GfxMemoryStrc"> | undefined, pCandidate: P<T, "D2SpriteCacheEntryStrc"> | undefined, bPreferOld: number) => P<T, "D2SpriteCacheEntryStrc"> | undefined>;
     readonly "SPRITECACHE_EvictOldest": EngineFunction<(this: void, bPriority: number, pGfxMemory: P<T, "D2GfxMemoryStrc"> | undefined, pEntry: P<T, "D2SpriteCacheEntryStrc"> | undefined) => void>;
     readonly "SPRITECACHE_FindFrameBlock": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined, pFrameData: P<T, "uint8_t"> | undefined, pDecodeState: P<T, "D2CelDecodeStateStrc"> | undefined) => P<T, "DC6Block"> | undefined>;
-    readonly "SPRITECACHE_FindOrLoad": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pGfxData: P<T, "D2GfxDataStrc"> | undefined) => number>;
+    readonly "SPRITECACHE_FindOrLoad": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined, szText: P<T, "char"> | undefined) => number>;
     readonly "SPRITECACHE_FreeEntry": EngineFunction<(this: void, pTile: P<T, "D2TileLibraryEntryStrc"> | undefined) => void>;
     readonly "SPRITECACHE_FreeMemory": EngineFunction<(this: void, pGfxMemory: P<T, "D2GfxMemoryStrc"> | undefined, pCacheEntry: P<T, "D2SpriteCacheEntryStrc"> | undefined, nFreedSize: number, bEvictPriority: number) => void>;
     readonly "SPRITECACHE_GetCacheSize": EngineFunction<(this: void) => number>;
@@ -751,7 +752,7 @@ export interface NS_D2CMP_SRC_SpriteCache<T extends Tier> {
     readonly "SPRITECACHE_LoadDC6": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pGfxData: P<T, "D2GfxDataStrc"> | undefined, szText2: P<T, "LPSTR"> | undefined) => number>;
     readonly "SPRITECACHE_LoadDCC": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined, szText: P<T, "char"> | undefined, szCelName: P<T, "char"> | undefined) => P<T, "D2CelFileCacheEntryStrc"> | undefined>;
     readonly "SPRITECACHE_LoadDCCAndCache": EngineFunction<(this: void, pCelEntry: P<T, "D2CelFileCacheEntryStrc"> | undefined, nFrameGroupIndex: number, nFrameStep: number, szText: P<T, "char"> | undefined, pGfxData: P<T, "D2GfxDataStrc"> | undefined) => number>;
-    readonly "SPRITECACHE_LoadFromArchive": EngineFunction<(this: void, pGfxData: P<T, "D2GfxDataStrc"> | undefined, nFrameStep: number, pCacheEntry: P<T, "D2CelCacheBlockStrc"> | undefined, pCelEntry: P<T, "D2CelFileCacheEntryStrc"> | undefined, nFrameGroupIndex: number, szFileName: P<T, "char"> | undefined) => number>;
+    readonly "SPRITECACHE_LoadFromArchive": EngineFunction<(this: void, pCelEntry: P<T, "D2CelFileCacheEntryStrc"> | undefined, nFrameGroupIndex: number, szFileName: P<T, "char"> | undefined, nFrameStep: number, pCacheEntry: P<T, "D2CelCacheBlockStrc"> | undefined, pGfxData: P<T, "D2GfxDataStrc"> | undefined) => number>;
     readonly "SPRITECACHE_LoadFromFile": EngineFunction<(this: void, szFilename: P<T, "char"> | undefined) => number>;
     readonly "SPRITECACHE_LoadSpriteWithConversion": EngineFunction<(this: void, nFrameGroupIndex: number, nFrameStep: number, szText: P<T, "char"> | undefined, bLoadAsCel: number, pGfxData: P<T, "D2GfxDataStrc"> | undefined, pCelEntry: P<T, "D2CelFileCacheEntryStrc"> | undefined, szText2: P<T, "LPSTR"> | undefined) => void>;
     readonly "SPRITECACHE_Lock": EngineFunction<(this: void) => void>;
@@ -14584,7 +14585,7 @@ export interface NS_Fog_Debug<T extends Tier> {
     readonly "GetSourceLineWithRetry": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined, nAddress: number, pdwDisplacement: P<T, "void"> | undefined, pLine: P<T, "void"> | undefined) => number>;
     readonly "GetSymbolNameForAddress": EngineFunction<(this: void, dwQueryAddr: number, szSymbolName: P<T, "char"> | undefined, pdwSymDisplacement: P<T, "uint32_t"> | undefined) => boolean>;
     readonly "HandleExceptionWithStackDump": EngineFunction<(this: void, dwUnused: number, pExceptionPointers: P<T, "_EXCEPTION_POINTERS"> | undefined) => void>;
-    readonly "InitializeDebugInfoTable": EngineFunction<(this: void, pTable: P<T, "D2FogDebugModuleTableStrc"> | undefined) => void>;
+    readonly "InitializeDebugInfoTable": EngineFunction<(this: void, pTable: P<T, "D2FogDebugModuleTableStrc"> | undefined) => P<T, "D2FogDebugModuleTableStrc"> | undefined>;
     readonly "InitializeDebugSubsystem": EngineFunction<(this: void) => void>;
     readonly "InitializeDebugSymbols": EngineFunction<(this: void) => boolean>;
     readonly "InitializeSymbolsWithRefcount": EngineFunction<(this: void) => number>;

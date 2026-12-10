@@ -11,7 +11,7 @@ namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_CODEC_AdvanceFrameIterator
 namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_CODEC_BeginFrameIterator = &CODEC_BeginFrameIterator; static int d2lua_ovid_CODEC_BeginFrameIterator = -1; }
 namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_CODEC_InitializeFrameIterator = &CODEC_InitializeFrameIterator; static int d2lua_ovid_CODEC_InitializeFrameIterator = -1; }
 namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_CODEC_CalculateFrameBounds = &CODEC_CalculateFrameBounds; static int d2lua_ovid_CODEC_CalculateFrameBounds = -1; }
-namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_CODEC_BuildInversePalette = &CODEC_BuildInversePalette; static int d2lua_ovid_CODEC_BuildInversePalette = -1; }
+namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_CODEC_BuildInversePalette = &CODEC_BuildInversePalette; }
 namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_CODEC_BuildInversePaletteFromBitmask = &CODEC_BuildInversePaletteFromBitmask; static int d2lua_ovid_CODEC_BuildInversePaletteFromBitmask = -1; }
 namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_CODEC_GetRunBits = &CODEC_GetRunBits; static int d2lua_ovid_CODEC_GetRunBits = -1; }
 namespace D2CMP::SRC::Codec { constexpr auto d2lua_ov_CODEC_DecodeFramePixels = &CODEC_DecodeFramePixels; static int d2lua_ovid_CODEC_DecodeFramePixels = -1; }
@@ -26,7 +26,7 @@ D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_AdvanceFrameIterator", ::D2CMP::SRC::Codec
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BeginFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_BeginFrameIterator, "npp");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_InitializeFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_InitializeFrameIterator, "vp");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_CalculateFrameBounds, "vpppn");
-D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BuildInversePalette", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_BuildInversePalette, "vppp");
+static_assert(!D2LuaOv::AllSupported(D2LUA_OV_SIGOF(::D2CMP::SRC::Codec::d2lua_ov_CODEC_BuildInversePalette)::Kinds()), "D2CMP.SRC.Codec.CODEC_BuildInversePalette takes or returns a record by value");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_BuildInversePaletteFromBitmask", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_BuildInversePaletteFromBitmask, "vppp");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_GetRunBits", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_GetRunBits, "np");
 D2LUA_OV_CHECK("D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_DecodeFramePixels, "vppppp");
@@ -42,7 +42,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2CMP::SRC::Codec::d2lua_ovid_CODEC_BeginFrameIterator, "D2CMP.SRC.Codec.CODEC_BeginFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_BeginFrameIterator, 6, "npp", "D2CodecFrameBoundsStrc|D2CodecFrameIterStrc"),
     D2LUA_OV(::D2CMP::SRC::Codec::d2lua_ovid_CODEC_InitializeFrameIterator, "D2CMP.SRC.Codec.CODEC_InitializeFrameIterator", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_InitializeFrameIterator, 6, "vp", "D2CodecFrameBoundsStrc"),
     D2LUA_OV(::D2CMP::SRC::Codec::d2lua_ovid_CODEC_CalculateFrameBounds, "D2CMP.SRC.Codec.CODEC_CalculateFrameBounds", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_CalculateFrameBounds, 6, "vpppn", "uint32_t|D2CodecFrameComponentStrc|D2CodecFrameBoundsStrc"),
-    D2LUA_OV(::D2CMP::SRC::Codec::d2lua_ovid_CODEC_BuildInversePalette, "D2CMP.SRC.Codec.CODEC_BuildInversePalette", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_BuildInversePalette, 6, "vppp", "D2CodecPaletteMapStrc|uint8_t|D2CodecPaletteMapStrc"),
+    D2LUA_OV_REFUSED("D2CMP.SRC.Codec.CODEC_BuildInversePalette", D2LuaOv::EntryOfBytes(&::D2CMP::SRC::Codec::d2lua_ov_CODEC_BuildInversePalette, sizeof(::D2CMP::SRC::Codec::d2lua_ov_CODEC_BuildInversePalette), std::is_member_function_pointer<decltype(::D2CMP::SRC::Codec::d2lua_ov_CODEC_BuildInversePalette)>::value), 6, "vxpp", 2),
     D2LUA_OV(::D2CMP::SRC::Codec::d2lua_ovid_CODEC_BuildInversePaletteFromBitmask, "D2CMP.SRC.Codec.CODEC_BuildInversePaletteFromBitmask", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_BuildInversePaletteFromBitmask, 6, "vppp", "D2CodecPaletteMapStrc|uint32_t|D2CodecPaletteMapStrc"),
     D2LUA_OV(::D2CMP::SRC::Codec::d2lua_ovid_CODEC_GetRunBits, "D2CMP.SRC.Codec.CODEC_GetRunBits", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_GetRunBits, 6, "np", "uint8_t"),
     D2LUA_OV(::D2CMP::SRC::Codec::d2lua_ovid_CODEC_DecodeFramePixels, "D2CMP.SRC.Codec.CODEC_DecodeFramePixels", ::D2CMP::SRC::Codec::d2lua_ov_CODEC_DecodeFramePixels, 6, "vppppp", "D2CodecPixelBufferEntryStrc|D2CodecBitStateStrc|D2CodecBitStateStrc|D2CodecPixelBufferEntryStrc|uint8_t"),
