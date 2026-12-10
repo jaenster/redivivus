@@ -138,7 +138,6 @@
 2	Source/D2Win/Src/D2WinMain.cpp
 5	Source/D2Win/Src/D2WinPalette.cpp
 4	Source/D2Win/Src/D2WinTextBox.cpp
-1	Source/D2gfx/Src/D2GFX.cpp
 1	Source/Fog/Source/SFile.cpp
 1	Source/Fog/Source/SSComp.cpp
 1	Source/Fog/Src/AsyncData.cpp
