@@ -26,9 +26,9 @@ if(NOT DEFINED D2_ROOT)
     get_filename_component(D2_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
 endif()
 # Storm (MoPaqStorm, MoPaqStormSupport), its storm114 layer (MoPaqCompat114) and mopaq_d2_unit come
-# from tools/MoPaq.
+# from tools/MoPaq2024.
 if(NOT TARGET MoPaqCompat114)
-    add_subdirectory("${D2_ROOT}/tools/MoPaq" "${CMAKE_CURRENT_BINARY_DIR}/MoPaq" EXCLUDE_FROM_ALL)
+    add_subdirectory("${D2_ROOT}/tools/MoPaq2024" "${CMAKE_CURRENT_BINARY_DIR}/MoPaq" EXCLUDE_FROM_ALL)
 endif()
 
 set(PATCHER_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -43,7 +43,7 @@ target_link_libraries(PatcherCompat114 PUBLIC MoPaqStorm MoPaqStormSupport)
 file(GLOB _patcher_compat CONFIGURE_DEPENDS LIST_DIRECTORIES false "${PATCHER_DIR}/compat/*.cpp")
 add_library(PatcherCompat STATIC ${_patcher_compat})
 target_compile_features(PatcherCompat PUBLIC cxx_std_17)
-target_include_directories(PatcherCompat PUBLIC "${PATCHER_DIR}/compat" PRIVATE "${PATCHER_DIR}" "${D2_ROOT}" "${D2_ROOT}/tools/MoPaq/compat")
+target_include_directories(PatcherCompat PUBLIC "${PATCHER_DIR}/compat" PRIVATE "${PATCHER_DIR}" "${D2_ROOT}" "${D2_ROOT}/tools/MoPaq2024/compat")
 target_compile_options(PatcherCompat PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${PATCHER_WARN}>")
 target_link_libraries(PatcherCompat PUBLIC PatcherCompat114
     "$<LINK_GROUP:RESCAN,MoPaqCompat114,MoPaqStorm,MoPaqStormSupport>")

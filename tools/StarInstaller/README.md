@@ -266,7 +266,7 @@ No real CD key is in this directory, its tests or this document.
 
 ## The Mopaq-API
 
-The installer writes into an archive for the key and name members and the Tome members added to "Diablo II Sounds". `Mopaq/` is the Mopaq-API it links, the same Blizzard code as the Windows 1.00 installer's (`tools/DiabInst/Mopaq2000`): the 37 functions of `MPQAPI.cpp` are those of the Windows copy, one for one, in the same source order, and the line gaps inside each function match except where byte swaps were inserted. The function, structure and constant names are the Windows copy's. Nothing is shared with `tools/MoPaq` at build time.
+The installer writes into an archive for the key and name members and the Tome members added to "Diablo II Sounds". `Mopaq/` is the Mopaq-API it links, the same Blizzard code as the Windows 1.00 installer's (`tools/DiabInst/Mopaq2000`): the 37 functions of `MPQAPI.cpp` are those of the Windows copy, one for one, in the same source order, and the line gaps inside each function match except where byte swaps were inserted. The function, structure and constant names are the Windows copy's. Nothing is shared with `tools/MoPaq2024` at build time.
 
 The differences from the Windows copy (`Mopaq/MPQAPI.cpp`'s header has them function by function):
 
@@ -282,7 +282,7 @@ The differences from the Windows copy (`Mopaq/MPQAPI.cpp`'s header has them func
 |`SignFile`|a stub that always fails|RSA signing|
 |Line numbers|shifted where swaps were inserted (`~_ARCHIVE` 204/205, `setup_archive` 348/370, `write_list_file` 840/866, `read_list_file` 901, `read_file` 939-1026, `ProcessBuffer` 1047, `AddFile` 1357-1377)|189/190, 318/337, 771/797, 832, 870-954, 973, 1283-1303|
 
-Everything else, the bugs included, is the Windows behaviour: first-fit free space, the list-file upkeep and its misread. The differences from `tools/MoPaq` listed in [the DiabInst README](../DiabInst/README.md#the-mopaq-api) therefore hold for the Mac copy too.
+Everything else, the bugs included, is the Windows behaviour: first-fit free space, the list-file upkeep and its misread. The differences from `tools/MoPaq2024` listed in [the DiabInst README](../DiabInst/README.md#the-mopaq-api) therefore hold for the Mac copy too.
 
 ## Blizzard's bugs, kept
 

@@ -2,7 +2,7 @@
 // Mac Diablo II 1.00 installer links them. 0x10011c24-0x100120c3, 7 functions. The file name is
 // attested: Compress passes __FILE__ "ENCRYPT.CPP" to SMemAlloc (line 163) and SMemFree (lines 188
 // and 193). The counterparts are tools/DiabInst/Mopaq2000/Encrypt.cpp (the Windows 1.00 build of
-// the same source) and tools/MoPaq/src/encrypt.cpp (its 2024 descendant); the function names are
+// the same source) and tools/MoPaq2024/src/encrypt.cpp (its 2024 descendant); the function names are
 // theirs.
 //
 // Where the Mac copy differs:

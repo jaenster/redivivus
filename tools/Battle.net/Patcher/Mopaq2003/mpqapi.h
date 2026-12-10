@@ -1,6 +1,6 @@
 // The Mopaq-API as BNUpdate 2.72 (2003-10-16) links it statically (C:\Src\Tools\MoPaq\src\MPQAPI.cpp
 // and SIGN.CPP, 0x420a00-0x42436c): the archive writer that builds Patch_D2.mpq. It sits between the
-// 1.00 installer's copy (tools/DiabInst/Mopaq2000) and the 2024 descendant (tools/MoPaq): 2024's
+// 1.00 installer's copy (tools/DiabInst/Mopaq2000) and the 2024 descendant (tools/MoPaq2024): 2024's
 // archive logic (attributes, 44-byte block entries in memory, exact-size reuse of free space, list
 // file kept only with flag 0x80) behind 2000's call shape (__stdcall API, ANSI paths). The internals
 // are __cdecl, not /Gr as in 2000.

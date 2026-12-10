@@ -12,9 +12,9 @@ cmake -S . -B build64 -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-x86_64.cmake -
 cmake --build build64 --target mpqcmp
 
 # under wine
-tools/MoPaq/test/run.sh --orig <dir with the 2024 .exe files> --ours build32 --ours64 build64 --out /tmp/mopaq-cmp
+tools/MoPaq2024/test/run.sh --orig <dir with the 2024 .exe files> --ours build32 --ours64 build64 --out /tmp/mopaq-cmp
 # on a Parallels Windows VM (the out directory must be in the folder shared into the guest)
-tools/MoPaq/test/run.sh --orig <dir> --ours build32 --ours64 build64 --out ~/code/<somewhere> --vm "Windows 11" \
+tools/MoPaq2024/test/run.sh --orig <dir> --ours build32 --ours64 build64 --out ~/code/<somewhere> --vm "Windows 11" \
     --real <dir with the 1.14d Patch_D2.mpq, d2data.mpq, ver-IX86-1.mpq>
 ```
 

@@ -9,7 +9,7 @@
 // - BLIZZARDKEY (type 256) is the public key Storm's SFileAuthenticateArchive checks the weak
 //   "(signature)" of an archive with: a CryptoAPI PUBLICKEYBLOB, 512-bit RSA. Storm finds it in the
 //   executable (GetModuleHandle(NULL) in 2003, StormGetInstance in 1.14d), so the stub cannot
-//   authenticate its own archive without it. The same 84 bytes as tools/MoPaq/mocheck/mocheck.rc.
+//   authenticate its own archive without it. The same 84 bytes as tools/MoPaq2024/mocheck/mocheck.rc.
 // - The message table (type 11, id 1) is Storm's: STORM_ERROR_* (facility 0x510) and the DirectDraw
 //   and DirectSound codes (0x876, 0x878). Storm registers the executable as the message source for
 //   these facilities, so common/util.cpp's ErrorString finds the text of a Storm error here. It is

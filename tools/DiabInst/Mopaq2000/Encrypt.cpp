@@ -1,6 +1,6 @@
 // Encrypt.cpp: the Mopaq-API's name hash, the MPQ cipher and the old PKWARE compressor, as linked
 // into the 1.00 INSTALL.EXE (0x41cdca-0x41d024). No __FILE__ in the binary; the unit and function
-// names are those of the 2024 descendant (tools/MoPaq/src/encrypt.cpp), which keeps the same
+// names are those of the 2024 descendant (tools/MoPaq2024/src/encrypt.cpp), which keeps the same
 // functions. Built with /Gr like MPQAPI.cpp: the functions are __fastcall.
 #include <windows.h>
 #include <ctype.h>

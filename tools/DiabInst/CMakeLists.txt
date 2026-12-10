@@ -26,9 +26,9 @@ endif()
 if(NOT WIN32 OR MSVC)
     message(FATAL_ERROR "DiabInst targets Windows with mingw-w64. Configure with cmake/mingw-i686.cmake.")
 endif()
-# Storm (MoPaqStorm, MoPaqStormSupport) and its storm114 layer (MoPaqCompat114) come from tools/MoPaq.
+# Storm (MoPaqStorm, MoPaqStormSupport) and its storm114 layer (MoPaqCompat114) come from tools/MoPaq2024.
 if(NOT TARGET MoPaqCompat114)
-    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../MoPaq" "${CMAKE_CURRENT_BINARY_DIR}/MoPaq" EXCLUDE_FROM_ALL)
+    add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../MoPaq2024" "${CMAKE_CURRENT_BINARY_DIR}/MoPaq" EXCLUDE_FROM_ALL)
 endif()
 
 set(DIABINST_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
@@ -64,7 +64,7 @@ set_target_properties(DiabInstBink PROPERTIES IMPORTED_LOCATION "${_binklib}")
 add_dependencies(DiabInstBink diabinst_binkw32)
 
 # The Mopaq-API the installer links statically (Mopaq2000/: MPQAPI.cpp, Sign.cpp, Encrypt.cpp, 0x41b130-
-# 0x41d030), the 2000 ancestor of tools/MoPaq. Its Storm and PKWARE calls (mpqimports.h) go through
+# 0x41d030), the 2000 ancestor of tools/MoPaq2024. Its Storm and PKWARE calls (mpqimports.h) go through
 # compat/Storm.cpp and compat/StormComp.cpp. __FILE__ is the bare name, as for the installer.
 file(GLOB _mopaq2000 CONFIGURE_DEPENDS LIST_DIRECTORIES false "${DIABINST_DIR}/Mopaq2000/*.cpp")
 add_library(DiabInstMopaq2000 STATIC ${_mopaq2000})

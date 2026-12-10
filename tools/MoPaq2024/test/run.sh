@@ -1,11 +1,11 @@
 #!/bin/bash
 # run.sh: the original MoPaq/Signature tools against the rebuilt ones, case for case, byte for byte.
 #
-#   tools/MoPaq/test/run.sh --orig <dir> --ours <dir> --out <dir> [--ours64 <dir>] [--vm <name>] [--real <dir>]
+#   tools/MoPaq2024/test/run.sh --orig <dir> --ours <dir> --out <dir> [--ours64 <dir>] [--vm <name>] [--real <dir>]
 #
 #   --orig  the 2024 executables (mopaq.exe modump.exe mocheck.exe moextract.exe mounpaq.exe
 #           mpqcmp.exe mpqcrc.exe Signature.exe)
-#   --ours  the rebuilt ones: a build directory (its tools/MoPaq and tools/Signature are searched)
+#   --ours  the rebuilt ones: a build directory (its tools/MoPaq2024 and tools/Signature are searched)
 #           or a directory holding the eight .exe files
 #   --out   a fresh directory for the stage, the results and report.tsv
 #   --ours64  an x86_64 build of the rebuilt tools (cmake/mingw-x86_64.cmake), searched as --ours. Its

@@ -89,7 +89,7 @@ In link order, which is address order in the 1.00 `INSTALL.EXE`. The range runs 
 |gem crash logger|0x419a40 to the Mopaq-API|-|library, not rebuilt (below)|
 |`Mopaq2000/MPQAPI.cpp`|0x41b130-0x41c959|37|attested by its path in the binary, `...\mopaq\src\MPQAPI.cpp`|
 |`Mopaq2000/Sign.cpp`|0x41c959-0x41cdca|2|attested by its path, `...\mopaq\src\Sign.cpp`|
-|`Mopaq2000/Encrypt.cpp`|0x41cdca-0x41d030|7|inferred: the name of the same unit in the later Mopaq-API (`tools/MoPaq/src/encrypt.cpp`)|
+|`Mopaq2000/Encrypt.cpp`|0x41cdca-0x41d030|7|inferred: the name of the same unit in the later Mopaq-API (`tools/MoPaq2024/src/encrypt.cpp`)|
 |Storm, SComp, MSVC CRT|0x41e1a0 onward|-|library, not rebuilt (below)|
 
 `predefs.h` is attested too: its inline validation passes line 138 in many units.
@@ -107,7 +107,7 @@ In link order, which is address order in the 1.00 `INSTALL.EXE`. The range runs 
 |Library|In the original|Here|
 |-|-|-|
 |MSVC 6 CRT|statically linked|the mingw CRT|
-|Storm 1.00|statically linked (SErr, SMem, SFile, SStr, SMsg, SBmp, SEvt, SDraw, SVid, SComp, SRgn)|`compat/Storm.cpp` forwards to the tree's 1.14d Storm through `tools/MoPaq/compat/storm114`|
+|Storm 1.00|statically linked (SErr, SMem, SFile, SStr, SMsg, SBmp, SEvt, SDraw, SVid, SComp, SRgn)|`compat/Storm.cpp` forwards to the tree's 1.14d Storm through `tools/MoPaq2024/compat/storm114`|
 |PKWARE implode|inside Storm's SComp|`compat/StormComp.cpp`: `SCompCompress`/`SCompDecompress` go to the 1.14d SComp, which implodes type 8 as the 1.00 one does; implode is the PKWARE code the tree carries|
 |Bink|`binkw32.dll` on the disc, imported|an import library generated with dlltool from `compat/binkw32.def`. The eight imports have the original's decorated names. No Bink code is built or linked|
 |gem crash logger|statically linked|`compat/gem.cpp`: empty `GemInitialize`, `GemShutdown` and `GemInstallExceptionFilter`|
@@ -128,9 +128,9 @@ gem changes nothing on a run that does not crash. `GemInitialize` reads one Stor
 
 The installer writes into MPQ archives in one place, `MpqAddData` (`MpqUtil.cpp`): it opens the archive with `MPQCreateArchive`, adds one member with `MPQCreateFileFromMemory`, and closes it unsigned. It uses this for the encrypted CD-key members and for the backup copies of files in `d2sfx.mpq`.
 
-The tree's `tools/MoPaq` is the 2024 descendant of the same API. It cannot reproduce the archives the installer writes, so the installer's own copy is rebuilt from `INSTALL.EXE` as `Mopaq2000/`. The differences that matter:
+The tree's `tools/MoPaq2024` is the 2024 descendant of the same API. It cannot reproduce the archives the installer writes, so the installer's own copy is rebuilt from `INSTALL.EXE` as `Mopaq2000/`. The differences that matter:
 
-|Point|1.00 installer's Mopaq-API|`tools/MoPaq`|
+|Point|1.00 installer's Mopaq-API|`tools/MoPaq2024`|
 |-|-|-|
 |Compression|flag 0x200 PKWARE-implodes every sector (`SCompCompress` type 8)|its PKWARE compressor is a stub, so a PKWARE request is stored uncompressed|
 |Listfile upkeep|reads `(listfile)` when opening an existing archive; keeps it up to date unless the open flags lack both 0x24 and 1|suppresses upkeep unless flag 0x80, so with the installer's flags it deletes `(listfile)`|

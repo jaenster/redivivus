@@ -4,7 +4,7 @@
 //
 // A list is a link offset and a terminator link. A link holds the previous link and the next node.
 // The terminator's own next pointer holds the bitwise complement of the terminator's address, so a
-// next value that is not positive means "end of list". tools/MoPaq/compat/STPL.h is the 2024 shape
+// next value that is not positive means "end of list". tools/MoPaq2024/compat/STPL.h is the 2024 shape
 // and Source/Storm/H/stpl.h the 1.14d one; neither is this one, so the uninstaller has its own.
 //
 // Nodes come from SMemAlloc and go back to SMemFree, tagged with the node's type name and line -2,

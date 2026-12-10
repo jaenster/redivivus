@@ -1,6 +1,6 @@
 // The Mopaq-API as the 1.00 INSTALL.EXE links it (g:\drive3\users\pwyatt\files\dev\mopaq\src\MPQAPI.cpp
 // and Sign.cpp, 0x41b130-0x41d030): the archive writer of a separate Blizzard project, linked
-// statically. Its descendant is tools/MoPaq (h/mpqapi.h, 2024); the 2000 calls differ: __stdcall,
+// statically. Its descendant is tools/MoPaq2024 (h/mpqapi.h, 2024); the 2000 calls differ: __stdcall,
 // three arguments to MPQCreateArchive, no attribute flags, ANSI paths.
 #pragma once
 #include <windows.h>

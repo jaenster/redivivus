@@ -1,6 +1,6 @@
 // CRC.cpp: the CRC-32 the Mopaq-API keeps per file for "(attributes)", as linked into BNUpdate 2.72
 // (2003; 0x423eb0, table 0x42e9c8). Ours, not attested: the unit name. In the 2024 descendant the
-// function is Storm's CrcBuffer (tools/MoPaq/compat/Storm.cpp, STORMAPI); in 2003 it is a __cdecl
+// function is Storm's CrcBuffer (tools/MoPaq2024/compat/Storm.cpp, STORMAPI); in 2003 it is a __cdecl
 // function linked between md5c and SIGN.CPP, outside the static Storm.
 //
 // stage 1 starts the CRC, stage 2 adds the bytes, stage 4 finishes it; the stages combine. The CRC

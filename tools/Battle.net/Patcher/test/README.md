@@ -18,7 +18,7 @@ archive and patches the install.
 ```sh
 export PATCHER=/path/to/workdir          # outside the repo: wine prefixes and results live here
 export DIABINST_DISCS=$DIABINST/disc100  # the extracted 1.00 discs (tools/DiabInst/test/README.md)
-export MOEXTRACT=build-tools/tools/MoPaq/moextract.exe
+export MOEXTRACT=build-tools/tools/MoPaq2024/moextract.exe
 export PATCHER_GAME107=/path/to/1.07/Game.exe
 export PATCHER_LOD107=/path/to/lod-1.07-install  # optional: the LoD 1.07 fixture; without it the lod107 cases are skipped
 # the noise floor: the originals on both sides (they are the --orig-* defaults, in $PATCHER_BIN)

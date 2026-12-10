@@ -1,6 +1,6 @@
-// Ours, not original: the 1.14d Storm calls the patcher needs beyond tools/MoPaq/compat/storm114,
+// Ours, not original: the 1.14d Storm calls the patcher needs beyond tools/MoPaq2024/compat/storm114,
 // forwarded with casts only. The 2003 semantics are built on top of these in compat/Storm.cpp.
-// Storm's static initialisers run from tools/MoPaq/compat/storm114/Storm114.cpp, which the patcher
+// Storm's static initialisers run from tools/MoPaq2024/compat/storm114/Storm114.cpp, which the patcher
 // links as well.
 #include "Source/Storm/Storm.h"
 #include "Source/Storm/Source/SErr.h"

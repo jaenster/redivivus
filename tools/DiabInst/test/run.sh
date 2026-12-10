@@ -14,7 +14,7 @@
 # gets its own prefix cloned from $DIABINST/wineprefix-h-base, null graphics driver, no z: drive, no
 # desktop integration); Node 22.18+ (type stripping); i686-w64-mingw32-gcc (the driver); the extracted
 # discs in $DIABINST_DISCS (default $DIABINST/disc100): disc-{install,play,cinematics} and
-# setupmpq/SetupDat; and moextract.exe from tools/MoPaq (MOEXTRACT, README.md). The comparison is
+# setupmpq/SetupDat; and moextract.exe from tools/MoPaq2024 (MOEXTRACT, README.md). The comparison is
 # compare.ts against known.tsv (every expected difference, with its cause).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)

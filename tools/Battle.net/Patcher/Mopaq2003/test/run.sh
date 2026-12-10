@@ -9,7 +9,7 @@
 #   --patch        a patch archive (D2Patch_110.mpq, ...): its patch.lst lines with a locale field are
 #                  the members BNUpdate puts into Patch_D2.mpq, its members their data. The first
 #                  patch builds a fresh archive; each further one is applied to the result before it
-#   --mopaq-build  the build directory of tools/MoPaq (libMoPaqCompat114.a, libMoPaqStorm.a,
+#   --mopaq-build  the build directory of tools/MoPaq2024 (libMoPaqCompat114.a, libMoPaqStorm.a,
 #                  libMoPaqStormSupport.a: the tree's 1.14d Storm and PKWARE implode), under the
 #                  patcher's compat (compat/Storm.cpp, compat/storm114), which is built here
 #   --mpqcat       an MPQ extractor taking <archive> <member> <outfile>
@@ -49,10 +49,10 @@ ST=$OUT/stage
 CXX=${CXX:-i686-w64-mingw32-g++}
 FLAGS=(-std=c++17 -g -O2 -Wall -Wextra -Werror)
 for f in MPQAPI.cpp Encrypt.cpp CRC.cpp SIGN.CPP; do
-  "$CXX" "${FLAGS[@]}" -Wno-stringop-truncation -fmacro-prefix-map="$LIB/"= -x c++ -I"$LIB" -I"$PATCHER" -I"$ROOT/tools/MoPaq/h" \
+  "$CXX" "${FLAGS[@]}" -Wno-stringop-truncation -fmacro-prefix-map="$LIB/"= -x c++ -I"$LIB" -I"$PATCHER" -I"$ROOT/tools/MoPaq2024/h" \
     -c "$LIB/$f" -o "$ST/obj/$f.o"
 done
-"$CXX" -std=c++17 -g -O2 -w -I"$ROOT/tools/MoPaq/compat" -I"$ROOT/tools/MoPaq/h" -c "$ROOT/tools/MoPaq/src/md5c.cpp" -o "$ST/obj/md5c.o"
+"$CXX" -std=c++17 -g -O2 -w -I"$ROOT/tools/MoPaq2024/compat" -I"$ROOT/tools/MoPaq2024/h" -c "$ROOT/tools/MoPaq2024/src/md5c.cpp" -o "$ST/obj/md5c.o"
 # The patcher's compat as its target builds it: Storm.cpp plain, storm114 under the game's flags.
 "$CXX" -std=c++17 -g -O2 -I"$PATCHER/compat" -I"$ROOT" -c "$PATCHER/compat/Storm.cpp" -o "$ST/obj/compat-Storm.o"
 for f in "$PATCHER/compat/storm114/"*.cpp; do

@@ -2,7 +2,7 @@
 //
 // Storm: INSTALL.EXE links a static Storm (0x41e1a0-0x431b50). It is not rebuilt; these are the calls
 // as the 1.00 call sites make them (all __stdcall), wired to the tree's 1.14d Storm through
-// tools/MoPaq/compat/storm114 by ../compat/Storm.cpp and ../compat/StormComp.cpp. SMemAlloc, SMemFree,
+// tools/MoPaq2024/compat/storm114 by ../compat/Storm.cpp and ../compat/StormComp.cpp. SMemAlloc, SMemFree,
 // SErrSetLastError and the VALIDATE macros come from ../compat/storm.h.
 //
 // PKWARE: the Data Compression Library implode (0x41d030 in INSTALL.EXE) that Encrypt.cpp's Compress

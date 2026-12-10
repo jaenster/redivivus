@@ -48,7 +48,7 @@ struct bcErrorRecord {                  // bc/error.h:43, 48 bytes
 
 // The shipped tools come in three builds: release (mopaq.exe), release with asserts (mopaqae.exe) and
 // debug (mopaqd.exe). Release compiles BC_ASSERT and the VALIDATE report out (its image has none of
-// their strings) and keeps VALIDATE's test. MOPAQ_BC_ASSERTS (CMake option MOPAQ_ASSERTS) selects the
+// their strings) and keeps VALIDATE's test. MOPAQ_BC_ASSERTS (CMake option MOPAQ2024_ASSERTS) selects the
 // assert-enabled shape; without it the build is the release one.
 #if defined(MOPAQ_BC_ASSERTS)
 #define BC_REPORT_(title_, message_, ...) \

@@ -7,7 +7,7 @@ dialogs, the exit codes, every file (sha256), every registry key and value, the 
 
 ```sh
 export DIABINST=/path/to/workdir          # outside the repo: wine prefixes and discs live here
-export MOEXTRACT=build-tools/tools/MoPaq/moextract.exe
+export MOEXTRACT=build-tools/tools/MoPaq2024/moextract.exe
 # the noise floor: the original against itself
 tools/DiabInst/test/run.sh --orig $DIABINST/disc100/disc-install/INSTALL.EXE \
     --ours $DIABINST/disc100/disc-install/INSTALL.EXE --out $DIABINST/out-noise

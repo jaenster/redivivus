@@ -29,7 +29,7 @@
 #   PATCHER_LOD107   the Lord of Destruction 1.07 fixture (files/, registry.tsv, MANIFEST.tsv; README.md);
 #                    unset or missing: the lod107 cases are skipped
 #   DIABINST_DISCS   the extracted 1.00 discs (tools/DiabInst/test/README.md), read only
-#   MOEXTRACT        moextract.exe from tools/MoPaq
+#   MOEXTRACT        moextract.exe from tools/MoPaq2024
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 W=${PATCHER:?set PATCHER to the work directory (README.md)}
@@ -37,7 +37,7 @@ export PATCHER=$W
 INPUTS=${PATCHER_INPUTS:-$W/../scratch}
 BIN=${PATCHER_BIN:-$W/../bin}
 : "${DIABINST_DISCS:?set DIABINST_DISCS to the extracted 1.00 discs (README.md)}"
-: "${MOEXTRACT:?set MOEXTRACT to tools/MoPaq moextract.exe (README.md)}"
+: "${MOEXTRACT:?set MOEXTRACT to tools/MoPaq2024 moextract.exe (README.md)}"
 export DIABINST_DISCS PATCHER_GAME107=${PATCHER_GAME107:-}
 OS="$BIN/Prepatch-2003-classic.exe" OL="$BIN/Prepatch-2003-lod.exe" OB="$BIN/BNUpdate-2003.exe" RS= RL= RB= OUT= CASES=
 while [ $# -gt 0 ]; do

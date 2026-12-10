@@ -107,7 +107,7 @@ cmake -S . -B build-launcher -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cm
 cmake --build build-launcher --target launcher
 ```
 
-`-DREDIVIVUS_TOOLS=ON` adds Blizzard's MPQ tools (`tools/MoPaq`: the Mopaq-API library and
+`-DREDIVIVUS_TOOLS=ON` adds Blizzard's MPQ tools (`tools/MoPaq2024`: the Mopaq-API library and
 `mopaq`, `modump`, `mocheck`, `moextract`, `mounpaq`, `mpqcmp`, `mpqcrc`) and `Signature`
 (`tools/Signature`), the Diablo II 1.00 installer and uninstaller (`tools/DiabInst`: `diabinst`
 builds `INSTALL.exe`, `diiunin` builds `DIIUnin.exe`) and the Battle.net patcher of 1.10-1.14d

@@ -310,7 +310,7 @@ BEGIN
 END
 
 // The public key SFileAuthenticateArchive checks a patch archive's weak signature with: a CryptoAPI
-// PUBLICKEYBLOB, 512-bit RSA. The same 84 bytes as tools/MoPaq/mocheck/mocheck.rc's BLIZZARDKEY
+// PUBLICKEYBLOB, 512-bit RSA. The same 84 bytes as tools/MoPaq2024/mocheck/mocheck.rc's BLIZZARDKEY
 // (and the 1.13c Storm.dll's).
 BLIZZARDKEY 256
 BEGIN

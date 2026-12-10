@@ -37,7 +37,7 @@ const DISCS = process.env.DIABINST_DISCS ?? join(DIAB, 'disc100');
 const BASE = join(DIAB, 'wineprefix-h-base');
 const P = join(DIAB, `wineprefix-h-${side}`);
 const C = join(P, 'drive_c');
-const MOEXTRACT = process.env.MOEXTRACT ?? join(DIAB, 'build/tools/MoPaq/moextract.exe');
+const MOEXTRACT = process.env.MOEXTRACT ?? join(DIAB, 'build/tools/MoPaq2024/moextract.exe');
 const CASE_SECS = Number(process.env.CASE_TIMEOUT ?? 900);
 if (!/^[a-z0-9]+$/.test(side)) throw new Error('side must be [a-z0-9]+');
 

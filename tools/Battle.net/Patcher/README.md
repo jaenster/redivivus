@@ -31,7 +31,7 @@ cmake -S tools/Battle.net/Patcher -B build-patcher -DCMAKE_TOOLCHAIN_FILE=cmake/
 cmake --build build-patcher
 ```
 
-Both link Storm, which is the tree's own 1.14d Storm (`Source/Storm`) through `tools/MoPaq`'s `storm114` layer and `compat/`. Nothing here changes `d2.exe`.
+Both link Storm, which is the tree's own 1.14d Storm (`Source/Storm`) through `tools/MoPaq2024`'s `storm114` layer and `compat/`. Nothing here changes `d2.exe`.
 
 ### Making a patch executable
 
@@ -365,8 +365,8 @@ In link order, which is address order in the 2003 `BNUpdate.exe`. The range runs
 |`bnupdate/undo.cpp`|0x408570-0x408790|11|ours. The last own unit before the CRT|
 |CRT, Storm, PKWARE, zlib|0x408790-0x420a00|-|library, not rebuilt (below)|
 |`Mopaq2003/MPQAPI.cpp`|0x420a00-0x4230b0|41|attested by its path in the binary, `C:\Src\Tools\MoPaq\src\MPQAPI.cpp`|
-|`Mopaq2003/Encrypt.cpp`|0x4230b0-0x4233a0|7|inferred: the name of the same unit in the later Mopaq-API (`tools/MoPaq/src/encrypt.cpp`). Two +inf initialisers of unknown unit sit at its end (0x423360, 0x423380)|
-|md5c|0x4233a0-0x423eb0|6|`tools/MoPaq/src/md5c.cpp`, compiled unchanged|
+|`Mopaq2003/Encrypt.cpp`|0x4230b0-0x4233a0|7|inferred: the name of the same unit in the later Mopaq-API (`tools/MoPaq2024/src/encrypt.cpp`). Two +inf initialisers of unknown unit sit at its end (0x423360, 0x423380)|
+|md5c|0x4233a0-0x423eb0|6|`tools/MoPaq2024/src/md5c.cpp`, compiled unchanged|
 |`Mopaq2003/CRC.cpp`|0x423eb0-0x423f30|1|ours|
 |`Mopaq2003/SIGN.CPP`|0x423f30-0x424410|2|attested by its path, `C:\Src\Tools\MoPaq\src\SIGN.CPP`|
 |`common/logfile.cpp`|0x424410-0x424790|16|attested, lines 87, 96|
@@ -432,9 +432,9 @@ The 2003 `SErrDisplayError` writes a crash log under `Errors\` before it termina
 
 ## The Mopaq-API
 
-BNUpdate writes `Patch_D2.mpq` with a statically linked copy of the Mopaq-API. It sits between the 1.00 installer's copy (`tools/DiabInst/Mopaq2000`) and the 2024 descendant (`tools/MoPaq`): the later archive logic behind the older call shape. Neither tree reproduces BNUpdate's archives, so the 2003 copy is rebuilt from `BNUpdate.exe` as `Mopaq2003/`.
+BNUpdate writes `Patch_D2.mpq` with a statically linked copy of the Mopaq-API. It sits between the 1.00 installer's copy (`tools/DiabInst/Mopaq2000`) and the 2024 descendant (`tools/MoPaq2024`): the later archive logic behind the older call shape. Neither tree reproduces BNUpdate's archives, so the 2003 copy is rebuilt from `BNUpdate.exe` as `Mopaq2003/`.
 
-|Point|2003 (BNUpdate)|`tools/DiabInst/Mopaq2000`|`tools/MoPaq`|
+|Point|2003 (BNUpdate)|`tools/DiabInst/Mopaq2000`|`tools/MoPaq2024`|
 |-|-|-|-|
 |Compression|flag 0x100 implodes every sector|the same|its PKWARE compressor is a stub that returns the input size without copying, so the member is wrong|
 |Free space|exact-size reuse, else append|first fit, carved from the front|exact-size reuse|
@@ -444,7 +444,7 @@ BNUpdate writes `Patch_D2.mpq` with a statically linked copy of the Mopaq-API. I
 |API|`__stdcall`, ANSI, `MPQCreateArchive(name, flags, maxfiles, readAttributes, padding)`, `MPQCloseArchive(h, writeAttributes, keyfile)`|`__stdcall`, 3- and 2-argument forms|`__cdecl`, UTF-8 names opened with `CreateFileW`|
 |Internals|`__cdecl`|`__fastcall` (`/Gr`)|`__cdecl`|
 
-Free-space placement alone moves every later member, so `Mopaq2000` cannot be switched into agreement; `tools/MoPaq` fails on the compression. The `__LINE__` values of `MPQAPI.cpp` lie 9 to 35 lines below the 2024 ones and in the same function order, so the file is laid out on the 2024 skeleton with the 2003 lines: all 23 lines passed to `SMemAlloc`/`SMemFree` are the binary's. `Encrypt.cpp` and `SIGN.CPP` are the `Mopaq2000` code built `__cdecl`; `SIGN.CPP` passes the same lines (92, 204) as the 2000 copy. `md5c.cpp` is `tools/MoPaq/src/md5c.cpp` itself, compiled into `PatcherMopaq2003` as `tools/MoPaq` compiles it: the 2003 functions are the same and in the same order. `CRC.cpp` is ours.
+Free-space placement alone moves every later member, so `Mopaq2000` cannot be switched into agreement; `tools/MoPaq2024` fails on the compression. The `__LINE__` values of `MPQAPI.cpp` lie 9 to 35 lines below the 2024 ones and in the same function order, so the file is laid out on the 2024 skeleton with the 2003 lines: all 23 lines passed to `SMemAlloc`/`SMemFree` are the binary's. `Encrypt.cpp` and `SIGN.CPP` are the `Mopaq2000` code built `__cdecl`; `SIGN.CPP` passes the same lines (92, 204) as the 2000 copy. `md5c.cpp` is `tools/MoPaq2024/src/md5c.cpp` itself, compiled into `PatcherMopaq2003` as `tools/MoPaq2024` compiles it: the 2003 functions are the same and in the same order. `CRC.cpp` is ours.
 
 The attribute flags (CRC only), the SComp type (8, PKWARE) and the optimisation (0) are globals with no setter linked, so they are constants in BNUpdate. `SIGN.CPP` is linked because `MPQCloseArchive` references it; BNUpdate never signs.
 

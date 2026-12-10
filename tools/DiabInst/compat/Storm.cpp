@@ -1,10 +1,10 @@
 // Ours, not original: the Storm calls of the uninstaller and the installer, forwarded to the tree's
-// 1.14d Storm through tools/MoPaq/compat/storm114 (the one place that includes Source/Storm headers).
+// 1.14d Storm through tools/MoPaq2024/compat/storm114 (the one place that includes Source/Storm headers).
 // storm.h lists the calls the tree cannot serve and what this file does for each instead.
 #include <stdarg.h>
 #include <stdio.h>
 #include "storm.h"
-#include "tools/MoPaq/compat/storm114/Storm114.h"
+#include "tools/MoPaq2024/compat/storm114/Storm114.h"
 
 // --- SErr ----------------------------------------------------------------------------------------
 

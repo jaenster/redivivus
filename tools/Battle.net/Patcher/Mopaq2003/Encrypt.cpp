@@ -1,6 +1,6 @@
 // Encrypt.cpp: the Mopaq-API's name hash, the MPQ cipher and the old PKWARE compressor, as linked
 // into BNUpdate 2.72 (2003; 0x4230b0-0x42335c). No __FILE__ in the binary; the unit and function
-// names are those of the 2024 descendant (tools/MoPaq/src/encrypt.cpp), which keeps the same
+// names are those of the 2024 descendant (tools/MoPaq2024/src/encrypt.cpp), which keeps the same
 // functions. The code is the 1.00 installer's copy (tools/DiabInst/Mopaq2000/Encrypt.cpp) built
 // __cdecl instead of /Gr.
 #include <windows.h>

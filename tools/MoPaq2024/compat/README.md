@@ -1,6 +1,6 @@
 # MoPaq compat layer (ours, not original)
 
-The MPQ tools in `tools/MoPaq` and `tools/Signature` were written in 2024 against a Storm, an
+The MPQ tools in `tools/MoPaq2024` and `tools/Signature` were written in 2024 against a Storm, an
 OsClient, `bc` and `blz` that are not part of this tree. Everything in this directory is our own
 code. It provides that 2024 surface, as far as the tools call it, on top of what the tree has:
 Redivivus's own **1.14d Storm** (`Source/Storm`), Win32 and the C runtime. No newer Storm is used.
@@ -59,7 +59,7 @@ and the row below says so.
 |`Crypt::RSA::Prepare/Process`|CryptRSA.cpp: `data = data^exp mod n` in place (little-endian), returns whether the input was below the modulus|1.14d `CryptRSA_Prepare/Process`. The below-modulus check is written in compat, because 1.14d has no `SBigCompare` export|
 |`OsCreateFile`, `OsCloseFile`, `OsReadFile`, `OsWriteFile`, `OsGetFileSize`, `OsSetFilePointer`, `OsGetFileTime`, `OsSetFileTime`, `OsGetFileAttributes`, `OsDeleteFile`, `OsFileExists`, `OsCopyFile`, `OsCreateDirectory`, `OsGetCurrentDirectory`, `OsGetFullPathName`, `OsPathReplaceExtension`, `OsIterateFiles`, `OsFOpen`, `OsGetAsyncTimeMsPrecise`|OsClient W32: UTF-8 paths, Win32 constants passed through, `OsReadFile` retried 3 times on error 0x6F8/8, `OsGetFileSize` returns its second argument on error, `OsIterateFiles` adds a `\` only to a non-empty directory and filters on `(attributes & mask) == value`|Win32 (none of these exist in 1.14d)|
 |`wmain`, `_bcMain`|bc main.win32.inl: the arguments become UTF-8, then `bcMain(argc, argv)` runs; nothing else is set up|CRT `__p___argc`/`__p___wargv`|
-|`BC_ASSERT`, `BC_ASSERT_MESSAGE`, `VALIDATEBEGIN`/`VALIDATE`/`VALIDATEEND`|bc debug.h. The release tools have the reports compiled out, but VALIDATE still tests and returns 0 with error 87|`MOPAQ_ASSERTS=ON` gives the assert-enabled build (the `*ae.exe` builds). The default is the release build|
+|`BC_ASSERT`, `BC_ASSERT_MESSAGE`, `VALIDATEBEGIN`/`VALIDATE`/`VALIDATEEND`|bc debug.h. The release tools have the reports compiled out, but VALIDATE still tests and returns 0 with error 87|`MOPAQ2024_ASSERTS=ON` gives the assert-enabled build (the `*ae.exe` builds). The default is the release build|
 |`bcNormalizePath`, `bcConcatPath`, `bcIsRootPath`|bc path.cpp: `/` separators; `.` and empty elements dropped; `..` folded; only a drive letter lowercased|Written in compat, step for step|
 |`bcCountOf`, `bcClear`, `bcStrCmpI`, `bcFunction`|bc headers|Header only (`bcFunction` wraps `std::function`)|
 |`blz::cout`, `cerr`, `endl`, `make_unique`|blz iostream/memory|`std::` equivalents, synchronised with stdio|
