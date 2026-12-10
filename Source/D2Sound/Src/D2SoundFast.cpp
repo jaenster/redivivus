@@ -617,7 +617,7 @@ BOOL __stdcall SOUND_IsAnySoundEffectPlaying() {
       }
 
       ppSoundBuffer++;
-    } while ((intptr_t)ppSoundBuffer < (intptr_t)&gpaSoundEffectBuffers + 32);
+    } while ((intptr_t)ppSoundBuffer < (intptr_t)((char*)&gpaSoundEffectBuffers + sizeof(gpaSoundEffectBuffers)));
 
     return 0;
 }
@@ -631,7 +631,7 @@ void Unreferenced_00514ff0() {
     do {
       D2SoundSmp::SOUNDSMP_Stop(*ppDVar1);
       ppDVar1++;
-    } while ((intptr_t)ppDVar1 < (intptr_t)&gpaSoundEffectBuffers + 32);
+    } while ((intptr_t)ppDVar1 < (intptr_t)((char*)&gpaSoundEffectBuffers + sizeof(gpaSoundEffectBuffers)));
 }
 
 // 1.14d mac: 002e80b6
@@ -649,7 +649,7 @@ void __stdcall SOUND_FadeOutAllSoundEffects() {
       }
 
       ppSoundBuffer++;
-    } while ((intptr_t)ppSoundBuffer < (intptr_t)&gpaSoundEffectBuffers + 32);
+    } while ((intptr_t)ppSoundBuffer < (intptr_t)((char*)&gpaSoundEffectBuffers + sizeof(gpaSoundEffectBuffers)));
 }
 
 int __stdcall SOUND_IsSoundEffectsInitialized() {
@@ -667,14 +667,14 @@ void __stdcall SOUND_FreeSoundEffectBuffers() {
     do {
       D2SoundSmp::SOUNDSMP_Stop(*ppSoundBuffer);
       ppSoundBuffer++;
-    } while ((intptr_t)ppSoundBuffer < (intptr_t)&gpaSoundEffectBuffers + 32);
+    } while ((intptr_t)ppSoundBuffer < (intptr_t)((char*)&gpaSoundEffectBuffers + sizeof(gpaSoundEffectBuffers)));
 
     ppSoundBuffer = gpaSoundEffectBuffers;
     do {
       D2SoundSmp::SOUNDSMP_Destroy(*ppSoundBuffer);
       *ppSoundBuffer = 0;
       ppSoundBuffer++;
-    } while ((intptr_t)ppSoundBuffer < (intptr_t)&gpaSoundEffectBuffers + 32);
+    } while ((intptr_t)ppSoundBuffer < (intptr_t)((char*)&gpaSoundEffectBuffers + sizeof(gpaSoundEffectBuffers)));
 
     while (gpWavFileCacheListHead) {
       D2SoundWavCacheEntryStrc* nNextCacheEntry;
