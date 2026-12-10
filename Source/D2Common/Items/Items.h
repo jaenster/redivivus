@@ -617,7 +617,8 @@ void __stdcall ITEM_SetItemData_0x1Cand0x20(struct D2UnitStrc * pUnit, int32_t p
 BOOL __stdcall TXT_Items_CheckIfHasClass(uint32_t nItemClassId);
 BOOL __stdcall TXT_Items_CheckTransmogrify(uint32_t nItemClassId);
 uint8_t __stdcall ITEM_GetItemsTxt_bHitClass(struct D2UnitStrc * pUnit);
-void __fastcall ITEMS_WriteClampedValueToBitBuffer(int32_t nBits, uint32_t nValue, struct D2BitBufferStrc * pBitBuffer);
+// Static in Items.cpp (codegen-chosen: VC8 gives it its own register convention there).
+static void __stdcall ITEMS_WriteClampedValueToBitBuffer(struct D2BitBufferStrc * pBitBuffer, uint32_t nValue, int32_t nBits);
 uint32_t __stdcall ITEMS_CheckIfUpgradeable(uint32_t nItemClassId);
 uint32_t __stdcall ITEM_ValidateAndGetClass(struct D2UnitStrc * pUnit);
 // Computes the effective required character level to use an item (pUnit), optionally relative to a player (pUnit2) for class-specific affix requirements. Takes the max over: the item-quality contribution (magic prefix/suffix/automagic, set/unique/crafted lvlReq, rare affix level requirements using classlevelreq when the affix is class-restricted and matches the player class), the base Items.txt level requirement, the requirements of all socketed/contained items (recursive), the reqlevel of any +skill stats on the item (stat 0x6b) and +skilltab stats (stat 0x61, +6 unless the tab matches the player's class), plus the item_levelreq stat bonus. Returns the clamped (>=0) result. __fastcall, recursive over inventory contents.
@@ -630,7 +631,8 @@ static int32_t __stdcall ITEM_DeserializeFromBitBuffer(struct D2UnitStrc * pUnit
 // @sourcefile .\ITEMS\Items.cpp
 int32_t __fastcall ITEMS_CalcTransactionCost(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, int32_t nDifficulty, struct D2BitBufferStrc * pQuestBitBuffer, int32_t nNpcId, int32_t nTransactionType);
 // Serialize item data to bit buffer including properties, stats, and identification flags
-void __stdcall SerializeComplexItem(struct D2UnitStrc * pItemUnit, struct D2BitBufferStrc * pBitBuffer, struct D2StatListExStrc * pStatListEx, uint32_t bIncludeNorm);
+// Static in Items.cpp (codegen-chosen), called only there.
+static void __stdcall SerializeComplexItem(struct D2UnitStrc * pItemUnit, struct D2BitBufferStrc * pBitBuffer, struct D2StatListExStrc * pStatListEx, uint32_t bIncludeNorm);
 // Serializes a single item unit to a bit buffer for network/save transmission. Writes the 0x4d4a item header (if pStatListEx present), item flags word, then delegates to SerializeComplexItem or SerializeSimpleItem based on COMPACT flag. Recursively serializes socketed child items when bAllItems is set. bIsCrude forces the CRUDE flag.
 void __fastcall SerializeItemToBitBuffer(struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2StatListExStrc * pStatListEx, BOOL bAllItems, BOOL bIsCrude);
 BOOL __stdcall ReturnFalse_Unref_00648390(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem);
