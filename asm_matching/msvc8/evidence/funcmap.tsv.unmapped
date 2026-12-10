@@ -586,9 +586,11 @@ Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_GetItemLevel	15 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::GetItemDataInline	8 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::CheckItemFlagInline	16 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::GetContainingInventoryPageInline	11 insns
+Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_WriteClampedValueInline	21 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::GetGemSocketsInline	8 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::FlagBit_D2UnitStrc_eUnitFlagsEx_25	7 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_WriteBitsInline	21 insns
+Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_GetMagicSuffixLocalInline	11 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_GetItemDataInline	8 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_GetItemDataByTypeInline	8 insns
 Source/D2Common/Items/Items	D2Common::ITEMS::Items::ITEMS_GetItemVersionInline	22 insns
