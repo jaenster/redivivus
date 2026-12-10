@@ -1,0 +1,429 @@
+// DiabInst Install.rc: the installer's resources - its dialogs, the string table and the version
+// block, reproduced from the 1.00 retail INSTALL.EXE. Controls carry their numeric window classes
+// (0x80 button, 0x81 edit, 0x82 static; the common controls by name) and their styles as numbers,
+// as the original has them.
+//
+// Notes:
+// - The original's icon (RT_ICON 1, RT_GROUP_ICON 100) and cursor (RT_CURSOR 2, RT_GROUP_CURSOR
+//   1400) are not carried: they are Blizzard artwork. The executable has neither.
+// - Strings keep the original's spelling and wording, including the stress-test texts.
+// - The copyright sign is written as the octal escape of its Windows-1252 byte.
+
+#include <windows.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+113 DIALOG 0, 0, 353, 231
+STYLE 0x80c008c0
+CAPTION "Warning"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 2, 0x80, 0x50030001, 192, 58, 66, 15
+    CONTROL "", 1001, 0x81, 0x50a10844, 17, 96, 319, 118
+    CONTROL "Please press ""OK"" to continue or press ""Show Details"" to see more information about the error.", -1, 0x82, 0x50020000, 17, 38, 319, 11
+    CONTROL "", -1, 0x80, 0x50000007, 7, 7, 339, 72
+    CONTROL "Summary", 1004, 0x80, 0x50000007, 7, 86, 339, 137
+    CONTROL "An error has occurred during install.  If this problem persists contact Blizzard Technical Support.", -1, 0x82, 0x50020000, 17, 20, 319, 16
+    CONTROL "&Show Details >>", 1002, 0x80, 0x50010000, 266, 58, 70, 15
+    CONTROL "&Hide Details <<", 1003, 0x80, 0x50010000, 266, 58, 70, 15
+END
+
+1300 DIALOG 0, 0, 200, 108
+STYLE 0x80c800c0
+CAPTION "Install DirectX 7?"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Yes, Install DirectX 7", 6, 0x80, 0x50010001, 47, 51, 105, 14
+    CONTROL "&No, But Continue Installation", 7, 0x80, 0x50010000, 47, 69, 105, 14
+    CONTROL "&Cancel Installation", 2, 0x80, 0x50010000, 47, 87, 105, 14
+    CONTROL "Setup has detected that you do not have DirectX 6.1a or later installed.  You will need DirectX to play Diablo II.\n\nWould you like to install DirectX 7 now?", -1, 0x82, 0x50020000, 7, 7, 186, 34
+END
+
+1301 DIALOG 0, 0, 157, 66
+STYLE 0x80c800c0
+CAPTION "Install DirectX 7?"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Yes, Install DirectX 7", 6, 0x80, 0x50010001, 35, 27, 87, 14
+    CONTROL "&No", 2, 0x80, 0x50010000, 35, 45, 87, 14
+    CONTROL "Are you sure you want to install DirectX 7?", -1, 0x82, 0x50020000, 7, 7, 143, 8
+END
+
+1302 DIALOG 0, 0, 164, 89
+STYLE 0x80c800c0
+CAPTION "Restart Windows?"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Yes, Restart Windows", 6, 0x80, 0x50010001, 36, 50, 90, 14
+    CONTROL "&No", 2, 0x80, 0x50010000, 36, 68, 90, 14
+    CONTROL "DirectX requires that you restart your computer to complete installation.\n\nWould you like to restart your computer now?", -1, 0x82, 0x50020000, 7, 7, 150, 34
+END
+
+1303 DIALOG 0, 0, 209, 127
+STYLE 0x80c800c0
+CAPTION "Diablo II - CD-key."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Please enter the name of the owner of this CD.", -1, 0x82, 0x50020000, 7, 7, 195, 9
+    CONTROL "&Name:", -1, 0x82, 0x50020000, 20, 23, 22, 8
+    CONTROL "", 2010, 0x81, 0x50810080, 48, 20, 143, 14
+    CONTROL "Please enter your 16-character CD-key located on the front of your Diablo II CD case.  Warning: Do not share your CD-key with others.  Only one person can be logged onto Battle.net at once with a given CD-key.", -1, 0x82, 0x50020000, 7, 44, 195, 34
+    CONTROL "CD-&key:", -1, 0x82, 0x50020000, 20, 84, 26, 8
+    CONTROL "", 2006, 0x81, 0x50810080, 48, 82, 30, 14
+    CONTROL "", 2007, 0x81, 0x50810080, 83, 82, 30, 14
+    CONTROL "", 2009, 0x81, 0x50810080, 118, 82, 30, 14
+    CONTROL "", 2012, 0x81, 0x50810080, 153, 82, 30, 14
+    CONTROL "&OK", 1, 0x80, 0x50010001, 96, 106, 50, 14
+    CONTROL "&Cancel", 2, 0x80, 0x50010000, 152, 106, 50, 14
+END
+
+1304 DIALOG 0, 0, 250, 130
+STYLE 0x80c800c0
+CAPTION "Data File Error"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Retry", 1, 0x80, 0x50010001, 136, 109, 50, 14
+    CONTROL "&Cancel", 2, 0x80, 0x50010000, 193, 109, 50, 14
+    CONTROL "Setup cannot read a required data file.  Your Diablo II CD may not be in the CDROM drive.  Please ensure that the Diablo II disc is in the CDROM drive and press Retry.  To cancel the installation, press Cancel.", -1, 0x82, 0x50020000, 7, 7, 236, 35
+    CONTROL "tag", 2005, 0x82, 0x50020000, 20, 44, 223, 60
+END
+
+1305 DIALOG 0, 0, 250, 79
+STYLE 0x80c800c0
+CAPTION "Out of Disk Space"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Cancel", 1, 0x80, 0x50010001, 193, 58, 50, 14
+    CONTROL "&Continue Anyway", 5, 0x80, 0x50010000, 110, 58, 75, 14
+    CONTROL "IDC_DISKFREE_MSG", 2011, 0x82, 0x50020000, 7, 7, 236, 44
+END
+
+1306 DIALOG 0, 0, 250, 106
+STYLE 0x80c000c2
+CAPTION "Error Launching Program"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, 0x80, 0x50010001, 193, 85, 50, 14
+    CONTROL "Setup was unable to launch the following program:", -1, 0x82, 0x50020000, 7, 7, 236, 9
+    CONTROL "tag", 2005, 0x82, 0x50020000, 20, 20, 223, 60
+END
+
+1307 DIALOG 0, 0, 250, 114
+STYLE 0x80c000c2
+CAPTION "Error Aborting Installation"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, 0x80, 0x50010001, 193, 93, 50, 14
+    CONTROL "Uninstall could not delete the following file. You may have to remove this file manually after uninstall has finished.", -1, 0x82, 0x50020000, 7, 7, 236, 18
+    CONTROL "tag", 2005, 0x82, 0x50020000, 20, 28, 223, 60
+END
+
+1308 DIALOG 0, 0, 207, 103
+STYLE 0x80c000c2
+CAPTION "Setup error"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, 0x80, 0x50010001, 150, 82, 50, 14
+    CONTROL "The specified folder:", -1, 0x82, 0x50020000, 7, 7, 193, 8
+    CONTROL "tag\ntag\ntag", 2005, 0x82, 0x5002000c, 20, 18, 180, 26
+    CONTROL "is invalid because it refers to an existing file. Enter a full path with a drive letter; for example:", -1, 0x82, 0x50020000, 7, 48, 193, 18
+    CONTROL "C:\\Program Files\\Diablo II", -1, 0x82, 0x50020000, 20, 70, 180, 8
+END
+
+1309 DIALOG 0, 0, 207, 106
+STYLE 0x80c000c2
+CAPTION "Error"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, 0x80, 0x50010001, 150, 85, 50, 14
+    CONTROL "tag", 2005, 0x82, 0x50020000, 7, 7, 193, 73
+END
+
+1310 DIALOG 0, 0, 203, 103
+STYLE 0x80c000c2
+CAPTION "Setup error"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, 0x80, 0x50010001, 146, 82, 50, 14
+    CONTROL "The specified folder:", -1, 0x82, 0x50020000, 7, 7, 189, 8
+    CONTROL "tag\ntag\ntag", 2005, 0x82, 0x50020000, 20, 18, 176, 26
+    CONTROL "is invalid, incomplete, too long or write protected. Enter a full path with a drive letter; for example:", -1, 0x82, 0x50020000, 7, 48, 189, 18
+    CONTROL "C:\\Program Files\\Diablo II", -1, 0x82, 0x50020000, 20, 70, 174, 8
+END
+
+1311 DIALOG 0, 0, 250, 114
+STYLE 0x80c000c2
+CAPTION "Error Creating Key"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, 0x80, 0x50010001, 193, 93, 50, 14
+    CONTROL "Setup could not create the following in the registry. The installation has been aborted.", -1, 0x82, 0x50020000, 7, 7, 236, 18
+    CONTROL "Key", 2005, 0x82, 0x50020000, 20, 28, 223, 60
+END
+
+1313 DIALOG 0, 0, 285, 190
+STYLE 0x80c800c0
+CAPTION "Diablo II - choose install directory"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Select an install directory by typing the name or clicking with the mouse:", -1, 0x82, 0x50020000, 7, 7, 271, 10
+    CONTROL "", 2000, 0x81, 0x50810080, 7, 18, 271, 14
+    CONTROL "", 2001, "SysTreeView32", 0x50810033, 7, 37, 271, 128
+    CONTROL "&OK", 1, 0x80, 0x50010001, 171, 169, 50, 14
+    CONTROL "&Cancel", 2, 0x80, 0x50010000, 229, 169, 50, 14
+END
+
+1314 DIALOG 0, 0, 257, 215
+STYLE 0x80c80ac0
+CAPTION "License Agreement"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Disagree", 2, 0x80, 0x50010000, 135, 194, 50, 14
+    CONTROL "&Agree", 1, 0x80, 0x50010001, 73, 194, 50, 14
+    CONTROL "", 2008, 0x81, 0x50a00804, 7, 7, 243, 165
+    CONTROL "Do you agree to the terms of the above license agreement?", -1, 0x82, 0x50020000, 7, 178, 243, 9
+END
+
+1315 DIALOG 0, 0, 195, 86
+STYLE 0x80c800c0
+CAPTION "Access denied"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "C&ontinue", 1, 0x80, 0x50010001, 79, 65, 50, 14
+    CONTROL "&Cancel", 2, 0x80, 0x50010000, 138, 65, 50, 14
+    CONTROL "tag", 2005, 0x82, 0x50020000, 20, 28, 168, 8
+    CONTROL "The following file could not be installed given your current access priviledges:", -1, 0x82, 0x50020000, 7, 7, 181, 18
+    CONTROL "If you continue, the Diablo II Map Editor will not function properly until a recent version of this file is installed.", -1, 0x82, 0x50020000, 7, 41, 181, 18
+END
+
+1316 DIALOG 0, 0, 228, 124
+STYLE 0x800000c0
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Progress1", 2002, "msctls_progress32", 0x50800000, 7, 29, 214, 17
+    CONTROL "Installing Diablo II", -1, 0x82, 0x50020000, 7, 13, 214, 11
+    CONTROL "Progress1", 2003, "msctls_progress32", 0x50800000, 7, 76, 214, 17
+    CONTROL "Task", 2004, 0x82, 0x5002008c, 7, 60, 214, 11
+    CONTROL "&Cancel", 2, 0x80, 0x50010000, 89, 103, 50, 14
+END
+
+1317 DIALOG 0, 0, 250, 79
+STYLE 0x80c800c0
+CAPTION "Unable to determine available disk space"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Continue Anyway", 5, 0x80, 0x50010000, 110, 58, 75, 14
+    CONTROL "&Abort", 1, 0x80, 0x50010001, 193, 58, 50, 14
+    CONTROL "IDC_DISKFREE_MSG", 2011, 0x82, 0x50020000, 7, 7, 236, 45
+END
+
+1318 DIALOG 0, 0, 360, 221
+STYLE 0x80c000c0
+CAPTION "Read Me"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Done", 1, 0x80, 0x50010001, 155, 200, 37, 14
+    CONTROL "", 2104, 0x81, 0x50a00804, 7, 7, 346, 165
+    CONTROL "When you are done reading this read me, click 'Done'.", -1, 0x82, 0x50020000, 7, 180, 346, 9
+END
+
+1319 DIALOG 0, 0, 195, 86
+STYLE 0x80c000c0
+CAPTION "Directory warning."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Install Anyway", 2, 0x80, 0x50010000, 23, 68, 72, 14
+    CONTROL "Choose Again", 1, 0x80, 0x50010001, 116, 68, 73, 14
+    CONTROL "Installing into the windows directory or a subdirectory of the windows directory could cause compatibility problems.  It is recommended that you choose a different directory for installation.", -1, 0x82, 0x50020000, 26, 17, 156, 42
+END
+
+1320 DIALOG 0, 0, 195, 86
+STYLE 0x80c000c0
+CAPTION "Directory warning."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Install Anyway", 2, 0x80, 0x50010000, 23, 68, 72, 14
+    CONTROL "Choose Again", 1, 0x80, 0x50010001, 116, 68, 73, 14
+    CONTROL "The directory you have selected already contains files.  This could potentially cause compatibility problems, and it is recommended that you choose a different directory.", -1, 0x82, 0x50020000, 26, 17, 156, 42
+END
+
+1321 DIALOG 0, 0, 195, 86
+STYLE 0x80c000c0
+CAPTION "Directory warning."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Install Anyway", 2, 0x80, 0x50010000, 23, 68, 72, 14
+    CONTROL "Choose Again", 1, 0x80, 0x50010001, 116, 68, 73, 14
+    CONTROL "Installing into the Diablo directory or a subdirectory of the Diablo directory could cause compatibility problems.  It is recommended that you choose a different directory for installation.", -1, 0x82, 0x50020000, 26, 17, 156, 42
+END
+
+1322 DIALOG 0, 0, 195, 86
+STYLE 0x80c000c0
+CAPTION "Directory warning."
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Choose Again", 1, 0x80, 0x50010001, 61, 68, 73, 14
+    CONTROL "This directory is not writeable by you.  You must choose a different directory for installation, or have an administrator install Diablo II for you.", -1, 0x82, 0x50020000, 26, 17, 156, 42
+END
+
+1323 DIALOG 0, 0, 195, 59
+STYLE 0x80c008c4
+CAPTION "Insert Disc"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Ok", 1, 0x80, 0x50010001, 18, 36, 72, 14
+    CONTROL "&Cancel", 2, 0x80, 0x50010000, 105, 36, 73, 14
+    CONTROL "", 2107, 0x82, 0x50020000, 16, 5, 173, 22
+END
+
+1324 DIALOG 0, 0, 195, 96
+STYLE 0x80c00ac6
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Ok", 1, 0x80, 0x50010000, 61, 78, 72, 14
+    CONTROL "", 2108, 0x82, 0x50020000, 13, 6, 173, 68
+END
+
+STRINGTABLE
+BEGIN
+    100, "Diablo II Setup"
+    101, "DiabloIISetupEvent"
+    200, "Unable to open archive."
+    201, "You must install Diablo II from a CD-ROM drive."
+    202, "This program is corrupt or incomplete.  If you have downloaded this program, you may want to delete it and download a fresh copy."
+    203, "Setup encountered an internal error.  (CtrlFlag=%d)"
+    204, "\n\nInstallation aborted."
+    205, "Installation Successful."
+    300, "Invalid char in string: '%c' (%d)\n"
+    400, "Setup was unable to create the following directory:\n    %s"
+    401, "Setup was unable to create the following link:\n    %s"
+    402, "File %s not found"
+    403, "Setup was unable to move the file:\n    %s\nto the folder:\n    %s"
+    404, "Setup was unable to delete the following file:\n    %s"
+    405, "Setup was unable to copy the following file:\n    %s"
+    406, "Setup was unable to create the following registry key:\n    %s\\%s"
+    407, "Setup was unable to create the following registry value:\n    %s\\%s:%s"
+    408, "Setup was unable to add the following file to %s:\n    %s"
+    409, "Setup was unable to read the following data file.  Your Diablo II CD may not have been in the CDROM drive.\n    %s"
+    410, "Setup was unable to launch the following program:\n    %s"
+    411, "Setup was unable to install the following file:\n    %s"
+    500, "DirectX Installation"
+    501, "DirectX 7 Installation Complete."
+    502, "DirectX Installation Failed."
+    503, "The DirectX version which is preinstalled with your copy of Windows NT is lower than the version required by this game.  To get updated DirectX Windows NT components, check out: ftp://ftp.microsoft.com/bussys/winnt/winnt-public/fixes"
+    504, "Setup has detected that your computer already has DirectX 7 or newer."
+    505, "Error installing DirectX.  You are using a version of Windows NT which does not support DirectX.  Without DirectX, you will not be able to play Diablo II."
+    506, "It is not possible to install DirectX on Windows NT version 4.0. DirectX 3 is built into Windows NT 4.0."
+    507, "A DLL required to install DirectX is missing or corrupt. DirectX installation aborted."
+    600, "Invalid CD-Key"
+    601, "You entered an invalid CD-Key. Please check to ensure that you have entered the CD-Key as it appears on the CD-case."
+    602, "You entered an invalid CD-Key. The CD-Key you entered was too short. Please check to ensure that you have entered all 16 characters of your CD-Key."
+    603, "Invalid Name"
+    604, "You must enter a name to continue with installation."
+    605, "Please enter a name that is less than 127 characters long."
+    606, "Please enter a name that does not contain quotes ("")."
+    607, "You entered a CD-Key from a different product.  Please check to ensure that you have entered the CD-Key from the right CD case."
+    700, "Please reinsert the Diablo II CD."
+    701, "Diablo II CD not found."
+    702, "A copy of Diablo II already exists in this directory. Please select another directory, or select Cancel and then uninstall Diablo II before trying to reinstall."
+    703, "patch_rt.mpq"
+    704, "The specified path ('%s'+'%s') is too long."
+    705, "Setup requires at least %s of free disk space to complete the installation.  The %c drive has only %s of free space left.\n\nPlease select a different drive for installation, or free %s on your %c drive and run setup again."
+    706, "Setup was unable to determine the available disk space on drive %c.  Setup requires at least %s of free disk space to complete the installation."
+    707, "Warning:  Setup detected insufficient disk space for installation on drive %c. Setup requires at least %s of free disk space, but the %c drive had only %s of free space left."
+    708, "Please insert the CD labelled ""%s Disc."""
+    709, "Insert CD."
+    800, "Success"
+    801, "Installation successful."
+    802, "Installation aborted."
+    803, "Aborted"
+    804, "Installation failed."
+    805, "Unable to save uninstall data file. Installation aborted."
+    806, "No uninstall data file specified. Installation aborted."
+    900, "Error"
+    901, "No program start menu found."
+    902, "No windows directory found."
+    903, "No uninstall registry key found."
+    904, "Unable to determine the working directory of the setup program."
+    905, "Unable to determine current working directory."
+    906, "Unable to view the requested web pages, no web browser found.\nBlizzard's web address is ""www.blizzard.com"".\nThe page to be browsed was: \n%s\n"
+    907, "Fatal error: No windows system folder found."
+    908, "Unable to load files required for setup."
+    909, "No user desktop folder found."
+    1000, "Adding shortcuts to the start menu.."
+    1001, "kilobytes"
+    1002, "megabytes"
+    1003, "Installation complete. If you have an active connection to the Internet, you can register Diablo II electronically.  Would you like to register Diablo II now?"
+    1004, "Register Diablo II Electronically?"
+    1005, "[InternetShortcut]\r\nURL=%s"
+    1006, "Would you like to view the read me text now?"
+    1007, "View read me text?"
+    1100, "SOFTWARE\\Microsoft\\Windows\\CurrentVersion"
+    1101, "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders"
+    1102, "DirectX5"
+    1103, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\DelOpt%d"
+    1104, "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
+    1105, "Programs"
+    1106, "DisplayName"
+    1107, "Desktop"
+    1108, "Personal"
+    1109, "SOFTWARE\\Blizzard Entertainment\\Archives"
+    1110, "DiabloInstall"
+    1111, "C:\\diablo"
+    1112, "SOFTWARE\\Blizzard Entertainment\\Diablo II"
+    1113, "A previous installation of Diablo II was detected. If you currently have Diablo II Beta installed, you should uninstall Diablo II Beta first. If you are upgrading your Diablo II installation, you may ignore this warning. Click Ok to continue installing, or Cancel to abort the installation."
+    1114, "Previous Installation Detected"
+    1115, "SOFTWARE\\Blizzard Entertainment\\Diablo II\\VideoConfig"
+    1200, "C:\\Program Files\\Diablo II"
+    1201, "\\Diablo II"
+    1202, "setupdat\\setup.vis"
+    1203, "main"
+    1204, "font\\font32.fnt"
+    1205, "font\\font16.fnt"
+    1206, "font\\font10.fnt"
+    1207, "Install.log"
+    1208, "instlogpath"
+    1209, "instlogpath"
+    1210, "Log created %s at %s.\n\n"
+    1211, "Install"
+    1212, "Setup"
+    1213, "PlayD2"
+    1214, "Play"
+    1215, "Install.exe"
+    1216, "Cinematics"
+    1217, "The Diablo II Stress Test Installer requires DirectX 6.1a or higher. Select 'Technical Support' further information."
+    1218, "DirectX Install Needed"
+END
+
+1 VERSIONINFO
+FILEVERSION 1, 0, 0, 5
+PRODUCTVERSION 1, 0, 0, 5
+FILEFLAGSMASK 0x3f
+FILEFLAGS 0x0
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "Blizzard Entertainment\0"
+            VALUE "FileDescription", "Diablo II Installer\0"
+            VALUE "FileVersion", "1, 0, 0, 5\0"
+            VALUE "InternalName", "Install\0"
+            VALUE "LegalCopyright", "Copyright \251 1999\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "Install.exe\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "Diablo II Installer\0"
+            VALUE "ProductVersion", "Version 1.00\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

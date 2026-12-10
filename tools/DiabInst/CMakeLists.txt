@@ -43,6 +43,21 @@ target_link_libraries(diiunin PRIVATE
     user32 gdi32 advapi32 shell32 winmm version ole32 comctl32 shlwapi)
 target_link_options(diiunin PRIVATE -static -static-libgcc -static-libstdc++)
 
+# binkw32.dll: INSTALL.EXE imports eight functions from it. The import library is made from
+# compat/binkw32.def; no Bink code is built or linked.
+if(NOT CMAKE_DLLTOOL)
+    find_program(CMAKE_DLLTOOL NAMES i686-w64-mingw32-dlltool dlltool REQUIRED)
+endif()
+set(_binklib "${CMAKE_CURRENT_BINARY_DIR}/libbinkw32.a")
+add_custom_command(OUTPUT "${_binklib}"
+    COMMAND "${CMAKE_DLLTOOL}" -d "${DIABINST_DIR}/compat/binkw32.def" -l "${_binklib}"
+    DEPENDS "${DIABINST_DIR}/compat/binkw32.def"
+    COMMENT "Making the binkw32.dll import library")
+add_custom_target(diabinst_binkw32 DEPENDS "${_binklib}")
+add_library(DiabInstBink STATIC IMPORTED)
+set_target_properties(DiabInstBink PROPERTIES IMPORTED_LOCATION "${_binklib}")
+add_dependencies(DiabInstBink diabinst_binkw32)
+
 # The Mopaq-API the installer links statically (Mopaq2000/: MPQAPI.cpp, Sign.cpp, Encrypt.cpp, 0x41b130-
 # 0x41d030), the 2000 ancestor of tools/MoPaq. Its Storm and PKWARE calls (mpqimports.h) go through
 # compat/Storm.cpp and compat/StormComp.cpp. __FILE__ is the bare name, as for the installer.
@@ -53,3 +68,21 @@ target_include_directories(DiabInstMopaq2000 PUBLIC "${DIABINST_DIR}/Mopaq2000" 
 target_compile_options(DiabInstMopaq2000 PRIVATE
     "$<$<COMPILE_LANGUAGE:CXX>:-g;-Wall;-Wextra;-Werror;-fmacro-prefix-map=${DIABINST_DIR}/Mopaq2000/=>")
 
+# The installer. LOGFILE.CPP keeps the original's upper-case extension.
+file(GLOB _diabinst CONFIGURE_DEPENDS LIST_DIRECTORIES false
+    "${DIABINST_DIR}/Source/*.cpp" "${DIABINST_DIR}/Source/*.CPP" "${DIABINST_DIR}/compat/*.cpp")
+set_source_files_properties("${DIABINST_DIR}/Source/LOGFILE.CPP" PROPERTIES LANGUAGE CXX)
+# Exec (Procs.cpp) bounds its strncat calls by the whole buffer, as the original does.
+set_source_files_properties("${DIABINST_DIR}/Source/Procs.cpp" PROPERTIES COMPILE_OPTIONS "-Wno-stringop-overflow")
+add_executable(diabinst WIN32 ${_diabinst} "${DIABINST_DIR}/Install.rc")
+set_target_properties(diabinst PROPERTIES OUTPUT_NAME INSTALL)
+target_compile_features(diabinst PRIVATE cxx_std_17)
+target_include_directories(diabinst PRIVATE "${DIABINST_DIR}/Source" "${DIABINST_DIR}/compat" "${D2_ROOT}")
+target_compile_options(diabinst PRIVATE
+    "$<$<COMPILE_LANGUAGE:CXX>:-g;-Wall;-Wextra;-Werror;-fmacro-prefix-map=${DIABINST_DIR}/Source/=>")
+target_link_libraries(diabinst PRIVATE
+    DiabInstMopaq2000
+    "$<LINK_GROUP:RESCAN,MoPaqCompat114,MoPaqStorm,MoPaqStormSupport>"
+    DiabInstBink
+    user32 gdi32 advapi32 shell32 winmm version ole32 comctl32 comdlg32 shlwapi)
+target_link_options(diabinst PRIVATE -static -static-libgcc -static-libstdc++)

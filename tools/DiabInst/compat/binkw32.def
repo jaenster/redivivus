@@ -1,0 +1,13 @@
+; Ours, not original: the binkw32.dll exports INSTALL.EXE imports, by the names its import table
+; has (the decorated stdcall names, leading underscore included). The left side is the symbol the
+; code links against, the right side the name imported from the DLL.
+LIBRARY binkw32.dll
+EXPORTS
+    BinkSetSoundSystem@8 == _BinkSetSoundSystem@8
+    BinkDDSurfaceType@4 == _BinkDDSurfaceType@4
+    BinkClose@4 == _BinkClose@4
+    BinkNextFrame@4 == _BinkNextFrame@4
+    BinkDoFrame@4 == _BinkDoFrame@4
+    BinkOpen@8 == _BinkOpen@8
+    BinkWait@4 == _BinkWait@4
+    BinkCopyToBuffer@28 == _BinkCopyToBuffer@28

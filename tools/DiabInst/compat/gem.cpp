@@ -6,3 +6,6 @@ void __stdcall GemInitialize(int) {
 
 void GemShutdown() {
 }
+
+void GemInstallExceptionFilter() {
+}

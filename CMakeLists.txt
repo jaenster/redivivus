@@ -88,7 +88,7 @@ option(REDIVIVUS_MODS
 option(REDIVIVUS_TELNETD
     "Build TelnetD.dll, the 1.07 beta telnet console (Source/TelnetD), linked with the tree's Storm. Not part of the 1.14d build." OFF)
 option(REDIVIVUS_TOOLS
-    "Also build Blizzard's MPQ tools (tools/MoPaq: the Mopaq-API library, mopaq, modump, mocheck, moextract, mounpaq, mpqcmp, mpqcrc) Signature (tools/Signature) and the Diablo II uninstaller DIIUnin.exe (tools/DiabInst), linked against the tree's own 1.14d Storm. Nothing of the game build changes either way." OFF)
+    "Also build Blizzard's MPQ tools (tools/MoPaq: the Mopaq-API library, mopaq, modump, mocheck, moextract, mounpaq, mpqcmp, mpqcrc) Signature (tools/Signature) and the Diablo II installer INSTALL.EXE and uninstaller DIIUnin.exe (tools/DiabInst), linked against the tree's own 1.14d Storm. Nothing of the game build changes either way." OFF)
 if(REDIVIVUS_MODS AND D2_ARCH_X64)
     message(FATAL_ERROR "REDIVIVUS_MODS is 32-bit only: a 64-bit build with mods has never "
         "been verified. Configure it with cmake/mingw-i686.cmake, or turn REDIVIVUS_MODS off.")
@@ -821,7 +821,7 @@ if(REDIVIVUS_SERVER)
     endif()
 endif()
 
-# The MPQ tools, Signature and the uninstaller (REDIVIVUS_TOOLS). Their own targets only; the game's are
+# The MPQ tools, Signature, the installer and the uninstaller (REDIVIVUS_TOOLS). Their own targets only; the game's are
 # untouched.
 if(REDIVIVUS_TOOLS)
     add_subdirectory(tools/MoPaq)

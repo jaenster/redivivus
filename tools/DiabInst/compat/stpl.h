@@ -1,5 +1,6 @@
 // Ours, not original: the part of Storm's intrusive list templates (STPL) the uninstaller uses, in
-// the shape the 1.00 binary has.
+// the shape the 1.00 binary has. The installer adds NewNode with extra bytes and flags (0x404c40),
+// DeleteAll and the undo writer's Tail/Prev (0x413810).
 //
 // A list is a link offset and a terminator link. A link holds the previous link and the next node.
 // The terminator's own next pointer holds the bitwise complement of the terminator's address, so a
@@ -28,6 +29,13 @@ public:
 
     // The next node, or 0 at the terminator.
     T *Next() const { return ((intptr_t)m_next > 0) ? m_next : 0; }
+
+    // The previous node, or 0 at the terminator: the previous link's own previous link holds it
+    // as its next. Only for lists whose link sits at offset 0, as the undo list's does.
+    T *Prev() const {
+        T *prev = m_prevlink->m_prevlink->m_next;
+        return ((intptr_t)prev > 0) ? prev : 0;
+    }
 
     // The link of the next node. A negative offset is taken from the previous link.
     TSLink *NextLink(intptr_t linkoffset = -1) {
@@ -64,6 +72,7 @@ public:
     TSLink<T> *Link(T *ptr) { return ptr ? (TSLink<T> *)((intptr_t)ptr + m_linkoffset) : &m_terminator; }
 
     T *Head() { return m_terminator.Next(); }
+    T *Tail() { return m_terminator.Prev(); }
 
     // Linktype 1 links after `existing` (the head when it is 0); any other links before it (the
     // tail when it is 0).
@@ -94,9 +103,28 @@ public:
         return mem ? new (mem) T : 0;
     }
 
+    // The installer's form (INSTALL.EXE 0x404c40 for the Procs.cpp list): room for `extrabytes`
+    // after the node, the caller's SMemAlloc flags plus zero-fill, and the new node linked with
+    // `linktype` against the terminator unless linktype is 0. A failed allocation is linked too:
+    // Link(0) is the terminator.
+    T *NewNode(int linktype, size_t extrabytes, unsigned flags) {
+        void *mem = SMemAlloc((unsigned)(sizeof(T) + extrabytes), typeid(T).name(), -2, flags | SMEM_FLAG_ZEROMEMORY);
+        T *ptr = mem ? new (mem) T : 0;
+        if (linktype)
+            LinkNode(ptr, linktype);
+        return ptr;
+    }
+
     void DeleteNode(T *ptr) {
         Link(ptr)->Unlink();
         ptr->~T();
         SMemFree(ptr, typeid(T).name(), -2, 0);
+    }
+
+    // Deletes every node, head first (INSTALL.EXE: inlined into the VScript item and screen
+    // frees, 0x40bbd0 and 0x40c1c0).
+    void DeleteAll() {
+        while (T *ptr = Head())
+            DeleteNode(ptr);
     }
 };

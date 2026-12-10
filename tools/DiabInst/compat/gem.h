@@ -10,3 +10,7 @@
 
 void __stdcall GemInitialize(int flags);
 void GemShutdown();
+
+// INSTALL.EXE 0x41acd0: sets gem's crash filter as the unhandled-exception filter of the calling
+// thread. The crash logger is not carried, so this does nothing. The name is ours.
+void GemInstallExceptionFilter();
