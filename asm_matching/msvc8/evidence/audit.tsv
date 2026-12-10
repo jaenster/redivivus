@@ -8,13 +8,13 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00401100	004011ed	Report::Open	3rdparty/crashy/crashyRoot	sourcemap	92	90	0	0.846	OUR-2		202	8
 004011f0	0040120e	Report::Close	3rdparty/crashy/crashyRoot	sourcemap	12	12	0	1.000	MATCH		30	0
 00401210	00401219	Report::IsOpen	3rdparty/crashy/crashyRoot	sourcemap	4	4	0	1.000	MATCH		9	0
-00401220	00401375	Report::AddAttachment	3rdparty/crashy/crashyRoot	sourcemap	117	117	353	0.573	INSN_COUNT_MATCH	8 refs differ; 1 refs unverified	198	83
+00401220	00401375	Report::AddAttachment	3rdparty/crashy/crashyRoot	sourcemap	117	117	0	1.000	MATCH	1 refs unverified	341	0
 00401380	0040139c	Report::Printf	3rdparty/crashy/crashyRoot	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	28	0
 004013a0	004013b1	Fog::_3rdparty::crashy::isDebuggerPresent	3rdparty/crashy/crashyRoot	sourcemap	6	6	0	1.000	MATCH		17	0
 004013c0	004013cf	Fog::_3rdparty::crashy::SYSTEM_Win32TerminateProcess	3rdparty/crashy/crashyRoot	sourcemap	5	5	0	1.000	MATCH		15	0
 004013d0	0040147e	Fog::_3rdparty::crashy::SYSTEM_GetCurrentProcessThreadCount	3rdparty/crashy/crashyRoot	sourcemap	60	60	0	1.000	MATCH	4 refs unverified	174	0
 00401480	00401539	Fog::_3rdparty::crashy::SYSTEM_GetStackRegion	3rdparty/crashy/crashyRoot	sourcemap	74	74	0	1.000	MATCH		185	0
-00401540	00401640	Fog::_3rdparty::crashy::SYSTEM_CaptureThreadContext	3rdparty/crashy/crashyRoot	sourcemap	80	80	2	0.975	INSN_MATCH	1 refs unverified	244	12
+00401540	00401640	Fog::_3rdparty::crashy::SYSTEM_CaptureThreadContext	3rdparty/crashy/crashyRoot	sourcemap	80	80	0	1.000	MATCH	1 refs unverified	256	0
 00401640	00401672	Fog::_3rdparty::crashy::SYSTEM_GetThreadName	3rdparty/crashy/crashyRoot	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	50	0
 00401680	00401686	Fog::_3rdparty::crashy::SYSTEM_GetMainThreadId	3rdparty/crashy/crashyRoot	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00401690	00401696	Fog::_3rdparty::crashy::ILT_GetCurrentThreadId	3rdparty/crashy/crashyRoot	sourcemap	1	1	0	1.000	MATCH		6	0
@@ -58,8 +58,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot	sourcemap	20	19	0	0.513	OUR-1		18	25
 00402c60	00402d52	Fog::Debug::FormatModuleDebugString	3rdparty/crashy/crashyRoot	sourcemap	77	77	0	1.000	MATCH	4 refs unverified	242	0
 00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot	sourcemap	137	137	0	1.000	MATCH	8 refs unverified	373	0
-00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot	sourcemap	71	71	240	0.521	INSN_COUNT_MATCH	13 refs differ; 1 refs unverified	114	131
-00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	3rdparty/crashy/crashyRoot	sourcemap	26	21	0	0.043	OUR-5		1	66
+00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot	sourcemap	71	71	239	0.521	INSN_COUNT_MATCH	14 refs differ; 1 refs unverified	114	131
+00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	3rdparty/crashy/crashyRoot	sourcemap	26	26	0	1.000	MATCH		86	0
 00403040	00403067	Fog::File::CONTAINER_InitializeBuffer	3rdparty/crashy/crashyRoot	sourcemap	20	20	0	1.000	MATCH		39	0
 00403070	004030fe	Fog::Debug::CRASH_DumpThreadContext	3rdparty/crashy/crashyRoot	sourcemap	55	55	0	1.000	MATCH		142	0
 00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	3rdparty/crashy/crashyRoot	sourcemap	140	138	0	0.482	OUR-2		191	174
@@ -106,7 +106,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00404f60	00404f80	Fog::Engine::Application::DEBUG_ExtractDebugDirectory32	3rdparty/crashy/crashyRoot	sourcemap	11	11	0	1.000	MATCH		32	0
 00404f80	00404fef	Fog::Engine::Application::DEBUG_ParseNB01DebugInfo	3rdparty/crashy/crashyRoot	sourcemap	36	36	0	1.000	MATCH		111	0
 00404ff0	0040505b	Fog::Engine::Application::DEBUG_ParseRSDSDebugInfo	3rdparty/crashy/crashyRoot	sourcemap	39	39	0	1.000	MATCH		107	0
-00405060	0040524d	Fog::Engine::Application::DEBUG_UnwindStackFrames	3rdparty/crashy/crashyRoot	sourcemap	144	144	444	0.514	INSN_COUNT_MATCH	16 refs differ; 3 refs unverified	263	37
+00405060	0040524d	Fog::Engine::Application::DEBUG_UnwindStackFrames	3rdparty/crashy/crashyRoot	sourcemap	144	144	0	0.993	MATCH	3 refs unverified	493	0
 00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	3rdparty/crashy/crashyRoot	sourcemap	126	126	348	0.579	INSN_COUNT_MATCH	14 refs differ; 1 refs unverified	230	75
 004053f0	0040540b	Storm::Source::SMem::MISC_OperatorDeleteShim	Source/Storm/Source/SEVT	sourcemap	12	12	0	1.000	MATCH		27	0
 00405410	00405427	Game::Main::MISC_OperatorNewShim	Source/Game/Main	sourcemap	10	10	0	1.000	MATCH		23	0
@@ -224,7 +224,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00409220	0040923b	Fog::Memory::FindFirstFreeBit	Source/Fog/Memory	sourcemap	14	14	0	1.000	MATCH		27	0
 00409240	00409368	Fog::Memory::FindFreeSlotInBitmap	Source/Fog/Memory	sourcemap	95	95	0	1.000	MATCH	1 refs unverified	263	0
 00409370	00409489	Fog::Memory::InsertBlockIntoSortedArray	Source/Fog/Memory	sourcemap	93	93	0	0.989	MATCH	2 refs unverified	281	0
-00409490	004095c9	Fog::Memory::RemoveBlockFromSortedArray	Source/Fog/Memory	sourcemap	99	102	0	0.617	OUR+3		216	63
+00409490	004095c9	Fog::Memory::RemoveBlockFromSortedArray	Source/Fog/Memory	sourcemap	99	99	0	0.990	MATCH	2 refs unverified	313	0
 004095d0	004095d1	Fog::Src::ErrorManager::StubHook2_Unref_004095d0	Source/Fog/Src/ErrorManager	sourcemap	1	1	0	1.000	MATCH		1	0
 004095e0	004096fc	Fog::Memory::AllocatePoolBlock	Source/Fog/Memory	sourcemap	97	97	0	0.990	MATCH	1 refs unverified	284	0
 00409700	0040976e	Fog::Memory::FindOrCreateBlockWithFreeSlots	Source/Fog/Memory	sourcemap	47	47	0	1.000	MATCH		110	0
@@ -394,7 +394,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00410790	0041079a	Fog::Src::LogManager::LOGMGR_GetTime32	Source/Fog/Src/LogManager	sourcemap	4	4	0	1.000	MATCH		10	0
 004107a0	004107ac	Fog::Src::LogManager::LOGMGR_DeleteHighResTimerLock	Source/Fog/Src/LogManager	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
 004107b0	004107c7	Fog::Src::LogManager::Atomic64Store	Source/Fog/Src/LogManager	sourcemap	12	12	0	1.000	MATCH		23	0
-004107d0	004107e4	Fog::Src::LogManager::Atomic64Load	Source/Fog/Src/LogManager	sourcemap	11	16	0	0.370	OUR+5		5	13
+004107d0	004107e4	Fog::Src::LogManager::Atomic64Load	Source/Fog/Src/LogManager	sourcemap	11	11	0	1.000	MATCH		20	0
 004107f0	00410924	Fog::Src::LogManager::GetFreeDiskSpaceForSavePath	Source/Fog/Src/LogManager	sourcemap	85	85	0	1.000	MATCH	1 refs unverified	308	0
 00410930	0041095c	Fog::Src::LogManager::GetGlobalMemoryStatus	Source/Fog/Src/LogManager	sourcemap	16	16	0	1.000	MATCH		44	0
 00410960	004109cc	Fog::Src::LogManager::IsWindowsNT	Source/Fog/Src/LogManager	sourcemap	33	33	0	1.000	MATCH	1 refs unverified	108	0
@@ -1101,7 +1101,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004234f0	00423531	Storm::Source::SBig::BigBuffer_FromStream	Source/Storm/Source/SBig	sourcemap	30	30	0	1.000	MATCH		65	0
 00423540	004235ed	Storm::Source::SBig::BigBuffer_FromUnsigned	Source/Storm/Source/SBig	sourcemap	74	74	0	1.000	MATCH		173	0
 004235f0	004235ff	Storm::Source::SBig::BigBuffer_ToBinary	Source/Storm/Source/SBig	sourcemap	5	5	0	1.000	MATCH		15	0
-00423600	0042376d	Storm::Source::SBig::BigBuffer_ToStr	Source/Storm/Source/SBig	sourcemap	135	135	387	0.363	INSN_COUNT_MATCH	12 refs differ	141	89
+00423600	0042376d	Storm::Source::SBig::BigBuffer_ToStr	Source/Storm/Source/SBig	sourcemap	135	135	0	1.000	MATCH		362	0
 00423770	0042378b	Storm::Source::SBig::BigBuffer_ToStream	Source/Storm/Source/SBig	sourcemap	11	11	0	1.000	MATCH		27	0
 00423790	004237a9	Storm::Source::SBig::SBigAdd	Source/Storm/Source/SBig	sourcemap	12	12	0	1.000	MATCH		25	0
 004237b0	004237c9	Storm::Source::SBig::SBigAnd	Source/Storm/Source/SBig	sourcemap	12	12	0	1.000	MATCH		25	0
@@ -5970,7 +5970,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004f7ea0	004f8044	D2gfx::fpDrawVisTile	Source/D2gfx/Src/D2GFX	sourcemap	141	141	0	0.993	MATCH	19 refs unverified	420	0
 004f8050	004f8111	D2gfx::DRAW_DrawWallTileWithLighting	Source/D2gfx/Src/D2GFX	sourcemap	60	60	0	0.983	MATCH	12 refs unverified	193	0
 004f8120	004f82c6	D2gfx::fpDrawWallTile	Source/D2gfx/Src/D2GFX	sourcemap	151	151	0	0.993	MATCH	14 refs unverified	422	0
-004f82d0	004f84e4	D2gfx::fpDrawBlendedVisTile	Source/D2gfx/Src/D2GFX	sourcemap	174	191	0	0.214	OUR+17		140	184
+004f82d0	004f84e4	D2gfx::fpDrawBlendedVisTile	Source/D2gfx/Src/D2GFX	sourcemap	174	174	0	0.994	MATCH	20 refs unverified	529	0
 004f84f0	004f880c	D2gfx::fpDrawRoofTile	Source/D2gfx/Src/D2GFX	sourcemap	255	255	0	0.996	MATCH	25 refs unverified	796	0
 004f8810	004f8841	D2gfx::D2GFXHELPER_DrawGroundTileDispatch1	Source/D2gfx/Src/D2GFX	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	49	0
 004f8850	004f88aa	D2gfx::D2GFXHELPER_DrawGroundTileDispatch2	Source/D2gfx/Src/D2GFX	sourcemap	46	46	0	1.000	MATCH		90	0
@@ -6422,7 +6422,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0050c690	0050c751	D2Glide::Renderer::Glide::RENDERER_GLIDE_CalculateScreenBounds	Source/D2Glide/Renderer/Glide	sourcemap	68	68	0	0.985	MATCH	6 refs unverified	193	0
 0050c760	0050c88a	D2Glide::Renderer::Glide::RENDERER_GLIDE_InitPerspectiveTables	Source/D2Glide/Renderer/Glide	sourcemap	78	78	0	1.000	MATCH	27 refs unverified	298	0
 0050c890	0050c9f3	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawShadowTileSimple	Source/D2Glide/Renderer/Glide	sourcemap	107	107	0	1.000	MATCH	17 refs unverified	355	0
-0050ca00	0050cd3f	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawShadowTilePerspective	Source/D2Glide/Renderer/Glide	sourcemap	262	262	481	0.798	INSN_COUNT_MATCH	24 refs differ; 15 refs unverified	599	174
+0050ca00	0050cd3f	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawShadowTilePerspective	Source/D2Glide/Renderer/Glide	sourcemap	262	262	0	1.000	MATCH	22 refs unverified	831	0
 0050cd40	0050cdcd	D2Glide::Renderer::Glide::DrawShadowTile	Source/D2Glide/Renderer/Glide	sourcemap	57	57	0	1.000	MATCH	1 refs unverified	141	0
 0050cdd0	0050cf63	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawWallTileSimple	Source/D2Glide/Renderer/Glide	sourcemap	125	125	0	1.000	MATCH	16 refs unverified	403	0
 0050cf70	0050d404	D2Glide::Renderer::Glide::RENDERER_GLIDE_DrawWallTilePerspective	Source/D2Glide/Renderer/Glide	sourcemap	384	384	0	0.997	MATCH	29 refs unverified	1162	0
@@ -7007,7 +7007,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00522bb0	00522bba	Bnclient::_net_sid::NET_SID_GetTime32_00522bb0	Source/Bnclient/net_sid	sourcemap	4	4	0	1.000	MATCH		10	0
 00522bc0	00522c16	Bnclient::_net_sid::NET_SID_CLIENT_GenerateRandomString	Source/Bnclient/net_sid	sourcemap	36	36	0	1.000	MATCH		86	0
 00522c20	00522c2a	D2Client::Sound::SoundHdr::Cleanup_Unref_00522c20	Source/D2Client/Sound/SoundHdr	sourcemap	2	2	0	1.000	MATCH		10	0
-00522c30	00522e0e	Bnclient::_net_sid::NET_SID_CLIENT_EncodeCDKeyHash	Source/Bnclient/grid	sourcemap	157	157	123	0.949	INSN_COUNT_MATCH	13 refs differ; 1 refs unverified	468	2
+00522c30	00522e0e	Bnclient::_net_sid::NET_SID_CLIENT_EncodeCDKeyHash	Source/Bnclient/grid	sourcemap	157	157	0	0.994	MATCH	2 refs unverified	478	0
 00522e10	00523018	Bnclient::_net_sid::NET_SID_CLIENT_DecodeCDKeyHash	Source/Bnclient/grid	sourcemap	153	153	0	0.993	MATCH	2 refs unverified	520	0
 00523020	00523057	Bnclient::_net_sid::NET_SID_CLIENT_CalculateAlignedBufferSize	Source/Bnclient/grid	sourcemap	18	18	0	0.944	MATCH	1 refs unverified	55	0
 00523060	00523279	Bnclient::_net_sid::NET_SID_CLIENT_EncodeBuffer	Source/Bnclient/grid	sourcemap	153	153	0	0.993	MATCH	3 refs unverified	534	0
@@ -11344,7 +11344,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005fe1f0	005fe210	D2CMP::SRC::SpriteCache::IMAGE_ReturnImageExtension	Source/D2CMP/Src/SpriteCache	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	32	0
 005fe210	005fe272	D2CMP::SRC::SpriteCache::SPRITECACHE_BuildPath	Source/D2CMP/Src/SpriteCache	sourcemap	40	40	0	1.000	MATCH	3 refs unverified	98	0
 005fe280	005fe2ad	D2CMP::SRC::SpriteCache::SetCompressedDataGlobalAndSaveItToRegistry	Source/D2CMP/Src/SpriteCache	sourcemap	12	12	0	1.000	MATCH	2 refs unverified	45	0
-005fe2b0	005fe602	D2CMP::SRC::SpriteCache::SPRITECACHE_FindOrLoad	Source/D2CMP/Src/SpriteCache	sourcemap	169	167	0	0.851	OUR-2		443	41
+005fe2b0	005fe602	D2CMP::SRC::SpriteCache::SPRITECACHE_FindOrLoad	Source/D2CMP/Src/SpriteCache	sourcemap	169	169	0	1.000	MATCH	3 refs unverified	501	0
 005fe610	005fe98e	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDC6	Source/D2CMP/Src/SpriteCache	sourcemap	191	193	0	0.734	OUR+2	10 table entries differ	439	58
 005fe990	005feb80	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDCC	Source/D2CMP/Src/SpriteCache	sourcemap	167	167	0	0.994	MATCH	8 refs unverified	488	0
 005feb80	005fec43	D2CMP::SRC::SpriteCache::SPRITECACHE_FindFrameBlock	Source/D2CMP/Src/SpriteCache	sourcemap	86	86	0	1.000	MATCH		195	0
@@ -11373,7 +11373,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005ff630	005ff6da	D2CMP::SRC::SpriteCache::SPRITECACHE_FreeMemory	Source/D2CMP/Src/SpriteCache	sourcemap	62	62	0	0.984	MATCH	1 refs unverified	170	0
 005ff6e0	005ff757	D2CMP::SRC::SpriteCache::SPRITECACHE_DecodeFrameByIndex	Source/D2CMP/Src/SpriteCache	sourcemap	45	45	0	1.000	MATCH	2 refs unverified	119	0
 005ff760	005ffa20	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadCelFileAndCache	Source/D2CMP/Src/SpriteCache	sourcemap	197	197	0	0.995	MATCH	4 refs unverified	704	0
-005ffa20	005ffbda	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadFromArchive	Source/D2CMP/Src/SpriteCache	sourcemap	151	148	0	0.843	OUR-3		360	36
+005ffa20	005ffbda	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadFromArchive	Source/D2CMP/Src/SpriteCache	sourcemap	151	151	0	0.993	MATCH	2 refs unverified	442	0
 005ffbe0	005ffc39	D2CMP::SRC::SpriteCache::SPRITECACHE_ReleaseMemory	Source/D2CMP/Src/SpriteCache	sourcemap	28	28	0	1.000	MATCH		89	0
 005ffc40	005ffd35	D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry2	Source/D2CMP/Src/SpriteCache	sourcemap	93	93	0	0.989	MATCH	1 refs unverified	245	0
 005ffd40	005ffe2e	D2CMP::SRC::SpriteCache::GFX_InitCelDataCache	Source/D2CMP/Src/SpriteCache	sourcemap	67	67	0	0.970	MATCH	14 refs unverified	238	0
@@ -11382,7 +11382,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005fffa0	006000ab	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadCelAndCache	Source/D2CMP/Src/SpriteCache	sourcemap	96	96	0	0.990	MATCH	5 refs unverified	267	0
 006000b0	006001e9	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadSpriteWithConversion	Source/D2CMP/Src/SpriteCache	sourcemap	114	114	0	0.991	MATCH	3 refs unverified	313	0
 006001f0	006004d8	D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite	Source/D2CMP/Src/SpriteCache	sourcemap	226	226	0	1.000	MATCH	6 refs unverified	744	0
-006004e0	006006a4	D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync	Source/D2CMP/Src/SpriteCache	sourcemap	148	148	94	0.811	INSN_COUNT_MATCH	4 refs unverified	358	64
+006004e0	006006a4	D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync	Source/D2CMP/Src/SpriteCache	sourcemap	148	148	0	0.993	MATCH	4 refs unverified	452	0
 006006b0	00600709	D2CMP::SRC::TileProjects::Free	Source/D2CMP/Src/TileProjects	sourcemap	30	30	0	1.000	MATCH	2 refs unverified	89	0
 00600710	0060075b	D2CMP::SRC::TileProjects::TILEPROJECT_FindByFilename	Source/D2CMP/Src/TileProjects	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	75	0
 00600760	00600781	D2CMP::SRC::TileProjects::TILEPROJECT_GetProjectId	Source/D2CMP/Src/TileProjects	sourcemap	14	14	0	1.000	MATCH		33	0
@@ -11525,7 +11525,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00602ec0	00602f09	Destructor_Unreferenced	Source/D2CMP/Src/CelCmp/stpl_CELLIST	exact	28	28	0	1.000	MATCH		73	0
 00602f10	00603055	UCELLIST::TSGrowableArray<>::ReallocData	Source/D2CMP/Src/stpl_CELLIST	sourcemap	118	118	0	0.975	MATCH	3 refs unverified	325	0
 00603060	006030e0	UCELLIST::TSGrowableArray<>::Destructor	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	53	53	0	0.981	MATCH	1 refs unverified	128	0
-006030e0	00603135	TSHashTable<>::Ptr	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	36	27	0	0.476	OUR-9		31	26
+006030e0	00603135	TSHashTable<>::Ptr	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	36	36	0	1.000	MATCH		85	0
 00603140	006031d9	TSGrowableArray<>::Destructor	Source/D2CMP/Src/stpl_CELLIST	sourcemap	58	58	0	0.983	MATCH	1 refs unverified	147	0
 006031e0	006031f0	Unreferenced_006031e0	Source/D2CMP/Src/CelCmp/stpl_CELLIST	name	7	7	0	1.000	MATCH		16	0
 006031f0	00603236	UCELLIST::TSGrowableArray<>::Reserve	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	33	33	0	1.000	MATCH		70	0
@@ -11535,7 +11535,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00603280	006032b9	TSExportTableSimple<>::GenerateUniqueHandle	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	23	23	0	1.000	MATCH		57	0
 006032c0	006032fb	Unreferenced_006032c0	Source/D2CMP/Src/CelCmp/stpl_CELLIST	name	23	23	0	1.000	MATCH		59	0
 00603300	006033f7	UCELLIST::TSGrowableArray<>::SetCount	Source/D2CMP/Src/stpl_CELLIST	sourcemap	101	101	0	1.000	MATCH		247	0
-00603400	00603452	TSExportTableSync<>::Lock	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	35	37	0	0.611	OUR+2		53	17
+00603400	00603452	TSExportTableSync<>::Lock	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	35	35	0	1.000	MATCH		82	0
 00603460	006034f2	TSHashTable<>::~TSHashTable<>	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	49	51	0	0.900	OUR+2		140	0
 00603500	0060350b	Unreferenced_00603500	Source/D2CMP/Src/CelCmp/stpl_CELLIST	name	5	5	0	1.000	MATCH		11	0
 00603510	00603521	D2Client::GAME::Game::TSIntrusiveList_Clear_Unreferenced_Unref_00603510	Source/D2Client/Game/Game	sourcemap	6	6	0	1.000	MATCH		17	0
@@ -11736,7 +11736,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060b480	0060b4a5	D2CMP::SRC::Codec::CODEC_BeginFrameIterator	Source/D2CMP/Src/Codec	sourcemap	13	13	0	1.000	MATCH		37	0
 0060b4b0	0060b527	D2CMP::SRC::Codec::CODEC_InitializeFrameIterator	Source/D2CMP/Src/Codec	sourcemap	43	43	0	1.000	MATCH		119	0
 0060b530	0060b5e6	D2CMP::SRC::Codec::CODEC_CalculateFrameBounds	Source/D2CMP/Src/Codec	sourcemap	71	71	0	1.000	MATCH		182	0
-0060b5f0	0060b631	D2CMP::SRC::Codec::CODEC_BuildInversePalette	Source/D2CMP/Src/Codec	sourcemap	24	19	0	0.744	OUR-5		52	4
+0060b5f0	0060b631	D2CMP::SRC::Codec::CODEC_BuildInversePalette	Source/D2CMP/Src/Codec	sourcemap	24	24	0	1.000	MATCH		65	0
 0060b640	0060b77e	D2CMP::SRC::Codec::CODEC_BuildInversePaletteFromBitmask	Source/D2CMP/Src/Codec	sourcemap	88	88	0	1.000	MATCH	5 refs unverified	315	0
 0060b780	0060b7a5	D2CMP::SRC::Codec::CODEC_GetRunBits	Source/D2CMP/Src/Codec	sourcemap	13	13	0	1.000	MATCH		37	0
 0060b7b0	0060b993	D2CMP::SRC::Codec::CODEC_DecodeFramePixels	Source/D2CMP/Src/Codec	sourcemap	170	170	0	1.000	MATCH	3 refs unverified	480	0
@@ -15010,7 +15010,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006b7fd0	006b8095	D2Direct3D::Renderer::RENDERER_D3D_CalculateViewportRect	Source/D2Direct3D/Src/d3dWall	sourcemap	70	70	0	0.986	MATCH	6 refs unverified	197	0
 006b80a0	006b8211	D2Direct3D::Renderer::RENDERER_D3D_InitPerspectiveVertexBuffer	Source/D2Direct3D/Src/d3dWall	sourcemap	99	99	0	1.000	MATCH	33 refs unverified	369	0
 006b8220	006b8393	D2Direct3D::Renderer::RENDERER_D3D_BuildShadowTileVertices	Source/D2Direct3D/Src/d3dWall	sourcemap	114	114	0	1.000	MATCH	17 refs unverified	371	0
-006b83a0	006b86e9	D2Direct3D::Renderer::RENDERER_D3D_RenderShadowTileWithPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	268	268	490	0.799	INSN_COUNT_MATCH	24 refs differ; 14 refs unverified	608	174
+006b83a0	006b86e9	D2Direct3D::Renderer::RENDERER_D3D_RenderShadowTileWithPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	268	268	0	1.000	MATCH	21 refs unverified	841	0
 006b86f0	006b879d	D2Direct3D::Renderer::DrawShadowTile	Source/D2Direct3D/Src/d3dWall	sourcemap	73	73	0	1.000	MATCH		173	0
 006b87a0	006b894c	D2Direct3D::Renderer::RENDERER_D3D_BuildWallTileVerticesNoPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	131	131	0	1.000	MATCH	16 refs unverified	425	0
 006b8950	006b8dee	D2Direct3D::Renderer::RENDERER_D3D_RenderWallTileWithPerspective	Source/D2Direct3D/Src/d3dWall	sourcemap	390	390	0	0.997	MATCH	28 refs unverified	1173	0
@@ -15197,7 +15197,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006bf5f0	006bf5f3	Fog::Src::_NullSubRet4	Source/Fog/Src/QServer/QServer	sourcemap	1	1	0	1.000	MATCH		3	0
 006bf600	006bf603	Fog::Src::_NullSubRet8	Source/Fog/Src/QServer/QServer	sourcemap	1	1	0	1.000	MATCH		3	0
 006bf610	006bf65a	Fog::Src::AddGameTokenFilter	Source/Fog/Src/QServer/QServer	sourcemap	28	28	0	1.000	MATCH		74	0
-006bf660	006bf6b1	Fog::Src::MatchesGameTokenFilter	Source/Fog/Src/QServer/QServer	sourcemap	34	32	0	0.424	OUR-2		22	36
+006bf660	006bf6b1	Fog::Src::MatchesGameTokenFilter	Source/Fog/Src/QServer/QServer	sourcemap	34	34	0	1.000	MATCH	1 refs unverified	75	0
 006bf6c0	006bf6c7	Fog::Src::MatchesGameTokenFilter_Thunk	Source/Fog/Src/QServer/QServer	sourcemap	3	3	0	1.000	MATCH		7	0
 006bf6d0	006bf73b	Fog::Src::CopyWorkerTelemetrySnapshot	Source/Fog/Src/QServer/QServer	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	107	0
 006bf740	006bf741	Fog::Src::_NullSub_Unref_006bf740	Source/Fog/Src/QServer/QServer	sourcemap	1	1	0	1.000	MATCH		1	0
