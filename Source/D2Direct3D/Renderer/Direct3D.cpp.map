@@ -49,6 +49,21 @@
       "usedTypes": []
     },
     {
+      "name": "CRegKey",
+      "address": "006b1a50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b1a50"
+        }
+      ],
+      "namespace": "ATL::CRegKey",
+      "calledFunctions": [
+        "CRegKey"
+      ],
+      "usedTypes": []
+    },
+    {
       "name": "D3D_EnumTextureFormatsCallback",
       "address": "006b1b60",
       "lines": [

@@ -67,6 +67,9 @@ public:
     LONG SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType);
 };
 
+CRegKey::CRegKey() : m_hKey(NULL) {
+}
+
 } // namespace ATL
 
 static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
