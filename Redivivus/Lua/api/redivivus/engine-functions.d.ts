@@ -14685,10 +14685,10 @@ export interface NS_Fog_Debug<T extends Tier> {
     readonly "FormatModuleDebugString": EngineFunction<(this: void, szText: P<T, "char"> | undefined, pModule: P<T, "D2FogDebugModuleEntryStrc"> | undefined) => void>;
     readonly "FullStackWalkWithAnnotations": EngineFunction<(this: void, hThread: P<T, "HANDLE"> | undefined, pContext: P<T, "CONTEXT"> | undefined) => number>;
     readonly "GetLogicalAddress": EngineFunction<(this: void, pAddress: P<T, "void"> | undefined, szModulePath: P<T, "char"> | undefined, pnSectionIndex: P<T, "int"> | undefined, ppSectionOffset: P<T, "uint32_t"> | undefined, nBufferSize: number) => void>;
-    readonly "GetModuleInfoForAddress": EngineFunction<(this: void, dwQueryAddr: number, pdwModuleBase: P<T, "uintptr_t"> | undefined, szModuleName: P<T, "char"> | undefined) => boolean>;
+    readonly "GetModuleInfoForAddress": EngineFunction<(this: void, dwQueryAddr: number, szModuleName: P<T, "char"> | undefined, pdwModuleBase: P<T, "uintptr_t"> | undefined) => boolean>;
     readonly "GetSourceLineForAddress": EngineFunction<(this: void, dwQueryAddr: number, szFileName: P<T, "char"> | undefined, pdwLineNumber: P<T, "uint32_t"> | undefined) => boolean>;
     readonly "GetSourceLineWithRetry": EngineFunction<(this: void, hProcess: P<T, "HANDLE"> | undefined, nAddress: number, pdwDisplacement: P<T, "void"> | undefined, pLine: P<T, "void"> | undefined) => number>;
-    readonly "GetSymbolNameForAddress": EngineFunction<(this: void, dwQueryAddr: number, szSymbolName: P<T, "char"> | undefined, pdwSymDisplacement: P<T, "uint32_t"> | undefined) => boolean>;
+    readonly "GetSymbolNameForAddress": EngineFunction<(this: void, szSymbolName: P<T, "char"> | undefined, dwQueryAddr: number, pdwSymDisplacement: P<T, "uint32_t"> | undefined) => boolean>;
     readonly "HandleExceptionWithStackDump": EngineFunction<(this: void, dwUnused: number, pExceptionPointers: P<T, "_EXCEPTION_POINTERS"> | undefined) => void>;
     readonly "InitializeDebugInfoTable": EngineFunction<(this: void, pTable: P<T, "D2FogDebugModuleTableStrc"> | undefined) => P<T, "D2FogDebugModuleTableStrc"> | undefined>;
     readonly "InitializeDebugSubsystem": EngineFunction<(this: void) => void>;
