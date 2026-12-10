@@ -1102,48 +1102,29 @@ template<> void __thiscall TSHashTable<MappingEntryNode, HASHKEY_STRI>::Internal
 
 // @blizzard TSHashTable<MappingEntryNode,HASHKEY_STRI>::InternalNew (STORM.H)
 template<> ::MappingEntryNode * __thiscall TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalNew(TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis, TSExplicitList<::MappingEntryNode, -572662307>* pList, uint32_t nExtraBytes, uint32_t dwFlags) {
-    TSLink<::MappingEntryNode>* pBucketHead;
-    ::MappingEntryNode* pNode = (::MappingEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::MappingEntryNode), D2Common::Chat::Ignorelist::MappingEntryNode::s___AUMappingEntryNode___0074362c, -2, dwFlags | 8);
-    if (pNode) {
-      pNode->m_linktoslot.m_prevlink = 0;
-      pNode->m_linktoslot.m_next = 0;
-      pNode->m_linktofull.m_prevlink = 0;
-      pNode->m_linktofull.m_next = 0;
-      pNode->m_key.szString = 0;
-      pNode->szMappedValue = 0;
-      pBucketHead = (TSLink<::MappingEntryNode>*)((intptr_t)&pNode->m_hashval + pList->m_linkoffset);
+    ::MappingEntryNode* pAlloc = (::MappingEntryNode*)Storm::Source::SMem::SMemAlloc(nExtraBytes + sizeof(::MappingEntryNode), D2Common::Chat::Ignorelist::MappingEntryNode::s___AUMappingEntryNode___0074362c, -2, dwFlags | 8);
+    ::MappingEntryNode* pNewEntry;
+    if (pAlloc) {
+      pAlloc->m_linktoslot.m_prevlink = 0;
+      pAlloc->m_linktoslot.m_next = 0;
+      pAlloc->m_linktofull.m_prevlink = 0;
+      pAlloc->m_linktofull.m_next = 0;
+      pAlloc->m_key.szString = 0;
+      pAlloc->szMappedValue = 0;
+      pNewEntry = pAlloc;
     } else {
-      pNode = 0;
-      pBucketHead = &pList->m_terminator;
+      pNewEntry = 0;
     }
 
-    TSLink<::MappingEntryNode>* pHeadEntry = pBucketHead->m_prevlink;
-    if (pHeadEntry) {
-      TSLink<::MappingEntryNode>** pPrev;
-      pPrev = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pBucketHead, -1);
-      *pPrev = pHeadEntry;
-      pBucketHead->m_prevlink->m_next = pBucketHead->m_next;
-      pBucketHead->m_prevlink = 0;
-      pBucketHead->m_next = 0;
-    }
+    TSLink<::MappingEntryNode>* pLink = pNewEntry ? (TSLink<::MappingEntryNode>*)((intptr_t)pNewEntry + pList->m_linkoffset) : &pList->m_terminator;
+    pLink->Unlink();
 
-    pHeadEntry = &pList->m_terminator;
-    pBucketHead->m_prevlink = pHeadEntry;
-    pBucketHead->m_next = pList->m_terminator.m_next;
-    intptr_t dwNext2 = pList->m_terminator.m_next;
-    intptr_t pNext = pList->m_linkoffset;
-    if (dwNext2 < 0) {
-      *(TSLink<::MappingEntryNode>**)~dwNext2 = (TSLink<::MappingEntryNode>*)pBucketHead;
-    } else {
-      if (pNext < 0) {
-        pNext = (intptr_t)pHeadEntry - pHeadEntry->m_prevlink->m_next;
-      }
-
-      *(TSLink<::MappingEntryNode>**)(dwNext2 + pNext) = (TSLink<::MappingEntryNode>*)pBucketHead;
-    }
-
-    pHeadEntry->m_next = (intptr_t)pNode;
-    return pNode;
+    TSLink<::MappingEntryNode>* pTerminator = &pList->m_terminator;
+    pLink->m_prevlink = pTerminator;
+    pLink->m_next = pTerminator->m_next;
+    *(TSLink<::MappingEntryNode>**)D2_StormNextLink(pTerminator, pList->m_linkoffset) = pLink;
+    pTerminator->m_next = (intptr_t)pNewEntry;
+    return pNewEntry;
 }
 
 template<> TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>> * TSGrowableArray<TSExplicitList<MappingEntryNode, -572662307>>::ScalarDeletingDestructor(uint32_t dwFlags) {
