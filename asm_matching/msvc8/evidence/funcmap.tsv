@@ -31,9 +31,9 @@ start	end	name	tu	symbol	method	detail
 00401c80	00401ca4	Fog::Debug::Unreferenced_00401c80	3rdparty/crashy/crashyRoot	?Unreferenced_00401c80@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401cb0	00401dc7	Fog::Debug::InitializeDebugSymbols	3rdparty/crashy/crashyRoot	?InitializeDebugSymbols@Debug@Fog@@YG_NXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401dd0	00401ded	Fog::Debug::Unreferenced_00401dd0	3rdparty/crashy/crashyRoot	?Unreferenced_00401dd0@Debug@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
-00401df0	00401f0e	Fog::Debug::GetModuleInfoForAddress	3rdparty/crashy/crashyRoot	?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00401f10	004020c2	Fog::Debug::GetSymbolNameForAddress	3rdparty/crashy/crashyRoot	?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
-004020d0	004021cd	Fog::Debug::GetSourceLineForAddress	3rdparty/crashy/crashyRoot	?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00401df0	00401f0e	Fog::Debug::GetModuleInfoForAddress	3rdparty/crashy/crashyRoot_StackTrace	?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
+00401f10	004020c2	Fog::Debug::GetSymbolNameForAddress	3rdparty/crashy/crashyRoot_StackTrace	?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
+004020d0	004021cd	Fog::Debug::GetSourceLineForAddress	3rdparty/crashy/crashyRoot_StackTrace	?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 004021d0	00402274	Fog::Debug::EnumerateLoadedModules	3rdparty/crashy/crashyRoot	?EnumerateLoadedModules@Debug@Fog@@YG_NPAX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402280	00402368	Fog::Debug::SetSymbolSearchPath	3rdparty/crashy/crashyRoot	?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402370	00402375	Fog::Src::ErrorManager::FOG_ReturnZeroCallback	Source/Fog/Src/ErrorManager	?FOG_ReturnZeroCallback@ErrorManager@Src@Fog@@YGHPADPAX@Z	sourcemap	sourcemap ErrorManager.cpp.map
@@ -57,12 +57,12 @@ start	end	name	tu	symbol	method	detail
 00402c10	00402c2c	Fog::Debug::CompareUintDescending	3rdparty/crashy/crashyRoot	?CompareUintDescending@Debug@Fog@@YAHPBX0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot_Unreferenced_00402c30	?Unreferenced_00402c30@Debug@Fog@@YI_NPAUD2FogDebugModuleEntryStrc@@PAUD2FogDebugModuleTableStrc@@@Z	sourcemap	sourcemap crashyRoot_Unreferenced_00402c30.cpp.map
 00402c60	00402d52	Fog::Debug::FormatModuleDebugString	3rdparty/crashy/crashyRoot_ModuleDump	?FormatModuleDebugString@Debug@Fog@@YAXPADPAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot_ModuleDump.cpp.map
-00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot	?FormatAddressDebugString@Debug@Fog@@YIXPAUD2CrashFrameStrc@@PAUD2FogAddressInfoStrc@@PAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot_StackTrace	?FormatAddressDebugString@Debug@Fog@@YIXPAUD2CrashFrameStrc@@PAUD2FogAddressInfoStrc@@PAD@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot_ModuleDump	?EnumerateAndDumpAllFunctions@Debug@Fog@@YIXP6IXPAVReport@@PAD@Z0@Z	sourcemap	sourcemap crashyRoot_ModuleDump.cpp.map
 00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	3rdparty/crashy/crashyRoot_ModuleDump	?InitializeDebugInfoTable@Debug@Fog@@YAPAUD2FogDebugModuleTableStrc@@PAU3@@Z	sourcemap	sourcemap crashyRoot_ModuleDump.cpp.map
 00403040	00403067	Fog::File::CONTAINER_InitializeBuffer	3rdparty/crashy/crashyRoot	?CONTAINER_InitializeBuffer@File@Fog@@YGXPAXHHP6IX0@Z@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00403070	004030fe	Fog::Debug::CRASH_DumpThreadContext	3rdparty/crashy/crashyRoot	?CRASH_DumpThreadContext@Debug@Fog@@YIXKPAXP6IXPAVReport@@PAD@Z1DDI@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	3rdparty/crashy/crashyRoot	?CRASH_FormatStackTrace@Debug@Fog@@YIXKPAUD2CrashFrameStrc@@HP6IXPAVReport@@PAD@Z1DD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	3rdparty/crashy/crashyRoot_StackTrace	?CRASH_FormatStackTrace@Debug@Fog@@YIXKPAUD2CrashFrameStrc@@HP6IXPAVReport@@PAD@Z1DD@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 004032f0	00403a15	Fog::File::CRASH_DumpRegisters	3rdparty/crashy/crashyRoot	?CRASH_DumpRegisters@File@Fog@@YIXKP6IXPAVReport@@PAD@Z0@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00403a20	00403ab7	Fog::File::CRASH_EnumerateThreads	3rdparty/crashy/crashyRoot	?CRASH_EnumerateThreads@File@Fog@@YIXP6IXPAVReport@@PAD@Z0K@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00403ac0	00403e90	Fog::File::CRASH_GetExceptionName	3rdparty/crashy/crashyRoot	?CRASH_GetExceptionName@File@Fog@@YAXPADK@Z	sourcemap	sourcemap crashyRoot.cpp.map
@@ -106,7 +106,7 @@ start	end	name	tu	symbol	method	detail
 00404f80	00404fef	Fog::Engine::Application::DEBUG_ParseNB01DebugInfo	3rdparty/crashy/crashyRoot	?DEBUG_ParseNB01DebugInfo@Application@Engine@Fog@@YAEPAUCV_INFO_PDB20@@PAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404ff0	0040505b	Fog::Engine::Application::DEBUG_ParseRSDSDebugInfo	3rdparty/crashy/crashyRoot	?DEBUG_ParseRSDSDebugInfo@Application@Engine@Fog@@YAEPAUCV_INFO_PDB70@@PAUD2FogDebugModuleEntryStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00405060	0040524d	Fog::Engine::Application::DEBUG_UnwindStackFrames	3rdparty/crashy/crashyRoot	?DEBUG_UnwindStackFrames@Application@Engine@Fog@@YGHPAU_CONTEXT@@KPAUD2CrashFrameStrc@@I@Z	sourcemap	sourcemap crashyRoot.cpp.map
-00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	3rdparty/crashy/crashyRoot	?DEBUG_FormatAddressInfo@Application@Engine@Fog@@YG_NIPAUD2FogAddressInfoStrc@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	3rdparty/crashy/crashyRoot_StackTrace	?DEBUG_FormatAddressInfo@Application@Engine@Fog@@YG_NIPAUD2FogAddressInfoStrc@@@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 004053f0	0040540b	Storm::Source::SMem::MISC_OperatorDeleteShim	Source/Storm/Source/SEVT	?MISC_OperatorDeleteShim@SMem@Source@Storm@@YAXPAX@Z	sourcemap	sourcemap SMem.cpp.map (the copy the link keeps, Source/Storm/Source/SEVT)
 00405410	00405427	Game::Main::MISC_OperatorNewShim	Source/Game/Main	?MISC_OperatorNewShim@Main@Game@@YAPAXI@Z	sourcemap	sourcemap Main.cpp.map
 00405430	0040544d	Game::Main::MISC_GetD2IniPath	Source/Game/Main	?MISC_GetD2IniPath@Main@Game@@YAXPAD@Z	sourcemap	sourcemap Main.cpp.map
@@ -14940,12 +14940,12 @@ start	end	name	tu	symbol	method	detail
 006ca635	006ca650	_ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	3rdparty/crashy/crashyRoot	__ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	sourcemap	sourcemap crashyRoot.cpp.map
 006ca650	006ca655	_unwindfunclet$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z$0	bracket	between 006ca635 and 006ca655
 006ca655	006ca670	_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	3rdparty/crashy/crashyRoot	__ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
-006ca670	006ca675	_unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	bracket	between 006ca655 and 006ca675
-006ca675	006ca690	_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
-006ca690	006ca695	_unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z$0	bracket	between 006ca675 and 006ca695
-006ca695	006ca6bd	_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
-006ca6c0	006ca6c5	_unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z$0	3rdparty/crashy/crashyRoot	__unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z$0	bracket	between 006ca695 and 006ca6c5
-006ca6c5	006ca6ed	_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	3rdparty/crashy/crashyRoot	__ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+006ca670	006ca675	_unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	3rdparty/crashy/crashyRoot_StackTrace	__unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
+006ca675	006ca690	_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot_StackTrace	__ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
+006ca690	006ca695	_unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z$0	3rdparty/crashy/crashyRoot_StackTrace	__unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z$0	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
+006ca695	006ca6bd	_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z	3rdparty/crashy/crashyRoot_StackTrace	__ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
+006ca6c0	006ca6c5	_unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	3rdparty/crashy/crashyRoot_StackTrace	__unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
+006ca6c5	006ca6ed	_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot_StackTrace	__ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z	sourcemap	sourcemap crashyRoot_StackTrace.cpp.map
 006ca6f0	006ca6fc	Fog::_3rdparty::crashy::SetCurrentThreadId	3rdparty/crashy/crashyRoot	?SetCurrentThreadId@crashy@_3rdparty@Fog@@YGXXZ	sourcemap	sourcemap crashyRoot.cpp.map
 006ca700	006ca717	Fog::Src::LogManager::StaticInit_gLogMessageQueueCS	Source/Fog/Src/LogManager	?StaticInit_gLogMessageQueueCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map
 006ca720	006ca737	Fog::Src::LogManager::StaticInit_gLogFileCS	Source/Fog/Src/LogManager	?StaticInit_gLogFileCS@LogManager@Src@Fog@@YAXXZ	sourcemap	sourcemap LogManager.cpp.map

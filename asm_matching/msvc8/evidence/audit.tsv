@@ -31,9 +31,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00401c80	00401ca4	Fog::Debug::Unreferenced_00401c80	3rdparty/crashy/crashyRoot	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	36	0
 00401cb0	00401dc7	Fog::Debug::InitializeDebugSymbols	3rdparty/crashy/crashyRoot	sourcemap	83	83	0	1.000	MATCH	14 refs unverified	279	0
 00401dd0	00401ded	Fog::Debug::Unreferenced_00401dd0	3rdparty/crashy/crashyRoot	sourcemap	7	7	0	1.000	MATCH	4 refs unverified	29	0
-00401df0	00401f0e	Fog::Debug::GetModuleInfoForAddress	3rdparty/crashy/crashyRoot	sourcemap	80	80	0	1.000	MATCH	8 refs unverified	286	0
-00401f10	004020c2	Fog::Debug::GetSymbolNameForAddress	3rdparty/crashy/crashyRoot	sourcemap	111	108	0	0.603	OUR-3		259	125
-004020d0	004021cd	Fog::Debug::GetSourceLineForAddress	3rdparty/crashy/crashyRoot	sourcemap	77	77	0	1.000	MATCH	8 refs unverified	253	0
+00401df0	00401f0e	Fog::Debug::GetModuleInfoForAddress	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	80	80	0	1.000	MATCH	8 refs unverified	286	0
+00401f10	004020c2	Fog::Debug::GetSymbolNameForAddress	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	111	111	0	1.000	MATCH	12 refs unverified	434	0
+004020d0	004021cd	Fog::Debug::GetSourceLineForAddress	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	77	77	0	1.000	MATCH	8 refs unverified	253	0
 004021d0	00402274	Fog::Debug::EnumerateLoadedModules	3rdparty/crashy/crashyRoot	sourcemap	52	52	0	1.000	MATCH	7 refs unverified	164	0
 00402280	00402368	Fog::Debug::SetSymbolSearchPath	3rdparty/crashy/crashyRoot	sourcemap	72	72	0	1.000	MATCH	11 refs unverified	232	0
 00402370	00402375	Fog::Src::ErrorManager::FOG_ReturnZeroCallback	Source/Fog/Src/ErrorManager	sourcemap	2	2	0	1.000	MATCH		5	0
@@ -57,12 +57,12 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00402c10	00402c2c	Fog::Debug::CompareUintDescending	3rdparty/crashy/crashyRoot	sourcemap	14	14	0	1.000	MATCH		28	0
 00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot_Unreferenced_00402c30	sourcemap	20	20	0	1.000	MATCH		47	0
 00402c60	00402d52	Fog::Debug::FormatModuleDebugString	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	77	77	0	1.000	MATCH	4 refs unverified	242	0
-00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot	sourcemap	137	137	0	1.000	MATCH	8 refs unverified	373	0
+00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	137	137	0	1.000	MATCH	8 refs unverified	373	0
 00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	71	70	0	0.936	OUR-1		244	2
 00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	26	26	0	1.000	MATCH		86	0
 00403040	00403067	Fog::File::CONTAINER_InitializeBuffer	3rdparty/crashy/crashyRoot	sourcemap	20	20	0	1.000	MATCH		39	0
 00403070	004030fe	Fog::Debug::CRASH_DumpThreadContext	3rdparty/crashy/crashyRoot	sourcemap	55	55	0	1.000	MATCH		142	0
-00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	3rdparty/crashy/crashyRoot	sourcemap	140	138	0	0.482	OUR-2		191	174
+00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	140	140	0	1.000	MATCH	7 refs unverified	481	0
 004032f0	00403a15	Fog::File::CRASH_DumpRegisters	3rdparty/crashy/crashyRoot	sourcemap	490	490	0	1.000	MATCH	33 refs unverified	1829	0
 00403a20	00403ab7	Fog::File::CRASH_EnumerateThreads	3rdparty/crashy/crashyRoot	sourcemap	61	61	0	1.000	MATCH	3 refs unverified	151	0
 00403ac0	00403e90	Fog::File::CRASH_GetExceptionName	3rdparty/crashy/crashyRoot	sourcemap	209	209	0	1.000	MATCH		640	0
@@ -106,7 +106,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00404f80	00404fef	Fog::Engine::Application::DEBUG_ParseNB01DebugInfo	3rdparty/crashy/crashyRoot	sourcemap	36	36	0	1.000	MATCH		111	0
 00404ff0	0040505b	Fog::Engine::Application::DEBUG_ParseRSDSDebugInfo	3rdparty/crashy/crashyRoot	sourcemap	39	39	0	1.000	MATCH		107	0
 00405060	0040524d	Fog::Engine::Application::DEBUG_UnwindStackFrames	3rdparty/crashy/crashyRoot	sourcemap	144	144	0	0.993	MATCH	3 refs unverified	493	0
-00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	3rdparty/crashy/crashyRoot	sourcemap	126	126	348	0.579	INSN_COUNT_MATCH	14 refs differ; 1 refs unverified	230	75
+00405250	004053e2	Fog::Engine::Application::DEBUG_FormatAddressInfo	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	126	126	0	1.000	MATCH	1 refs unverified	402	0
 004053f0	0040540b	Storm::Source::SMem::MISC_OperatorDeleteShim	Source/Storm/Source/SEVT	sourcemap	12	12	0	1.000	MATCH		27	0
 00405410	00405427	Game::Main::MISC_OperatorNewShim	Source/Game/Main	sourcemap	10	10	0	1.000	MATCH		23	0
 00405430	0040544d	Game::Main::MISC_GetD2IniPath	Source/Game/Main	sourcemap	8	8	0	1.000	MATCH		29	0
@@ -747,7 +747,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0041a960	0041a987	Storm::Source::SFile::SFILE_CancelAsyncRequestWithStatus	Source/Storm/Source/SFile	sourcemap	17	17	0	1.000	MATCH		39	0
 0041a990	0041aa77	Storm::Source::SFile::SFileDdaEnd	Source/Storm/Source/SFile	sourcemap	82	82	0	1.000	MATCH	5 refs unverified	231	0
 0041aa80	0041aac7	Storm::Source::SFile::SFILE_SetRequestPriorityByBuffer	Source/Storm/Source/SFile	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	71	0
-0041aad0	0041af5d	Storm::Source::SFile::SFileReadFileEx2	Source/Storm/Source/SFile	sourcemap	379	379	4	0.997	INSN_MATCH	9 refs unverified	1162	0
+0041aad0	0041af5d	Storm::Source::SFile::SFileReadFileEx2	Source/Storm/Source/SFile	sourcemap	379	379	0	1.000	MATCH	9 refs unverified	1165	0
 0041af60	0041b04b	Storm::Source::SFile::SFileLoadFileEx2	Source/Storm/Source/SFile	sourcemap	95	95	0	1.000	MATCH		235	0
 0041b050	0041b074	Storm::Source::SFile::SFileReadFile	Source/Storm/Source/SFile	sourcemap	17	17	0	1.000	MATCH		36	0
 0041b080	0041b0a6	Storm::Source::SFile::SFileReadFileEx	Source/Storm/Source/SFile	sourcemap	18	18	0	1.000	MATCH		38	0
@@ -15572,12 +15572,12 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006ca635	006ca650	_ehhandler$?FindSymbolFile@Debug@Fog@@YIHPAXHPAD10III10@Z	3rdparty/crashy/crashyRoot	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 006ca650	006ca655	_unwindfunclet$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z$0	3rdparty/crashy/crashyRoot	bracket	1	1	0	1.000	MATCH	1 refs unverified	5	0
 006ca655	006ca670	_ehhandler$?SetSymbolSearchPath@Debug@Fog@@YIHPAD@Z	3rdparty/crashy/crashyRoot	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
-006ca670	006ca675	_unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	3rdparty/crashy/crashyRoot	bracket	1	1	0	1.000	MATCH	1 refs unverified	5	0
-006ca675	006ca690	_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
-006ca690	006ca695	_unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z$0	3rdparty/crashy/crashyRoot	bracket	1	1	0	1.000	MATCH	1 refs unverified	5	0
-006ca695	006ca6bd	_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NKPADPAI@Z	3rdparty/crashy/crashyRoot	sourcemap	10	10	1	0.900	INSN_MATCH	2 refs unverified	34	6
-006ca6c0	006ca6c5	_unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z$0	3rdparty/crashy/crashyRoot	bracket	1	1	0	1.000	MATCH	1 refs unverified	5	0
-006ca6c5	006ca6ed	_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPAIPAD@Z	3rdparty/crashy/crashyRoot	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	40	0
+006ca670	006ca675	_unwindfunclet$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	1	1	0	1.000	MATCH	1 refs unverified	5	0
+006ca675	006ca690	_ehhandler$?GetSourceLineForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
+006ca690	006ca695	_unwindfunclet$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z$0	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	1	1	0	1.000	MATCH	1 refs unverified	5	0
+006ca695	006ca6bd	_ehhandler$?GetSymbolNameForAddress@Debug@Fog@@YG_NPADKPAI@Z	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	40	0
+006ca6c0	006ca6c5	_unwindfunclet$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z$0	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	1	1	0	1.000	MATCH	1 refs unverified	5	0
+006ca6c5	006ca6ed	_ehhandler$?GetModuleInfoForAddress@Debug@Fog@@YG_NIPADPAI@Z	3rdparty/crashy/crashyRoot_StackTrace	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	40	0
 006ca6f0	006ca6fc	Fog::_3rdparty::crashy::SetCurrentThreadId	3rdparty/crashy/crashyRoot	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
 006ca700	006ca717	Fog::Src::LogManager::StaticInit_gLogMessageQueueCS	Source/Fog/Src/LogManager	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
 006ca720	006ca737	Fog::Src::LogManager::StaticInit_gLogFileCS	Source/Fog/Src/LogManager	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
