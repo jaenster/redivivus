@@ -517,62 +517,87 @@ bool Report::IsOpen() {
     return pFile != 0;
 }
 
+// Bounded copies as the attachment code inlines them; each returns the end of the source string.
+// codegen-chosen: forceinline copy helpers with a separate fixed-size form for the directory prefix
+static __forceinline const char * ReportCopyFixed(char * szDest, const char * szSrc) {
+    const char* pSrc = szSrc;
+    uint32_t nLeft = 0x3ff;
+    do {
+      const char c = *pSrc;
+      *szDest++ = c;
+      pSrc++;
+      if (!c) {
+        break;
+      }
+    } while (--nLeft);
+    if (nLeft) {
+      return pSrc;
+    }
+
+    *szDest = '\0';
+    while (*pSrc++) {
+    }
+    return pSrc;
+}
+
+static __forceinline void ReportCopyBounded(char * szDest, const char * szSrc, uint32_t nSize) {
+    const char* pSrc = szSrc;
+    if (nSize) {
+      if (--nSize) {
+        do {
+          const char c = *pSrc;
+          *szDest++ = c;
+          pSrc++;
+          if (!c) {
+            break;
+          }
+        } while (--nSize);
+      }
+      if (nSize) {
+        return;
+      }
+
+      *szDest = '\0';
+    }
+    while (*pSrc++) {
+    }
+}
+
 int8_t Report::AddAttachment(char * szPath, int8_t bCopyToReportDir) {
     if (nAttachmentCount >= 16) {
       return false;
     }
 
     char szPathCopy[1024];
+    const char* szSource;
     if (bCopyToReportDir) {
       if (!szReportDir[0]) {
         return false;
       }
 
-      char* pDestCur = szPathCopy;
-      char* pSrcCur = szReportDir;
-      uint32_t nRemaining = sizeof(szPathCopy);
-      while (--nRemaining != 0) {
-        if ((*pDestCur++ = *pSrcCur++) == '\0') {
-          break;
-        }
-      }
-      if (nRemaining == 0) {
-        *pDestCur = '\0';
-        while (*pSrcCur++) {
-        }
-      }
-
-      uint32_t nDirLen = pSrcCur - szReportDir - 1;
+      const char* szDir = szReportDir;
+      const uint32_t nDirLen = ReportCopyFixed(szPathCopy, szDir) - szDir - 1;
       if (nDirLen >= sizeof(szPathCopy)) {
         return false;
       }
 
-      char* szName = &szPathCopy[nDirLen];
+      char* szName = szPathCopy + nDirLen;
       *szName++ = '/';
-      if (!Fog::File::FILETOOLS_ExtractFilename(szName, szPath, &szPathCopy[sizeof(szPathCopy)] - szName)) {
+      if (!Fog::File::FILETOOLS_ExtractFilename(szName, szPath, szPathCopy + sizeof(szPathCopy) - szName)) {
         return false;
       }
 
       Fog::File::FILETOOLS_CopyFile_UTF8(szPath, szPathCopy);
-      szPath = szPathCopy;
-    } else if (strlen(szPath) >= sizeof(szPathCopy)) {
-      return false;
+      szSource = szPathCopy;
+    } else {
+      if (strlen(szPath) >= sizeof(szPathCopy)) {
+        return false;
+      }
+
+      szSource = szPath;
     }
 
-    char* pDestCur = aszAttachmentPaths[nAttachmentCount];
-    char* pSrcCur = szPath;
-    uint32_t nRemaining = sizeof(aszAttachmentPaths[0]);
-    while (--nRemaining != 0) {
-      if ((*pDestCur++ = *pSrcCur++) == '\0') {
-        break;
-      }
-    }
-    if (nRemaining == 0) {
-      *pDestCur = '\0';
-      while (*pSrcCur++) {
-      }
-    }
-
+    ReportCopyBounded(aszAttachmentPaths[nAttachmentCount], szSource, sizeof(aszAttachmentPaths[0]));
     nAttachmentCount++;
     return true;
 }
