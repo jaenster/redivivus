@@ -956,7 +956,7 @@ static uint32_t ClickParty_II(D2RosterStrc * pRoster, int32_t eButtonType) {
     return nResultFlag;
 }
 
-static void UI_HandlePartyButtonClick(D2UiPartyStrc * pUiParty, D2RosterStrc * pRoster, int32_t nButtonIdx) {
+static void UI_HandlePartyButtonClick(D2UiPartyStrc * pUiParty, int32_t nButtonIdx, D2RosterStrc * pRoster) {
     if (pUiParty->pPartyButtons[nButtonIdx].bIsActive == 1) {
       return;
     }
@@ -1077,115 +1077,102 @@ void __stdcall INPUT_PartyScreenLeftClick(D2UIMouseMsgStrc * pMsg) {
 
 // 1.14d mac: 000d4f4c
 void __stdcall INPUT_PartyScreenMouseUp(D2UIMouseMsgStrc * pMsg) {
-    int nMouseX2;
-    int nMouseY2;
-    D2RosterStrc* pFirstRoster;
-    uint32_t nRosterLevel;
-    D2RoomStrc* pRoom;
-    BOOL bIsInTown;
-    D2UiPartyBoxStrc* pButtonField;
-    int nButtonIndex;
-    D2UiPartyStrc* pUiParty;
-    int nMouseX;
-    nMouseX = Cursor::GetMouseX();
-    D2RosterStrc* pRosterPlayer;
-    pRosterPlayer = GAME::Roster::GetNextRosterPlayer(nullptr);
-    pUiParty = Party::pUiParty;
+    int nMouseX = Cursor::GetMouseX();
+    D2RosterStrc* pRosterPlayer = GAME::Roster::GetNextRosterPlayer(nullptr);
+    D2UiPartyStrc* pUiParty = Party::pUiParty;
     gpPartyAcceptButton = 0;
-    D2UnitStrc* pUnit;
-    pUnit = UNIT::Player::GetPlayerUnit_UI();
-    if (nMouseX >= ui::ScreenSizeX / 2) {
-      pMsg->bHandled = 0;
-      return;
-    }
+    D2UnitStrc* pUnit = UNIT::Player::GetPlayerUnit_UI();
+    if (nMouseX < ui::ScreenSizeX / 2) {
+      nMouseX = Cursor::GetMouseX();
+      int nMouseY = Cursor::GetMouseY();
+      if (nMouseX >= Inv::gnPanelOffsetX + 0x116 && nMouseX <= Inv::gnPanelOffsetX + 0x136 && nMouseY >= 0x185 - Inv::gnPanelOffsetY && nMouseY <= 0x1a5 - Inv::gnPanelOffsetY) {
+        ui::SetUIFlag(UI_PARTYSCREEN, UI_RESET, 0);
+        GAME::Game::GAMEDATA_ClearQueuedClicks();
+        pMsg->bHandled = 1;
+        pMsg->dwResult = 0;
+        Storm::SMsgBreakHandlerChain(pMsg);
+        return;
+      }
 
-    nMouseX = Cursor::GetMouseX();
-    int nMouseY;
-    nMouseY = Cursor::GetMouseY();
-    if (nMouseX < Inv::gnPanelOffsetX + 0x116 || nMouseX > Inv::gnPanelOffsetX + 0x136 || nMouseY < 0x185 - Inv::gnPanelOffsetY || nMouseY > 0x1a5 - Inv::gnPanelOffsetY) {
-      uint16_t nPartyId;
-      bIsInTown = UI_CheckMouseInRectangle(0xe3, 0x23, 0x35, 0xb);
-      if (!bIsInTown || (nPartyId = GAME::Roster::GetRosterPartyId(pRosterPlayer) , nPartyId == 0xffff)) {
-        if (gpWaypointButtonHover) {
-          pRosterPlayer = GAME::Roster::GetNextRosterPlayer(pRosterPlayer);
-          while (pRosterPlayer && pUiParty) {
-            nButtonIndex = 0;
-            for (pButtonField = &pUiParty->pPartyButtons[0]; nButtonIndex < 5; nButtonIndex++ , pButtonField++) {
-              nMouseX = pButtonField->nX;
+      if (UI_CheckMouseInRectangle(0xe3, 0x23, 0x35, 0xb) && GAME::Roster::GetRosterPartyId(pRosterPlayer) != 0xffff) {
+        GAME::Roster::LeaveParty();
+      } else if (gpWaypointButtonHover) {
+        pRosterPlayer = GAME::Roster::GetNextRosterPlayer(pRosterPlayer);
+        if (pRosterPlayer) {
+          do {
+            if (!pUiParty) {
+              break;
+            }
+
+            for (int nButtonIndex = 0; nButtonIndex < 5; nButtonIndex++) {
+              D2UiPartyBoxStrc* pButtonField = &pUiParty->pPartyButtons[nButtonIndex];
               if (!pButtonField->bIsPartyButton) {
-                nMouseY = pButtonField->nY;
-                nMouseX2 = Cursor::GetMouseX();
-                nMouseY2 = Cursor::GetMouseY();
-                nMouseX = Inv::gnPanelOffsetX + nMouseX;
-                if (nMouseX2 >= nMouseX && nMouseX2 <= nMouseX + 0x14 && nMouseY2 >= nMouseY - Inv::gnPanelOffsetY - 0x14 && nMouseY2 <= nMouseY - Inv::gnPanelOffsetY) {
-                  if (pButtonField->nButtonType == 1) {
-                    pFirstRoster = GAME::Roster::GetNextRosterPlayer(nullptr);
-                    nRosterLevel = GAME::Roster::GetRosterLevel(pFirstRoster);
-                    if ((int)nRosterLevel < 9) {
-                      pMsg->bHandled = 1;
-                      goto consume_keep_queued_clicks;
-                    }
-                    if (pButtonField->nButtonType == 1) {
-                      pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-                      if (!pRoom) {
-                        continue;
-                      }
+                const int nButtonX = pButtonField->nX;
+                const int nButtonY = pButtonField->nY;
+                nMouseX = Cursor::GetMouseX();
+                nMouseY = Cursor::GetMouseY();
+                if (nMouseX >= Inv::gnPanelOffsetX + nButtonX && nMouseX <= Inv::gnPanelOffsetX + nButtonX + 0x14 && nMouseY >= nButtonY - Inv::gnPanelOffsetY - 0x14 && nMouseY <= nButtonY - Inv::gnPanelOffsetY) {
+                  if (pButtonField->nButtonType == 1 && (int)GAME::Roster::GetRosterLevel(GAME::Roster::GetNextRosterPlayer(nullptr)) < 9) {
+                    pMsg->bHandled = 1;
+                    goto reply;
+                  }
 
-                      bIsInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-                      if (!bIsInTown) {
-                        continue;
-                      }
+                  if (pButtonField->nButtonType == 1) {
+                    D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
+                    if (!pRoom || !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom)) {
+                      continue;
                     }
                   }
 
-                  nRosterLevel = ClickParty_II(pRosterPlayer, pButtonField->nButtonType);
-                  if (nRosterLevel) {
-                    pButtonField->nIndexDC6 += 2;
+                  // codegen-chosen: the frame index goes through a local on both arms, as the original stores it either way
+                  const int bClicked = ClickParty_II(pRosterPlayer, pButtonField->nButtonType);
+                  int nIndexDC6 = pButtonField->nIndexDC6;
+                  if (bClicked) {
+                    nIndexDC6 += 2;
+                    pButtonField->nIndexDC6 = nIndexDC6;
+                  } else {
+                    pButtonField->nIndexDC6 = nIndexDC6;
                   }
                 }
               } else {
-                nMouseY = pButtonField->nY;
-                nMouseX2 = Cursor::GetMouseX();
-                nMouseY2 = Cursor::GetMouseY();
-                nMouseX = Inv::gnPanelOffsetX + nMouseX;
-                if (nMouseX2 >= nMouseX && nMouseX2 <= nMouseX + 0x35 && nMouseY2 >= nMouseY - Inv::gnPanelOffsetY - 0x14 && nMouseY2 <= nMouseY - Inv::gnPanelOffsetY) {
-                  UI_HandlePartyButtonClick(pUiParty, pRosterPlayer, nButtonIndex);
-                  goto clear_queued_clicks_and_consume;
+                const int nButtonX = pButtonField->nX;
+                const int nButtonY = pButtonField->nY;
+                nMouseX = Cursor::GetMouseX();
+                nMouseY = Cursor::GetMouseY();
+                if (nMouseX >= Inv::gnPanelOffsetX + nButtonX && nMouseX <= Inv::gnPanelOffsetX + nButtonX + 0x35 && nMouseY >= nButtonY - Inv::gnPanelOffsetY - 0x14 && nMouseY <= nButtonY - Inv::gnPanelOffsetY) {
+                  UI_HandlePartyButtonClick(pUiParty, nButtonIndex, pRosterPlayer);
+                  goto consume;
                 }
               }
             }
 
             pUiParty = pUiParty->pNext;
             pRosterPlayer = GAME::Roster::GetNextRosterPlayer(pRosterPlayer);
-          }
+          } while (pRosterPlayer);
+        }
 
-          gpWaypointButtonHover = 0;
-        } else {
-          for (; pUiParty; pUiParty = pUiParty->pNext) {
-            pButtonField = &pUiParty->pPartyButtons[0];
-            for (nMouseX = 0; nMouseX < 5; nMouseX++) {
-              if (pButtonField->bIsPressed) {
-                pButtonField->nIndexDC6--;
-                pButtonField->bIsPressed = 0;
-              }
-
-              pButtonField++;
+        gpWaypointButtonHover = 0;
+      } else {
+        for (; pUiParty; pUiParty = pUiParty->pNext) {
+          for (int nButtonIndex = 0; nButtonIndex < 5; nButtonIndex++) {
+            if (pUiParty->pPartyButtons[nButtonIndex].bIsPressed) {
+              pUiParty->pPartyButtons[nButtonIndex].nIndexDC6--;
+              pUiParty->pPartyButtons[nButtonIndex].bIsPressed = 0;
             }
           }
         }
-      } else {
-        GAME::Roster::LeaveParty();
       }
-    } else {
-      ui::SetUIFlag(UI_PARTYSCREEN, UI_RESET, 0);
+
+    consume:
+      GAME::Game::GAMEDATA_ClearQueuedClicks();
+      pMsg->bHandled = 1;
+    reply:
+      pMsg->dwResult = 0;
+      Storm::SMsgBreakHandlerChain(pMsg);
+      return;
     }
 
-    clear_queued_clicks_and_consume:
-    GAME::Game::GAMEDATA_ClearQueuedClicks();
-    pMsg->bHandled = 1;
-    consume_keep_queued_clicks:
-    pMsg->dwResult = 0;
-    Storm::SMsgBreakHandlerChain(pMsg);
+    pMsg->bHandled = 0;
 }
 
 // 1.14d mac: 000d53cc
