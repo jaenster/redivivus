@@ -1,0 +1,323 @@
+// bnupdate.rc: BNUpdate's resources - its dialogs, the string table, the version block and the
+// public key Storm checks archive signatures with - reproduced from BNUpdate.exe 2.72 as Diablo II
+// 1.10 to 1.14b ship it (2003-10-16). The 1.14c/1.14d copy has the same resources byte for byte plus
+// an application manifest (RT_MANIFEST 1), which is not carried. Controls carry their numeric
+// window classes (0x80 button, 0x81 edit, 0x82 static; the progress bar by name) and their styles
+// as numbers, as the original has them.
+//
+// Notes:
+// - The original's icons (RT_ICON 1-9, RT_GROUP_ICON 114, which mainwnd.cpp loads for the main
+//   window) are not carried: they are Blizzard artwork. LoadIcon then gets no icon and the window
+//   class has none, as tools/DiabInst does without its installer art.
+// - The message table (RT_MESSAGETABLE 1, the STORM_ERROR_* texts) is not carried either: it belongs
+//   to the static Storm the 2003 program links, which is not reconstructed here (compat/README.md).
+// - Dialog ids, in the order the program uses them: 0x70 (112) free space unknown, 0x74 (116)
+//   progress, 0x76 (118) result after a failure, 0x77 (119) result after a success, 0x78 (120) game
+//   still running, 0x79 (121) not enough free space, 0x7a (122) game newer than the patch, 0x7b (123)
+//   patch for another version, 0x7c (124) run without patch information, 0x7d-0x83 (125-131) the
+//   error dialogs, 0x84 (132) files still open.
+// - The copyright sign is written as the octal escape of its Windows-1252 byte.
+// - Compiled with windres, every resource equals the original byte for byte except two: windres
+//   upper-cases dialog 116's class name (window class names are case-insensitive), and it writes an
+//   empty version string as one NUL character where the original has none (Comments,
+//   LegalTrademarks, PrivateBuild, SpecialBuild). The system-specifications check box of dialog 119
+//   is hidden in the template (no WS_VISIBLE): "NOT WS_VISIBLE" keeps windres from adding it.
+
+#include <windows.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+112 DIALOG 0, 0, 332, 93
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "The program was unable to determine the amount of free space available on disk. It may be necessary to uninstall and then reinstall the game to correct this problem.", -1, 0x82, 0x50020000, 7, 7, 319, 16
+    CONTROL "&Exit", 2, 0x80, 0x50010001, 177, 68, 65, 14
+    CONTROL "Press ""Continue"" to try patching anyway, or ""Exit"" to leave the program.", -1, 0x82, 0x50020000, 8, 50, 226, 8
+    CONTROL "&Continue", 1, 0x80, 0x50030000, 255, 68, 66, 14
+    CONTROL "Drive:", -1, 0x82, 0x50020002, 7, 32, 62, 8
+    CONTROL "driveName", 1023, 0x82, 0x50020000, 75, 32, 128, 8
+END
+
+116 DIALOG 0, 0, 244, 31
+STYLE 0x80c008c4
+CAPTION "Blizzard Updater v2.72"
+CLASS "BNUpdateProgWndClass"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Progress", 1011, "msctls_progress32", 0x50800001, 7, 8, 230, 13
+END
+
+118 DIALOG 0, 0, 353, 239
+STYLE 0x80c008c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 2, 0x80, 0x50030001, 192, 66, 66, 14
+    CONTROL "", 1001, 0x81, 0x50a10844, 17, 104, 319, 118
+    CONTROL "Please press ""OK"" to exit or press ""Show Details"" to see more information about the error.", -1, 0x82, 0x50020000, 17, 46, 319, 8
+    CONTROL "", -1, 0x80, 0x50000007, 7, 7, 339, 80
+    CONTROL "Summary", 1004, 0x80, 0x50000007, 7, 94, 339, 137
+    CONTROL "An error occurred during the patch process. Please try reinstalling the game and re-applying the patch. If this error occurs again, please call Blizzard Technical Support.", -1, 0x82, 0x50020000, 17, 20, 319, 24
+    CONTROL "&Show Details >>", 1002, 0x80, 0x50010000, 266, 66, 70, 14
+    CONTROL "&Hide Details <<", 1003, 0x80, 0x50010000, 266, 66, 70, 14
+END
+
+119 DIALOG 0, 0, 353, 239
+STYLE 0x80c008c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 2, 0x80, 0x50030001, 192, 66, 66, 14
+    CONTROL "", 1001, 0x81, 0x50a10844, 17, 104, 319, 118
+    CONTROL "Please press ""OK"" to exit or press ""Show Details"" to see information about what the patch did.", -1, 0x82, 0x50020000, 17, 34, 319, 8
+    CONTROL "", -1, 0x80, 0x50000007, 7, 7, 339, 80
+    CONTROL "Summary", 1004, 0x80, 0x50000007, 7, 94, 339, 137
+    CONTROL "The update has completed successfully.", -1, 0x82, 0x50020000, 17, 18, 319, 8
+    CONTROL "Yes, I would like to submit my non-personal system specifications to Blizzard Entertainment.", 1062, 0x80, 0x40010003 | NOT WS_VISIBLE, 17, 50, 319, 10
+    CONTROL "&Show Details >>", 1002, 0x80, 0x50010000, 266, 66, 70, 14
+    CONTROL "&Hide Details <<", 1003, 0x80, 0x50010000, 266, 66, 70, 14
+END
+
+120 DIALOG 0, 0, 353, 105
+STYLE 0x80c008c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 1031, 0x80, 0x50000007, 7, 7, 339, 88
+    CONTROL "Waiting for the game to close...", 1032, 0x82, 0x50020001, 77, 44, 200, 8
+    CONTROL "The patching process cannot continue until the game has exited. Please try the following solutions:", 1033, 0x82, 0x50020000, 16, 23, 320, 8
+    CONTROL "1) Press 'Alt-Tab' to switch to the game; exit the game; then press ""Try again""", 1034, 0x82, 0x50020000, 23, 33, 300, 8
+    CONTROL "or (2) Reboot your computer and run this program again", 1035, 0x82, 0x50020000, 23, 43, 300, 8
+    CONTROL "If neither of these solutions corrects the problem, please contact Blizzard Technical Support.", 1036, 0x82, 0x50020000, 16, 53, 320, 8
+    CONTROL "&Exit", 2, 0x80, 0x50030001, 269, 70, 66, 14
+    CONTROL "&Try again", 1037, 0x80, 0x50010000, 191, 70, 66, 14
+END
+
+121 DIALOG 0, 0, 332, 111
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "The patch requires more free disk space than is presently available. Please make more free space available before attempting to patch the game.", -1, 0x82, 0x50020000, 7, 7, 319, 16
+    CONTROL "&Exit", 2, 0x80, 0x50010001, 177, 88, 65, 14
+    CONTROL "Press ""Continue"" to try patching anyway, or ""Exit"" to leave the program.", -1, 0x82, 0x50020000, 8, 70, 226, 8
+    CONTROL "Drive:", -1, 0x82, 0x50020002, 7, 32, 62, 8
+    CONTROL "Space available:", -1, 0x82, 0x50020002, 7, 42, 62, 8
+    CONTROL "Space required:", -1, 0x82, 0x50020002, 7, 52, 62, 8
+    CONTROL "driveName", 1023, 0x82, 0x50020000, 75, 32, 128, 8
+    CONTROL "0", 1022, 0x82, 0x50020000, 75, 42, 128, 8
+    CONTROL "0", 1021, 0x82, 0x50020000, 75, 52, 128, 8
+    CONTROL "&Continue", 1, 0x80, 0x50030000, 255, 88, 66, 14
+END
+
+122 DIALOG 0, 0, 308, 82
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "This patch does not need to be applied to the game. The version of the game you have installed is more up to date than this patch.", -1, 0x82, 0x50020000, 7, 7, 286, 16
+    CONTROL "Filename:", -1, 0x82, 0x50020002, 7, 32, 62, 8
+    CONTROL "File version:", -1, 0x82, 0x50020002, 7, 42, 62, 8
+    CONTROL "Patch version:", -1, 0x82, 0x50020002, 7, 52, 62, 8
+    CONTROL "<fileName>", 1041, 0x82, 0x50020000, 75, 32, 200, 8
+    CONTROL "<0.0.0.0>", 1042, 0x82, 0x50020000, 75, 42, 128, 8
+    CONTROL "<0.0.0.0>", 1043, 0x82, 0x50020000, 75, 52, 128, 8
+    CONTROL "&OK", 2, 0x80, 0x50030000, 229, 58, 66, 14
+END
+
+123 DIALOG 0, 0, 308, 82
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "This patch cannot be applied because it is for a different version of the game.", -1, 0x82, 0x50020000, 7, 7, 286, 16
+    CONTROL "Filename:", -1, 0x82, 0x50020002, 7, 32, 62, 8
+    CONTROL "File version:", -1, 0x82, 0x50020002, 7, 42, 62, 8
+    CONTROL "<fileName>", 1041, 0x82, 0x50020000, 75, 32, 200, 8
+    CONTROL "<0.0.0.0>", 1042, 0x82, 0x50020000, 75, 42, 128, 8
+    CONTROL "&OK", 2, 0x80, 0x50030000, 229, 58, 66, 14
+END
+
+124 DIALOG 0, 0, 303, 58
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "This program is used to upgrade programs through Battle.net and does not need to be run.", -1, 0x82, 0x50020000, 7, 7, 283, 8
+    CONTROL "&OK", 2, 0x80, 0x50030000, 118, 34, 66, 14
+END
+
+125 DIALOG 0, 0, 285, 111
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "The program was unable to create a directory.", -1, 0x82, 0x50020000, 7, 7, 264, 16
+    CONTROL "&OK", 2, 0x80, 0x50010001, 110, 88, 65, 14
+    CONTROL "If you are unable to correct this problem, please contact Blizzard Technical Support.", -1, 0x82, 0x50020000, 8, 70, 264, 8
+    CONTROL "Directory:", 1055, 0x82, 0x50020002, 7, 32, 62, 8
+    CONTROL "Error:", 1056, 0x82, 0x50020002, 7, 42, 62, 8
+    CONTROL "<dirName>", 1052, 0x82, 0x50020000, 75, 32, 200, 8
+    CONTROL "<error>", 1053, 0x82, 0x50020000, 75, 42, 200, 16
+END
+
+126 DIALOG 0, 0, 285, 111
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "The program was unable to create a file.", -1, 0x82, 0x50020000, 7, 7, 264, 16
+    CONTROL "&OK", 2, 0x80, 0x50010001, 110, 88, 65, 14
+    CONTROL "If you are unable to correct this problem, please contact Blizzard Technical Support.", -1, 0x82, 0x50020000, 8, 70, 264, 8
+    CONTROL "Archive name:", 1054, 0x82, 0x50020002, 7, 22, 62, 8
+    CONTROL "File name:", 1055, 0x82, 0x50020002, 7, 32, 62, 8
+    CONTROL "Error:", 1056, 0x82, 0x50020002, 7, 42, 62, 8
+    CONTROL "<archiveName>", 1051, 0x82, 0x50020000, 75, 22, 200, 8
+    CONTROL "<fileName>", 1052, 0x82, 0x50020000, 75, 32, 200, 8
+    CONTROL "<error>", 1053, 0x82, 0x50020000, 75, 42, 200, 16
+END
+
+127 DIALOG 0, 0, 285, 111
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "The program was unable to write a file to disk.", -1, 0x82, 0x50020000, 7, 7, 264, 16
+    CONTROL "&OK", 2, 0x80, 0x50010001, 110, 88, 65, 14
+    CONTROL "If you are unable to correct this problem, please contact Blizzard Technical Support.", -1, 0x82, 0x50020000, 8, 70, 264, 8
+    CONTROL "Archive name:", 1054, 0x82, 0x50020002, 7, 22, 62, 8
+    CONTROL "File name:", 1055, 0x82, 0x50020002, 7, 32, 62, 8
+    CONTROL "Error:", 1056, 0x82, 0x50020002, 7, 42, 62, 8
+    CONTROL "<archiveName>", 1051, 0x82, 0x50020000, 75, 22, 200, 8
+    CONTROL "<fileName>", 1052, 0x82, 0x50020000, 75, 32, 200, 8
+    CONTROL "<error>", 1053, 0x82, 0x50020000, 75, 42, 200, 16
+END
+
+128 DIALOG 0, 0, 285, 111
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "The program was unable to find a file required for patching.", -1, 0x82, 0x50020000, 7, 7, 264, 16
+    CONTROL "&OK", 2, 0x80, 0x50010001, 110, 88, 65, 14
+    CONTROL "If you are unable to correct this problem, please contact Blizzard Technical Support.", -1, 0x82, 0x50020000, 8, 70, 264, 8
+    CONTROL "Archive name:", 1054, 0x82, 0x50020002, 7, 22, 62, 8
+    CONTROL "File name:", 1055, 0x82, 0x50020002, 7, 32, 62, 8
+    CONTROL "Error:", 1056, 0x82, 0x50020002, 7, 42, 62, 8
+    CONTROL "<archiveName>", 1051, 0x82, 0x50020000, 75, 22, 200, 8
+    CONTROL "<fileName>", 1052, 0x82, 0x50020000, 75, 32, 200, 8
+    CONTROL "<error>", 1053, 0x82, 0x50020000, 75, 42, 200, 16
+END
+
+129 DIALOG 0, 0, 285, 111
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Patching cannot be completed because the patch archive is corrupt.", -1, 0x82, 0x50020000, 7, 7, 264, 16
+    CONTROL "&OK", 2, 0x80, 0x50010001, 110, 88, 65, 14
+    CONTROL "If you are unable to correct this problem, please contact Blizzard Technical Support.", -1, 0x82, 0x50020000, 8, 70, 264, 8
+    CONTROL "Archive name:", 1054, 0x82, 0x50020002, 7, 22, 62, 8
+    CONTROL "File name:", 1055, 0x82, 0x50020002, 7, 32, 62, 8
+    CONTROL "Error:", 1056, 0x82, 0x50020002, 7, 42, 62, 8
+    CONTROL "<archiveName>", 1051, 0x82, 0x50020000, 75, 22, 200, 8
+    CONTROL "<fileName>", 1052, 0x82, 0x50020000, 75, 32, 200, 8
+    CONTROL "<error>", 1053, 0x82, 0x50020000, 75, 42, 200, 16
+END
+
+130 DIALOG 0, 0, 285, 119
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "The patch could not be applied because it does not match the file checksum. This problem can usually be corrected by uninstalling and reinstalling the game and then patching again.", -1, 0x82, 0x50020000, 7, 7, 264, 24
+    CONTROL "&OK", 2, 0x80, 0x50010001, 110, 96, 65, 14
+    CONTROL "If you are unable to correct this problem, please contact Blizzard Technical Support.", -1, 0x82, 0x50020000, 8, 80, 264, 8
+    CONTROL "Archive name:", 1054, 0x82, 0x50020002, 7, 38, 62, 8
+    CONTROL "File name:", 1055, 0x82, 0x50020002, 7, 48, 62, 8
+    CONTROL "Error:", 1056, 0x82, 0x50020002, 7, 58, 62, 8
+    CONTROL "<archiveName>", 1051, 0x82, 0x50020000, 75, 38, 200, 8
+    CONTROL "<fileName>", 1052, 0x82, 0x50020000, 75, 48, 200, 8
+    CONTROL "<error>", 1053, 0x82, 0x50020000, 75, 58, 200, 16
+END
+
+131 DIALOG 0, 0, 285, 103
+STYLE 0x80c808c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 1, 0x80, 0x50010001, 124, 76, 65, 14
+    CONTROL "If you are unable to correct this problem, please contact Blizzard Technical Support.", -1, 0x82, 0x50020000, 7, 56, 264, 8
+    CONTROL "File name:", 1055, 0x82, 0x50020002, 7, 39, 62, 8
+    CONTROL "<fileName>", 1052, 0x82, 0x50020000, 75, 39, 200, 8
+    CONTROL "&Exit", 2, 0x80, 0x50010000, 205, 76, 65, 14
+    CONTROL "The program is unable to read a required file. Your game disc may not be in the CDROM drive. Please ensure that the disc is in the CDROM drive and press OK. To leave the program, press Exit.", -1, 0x82, 0x50020000, 7, 7, 236, 27
+END
+
+132 DIALOG 0, 0, 353, 105
+STYLE 0x80c008c0
+CAPTION "Blizzard Updater v2.72"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 1031, 0x80, 0x50000007, 7, 7, 339, 88
+    CONTROL "Waiting for files to close: %s", 1032, 0x82, 0x50020001, 77, 44, 200, 8
+    CONTROL "The patching process cannot continue until all files are closed. Please try the following solutions:", 1033, 0x82, 0x50020000, 16, 23, 320, 8
+    CONTROL "1) Press 'Alt-Tab' to switch to the game; exit the game; then press ""Try again""", 1034, 0x82, 0x50020000, 23, 33, 300, 8
+    CONTROL "or (2) Reboot your computer and run this program again", 1035, 0x82, 0x50020000, 23, 43, 300, 8
+    CONTROL "If neither of these solutions corrects the problem, please contact Blizzard Technical Support.", 1036, 0x82, 0x50020000, 16, 53, 320, 8
+    CONTROL "&Exit", 2, 0x80, 0x50030001, 269, 70, 66, 14
+    CONTROL "&Try again", 1037, 0x80, 0x50010000, 191, 70, 66, 14
+END
+
+STRINGTABLE
+BEGIN
+    4, "Blizzard Updater v2.72"
+END
+
+1 VERSIONINFO
+FILEVERSION 2,72,0,0
+PRODUCTVERSION 2,72,0,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", ""
+            VALUE "CompanyName", "Blizzard Entertainment"
+            VALUE "FileDescription", "BNUpdate"
+            VALUE "FileVersion", "2, 72, 0, 0"
+            VALUE "InternalName", "BNUpdate"
+            VALUE "LegalCopyright", "Copyright \251 1996-2003"
+            VALUE "LegalTrademarks", ""
+            VALUE "OriginalFilename", "BNUpdate.exe"
+            VALUE "PrivateBuild", ""
+            VALUE "ProductName", "Blizzard Update Program"
+            VALUE "ProductVersion", "2, 72, 0, 0"
+            VALUE "SpecialBuild", ""
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+// The public key SFileAuthenticateArchive checks a patch archive's weak signature with: a CryptoAPI
+// PUBLICKEYBLOB, 512-bit RSA. The same 84 bytes as tools/MoPaq/mocheck/mocheck.rc's BLIZZARDKEY
+// (and the 1.13c Storm.dll's).
+BLIZZARDKEY 256
+BEGIN
+    0x0206, 0x0000, 0x2400, 0x0000, 0x5352, 0x3141, 0x0200, 0x0000,
+    0x0001, 0x0001, 0xd837, 0xed6a, 0x9ea4, 0x3034, 0x18e4, 0x4bc1,
+    0x9fb1, 0x90ee, 0x4262, 0x68c5, 0x8ccb, 0x51b7, 0x57ad, 0x1675,
+    0x0a92, 0xeb0e, 0xf8fa, 0x371b, 0x7c49, 0x47dd, 0x5eda, 0x8d02,
+    0x7596, 0x2721, 0x0459, 0xb1ac, 0xb90c, 0x0523, 0x82cc, 0xbfb8,
+    0x7704, 0x9262
+END
