@@ -257,24 +257,40 @@ TSExplicitList<::MappingEntryNode, -572662307>* __thiscall CopyConstructor_Unref
 
 namespace D2Common::Chat::Ignorelist::IgnoreList {
 
+// A list link at or below zero ends the list.
+// codegen-chosen: plain inline, not forced: the original's link accessor is an implicit inline member
+static inline char * IGNORELIST_LinkNext(TSLink<::StringEntryNode> * pLink) {
+    return (intptr_t)pLink->m_next <= 0 ? 0 : (char*)pLink->m_next;
+}
+
+// The node after pNode in a list whose links sit nLinkOffset bytes into each node.
+static D2_FORCEINLINE char * IGNORELIST_NextNode(char * pNode, int nLinkOffset) {
+    pNode += nLinkOffset;
+    TSLink<::StringEntryNode>* pLink = (TSLink<::StringEntryNode>*)pNode;
+    return IGNORELIST_LinkNext(pLink);
+}
+
+// The first node of a list, read through its terminator link.
+static D2_FORCEINLINE char * IGNORELIST_Head(TSLink<::StringEntryNode> * pTerminator) {
+    char* pHead = IGNORELIST_LinkNext(pTerminator);
+    return pHead;
+}
+
 // Writes the ignore list to its file: one ignored name pattern per line, then each ignored account prefixed with '!'.
 // 1.14d mac: 0019837e
 int32_t __thiscall SaveToFile(::IgnoreList * pThis) {
-    intptr_t uEntryOffset;
-    intptr_t uAccountEntry;
     FILE* pFile = fopen(pThis->szIgnoreFilePath, "w");
     if (!pFile) {
       return 0;
     }
 
-    intptr_t uVar1 = pThis->tIgnoredPatterns.tFullList.m_terminator.m_next;
-    for (uEntryOffset = uVar1 <= 0 ? 0 : uVar1; 0 < uEntryOffset; uEntryOffset = ((TSLink<::StringEntryNode>*)(pThis->tIgnoredPatterns.tFullList.m_linkoffset + uEntryOffset))->m_next) {
-      fprintf(pFile, "%s\n", ((::StringEntryNode*)uEntryOffset)->m_key.szString);
+    // codegen-chosen: the walks as char pointers through the list's link accessors
+    for (char* pNode = IGNORELIST_Head(&pThis->tIgnoredPatterns.tFullList.m_terminator); (intptr_t)pNode > 0; pNode = IGNORELIST_NextNode(pNode, pThis->tIgnoredPatterns.tFullList.m_linkoffset)) {
+      fprintf(pFile, "%s\n", ((::StringEntryNode*)pNode)->m_key.szString);
     }
 
-    uVar1 = pThis->tIgnoredAccounts.tFullList.m_terminator.m_next;
-    for (uAccountEntry = uVar1 <= 0 ? 0 : uVar1; 0 < uAccountEntry; uAccountEntry = ((TSLink<::StringEntryNode>*)(pThis->tIgnoredAccounts.tFullList.m_linkoffset + uAccountEntry))->m_next) {
-      fprintf(pFile, "!%s\n", ((::StringEntryNode*)uAccountEntry)->m_key.szString);
+    for (char* pNode = IGNORELIST_Head(&pThis->tIgnoredAccounts.tFullList.m_terminator); (intptr_t)pNode > 0; pNode = IGNORELIST_NextNode(pNode, pThis->tIgnoredAccounts.tFullList.m_linkoffset)) {
+      fprintf(pFile, "!%s\n", ((::StringEntryNode*)pNode)->m_key.szString);
     }
 
     fclose(pFile);
