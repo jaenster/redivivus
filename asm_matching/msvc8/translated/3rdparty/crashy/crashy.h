@@ -33,7 +33,7 @@ public:
 
     Report();
     virtual ~Report();
-    int8_t Open(char * szFileName);
+    bool Open(char * szFileName);
     int8_t Close();
     bool IsOpen();
     int8_t AddAttachment(char * szPath, int8_t bCopyToReportDir);
