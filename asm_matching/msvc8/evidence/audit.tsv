@@ -11993,7 +11993,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00613d30	00613e51	D2Common::DATATBLS::DataTbls::TXT_AllocTxt_experience	Source/D2Common/DataTbls/DataTbls	sourcemap	62	62	0	1.000	MATCH	1 refs unverified	289	0
 00613e60	00613e90	D2Common::DATATBLS::DataTbls::TXT_Experience_GetExpRatio	Source/D2Common/DataTbls/DataTbls	sourcemap	20	20	0	1.000	MATCH	1 refs unverified	48	0
 00613e90	00613f7b	D2Common::DATATBLS::DataTbls::TXT_SaveTableToBinFile	Source/D2Common/DataTbls/DataTbls	sourcemap	72	72	0	1.000	MATCH	2 refs unverified	235	0
-00613f80	00617c20	D2Common::DATATBLS::DataTbls::TXT_AllocTxt_skill_skilldesc	Source/D2Common/DataTbls/DataTbls	sourcemap	2138	2138	23	0.996	INSN_COUNT_MATCH	2 refs differ; 143 refs unverified	15482	29
+00613f80	00617c20	D2Common::DATATBLS::DataTbls::TXT_AllocTxt_skill_skilldesc	Source/D2Common/DataTbls/DataTbls	sourcemap	2138	2138	0	1.000	MATCH	144 refs unverified	15513	0
 00617c20	00617c27	D2Common::DATATBLS::DataTbls::Unreferenced_00617c20	Source/D2Common/DataTbls/DataTbls	sourcemap	3	3	0	1.000	MATCH		7	0
 00617c30	00617d82	D2Common::DATATBLS::DataTbls::DATATBLS_FreeSkillsTxtTables	Source/D2Common/DataTbls/DataTbls	sourcemap	89	89	0	1.000	MATCH	24 refs unverified	338	0
 00617d90	006180f1	D2Common::DATATBLS::DataTbls::TXT_AllocTxt_difficultylevels	Source/D2Common/DataTbls/DataTbls	sourcemap	142	142	0	0.993	MATCH	4 refs unverified	865	0
@@ -12439,7 +12439,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00626110	006261a3	D2Common::Stats::StatsEx::STATLIST_CopyStatPairsByStatIndex	Source/D2Common/Stats/StatsEx	sourcemap	59	59	0	1.000	MATCH		147	0
 006261b0	006261ca	D2Common::Stats::StatsEx::STATSEX_CopyStatPairsFromStatList	Source/D2Common/Stats/StatsEx	sourcemap	11	11	0	1.000	MATCH		26	0
 006261d0	00626200	D2Common::Stats::StatsEx::STATLIST_GetItemStatBonusValues	Source/D2Common/Stats/StatsEx	sourcemap	19	19	0	1.000	MATCH		48	0
-00626200	006266bc	D2Common::Stats::StatsEx::STATLIST_CalcCombinedStatValue	Source/D2Common/Stats/StatsEx	sourcemap	371	410	0	0.528	OUR+39	14 table entries differ	661	389
+00626200	006266bc	D2Common::Stats::StatsEx::STATLIST_CalcCombinedStatValue	Source/D2Common/Stats/StatsEx	sourcemap	371	371	0	1.000	MATCH	1 refs unverified	1154	0
 006266c0	0062691a	D2Common::Stats::StatsEx::STATLIST_ApplyComplexStatFormula	Source/D2Common/Stats/StatsEx	sourcemap	197	197	0	1.000	MATCH	2 refs unverified	562	0
 00626920	006269e2	D2Common::Stats::StatsEx::STATLIST_PropagateStatChange	Source/D2Common/Stats/StatsEx	sourcemap	68	68	0	1.000	MATCH	2 refs unverified	194	0
 006269f0	00626bf1	D2Common::Stats::StatsEx::STATLIST_DetachAndRecalc	Source/D2Common/Stats/StatsEx	sourcemap	174	174	0	1.000	MATCH	4 refs unverified	513	0

@@ -12362,7 +12362,7 @@ start	end	name	tu	symbol	method	detail
 00624ac0	00624b14	D2Common::Logging::LOGGING_OpenLogFile	Source/D2Common/Logging/Logging	?LOGGING_OpenLogFile@Logging@D2Common@@YIHPAD@Z	sourcemap	sourcemap Logging.cpp.map (bare name)
 00624b20	00624b48	D2Common::Logging::CloseLogging	Source/D2Common/Logging/Logging	?CloseLogging@Logging@D2Common@@YGXXZ	sourcemap	sourcemap Logging.cpp.map (bare name)
 00624b50	00624b8c	D2Common::Src::LogManager::LOGGING_EnableLogFile	Source/D2Common/Src/LogManager	?LOGGING_EnableLogFile@LogManager@Src@D2Common@@YIXH@Z	sourcemap	sourcemap LogManager.cpp.map
-00624b90	00624bc5	D2Common::Stats::StatsEx::STATLIST_BinarySearchStatById	Source/D2Common/Stats/StatsEx	?STATLIST_BinarySearchStatById@StatsEx@Stats@D2Common@@YAJHPAUD2StatInfoStrc@@@Z	sourcemap	sourcemap StatsEx.cpp.map
+00624b90	00624bc5	D2Common::Stats::StatsEx::STATLIST_BinarySearchStatById	Source/D2Common/Stats/StatsEx	?STATLIST_BinarySearchStatById@StatsEx@Stats@D2Common@@YAJPAUD2StatInfoStrc@@H@Z	sourcemap	sourcemap StatsEx.cpp.map
 00624bd0	00624c0a	D2Common::Stats::StatsEx::STATLIST_BinarySearchInsertPos	Source/D2Common/Stats/StatsEx	?STATLIST_BinarySearchInsertPos@StatsEx@Stats@D2Common@@YAHHPAUD2StatInfoStrc@@@Z	sourcemap	sourcemap StatsEx.cpp.map
 00624c10	00624c5b	D2Common::Stats::StatsEx::STATLIST_BinarySearchStatInfoArray	Source/D2Common/Stats/StatsEx	?STATLIST_BinarySearchStatInfoArray@StatsEx@Stats@D2Common@@YGHHPAUD2StatInfoStrc@@@Z	sourcemap	sourcemap StatsEx.cpp.map
 00624c60	00624c74	D2Common::Stats::StatsEx::STATLIST_FindStatByKeyInline	Source/D2Common/Stats/StatsEx	?STATLIST_FindStatByKeyInline@StatsEx@Stats@D2Common@@YAPAUD2StatStrc@@HPAUD2StatInfoStrc@@@Z	exact	identical code, 9 insns
