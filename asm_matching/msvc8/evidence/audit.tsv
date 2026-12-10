@@ -1822,7 +1822,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004456a0	004456ad	D2Multi::OOGUtilities::EDITBOX_Cb_OOGUTIL_RefreshGameList	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
 004456b0	004456bd	D2Multi::OOGUtilities::OOGUTILITIES_EditBoxInput_RefreshGameList_ForMaxPlayers	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
 004456c0	004456cd	D2Multi::OOGUtilities::OOGUTILITIES_EditBoxInput_RefreshGameList_ForLevelRestriction	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
-004456d0	00445a71	D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket	Source/D2Multi/OOGUtilities	sourcemap	270	272	0	0.867	OUR+2		858	44
+004456d0	00445a71	D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket	Source/D2Multi/OOGUtilities	sourcemap	270	270	0	1.000	MATCH	24 refs unverified	929	0
 00445a80	00445c63	D2Multi::OOGUtilities::OOGUTIL_CreateEditProfileDialog	Source/D2Multi/OOGUtilities	sourcemap	118	118	0	1.000	MATCH	35 refs unverified	483	0
 00445c70	00445ded	D2Multi::OOGUtilities::OOGUTIL_CreateViewProfileDialog	Source/D2Multi/OOGUtilities	sourcemap	101	101	0	0.990	MATCH	22 refs unverified	373	0
 00445df0	00445fe6	D2Multi::OOGUtilities::UIMENU_JoinGame	Source/D2Multi/OOGUtilities	sourcemap	107	107	0	1.000	MATCH	40 refs unverified	502	0
@@ -2369,7 +2369,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00452580	004525e1	D2Client::UI::ui::UI_GetUniqueMonsterName	Source/D2Client/UI/ui	sourcemap	40	40	0	1.000	MATCH	2 refs unverified	97	0
 004525f0	004526b3	D2Client::UI::ui::UI_GetMonsterHpBarValue	Source/D2Client/UI/ui	sourcemap	77	77	0	1.000	MATCH		195	0
 004526c0	004527c8	D2Client::UI::ui::UI_BuildUberBossImmunityString	Source/D2Client/UI/ui	sourcemap	67	67	0	0.985	MATCH	4 refs unverified	264	0
-004527d0	00452ae8	D2Client::UI::ui::UI_FormatItemNameWithQuality	Source/D2Client/UI/ui	sourcemap	215	214	0	0.597	OUR-1	7 table entries differ	475	223
+004527d0	00452ae8	D2Client::UI::ui::UI_FormatItemNameWithQuality	Source/D2Client/UI/ui	sourcemap	215	215	0	0.995	MATCH	6 refs unverified	766	0
 00452af0	00452bda	D2Client::UI::ui::UI_FormatPlayerNameAndStatus	Source/D2Client/UI/ui	sourcemap	77	77	0	1.000	MATCH		234	0
 00452be0	00452c69	D2Client::UI::ui::UI_ShowMonsterNameBar	Source/D2Client/UI/ui	sourcemap	47	47	0	1.000	MATCH	7 refs unverified	137	0
 00452c70	00452d18	D2Client::UI::ui::UI_GetRosterPlayerInfoForDisplay	Source/D2Client/UI/ui	sourcemap	64	64	0	1.000	MATCH		168	0
@@ -3123,7 +3123,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0046d9f0	0046da54	D2Client::Source::ClientEngine::CLIENT_GetEffectiveUnitType	Source/D2Client/Source/ClientEngine	sourcemap	43	43	0	1.000	MATCH		100	0
 0046da60	0046dabe	D2Client::Source::ClientEngine::CLIENT_GetEffectiveAnimMode	Source/D2Client/Source/ClientEngine	sourcemap	39	39	0	1.000	MATCH		94	0
 0046dac0	0046db23	D2Client::Source::ClientEngine::CLIENT_GetEffectiveClassId	Source/D2Client/Source/ClientEngine	sourcemap	43	43	0	1.000	MATCH		99	0
-0046db30	0046db89	D2Client::Engine::Gfx::CLIENT_GetEffectiveInventory	Source/D2Client/Engine/Gfx	sourcemap	40	40	0	1.000	MATCH		89	0
+0046db30	0046db89	D2Client::Engine::Gfx::CLIENT_GetEffectiveInventory	Source/D2Client/Engine/GfxUtil	sourcemap	40	40	0	1.000	MATCH		89	0
 0046db90	0046dbe3	D2Client::Engine::Gfx::GFX_HashTextureName	Source/D2Client/Engine/Gfx	sourcemap	31	31	0	0.968	MATCH	1 refs unverified	83	0
 0046dbf0	0046dc35	D2Client::Engine::Gfx::GFX_ExtractFilenameFromPath	Source/D2Client/Engine/Gfx	sourcemap	28	28	0	1.000	MATCH		69	0
 0046dc40	0046dcb9	D2Client::Engine::Gfx::GFX_FindTextureInCache	Source/D2Client/Engine/Gfx	sourcemap	40	40	0	1.000	MATCH		121	0
@@ -5229,7 +5229,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004d0a80	004d0b8b	D2Client::UNIT::Missile::MISSILE_CltHitFn47_CatapultSpikeBall	Source/D2Client/Unit/Missile	sourcemap	92	92	0	1.000	MATCH	1 refs unverified	267	0
 004d0b90	004d0daa	D2Client::UNIT::Missile::MISSILE_CreateFlyingRockDebris	Source/D2Client/Unit/Missile	sourcemap	191	191	0	1.000	MATCH	2 refs unverified	538	0
 004d0db0	004d0dfa	D2Client::UNIT::Missile::MISSILE_CltHitFn50_CatapultMeteorBall	Source/D2Client/Unit/Missile	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	74	0
-004d0e00	004d0eb0	D2Client::UNIT::Missile::MISSILE_CltHitFn52_MoltenBoulder	Source/D2Client/Unit/Missile	sourcemap	64	66	0	0.708	OUR+2		132	30
+004d0e00	004d0eb0	D2Client::UNIT::Missile::MISSILE_CltHitFn52_MoltenBoulder	Source/D2Client/Unit/Missile	sourcemap	64	64	0	1.000	MATCH	1 refs unverified	176	0
 004d0eb0	004d0fe5	D2Client::UNIT::Missile::MISSILE_CltHitFn53_MoltenBoulderEmerge	Source/D2Client/Unit/Missile	sourcemap	106	106	0	1.000	MATCH	1 refs unverified	309	0
 004d0ff0	004d103a	D2Client::UNIT::Missile::MISSILE_CltHitFn54_VinesTrail	Source/D2Client/Unit/Missile	sourcemap	26	26	0	1.000	MATCH	1 refs unverified	74	0
 004d1040	004d1106	D2Client::UNIT::Missile::MISSILE_CltHitFn55_FallingRock	Source/D2Client/Unit/Missile	sourcemap	66	66	0	1.000	MATCH	1 refs unverified	198	0
@@ -5432,7 +5432,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004db360	004db568	D2Client::Engine::GfxUtil::GFXUTIL_GetEtherealTransparency	Source/D2Client/Engine/GfxUtil	sourcemap	178	178	0	1.000	MATCH		517	0
 004db570	004db66e	D2Client::Engine::GfxUtil::GFXUTIL_GetItemColorForBodyLoc	Source/D2Client/Engine/GfxUtil	sourcemap	99	99	0	1.000	MATCH		254	0
 004db670	004db7ae	D2Client::Engine::GfxUtil::GFXUTIL_GetUnitCofDirectionOnScreen	Source/D2Client/Engine/GfxUtil	sourcemap	124	124	0	1.000	MATCH	2 refs unverified	318	0
-004db7b0	004dbb4c	D2Client::Engine::GfxUtil::GFXUTIL_BuildCofParams	Source/D2Client/Engine/GfxUtil	sourcemap	305	305	5	0.984	INSN_MATCH	6 refs unverified	878	15
+004db7b0	004dbb4c	D2Client::Engine::GfxUtil::GFXUTIL_BuildCofParams	Source/D2Client/Engine/GfxUtil	sourcemap	305	305	0	1.000	MATCH	6 refs unverified	893	0
 004dbb50	004dbb7a	D2Client::Engine::GfxUtil::DC6_AssignParams	Source/D2Client/Engine/GfxUtil	sourcemap	16	16	0	1.000	MATCH		42	0
 004dbb80	004dbcef	D2Client::Engine::GfxUtil::GFXUTIL_BuildMonsterCofParams	Source/D2Client/Engine/GfxUtil	sourcemap	121	121	0	0.992	MATCH	3 refs unverified	367	0
 004dbcf0	004dbd24	D2Client::Engine::GfxUtil::GFXUTIL_InitAndBuildMonsterCofParams	Source/D2Client/Engine/GfxUtil	sourcemap	23	23	0	1.000	MATCH		52	0
@@ -8481,7 +8481,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0055c5c0	0055c6d6	D2Game::ITEMS::ItemMode::ITEMMODE_ValidateWeaponSkills	Source/D2Game/Items/ItemMode	sourcemap	108	108	0	1.000	MATCH		278	0
 0055c6e0	0055c721	D2Game::ITEMS::ItemMode::ITEMMODE_RemoveItemStates	Source/D2Game/Items/ItemMode	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	65	0
 0055c730	0055c847	D2Game::ITEMS::ItemMode::ITEMMODE_UnequipItemStats	Source/D2Game/Items/ItemMode	sourcemap	104	104	0	1.000	MATCH		279	0
-0055c850	0055c997	D2Game::ITEMS::ItemMode::PickingGold	Source/D2Game/Items/ItemMode	sourcemap	127	127	30	0.803	INSN_MATCH		270	44
+0055c850	0055c997	D2Game::ITEMS::ItemMode::PickingGold	Source/D2Game/Items/ItemMode	sourcemap	127	127	0	1.000	MATCH		327	0
 0055c9a0	0055c9f2	D2Game::ITEMS::ItemMode::ITEMMODE_GetItemPageForUnit	Source/D2Game/Items/ItemMode	sourcemap	30	30	0	1.000	MATCH		82	0
 0055ca00	0055ca39	D2Game::ITEMS::ItemMode::ITEMMODE_CheckQuestItemCodePair	Source/D2Game/Items/ItemMode	sourcemap	22	22	0	1.000	MATCH		57	0
 0055ca40	0055cc83	D2Game::ITEMS::ItemMode::ITEMMODE_CheckDuplicateQuestItem	Source/D2Game/Items/ItemMode	sourcemap	165	165	0	1.000	MATCH	2 refs unverified	579	0

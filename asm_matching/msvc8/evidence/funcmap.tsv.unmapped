@@ -118,6 +118,7 @@ Source/D2Client/Engine/Gfx	D2Client::Engine::Gfx::FlagBit_D2UnitStrc_eUnitFlags_
 Source/D2Client/Engine/Gfx	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Engine/GfxUtil	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Engine/GfxUtil	D2Common::Units::GetClassIdInline	6 insns
+Source/D2Client/Engine/GfxUtil	D2Client::Engine::Gfx::GFX_UnitFlagsEx3Bit	7 insns
 Source/D2Client/Engine/GfxUtil	D2Client::Engine::GfxUtil::FlagBit_D2UnitStrc_eUnitFlagsEx_3	7 insns
 Source/D2Client/Engine/GfxUtil	D2Client::Engine::GfxUtil::GFXUTIL_GetCompositeInventory	8 insns
 Source/D2Client/Game/Draw	D2Client::GAME::Draw::DRAW_GetIntensityTableForModeInline	17 insns
@@ -291,7 +292,6 @@ Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SkillDescWideChar::operato
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetSkillsTxt	10 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetSkillDescTxt	20 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetMaxSkillLevel	12 insns
-Source/D2Client/UI/SkillDesc	operator?_H	20 insns
 Source/D2Client/UI/SpellSel	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Client/UI/SpellSel	D2Common::Skills::GetSkillDescriptionInline	20 insns
 Source/D2Client/UI/Spinner/SpinnerImplementation	D2Client::UI::Spinner::SpinnerImplementation::?1??Destructor::EhState0::EhState0	8 insns
@@ -332,6 +332,9 @@ Source/D2Client/UI/npcmenu/Merc	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/UI/ui	UIWidgetBase::operator?2	10 insns
 Source/D2Client/UI/ui	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/UI/ui	D2Client::UI::ui::FlagBit_D2UnitStrc_eUnitFlags_2	7 insns
+Source/D2Client/UI/ui	D2Client::UI::ui::UiWideChar::UiWideChar	7 insns
+Source/D2Client/UI/ui	D2Client::UI::ui::UiWideChar::operator?_F	2 insns
+Source/D2Client/UI/ui	operator?_H	20 insns
 Source/D2Client/Unit/CUnit	D2MercInitArgStrc::D2MercInitArgStrc	2 insns
 Source/D2Client/Unit/CUnit	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/Unit/CUnit	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
@@ -364,6 +367,7 @@ Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::FlagBit_D2UnitStrc_eUnitFl
 Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::FlagBit_D2UnitStrc_eUnitFlags_2	7 insns
 Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::FlagBit_D2UnitStrc_eUnitFlags_21	7 insns
 Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::MISSILE_ApplyRatio	56 insns
+Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::MISSILE_IsLargeMonsterOrNone	11 insns
 Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::MISSILE_RotateOffsetHalf	17 insns
 Source/D2Client/Unit/Missile	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Unit/Missile	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
