@@ -8510,6 +8510,15 @@ void __fastcall AITHINK_Fn0_BaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, 
 
 }
 
+// codegen-chosen: the superunique row's monster class, forced inline as the original expands it
+static D2_FORCEINLINE int32_t BaalThroneGetWaveClass(int32_t nSuperUnique) {
+    D2SuperUniquesTxt* pSuperUniqTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(nSuperUnique);
+    if (!pSuperUniqTxt) {
+      return -1;
+    }
+    return pSuperUniqTxt->Class;
+}
+
 // Server-side AI think for Baal's throne-room minion-wave controller (AI Function1). Gates on a per-monster next-wave frame counter (dwArg2) stored in the AiGeneral params; before that frame it just reschedules. Scans for nearby living monsters via ForEach(radius 0x40); while minions remain alive it idles. When the area is clear it advances the wave (dwArg0): for waves 0-4 it looks up the hardcoded SuperUnique for that wave (BAALWAVES_UniqueHardcodedIndex -> superuniques.txt), spawns/announces it (SERVER_UnitQueuePacket0xA4 sound), casts BaalCorpseExplode, sets the wave-in-progress bit (dwArg1|1) and arms the next-wave timer (+0xfa frames). On the final wave (>4, with the bit set) it transforms Baal into his real fight class 0x22f, re-attaches the correct AI, applies STATE_changeclass and a fresh statlist carrying shortparam1=0x22f. Otherwise (waves done) it does normal skill-1 casting against the current target subject to aurastate/auratargetstate checks and a difficulty-scaled seed-RNG roll. Pure server-side AI; no return value.
 // 1.14d mac: 002aff55
 void __fastcall AI_Fn1_BaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiParamStrc * pAiParam) {
@@ -8538,18 +8547,14 @@ void __fastcall AI_Fn1_BaalThrone(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiP
     if (!sScan.pLOSFlagOrSecondary) {
       if (!(pAiParam->pMonsterAiGeneral->nArgs[1] & 1)) {
         if ((uint32_t)nWave <= 4) {
-          D2SuperUniquesTxt* pSuperUniqTxt = D2Common::DATATBLS::MonsterTbls::TXT_SuperUniques_GetLine(Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]));
-          if (!pSuperUniqTxt) {
+          // codegen-chosen: the wave index is reused for the wave's monster class, -1 when the row is missing
+          nWave = BaalThroneGetWaveClass(Quests::QUESTS::Quest40::TXT_SuperUniquesHardcoded_GetSuperUniqueIndex(BAALWAVES_UniqueHardcodedIndex[nWave]));
+          if (nWave < 0) {
             return;
           }
 
-          const int32_t nWaveClassId = pSuperUniqTxt->Class;
-          if (nWaveClassId < 0) {
-            return;
-          }
-
-          UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, nWaveClassId);
-          switch (nWaveClassId) {
+          UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, nWave);
+          switch (nWave) {
             case 62:
               UNIT::SUnitMsg::SERVER_UnitQueuePacket0xA4(pUnit, 23);
               break;
