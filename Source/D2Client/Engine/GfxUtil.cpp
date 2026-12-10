@@ -1190,212 +1190,168 @@ uint32_t __fastcall GFXUTIL_GetUnitCofDirectionOnScreen(D2UnitStrc * pUnit, uint
     return nResult;
 }
 
+// codegen-chosen: the unit's composite inventory through a forced-inline wrapper whose owner flag is its own
+// local, as the original expands it
+static D2_FORCEINLINE D2InventoryStrc* GFXUTIL_GetCompositeInventory(D2UnitStrc* pUnit) {
+    int nInventoryOwner;
+    return Gfx::CLIENT_GetEffectiveInventory(pUnit, &nInventoryOwner);
+}
+
 // Build COF parameters from unit animation/equipment - determines graphics file, weapon, armor appearance
 // @sourcefile .\ENGINE\GfxUtil.cpp
 static BOOL __stdcall GFXUTIL_BuildCofParams(D2UnitStrc * pUnit, D2GfxDataStrc * pGfxData, int32_t pEquipContext, int * pOutItemClassId)
 {
-    D2UnitStrc* pDVar1;
-    int32_t nComponentIdx;
-    D2GfxInfoUnkStrc* pGfxInfo;
-    D2GfxInfoUnkStrc* pGfxInfoFallback;
-    uint8_t* pCofData;
-    D2GfxInfoStrc* pGfxInfoStrc;
-    uint8_t nPaletteIdx;
-    int32_t fUnitToken;
-    uint32_t pOverlay;
-    bool bCompositeDeath;
-    D2UnitStrc* pPlayerUnit_lcl;
-    uint32_t nArmTypeIndex;
-    D2ItemsTxt* pItemsTxt;
-    int nWeaponClassId;
-    int nWeaponClassId2;
-    int nWeaponClassId3;
-    int nWeaponClassId4;
-    int nWeaponClassId5;
-    int nWeaponClassId6;
-    int nWeaponClassId7;
-    int nWeaponClassId8;
-    uint8_t aArmorTokens[8];
-    uint32_t nWeaponClass;
-    int nItemClassId;
-    D2UnitStrc* pEffectiveMode;
-    int32_t nEffectiveMode;
-    int32_t nPadToken;
-    GFXUTIL_BuildCofParams_Slotmc uSlotC;
-    uint8_t byPaletteIdx;
-    uint8_t byComponentType;
-    int i;
-    int nMode;
-    BOOL BVar2;
-    eD2UnitType eEffectiveUnitType;
-    eEffectiveUnitType = UNIT_COUNT;
+    eD2UnitType eUnitType = UNIT_COUNT;
     if (pUnit) {
-      eEffectiveUnitType = UnitGetType(pUnit);
-      uSlotC.nEffectiveClassId = UnitGetClass(pUnit);
-      nEffectiveMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
-      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eEffectiveUnitType, &uSlotC.nEffectiveClassId, &nEffectiveMode, ".\\ENGINE\\GfxUtil.cpp", 0x2f0);
-      pGfxData->eUnitType = eEffectiveUnitType;
-      pGfxData->nClassId = uSlotC.nEffectiveClassId;
-      nMode = pEquipContext;
-      if (nMode == -1) {
-        nMode = nEffectiveMode;
+      eUnitType = UnitGetType(pUnit);
+      int nClassId = UnitGetClass(pUnit);
+      int32_t nAnimMode = D2Common::Units::GetAnimOrSeqMode(pUnit);
+      D2Common::Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\ENGINE\\GfxUtil.cpp", 0x2f0);
+      pGfxData->eUnitType = eUnitType;
+      pGfxData->nClassId = nClassId;
+      if (pEquipContext == -1) {
+        pEquipContext = nAnimMode;
       }
-
-      pGfxData->nMode = nMode;
-      if (eEffectiveUnitType > UNIT_COUNT) {
-        return 0;
-      }
+      pGfxData->nMode = pEquipContext;
     } else {
-      pGfxData->eUnitType = UNIT_COUNT;
+      pGfxData->eUnitType = eUnitType;
     }
 
-    switch (eEffectiveUnitType) {
+    switch (eUnitType) {
       case UNIT_PLAYER:
-
       case UNIT_MONSTER:
-
-      case UNIT_OBJECT:
+      case UNIT_OBJECT: {
         *pOutItemClassId = -1;
-      pEffectiveMode = (D2UnitStrc*)Gfx::CLIENT_GetEffectiveInventory(pUnit, (int*)&pEffectiveMode);
-      pGfxData->nCompositToken = gTxtCompositTokens[pGfxData->nComponentType];
-      nComponentIdx = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, (D2InventoryStrc*)pEffectiveMode, &nWeaponClass, pGfxData->nMode, 0);
-      pGfxData->nWeaponClass = nComponentIdx;
-      pGfxInfo = Gfx::GFX_FindGfxInfoByModeAndWeapon(pUnit, nComponentIdx, pGfxData->nMode);
-      if (pGfxInfo || (pGfxInfoFallback = Gfx::GFX_EnsureUnitCofLoaded(pUnit, pGfxData->nWeaponClass, pGfxData->nMode) , pGfxInfoFallback != 0)) {
-        pCofData = Gfx::GFX_GetGfxInfoCofData(pUnit, pGfxData->nMode);
-        if (pCofData) {
-          pGfxInfoStrc = UNIT::CUnit::GetGfxInfo(pUnit);
-          if (pGfxInfoStrc) {
-            pGfxData->nArmorToken = 0x2074696c;
-            fUnitToken = GFXUTIL_GetUnitToken(pUnit, pGfxData->eUnitType, pGfxData->nClassId);
-            pGfxData->nUnitToken = fUnitToken;
-            i = 0;
-            uSlotC.pCofLayer = (D2CofLayerDisk*)(pCofData + sizeof(D2CofHeaderDisk));
-            if (*pCofData) {
-              while (uSlotC.pCofLayer->nComponent < 0x10) {
-                if (uSlotC.pCofLayer->nComponent == pGfxData->nComponentType) {
-                  if (eEffectiveUnitType != UNIT_PLAYER) {
-                    if (eEffectiveUnitType != UNIT_MONSTER) {
-                      if (eEffectiveUnitType == UNIT_OBJECT) {
-                        pGfxData->nModeToken = gObjModeTokens[pGfxData->nMode];
-                      }
-                    } else {
-                      nMode = pGfxData->nMode;
-                      pGfxData->nModeToken = gMonModeTokens[nMode];
-                      byComponentType = uSlotC.pCofLayer->nComponent;
-                      nPaletteIdx = GFXUTIL_GetCompositePaletteIndex(pUnit, byComponentType);
-                      byPaletteIdx = nPaletteIdx;
-                      if (!nMode || nMode == 0xc) {
-                        BVar2 = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pGfxData->nClassId, compositeDeath);
-                        if (BVar2) {
-                          nArmTypeIndex = D2Common::DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay(pUnit, (uint32_t)byComponentType, (uint32_t)byPaletteIdx);
-                          pGfxData->nArmorToken = nArmTypeIndex;
-                        }
-                      } else {
-                        pOverlay = D2Common::DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay(pUnit, (uint32_t)byComponentType, (uint32_t)nPaletteIdx);
-                        pGfxData->nArmorToken = pOverlay;
-                      }
-                    }
+        D2InventoryStrc* pInventory = GFXUTIL_GetCompositeInventory(pUnit);
+        pGfxData->nCompositToken = gTxtCompositTokens[pGfxData->nComponentType];
+        uint32_t nWeaponClassId;
+        pGfxData->nWeaponClass = D2Common::COMPOSIT::Composit::COMPOSIT_GetWeaponClassWithTransform(pUnit, pInventory, &nWeaponClassId, pGfxData->nMode, 0);
+        if (!Gfx::GFX_FindGfxInfoByModeAndWeapon(pUnit, pGfxData->nWeaponClass, pGfxData->nMode) && !Gfx::GFX_EnsureUnitCofLoaded(pUnit, pGfxData->nWeaponClass, pGfxData->nMode)) {
+          return 0;
+        }
 
-                    goto finalize_gfx_tokens;
-                  }
+        uint8_t* pCofData = Gfx::GFX_GetGfxInfoCofData(pUnit, pGfxData->nMode);
+        if (!pCofData) {
+          return 0;
+        }
 
-                  pPlayerUnit_lcl = UNIT::Player::GetPlayerUnit_UI();
-                  pDVar1 = pEffectiveMode;
-                  if (pUnit == pPlayerUnit_lcl) {
-                    pGfxData->dwFlags |= 8;
-                  }
-                  if (!pEffectiveMode) {
-                    pGfxData->nArmorToken = 0x2074696c;
-                    return 0;
-                  }
+        if (!UNIT::CUnit::GetGfxInfo(pUnit)) {
+          return 0;
+        }
 
-                  pGfxData->nModeToken = gPlrModeTokens[pGfxData->nMode];
-                  GFXUTIL_GetArmorAppearanceFromTorso(pUnit, (D2InventoryStrc*)pEffectiveMode, eEffectiveUnitType, aArmorTokens);
-                  pEffectiveMode = D2Common::INVENTORY::Inventory::INVENTORY_FindWornItemByType((D2InventoryStrc*)pDVar1, (uint32_t)pGfxData->nComponentType);
-                  BVar2 = D2Common::COMPOSIT::Composit::DoesBodyHaveAppearanceColors((uint32_t)pGfxData->nComponentType);
-                  if (BVar2) {
-                    if (pGfxData->nMode == 0x11 || !pGfxData->nMode) {
-                      pGfxData->nArmorToken = 0x2074696c;
-                    } else {
-                      nArmTypeIndex = D2Common::COMPOSIT::Composit::COMPOSIT_GetBodyPartTransform((eD2BodyLocDWORD)pGfxData->nComponentType, aArmorTokens);
-                      pGfxData->nArmorToken = gArmTypeTokens[nArmTypeIndex];
-                    }
-                  } else {
-                    fUnitToken = GFXUTIL_GetBodyLocWeaponToken((uint32_t)pGfxData->nComponentType, pUnit);
-                    pDVar1 = pEffectiveMode;
-                    pGfxData->nArmorToken = fUnitToken;
-                    if (!pEffectiveMode || fUnitToken || (BVar2 = D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pEffectiveMode) , !BVar2)) {
-                      if (pGfxData->nArmorToken) {
-                        goto finalize_gfx_tokens;
-                      }
+        pGfxData->nArmorToken = 0x2074696c;
+        pGfxData->nUnitToken = GFXUTIL_GetUnitToken(pUnit, pGfxData->eUnitType, pGfxData->nClassId);
 
-                      pGfxData->nArmorToken = 0x2074696c;
-                    } else {
-                      fUnitToken = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwAlternateGfxIfExists(pDVar1);
-                      pGfxData->nArmorToken = fUnitToken;
-                    }
-                  }
-                  if (!pGfxData->nArmorToken) {
-                    return 0;
-                  }
-
-                  finalize_gfx_tokens:
-                  nPadToken = 0;
-                  GFXUTIL_PadTokenString(uSlotC.pCofLayer->szWeaponClass, (char*)&nPadToken);
-                  pGfxData->nWeaponClass = nPadToken;
-                  if (!pGfxData->nCompositToken) {
-                    return 0;
-                  }
-                  if (!pGfxData->nUnitToken) {
-                    return 0;
-                  }
-                  if (!nPadToken) {
-                    return 0;
-                  }
-                  if (!pGfxData->nModeToken) {
-                    pGfxData->nModeToken = 0x20787878;
-                  }
-                  if (!pGfxData->nArmorToken) {
-                    pGfxData->nArmorToken = 0x2074696c;
-                  }
-
-                  pItemsTxt = D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pGfxData->nArmorToken, &nItemClassId);
-                  if (!pItemsTxt) {
-                    return 1;
-                  }
-
-                  *pOutItemClassId = nItemClassId;
-                  return 1;
-                }
-
-                i++;
-                uSlotC.pCofLayer++;
-                if (i >= (int)(uint32_t)*pCofData) {
-                  return 0;
-                }
-              }
-            }
+        // codegen-chosen: the layer search leaves through a goto when it finds the component, as the original's loop does
+        D2CofLayerDisk* pLayer = (D2CofLayerDisk*)(pCofData + sizeof(D2CofHeaderDisk));
+        for (int i = 0; i < *pCofData; ++i, ++pLayer) {
+          if (pLayer->nComponent >= 0x10) {
+            return 0;
+          }
+          if (pLayer->nComponent == pGfxData->nComponentType) {
+            goto found_layer;
           }
         }
+        return 0;
+
+found_layer:
+        switch (eUnitType) {
+          case UNIT_PLAYER: {
+            if (pUnit == UNIT::Player::GetPlayerUnit_UI()) {
+              pGfxData->dwFlags |= 8;
+            }
+
+            if (!pInventory) {
+              pGfxData->nArmorToken = 0x2074696c;
+              return 0;
+            }
+
+            pGfxData->nModeToken = gPlrModeTokens[pGfxData->nMode];
+            uint8_t aArmorTokens[8];
+            GFXUTIL_GetArmorAppearanceFromTorso(pUnit, pInventory, eUnitType, aArmorTokens);
+            D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::INVENTORY_FindWornItemByType(pInventory, (uint32_t)pGfxData->nComponentType);
+            if (D2Common::COMPOSIT::Composit::DoesBodyHaveAppearanceColors((uint32_t)pGfxData->nComponentType)) {
+              if (pGfxData->nMode != 0x11 && pGfxData->nMode != 0) {
+                pGfxData->nArmorToken = gArmTypeTokens[D2Common::COMPOSIT::Composit::COMPOSIT_GetBodyPartTransform((eD2BodyLocDWORD)pGfxData->nComponentType, aArmorTokens)];
+              } else {
+                pGfxData->nArmorToken = 0x2074696c;
+              }
+            } else {
+              pGfxData->nArmorToken = GFXUTIL_GetBodyLocWeaponToken((uint32_t)pGfxData->nComponentType, pUnit);
+              if (pItem && !pGfxData->nArmorToken && D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pItem)) {
+                pGfxData->nArmorToken = D2Common::ITEMS::Items::ITEM_GetItemsTxt_dwAlternateGfxIfExists(pItem);
+              } else if (!pGfxData->nArmorToken) {
+                pGfxData->nArmorToken = 0x2074696c;
+              }
+            }
+
+            if (!pGfxData->nArmorToken) {
+              return 0;
+            }
+            break;
+          }
+
+          case UNIT_MONSTER: {
+            const int32_t nMonMode = pGfxData->nMode;
+            pGfxData->nModeToken = gMonModeTokens[nMonMode];
+            const uint8_t nComponent = pLayer->nComponent;
+            const uint8_t nPaletteIdx = GFXUTIL_GetCompositePaletteIndex(pUnit, nComponent);
+            if (nMonMode != 0 && nMonMode != 0xc) {
+              pGfxData->nArmorToken = D2Common::DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay(pUnit, (uint32_t)nComponent, (uint32_t)nPaletteIdx);
+            } else if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(pGfxData->nClassId, compositeDeath)) {
+              pGfxData->nArmorToken = D2Common::DATATBLS::OverlayTbls::MONSTER_GetComponentOverlay(pUnit, (uint32_t)nComponent, (uint32_t)nPaletteIdx);
+            }
+            break;
+          }
+
+          case UNIT_OBJECT:
+            pGfxData->nModeToken = gObjModeTokens[pGfxData->nMode];
+            break;
+        }
+
+        int32_t nPadToken = 0;
+        GFXUTIL_PadTokenString(pLayer->szWeaponClass, (char*)&nPadToken);
+        pGfxData->nWeaponClass = nPadToken;
+        if (!pGfxData->nCompositToken || !pGfxData->nUnitToken || !nPadToken) {
+          return 0;
+        }
+
+        if (!pGfxData->nModeToken) {
+          pGfxData->nModeToken = 0x20787878;
+        }
+        if (!pGfxData->nArmorToken) {
+          pGfxData->nArmorToken = 0x2074696c;
+        }
+
+        int nItemClassId;
+        if (D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine(pGfxData->nArmorToken, &nItemClassId)) {
+          *pOutItemClassId = nItemClassId;
+        }
+        return 1;
       }
 
-      return 0;
-      case UNIT_MISSILE:
-        GFXUTIL_SetMissileCelFile(pGfxData, pUnit);
-      return 1;
       case UNIT_ITEM:
         GFXUTIL_NormalizeItemMode(pUnit, (uint32_t*)&pGfxData->nMode);
-      GFXUTIL_SetItemGfxFile(pGfxData, pUnit);
-      return 1;
-      case UNIT_WARP:
-        return 0;
-      default:
-        pGfxData->dwFlags |= 2;
-      GFXUTIL_SetOverlayGfxFile(pGfxData);
+        GFXUTIL_SetItemGfxFile(pGfxData, pUnit);
+        return 1;
 
-      return 1;
+      case UNIT_MISSILE:
+        GFXUTIL_SetMissileCelFile(pGfxData, pUnit);
+        return 1;
+
+      case UNIT_COUNT: {
+        // codegen-chosen: the overlay row looked up in place, as the original expands it
+        const int32_t nOverlayId = pGfxData->nOverlayId;
+        pGfxData->dwFlags |= 2;
+        D2OverlayTxt* pOverlayTxt = nOverlayId >= 0 && nOverlayId < D2Common::ITEMS::Items::sgptDataTable->nTxtOverlaySize ? D2Common::ITEMS::Items::sgptDataTable->pTxtOverlay + nOverlayId : nullptr;
+        if (pOverlayTxt) {
+          pGfxData->szFilename = pOverlayTxt->Filename;
+        }
+        return 1;
+      }
     }
+
+    return 0;
 }
 
 // 1.14d mac: 00069f2b
