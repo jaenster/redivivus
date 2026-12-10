@@ -10,11 +10,18 @@
 #include "compat/storm.h"
 #include "common/stpl.h"
 
+// A variable some units never read. GCC would warn about it; MSVC 6 has no attribute for it.
+#ifdef __GNUC__
+#define PATCHER_UNUSED __attribute__((unused))
+#else
+#define PATCHER_UNUSED
+#endif
+
 // Every unit of both programs has its own copy of a float +inf, initialised at startup from a
 // constant at the start of the unit's read-only data: a header every unit includes defines it. The
 // rebuild keeps one per unit so each unit has its initialiser, as in the binaries.
 static const union { DWORD bits; float value; } s_infbits = { 0x7f800000 };
-[[maybe_unused]] static float s_inf = s_infbits.value;
+PATCHER_UNUSED static float s_inf = s_infbits.value;
 
 // The global operators go to SMem with the tags "new"/-1 and "delete"/-1. Both tag strings sit in
 // shared.cpp's data, so both operators are defined there; operator new has no copy left in either

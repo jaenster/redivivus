@@ -42,10 +42,10 @@ static const char *s_patchKey = "Patch";                    // 2003 Prepatch: 0x
 static const char *s_patchesValue = "Patches";              // 2003 Prepatch: 0x41f70c
 static const char *s_srcDataValue = "SrcData";              // 2003 Prepatch: 0x41f710
 static const char *s_dstDataValue = "DstData";              // 2003 Prepatch: 0x41f714
-[[maybe_unused]] static const char *s_srcData2Value = "SrcData2"; // 2003 Prepatch: 0x41f718
-[[maybe_unused]] static const char *s_dstData2Value = "DstData2"; // 2003 Prepatch: 0x41f71c
-[[maybe_unused]] static const char *s_srcData3Value = "SrcData3"; // 2003 Prepatch: 0x41f720
-[[maybe_unused]] static const char *s_dstData3Value = "DstData3"; // 2003 Prepatch: 0x41f724
+PATCHER_UNUSED static const char *s_srcData2Value = "SrcData2"; // 2003 Prepatch: 0x41f718
+PATCHER_UNUSED static const char *s_dstData2Value = "DstData2"; // 2003 Prepatch: 0x41f71c
+PATCHER_UNUSED static const char *s_srcData3Value = "SrcData3"; // 2003 Prepatch: 0x41f720
+PATCHER_UNUSED static const char *s_dstData3Value = "DstData3"; // 2003 Prepatch: 0x41f724
 static const char *s_launcherValue = "Launcher";            // 2003 Prepatch: 0x41f728
 static const char *s_keepFilesValue = "KeepFiles";          // 2003 Prepatch: 0x41f72c
 
