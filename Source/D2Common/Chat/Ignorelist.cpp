@@ -21,6 +21,48 @@ static_assert(sizeof(void*) != 4 || sizeof(StringEntryNode) == 0x18, "StringEntr
 typedef TSExplicitList<::StringEntryNode, -572662307> StringEntrySlotList;
 typedef TSExplicitList<::MappingEntryNode, -572662307> MappingEntrySlotList;
 
+// A slot list's storage without its destructor: GrowListArray tears its temporary list down by hand, so no unwind state is kept.
+template<class T>
+struct IgnoreSlotListStorage {
+    int m_linkoffset;
+    TSLink<T> m_terminator;
+};
+
+// The link's next element, or 0 at the end.
+template<class T>
+static D2_FORCEINLINE intptr_t IgnoreSlotLinkNext(TSLink<T>* pLink) {
+    const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
+    return nNext;
+}
+
+// The list's first node, or 0 when it is empty.
+template<class T>
+static D2_FORCEINLINE intptr_t IgnoreSlotListHead(TSExplicitList<T, -572662307>* pList) {
+    return IgnoreSlotLinkNext(&pList->m_terminator);
+}
+
+// The link after nNode's in pList (the terminator's when nNode is 0).
+// codegen-chosen: forced inline with the null test written out, Ptr steps through it
+template<class T>
+static D2_FORCEINLINE intptr_t IgnoreSlotListRawNext(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
+    TSLink<T>* pLink = nNode ? (TSLink<T>*)(nNode + pList->m_linkoffset) : &pList->m_terminator;
+    return pLink->m_next;
+}
+
+// Links nNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
+// codegen-chosen: forced inline, GrowListArray expands it at both call sites
+template<class T>
+static D2_FORCEINLINE void IgnoreSlotListLinkToTail(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
+    TSLink<T>* pLink = (TSLink<T>*)(nNode + pList->m_linkoffset);
+    pLink->Unlink();
+    TSLink<T>* pPrevLink = pList->m_terminator.m_prevlink;
+    pLink->m_prevlink = pPrevLink;
+    pLink->m_next = pPrevLink->m_next;
+    pPrevLink->m_next = nNode;
+    pList->m_terminator.m_prevlink = pLink;
+}
+
+
 
 #ifndef RECON_FPTD_pfnEHHandlerRoutine
 #define RECON_FPTD_pfnEHHandlerRoutine
@@ -307,8 +349,8 @@ template void TSExplicitList<MappingEntryNode, -572662307>::Destructor();
 
 template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey) {
     int32_t nCmpResult;
-    intptr_t uFirstEntry = this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_terminator.m_next;
-    ::MappingEntryNode* pEntry = (::MappingEntryNode*)(uFirstEntry <= 0 ? 0 : uFirstEntry);
+    // codegen-chosen: the head read through the terminator's address, the next element through the slot list's link
+    ::MappingEntryNode* pEntry = (::MappingEntryNode*)IgnoreSlotListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]);
     while (true) {
       if ((intptr_t)pEntry <= 0) {
         return nullptr;
@@ -320,7 +362,7 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr
         }
       }
 
-      pEntry = *(::MappingEntryNode**)((intptr_t)&pEntry->m_linktoslot.m_prevlink + this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_linkoffset);
+      pEntry = (::MappingEntryNode*)IgnoreSlotListRawNext(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask], (intptr_t)pEntry);
     }
 
     return pEntry;
@@ -416,8 +458,8 @@ template<> ::MappingEntryNode * TSHashTable<MappingEntryNode, HASHKEY_STRI>::Ptr
 
 template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(uint32_t dwHashVal, ::HASHKEY_STRI * pKey) {
     int32_t nCmpResult;
-    intptr_t uFirstEntry = this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_terminator.m_next;
-    ::StringEntryNode* pEntry = (::StringEntryNode*)(uFirstEntry <= 0 ? 0 : uFirstEntry);
+    // codegen-chosen: the head read through the terminator's address, the next element through the slot list's link
+    ::StringEntryNode* pEntry = (::StringEntryNode*)IgnoreSlotListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]);
     while (true) {
       if ((intptr_t)pEntry <= 0) {
         return nullptr;
@@ -429,7 +471,7 @@ template<> ::StringEntryNode * TSHashTable<StringEntryNode, HASHKEY_STRI>::Ptr(u
         }
       }
 
-      pEntry = *(::StringEntryNode**)((intptr_t)&pEntry->m_linktoslot.m_prevlink + this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_linkoffset);
+      pEntry = (::StringEntryNode*)IgnoreSlotListRawNext(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask], (intptr_t)pEntry);
     }
 
     return pEntry;
@@ -926,39 +968,6 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
     }
 
     this->m_count = nCount;
-}
-
-// A slot list's storage without its destructor: GrowListArray tears its temporary list down by hand, so no unwind state is kept.
-template<class T>
-struct IgnoreSlotListStorage {
-    int m_linkoffset;
-    TSLink<T> m_terminator;
-};
-
-// The link's next element, or 0 at the end.
-template<class T>
-static D2_FORCEINLINE intptr_t IgnoreSlotLinkNext(TSLink<T>* pLink) {
-    const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
-    return nNext;
-}
-
-// The list's first node, or 0 when it is empty.
-template<class T>
-static D2_FORCEINLINE intptr_t IgnoreSlotListHead(TSExplicitList<T, -572662307>* pList) {
-    return IgnoreSlotLinkNext(&pList->m_terminator);
-}
-
-// Links nNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
-// codegen-chosen: forced inline, GrowListArray expands it at both call sites
-template<class T>
-static D2_FORCEINLINE void IgnoreSlotListLinkToTail(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
-    TSLink<T>* pLink = (TSLink<T>*)(nNode + pList->m_linkoffset);
-    pLink->Unlink();
-    TSLink<T>* pPrevLink = pList->m_terminator.m_prevlink;
-    pLink->m_prevlink = pPrevLink;
-    pLink->m_next = pPrevLink->m_next;
-    pPrevLink->m_next = nNode;
-    pList->m_terminator.m_prevlink = pLink;
 }
 
 // [override: patch]
