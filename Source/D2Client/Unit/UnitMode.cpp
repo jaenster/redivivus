@@ -756,7 +756,8 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_1(D2UnitStrc * p) {
     return p->eUnitFlags >> 1 & 1;
 }
 
-static BOOL __stdcall UNITMODE_HandleItemOrObjectInteraction(int32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID, D2UnitStrc * pTargetUnit, D2UnitStrc * pPlayerUnit) {
+// codegen-chosen: the player before the target, for UNITMODE_ExecuteDeferredAction's registers
+static BOOL __stdcall UNITMODE_HandleItemOrObjectInteraction(int32_t nActionType, eD2UnitType eTargetType, int32_t nTargetGUID, D2UnitStrc * pPlayerUnit, D2UnitStrc * pTargetUnit) {
     if (CUnit::IsActive(pTargetUnit)) {
       if (GAME::Roster::ROSTER_CheckPlayerCanLoot(!pPlayerUnit ? -1 : UnitGetId(pPlayerUnit), nTargetGUID)) {
         UNITMODE_ExecuteSkillAction(nActionType, pPlayerUnit, eTargetType, nTargetGUID, 0);
@@ -844,7 +845,9 @@ static BOOL __stdcall UNITMODE_HandleSkillTargetInteraction(eD2UnitModeAction nA
     return 1;
 }
 
-static BOOL __stdcall UNITMODE_TryInteractWithObject(D2UnitStrc * pUnit, eD2UnitType eTargetType, int32_t nActionType, D2UnitStrc * pTargetUnit, int32_t nTargetGUID) {
+// codegen-chosen: target first, then player, type, id and action: the parameter order steers
+// UNITMODE_ExecuteDeferredAction's registers
+static BOOL __stdcall UNITMODE_TryInteractWithObject(D2UnitStrc * pTargetUnit, D2UnitStrc * pUnit, eD2UnitType eTargetType, int32_t nTargetGUID, int32_t nActionType) {
     if (!FlagBit_D2UnitStrc_eUnitFlags_1(pTargetUnit)) {
       GAME::Select::SELECT_UpdateUnitSelection(nullptr);
       return 0;
@@ -1008,7 +1011,7 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
 
     switch (eTargetType) {
       case UNIT_PLAYER:
-        if (!UNITMODE_HandleItemOrObjectInteraction(nActionType, UNIT_PLAYER, nUnitGUID, pTargetUnit, pUnit)) {
+        if (!UNITMODE_HandleItemOrObjectInteraction(nActionType, UNIT_PLAYER, nUnitGUID, pUnit, pTargetUnit)) {
           return;
         }
         break;
@@ -1018,7 +1021,7 @@ void __fastcall UNITMODE_ExecuteDeferredAction(D2UnitStrc * pUnit) {
         }
         break;
       case UNIT_OBJECT:
-        if (!UNITMODE_TryInteractWithObject(pUnit, UNIT_OBJECT, nActionType, pTargetUnit, nUnitGUID)) {
+        if (!UNITMODE_TryInteractWithObject(pTargetUnit, pUnit, UNIT_OBJECT, nUnitGUID, nActionType)) {
           return;
         }
         break;
