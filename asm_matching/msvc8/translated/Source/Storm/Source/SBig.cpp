@@ -254,7 +254,8 @@ static inline uint32_t SBIG_ExtractLowPart(uint64_t * pnAccum) {
     return nLow;
 }
 // The same for a borrow: the remaining high part is sign-extended.
-// 00420f00 is the out-of-line copy, with no callers; BigBuffer_Sub_Ui and BigBuffer_Sub expand it.
+// 00420f00 is the out-of-line copy, with no callers; BigBuffer_Sub_Ui expands it (BigBuffer_Sub its
+// reference-taking twin SBigSubLowPart).
 static inline uint32_t SBIG_ExtractLowPartSigned(uint64_t * pnAccum) {
     uint32_t nLow = (uint32_t)*pnAccum;
     *pnAccum >>= 32;
@@ -438,18 +439,6 @@ void __fastcall Unreferenced_004212c0(uint8_t * pA, uint8_t * pB) {
     uint8_t uVar1 = *pA;
     *pA = *pB;
     *pB = uVar1;
-}
-
-// @was SBIG_BitSet_GetWord (pass 6, 2026.08.28)
-// @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
-// @oracle-method NOUN CORRECTION ONLY. Reads a limb at an offset. Tail unchanged and unverified.
-// @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-uint32_t __fastcall SBIG_BigBuffer_GetWord(BigBuffer * pThis, int, int32_t nOffset) {
-    if (pThis->nStartWord + nOffset < pThis->nCount) {
-      return pThis->pData[pThis->nStartWord + nOffset];
-    }
-
-    return 0;
 }
 
 // @was SBIG_BitSet_Compare (pass 6, 2026.08.28)
@@ -983,109 +972,134 @@ void * __fastcall TSGrowableArray_Ui_Assign(uint32_t * pDest, int, TSGrowableArr
     return pDest;
 }
 
+// The digit array and BigBuffer as ToBinaryAppend reads them, and the byte array it appends to,
+// with the containers' members inline.
+// codegen-chosen: view structs with nested Count members and an inline New
+struct SBigBinDigits {
+    uint32_t nCapacity;
+    uint32_t nCount;
+    uint32_t * pData;
+    uint32_t nGrowStep;
+
+    uint32_t Count() const {
+        return nCount;
+    }
+};
+
+struct SBigBinNum {
+    SBigBinDigits tDigits;
+    uint32_t nStart;
+
+    uint32_t Count() const {
+        return tDigits.Count() - nStart;
+    }
+    uint32_t operator[](uint32_t nIndex) const {
+        nIndex += nStart;
+        return nIndex < tDigits.Count() ? tDigits.pData[nIndex] : 0;
+    }
+};
+
+struct SBigBinBytes {
+    uint32_t nCapacity;
+    uint32_t nLen;
+    uint8_t * pData;
+    uint32_t nGrowStep;
+
+    uint32_t RoundUp(uint32_t nValue, uint32_t nChunk) {
+        uint32_t nRemainder = nValue % nChunk;
+        if (nRemainder) {
+          nValue += nChunk - nRemainder;
+        }
+        return nValue;
+    }
+    void Reserve(uint32_t nCount, BOOL bRound) {
+        nCount += nLen;
+        if (nCount > nCapacity) {
+          if (bRound) {
+            uint32_t nChunk = nGrowStep;
+            if (!nChunk) {
+              nChunk = vc8_thiscall(TSGrowableArray_Uc_CalcChunkSize)((BigBuffer*)this, nCount);
+            }
+            nCount = RoundUp(nCount, nChunk);
+          }
+          vc8_thiscall(TSFixedArray_Uc_ReallocData)((TSGrowableArray_Uc*)this, nCount);
+        }
+    }
+    uint8_t * New() {
+        Reserve(1, TRUE);
+        return &pData[nLen++];
+    }
+};
+
+// The byte array as EncodeDataBytes appends to it: the same members with CalcChunkSize inline,
+// which VC8 expands in the loop's New and calls out of line in the last one. That call goes to
+// this member's copy of TSGrowableArray_Uc_CalcChunkSize (00421160), the same code.
+// codegen-chosen: a view struct whose inline CalcChunkSize the compiler expands once
+struct SBigLenBytes {
+    uint32_t nCapacity;
+    uint32_t nLen;
+    uint8_t * pData;
+    uint32_t nGrowStep;
+
+    uint32_t CalcChunkSize(uint32_t nCount) {
+        if (nCount < 0x100) {
+          while (nCount & (nCount - 1)) {
+            nCount &= nCount - 1;
+          }
+          return nCount < 1 ? 1 : nCount;
+        }
+        nGrowStep = 0x100;
+        return 0x100;
+    }
+    uint32_t RoundUp(uint32_t nValue, uint32_t nChunk) {
+        uint32_t nRemainder = nValue % nChunk;
+        if (nRemainder) {
+          nValue += nChunk - nRemainder;
+        }
+        return nValue;
+    }
+    void Reserve(uint32_t nCount, BOOL bRound) {
+        nCount += nLen;
+        if (nCount > nCapacity) {
+          if (bRound) {
+            uint32_t nChunk = nGrowStep;
+            if (!nChunk) {
+              nChunk = CalcChunkSize(nCount);
+            }
+            nCount = RoundUp(nCount, nChunk);
+          }
+          vc8_thiscall(TSFixedArray_Uc_ReallocData)((TSGrowableArray_Uc*)this, nCount);
+        }
+    }
+    uint8_t * New() {
+        Reserve(1, TRUE);
+        return &pData[nLen++];
+    }
+};
+
 // @oracle 2026-08-28 pass 5. MODULE FILING FIX. This function was filed under D2Client::WindowHandle with a WND_ name. It is not window code: it sits in the contiguous run 00420eb0-00421d80, and every function in that run that has any caller at all is called only from Storm::Source::SBig (BigBuffer_*, SBIG_*, SBig* wrappers). The run is address-adjacent to SBIG_Constructor 00421e10 and is MSVC's COMDAT block for the template containers that SBig.cpp instantiates. The PPC oracle names those templates: TSGrowableArray<Ui,TSCD<Ui>> for the limb array (.SetCount__29TSGrowableArray<Ui,8TSCD<Ui>>FUi @1009b120), TSBaseArray<Ui> for element access (.__vc__15TSBaseArray<Ui>FUi @1009b390, .Top__15TSBaseArray<Ui>Fv @1009c580), TSGrowableArray<Uc,TSCD<Uc>> for the byte output arrays, plus TSFixedArray/TSCD, with methods Reserve(Ui,i), SetCount(Ui), ReallocData(Ui), RoundToChunk(Ui,Ui) const, CalcChunkSize(Ui), operator[](Ui), Top(), New(), NewElement(). Moved to Storm::Source::SBig and re-prefixed SBIG_. THE DESCRIPTIVE TAIL OF THE NAME IS UNCHANGED AND UNVERIFIED - only the module claim was corrected. Mapping the tails onto the TS* method names above is the obvious next pass.
 // @oracle-name EncodeDataBytes(TSGrowableArray<unsigned char>&, unsigned). PPC mangled symbol ".EncodeDataBytes__FR29TSGrowableArray<Uc,8TSCD<Uc>>Ui" @1009b8a0. Established in pass 4 as the extra callee BigBuffer_ToStream has over BigBuffer_ToBinary - the varint length prefix. Free function.
-// TSGrowableArray<unsigned char>::CalcChunkSize written out for the one caller that expands it.
-// codegen-chosen: forced-inline twin of TSGrowableArray_Uc_CalcChunkSize (00421160)
-static D2_FORCEINLINE uint32_t SBigUcCalcChunkSizeInline(TSGrowableArray_Uc * pArray, uint32_t nCount) {
-    if (nCount < 0x100) {
-      while (nCount & (nCount - 1)) {
-        nCount &= nCount - 1;
-      }
-      return nCount < 1 ? 1 : nCount;
-    }
-    pArray->nGrowStep = 0x100;
-    return 0x100;
-}
-
-// nValue rounded up to a multiple of nChunk.
-static D2_FORCEINLINE uint32_t SBigUcRoundUp(uint32_t nValue, uint32_t nChunk) {
-    uint32_t nRemainder = nValue % nChunk;
-    if (nRemainder) {
-      nValue += nChunk - nRemainder;
-    }
-    return nValue;
-}
-
-// TSGrowableArray<unsigned char>::Reserve(1, 1) with the chunk size expanded.
-// codegen-chosen: forced inline, the first New of EncodeDataBytes expands CalcChunkSize
-static D2_FORCEINLINE void SBigUcReserveOneExpanded(TSGrowableArray_Uc * pArray) {
-    uint32_t nCount = pArray->nLen + 1;
-    if (nCount > pArray->nCapacity) {
-      uint32_t nChunk = pArray->nGrowStep;
-      if (!nChunk) {
-        nChunk = SBigUcCalcChunkSizeInline(pArray, nCount);
-      }
-      nCount = SBigUcRoundUp(nCount, nChunk);
-      vc8_thiscall(TSFixedArray_Uc_ReallocData)(pArray, nCount);
-    }
-}
-
-// TSGrowableArray<unsigned char>::Reserve(1, 1) calling CalcChunkSize.
-// codegen-chosen: forced inline, the second New of EncodeDataBytes calls CalcChunkSize
-static D2_FORCEINLINE void SBigUcReserveOne(TSGrowableArray_Uc * pArray) {
-    uint32_t nCount = pArray->nLen + 1;
-    if (nCount > pArray->nCapacity) {
-      uint32_t nChunk = pArray->nGrowStep;
-      if (!nChunk) {
-        nChunk = vc8_thiscall(TSGrowableArray_Uc_CalcChunkSize)((BigBuffer*)pArray, nCount);
-      }
-      // codegen-chosen: the remainder taken off before the chunk is added
-      if (nCount % nChunk) {
-        nCount -= nCount % nChunk;
-        nCount += nChunk;
-      }
-      vc8_thiscall(TSFixedArray_Uc_ReallocData)(pArray, nCount);
-    }
-}
-
 static void BigBuffer_EncodeDataBytes(uint32_t nValue, TSGrowableArray_Uc * pByteBuffer) {
+    SBigLenBytes * pOut = (SBigLenBytes*)pByteBuffer;
     while (nValue) {
-      SBigUcReserveOneExpanded(pByteBuffer);
-      uint8_t* pByte = &pByteBuffer->pData[pByteBuffer->nLen++];
-      *pByte = (uint8_t)(nValue % 0xff);
+      *pOut->New() = (uint8_t)(nValue % 0xff);
       nValue /= 0xff;
     }
-    SBigUcReserveOne(pByteBuffer);
-    uint8_t* pLast = &pByteBuffer->pData[pByteBuffer->nLen++];
-    *pLast = 0xff;
+    *pOut->New() = 0xff;
 }
 
 // @oracle 2026-08-28 pass 5. MODULE FILING FIX. This function was filed under D2Client::WindowHandle with a WND_ name. It is not window code: it sits in the contiguous run 00420eb0-00421d80, and every function in that run that has any caller at all is called only from Storm::Source::SBig (BigBuffer_*, SBIG_*, SBig* wrappers). The run is address-adjacent to SBIG_Constructor 00421e10 and is MSVC's COMDAT block for the template containers that SBig.cpp instantiates. The PPC oracle names those templates: TSGrowableArray<Ui,TSCD<Ui>> for the limb array (.SetCount__29TSGrowableArray<Ui,8TSCD<Ui>>FUi @1009b120), TSBaseArray<Ui> for element access (.__vc__15TSBaseArray<Ui>FUi @1009b390, .Top__15TSBaseArray<Ui>Fv @1009c580), TSGrowableArray<Uc,TSCD<Uc>> for the byte output arrays, plus TSFixedArray/TSCD, with methods Reserve(Ui,i), SetCount(Ui), ReallocData(Ui), RoundToChunk(Ui,Ui) const, CalcChunkSize(Ui), operator[](Ui), Top(), New(), NewElement(). Moved to Storm::Source::SBig and re-prefixed SBIG_. THE DESCRIPTIVE TAIL OF THE NAME IS UNCHANGED AND UNVERIFIED - only the module claim was corrected. Mapping the tails onto the TS* method names above is the obvious next pass.
 // @oracle-name ToBinaryAppend(TSGrowableArray<unsigned char>&, const BigBuffer&). PPC mangled symbol ".ToBinaryAppend__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBuffer" @1009ab90. Established in pass 4 as BigBuffer_ToBinary's sole callee and one of BigBuffer_ToStream's; the filing is what was left undone. Free function, not a member - hence the BigBuffer_ disambiguator prefix used throughout this module.
-// BigBuffer::Count: the digits past the start offset.
-static D2_FORCEINLINE uint32_t SBigCount(BigBuffer * pBignum) {
-    return pBignum->nCount - pBignum->nStartWord;
-}
-
-// BigBuffer::operator[]: digit nIndex past the start offset, 0 beyond the stored digits.
-static D2_FORCEINLINE uint32_t SBigDigit(BigBuffer * pBignum, uint32_t nIndex) {
-    nIndex += pBignum->nStartWord;
-    return nIndex < pBignum->nCount ? pBignum->pData[nIndex] : 0;
-}
-
-// TSGrowableArray<unsigned char>::New calling CalcChunkSize: room for one more byte, then its address.
-// codegen-chosen: forced inline
-static D2_FORCEINLINE uint8_t * SBigUcNewCalled(TSGrowableArray_Uc * pArray) {
-    uint32_t nCount = pArray->nLen + 1;
-    if (nCount > pArray->nCapacity) {
-      uint32_t nChunk = pArray->nGrowStep;
-      if (!nChunk) {
-        nChunk = vc8_thiscall(TSGrowableArray_Uc_CalcChunkSize)((BigBuffer*)pArray, nCount);
-      }
-      nCount = SBigUcRoundUp(nCount, nChunk);
-      vc8_thiscall(TSFixedArray_Uc_ReallocData)(pArray, nCount);
-    }
-    return &pArray->pData[pArray->nLen++];
-}
-
-void __stdcall BigBuffer_ToBinaryAppend(TSGrowableArray_Uc * pByteBuffer, BigBuffer * pBignum) {
-    for (uint32_t nByteIndex = 0; nByteIndex < 4 * SBigCount(pBignum); ++nByteIndex) {
+// codegen-chosen: internal linkage; extern, VC8 allocates its registers differently
+static void __stdcall BigBuffer_ToBinaryAppend(TSGrowableArray_Uc * pByteBuffer, BigBuffer * pBignum) {
+    SBigBinBytes * pOut = (SBigBinBytes*)pByteBuffer;
+    const SBigBinNum * pIn = (const SBigBinNum*)pBignum;
+    for (uint32_t nByteIndex = 0; nByteIndex < 4 * pIn->Count(); ++nByteIndex) {
       uint32_t nDigit = nByteIndex / 4;
       uint32_t nShift = nByteIndex % 4;
-      uint32_t nValue = SBigDigit(pBignum, nDigit) >> (8 * nShift);
-      if (nValue || nDigit + 1 < SBigCount(pBignum)) {
-        *SBigUcNewCalled(pByteBuffer) = (uint8_t)nValue;
+      uint32_t nValue = (*pIn)[nDigit] >> (8 * nShift);
+      if (nValue || nDigit + 1 < pIn->Count()) {
+        *pOut->New() = (uint8_t)nValue;
       }
     }
 }
@@ -1777,60 +1791,102 @@ static void __stdcall BigBuffer_Sub_Ui(BigBuffer * pResult, BigBuffer * pSrc, ui
     pResult->nCount = nEnd;
 }
 
+// BigBuffer as Sub sees it: the digit array {alloc, count, data, chunk} with the count a one-field
+// struct, then the start offset, and the container members inline.
+// codegen-chosen: a view of BigBuffer with the count in a one-field struct, the borrow loop
+// written through the container's inline members
+struct SBigSubCount {
+    uint32_t n;
+};
+
+struct SBigSubDigits {
+    uint32_t nCapacity;
+    SBigSubCount tCount;
+    uint32_t * pData;
+    uint32_t nGrowStep;
+
+    static uint32_t __stdcall RoundToChunk(uint32_t nValue, uint32_t nChunk) {
+        uint32_t nRemainder = nValue % nChunk;
+        if (nRemainder) {
+          nValue += nChunk - nRemainder;
+        }
+        return nValue;
+    }
+    void Reserve(uint32_t nCount, BOOL bRound) {
+        nCount += tCount.n;
+        if (nCount > nCapacity) {
+          if (bRound) {
+            uint32_t nChunk = nGrowStep;
+            if (!nChunk) {
+              nChunk = ((TSGrowableArray<uint32_t>*)this)->CalcChunkSize(nCount);
+            }
+            nCount = RoundToChunk(nCount, nChunk);
+          }
+          vc8_thiscall(TSFixedArray_Ui_ReallocData)((BigBuffer*)this, nCount);
+        }
+    }
+    void SetCount(uint32_t nCount) {
+        if (nCount > tCount.n) {
+          Reserve(nCount - tCount.n, TRUE);
+        }
+        tCount.n = nCount;
+    }
+    void GrowToFit(uint32_t nIndex, BOOL bZero) {
+        if (nIndex < tCount.n) {
+          return;
+        }
+        Reserve(nIndex - tCount.n + 1, TRUE);
+        if (bZero) {
+          SMem::SMemZero(&pData[tCount.n], (nIndex - tCount.n + 1) * sizeof(uint32_t));
+        }
+        tCount.n = nIndex + 1;
+    }
+};
+
+struct SBigSubNum {
+    SBigSubDigits tDigits;
+    uint32_t nStart;
+
+    BOOL IsUsed(uint32_t nIndex) const {
+        const SBigSubCount tCount = tDigits.tCount;
+        return nIndex + nStart < tCount.n;
+    }
+    uint32_t operator[](uint32_t nIndex) const {
+        return nIndex + nStart < tDigits.tCount.n ? tDigits.pData[nStart + nIndex] : 0;
+    }
+    D2_FORCEINLINE uint32_t & operator[](uint32_t nIndex) {
+        tDigits.GrowToFit(nStart + nIndex, TRUE);
+        return tDigits.pData[nStart + nIndex];
+    }
+    void SetCount(uint32_t nCount) {
+        tDigits.SetCount(nStart + nCount);
+    }
+};
+
+// The low limb of a borrow accumulator, the remaining high part sign-extended.
+static inline uint32_t SBigSubLowPart(uint64_t & nBorrow) {
+    uint32_t nLow = (uint32_t)nBorrow;
+    nBorrow >>= 32;
+    if (nBorrow >= 0x80000000) {
+      nBorrow |= 0xFFFFFFFF00000000ULL;
+    }
+    return nLow;
+}
+
 // @renamed-from SBIG_Sub (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .Sub__FR9BigBufferRC9BigBufferRC9BigBuffer @1009bd70 -- sole target of SBigSub's forwarder; also called by .Div, .InvMod and .FindPrime.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
 static void __stdcall BigBuffer_Sub(BigBuffer * pResult, BigBuffer * pLhs, BigBuffer * pRhs) {
-    uint32_t dwLhsWord;
-    uint32_t nChunkSize;
-    uint32_t nAlignedCount;
-    uint32_t dwResultWord;
-    uint32_t dwRhsWord;
-    int i;
+    SBigSubNum & tResult = *(SBigSubNum*)pResult;
+    const SBigSubNum & tLhs = *(const SBigSubNum*)pLhs;
+    const SBigSubNum & tRhs = *(const SBigSubNum*)pRhs;
     uint64_t nBorrow = 0;
-    for (i = 0; pLhs->nStartWord + i < pLhs->nCount || pRhs->nStartWord + i < pRhs->nCount; i++) {
-      dwLhsWord = pLhs->nStartWord + i;
-      if (dwLhsWord < pLhs->nCount) {
-        dwLhsWord = pLhs->pData[dwLhsWord];
-      } else {
-        dwLhsWord = 0;
-      }
-
-      dwRhsWord = pRhs->nStartWord + i;
-      if (dwRhsWord < pRhs->nCount) {
-        dwRhsWord = pRhs->pData[dwRhsWord];
-      } else {
-        dwRhsWord = 0;
-      }
-
-      nBorrow += (uint64_t)dwLhsWord - dwRhsWord;
-      dwResultWord = SBIG_ExtractLowPartSigned(&nBorrow);
-
-      dwLhsWord = pResult->nStartWord + i;
-      if (dwLhsWord >= pResult->nCount) {
-        dwRhsWord = dwLhsWord + 1;
-        if (dwRhsWord > pResult->nCapacity) {
-          nChunkSize = pResult->nGrowStep;
-          if (!nChunkSize) {
-            nChunkSize = ((TSGrowableArray<uint32_t>*)pResult)->CalcChunkSize(dwRhsWord);
-          }
-
-          nAlignedCount = dwRhsWord;
-          if (dwRhsWord % nChunkSize) {
-            nAlignedCount = nChunkSize - dwRhsWord % nChunkSize + dwRhsWord;
-          }
-
-          vc8_thiscall(TSFixedArray_Ui_ReallocData)(pResult, nAlignedCount);
-        }
-
-        SMem::SMemZero(pResult->pData + pResult->nCount, (dwLhsWord + 1 - pResult->nCount) * sizeof(*pResult->pData));
-        pResult->nCount = dwRhsWord;
-      }
-
-      pResult->pData[pResult->nStartWord + i] = dwResultWord;
+    uint32_t i = 0;
+    for (; tLhs.IsUsed(i) || tRhs.IsUsed(i); i++) {
+      nBorrow += (uint64_t)tLhs[i] - tRhs[i];
+      tResult[i] = SBigSubLowPart(nBorrow);
     }
-
-    BigBuffer_SetCount(pResult, i);
+    tResult.SetCount(i);
 }
 
 // @renamed-from SBIG_BitwiseXor (2026-08-28, Storm PowerPC oracle pass 4)
@@ -2476,11 +2532,6 @@ static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nInde
     return pBig->pData[pBig->nStartWord + nIndex];
 }
 
-// BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, the offset added first.
-static D2_FORCEINLINE uint32_t SBigGetInRange(BigBuffer * pBig, uint32_t nIndex) {
-    return pBig->nStartWord + nIndex < pBig->nCount ? pBig->pData[pBig->nStartWord + nIndex] : 0;
-}
-
 // A view of a digit array: its data and its count.
 struct SBigDigitView {
     uint32_t * pData;
@@ -2582,45 +2633,6 @@ static void __stdcall BigBuffer_Gcd(BigBuffer * pnA, BigStack * pStack, BigBuffe
     pStack->nUsed -= 2;
 }
 
-// @renamed-from SBIG_MontgomeryMulHelper (2026-08-28, Storm PowerPC oracle pass 4)
-// @oracle Mac PPC 1.10b Storm mangled symbol .Mul__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009d720 -- 4 args; like .Mul it calls no other bignum routine, only array growth. Called by .Rand, .Pow, .PowMod, .InvMod, .IsPrime exactly where 1.14d calls this. There is NO Montgomery arithmetic anywhere in Storm's bignum - was SBIG_MontgomeryMulHelper, an invention.
-// @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-// BigStack::MakeDistinct: a scratch buffer when the result aliases an operand, else the result itself.
-static D2_FORCEINLINE BigBuffer * SBigMakeDistinct(BigStack * pStack, BigBuffer * pOrig, int bRequired) {
-    return bRequired ? &pStack->aBuffers[pStack->nUsed++] : pOrig;
-}
-
-void __stdcall BigBuffer_Mul(BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * pnB, BigStack * pStack) {
-    // codegen-chosen: the operands bound to references before the alias test
-    BigBuffer & tResult = *pnResult;
-    BigBuffer & tLhs = *pnA;
-    BigBuffer & tRhs = *pnB;
-    BigBuffer* pnAcc = SBigMakeDistinct(pStack, &tResult, &tResult == &tLhs || &tResult == &tRhs);
-
-    BigBuffer_SetCount(pnAcc, 0);
-
-    uint32_t i = 0;
-    for (; SBigIsUsedCopied(pnA, i); i++) {
-      uint64_t nData = 0;
-      uint32_t j = 0;
-      for (; SBigIsUsedCopied(pnB, j); j++) {
-        nData += (uint64_t)vc8_thiscall(SBIG_BigBuffer_GetWord)(pnA, i) * SBigGetInRange(pnB, j) + SBigAtExpanded(pnAcc, i + j);
-        SBigAtExpanded(pnAcc, i + j) = SBIG_ExtractLowPart(&nData);
-      }
-      SBigAtExpanded(pnAcc, i + j) = SBIG_ExtractLowPart(&nData);
-    }
-
-    if (pnResult != pnAcc) {
-      // codegen-chosen: the source digits read into a view struct before the copy
-      SBigDigitView tView;
-      tView.pData = pnAcc->pData;
-      tView.nCount = pnAcc->nCount;
-      vc8_thiscall(TSBaseArray_Ui_Copy)((TSGrowableArray_Ui*)pnResult, tView.nCount, tView.pData);
-      pnResult->nGrowStep = pnAcc->nGrowStep;
-      pnResult->nStartWord = pnAcc->nStartWord;
-      pStack->nUsed--;
-    }
-}
 
 // @renamed-from SBIG_ModMul (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol (no PPC counterpart - MWCC inlined it into the SBigMulMod thunk) -- 1.14d-only factored body of SBigMulMod: Mul into a BigStack temp, then Div reducing that temp by the modulus; the remainder goes to pnResult (Stack[0x4]). Was SBIG_ModMul.
@@ -2716,12 +2728,14 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
       pnWork = &pStack->aBuffers[pStack->nUsed++];
     }
 
-    SBIG_TrimLeadingZeros(pnWork);
-    BOOL bReseed = BigBuffer_Count(pnWork) < 2;
-    SBigSetCountChunked(pnWork, 2);
+    // codegen-chosen: the work buffer bound to a reference once the aliases are settled
+    BigBuffer & tWork = *pnWork;
+    SBIG_TrimLeadingZeros(&tWork);
+    BOOL bReseed = BigBuffer_Count(&tWork) < 2;
+    SBigSetCountChunked(&tWork, 2);
     if (bReseed) {
       for (uint32_t i = 0; i < 8; i++) {
-        ((uint8_t*)&SBigRef(pnWork, 0))[i] = gbSBigMontgomeryConstant1[i];
+        ((uint8_t*)&SBigRef(&tWork, 0))[i] = gbSBigMontgomeryConstant1[i];
       }
     }
 
@@ -2745,21 +2759,21 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
       nBits = BigBuffer_Count(pnModulus) * 32;
     }
     for (uint32_t k = 0; k < (nBits + 31) / 32; k++, nBits = pStack ? BigBuffer_Count(pnModulus) * 32 : BigBuffer_Count(pnModulus) * 32) {
-      BigBuffer_Mul(pnWork, pnWork, pnMul, pStack);
-      BigBuffer_Shr(pnShiftTmp, pnWork, 0x10);
-      BigBuffer_Add(pnShiftTmp, pnWork, pnWork);
-      SBigSetCountExpanded(pnWork, 2);
+      BigBuffer_Mul(&tWork, &tWork, pnMul, pStack);
+      BigBuffer_Shr(pnShiftTmp, &tWork, 0x10);
+      BigBuffer_Add(pnShiftTmp, &tWork, &tWork);
+      SBigSetCountExpanded(&tWork, 2);
       BigBuffer_Shl(pnQuotient, pnQuotient, 0x20);
-      BigBuffer_Add(pnQuotient, pnWork, pnQuotient);
-      BigBuffer_Shr(pnShiftTmp, pnWork, 0x20);
+      BigBuffer_Add(pnQuotient, &tWork, pnQuotient);
+      BigBuffer_Shr(pnShiftTmp, &tWork, 0x20);
       BigBuffer_Add(pnQuotient, pnShiftTmp, pnQuotient);
     }
 
     BigBuffer_Div(pnShiftTmp, pnQuotient, pnModulus, pStack, pnQuotient);
-    if (pnInput != pnWork) {
-      vc8_thiscall(TSBaseArray_Ui_Copy)((TSGrowableArray_Ui*)pnInput, pnWork->nCount, pnWork->pData);
-      pnInput->nGrowStep = pnWork->nGrowStep;
-      pnInput->nStartWord = pnWork->nStartWord;
+    if (pnInput != &tWork) {
+      vc8_thiscall(TSBaseArray_Ui_Copy)((TSGrowableArray_Ui*)pnInput, tWork.nCount, tWork.pData);
+      pnInput->nGrowStep = tWork.nGrowStep;
+      pnInput->nStartWord = tWork.nStartWord;
       pStack->nUsed--;
     }
     if (pnResult != pnQuotient) {
