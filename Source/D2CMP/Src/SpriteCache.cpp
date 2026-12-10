@@ -1384,7 +1384,8 @@ static int __stdcall SPRITECACHE_LoadCelFileAndCache(D2GfxDataStrc * pGfxData, i
 
 // Load sprite data from archive into bit buffer with decompression
 // @sourcefile .\SRC\SpriteCache.cpp
-static uint32_t __stdcall SPRITECACHE_LoadFromArchive(D2GfxDataStrc * pGfxData, int nFrameStep, D2CelCacheBlockStrc * pCacheEntry, D2CelFileCacheEntryStrc * pCelEntry, int nFrameGroupIndex, char * szFileName) {
+// codegen-chosen: the cel file first and the sprite record last, which decides the static's argument registers as the original's
+static uint32_t __stdcall SPRITECACHE_LoadFromArchive(D2CelFileCacheEntryStrc * pCelEntry, int nFrameGroupIndex, char * szFileName, int nFrameStep, D2CelCacheBlockStrc * pCacheEntry, D2GfxDataStrc * pGfxData) {
     if (!pCelEntry) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38f);
       exit(-1);
@@ -1711,7 +1712,7 @@ static BOOL __stdcall SPRITECACHE_LoadCelAndCache(D2CelFileCacheEntryStrc * pCel
       if (!(pCelEntry->byCacheFlags & 1)) {
         pCacheBlock->nClassId = pGfxData->nClassId;
         pCacheBlock->nMode = pGfxData->nMode;
-        nLoadSize = SPRITECACHE_LoadFromArchive(pGfxData, nFrameStep, pCacheBlock, pCelEntry, nFrameGroupIndex, szText);
+        nLoadSize = SPRITECACHE_LoadFromArchive(pCelEntry, nFrameGroupIndex, szText, nFrameStep, pCacheBlock, pGfxData);
         if (nLoadSize != -1) {
           SPRITECACHE_FreeMemory(&D2GfxMemoryStrc_0089db60, pCacheEntry, nLoadSize, 1);
         }
