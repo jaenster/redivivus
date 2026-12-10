@@ -1,7 +1,7 @@
 # The patcher against the original
 
 `run.sh` applies the shipped classic Diablo II patches (1.10 and 1.14d) to a real Diablo II 1.00
-install under headless wine, once with the original patcher and once with a rebuilt one, and
+install (and runs the Lord of Destruction 1.10 patch's stub on it) under headless wine, once with the original patcher and once with a rebuilt one, and
 compares what each run left behind: the processes started (command line, directory, environment,
 exit code), the registry values the updater was started with, every dialog with its texts and the
 button pressed, every file (sha256, size, time), `Patch_D2.mpq` member by member, the logs, the
@@ -21,21 +21,25 @@ export MOEXTRACT=build-tools/tools/MoPaq/moextract.exe
 export PATCHER_GAME107=/path/to/1.07/Game.exe
 # the noise floor: the originals on both sides (they are the --orig-* defaults, in $PATCHER_BIN)
 tools/Battle.net/Patcher/test/run.sh --ours-stub $PATCHER_BIN/Prepatch-2003-classic.exe \
-    --ours-bnupdate $PATCHER_BIN/BNUpdate-2003.exe --out $PATCHER/out-noise
+    --ours-stub-lod $PATCHER_BIN/Prepatch-2003-lod.exe --ours-bnupdate $PATCHER_BIN/BNUpdate-2003.exe \
+    --out $PATCHER/out-noise
 # the rebuild (the build paths are wherever the CMake build puts the two programs)
 tools/Battle.net/Patcher/test/run.sh --ours-stub <build>/tools/Battle.net/Patcher/Prepatch.exe \
+    --ours-stub-lod <build>/tools/Battle.net/Patcher/PrepatchLoD.exe \
     --ours-bnupdate <build>/tools/Battle.net/Patcher/BNUpdate.exe --out $PATCHER/out-ours
 # a subset
 tools/Battle.net/Patcher/test/run.sh ... --cases apply-110,prepatch-unpack
 ```
 
-Inputs: `PATCHER_INPUTS` (default `$PATCHER/../scratch`) holds `D2Patch_110.mpq` and
-`D2Patch_114d.mpq`, the archives carved from the patch executables at 0x29000; `PATCHER_BIN`
-(default `$PATCHER/../bin`) the original `Prepatch-2003-classic.exe` and `BNUpdate-2003.exe`;
+Inputs: `PATCHER_INPUTS` (default `$PATCHER/../scratch`) holds `D2Patch_110.mpq`,
+`D2Patch_114d.mpq` and `LODPatch_110.mpq`, the archives carved from the patch executables at
+0x29000; `PATCHER_BIN` (default `$PATCHER/../bin`) the original `Prepatch-2003-classic.exe` (the
+first 0x29000 bytes of `D2Patch_114d.exe`), `Prepatch-2003-lod.exe` (the same of `LODPatch_114d.exe`;
+`LODPatch_110.exe` has the same stub without the Authenticode directory) and `BNUpdate-2003.exe`;
 `PATCHER_GAME107` a 1.07 `Game.exe` (file version 1.0.7.0) for the wrong-version cases. No network
 is used and no CD key: the 1.00 install takes the fake key the DiabInst harness uses.
 
-Each case takes 10 to 35 s per side; all fifteen cases on both sides take about 10 minutes, plus
+Each case takes 10 to 35 s per side; all seventeen cases on both sides take about 10 minutes, plus
 about a minute once for the template, the base prefix and the 1.00 install.
 
 |File|What it does|
@@ -150,6 +154,8 @@ outside instead (the driver reads the new process's PEB).
 |`prepatch-unpack`|the stub alone: BNUpdate terminated on sight|`BNUpdate.exe`, `Patch.txt`, `prepatch.log`, the `Battle.net\Patch` key; the stub exits 0|
 |`stub-pad200`|archive 512 bytes further on|as `apply-110`|
 |`stub-unaligned`|archive 256 bytes further on|`STORM_ERROR_NOT_ARCHIVE`, exit 1|
+|`lod-mustexist-110`|the Lord of Destruction 1.10 patch (`LODPatch_110.exe`, the LoD stub) on the classic install|its `prepatch.lst` starts `mustexist d2exp.mpq`: `ERROR: 'C:\D2Install\d2exp.mpq' does not exist`, the failure dialog, exit 1; the log names `Diablo II Expansion`|
+|`lod-unpack-110`|the same with an empty `d2exp.mpq` in the install, BNUpdate terminated on sight|as `prepatch-unpack`, with `Patches` = `C:\patch\LODPatch_110.exe` and `SrcData` = `C:\D2Install\d2exp.mpq;C:\D2Install\d2char.mpq`|
 
 BNUpdate exits 0 in every case, success or failure; the stub exits 1 on failure. The result is in
 the dialogs and the log.

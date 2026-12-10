@@ -1,7 +1,7 @@
 // run.ts: runs the cases for ONE side (one Prepatch stub and one BNUpdate.exe) in the run prefix.
 //
-//   node run.ts --side <name> --stub <Prepatch stub> --bnupdate <BNUpdate.exe> --stage <dir> --out <dir>
-//               [--cases a,b,...]
+//   node run.ts --side <name> --stub <Prepatch stub> --stub-lod <LoD Prepatch stub> --bnupdate <BNUpdate.exe>
+//               --stage <dir> --out <dir> [--cases a,b,...]
 //
 // --stage holds what run.sh prepared: drive.exe, archives/ (archives.ts), x/<archive>/ (the control
 // files, BNUpdate.exe and Patch.txt extracted from the shipped archives with moextract), and
@@ -31,6 +31,7 @@ const arg = (k: string, def?: string) => {
 };
 const side = arg('side');
 const stub = resolve(arg('stub'));
+const stubLod = resolve(arg('stub-lod'));
 const bnupdate = resolve(arg('bnupdate'));
 const stage = resolve(arg('stage'));
 const outRoot = resolve(arg('out'));
@@ -81,7 +82,9 @@ const patchExe = (stubFile: string, archive: string) => {
   const pad = (0x200 - (s.length & 0x1ff)) & 0x1ff;
   return Buffer.concat([s, Buffer.alloc(pad), readFileSync(join(stage, 'archives', `${archive}.mpq`))]);
 };
-const exeName = (archive: string) => `D2Patch_${archive.split('-')[0]}.exe`;
+// the LoD archives (lod*) run behind the LoD stub, under the LoD patch executable's name
+const isLod = (archive: string) => archive.startsWith('lod');
+const exeName = (archive: string) => isLod(archive) ? `LODPatch_${archive.split('-')[0].slice(3)}.exe` : `D2Patch_${archive.split('-')[0]}.exe`;
 const base = (archive: string) => archive.split('-')[0];
 const hex = (s: string) => Buffer.from(s, 'latin1').toString('hex');
 
@@ -89,9 +92,10 @@ const rulesFor = (r: Run) => {
   let rules = BASE_RULES + (r.rules ? r.rules + '\n' : '');
   const exe = exeName(r.archive);
   if (r.kind === 'patch') {
-    writeFileSync(join(C, 'patch', exe), patchExe(stub, r.archive));
+    writeFileSync(join(C, 'patch', exe), patchExe(isLod(r.archive) ? stubLod : stub, r.archive));
     rules += `launch "C:\\patch" "C:\\patch\\${exe}"\n`;
   } else {
+    if (isLod(r.archive)) throw new Error('a bnupdate run takes a classic archive (launchValues are the classic stub\'s)');
     // what the stub leaves for BNUpdate (README.md, "The launch contract")
     writeFileSync(join(C, 'patch', exe), patchExe(ORIG_STUB, r.archive));
     copyFileSync(bnupdate, join(C, 'D2Install', 'BNUpdate.exe'));
@@ -165,13 +169,15 @@ const runCase = async (c: (typeof CASES)[number]) => {
     if (!GAME107 || !existsSync(GAME107)) throw new Error('PATCHER_GAME107: a 1.07 Game.exe (README.md)');
     copyFileSync(GAME107, join(C, 'D2Install', 'Game.exe'));
   }
+  // an empty file under the LoD archive's name: the LoD stub's "mustexist d2exp.mpq" only asks whether it exists
+  if (c.prep === 'lodexp') writeFileSync(join(C, 'D2Install', 'd2exp.mpq'), '');
   const runs: Record<string, unknown>[] = [];
   const t0 = Date.now();
   for (const [i, r] of c.runs.entries()) await runOnce(r, i + 1, out, runs);
   const t1 = Date.now();
   capture(out, t0, t1);
   killPrefix();
-  const info = { side, case: c.name, stub, stubSha256: sha256(stub), bnupdate, bnupdateSha256: sha256(bnupdate), runs, seconds: Math.round((t1 - t0) / 1000) };
+  const info = { side, case: c.name, stub, stubSha256: sha256(stub), stubLod, stubLodSha256: sha256(stubLod), bnupdate, bnupdateSha256: sha256(bnupdate), runs, seconds: Math.round((t1 - t0) / 1000) };
   writeFileSync(join(out, 'run.json'), JSON.stringify(info, null, 2) + '\n');
   console.log(`${side}\t${c.name}\t${runs.map(r => `${r.kind}:${r.driverExit}`).join(' ')}\t${info.seconds}s`);
 };

@@ -1,7 +1,8 @@
-// archives.ts <stage> <D2Patch_110.mpq> <D2Patch_114d.mpq>
-// Makes the cases' archives in <stage>/archives/ from the two shipped ones (carved from the patch
+// archives.ts <stage> <D2Patch_110.mpq> <D2Patch_114d.mpq> <LODPatch_110.mpq>
+// Makes the cases' archives in <stage>/archives/ from the three shipped ones (carved from the patch
 // executables at 0x29000, where the Prepatch stub ends):
 //   110, 114d       as shipped
+//   lod110          the Lord of Destruction 1.10 patch as shipped (its stub is the LoD one)
 //   110-flip        one byte of patch.cmd's stored (compressed, encrypted) data inverted; nothing
 //                   else changed, so only the signature check can notice
 //   110-nosig       the (signature) member's hash entry marked deleted: an unsigned archive
@@ -12,15 +13,15 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { deleteMember, memberSpan, readMpq } from './mpq.ts';
 
-const [stage, a110, a114d] = process.argv.slice(2);
-if (!a114d) {
-  console.error('usage: archives.ts <stage> <D2Patch_110.mpq> <D2Patch_114d.mpq>');
+const [stage, a110, a114d, alod110] = process.argv.slice(2);
+if (!alod110) {
+  console.error('usage: archives.ts <stage> <D2Patch_110.mpq> <D2Patch_114d.mpq> <LODPatch_110.mpq>');
   process.exit(2);
 }
 const dir = join(stage, 'archives');
 mkdirSync(dir, { recursive: true });
-const m110 = readFileSync(a110), m114d = readFileSync(a114d);
-for (const [n, b] of [['110', m110], ['114d', m114d]] as const) {
+const m110 = readFileSync(a110), m114d = readFileSync(a114d), mlod110 = readFileSync(alod110);
+for (const [n, b] of [['110', m110], ['114d', m114d], ['lod110', mlod110]] as const) {
   if (readMpq(b).hdr.base !== 0) throw new Error(`${n}: the archive must start at offset 0`);
 }
 const flip = Buffer.from(m110);
@@ -29,6 +30,7 @@ flip[span.at + 10] ^= 0xff;
 const out: [string, Buffer][] = [
   ['110', m110],
   ['114d', m114d],
+  ['lod110', mlod110],
   ['110-flip', flip],
   ['110-nosig', deleteMember(m110, '(signature)')],
   ['110-pad200', Buffer.concat([Buffer.alloc(0x200), m110])],

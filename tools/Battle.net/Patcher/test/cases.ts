@@ -13,9 +13,11 @@
 //             HKCU\Software\Battle.net\Patch values the stub writes, then CreateProcessA(NULL,
 //             "C:\D2Install\BNUpdate", ..., NORMAL_PRIORITY_CLASS, NULL, "C:\D2Install").
 // `archive` names a test archive run.sh makes in the stage (archives.ts): 110 and 114d are the
-// shipped ones, carved from D2Patch_110.exe and D2Patch_114d.exe; the others are edits of 110.
+// shipped ones, carved from D2Patch_110.exe and D2Patch_114d.exe; lod110 is carved from
+// LODPatch_110.exe and runs behind the side's Lord of Destruction stub, as LODPatch_110.exe; the
+// others are edits of 110.
 export type Run = { kind: 'patch' | 'bnupdate'; archive: string; rules?: string };
-export type Case = { name: string; why: string; prep?: 'game107'; runs: Run[] };
+export type Case = { name: string; why: string; prep?: 'game107' | 'lodexp'; runs: Run[] };
 
 // the driver's rules for every run (drive.c): the registry the updater is started with, the game the
 // updater starts when it is done (recorded, then terminated: it must not run), the time limits
@@ -53,5 +55,7 @@ export const CASES: Case[] = [
   { name: 'corrupt-nosig-bnupdate', why: 'the unsigned archive given to the side\'s BNUpdate alone', runs: [{ kind: 'bnupdate', archive: '110-nosig' }] },
   { name: 'prepatch-unpack', why: 'the stub alone: what it extracts and writes, and exactly how it starts BNUpdate; BNUpdate is terminated the moment it is noted', runs: [{ kind: 'patch', archive: '110', rules: 'kill BNUpdate.exe' }] },
   { name: 'stub-pad200', why: 'the archive 512 bytes further on (zeros between stub and archive): still found and still authenticated, so a stub of another size works once padded to 512', runs: [{ kind: 'patch', archive: '110-pad200' }] },
+  { name: 'lod-mustexist-110', why: 'the Lord of Destruction 1.10 patch on the classic install: its prepatch.lst starts with "mustexist d2exp.mpq", which the classic install does not have', runs: [{ kind: 'patch', archive: 'lod110' }] },
+  { name: 'lod-unpack-110', why: 'the LoD stub alone, with a d2exp.mpq placeholder in the install so that mustexist passes: its product name in the log and its SrcData (d2exp.mpq;d2char.mpq) in the Patch key; BNUpdate is terminated the moment it is noted', prep: 'lodexp', runs: [{ kind: 'patch', archive: 'lod110', rules: 'kill BNUpdate.exe' }] },
   { name: 'stub-unaligned', why: 'the archive 0x100 bytes after a 512-byte boundary: the stub does not find it (STORM_ERROR_NOT_ARCHIVE)', runs: [{ kind: 'patch', archive: '110-unaligned' }] },
 ];
