@@ -74,9 +74,19 @@ CRegKey::operator HKEY() const {
     return m_hKey;
 }
 
+inline LONG CRegKey::Close() {
+    LONG lRes = ERROR_SUCCESS;
+    if (m_hKey != NULL) {
+      lRes = RegCloseKey(m_hKey);
+      m_hKey = NULL;
+    }
+    return lRes;
+}
+
 } // namespace ATL
 
 static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
+static void * keep_006b1a70 = (0 ? ((*(ATL::CRegKey *)0).Close(), (void *)0) : (void *)0);
 #endif
 
 #ifndef D2_FREE_AT
