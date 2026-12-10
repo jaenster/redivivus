@@ -304,7 +304,8 @@ int nAutoMapDC6FrameCount[4] = {0}; D2_GLOBAL_GUARD(nAutoMapDC6FrameCount, "D2Cl
 int AutoMapMoveX = 0; D2_GLOBAL_GUARD(AutoMapMoveX, "D2Client::UI::Automap::AutoMapMoveX");
 int AutoMapMoveY = 0; D2_GLOBAL_GUARD(AutoMapMoveY, "D2Client::UI::Automap::AutoMapMoveY");
 int nAutoMapScrollX = 0; D2_GLOBAL_GUARD(nAutoMapScrollX, "D2Client::UI::Automap::nAutoMapScrollX");
-int nAutoMapScrollY = 0; D2_GLOBAL_GUARD(nAutoMapScrollY, "D2Client::UI::Automap::nAutoMapScrollY");
+// codegen-chosen: file-static, so VC8 knows no pointer reaches it and hoists its reads
+static int nAutoMapScrollY = 0; D2_STATIC_GUARD(nAutoMapScrollY, "nAutoMapScrollY");
 }}} // namespace D2Client::UI::Automap
 static uint32_t bAutoMapRevealAll = 0; D2_STATIC_GUARD(bAutoMapRevealAll, "bAutoMapRevealAll");
 static uint32_t nAutoMapRevealDelay = 0; D2_STATIC_GUARD(nAutoMapRevealDelay, "nAutoMapRevealDelay");
@@ -502,6 +503,18 @@ int32_t __fastcall AUTOMAP_SetPartyNames(int32_t nAutoMapPartyNames) {
 
 // Takes the automap scroll off a point.
 static void AUTOMAP_SubtractScroll(int * pX, int * pY) {
+    *pX -= nAutoMapScrollX;
+    *pY -= nAutoMapScrollY;
+}
+
+// Scales a point down by the zoom, moves it eight pixels right and up, and takes the scroll off.
+// Unreferenced in 1.14d (keep_ below).
+static void Unreferenced_00457830(int * pX, int * pY) {
+    const int nDivisor = nAutoMapZoomDivisor;
+    *pX /= nDivisor;
+    *pY /= nDivisor;
+    *pX += 8;
+    *pY -= 8;
     *pX -= nAutoMapScrollX;
     *pY -= nAutoMapScrollY;
 }
@@ -2780,6 +2793,12 @@ BOOL __stdcall AUTOMAP_GetParty_ForEscMenuItem() {
 static void * keep_00457e40 = (0 ? (AUTOMAP_AddCellByCoords(*(int16_t *)0, *(int16_t *)0, *(int16_t *)0, *(D2AutomapCellStrc * * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_00457450 = (0 ? (Unreferenced_00457450(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00457810 = (0 ? (AUTOMAP_SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
+static void * keep_00457830 = (0 ? (Unreferenced_00457830(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
+
+// Not in 1.14d: the scroll for the control channel, which cannot name the file-static.
+int AUTOMAP_GetScrollY() {
+    return nAutoMapScrollY;
+}
 
 // The current layer for the debug control channel (Redivivus/d2_control.cpp); not in the original.
 D2AutomapLayerStrc * __stdcall AUTOMAP_GetCurrentLayerForDebug() {

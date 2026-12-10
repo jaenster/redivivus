@@ -790,6 +790,17 @@ template<> TSHashTable<StringEntryNode, HASHKEY_STRI>::~TSHashTable() {
     this->InternalClear(1);
 }
 
+// Unreferenced copies of the string key's default constructor: no string; returns this.
+::HASHKEY_STRI * __fastcall Unreferenced_0060fe30(::HASHKEY_STRI * pThis, int) {
+    pThis->szString = 0;
+    return pThis;
+}
+
+::HASHKEY_STRI * __fastcall Unreferenced_0060fe40(::HASHKEY_STRI * pThis, int) {
+    pThis->szString = 0;
+    return pThis;
+}
+
 template TSHashObject<::StringEntryNode, ::HASHKEY_STRI>* TSHashObject<StringEntryNode, HASHKEY_STRI>::Constructor();
 
 template<> ::StringEntryNode * TSExplicitList<StringEntryNode, -572662307>::NewNode(uint32_t nLocation, uint32_t nExtraBytes, uint32_t dwFlags) {

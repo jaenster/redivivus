@@ -2398,6 +2398,24 @@ void __fastcall TSList_UnlinkNode_00417e90(StormLinkedListStrc * pThis, int, Sto
     pLink->pNext = 0;
 }
 
+// Whether a record's key at +0x24 is unset or differs from the key of the first node of the list
+// its first field leads to. Unreferenced in 1.14d (keep_ below).
+static BOOL Unreferenced_00417ee0(uint32_t * pRecord) {
+    const uint32_t dwKey = pRecord[9];
+    if (dwKey) {
+      StormLinkStrc* pHead = **(StormLinkStrc***)pRecord;
+      if (pHead->pNext > 0) {
+        // codegen-chosen: the first node re-reached from the record, so the head test is not folded away
+        StormLinkStrc* pList = **(StormLinkStrc***)pRecord;
+        uint32_t* pFirst = (uint32_t*)(pList->pNext <= 0 ? 0 : pList->pNext);
+        if (dwKey == pFirst[9]) {
+          return 0;
+        }
+      }
+    }
+    return 1;
+}
+
 static int __stdcall SFILE_GetFileBlockEntry(D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags, D2ArchiveStrc * * ppArchiveOut, D2MPQBlockEntryStrc * * ppBlockEntryOut, char * szDiskPathOut) {
     if (ppArchiveOut) {
       *ppArchiveOut = nullptr;
@@ -5333,5 +5351,6 @@ static void * keep_00419bd0 = (0 ? (SFILE_ReleaseAudioStream(*(D2StormAudioStrea
 static void * keep_00415740 = (0 ? (SFILE_AddRefFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
 static void * keep_00415750 = (0 ? (SFILE_AddRefAudioStream(*(D2StormAudioStreamRec * *)0), (void *)0) : (void *)0);
 static void * keep_00419760 = (0 ? (SFILE_ReleaseFileRecord(*(D2MPQFileStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00417ee0 = (0 ? (Unreferenced_00417ee0(*(uint32_t * *)0), (void *)0) : (void *)0);
 
 }}} // namespace Storm::Source::SFile

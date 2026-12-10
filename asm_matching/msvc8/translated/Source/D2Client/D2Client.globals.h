@@ -235,7 +235,8 @@ extern D2AutomapLayerStrc * sgpAutomapLayer;
 // keeps the declaration count of this header, which steers VC8's symbol phase.
 D2AutomapLayerStrc * __stdcall AUTOMAP_GetCurrentLayerForDebug();
 extern int nAutoMapScrollX;
-extern int nAutoMapScrollY;
+// The vertical scroll is file-static in Automap.cpp; read it through this.
+int AUTOMAP_GetScrollY();
 }}} // namespace D2Client::UI::Automap
 namespace D2Client { namespace UI { namespace Button { namespace ButtonImplementation {
 // const ButtonImplementation::vftable
