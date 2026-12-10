@@ -118,7 +118,7 @@ Source/D2Client/Engine/Gfx	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Engine/GfxUtil	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Engine/GfxUtil	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/Engine/GfxUtil	D2Client::Engine::GfxUtil::FlagBit_D2UnitStrc_eUnitFlagsEx_3	7 insns
-Source/D2Client/Game/Draw	D2GfxLightStrc::D2GfxLightStrc	7 insns
+Source/D2Client/Game/Draw	D2Client::GAME::Draw::DRAW_GetIntensityTableForModeInline	17 insns
 Source/D2Client/Game/Env	fabsf	8 insns
 Source/D2Client/Game/Env	fabs	8 insns
 Source/D2Client/Game/Env	D2Client::Draw::Weather::WEATHER_GetLevelWeatherFlags	25 insns
@@ -242,6 +242,7 @@ Source/D2Client/Skills/SkillsSor	D2Common::Units::GetXPosFromDynamicPathUnitInli
 Source/D2Client/Skills/SkillsSor	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/Skills/SkillsSor	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Skills/SkillsSor	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
+Source/D2Client/Sound/Sound	D2Client::Sound::SOUND_StopChannelGracefullyInline	97 insns
 Source/D2Client/Sound/SoundHdr	D2Client::Sound::SOUND_KeepFileExists	1 insns
 Source/D2Client/Sound/SoundInst	D2Client::Sound::FindChannelInline	14 insns
 Source/D2Client/Sound/SoundInst	D2Client::Sound::SOUND_MinFloat	18 insns
@@ -254,6 +255,7 @@ Source/D2Client/Source/ClientEngine	D2Common::Units::GetYPosFromDynamicPathUnitI
 Source/D2Client/Source/ClientEngine	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/Source/ClientEngine	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Client/Source/ClientEngine	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline	17 insns
+Source/D2Client/Source/ClientEngine	D2Client::Source::ClientEngine::CLIENT_RollUnitSeed	14 insns
 Source/D2Client/Source/ClientEngine	D2Client::Source::ClientEngine::FlagBit_D2UnitStrc_eUnitFlagsEx_3	7 insns
 Source/D2Client/Source/ClientEngine	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Source/ClientEngine	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
@@ -737,8 +739,8 @@ Source/D2Game/Game/Level	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NO
 Source/D2Game/Game/Level	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
 Source/D2Game/Game/SCmd	D2GSPacketSrv0x2C::D2GSPacketSrv0x2C	2 insns
 Source/D2Game/Game/SCmd	D2GSPacketSrv0x93::D2GSPacketSrv0x93	2 insns
-Source/D2Game/Game/SCmd	D2_StormNextLink	12 insns
 Source/D2Game/Game/SCmd	D2GSPacketSrv0x01::D2GSPacketSrv0x01	2 insns
+Source/D2Game/Game/SCmd	D2_StormNextLink	12 insns
 Source/D2Game/Game/SCmd	D2GSPacketSrv0x11::D2GSPacketSrv0x11	2 insns
 Source/D2Game/Game/SCmd	D2GSPacketSrv0x7B::D2GSPacketSrv0x7B	2 insns
 Source/D2Game/Game/SCmd	D2GSPacketSrv0xA5::D2GSPacketSrv0xA5	2 insns
@@ -1021,8 +1023,8 @@ Source/D2Game/Monster/MonsterMsg	D2_StormNextLink	12 insns
 Source/D2Game/Monster/MonsterMsg	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Monster/MonsterMsg	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Monster/MonsterMsg	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
-Source/D2Game/Monster/MonsterRegion	D2_StormNextLink	12 insns
 Source/D2Game/Monster/MonsterRegion	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
+Source/D2Game/Monster/MonsterRegion	D2_StormNextLink	12 insns
 Source/D2Game/Monster/MonsterRegion	D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline	7 insns
 Source/D2Game/Monster/MonsterRegion	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Monster/MonsterRegion	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
@@ -1047,8 +1049,8 @@ Source/D2Game/Monster/Monsters	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASH
 Source/D2Game/Monster/Monsters	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Monster/Monsters	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
 Source/D2Game/Monsters/Spawn	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
-Source/D2Game/Monsters/Spawn	D2_StormNextLink	12 insns
 Source/D2Game/Monsters/Spawn	D2Common::DATATBLS::MonsterTbls::ValidateClassIdInline	7 insns
+Source/D2Game/Monsters/Spawn	D2_StormNextLink	12 insns
 Source/D2Game/Monsters/Spawn	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline	11 insns
 Source/D2Game/Monsters/Spawn	D2Game::Monsters::Spawn::dummy_ClampIndex	7 insns
 Source/D2Game/Monsters/Spawn	D2Game::Monsters::Spawn::SPAWN_SanitizeClassId	7 insns

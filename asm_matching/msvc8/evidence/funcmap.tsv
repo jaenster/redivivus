@@ -3103,7 +3103,7 @@ start	end	name	tu	symbol	method	detail
 0046c770	0046c7ce	D2Client::Source::ClientEngine::CLIENT_SendMonsterMoveToUnitMessage	Source/D2Client/Source/ClientEngine	?CLIENT_SendMonsterMoveToUnitMessage@ClientEngine@Source@D2Client@@YGXHHPAUD2UnitStrc@@0@Z	sourcemap	sourcemap ClientEngine.cpp.map
 0046c7d0	0046c958	D2Client::Source::ClientEngine::MONSTER_TryMoveTowardTarget	Source/D2Client/Source/ClientEngine	?MONSTER_TryMoveTowardTarget@ClientEngine@Source@D2Client@@YGIPAUD2UnitStrc@@EHH0@Z	sourcemap	sourcemap ClientEngine.cpp.map
 0046c960	0046ca5e	D2Client::Source::ClientEngine::CLIENT_SendMonsterMoveToRandomNearbyPosMessage	Source/D2Client/Source/ClientEngine	?CLIENT_SendMonsterMoveToRandomNearbyPosMessage@ClientEngine@Source@D2Client@@YGXIHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap ClientEngine.cpp.map
-0046ca60	0046caa7	D2Client::Source::ClientEngine::CLIENT_SendMonsterMoveToTargetMessage	Source/D2Client/Source/ClientEngine	?CLIENT_SendMonsterMoveToTargetMessage@ClientEngine@Source@D2Client@@YGXHHHHPAUD2UnitStrc@@@Z	sourcemap	sourcemap ClientEngine.cpp.map
+0046ca60	0046caa7	D2Client::Source::ClientEngine::CLIENT_SendMonsterMoveToTargetMessage	Source/D2Client/Source/ClientEngine	?CLIENT_SendMonsterMoveToTargetMessage@ClientEngine@Source@D2Client@@YGXHPAUD2UnitStrc@@HHH@Z	sourcemap	sourcemap ClientEngine.cpp.map
 0046cab0	0046cb3b	D2Client::Source::ClientEngine::CLIENT_SendMonsterAttackMessage	Source/D2Client/Source/ClientEngine	?CLIENT_SendMonsterAttackMessage@ClientEngine@Source@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap ClientEngine.cpp.map
 0046cb40	0046cbcb	D2Client::Source::ClientEngine::CLIENT_SendMonsterWanderMessage	Source/D2Client/Source/ClientEngine	?CLIENT_SendMonsterWanderMessage@ClientEngine@Source@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap ClientEngine.cpp.map
 0046cbd0	0046cbed	D2Client::Source::ClientEngine::CLIENT_SetMonsterAiTimer	Source/D2Client/Source/ClientEngine	?CLIENT_SetMonsterAiTimer@ClientEngine@Source@D2Client@@YAXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap ClientEngine.cpp.map
@@ -3889,7 +3889,7 @@ start	end	name	tu	symbol	method	detail
 0048bd80	0048bde9	D2Client::UI::Inv::INV_HandleRecipeScrollClick	Source/D2Client/UI/Inv	?INV_HandleRecipeScrollClick@Inv@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Inv.cpp.map
 0048bdf0	0048bdf3	D2Client::UI::Inv::INV_PanelKeyNoOp	Source/D2Client/UI/Inv	?INV_PanelKeyNoOp@Inv@UI@D2Client@@YGXPAUD2UIMouseMsgStrc@@@Z	sourcemap	sourcemap Inv.cpp.map
 0048be00	0048be77	D2Client::UI::Inv::INV_ExtractTextBetweenBrackets	Source/D2Client/UI/Inv	?INV_ExtractTextBetweenBrackets@Inv@UI@D2Client@@YIXPAGPAF@Z	sourcemap	sourcemap Inv.cpp.map
-0048be80	0048c057	D2Client::UI::Inv::wsprintfA	Source/D2Client/UI/Inv	?wsprintfA@Inv@UI@D2Client@@YAXPAG0ZZ	votes	10/10 call sites
+0048be80	0048c057	D2Client::UI::Inv::wsprintfA	Source/D2Client/UI/Inv	?wsprintfA@Inv@UI@D2Client@@YAXPAG0ZZ	exact	identical code, 137 insns
 0048c060	0048cea0	D2Client::UI::Inv::GetItemName	Source/D2Client/UI/Inv	?GetItemName@Inv@UI@D2Client@@YIXPAUD2UnitStrc@@PAGH@Z	sourcemap	sourcemap Inv.cpp.map
 0048cea0	0048cfed	D2Client::UI::Inv::INV_FormatItemTooltipWithCost	Source/D2Client/UI/Inv	?INV_FormatItemTooltipWithCost@Inv@UI@D2Client@@YGXPAG0@Z	sourcemap	sourcemap Inv.cpp.map
 0048cff0	0048d1cb	D2Client::UI::Inv::INV_ShowBookTooltip	Source/D2Client/UI/Inv	?INV_ShowBookTooltip@Inv@UI@D2Client@@YGXXZ	sourcemap	sourcemap Inv.cpp.map

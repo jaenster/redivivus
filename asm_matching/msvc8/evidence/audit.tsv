@@ -2296,7 +2296,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00450f70	00450f75	USGAMEDATA::TSGrowableArray<>::Destructor_UnwindThunk_Unref_00450f70	Source/D2Client/Game/stpl_SGAMEDATA	sourcemap	1	1	0	1.000	MATCH		5	0
 00450f80	00450f96	Unreferenced_00450f80	Source/D2Client/Game/stpl_SGAMEDATA	name	9	9	0	1.000	MATCH		22	0
 00450fa0	00450ff7	USGAMEDATA::TSExplicitList<>::NewNode	Source/D2Client/Game/stpl_SGAMEDATA	sourcemap	39	39	0	0.974	MATCH	1 refs unverified	87	0
-00451000	004510aa	TSHashTableReuse<>::InternalNew	Source/D2Client/ClientModeInGame	sourcemap	75	73	0	0.581	OUR-2		104	52
+00451000	004510aa	TSHashTableReuse<>::InternalNew	Source/D2Client/ClientModeInGame	sourcemap	75	75	0	0.987	MATCH	1 refs unverified	170	0
 004510b0	004510cb	TSHashTableReuse<>::Destroy	Source/D2Client/ClientModeInGame	sourcemap	9	9	0	1.000	MATCH		27	0
 004510d0	004510fb	TSHashTableReuse<>::ScalarDeletingDestructor	Source/D2Client/ClientModeInGame	sourcemap	18	18	0	1.000	MATCH		43	0
 00451100	00451160	TSHashTableReuse<>::TSHashTableReuse<>	Source/D2Client/ClientModeInGame	sourcemap	34	34	0	0.971	MATCH	1 refs unverified	96	0
@@ -3110,7 +3110,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0046cbf0	0046cccb	D2Client::Source::ClientEngine::CLIENT_CheckIfUnitPositionsMatch	Source/D2Client/Source/ClientEngine	sourcemap	94	94	0	1.000	MATCH		219	0
 0046ccd0	0046cdb2	D2Client::Source::ClientEngine::MONSTER_FindAndChaseNearestEnemy	Source/D2Client/Source/ClientEngine	sourcemap	83	83	0	1.000	MATCH		226	0
 0046cdc0	0046ce39	D2Client::Source::ClientEngine::CLIENT_MonsterAi_IdleWanderBehavior	Source/D2Client/Source/ClientEngine	sourcemap	51	51	0	1.000	MATCH		121	0
-0046ce40	0046d068	D2Client::Source::ClientEngine::CLIENT_MonsterIdleApproach	Source/D2Client/Source/ClientEngine	sourcemap	209	209	531	0.608	INSN_COUNT_MATCH	14 refs differ	390	101
+0046ce40	0046d068	D2Client::Source::ClientEngine::CLIENT_MonsterIdleApproach	Source/D2Client/Source/ClientEngine	sourcemap	209	209	0	1.000	MATCH		552	0
 0046d070	0046d10a	D2Client::Source::ClientEngine::CLIENT_MonsterThinkBehavior	Source/D2Client/Source/ClientEngine	sourcemap	65	65	0	1.000	MATCH		154	0
 0046d110	0046d27b	D2Client::Source::ClientEngine::CLIENT_MonsterAi_CorpseSeekerBehavior	Source/D2Client/Source/ClientEngine	sourcemap	140	140	0	1.000	MATCH		363	0
 0046d280	0046d30c	D2Client::Source::ClientEngine::CLIENT_MonsterAi_BasicChaseBehavior	Source/D2Client/Source/ClientEngine	sourcemap	59	59	0	1.000	MATCH		140	0
@@ -3711,7 +3711,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00482ca0	00482dfc	D2Client::Sound::SoundHdr::SOUNDHDR_UpdateRegistryVersion	Source/D2Client/Sound/SoundHdr	sourcemap	108	108	0	1.000	MATCH	2 refs unverified	300	0
 00482e00	00482e2c	D2Client::Sound::SOUND_FileExists	Source/D2Client/Sound/SoundHdr	sourcemap	21	21	0	1.000	MATCH		44	0
 00482e30	00482ee4	D2Client::SOUND_LocalizeSoundPath	Source/D2Client/Sound/SoundHdr	sourcemap	73	73	0	1.000	MATCH		180	0
-00482ef0	004832f9	D2Client::ExitGamePlayCutScene	Source/D2Client/Sound/SoundHdr	sourcemap	275	277	0	0.743	OUR+2		889	104
+00482ef0	004832f9	D2Client::ExitGamePlayCutScene	Source/D2Client/Sound/SoundHdr	sourcemap	275	275	0	0.967	MATCH	36 refs unverified	1033	0
 00483300	00483308	D2Client::INV_SetItemDescFlag	Source/D2Client/Sound/SoundHdr	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0
 00483310	00483335	D2Client::INV_ResetItemDescFlags	Source/D2Client/Sound/SoundHdr	sourcemap	8	8	0	1.000	MATCH	4 refs unverified	37	0
 00483340	00483348	D2Client::INV_SetItemDescHighlight	Source/D2Client/Sound/SoundHdr	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0
@@ -3804,7 +3804,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00487e20	00487e57	D2Client::UI::Inv::INV_SetNpcButtonBuy	Source/D2Client/UI/Inv	sourcemap	10	10	0	1.000	MATCH	5 refs unverified	55	0
 00487e60	00487e97	D2Client::UI::Inv::INV_SetNpcButtonSell	Source/D2Client/UI/Inv	sourcemap	10	10	0	1.000	MATCH	5 refs unverified	55	0
 00487ea0	00487ecf	D2Client::UI::Inv::INV_ClearNpcButton	Source/D2Client/UI/Inv	sourcemap	11	11	0	1.000	MATCH	5 refs unverified	47	0
-00487ed0	004880e3	D2Client::UI::Inv::INV_InitNpcButtonsByClass	Source/D2Client/UI/Inv	sourcemap	93	86	0	0.447	OUR-7	5 table entries differ	150	116
+00487ed0	004880e3	D2Client::UI::Inv::INV_InitNpcButtonsByClass	Source/D2Client/UI/Inv	sourcemap	93	93	0	1.000	MATCH	29 refs unverified	406	0
 004880f0	004880fd	D2Client::UI::Inv::PANEL_ClearInvMousePosition	Source/D2Client/UI/Inv	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	13	0
 00488100	004883fe	D2Client::UI::Inv::DRAW_UI_INVENTORY_Gold	Source/D2Client/UI/Inv	sourcemap	220	220	0	1.000	MATCH	26 refs unverified	766	0
 00488400	004886b8	D2Client::UI::Inv::DRAW_UI_Inventory_DrawShop	Source/D2Client/UI/Inv	sourcemap	208	208	0	1.000	MATCH	38 refs unverified	696	0
@@ -3889,7 +3889,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0048bd80	0048bde9	D2Client::UI::Inv::INV_HandleRecipeScrollClick	Source/D2Client/UI/Inv	sourcemap	38	38	0	1.000	MATCH	2 refs unverified	105	0
 0048bdf0	0048bdf3	D2Client::UI::Inv::INV_PanelKeyNoOp	Source/D2Client/UI/Inv	sourcemap	1	1	0	1.000	MATCH		3	0
 0048be00	0048be77	D2Client::UI::Inv::INV_ExtractTextBetweenBrackets	Source/D2Client/UI/Inv	sourcemap	41	41	0	1.000	MATCH		119	0
-0048be80	0048c057	D2Client::UI::Inv::wsprintfA	Source/D2Client/UI/Inv	votes	137	129	0	0.346	OUR-8		140	168
+0048be80	0048c057	D2Client::UI::Inv::wsprintfA	Source/D2Client/UI/Inv	exact	137	137	0	1.000	MATCH		468	0
 0048c060	0048cea0	D2Client::UI::Inv::GetItemName	Source/D2Client/UI/Inv	sourcemap	975	977	0	0.868	OUR+2	3 table entries differ	3185	355
 0048cea0	0048cfed	D2Client::UI::Inv::INV_FormatItemTooltipWithCost	Source/D2Client/UI/Inv	sourcemap	93	93	0	1.000	MATCH	5 refs unverified	333	0
 0048cff0	0048d1cb	D2Client::UI::Inv::INV_ShowBookTooltip	Source/D2Client/UI/Inv	sourcemap	129	129	0	0.992	MATCH	11 refs unverified	475	0
@@ -4695,7 +4695,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004ba950	004ba9cb	D2Client::Sound::SOUND_SetLeftVolume	Source/D2Client/Sound/Sound	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	123	0
 004ba9d0	004baa4e	D2Client::Sound::SOUND_SetRightVolume	Source/D2Client/Sound/Sound	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	126	0
 004baa50	004baaa6	D2Client::Sound::SOUND_DebugPrintChannels	Source/D2Client/Sound/Sound	sourcemap	33	33	0	1.000	MATCH	1 refs unverified	86	0
-004baab0	004babbb	D2Client::Sound::SOUND_ShutdownSystem	Source/D2Client/Sound/Sound	sourcemap	90	92	0	0.495	OUR+2		145	83
+004baab0	004babbb	D2Client::Sound::SOUND_ShutdownSystem	Source/D2Client/Sound/Sound	sourcemap	90	90	0	1.000	MATCH	2 refs unverified	267	0
 004babc0	004babda	D2Client::Sound::SoundChaosDebug	Source/D2Client/Sound/Sound	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	26	0
 004babe0	004babe9	D2Client::UI::Constructor	Source/D2Client/UI/UIWidget	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
 004babf0	004babfb	ButtonImplementationClass::~ButtonImplementationClass	Source/D2Client/UI/Button/ButtonImplementation	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
@@ -5500,9 +5500,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004ded10	004ded1c	D2Client::GAME::Draw::dFloorDraw	Source/D2Client/Game/Draw	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
 004ded20	004dedad	D2Client::GAME::Draw::dInitWallDraw	Source/D2Client/Game/Draw	sourcemap	49	49	0	1.000	MATCH	10 refs unverified	141	0
 004dedb0	004dede1	D2Client::GAME::Draw::DRAW_GetIntensityTableForMode	Source/D2Client/Game/Draw	sourcemap	17	17	0	1.000	MATCH	3 refs unverified	49	0
-004dedf0	004def72	D2Client::GAME::Draw::WALL2_DrawUnderFloorTiles	Source/D2Client/Game/Draw	sourcemap	135	135	136	0.407	INSN_COUNT_MATCH	3 refs unverified	137	186
-004def80	004df1b9	D2Client::GAME::Draw::WALL2_DrawWallTilesWithAlpha	Source/D2Client/Game/Draw	sourcemap	194	195	0	0.566	OUR+1		335	201
-004df1c0	004df47b	D2Client::GAME::Draw::dWallPass	Source/D2Client/Game/Draw	sourcemap	234	235	0	0.580	OUR+1		407	209
+004dedf0	004def72	D2Client::GAME::Draw::WALL2_DrawUnderFloorTiles	Source/D2Client/Game/Draw	sourcemap	135	135	0	1.000	MATCH	3 refs unverified	384	0
+004def80	004df1b9	D2Client::GAME::Draw::WALL2_DrawWallTilesWithAlpha	Source/D2Client/Game/Draw	sourcemap	194	194	0	0.995	MATCH	4 refs unverified	569	0
+004df1c0	004df47b	D2Client::GAME::Draw::dWallPass	Source/D2Client/Game/Draw	sourcemap	234	234	0	0.996	MATCH	4 refs unverified	689	0
 004df480	004df4ae	D2Client::GAME::Draw::DRAW_WORLD_UnderFloor	Source/D2Client/Game/Draw	sourcemap	20	20	0	1.000	MATCH		46	0
 004df4b0	004df505	D2Client::GAME::Draw::DRAW_DrawShadowNode	Source/D2Client/Game/Draw	sourcemap	34	34	0	1.000	MATCH		85	0
 004df510	004df628	D2Client::GAME::Draw::dShadowPass	Source/D2Client/Game/Draw	sourcemap	104	104	0	1.000	MATCH		280	0
