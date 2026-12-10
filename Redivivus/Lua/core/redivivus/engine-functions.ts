@@ -3214,7 +3214,7 @@ export interface NS_D2Client_UI_Inv<T extends Tier> {
     readonly "ClickItemLeft": EngineFunction<(this: void, pUnit: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined, x: number, y: number, targetItem: number, pInvLayout: P<T, "D2InventoryLayout"> | undefined, nPage: number) => number>;
     readonly "ClickItemRight": EngineFunction<(this: void, nMouseX: number, nMouseY: number, nPage: number, pPlayer: U<T> | undefined, pInventory: P<T, "D2InventoryStrc"> | undefined) => number>;
     readonly "CloseCube": EngineFunction<(this: void) => void>;
-    readonly "CloseScrollOfWhatever": EngineFunction<(this: void, pThis: P<T, "uint16_t"> | undefined, nColor: number) => void>;
+    readonly "CloseScrollOfWhatever": EngineFunction<(this: void, pThis: P<T, "uint16_t"> | undefined, nLanguage: number, nColor: number) => void>;
     readonly "CloseStash": EngineFunction<(this: void) => void>;
     readonly "CloseStash2": EngineFunction<(this: void) => void>;
     readonly "DRAW_UI_INVENTORY_Gold": EngineFunction<(this: void, nGoldPanelMode: number) => void>;
@@ -3576,7 +3576,7 @@ export interface NS_D2Client_UI_Party<T extends Tier> {
     readonly "UI_DrawPartyMembers": EngineFunction<(this: void) => void>;
     readonly "UI_DrawPartyPanelBackground": EngineFunction<(this: void) => void>;
     readonly "UI_DrawPlayerNameInParty": EngineFunction<(this: void) => void>;
-    readonly "UI_HandlePartyButtonClick": EngineFunction<(this: void, pUiParty: P<T, "D2UiPartyStrc"> | undefined, pRoster: P<T, "D2RosterStrc"> | undefined, nButtonIdx: number) => void>;
+    readonly "UI_HandlePartyButtonClick": EngineFunction<(this: void, pUiParty: P<T, "D2UiPartyStrc"> | undefined, nButtonIdx: number, pRoster: P<T, "D2RosterStrc"> | undefined) => void>;
     readonly "UI_HandlePartyButtonTooltips": EngineFunction<(this: void) => void>;
     readonly "UI_InitializePartyButtonStruct": EngineFunction<(this: void, nX: number, nY: number, nDC6OrCallback: number, nFrame: number, nButtonType: number, nData1: number, nData2: number, pButton: P<T, "uint32_t"> | undefined) => void>;
     readonly "UI_ShowPartyButtonPressed": EngineFunction<(this: void, pUiParty: P<T, "D2UiPartyStrc"> | undefined, nButtonIdx: number) => void>;
@@ -3966,7 +3966,7 @@ export interface NS_D2Client_UI_Text<T extends Tier> {
     readonly "TEXT_OnPanelUnregister_NoOp_Unref_0049e800": EngineFunction<(this: void) => void>;
     readonly "TEXT_OpenMessageLogDialog": EngineFunction<(this: void) => void>;
     readonly "TEXT_OpenQuestScroll": EngineFunction<(this: void, pUnit: U<T> | undefined, pTextBlock: P<T, "D2ItemsTxt"> | undefined) => void>;
-    readonly "TEXT_ParseMultilineString": EngineFunction<(this: void, pwszInput: P<T, "uint16_t"> | undefined, pnLineCount: P<T, "int"> | undefined, pnScrollRate: P<T, "uint16_t"> | undefined) => P<T, "D2TextLineStrc"> | undefined>;
+    readonly "TEXT_ParseMultilineString": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, pnLineCount: P<T, "int"> | undefined, pnScrollRate: P<T, "uint16_t"> | undefined) => P<T, "D2TextLineStrc"> | undefined>;
     readonly "TEXT_PrintGameString": EngineFunction<(this: void, wMessage: P<T, "uint16_t"> | undefined, nColor: number) => void>;
     readonly "TEXT_PrintPartyMessage": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, byColor: number) => void>;
     readonly "TEXT_ProcessChatMessage": EngineFunction<(this: void, pMessage: P<T, "MessageStrc"> | undefined) => void>;
@@ -4883,7 +4883,7 @@ export interface NS_D2Client_UNIT_Player<T extends Tier> {
     readonly "CLIENT_ClearServerAndClientUnitLists": EngineFunction<(this: void) => void>;
     readonly "CLIENT_FreePlayerUnit": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_HandlePlayerDeath": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
-    readonly "CLIENT_MovePlayerToPosition": EngineFunction<(this: void, nSkillActionMode: number, nX: number, nY: number, pUnit: U<T> | undefined) => number>;
+    readonly "CLIENT_MovePlayerToPosition": EngineFunction<(this: void, nSkillActionMode: number, pUnit: U<T> | undefined, nX: number, nY: number) => number>;
     readonly "CLIENT_OnPlayerEnterRoom": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_OnStatChanged": EngineFunction<(this: void, dwUnused: number, pUnit: U<T> | undefined, pItem: U<T> | undefined, dwStatIdAndSubIndex: number, dwUnused2: number, nValue: number) => void>;
     readonly "CLIENT_PlayIndexedUnitSound": EngineFunction<(this: void, pUnit: U<T> | undefined, nSoundIndex: number) => void>;

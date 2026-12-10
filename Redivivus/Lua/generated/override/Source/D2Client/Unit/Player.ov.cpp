@@ -66,7 +66,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ValidateSkillMessage", ::D2Client::U
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ApplyCurrentSkillFlags", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_ApplyCurrentSkillFlags, "vnw");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PlayerMessage", ::D2Client::UNIT::Player::d2lua_ov_PlayerMessage, "nnwpn");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_ExecuteModeBasedAction", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_ExecuteModeBasedAction, "vnp");
-D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_MovePlayerToPosition", ::D2Client::UNIT::Player::d2lua_ov_CLIENT_MovePlayerToPosition, "nnnnw");
+D2LUA_OV_CHECK("D2Client.UNIT.Player.CLIENT_MovePlayerToPosition", ::D2Client::UNIT::Player::d2lua_ov_CLIENT_MovePlayerToPosition, "nnwnn");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractWithObject", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_InteractWithObject, "vnp");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractWithUnit", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_InteractWithUnit, "vpn");
 D2LUA_OV_CHECK("D2Client.UNIT.Player.PLAYER_InteractAtTarget", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_InteractAtTarget, "vw");
@@ -113,7 +113,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_ApplyCurrentSkillFlags, "D2Client.UNIT.Player.PLAYER_ApplyCurrentSkillFlags", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_ApplyCurrentSkillFlags, 4, "vnw", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PlayerMessage, "D2Client.UNIT.Player.PlayerMessage", ::D2Client::UNIT::Player::d2lua_ov_PlayerMessage, 4, "nnwpn", "D2UnitStrc|D2ServerMessageHandleStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_ExecuteModeBasedAction, "D2Client.UNIT.Player.PLAYER_ExecuteModeBasedAction", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_ExecuteModeBasedAction, 4, "vnp", "D2UnderMouseStrc"),
-    D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_CLIENT_MovePlayerToPosition, "D2Client.UNIT.Player.CLIENT_MovePlayerToPosition", ::D2Client::UNIT::Player::d2lua_ov_CLIENT_MovePlayerToPosition, 4, "nnnnw", "D2UnitStrc"),
+    D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_CLIENT_MovePlayerToPosition, "D2Client.UNIT.Player.CLIENT_MovePlayerToPosition", ::D2Client::UNIT::Player::d2lua_ov_CLIENT_MovePlayerToPosition, 4, "nnwnn", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_InteractWithObject, "D2Client.UNIT.Player.PLAYER_InteractWithObject", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_InteractWithObject, 4, "vnp", "D2UnderMouseStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_InteractWithUnit, "D2Client.UNIT.Player.PLAYER_InteractWithUnit", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_InteractWithUnit, 4, "vpn", "D2UnderMouseStrc"),
     D2LUA_OV(::D2Client::UNIT::Player::d2lua_ovid_PLAYER_InteractAtTarget, "D2Client.UNIT.Player.PLAYER_InteractAtTarget", ::D2Client::UNIT::Player::d2lua_ov_PLAYER_InteractAtTarget, 4, "vw", "D2UnitStrc"),

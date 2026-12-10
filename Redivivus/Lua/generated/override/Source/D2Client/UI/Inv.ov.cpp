@@ -353,7 +353,7 @@ D2LUA_OV_CHECK("D2Client.UI.Inv.Unreferenced_0048b640", ::D2Client::UI::Inv::d2l
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMercInvLeftDown", ::D2Client::UI::Inv::d2lua_ov_INV_HandleMercInvLeftDown, "vp");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMercInvLeftClick", ::D2Client::UI::Inv::d2lua_ov_INV_HandleMercInvLeftClick, "vp");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleMercInvMouseMove", ::D2Client::UI::Inv::d2lua_ov_INV_HandleMercInvMouseMove, "vp");
-D2LUA_OV_CHECK("D2Client.UI.Inv.CloseScrollOfWhatever", ::D2Client::UI::Inv::d2lua_ov_CloseScrollOfWhatever, "vpn");
+D2LUA_OV_CHECK("D2Client.UI.Inv.CloseScrollOfWhatever", ::D2Client::UI::Inv::d2lua_ov_CloseScrollOfWhatever, "vpnn");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_DrawRecipeScroll", ::D2Client::UI::Inv::d2lua_ov_INV_DrawRecipeScroll, "v");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_HandleRecipeScrollClick", ::D2Client::UI::Inv::d2lua_ov_INV_HandleRecipeScrollClick, "vp");
 D2LUA_OV_CHECK("D2Client.UI.Inv.INV_PanelKeyNoOp", ::D2Client::UI::Inv::d2lua_ov_INV_PanelKeyNoOp, "vp");
@@ -543,7 +543,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::UI::Inv::d2lua_ovid_INV_HandleMercInvLeftDown, "D2Client.UI.Inv.INV_HandleMercInvLeftDown", ::D2Client::UI::Inv::d2lua_ov_INV_HandleMercInvLeftDown, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV(::D2Client::UI::Inv::d2lua_ovid_INV_HandleMercInvLeftClick, "D2Client.UI.Inv.INV_HandleMercInvLeftClick", ::D2Client::UI::Inv::d2lua_ov_INV_HandleMercInvLeftClick, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV(::D2Client::UI::Inv::d2lua_ovid_INV_HandleMercInvMouseMove, "D2Client.UI.Inv.INV_HandleMercInvMouseMove", ::D2Client::UI::Inv::d2lua_ov_INV_HandleMercInvMouseMove, 4, "vp", "D2UIMouseMsgStrc"),
-    D2LUA_OV(::D2Client::UI::Inv::d2lua_ovid_CloseScrollOfWhatever, "D2Client.UI.Inv.CloseScrollOfWhatever", ::D2Client::UI::Inv::d2lua_ov_CloseScrollOfWhatever, 4, "vpn", "uint16_t"),
+    D2LUA_OV(::D2Client::UI::Inv::d2lua_ovid_CloseScrollOfWhatever, "D2Client.UI.Inv.CloseScrollOfWhatever", ::D2Client::UI::Inv::d2lua_ov_CloseScrollOfWhatever, 4, "vpnn", "uint16_t"),
     D2LUA_OV(::D2Client::UI::Inv::d2lua_ovid_INV_DrawRecipeScroll, "D2Client.UI.Inv.INV_DrawRecipeScroll", ::D2Client::UI::Inv::d2lua_ov_INV_DrawRecipeScroll, 4, "v", ""),
     D2LUA_OV(::D2Client::UI::Inv::d2lua_ovid_INV_HandleRecipeScrollClick, "D2Client.UI.Inv.INV_HandleRecipeScrollClick", ::D2Client::UI::Inv::d2lua_ov_INV_HandleRecipeScrollClick, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV(::D2Client::UI::Inv::d2lua_ovid_INV_PanelKeyNoOp, "D2Client.UI.Inv.INV_PanelKeyNoOp", ::D2Client::UI::Inv::d2lua_ov_INV_PanelKeyNoOp, 4, "vp", "D2UIMouseMsgStrc"),

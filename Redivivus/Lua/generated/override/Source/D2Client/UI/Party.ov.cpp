@@ -71,7 +71,7 @@ D2LUA_OV_CHECK("D2Client.UI.Party.UI_DrawPartyButtonTextWithTooltip", ::D2Client
 D2LUA_OV_CHECK("D2Client.UI.Party.ROSTER_DrawPlayerTooltip", ::D2Client::UI::Party::d2lua_ov_ROSTER_DrawPlayerTooltip, "vp");
 D2LUA_OV_CHECK("D2Client.UI.Party.UI_HandlePartyButtonTooltips", ::D2Client::UI::Party::d2lua_ov_UI_HandlePartyButtonTooltips, "v");
 D2LUA_OV_CHECK("D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_ClickParty_II, "npn");
-D2LUA_OV_CHECK("D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_UI_HandlePartyButtonClick, "vppn");
+D2LUA_OV_CHECK("D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_UI_HandlePartyButtonClick, "vpnp");
 D2LUA_OV_CHECK("D2Client.UI.Party.UI_ShowPartyButtonPressed", ::D2Client::UI::Party::d2lua_ov_UI_ShowPartyButtonPressed, "vpn");
 D2LUA_OV_CHECK("D2Client.UI.Party.INPUT_PartyScreenLeftClick", ::D2Client::UI::Party::d2lua_ov_INPUT_PartyScreenLeftClick, "vp");
 D2LUA_OV_CHECK("D2Client.UI.Party.INPUT_PartyScreenMouseUp", ::D2Client::UI::Party::d2lua_ov_INPUT_PartyScreenMouseUp, "vp");
@@ -110,7 +110,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::UI::Party::d2lua_ovid_ROSTER_DrawPlayerTooltip, "D2Client.UI.Party.ROSTER_DrawPlayerTooltip", ::D2Client::UI::Party::d2lua_ov_ROSTER_DrawPlayerTooltip, 4, "vp", "D2RosterStrc"),
     D2LUA_OV(::D2Client::UI::Party::d2lua_ovid_UI_HandlePartyButtonTooltips, "D2Client.UI.Party.UI_HandlePartyButtonTooltips", ::D2Client::UI::Party::d2lua_ov_UI_HandlePartyButtonTooltips, 4, "v", ""),
     D2LUA_OV(::D2Client::UI::Party::d2lua_ovid_ClickParty_II, "D2Client.UI.Party.ClickParty_II", ::D2Client::UI::Party::d2lua_ov_ClickParty_II, 4, "npn", "D2RosterStrc"),
-    D2LUA_OV(::D2Client::UI::Party::d2lua_ovid_UI_HandlePartyButtonClick, "D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_UI_HandlePartyButtonClick, 4, "vppn", "D2UiPartyStrc|D2RosterStrc"),
+    D2LUA_OV(::D2Client::UI::Party::d2lua_ovid_UI_HandlePartyButtonClick, "D2Client.UI.Party.UI_HandlePartyButtonClick", ::D2Client::UI::Party::d2lua_ov_UI_HandlePartyButtonClick, 4, "vpnp", "D2UiPartyStrc|D2RosterStrc"),
     D2LUA_OV(::D2Client::UI::Party::d2lua_ovid_UI_ShowPartyButtonPressed, "D2Client.UI.Party.UI_ShowPartyButtonPressed", ::D2Client::UI::Party::d2lua_ov_UI_ShowPartyButtonPressed, 4, "vpn", "D2UiPartyStrc"),
     D2LUA_OV(::D2Client::UI::Party::d2lua_ovid_INPUT_PartyScreenLeftClick, "D2Client.UI.Party.INPUT_PartyScreenLeftClick", ::D2Client::UI::Party::d2lua_ov_INPUT_PartyScreenLeftClick, 4, "vp", "D2UIMouseMsgStrc"),
     D2LUA_OV(::D2Client::UI::Party::d2lua_ovid_INPUT_PartyScreenMouseUp, "D2Client.UI.Party.INPUT_PartyScreenMouseUp", ::D2Client::UI::Party::d2lua_ov_INPUT_PartyScreenMouseUp, 4, "vp", "D2UIMouseMsgStrc"),
