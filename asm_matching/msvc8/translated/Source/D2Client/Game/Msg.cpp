@@ -299,10 +299,9 @@ void __fastcall LOADING_AnimateProgressBar(int32_t nCurrentChunk, int32_t nTotal
 // @sourcefile .\GAME\Msg.cpp
 // 1.14d mac: 0007323f
 void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
-    int nBytesCopied;
     D2GSPacketClt0x6C sPacket;
-    uint32_t nChunkIndex = 0;
-    uint8_t* pReadPtr = MSG_ReadSaveFileToBuffer(&nChunkIndex);
+    uint32_t nFileSize = 0;
+    uint8_t* pReadPtr = MSG_ReadSaveFileToBuffer(&nFileSize);
     if (!pReadPtr) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x232);
       exit(-1);
@@ -311,57 +310,43 @@ void __fastcall NET_D2GS_CLIENT_Send_0x6C(int32_t bAnimate) {
       LOADING_AnimateProgressBar(0, 0);
     }
 
-    uint32_t nFileSize = nChunkIndex;
-    int nTotalChunks = (int)nChunkIndex / 0xff;
-    nChunkIndex = 0;
+    // codegen-chosen: counted for loops; the tail length is the size less the whole chunks
     uint8_t* pSrcByte = pReadPtr;
-    if (nTotalChunks > 0) {
-      do {
-        sPacket.nId = 'l';
-        sPacket.nTotalSize = nFileSize;
-        sPacket.nChunkSize = 0xff;
-        nBytesCopied = 0;
-        do {
-          sPacket.aData[nBytesCopied] = *pSrcByte;
-          nBytesCopied++;
-          pSrcByte++;
-        } while (nBytesCopied < 0xff);
+    const int nTotalChunks = (int)nFileSize / 0xff;
+    for (int nChunkIndex = 0; nChunkIndex < nTotalChunks; nChunkIndex++) {
+      sPacket.nId = 'l';
+      sPacket.nTotalSize = nFileSize;
+      sPacket.nChunkSize = 0xff;
+      for (int i = 0; i < 0xff; i++) {
+        sPacket.aData[i] = *pSrcByte++;
+      }
 
-        D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(0x106, 0, (char*)&sPacket);
-        gnD2GSBytesSentTotal += 0x106;
-        gnD2GSPacketsSentTotal++;
-        if (bAnimate) {
-          LOADING_AnimateProgressBar(nChunkIndex, nTotalChunks);
-        }
-
-        nChunkIndex++;
-      } while ((int)nChunkIndex < nTotalChunks);
+      D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(0x106, 0, (char*)&sPacket);
+      gnD2GSBytesSentTotal += 0x106;
+      gnD2GSPacketsSentTotal++;
+      if (bAnimate) {
+        LOADING_AnimateProgressBar(nChunkIndex, nTotalChunks);
+      }
     }
 
-    nBytesCopied = (int)nFileSize % 0xff;
-    int nTailBytes = 0;
+    const int nTailBytes = (int)nFileSize - nTotalChunks * 0xff;
     sPacket.nId = 'l';
     sPacket.nTotalSize = nFileSize;
-    sPacket.nChunkSize = (uint8_t)nBytesCopied;
-    if (nBytesCopied > 0) {
-      do {
-        sPacket.aData[nTailBytes] = *pSrcByte;
-        nTailBytes++;
-        pSrcByte++;
-      } while (nTailBytes < nBytesCopied);
+    sPacket.nChunkSize = (uint8_t)nTailBytes;
+    for (int i = 0; i < nTailBytes; i++) {
+      sPacket.aData[i] = *pSrcByte++;
     }
 
-    D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(nBytesCopied + 7U, 0, (char*)&sPacket);
-    gnD2GSBytesSentTotal += nBytesCopied + 7U;
+    const int nPacketSize = nTailBytes + 7;
+    D2Net::SRC::Client::NET_D2GS_CLIENT_SendPacketAfterChecks(nPacketSize, 0, (char*)&sPacket);
+    gnD2GSBytesSentTotal += nPacketSize;
     gnD2GSPacketsSentTotal++;
     D2_FREE_AT(pReadPtr, ".\\GAME\\Msg.cpp", 0x262);
     if (!nTotalChunks) {
       gnLoadingProgressRatio = nTotalChunks;
-      return;
+    } else {
+      gnLoadingProgressRatio = (nTotalChunks << 8) / nTotalChunks;
     }
-
-    gnLoadingProgressRatio = (nTotalChunks << 8) / nTotalChunks;
-    return;
 }
 
 // Client-side outbound D2GS packet sender. Asserts size < 0x200, copies up to 512 bytes to a stack buffer and forwards via NET_D2GS_CLIENT_SendPacketAfterChecks. Performs a duplicate-suppression throttle keyed on the packet opcode (*pBytes): movement-ish opcodes 5-0x11 are dropped if identical to the last sent packet within 0x32ms; other opcodes within 0xC8ms; opcode 0x3a always sends. On send, caches the packet in gpLastSentPacketBuffer + gdwLastPacketSendTick and bumps gnPacketSendCount_0x69 / network sync flag. Inputs: pBytes (raw packet), nSize (length).

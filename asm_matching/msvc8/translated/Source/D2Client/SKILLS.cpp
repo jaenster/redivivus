@@ -605,6 +605,36 @@ static void __stdcall SKILLSCLT_CltCreateMissileAtTarget(uint32_t dwSeed, uint32
     } while (nSpreadTableOffset < 0x100);
 }
 
+static __forceinline int SKILLSCLT_GetUnitXInline(D2UnitStrc* pUnit) {
+    int nX;
+    switch ((int)UnitGetType(pUnit)) {
+      case UNIT_OBJECT:
+      case UNIT_ITEM:
+      case UNIT_WARP:
+        nX = pUnit->pPath.pStaticPath->nPosX;
+        break;
+      default:
+        nX = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
+        break;
+    }
+    return nX;
+}
+
+static __forceinline int SKILLSCLT_GetUnitYInline(D2UnitStrc* pUnit) {
+    int nY;
+    switch ((int)UnitGetType(pUnit)) {
+      case UNIT_OBJECT:
+      case UNIT_ITEM:
+      case UNIT_WARP:
+        nY = pUnit->pPath.pStaticPath->nPosY;
+        break;
+      default:
+        nY = pUnit->pPath.pDynamicPath ? D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
+        break;
+    }
+    return nY;
+}
+
 // Builds a serpentine (weaving) pre-computed path for a missile unit, used by skills like Guided Arrow. Caps the path at 0x4D frames, sets path type 10, then for each frame advances the direction by a randomly-seeded amplitude and sign (flipping every gapSkillDamageDescFuncTable[0x89] frames), samples gnSkillSynergiesTableIndex/Offset for X/Y deltas, and writes each resulting (nX, nY) into the missile's path-point array via GetPathPoint.
 // 1.14d mac: 000874e7
 void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nInitSeed) {
@@ -621,7 +651,6 @@ void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nI
     int32_t nCurY;
     int32_t nCurX;
     D2SeedStrc sSeedNext;
-    uint64_t ullSeedTemp;
     if (!pUnit) {
       return;
     }
@@ -639,32 +668,29 @@ void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nI
     D2Common::PATH::DynamicPath::PATH_SetPathType(pDynamicPath, 10);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pDynamicPath, (uint8_t)nTotalFrames);
     D2Common::PATH::DynamicPath::GetPathPoint(pDynamicPath, &pPathPoints);
-    eD2UnitType eUnitType = UnitGetType(pUnit);
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nCurX = pUnit->pPath.pStaticPath->nPosX;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nCurX = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nCurX = 0;
-    }
-
-    eUnitType = UnitGetType(pUnit);
-    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-      nCurY = pUnit->pPath.pStaticPath->nPosY;
-    } else if (pUnit->pPath.pDynamicPath) {
-      nCurY = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-    } else {
-      nCurY = 0;
-    }
+    // codegen-chosen: the position read through forced-inline helpers that return it
+    nCurX = SKILLSCLT_GetUnitXInline(pUnit);
+    nCurY = SKILLSCLT_GetUnitYInline(pUnit);
 
     uint32_t nSP1Y = D2Common::PATH::DynamicPath::GetYSP1(pUnit->pPath.pDynamicPath);
-    uint32_t nCurDir = D2Common::Units::GetDirectionToCoords(pUnit, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), nSP1Y);
-    nCurDir &= 0xff;
-    ullSeedTemp = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-    nSerpentineSign = ullSeedTemp & 1 ? 0x1 : -0x1;
-    sSeedNext = D2_SEED_NEXT_VAL(ullSeedTemp);
-    *pSeed = sSeedNext;
-    nSerpentineAmp = sSeedNext.nSeedLow % 3 + gnSkillDescLayoutPos_0072d990;
+    int nCurDir = (uint8_t)D2Common::Units::GetDirectionToCoords(pUnit, D2Common::PATH::DynamicPath::GetXSP1(pUnit->pPath.pDynamicPath), nSP1Y);
+    // codegen-chosen: both opening rolls go through a seed copy, each on its own 64-bit temporary; the turn base read through volatile
+    {
+      const uint64_t ullRoll = pSeed->nSeedHigh + 0x6ac690c5LL * pSeed->nSeedLow;
+      sSeedNext.nSeedLow = (uint32_t)ullRoll;
+      sSeedNext.nSeedHigh = (uint32_t)(ullRoll >> 32);
+      nSerpentineSign = ((uint32_t)ullRoll & 1) ? 1 : -1;
+    }
+    uint32_t nRoll;
+    {
+      const uint64_t ullRoll = sSeedNext.nSeedHigh + 0x6ac690c5LL * sSeedNext.nSeedLow;
+      sSeedNext.nSeedLow = (uint32_t)ullRoll;
+      sSeedNext.nSeedHigh = (uint32_t)(ullRoll >> 32);
+      nRoll = (uint32_t)ullRoll;
+    }
+    pSeed->nSeedHigh = sSeedNext.nSeedHigh;
+    pSeed->nSeedLow = sSeedNext.nSeedLow;
+    nSerpentineAmp = nRoll % 3 + *(volatile int32_t*)&gnSkillDescLayoutPos_0072d990;
     for (nPathFrameIdx = 0; nPathFrameIdx < nTotalFrames; nPathFrameIdx++) {
       uint8_t byDirIndex;
       nCurDir += nSerpentineAmp * nSerpentineSign;
@@ -675,9 +701,7 @@ void __fastcall SKILLSCLT_SetMissilePathExtended(D2UnitStrc * pUnit, intptr_t nI
       pPathPoints[nPathFrameIdx].nY = (uint16_t)nCurY;
       if (!(nPathFrameIdx % gnSkillDescLayoutPos_0072d98c)) {
         nSerpentineSign = -nSerpentineSign;
-        sSeedNext = D2_SEED_NEXT(*pSeed);
-        *pSeed = sSeedNext;
-        nSerpentineAmp = sSeedNext.nSeedLow % 3 + gnSkillDescLayoutPos_0072d990;
+        nSerpentineAmp = D2_SeedRoll(pSeed) % 3 + *(volatile int32_t*)&gnSkillDescLayoutPos_0072d990;
       }
     }
 

@@ -1765,30 +1765,17 @@ static void __stdcall CLIENT_MonsterThinkBehavior(D2UnitStrc * pUnit, D2UnitStrc
 }
 
 static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDistance, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
-    // Frame slots -12..-4 are ONE object: &nClosestDist is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      int32_t nClosestDist;
-      D2UnitStrc* pCorpsePoint;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 8, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t nResult;
-    int32_t* pnAiDelay;
     if (!pUnit) {
       return;
     }
 
-    eD2MonsterAnimMode nTargetState = pUnit->eAnimMode.eMonsterMode;
-    if (!(nTargetState != eD2MonsterAnimMode_ns::Dead && nTargetState != Death)) {
+    const eD2MonsterAnimMode nTargetState = pUnit->eAnimMode.eMonsterMode;
+    if (nTargetState == eD2MonsterAnimMode_ns::Dead || nTargetState == Death) {
       return;
     }
-    if (nTargetDistance < 2) {
-      nResult = CLIENT_CheckIfUnitPositionsMatch(pUnit, pTarget);
-      if (nResult) {
-        CLIENT_SendMonsterAttackMessage(pUnit);
-        return;
-      }
+    if (nTargetDistance < 2 && CLIENT_CheckIfUnitPositionsMatch(pUnit, pTarget)) {
+      CLIENT_SendMonsterAttackMessage(pUnit);
+      return;
     }
     if (nTargetState != eD2MonsterAnimMode_ns::Neutral) {
       return;
@@ -1798,13 +1785,16 @@ static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDist
       return;
     }
 
-    __frame0.pCorpsePoint = 0;
+    D2UnitStrc* pCorpse = nullptr;
+    int32_t nClosestDist = 0;
     if (nTargetDistance > 7) {
-      __frame0.nClosestDist = 0;
-      CLIENT_ForEachUnitInAdjacentRooms(pUnit, &__frame0.pCorpsePoint, &__frame0.nClosestDist, (fnRoomUnitScanCallback)CLIENT_FindNearbyCorpseCallback);
+      CLIENT_ForEachUnitInAdjacentRooms(pUnit, &pCorpse, &nClosestDist, (fnRoomUnitScanCallback)CLIENT_FindNearbyCorpseCallback);
     }
 
+    // codegen-chosen: the seed address taken ahead of the AI data; the busy arm shared through a goto
+    D2SeedStrc* pSeed = &pUnit->sSeed;
     int* pnAiData = UNIT::Monster::MONSTER_GetAiDataPtr(pUnit);
+    int32_t* pnAiDelay;
     if (!pnAiData) {
       pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
       if (pnAiDelay) {
@@ -1814,10 +1804,25 @@ static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDist
       CLIENT_SendMonsterWanderMessage(pUnit);
       return;
     }
-    if (!__frame0.pCorpsePoint || nTargetDistance <= 7) {
-      if (!*pnAiData) {
-        nResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-        if ((int)nResult < 0x4b) {
+
+    int bDone = 0;
+    if (!pCorpse || nTargetDistance <= 7) {
+      if (*pnAiData) {
+      busy:
+        if ((int)D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100) < 0x14) {
+          *pnAiData = 0;
+        }
+
+        pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
+        if (pnAiDelay) {
+          *pnAiDelay = 0x20;
+        }
+
+        CLIENT_SendMonsterWanderMessage(pUnit);
+        bDone = 1;
+      } else {
+        const int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(pSeed, 100);
+        if (nRoll < 0x4b) {
           pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
           if (pnAiDelay) {
             *pnAiDelay = 0x1e;
@@ -1830,24 +1835,16 @@ static void __stdcall CLIENT_MonsterAi_CorpseSeekerBehavior(uint32_t nTargetDist
         CLIENT_SendMonsterMoveToRandomNearbyPosMessage(5, 1, 0, pUnit);
         return;
       }
-    } else if (!*pnAiData) {
-      CLIENT_SendMonsterMoveToUnitMessage(0, 6, pUnit, __frame0.pCorpsePoint);
+    }
+
+    if (!bDone) {
+      if (*pnAiData) {
+        goto busy;
+      }
+
+      CLIENT_SendMonsterMoveToUnitMessage(0, 6, pUnit, pCorpse);
       *pnAiData = 1;
-      return;
     }
-
-    nResult = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 100);
-    if ((int)nResult < 0x14) {
-      *pnAiData = 0;
-    }
-
-    pnAiDelay = UNIT::Monster::GetMonsterAi(pUnit);
-    if (pnAiDelay) {
-      *pnAiDelay = 0x20;
-    }
-
-    CLIENT_SendMonsterWanderMessage(pUnit);
-    return;
 }
 
 static void __stdcall CLIENT_MonsterAi_BasicChaseBehavior(uint32_t nTargetDistance, D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
