@@ -654,6 +654,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00417e30	00417e50	Storm::Source::SFile::SFILE_CompareFileRecord3	Source/Storm/Source/SFile	sourcemap	14	14	0	1.000	MATCH		32	0
 00417e50	00417e82	Storm::Source::SFile::LINKEDLIST_UnlinkSelf_Unref_00417e50	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH		50	0
 00417e90	00417ed2	Storm::Source::SFile::TSList_UnlinkNode_00417e90	Source/Storm/Source/SFile	sourcemap	27	27	0	1.000	MATCH		66	0
+00417ee0	00417f0e	Storm::Source::SFile::Unreferenced_00417ee0	Source/Storm/Source/SFile	name	20	19	0	0.513	OUR-1		19	22
 00417f10	0041813c	Storm::Source::SFile::SFILE_GetFileBlockEntry	Source/Storm/Source/SFile	sourcemap	177	177	0	1.000	MATCH	4 refs unverified	556	0
 00418140	004181e9	Storm::Source::SFile::SFileDdaGetPos	Source/Storm/Source/SFile	sourcemap	62	62	0	1.000	MATCH	3 refs unverified	169	0
 004181f0	004182cf	Storm::Source::SFile::SFileDdaGetVolume	Source/Storm/Source/SFile	sourcemap	79	79	0	1.000	MATCH	5 refs unverified	223	0
@@ -1845,6 +1846,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00446cf0	00446cf6	D2Multi::ComCallback::COMCALLBACK_GetCurrentChannelName	Source/D2Multi/Src/ComCallback	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00446d00	00446d13	D2Multi::ComCallback::COMCALLBACK_StoreBannerText	Source/D2Multi/Src/ComCallback	exact	6	6	0	1.000	MATCH	1 refs unverified	19	0
 00446d20	00446d28	D2Multi::ComCallback::COMCALLBACK_ReturnTrue	Source/D2Multi/Src/ComCallback	sourcemap	2	2	0	1.000	MATCH		8	0
+00446d30	00446d5e	D2Multi::ComCallback::COMCALLBACK_GetUserSortRank	Source/D2Multi/Src/ComCallback	sourcemap	17	17	0	1.000	MATCH		46	0
 00446d60	00446d8e	D2Multi::ComCallback::COMCALLBACK_IsMaleClass	Source/D2Multi/Src/ComCallback	exact	8	8	0	1.000	MATCH		28	0
 00446d90	004471a2	D2Multi::ComCallback::COMCALLBACK_CreateChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	319	319	0	0.997	MATCH	1 refs unverified	1021	0
 004471b0	0044738e	D2Multi::ComCallback::COMCALLBACK_FormatChannelUserData	Source/D2Multi/Src/ComCallback	sourcemap	149	149	0	1.000	MATCH	1 refs unverified	478	0
@@ -2463,6 +2465,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004577e0	004577e6	D2Client::UI::Automap::AUTOMAP_GetPartyNames	Source/D2Client/UI/Automap	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 004577f0	0045780f	D2Client::UI::Automap::AUTOMAP_SetPartyNames	Source/D2Client/UI/Automap	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	31	0
 00457810	00457821	D2Client::UI::Automap::AUTOMAP_SubtractScroll	Source/D2Client/UI/Automap	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
+00457830	0045785c	D2Client::UI::Automap::Unreferenced_00457830	Source/D2Client/UI/Automap	name	18	18	0	0.944	MATCH	3 refs unverified	44	0
 00457860	004578a1	D2Client::UI::Automap::AUTOMAP_RotateCellRight	Source/D2Client/UI/Automap	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	65	0
 004578b0	004578f1	D2Client::UI::Automap::AUTOMAP_RotateCellLeft	Source/D2Client/UI/Automap	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	65	0
 00457900	004579d3	D2Client::UI::Automap::AUTOMAP_RebalanceTreeRight	Source/D2Client/UI/Automap	sourcemap	76	76	0	0.987	MATCH	1 refs unverified	211	0
@@ -4111,6 +4114,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0049dc40	0049ded1	D2Client::UI::Text::TEXT_DrawChatMessages	Source/D2Client/UI/Text	sourcemap	197	197	0	1.000	MATCH	7 refs unverified	650	0
 0049dee0	0049e06e	D2Client::UI::Text::TEXT_DrawPartyMessages	Source/D2Client/UI/Text	sourcemap	126	126	0	1.000	MATCH	8 refs unverified	398	0
 0049e070	0049e245	D2Client::UI::Text::TEXT_FindNonOverlappingRect	Source/D2Client/UI/Text	sourcemap	153	153	0	1.000	MATCH	13 refs unverified	450	0
+0049e250	0049e273	D2Client::UI::Text::Unreferenced_0049e250	Source/D2Client/UI/Text	name	15	17	0	0.750	OUR+2		29	4
 0049e280	0049e300	D2Client::UI::Text::TEXT_ConvertCharToWideWithLanguage	Source/D2Client/UI/Text	sourcemap	52	52	0	1.000	MATCH		128	0
 0049e300	0049e332	D2Client::UI::Text::TEXT_FreeStaticTextBox	Source/D2Client/UI/Text	sourcemap	15	15	0	1.000	MATCH	2 refs unverified	50	0
 0049e340	0049e387	D2Client::UI::Text::TEXT_DrawAllMessageLog	Source/D2Client/UI/Text	sourcemap	31	31	0	1.000	MATCH	2 refs unverified	68	0
@@ -11903,6 +11907,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060fc40	0060fd4a	IgnoreList::CheckAccountNameIgnored	Source/D2Common/Chat/Ignorelist	sourcemap	95	95	0	1.000	MATCH	1 refs unverified	266	0
 0060fd50	0060fd8b	D2Common::Chat::Ignorelist::IgnoreList::CheckCharNameIgnored	Source/D2Common/Chat/Ignorelist	sourcemap	30	30	0	1.000	MATCH		59	0
 0060fd90	0060fe22	TSHashTable<>::~TSHashTable<>	Source/D2Common/Chat/Ignorelist	sourcemap	49	49	0	1.000	MATCH	2 refs unverified	146	0
+0060fe30	0060fe39	Unreferenced_0060fe30	Source/D2Common/Chat/Ignorelist	name	3	3	0	1.000	MATCH		9	0
+0060fe40	0060fe49	Unreferenced_0060fe40	Source/D2Common/Chat/Ignorelist	name	3	3	0	1.000	MATCH		9	0
 0060fe50	0060fe64	TSHashObject<>::Constructor	Source/D2Common/Chat/Ignorelist	sourcemap	8	8	0	1.000	MATCH		20	0
 0060fe70	0060fe84	D2Common::Chat::Ignorelist::StringEntryNode::Constructor	Source/D2Common/Chat/Ignorelist/StringEntryNode	sourcemap	8	8	0	1.000	MATCH		20	0
 0060fe90	0060fee5	TSExplicitList<>::NewNode	Source/D2Common/Chat/Ignorelist	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	85	0
@@ -14919,7 +14925,16 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006b11a0	006b120e	Storm::_3rdparty::PKWARE::implode::lmemset	Source/Storm/3rdparty/PKWARE/implode	sourcemap	48	45	0	0.172	OUR-3		12	2
 006b1210	006b128b	Storm::_3rdparty::PKWARE::implode::FlushBuf	Source/Storm/3rdparty/PKWARE/implode	sourcemap	38	41	0	0.304	OUR+3		23	54
 006b1290	006b1343	Storm::_3rdparty::PKWARE::implode::SortBuffer	Source/Storm/3rdparty/PKWARE/implode	sourcemap	62	73	0	0.119	OUR+11		9	44
+006b1a00	006b1a09	Define_the_symbol__ATL_MIXED::Thank_you::Thank_you	Source/D2Direct3D/Renderer/Direct3D	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
+006b1a10	006b1a11	Define_the_symbol__ATL_MIXED::Thank_you::one	Source/D2Direct3D/Renderer/Direct3D	sourcemap	1	1	0	1.000	MATCH		1	0
+006b1a20	006b1a2e	ATL::CAtlException::CAtlException	Source/D2Direct3D/Renderer/Direct3D	sourcemap	7	7	0	1.000	MATCH		14	0
 006b1a30	006b1a48	ATL::AtlThrowImpl	Source/D2Direct3D/Renderer/Direct3D	exact	9	9	0	1.000	MATCH	1 refs unverified	24	0
+006b1a50	006b1a59	ATL::CRegKey::CRegKey	Source/D2Direct3D/Renderer/Direct3D	sourcemap	3	3	0	1.000	MATCH		9	0
+006b1a60	006b1a63	ATL::CRegKey::operator?B	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH		3	0
+006b1a70	006b1a8a	ATL::CRegKey::Close	Source/D2Direct3D/Renderer/Direct3D	exact	11	11	0	1.000	MATCH		26	0
+006b1a90	006b1af5	ATL::CRegKey::Create	Source/D2Direct3D/Renderer/Direct3D	exact	43	43	0	1.000	MATCH		101	0
+006b1b00	006b1b1e	ATL::CRegKey::SetDWORDValue	Source/D2Direct3D/Renderer/Direct3D	exact	14	14	0	1.000	MATCH		30	0
+006b1b20	006b1b5d	ATL::CRegKey::SetStringValue	Source/D2Direct3D/Renderer/Direct3D	exact	27	27	0	1.000	MATCH		61	0
 006b1b60	006b1bc0	D2Direct3D::Renderer::D3D_EnumTextureFormatsCallback	Source/D2Direct3D/Renderer/Direct3D	sourcemap	29	29	0	0.966	MATCH	7 refs unverified	96	0
 006b1bc0	006b1bfc	D2Direct3D::Renderer::ClearCaches	Source/D2Direct3D/Renderer/Direct3D	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	60	0
 006b1c00	006b1c06	D2Direct3D::Renderer::CheckCutScene	Source/D2Direct3D/Renderer/Direct3D	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0

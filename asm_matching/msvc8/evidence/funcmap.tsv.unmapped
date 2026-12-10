@@ -248,6 +248,7 @@ Source/D2Client/UI/Automap	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/Automap	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Client/UI/Automap	D2Client::UI::Automap::Unreferenced_00457450	4 insns
 Source/D2Client/UI/Automap	D2Client::UI::Automap::FlagBit_D2UnitStrc_eUnitFlags_21	7 insns
+Source/D2Client/UI/Automap	D2Client::UI::Automap::AUTOMAP_GetScrollY	2 insns
 Source/D2Client/UI/Automap	D2Client::UI::Automap::AUTOMAP_GetCurrentLayerForDebug	2 insns
 Source/D2Client/UI/Button/ButtonImplementation	UIWidgetBase::`scalar deleting dtor`	14 insns
 Source/D2Client/UI/Button/ButtonWrapper	D2Client::UI::Button::ButtonWrapper::?2??Destructor::EhState0::EhState0	8 insns
@@ -661,7 +662,6 @@ Source/D2Common/Units/Units	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Common/Units/Units	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Common/Units/Units	D2Common::Units::GetPlayerDataInline	8 insns
 Source/D2Common/Units/Units	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
-Source/D2Direct3D/Renderer/Direct3D	ATL::CAtlException::CAtlException	7 insns
 Source/D2Direct3D/Src/d3dFloorCache	D2Direct3D::d3dFloorCache::D3DFLOOR_AllocateNodeInline	39 insns
 Source/D2Direct3D/Src/d3dSubtileCache	D2Direct3D::d3dSubtileCache::D3DSUBTILE_AllocateNodeInline	39 insns
 Source/D2Game/Ai/AiGeneral	D2Common::Units::GetTypeInline	6 insns
@@ -1240,7 +1240,6 @@ Source/D2Multi/Src/ChatDlg	D2Multi::ChatDlg::CHATDLG_PrintChatText	8 insns
 Source/D2Multi/Src/ChatDlg	D2Multi::OOGUtilities::OOGUTIL_IsChannelListDoubleClick	13 insns
 Source/D2Multi/Src/ChatDlg	D2Multi::ChatDlg::OOGUTIL_FindReplyMessage	46 insns
 Source/D2Multi/Src/ChatDlg	U_FILETIME::$d2_bits_as::operator?	3 insns
-Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetUserSortRank	16 insns
 Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetAccountName	10 insns
 Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetStatusRank	17 insns
 Source/D2Multi/Src/ComCallback	D2Multi::ComCallback::COMCALLBACK_GetTitleTier	28 insns
