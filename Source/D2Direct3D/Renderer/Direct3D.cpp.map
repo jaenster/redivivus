@@ -34,6 +34,21 @@
       "usedTypes": []
     },
     {
+      "name": "CAtlException",
+      "address": "006b1a20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b1a20"
+        }
+      ],
+      "namespace": "ATL::CAtlException",
+      "calledFunctions": [
+        "CAtlException"
+      ],
+      "usedTypes": []
+    },
+    {
       "name": "D3D_EnumTextureFormatsCallback",
       "address": "006b1b60",
       "lines": [

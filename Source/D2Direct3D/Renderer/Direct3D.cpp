@@ -69,6 +69,7 @@ public:
 
 } // namespace ATL
 
+static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
 #endif
 
 #ifndef D2_FREE_AT
