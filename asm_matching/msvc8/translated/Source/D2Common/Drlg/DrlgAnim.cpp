@@ -146,7 +146,9 @@ void __fastcall AnimateTiles(D2RoomExStrc * pRoomEx) {
 // Builds the animated-tile frame chains for a generated room. Scans the room's tile-entry array (stride 0x30 (0xc dwords)) for tiles flagged animated (TILEPROJECT_GetTileCount bit 0x100), looks up all project tile variants into a 40-entry result buffer, allocates a D2DrlgAnimTileGridStrc from the DRLG memory pool plus a per-frame ppTileData array, and creates floor/shadow/wall tile data for each animation frame (selecting CreateFloor/Shadow/WallTileData by entry type), tagging each with flag 8. Links the new anim-tile grid onto the room's pRoomTiles->pAnimTiles list. Halts on frame-count inconsistencies. Stack-guarded.
 // @sourcefile .\DRLG\DrlgAnim.cpp
 // 1.14d mac: 0014da2a
-void __fastcall DRLGANIM_AllocAnimatedTiles(D2DrlgGridStrc * pGrids, D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgTileDataStrc * pTiles, int nTileCount) {
+// codegen-chosen: file-local and not inlined, parameters ordered room first, so VC8 picks the
+// original's registers (grids in ecx, room in edx); the last parameter is unused.
+static __declspec(noinline) void __fastcall DRLGANIM_AllocAnimatedTiles(D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgTileDataStrc * pTiles, int nTileCount, D2DrlgGridStrc * pGrids, int nUnused) {
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     if (!pTiles) {
       return;
@@ -238,9 +240,9 @@ void __fastcall DRLGANIM_AllocAnimatedTiles(D2DrlgGridStrc * pGrids, D2RoomExStr
 // 1.14d mac: 0014d9b9
 void __fastcall DRLGROOMTILE_AllocAnimTiles(D2RoomExStrc * pRoomEx, int nFrameStep, D2DrlgGridStrc * pWallGrids, int nUnused1, D2DrlgGridStrc * pFloorGrids, int nUnused2, D2DrlgGridStrc * pRoofGrids) {
     D2DrlgTileGridStrc* pTileGrid = pRoomEx->pRoomTiles;
-    DRLGANIM_AllocAnimatedTiles(pWallGrids, pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pWallTiles, pTileGrid->nWalls);
-    DRLGANIM_AllocAnimatedTiles(pFloorGrids, pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pFloorTiles, pTileGrid->nFloors);
-    DRLGANIM_AllocAnimatedTiles(pRoofGrids, pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pRoofTiles, pTileGrid->nShadows);
+    DRLGANIM_AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pWallTiles, pTileGrid->nWalls, pWallGrids, nUnused1);
+    DRLGANIM_AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pFloorTiles, pTileGrid->nFloors, pFloorGrids, nUnused2);
+    DRLGANIM_AllocAnimatedTiles(pRoomEx, nFrameStep, pTileGrid->sRoomTiles.pRoofTiles, pTileGrid->nShadows, pRoofGrids, 1);
 }
 
 int __fastcall DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0(int nAnimIndex) {

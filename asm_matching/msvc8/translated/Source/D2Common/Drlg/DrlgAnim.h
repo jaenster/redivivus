@@ -39,9 +39,9 @@ namespace D2Common { namespace Drlg { namespace DrlgAnim {
 // Scans every cell in the room's grid, looks up the tile in all tile projects, and for any tile whose library flags include bit 0x100 (animated) adds (matchCount-1) to the floor, wall, or roof animated tile counters in pRoomTiles and sets the animated-room flag 0x8000000 on pRoomEx.
 void __fastcall DRLGROOMTILE_CountAnimTilesFromGrid(struct D2RoomExStrc * pRoomEx, struct D2DrlgGridStrc * pGrid, struct D2DrlgGridStrc * pOrientGrid, int32_t pUnused, int nKillEdgeX, int nKillEdgeY);
 void __fastcall AnimateTiles(struct D2RoomExStrc * pRoomEx);
-// Builds the animated-tile frame chains for a generated room. Scans the room's tile-entry array (stride 0x30 (0xc dwords)) for tiles flagged animated (TILEPROJECT_GetTileCount bit 0x100), looks up all project tile variants into a 40-entry result buffer, allocates a D2DrlgAnimTileGridStrc from the DRLG memory pool plus a per-frame ppTileData array, and creates floor/shadow/wall tile data for each animation frame (selecting CreateFloor/Shadow/WallTileData by entry type), tagging each with flag 8. Links the new anim-tile grid onto the room's pRoomTiles->pAnimTiles list. Halts on frame-count inconsistencies. Stack-guarded.
-// @sourcefile .\DRLG\DrlgAnim.cpp
-void __fastcall DRLGANIM_AllocAnimatedTiles(struct D2DrlgGridStrc * pGrids, struct D2RoomExStrc * pRoomEx, int nFrameStep, struct D2DrlgTileDataStrc * pTiles, int nTileCount);
+// DRLGANIM_AllocAnimatedTiles is file-local to DrlgAnim.cpp (VC8 picks its registers). This forward
+// declaration stands in its place so the declaration count, and with it VC8's symbol phase, stays put.
+struct D2DrlgAnimTilesPhaseMarker;
 // Wrapper calling DRLGANIM_AllocAnimatedTiles for wall/floor/shadow.
 void __fastcall DRLGROOMTILE_AllocAnimTiles(struct D2RoomExStrc * pRoomEx, int nFrameStep, struct D2DrlgGridStrc * pWallGrids, int nUnused1, struct D2DrlgGridStrc * pFloorGrids, int nUnused2, struct D2DrlgGridStrc * pRoofGrids);
 int __fastcall DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0(int nAnimIndex);

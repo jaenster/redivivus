@@ -169,9 +169,12 @@ static __inline int __stdcall MISSILETBLS_ValidateAndClampField(uint32_t eFieldT
     }
 
     if (nValue < nMinVal || nValue > nMaxVal) {
-      int nField = 0;
-      while (pFieldDescArray[nField].eType != FIELDTYPE_END && pFieldDescArray[nField].nOffset != nFieldOffset) {
-        nField++;
+      // codegen-chosen: the field search through a pointer copy, type test in the loop condition
+      D2BinFieldInputStrc* pFields = pFieldDescArray;
+      for (int nField = 0; pFields[nField].eType != FIELDTYPE_END; ++nField) {
+        if (pFields[nField].nOffset == nFieldOffset) {
+          break;
+        }
       }
 
       nValue = (nValue > nMinVal ? nValue : nMinVal) < nMaxVal ? (nValue > nMinVal ? nValue : nMinVal) : nMaxVal;
@@ -191,6 +194,9 @@ static __inline int __stdcall MISSILETBLS_ValidateAndClampField(uint32_t eFieldT
     }
     return nValue;
 }
+
+// codegen-chosen: one unused declaration sets VC8's symbol phase for the field table's register constants
+extern int gnMissileTblsSymbolPhase0;
 
 // Builds the 147-column field-descriptor table for Missiles.txt (boolean bit-flags packed at offset 4, client/server Do/Hit/Dmg function-pointer columns, param/calc columns wired through MissileCalcLinker, sub-missile and overlay name links, damage/elemental-damage-by-level rows, velocity/accel, graphics, and collision columns) and compiles it into sgtDataTable.pTxtMissiles via CompileTxt (row stride 0x1a4). Post-compile: clamps each row's CollideType into 0..8. Finally serializes the compiled missile code table to a bin file via TXT_SaveTableToBinFile ("misscode"). __fastcall, pMemory = data-table pool. Called once at data-table load.
 // @sourcefile .\DATATBLS\MissileTbls.cpp

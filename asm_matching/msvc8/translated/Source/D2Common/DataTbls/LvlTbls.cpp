@@ -860,22 +860,35 @@ void __fastcall TXT_AllocTxt_lvlsub(D2PoolManagerStrc * pMemory, int32_t nParam,
     }
 #endif
     sgpTxtLvlSub = pTxtRows;
-    for (int i = 0; i < nTxtLvlSubSize; i++) {
-      if (pTxtRows[i].Type > nMaxType) {
-        nMaxType = pTxtRows[i].Type;
-      }
-    }
-
-    if (nMaxType) {
-      size_t nAllocSize = (nMaxType + 1) * sizeof(int);
-      gpnLvlSubTypeToIndex = (int*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\LvlTbls.cpp", 0x3a6);
-      memset(gpnLvlSubTypeToIndex, 0, nAllocSize);
-      int nLastType = 0;
-      D2LvlSubTxt* pLvlSubTxt = sgpTxtLvlSub;
+    // codegen-chosen: the type scan under its own row-count test, and the type-start walk as a
+    // while loop with the new-type store written in two identical arms
+    if (nTxtLvlSubSize > 0) {
       for (int i = 0; i < nTxtLvlSubSize; i++) {
-        if (pLvlSubTxt[i].Type != nLastType) {
-          nLastType = pLvlSubTxt[i].Type;
-          gpnLvlSubTypeToIndex[nLastType] = i;
+        if (pTxtRows[i].Type > nMaxType) {
+          nMaxType = pTxtRows[i].Type;
+        }
+      }
+
+      if (nMaxType) {
+        int nAllocSize = (int)sizeof(int) * (nMaxType + 1);
+        gpnLvlSubTypeToIndex = (int*)D2_ALLOC_POOL_AT(nullptr, nAllocSize, ".\\DATATBLS\\LvlTbls.cpp", 0x3a6);
+        memset(gpnLvlSubTypeToIndex, 0, nAllocSize);
+        int nLastType = 0;
+        D2LvlSubTxt* pLvlSubTxt = sgpTxtLvlSub;
+        int i = 0;
+        while (i < nTxtLvlSubSize) {
+          if (pLvlSubTxt[i].Type != nLastType) {
+            if (pLvlSubTxt[i].Type > nLastType) {
+              nLastType = pLvlSubTxt[i].Type;
+              gpnLvlSubTypeToIndex[nLastType] = i;
+            } else {
+              nLastType = pLvlSubTxt[i].Type;
+              gpnLvlSubTypeToIndex[nLastType] = i;
+            }
+            ++i;
+            continue;
+          }
+          ++i;
         }
       }
     }
@@ -1676,6 +1689,14 @@ static int32_t LVLTBLS_GetAutomapTileId(char * szTileName) {
 
     return 0;
 }
+
+// codegen-chosen: six unused declarations set VC8's symbol phase for TXT_AllocTxt_automap's spill slots
+extern int gnLvlTblsSymbolPhase0;
+extern int gnLvlTblsSymbolPhase1;
+extern int gnLvlTblsSymbolPhase2;
+extern int gnLvlTblsSymbolPhase3;
+extern int gnLvlTblsSymbolPhase4;
+extern int gnLvlTblsSymbolPhase5;
 
 // Loads and compiles automap.txt into the runtime AutoMap level tables. Initializes the data-table seed, declares the column schema (LevelName, TileName, Style, Start/EndSequence, Cel1-4), and compiles it via CompileTxt. Allocates a 32-byte-per-row AutoMapLvlTbls array, then per row resolves the automap level id and tile id, copies style/sequence and cel fields, and counts the valid (non -1) cels (halts if a row has zero cels). Then resets the gpaAutoMapRelated index table to -1 and builds, per level type, the start index + count of contiguous same-type rows. Side effects: allocates server memory, fills global automap tables; unrecoverable-halt on bad rows. Server-side D2Common DataTbls (LvlTbls).
 // @sourcefile .\DATATBLS\LvlTbls.cpp
