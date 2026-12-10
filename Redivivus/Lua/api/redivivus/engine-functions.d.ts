@@ -13612,7 +13612,7 @@ export interface NS_D2Multi_ChatDlg<T extends Tier> {
     readonly "CHATDLG_FreePlayerNameList": EngineFunction<(this: void) => void>;
     readonly "CHATDLG_GetLadderFilterForTab": EngineFunction<(this: void, nLadderTab: number, nCurrentFilterMode: number) => number>;
     readonly "CHATDLG_HandleChatListClick": EngineFunction<(this: void, nStartRank: number, nRankCount: number, nEntryIndex: number, nFilterMode: number, nLadderData: P<T, "uint8_t"> | undefined) => void>;
-    readonly "CHATDLG_HandleNotifyCommand": EngineFunction<(this: void, szCommand: P<T, "char"> | undefined, szInput: P<T, "char"> | undefined) => number>;
+    readonly "CHATDLG_HandleNotifyCommand": EngineFunction<(this: void, szInput: P<T, "char"> | undefined, szCommand: P<T, "char"> | undefined) => number>;
     readonly "CHATDLG_HandleTabCompletion": EngineFunction<(this: void, nKeyCode: number, nSize: number, szText: P<T, "char"> | undefined) => number>;
     readonly "CHATDLG_InitializeCriticalSection": EngineFunction<(this: void) => void>;
     readonly "CHATDLG_InvokeCallbackIfSet": EngineFunction<(this: void, pControlMsg: P<T, "D2ControlMsg"> | undefined) => number>;
@@ -13678,7 +13678,7 @@ export interface NS_D2Multi_ChatDlg<T extends Tier> {
     readonly "OOGMENU_CreateGame": EngineFunction<(this: void, pMcpData: P<T, "mcp0x03data"> | undefined, szServerIp: P<T, "char"> | undefined) => number>;
     readonly "OOGMENU_JoinGame": EngineFunction<(this: void, nJoinId: number, szGameName: P<T, "char"> | undefined, szPassword: P<T, "char"> | undefined, szServerIp: P<T, "char"> | undefined) => number>;
     readonly "OOGUTIL_HandleChatCommands": EngineFunction<(this: void, szText: P<T, "char"> | undefined) => void>;
-    readonly "OOGUTIL_HandleReplyCommand": EngineFunction<(this: void, szText1: P<T, "char"> | undefined, szText2: P<T, "char"> | undefined) => number>;
+    readonly "OOGUTIL_HandleReplyCommand": EngineFunction<(this: void, szText: P<T, "char"> | undefined, szCommand: P<T, "char"> | undefined) => number>;
     readonly "OOGUTIL_SendChatMessage": EngineFunction<(this: void, szText: P<T, "char"> | undefined, bUseChannelPrefix: number) => number>;
     readonly "SafeDefaultChannel": EngineFunction<(this: void, pszChannel: P<T, "char"> | undefined) => void>;
     readonly "StaticInit_6ca960": EngineFunction<(this: void) => void>;
