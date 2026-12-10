@@ -1289,48 +1289,29 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr
 }; D2_STATIC_GUARD(gapMonUniqueModDispatchTable, "D2Client::UNIT::Monster::MONUNIQUE_DispatchModifierByIndex::gapMonUniqueModDispatchTable");
 
-    uint32_t bIsChampion;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
-      return;
-    }
-
-    D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
-    if (!pMonData) {
-      return;
-    }
-
-    uint8_t* pUModList = pMonData->MonUModList;
+    // codegen-chosen: the mod list and the champion flag come from forced-inline accessors that each test the unit afresh
+    D2UnitDataMonsterStrc* pMonData = UNIT::MonUnique::MONUNIQUE_GetMonsterDataOfType(pUnit);
+    uint8_t* pUModList = pMonData ? pMonData->MonUModList : nullptr;
     if (!pUModList) {
       return;
     }
-    if (false || !pMonData) {
-      bIsChampion = 0;
-    } else {
-      bIsChampion = (uint8_t)((uint8_t)pMonData->eMonsterType >> 3) & 1;
-    }
 
-    int i = 0;
+    const uint32_t bIsChampion = UNIT::MonUnique::MONUNIQUE_TestMonTypeFlag(pUnit, 8);
     if (nIndex != 4) {
-      do {
-        fnMonUniqueModCallback pfnHandler = gapMonUniqueModDispatchTable[nIndex + (uint32_t)pUModList[i] * 5];
+      for (int i = 0; i < 9; i++) {
+        fnMonUniqueModCallback pfnHandler = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + nIndex];
         if (pfnHandler) {
           (*pfnHandler)(pUnit, (uint32_t)pUModList[i], bIsChampion);
         }
-
-        i++;
-      } while (i < 9);
-
-      return;
-    }
-
-    do {
-      fnMonUniqueModCallback pfnHandler2 = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + 4];
-      if (pfnHandler2) {
-        (*pfnHandler2)(pUnit2, (uint32_t)pUModList[i], bIsChampion);
       }
-
-      i++;
-    } while (i < 9);
+    } else {
+      for (int i = 0; i < 9; i++) {
+        fnMonUniqueModCallback pfnHandler2 = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + nIndex];
+        if (pfnHandler2) {
+          (*pfnHandler2)(pUnit2, (uint32_t)pUModList[i], bIsChampion);
+        }
+      }
+    }
 }
 
 // 1.14d mac: 0011d489
