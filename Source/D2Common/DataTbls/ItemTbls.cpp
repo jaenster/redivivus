@@ -1876,8 +1876,14 @@ void __fastcall TXT_AllocTxt_runes(D2PoolManagerStrc * pMemory) {
 
       nTxtRunesSize.pTable = (D2RunesTxt*)DataTbls::CompileTxt(pMemory, "runes", aFieldDefs, &nTxtRunesSize.nSize, 0x120);
       pStringOut = 0;
-      for (; nRuneIdx < nTxtRunesSize.nSize; nRuneIdx++) {
-        nTxtRunesSize.pTable[nRuneIdx].wStringId = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)&nTxtRunesSize.pTable[nRuneIdx].name[0], &pStringOut);
+      // codegen-chosen: walk the table by byte offset (table + offset, as the original adds them)
+      if (nRuneIdx < nTxtRunesSize.nSize) {
+        pMemory = 0;
+        do {
+          ((D2RunesTxt*)((char*)nTxtRunesSize.pTable + (intptr_t)pMemory))->wStringId = D2Lang::StrTable::strtable::STRTABLE_LookupString((uint8_t*)((D2RunesTxt*)((char*)nTxtRunesSize.pTable + (intptr_t)pMemory))->name, &pStringOut);
+          pMemory = (D2PoolManagerStrc*)((char*)pMemory + sizeof(D2RunesTxt));
+          nRuneIdx++;
+        } while (nRuneIdx < nTxtRunesSize.nSize);
       }
 
       return;
