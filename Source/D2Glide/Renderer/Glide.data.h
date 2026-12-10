@@ -134,7 +134,6 @@ extern uint32_t gaGlideDebugFontTexStartAddrs[96];
 // Advance widths filled by GetCharWidthA for 0x20..0x7f
 extern int gaGlideDebugFontCharWidths[96];
 extern void * gpGlideDebugFontTexture;
-extern uint32_t gnGlideDebugFontTMU;
 extern uint8_t * * gpnLightmapRowPointers;
 // @data gapGlideGroundStripVertexPtrs
 // @wasnamed gapGlideTileVertexPtrs
