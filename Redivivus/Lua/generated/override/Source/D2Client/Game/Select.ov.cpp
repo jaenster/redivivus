@@ -34,7 +34,7 @@ D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_GetConstant13_Y", ::D2Client::GAME::
 D2LUA_OV_CHECK("D2Client.GAME.Select.SetSelectedUnit_I", ::D2Client::GAME::Select::d2lua_ov_SetSelectedUnit_I, "vw");
 D2LUA_OV_CHECK("D2Client.GAME.Select.ClearSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_ClearSelectedUnit, "v");
 D2LUA_OV_CHECK("D2Client.GAME.Select.SetCanBeSelectedToFalse", ::D2Client::GAME::Select::d2lua_ov_SetCanBeSelectedToFalse, "v");
-D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_SELECT_IsWarpDoubleClicked, "nnwnnnpw");
+D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_SELECT_IsWarpDoubleClicked, "nnwnnnwp");
 D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_ScreenToWorldCoords", ::D2Client::GAME::Select::d2lua_ov_SELECT_ScreenToWorldCoords, "vpp");
 D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_HandleMouseInput", ::D2Client::GAME::Select::d2lua_ov_SELECT_HandleMouseInput, "npp");
 D2LUA_OV_CHECK("D2Client.GAME.Select.SELECT_IsDoorBlockingUnit", ::D2Client::GAME::Select::d2lua_ov_SELECT_IsDoorBlockingUnit, "nww");
@@ -59,7 +59,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::GAME::Select::d2lua_ovid_SetSelectedUnit_I, "D2Client.GAME.Select.SetSelectedUnit_I", ::D2Client::GAME::Select::d2lua_ov_SetSelectedUnit_I, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(::D2Client::GAME::Select::d2lua_ovid_ClearSelectedUnit, "D2Client.GAME.Select.ClearSelectedUnit", ::D2Client::GAME::Select::d2lua_ov_ClearSelectedUnit, 4, "v", ""),
     D2LUA_OV(::D2Client::GAME::Select::d2lua_ovid_SetCanBeSelectedToFalse, "D2Client.GAME.Select.SetCanBeSelectedToFalse", ::D2Client::GAME::Select::d2lua_ov_SetCanBeSelectedToFalse, 4, "v", ""),
-    D2LUA_OV(::D2Client::GAME::Select::d2lua_ovid_SELECT_IsWarpDoubleClicked, "D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_SELECT_IsWarpDoubleClicked, 4, "nnwnnnpw", "D2UnitStrc|int|D2UnitStrc"),
+    D2LUA_OV(::D2Client::GAME::Select::d2lua_ovid_SELECT_IsWarpDoubleClicked, "D2Client.GAME.Select.SELECT_IsWarpDoubleClicked", ::D2Client::GAME::Select::d2lua_ov_SELECT_IsWarpDoubleClicked, 4, "nnwnnnwp", "D2UnitStrc|D2UnitStrc|int"),
     D2LUA_OV(::D2Client::GAME::Select::d2lua_ovid_SELECT_ScreenToWorldCoords, "D2Client.GAME.Select.SELECT_ScreenToWorldCoords", ::D2Client::GAME::Select::d2lua_ov_SELECT_ScreenToWorldCoords, 4, "vpp", "int|int"),
     D2LUA_OV(::D2Client::GAME::Select::d2lua_ovid_SELECT_HandleMouseInput, "D2Client.GAME.Select.SELECT_HandleMouseInput", ::D2Client::GAME::Select::d2lua_ov_SELECT_HandleMouseInput, 4, "npp", "int|int"),
     D2LUA_OV(::D2Client::GAME::Select::d2lua_ovid_SELECT_IsDoorBlockingUnit, "D2Client.GAME.Select.SELECT_IsDoorBlockingUnit", ::D2Client::GAME::Select::d2lua_ov_SELECT_IsDoorBlockingUnit, 4, "nww", "D2UnitStrc|D2UnitStrc"),
