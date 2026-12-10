@@ -100,7 +100,7 @@ D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.GAMBLE_GenerateGambleInventory", ::D2Game::
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.SUNITNPC_ValidateNpcInteraction", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_ValidateNpcInteraction, "vpwwp");
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.SUNITNPC_ProcessNpcAction", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_ProcessNpcAction, "vpwwn");
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.SUNITNPC_RemoveCurableStates", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_RemoveCurableStates, "nw");
-D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.HealByPlayerPetsByNPC", ::D2Game::UNIT::SUNITNPC::d2lua_ov_HealByPlayerPetsByNPC, "vwp");
+D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.HealByPlayerPetsByNPC", ::D2Game::UNIT::SUNITNPC::d2lua_ov_HealByPlayerPetsByNPC, "vpwwp");
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.HealByPlayerByNPC", ::D2Game::UNIT::SUNITNPC::d2lua_ov_HealByPlayerByNPC, "vpww");
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.SUNITNPC_OnInteractHeal", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_OnInteractHeal, "vpww");
 D2LUA_OV_CHECK("D2Game.UNIT.SUNITNPC.ExecutePrayUnused", ::D2Game::UNIT::SUNITNPC::d2lua_ov_ExecutePrayUnused, "vpwn");
@@ -156,7 +156,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_SUNITNPC_ValidateNpcInteraction, "D2Game.UNIT.SUNITNPC.SUNITNPC_ValidateNpcInteraction", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_ValidateNpcInteraction, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|D2GameNpcStrc"),
     D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_SUNITNPC_ProcessNpcAction, "D2Game.UNIT.SUNITNPC.SUNITNPC_ProcessNpcAction", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_ProcessNpcAction, 2, "vpwwn", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_SUNITNPC_RemoveCurableStates, "D2Game.UNIT.SUNITNPC.SUNITNPC_RemoveCurableStates", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_RemoveCurableStates, 2, "nw", "D2UnitStrc"),
-    D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_HealByPlayerPetsByNPC, "D2Game.UNIT.SUNITNPC.HealByPlayerPetsByNPC", ::D2Game::UNIT::SUNITNPC::d2lua_ov_HealByPlayerPetsByNPC, 2, "vwp", "D2UnitStrc|BOOL"),
+    D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_HealByPlayerPetsByNPC, "D2Game.UNIT.SUNITNPC.HealByPlayerPetsByNPC", ::D2Game::UNIT::SUNITNPC::d2lua_ov_HealByPlayerPetsByNPC, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|BOOL"),
     D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_HealByPlayerByNPC, "D2Game.UNIT.SUNITNPC.HealByPlayerByNPC", ::D2Game::UNIT::SUNITNPC::d2lua_ov_HealByPlayerByNPC, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_SUNITNPC_OnInteractHeal, "D2Game.UNIT.SUNITNPC.SUNITNPC_OnInteractHeal", ::D2Game::UNIT::SUNITNPC::d2lua_ov_SUNITNPC_OnInteractHeal, 2, "vpww", "SGAMEDATA|D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Game::UNIT::SUNITNPC::d2lua_ovid_ExecutePrayUnused, "D2Game.UNIT.SUNITNPC.ExecutePrayUnused", ::D2Game::UNIT::SUNITNPC::d2lua_ov_ExecutePrayUnused, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),

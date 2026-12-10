@@ -149,8 +149,8 @@ D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsItemInUnitInventory", ::D2Client::UN
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_IsItemInAnyInventory", ::D2Client::UNIT::CUnit::d2lua_ov_CUNIT_IsItemInAnyInventory, "nww");
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CUNIT_PlayOverlaySound", ::D2Client::UNIT::CUnit::d2lua_ov_CUNIT_PlayOverlaySound, "vwn");
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.UnitDoOverlay", ::D2Client::UNIT::CUnit::d2lua_ov_UnitDoOverlay, "vwnn");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsTargetOwnedPet", ::D2Client::UNIT::CUnit::d2lua_ov_SKILL_IsTargetOwnedPet, "nwp");
-D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsTargetAlliedUnit", ::D2Client::UNIT::CUnit::d2lua_ov_SKILL_IsTargetAlliedUnit, "nwp");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsTargetOwnedPet", ::D2Client::UNIT::CUnit::d2lua_ov_SKILL_IsTargetOwnedPet, "nww");
+D2LUA_OV_CHECK("D2Client.UNIT.CUnit.SKILL_IsTargetAlliedUnit", ::D2Client::UNIT::CUnit::d2lua_ov_SKILL_IsTargetAlliedUnit, "nww");
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.CLIENT_SyncPathFromServer", ::D2Client::UNIT::CUnit::d2lua_ov_CLIENT_SyncPathFromServer, "vw");
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.GetPlayerUnitPartyId", ::D2Client::UNIT::CUnit::d2lua_ov_GetPlayerUnitPartyId, "nw");
 D2LUA_OV_CHECK("D2Client.UNIT.CUnit.FindRoom", ::D2Client::UNIT::CUnit::d2lua_ov_FindRoom, "pnn");
@@ -241,8 +241,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_CUNIT_IsItemInAnyInventory, "D2Client.UNIT.CUnit.CUNIT_IsItemInAnyInventory", ::D2Client::UNIT::CUnit::d2lua_ov_CUNIT_IsItemInAnyInventory, 4, "nww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_CUNIT_PlayOverlaySound, "D2Client.UNIT.CUnit.CUNIT_PlayOverlaySound", ::D2Client::UNIT::CUnit::d2lua_ov_CUNIT_PlayOverlaySound, 4, "vwn", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_UnitDoOverlay, "D2Client.UNIT.CUnit.UnitDoOverlay", ::D2Client::UNIT::CUnit::d2lua_ov_UnitDoOverlay, 4, "vwnn", "D2UnitStrc"),
-    D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_SKILL_IsTargetOwnedPet, "D2Client.UNIT.CUnit.SKILL_IsTargetOwnedPet", ::D2Client::UNIT::CUnit::d2lua_ov_SKILL_IsTargetOwnedPet, 4, "nwp", "D2UnitStrc|int"),
-    D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_SKILL_IsTargetAlliedUnit, "D2Client.UNIT.CUnit.SKILL_IsTargetAlliedUnit", ::D2Client::UNIT::CUnit::d2lua_ov_SKILL_IsTargetAlliedUnit, 4, "nwp", "D2UnitStrc|int"),
+    D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_SKILL_IsTargetOwnedPet, "D2Client.UNIT.CUnit.SKILL_IsTargetOwnedPet", ::D2Client::UNIT::CUnit::d2lua_ov_SKILL_IsTargetOwnedPet, 4, "nww", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_SKILL_IsTargetAlliedUnit, "D2Client.UNIT.CUnit.SKILL_IsTargetAlliedUnit", ::D2Client::UNIT::CUnit::d2lua_ov_SKILL_IsTargetAlliedUnit, 4, "nww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_CLIENT_SyncPathFromServer, "D2Client.UNIT.CUnit.CLIENT_SyncPathFromServer", ::D2Client::UNIT::CUnit::d2lua_ov_CLIENT_SyncPathFromServer, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_GetPlayerUnitPartyId, "D2Client.UNIT.CUnit.GetPlayerUnitPartyId", ::D2Client::UNIT::CUnit::d2lua_ov_GetPlayerUnitPartyId, 4, "nw", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::CUnit::d2lua_ovid_FindRoom, "D2Client.UNIT.CUnit.FindRoom", ::D2Client::UNIT::CUnit::d2lua_ov_FindRoom, 4, "pnn", "D2RoomStrc"),

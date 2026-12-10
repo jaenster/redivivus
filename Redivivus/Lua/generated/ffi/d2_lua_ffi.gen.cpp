@@ -4,7 +4,7 @@
 // The LuaJIT declarations of the records whose layout ffi-verify.ts found the same as the compiler's
 // on the target this unit is compiled for, which the raw tier declares once per state
 // (D2LuaCore_OvFfi). Each part is complete declarations, declared by one ffi.cdef.
-// i686: 1404 records, arm64: 1372 records; none on any other target.
+// i686: 1400 records, arm64: 1371 records; none on any other target.
 #if D2_FEATURE_MODS
 #include "Redivivus/Lua/d2_lua_override.h"
 
@@ -3213,15 +3213,6 @@ static const char kPart1[] =
     "uint8_t nReserved67;\n"
     "int dwConvPct;\n"
     "int nOverlay;\n"
-    "};\n"
-    "struct __attribute__((packed)) D2CombatEntryStrc {\n"
-    "uint32_t field_0;\n"
-    "eD2UnitType eAttackerType;\n"
-    "int nAttackerGUID;\n"
-    "eD2UnitType eDefenderType;\n"
-    "int nDefenderGUID;\n"
-    "struct D2DamageStrc sDamage;\n"
-    "struct D2CombatEntryStrc *pNext;\n"
     "};\n"
     "struct D2CompCharacterCompositeItemStrc {\n"
     "int nItemCode;\n"
@@ -29236,31 +29227,6 @@ static const char kPart11[] =
     "DWORD dwColorSpaceLowValue;\n"
     "DWORD dwColorSpaceHighValue;\n"
     "};\n"
-    "struct __attribute__((packed)) DDBLTFX {\n"
-    "DWORD dwSize;\n"
-    "DWORD dwDDFX;\n"
-    "DWORD dwROP;\n"
-    "DWORD dwDDROP;\n"
-    "DWORD dwRotationAngle;\n"
-    "DWORD dwZBufferOpCode;\n"
-    "DWORD dwZBufferLow;\n"
-    "DWORD dwZBufferHigh;\n"
-    "DWORD dwZBufferBaseDest;\n"
-    "DWORD dwZDestConstBitDepth;\n"
-    "DWORD dwZDestConst;\n"
-    "DWORD dwZSrcConstBitDepth;\n"
-    "DWORD dwZSrcConst;\n"
-    "DWORD dwAlphaEdgeBlendBitDepth;\n"
-    "DWORD dwAlphaEdgeBlend;\n"
-    "DWORD dwReserved;\n"
-    "DWORD dwAlphaDestConstBitDepth;\n"
-    "DWORD dwAlphaDestConst;\n"
-    "DWORD dwAlphaSrcConstBitDepth;\n"
-    "DWORD dwAlphaSrcConst;\n"
-    "DWORD dwFillColor;\n"
-    "struct DDCOLORKEY ddckDestColorkey;\n"
-    "struct DDCOLORKEY ddckSrcColorkey;\n"
-    "};\n"
     "struct DDSCAPS {\n"
     "DWORD dwCaps;\n"
     "};\n"
@@ -29367,26 +29333,6 @@ static const char kPart11[] =
     "uint8_t ddckCKSrcBlt[8];\n"
     "uint8_t ddpfPixelFormat[32];\n"
     "DWORD ddsCaps;\n"
-    "};\n"
-    "struct __attribute__((packed)) DDSURFACEDESC2 {\n"
-    "DWORD dwSize;\n"
-    "DWORD dwFlags;\n"
-    "DWORD dwHeight;\n"
-    "DWORD dwWidth;\n"
-    "LONG lPitch;\n"
-    "DWORD dwBackBufferCount;\n"
-    "DWORD dwMipMapCount;\n"
-    "DWORD dwAlphaBitDepth;\n"
-    "DWORD dwReserved;\n"
-    "void *lpSurface;\n"
-    "DWORD ddckCKDestOverlay[2];\n"
-    "DWORD ddckCKDestBlt[2];\n"
-    "DWORD ddckCKSrcOverlay[2];\n"
-    "DWORD ddckCKSrcBlt[2];\n"
-    "DWORD ddpfPixelFormat[8];\n"
-    "DWORD dwCaps;\n"
-    "DWORD ddsCapsRest[3];\n"
-    "DWORD dwTextureStage;\n"
     "};\n"
     "union DRAW_UI_StatWindow_I_Slotm10 {\n"
     "uint32_t nStatRowOffset;\n"
@@ -29623,18 +29569,6 @@ static const char kPart11[] =
     "struct GlSubtileCacheNodeStrc *pFreeTail;\n"
     "struct GlSubtileCacheNodeStrc *pNodes;\n"
     "};\n"
-    "struct GlTextureCacheNodeStrc {\n"
-    "int nIndex;\n"
-    "uint32_t dwAddress;\n"
-    "struct D2GfxCellNodeStrc *pHashTable;\n"
-    "int nHashIndex;\n"
-    "uint8_t field_0x10;\n"
-    "uint8_t field_0x11;\n"
-    "uint8_t field_0x12;\n"
-    "uint8_t field_0x13;\n"
-    "struct GlTextureCacheNodeStrc *pNext;\n"
-    "struct GlTextureCacheNodeStrc *pPrev;\n"
-    "};\n"
     "struct GlideTexInfoStrc {\n"
     "struct D2GfxDataStrc *pSprite;\n"
     "int32_t nWidth;\n"
@@ -29789,9 +29723,6 @@ static const char kPart11[] =
     "int nCoordXFar;\n"
     "uint32_t *pBufferCell;\n"
     "};\n"
-    ""
-    ;
-static const char kPart12[] =
     "struct LLDVRM_RESULT {\n"
     "uint64_t qwQuotient;\n"
     "uint64_t qwRemainder;\n"
@@ -29847,6 +29778,9 @@ static const char kPart12[] =
     "void *Clear;\n"
     "void *AddItem;\n"
     "};\n"
+    ""
+    ;
+static const char kPart12[] =
     "struct ListBoxWrapper {\n"
     "struct ListBoxWrapperVtable *pVtable;\n"
     "uint32_t nUnused04;\n"
@@ -30818,7 +30752,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1404;
+static const int kRecords = 1400;
 #elif defined(__aarch64__)
 static const char kPart0[] =
     "typedef uint32_t ADDRESS_MODE;\n"
@@ -33997,15 +33931,6 @@ static const char kPart1[] =
     "int dwConvPct;\n"
     "int nOverlay;\n"
     "};\n"
-    "struct __attribute__((packed)) D2CombatEntryStrc {\n"
-    "uint32_t field_0;\n"
-    "eD2UnitType eAttackerType;\n"
-    "int nAttackerGUID;\n"
-    "eD2UnitType eDefenderType;\n"
-    "int nDefenderGUID;\n"
-    "struct D2DamageStrc sDamage;\n"
-    "struct D2CombatEntryStrc *pNext;\n"
-    "};\n"
     "struct D2CompCharacterCompositeItemStrc {\n"
     "int nItemCode;\n"
     "int nWeaponClass;\n"
@@ -34530,9 +34455,6 @@ static const char kPart1[] =
     "uint32_t nTag;\n"
     "uint32_t nFinalDc6Size;\n"
     "};\n"
-    ""
-    ;
-static const char kPart2[] =
     "struct D2DebugModuleInfo {\n"
     "uint32_t pBase;\n"
     "uint32_t dwField04;\n"
@@ -34548,6 +34470,9 @@ static const char kPart2[] =
     "uint32_t dwTimeStamp;\n"
     "uint32_t dwBuild;\n"
     "};\n"
+    ""
+    ;
+static const char kPart2[] =
     "struct __attribute__((packed)) D2DialogStringData {\n"
     "uint16_t szString[120];\n"
     "int32_t nYPos;\n"
@@ -61167,7 +61092,7 @@ static const char kPart12[] =
     ""
     ;
 static const char* const kParts[] = { kPart0, kPart1, kPart2, kPart3, kPart4, kPart5, kPart6, kPart7, kPart8, kPart9, kPart10, kPart11, kPart12, nullptr };
-static const int kRecords = 1372;
+static const int kRecords = 1371;
 #else
 static const char* const kParts[] = { nullptr };
 static const int kRecords = 0;

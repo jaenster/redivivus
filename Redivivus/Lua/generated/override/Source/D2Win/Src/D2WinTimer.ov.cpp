@@ -23,7 +23,7 @@ D2LUA_OV_CHECK("D2Win.Src.D2WinTimer.D2WINTIMER_SetRepeating", ::D2Win::Src::D2W
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Win::Src::D2WinTimer::d2lua_ovid_FORMS_DestroyD2WinTimer, "D2Win.Src.D2WinTimer.FORMS_DestroyD2WinTimer", ::D2Win::Src::D2WinTimer::d2lua_ov_FORMS_DestroyD2WinTimer, 4, "np", "D2WinTimer"),
-    D2LUA_OV(::D2Win::Src::D2WinTimer::d2lua_ovid_D2WINTIMER_DisableSpaceKey, "D2Win.Src.D2WinTimer.D2WINTIMER_DisableSpaceKey", ::D2Win::Src::D2WinTimer::d2lua_ov_D2WINTIMER_DisableSpaceKey, 4, "vp", "int"),
+    D2LUA_OV(::D2Win::Src::D2WinTimer::d2lua_ovid_D2WINTIMER_DisableSpaceKey, "D2Win.Src.D2WinTimer.D2WINTIMER_DisableSpaceKey", ::D2Win::Src::D2WinTimer::d2lua_ov_D2WINTIMER_DisableSpaceKey, 4, "vp", "D2WinTimer"),
     D2LUA_OV(::D2Win::Src::D2WinTimer::d2lua_ovid_DrawEx, "D2Win.Src.D2WinTimer.DrawEx", ::D2Win::Src::D2WinTimer::d2lua_ov_DrawEx, 4, "np", "D2WinTimer"),
     D2LUA_OV(::D2Win::Src::D2WinTimer::d2lua_ovid_D2WINTIMER_UpdateRepeating, "D2Win.Src.D2WinTimer.D2WINTIMER_UpdateRepeating", ::D2Win::Src::D2WinTimer::d2lua_ov_D2WINTIMER_UpdateRepeating, 4, "np", "D2WinTimer"),
     D2LUA_OV(::D2Win::Src::D2WinTimer::d2lua_ovid_Key, "D2Win.Src.D2WinTimer.Key", ::D2Win::Src::D2WinTimer::d2lua_ov_Key, 4, "np", "D2ControlMsg"),

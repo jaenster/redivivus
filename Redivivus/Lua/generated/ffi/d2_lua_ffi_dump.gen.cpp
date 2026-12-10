@@ -23337,7 +23337,7 @@ static void R641() {
 }
 static d2_lua_ffi_dump::Add s_tR641(&R641);
 
-// D2LadderRowBufStrc: Source/D2Multi/Src/ChatDlg.h:57
+// D2LadderRowBufStrc: Source/D2Multi/Src/ChatDlg.h:58
 static void R642() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2LadderRowBufStrc T;
@@ -37254,7 +37254,7 @@ static void R1121() {
 }
 static d2_lua_ffi_dump::Add s_tR1121(&R1121);
 
-// D2UiLevelLineTextStrc: Source/D2Multi/Src/ChatDlg.h:98
+// D2UiLevelLineTextStrc: Source/D2Multi/Src/ChatDlg.h:99
 static void R1122() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2UiLevelLineTextStrc T;
@@ -38434,7 +38434,7 @@ static void R1182() {
 }
 static d2_lua_ffi_dump::Add s_tR1182(&R1182);
 
-// D2WinButton: Source/D2Multi/Src/ChatDlg.h:104
+// D2WinButton: Source/D2Multi/Src/ChatDlg.h:105
 static void R1183() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinButton T;
@@ -38659,7 +38659,7 @@ static void R1194() {
 }
 static d2_lua_ffi_dump::Add s_tR1194(&R1194);
 
-// D2WinSmack: Source/D2Multi/Src/ChatDlg.h:137
+// D2WinSmack: Source/D2Multi/Src/ChatDlg.h:138
 static void R1195() {
     using namespace d2_lua_ffi_dump;
     typedef ::D2WinSmack T;
@@ -40025,10 +40025,7 @@ static void R1264() {
     D2FFI_F(dwAddress);
     D2FFI_F(pHashTable);
     D2FFI_F(nHashIndex);
-    D2FFI_F(field_0x10);
-    D2FFI_F(field_0x11);
-    D2FFI_F(field_0x12);
-    D2FFI_F(field_0x13);
+    D2FFI_F(pPalette);
     D2FFI_F(pNext);
     D2FFI_F(pPrev);
 }

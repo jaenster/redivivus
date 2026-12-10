@@ -208,7 +208,7 @@ D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_HandleObjectDeactivation", ::
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_OnWaypointFinish", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJMODE_OnWaypointFinish, "vpw");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJMODE_FinalizePortalLink, "vpwnn");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink_HaltTail", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJMODE_FinalizePortalLink_HaltTail, "vn");
-D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_HandleUnitRevival", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJECT_HandleUnitRevival, "vwp");
+D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJECT_HandleUnitRevival", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJECT_HandleUnitRevival, "vpwwp");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJMODE_ApplyWellHealing", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJMODE_ApplyWellHealing, "nppw");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.OBJOP_ActivateHealingWell", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJOP_ActivateHealingWell, "np");
 D2LUA_OV_CHECK("D2Game.Objects.ObjectsMode.SpawnDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_SpawnDrop, "wpwnn");
@@ -320,7 +320,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::Objects::ObjectsMode::d2lua_ovid_OBJMODE_OnWaypointFinish, "D2Game.Objects.ObjectsMode.OBJMODE_OnWaypointFinish", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJMODE_OnWaypointFinish, 2, "vpw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(::D2Game::Objects::ObjectsMode::d2lua_ovid_OBJMODE_FinalizePortalLink, "D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJMODE_FinalizePortalLink, 2, "vpwnn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(::D2Game::Objects::ObjectsMode::d2lua_ovid_OBJMODE_FinalizePortalLink_HaltTail, "D2Game.Objects.ObjectsMode.OBJMODE_FinalizePortalLink_HaltTail", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJMODE_FinalizePortalLink_HaltTail, 2, "vn", ""),
-    D2LUA_OV(::D2Game::Objects::ObjectsMode::d2lua_ovid_OBJECT_HandleUnitRevival, "D2Game.Objects.ObjectsMode.OBJECT_HandleUnitRevival", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJECT_HandleUnitRevival, 2, "vwp", "D2UnitStrc|bool"),
+    D2LUA_OV(::D2Game::Objects::ObjectsMode::d2lua_ovid_OBJECT_HandleUnitRevival, "D2Game.Objects.ObjectsMode.OBJECT_HandleUnitRevival", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJECT_HandleUnitRevival, 2, "vpwwp", "SGAMEDATA|D2UnitStrc|D2UnitStrc|bool"),
     D2LUA_OV(::D2Game::Objects::ObjectsMode::d2lua_ovid_OBJMODE_ApplyWellHealing, "D2Game.Objects.ObjectsMode.OBJMODE_ApplyWellHealing", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJMODE_ApplyWellHealing, 2, "nppw", "SGAMEDATA|D2ObjectsTxt|D2UnitStrc"),
     D2LUA_OV(::D2Game::Objects::ObjectsMode::d2lua_ovid_OBJOP_ActivateHealingWell, "D2Game.Objects.ObjectsMode.OBJOP_ActivateHealingWell", ::D2Game::Objects::ObjectsMode::d2lua_ov_OBJOP_ActivateHealingWell, 2, "np", "D2ObjectOperateFnArg"),
     D2LUA_OV(::D2Game::Objects::ObjectsMode::d2lua_ovid_SpawnDrop, "D2Game.Objects.ObjectsMode.SpawnDrop", ::D2Game::Objects::ObjectsMode::d2lua_ov_SpawnDrop, 2, "wpwnn", "D2UnitStrc|SGAMEDATA|D2UnitStrc"),

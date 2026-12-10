@@ -136,7 +136,7 @@ namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_UI_HandleNpcInteractio
 namespace D2Client::UI::npcmenu { constexpr auto d2lua_ov_StaticInit_gNpcMenuConfirmDialogStrings = &StaticInit_gNpcMenuConfirmDialogStrings; static int d2lua_ovid_StaticInit_gNpcMenuConfirmDialogStrings = -1; }
 
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_NPCMENU_EmptyDialogDrawHandler_Unref_00486e00, "n");
-D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_NPCMENU_GetMonsterSpecialType, "n");
+D2LUA_OV_CHECK("D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_NPCMENU_GetMonsterSpecialType, "w");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_GetInteractedUnit, "w");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_SetInteractedUnitInfo, "vw");
 D2LUA_OV_CHECK("D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_GetInteractedUnitClassId, "n");
@@ -267,7 +267,7 @@ D2LUA_OV_CHECK("D2Client.UI.npcmenu.StaticInit_gNpcMenuConfirmDialogStrings", ::
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::UI::npcmenu::d2lua_ovid_NPCMENU_EmptyDialogDrawHandler_Unref_00486e00, "D2Client.UI.npcmenu.NPCMENU_EmptyDialogDrawHandler_Unref_00486e00", ::D2Client::UI::npcmenu::d2lua_ov_NPCMENU_EmptyDialogDrawHandler_Unref_00486e00, 4, "n", ""),
-    D2LUA_OV(::D2Client::UI::npcmenu::d2lua_ovid_NPCMENU_GetMonsterSpecialType, "D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_NPCMENU_GetMonsterSpecialType, 4, "n", ""),
+    D2LUA_OV(::D2Client::UI::npcmenu::d2lua_ovid_NPCMENU_GetMonsterSpecialType, "D2Client.UI.npcmenu.NPCMENU_GetMonsterSpecialType", ::D2Client::UI::npcmenu::d2lua_ov_NPCMENU_GetMonsterSpecialType, 4, "w", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UI::npcmenu::d2lua_ovid_GetInteractedUnit, "D2Client.UI.npcmenu.GetInteractedUnit", ::D2Client::UI::npcmenu::d2lua_ov_GetInteractedUnit, 4, "w", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UI::npcmenu::d2lua_ovid_SetInteractedUnitInfo, "D2Client.UI.npcmenu.SetInteractedUnitInfo", ::D2Client::UI::npcmenu::d2lua_ov_SetInteractedUnitInfo, 4, "vw", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UI::npcmenu::d2lua_ovid_GetInteractedUnitClassId, "D2Client.UI.npcmenu.GetInteractedUnitClassId", ::D2Client::UI::npcmenu::d2lua_ov_GetInteractedUnitClassId, 4, "n", ""),

@@ -30,7 +30,7 @@ namespace D2Game { constexpr auto d2lua_ov_SKILLSSOR_StatExpireCallback_ClearSta
 namespace D2Game { constexpr auto d2lua_ov_SKILLSASS_StatExpireCallback_ClearState2 = &SKILLSASS_StatExpireCallback_ClearState2; static int d2lua_ovid_SKILLSASS_StatExpireCallback_ClearState2 = -1; }
 
 D2LUA_OV_CHECK("D2Game.CLIENT_GetSaveCompleteClient", ::D2Game::d2lua_ov_CLIENT_GetSaveCompleteClient, "vpp");
-D2LUA_OV_CHECK("D2Game.CLIENT_GetFirstActiveClient", ::D2Game::d2lua_ov_CLIENT_GetFirstActiveClient, "vnp");
+D2LUA_OV_CHECK("D2Game.CLIENT_GetFirstActiveClient", ::D2Game::d2lua_ov_CLIENT_GetFirstActiveClient, "vpp");
 D2LUA_OV_CHECK("D2Game.thunk_QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_thunk_QSERVER_CountClientsWithStatusFlag0x20, "n");
 D2LUA_OV_CHECK("D2Game.PLAYERSAVE_EnableSaveFileWriting", ::D2Game::d2lua_ov_PLAYERSAVE_EnableSaveFileWriting, "vn");
 D2LUA_OV_CHECK("D2Game.QSERVER_FindUnitInFirstActiveGame", ::D2Game::d2lua_ov_QSERVER_FindUnitInFirstActiveGame, "wnn");
@@ -55,7 +55,7 @@ D2LUA_OV_CHECK("D2Game.SKILLSASS_StatExpireCallback_ClearState2", ::D2Game::d2lu
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::d2lua_ovid_CLIENT_GetSaveCompleteClient, "D2Game.CLIENT_GetSaveCompleteClient", ::D2Game::d2lua_ov_CLIENT_GetSaveCompleteClient, 2, "vpp", "D2ClientStrc|D2ClientStrc"),
-    D2LUA_OV(::D2Game::d2lua_ovid_CLIENT_GetFirstActiveClient, "D2Game.CLIENT_GetFirstActiveClient", ::D2Game::d2lua_ov_CLIENT_GetFirstActiveClient, 2, "vnp", "int"),
+    D2LUA_OV(::D2Game::d2lua_ovid_CLIENT_GetFirstActiveClient, "D2Game.CLIENT_GetFirstActiveClient", ::D2Game::d2lua_ov_CLIENT_GetFirstActiveClient, 2, "vpp", "D2ClientStrc|D2ClientStrc"),
     D2LUA_OV(::D2Game::d2lua_ovid_thunk_QSERVER_CountClientsWithStatusFlag0x20, "D2Game.thunk_QSERVER_CountClientsWithStatusFlag0x20", ::D2Game::d2lua_ov_thunk_QSERVER_CountClientsWithStatusFlag0x20, 2, "n", ""),
     D2LUA_OV(::D2Game::d2lua_ovid_PLAYERSAVE_EnableSaveFileWriting, "D2Game.PLAYERSAVE_EnableSaveFileWriting", ::D2Game::d2lua_ov_PLAYERSAVE_EnableSaveFileWriting, 2, "vn", ""),
     D2LUA_OV(::D2Game::d2lua_ovid_QSERVER_FindUnitInFirstActiveGame, "D2Game.QSERVER_FindUnitInFirstActiveGame", ::D2Game::d2lua_ov_QSERVER_FindUnitInFirstActiveGame, 2, "wnn", "D2UnitStrc"),

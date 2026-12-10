@@ -122,7 +122,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_RENDERER_D3D_ClearBackbuffer, "D2Direct3D.Renderer.RENDERER_D3D_ClearBackbuffer", ::D2Direct3D::Renderer::d2lua_ov_RENDERER_D3D_ClearBackbuffer, 4, "v", ""),
     D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_RENDERER_D3D_CopySurfacePixels, "D2Direct3D.Renderer.RENDERER_D3D_CopySurfacePixels", ::D2Direct3D::Renderer::d2lua_ov_RENDERER_D3D_CopySurfacePixels, 4, "vppn", "IDirectDrawSurface7|IDirectDrawSurface7"),
     D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_RENDERER_DIRECT3D_ErrorLog, "D2Direct3D.Renderer.RENDERER_DIRECT3D_ErrorLog", ::D2Direct3D::Renderer::d2lua_ov_RENDERER_DIRECT3D_ErrorLog, 4, "vpn", "char"),
-    D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_RENDERER_D3D_EnumDisplayModeCallback, "D2Direct3D.Renderer.RENDERER_D3D_EnumDisplayModeCallback", ::D2Direct3D::Renderer::d2lua_ov_RENDERER_D3D_EnumDisplayModeCallback, 4, "npp", "int|D2D3DDeviceSlotStrc"),
+    D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_RENDERER_D3D_EnumDisplayModeCallback, "D2Direct3D.Renderer.RENDERER_D3D_EnumDisplayModeCallback", ::D2Direct3D::Renderer::d2lua_ov_RENDERER_D3D_EnumDisplayModeCallback, 4, "npp", "DDSURFACEDESC2|D2D3DDeviceSlotStrc"),
     D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_Direct3DCallBack, "D2Direct3D.Renderer.Direct3DCallBack", ::D2Direct3D::Renderer::d2lua_ov_Direct3DCallBack, 4, "npppp", "GUID|char|char|void"),
     D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_BootDirect3d, "D2Direct3D.Renderer.BootDirect3d", ::D2Direct3D::Renderer::d2lua_ov_BootDirect3d, 4, "np", "HINSTANCE"),
     D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_Initialize, "D2Direct3D.Renderer.Initialize", ::D2Direct3D::Renderer::d2lua_ov_Initialize, 4, "np", "HINSTANCE"),

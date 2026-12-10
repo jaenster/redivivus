@@ -60,7 +60,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::Fog::Src::Excel::d2lua_ovid_FOG_GetRecordField, "Fog.Src.Excel.FOG_GetRecordField", ::Fog::Src::Excel::d2lua_ov_FOG_GetRecordField, 6, "ppn", "char|D2TxtLinkNodeStrc"),
     D2LUA_OV(::Fog::Src::Excel::d2lua_ovid_FOG_ParseIntField, "Fog.Src.Excel.FOG_ParseIntField", ::Fog::Src::Excel::d2lua_ov_FOG_ParseIntField, 6, "ppnn", "char|D2TxtLinkStrc"),
     D2LUA_OV(::Fog::Src::Excel::d2lua_ovid_GetLinkNodeIndex, "Fog.Src.Excel.GetLinkNodeIndex", ::Fog::Src::Excel::d2lua_ov_GetLinkNodeIndex, 6, "nppn", "D2TxtLinkStrc|char"),
-    D2LUA_OV(::Fog::Src::Excel::d2lua_ovid_FOG_ValidateBytePtr, "Fog.Src.Excel.FOG_ValidateBytePtr", ::Fog::Src::Excel::d2lua_ov_FOG_ValidateBytePtr, 6, "vpp", "uint8_t|uint8_t"),
+    D2LUA_OV(::Fog::Src::Excel::d2lua_ovid_FOG_ValidateBytePtr, "Fog.Src.Excel.FOG_ValidateBytePtr", ::Fog::Src::Excel::d2lua_ov_FOG_ValidateBytePtr, 6, "vpp", "D2TxtLinkNodeStrc|D2TxtLinkNodeStrc"),
     D2LUA_OV(::Fog::Src::Excel::d2lua_ovid_FOG_ParseStringField, "Fog.Src.Excel.FOG_ParseStringField", ::Fog::Src::Excel::d2lua_ov_FOG_ParseStringField, 6, "npp", "D2TxtLinkStrc|char"),
     D2LUA_OV(::Fog::Src::Excel::d2lua_ovid_FOG_ParseTxtLink, "Fog.Src.Excel.FOG_ParseTxtLink", ::Fog::Src::Excel::d2lua_ov_FOG_ParseTxtLink, 6, "npp", "D2TxtLinkStrc|char"),
     D2LUA_OV(::Fog::Src::Excel::d2lua_ovid_STRUCT_CreateBinFieldExcelAndFillData, "Fog.Src.Excel.STRUCT_CreateBinFieldExcelAndFillData", ::Fog::Src::Excel::d2lua_ov_STRUCT_CreateBinFieldExcelAndFillData, 6, "ppn", "D2BinFieldExcelStrc|char"),

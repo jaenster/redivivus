@@ -158,7 +158,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::Storm::Source::SComp::d2lua_ovid_BITBUFFER_PeekBits, "Storm.Source.SComp.BITBUFFER_PeekBits", ::Storm::Source::SComp::d2lua_ov_BITBUFFER_PeekBits, 6, "npnn", "D2BitStreamReaderStrc"),
     D2LUA_OV(::Storm::Source::SComp::d2lua_ovid_LINKEDLIST_Clear, "Storm.Source.SComp.LINKEDLIST_Clear", ::Storm::Source::SComp::d2lua_ov_LINKEDLIST_Clear, 6, "vpn", "uint8_t"),
     D2LUA_OV(::Storm::Source::SComp::d2lua_ovid_LINKEDLIST_InsertAfter, "Storm.Source.SComp.LINKEDLIST_InsertAfter", ::Storm::Source::SComp::d2lua_ov_LINKEDLIST_InsertAfter, 6, "pppn", "D2BitStreamWriterStrc|D2BitStreamWriterStrc|uint8_t"),
-    D2LUA_OV(::Storm::Source::SComp::d2lua_ovid_BITBUFFER_GetRemainingBits, "Storm.Source.SComp.BITBUFFER_GetRemainingBits", ::Storm::Source::SComp::d2lua_ov_BITBUFFER_GetRemainingBits, 6, "np", "int"),
+    D2LUA_OV(::Storm::Source::SComp::d2lua_ovid_BITBUFFER_GetRemainingBits, "Storm.Source.SComp.BITBUFFER_GetRemainingBits", ::Storm::Source::SComp::d2lua_ov_BITBUFFER_GetRemainingBits, 6, "np", "D2BitStreamWriterStrc"),
     D2LUA_OV(::Storm::Source::SComp::d2lua_ovid_BITSTREAM_WriteBits, "Storm.Source.SComp.BITSTREAM_WriteBits", ::Storm::Source::SComp::d2lua_ov_BITSTREAM_WriteBits, 6, "vpnn", "D2BitStreamWriterStrc"),
     D2LUA_OV(::Storm::Source::SComp::d2lua_ovid_BITSTREAM_Flush, "Storm.Source.SComp.BITSTREAM_Flush", ::Storm::Source::SComp::d2lua_ov_BITSTREAM_Flush, 6, "vp", "D2BitStreamWriterStrc"),
     D2LUA_OV(::Storm::Source::SComp::d2lua_ovid_BITSTREAM_WriteLiteralByte, "Storm.Source.SComp.BITSTREAM_WriteLiteralByte", ::Storm::Source::SComp::d2lua_ov_BITSTREAM_WriteLiteralByte, 6, "vppn", "D2CompressEncoderStrc|D2BitStreamWriterStrc"),

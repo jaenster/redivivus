@@ -240,7 +240,7 @@ D2LUA_OV_CHECK("D2Multi.ChatDlg.SafeDefaultChannel", ::D2Multi::ChatDlg::d2lua_o
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_DestroyAllForms", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_DestroyAllForms, "v");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_SetDestroyCallback", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_SetDestroyCallback, "nnp");
 D2LUA_OV_CHECK("D2Multi.CHATDLG_DestroyFormsAndShowLadder", ::D2Multi::d2lua_ov_CHATDLG_DestroyFormsAndShowLadder, "np");
-D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_HandleTabCompletion", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_HandleTabCompletion, "nnnp");
+D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_HandleTabCompletion", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_HandleTabCompletion, "npnp");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.UIMENU_DrawSpecificJoinGameError", ::D2Multi::ChatDlg::d2lua_ov_UIMENU_DrawSpecificJoinGameError, "npp");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_ResetButtonsAndForms", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_ResetButtonsAndForms, "v");
 D2LUA_OV_CHECK("D2Multi.ChatDlg.CHATDLG_CreateAllForms", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_CreateAllForms, "v");
@@ -384,7 +384,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Multi::ChatDlg::d2lua_ovid_CHATDLG_DestroyAllForms, "D2Multi.ChatDlg.CHATDLG_DestroyAllForms", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_DestroyAllForms, 4, "v", ""),
     D2LUA_OV(::D2Multi::ChatDlg::d2lua_ovid_CHATDLG_SetDestroyCallback, "D2Multi.ChatDlg.CHATDLG_SetDestroyCallback", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_SetDestroyCallback, 4, "nnp", "ChatDlgCallback"),
     D2LUA_OV(::D2Multi::d2lua_ovid_CHATDLG_DestroyFormsAndShowLadder, "D2Multi.CHATDLG_DestroyFormsAndShowLadder", ::D2Multi::d2lua_ov_CHATDLG_DestroyFormsAndShowLadder, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(::D2Multi::ChatDlg::d2lua_ovid_CHATDLG_HandleTabCompletion, "D2Multi.ChatDlg.CHATDLG_HandleTabCompletion", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_HandleTabCompletion, 4, "nnnp", "char"),
+    D2LUA_OV(::D2Multi::ChatDlg::d2lua_ovid_CHATDLG_HandleTabCompletion, "D2Multi.ChatDlg.CHATDLG_HandleTabCompletion", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_HandleTabCompletion, 4, "npnp", "D2WinEditBox|char"),
     D2LUA_OV(::D2Multi::ChatDlg::d2lua_ovid_UIMENU_DrawSpecificJoinGameError, "D2Multi.ChatDlg.UIMENU_DrawSpecificJoinGameError", ::D2Multi::ChatDlg::d2lua_ov_UIMENU_DrawSpecificJoinGameError, 4, "npp", "uint16_t|ChatDlgCallback"),
     D2LUA_OV(::D2Multi::ChatDlg::d2lua_ovid_CHATDLG_ResetButtonsAndForms, "D2Multi.ChatDlg.CHATDLG_ResetButtonsAndForms", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_ResetButtonsAndForms, 4, "v", ""),
     D2LUA_OV(::D2Multi::ChatDlg::d2lua_ovid_CHATDLG_CreateAllForms, "D2Multi.ChatDlg.CHATDLG_CreateAllForms", ::D2Multi::ChatDlg::d2lua_ov_CHATDLG_CreateAllForms, 4, "v", ""),

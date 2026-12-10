@@ -470,8 +470,8 @@ D2LUA_OV_CHECK("D2Launch.MainMenus.UIMENU_ConnectinToBattleNetWitProgressDots", 
 D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressSubmitEmailAddress", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_OnPressSubmitEmailAddress, "np");
 D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2, "np");
 D2LUA_OV_CHECK("D2Launch.MainMenus.thunk_UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_thunk_UIMENU_YouWereDisconnectedFromBattleNet3, "np");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_HandleEmailChange", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_HandleEmailChange, "nn");
-D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnSubmitResetPassword", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_OnSubmitResetPassword, "nn");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_HandleEmailChange", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_HandleEmailChange, "np");
+D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_OnSubmitResetPassword", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_OnSubmitResetPassword, "np");
 D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetTime32", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_GetTime32, "np");
 D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_TestFlag0x20", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_TestFlag0x20, "nn");
 D2LUA_OV_CHECK("D2Launch.MainMenus.MAINMENU_GetFlagBits8To12", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_GetFlagBits8To12, "nn");
@@ -707,8 +707,8 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_MAINMENU_OnPressSubmitEmailAddress, "D2Launch.MainMenus.MAINMENU_OnPressSubmitEmailAddress", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_OnPressSubmitEmailAddress, 4, "np", "D2ControlMsg"),
     D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2, "D2Launch.MainMenus.MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2, 4, "np", "D2ControlMsg"),
     D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_thunk_UIMENU_YouWereDisconnectedFromBattleNet3, "D2Launch.MainMenus.thunk_UIMENU_YouWereDisconnectedFromBattleNet3", ::D2Launch::MainMenus::d2lua_ov_thunk_UIMENU_YouWereDisconnectedFromBattleNet3, 4, "np", "D2ControlMsg"),
-    D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_MAINMENU_HandleEmailChange, "D2Launch.MainMenus.MAINMENU_HandleEmailChange", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_HandleEmailChange, 4, "nn", ""),
-    D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_MAINMENU_OnSubmitResetPassword, "D2Launch.MainMenus.MAINMENU_OnSubmitResetPassword", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_OnSubmitResetPassword, 4, "nn", ""),
+    D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_MAINMENU_HandleEmailChange, "D2Launch.MainMenus.MAINMENU_HandleEmailChange", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_HandleEmailChange, 4, "np", "D2ControlStrc"),
+    D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_MAINMENU_OnSubmitResetPassword, "D2Launch.MainMenus.MAINMENU_OnSubmitResetPassword", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_OnSubmitResetPassword, 4, "np", "D2ControlStrc"),
     D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_MAINMENU_GetTime32, "D2Launch.MainMenus.MAINMENU_GetTime32", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_GetTime32, 4, "np", "__time32_t"),
     D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_MAINMENU_TestFlag0x20, "D2Launch.MainMenus.MAINMENU_TestFlag0x20", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_TestFlag0x20, 4, "nn", ""),
     D2LUA_OV(::D2Launch::MainMenus::d2lua_ovid_MAINMENU_GetFlagBits8To12, "D2Launch.MainMenus.MAINMENU_GetFlagBits8To12", ::D2Launch::MainMenus::d2lua_ov_MAINMENU_GetFlagBits8To12, 4, "nn", ""),

@@ -1796,16 +1796,6 @@ export interface D2ColorInfo2 {
 export interface D2ColorsTxt {
     code: CArray<number>;
 }
-/** struct D2CombatEntryStrc (Source/D2Game/Unit/SUnitDmg.h). */
-export interface D2CombatEntryStrc {
-    field_0: number;
-    eAttackerType: number;
-    nAttackerGUID: number;
-    eDefenderType: number;
-    nDefenderGUID: number;
-    sDamage: D2DamageStrc;
-    pNext: Pointer<"D2CombatEntryStrc">;
-}
 /** struct D2CompCharacterCompositeItemStrc (Source/D2Win/D2Win.h). */
 export interface D2CompCharacterCompositeItemStrc {
     nItemCode: number;
@@ -30026,7 +30016,6 @@ export interface EngineRecords {
     D2ColorInfo: D2ColorInfo;
     D2ColorInfo2: D2ColorInfo2;
     D2ColorsTxt: D2ColorsTxt;
-    D2CombatEntryStrc: D2CombatEntryStrc;
     D2CompCharacterCompositeItemStrc: D2CompCharacterCompositeItemStrc;
     D2CompCodeTxt: D2CompCodeTxt;
     D2CompCofCacheEntryStrc: D2CompCofCacheEntryStrc;
