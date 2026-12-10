@@ -1837,9 +1837,10 @@ BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) 
         if (D2Win::Src::D2WinButton::D2WINBUTTON_IsPressed(gUIGameListLevelRestrictionCheckbox)) {
           uint16_t* pwszLevelRestriction = D2Win::Src::D2WinEditBox::FORMS_TextInput_GetValue(&gUILevelRestrictionEditBox->sControl);
           D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szNumberBuffer, pwszLevelRestriction, 3);
-          sGameCreatePacket.nDifference = atoi(szNumberBuffer);
+          // codegen-chosen: the level byte stored through an unsigned view (the original field is unsigned)
+          (uint8_t&)sGameCreatePacket.nDifference = atoi(szNumberBuffer);
         } else {
-          sGameCreatePacket.nDifference = -1;
+          (uint8_t&)sGameCreatePacket.nDifference = 0xff;
         }
         D2Lang::Unicode::UNISYS::UNICODE_WideToMultiByte(szNumberBuffer, pwszMaxPlayers, 3);
         sGameCreatePacket.nMaxPlayers = atoi(szNumberBuffer);
