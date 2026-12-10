@@ -6110,6 +6110,10 @@ void wsprintf(uint16_t * wszDest, uint16_t * wszFormat, ...) {
     }
 }
 
+// codegen-chosen: no inline expansion in GetItemName; the original calls the unique-items lookup
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#pragma inline_depth(0)
+#endif
 void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
     if (!pUnit) {
       return;
@@ -6136,7 +6140,7 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
     wszEmptyAffix = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
     wszNewLine = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
     nLength = 0;
-    pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(GetClassIdInline(pUnit));
+    pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : UnitGetClass(pUnit));
     if (!pItemsTxt) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x732);
       exit(-1);
@@ -6187,10 +6191,12 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
                 D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x1406));
                 D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszNewLine);
                 D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x102d));
+                // codegen-chosen: the separator appended in each arm, as the original source does
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszEmptyAffix);
               } else {
                 D2Lang::Unicode::UNISYS::STRING_CopyWideString(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x102d));
+                D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszEmptyAffix);
               }
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszEmptyAffix);
               D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszLevel);
               D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, wszNewLine);
               D2Lang::Unicode::UNISYS::AppendToBuffer(wBuffer, INV_GetInventoryPageName(D2Common::ITEMS::Items::ITEM_GetItemData_nFileIndex(pUnit)));
@@ -6291,6 +6297,11 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
           }
 
           nLength += D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr)) + 3;
+          if (nLength >= nSize) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x822);
+            exit(-1);
+          }
+          // codegen-chosen: the bound checked twice, as the original source does
           if (nLength >= nSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x822);
             exit(-1);
@@ -6411,6 +6422,11 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c5);
             exit(-1);
           }
+          // codegen-chosen: the bound checked twice, as the original source does
+          if (nLength >= nSize) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x8c5);
+            exit(-1);
+          }
           wsprintf(wBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x6b2), wszPrefix, D2Lang::StrTable::strtable::GetLocaleString(pItemsTxt->wNameStr), wszSuffix, nullptr);
           break;
         }
@@ -6435,6 +6451,9 @@ void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
       }
     }
 }
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#pragma inline_depth()
+#endif
 
 // 1.14d mac: 000bcf68
 static void __stdcall INV_FormatItemTooltipWithCost(uint16_t * wszSrc, uint16_t * wszDest) {

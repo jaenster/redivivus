@@ -1423,185 +1423,175 @@ static uint32_t SKILL_IsPassiveSkill(D2SkillStrc * pSkill) {
 // @sourcefile .\UNIT\Player.cpp
 // 1.14d mac: 00122ed9
 static void INPUT_ExecuteSkillCommand(D2UnderMouseStrc * pUnderMouse) {
-    int iVar1;
-    uint32_t bIsInteractable;
-    D2SkillsTxt* pSkillsTxt2;
-    D2RoomStrc* pRoom;
-    BOOL bRoomInTown;
-    D2MonStatsTxt* pMonStatsTxt;
-    eD2UnitType eTargetUnitType;
-    int nTargetUnitGUID;
-    eD2UnitType eTargetType;
-    uint32_t bValid;
-    bValid = INPUT_ValidateSkillAction(pUnderMouse);
-    if (!bValid) {
+    if (!INPUT_ValidateSkillAction(pUnderMouse)) {
       return;
     }
 
-    D2UnitStrc* pPlayerUnit_lcl;
-    pPlayerUnit_lcl = pUnderMouse->pPlayer;
-    uint32_t dwFlags;
-    dwFlags = pUnderMouse->flags;
-    D2UnitStrc* pUnit;
-    pUnit = pUnderMouse->pTarget;
-    D2SkillStrc** ppSkill;
-    ppSkill = &pUnderMouse->pSkill;
-    BOOL bForceInteract;
-    bForceInteract = FALSE;
-    int nWeaponClass;
-    nWeaponClass = D2Common::Skills::SKILLS_GetSkillWeaponClass(pPlayerUnit_lcl, pUnderMouse->pSkill);
-    D2SkillsTxt* pSkillsTxt;
-    pSkillsTxt = 0;
-    if (*ppSkill && (pSkillsTxt = D2Common::Skills::GetSkillsTxt(*ppSkill) , !pSkillsTxt) || !pUnit) {
+    D2UnitStrc* pPlayerUnit_lcl = pUnderMouse->pPlayer;
+    uint32_t dwFlags = pUnderMouse->flags;
+    D2UnitStrc* pUnit = pUnderMouse->pTarget;
+    D2SkillStrc** ppSkill = &pUnderMouse->pSkill;
+    BOOL bForceInteract = FALSE;
+    const int nWeaponClass = D2Common::Skills::SKILLS_GetSkillWeaponClass(pPlayerUnit_lcl, *ppSkill);
+    D2SkillsTxt* pSkillsTxt = 0;
+    // codegen-chosen: the original's shape - three exits by goto to the point-target and unit-target paths
+    if (*ppSkill) {
+      pSkillsTxt = D2Common::Skills::GetSkillsTxt(*ppSkill);
+      if (!pSkillsTxt) {
+        goto cast_or_move_to_point;
+      }
+    }
+
+    if (!pUnit) {
       goto cast_or_move_to_point;
     }
-    if (pSkillsTxt) {
-      eD2Skills eSkillId;
-      if (!(*(uint8_t*)&pUnderMouse->flags & 2) || nWeaponClass == 1) {
-        choose_unit_or_ground:
-        if (UnitGetType(pUnit) != UNIT_MONSTER || (iVar1 = CUnit::IsActive(pUnit) , !iVar1) || pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0]) {
-          goto use_on_target_unit;
-        }
-      } else {
-        eTargetType = UnitGetType(pUnit);
-        switch (eTargetType) {
-          case UNIT_OBJECT:
-            case UNIT_ITEM:
-              {
-                if (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-                  bForceInteract = TRUE;
-                  goto choose_unit_or_ground;
-                }
 
-                break;
-              }
-          default:
-            {
-              goto choose_unit_or_ground;
-            }
-          case UNIT_WARP:
-            {
-              dwFlags |= 0x100;
-              break;
-            }
-        }
+    if (!pSkillsTxt) {
+      goto use_on_target_unit;
+    }
+
+    if ((pUnderMouse->flags & 2) && nWeaponClass != 1) {
+      switch ((int)UnitGetType(pUnit)) {
+        case UNIT_OBJECT:
+        case UNIT_ITEM:
+          if (!(pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+            goto cast_or_move_to_point;
+          }
+          bForceInteract = TRUE;
+          break;
+        case UNIT_WARP:
+          dwFlags |= 0x100;
+          goto cast_or_move_to_point;
       }
+    }
 
-      cast_or_move_to_point:
-      bIsInteractable = dwFlags & 0x20;
-      if (bIsInteractable || dwFlags & 2 && nWeaponClass != 1) {
-        nWeaponClass = 0;
-        bValid = PLAYER_CheckSkillUsability(ppSkill, &nWeaponClass, pUnderMouse->pPlayer);
-        if (!bValid) {
+    if (UnitGetType(pUnit) != UNIT_MONSTER || !CUnit::IsActive(pUnit) || (pSkillsTxt->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[0])) {
+      goto use_on_target_unit;
+    }
+
+cast_or_move_to_point:
+    {
+      const uint32_t bNoTarget = dwFlags & 0x20;
+      if (bNoTarget || ((dwFlags & 2) && nWeaponClass != 1)) {
+        int nUseState = 0;
+        if (!PLAYER_CheckSkillUsability(ppSkill, &nUseState, pUnderMouse->pPlayer)) {
           return;
         }
-        if (!*ppSkill || (eSkillId = D2Common::Skills::GetSkillId(*ppSkill, ".\\UNIT\\Player.cpp", 0x7af) , eSkillId != SKILL_Attack) || nWeaponClass != 1 || bIsInteractable) {
-          PLAYER_ExecuteModeBasedAction(0, pUnderMouse);
+        D2SkillStrc* pSkill = *ppSkill;
+        if (pSkill && D2Common::Skills::GetSkillId(pSkill, ".\\UNIT\\Player.cpp", 0x7af) == SKILL_Attack && nUseState == 1 && !bNoTarget) {
+          if (!PLAYER_CalculateMovementTarget(pUnderMouse->pPlayer, pUnderMouse)) {
+            return;
+          }
+          CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, pPlayerUnit_lcl, pUnderMouse->nX, pUnderMouse->nY);
           GAME::Select::SELECT_UpdateUnitSelection(nullptr);
           return;
         }
-      }
-
-      bRoomInTown = PLAYER_CalculateMovementTarget(pUnderMouse->pPlayer, pUnderMouse);
-      if (bRoomInTown) {
-        CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, pPlayerUnit_lcl, pUnderMouse->nX, pUnderMouse->nY);
+        PLAYER_ExecuteModeBasedAction(0, pUnderMouse);
         GAME::Select::SELECT_UpdateUnitSelection(nullptr);
         return;
       }
-    } else {
-      use_on_target_unit:
-      eTargetUnitType = UnitGetType(pUnit);
-      nTargetUnitGUID = UnitGetId(pUnit);
-      if (bForceInteract || eTargetUnitType != UNIT_OBJECT && ((int)eTargetUnitType <= 3 || (int)eTargetUnitType > 5) || !(dwFlags & 2) || nWeaponClass == 1) {
-        iVar1 = D2Common::Skills::GetSkillMode(pPlayerUnit_lcl, *ppSkill);
-        if (iVar1) {
-          if (*ppSkill) {
-            pSkillsTxt2 = D2Common::Skills::GetSkillsTxt(*ppSkill);
-            if (pSkillsTxt2 && pSkillsTxt2->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3]) {
-              bValid = PLAYER_CheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer);
-              if (!bValid) {
-                return;
-              }
 
-              PLAYER_ExecuteModeBasedAction(1, pUnderMouse);
+      if (!PLAYER_CalculateMovementTarget(pUnderMouse->pPlayer, pUnderMouse)) {
+        return;
+      }
+      CLIENT_MovePlayerToPosition(pUnderMouse->nMoveActionType, pPlayerUnit_lcl, pUnderMouse->nX, pUnderMouse->nY);
+      GAME::Select::SELECT_UpdateUnitSelection(nullptr);
+      return;
+    }
+
+use_on_target_unit:
+    {
+      const int nTargetType = UnitGetType(pUnit);
+      const int nTargetUnitGUID = UnitGetId(pUnit);
+      if (!bForceInteract) {
+        switch (nTargetType) {
+          case UNIT_OBJECT:
+          case UNIT_ITEM:
+          case UNIT_WARP:
+            if ((dwFlags & 2) && nWeaponClass != 1) {
               return;
             }
-          }
-
-          bIsInteractable = pUnit->eUnitFlags >> 2 & 1;
-          if (bIsInteractable) {
-            if (!(Fog::BitBuffer::gadwBitMasks[1] & pSkillsTxt->aFlagBytes[3]) && !(Fog::BitBuffer::gadwBitMasks[2] & pSkillsTxt->aFlagBytes[3])) {
-              bIsInteractable = CUnit::CanInteractWith(pPlayerUnit_lcl, pUnit);
-            }
-            if (bIsInteractable) {
-              if (eTargetUnitType == UNIT_OBJECT) {
-                if (dwFlags & 0x20) {
-                  return;
-                }
-
-                PLAYER_InteractWithObject(nTargetUnitGUID, pUnderMouse);
-                return;
-              }
-              if (eTargetUnitType == UNIT_PLAYER) {
-                pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-                bRoomInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-                if (bRoomInTown) {
-                  pRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
-                  bRoomInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-                  if (bRoomInTown) {
-                    PLAYER_InteractWithUnit(pUnderMouse, nTargetUnitGUID);
-                    return;
-                  }
-                }
-
-                PLAYER_ExecuteSkillAtUnit(UNIT_PLAYER, nTargetUnitGUID, pUnderMouse);
-                return;
-              }
-
-              pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-              bRoomInTown = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-              if (bRoomInTown) {
-                bValid = SKILL_IsPassiveSkill(*ppSkill);
-                if (!bValid) {
-                  return;
-                }
-
-                PLAYER_ExecuteSkillAtUnit(eTargetUnitType, nTargetUnitGUID, pUnderMouse);
-                return;
-              }
-
-              PLAYER_ExecuteSkillAtUnit(eTargetUnitType, nTargetUnitGUID, pUnderMouse);
-              return;
-            }
-          }
-          if (dwFlags & 0x20) {
-            bValid = PLAYER_CheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer);
-            if (!bValid) {
-              return;
-            }
-
-            PLAYER_ExecuteModeBasedAction(0, pUnderMouse);
-            return;
-          }
-        } else {
-          if (dwFlags & 0x20) {
-            return;
-          }
-        }
-        if (eTargetUnitType != UNIT_MONSTER) {
-          PLAYER_InteractWithUnitByType(eTargetUnitType, nTargetUnitGUID, pUnderMouse);
-          return;
-        }
-        if ((uint8_t)dwFlags & 4) {
-          pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
-          if (pMonStatsTxt && pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1]) {
-            PLAYER_InteractWithUnitByType(UNIT_MONSTER, nTargetUnitGUID, pUnderMouse);
-            return;
-          }
-
-          UnitMode::UNITMODE_ExecuteSkillAction(pUnderMouse->nAttackActionType, pPlayerUnit_lcl, 1, nTargetUnitGUID, 0);
+            break;
         }
       }
+
+      if (D2Common::Skills::GetSkillMode(pPlayerUnit_lcl, *ppSkill)) {
+        D2SkillStrc* pSkill = *ppSkill;
+        if (pSkill) {
+          D2SkillsTxt* pSkillsTxt2 = D2Common::Skills::GetSkillsTxt(pSkill);
+          if (pSkillsTxt2 && (pSkillsTxt2->aFlagBytes[3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[3])) {
+            if (!PLAYER_CheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer)) {
+              return;
+            }
+            PLAYER_ExecuteModeBasedAction(1, pUnderMouse);
+            return;
+          }
+        }
+
+        int bIsInteractable = pUnit->eUnitFlags >> 2 & 1;
+        if (bIsInteractable) {
+          if (!(pSkillsTxt->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[1]) && !(pSkillsTxt->aFlagBytes[3] & Fog::BitBuffer::gadwBitMasks[2])) {
+            bIsInteractable = CUnit::CanInteractWith(pPlayerUnit_lcl, pUnit);
+          }
+          if (bIsInteractable) {
+            if (nTargetType == UNIT_OBJECT) {
+              if (dwFlags & 0x20) {
+                return;
+              }
+              PLAYER_InteractWithObject(nTargetUnitGUID, pUnderMouse);
+              return;
+            }
+
+            if (nTargetType == UNIT_PLAYER) {
+              if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit)) && D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl))) {
+                PLAYER_InteractWithUnit(pUnderMouse, nTargetUnitGUID);
+                return;
+              }
+              PLAYER_ExecuteSkillAtUnit(UNIT_PLAYER, nTargetUnitGUID, pUnderMouse);
+              return;
+            }
+
+            if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+              if (!SKILL_IsPassiveSkill(*ppSkill)) {
+                return;
+              }
+              PLAYER_ExecuteSkillAtUnit((eD2UnitType)nTargetType, nTargetUnitGUID, pUnderMouse);
+              return;
+            }
+            PLAYER_ExecuteSkillAtUnit((eD2UnitType)nTargetType, nTargetUnitGUID, pUnderMouse);
+            return;
+          }
+        }
+
+        if (dwFlags & 0x20) {
+          if (!PLAYER_CheckSkillUsability(ppSkill, nullptr, pUnderMouse->pPlayer)) {
+            return;
+          }
+          PLAYER_ExecuteModeBasedAction(0, pUnderMouse);
+          return;
+        }
+      }
+
+      if (dwFlags & 0x20) {
+        return;
+      }
+
+      if (nTargetType != UNIT_MONSTER) {
+        PLAYER_InteractWithUnitByType((eD2UnitType)nTargetType, nTargetUnitGUID, pUnderMouse);
+        return;
+      }
+
+      if (!(dwFlags & 4)) {
+        return;
+      }
+
+      D2MonStatsTxt* pMonStatsTxt = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLine(UnitGetClass(pUnit));
+      if (pMonStatsTxt && (pMonStatsTxt->aFlagBytes[1] & (uint8_t)Fog::BitBuffer::gadwBitMasks[1])) {
+        PLAYER_InteractWithUnitByType(UNIT_MONSTER, nTargetUnitGUID, pUnderMouse);
+        return;
+      }
+
+      UnitMode::UNITMODE_ExecuteSkillAction(pUnderMouse->nAttackActionType, pPlayerUnit_lcl, 1, nTargetUnitGUID, 0);
     }
 }
 

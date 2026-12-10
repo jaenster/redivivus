@@ -108,7 +108,8 @@ static inline uint32_t EXCEL_HashBucket(uint32_t nHashKey) {
 
 // Maps each column of the txt header to its field index in pBinFieldInput (0x7fff when no field
 // has that name), then appends the fields no column named. Returns the number of entries written.
-int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
+// codegen-chosen: file-static and not inlined; only this file calls it
+static __declspec(noinline) int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
     D2BinFieldHashNodeStrc* aHashBuckets[256];
     D2BinFieldHashNodeStrc aFieldHashNodes[280];
     uint32_t nFieldCount = 0;
@@ -143,8 +144,9 @@ int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinF
 
         nFieldCount++;
         D2BinFieldHashNodeStrc* pNode = pNextFreeNode++;
-        uint32_t nHash = Storm::Source::SSTR::SStrHash(pField->szName, 0, 0);
-        uint32_t nBucket = EXCEL_HashBucket(nHash);
+        char* szFieldName = pField->szName;
+        uint32_t nHash = Storm::Source::SSTR::SStrHash(szFieldName, 0, 0);
+        uint32_t nBucket = ((nHash >> 8 ^ nHash) >> 0x10 ^ nHash >> 8 ^ nHash) & 0xff;
         pNode->nHash = nHash;
         pNode->pField = pField;
         pNode->pNext = aHashBuckets[nBucket];
@@ -157,21 +159,17 @@ int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinF
     for (uint32_t nColumnIndex = 0; nColumnIndex < pBinFieldExcel->nColumnCount; nColumnIndex++) {
       uint32_t nHash = Storm::Source::SSTR::SStrHash(szColumnName, 0, 0);
       uint32_t nBucket = (((nHash >> 8 ^ nHash) >> 8 ^ nHash) >> 8 ^ nHash) & 0xff;
-      D2BinFieldHashNodeStrc* pNode = aHashBuckets[nBucket];
-      for (; pNode; pNode = pNode->pNext) {
+      // codegen-chosen: the match written in the search loop with a goto past the miss, as the original lays it out
+      for (D2BinFieldHashNodeStrc* pNode = aHashBuckets[nBucket]; pNode; pNode = pNode->pNext) {
         if (pNode->nHash == nHash && !Storm::Source::SSTR::SStrCmpI(szColumnName, pNode->pField->szName, 0x7fffffff)) {
-          break;
+          pNode->nHash = 0;
+          pOutMapping[nOutputIndex++] = (short)(pNode->pField - pBinFieldInput);
+          goto NextColumn;
         }
       }
 
-      if (pNode) {
-        pNode->nHash = 0;
-        pOutMapping[nOutputIndex++] = (short)(pNode->pField - pBinFieldInput);
-      }
-      else {
-        pOutMapping[nOutputIndex++] = 0x7fff;
-      }
-
+      pOutMapping[nOutputIndex++] = 0x7fff;
+NextColumn:
       while (*szColumnName) {
         szColumnName++;
       }

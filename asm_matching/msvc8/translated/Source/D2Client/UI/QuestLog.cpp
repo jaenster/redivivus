@@ -1062,6 +1062,14 @@ static inline int32_t QUESTLOG_FindQuestIndexByQuestId(int32_t nQuestId) {
 }
 
 // Populates quest log entry description text based on quest state. Scans gQuestIconsPerActTable to identify act, reads quest completion/reward/step states via GetQuestState, and formats locale strings based on 20+ quest-specific branches. For Den of Evil (quest 0xe82), appends monster count to description using a 10-wchar buffer and sprintf("%d"). Handles special cases: Prison of Ice step 8/9, Arcane Sanctuary completion, Betrayal of Haggorath step 4, and singleplayer vs multiplayer text variants.
+// codegen-chosen: the Den of Evil count read through a forced-inline helper, as the original expands it
+static D2_FORCEINLINE int QUESTLOG_GetDenMonstersLeft(const uint16_t * pTexts) {
+    if (pTexts[0] == 0xe82) {
+      return gQuestLog.MonstersleftInDenOfEvil;
+    }
+    return 0;
+}
+
 // 1.14d mac: 000d6e1a
 static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     pEntry->wTitleStringId = 0xe8c;
@@ -1140,10 +1148,10 @@ static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       pEntry->bStepAdvanced = nStep != gQuestLog.anQuestStepArray2[nIndex];
       uint16_t wDescStringId = pStepIds[2];
       gQuestLog.anQuestStepArray2[nIndex] = nStep;
-      pEntry->bQuestActive = nStep;
       pEntry->wDescStringId = wDescStringId;
       pEntry->nDisplayState = 3;
       pEntry->bHasDescription = 1;
+      pEntry->bQuestActive = nStep;
       return;
     } else if (bCompleted) {
       uint16_t nStringId;
@@ -1183,12 +1191,17 @@ static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       }
 
       pEntry->bQuestActive = nNewStep;
-      if (!pTexts || pTexts[nNewStep * 2 + 1] == 0xe8d) {
+      if (!pTexts) {
         pEntry->nDisplayState = 2;
         return;
       }
 
       uint16_t* pStepIds = &pTexts[nNewStep * 2];
+      if (pStepIds[1] == 0xe8d) {
+        pEntry->nDisplayState = 2;
+        return;
+      }
+
       pEntry->wTitleStringId = pTexts[0];
       D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(pStepIds[1]), 300);
       pEntry->wszDescription[299] = L'\0';
@@ -1206,33 +1219,29 @@ static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
       }
 
       if (pTexts[0] == 0xe82) {
-        int nStepIndex = nStep;
+        const int nStepIndex = nStep;
         uint16_t* pwszStep = D2Lang::StrTable::strtable::GetLocaleString(pTexts[nStepIndex * 2 + 1]);
-        switch (nStepIndex) {
-          case 3:
-          case 4:
-            if (pTexts[0] == 0xe82 && gQuestLog.MonstersleftInDenOfEvil > 1) {
-              uint16_t wszNumber[10];
-              Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              char szNumber[8];
-              sprintf(szNumber, "%d", pTexts[0] == 0xe82 ? gQuestLog.MonstersleftInDenOfEvil : 0);
-              D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 9);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(pEntry->wszDescription, pwszStep);
-              if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszStep) >= 0x118) {
-                Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fa);
-                exit(-1);
-              }
+        // codegen-chosen: the two counted steps tested as an if on the step less one, not a switch
+        if (nStepIndex - 1 != 2 && nStepIndex - 1 != 3) {
+          D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, pwszStep, 300);
+          pEntry->wszDescription[299] = L'\0';
+        } else if (pTexts[0] == 0xe82 && gQuestLog.MonstersleftInDenOfEvil > 1) {
+          uint16_t wszNumber[10];
+          Fog::File::CONTAINER_InitializeBuffer(wszNumber, 2, 10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+          char szNumber[6];
+          sprintf(szNumber, "%d", QUESTLOG_GetDenMonstersLeft(pTexts));
+          D2Lang::UTF8_ConvertToWideChar(wszNumber, szNumber, 9);
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(pEntry->wszDescription, pwszStep);
+          if (D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(pwszStep) >= 0x118) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x4fa);
+            exit(-1);
+          }
 
-              D2Lang::Unicode::UNISYS::AppendToBuffer(pEntry->wszDescription, wszNumber);
-            } else {
-              D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(0xe9b), 300);
-              pEntry->wszDescription[299] = L'\0';
-            }
-            break;
-          default:
-            D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, pwszStep, 300);
-            pEntry->wszDescription[299] = L'\0';
-            break;
+          D2Lang::Unicode::UNISYS::AppendToBuffer(pEntry->wszDescription, wszNumber);
+        } else {
+          pwszStep = D2Lang::StrTable::strtable::GetLocaleString(0xe9b);
+          D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, pwszStep, 300);
+          pEntry->wszDescription[299] = L'\0';
         }
 
         pEntry->wTitleStringId = pTexts[0];
@@ -1260,13 +1269,13 @@ static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
         nStringId = eD2GSGameType_007a0610 != GAMETYPE_SINGLEPLAYER ? 0xe92 : 0xe91;
       } else {
         nStringId = pTexts[nStep * 2 + 1];
-        if (nStringId == 0xe8f && eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
+        if ((uint16_t)nStringId == 0xe8f && eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
           nStringId = 0xe91;
         }
       }
 
       D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), 300);
-      if (pTexts[0] == 0x585e && nStringId == 0x5860) {
+      if (pTexts[0] == 0x585e && (uint16_t)nStringId == 0x5860) {
         if (!gQuestLog.pQuestLogData) {
           D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(0xe91), 300);
         } else {
@@ -1280,8 +1289,9 @@ static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
         pEntry->bStepAdvanced = 1;
       }
 
+      uint16_t wDescStringId = pTexts[nStep * 2 + 2];
       gQuestLog.anQuestStepArray2[nIndex] = nStep;
-      pEntry->wDescStringId = pTexts[nStep * 2 + 2];
+      pEntry->wDescStringId = wDescStringId;
       pEntry->nDisplayState = 3;
       pEntry->bHasDescription = 1;
       if (nStep == 0xd) {
@@ -1294,41 +1304,39 @@ static void QUESTLOG_PopulateQuestEntry(D2QuestLogEntryStrc * pEntry) {
     if (D2Common::QuestRecord::GetQuestState(pQuestHistory, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_JustCompleted)) {
       if (pEntry->eQuestId == QUEST_TheBlackenedTemple && !D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheBlackenedTemple, QUESTSTATE_Completed) && D2Common::QuestRecord::GetQuestState(pQuestInfo, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04) == 1) {
         nStringId = 0x3dd;
-      } else {
-        if (bJustCompleted || D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
-          pEntry->nDisplayState = 2;
-          return;
-        }
+        // codegen-chosen: the shared print reached by goto, as the original lays it out
+        goto PrintNoneText;
+      }
 
-        nStringId = 0xe92;
+      if (!bJustCompleted && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
+        uint16_t nNoneStringId = 0xe92;
         if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
-          nStringId = 0xe91;
+          nNoneStringId = 0xe91;
         }
 
-        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), 300);
+        D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nNoneStringId), 300);
         pEntry->wszDescription[299] = L'\0';
         pEntry->wDescStringId = 0xe8d;
         pEntry->bHasDescription = 1;
         pEntry->nDisplayState = 3;
         return;
       }
-    } else {
-      if (!D2Common::QuestRecord::GetQuestState(pQuestHistory, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_FinishedInPreviousGame) || bJustCompleted || D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
-        pEntry->nDisplayState = 2;
-        return;
-      }
-
+    } else if (D2Common::QuestRecord::GetQuestState(pQuestHistory, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_FinishedInPreviousGame) && !bJustCompleted
+        && !D2Common::QuestRecord::GetQuestState(pQuestInfo, gaQuestInfoTable[nIndex].nQuestId, QUESTSTATE_RewardAwaits)) {
       nStringId = 0xe92;
       if (eD2GSGameType_007a0610 == GAMETYPE_SINGLEPLAYER) {
         nStringId = 0xe91;
       }
+PrintNoneText:
+      D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), 300);
+      pEntry->wszDescription[299] = L'\0';
+      pEntry->wDescStringId = 0xe8d;
+      pEntry->bHasDescription = 1;
+      pEntry->nDisplayState = 3;
+      return;
     }
 
-    D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pEntry->wszDescription, D2Lang::StrTable::strtable::GetLocaleString(nStringId), 300);
-    pEntry->wszDescription[299] = L'\0';
-    pEntry->wDescStringId = 0xe8d;
-    pEntry->bHasDescription = 1;
-    pEntry->nDisplayState = 3;
+    pEntry->nDisplayState = 2;
 }
 
 // 1.14d mac: 000d7b80
