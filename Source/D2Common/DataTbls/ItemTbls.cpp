@@ -762,6 +762,24 @@ void __stdcall ITEMTBLS_FreeUniqueItems() {
     MonsterTbls::sgtDataTable.nTxtUniqueItemsSize = 0;
 }
 
+// codegen-chosen: sixteen unused declarations set VC8's symbol phase for the set tables' register constants
+extern int gnItemTblsSymbolPhase0;
+extern int gnItemTblsSymbolPhase1;
+extern int gnItemTblsSymbolPhase2;
+extern int gnItemTblsSymbolPhase3;
+extern int gnItemTblsSymbolPhase4;
+extern int gnItemTblsSymbolPhase5;
+extern int gnItemTblsSymbolPhase6;
+extern int gnItemTblsSymbolPhase7;
+extern int gnItemTblsSymbolPhase8;
+extern int gnItemTblsSymbolPhase9;
+extern int gnItemTblsSymbolPhase10;
+extern int gnItemTblsSymbolPhase11;
+extern int gnItemTblsSymbolPhase12;
+extern int gnItemTblsSymbolPhase13;
+extern int gnItemTblsSymbolPhase14;
+extern int gnItemTblsSymbolPhase15;
+
 // Builds the field-descriptor tables for SetItems.txt (and the embedded Sets.txt schema) and compiles both into the global sgtDataTable bin tables via CompileTxt. Wires record links (pTxtSets/pTxtSetItems) and property/parameter linkers (ITEMTBLS_ParseSkillMonTypeOrStateId). Post-compile: assigns each set-item record its row id, resolves its display string id (default 0x1507 if missing), and back-links each set-item into its parent Sets record (max 6 per set), copying version. Halts via Fog ErrorManager if a table exceeds 0x7fff rows. Called once at data-table load.
 // @sourcefile .\DATATBLS\ItemTbls.cpp
 // 1.14d mac: 00143470
