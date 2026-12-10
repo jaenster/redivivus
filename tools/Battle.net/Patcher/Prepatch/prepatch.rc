@@ -1,0 +1,301 @@
+// Prepatch prepatch.rc (ours, from the binary): the resources of the 2003 Prepatch stub v2.70
+// (Sep 9 2003) in front of D2Patch_110..114d.exe, read back from the stub (the first 0x29000 bytes
+// of D2Patch_110.exe). Controls carry their numeric window classes (0x80 button, 0x81 edit, 0x82
+// static) and their styles as numbers, as the original has them.
+//
+// Notes:
+// - The icons (RT_ICON 1-6, RT_GROUP_ICON 1) are not carried: they are Blizzard artwork. The
+//   executable has no icon; the result dialog's LoadIconA(1) gets none.
+// - BLIZZARDKEY (type 256) is the public key Storm's SFileAuthenticateArchive checks the weak
+//   "(signature)" of an archive with: a CryptoAPI PUBLICKEYBLOB, 512-bit RSA. Storm finds it in the
+//   executable (GetModuleHandle(NULL) in 2003, StormGetInstance in 1.14d), so the stub cannot
+//   authenticate its own archive without it. The same 84 bytes as tools/MoPaq/mocheck/mocheck.rc.
+// - The message table (type 11, id 1) is Storm's: STORM_ERROR_* (facility 0x510) and the DirectDraw
+//   and DirectSound codes (0x876, 0x878). Storm registers the executable as the message source for
+//   these facilities, so common/util.cpp's ErrorString finds the text of a Storm error here. It is
+//   written as raw data, byte for byte: the block count, then {low id, high id, offset} per block,
+//   then each entry as {length, flags 0 = ANSI, text padded to a multiple of four}.
+// - The Lord of Destruction stub has the same resources.
+// - The copyright sign is written as the octal escape of its Windows-1252 byte.
+
+#include <windows.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+// IDD_PREPATCH_FAILED: the log of a failed run (Prepatch/resultdlg.cpp).
+113 DIALOG 0, 0, 353, 239
+STYLE 0x80c008c0
+CAPTION "Blizzard PrePatch v2.70"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&OK", 2, 0x80, 0x50030001, 192, 66, 66, 15
+    CONTROL "", 1001, 0x81, 0x50a10844, 17, 104, 319, 118
+    CONTROL "Please press ""OK"" to exit or press ""Show Details"" to see more information about the error.", -1, 0x82, 0x50020000, 17, 46, 319, 11
+    CONTROL "", -1, 0x80, 0x50000007, 7, 7, 339, 80
+    CONTROL "Summary", 1004, 0x80, 0x50000007, 7, 94, 339, 137
+    CONTROL "An error has occurred preparing the patch. This problem can commonly be corrected by reinstalling the game and trying the update again. If this error repeats then contact Blizzard Technical Support.", -1, 0x82, 0x50020000, 17, 20, 319, 24
+    CONTROL "&Show Details >>", 1002, 0x80, 0x50010000, 266, 66, 70, 15
+    CONTROL "&Hide Details <<", 1003, 0x80, 0x50010000, 266, 66, 70, 15
+END
+
+1 VERSIONINFO
+FILEVERSION 2, 70, 0, 0
+PRODUCTVERSION 2, 70, 0, 0
+FILEFLAGSMASK 0x3f
+FILEFLAGS 0x0
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "Blizzard Entertainment\0"
+            VALUE "FileDescription", "PrePatch\0"
+            VALUE "FileVersion", "2, 70, 0, 0\0"
+            VALUE "InternalName", "PrePatch\0"
+            VALUE "LegalCopyright", "Copyright \251 1996-2003\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "PrePatch.exe\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "Blizzard PrePatch Program\0"
+            VALUE "ProductVersion", "2, 70, 0, 0\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+BLIZZARDKEY 256
+BEGIN
+    0x0206, 0x0000, 0x2400, 0x0000, 0x5352, 0x3141, 0x0200, 0x0000,
+    0x0001, 0x0001, 0xd837, 0xed6a, 0x9ea4, 0x3034, 0x18e4, 0x4bc1,
+    0x9fb1, 0x90ee, 0x4262, 0x68c5, 0x8ccb, 0x51b7, 0x57ad, 0x1675,
+    0x0a92, 0xeb0e, 0xf8fa, 0x371b, 0x7c49, 0x47dd, 0x5eda, 0x8d02,
+    0x7596, 0x2721, 0x0459, 0xb1ac, 0xb90c, 0x0523, 0x82cc, 0xbfb8,
+    0x7704, 0x9262
+END
+
+// Storm's message table.
+1 11
+BEGIN
+    74L,
+    0x85100000L, 0x85100000L, 0x037cL,
+    0x85100065L, 0x85100085L, 0x0390L,
+    0x88760005L, 0x88760005L, 0x0900L,
+    0x8876000aL, 0x8876000aL, 0x0920L,
+    0x88760014L, 0x88760014L, 0x0940L,
+    0x88760028L, 0x88760028L, 0x0960L,
+    0x88760037L, 0x88760037L, 0x0980L,
+    0x8876005aL, 0x8876005aL, 0x0998L,
+    0x8876005fL, 0x8876005fL, 0x09b0L,
+    0x88760064L, 0x88760064L, 0x09d0L,
+    0x8876006eL, 0x8876006eL, 0x09e8L,
+    0x88760078L, 0x88760078L, 0x0a04L,
+    0x88760082L, 0x88760082L, 0x0a1cL,
+    0x88760091L, 0x88760091L, 0x0a38L,
+    0x88760096L, 0x88760096L, 0x0a58L,
+    0x887600a0L, 0x887600a0L, 0x0a70L,
+    0x887600aaL, 0x887600aaL, 0x0a8cL,
+    0x887600b4L, 0x887600b4L, 0x0aa0L,
+    0x887600cdL, 0x887600cdL, 0x0ab8L,
+    0x887600d2L, 0x887600d2L, 0x0ad0L,
+    0x887600d4L, 0x887600d4L, 0x0aecL,
+    0x887600d7L, 0x887600d7L, 0x0b10L,
+    0x887600dcL, 0x887600dcL, 0x0b28L,
+    0x887600deL, 0x887600deL, 0x0b44L,
+    0x887600e1L, 0x887600e1L, 0x0b64L,
+    0x887600e6L, 0x887600e6L, 0x0b80L,
+    0x887600f0L, 0x887600f0L, 0x0b98L,
+    0x887600faL, 0x887600faL, 0x0bacL,
+    0x887600ffL, 0x887600ffL, 0x0bc4L,
+    0x88760104L, 0x88760104L, 0x0bdcL,
+    0x88760118L, 0x88760118L, 0x0bf4L,
+    0x88760122L, 0x88760122L, 0x0c10L,
+    0x88760136L, 0x88760136L, 0x0c2cL,
+    0x8876013cL, 0x8876013dL, 0x0c44L,
+    0x88760140L, 0x88760140L, 0x0c80L,
+    0x8876014aL, 0x8876014aL, 0x0c9cL,
+    0x8876014fL, 0x8876014fL, 0x0cb4L,
+    0x88760154L, 0x88760154L, 0x0cccL,
+    0x8876015eL, 0x8876015eL, 0x0ce4L,
+    0x88760168L, 0x88760168L, 0x0d00L,
+    0x8876017cL, 0x8876017cL, 0x0d18L,
+    0x8876017eL, 0x8876017eL, 0x0d38L,
+    0x88760180L, 0x88760180L, 0x0d54L,
+    0x88760183L, 0x88760183L, 0x0d80L,
+    0x88760190L, 0x88760190L, 0x0d98L,
+    0x8876019aL, 0x8876019aL, 0x0db4L,
+    0x887601a4L, 0x887601a4L, 0x0dd8L,
+    0x887601aeL, 0x887601aeL, 0x0dfcL,
+    0x887601b3L, 0x887601b3L, 0x0e14L,
+    0x887601b8L, 0x887601b8L, 0x0e30L,
+    0x887601c2L, 0x887601c2L, 0x0e50L,
+    0x887601ccL, 0x887601ccL, 0x0e68L,
+    0x887601d6L, 0x887601d6L, 0x0e88L,
+    0x887601e0L, 0x887601e0L, 0x0ea4L,
+    0x887601eaL, 0x887601eaL, 0x0ebcL,
+    0x887601feL, 0x887601feL, 0x0ed4L,
+    0x88760208L, 0x88760208L, 0x0ef4L,
+    0x88760219L, 0x88760219L, 0x0f10L,
+    0x8876021cL, 0x8876021cL, 0x0f34L,
+    0x88760230L, 0x88760250L, 0x0f50L,
+    0x8876026cL, 0x8876026cL, 0x12f8L,
+    0x88760280L, 0x88760280L, 0x1318L,
+    0x88760294L, 0x88760294L, 0x1334L,
+    0x887602a8L, 0x887602a8L, 0x1350L,
+    0x8878000aL, 0x8878000aL, 0x136cL,
+    0x8878001eL, 0x8878001eL, 0x1384L,
+    0x88780032L, 0x88780032L, 0x13a0L,
+    0x88780046L, 0x88780046L, 0x13b8L,
+    0x88780064L, 0x88780064L, 0x13d4L,
+    0x88780078L, 0x88780078L, 0x13ecL,
+    0x88780082L, 0x88780082L, 0x1404L,
+    0x88780096L, 0x88780096L, 0x1424L,
+    0x887800a0L, 0x887800a0L, 0x143cL,
+    0x887800aaL, 0x887800aaL, 0x1458L,
+    20, 0, "ASSERTION!\r\n\0\0\0\0",    // 0x85100000
+    32, 0, "STORM_ERROR_BAD_ARGUMENT\r\n\0\0",    // 0x85100065
+    40, 0, "STORM_ERROR_GAME_ALREADY_STARTED\r\n\0\0",    // 0x85100066
+    28, 0, "STORM_ERROR_GAME_FULL\r\n\0",    // 0x85100067
+    36, 0, "STORM_ERROR_GAME_NOT_FOUND\r\n\0\0\0\0",    // 0x85100068
+    36, 0, "STORM_ERROR_GAME_TERMINATED\r\n\0\0\0",    // 0x85100069
+    36, 0, "STORM_ERROR_INVALID_PLAYER\r\n\0\0\0\0",    // 0x8510006a
+    40, 0, "STORM_ERROR_NO_MESSAGES_WAITING\r\n\0\0\0",    // 0x8510006b
+    32, 0, "STORM_ERROR_NOT_ARCHIVE\r\n\0\0\0",    // 0x8510006c
+    40, 0, "STORM_ERROR_NOT_ENOUGH_ARGUMENTS\r\n\0\0",    // 0x8510006d
+    36, 0, "STORM_ERROR_NOT_IMPLEMENTED\r\n\0\0\0",    // 0x8510006e
+    36, 0, "STORM_ERROR_NOT_IN_ARCHIVE\r\n\0\0\0\0",    // 0x8510006f
+    32, 0, "STORM_ERROR_NOT_IN_GAME\r\n\0\0\0",    // 0x85100070
+    36, 0, "STORM_ERROR_NOT_INITIALIZED\r\n\0\0\0",    // 0x85100071
+    32, 0, "STORM_ERROR_NOT_PLAYING\r\n\0\0\0",    // 0x85100072
+    36, 0, "STORM_ERROR_NOT_REGISTERED\r\n\0\0\0\0",    // 0x85100073
+    36, 0, "STORM_ERROR_REQUIRES_CODEC\r\n\0\0\0\0",    // 0x85100074
+    36, 0, "STORM_ERROR_REQUIRES_CODEC\r\n\0\0\0\0",    // 0x85100075
+    36, 0, "STORM_ERROR_REQUIRES_CODEC\r\n\0\0\0\0",    // 0x85100076
+    36, 0, "STORM_ERROR_REQUIRES_UPGRADE\r\n\0\0",    // 0x85100077
+    32, 0, "STORM_ERROR_STILL_ACTIVE\r\n\0\0",    // 0x85100078
+    36, 0, "STORM_ERROR_VERSION_MISMATCH\r\n\0\0",    // 0x85100079
+    72, 0, "Attempt to free a memory block which is not currently allocated.\r\n\0\0",    // 0x8510007a
+    80, 0, "This memory block has been corrupted by an out-of-bounds memory write.\r\n\0\0\0\0",    // 0x8510007b
+    48, 0, "Attempt to free an invalid memory block.\r\n\0\0",    // 0x8510007c
+    96, 0, "This function call is invalid because the memory manager is not currently initialized.\r\n\0\0\0\0",    // 0x8510007d
+    56, 0, "A block of memory was allocated but never freed.\r\n\0\0",    // 0x8510007e
+    60, 0, "A resource handle was obtained but never released.\r\n\0\0\0\0",    // 0x8510007f
+    56, 0, "Attempt to access beyond the bounds of an array.\r\n\0\0",    // 0x85100080
+    40, 0, "Attempt to free a NULL pointer.\r\n\0\0\0",    // 0x85100081
+    32, 0, "The CD keys do not match.\r\n\0",    // 0x85100082
+    32, 0, "The file data is corrupt.\r\n\0",    // 0x85100083
+    20, 0, "FATAL ERROR!\r\n\0\0",    // 0x85100084
+    60, 0, "The requested game type is temporarily unavailable.\r\n\0\0\0",    // 0x85100085
+    32, 0, "DDERR_ALREADYINITIALIZED\r\n\0\0",    // 0x88760005
+    32, 0, "DDERR_CANNOTATTACHSURFACE\r\n\0",    // 0x8876000a
+    32, 0, "DDERR_CANNOTDETACHSURFACE\r\n\0",    // 0x88760014
+    32, 0, "DDERR_CURRENTLYNOTAVAIL\r\n\0\0\0",    // 0x88760028
+    24, 0, "DDERR_EXCEPTION\r\n\0\0\0",    // 0x88760037
+    24, 0, "DDERR_HEIGHTALIGN\r\n\0",    // 0x8876005a
+    32, 0, "DDERR_INCOMPATIBLEPRIMARY\r\n\0",    // 0x8876005f
+    24, 0, "DDERR_INVALIDCAPS\r\n\0",    // 0x88760064
+    28, 0, "DDERR_INVALIDCLIPLIST\r\n\0",    // 0x8876006e
+    24, 0, "DDERR_INVALIDMODE\r\n\0",    // 0x88760078
+    28, 0, "DDERR_INVALIDOBJECT\r\n\0\0\0",    // 0x88760082
+    32, 0, "DDERR_INVALIDPIXELFORMAT\r\n\0\0",    // 0x88760091
+    24, 0, "DDERR_INVALIDRECT\r\n\0",    // 0x88760096
+    28, 0, "DDERR_LOCKEDSURFACES\r\n\0\0",    // 0x887600a0
+    20, 0, "DDERR_NO3D\r\n\0\0\0\0",    // 0x887600aa
+    24, 0, "DDERR_NOALPHAHW\r\n\0\0\0",    // 0x887600b4
+    24, 0, "DDERR_NOCLIPLIST\r\n\0\0",    // 0x887600cd
+    28, 0, "DDERR_NOCOLORCONVHW\r\n\0\0\0",    // 0x887600d2
+    36, 0, "DDERR_NOCOOPERATIVELEVELSET\r\n\0\0\0",    // 0x887600d4
+    24, 0, "DDERR_NOCOLORKEY\r\n\0\0",    // 0x887600d7
+    28, 0, "DDERR_NOCOLORKEYHW\r\n\0\0\0\0",    // 0x887600dc
+    32, 0, "DDERR_NODIRECTDRAWSUPPORT\r\n\0",    // 0x887600de
+    28, 0, "DDERR_NOEXCLUSIVEMODE\r\n\0",    // 0x887600e1
+    24, 0, "DDERR_NOFLIPHW\r\n\0\0\0\0",    // 0x887600e6
+    20, 0, "DDERR_NOGDI\r\n\0\0\0",    // 0x887600f0
+    24, 0, "DDERR_NOMIRRORHW\r\n\0\0",    // 0x887600fa
+    24, 0, "DDERR_NOTFOUND\r\n\0\0\0\0",    // 0x887600ff
+    24, 0, "DDERR_NOOVERLAYHW\r\n\0",    // 0x88760104
+    28, 0, "DDERR_NORASTEROPHW\r\n\0\0\0\0",    // 0x88760118
+    28, 0, "DDERR_NOROTATIONHW\r\n\0\0\0\0",    // 0x88760122
+    24, 0, "DDERR_NOSTRETCHHW\r\n\0",    // 0x88760136
+    28, 0, "DDERR_NOT4BITCOLOR\r\n\0\0\0\0",    // 0x8876013c
+    32, 0, "DDERR_NOT4BITCOLORINDEX\r\n\0\0\0",    // 0x8876013d
+    28, 0, "DDERR_NOT8BITCOLOR\r\n\0\0\0\0",    // 0x88760140
+    24, 0, "DDERR_NOTEXTUREHW\r\n\0",    // 0x8876014a
+    24, 0, "DDERR_NOVSYNCHW\r\n\0\0\0",    // 0x8876014f
+    24, 0, "DDERR_NOZBUFFERHW\r\n\0",    // 0x88760154
+    28, 0, "DDERR_NOZOVERLAYHW\r\n\0\0\0\0",    // 0x8876015e
+    24, 0, "DDERR_OUTOFCAPS\r\n\0\0\0",    // 0x88760168
+    32, 0, "DDERR_OUTOFVIDEOMEMORY\r\n\0\0\0\0",    // 0x8876017c
+    28, 0, "DDERR_OVERLAYCANTCLIP\r\n\0",    // 0x8876017e
+    44, 0, "DDERR_OVERLAYCOLORKEYONLYONEACTIVE\r\n\0\0\0\0",    // 0x88760180
+    24, 0, "DDERR_PALETTEBUSY\r\n\0",    // 0x88760183
+    28, 0, "DDERR_COLORKEYNOTSET\r\n\0\0",    // 0x88760190
+    36, 0, "DDERR_SURFACEALREADYATTACHED\r\n\0\0",    // 0x8876019a
+    36, 0, "DDERR_SURFACEALREADYDEPENDENT\r\n\0",    // 0x887601a4
+    24, 0, "DDERR_SURFACEBUSY\r\n\0",    // 0x887601ae
+    28, 0, "DDERR_CANTLOCKSURFACE\r\n\0",    // 0x887601b3
+    32, 0, "DDERR_SURFACEISOBSCURED\r\n\0\0\0",    // 0x887601b8
+    24, 0, "DDERR_SURFACELOST\r\n\0",    // 0x887601c2
+    32, 0, "DDERR_SURFACENOTATTACHED\r\n\0\0",    // 0x887601cc
+    28, 0, "DDERR_TOOBIGHEIGHT\r\n\0\0\0\0",    // 0x887601d6
+    24, 0, "DDERR_TOOBIGSIZE\r\n\0\0",    // 0x887601e0
+    24, 0, "DDERR_TOOBIGWIDTH\r\n\0",    // 0x887601ea
+    32, 0, "DDERR_UNSUPPORTEDFORMAT\r\n\0\0\0",    // 0x887601fe
+    28, 0, "DDERR_UNSUPPORTEDMASK\r\n\0",    // 0x88760208
+    36, 0, "DDERR_VERTICALBLANKINPROGRESS\r\n\0",    // 0x88760219
+    28, 0, "DDERR_WASSTILLDRAWING\r\n\0",    // 0x8876021c
+    20, 0, "DDERR_XALIGN\r\n\0\0",    // 0x88760230
+    36, 0, "DDERR_INVALIDDIRECTDRAWGUID\r\n\0\0\0",    // 0x88760231
+    40, 0, "DDERR_DIRECTDRAWALREADYCREATED\r\n\0\0\0\0",    // 0x88760232
+    28, 0, "DDERR_NODIRECTDRAWHW\r\n\0\0",    // 0x88760233
+    40, 0, "DDERR_PRIMARYSURFACEALREADYEXISTS\r\n\0",    // 0x88760234
+    24, 0, "DDERR_NOEMULATION\r\n\0",    // 0x88760235
+    28, 0, "DDERR_REGIONTOOSMALL\r\n\0\0",    // 0x88760236
+    32, 0, "DDERR_CLIPPERISUSINGHWND\r\n\0\0",    // 0x88760237
+    32, 0, "DDERR_NOCLIPPERATTACHED\r\n\0\0\0",    // 0x88760238
+    20, 0, "DDERR_NOHWND\r\n\0\0",    // 0x88760239
+    28, 0, "DDERR_HWNDSUBCLASSED\r\n\0\0",    // 0x8876023a
+    28, 0, "DDERR_HWNDALREADYSET\r\n\0\0",    // 0x8876023b
+    32, 0, "DDERR_NOPALETTEATTACHED\r\n\0\0\0",    // 0x8876023c
+    24, 0, "DDERR_NOPALETTEHW\r\n\0",    // 0x8876023d
+    28, 0, "DDERR_BLTFASTCANTCLIP\r\n\0",    // 0x8876023e
+    20, 0, "DDERR_NOBLTHW\r\n\0",    // 0x8876023f
+    24, 0, "DDERR_NODDROPSHW\r\n\0\0",    // 0x88760240
+    32, 0, "DDERR_OVERLAYNOTVISIBLE\r\n\0\0\0",    // 0x88760241
+    28, 0, "DDERR_NOOVERLAYDEST\r\n\0\0\0",    // 0x88760242
+    28, 0, "DDERR_INVALIDPOSITION\r\n\0",    // 0x88760243
+    32, 0, "DDERR_NOTAOVERLAYSURFACE\r\n\0\0",    // 0x88760244
+    36, 0, "DDERR_EXCLUSIVEMODEALREADYSET\r\n\0",    // 0x88760245
+    28, 0, "DDERR_NOTFLIPPABLE\r\n\0\0\0\0",    // 0x88760246
+    28, 0, "DDERR_CANTDUPLICATE\r\n\0\0\0",    // 0x88760247
+    24, 0, "DDERR_NOTLOCKED\r\n\0\0\0",    // 0x88760248
+    28, 0, "DDERR_CANTCREATEDC\r\n\0\0\0\0",    // 0x88760249
+    20, 0, "DDERR_NODC\r\n\0\0\0\0",    // 0x8876024a
+    24, 0, "DDERR_WRONGMODE\r\n\0\0\0",    // 0x8876024b
+    32, 0, "DDERR_IMPLICITLYCREATED\r\n\0\0\0",    // 0x8876024c
+    28, 0, "DDERR_NOTPALETTIZED\r\n\0\0\0",    // 0x8876024d
+    28, 0, "DDERR_UNSUPPORTEDMODE\r\n\0",    // 0x8876024e
+    24, 0, "DDERR_NOMIPMAPHW\r\n\0\0",    // 0x8876024f
+    32, 0, "DDERR_INVALIDSURFACETYPE\r\n\0\0",    // 0x88760250
+    32, 0, "DDERR_DCALREADYCREATED\r\n\0\0\0\0",    // 0x8876026c
+    28, 0, "DDERR_CANTPAGELOCK\r\n\0\0\0\0",    // 0x88760280
+    28, 0, "DDERR_CANTPAGEUNLOCK\r\n\0\0",    // 0x88760294
+    28, 0, "DDERR_NOTPAGELOCKED\r\n\0\0\0",    // 0x887602a8
+    24, 0, "DSERR_ALLOCATED\r\n\0\0\0",    // 0x8878000a
+    28, 0, "DSERR_CONTROLUNAVAIL\r\n\0\0",    // 0x8878001e
+    24, 0, "DSERR_INVALIDCALL\r\n\0",    // 0x88780032
+    28, 0, "DSERR_PRIOLEVELNEEDED\r\n\0",    // 0x88780046
+    24, 0, "DSERR_BADFORMAT\r\n\0\0\0",    // 0x88780064
+    24, 0, "DSERR_NODRIVER\r\n\0\0\0\0",    // 0x88780078
+    32, 0, "DSERR_ALREADYINITIALIZED\r\n\0\0",    // 0x88780082
+    24, 0, "DSERR_BUFFERLOST\r\n\0\0",    // 0x88780096
+    28, 0, "DSERR_OTHERAPPHASPRIO\r\n\0",    // 0x887800a0
+    28, 0, "DSERR_UNINITIALIZED\r\n\0\0\0"     // 0x887800aa
+END
