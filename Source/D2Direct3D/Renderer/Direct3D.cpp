@@ -42,15 +42,11 @@ static_assert(sizeof(D2D3DDeviceSlotStrc) == 0x3c0 && offsetof(D2D3DDeviceSlotSt
 // ATL's check that _ATL_MIXED is set alike in every object.
 namespace Define_the_symbol__ATL_MIXED {
 struct Thank_you {
-    Thank_you();
-    virtual void one();
+    Thank_you() {
+    }
+    virtual void one() {
+    }
 };
-
-Thank_you::Thank_you() {
-}
-
-void Thank_you::one() {
-}
 } // namespace Define_the_symbol__ATL_MIXED
 
 namespace ATL {
@@ -109,6 +105,7 @@ LONG CRegKey::SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType)
 }
 } // namespace ATL
 
+static void * keep_006b1a00 = (0 ? (Define_the_symbol__ATL_MIXED::Thank_you(), (void *)0) : (void *)0);
 static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
 static void * keep_006b1a70 = (0 ? ((*(ATL::CRegKey *)0).Close(), (void *)0) : (void *)0);
 #endif
