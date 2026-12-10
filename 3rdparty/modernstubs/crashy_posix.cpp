@@ -102,7 +102,7 @@ Report::~Report() {
     }
 }
 
-int8_t Report::Open(char* szFileName) {
+bool Report::Open(char* szFileName) {
     time_t tNow = time(nullptr);
     struct tm tLocal;
     localtime_r(&tNow, &tLocal);
@@ -111,7 +111,7 @@ int8_t Report::Open(char* szFileName) {
     std::string sDir = ReportRoot() + "/" + szStamp;
     if (!MakeDirs(sDir) || !StorePath(szReportDir, sizeof(szReportDir), sDir) ||
         !StorePath(szFilePath, sizeof(szFilePath), sDir + "/" + szFileName)) {
-        return 0;
+        return false;
     }
     pFile = fopen(szFilePath, "w");
     return pFile != nullptr;
