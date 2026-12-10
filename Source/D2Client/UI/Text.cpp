@@ -6249,170 +6249,79 @@ void __stdcall TEXT_CloseMessageUI() {
     ui::SetUIFlag(UI_MSGLOG, UI_SET, 0);
 }
 
+// codegen-chosen: one UTF-16 unit stored through a constructor, which makes the reader loop unroll as the original's does
+struct TextLineCharStrc {
+    uint16_t wChar;
+    D2_FORCEINLINE TextLineCharStrc(uint16_t wValue) : wChar(wValue) {}
+};
+
+// codegen-chosen: the line reader is a forced-inline helper the original expands at both call sites
+static D2_FORCEINLINE const uint16_t * TEXT_ReadTextLine(TextLineCharStrc * pLine, const uint16_t * pwszInput) {
+    int iLineLen = 0;
+    memset(pLine, 0, 100 * sizeof(TextLineCharStrc));
+    for (; iLineLen < 100 && *pwszInput != L'\n'; iLineLen++) {
+      pLine[iLineLen] = *pwszInput++;
+    }
+    if (iLineLen < 100 && *pwszInput == L'\n') {
+      pwszInput++;
+    }
+    return pwszInput;
+}
+
 // 1.14d mac: 000f3a86
-D2TextLineStrc * __stdcall TEXT_ParseMultilineString(uint16_t * pwszInput, int * pnLineCount, uint16_t * pnScrollRate) {
-    D2TextLineStrc* pNewNode;
-    int32_t nLineWStrLen;
-    long int nScrollRate;
-    int32_t nPixelWidth;
-    uint16_t* pwszLineCopy;
-    int iLineLen;
-    int nLine2Len;
+D2TextLineStrc * __stdcall TEXT_ParseMultilineString(uint16_t * wszText, int * pnLineCount, uint16_t * pnScrollRate) {
     uint16_t wszLineBuf[100];
-    D2TextLineStrc* pHeadOrNew;
-    D2TextLineStrc* pHead;
-    pHead = 0;
+    // codegen-chosen: the cursor is a copy of the parameter, which frees the parameter's slot for the first-line flag
+    const uint16_t* pwszInput = wszText;
     *pnLineCount = 0;
-    uint16_t wCur;
-    wCur = *pwszInput;
-    D2TextLineStrc* pPrevNode;
-    pPrevNode = 0;
-    BOOL bIsFirstLine;
-    bIsFirstLine = TRUE;
-    do {
-      char szUtf8Buf[100];
-      if (wCur == L'\0') {
-        return pHead;
-      }
-
-      iLineLen = 0;
-      memset(wszLineBuf, 0, 200);
-      do {
-        if (*pwszInput == L'\n') {
-          skip_newline:
-          if (iLineLen < 100 && *pwszInput == L'\n') {
-            pwszInput++;
-          }
-          break;
-        }
-
-        wszLineBuf[iLineLen] = *pwszInput;
-        wCur = pwszInput[1];
-        if (wCur == L'\n') {
-          iLineLen++;
-          pwszInput++;
-          goto skip_newline;
-        }
-
-        wszLineBuf[iLineLen + 1] = wCur;
-        wCur = pwszInput[2];
-        if (wCur == L'\n') {
-          iLineLen += 2;
-          pwszInput += 2;
-          goto skip_newline;
-        }
-
-        wszLineBuf[iLineLen + 2] = wCur;
-        wCur = pwszInput[3];
-        if (wCur == L'\n') {
-          iLineLen += 3;
-          pwszInput += 3;
-          goto skip_newline;
-        }
-
-        wszLineBuf[iLineLen + 3] = wCur;
-        wCur = pwszInput[4];
-        if (wCur == L'\n') {
-          iLineLen += 4;
-          pwszInput += 4;
-          goto skip_newline;
-        }
-
-        wszLineBuf[iLineLen + 4] = wCur;
-        iLineLen += 5;
-        pwszInput += 5;
-      } while (iLineLen < 100);
-
-      pNewNode = D2_NEW_AT(D2TextLineStrc, ".\\UI\\text.cpp", 0x5b8);
+    D2TextLineStrc* pPrevNode = 0;
+    D2TextLineStrc* pHead = 0;
+    BOOL bIsFirstLine = TRUE;
+    while (*pwszInput) {
+      pwszInput = TEXT_ReadTextLine((TextLineCharStrc*)wszLineBuf, pwszInput);
+      D2TextLineStrc* pNewNode = D2_NEW_AT(D2TextLineStrc, ".\\UI\\text.cpp", 0x5b8);
       if (bIsFirstLine == TRUE) {
-        nLineWStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuf);
-        nLine2Len = 0;
+        const int32_t nLineWStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuf);
         BOOL bIsScrollRate = TRUE;
-        for (iLineLen = 0; iLineLen < nLineWStrLen; iLineLen++) {
-          if ((uint16_t)wszLineBuf[iLineLen] >= 0x80) {
+        for (int i = 0; i < nLineWStrLen; i++) {
+          if ((uint16_t)wszLineBuf[i] >= 0x80) {
             bIsScrollRate = FALSE;
           }
         }
 
         if (bIsScrollRate) {
+          char szUtf8Buf[100];
           D2Lang::WideCharToUTF8(szUtf8Buf, (const UnicodeChar*)wszLineBuf, 100);
-          nScrollRate = atoi(szUtf8Buf);
-          *pnScrollRate = (uint16_t)nScrollRate;
+          *pnScrollRate = (uint16_t)atoi(szUtf8Buf);
         } else {
-          /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szUtf8Buf + 0x14, "line 0 of string does not contain scroll rate");
+          char szMessage[80];
+          wsprintfA(szMessage, "line 0 of string does not contain scroll rate");
           *pnScrollRate = 8;
         }
 
-        memset(wszLineBuf, 0, 200);
-        do {
-          if (*pwszInput == L'\n') {
-            end_first_text_line:
-            if (nLine2Len < 100 && *pwszInput == L'\n') {
-              pwszInput++;
-            }
-            break;
-          }
-
-          wszLineBuf[nLine2Len] = *pwszInput;
-          wCur = pwszInput[1];
-          if (wCur == L'\n') {
-            nLine2Len++;
-            pwszInput++;
-            goto end_first_text_line;
-          }
-
-          wszLineBuf[nLine2Len + 1] = wCur;
-          wCur = pwszInput[2];
-          if (wCur == L'\n') {
-            nLine2Len += 2;
-            pwszInput += 2;
-            goto end_first_text_line;
-          }
-
-          wszLineBuf[nLine2Len + 2] = wCur;
-          wCur = pwszInput[3];
-          if (wCur == L'\n') {
-            nLine2Len += 3;
-            pwszInput += 3;
-            goto end_first_text_line;
-          }
-
-          wszLineBuf[nLine2Len + 3] = wCur;
-          wCur = pwszInput[4];
-          if (wCur == L'\n') {
-            nLine2Len += 4;
-            pwszInput += 4;
-            goto end_first_text_line;
-          }
-
-          wszLineBuf[nLine2Len + 4] = wCur;
-          nLine2Len += 5;
-          pwszInput += 5;
-        } while (nLine2Len < 100);
+        bIsFirstLine = FALSE;
+        pwszInput = TEXT_ReadTextLine((TextLineCharStrc*)wszLineBuf, pwszInput);
       }
 
-      bIsFirstLine = FALSE;
-      nLineWStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuf);
-      nPixelWidth = D2Win::Src::D2WinFont::DRAW_text0(wszLineBuf);
-      if (nPixelWidth >= 0x134) {
-        /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(szUtf8Buf + 0x14, "line %d of string is too long", *pnLineCount);
+      const int32_t nLineWStrLen = D2Lang::Unicode::UNISYS::STRING_GetWideStringLength(wszLineBuf);
+      if (D2Win::Src::D2WinFont::DRAW_text0(wszLineBuf) >= 0x134) {
+        char szMessage[80];
+        wsprintfA(szMessage, "line %d of string is too long", *pnLineCount);
       }
 
-      pwszLineCopy = (uint16_t*)D2_ALLOC_AT(nLineWStrLen * 2 + 2, ".\\UI\\text.cpp", 0x5eb);
-      pNewNode->wszLine = pwszLineCopy;
-      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwszLineCopy, wszLineBuf);
+      pNewNode->wszLine = (uint16_t*)D2_ALLOC_AT(nLineWStrLen * 2 + 2, ".\\UI\\text.cpp", 0x5eb);
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(pNewNode->wszLine, wszLineBuf);
       pNewNode->pNext = 0;
-      pHeadOrNew = pNewNode;
       if (pPrevNode) {
         pPrevNode->pNext = pNewNode;
-        pHeadOrNew = pHead;
+      } else {
+        pHead = pNewNode;
       }
 
-      pHead = pHeadOrNew;
       (*pnLineCount)++;
-      wCur = *pwszInput;
       pPrevNode = pNewNode;
-    } while (true);
+    }
+    return pHead;
 }
 
 // 1.14d mac: 000eebfc
