@@ -21,10 +21,10 @@
 void LogRegistryError(const char *key, const char *value, BOOL saving) {
     char text[0x100];
 
-    if (!key || !value) {
-        SErrSetLastError(ERROR_INVALID_PARAMETER);
-        return;
-    }
+    VALIDATEBEGIN;
+    VALIDATE(key);
+    VALIDATE(value);
+    VALIDATEENDVOID;
 
     text[0] = 0;
     DWORD error = GetLastError();

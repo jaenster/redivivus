@@ -456,10 +456,10 @@ static const PREPATCHCOMMAND s_commands[] = {               // 2003 Prepatch: 0x
 // that fails. g_commands is emptied and g_targetDir cleared on the way out.
 // 2003 Prepatch: 0x401d80
 BOOL RunPrepatchScripts(const char *archives, const char *targetdir) {
-    if (!archives || !targetdir) {
-        SErrSetLastError(ERROR_INVALID_PARAMETER);
-        return FALSE;
-    }
+    VALIDATEBEGIN;
+    VALIDATE(archives);
+    VALIDATE(targetdir);
+    VALIDATEEND;
     g_targetDir = targetdir;
     g_commands.m_chunk = 0x400;
     BOOL result = FALSE;

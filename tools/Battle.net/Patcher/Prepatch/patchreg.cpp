@@ -78,12 +78,10 @@ const char *GetProductName() {
 // value too ("Registry error loading key 'Diablo II\InstallPath'"); with 0 only other failures are
 // logged. 2003 Prepatch: 0x4023e0
 BOOL GetGameInstallPath(char *buffer, unsigned buffersize) {
-    if (buffer)
-        *buffer = 0;
-    if (!buffer || !buffersize) {
-        SErrSetLastError(ERROR_INVALID_PARAMETER);
-        return FALSE;
-    }
+    VALIDATEBEGIN;
+    VALIDATEANDBLANK(buffer);
+    VALIDATE(buffersize);
+    VALIDATEEND;
     return RegLoadString(s_gameKey, s_installPathValue, 0, buffer, buffersize, TRUE);
 }
 
@@ -98,11 +96,10 @@ BOOL WritePatchRegistry(const char *patches) {
     char directory[MAX_PATH];
     char value[0x514];
 
-    BOOL valid = (patches != NULL) & (patches[SStrLen(patches) + 1] == 0);
-    if (!valid) {
-        SErrSetLastError(ERROR_INVALID_PARAMETER);
-        return FALSE;
-    }
+    VALIDATEBEGIN;
+    VALIDATE(patches);
+    VALIDATE(!patches[SStrLen(patches) + 1]);
+    VALIDATEEND;
     SRegDeleteKey(s_patchKey, SREG_FLAG_BATTLENET);
     if (!RegSaveData(s_patchKey, s_patchesValue, SREG_FLAG_BATTLENET | 0x80, patches, SStrLen(patches) + 2))
         return FALSE;
