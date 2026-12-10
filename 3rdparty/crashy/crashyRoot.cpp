@@ -2443,48 +2443,45 @@ static bool DEBUG_IsValidNtHeaders(IMAGE_NT_HEADERS32 * pNtHeader) {
     return true;
 }
 
-static bool DEBUG_ParsePEDebugDirectory(uint32_t * pnSize, int * pnRVA, short * pOptHeader) {
-    uint32_t nDirSize;
-    int nDirRVA;
-    if (*pOptHeader == 0x10b) {
-      nDirRVA = 1;
-    } else {
-      if (*pOptHeader != 0x20b) {
-        return false;
-      }
+// codegen-chosen: a forced-inline twin of DEBUG_IsValidDebugDirectorySize, which the original expands here
+static __forceinline bool __stdcall DEBUG_IsValidDebugDirectorySizeInline(uint32_t nDirSize) {
+    return nDirSize >= 0x1c ? true : false;
+}
 
-      nDirRVA = 2;
+// codegen-chosen: the entry copied whole, both stores volatile so the size is stored first and read back
+// through its pointer, as the original does without knowing the caller's two slots apart
+static __forceinline bool DEBUG_ReadDebugDirectoryEntry(IMAGE_DATA_DIRECTORY * pDir, uint32_t * pnRVA, uint32_t * pnSize) {
+    IMAGE_DATA_DIRECTORY tDir = *pDir;
+    *(volatile uint32_t*)pnSize = tDir.Size;
+    *(volatile uint32_t*)pnRVA = tDir.VirtualAddress;
+    return (!tDir.VirtualAddress && !tDir.Size) || (tDir.VirtualAddress && *pnSize >= 0x1c);
+}
+
+// codegen-chosen: the header first and the size last, the order /LTCG gives EAX, ESI and EDX as the original
+static bool DEBUG_ParsePEDebugDirectory(short * pOptHeader, int * pnRVA, uint32_t * pnSize) {
+    int nDirRVA;
+    // codegen-chosen: the image kind as one value, 1 or 2 or 0, tested apart, as the original's ECX holds it
+    int nKind;
+    if (*pOptHeader == 0x10b) {
+      nKind = 1;
+    } else if (*pOptHeader == 0x20b) {
+      nKind = 2;
+    } else {
+      nKind = 0;
     }
+    if (!nKind) {
+      return false;
+    }
+    nDirRVA = nKind;
 
     *pnRVA = 0;
     *pnSize = -1;
     if (nDirRVA == 2) {
-      if (((IMAGE_OPTIONAL_HEADER64*)pOptHeader)->NumberOfRvaAndSizes <= 6) {
-        return false;
-      }
-
-      nDirRVA = (int)((IMAGE_OPTIONAL_HEADER64*)pOptHeader)->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG].VirtualAddress;
-      nDirSize = ((IMAGE_OPTIONAL_HEADER64*)pOptHeader)->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG].Size;
-    } else {
-      if (((IMAGE_OPTIONAL_HEADER32*)pOptHeader)->NumberOfRvaAndSizes <= 6) {
-        return false;
-      }
-
-      nDirRVA = (int)((IMAGE_OPTIONAL_HEADER32*)pOptHeader)->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG].VirtualAddress;
-      nDirSize = ((IMAGE_OPTIONAL_HEADER32*)pOptHeader)->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG].Size;
+      IMAGE_OPTIONAL_HEADER64* pHeader64 = (IMAGE_OPTIONAL_HEADER64*)pOptHeader;
+      return pHeader64->NumberOfRvaAndSizes > 6 && DEBUG_ReadDebugDirectoryEntry(&pHeader64->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG], (uint32_t*)pnRVA, pnSize);
     }
-
-    *pnSize = nDirSize;
-    *pnRVA = nDirRVA;
-    if (!nDirRVA) {
-      if (!nDirSize) {
-        return true;
-      }
-    } else if (*pnSize >= 0x1c) {
-      return true;
-    }
-
-    return false;
+    IMAGE_OPTIONAL_HEADER32* pHeader32 = (IMAGE_OPTIONAL_HEADER32*)pOptHeader;
+    return pHeader32->NumberOfRvaAndSizes > 6 && DEBUG_ReadDebugDirectoryEntry(&pHeader32->DataDirectory[IMAGE_DIRECTORY_ENTRY_DEBUG], (uint32_t*)pnRVA, pnSize);
 }
 #endif
 
@@ -2556,35 +2553,53 @@ static uint8_t __stdcall DEBUG_ParseDebugDataDirectory(uint32_t nCount, uint8_t 
     return 0;
 }
 
+// codegen-chosen: forced-inline twins of DEBUG_IsValidDosHeader and DEBUG_IsValidNtHeaders, which the
+// original expands into DEBUG_ParseModuleHeaders with a return block of its own after each
+static __forceinline bool DEBUG_IsValidDosHeaderInline(IMAGE_DOS_HEADER * pDosHeader) {
+    if (IsBadReadPtr(pDosHeader, sizeof(IMAGE_DOS_HEADER))) {
+      return false;
+    }
+    if (pDosHeader->e_magic != IMAGE_DOS_SIGNATURE) {
+      return false;
+    }
+    return true;
+}
+static __forceinline bool DEBUG_IsValidNtHeadersInline(IMAGE_NT_HEADERS32 * pNtHeader) {
+    if (IsBadReadPtr(pNtHeader, sizeof(pNtHeader->Signature))) {
+      return false;
+    }
+    if (pNtHeader->Signature != IMAGE_NT_SIGNATURE) {
+      return false;
+    }
+    if (IsBadReadPtr(&pNtHeader->FileHeader, sizeof(pNtHeader->FileHeader))) {
+      return false;
+    }
+    if (IsBadReadPtr(&pNtHeader->OptionalHeader, pNtHeader->FileHeader.SizeOfOptionalHeader)) {
+      return false;
+    }
+    if (!DEBUG_GetPEImageType((short*)&pNtHeader->OptionalHeader)) {
+      return false;
+    }
+    return true;
+}
+
 #if defined(_WIN32)
 static uint8_t __stdcall DEBUG_ParseModuleHeaders(D2FogDebugModuleEntryStrc * ppModuleBase, short * pModuleBase) {
-    /* UINT_PTR ucb for IsBadReadPtr */ /* void * lp for IsBadReadPtr */ ppModuleBase->pImageBase = pModuleBase;
-    BOOL bIsBadPtr = IsBadReadPtr(pModuleBase, 0x40);
-    if (!(!bIsBadPtr && *pModuleBase == 0x5a4d)) {
+    ppModuleBase->pImageBase = pModuleBase;
+    if (!DEBUG_IsValidDosHeaderInline((IMAGE_DOS_HEADER*)pModuleBase)) {
       return 0;
     }
-
     IMAGE_NT_HEADERS32* pNtHeader = (IMAGE_NT_HEADERS32*)((char*)pModuleBase + ((IMAGE_DOS_HEADER*)pModuleBase)->e_lfanew);
-    /* void * lp for IsBadReadPtr */ bIsBadPtr = IsBadReadPtr(pNtHeader, 4);
-    if (!(!bIsBadPtr && pNtHeader->Signature == 0x4550)) {
+    if (!DEBUG_IsValidNtHeadersInline(pNtHeader)) {
       return 0;
     }
 
-    /* UINT_PTR ucb for IsBadReadPtr */ /* void * lp for IsBadReadPtr */ bIsBadPtr = IsBadReadPtr(&pNtHeader->FileHeader, 0x14);
-    if (bIsBadPtr) {
-      return 0;
-    }
-
-    /* UINT_PTR ucb for IsBadReadPtr */ /* void * lp for IsBadReadPtr */ bIsBadPtr = IsBadReadPtr(&pNtHeader->OptionalHeader, (uint32_t)pNtHeader->FileHeader.SizeOfOptionalHeader);
-    uint32_t bIsValidImage = !bIsBadPtr ? DEBUG_GetPEImageType((short int*)&pNtHeader->OptionalHeader) : 0;
-    if (!bIsValidImage) {
-      return 0;
-    }
-
+    uint32_t bIsValidImage;
     ppModuleBase->nImageSize = pNtHeader->OptionalHeader.SizeOfImage;
     ppModuleBase->dwImageTimeDateStamp = pNtHeader->FileHeader.TimeDateStamp;
     if (pModuleBase[0x1c] == -0x48b1 && pModuleBase[0x1d] == 0x2d98) {
-      bIsValidImage = *(uint32_t*)(pModuleBase + 0x1a);
+      // codegen-chosen: the two 16-bit halves read apart and joined, as the original loads them
+      bIsValidImage = ((uint32_t)(uint16_t)pModuleBase[0x1b] << 16) + (uint16_t)pModuleBase[0x1a];
       ppModuleBase->dwTimestamp = bIsValidImage;
       if (bIsValidImage) {
         ppModuleBase->dwTimestamp = bIsValidImage * -0x2358a45;
@@ -2593,12 +2608,12 @@ static uint8_t __stdcall DEBUG_ParseModuleHeaders(D2FogDebugModuleEntryStrc * pp
 
     int nDirRVA = 0;
     uint32_t nDirSize = 0;
-    bool bVar1 = DEBUG_ParsePEDebugDirectory(&nDirSize, &nDirRVA, (short int*)&pNtHeader->OptionalHeader);
+    bool bVar1 = DEBUG_ParsePEDebugDirectory((short int*)&pNtHeader->OptionalHeader, &nDirRVA, &nDirSize);
     uint32_t nCount = nDirSize;
     if (bVar1 && nDirRVA && nDirSize) {
       uint8_t* pDebugDir;
       pDebugDir = (uint8_t*)(nDirRVA + (char*)pModuleBase);
-      /* UINT_PTR ucb for IsBadReadPtr */ /* void * lp for IsBadReadPtr */ bIsBadPtr = IsBadReadPtr(pDebugDir, nDirSize);
+      BOOL bIsBadPtr = IsBadReadPtr(pDebugDir, nDirSize);
       if (!bIsBadPtr && nCount >= 0x1c) {
         DEBUG_ParseDebugDataDirectory(nCount, (uint8_t*)pModuleBase, pDebugDir, ppModuleBase);
       }
