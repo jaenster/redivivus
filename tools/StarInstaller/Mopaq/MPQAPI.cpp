@@ -905,8 +905,10 @@ static BOOL read_list_file(ARCHIVE *archive) {
 // Reads a file out of the archive: decrypts the sector offset table and the sectors, then
 // decompresses each sector. Only the list file is read with it.
 // Bug kept: the sector count comes from the allocated (compressed) size, not the file size. A
-// compressed file of more than one sector is misread; the list file of the 1.00 disc's D2SFX.MPQ
-// (107356 bytes in 14317) reads back as zeros, so the installer drops its names.
+// compressed file of more than one sector is misread: SCompDecompress rejects the sectors without
+// writing, so the buffer keeps whatever Storm's SMemAlloc left in it (it clears memory only with
+// flag 8). On the disc's "Diablo II Sounds" the 2328 names of the list file are lost this way, and
+// the list the installer writes back holds only its own members plus what that memory held.
 // Bug kept: the key is always that of "(listfile)", whatever the name.
 // Bug kept: the offset table is decrypted (and swapped) and used even for a file that is neither
 // encrypted nor compressed.
