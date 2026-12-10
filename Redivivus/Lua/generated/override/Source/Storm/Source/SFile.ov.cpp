@@ -244,7 +244,7 @@ D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_Decrypt", ::Storm::Source::SFile::d2lua
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_Hash", ::Storm::Source::SFile::d2lua_ov_SFILE_Hash, "nnp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_InitializeHashSource", ::Storm::Source::SFile::d2lua_ov_SFILE_InitializeHashSource, "vn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_ReadFileChecked", ::Storm::Source::SFile::d2lua_ov_SFILE_ReadFileChecked, "nnpppnpp");
-D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_SyncReadFile", ::Storm::Source::SFile::d2lua_ov_SFILE_SyncReadFile, "npnpnp");
+D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_SyncReadFile", ::Storm::Source::SFile::d2lua_ov_SFILE_SyncReadFile, "npnppn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_GetBlockTableEntry", ::Storm::Source::SFile::d2lua_ov_SFILE_GetBlockTableEntry, "ppn");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_SearchHashTable", ::Storm::Source::SFile::d2lua_ov_SFILE_SearchHashTable, "npnnp");
 D2LUA_OV_CHECK("Storm.Source.SFile.SFILE_ShiftSectorTable", ::Storm::Source::SFile::d2lua_ov_SFILE_ShiftSectorTable, "vpn");
@@ -473,7 +473,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_Hash, "Storm.Source.SFile.SFILE_Hash", ::Storm::Source::SFile::d2lua_ov_SFILE_Hash, 6, "nnp", "char"),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_InitializeHashSource, "Storm.Source.SFile.SFILE_InitializeHashSource", ::Storm::Source::SFile::d2lua_ov_SFILE_InitializeHashSource, 6, "vn", ""),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_ReadFileChecked, "Storm.Source.SFile.SFILE_ReadFileChecked", ::Storm::Source::SFile::d2lua_ov_SFILE_ReadFileChecked, 6, "nnpppnpp", "int32_t|HANDLE|void|LPDWORD|char"),
-    D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_SyncReadFile, "Storm.Source.SFile.SFILE_SyncReadFile", ::Storm::Source::SFile::d2lua_ov_SFILE_SyncReadFile, 6, "npnpnp", "void|uint32_t|D2MPQFileStrc"),
+    D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_SyncReadFile, "Storm.Source.SFile.SFILE_SyncReadFile", ::Storm::Source::SFile::d2lua_ov_SFILE_SyncReadFile, 6, "npnppn", "void|uint32_t|D2MPQFileStrc"),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_GetBlockTableEntry, "Storm.Source.SFile.SFILE_GetBlockTableEntry", ::Storm::Source::SFile::d2lua_ov_SFILE_GetBlockTableEntry, 6, "ppn", "D2MPQBlockEntryStrc|D2ArchiveStrc"),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_SearchHashTable, "Storm.Source.SFile.SFILE_SearchHashTable", ::Storm::Source::SFile::d2lua_ov_SFILE_SearchHashTable, 6, "npnnp", "D2ArchiveStrc|char"),
     D2LUA_OV(::Storm::Source::SFile::d2lua_ovid_SFILE_ShiftSectorTable, "Storm.Source.SFile.SFILE_ShiftSectorTable", ::Storm::Source::SFile::d2lua_ov_SFILE_ShiftSectorTable, 6, "vpn", "D2MPQBlockEntryStrc"),
