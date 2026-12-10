@@ -184,7 +184,6 @@
 #include "Source/D2Headers/D2MinMax.h"
 #include "Source/D2Client/Game/Game.data.h"
 #include "Source/D2Common/DataTbls/DataTbls.inline.h"
-#include "Source/D2Common/DataTbls/MonsterTbls.inline.h"
 #include "Source/D2Common/DataTbls/MissileTbls.inline.h"
 #include "Source/D2Common/Seed.inline.h"
 #include "Source/D2Common/Skills/Skills.inline.h"
@@ -3490,6 +3489,20 @@ int32_t __fastcall MISSILE_CltHitFn50_CatapultMeteorBall(D2UnitStrc * pUnit, D2U
     return 1;
 }
 
+// codegen-chosen: the hit test as a forceinline helper with early returns, the flag lookup called without its body in this TU
+static D2_FORCEINLINE int32_t MISSILE_IsLargeMonsterOrNone(D2UnitStrc * pTarget) {
+    if (!pTarget) {
+      return 1;
+    }
+
+    if (UnitGetType(pTarget) != UNIT_MONSTER) {
+      return 0;
+    }
+
+    const int32_t nClassId = UnitGetClass(pTarget);
+    return D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nClassId, TXTMonStats2Field0x04DWORD_ns::large);
+}
+
 // Client hit handler for missile 052 (flying rock / boulder type). On impact with a large monster (MonStats2 large flag), spawns CltHitSubMissile1 via CastAttack at impact position, then calls MISSILE_CreateFlyingRockDebris using HitPar1/2/SubMissile2/3. Returns 0 immediately if target is not a large monster.
 // 1.14d mac: 00111198
 int32_t __fastcall MISSILE_CltHitFn52_MoltenBoulder(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
@@ -3498,7 +3511,7 @@ int32_t __fastcall MISSILE_CltHitFn52_MoltenBoulder(D2UnitStrc * pUnit, D2UnitSt
       return 1;
     }
 
-    if (!pTarget || UnitGetType(pTarget) == UNIT_MONSTER && D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(UnitGetClass(pTarget), TXTMonStats2Field0x04DWORD_ns::large)) {
+    if (MISSILE_IsLargeMonsterOrNone(pTarget)) {
       if (pMissileTxt->CltHitSubMissile1 >= 0) {
         CastAttack(CUnit::MISSILE_GetOwnerUnit(pUnit), pMissileTxt->CltHitSubMissile1, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit), D2Common::Units::Missile::GetSkillId(pUnit), D2Common::Units::Missile::GetLevel(pUnit));
       }
