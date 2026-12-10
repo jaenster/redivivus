@@ -2901,7 +2901,7 @@ start	end	name	tu	symbol	method	detail
 004661c0	004661fc	D2Client::UNIT::CUnit::UNIT_CreateWarp	Source/D2Client/Unit/CUnit	?UNIT_CreateWarp@CUnit@UNIT@D2Client@@YIPAUD2UnitStrc@@HHHHIH@Z	sourcemap	sourcemap CUnit.cpp.map
 00466200	004662ff	D2Client::UNIT::CUnit::UNIT_CreatePlayer	Source/D2Client/Unit/CUnit	?UNIT_CreatePlayer@CUnit@UNIT@D2Client@@YIPAUD2UnitStrc@@HHHHPAD@Z	sourcemap	sourcemap CUnit.cpp.map
 00466300	00466360	D2Client::UNIT::CUnit::CreateObject	Source/D2Client/Unit/CUnit	?CreateObject@CUnit@UNIT@D2Client@@YIPAUD2UnitStrc@@HHHHIHHE@Z	sourcemap	sourcemap CUnit.cpp.map
-00466360	00466726	D2Client::UNIT::CUnit::UNIT_CreateMonster	Source/D2Client/Unit/CUnit	?UNIT_CreateMonster@CUnit@UNIT@D2Client@@YIPAUD2UnitStrc@@PAUD2CreateMonsterUnitStrc@@PAE1IFH@Z	sourcemap	sourcemap CUnit.cpp.map
+00466360	00466726	D2Client::UNIT::CUnit::UNIT_CreateMonster	Source/D2Client/Unit/CUnit	?UNIT_CreateMonster@CUnit@UNIT@D2Client@@YIPAUD2UnitStrc@@PAUD2CreateMonsterUnitStrc@@PAE1GFH@Z	sourcemap	sourcemap CUnit.cpp.map
 00466730	004667e4	D2Client::UNIT::CUnit::CreateMissileOrMonster	Source/D2Client/Unit/CUnit	?CreateMissileOrMonster@CUnit@UNIT@D2Client@@YIPAUD2UnitStrc@@HHHIH@Z	sourcemap	sourcemap CUnit.cpp.map
 004667f0	00466820	D2Client::UNIT::CUnit::ROOM_SpawnPresetUnitAtCoords	Source/D2Client/Unit/CUnit	?ROOM_SpawnPresetUnitAtCoords@CUnit@UNIT@D2Client@@YAXPAUD2RoomStrc@@PAH@Z	sourcemap	sourcemap CUnit.cpp.map
 00466820	0046686f	D2Client::UNIT::CUnit::CreateUnitsForMissiles	Source/D2Client/Unit/CUnit	?CreateUnitsForMissiles@CUnit@UNIT@D2Client@@YIXPAUD2RoomStrc@@@Z	sourcemap	sourcemap CUnit.cpp.map

@@ -149,6 +149,8 @@ Source/D2Client/Game/SCmd	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Client/Game/SCmd	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Game/SCmd	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/Game/SCmd	D2Client::GAME::SCmd::FlagBit_D2UnitStrc_eUnitFlags_9	7 insns
+Source/D2Client/Game/SCmd	D2Client::GAME::SCmd::SCMD_GetMonStats2TxtInline	17 insns
+Source/D2Client/Game/SCmd	D2Client::GAME::SCmd::SCMD_ComponentBitsInline	23 insns
 Source/D2Client/Game/SCmd	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Game/SCmd	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Client/Game/SCmd	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
@@ -185,6 +187,8 @@ Source/D2Client/SKILLS	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insn
 Source/D2Client/SKILLS	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/SKILLS	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Client/SKILLS	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline	11 insns
+Source/D2Client/SKILLS	D2Client::SKILLS::SKILLSCLT_GetUnitXInline	18 insns
+Source/D2Client/SKILLS	D2Client::SKILLS::SKILLSCLT_GetUnitYInline	18 insns
 Source/D2Client/SKILLS	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/SKILLS	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Client/SKILLS	UD2SeedStrc::$d2_bits_of::operator?	4 insns
@@ -269,6 +273,7 @@ Source/D2Client/UI/CtrlConfig	D2Client::UI::ui::UI_GetConfigVisibleLines	7 insns
 Source/D2Client/UI/CtrlConfig	D2Client::UI::ui::UI_GetConfigTrackCels	7 insns
 Source/D2Client/UI/CtrlConfig	D2Client::UI::ui::UI_GetConfigPanelLeft	6 insns
 Source/D2Client/UI/CtrlConfig	D2Client::UI::ui::UI_GetConfigPanelRight	11 insns
+Source/D2Client/UI/CtrlConfig	D2Client::UI::ui::UI_GetControlConfigRowCountInline	23 insns
 Source/D2Client/UI/EscMenu	D2Client::UI::EscMenu::ESCMENU_LoadLocalizedImages_HaltTail	12 insns
 Source/D2Client/UI/EscMenu	D2Client::UI::EscMenu::ESCMENU_FreeLoadedImages_HaltTail	12 insns
 Source/D2Client/UI/Help	D2Client::UI::Help::HELP_SetUIVarW	16 insns
