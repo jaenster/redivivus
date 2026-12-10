@@ -2126,204 +2126,117 @@ namespace D2Common::Drlg::OutPlace {
 
 // Lays out a connected group of DRLG levels from a level-data list. Seeds a temporary placement struct from the DRLG seed, fills each node's world size from LevelDefs (per difficulty), then drives a placement callback per node with backtracking (failed placement rewinds to the previous node). Second pass allocates each level (GetLevelAndAlloc), copies computed world position/size, sets the preset file for Rogue Encampment (1) / Lut Gholein (0x28) from the placement direction, and for Black Marsh (6) picks the Outer Cloister (0x1b) layout file via seed advance, invokes the optional per-level callback, and wires prev/next warp connections (skipped for act 4). Inputs: level-data list, two optional callbacks, target DRLG.
 static void __stdcall DRLGLEVEL_ParseLevelData(D2DrlgLevelDataList * pLevelData, fpLevelDataFn1 fnPlacementValidator, fpLevelDataFn2 fnLevelDataCallback, D2DrlgStrc * pDrlg) {
-    uint64_t uVar1;
-    int nNodeIndex;
-    BOOL bPlacementResult;
-    int nCoordsOffset;
+    D2DrlgLevelPlacementStrc tPlacement;
+    memset(&tPlacement, 0, sizeof(tPlacement));
+    D2DrlgLevelDataEntry* const pEntries = pLevelData->aEntry;
+    D2DrlgLevelDataEntry* pEntry;
+    D2DrlgLevelDataPresetArea* pPreset;
     D2DrlgLevelStrc* pDrlgLevel;
-    D2DrlgLevelStrc* pOuterCloisterLevel;
-    uint32_t nSeedLoTmp;
-    uint32_t nSeedLow;
-    uint32_t nLayoutIdx;
-    D2DrlgActWarpsInfoStrc* pDrlgActWarpsInfoCurrent1;
-    D2DrlgActWarpsInfoStrc* pDrlgActWarpsInfoPrev;
-    D2DrlgActWarpsInfoStrc* pWarpsInfoCurrent2;
-    D2DrlgActWarpsInfoStrc* pWarpsInfoTmp;
-    int nDifficulty;
-    int nSeedHi;
-    int nNodeOffset;
-    D2DrlgLevelPlacementStrc pLevelUnknown;
-    eD2LevelId eD2LevelIdPrev;
-    eD2LevelId eD2LevelIdNext;
-    int eLevelIdCurrentSlot;
-    D2DrlgLevelDataEntry* pCurLevelDataList;
-    eD2DrlgType eDrlgType;
-    D2DrlgLevelDataPresetArea* pOuterCloisterLevelData;
-    uint32_t lSeedProductB;
-    eD2LevelId eLevelIdCurrent;
-    int64_t lSeedProductA;
-    int nNodeEntryOffset;
-    memset(&pLevelUnknown, 0, sizeof(D2DrlgLevelPlacementStrc));
-    int nIndexMax;
-    nIndexMax = 0;
-    do {
-      pLevelUnknown.aStepCounter[nIndexMax] = -1;
-      pLevelUnknown.aFlipState[nIndexMax] = -1;
-      pLevelUnknown.aCurrentDir[nIndexMax] = -1;
-      pLevelUnknown.aInitialDir[nIndexMax] = -1;
-      nIndexMax++;
-    } while (nIndexMax < 0xf);
+    int nNode;
 
-    pLevelUnknown.sSeed.nSeedLow = pDrlg->nSeed.nSeedLow;
-    pLevelUnknown.sSeed.nSeedHigh = pDrlg->nSeed.nSeedHigh;
-    eD2LevelId nLevelId;
-    nLevelId = pLevelData->aEntry[0].neD2LevelId;
-    pLevelUnknown.pLevelData = pLevelData;
-    if (nLevelId != LEVEL_None) {
-      D2LevelDefsTxt* pLevelDefs;
-      nNodeOffset = 0;
-      nCoordsOffset = 0;
-      do {
-        pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(nLevelId);
-        nDifficulty = (int)pDrlg->nDifficulty;
-        *(int*)((intptr_t)&pLevelUnknown.aCoordsAndSize[0].WorldSize.x + nCoordsOffset) = pLevelDefs->SizeX[nDifficulty];
-        nNodeEntryOffset = nNodeOffset * 0x10; // steer-ok: generated temporary, untouched; the body is pinned because it moved into OutPlace as a static
-        *(int*)((intptr_t)&pLevelUnknown.aCoordsAndSize[0].WorldSize.y + nCoordsOffset) = pLevelDefs->SizeY[nDifficulty];
-        nLevelId = pLevelData->aEntry[nNodeOffset + 1].neD2LevelId;
-        nNodeOffset++;
-        nCoordsOffset = nNodeEntryOffset + 0x10;
-      } while (nLevelId != LEVEL_None);
+    for (int i = 0; i < 15; ++i) {
+      tPlacement.aStepCounter[i] = -1;
+      tPlacement.aFlipState[i] = -1;
+      tPlacement.aCurrentDir[i] = -1;
+      tPlacement.aInitialDir[i] = -1;
     }
 
-    nNodeOffset = 0;
-    eD2LevelId* peLevelIdEntry;
-    peLevelIdEntry = &pLevelData->aEntry[0].neD2LevelId;
-    if (pLevelData->aEntry[0].neD2LevelId != LEVEL_None) {
-      pCurLevelDataList = pLevelData->aEntry;
-      do {
-        pLevelUnknown.neD2LevelId = *peLevelIdEntry;
-        pLevelUnknown.nCurrentNode = nNodeOffset;
-        bPlacementResult = pCurLevelDataList->nfpLevelDataEntry(&pLevelUnknown);
-        if (!bPlacementResult) {
-          pCurLevelDataList--;
-          pLevelUnknown.aStepCounter[nNodeOffset] = -1;
-          pLevelUnknown.aFlipState[nNodeOffset] = -1;
-          pLevelUnknown.aCurrentDir[nNodeOffset] = -1;
-          pLevelUnknown.aInitialDir[nNodeOffset] = -1;
-          nNodeOffset--;
-#if D2_ARCH_X86
-          peLevelIdEntry += -4;
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-          // The x86 body steps one 16-byte D2DrlgLevelDataEntry as 4 ints; the entry holds a function pointer on x64.
-          peLevelIdEntry = (eD2LevelId*)((char*)peLevelIdEntry - sizeof(D2DrlgLevelDataEntry));
-#endif
-        } else if (!fnPlacementValidator || (nCoordsOffset = (*fnPlacementValidator)(&pLevelUnknown, nNodeOffset) , nCoordsOffset != 0)) {
-          pCurLevelDataList++;
-          nNodeOffset++;
-#if D2_ARCH_X86
-          peLevelIdEntry += 4;
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-          peLevelIdEntry = (eD2LevelId*)((char*)peLevelIdEntry + sizeof(D2DrlgLevelDataEntry));
-#endif
-        }
-      } while (*peLevelIdEntry != LEVEL_None);
+    tPlacement.pLevelData = pLevelData;
+    tPlacement.sSeed = pDrlg->nSeed;
+
+    for (int i = 0; pEntries[i].neD2LevelId; ++i) {
+      D2LevelDefsTxt* pLevelDefs = DATATBLS::LvlTbls::TXT_LevelDefs_GetLine(pEntries[i].neD2LevelId);
+      tPlacement.aCoordsAndSize[i].WorldSize.x = pLevelDefs->SizeX[pDrlg->nDifficulty];
+      tPlacement.aCoordsAndSize[i].WorldSize.y = pLevelDefs->SizeY[pDrlg->nDifficulty];
     }
 
-    /* 1.14d reuses the fnPlacementValidator parameter slot (EBP+0xc) for the
-                         second pass's node index, starting at 0. */ nNodeIndex = 0;
-    if (pLevelData->aEntry[0].neD2LevelId == LEVEL_None) {
-      return;
-    }
-
-    nNodeOffset = 0;
-    D2DrlgLevelDataList* pLevelData1;
-    pLevelData1 = pLevelData;
-    do {
-      nCoordsOffset = pLevelData1->aEntry[0].nNodeLevelEntryIdPrev;
-      eLevelIdCurrent = pLevelData1->aEntry[0].neD2LevelId;
-      if (nCoordsOffset == -1) {
-        eD2LevelIdPrev = LEVEL_None;
-      } else {
-        eD2LevelIdPrev = pLevelData->aEntry[nCoordsOffset].neD2LevelId;
+    // codegen-chosen: placement with backtracking, the cursor re-derived from the node index each step
+    nNode = 0;
+    pEntry = pEntries;
+    while (pEntry->neD2LevelId) {
+      tPlacement.nCurrentNode = nNode;
+      tPlacement.neD2LevelId = pEntry->neD2LevelId;
+      if (!pEntry->nfpLevelDataEntry(&tPlacement)) {
+        tPlacement.aStepCounter[nNode] = -1;
+        tPlacement.aFlipState[nNode] = -1;
+        tPlacement.aCurrentDir[nNode] = -1;
+        tPlacement.aInitialDir[nNode] = -1;
+        --nNode;
+      } else if (!fnPlacementValidator || fnPlacementValidator(&tPlacement, nNode)) {
+        ++nNode;
       }
 
-      nCoordsOffset = pLevelData1->aEntry[0].nNodeLevelEntryIdNext;
-      if (nCoordsOffset == -1) {
-        eD2LevelIdNext = LEVEL_None;
+      pEntry = &pEntries[nNode];
+    }
+
+    nNode = 0;
+    pEntry = pEntries;
+    while (pEntry->neD2LevelId) {
+      const eD2LevelId eLevelId = pEntry->neD2LevelId;
+      eD2LevelId eLevelIdPrev;
+      if (pEntry->nNodeLevelEntryIdPrev == -1) {
+        eLevelIdPrev = LEVEL_None;
       } else {
-        eD2LevelIdNext = pLevelData->aEntry[nCoordsOffset].neD2LevelId;
+        eLevelIdPrev = pEntries[pEntry->nNodeLevelEntryIdPrev].neD2LevelId;
       }
 
-      pDrlgLevel = GetLevelAndAlloc(pDrlg, eLevelIdCurrent);
-      eDrlgType = pDrlgLevel->eDrlgType;
-      pDrlgLevel->sCoordinatesAndSize.WorldPosition.x = *(LONG*)((intptr_t)&pLevelUnknown.aCoordsAndSize[0].WorldPosition.x + nNodeOffset);
-      pDrlgLevel->sCoordinatesAndSize.WorldPosition.y = *(LONG*)((intptr_t)&pLevelUnknown.aCoordsAndSize[0].WorldPosition.y + nNodeOffset);
-      pDrlgLevel->sCoordinatesAndSize.WorldSize.x = *(LONG*)((intptr_t)&pLevelUnknown.aCoordsAndSize[0].WorldSize.x + nNodeOffset);
-      /* pDrlgLevel spilled into EBP-0x4, the slot the placement loop used as its list
-                         cursor. */ pDrlgLevel->sCoordinatesAndSize.WorldSize.y = *(LONG*)((intptr_t)&pLevelUnknown.aCoordsAndSize[0].WorldSize.y + nNodeOffset);
-      if (eDrlgType == DRLGTYPE_PresetArea) {
+      eD2LevelId eLevelIdNext;
+      if (pEntry->nNodeLevelEntryIdNext == -1) {
+        eLevelIdNext = LEVEL_None;
+      } else {
+        eLevelIdNext = pEntries[pEntry->nNodeLevelEntryIdNext].neD2LevelId;
+      }
+
+      pDrlgLevel = GetLevelAndAlloc(pDrlg, eLevelId);
+      pDrlgLevel->sCoordinatesAndSize = tPlacement.aCoordsAndSize[nNode];
+      if (pDrlgLevel->eDrlgType == DRLGTYPE_PresetArea) {
+        pPreset = pDrlgLevel->pDrlgLevelData.pDrlgLevelPresetData;
         switch (pDrlgLevel->eD2LevelId) {
           case 1:
-            {
-              /* aCurrentDir[index] - base EBP-0x108 is &aCurrentDir[0]. */ nNodeOffset = pLevelUnknown.aCurrentDir[nNodeIndex];
-              break;
-            }
-          default:
-            {
-              goto pick_outer_cloister_file;
-            }
+            pPreset->nPickedFile = tPlacement.aCurrentDir[nNode];
+            break;
           case 0x28:
-            {
-              /* aCurrentDir[index+1] - base EBP-0x104 is &aCurrentDir[1], index scaled by 4.
-                          */ nNodeOffset = pLevelUnknown.aCurrentDir[nNodeIndex + 1];
-              break;
-            }
+            pPreset->nPickedFile = tPlacement.aCurrentDir[nNode + 1];
+            break;
         }
-
-        pDrlgLevel->pDrlgLevelData.pDrlgLevelPresetData->nPickedFile = nNodeOffset;
       }
 
-      pick_outer_cloister_file:
       if (pDrlgLevel->eD2LevelId == 6) {
-        pOuterCloisterLevel = GetLevelAndAlloc(pDrlg, 0x1b);
-        pOuterCloisterLevelData = pOuterCloisterLevel->pDrlgLevelData.pDrlgLevelPresetData;
-        if (pLevelUnknown.aCurrentDir[nNodeIndex] != 1) {
-          if (pLevelUnknown.aCurrentDir[nNodeIndex] != 3) {
-            goto link_level_warps;
-          }
-
-          lSeedProductA = (uint64_t)pDrlg->nSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pDrlg->nSeed.nSeedHigh;
-          nSeedLow = (uint32_t)lSeedProductA;
-          pDrlg->nSeed.nSeedLow = nSeedLow;
-          nSeedHi = (int)((uint64_t)lSeedProductA >> 0x20);
-          nLayoutIdx = ~nSeedLow & 1;
-        } else {
-          uVar1 = (uint64_t)pDrlg->nSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pDrlg->nSeed.nSeedHigh;
-          nSeedHi = (int)(uVar1 >> 0x20);
-          pDrlg->nSeed.nSeedLow = (uint32_t)uVar1;
-          nLayoutIdx = (uVar1 & 1) != 0 ? 1 : 2;
+        D2DrlgLevelStrc* pOuterCloister = GetLevelAndAlloc(pDrlg, 0x1b);
+        pPreset = pOuterCloister->pDrlgLevelData.pDrlgLevelPresetData;
+        switch (tPlacement.aCurrentDir[nNode]) {
+          case 1:
+            pPreset->nPickedFile = ((uint8_t)D2_SeedRoll(&pDrlg->nSeed) & 1) ? 1 : 2;
+            break;
+          case 3:
+            pPreset->nPickedFile = ~(uint8_t)D2_SeedRoll(&pDrlg->nSeed) & 1;
+            break;
         }
-
-        pDrlg->nSeed.nSeedHigh = nSeedHi;
-        pOuterCloisterLevelData->nPickedFile = nLayoutIdx;
       }
-      link_level_warps:
+
       if (fnLevelDataCallback) {
-        (*fnLevelDataCallback)(pDrlgLevel, nNodeIndex, pLevelUnknown.aCurrentDir);
+        fnLevelDataCallback(pDrlgLevel, nNode, tPlacement.aCurrentDir);
       }
+
       if (pDrlg->nActNo != 4) {
-        if (eD2LevelIdPrev != LEVEL_None) {
-          pDrlgActWarpsInfoCurrent1 = DRLGACT_AllocWarpsInfo(pDrlg, eLevelIdCurrent);
-          pDrlgActWarpsInfoPrev = DRLGACT_AllocWarpsInfo(pDrlg, eD2LevelIdPrev);
-          DRLGACT_SetWarpConnection(pDrlgActWarpsInfoCurrent1, eD2LevelIdPrev, -1, -1);
-          DRLGACT_SetWarpConnection(pDrlgActWarpsInfoPrev, eLevelIdCurrent, -1, -1);
+        if (eLevelIdPrev) {
+          D2DrlgActWarpsInfoStrc* pWarps = DRLGACT_AllocWarpsInfo(pDrlg, eLevelId);
+          D2DrlgActWarpsInfoStrc* pWarpsPrev = DRLGACT_AllocWarpsInfo(pDrlg, eLevelIdPrev);
+          DRLGACT_SetWarpConnection(pWarps, eLevelIdPrev, -1, -1);
+          DRLGACT_SetWarpConnection(pWarpsPrev, eLevelId, -1, -1);
         }
-        if (eD2LevelIdNext != LEVEL_None) {
-          pWarpsInfoCurrent2 = DRLGACT_AllocWarpsInfo(pDrlg, eLevelIdCurrent);
-          pWarpsInfoTmp = DRLGACT_AllocWarpsInfo(pDrlg, eD2LevelIdNext);
-          DRLGACT_SetWarpConnection(pWarpsInfoCurrent2, eD2LevelIdNext, -1, -1);
-          DRLGACT_SetWarpConnection(pWarpsInfoTmp, eLevelIdCurrent, -1, -1);
+
+        if (eLevelIdNext) {
+          D2DrlgActWarpsInfoStrc* pWarps = DRLGACT_AllocWarpsInfo(pDrlg, eLevelId);
+          D2DrlgActWarpsInfoStrc* pWarpsNext = DRLGACT_AllocWarpsInfo(pDrlg, eLevelIdNext);
+          DRLGACT_SetWarpConnection(pWarps, eLevelIdNext, -1, -1);
+          DRLGACT_SetWarpConnection(pWarpsNext, eLevelId, -1, -1);
         }
       }
 
-      /* Node index++ in the reused parameter slot; EDI = index*0x10 is the byte
-                         offset into pLevelUnknown.aCoordsAndSize (stride 16), recomputed every
-                         iteration so the aCurrentDir[] read at 0067747d/00677489 cannot leak into it.
-                          */ nNodeIndex++;
-      nNodeOffset = nNodeIndex * 0x10;
-      /* Second pass cursor advances by ONE 16-byte entry (EDI = index*0x10 added to
-                         pLevelData), not by a whole list. */ pLevelData1 = (D2DrlgLevelDataList*)(pLevelData->aEntry + nNodeIndex);
-    } while (((D2DrlgLevelDataEntry*)pLevelData1)->neD2LevelId != LEVEL_None);
+      ++nNode;
+      pEntry = &pEntries[nNode];
+    }
 }
 
 // Coordinate-adjacency warp connector over level range [eLevelFirst, nLevelLast]. For each ordered pair (outer,inner) in the range, alloc both levels and outer's warps-info; if outer!=inner and their coords are adjacent/overlapping (DRLGCOORDS_IsAdjacentOrOverlapping(...,-1)), set a warp connection (DRLGACT_SetWarpConnection(pWarps,inner,-1,-1)). Range params eLevelFirst(stack:0x4)/nLevelLast(stack:0x8) were dropped phantom stack params; pDrlgStrc in EBX (callee-saved). Act5 callers pass 0x6f..0x70 (recovered from call site 00678a96: PUSH 0x70; PUSH 0x6f; MOV EBX,ESI).
