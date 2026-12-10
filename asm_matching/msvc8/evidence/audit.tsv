@@ -100,7 +100,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00404ab0	00404c53	Fog::Engine::Application::DEBUG_AddModuleToList	3rdparty/crashy/crashyRoot	sourcemap	132	136	0	0.440	OUR+4		147	201
 00404c60	00404dbe	Fog::Engine::Application::DEBUG_EnumerateModulesViaPsapi	3rdparty/crashy/crashyRoot	sourcemap	109	107	0	0.556	OUR-2		162	135
 00404dc0	00404e5f	Fog::Engine::Application::DEBUG_EnumerateModulesViaToolhelp32	3rdparty/crashy/crashyRoot	sourcemap	54	53	0	0.654	OUR-1		86	67
-00404e60	00404f15	Fog::Engine::Application::DEBUG_EnumerateModulesViaPEB	3rdparty/crashy/crashyRoot	sourcemap	67	66	0	0.872	OUR-1		160	14
+00404e60	00404f15	Fog::Engine::Application::DEBUG_EnumerateModulesViaPEB	3rdparty/crashy/crashyRoot	sourcemap	67	66	0	0.902	OUR-1		166	11
 00404f20	00404f40	Fog::Engine::Application::DEBUG_EnumerateModules	3rdparty/crashy/crashyRoot	sourcemap	14	19	0	0.606	OUR+5		22	5
 00404f40	00404f60	Fog::Engine::Application::DEBUG_ExtractDebugDirectory64	3rdparty/crashy/crashyRoot	sourcemap	11	11	0	1.000	MATCH		32	0
 00404f60	00404f80	Fog::Engine::Application::DEBUG_ExtractDebugDirectory32	3rdparty/crashy/crashyRoot	sourcemap	11	11	0	1.000	MATCH		32	0
@@ -747,7 +747,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0041a960	0041a987	Storm::Source::SFile::SFILE_CancelAsyncRequestWithStatus	Source/Storm/Source/SFile	sourcemap	17	17	0	1.000	MATCH		39	0
 0041a990	0041aa77	Storm::Source::SFile::SFileDdaEnd	Source/Storm/Source/SFile	sourcemap	82	82	0	1.000	MATCH	5 refs unverified	231	0
 0041aa80	0041aac7	Storm::Source::SFile::SFILE_SetRequestPriorityByBuffer	Source/Storm/Source/SFile	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	71	0
-0041aad0	0041af5d	Storm::Source::SFile::SFileReadFileEx2	Source/Storm/Source/SFile	sourcemap	379	371	0	0.477	OUR-8		593	440
+0041aad0	0041af5d	Storm::Source::SFile::SFileReadFileEx2	Source/Storm/Source/SFile	sourcemap	379	379	4	0.997	INSN_MATCH	9 refs unverified	1162	0
 0041af60	0041b04b	Storm::Source::SFile::SFileLoadFileEx2	Source/Storm/Source/SFile	sourcemap	95	95	0	1.000	MATCH		235	0
 0041b050	0041b074	Storm::Source::SFile::SFileReadFile	Source/Storm/Source/SFile	sourcemap	17	17	0	1.000	MATCH		36	0
 0041b080	0041b0a6	Storm::Source::SFile::SFileReadFileEx	Source/Storm/Source/SFile	sourcemap	18	18	0	1.000	MATCH		38	0
@@ -4956,7 +4956,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004c1e20	004c1e2a	D2Client::UNIT::ITEM_PlayItemUseSound	Source/D2Client/Unit/Item	sourcemap	5	5	0	1.000	MATCH		10	0
 004c1e30	004c1e3f	D2Client::UNIT::ITEM_ResetWeaponHandClassIds	Source/D2Client/Unit/Item	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	15	0
 004c1e40	004c1f2c	D2Client::UNIT::ITEM_UpdateChargedSkillStat	Source/D2Client/Unit/Item	sourcemap	97	97	0	1.000	MATCH	1 refs unverified	236	0
-004c1f30	004c2019	D2Client::UNIT::ITEM_HandleStatUpdatePacket	Source/D2Client/Unit/Item	sourcemap	84	83	0	0.874	OUR-1		211	14
+004c1f30	004c2019	D2Client::UNIT::ITEM_HandleStatUpdatePacket	Source/D2Client/Unit/Item	sourcemap	84	84	0	1.000	MATCH	1 refs unverified	233	0
 004c2020	004c2044	D2Client::UNIT::ITEM_HandleItemFlagEditPacket	Source/D2Client/Unit/Item	sourcemap	15	15	0	1.000	MATCH		36	0
 004c2050	004c20ab	D2Client::UNIT::ITEM_HandleCursorItemRemoval	Source/D2Client/Unit/Item	sourcemap	37	37	0	1.000	MATCH		91	0
 004c20b0	004c214f	D2Client::UNIT::HandleItemToCursor	Source/D2Client/Unit/Item	sourcemap	57	57	0	0.982	MATCH	1 refs unverified	159	0
@@ -5750,7 +5750,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004ed3f0	004ed47e	D2Client::UI::SkillDesc::SKILLDESC_DescLine35_BonusList	Source/D2Client/UI/SkillDesc	sourcemap	41	41	0	1.000	MATCH	2 refs unverified	142	0
 004ed480	004ed527	D2Client::UI::SkillDesc::SKILLDESC_HasAnyClassSkill	Source/D2Client/UI/SkillDesc	sourcemap	65	65	0	1.000	MATCH	4 refs unverified	167	0
 004ed530	004ed565	D2Client::UI::SkillDesc::SKILLDESC_IsSkillGrantedOnly	Source/D2Client/UI/SkillDesc	sourcemap	25	25	0	1.000	MATCH		53	0
-004ed570	004eda15	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillInfo	Source/D2Client/UI/SkillDesc	sourcemap	344	343	0	0.655	OUR-1	2 table entries differ	758	219
+004ed570	004eda15	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillInfo	Source/D2Client/UI/SkillDesc	sourcemap	344	344	0	0.977	MATCH	43 refs unverified	1170	0
 004eda20	004eda7d	D2Client::UI::SkillDesc::DRAW_UI_STAT_Damage	Source/D2Client/UI/SkillDesc	sourcemap	29	29	0	0.931	MATCH	4 refs unverified	93	0
 004eda80	004edb2b	D2Client::UI::SkillDesc::SKILLDESC_GetSkillBonusText	Source/D2Client/UI/SkillDesc	sourcemap	79	79	0	1.000	MATCH	2 refs unverified	171	0
 004edb30	004edc2c	D2Client::UI::SkillDesc::SKILLDESC_FormatValueWithSign	Source/D2Client/UI/SkillDesc	sourcemap	94	94	0	1.000	MATCH		252	0
@@ -5758,7 +5758,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004edc40	004edc9b	D2Client::UI::SkillDesc::SKILLDESC_DescLineB_SignedFormat	Source/D2Client/UI/SkillDesc	sourcemap	38	38	0	1.000	MATCH		91	0
 004edca0	004eddc1	D2Client::UI::SkillDesc::SKILLDESC_DescLineE_PerLevelBonus	Source/D2Client/UI/SkillDesc	sourcemap	106	106	0	1.000	MATCH		289	0
 004eddd0	004ede93	D2Client::UI::SkillDesc::SKILLDESC_DescLine30_DamageMinMax	Source/D2Client/UI/SkillDesc	sourcemap	84	84	0	1.000	MATCH		195	0
-004edea0	004eeef4	D2Client::UI::SkillDesc::SKILLDESC_ProcessDescLine	Source/D2Client/UI/SkillDesc	sourcemap	1403	1382	0	0.667	OUR-21	74 table entries differ	2610	556
+004edea0	004eeef4	D2Client::UI::SkillDesc::SKILLDESC_ProcessDescLine	Source/D2Client/UI/SkillDesc	sourcemap	1403	1403	0	1.000	MATCH		3880	0
 004eef00	004ef408	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillTooltip	Source/D2Client/UI/SkillDesc	sourcemap	362	362	0	1.000	MATCH	3 refs unverified	1288	0
 004ef410	004ef98b	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillTooltip_NoMaxLevelCheck	Source/D2Client/UI/SkillDesc	sourcemap	384	384	0	1.000	MATCH	4 refs unverified	1403	0
 004ef990	004efc14	D2Client::UI::SkillDesc::SKILLDESC_BuildSkillShortTooltip	Source/D2Client/UI/SkillDesc	sourcemap	182	182	0	1.000	MATCH	3 refs unverified	644	0

@@ -94,7 +94,6 @@ Source/D2Client/D2Hell/Src/Archive	D2Client::Archive::ARCHIVE_UnlinkLink	20 insn
 Source/D2Client/D2Hell/Src/Archive	D2Client::Archive::ARCHIVE_LinkRecToHead	40 insns
 Source/D2Client/Draw/dFloor	D2GfxLightStrc::D2GfxLightStrc	2 insns
 Source/D2Client/Draw/dFloor	D2GfxLightExStrc::D2GfxLightExStrc	2 insns
-Source/D2Client/Draw/dFloor	operator?_H	20 insns
 Source/D2Client/Draw/dFloor	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Draw/dFloor	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Client/Draw/dLightMap	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
@@ -287,9 +286,12 @@ Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_ElemTypeToColorI
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_AddPoisonDamage	168 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_AddPoisonDamageAndClamp	184 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetPassivePct	10 insns
+Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SkillDescWideChar::SkillDescWideChar	7 insns
+Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SkillDescWideChar::operator?_F	2 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetSkillsTxt	10 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetSkillDescTxt	20 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetMaxSkillLevel	12 insns
+Source/D2Client/UI/SkillDesc	operator?_H	20 insns
 Source/D2Client/UI/SpellSel	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Client/UI/SpellSel	D2Common::Skills::GetSkillDescriptionInline	20 insns
 Source/D2Client/UI/Spinner/SpinnerImplementation	D2Client::UI::Spinner::SpinnerImplementation::?1??Destructor::EhState0::EhState0	8 insns
