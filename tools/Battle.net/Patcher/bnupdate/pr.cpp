@@ -132,7 +132,7 @@ done:
 static BOOL RunScripts(const char *archives, const SCRIPTENTRY *table, void *user) {
     BOOL result = FALSE;
     char *text = NULL;
-    SCRIPTCTX ctx = {};
+    SCRIPTCTX ctx = { NULL, NULL, NULL, NULL, 0 };
     ctx.user = user;
     ctx.archive = archives;
     for (; *ctx.archive; ctx.archive += SStrLen(ctx.archive) + 1) {
