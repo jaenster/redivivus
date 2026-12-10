@@ -1049,20 +1049,15 @@ static uint32_t gadwQServerPrefixMasks[33] = {
     0xffffffff
 }; D2_STATIC_GUARD(gadwQServerPrefixMasks, "Fog::Src::MatchesGameTokenFilter::gadwQServerPrefixMasks");
 
-    int nFilterIndex = 0;
-    if (pQServer->nGameTokenFilterCount <= 0) {
-      return 0;
-    }
-
-    uint32_t* pFilterMaskIndex = &pQServer->aGameTokenFilters[0].nMaskTableIndex;
-    do {
-      if ((gadwQServerPrefixMasks[*pFilterMaskIndex] & nValue) == ((D2QServerTokenFilterEntryStrc*)(pFilterMaskIndex - 1))->nExpectedMaskedToken) {
+    // codegen-chosen: the filter count read once into a local and each expected token copied out first, through a one-field struct
+    const int nFilterCount = pQServer->nGameTokenFilterCount;
+    for (int nFilterIndex = 0; nFilterIndex < nFilterCount; ++nFilterIndex) {
+      struct ExpectedToken { uint32_t nToken; };
+      const ExpectedToken tExpected = *(const ExpectedToken*)&pQServer->aGameTokenFilters[nFilterIndex].nExpectedMaskedToken;
+      if ((gadwQServerPrefixMasks[pQServer->aGameTokenFilters[nFilterIndex].nMaskTableIndex] & nValue) == tExpected.nToken) {
         return 1;
       }
-
-      nFilterIndex++;
-      pFilterMaskIndex += 2;
-    } while (nFilterIndex < pQServer->nGameTokenFilterCount);
+    }
 
     return 0;
 }

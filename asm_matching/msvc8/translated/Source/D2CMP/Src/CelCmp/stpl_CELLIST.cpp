@@ -119,21 +119,31 @@ template<> __declspec(noinline) inline void TSGrowableArray<TSExplicitList<CELLI
     Storm::Source::SMem::SMemFree(this->m_data, D2CMP::s___AV__TSExplicitList_UCELLIST____00741f44, -2, 0);
 }
 
+// codegen-chosen: a compiler barrier ahead of each node test, so the slot is re-read every step and
+// callers see the lookup as touching memory, as the original does
+#if defined(_MSC_VER)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define CELLIST_LOOKUP_BARRIER() _ReadWriteBarrier()
+#else
+#define CELLIST_LOOKUP_BARRIER() ({ __asm__ __volatile__("" ::: "memory"); })
+#endif
+
 template<> __declspec(noinline) inline ::CELLIST * TSHashTable<CELLIST, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey) {
-    intptr_t uBucketHead = this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_terminator.m_next;
-    ::CELLIST* pEntry = (::CELLIST*)(uBucketHead <= 0 ? 0 : uBucketHead);
-    while (true) {
-      if ((intptr_t)pEntry <= 0) {
-        return nullptr;
-      }
+    // codegen-chosen: the walk goes through each slot's link pointer, as the original's list helpers do
+    TSLink<::CELLIST>* pLink = &this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_terminator;
+    ::CELLIST* pEntry = (::CELLIST*)(pLink->m_next > 0 ? pLink->m_next : 0);
+    while (CELLIST_LOOKUP_BARRIER(), (intptr_t)pEntry > 0) {
       if (pEntry->m_hashval == dwHashVal) {
-        break;
+        return pEntry;
       }
 
-      pEntry = *(::CELLIST**)((intptr_t)&pEntry->m_linktoslot.m_prevlink + this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_linkoffset);
+      TSExplicitList<::CELLIST, -572662307>* pSlot = &this->tSlotListArray.m_data[dwHashVal & this->nSlotMask];
+      pLink = pEntry ? (TSLink<::CELLIST>*)((intptr_t)pEntry + pSlot->m_linkoffset) : &pSlot->m_terminator;
+      pEntry = (::CELLIST*)pLink->m_next;
     }
 
-    return pEntry;
+    return nullptr;
 }
 
 // The TSGrowableArray constructor: an empty array.

@@ -2027,85 +2027,92 @@ static void BigBuffer_ToBinary(BigBuffer * pBigNum, TSGrowableArray_Uc * pOutBuf
 // @renamed-from SBIG_ExportDecimalString (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .ToStr__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBufferR8BigStack @1009a330 -- the target of all three SBigToStr* forms; callee set {Div_Ux, Compare_Ui} matches .ToStr exactly. Was SBIG_ExportDecimalString.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
+// The byte array's append, inlined into the decimal export as the original has it: grow to the
+// rounded chunk, construct each byte in place, then bump the length.
+// codegen-chosen: forceinline helpers in the shape of the array template's members
+static __forceinline uint32_t DigitBuffer_ChunkFor(TSGrowableArray_Uc * pArray, uint32_t nCount) {
+    if (nCount < 0x100) {
+      while (nCount & (nCount - 1)) {
+        nCount &= nCount - 1;
+      }
+
+      return nCount < 1 ? 1 : nCount;
+    }
+
+    pArray->nGrowStep = 0x100;
+    return 0x100;
+}
+
+static __forceinline uint32_t DigitBuffer_RoundUp(uint32_t nValue, uint32_t nChunk) {
+    const uint32_t nRemainder = nValue % nChunk;
+    if (nRemainder) {
+      nValue += nChunk - nRemainder;
+    }
+
+    return nValue;
+}
+
+static __forceinline void DigitBuffer_Append(TSGrowableArray_Uc * pArray, uint32_t nCount, const uint8_t * pSrc) {
+    uint32_t nNeeded = nCount + pArray->nLen;
+    if (nNeeded > pArray->nCapacity) {
+      const uint32_t nChunk = pArray->nGrowStep ? pArray->nGrowStep : DigitBuffer_ChunkFor(pArray, nNeeded);
+      nNeeded = DigitBuffer_RoundUp(nNeeded, nChunk);
+      vc8_thiscall(TSFixedArray_Uc_ReallocData)(pArray, nNeeded);
+    }
+
+    for (uint32_t nIndex = 0; nIndex < nCount; nIndex++, pSrc++) {
+      uint8_t* pSlot = &pArray->pData[pArray->nLen + nIndex];
+      if (pSlot) {
+        *pSlot = *pSrc;
+      }
+    }
+
+    pArray->nLen += nCount;
+}
+
+static __forceinline uint8_t * DigitBuffer_New(TSGrowableArray_Uc * pArray) {
+    uint32_t nNeeded = pArray->nLen + 1;
+    if (nNeeded > pArray->nCapacity) {
+      const uint32_t nChunk = pArray->nGrowStep ? pArray->nGrowStep : vc8_thiscall(TSGrowableArray_Uc_CalcChunkSize)((BigBuffer*)pArray, nNeeded);
+      nNeeded = DigitBuffer_RoundUp(nNeeded, nChunk);
+      vc8_thiscall(TSFixedArray_Uc_ReallocData)(pArray, nNeeded);
+    }
+
+    return &pArray->pData[pArray->nLen++];
+}
+
 static void __stdcall BigBuffer_ToStr(BigStack * pStack, BigBuffer * pValue, TSGrowableArray_Uc * pOutBuffer) {
-    int32_t bNonZero;
-    uint32_t uBitIter;
-    uint32_t nNeededLen;
-    uint32_t nChunkSize;
-    uint32_t nDigit;
-    uint8_t cDigitChar;
-    uint8_t byTmp;
-    int nMirrorOffset;
-    BigBuffer* pDividend = pStack->aBuffers + pStack->nUsed;
-    pStack->nUsed++;
-    BigBuffer_Assign(pDividend, pValue);
+    BigBuffer* pDividend = &pStack->aBuffers[pStack->nUsed++];
+    // codegen-chosen: the limbs handed over through a two-field view, which picks the original's scratch registers
+    if (pDividend != pValue) {
+      struct { uint32_t* pData; uint32_t nCount; } tView;
+      tView.pData = pValue->pData;
+      tView.nCount = pValue->nCount;
+      vc8_thiscall(TSBaseArray_Ui_Copy)((TSGrowableArray_Ui*)pDividend, tView.nCount, tView.pData);
+    }
+    pDividend->nGrowStep = pValue->nGrowStep;
+    pDividend->nStartWord = pValue->nStartWord;
     pOutBuffer->nLen = 0;
     do {
+      uint32_t nDigit;
       BigBuffer_Div_Ux(&nDigit, pDividend, 10, pDividend);
-      cDigitChar = (char)nDigit + '0';
-      nNeededLen = pOutBuffer->nLen + 1;
-      if (nNeededLen > pOutBuffer->nCapacity) {
-        nChunkSize = pOutBuffer->nGrowStep;
-        if (!nChunkSize) {
-          if (nNeededLen < 0x100) {
-            nChunkSize = nNeededLen;
-            for (uBitIter = pOutBuffer->nLen & nNeededLen; uBitIter; uBitIter = uBitIter - 1 & uBitIter) {
-              nChunkSize = uBitIter;
-            }
+      // codegen-chosen: the digit character written through a pointer, which keeps it in a frame slot
+      uint8_t cDigitChar;
+      uint8_t* pDigitChar = &cDigitChar;
+      *pDigitChar = (uint8_t)(nDigit + '0');
+      DigitBuffer_Append(pOutBuffer, 1, pDigitChar);
+    } while (BigBuffer_Compare_Ui(0, pDividend));
 
-            if (nChunkSize < 1) {
-              nChunkSize = 1;
-            }
-          } else {
-            pOutBuffer->nGrowStep = 0x100;
-            nChunkSize = 0x100;
-          }
-        }
-        if (nNeededLen % nChunkSize) {
-          nNeededLen = nChunkSize - nNeededLen % nChunkSize + nNeededLen;
-        }
-
-        vc8_thiscall(TSFixedArray_Uc_ReallocData)(pOutBuffer, nNeededLen);
-      }
-      if (pOutBuffer->pData + pOutBuffer->nLen) {
-        pOutBuffer->pData[pOutBuffer->nLen] = cDigitChar;
-      }
-
-      pOutBuffer->nLen++;
-      bNonZero = BigBuffer_Compare_Ui(0, pDividend);
-    } while (bNonZero);
-
-    nChunkSize = pOutBuffer->nLen;
-    nDigit = nChunkSize >> 1;
-    if (nDigit) {
-      uint8_t* puVar1;
-      uBitIter = 0;
-      do {
-        puVar1 = pOutBuffer->pData;
-        nMirrorOffset = -1 - uBitIter;
-        byTmp = puVar1[uBitIter];
-        puVar1[uBitIter] = puVar1[nChunkSize + (-1 - uBitIter)];
-        uBitIter++;
-        puVar1[nChunkSize + nMirrorOffset] = byTmp;
-      } while (uBitIter < nDigit);
+    const uint32_t nCount = pOutBuffer->nLen;
+    for (uint32_t nIndex = 0; nIndex < nCount / 2; nIndex++) {
+      uint8_t& cNear = pOutBuffer->pData[nIndex];
+      uint8_t& cFar = pOutBuffer->pData[nCount - nIndex - 1];
+      const uint8_t cSwap = cNear;
+      cNear = cFar;
+      cFar = cSwap;
     }
 
-    nNeededLen = pOutBuffer->nLen + 1;
-    if (nNeededLen > pOutBuffer->nCapacity) {
-      nChunkSize = pOutBuffer->nGrowStep;
-      if (!nChunkSize) {
-        nChunkSize = vc8_thiscall(TSGrowableArray_Uc_CalcChunkSize)((BigBuffer*)pOutBuffer, nNeededLen);
-      }
-      if (nNeededLen % nChunkSize) {
-        nNeededLen = nChunkSize - nNeededLen % nChunkSize + nNeededLen;
-      }
-
-      vc8_thiscall(TSFixedArray_Uc_ReallocData)(pOutBuffer, nNeededLen);
-    }
-
-    nNeededLen = pOutBuffer->nLen;
-    pOutBuffer->nLen = nNeededLen + 1;
-    pOutBuffer->pData[nNeededLen] = '\0';
+    *DigitBuffer_New(pOutBuffer) = '\0';
     pStack->nUsed--;
 }
 

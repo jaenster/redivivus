@@ -37,7 +37,8 @@ struct D2BnEncodedTrailerStrc {
 };
 
 // 1.14d mac: 0005b050
-void __fastcall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int, int32_t nSeed) {
+// codegen-chosen: the seed parameter volatile, so each key setup reads it from the frame as the original does
+void __fastcall NET_SID_CLIENT_EncodeCDKeyHash(char * pThis, int, volatile int32_t nSeed) {
     uint8_t aRandom[0x70];
     uint8_t aBlock[0x40];
     uint8_t aDigest[20];

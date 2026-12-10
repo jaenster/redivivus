@@ -306,7 +306,11 @@ struct D2CodecPaletteMapStrc {
     /* 0x100 */ int nCount;
 };
 
-static inline void CODEC_BuildInversePalette(D2CodecPaletteMapStrc * pInversePalette, const uint8_t * pUsedFlags, D2CodecPaletteMapStrc * pPaletteData) {
+// codegen-chosen: the inverse table passed inside a one-field struct, which keeps it on the stack of the
+// out-of-line copy while the other two arrive in registers, as the original's
+struct CodecInversePaletteArg { D2CodecPaletteMapStrc * p; };
+static inline void __stdcall CODEC_BuildInversePalette(CodecInversePaletteArg tInverse, const uint8_t * pUsedFlags, D2CodecPaletteMapStrc * pPaletteData) {
+    D2CodecPaletteMapStrc* pInversePalette = tInverse.p;
     int i;
     int nMappedCount;
     for (i = 0, nMappedCount = 0; i < 0x100; ++i) {
@@ -325,7 +329,8 @@ static void __fastcall CODEC_BuildInversePaletteFromBitmask(D2CodecPaletteMapStr
     for (int i = 0; i < 0x100; ++i) {
       aUsedFlags[i] = (pUsedColourBits[i >> 5] & Fog::BitBuffer::gadwBitMasks[i & 0x1f]) != 0;
     }
-    CODEC_BuildInversePalette(pInversePalette, aUsedFlags, pPaletteData);
+    CodecInversePaletteArg tInverse = { pInversePalette };
+    CODEC_BuildInversePalette(tInverse, aUsedFlags, pPaletteData);
 }
 
 // The bits per pixel code of a cell: how many of its first value pairs differ. Expanded inline by
@@ -968,7 +973,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
 
 static void * keep_0060b480 = (0 ? (CODEC_BeginFrameIterator(*(D2CodecFrameBoundsStrc * *)0, *(D2CodecFrameIterStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b280 = (0 ? (CODEC_ReadBitsWithTransparency(*(uint32_t *)0, *(D2CodecBitStateStrc * *)0, *(int32_t *)0, *(int32_t *)0), (void *)0) : (void *)0);
-static void * keep_0060b5f0 = (0 ? (CODEC_BuildInversePalette(*(D2CodecPaletteMapStrc * *)0, *(const uint8_t * *)0, *(D2CodecPaletteMapStrc * *)0), (void *)0) : (void *)0);
+static void * keep_0060b5f0 = (0 ? (CODEC_BuildInversePalette(*(CodecInversePaletteArg *)0, *(const uint8_t * *)0, *(D2CodecPaletteMapStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060b780 = (0 ? (CODEC_GetRunBits(*(uint8_t * *)0), (void *)0) : (void *)0);
 
 static void * keep_0060bd90 = (0 ? (CODEC_RemapBytes(*(D2CodecRemapBufferStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);

@@ -1673,7 +1673,26 @@ void __fastcall Atomic64Store(int64_t * pllTarget, int64_t * pllValue) {
 // Atomic 64-bit read of *pllSource into *pllResult via LOCK CMPXCHG8B: the comparand EDX:EAX is the don't-care ECX:EBX, and either path leaves the current value in EDX:EAX (ECX=result, EDX=source). The EBX half is not a parameter: callers at 00410a1c and 00410a9a set only ECX and EDX.
 // @renamed-from AtomicExchange64 (it never changes *pllSource)
 // [override: replace]
+// codegen-chosen: naked hand-written asm on x86 MSVC, as the original has no frame under /Oy-
+#if defined(_MSC_VER) && defined(_M_IX86)
+__declspec(naked)
+#endif
 void __fastcall Atomic64Load(int64_t * pllResult, int64_t * pllSource) {
+#if defined(_MSC_VER) && defined(_M_IX86)
+    __asm {
+      push ebx
+      push esi
+      mov esi, edx
+      mov eax, ebx
+      mov edx, ecx
+      lock cmpxchg8b qword ptr [esi]
+      mov [ecx], eax
+      mov [ecx + 4], edx
+      pop esi
+      pop ebx
+      ret
+    }
+#else
     // Hand-supplied body. Ghidra address 004107d0. ECX = pllResult, EDX = pllSource.
     //
     //   004107d4  MOV EAX,EBX ; 004107d6 MOV EDX,ECX   comparand EDX:EAX = new value ECX:EBX
@@ -1688,6 +1707,7 @@ void __fastcall Atomic64Load(int64_t * pllResult, int64_t * pllSource) {
     int64_t llValue = 0;
     D2_AtomicCompareExchange((int64_t*)pllSource, &llValue, (int64_t)0); // 004107d8
     *(int64_t*)pllResult = llValue;                                  // 004107dc / 004107de
+#endif
 }
 #endif
 

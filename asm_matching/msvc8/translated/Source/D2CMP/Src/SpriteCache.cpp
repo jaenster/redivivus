@@ -254,14 +254,16 @@ void __stdcall SetCompressedDataGlobalAndSaveItToRegistry(BOOL bUseCompressedDat
     gbUseCompressedData = 0;
 }
 
-static BOOL SPRITECACHE_FindOrLoad(char * szText, D2GfxDataStrc * pGfxData) {
+// codegen-chosen: the sprite record first, which decides the static's register use as the original's
+static BOOL SPRITECACHE_FindOrLoad(D2GfxDataStrc * pGfxData, char * szText) {
     switch (pGfxData->eUnitType) {
       case UNIT_ITEM:
         if (pGfxData->szFilename) {
           strcpy(szText, pGfxData->szFilename);
           return 1;
         }
-        break;
+        *szText = '\0'; // codegen-chosen: each case clears the name and leaves on its own
+        return 0;
       case UNIT_MISSILE:
         if (pGfxData->szFilename) {
           if (gbUseCompressedData) {
@@ -270,7 +272,8 @@ static BOOL SPRITECACHE_FindOrLoad(char * szText, D2GfxDataStrc * pGfxData) {
           strcpy(szText, pGfxData->szFilename);
           return 1;
         }
-        break;
+        *szText = '\0'; // codegen-chosen: each case clears the name and leaves on its own
+        return 0;
       case UNIT_COUNT:
         if (pGfxData->dwFlags & 2 && pGfxData->szFilename) {
           if (pGfxData->nOverlayId != 0x7a && gbUseCompressedData) {
@@ -279,62 +282,64 @@ static BOOL SPRITECACHE_FindOrLoad(char * szText, D2GfxDataStrc * pGfxData) {
           strcpy(szText, pGfxData->szFilename);
           return 1;
         }
-        break;
+        *szText = '\0'; // codegen-chosen: each case clears the name and leaves on its own
+        return 0;
       case UNIT_PLAYER:
       case UNIT_MONSTER:
       case UNIT_OBJECT:
         {
+          char* pOut = szText; // codegen-chosen: the tokens written through a cursor, so szText stays whole
           uint32_t nToken = pGfxData->nUnitToken;
           if ((char)nToken != ' ') {
-            *szText++ = (char)nToken;
+            *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
-              *szText++ = (char)(nToken >> 8);
+              *pOut++ = (char)(nToken >> 8);
               if ((char)(nToken >> 16) != ' ') {
-                *szText++ = (char)(nToken >> 16);
+                *pOut++ = (char)(nToken >> 16);
               }
             }
           }
           nToken = pGfxData->nCompositToken;
           if ((char)nToken != ' ') {
-            *szText++ = (char)nToken;
+            *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
-              *szText++ = (char)(nToken >> 8);
+              *pOut++ = (char)(nToken >> 8);
               if ((char)(nToken >> 16) != ' ') {
-                *szText++ = (char)(nToken >> 16);
+                *pOut++ = (char)(nToken >> 16);
               }
             }
           }
           nToken = pGfxData->nArmorToken;
           if ((char)nToken != ' ') {
-            *szText++ = (char)nToken;
+            *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
-              *szText++ = (char)(nToken >> 8);
+              *pOut++ = (char)(nToken >> 8);
               if ((char)(nToken >> 16) != ' ') {
-                *szText++ = (char)(nToken >> 16);
+                *pOut++ = (char)(nToken >> 16);
               }
             }
           }
           nToken = pGfxData->nModeToken;
           if ((char)nToken != ' ') {
-            *szText++ = (char)nToken;
+            *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
-              *szText++ = (char)(nToken >> 8);
+              *pOut++ = (char)(nToken >> 8);
               if ((char)(nToken >> 16) != ' ') {
-                *szText++ = (char)(nToken >> 16);
+                *pOut++ = (char)(nToken >> 16);
               }
             }
           }
           nToken = pGfxData->nWeaponClass;
           if ((char)nToken != ' ') {
-            *szText++ = (char)nToken;
+            *pOut++ = (char)nToken;
             if ((char)(nToken >> 8) != ' ') {
-              *szText++ = (char)(nToken >> 8);
+              *pOut++ = (char)(nToken >> 8);
               if ((char)(nToken >> 16) != ' ') {
-                *szText++ = (char)(nToken >> 16);
+                *pOut++ = (char)(nToken >> 16);
               }
             }
           }
-          *szText = '\0';
+          *pOut = '\0';
         }
         {
           BOOL bUseCompressed = gbUseCompressedData;
@@ -511,7 +516,7 @@ static D2CelFileCacheEntryStrc * __stdcall SPRITECACHE_LoadDCC(D2GfxDataStrc * p
 
     D2CelFileCacheEntryStrc* pCacheEntry = nullptr;
     *szText = '\0';
-    if (!SPRITECACHE_FindOrLoad(szCelName, pGfxData)) {
+    if (!SPRITECACHE_FindOrLoad(pGfxData, szCelName)) {
       return nullptr;
     }
 
@@ -695,7 +700,7 @@ static void __stdcall SPRITECACHE_LoadAndCacheDC6(D2CelFileCacheEntryStrc * pCel
     for (uint32_t nFrame = 0; nFrame < (uint32_t)(pCacheBlock->tDecode.nDirCount * pCacheBlock->tDecode.nFramesPerDir); ++nFrame, nFrameDataOffset += pFrameBlock->nLength + pFrameBlock->nAllocSize + (int)sizeof(DC6Block) + 3) {
       pFrameBlock = (DC6Block*)(pFrameData + nFrameDataOffset);
       if (pFrameBlock->nFlip || (uint32_t)pFrameBlock->nWidth > 0x100 || (uint32_t)pFrameBlock->nHeight > 0x100) {
-        SPRITECACHE_FindOrLoad(szDC6Path, pGfxData);
+        SPRITECACHE_FindOrLoad(pGfxData, szDC6Path);
         SPRITECACHE_LoadDC6(szDC6Path, pGfxData, szFilePath);
         Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x58c);
         exit(-1);
@@ -1318,7 +1323,7 @@ static int __stdcall SPRITECACHE_LoadCelFileAndCache(D2GfxDataStrc * pGfxData, i
 
     int nReadSize = pCelEntry->adwDirectionOffsets[nEndFrame] - pCelEntry->adwDirectionOffsets[nStartFrame];
     if (!nReadSize) {
-      SPRITECACHE_FindOrLoad(szDC6Path, pGfxData);
+      SPRITECACHE_FindOrLoad(pGfxData, szDC6Path);
       SPRITECACHE_LoadDC6(szDC6Path, pGfxData, szResolvedPath);
       return 0;
     }
@@ -1379,7 +1384,8 @@ static int __stdcall SPRITECACHE_LoadCelFileAndCache(D2GfxDataStrc * pGfxData, i
 
 // Load sprite data from archive into bit buffer with decompression
 // @sourcefile .\SRC\SpriteCache.cpp
-static uint32_t __stdcall SPRITECACHE_LoadFromArchive(D2GfxDataStrc * pGfxData, int nFrameStep, D2CelCacheBlockStrc * pCacheEntry, D2CelFileCacheEntryStrc * pCelEntry, int nFrameGroupIndex, char * szFileName) {
+// codegen-chosen: the cel file first and the sprite record last, which decides the static's argument registers as the original's
+static uint32_t __stdcall SPRITECACHE_LoadFromArchive(D2CelFileCacheEntryStrc * pCelEntry, int nFrameGroupIndex, char * szFileName, int nFrameStep, D2CelCacheBlockStrc * pCacheEntry, D2GfxDataStrc * pGfxData) {
     if (!pCelEntry) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x38f);
       exit(-1);
@@ -1706,7 +1712,7 @@ static BOOL __stdcall SPRITECACHE_LoadCelAndCache(D2CelFileCacheEntryStrc * pCel
       if (!(pCelEntry->byCacheFlags & 1)) {
         pCacheBlock->nClassId = pGfxData->nClassId;
         pCacheBlock->nMode = pGfxData->nMode;
-        nLoadSize = SPRITECACHE_LoadFromArchive(pGfxData, nFrameStep, pCacheBlock, pCelEntry, nFrameGroupIndex, szText);
+        nLoadSize = SPRITECACHE_LoadFromArchive(pCelEntry, nFrameGroupIndex, szText, nFrameStep, pCacheBlock, pGfxData);
         if (nLoadSize != -1) {
           SPRITECACHE_FreeMemory(&D2GfxMemoryStrc_0089db60, pCacheEntry, nLoadSize, 1);
         }
@@ -1782,7 +1788,7 @@ static void __stdcall SPRITECACHE_LoadSpriteWithConversion(int32_t nFrameGroupIn
       exit(-1);
     }
 
-    if (!*szText && !SPRITECACHE_FindOrLoad(szText, pGfxData)) {
+    if (!*szText && !SPRITECACHE_FindOrLoad(pGfxData, szText)) {
       return;
     }
 
@@ -1928,8 +1934,12 @@ BOOL __stdcall SPRITECACHE_PrecacheSpriteSync(D2GfxDataStrc * pGfxData) {
       return 1;
     }
     if (nDirections > 1 && (uint32_t)nFrames > 0 && !(pCodecHeader->byCacheFlags & 1)) {
+      // codegen-chosen: the direction product, the flag and the shift as separate statements ahead of the call
       const uint32_t nFileDirections = pCodecHeader->nDirections;
-      nPaletteShift = CelCmp::CELCMP_GetPaletteShiftValue(pGfxData->nDirection * nFileDirections >> 6, nFileDirections, nDirections, pGfxData->dwFlags & 4);
+      uint32_t nFileDirection = (uint32_t)pGfxData->nDirection * nFileDirections;
+      const int nDirectionFlag = *(uint8_t*)&pGfxData->dwFlags & 4;
+      nFileDirection >>= 6;
+      nPaletteShift = CelCmp::CELCMP_GetPaletteShiftValue(nFileDirection, nFileDirections, nDirections, nDirectionFlag);
       if (pCodecHeader->nDirections > 1) {
         nDirection = (nPaletteShift << 6) / pCodecHeader->nDirections;
       } else {
