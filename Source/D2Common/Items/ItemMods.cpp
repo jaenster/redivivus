@@ -926,7 +926,8 @@ int32_t __fastcall PropertyFunc_Charges(int32_t nType, D2UnitStrc * pUnit, D2Uni
     }
 
     const eD2Skills eSkill = pProperty->fparam;
-    if (Skills::TXT_Skills_GetLineInline(eSkill)) {
+    // codegen-chosen: the skills-record lookup written out in place, its record-pointer test kept
+    if ((int)eSkill >= 0 && (int)eSkill < Items::sgptDataTable->nTxtSkillsCount && &Items::sgptDataTable->pTxtSkills[eSkill]) {
       int nSkillLevel = pProperty->fmax;
       if (!nSkillLevel) {
         nSkillLevel = (Items::ITEM_GetItemData_nItemLevel(pItemUnit) - Skills::TXT_Skills_GetReqLevel(eSkill)) / 4 + 1;
