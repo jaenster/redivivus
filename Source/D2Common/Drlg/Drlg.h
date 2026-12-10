@@ -376,8 +376,6 @@ struct D2TileLibraryEntryStrc * __fastcall DRLG_FindHTile(struct D2RoomExStrc * 
 void __fastcall FreeRoomEx(struct D2RoomExStrc * pRoomEx, BOOL bServerSide);
 // Loads DT1 tile files from LvlTypes.txt based on nDT1Mask, plus Blank/InvisWal/Warp.dt1.
 void __fastcall DRLGROOMEX_InitTileData(struct D2RoomExStrc * pRoomEx);
-// DRLG outdoor preset placement - place multiple preset objects without overlap checking all positions
-void __stdcall DoNotCheckAll(struct D2DrlgWallLayerGridsStrc * pRoomCtx, struct D2LvlSubTxt * pSubTxt);
 // Frees all grid and file data from a maze room's preset data.
 void __fastcall DRLGTILESUB_FreeDrlgFile(struct D2LvlSubTxt * pLvlSubTxtRecord);
 uint32_t __fastcall DRLGROOMEX_RollLevelSubstitutionMask(struct D2RoomExStrc * pRoomEx, int32_t nSubType, int32_t nSubTheme);

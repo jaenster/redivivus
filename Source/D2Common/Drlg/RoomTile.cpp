@@ -1400,7 +1400,8 @@ void __stdcall CheckAll(D2DrlgWallLayerGridsStrc * pWallLayerGrids, D2LvlSubTxt 
 }
 
 // DRLG outdoor preset placement - place multiple preset objects without overlap checking all positions
-void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * pSubTxt) {
+// codegen-chosen: file-local and never inlined, beside its only caller; as an external function VC8 schedules its entry loads differently
+static __attribute__((noinline)) void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * pSubTxt) {
     D2RoomExStrc* pRoomEx = pRoomCtx->pRoomEx;
     D2PoolManagerStrc* pMemory = pRoomEx->pLevel->pDrlg->pMemoryPool;
     D2DrlgFileStrc* pDsOneFile = pSubTxt->pDrlgFile;
@@ -1455,6 +1456,31 @@ void __stdcall DoNotCheckAll(D2DrlgWallLayerGridsStrc * pRoomCtx, D2LvlSubTxt * 
           }
         }
       }
+    }
+}
+
+// 1.14d mac: 00163c45
+void __fastcall SubTypeWpShrine(D2DrlgWallLayerGridsStrc * pWallLayerGrids) {
+    uint32_t dwSubTypeBitMask;
+    if (pWallLayerGrids->nSubTypeLookupId == -1) {
+      return;
+    }
+
+    D2LvlSubTxt* pLvlSubTxtRecord = DATATBLS::LvlTbls::TXT_LvlSub_GetLineFromSubType(pWallLayerGrids->nSubTypeLookupId);
+    D2PoolManagerStrc* pMemory = pWallLayerGrids->pRoomEx->pLevel->pDrlg->pDS1MemPool;
+    dwSubTypeBitMask = pWallLayerGrids->nSubTypeCount;
+    while (dwSubTypeBitMask) {
+      if (dwSubTypeBitMask & 1) {
+        TileSub::InitializeDrlgFile(pMemory, pLvlSubTxtRecord);
+        if (pLvlSubTxtRecord->CheckAll) {
+          CheckAll(pWallLayerGrids, pLvlSubTxtRecord);
+        } else {
+          DoNotCheckAll(pWallLayerGrids, pLvlSubTxtRecord);
+        }
+      }
+
+      dwSubTypeBitMask >>= 1;
+      pLvlSubTxtRecord++;
     }
 }
 

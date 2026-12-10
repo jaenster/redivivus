@@ -1690,13 +1690,14 @@ static int32_t LVLTBLS_GetAutomapTileId(char * szTileName) {
     return 0;
 }
 
-// codegen-chosen: six unused declarations set VC8's symbol phase for TXT_AllocTxt_automap's spill slots
+// codegen-chosen: seven unused declarations set VC8's symbol phase for TXT_AllocTxt_automap's spill slots
 extern int gnLvlTblsSymbolPhase0;
 extern int gnLvlTblsSymbolPhase1;
 extern int gnLvlTblsSymbolPhase2;
 extern int gnLvlTblsSymbolPhase3;
 extern int gnLvlTblsSymbolPhase4;
 extern int gnLvlTblsSymbolPhase5;
+extern int gnLvlTblsSymbolPhase6;
 
 // Loads and compiles automap.txt into the runtime AutoMap level tables. Initializes the data-table seed, declares the column schema (LevelName, TileName, Style, Start/EndSequence, Cel1-4), and compiles it via CompileTxt. Allocates a 32-byte-per-row AutoMapLvlTbls array, then per row resolves the automap level id and tile id, copies style/sequence and cel fields, and counts the valid (non -1) cels (halts if a row has zero cels). Then resets the gpaAutoMapRelated index table to -1 and builds, per level type, the start index + count of contiguous same-type rows. Side effects: allocates server memory, fills global automap tables; unrecoverable-halt on bad rows. Server-side D2Common DataTbls (LvlTbls).
 // @sourcefile .\DATATBLS\LvlTbls.cpp
