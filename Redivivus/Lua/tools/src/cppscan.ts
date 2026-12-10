@@ -166,7 +166,7 @@ export function parseHead(head: string): Omit<FunctionHead, "namespace" | "condi
     const constQualified = /\)\s*const\b[^)]*$/.test(h);
     if (!h.endsWith(")")) {
         // trailing qualifiers after the parameter list
-        h = h.replace(/\)\s*(const|noexcept|throw\s*\(\s*\)|override|final|__attribute__\s*\(\(.*?\)\))*\s*$/, ")");
+        h = h.replace(/\)\s*(const|noexcept|throw\s*\(\s*\)|D2_VC8_NOTHROW|override|final|__attribute__\s*\(\(.*?\)\))*\s*$/, ")");
         if (!h.endsWith(")")) return null;
     }
     // the parameter list: the last top-level parenthesised group
@@ -272,7 +272,7 @@ function parseSpecial(h: string): Omit<FunctionHead, "namespace" | "conditions" 
     }
     if (close < 0) return null;
     const rest = h.slice(close + 1).trim();
-    if (rest.length && !rest.startsWith(":") && !/^(noexcept|throw\s*\(\s*\))$/.test(rest)) return null;
+    if (rest.length && !rest.startsWith(":") && !/^(noexcept|D2_VC8_NOTHROW|throw\s*\(\s*\))$/.test(rest)) return null;
     const paramText = h.slice(m[0].length, close).trim();
     const params: Param[] = [];
     let variadic = false;
@@ -385,7 +385,7 @@ export function scan(src: string): ScanResult {
         if (c === "{" && !buf.trim().length && alternatives.length) {
             for (const a of alternatives) {
                 const h = a.text.trim();
-                const parsed = /\)\s*(const|noexcept|override|final|throw\s*\(\s*\))*\s*$/.test(h) ? parseHead(h) : null;
+                const parsed = /\)\s*(const|noexcept|override|final|D2_VC8_NOTHROW|throw\s*\(\s*\))*\s*$/.test(h) ? parseHead(h) : null;
                 if (parsed) functions.push({ ...parsed, namespace: nsPath(), conditions: a.conds, line: a.line, definition: true });
             }
             alternatives = [];
@@ -404,7 +404,7 @@ export function scan(src: string): ScanResult {
                 scopes.push({ kind: "linkage" });
             } else {
                 // "struct X *f()" is a function returning a record pointer; "struct X : Y" a record
-                const parsed = /\)\s*(const|noexcept|override|final|throw\s*\(\s*\))*\s*$/.test(head) && !/^(struct|class|union|enum)\s+\w+\s*(:[^()]*)?$/.test(head)
+                const parsed = /\)\s*(const|noexcept|override|final|D2_VC8_NOTHROW|throw\s*\(\s*\))*\s*$/.test(head) && !/^(struct|class|union|enum)\s+\w+\s*(:[^()]*)?$/.test(head)
                     ? parseHead(head) : null;
                 let fn: FunctionHead | undefined;
                 if (parsed) {
@@ -434,7 +434,7 @@ export function scan(src: string): ScanResult {
             alternatives = [];
             const stmt = buf.trim().replace(/^(D2_PACKED_END\s*)+/, "").trim();
             note(stmt);
-            if (/\)\s*(const|noexcept|override|final|throw\s*\(\s*\)|__attribute__\s*\(\(.*\)\))*\s*$/.test(stmt) && !/^(typedef|using|struct|class|enum|union)\b/.test(stmt)) {
+            if (/\)\s*(const|noexcept|override|final|throw\s*\(\s*\)|D2_VC8_NOTHROW|__attribute__\s*\(\(.*\)\))*\s*$/.test(stmt) && !/^(typedef|using|struct|class|enum|union)\b/.test(stmt)) {
                 const parsed = parseHead(stmt);
                 if (parsed) functions.push({ ...parsed, namespace: nsPath(), conditions: [...conds], line: bufLine, definition: false });
             }
