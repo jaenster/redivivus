@@ -5084,21 +5084,23 @@ void __fastcall MISSILE_CltDoFn06_FireWallMaker(D2UnitStrc * pUnit) {
         return;
       }
 
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      const int nStartX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x21;
-      sSkillArg.pOwner = pOwner;
-      sSkillArg.nX = nPosX;
+      // codegen-chosen: the owner is read back from its frame slot, which leaves a saved register to the start x
+      sSkillArg.pOwner = *(D2UnitStrc* volatile*)&pOwner;
+      sSkillArg.nX = nStartX;
       sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
-      if ((int)sSkillArg.nMissileTxtNo < 0 || (int)sSkillArg.nMissileTxtNo >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || !(D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + sSkillArg.nMissileTxtNo)) {
+      D2MissilesTxt* pSubMissileTxt = (int)sSkillArg.nMissileTxtNo >= 0 && (int)sSkillArg.nMissileTxtNo < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + sSkillArg.nMissileTxtNo : nullptr;
+      if (!pSubMissileTxt) {
         MISSILE_RemoveClientSide(pUnit);
         return;
       }
 
-      wSubMissileRange = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles[sSkillArg.nMissileTxtNo].Range;
+      wSubMissileRange = pSubMissileTxt->Range;
       if (wSubMissileRange) {
         sSkillArg.nFlags = 0x8021;
         sSkillArg.nTotalFrames = (int)wSubMissileRange;
@@ -5131,11 +5133,11 @@ void __fastcall MISSILE_CltDoFn06_FireWallMaker(D2UnitStrc * pUnit) {
 
       sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      pOwner = Missile::MakeMissile(&sSkillArg);
-      if (pOwner) {
+      D2UnitStrc* pSubMissile = Missile::MakeMissile(&sSkillArg);
+      if (pSubMissile) {
         nPosX = D2Common::Units::GetPrecisionX(pUnit);
         nY = D2Common::Units::GetPrecisionY(pUnit);
-        pSubMissilePath = pOwner->pPath.pDynamicPath;
+        pSubMissilePath = pSubMissile->pPath.pDynamicPath;
         D2Common::PATH::DynamicPath::SetPrecisionX(pSubMissilePath, nPosX);
         D2Common::PATH::DynamicPath::SetPrecisionY(pSubMissilePath, nY);
       }
