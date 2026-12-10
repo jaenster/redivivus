@@ -5949,50 +5949,6 @@ void __fastcall CloseScrollOfWhatever(uint16_t * pThis, int32_t nLanguage, int32
     ui::SetUIFlag(UI_RECIPESCROLL, UI_SET, 0);
 }
 
-// codegen-chosen: unused enumerators that keep INV_DrawRecipeScroll's symbol numbering (VC8 breaks
-// operand-order ties by it) where it was before INV_InitNpcButtonsByClass changed
-enum InvSymbolPhasePad {
-    eInvSymbolPhasePad00,
-    eInvSymbolPhasePad01,
-    eInvSymbolPhasePad02,
-    eInvSymbolPhasePad03,
-    eInvSymbolPhasePad04,
-    eInvSymbolPhasePad05,
-    eInvSymbolPhasePad06,
-    eInvSymbolPhasePad07,
-    eInvSymbolPhasePad08,
-    eInvSymbolPhasePad09,
-    eInvSymbolPhasePad10,
-    eInvSymbolPhasePad11,
-    eInvSymbolPhasePad12,
-    eInvSymbolPhasePad13,
-    eInvSymbolPhasePad14,
-    eInvSymbolPhasePad15,
-    eInvSymbolPhasePad16,
-    eInvSymbolPhasePad17,
-    eInvSymbolPhasePad18,
-    eInvSymbolPhasePad19,
-    eInvSymbolPhasePad20,
-    eInvSymbolPhasePad21,
-    eInvSymbolPhasePad22,
-    eInvSymbolPhasePad23,
-    eInvSymbolPhasePad24,
-    eInvSymbolPhasePad25,
-    eInvSymbolPhasePad26,
-    eInvSymbolPhasePad27,
-    eInvSymbolPhasePad28,
-    eInvSymbolPhasePad29,
-    eInvSymbolPhasePad30,
-    eInvSymbolPhasePad31,
-    eInvSymbolPhasePad32,
-    eInvSymbolPhasePad33,
-    eInvSymbolPhasePad34,
-    eInvSymbolPhasePad35,
-    eInvSymbolPhasePad36,
-    eInvSymbolPhasePad37,
-    eInvSymbolPhasePad38,
-    eInvSymbolPhasePad39,
-};
 
 // 1.14d mac: 000bbd7b
 void __stdcall INV_DrawRecipeScroll() {
