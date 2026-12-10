@@ -3520,6 +3520,8 @@ void __stdcall INV_InitNpcButtonsByClass() {
       return;
     }
 
+    // codegen-chosen: whether the repair arm set the fourth button, tested after the switch
+    int bFourthButtonSet = 0;
     if (nShopMode) {
       TypeOfShopMaybe = 1;
       INV_SetNpcButtonBuy(0);
@@ -3530,7 +3532,12 @@ void __stdcall INV_InitNpcButtonsByClass() {
       gaNpcShopButtons[2].wCurrentSelection = 0;
       gaNpcShopButtons[2].nSelectedState = 0;
     } else {
-      switch (UnitGetClass(pNpcUnit)) {
+      // codegen-chosen: the class read with its null fallback, which decides how the switch is lowered
+      nShopMode = -1;
+      if (pNpcUnit) {
+        nShopMode = UnitGetClass(pNpcUnit);
+      }
+      switch (nShopMode) {
         case MonsterUnitGheed:
         case MonsterUnitAkara:
         case MonsterUnitDrognan:
@@ -3556,16 +3563,19 @@ void __stdcall INV_InitNpcButtonsByClass() {
           TypeOfShopMaybe = 3;
           INV_SetNpcButtonBuy(0);
           INV_SetNpcButtonSell(1);
-          INV_SetNpcButtonRepair(2);
-          INV_SetNpcButtonRepairAll(3);
+          // codegen-chosen: the repair buttons written out field by field, as the original expands them
+          gaNpcShopButtons[2].wStringId = 0xd0a;
+          gaNpcShopButtons[2].nActionType = 4;
+          gaNpcShopButtons[2].nIconId = 1;
+          gaNpcShopButtons[2].wCurrentSelection = 6;
+          gaNpcShopButtons[2].nSelectedState = 1;
+          gaNpcShopButtons[3].wStringId = 0x276f;
+          gaNpcShopButtons[3].nActionType = 1;
+          gaNpcShopButtons[3].nIconId = 8;
+          gaNpcShopButtons[3].wCurrentSelection = 0x12;
           gaNpcShopButtonTable[0] = 4;
-          gaNpcShopButtons[3].nSelectedState = 1;
-          CurrentNpcButtonSelection = 3;
-          gaNpcShopButtons[0].nDrawCallback = 0;
-          gaNpcShopButtons[1].nDrawCallback = 0;
-          gaNpcShopButtons[2].nDrawCallback = 0;
-          gaNpcShopButtons[3].nDrawCallback = 0;
-          return;
+          bFourthButtonSet = 1;
+          break;
 
         default:
           gaNpcShopButtonTable[0] = 0;
@@ -3573,10 +3583,13 @@ void __stdcall INV_InitNpcButtonsByClass() {
       }
     }
 
-    gaNpcShopButtons[3].wStringId = 0x1030;
-    gaNpcShopButtons[3].nActionType = 9;
-    gaNpcShopButtons[3].wCurrentSelection = 10;
-    gaNpcShopButtonTable[0] = 4;
+    if (!bFourthButtonSet) {
+      gaNpcShopButtons[3].wStringId = 0x1030;
+      gaNpcShopButtons[3].nActionType = 9;
+      gaNpcShopButtons[3].wCurrentSelection = 10;
+      gaNpcShopButtonTable[0] = 4;
+    }
+
     gaNpcShopButtons[3].nSelectedState = 1;
     CurrentNpcButtonSelection = 3;
     gaNpcShopButtons[0].nDrawCallback = 0;
@@ -5936,6 +5949,7 @@ void __fastcall CloseScrollOfWhatever(uint16_t * pThis, int32_t nLanguage, int32
     ui::SetUIFlag(UI_RECIPESCROLL, UI_SET, 0);
 }
 
+
 // 1.14d mac: 000bbd7b
 void __stdcall INV_DrawRecipeScroll() {
     D2GfxDataStrc sGfxData;
@@ -6009,139 +6023,91 @@ void __fastcall INV_ExtractTextBetweenBrackets(uint16_t * wszText, short * wszDe
 }
 
 void wsprintf(uint16_t * wszDest, uint16_t * wszFormat, ...) {
-    // Frame -12..-8 is ONE Ghidra variable the decompiler printed as 2 locals.
-    // Separate locals let the compiler reorder them, so the pieces are one struct.
-    struct __frame0_t {
-      uint16_t wszTokenBuf;
-      uint16_t uStack_a;
+    // codegen-chosen: the character to find passed as a two-byte record, as the original's string
+    // class passes it: a word stored into a dword slot and pushed whole
+    struct WideCharArg {
+      uint16_t wChar;
     };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 4, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    uint32_t _wszTokenBuf;
-    va_list __va;
-    va_start(__va, wszFormat);
-    int nArgIdxA;
-    uint16_t* pwArgDest;
-    uint16_t* pwArgSrc;
-    uint16_t** ppwVarArgCursor;
-    uint16_t awszArgs[2000];
-    uint16_t wszContainerA[6];
-    uint16_t wszMsToken[6];
-    uint16_t* pwColonSaved;
-    if (!wszFormat) {
-      return;
-    }
-
-    int nArgIdxN;
-    nArgIdxN = 0;
-    for (nArgIdxA = 0; nArgIdxA < 2000; nArgIdxA++) {
-      awszArgs[nArgIdxA] = L'\0';
-    }
-
-    int nTotalArgs;
-    nTotalArgs = 0;
-    nArgIdxA = nTotalArgs;
-#if !defined(_WIN32) && D2_OS_LINUX
-    // The walk below reads the variable arguments as the array of pointers a va_list points at on
-    // Windows and the Mac. Linux's va_list (arm64, x86-64) is a record, not a pointer to them: they
-    // are read out into such an array first, up to the null that ends them (ten fit awszArgs).
-    uint16_t* apVarArgs[11] = {0};
-    for (int i = 0; i < 10 && (apVarArgs[i] = va_arg(__va, uint16_t*)) != nullptr; i++) {
-    }
-    if (*apVarArgs) {
-      ppwVarArgCursor = apVarArgs;
-      pwArgDest = awszArgs;
-      pwArgSrc = *apVarArgs;
-      do {
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwArgDest, pwArgSrc);
-        pwArgSrc = ppwVarArgCursor[1];
-        ppwVarArgCursor++;
-        nArgIdxN++;
-        pwArgDest += 200;
-        nArgIdxA = nArgIdxN;
-      } while (pwArgSrc);
-    }
-#else
-    if (*(uint16_t**)__va) {
-      ppwVarArgCursor = (uint16_t**)__va;
-      pwArgDest = awszArgs;
-      pwArgSrc = *(uint16_t**)__va;
-      do {
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwArgDest, pwArgSrc);
-        pwArgSrc = ppwVarArgCursor[1];
-        ppwVarArgCursor++;
-        nArgIdxN++;
-        pwArgDest += 200;
-        nArgIdxA = nArgIdxN;
-      } while (pwArgSrc);
-    }
-#endif
-
-    nTotalArgs = nArgIdxA;
-    pwArgDest = vc8_thiscall(D2Lang::Unicode::UNISYS::UNICODE_FindWideChar)(wszFormat, L':');
-    pwColonSaved = pwArgDest;
-    if (pwArgDest) {
-      __frame0.wszTokenBuf = 0x61;
-      memcpy(wszMsToken, D2_U16("[ms]"), 10);
-      nArgIdxA = -1;
-      pwArgSrc = vc8_thiscall(D2Lang::Unicode::UNISYS::UNICODE_FindWideChar)(wszFormat, L'a');
-      if (pwArgSrc && pwArgSrc < pwArgDest) {
-        nArgIdxA = (uint16_t)pwArgSrc[1] - 0x30;
+    union FindWideCharFn {
+      uint16_t* (__fastcall *pfnWord)(uint16_t*, int, uint16_t);
+      uint16_t* (__fastcall *pfnRecord)(uint16_t*, int, WideCharArg);
+    } tFind;
+    tFind.pfnWord = &D2Lang::Unicode::UNISYS::UNICODE_FindWideChar;
+    if (wszFormat) {
+      int nTotalArgs;
+      uint16_t awszArgs[10][200];
+      for (int i = 0; i < 2000; i++) {
+        awszArgs[0][i] = 0;
       }
-
-      _wszTokenBuf = (uint32_t)(uint32_t)(uint16_t)0x6e;
-      nArgIdxN = -1;
-      pwArgSrc = vc8_thiscall(D2Lang::Unicode::UNISYS::UNICODE_FindWideChar)(wszFormat, L'n');
-      if (pwArgSrc && pwArgSrc < pwArgDest) {
-        nArgIdxN = (uint16_t)pwArgSrc[1] - 0x30;
+      nTotalArgs = 0;
+      va_list args;
+      va_start(args, wszFormat);
+      uint16_t* pwArg = va_arg(args, uint16_t*);
+      while (pwArg) {
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(awszArgs[nTotalArgs], pwArg);
+        ++nTotalArgs;
+        pwArg = va_arg(args, uint16_t*);
       }
-      if (nArgIdxA != -1) {
-        if (nArgIdxN == -1) {
-          INV_ExtractTextBetweenBrackets(awszArgs + nArgIdxA * 200, (short*)wszMsToken);
-          wszFormat = pwArgDest + 1;
-          goto substitute_args;
+      va_end(args);
+
+      uint16_t* pwSource;
+      uint16_t* pwColon;
+      {
+        WideCharArg tColon;
+        tColon.wChar = L':';
+        pwColon = vc8_thiscall(tFind.pfnRecord)(wszFormat, tColon);
+      }
+      if (pwColon) {
+        uint16_t wszMsToken[5] = { L'[', L'm', L's', L']', 0 };
+        int nArgIdxA = -1;
+        uint16_t* pwMark;
+        {
+          WideCharArg tMark;
+          tMark.wChar = L'a';
+          pwMark = vc8_thiscall(tFind.pfnRecord)(wszFormat, tMark);
+        }
+        if (pwMark && pwMark < pwColon) {
+          nArgIdxA = pwMark[1] - L'0';
+        }
+        int nArgIdxN = -1;
+        {
+          WideCharArg tMark;
+          tMark.wChar = L'n';
+          pwMark = vc8_thiscall(tFind.pfnRecord)(wszFormat, tMark);
+        }
+        if (pwMark && pwMark < pwColon) {
+          nArgIdxN = pwMark[1] - L'0';
         }
 
-        Fog::File::CONTAINER_InitializeBuffer(wszContainerA, 2, 5, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-        pwArgDest = wszContainerA;
-        if (awszArgs[nArgIdxN * 200] == L'[') {
-          D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(pwArgDest, awszArgs + nArgIdxN * 200, 4);
-          pwArgSrc = awszArgs + (nArgIdxN * 200 + 4);
-          pwArgDest = awszArgs + nArgIdxN * 200;
-        } else {
-          pwArgSrc = wszMsToken;
+        if (nArgIdxA != -1) {
+          if (nArgIdxN != -1) {
+            uint16_t wszToken[5];
+            Fog::File::CONTAINER_InitializeBuffer(wszToken, sizeof(wszToken[0]), _countof(wszToken), D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+            if (awszArgs[nArgIdxN][0] == L'[') {
+              D2Lang::Unicode::UNISYS::WSTRING_PutWideCharIntoBuffer(wszToken, awszArgs[nArgIdxN], 4);
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(awszArgs[nArgIdxN], &awszArgs[nArgIdxN][4]);
+            } else {
+              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszToken, wszMsToken);
+            }
+            if (awszArgs[nArgIdxA][0] == L'[') {
+              INV_ExtractTextBetweenBrackets(awszArgs[nArgIdxA], (short*)wszToken);
+            }
+          } else {
+            INV_ExtractTextBetweenBrackets(awszArgs[nArgIdxA], (short*)wszMsToken);
+          }
+        } else if (nArgIdxN != -1) {
+          D2Lang::Unicode::UNISYS::STRING_CopyWideString(awszArgs[nArgIdxN], &awszArgs[nArgIdxN][4]);
         }
-
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(pwArgDest, pwArgSrc);
-        pwArgDest = pwColonSaved;
-        if (awszArgs[nArgIdxA * 200] == L'[') {
-          INV_ExtractTextBetweenBrackets(awszArgs + nArgIdxA * 200, (short*)wszContainerA);
-          pwArgDest = pwColonSaved;
-        }
+        pwSource = pwColon + 1;
       } else {
-        if (nArgIdxN != -1) {
-          D2Lang::Unicode::UNISYS::STRING_CopyWideString(awszArgs + nArgIdxN * 200, awszArgs + (nArgIdxN * 200 + 4));
-          wszFormat = pwArgDest + 1;
-          goto substitute_args;
-        }
+        pwSource = wszFormat;
       }
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDest, pwSource);
 
-      wszFormat = pwArgDest + 1;
+      for (int i = 0; i < nTotalArgs; ++i) {
+        _SkillHelpers::INV_SubstituteFormatToken(wszDest, i, awszArgs[i]);
+      }
     }
-
-    substitute_args:
-    D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszDest, wszFormat);
-    nArgIdxA = 0;
-    if (nTotalArgs <= 0) {
-      return;
-    }
-
-    pwArgDest = awszArgs;
-    do {
-      _SkillHelpers::INV_SubstituteFormatToken(wszDest, nArgIdxA, pwArgDest);
-      nArgIdxA++;
-      pwArgDest += 200;
-    } while (nArgIdxA < nTotalArgs);
 }
 
 void __fastcall GetItemName(D2UnitStrc * pUnit, uint16_t * wBuffer, int nSize) {
