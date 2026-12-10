@@ -316,15 +316,57 @@ BOOL __fastcall D2GFX_SetOption(int32_t nOption, intptr_t nValue) {
     return bResult;
 }
 
-// The renderer selection as the original expands it into D2GFX_Initialize: log and fail on an empty
-// slot, else make it current. codegen-chosen: forced-inline selection step
-static D2_FORCEINLINE BOOL D2GFX_SelectRendererInline(D2RendererFunctionsStrc * const * ppTable, eD2RendererMode eMode) {
-    if (!ppTable[eMode]) {
+// The video drivers, indexed by eD2RendererMode (the binaries' DISPLAYTYPE_*: SOFTWARE 2,
+// GLIDE 4, OPENGL 5, RAVE 7 are attested). Each target lists the rows it ships.
+#if D2_TARGET_CLIENT
+#if D2_OS_WIN
+#if D2_RENDERER_OPENGL
+// The shipped rows plus D2OpenGL in the OpenGL slot 1.14d leaves empty.
+static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, (D2RendererFunctionsStrc*)&D2Gdi::Renderer::Windowed::WindowedFunctionTable, nullptr, (D2RendererFunctionsStrc*)&D2DDraw::Renderer::DirectDraw::DirectDrawFunctionTable, (D2RendererFunctionsStrc*)&D2Glide::Renderer::Glide::GlideFunctionTable, &D2OpenGL::Renderer::OpenGLFunctionTable, (D2RendererFunctionsStrc*)&D2Direct3D::Renderer::Direct3DFunctionTable }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::RENDERER_RenderedFunctionsSelector");
+#else
+static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, (D2RendererFunctionsStrc*)&D2Gdi::Renderer::Windowed::WindowedFunctionTable, nullptr, (D2RendererFunctionsStrc*)&D2DDraw::Renderer::DirectDraw::DirectDrawFunctionTable, (D2RendererFunctionsStrc*)&D2Glide::Renderer::Glide::GlideFunctionTable, nullptr, (D2RendererFunctionsStrc*)&D2Direct3D::Renderer::Direct3DFunctionTable }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::RENDERER_RenderedFunctionsSelector");
+#endif
+#elif D2_BACKEND_POSIX
+#if D2_RENDERER_OPENGL
+// The Win32Posix builds (the modern Mac, Linux): software (D2Uni on SDL3) at 2, and OpenGL at
+// 5 as on the 1.14d Intel Mac.
+static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, &UniFunctionTable, nullptr, nullptr, &D2OpenGL::Renderer::OpenGLFunctionTable, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::RENDERER_RenderedFunctionsSelector");
+#else
+// The Win32Posix builds: software (D2Uni on SDL3) at 2 is the only row.
+static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, &UniFunctionTable, nullptr, nullptr, nullptr, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::RENDERER_RenderedFunctionsSelector");
+#endif
+#elif D2_OS_MAC
+#if D2_ARCH_PPC
+// Classic Mac PowerPC (1.09d selector 103f3bc0, eight rows): 2 software (D2Uni, 103f367c),
+// 4 Glide (103f1c20), 5 OpenGL (103f21b0), 7 RAVE (D2Rave, 103f26b0). The PPC Glide and PPC OpenGL renderers are not
+// reconstructed, so their rows stay empty.
+static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[8] = { nullptr, nullptr, &UniFunctionTable, nullptr, nullptr /* PPC Glide renderer */, nullptr /* PPC OpenGL renderer */, nullptr, &D2Rave::Renderer::RaveFunctionTable }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::RENDERER_RenderedFunctionsSelector");
+#elif D2_ARCH_X86
+// Mac 1.14d (002b4975, selector 003c817c): OpenGL at 5 is the only row.
+static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, nullptr, nullptr, nullptr, &D2OpenGL::Renderer::OpenGLFunctionTable, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::RENDERER_RenderedFunctionsSelector");
+#else
+#error "D2GFX.cpp: no video driver rows for this Mac architecture"
+#endif
+#else
+#error "D2GFX.cpp: no video driver rows for this operating system"
+#endif
+#elif D2_TARGET_SERVER
+// The server renders nothing and does not link D2gfx.
+static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::RENDERER_RenderedFunctionsSelector");
+#else
+#error "D2GFX.cpp: define exactly one of D2_TARGET_CLIENT or D2_TARGET_SERVER"
+#endif
+
+// The renderer selection: log and fail on an empty slot, else make it current. The original
+// expands it into D2GFX_Initialize and also keeps it as a __fastcall function of its own over the
+// file-scope table (004f4ff0, no callers). codegen-chosen: forced-inline __fastcall selection step
+static D2_FORCEINLINE BOOL __fastcall D2GFX_SelectRendererInline(eD2RendererMode eMode) {
+    if (!RENDERER_RenderedFunctionsSelector[eMode]) {
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("Unsupported video mode - %d", eMode);
       return 0;
     }
 
-    RENDERER_CurrentRenderedFunctions = ppTable[eMode];
+    RENDERER_CurrentRenderedFunctions = RENDERER_RenderedFunctionsSelector[eMode];
     return 1;
 }
 
@@ -339,46 +381,6 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
     /* .nfpDrawBlendedVisTile = */ &D2gfx::fpDrawBlendedVisTile,
     /* .nfpDrawRoofTile = */ &D2gfx::fpDrawRoofTile
 }; D2_STATIC_GUARD(D2GfxHelperStrc_0072da60, "D2gfx::D2GFX::D2GFX_Initialize::D2GfxHelperStrc_0072da60");
-    // The video drivers, indexed by eD2RendererMode (the binaries' DISPLAYTYPE_*: SOFTWARE 2,
-    // GLIDE 4, OPENGL 5, RAVE 7 are attested). Each target lists the rows it ships.
-#if D2_TARGET_CLIENT
-#if D2_OS_WIN
-#if D2_RENDERER_OPENGL
-    // The shipped rows plus D2OpenGL in the OpenGL slot 1.14d leaves empty.
-    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, (D2RendererFunctionsStrc*)&D2Gdi::Renderer::Windowed::WindowedFunctionTable, nullptr, (D2RendererFunctionsStrc*)&D2DDraw::Renderer::DirectDraw::DirectDrawFunctionTable, (D2RendererFunctionsStrc*)&D2Glide::Renderer::Glide::GlideFunctionTable, &D2OpenGL::Renderer::OpenGLFunctionTable, (D2RendererFunctionsStrc*)&D2Direct3D::Renderer::Direct3DFunctionTable }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
-#else
-    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, (D2RendererFunctionsStrc*)&D2Gdi::Renderer::Windowed::WindowedFunctionTable, nullptr, (D2RendererFunctionsStrc*)&D2DDraw::Renderer::DirectDraw::DirectDrawFunctionTable, (D2RendererFunctionsStrc*)&D2Glide::Renderer::Glide::GlideFunctionTable, nullptr, (D2RendererFunctionsStrc*)&D2Direct3D::Renderer::Direct3DFunctionTable }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
-#endif
-#elif D2_BACKEND_POSIX
-#if D2_RENDERER_OPENGL
-    // The Win32Posix builds (the modern Mac, Linux): software (D2Uni on SDL3) at 2, and OpenGL at
-    // 5 as on the 1.14d Intel Mac.
-    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, &UniFunctionTable, nullptr, nullptr, &D2OpenGL::Renderer::OpenGLFunctionTable, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
-#else
-    // The Win32Posix builds: software (D2Uni on SDL3) at 2 is the only row.
-    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, &UniFunctionTable, nullptr, nullptr, nullptr, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
-#endif
-#elif D2_OS_MAC
-#if D2_ARCH_PPC
-    // Classic Mac PowerPC (1.09d selector 103f3bc0, eight rows): 2 software (D2Uni, 103f367c),
-    // 4 Glide (103f1c20), 5 OpenGL (103f21b0), 7 RAVE (D2Rave, 103f26b0). The PPC Glide and PPC OpenGL renderers are not
-    // reconstructed, so their rows stay empty.
-    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[8] = { nullptr, nullptr, &UniFunctionTable, nullptr, nullptr /* PPC Glide renderer */, nullptr /* PPC OpenGL renderer */, nullptr, &D2Rave::Renderer::RaveFunctionTable }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
-#elif D2_ARCH_X86
-    // Mac 1.14d (002b4975, selector 003c817c): OpenGL at 5 is the only row.
-    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, nullptr, nullptr, nullptr, &D2OpenGL::Renderer::OpenGLFunctionTable, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
-#else
-#error "D2GFX.cpp: no video driver rows for this Mac architecture"
-#endif
-#else
-#error "D2GFX.cpp: no video driver rows for this operating system"
-#endif
-#elif D2_TARGET_SERVER
-    // The server renders nothing and does not link D2gfx.
-    static D2RendererFunctionsStrc * RENDERER_RenderedFunctionsSelector[7] = { nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr }; D2_STATIC_GUARD(RENDERER_RenderedFunctionsSelector, "D2gfx::D2GFX::D2GFX_Initialize::RENDERER_RenderedFunctionsSelector");
-#else
-#error "D2GFX.cpp: define exactly one of D2_TARGET_CLIENT or D2_TARGET_SERVER"
-#endif
     static WNDPROC gpfnWndProc; D2_STATIC_GUARD_BSS(gpfnWndProc, "D2gfx::D2GFX::D2GFX_Initialize::gpfnWndProc");
 
 #if D2_MAC_CARBON
@@ -428,7 +430,7 @@ BOOL __stdcall D2GFX_Initialize(HINSTANCE hInstance, WNDPROC pfWndProc, eD2Rende
     atexit(thunk_D2GFX_ResetViewport);
     eRendererMode = eRenderedMode;
     bD2GFX_Windowed = bWindowed;
-    if (!D2GFX_SelectRendererInline(RENDERER_RenderedFunctionsSelector, eRenderedMode)) {
+    if (!D2GFX_SelectRendererInline(eRenderedMode)) {
       return 0;
     }
 
