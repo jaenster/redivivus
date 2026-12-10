@@ -337,7 +337,7 @@ extern "C" void D2ProbeCheckBuffer(const char* pszWho, const void* pBuf, unsigne
     uintptr_t nLo = (uintptr_t)pBuf;
     if (!nLo) return;
     if (nTgt >= nLo && nTgt < nLo + (uintptr_t)nLen)
-        D2TraceFmt("BUFHIT *** %s covers gnTileClipYMin *** buf=%08X len=%u ret=%08X",
-                   pszWho, (unsigned)nLo, nLen, (unsigned)(uintptr_t)pRet);
+        D2TraceFmt("BUFHIT *** %s covers gnTileClipYMin *** buf=%p len=%u ret=%p",
+                   pszWho, (void*)nLo, nLen, (void*)pRet);
 }
 #endif

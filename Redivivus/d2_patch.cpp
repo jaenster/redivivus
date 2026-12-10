@@ -208,9 +208,9 @@ void RepairLRUSingleNode(D2LRUCacheStrc* pCache, D2LRUCacheNodeStrc* pNode) {
     pNode->pNext = 0;
     pNode->pPrev = 0;
     if (++g_nLRUSingleNode <= 8 || (g_nLRUSingleNode % 256) == 0) {
-        D2TraceFmt("D2PATCH lru-single-node hits=%ld node=%08X cache=%08X",
-                   g_nLRUSingleNode, (unsigned)(uintptr_t)pNode,
-                   (unsigned)(uintptr_t)pCache);
+        D2TraceFmt("D2PATCH lru-single-node hits=%ld node=%p cache=%p",
+                   g_nLRUSingleNode, (void*)pNode,
+                   (void*)pCache);
     }
 }
 
@@ -276,8 +276,8 @@ int D2PATCH_RedirectAllCalls(void* pOldCallee, void* pNewCallee, int nExpectedSi
         if (pText + i + 5 + rel == (unsigned char*)pOldCallee) nFound++;
     }
     if (nExpectedSites >= 0 && nFound != nExpectedSites) {
-        D2TraceFmt("D2PATCH REFUSED callee=%08X found=%d expected=%d",
-                   (unsigned)(uintptr_t)pOldCallee, nFound, nExpectedSites);
+        D2TraceFmt("D2PATCH REFUSED callee=%p found=%d expected=%d",
+                   (void*)pOldCallee, nFound, nExpectedSites);
         return -1;
     }
 
@@ -290,8 +290,8 @@ int D2PATCH_RedirectAllCalls(void* pOldCallee, void* pNewCallee, int nExpectedSi
         int32_t relNew = (int32_t)((unsigned char*)pNewCallee - (pText + i + 5));
         if (WriteBytes(pText + i + 1, &relNew, sizeof(relNew))) nDone++;
     }
-    D2TraceFmt("D2PATCH redirect %08X -> %08X sites=%d",
-               (unsigned)(uintptr_t)pOldCallee, (unsigned)(uintptr_t)pNewCallee, nDone);
+    D2TraceFmt("D2PATCH redirect %p -> %p sites=%d",
+               (void*)pOldCallee, (void*)pNewCallee, nDone);
     return nDone;
 }
 

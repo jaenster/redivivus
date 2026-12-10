@@ -40,7 +40,7 @@
 #define REDIVIVUS_BUILD_ID "unknown"
 #endif
 
-extern "C" void D2CRASH_ReportHalt(int nLine, unsigned nAddress);
+extern "C" void D2CRASH_ReportHalt(int nLine, void * nAddress);
 
 // ---------------------------------------------------------------------------
 // The ubsan data GCC emits beside each check (gcc/ubsan.cc; the same layout as
@@ -74,7 +74,7 @@ namespace {
 // ---------------------------------------------------------------------------
 // The exe's own extent and the report file.
 // ---------------------------------------------------------------------------
-DWORD g_dwExeLo = 0, g_dwExeHi = 0;
+UINT_PTR g_dwExeLo = 0, g_dwExeHi = 0;
 char g_szExePath[MAX_PATH];
 
 void InitExe() {
@@ -84,8 +84,8 @@ void InitExe() {
     HMODULE hExe = GetModuleHandleA(0);
     const IMAGE_NT_HEADERS* pNt =
         (const IMAGE_NT_HEADERS*)((const char*)hExe + ((const IMAGE_DOS_HEADER*)hExe)->e_lfanew);
-    g_dwExeHi = (DWORD)(UINT_PTR)hExe + pNt->OptionalHeader.SizeOfImage;
-    g_dwExeLo = (DWORD)(UINT_PTR)hExe;
+    g_dwExeHi = (UINT_PTR)hExe + pNt->OptionalHeader.SizeOfImage;
+    g_dwExeLo = (UINT_PTR)hExe;
 }
 
 HANDLE g_hFile = INVALID_HANDLE_VALUE;
@@ -148,17 +148,17 @@ const char* BaseName(const char* pszPath) {
     return p;
 }
 
-void ModuleOffset(DWORD dwAddr, char* pszOut) {
+void ModuleOffset(UINT_PTR dwAddr, char* pszOut) {
     HMODULE hMod = 0;
     char szPath[MAX_PATH];
     if (dwAddr && GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS |
                                      GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-                                     (LPCSTR)(UINT_PTR)dwAddr, &hMod) &&
+                                     (LPCSTR)dwAddr, &hMod) &&
         GetModuleFileNameA(hMod, szPath, MAX_PATH)) {
         wsprintfA(pszOut, "%s+0x%06lX", BaseName(szPath),
-                  (unsigned long)(dwAddr - (DWORD)(UINT_PTR)hMod));
+                  (unsigned long)(dwAddr - (UINT_PTR)hMod));
     } else {
-        wsprintfA(pszOut, "0x%08lX", (unsigned long)dwAddr);
+        wsprintfA(pszOut, "0x%p", (void*)dwAddr);
     }
 }
 
@@ -238,7 +238,7 @@ void OnBtErrorQuiet(void*, const char*, int) {}
 // One frame: module+offset, then function and file:line when this exe holds it.
 // Frame 0 is the check site itself (the instruction after the handler call);
 // the rest are return addresses, stepped back one byte into their CALL.
-void WriteFrame(int i, DWORD dwAddr) {
+void WriteFrame(int i, UINT_PTR dwAddr) {
     char szMod[MAX_PATH + 40];
     ModuleOffset(dwAddr, szMod);
     Out("    #%-2d %s", i, szMod);
@@ -263,17 +263,17 @@ void WriteFrame(int i, DWORD dwAddr) {
 // ---------------------------------------------------------------------------
 const int MAX_FRAMES = 12;
 
-int WalkStack(DWORD dwFirst, DWORD dwEbp, DWORD* pFrames) {
+int WalkStack(UINT_PTR dwFirst, UINT_PTR dwEbp, UINT_PTR* pFrames) {
     int n = 0;
     pFrames[n++] = dwFirst;
     NT_TIB* pTib = (NT_TIB*)NtCurrentTeb();
-    DWORD dwBase = (DWORD)(UINT_PTR)pTib->StackBase;
-    DWORD dwLimit = (DWORD)(UINT_PTR)pTib->StackLimit;
-    DWORD dwFrame = dwEbp;
+    UINT_PTR dwBase = (UINT_PTR)pTib->StackBase;
+    UINT_PTR dwLimit = (UINT_PTR)pTib->StackLimit;
+    UINT_PTR dwFrame = dwEbp;
     while (n < MAX_FRAMES) {
-        if (dwFrame < dwLimit || dwFrame + 8 > dwBase || (dwFrame & 3)) break;
-        const DWORD* p = (const DWORD*)(UINT_PTR)dwFrame;
-        DWORD dwRet = p[1];
+        if (dwFrame < dwLimit || dwFrame + 2 * sizeof(UINT_PTR) > dwBase || (dwFrame & (sizeof(UINT_PTR) - 1))) break;
+        const UINT_PTR* p = (const UINT_PTR*)dwFrame;
+        UINT_PTR dwRet = p[1];
         if (dwRet < g_dwExeLo || dwRet >= g_dwExeHi) break;
         pFrames[n++] = dwRet;
         if (p[0] <= dwFrame) break;
@@ -298,7 +298,7 @@ struct Report {
     DWORD dwThread;
     SYSTEMTIME st;
     int nFrames;
-    DWORD aFrames[MAX_FRAMES];
+    UINT_PTR aFrames[MAX_FRAMES];
     // REPORT_GUARD: the entry, the walk that saw it, and the guard bytes as found.
     // REPORT_GUARD_LAYOUT: nGuard misplaced guards, the first at nIndex.
     int nGuard;
@@ -372,7 +372,7 @@ void WriteGuardDetail(const Report& r) {
     for (int i = 0; i < GUARD_BYTES; ++i) nDamaged += r.abGuard[i] != GuardFill(i);
     int nFirst = FirstDamaged(r.abGuard);
     char szOwner[MAX_PATH + 40];
-    ModuleOffset((DWORD)(UINT_PTR)e.pOwner, szOwner);
+    ModuleOffset((UINT_PTR)e.pOwner, szOwner);
     Out("  GLOBAL OVERRUN: %d of the %d guard bytes after %s were changed, the first at "
         "+%u from the owner's start.\r\n", nDamaged, GUARD_BYTES, e.pszName,
         (unsigned)((e.pGuard - (const unsigned char*)e.pOwner) + (nFirst < 0 ? 0 : nFirst)));
@@ -553,7 +553,7 @@ unsigned Push(Report& r);
 
 // Queue one report. Returns its ordinal, or 0 when the queue was full.
 unsigned Enqueue(ReportKind eKind, const UbsanOutOfBoundsData* pData, UbsanValueHandle hIndex,
-                 DWORD dwSite, DWORD dwEbp) {
+                 UINT_PTR dwSite, UINT_PTR dwEbp) {
     InitExe();
     Report r;
     memset(&r, 0, sizeof(r));
@@ -606,10 +606,10 @@ void Drain(DWORD dwTimeoutMs) {
     }
 }
 
-__attribute__((noreturn)) void FatalHandOff(DWORD dwSite) {
+__attribute__((noreturn)) void FatalHandOff(UINT_PTR dwSite) {
     Drain(60000);
     if (g_hFile != INVALID_HANDLE_VALUE) FlushFileBuffers(g_hFile);
-    D2CRASH_ReportHalt(0, (unsigned)dwSite);
+    D2CRASH_ReportHalt(0, (void*)dwSite);
     TerminateProcess(GetCurrentProcess(), 0xC0000409);   // STATUS_STACK_BUFFER_OVERRUN
     for (;;) Sleep(INFINITE);
 }
@@ -765,7 +765,7 @@ void GuardWalk() {
         bHalt = bHalt || g_bGuardHalt;
     }
     InterlockedExchange(&g_nGuardWalkLock, 0);
-    if (bHalt) FatalHandOff((DWORD)(UINT_PTR)__builtin_return_address(0));
+    if (bHalt) FatalHandOff((UINT_PTR)__builtin_return_address(0));
 }
 
 // D2_GUARD_WATCH: a hardware write watch on one owner's guard. Debug registers are
@@ -819,17 +819,17 @@ LoudSummary g_loudSummary __attribute__((init_priority(101)));
 extern "C" __attribute__((noinline)) void __ubsan_handle_out_of_bounds(UbsanOutOfBoundsData* pData,
                                                                        UbsanValueHandle hIndex) {
     if (!FirstHit(pData)) return;
-    Enqueue(REPORT_BOUNDS, pData, hIndex, (DWORD)(UINT_PTR)__builtin_return_address(0),
-            (DWORD)(UINT_PTR)__builtin_frame_address(1));
+    Enqueue(REPORT_BOUNDS, pData, hIndex, (UINT_PTR)__builtin_return_address(0),
+            (UINT_PTR)__builtin_frame_address(1));
 }
 
 // -fno-sanitize-recover: the same report, then the crash report and the end.
 extern "C" __attribute__((noinline, noreturn)) void __ubsan_handle_out_of_bounds_abort(
     UbsanOutOfBoundsData* pData, UbsanValueHandle hIndex) {
-    DWORD dwSite = (DWORD)(UINT_PTR)__builtin_return_address(0);
+    UINT_PTR dwSite = (UINT_PTR)__builtin_return_address(0);
     FirstHit(pData);
     Enqueue(REPORT_BOUNDS_ABORT, pData, hIndex, dwSite,
-            (DWORD)(UINT_PTR)__builtin_frame_address(1));
+            (UINT_PTR)__builtin_frame_address(1));
     FatalHandOff(dwSite);
 }
 
@@ -838,8 +838,8 @@ extern "C" __attribute__((noinline, noreturn)) void __ubsan_handle_out_of_bounds
 // saved EBP and return address above it may be the overwritten bytes, which the
 // walk's bounds checks stop on.
 extern "C" __attribute__((noinline, noreturn)) void __stack_chk_fail(void) {
-    DWORD dwSite = (DWORD)(UINT_PTR)__builtin_return_address(0);
-    Enqueue(REPORT_STACK_SMASH, 0, 0, dwSite, (DWORD)(UINT_PTR)__builtin_frame_address(1));
+    UINT_PTR dwSite = (UINT_PTR)__builtin_return_address(0);
+    Enqueue(REPORT_STACK_SMASH, 0, 0, dwSite, (UINT_PTR)__builtin_frame_address(1));
     FatalHandOff(dwSite);
 }
 
