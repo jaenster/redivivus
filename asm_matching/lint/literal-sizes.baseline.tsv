@@ -7,8 +7,7 @@
 1	Redivivus/d2_patch.cpp
 10	Redivivus/tools/difftest/host/difftest.c
 1	Redivivus/x64/test/x64deps_test.cpp
-9	Source/Bnclient/BNNews.cpp
-1	Source/Bnclient/BNetGW.cpp
+10	Source/Bnclient/BNNews.cpp
 11	Source/Bnclient/BnSend.cpp
 3	Source/Bnclient/Cache.cpp
 3	Source/Bnclient/Idea.cpp
