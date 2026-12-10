@@ -4193,7 +4193,7 @@ void __stdcall SOUND_UpdateAmbientMusic() {
       }
 
       pMusicTableRow++;
-    } while ((intptr_t)pMusicTableRow < (intptr_t)((char*)&gaLanguageNames_0072a300 + 20));
+    } while ((intptr_t)pMusicTableRow < (intptr_t)((char*)&gapAmbientMusicLevelSetTablePtrs + 20 * sizeof(gapAmbientMusicLevelSetTablePtrs[0]))); // 1.14d counts 20 entries; the null one ends the walk first
 
     return;
 

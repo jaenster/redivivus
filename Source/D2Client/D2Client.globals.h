@@ -288,7 +288,7 @@ namespace D2Client::UI::ListBox::ListBoxWrapper {
 extern void * vftable[16];
 } // namespace D2Client::UI::ListBox::ListBoxWrapper
 namespace D2Client::UI::npcmenu {
-extern uint32_t gnMonsterSpecialType;
+extern D2UnitStrc * gnMonsterSpecialType;
 extern uint32_t gnNpcMenuMercHireCost1;
 extern uint32_t gnNpcMenuMercHireCost2;
 extern uint8_t gbNpcMenuTransactionPending;

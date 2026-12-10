@@ -1271,9 +1271,9 @@ using ::D2Common::Units::GetGUIDInline;
 
 // @sourcefile .\UNIT\CUnit.cpp
 // 1.14d mac: 000ff2f2
-uint32_t __fastcall SKILL_IsTargetOwnedPet(D2UnitStrc * pUnit, int * pnSkillParams) {
+uint32_t __fastcall SKILL_IsTargetOwnedPet(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     BOOL bHasPetSkill = FALSE;
-    if (!pUnit || !pnSkillParams || GetTypeInline(pUnit) != UNIT_PLAYER && *pnSkillParams != 1) {
+    if (!pUnit || !pTarget || GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1296,19 +1296,19 @@ uint32_t __fastcall SKILL_IsTargetOwnedPet(D2UnitStrc * pUnit, int * pnSkillPara
       return 0;
     }
 
-    DWORD nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(pnSkillParams[3]); // steer-ok: the original calls GetRosterOwnerGUID before it reads the unit GUID
+    DWORD nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(pTarget->nUnitGUID); // steer-ok: the original calls GetRosterOwnerGUID before it reads the unit GUID
     return nOwnerGUID == GetGUIDInline(pUnit);
 }
 // Returns 1 if pUnit has an allied-targeting skill (flags4 bit 2 set in skills.txt) equipped in either hand AND the skill target (pnSkillParams[3]) is in the same party/owned-by the caster. Returns 0 for non-player units unless pnSkillParams[1] matches. Used by skill targeting logic to allow friendly-fire bypass.
 // @sourcefile .\UNIT\CUnit.cpp
 // 1.14d mac: 000ff410
-uint32_t __fastcall SKILL_IsTargetAlliedUnit(D2UnitStrc * pUnit, int * pnSkillParams) {
+uint32_t __fastcall SKILL_IsTargetAlliedUnit(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
     eD2Skills eSkillId;
     BOOL bHasAlliedSkill = 0;
-    if (!pUnit || !pnSkillParams) {
+    if (!pUnit || !pTarget) {
       return 0;
     }
-    if (GetTypeInline(pUnit) != UNIT_PLAYER && *pnSkillParams && *pnSkillParams != 1) {
+    if (GetTypeInline(pUnit) != UNIT_PLAYER && pTarget->eUnitType != UNIT_PLAYER && pTarget->eUnitType != UNIT_MONSTER) {
       return 0;
     }
 
@@ -1333,8 +1333,8 @@ uint32_t __fastcall SKILL_IsTargetAlliedUnit(D2UnitStrc * pUnit, int * pnSkillPa
       return 0;
     }
 
-    DWORD nRosterGUID = pnSkillParams[3];
-    if (*pnSkillParams == 1) {
+    DWORD nRosterGUID = pTarget->nUnitGUID;
+    if (pTarget->eUnitType == UNIT_MONSTER) {
       nRosterGUID = GAME::RosterPets::GetRosterOwnerGUID(nRosterGUID);
       if (nRosterGUID == -1) {
         return 0;
@@ -1992,7 +1992,7 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       }
 
       if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER
-        && GAME::RosterPets::GetRosterOwnerGUID(UnitGetId(pUnit2)) != -1 && !SKILL_IsTargetOwnedPet(pUnit, (int*)pUnit2)) {
+        && GAME::RosterPets::GetRosterOwnerGUID(UnitGetId(pUnit2)) != -1 && !SKILL_IsTargetOwnedPet(pUnit, pUnit2)) {
         return 0;
       }
 
@@ -2518,7 +2518,7 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
       return 0;
     }
 
-    if (!CanInteractWith(pPlayer, pUnit) && !SKILL_IsTargetOwnedPet(pPlayer, (int*)pUnit) && !SKILL_IsTargetAlliedUnit(pPlayer, (int*)pUnit)) {
+    if (!CanInteractWith(pPlayer, pUnit) && !SKILL_IsTargetOwnedPet(pPlayer, pUnit) && !SKILL_IsTargetAlliedUnit(pPlayer, pUnit)) {
       return 0;
     }
 
