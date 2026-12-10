@@ -963,27 +963,35 @@ int32_t __fastcall D2FILE_VerifySignatureWinTrust(LPCSTR szText) {
 #if defined(_WIN32)
 // Extracts signer organization from signed file's certificate. Converts file path to wide char, queries certificate store, retrieves X.509 certificate, extracts organization field (OID 2.5.4.10), converts back to ANSI.
 bool __fastcall D2FILE_GetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, int32_t nOrgMaxLen) {
+    // codegen-chosen: every local declared up front in the original's order, which sets its frame
+    bool bGotOrg;
+    int nWideLen;
+    HCRYPTMSG hCryptMsg;
+    PCCERT_CONTEXT pCertContext;
+    PCMSG_SIGNER_INFO pSignerInfo;
+    HCERTSTORE hCertStore;
+    LPWSTR wszFilePath;
+    DWORD nSignerInfoSize;
     if (!szFilePath || *szFilePath == '\0') {
       return false;
     }
 
-    int nWideLen = MultiByteToWideChar(CP_UTF8, 0, szFilePath, -1, (LPWSTR)nullptr, 0);
+    nWideLen = MultiByteToWideChar(CP_UTF8, 0, szFilePath, -1, (LPWSTR)nullptr, 0);
     if (nWideLen <= 0) {
       return false;
     }
 
-    LPWSTR wszFilePath = (LPWSTR)Game::Main::MISC_OperatorNewShim(-(uint32_t)((int)((uint64_t)(uint32_t)nWideLen * 2 >> 0x20) != 0) | (uint32_t)((uint64_t)(uint32_t)nWideLen * 2));
+    wszFilePath = new (D2HELL_NEW_ARRAY) WCHAR[nWideLen];
     MultiByteToWideChar(CP_UTF8, 0, szFilePath, -1, wszFilePath, nWideLen);
     // wszFilePath is never freed: the original has no delete for it.
-    bool bGotOrg = false;
-    HCERTSTORE hCertStore = nullptr;
-    HCRYPTMSG hCryptMsg = nullptr;
-    PCCERT_CONTEXT pCertContext = nullptr;
-    PCMSG_SIGNER_INFO pSignerInfo = nullptr;
+    bGotOrg = false;
+    hCertStore = nullptr;
+    hCryptMsg = nullptr;
+    pCertContext = nullptr;
+    pSignerInfo = nullptr;
     D2_SEH_TRY
       BOOL bResult = CryptQueryObject(CERT_QUERY_OBJECT_FILE, wszFilePath, CERT_QUERY_CONTENT_FLAG_PKCS7_SIGNED_EMBED, CERT_QUERY_FORMAT_FLAG_BINARY, 0, nullptr, nullptr, nullptr, &hCertStore, &hCryptMsg, nullptr);
       if (bResult) {
-        DWORD nSignerInfoSize;
         bResult = CryptMsgGetParam(hCryptMsg, CMSG_SIGNER_INFO_PARAM, 0, nullptr, &nSignerInfoSize);
         if (bResult) {
           pSignerInfo = (PCMSG_SIGNER_INFO)LocalAlloc(LPTR, nSignerInfoSize);
@@ -997,7 +1005,7 @@ bool __fastcall D2FILE_GetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, 
               if (pCertContext) {
                 DWORD nOrgChars = CertGetNameStringW(pCertContext, CERT_NAME_ATTR_TYPE, 0, (void*)szOID_ORGANIZATION_NAME, (LPWSTR)nullptr, 0);
                 if (nOrgChars) {
-                  LPWSTR wszOrgName = (LPWSTR)Game::Main::MISC_OperatorNewShim(-(uint32_t)((int)((uint64_t)nOrgChars * 2 >> 0x20) != 0) | (uint32_t)((uint64_t)nOrgChars * 2));
+                  LPWSTR wszOrgName = new (D2HELL_NEW_ARRAY) WCHAR[nOrgChars];
                   if (CertGetNameStringW(pCertContext, CERT_NAME_ATTR_TYPE, 0, (void*)szOID_ORGANIZATION_NAME, wszOrgName, nOrgChars)) {
                     int nAnsiLen = WideCharToMultiByte(CP_UTF8, 0, wszOrgName, -1, (LPSTR)nullptr, 0, (LPCSTR)nullptr, (LPBOOL)nullptr);
                     if (nAnsiLen > 0) {
