@@ -415,7 +415,7 @@ struct IDirectDrawVtbl {
 
 #endif // D2_DEFINED_IDirectDrawVtbl
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2DDraw)
-D2_PACKED_BEGIN struct __attribute__((packed)) DDBLTFX {
+struct DDBLTFX {
     /* 0x00 */ DWORD dwSize;
     /* 0x04 */ DWORD dwDDFX;
     /* 0x08 */ DWORD dwROP;
@@ -426,20 +426,20 @@ D2_PACKED_BEGIN struct __attribute__((packed)) DDBLTFX {
     /* 0x1C */ DWORD dwZBufferHigh;
     /* 0x20 */ DWORD dwZBufferBaseDest;
     /* 0x24 */ DWORD dwZDestConstBitDepth;
-    /* 0x28 */ DWORD dwZDestConst; // union with lpDDSZBufferDest
+    /* 0x28 */ uintptr_t dwZDestConst; // union with lpDDSZBufferDest, so it is pointer-sized
     /* 0x2C */ DWORD dwZSrcConstBitDepth;
-    /* 0x30 */ DWORD dwZSrcConst; // union with lpDDSZBufferSrc
+    /* 0x30 */ uintptr_t dwZSrcConst; // union with lpDDSZBufferSrc, so it is pointer-sized
     /* 0x34 */ DWORD dwAlphaEdgeBlendBitDepth;
     /* 0x38 */ DWORD dwAlphaEdgeBlend;
     /* 0x3C */ DWORD dwReserved;
     /* 0x40 */ DWORD dwAlphaDestConstBitDepth;
-    /* 0x44 */ DWORD dwAlphaDestConst; // union with lpDDSAlphaDest
+    /* 0x44 */ uintptr_t dwAlphaDestConst; // union with lpDDSAlphaDest, so it is pointer-sized
     /* 0x48 */ DWORD dwAlphaSrcConstBitDepth;
-    /* 0x4C */ DWORD dwAlphaSrcConst; // union with lpDDSAlphaSrc
-    /* 0x50 */ DWORD dwFillColor; // union dwFillDepth/dwFillPixel/lpDDSPattern
+    /* 0x4C */ uintptr_t dwAlphaSrcConst; // union with lpDDSAlphaSrc, so it is pointer-sized
+    /* 0x50 */ uintptr_t dwFillColor; // union dwFillDepth/dwFillPixel/lpDDSPattern, so it is pointer-sized
     /* 0x54 */ DDCOLORKEY ddckDestColorkey;
     /* 0x5C */ DDCOLORKEY ddckSrcColorkey;
-}; D2_PACKED_END
+};
 
 #endif // D2_MODULE_D2DDraw
 namespace D2DDraw::Renderer::DirectDraw {
