@@ -96,4 +96,27 @@ void RsaProcess(void *key[2], unsigned char *data, uint32_t bytes);
 // <0, 0 or >0 as the little-endian number in data compares with the modulus.
 int RsaCompareModulus(void *key[2], const unsigned char *data, uint32_t bytes);
 
+// Calls the DiabInst installer makes (tools/DiabInst/compat/Storm.cpp).
+void MemInitialize();
+void MemCopy(void *dst, const void *src, uint32_t bytes);
+int FileDestroy();
+int FileGetArchiveInfo(void *archive, int *priority, uint32_t *flags);
+int FileGetArchiveName(void *archive, char *buffer, uint32_t size);
+// The callback is __stdcall (file name, error code, retry count); 0 for none.
+typedef int (STORM114_CALLBACK *FileErrorCallback)(const char *filename, uint32_t error, uint32_t retries);
+int FileSetIoErrorMode(uint32_t mode, FileErrorCallback callback);
+char *StrChrR(const char *text, char ch);
+int StrCmpI(const char *text1, const char *text2, uint32_t maxchars);
+uint32_t StrLen(const char *text);
+int BmpDecodeImage(uint32_t format, const void *data, uint32_t bytes, void *palette, unsigned char *pixels,
+                   uint32_t pixelbytes, int *width, int *height, int *bitdepth);
+// SMsg handlers are __stdcall and get the dispatch record (window, message, wparam, lparam, ...).
+typedef void (STORM114_CALLBACK *MsgHandler)(void *info);
+int MsgDispatchMessage(void *window, uint32_t message, uintptr_t wparam, intptr_t lparam, int *useresult,
+                       intptr_t *result);
+int MsgPushRegisterState(void *window);
+void MsgRegisterMessage(void *window, uint32_t message, MsgHandler handler);
+void MsgUnregisterMessage(void *window, uint32_t message, MsgHandler handler);
+int EvtDestroy();
+
 } // namespace storm114

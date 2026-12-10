@@ -13,6 +13,7 @@
 #include "Source/Storm/Source/SMem.h"
 #include "Source/Storm/Source/SSTR.h"
 #include "Source/Storm/Source/SEVT.h"
+#include "Source/Storm/Source/SBMP.h"
 #include "Source/Storm/Source/SBig.h"
 #include "Source/Storm/Source/SSignature.h"
 #include "Source/Storm/Source/SSystem.h"
@@ -278,6 +279,70 @@ int RsaCompareModulus(void *key[2], const unsigned char *data, uint32_t bytes) {
             return data[a] < modulus[a] ? -1 : 1;
     }
     return 0;
+}
+
+void MemInitialize() {
+    SMem::SMemInitialize();
+}
+
+void MemCopy(void *dst, const void *src, uint32_t bytes) {
+    SMem::SMemCopy(dst, const_cast<void *>(src), bytes);
+}
+
+int FileDestroy() {
+    return SFile::SFileDestroy();
+}
+
+int FileGetArchiveInfo(void *archive, int *priority, uint32_t *flags) {
+    return SFile::SFileGetArchiveInfo((D2ArchiveStrc *)archive, priority, flags);
+}
+
+int FileGetArchiveName(void *archive, char *buffer, uint32_t size) {
+    return SFile::SFileGetArchiveName((D2ArchiveStrc *)archive, buffer, (int32_t)size);
+}
+
+int FileSetIoErrorMode(uint32_t mode, FileErrorCallback callback) {
+    return SFile::SFileSetIoErrorMode((int32_t)mode, (pfnSFileReadError)callback);
+}
+
+char *StrChrR(const char *text, char ch) {
+    return SSTR::SStrChrR(const_cast<char *>(text), ch);
+}
+
+int StrCmpI(const char *text1, const char *text2, uint32_t maxchars) {
+    return SSTR::SStrCmpI(const_cast<char *>(text1), const_cast<char *>(text2), maxchars);
+}
+
+uint32_t StrLen(const char *text) {
+    return SSTR::SStrLen(const_cast<char *>(text));
+}
+
+int BmpDecodeImage(uint32_t format, const void *data, uint32_t bytes, void *palette, unsigned char *pixels,
+                   uint32_t pixelbytes, int *width, int *height, int *bitdepth) {
+    return Storm::Source::SBMP::SBmpDecodeImage((int)format, const_cast<void *>(data), bytes, palette, pixels, (int)pixelbytes,
+                                                (uint32_t *)width, (uint32_t *)height, (uint32_t *)bitdepth);
+}
+
+int MsgDispatchMessage(void *window, uint32_t message, uintptr_t wparam, intptr_t lparam, int *useresult,
+                       intptr_t *result) {
+    return Storm::WindowHandle::SMsgDispatchMessage((HWND)window, message, wparam, lparam, (BOOL *)useresult,
+                                                    (LRESULT *)result);
+}
+
+int MsgPushRegisterState(void *window) {
+    return (int)Storm::WindowHandle::SMsgPushRegisterState((HWND)window);
+}
+
+void MsgRegisterMessage(void *window, uint32_t message, MsgHandler handler) {
+    Storm::WindowHandle::SMsgRegisterMessage((HWND)window, message, (pfnSEvtHandler)handler);
+}
+
+void MsgUnregisterMessage(void *window, uint32_t message, MsgHandler handler) {
+    Storm::WindowHandle::SMsgUnregisterMessage((HWND)window, message, (pfnSEvtHandler)handler);
+}
+
+int EvtDestroy() {
+    return Storm::Source::SEVT::SEvtDestroy();
 }
 
 } // namespace storm114
