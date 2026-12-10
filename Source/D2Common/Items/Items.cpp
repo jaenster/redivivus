@@ -4801,7 +4801,10 @@ void __stdcall ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2(D2UnitStrc * pUnit, eD2B
 // Checks whether pCharUnit meets the strength/dexterity/level/class requirements to equip item pUnit. Reads Items.txt reqstr/reqdex, applies the item_req_percent stat modifier and the -10 ethereal reduction, compares against the character's strength/dexterity (optionally subtracting socketed-item contributions when bIncludeSocketedStats) and required level (ITEM_CalcRequiredLevel vs unit level). Optional out-params pnStrength/pnDexterity/pnLevel each receive the per-requirement pass flag (1/0). Also enforces class restriction (item type class vs char class, with Assassin/Druid hand-to-hand and Barbarian exceptions) and book-quantity. Returns 1 if fully equippable, else 0.
 // 1.14d mac: 0017093c
 BOOL __stdcall ITEM_CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCharUnit, int32_t bIncludeSocketedStats, int * pnStrength, int * pnDexterity, int * pnLevel) {
+    // codegen-chosen: the socketed-strength and base-dexterity locals declared at the top, for the original frame slots
     int bIdentified;
+    int nSocketedStr;
+    int nBaseReqDex;
 
     if (pnStrength) {
       *pnStrength = 0;
@@ -4813,7 +4816,8 @@ BOOL __stdcall ITEM_CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCha
       *pnLevel = 0;
     }
 
-    D2ItemsTxt* pItemsTxt = GetTypeInline(pUnit) == UNIT_ITEM ? DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit)) : nullptr;
+    const int nItemType = pUnit ? UnitGetType(pUnit) : UNIT_COUNT;
+    D2ItemsTxt* pItemsTxt = nItemType == UNIT_ITEM ? DATATBLS::ItemTbls::TXT_Items_GetLine(!pUnit ? -1 : UnitGetClass(pUnit)) : nullptr;
     if (!pItemsTxt) {
       return 0;
     }
@@ -4821,14 +4825,19 @@ BOOL __stdcall ITEM_CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCha
     BOOL bStrOk = 1;
     BOOL bDexOk = 1;
     BOOL bLevelOk = 1;
-    if (UnitGetType(pUnit) == UNIT_ITEM && pUnit->pUnitData.pUnitDataItem) {
-      bIdentified = pUnit->pUnitData.pUnitDataItem->dwItemFlags & ITEMFLAG_IDENTIFIED;
+    if (UnitGetType(pUnit) == UNIT_ITEM) {
+      const D2UnitDataItemStrc* pItemData = pUnit->pUnitData.pUnitDataItem;
+      if (pItemData) {
+        bIdentified = pItemData->dwItemFlags & ITEMFLAG_IDENTIFIED;
+      } else {
+        bIdentified = 0;
+      }
     } else {
       bIdentified = 0;
     }
 
     const int nBaseReqStr = pItemsTxt->nReqStr;
-    const int nBaseReqDex = pItemsTxt->wReqDex;
+    nBaseReqDex = pItemsTxt->wReqDex;
     int nStrAdjust = 0;
     int nDexAdjust = 0;
     if (const int nReqPercent = Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_req_percent, 0)) {
@@ -4849,7 +4858,7 @@ BOOL __stdcall ITEM_CheckEquipRequirements(D2UnitStrc * pUnit, D2UnitStrc * pCha
       if (nStrength < nReqStr) {
         bStrOk = 0;
       } else if (bIncludeSocketedStats && Stats::StatsEx::SEVER_ITEM_GetOwner(pUnit, nullptr)) {
-        int nSocketedStr = 0;
+        nSocketedStr = 0;
         ITEMS_SumSocketedItemStats(UNITSTAT_strength, &nSocketedStr, pUnit);
         const int nOwnStrength = nStrength - nSocketedStr;
         if (nOwnStrength <= 0) {
