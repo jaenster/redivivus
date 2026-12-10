@@ -97,6 +97,10 @@ LONG CRegKey::Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD
     return lRes;
 }
 
+LONG CRegKey::SetDWORDValue(LPCSTR pszValueName, DWORD dwValue) {
+    return RegSetValueExA(m_hKey, pszValueName, 0, REG_DWORD, (const BYTE*)&dwValue, sizeof(DWORD));
+}
+
 } // namespace ATL
 
 static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
