@@ -2317,7 +2317,7 @@ D2UnitStrc * __fastcall CreateObject(int32_t nUnitGUID, int32_t nClassId, int32_
 
 // Client-side monster unit creation from a network create-monster packet. 00466723 is MOV EAX,ESI immediately before the epilogue: it returns the unit it made, and 0045f40c stores that into ESI and tests it. Typed void, the created monster was thrown away and NET_D2GS_CLIENT_Incoming0xAC read an uninitialised pUnit. The SIXTH parameter is real: 00466429 is CMP dword ptr [EBP+0x14],EBX - a client-unit flag at Stack[0x10]. Omitting it made the reconstruction read it as an uninitialised local and take the wrong branch.
 // 1.14d mac: 000fd102
-D2UnitStrc * __fastcall UNIT_CreateMonster(D2CreateMonsterUnitStrc * pCreateData, uint8_t * pItemSeed, uint8_t * pMonUModList, uint32_t nNameSeed, int16_t nBossId, int32_t bClientUnit) {
+D2UnitStrc * __fastcall UNIT_CreateMonster(D2CreateMonsterUnitStrc * pCreateData, uint8_t * pItemSeed, uint8_t * pMonUModList, uint16_t nNameSeed, int16_t nBossId, int32_t bClientUnit) {
     const uint32_t nUnitGUID = pCreateData->nUnitGUID;
     if (nUnitGUID == GAME::RosterPets::GetRosterPetGUID(pPlayerUnit, 7, 1)) {
       D2UnitStrc* pPet = FindUnit(ServerSideUnitHashTables[UNIT_MONSTER], nUnitGUID & 0x7f, UNIT_MONSTER, nUnitGUID);

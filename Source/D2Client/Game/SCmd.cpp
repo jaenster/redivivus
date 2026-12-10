@@ -3392,6 +3392,21 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAB(D2GSPacketSrv0xAB * pBytes) {
     Roster::SetRosterPlayerHpPercent(pBytes->dwUnitGUID, (uint8_t)((int)(pBytes->nHpPercent128 * 100) / 128));
 }
 
+static __forceinline D2MonStats2Txt* SCMD_GetMonStats2TxtInline(int nMonStatsId) {
+    if (nMonStatsId < 0 || nMonStatsId >= D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+      return nullptr;
+    }
+    const int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
+    if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
+      return D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id;
+    }
+    return nullptr;
+}
+
+static __forceinline int SCMD_ComponentBitsInline(int nChoices) {
+    return nChoices < 3 ? 1 : Fog::Memory::BitLength(nChoices - 1);
+}
+
 // Client-side handler for server packet 0xAC (assign/create monster unit). Reads fixed header (unitGUID@+1, monstatId@+5, x@+7, y@+9, hp byte@+0xb) then a bit stream from +0xd: unit type, optional component/equipment bytes per MonStats2 layout, monster-type flags (Champion/Unique/SuperUnique/Minion/Ghostly), optional super-unique index and name, nameId and owner GUID. Calls UNIT_CreateMonster to instantiate the client unit, resets its anim frame cache, seeds maxhp/hitpoints and a packed x+y pierce-idx stat, stores owner info, then drains a (statId,value[,param]) list per ItemStatCost sendBits into a freshly attached stat list. Skips HP seeding for the local player's hireling.
 // 1.14d mac: 0007a4d9
 void __fastcall NET_D2GS_CLIENT_Incoming0xAC(char * pPacketData) {
@@ -3406,22 +3421,15 @@ void __fastcall NET_D2GS_CLIENT_Incoming0xAC(char * pPacketData) {
     uint8_t nMode = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, 4);
     uint8_t* pComponents = nullptr;
     if (Fog::BitBuffer::ReadUnsigned(&bitBuffer, 1)) {
-      D2MonStats2Txt* pMonStats2Txt = nullptr;
-      int nMonStatsId = nClassId;
-      if (nMonStatsId >= 0 && nMonStatsId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-        int nMonStats2Id = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsId].MonStatsEx;
-        if (nMonStats2Id >= 0 && nMonStats2Id < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsExSize) {
-          pMonStats2Txt = D2Common::ITEMS::Items::sgptDataTable->pTxtMonStatsEx + nMonStats2Id;
-        }
-      }
+      // codegen-chosen: the record lookup as forced-inline early returns; the component width from a forced-inline helper
+      D2MonStats2Txt* pMonStats2Txt = SCMD_GetMonStats2TxtInline(nClassId);
       if (!pMonStats2Txt) {
         return;
       }
 
       pComponents = aComponents;
       for (int i = 0; i < 16; i++) {
-        int nChoices = pMonStats2Txt->aComponents[i];
-        aComponents[i] = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, nChoices < 3 ? 1 : Fog::Memory::BitLength(nChoices - 1));
+        aComponents[i] = (uint8_t)Fog::BitBuffer::ReadUnsigned(&bitBuffer, SCMD_ComponentBitsInline(pMonStats2Txt->aComponents[i]));
       }
     }
 
