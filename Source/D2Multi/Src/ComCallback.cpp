@@ -1051,275 +1051,167 @@ static void __stdcall COMCALLBACK_AppendChatWithUser(char * szUsername, char * s
     ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszMain, nColor);
 }
 
+#if defined(_MSC_VER)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define COMCALLBACK_COMPILER_BARRIER() _ReadWriteBarrier()
+#else
+#define COMCALLBACK_COMPILER_BARRIER() __asm__ __volatile__("" ::: "memory")
+#endif
+
+// Sets or clears bit nBit of dwState by bCondition, through the shared bit tables.
+#define COMCALLBACK_SET_STATE_BIT(dwState, nBit, bCondition) if (bCondition) dwState |= Fog::BitBuffer::gadwBitMasks[nBit]; else dwState &= Fog::BitBuffer::gadwInvBitMasks[nBit]
+
+// The sort rank of a channel user's status: away 4, operator 3, do-not-disturb 2, squelched 1.
+// codegen-chosen: the status copied into a local and the last test made on its low byte, as the list refresh expands it
+static inline int COMCALLBACK_GetStatusRank(const uint32_t* pStatusFlags) {
+    const uint32_t dwFlags = *pStatusFlags;
+    if (dwFlags & 2) {
+      return 4;
+    }
+    if (dwFlags & 8) {
+      return 3;
+    }
+    if (dwFlags & 1) {
+      return 2;
+    }
+    if ((uint8_t)dwFlags & 4) {
+      return 1;
+    }
+    return 0;
+}
+
+// The progress tier of a channel user's character: 0 to 3 by its title level, on the expansion or classic scale.
+// codegen-chosen: the flags read through a bitfield view, as the original re-reads the word for the tier
+#if defined(_MSC_VER)
+#define COMCALLBACK_MAY_ALIAS
+#else
+#define COMCALLBACK_MAY_ALIAS __attribute__((may_alias))
+#endif
+struct COMCALLBACK_MAY_ALIAS D2ChannelUserFlagBits {
+    uint16_t nLow : 5;
+    uint16_t bExpansion : 1;
+    uint16_t nMid : 2;
+    uint16_t nTitleLevel : 5;
+};
+
+static inline int COMCALLBACK_GetTitleTier(D2ChannelUserStrc * pUser) {
+    const D2ChannelUserFlagBits* pBits = (const D2ChannelUserFlagBits*)&pUser->nFlags;
+    const int nLevel = pBits->nTitleLevel;
+    if (pBits->bExpansion) {
+      if (nLevel >= 15) {
+        return 3;
+      }
+      if (nLevel >= 10) {
+        return 2;
+      }
+      return nLevel >= 5;
+    }
+    if (nLevel >= 12) {
+      return 3;
+    }
+    if (nLevel >= 8) {
+      return 2;
+    }
+    return nLevel >= 4;
+}
+
 // 1.14d mac: 002d4bac
 void __stdcall COMCALLBACK_UpdateChannelUserList() {
-    bool bSignedGreaterOrEqual2;
-    bool bSignedGreaterOrEqual;
-    uint32_t nClassId;
-    uint32_t nTitleBits;
-    uint8_t byTitleLevel;
-    uint8_t byTitleTier;
-    D2ChannelUserStrc* pSortNode;
-    D2ChannelUserStrc* pCurUser;
-    uint32_t dwCompFlags;
-    D2ChannelUserStrc* pScanNode;
-    D2ChannelUserStrc* pNextScan;
-    D2ChannelUserStrc* pPrevNode;
-    bool bInserted;
-    int nUserIndex;
-    bool bUserExpansionWeClassic;
-    bool bUserHardcoreWeSoftcore;
-    bool bWeExpansionUserClassic;
-    eD2PlayerStatus ePlayerStatus;
-    uint16_t nUserFlags;
-    D2ChannelUserStrc** ppNextSlot;
+    int nIndex;
     if (gpChannelUserListHead) {
-      pCurUser = gpChannelUserListHead->pNext;
-      gpChannelUserListHead->pNext = 0;
-      sort_next_user:
-      if (pCurUser) {
-        nUserIndex = COMCALLBACK_GetUserSortRank(pCurUser);
-
-        pPrevNode = 0;
-        bInserted = false;
-        pSortNode = pCurUser;
-        pScanNode = gpChannelUserListHead;
-        if (gpChannelUserListHead) {
-          goto find_insert_pos;
+      // Insertion sort by status rank, highest first.
+      D2ChannelUserStrc* pSorted = gpChannelUserListHead;
+      D2ChannelUserStrc** ppNext = &gpChannelUserListHead->pNext;
+      D2ChannelUserStrc* pPending = *ppNext;
+      // codegen-chosen: a compiler barrier between reading the rest of the list and cutting it off
+      COMCALLBACK_COMPILER_BARRIER();
+      *ppNext = 0;
+      while (pPending) {
+        nIndex = COMCALLBACK_GetStatusRank(&pPending->nStatusFlags);
+        D2ChannelUserStrc* pPrev = 0;
+        BOOL bInserted = 0;
+        D2ChannelUserStrc* pScan = pSorted;
+        while (pScan && !bInserted) {
+          if (nIndex > COMCALLBACK_GetStatusRank(&pScan->nStatusFlags)) {
+            D2ChannelUserStrc* pInsert = pPending;
+            pPending = pInsert->pNext;
+            pInsert->pNext = pScan;
+            if (pPrev) {
+              pPrev->pNext = pInsert;
+              bInserted = 1;
+            } else {
+              pSorted = pInsert;
+              bInserted = 1;
+            }
+          } else {
+            pPrev = pScan;
+            pScan = pScan->pNext;
+          }
         }
 
-        goto append_at_tail;
+        if (!bInserted) {
+          pPrev->pNext = pPending;
+          D2ChannelUserStrc* pLast = pPending;
+          pPending = pLast->pNext;
+          pLast->pNext = 0;
+        }
       }
+      gpChannelUserListHead = pSorted;
     }
 
-    int32_t nScreenY;
-    nScreenY = 0x46;
-    nUserIndex = 0;
-    pCurUser = gpChannelUserListHead;
-    do {
-      uint32_t dwFlags;
-      if (!pCurUser) {
-        return;
-      }
-      if (nUserIndex < gnChannelUserListScrollOffset || nUserIndex >= gnChannelUserListScrollOffset + 0xb) {
-        dwCompFlags = pCurUser->nStatusFlags & 9 ? Fog::BitBuffer::gadwBitMasks[0xb] : 0;
-        nUserFlags = pCurUser->nFlags;
-        if (nUserFlags & 8) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[4];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[4];
-        }
-        if (nUserFlags & 4) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[5];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[5];
-        }
-        if (nUserFlags & 0x20) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[0xc];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[0xc];
-        }
-
-        ePlayerStatus = OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus;
-        if (!(ePlayerStatus & PLAYERSTATUS_Hardcore) || pCurUser->nHardcoreFlag) {
-          bInserted = false;
-        } else {
-          bInserted = true;
-        }
-        if (!(ePlayerStatus & PLAYERSTATUS_Hardcore) && pCurUser->nHardcoreFlag) {
-          bUserHardcoreWeSoftcore = true;
-        } else {
-          bUserHardcoreWeSoftcore = false;
-        }
-        if (!(ePlayerStatus & PLAYERSTATUS_Expansion) || pCurUser->nExpansionFlag) {
-          bWeExpansionUserClassic = false;
-        } else {
-          bWeExpansionUserClassic = true;
-        }
-        if (!(ePlayerStatus & PLAYERSTATUS_Expansion) && pCurUser->nExpansionFlag) {
-          bUserExpansionWeClassic = true;
-        } else {
-          bUserExpansionWeClassic = false;
-        }
-        if (bUserExpansionWeClassic || OOGUtilities::D2IniData_multiplayer->isLadder != pCurUser->bIsLadder || bInserted || bUserHardcoreWeSoftcore || bWeExpansionUserClassic) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[0xd];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[0xd];
-        }
-
-        nTitleBits = pCurUser->nFlags >> 8 & 0x1f;
-        if (pCurUser->nFlags & 0x20) {
-          if ((int32_t)nTitleBits >= 0xf) {
-            byTitleTier = 3;
-            bInserted = true;
-          } else {
-            if ((int32_t)nTitleBits < 10) {
-              bSignedGreaterOrEqual = (int32_t)nTitleBits >= 5;
-              byTitleTier = bSignedGreaterOrEqual;
-              bInserted = (bool)byTitleTier;
-            } else {
-              byTitleTier = 2;
-              bInserted = false;
-            }
+    D2ChannelUserStrc* pUser = gpChannelUserListHead;
+    int32_t nScreenY = 0x46;
+    nIndex = 0;
+    if (gpChannelUserListHead) {
+      do {
+        uint32_t dwState;
+        uint32_t dwStatusFlags;
+        if (nIndex >= gnChannelUserListScrollOffset && nIndex < gnChannelUserListScrollOffset + 0xb) {
+          D2Win::Src::D2Comp::D2COMP_SetScreenX(pUser->pComposite, nScreenY);
+          dwState = 0xf;
+          COMCALLBACK_SET_STATE_BIT(dwState, 0xb, pUser->nStatusFlags & 9);
+          const uint16_t nUserFlags = pUser->nFlags;
+          COMCALLBACK_SET_STATE_BIT(dwState, 4, nUserFlags & 8);
+          COMCALLBACK_SET_STATE_BIT(dwState, 5, nUserFlags & 4);
+          COMCALLBACK_SET_STATE_BIT(dwState, 0xc, nUserFlags & 0x20);
+          const int nTitleTier = COMCALLBACK_GetTitleTier(pUser);
+          COMCALLBACK_SET_STATE_BIT(dwState, 6, nTitleTier & 1);
+          COMCALLBACK_SET_STATE_BIT(dwState, 7, nTitleTier & 2);
+          if (nIndex & 1) {
+            dwState |= Fog::BitBuffer::gadwBitMasks[8];
           }
-        } else {
-          if ((int32_t)nTitleBits >= 0xc) {
-            byTitleTier = 3;
-            bInserted = true;
-          } else {
-            if ((int32_t)nTitleBits < 8) {
-              bSignedGreaterOrEqual = (int32_t)nTitleBits >= 4;
-              byTitleTier = bSignedGreaterOrEqual;
-              bInserted = (bool)byTitleTier;
-            } else {
-              byTitleTier = 2;
-              bInserted = false;
-            }
-          }
-        }
-        if (bInserted) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[6];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[6];
-        }
-        if (byTitleTier & 2) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[7];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[7];
-        }
-        if (pCurUser->nStatusFlags & 0x20) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[9];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[9];
-        }
-        if (pCurUser == gpCurrentChatRoomContext) {
-          dwFlags = dwCompFlags | Fog::BitBuffer::gadwBitMasks[10];
-        } else {
-          dwFlags = dwCompFlags & Fog::BitBuffer::gadwInvBitMasks[10];
-        }
-      } else {
-        D2Win::Src::D2Comp::D2COMP_SetScreenX(pCurUser->pComposite, nScreenY);
-        if (pCurUser->nStatusFlags & 9) {
-          dwCompFlags = Fog::BitBuffer::gadwBitMasks[0xb] | 0xf;
-        } else {
-          dwCompFlags = Fog::BitBuffer::gadwInvBitMasks[0xb] & 0xf;
-        }
-
-        nUserFlags = pCurUser->nFlags;
-        if (nUserFlags & 8) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[4];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[4];
-        }
-        if (nUserFlags & 4) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[5];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[5];
-        }
-        if (nUserFlags & 0x20) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[0xc];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[0xc];
-        }
-
-        nClassId = pCurUser->nFlags >> 8 & 0x1f;
-        if (pCurUser->nFlags & 0x20) {
-          if ((int32_t)nClassId >= 0xf) {
-            byTitleLevel = 3;
-            bInserted = true;
-          } else {
-            if ((int32_t)nClassId < 10) {
-              bSignedGreaterOrEqual2 = (int32_t)nClassId >= 5;
-              byTitleLevel = bSignedGreaterOrEqual2;
-              bInserted = (bool)byTitleLevel;
-            } else {
-              byTitleLevel = 2;
-              bInserted = false;
-            }
-          }
-        } else {
-          if ((int32_t)nClassId >= 0xc) {
-            byTitleLevel = 3;
-            bInserted = true;
-          } else {
-            if ((int32_t)nClassId < 8) {
-              bSignedGreaterOrEqual2 = (int32_t)nClassId >= 4;
-              byTitleLevel = bSignedGreaterOrEqual2;
-              bInserted = (bool)byTitleLevel;
-            } else {
-              byTitleLevel = 2;
-              bInserted = false;
-            }
-          }
-        }
-        if (bInserted) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[6];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[6];
-        }
-        if (byTitleLevel & 2) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[7];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[7];
-        }
-        if (nUserIndex & 1U) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[8];
-        }
-        if (pCurUser->nStatusFlags & 0x20) {
-          dwCompFlags |= Fog::BitBuffer::gadwBitMasks[9];
-        } else {
-          dwCompFlags &= Fog::BitBuffer::gadwInvBitMasks[9];
-        }
-        if (pCurUser == gpCurrentChatRoomContext) {
-          dwFlags = dwCompFlags | Fog::BitBuffer::gadwBitMasks[10];
+          COMCALLBACK_SET_STATE_BIT(dwState, 9, *(uint8_t*)&pUser->nStatusFlags & 0x20);
+          COMCALLBACK_SET_STATE_BIT(dwState, 10, pUser == gpCurrentChatRoomContext);
           nScreenY += 0x3c;
         } else {
-          dwFlags = dwCompFlags & Fog::BitBuffer::gadwInvBitMasks[10];
-          nScreenY += 0x3c;
+          dwStatusFlags = pUser->nStatusFlags;
+          dwState = 0;
+          COMCALLBACK_SET_STATE_BIT(dwState, 0xb, dwStatusFlags & 9);
+          const uint16_t nUserFlags = pUser->nFlags;
+          COMCALLBACK_SET_STATE_BIT(dwState, 4, nUserFlags & 8);
+          COMCALLBACK_SET_STATE_BIT(dwState, 5, nUserFlags & 4);
+          COMCALLBACK_SET_STATE_BIT(dwState, 0xc, nUserFlags & 0x20);
+          // codegen-chosen: the character record read through a volatile pointer
+          const D2IniConfigStrc* pCharData = *(D2IniConfigStrc* volatile*)&OOGUtilities::D2IniData_multiplayer;
+          BOOL bIncompatible = pCharData->isLadder != (uint8_t)pUser->bIsLadder;
+          const uint16_t nStatus = pCharData->eCTEMP_eD2PlayerStatus;
+          bIncompatible |= (nStatus & PLAYERSTATUS_Hardcore) && !pUser->nHardcoreFlag;
+          bIncompatible |= !(nStatus & PLAYERSTATUS_Hardcore) && pUser->nHardcoreFlag;
+          bIncompatible |= (nStatus & PLAYERSTATUS_Expansion) && !pUser->nExpansionFlag;
+          bIncompatible |= !(nStatus & PLAYERSTATUS_Expansion) && pUser->nExpansionFlag;
+          COMCALLBACK_SET_STATE_BIT(dwState, 0xd, bIncompatible);
+          const int nTitleTier = COMCALLBACK_GetTitleTier(pUser);
+          COMCALLBACK_SET_STATE_BIT(dwState, 6, nTitleTier & 1);
+          COMCALLBACK_SET_STATE_BIT(dwState, 7, nTitleTier & 2);
+          COMCALLBACK_SET_STATE_BIT(dwState, 9, dwStatusFlags & 0x20);
+          COMCALLBACK_SET_STATE_BIT(dwState, 10, pUser == gpCurrentChatRoomContext);
         }
-      }
-
-      D2Win::Src::D2Comp::D2COMP_SetFlags(pCurUser->pComposite, dwFlags);
-      pCurUser = pCurUser->pNext;
-      nUserIndex++;
-    } while (true);
-
-    find_insert_pos:
-    do {
-      pCurUser = pSortNode;
-      if (bInserted) {
-        goto sort_next_user;
-      }
-
-      dwCompFlags = COMCALLBACK_GetUserSortRank(pScanNode);
-      if (dwCompFlags < (uint32_t)nUserIndex) {
-        pCurUser = pSortNode->pNext;
-        pSortNode->pNext = pScanNode;
-        pNextScan = pScanNode;
-        if (pPrevNode) {
-          pPrevNode->pNext = pSortNode;
-          bInserted = true;
-        } else {
-          bInserted = true;
-          gpChannelUserListHead = pSortNode;
-        }
-      } else {
-        pNextScan = pScanNode->pNext;
-        pPrevNode = pScanNode;
-      }
-
-      pSortNode = pCurUser;
-      pScanNode = pNextScan;
-    } while (pNextScan);
-    if (!bInserted) {
-      append_at_tail:
-      ppNextSlot = &pCurUser->pNext;
-      pPrevNode->pNext = pCurUser;
-      pCurUser = *ppNextSlot;
-      *ppNextSlot = 0;
+        D2Win::Src::D2Comp::D2COMP_SetFlags(pUser->pComposite, dwState);
+        nIndex++;
+        pUser = pUser->pNext;
+      } while (pUser);
     }
-
-    goto sort_next_user;
 }
 
 // Adds channel user to the visual list: stores status flags, parses raw data via CreateChannelUser, copies username, creates D2COMP composite, formats display data, updates channel user list UI.
