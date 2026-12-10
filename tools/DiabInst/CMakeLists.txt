@@ -1,6 +1,9 @@
-# tools/DiabInst: Blizzard's installer engine. Built here: the Diablo II uninstaller, DIIUnin.exe
-# (Uninstall/, DIIUnin.rc), reconstructed from the 1.00 retail build. It links Storm, which is the tree's
-# own 1.14d Storm through the MoPaq tools' storm114 layer; compat/ is ours, not original (README.md).
+# tools/DiabInst: Blizzard's installer engine, reconstructed from the Diablo II 1.00 retail build.
+# Built here: the installer INSTALL.EXE (Source/, Install.rc) and the uninstaller DIIUnin.exe
+# (Uninstall/, DIIUnin.rc). The uninstaller was linked from older revisions of the shared units, so
+# it keeps its own copies. Both link Storm, which is the tree's own 1.14d Storm through the MoPaq
+# tools' storm114 layer; the installer also links the 2000 Mopaq-API (Mopaq2000/). compat/ is ours, not
+# original (README.md).
 #
 # Standalone:  cmake -S tools/DiabInst -B build-diabinst -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
 # From root:   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON
@@ -24,9 +27,11 @@ if(NOT TARGET MoPaqCompat114)
 endif()
 
 set(DIABINST_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
-file(GLOB _diiunin CONFIGURE_DEPENDS LIST_DIRECTORIES false
-    "${DIABINST_DIR}/Uninstall/*.cpp" "${DIABINST_DIR}/compat/*.cpp")
-add_executable(diiunin WIN32 ${_diiunin} "${DIABINST_DIR}/DIIUnin.rc")
+
+# The uninstaller.
+file(GLOB _diiunin CONFIGURE_DEPENDS LIST_DIRECTORIES false "${DIABINST_DIR}/Uninstall/*.cpp")
+add_executable(diiunin WIN32 ${_diiunin} "${DIABINST_DIR}/compat/Storm.cpp" "${DIABINST_DIR}/compat/gem.cpp"
+    "${DIABINST_DIR}/DIIUnin.rc")
 set_target_properties(diiunin PROPERTIES OUTPUT_NAME DIIUnin)
 target_compile_features(diiunin PRIVATE cxx_std_17)
 target_include_directories(diiunin PRIVATE "${DIABINST_DIR}/Uninstall" "${DIABINST_DIR}/compat" "${D2_ROOT}")
@@ -37,3 +42,14 @@ target_link_libraries(diiunin PRIVATE
     "$<LINK_GROUP:RESCAN,MoPaqCompat114,MoPaqStorm,MoPaqStormSupport>"
     user32 gdi32 advapi32 shell32 winmm version ole32 comctl32 shlwapi)
 target_link_options(diiunin PRIVATE -static -static-libgcc -static-libstdc++)
+
+# The Mopaq-API the installer links statically (Mopaq2000/: MPQAPI.cpp, Sign.cpp, Encrypt.cpp, 0x41b130-
+# 0x41d030), the 2000 ancestor of tools/MoPaq. Its Storm and PKWARE calls (mpqimports.h) go through
+# compat/Storm.cpp and compat/StormComp.cpp. __FILE__ is the bare name, as for the installer.
+file(GLOB _mopaq2000 CONFIGURE_DEPENDS LIST_DIRECTORIES false "${DIABINST_DIR}/Mopaq2000/*.cpp")
+add_library(DiabInstMopaq2000 STATIC ${_mopaq2000})
+target_compile_features(DiabInstMopaq2000 PRIVATE cxx_std_17)
+target_include_directories(DiabInstMopaq2000 PUBLIC "${DIABINST_DIR}/Mopaq2000" PRIVATE "${DIABINST_DIR}/compat")
+target_compile_options(DiabInstMopaq2000 PRIVATE
+    "$<$<COMPILE_LANGUAGE:CXX>:-g;-Wall;-Wextra;-Werror;-fmacro-prefix-map=${DIABINST_DIR}/Mopaq2000/=>")
+
