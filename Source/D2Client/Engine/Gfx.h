@@ -7292,7 +7292,8 @@ namespace D2Client::Engine::Gfx {
 struct D2InventoryStrc * __fastcall CLIENT_GetEffectiveInventory(struct D2UnitStrc * pUnit, int * pUnit2);
 void * __stdcall GFX_FindTextureInCache(struct D2CofCacheStrc * pTextureCache, char * szPath);
 // @sourcefile .\ENGINE\Gfx.cpp
-void __stdcall GFX_RemoveOverlayFromUnit(struct D2UnitStrc * pUnit, struct D2GfxUnknown_0xa8 * pOverlay);
+// codegen-chosen: GFX_RemoveOverlayFromUnit is file-static in Gfx.cpp; this unused declaration keeps the header's declaration count
+void __stdcall GFX_RemoveOverlayFromUnit_PhaseSlot();
 BOOL __fastcall GFX_HasOverlayOfType(struct D2UnitStrc * pUnit, int32_t nOverlayType);
 void __fastcall GFX_SetOverlayFrame(struct D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nFrame);
 void __fastcall GFX_DrawOverlayOnUnit(struct D2UnitStrc * pUnit, int32_t nOverlayId, int32_t nScreenX, int32_t nScreenY);
