@@ -1118,9 +1118,17 @@ BOOL __fastcall Skills_SrvDoFunc_079_Conversion(::SGAMEDATA * pGame, D2UnitStrc 
     if (UNIT::SUnitDmg::DAMAGE_FindCombatEntry(pUnit, pTarget)) {
       bConverted = SKILLPAL_CanConvertTarget(pUnit, nSkillLvl, 1, eSkill, pTarget);
     }
-    if (pSkillsTxt->auratargetstate < 0 || (int)pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize || !bConverted) {
+    // codegen-chosen: each failed test jumps to the shared combat-queue arm, as the original lays it out.
+    if (pSkillsTxt->auratargetstate < 0) {
+ProcessCombatQueue:
       UNIT::SUnitDmg::DAMAGE_ProcessCombatQueueEntry(pGame, pUnit, pTarget, 0);
       return 1;
+    }
+    if ((int)pSkillsTxt->auratargetstate >= D2Common::ITEMS::Items::sgptDataTable->nTxtStatesSize) {
+      goto ProcessCombatQueue;
+    }
+    if (!bConverted) {
+      goto ProcessCombatQueue;
     }
 
     const int nGameFrame = pGame->dwGameFrame;
@@ -1131,7 +1139,9 @@ BOOL __fastcall Skills_SrvDoFunc_079_Conversion(::SGAMEDATA * pGame, D2UnitStrc 
 
     D2StatListExStrc* pStatList = D2Common::Stats::StatsEx::GetStatsByState(pTarget, (int)pSkillsTxt->auratargetstate);
     if (!pStatList) {
-      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, D2Common::Units::GetTypeInline(pUnit), D2Common::Units::GetGUIDInline(pUnit));
+      const int32_t nUnitGUID = D2Common::Units::GetGUIDInline(pUnit);
+      const eD2UnitType eUnitType = D2Common::Units::GetTypeInline(pUnit);
+      pStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0x802, nExpireFrame, eUnitType, nUnitGUID);
       if (!pStatList) {
         return 0;
       }
@@ -1156,7 +1166,9 @@ BOOL __fastcall Skills_SrvDoFunc_079_Conversion(::SGAMEDATA * pGame, D2UnitStrc 
     const int nTargetLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pTarget, UNITSTAT_level, 0);
     const int nUnitLevel = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_level, 0);
     if (nTargetLevel && nUnitLevel < nTargetLevel && !D2Common::Stats::StatsEx::GetStatsByState(pTarget, STATE_conversion_save)) {
-      D2StatListExStrc* pSaveStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, UnitGetType(pTarget), UnitGetId(pTarget));
+      const int32_t nTargetGUID = UnitGetId(pTarget);
+      const eD2UnitType eTargetType = UnitGetType(pTarget);
+      D2StatListExStrc* pSaveStatList = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pGame->pMemoryPool, 0, 0, eTargetType, nTargetGUID);
       if (pSaveStatList) {
         D2Common::Stats::StatsEx::SetState(pSaveStatList, STATE_conversion_save);
         D2Common::Stats::StatsEx::STATLIST_AttachStatListToUnit(pTarget, pSaveStatList, 1);
@@ -1164,14 +1176,16 @@ BOOL __fastcall Skills_SrvDoFunc_079_Conversion(::SGAMEDATA * pGame, D2UnitStrc 
         const int nMaxHp = D2Common::Stats::StatsEx::STATLIST_GetMaxLifeFromUnit(pTarget) >> 8;
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pSaveStatList, UNITSTAT_conversion_level, nTargetLevel, 0);
         D2Common::Stats::StatsEx::D2AddStatToStatsListEx(pSaveStatList, UNITSTAT_conversion_maxhp, nMaxHp, 0);
-        const int nNewHitpoints = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHitpoints, nUnitLevel, nTargetLevel) << 8;
+        int nNewHitpoints = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nHitpoints, nUnitLevel, nTargetLevel) << 8;
         int nNewMaxHp = D2Common::DATATBLS::DataTbls::D2ApplyPercent(nMaxHp, nUnitLevel, nTargetLevel) << 8;
         if (nNewMaxHp < 1) {
           nNewMaxHp = 1;
         }
+        // codegen-chosen: the hitpoints clamped before the level is set, as the original orders it.
+        nNewHitpoints = min(max(nNewHitpoints, 1), nNewMaxHp);
 
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_level, nUnitLevel, 0);
-        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_hitpoints, min(max(nNewHitpoints, 1), nNewMaxHp), 0);
+        D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_hitpoints, nNewHitpoints, 0);
         D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pTarget, UNITSTAT_maxhp, nNewMaxHp, 0);
       }
     }
