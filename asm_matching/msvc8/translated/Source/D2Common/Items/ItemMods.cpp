@@ -85,7 +85,8 @@ static D2MagixAffixModStrc * ITEMMOD_GetMaxLevelAtIndex(D2GemsTxt * pMagixAffixL
 }
 
 // Retrieves a specific property modifier from an affix line. Rolls property values based on min/max ranges and returns property code, parameter, and calculated value.
-static intptr_t ITEMMOD_GetPropertyFromAffix(D2MagicAffixTxt * pMagicAffixLine, uint32_t nGemModType, uint32_t nNumber, uint32_t nSelector) {
+// codegen-chosen: the selector first and the affix line second; the parameter order sets the order the caller loads the registers
+static intptr_t ITEMMOD_GetPropertyFromAffix(uint32_t nSelector, D2MagicAffixTxt * pMagicAffixLine, uint32_t nNumber, uint32_t nGemModType) {
     D2MagixAffixModStrc* pModEntry;
     D2MagixAffixModStrc* pAffixMod;
     switch (nSelector) {
@@ -2349,7 +2350,8 @@ void __stdcall ITEMMOD_ApplyPropertyToUnitStatsExpansion(uint32_t nType, D2UnitS
 
 // Top-level item-property applicator: applies one item/set property (described by a D2SetsTxtFStrc / properties.txt function row) to a unit's stat list. If the source item is an Expansion item (ITEM_GetItemData_wItemVersion != 0) it forwards to ITEMMOD_ApplyPropertyToUnitStatsExpansion (the full classic+expansion pipeline). Otherwise (classic item) it looks up the property's function code (fcode) in gaPropertyFuncTable and, if in range with a non-null handler, invokes that handler with the unit, the property row, its stat code and the passed magnitude/parameter args. Halts via ErrorManager if pSetsTxtF is null in the classic path. Mutates pUnit's stats; no return.
 // 1.14d mac: 0016b388
-static void __stdcall ITEMMOD_ApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUnit2, D2SetsTxtFStrc * pSetsTxtF, D2UnitStrc * pUnit, void * dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t bClearStat, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
+// codegen-chosen: the property entry after the apply arguments; the parameter order sets ApplyRuneAndGemStats' register choice
+static void __stdcall ITEMMOD_ApplyPropertyToUnitStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitStrc * pUnit, void * dwParam2, uint32_t dwParam3, uint32_t dwParam4, uint32_t bClearStat, D2SetsTxtFStrc * pSetsTxtF, int32_t nState, uint32_t dwStatListFlags, D2UnitStrc * pContextUnit) {
     // Static local variables (originally global data)
     static D2PropertyFuncEntryStrc gaPropertyFuncTable[244] = {
     {
@@ -3388,7 +3390,7 @@ void __stdcall ApplyRuneAndGemStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitS
           D2UniqueItemsTxt* pUniqueLine = DATATBLS::ItemTbls::INV_GetUniqueItemsTxtLine(Items::ITEM_GetItemData_nFileIndex(pUnit));
           if (pUniqueLine) {
             for (int nProp = 0; nProp < 12; ++nProp) {
-              ITEMMOD_ApplyPropertyToUnitStats(3, nullptr, &((D2SetsTxtFStrc*)pUniqueLine->sEntry)[nProp], pUnit, nullptr, 0, 0, bClearStat, 0, 0x40, nullptr);
+              ITEMMOD_ApplyPropertyToUnitStats(3, nullptr, pUnit, nullptr, 0, 0, bClearStat, &((D2SetsTxtFStrc*)pUniqueLine->sEntry)[nProp], 0, 0x40, nullptr);
             }
             return;
           }
@@ -3402,32 +3404,32 @@ void __stdcall ApplyRuneAndGemStats(uint32_t nType, D2UnitStrc * pUnit2, D2UnitS
 
         if (!Items::ITEM_GetItemData_wItemVersion(pUnit)) {
           for (int nProp = 0; nProp < 2; ++nProp) {
-            ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, &((D2SetsTxtFStrc*)pSetItemLine->sEntry)[nProp], pUnit, nullptr, 0, 0, bClearStat, 0, 0x40, nullptr);
+            ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, pUnit, nullptr, 0, 0, bClearStat, &((D2SetsTxtFStrc*)pSetItemLine->sEntry)[nProp], 0, 0x40, nullptr);
           }
           return;
         }
 
         for (int nProp = 0; nProp < 9; ++nProp) {
-          ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, &((D2SetsTxtFStrc*)pSetItemLine->sEntry)[nProp], pUnit, nullptr, 0, 0, bClearStat, 0, 0x40, nullptr);
+          ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, pUnit, nullptr, 0, 0, bClearStat, &((D2SetsTxtFStrc*)pSetItemLine->sEntry)[nProp], 0, 0x40, nullptr);
         }
 
         for (int nBonus = 0; nBonus < 10; ++nBonus) {
           const int nIndex = nBonus / 2 + 2;
           
           
-          ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, &((D2SetsTxtFStrc*)pSetItemLine->sEntryEx)[nBonus], pUnit, nullptr, 0, 0, bClearStat, (const int)(SetBonusState(pSetItemLine, gnPropertyFunctionIndexByCode, nIndex)), (const uint32_t)(SetBonusStatListFlags(pSetItemLine, gdwPropertyFunctionCountByVersion, nIndex)), nullptr);
+          ITEMMOD_ApplyPropertyToUnitStats(4, nullptr, pUnit, nullptr, 0, 0, bClearStat, &((D2SetsTxtFStrc*)pSetItemLine->sEntryEx)[nBonus], (const int)(SetBonusState(pSetItemLine, gnPropertyFunctionIndexByCode, nIndex)), (const uint32_t)(SetBonusStatListFlags(pSetItemLine, gdwPropertyFunctionCountByVersion, nIndex)), nullptr);
         }
         return;
       }
     }
 
     for (int nProp = 0; nProp < nPropCount; ++nProp) {
-      D2SetsTxtFStrc* pPropEntry = (D2SetsTxtFStrc*)ITEMMOD_GetPropertyFromAffix(pMagicAffixLine, nGemModType, nProp, nType);
+      D2SetsTxtFStrc* pPropEntry = (D2SetsTxtFStrc*)ITEMMOD_GetPropertyFromAffix(nType, pMagicAffixLine, nProp, nGemModType);
       if (!pPropEntry || pPropEntry->fcode < 0) {
         break;
       }
 
-      ITEMMOD_ApplyPropertyToUnitStats(nType, nullptr, pPropEntry, pUnit, pMagicAffixLine, nProp, nGemModType, bClearStat, 0, 0x40, pUnit2);
+      ITEMMOD_ApplyPropertyToUnitStats(nType, nullptr, pUnit, pMagicAffixLine, nProp, nGemModType, bClearStat, pPropEntry, 0, 0x40, pUnit2);
     }
 }
 
@@ -3493,7 +3495,7 @@ void __fastcall ITEMMOD_ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
       D2SetsTxtFStrc* pPartialEntry = (D2SetsTxtFStrc*)pSetsLine->aPartialBonus;
       do {
         if (pPartialEntry->fcode >= 0) {
-          ITEMMOD_ApplyPropertyToUnitStats(4, pUnit, pPartialEntry, pUnit2, nullptr, nEquipMask, 0, 0, nApplyFlags, 0, nullptr);
+          ITEMMOD_ApplyPropertyToUnitStats(4, pUnit, pUnit2, nullptr, nEquipMask, 0, 0, pPartialEntry, nApplyFlags, 0, nullptr);
         }
 
         nEquipMask++;
@@ -3511,7 +3513,7 @@ void __fastcall ITEMMOD_ApplySetBonuses(D2UnitStrc * pUnit, D2UnitStrc * pUnit2,
         return;
       }
 
-      ITEMMOD_ApplyPropertyToUnitStats(4, pUnit, pSetPropEntry, pUnit2, nullptr, nEquipMask, 0, 0, nApplyFlags, 0, nullptr);
+      ITEMMOD_ApplyPropertyToUnitStats(4, pUnit, pUnit2, nullptr, nEquipMask, 0, 0, pSetPropEntry, nApplyFlags, 0, nullptr);
       nEquipMask++;
       pSetPropEntry++;
     } while ((int)nEquipMask < 8);
@@ -3524,7 +3526,7 @@ void __stdcall ITEMMOD_ApplyRunewordProperties(D2UnitStrc * pUnit, D2SetsTxtFStr
       return;
     }
 
-    ITEMMOD_ApplyPropertyToUnitStats(7, nullptr, pProperty, pUnit, pProperty, 0, 0, 0, 0, 0x40, nullptr);
+    ITEMMOD_ApplyPropertyToUnitStats(7, nullptr, pUnit, pProperty, 0, 0, 0, pProperty, 0, 0x40, nullptr);
     BOOL bIsEthereal = Items::CheckItemFlag(pUnit, ITEMFLAG_ETHEREAL, 0x858, ".\\ITEMS\\ItemMods.cpp");
     if (!bIsEthereal) {
       return;

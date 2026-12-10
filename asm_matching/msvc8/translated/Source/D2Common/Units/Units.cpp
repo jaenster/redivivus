@@ -1280,7 +1280,8 @@ void __stdcall SetFrameNonRate(D2UnitStrc * pUnit, int32_t nRate, int32_t nFailR
     }
 }
 
-static int32_t UNITS_GetBaseWalkVelocity(eD2UnitType eUnitType, int32_t nClassId) {
+// codegen-chosen: __stdcall, the convention that sets UpdateAnimSpeed's store order around the call
+static int32_t __stdcall UNITS_GetBaseWalkVelocity(eD2UnitType eUnitType, int32_t nClassId) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
@@ -1345,7 +1346,7 @@ static inline BOOL UNITS_IsWalkOrRunMode(int32_t nAnimMode) {
 }
 
 // Returns non-zero if the given animation mode is playable for the unit. For players, looks up the mode in gaPlayerAnimModeCheckTable; for monsters, uses gaAnimTableClassic/Expansion based on class ID. NPCs only allow modes 2 and 15. Also checks whether the current skill has the relevant skill-flag set (flag 0x1 with no 0x1000 override).
-static BOOL __stdcall UNITS_CanAnimModeUseVelocityModifier(D2UnitStrc * pUnit, int32_t nClassId, eD2UnitType eUnitType, int32_t nAnimMode) {
+static BOOL __stdcall UNITS_CanAnimModeUseVelocityModifier(eD2UnitType eUnitType, int32_t nAnimMode, D2UnitStrc * pUnit, int32_t nClassId) {
     int* pAnimModeEntry;
     switch (eUnitType) {
       case UNIT_PLAYER:
@@ -1424,7 +1425,7 @@ uint32_t __fastcall UNITS_CanAnimModeUseAttackRate(int32_t nAnimMode, eD2UnitTyp
     return pSkillsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[3];
 }
 
-static int __stdcall UNITS_IsAnimModeSpeedFixed(int32_t nAnimMode, int32_t nClassId, eD2UnitType eUnitType) {
+static int __stdcall UNITS_IsAnimModeSpeedFixed(eD2UnitType eUnitType, int32_t nAnimMode, int32_t nClassId) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         {
@@ -1448,7 +1449,7 @@ static int __stdcall UNITS_IsAnimModeSpeedFixed(int32_t nAnimMode, int32_t nClas
 }
 
 // @sourcefile .\UNITS\Units.cpp
-static BOOL UNITS_IsAnimSpeedSetByCastRate(D2UnitStrc * pUnit, eD2UnitType eUnitType, int32_t nAnimMode) {
+static BOOL UNITS_IsAnimSpeedSetByCastRate(eD2UnitType eUnitType, int32_t nAnimMode, D2UnitStrc * pUnit) {
     switch (eUnitType) {
       case UNIT_PLAYER:
         if (nAnimMode == 10) {
@@ -3677,7 +3678,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
     }
 
     eD2UnitType eUnitType = UnitGetType(pUnit);
-    if (eUnitType >= UNIT_WARP) {
+    if ((int32_t)eUnitType >= (int32_t)UNIT_WARP) {
       return;
     }
     if (eUnitType == UNIT_ITEM) {
@@ -3689,7 +3690,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
     Skills::SKILLS_GetStateTransformGfx(pUnit, &eUnitType, &nClassId, &nAnimMode, ".\\UNITS\\Units.cpp", 0xcb9);
     SetAnimData(pUnit, eUnitType, nClassId, nAnimMode);
     D2AnimDataRecordStrc* pAnimData = pUnit->pAnimData;
-    if (UNITS_IsAnimSpeedSetByCastRate(pUnit, eUnitType, nAnimMode)) {
+    if (UNITS_IsAnimSpeedSetByCastRate(eUnitType, nAnimMode, pUnit)) {
       int32_t nRate = GetDiminishedStat(pUnit, 2) + 100;
       if (nRate > 0xaf) {
         nRate = 0xaf;
@@ -3708,11 +3709,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       }
 
       nBlockRate += nFasterBlockRate;
-      uint32_t nSpeed = (uint32_t)(pAnimData->nAnimSpeed * nBlockRate) / 100;
-      if (nSpeed < 1) {
-        nSpeed = 1;
-      }
-      SetAnimationSpeed(pUnit, nSpeed);
+      SetAnimationSpeed(pUnit, max(1u, (uint32_t)(pAnimData->nAnimSpeed * nBlockRate) / 100)); // steer-ok: windef.h max, the original's form
       return;
     }
 
@@ -3728,7 +3725,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       return;
     }
 
-    if (UNITS_CanAnimModeUseVelocityModifier(pUnit, nClassId, eUnitType, nAnimMode)) {
+    if (UNITS_CanAnimModeUseVelocityModifier(eUnitType, nAnimMode, pUnit, nClassId)) {
       if (pUnit->pPath.pDynamicPath) {
         int32_t nFasterMove = GetDiminishedStat(pUnit, 4);
         int32_t nVelocityPercent = nFasterMove + Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_velocitypercent, 0);
@@ -3788,7 +3785,7 @@ void __stdcall UpdateAnimSpeed(D2UnitStrc * pUnit, char * szFile, int32_t nLine)
       return;
     }
 
-    if (UNITS_IsAnimModeSpeedFixed(nAnimMode, nClassId, eUnitType)) {
+    if (UNITS_IsAnimModeSpeedFixed(eUnitType, nAnimMode, nClassId)) {
       SetAnimationSpeed(pUnit, pAnimData->nAnimSpeed);
       return;
     }

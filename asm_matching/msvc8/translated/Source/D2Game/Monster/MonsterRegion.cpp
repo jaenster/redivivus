@@ -35,8 +35,30 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2MonsterRegionStrc) == 0x2e4, "D2_
 
 namespace D2Game { namespace Monster { namespace MonsterRegion {
 
+// codegen-chosen: this function's own seed roll and flag test; the 64-bit sum high + low * multiplier,
+// the limited roll masking the 64-bit value, and the flag byte tested against the mask's low byte
+// steer the register and spill choices the original makes.
+static D2_FORCEINLINE uint64_t MONREGION_RollSeed(D2SeedStrc * pSeed) {
+    uint64_t lSeed = pSeed->nSeedHigh + (int64_t)0x6ac690c5 * pSeed->nSeedLow;
+    pSeed->nSeedHigh = (uint32_t)(lSeed >> 32);
+    pSeed->nSeedLow = (uint32_t)lSeed;
+    return lSeed;
+}
+
+static D2_FORCEINLINE uint32_t MONREGION_RollSeedLimited(D2SeedStrc * pSeed, int nMax) {
+    if (nMax <= 0) {
+      return 0;
+    }
+
+    return (uint32_t)((((uint32_t)nMax - 1) & (uint32_t)nMax) ? (uint32_t)MONREGION_RollSeed(pSeed) % nMax : MONREGION_RollSeed(pSeed) & (nMax - 1));
+}
+
+static D2_FORCEINLINE int MONREGION_TestMonStatsFlag(const D2MonStatsTxt * pMonStatsTxt, int nFlag) {
+    return pMonStatsTxt && (pMonStatsTxt->aFlagBytes[nFlag >> 3] & (uint8_t)Fog::BitBuffer::gadwBitMasks[nFlag & 7]);
+}
+
 // Picks the per-region monster type roster for a level. Copies the level's normal (mon) or nightmare/hell (nmon) candidate class-id pool into a stack buffer, then draws up to NumMon (capped 13) distinct entries using the seed RNG, removing each picked id from the pool. For the first pick on a rangedspawn level it retries (up to ~4 attempts) until it lands a ranged (rangedtype) monster. Each accepted spawnable (isSpawn) MonStats id is written into pMonsterRegion->pMonData with its Rarity, accumulating nTotalRarity/nSpawnCount/nCounter. Server-side seed-deterministic so all clients agree on the region's monster set.
-static void __stdcall MONREGION_PopulateMonsterTypes(D2SeedStrc * pSeed, D2MonsterRegionStrc * pMonsterRegion, D2LevelsTxt * pTxtLevels, BOOL bIsNotNormalDifficulty) {
+static void __stdcall MONREGION_PopulateMonsterTypes(D2SeedStrc * pSeed, BOOL bIsNotNormalDifficulty, D2LevelsTxt * pTxtLevels, D2MonsterRegionStrc * pMonsterRegion) {
     int nMaxMons = pTxtLevels->NumMon;
     if (nMaxMons > 0xd) {
       nMaxMons = 0xd;
@@ -63,15 +85,15 @@ static void __stdcall MONREGION_PopulateMonsterTypes(D2SeedStrc * pSeed, D2Monst
     }
 
     for (int i = 0; i < nMaxMons && nAvailable > 0; ++i) {
-      int nPick = D2_SeedRollLimited(pSeed, nAvailable);
+      int nPick = MONREGION_RollSeedLimited(pSeed, nAvailable);
       short nMonClassId = aMonIdPool[nPick];
       if (!i && pTxtLevels->rangedspawn) {
         for (int nTry = 0; nTry < 20; ++nTry) {
-          if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonClassId), rangedtype)) {
+          if (MONREGION_TestMonStatsFlag(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonClassId), rangedtype)) {
             break;
           }
 
-          nPick = D2_SeedRollLimited(pSeed, nAvailable);
+          nPick = MONREGION_RollSeedLimited(pSeed, nAvailable);
           nMonClassId = aMonIdPool[nPick];
         }
       }
@@ -82,7 +104,7 @@ static void __stdcall MONREGION_PopulateMonsterTypes(D2SeedStrc * pSeed, D2Monst
       }
 
       D2MonStatsTxt* pMonStats = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nMonClassId);
-      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(pMonStats, isSpawn)) {
+      if (MONREGION_TestMonStatsFlag(pMonStats, isSpawn)) {
         pMonField->nClassId = nMonClassId;
         pMonField->nRarity = pMonStats->Rarity;
         pMonsterRegion->nTotalRarity += pMonStats->Rarity;
@@ -125,7 +147,7 @@ void __fastcall AllocMonsterRegion(D2PoolManagerStrc * pMemory, D2MonsterRegionS
         pMonsterRegion->dwDungeonLevelEx = pLevelTxt->MonLvl[nDifficulty];
       }
 
-      MONREGION_PopulateMonsterTypes(pSeed, pMonsterRegion, pLevelTxt, nDifficulty > DIFFICULTY_NORMAL);
+      MONREGION_PopulateMonsterTypes(pSeed, nDifficulty > DIFFICULTY_NORMAL, pLevelTxt, pMonsterRegion);
       D2MonsterRegionFieldStrc* pMonField = pMonsterRegion->pMonData;
       for (int i = 0; i < pMonsterRegion->nCounter; ++i) {
         SKILLS::SkillItem::SEED_RollChampionPack(pSeed, pMonField, 3);

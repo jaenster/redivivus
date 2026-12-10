@@ -252,6 +252,7 @@ namespace D2Game { namespace GAME { namespace Server {
 
 // Function declarations
 void __stdcall ServerInit_nullsub();
+void __stdcall Unused_GetUnitList(uint16_t nServerId, struct D2Game_Line0x13af * pStatRoot, uint32_t nUnitId);
 void __stdcall ServerClose_nullsub();
 int __stdcall FreeServer();
 void __stdcall QSERVER_SetGlobalInstance(TSExportTableSync<::SGAMEDATA, struct HSGAMEDATA__*, struct HSGAMEDATALOCK__*, CCritSect, 0>* pQServerState, void * pInitState);

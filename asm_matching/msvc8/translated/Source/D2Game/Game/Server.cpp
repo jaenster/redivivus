@@ -2262,63 +2262,60 @@ int32_t __stdcall QSERVER_ExportUnitListByServerId(uint32_t nServerId, D2QServer
 }
 
 // Dead/unused server-side helper that resolves a game token from a global server table, locks the game, selects one of the five unit-type hash-bucket arrays (player/monster/object/missile/item) by nUnitId, iterates all 128 buckets tracking statistics via GAME_TrackGameStatistics, then invokes a per-unit-type callback from PFN_UnitTypeToName_ARRAY. Not reachable in shipping 1.14d; retained for reference.
-static void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, int32_t nUnitId) {
-    D2UnitStrc* pUnit;
-    D2Game_Line0x13af* nListCursor;
-    D2UnitStrc** ppUnitArray;
-    /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&gQServerGameListCs);
-    uint32_t nSlotToken = gaQServerGameTokens[nServerId - 1];
-    uint32_t nToken = 0;
-    if (nSlotToken && nSlotToken != 0xffffffff) {
-      nToken = nSlotToken;
+// codegen-chosen: external linkage, the body nested under the game test and the list root and type copied to locals
+void __stdcall Unused_GetUnitList(uint16_t nServerId, D2Game_Line0x13af * pStatRoot, uint32_t nUnitId) {
+    int nToken = 0;
+    EnterCriticalSection(&gQServerGameListCs);
+    if (gaQServerGameTokens[nServerId - 1] && gaQServerGameTokens[nServerId - 1] != 0xffffffff) {
+      nToken = gaQServerGameTokens[nServerId - 1];
     }
+    LeaveCriticalSection(&gQServerGameListCs);
 
-    /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&gQServerGameListCs);
     ::SGAMEDATA* pGame = QSERVER_FindAndLockGame(nToken);
-    ppUnitArray = 0;
-    if (!pGame) {
-      return;
-    }
-
-    switch (nUnitId) {
-      case 0:
-        ppUnitArray = pGame->pUnitList[0];
-      break;
-      case 1:
-        ppUnitArray = pGame->pUnitList[1];
-      break;
-      case 2:
-        ppUnitArray = pGame->pUnitList[2];
-      break;
-      case 3:
-        ppUnitArray = pGame->pUnitList[3];
-      break;
-      case 4:
-        ppUnitArray = pGame->pUnitList[4];
-    }
-
-    int nBucketIdx = 0;
-    do {
-      for (pUnit = ppUnitArray[nBucketIdx]; pUnit; pUnit = UNIT::SUnit::GetNextUnit(pUnit)) {
-        GAME_TrackGameStatistics(pStatRoot, 1, UnitGetClass(pUnit));
+    D2UnitStrc** ppUnitArray = 0;
+    if (pGame) {
+      switch (nUnitId) {
+        case 0:
+          ppUnitArray = pGame->pUnitList[0];
+          break;
+        case 1:
+          ppUnitArray = pGame->pUnitList[1];
+          break;
+        case 2:
+          ppUnitArray = pGame->pUnitList[2];
+          break;
+        case 3:
+          ppUnitArray = pGame->pUnitList[3];
+          break;
+        case 4:
+          ppUnitArray = pGame->pUnitList[4];
+          break;
       }
 
-      nBucketIdx++;
-    } while (nBucketIdx < 0x80);
+      D2Game_Line0x13af* pList = pStatRoot;
+      for (int nBucketIdx = 0; nBucketIdx < 0x80; ++nBucketIdx) {
+        for (D2UnitStrc* pUnit = ppUnitArray[nBucketIdx]; pUnit; pUnit = UNIT::SUnit::GetNextUnit(pUnit)) {
+          const int nClassId = pUnit ? pUnit->nClassId : -1;
+          GAME_TrackGameStatistics(pList, 1, nClassId);
+        }
+      }
 
-    UnlockInline(pGame);
-    BOOL bBadCodePtr;
-    /* FARPROC lpfn for IsBadCodePtr */ bBadCodePtr = IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[nUnitId]);
-    if (bBadCodePtr) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
-      exit(-1);
+      if (!pGame->lpCriticalSection) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1064);
+        exit(-1);
+      }
+      LeaveCriticalSection(pGame->lpCriticalSection);
+
+      const uint32_t nType = nUnitId;
+      if (IsBadCodePtr((FARPROC)PFN_UnitTypeCallbackTable[nType])) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1450);
+        exit(-1);
+      }
+
+      for (D2Game_Line0x13af* pCursor = pList->pNext; pCursor; pCursor = pCursor->pNext) {
+        (*PFN_UnitTypeCallbackTable[nType])((char*)pCursor->pad, pCursor->nValue);
+      }
     }
-
-    for (nListCursor = pStatRoot->pNext; nListCursor; nListCursor = nListCursor->pNext) {
-      (*PFN_UnitTypeCallbackTable[nUnitId])((char*)nListCursor->pad, nListCursor->nValue);
-    }
-
-    return;
 }
 
 // Searches the game on nServerId for nCount specific units identified by (pClassIds[i], pOutBuffer[i]) pairs and exports their type+mode into pUnitTypes (stride 0xd). Uses FindUnitFromTable for each entry; non-player hits additionally call a PFN_UnitTypeToName_ARRAY dispatch. Returns the count of units found. Counterpart to QSERVER_ExportUnitListByServerId for targeted rather than bulk export.
@@ -3391,6 +3388,6 @@ static void * keep_0052e260 = (0 ? (GAME_SendPendingSaveFile(*(::SGAMEDATA * *)0
 static void * keep_0052d2e0 = (0 ? (GAME_FreeActDungeons(*(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d090 = (0 ? (QSERVER_CleanupUnitChain(*(D2UnitStrc * * *)0, *(::SGAMEDATA * *)0), (void *)0) : (void *)0);
 static void * keep_0052d0c0 = (0 ? (SERVER_PopulateRoom(*(::SGAMEDATA * *)0, *(D2RoomStrc * *)0), (void *)0) : (void *)0);
-static void * keep_0052f160 = (0 ? (Unused_GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(int32_t *)0), (void *)0) : (void *)0);
+static void * keep_0052f160 = (0 ? (Unused_GetUnitList(*(uint16_t *)0, *(D2Game_Line0x13af * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Game::GAME::Server

@@ -150,6 +150,11 @@
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
+// codegen-chosen: MakeSaveFile seen as noalias, so SaveToFile keeps the size it wrote back in a register
+namespace D2Game { namespace PLAYER { namespace PlayerSave2 {
+D2_VC8_NOALIAS int __fastcall MakeSaveFile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pSaveBuffer, int * nStartOffset, int32_t nBufferSize, int32_t bUnk1, int32_t bUnk2);
+}}}
+
 namespace D2Game { namespace PLAYER { namespace PlayerSave {
 
 // Reconstructs a D2UnitStrc item from a D2UnknownItemRelatedStruct loaded out of a save file. Fills a D2ItemGenContextStrc (format, level, classId, position, quality, seeds, flags, item code string) and calls ITEM_CreateItemInstance, then sets the item's file index and page. Called during player load to restore inventory items.

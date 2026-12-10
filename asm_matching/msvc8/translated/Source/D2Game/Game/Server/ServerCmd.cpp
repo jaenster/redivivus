@@ -51,10 +51,12 @@ int * __fastcall Unreferenced_0053b180(D2UnitStrc * pUnit) {
     return 0;
 }
 
-void thunk_NET_D2GS_SERVER_SendPacketToClient(char * szText, uint32_t nSize) {
-    int32_t dwRetAddr;
-    D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient('\0', dwRetAddr, szText, nSize);
+// codegen-chosen: a static the original never calls, kept by an unevaluated call so VC8 gives it its
+// register convention (client id in EDX, buffer in ECX, size in EAX), as the original has it
+static void thunk_NET_D2GS_SERVER_SendPacketToClient(int32_t nClientId, char * szText, uint32_t nSize) {
+    D2Net::Game::Server::NET_D2GS_SERVER_SendPacketToClient(0, nClientId, szText, nSize);
 }
+static void * keep_0053b1a0 = (0 ? (thunk_NET_D2GS_SERVER_SendPacketToClient(*(int32_t *)0, *(char * *)0, *(uint32_t *)0), (void *)0) : (void *)0);
 
 // 1.14d mac: 001b033e
 int __fastcall SERVERCMD_SendBufferToClient(int32_t nClientId, uint16_t wGuildFlags, uint16_t wUniqueCode, char * szPlayerName) {

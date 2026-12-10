@@ -31,6 +31,46 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TombCanyonPresetRegionStrc {
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
 
+// codegen-chosen: the exit-column search sits with the wilderness code, where the original has it
+// (0067fb90..0067fc50 run straight into OutWild's 0067fc70); compiled beside
+// DRLGOUTROOM_ComputeExitTargetPositions its body changed that caller's register choice
+namespace D2Common { namespace Drlg {
+
+// Searches column nX for a warp exit by iterating rows, returns TRUE if found.
+// 1.14d mac: 0015d200
+static void __stdcall DRLGOUTROOM_FindWarpExitInColumn(D2DrlgLevelStrc * pLevel, int nX, int * pFoundX, int * pFoundY) {
+    uint32_t nGridFlags2;
+    int nY;
+    D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    for (nY = 1; nY < pWildData->nGridCoordsWidth - 1; nY++) {
+      uint32_t nPresetGridFlags;
+      nPresetGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridPreset, nX, nY);
+      nGridFlags2 = (uint32_t)DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nX, nY) >> 0x10;
+      uint32_t dwWarpExitFlags = nGridFlags2 & 0xf;
+      if (nPresetGridFlags == 0x1c && dwWarpExitFlags == 1) {
+        *pFoundX = nX;
+        *pFoundY = nY;
+        return;
+      }
+    }
+
+    *pFoundX = -1;
+    *pFoundY = -1;
+}
+
+// Finds an exit point at the half-width column of the outdoor level. Wrapper around FindExitPointOnColumn that passes X = (level width / 2) - 1. Called by DRLGOUTROOM_ComputeExitTargetPositions.
+// 1.14d mac: 0015d1d0
+void __fastcall DRLGOUTROOM_FindLeftExitPosition(D2DrlgLevelStrc * pLevel, int * pOutX, int * pOutY) {
+    DRLGOUTROOM_FindWarpExitInColumn(pLevel, pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsWidth / 2 - 1, pOutX, pOutY);
+}
+
+// Finds an exit point at the near-full-width column of the outdoor level. Wrapper around FindExitPointOnColumn that passes X = level width - 2.
+void __fastcall DRLGOUTROOM_FindRightExitPosition(D2DrlgLevelStrc * pLevel, int * pOutX, int * pOutY) {
+    DRLGOUTROOM_FindWarpExitInColumn(pLevel, pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsWidth - 2, pOutX, pOutY);
+}
+
+}} // namespace D2Common::Drlg
+
 namespace D2Common { namespace Drlg { namespace OutWild {
 
 // Checks whether the entire grid column at nX is empty (no flags set), returns TRUE if empty.

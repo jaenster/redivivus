@@ -508,7 +508,7 @@ void __fastcall SERVERUNIT_GoldAmmountForDeadBody(::SGAMEDATA * pGame, D2UnitStr
 
 // Removes an equipped item (pUnit2) from the player's body at nBodyLoc and prepares it for dropping. Swaps primary weapon if needed, nulls the body-loc slot, handles belt removal for belt-type items, unequips item stats, marks item as REMOVED, issues ITEMCMD_DELETE and ITEMCMD_BODYLOC_TAKE_ITEM, refreshes inventory. Halts with error if item doesn't belong to the player's inventory.
 // 1.14d mac: 001fd0a9
-static void __stdcall PLRMODES_UnequipAndPrepareItemForDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nBodyLoc) {
+static void __stdcall PLRMODES_UnequipAndPrepareItemForDrop(::SGAMEDATA * pGame, int32_t nBodyLoc, D2UnitStrc * pUnit2, D2UnitStrc * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
     int32_t bShouldReturnItem = D2Common::ITEMS::Items::ReturnFalse(pUnit, pUnit2);
     D2Common::INVENTORY::Inventory::INVENTORY_SwapPrimaryWeaponOnRemoval(pInventory, pUnit2);
@@ -549,7 +549,7 @@ static void __stdcall PLRMODES_UnequipAndPrepareItemForDrop(::SGAMEDATA * pGame,
 
 // @sourcefile .\PLAYER\PlrModes.cpp
 // 1.14d mac: 001fd021
-static void PLRMODES_ClearCursorAndDeleteItem(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
+static void PLRMODES_ClearCursorAndDeleteItem(D2UnitStrc * pUnit2, D2UnitStrc * pUnit) {
     D2InventoryStrc* pInventory = pUnit->pInventory;
     D2ClientStrc* pClient = UNIT::SUnit::SUNIT_GetClient(pUnit, ".\\PLAYER\\PlrModes.cpp", 0x27d);
     GAME::SCmd::NET_D2GS_SERVER_Send_0x42_DESTROYHANDITEM(pClient, pUnit);
@@ -587,7 +587,7 @@ static void __stdcall PLRMODES_DropAllEquipmentAndGold(::SGAMEDATA * pGame, D2Un
             exit(-1);
           }
 
-          PLRMODES_UnequipAndPrepareItemForDrop(pGame, pUnit, pItem, nBodyLoc);
+          PLRMODES_UnequipAndPrepareItemForDrop(pGame, nBodyLoc, pItem, pUnit);
         }
 
         pItem = ITEMS::Items::Drop::ITEM_CloneFromSerializedData(pGame, pItem, pUnit, 1);
@@ -652,6 +652,9 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
 
     D2RoomStrc* pCorpseRoom = D2Common::Collision::DRLGROOM_FindBetterNearbyRoom(pRoom, nX, nY);
     if (!pCorpseRoom) {
+      // codegen-chosen: an unused message buffer in the halt path; it sets the frame and the room parameter's register
+      char szMessage[256];
+      (void)szMessage;
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2ff);
       exit(-1);
     }
@@ -696,14 +699,14 @@ D2UnitStrc * __fastcall PLRMODES_CreateDeadBody(::SGAMEDATA * pGame, D2UnitStrc 
       }
 
       if (nBodyLoc == -1) {
-        PLRMODES_ClearCursorAndDeleteItem(pUnit, pItem);
+        PLRMODES_ClearCursorAndDeleteItem(pItem, pUnit);
       } else {
         if (pItem->eAnimMode.eItemMode != eD2ItemAnimMode_ns::Equipment) {
           Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x339);
           exit(-1);
         }
 
-        PLRMODES_UnequipAndPrepareItemForDrop(pGame, pUnit, pItem, nBodyLoc);
+        PLRMODES_UnequipAndPrepareItemForDrop(pGame, nBodyLoc, pItem, pUnit);
       }
 
       D2Common::ITEMS::Items::ITEM_SetItemData_ePage(pItem, INVPAGE_INVENTORY);

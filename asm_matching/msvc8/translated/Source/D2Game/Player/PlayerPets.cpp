@@ -1470,30 +1470,4 @@ uint32_t __fastcall GetCarry1FlagOfitem(D2UnitStrc * pUnit) {
     return 0;
 }
 
-// 1.14d mac: 0028529d
-int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClassId, int * pNameFirst, int * pNameLast, int * pClassId) {
-    int32_t nCount;
-    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNcpClassId, 0, nullptr);
-    if (!pHirelingTxt) {
-      *pNameFirst = 0;
-      *pNameLast = 0;
-      *pClassId = 0;
-      nCount = -1;
-    } else {
-      *pNameFirst = pHirelingTxt->nNameFirst;
-      *pNameLast = pHirelingTxt->nNameLast;
-      if (pClassId) {
-        *pClassId = pHirelingTxt->classId;
-      }
-
-      nCount = *pNameLast - *pNameFirst + 1;
-      if (nCount == -1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
-        exit(-1);
-      }
-    }
-
-    return nCount;
-}
-
 }}} // namespace D2Game::PLAYER::PlayerPets
