@@ -2728,12 +2728,14 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
       pnWork = &pStack->aBuffers[pStack->nUsed++];
     }
 
-    SBIG_TrimLeadingZeros(pnWork);
-    BOOL bReseed = BigBuffer_Count(pnWork) < 2;
-    SBigSetCountChunked(pnWork, 2);
+    // codegen-chosen: the work buffer bound to a reference once the aliases are settled
+    BigBuffer & tWork = *pnWork;
+    SBIG_TrimLeadingZeros(&tWork);
+    BOOL bReseed = BigBuffer_Count(&tWork) < 2;
+    SBigSetCountChunked(&tWork, 2);
     if (bReseed) {
       for (uint32_t i = 0; i < 8; i++) {
-        ((uint8_t*)&SBigRef(pnWork, 0))[i] = gbSBigMontgomeryConstant1[i];
+        ((uint8_t*)&SBigRef(&tWork, 0))[i] = gbSBigMontgomeryConstant1[i];
       }
     }
 
@@ -2757,21 +2759,21 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
       nBits = BigBuffer_Count(pnModulus) * 32;
     }
     for (uint32_t k = 0; k < (nBits + 31) / 32; k++, nBits = pStack ? BigBuffer_Count(pnModulus) * 32 : BigBuffer_Count(pnModulus) * 32) {
-      BigBuffer_Mul(pnWork, pnWork, pnMul, pStack);
-      BigBuffer_Shr(pnShiftTmp, pnWork, 0x10);
-      BigBuffer_Add(pnShiftTmp, pnWork, pnWork);
-      SBigSetCountExpanded(pnWork, 2);
+      BigBuffer_Mul(&tWork, &tWork, pnMul, pStack);
+      BigBuffer_Shr(pnShiftTmp, &tWork, 0x10);
+      BigBuffer_Add(pnShiftTmp, &tWork, &tWork);
+      SBigSetCountExpanded(&tWork, 2);
       BigBuffer_Shl(pnQuotient, pnQuotient, 0x20);
-      BigBuffer_Add(pnQuotient, pnWork, pnQuotient);
-      BigBuffer_Shr(pnShiftTmp, pnWork, 0x20);
+      BigBuffer_Add(pnQuotient, &tWork, pnQuotient);
+      BigBuffer_Shr(pnShiftTmp, &tWork, 0x20);
       BigBuffer_Add(pnQuotient, pnShiftTmp, pnQuotient);
     }
 
     BigBuffer_Div(pnShiftTmp, pnQuotient, pnModulus, pStack, pnQuotient);
-    if (pnInput != pnWork) {
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnInput, pnWork->nCount, pnWork->pData);
-      pnInput->nGrowStep = pnWork->nGrowStep;
-      pnInput->nStartWord = pnWork->nStartWord;
+    if (pnInput != &tWork) {
+      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnInput, tWork.nCount, tWork.pData);
+      pnInput->nGrowStep = tWork.nGrowStep;
+      pnInput->nStartWord = tWork.nStartWord;
       pStack->nUsed--;
     }
     if (pnResult != pnQuotient) {
