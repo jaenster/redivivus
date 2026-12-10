@@ -2986,6 +2986,8 @@ uint32_t __thiscall WARDEN_DecryptModule(D2WardenModuleStrc * pModule, uint32_t 
 #define WARDEN_LEAVE goto leave_try
 #endif
     D2_SEH_TRY
+    {
+      // The body is a block of its own so the non-MSVC leave jumps past the end of its locals' scope.
       WardenRawImage* pRaw = (WardenRawImage*)pHeader;
       pModule->nImageSize = pRaw->sHeader.dwImageSize;
       pModule->pLibrary = VirtualAlloc((LPVOID)0x0, (SIZE_T)pModule->nImageSize, 0x1000, 4);
@@ -3075,6 +3077,7 @@ uint32_t __thiscall WARDEN_DecryptModule(D2WardenModuleStrc * pModule, uint32_t 
       }
 
       bFailed = 0;
+    }
 #if !defined(_MSC_VER)
 leave_try:;
 #endif
