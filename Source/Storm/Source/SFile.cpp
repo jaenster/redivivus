@@ -322,7 +322,8 @@ static int __stdcall SFILE_ReadFileChecked(int32_t nFileOffset, int32_t * pnFile
 }
 
 // 1.14d mac: 00014ffd
-static int __stdcall SFILE_SyncReadFile(void * pOutputBuf, uint32_t nBytesToRead, uint32_t * pnBytesRead, int32_t nFileOffset, D2MPQFileStrc * pFileHandle) {
+// codegen-chosen: the file before the offset, which gives this static and SFileReadFileEx2 the original registers
+static int __stdcall SFILE_SyncReadFile(void * pOutputBuf, uint32_t nBytesToRead, uint32_t * pnBytesRead, D2MPQFileStrc * pFileHandle, int32_t nFileOffset) {
     DWORD nBytesRead = 0;
     SFILE_ReadFileChecked(nFileOffset, (int32_t*)&pOutputBuf, pFileHandle->hFile, pOutputBuf, nBytesToRead, &nBytesRead, pFileHandle->szFileName);
     if (pnBytesRead) {
@@ -4389,7 +4390,7 @@ DWORD __stdcall SFILE_CdThreadProc(void * lpThreadParam) {
             gpCurrentAsyncIORequest->pFile->nChecksumState = 4;
           }
         } else {
-          SFILE_SyncReadFile(pReadBuffer, gpCurrentAsyncIORequest->nBytesToRead, &gpCurrentAsyncIORequest->nChunkBytesRead, gpCurrentAsyncIORequest->nFilePos, gpCurrentAsyncIORequest->pFile);
+          SFILE_SyncReadFile(pReadBuffer, gpCurrentAsyncIORequest->nBytesToRead, &gpCurrentAsyncIORequest->nChunkBytesRead, gpCurrentAsyncIORequest->pFile, gpCurrentAsyncIORequest->nFilePos);
         }
       } else {
         gpCurrentAsyncIORequest->nChunkBytesRead = 0;
@@ -4576,7 +4577,7 @@ int __stdcall SFileReadFileEx2(D2MPQFileStrc * pFileHandle, void * pOutputBuffer
       return 1;
     }
     if (pFile->hFile != INVALID_HANDLE_VALUE && !lpOverlapped) {
-      int nResult = SFILE_SyncReadFile(pOutputBuffer, nBytesToRead, pBytesRead, -1, pFile);
+      int nResult = SFILE_SyncReadFile(pOutputBuffer, nBytesToRead, pBytesRead, pFile, -1);
       LeaveCriticalSection(&lpCriticalSection_00779068);
       return nResult;
     }
