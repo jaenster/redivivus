@@ -5,7 +5,7 @@ start	end	name	tu	symbol	method	detail
 00401070	0040108d	Report::Report	3rdparty/crashy/crashyRoot	??0Report@@QAE@XZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401090	004010c9	Report::`scalar deleting dtor`	3rdparty/crashy/crashyRoot	??_GReport@@UAEPAXI@Z	sourcemap	sourcemap crashyRoot.cpp.map
 004010d0	004010f2	Report::~Report	3rdparty/crashy/crashyRoot	??1Report@@UAE@XZ	sourcemap	sourcemap crashyRoot.cpp.map
-00401100	004011ed	Report::Open	3rdparty/crashy/crashyRoot	?Open@Report@@QAECPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
+00401100	004011ed	Report::Open	3rdparty/crashy/crashyRoot	?Open@Report@@QAE_NPAD@Z	sourcemap	sourcemap crashyRoot.cpp.map
 004011f0	0040120e	Report::Close	3rdparty/crashy/crashyRoot	?Close@Report@@QAECXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401210	00401219	Report::IsOpen	3rdparty/crashy/crashyRoot	?IsOpen@Report@@QAE_NXZ	sourcemap	sourcemap crashyRoot.cpp.map
 00401220	00401375	Report::AddAttachment	3rdparty/crashy/crashyRoot	?AddAttachment@Report@@QAECPADC@Z	sourcemap	sourcemap crashyRoot.cpp.map
@@ -90,7 +90,7 @@ start	end	name	tu	symbol	method	detail
 00404730	00404751	Fog::Engine::Application::DEBUG_GetPEImageType	3rdparty/crashy/crashyRoot	?DEBUG_GetPEImageType@Application@Engine@Fog@@YAIPAF@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404760	00404779	Fog::Engine::Application::DEBUG_IsValidDosHeader	3rdparty/crashy/crashyRoot	?DEBUG_IsValidDosHeader@Application@Engine@Fog@@YA_NPAU_IMAGE_DOS_HEADER@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404780	004047cc	Fog::Engine::Application::DEBUG_IsValidNtHeaders	3rdparty/crashy/crashyRoot	?DEBUG_IsValidNtHeaders@Application@Engine@Fog@@YA_NPAU_IMAGE_NT_HEADERS@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
-004047d0	00404841	Fog::Engine::Application::DEBUG_ParsePEDebugDirectory	3rdparty/crashy/crashyRoot	?DEBUG_ParsePEDebugDirectory@Application@Engine@Fog@@YA_NPAIPAHPAF@Z	sourcemap	sourcemap crashyRoot.cpp.map
+004047d0	00404841	Fog::Engine::Application::DEBUG_ParsePEDebugDirectory	3rdparty/crashy/crashyRoot	?DEBUG_ParsePEDebugDirectory@Application@Engine@Fog@@YA_NPAFPAHPAI@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404850	0040485e	Fog::Engine::Application::DEBUG_IsValidDebugDirectorySize	3rdparty/crashy/crashyRoot	?DEBUG_IsValidDebugDirectorySize@Application@Engine@Fog@@YG_NI@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404860	00404884	Fog::Engine::Application::DEBUG_SetNB10Signature	3rdparty/crashy/crashyRoot	?DEBUG_SetNB10Signature@Application@Engine@Fog@@YAXPAUD2FogDebugModuleEntryStrc@@PAUCV_INFO_PDB20@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
 00404890	004048b1	Fog::Engine::Application::DEBUG_SetRSDSSignature	3rdparty/crashy/crashyRoot	?DEBUG_SetRSDSSignature@Application@Engine@Fog@@YAXPAUD2FogDebugModuleEntryStrc@@PAUCV_INFO_PDB70@@@Z	sourcemap	sourcemap crashyRoot.cpp.map
