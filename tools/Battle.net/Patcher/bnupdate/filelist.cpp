@@ -32,9 +32,9 @@ static const char *s_variables[] = {"InstallPath", "WinDir"};
 // name is logged and keeps the expansion open, so the end of the string logs a bad usage too, as an
 // unclosed "$(" does. The copy stops when dest is full. 2003 BNUpdate: 0x4040a0
 BOOL ExpandVariables(char *dest, const char *source, unsigned destsize) {
-    if (dest)
-        *dest = 0;
-    VALIDATEBEGIN; VALIDATE(dest); VALIDATE(source); VALIDATE(destsize); VALIDATEEND;
+    VALIDATEBEGIN;
+    VALIDATEANDBLANK(dest); VALIDATE(source); VALIDATE(destsize);
+    VALIDATEEND;
     BOOL result = TRUE;
     const char *variable = NULL;
     for (const char *next = source; destsize && *next;) {
@@ -78,11 +78,11 @@ BOOL ExpandVariables(char *dest, const char *source, unsigned destsize) {
 // which. stpl.h's lookup, inlined: no slots yet, no entry; else the key's slot chain, by hash, then
 // by SStrCmpI. 2003 BNUpdate: 0x4041e0
 BOOL LookupFile(FILENAMETABLE *table, char *dest, const char *key, unsigned destsize, BOOL *found) {
-    if (dest)
-        *dest = 0;
-    if (found)
-        *found = FALSE;
-    VALIDATEBEGIN; VALIDATE(dest); VALIDATE(key); VALIDATE(destsize); VALIDATE(found); VALIDATEEND;
+    VALIDATEBEGIN;
+    VALIDATEANDBLANK(dest);
+    VALIDATE(key); VALIDATE(destsize);
+    VALIDATEANDBLANK(found);
+    VALIDATEEND;
     const char *source = key;
     if (table) {
         FILENAME *node = NULL;

@@ -85,11 +85,11 @@ const char *LastErrorString() {
 // zero. Each failure is logged with the system's error text.
 // 2003 BNUpdate: 0x424830
 BOOL GetVersionInfo(const char *filename, VS_FIXEDFILEINFO *info) {
-    if (info)
-        memset(info, 0, sizeof(*info));
     VALIDATEBEGIN;
     VALIDATE(filename);
     VALIDATE(info);
+    if (info)
+        memset(info, 0, sizeof(*info));
     VALIDATEEND;
 
     BOOL result = FALSE;
@@ -156,10 +156,8 @@ BOOL GetExeDir(char *buffer, DWORD buffersize) {
 // String `id` of the program's own resources.
 // 2003 BNUpdate: 0x424940
 BOOL LoadResourceString(UINT id, char *buffer, int buffersize) {
-    if (buffer)
-        *buffer = 0;
     VALIDATEBEGIN;
-    VALIDATE(buffer);
+    VALIDATEANDBLANK(buffer);
     VALIDATE(buffersize);
     VALIDATEEND;
 

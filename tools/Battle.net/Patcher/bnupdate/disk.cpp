@@ -29,13 +29,13 @@ static void InitDiskSpaceDlg(HWND dlg, const DISKSPACEPARAMS *params);
 static unsigned FormatKilobytes(int value, char *buffer, unsigned buffersize);
 
 // The free space of the drive path is on: GetDiskFreeSpaceExA when kernel32 has it, else
-// GetDiskFreeSpaceA. 2003 BNUpdate: 0x401e40
+// GetDiskFreeSpaceA. A given freebytes is zeroed by the argument check, so it reads 0 also when the
+// check fails.
+// 2003 BNUpdate: 0x401e40
 static BOOL GetDiskSpace(const char *path, __int64 *freebytes) {
-    if (freebytes)
-        *freebytes = 0;
     VALIDATEBEGIN;
     VALIDATE(path);
-    VALIDATE(freebytes);
+    VALIDATEANDBLANK(freebytes);
     VALIDATEEND;
 
     BOOL result = FALSE;
@@ -172,13 +172,13 @@ static BOOL GetDiskSpacePlain(const char *root, __int64 *freebytes) {
 
 
 // The root directory of path's drive ("C:\"), allocated; an empty string when path has no drive.
-// FreeRootPath frees it. 2003 BNUpdate: 0x401ff0
+// FreeRootPath frees it. A given root is set to NULL by the argument check, so it reads NULL also
+// when the check fails.
+// 2003 BNUpdate: 0x401ff0
 BOOL GetRootPath(const char *path, char **root) {
-    if (root)
-        *root = NULL;
     VALIDATEBEGIN;
     VALIDATE(path);
-    VALIDATE(root);
+    VALIDATEANDBLANK(root);
     VALIDATEEND;
 
     char drive[4];

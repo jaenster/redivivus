@@ -100,7 +100,14 @@ BOOL STORMAPI SCompCompress(LPVOID dest, LPDWORD destsize, LPCVOID source, DWORD
 BOOL STORMAPI SCompDecompress(LPVOID dest, LPDWORD destsize, LPCVOID source, DWORD sourcesize);
 
 // Storm's argument checks as the release build expands them: every check is evaluated, and if any
-// fails the function sets ERROR_INVALID_PARAMETER and returns 0.
-#define VALIDATEBEGIN { int storm_valid = 1;
-#define VALIDATE(x)   storm_valid &= ((x) != 0);
-#define VALIDATEEND   if (!storm_valid) { SErrSetLastError(ERROR_INVALID_PARAMETER); return 0; } }
+// fails the function sets ERROR_INVALID_PARAMETER and returns 0 (VALIDATEENDVOID: returns). The
+// checks accumulate an all-ones mask, as the 2003 binaries show: `or reg,-1` for the start and
+// `neg; sbb; and` per check (BNUpdate 0x401e40, 0x4041e0, 0x424a90; Prepatch 0x401d80).
+// VALIDATEANDBLANK also stores 0 through a pointer that is given, so a caller's out value is
+// cleared whether or not the call fails (`or eax,-1; test; jne; xor eax,eax; jmp; mov [ecx],0` at
+// BNUpdate 0x4041e0 and 0x424940, Prepatch 0x4023e0).
+#define VALIDATEBEGIN       { int storm_valid = -1;
+#define VALIDATE(x)         storm_valid &= (x) ? -1 : 0;
+#define VALIDATEANDBLANK(x) if (!(x)) storm_valid = 0; else *(x) = 0;
+#define VALIDATEEND         if (!storm_valid) { SErrSetLastError(ERROR_INVALID_PARAMETER); return 0; } }
+#define VALIDATEENDVOID     if (!storm_valid) { SErrSetLastError(ERROR_INVALID_PARAMETER); return; } }

@@ -520,14 +520,10 @@ static DWORD PtcReadVarint(const BYTE *stream, DWORD *cursor) {
 BOOL PtcGetInfo(const BYTE *patch, DWORD patchsize, DWORD *destsize, BOOL *wholefile, FILETIME *filetime) {
     PTCHEADER header;
 
-    if (destsize)
-        *destsize = 0;
-    if (wholefile)
-        *wholefile = FALSE;
     VALIDATEBEGIN;
     VALIDATE(patch);
-    VALIDATE(destsize);
-    VALIDATE(wholefile);
+    VALIDATEANDBLANK(destsize);
+    VALIDATEANDBLANK(wholefile);
     VALIDATE(filetime);
     VALIDATEEND;
 

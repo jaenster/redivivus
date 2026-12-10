@@ -265,15 +265,15 @@ void FreeSourceArchives() {
 }
 
 // Loads name from the first source archive that has it; with listedonly, the destination archive is
-// skipped. The data comes from SMemAlloc. 2003 BNUpdate: 0x4082e0
+// skipped. The data comes from SMemAlloc. bytes is zeroed before the argument check, data by it, so
+// both read 0 also when the check fails.
+// 2003 BNUpdate: 0x4082e0
 BOOL LoadFromSourceArchives(const char *name, void **data, DWORD *bytes, BOOL listedonly) {
     if (bytes)
         *bytes = 0;
-    if (data)
-        *data = NULL;
     VALIDATEBEGIN;
     VALIDATE(name);
-    VALIDATE(data);
+    VALIDATEANDBLANK(data);
     VALIDATEEND;
 
     for (ARCHIVENODE *node = g_sourceArchives.Head(); node; node = g_sourceArchives.Next(node))
@@ -312,15 +312,15 @@ BOOL LoadFromSourceArchives(const char *name, void **data, DWORD *bytes, BOOL li
 
 
 // A whole file from disk into an SMemAlloc block; an empty file fails. The fourth parameter is not
-// read (the one caller, 0x406c70, pushes 0). 2003 BNUpdate: 0x408370
+// read (the one caller, 0x406c70, pushes 0). bytes is zeroed before the argument check, data by it,
+// so both read 0 also when the check fails.
+// 2003 BNUpdate: 0x408370
 BOOL LoadDiskFile(const char *filename, void **data, DWORD *bytes, BOOL) {
     if (bytes)
         *bytes = 0;
-    if (data)
-        *data = NULL;
     VALIDATEBEGIN;
     VALIDATE(filename);
-    VALIDATE(data);
+    VALIDATEANDBLANK(data);
     VALIDATEEND;
 
     char *name = SStrDup(filename, __FILE__, __LINE__);
