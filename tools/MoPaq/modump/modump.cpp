@@ -330,21 +330,21 @@ void mpqdump (char *s_mpqName, char *s_listName)
         AddError("\"%s\" is not a valid archive file", s_mpqName);
         break;
     }
-  }
-  else {
-
-    AddHashFilename(Storm::Mopaq::File::LISTFILE, true);
-    AddHashFilename(Storm::Mopaq::File::SIGNATUREFILE, true);
-    AddHashFilename(Storm::Mopaq::File::ATTRIBFILE, true);
-    ProcessInternalListFile(archive);
-
-    DumpArchiveHeader(archive);
-    DumpHashTable(archive);
-    DumpBlockTable(archive);
-    DumpFileData(archive);
+    goto $finallylabel;
   }
 
+  AddHashFilename(Storm::Mopaq::File::LISTFILE, true);
+  AddHashFilename(Storm::Mopaq::File::SIGNATUREFILE, true);
+  AddHashFilename(Storm::Mopaq::File::ATTRIBFILE, true);
+  ProcessInternalListFile(archive);
 
+  DumpArchiveHeader(archive);
+  DumpHashTable(archive);
+  DumpBlockTable(archive);
+  DumpFileData(archive);
+
+
+$finallylabel:
   DumpErrors();
 
   ClearFilenameHash();

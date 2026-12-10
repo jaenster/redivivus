@@ -2119,7 +2119,7 @@ static bool sign_file(ARCHIVE *archive, const char *keyfile)
 static bool MoveFile(ARCHIVE *archive, unsigned sourceoffset, unsigned destoffset, unsigned sizealloc, unsigned sizefile, unsigned key, unsigned flags)
 {
     if (flags & MPQ_COMPRESSEDMASK) {
-
+        BYTE buffer[SECTORSIZE];
 
         unsigned sectors = (sizefile + (SECTORSIZE - 1)) / SECTORSIZE;
         unsigned sectoroffsetsize = (sectors + 1) * sizeof(unsigned);
@@ -2152,8 +2152,8 @@ static bool MoveFile(ARCHIVE *archive, unsigned sourceoffset, unsigned destoffse
         {
             unsigned revertkey = srckey;
             if (srckey != dstkey) {
-                Decrypt(sectoroffsettable, sectoroffsetsize, srckey - 1);
-                Encrypt(sectoroffsettable, sectoroffsetsize, dstkey - 1);
+                Decrypt(sectoroffsettable, sectoroffsetsize, srckey + -1);
+                Encrypt(sectoroffsettable, sectoroffsetsize, dstkey + -1);
                 revertkey = dstkey;
             }
             SetFilePointer(archive->ioMPQ, destoffset + archive->dwHeaderOffset, NULL, FILE_BEGIN);
@@ -2173,15 +2173,15 @@ static bool MoveFile(ARCHIVE *archive, unsigned sourceoffset, unsigned destoffse
 
             // The table is used below to walk the sectors, so it has to be plain again.
             if (revertkey)
-                Decrypt(sectoroffsettable, sectoroffsetsize, revertkey - 1);
+                Decrypt(sectoroffsettable, sectoroffsetsize, revertkey + -1);
         }
 
-        BYTE buffer[SECTORSIZE];
+
 
         int sector = 0;
         int location = 0;
         while (sectors) {
-            unsigned bytes = sectoroffsettable[sector + 1] - sectoroffsettable[sector];
+            unsigned bytes = *(sectoroffsettable + sector + 1) - sectoroffsettable[sector];
 
 
             SetFilePointer(archive->ioMPQ,
