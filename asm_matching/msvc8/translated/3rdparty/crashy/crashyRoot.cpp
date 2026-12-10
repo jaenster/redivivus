@@ -302,10 +302,10 @@ typedef DWORD (__stdcall *pfnUnDecorateSymbolName)(char * DecoratedName, char * 
 
 // The crash handler, stack walker and dump writer are Windows machinery (SEH, dbghelp, ToolHelp, the PE image): the 1.14d Mac binary has none of it, its crash handler is a Mach exception server. That code is under `#if defined(_WIN32)`.
 #if defined(_WIN32)
-static HANDLE ghCurrentProcessHandle = INVALID_HANDLE_VALUE; D2_STATIC_GUARD(ghCurrentProcessHandle, "ghCurrentProcessHandle");
+HANDLE ghCurrentProcessHandle = INVALID_HANDLE_VALUE; D2_GLOBAL_GUARD(ghCurrentProcessHandle, "ghCurrentProcessHandle");
 #endif
-static pfnSymGetModuleInfo64 pSymGetModuleInfo64 = (pfnSymGetModuleInfo64)0; D2_STATIC_GUARD(pSymGetModuleInfo64, "pSymGetModuleInfo64");
-static pfnSymGetSymFromAddr64 pSymGetSymFromAddr64 = (pfnSymGetSymFromAddr64)0; D2_STATIC_GUARD(pSymGetSymFromAddr64, "pSymGetSymFromAddr64");
+pfnSymGetModuleInfo64 pSymGetModuleInfo64 = (pfnSymGetModuleInfo64)0; D2_GLOBAL_GUARD(pSymGetModuleInfo64, "pSymGetModuleInfo64");
+pfnSymGetSymFromAddr64 pSymGetSymFromAddr64 = (pfnSymGetSymFromAddr64)0; D2_GLOBAL_GUARD(pSymGetSymFromAddr64, "pSymGetSymFromAddr64");
 static pfnSymSetSearchPath pSymSetSearchPath = (pfnSymSetSearchPath)0; D2_STATIC_GUARD(pSymSetSearchPath, "pSymSetSearchPath");
 static pfnSymUnloadModule64 pSymUnloadModule64 = (pfnSymUnloadModule64)0; D2_STATIC_GUARD(pSymUnloadModule64, "pSymUnloadModule64");
 static pfnSymFunctionTableAccess64 pSymFunctionTableAccess64 = (pfnSymFunctionTableAccess64)0; D2_STATIC_GUARD(pSymFunctionTableAccess64, "pSymFunctionTableAccess64");
@@ -314,7 +314,7 @@ static pfnStackWalk64 pStackWalk64 = (pfnStackWalk64)0; D2_STATIC_GUARD(pStackWa
 static pfnEnumerateLoadedModules64 pEnumerateLoadedModules64 = (pfnEnumerateLoadedModules64)0; D2_STATIC_GUARD(pEnumerateLoadedModules64, "pEnumerateLoadedModules64");
 static pfnSymInitialize pSymInitializeApi = (pfnSymInitialize)0; D2_STATIC_GUARD(pSymInitializeApi, "pSymInitializeApi");
 static pfnSymGetOptions pSymGetOptionsApi = (pfnSymGetOptions)0; D2_STATIC_GUARD(pSymGetOptionsApi, "pSymGetOptionsApi");
-static uint8_t bDebugSymbolsInitialized = 0; D2_STATIC_GUARD(bDebugSymbolsInitialized, "bDebugSymbolsInitialized");
+uint8_t bDebugSymbolsInitialized = 0; D2_GLOBAL_GUARD(bDebugSymbolsInitialized, "bDebugSymbolsInitialized");
 static uint8_t bEnableCrashDumps = 0; D2_STATIC_GUARD(bEnableCrashDumps, "bEnableCrashDumps");
 static pfnSymSetOptions pSymSetOptionsApi = (pfnSymSetOptions)0; D2_STATIC_GUARD(pSymSetOptionsApi, "pSymSetOptionsApi");
 static pfnSymCleanup pSymCleanupApi = (pfnSymCleanup)0; D2_STATIC_GUARD(pSymCleanupApi, "pSymCleanupApi");
@@ -324,7 +324,7 @@ static _RTL_CRITICAL_SECTION lpCriticalSection_0098a6c4 = {0}; D2_STATIC_GUARD(l
 static pfnSymLoadModule64 pSymLoadModule64 = (pfnSymLoadModule64)0; D2_STATIC_GUARD(pSymLoadModule64, "pSymLoadModule64");
 static pfnMiniDumpWriteDump pMiniDumpWriteDumpApi = (pfnMiniDumpWriteDump)0; D2_STATIC_GUARD(pMiniDumpWriteDumpApi, "pMiniDumpWriteDumpApi");
 D2CrashDumpRequestStrc * pCrashDumpInfo = 0; D2_GLOBAL_GUARD(pCrashDumpInfo, "pCrashDumpInfo");
-static pfnSymGetLineFromAddr64 pSymGetLineFromAddr64 = (pfnSymGetLineFromAddr64)0; D2_STATIC_GUARD(pSymGetLineFromAddr64, "pSymGetLineFromAddr64");
+pfnSymGetLineFromAddr64 pSymGetLineFromAddr64 = (pfnSymGetLineFromAddr64)0; D2_GLOBAL_GUARD(pSymGetLineFromAddr64, "pSymGetLineFromAddr64");
 static pfnSymFindFileInPath pSymFindFileInPath = (pfnSymFindFileInPath)0; D2_STATIC_GUARD(pSymFindFileInPath, "pSymFindFileInPath");
 _RTL_CRITICAL_SECTION lpCriticalSection_0098a6f0 = {0}; D2_GLOBAL_GUARD(lpCriticalSection_0098a6f0, "lpCriticalSection_0098a6f0");
 char szCustomSymbolSearchPath[32768] = {0}; D2_GLOBAL_GUARD(szCustomSymbolSearchPath, "szCustomSymbolSearchPath");
@@ -1094,125 +1094,6 @@ class CDbgHelpLock {
 };
 
 #if defined(_WIN32)
-// NOTE: Return type changed void→char (1 callers, MEDIUM confidence)
-static bool __stdcall GetModuleInfoForAddress(uintptr_t dwQueryAddr, uintptr_t * pdwModuleBase, char * szModuleName) {
-    bool bVar1;
-    HMODULE hModule;
-    IMAGEHLP_MODULE64 sModuleInfo;
-    pfnSymGetModuleInfo64 pfnSymGetModuleInfo64Cached;
-    *szModuleName = '\0';
-    *pdwModuleBase = 0;
-    CDbgHelpLock tLock;
-    if (hDbgHelpDll || (bVar1 = DEBUG_LoadDbgHelp64Apis() , bVar1)) {
-      BOOL bGotModuleInfo;
-      if (bDebugSymbolsInitialized == '\0') {
-        bVar1 = InitializeDebugSymbols();
-        if (!bVar1) {
-          return false;
-        }
-      }
-
-      pfnSymGetModuleInfo64Cached = pSymGetModuleInfo64;
-      if (pSymGetModuleInfo64) {
-        memset(&sModuleInfo, 0, sizeof(sModuleInfo));
-        sModuleInfo.SizeOfStruct = sizeof(sModuleInfo);
-        bGotModuleInfo = (*pfnSymGetModuleInfo64Cached)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwQueryAddr, 0), &sModuleInfo);
-        if (bGotModuleInfo) {
-          /* LPCSTR lpModuleName for GetModuleHandleA */ hModule = GetModuleHandleA(sModuleInfo.LoadedImageName);
-          if (hModule) {
-            *pdwModuleBase = (uintptr_t)sModuleInfo.BaseOfImage;
-          }
-
-          strncpy_s(szModuleName, 0x100, sModuleInfo.ImageName, -1);
-          bVar1 = true;
-          return bVar1;
-        }
-      }
-    }
-    bVar1 = false;
-    return bVar1;
-}
-#endif
-
-#if defined(_WIN32)
-static bool __stdcall GetSymbolNameForAddress(DWORD_PTR dwQueryAddr, char * szSymbolName, uint32_t * pdwSymDisplacement) {
-    bool bVar1;
-    uint32_t adwDisplacement[2];
-    IMAGEHLP_MODULE64 moduleInfo;
-    D2ImagehlpSymbol64BufStrc sSymbol;
-    *szSymbolName = '\0';
-    *pdwSymDisplacement = 0;
-    CDbgHelpLock tLock;
-    if (hDbgHelpDll || (bVar1 = DEBUG_LoadDbgHelp64Apis() , bVar1)) {
-      BOOL bApiOk;
-      if (bDebugSymbolsInitialized == '\0') {
-        bVar1 = InitializeDebugSymbols();
-        if (!bVar1) {
-          return false;
-        }
-      }
-      if (pSymGetSymFromAddr64) {
-        memset(&sSymbol, 0, sizeof(sSymbol));
-        sSymbol.SizeOfStruct = 0x20;
-        sSymbol.MaxNameLength = 0x400;
-        adwDisplacement[0] = 0;
-        adwDisplacement[1] = 0;
-        sSymbol.Address = dwQueryAddr;
-        bApiOk = (*pSymGetSymFromAddr64)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwQueryAddr, 0), adwDisplacement, &sSymbol);
-        if (bApiOk && pSymGetModuleInfo64) {
-          memset(&moduleInfo, 0, sizeof(moduleInfo));
-          moduleInfo.SizeOfStruct = sizeof(moduleInfo);
-          bApiOk = (*pSymGetModuleInfo64)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwQueryAddr, 0), &moduleInfo);
-          if (bApiOk && moduleInfo.SymType && moduleInfo.SymType != 4 && moduleInfo.SymType != 5) {
-            strncpy_s(szSymbolName, 0x200, sSymbol.Name, -1);
-            *pdwSymDisplacement = adwDisplacement[0];
-            bVar1 = true;
-            return bVar1;
-          }
-        }
-      }
-    }
-    bVar1 = false;
-    return bVar1;
-}
-#endif
-
-#if defined(_WIN32)
-static bool __stdcall GetSourceLineForAddress(uintptr_t dwQueryAddr, char * szFileName, uint32_t * pdwLineNumber) {
-    DWORD dwDisplacement;
-    bool bVar1;
-    *szFileName = '\0';
-    *pdwLineNumber = 0;
-    CDbgHelpLock tLock;
-    if (!hDbgHelpDll) {
-      bVar1 = DEBUG_LoadDbgHelp64Apis();
-      if (!bVar1) {
-        return false;
-      }
-    }
-    if (bDebugSymbolsInitialized == '\0') {
-      bVar1 = InitializeDebugSymbols();
-      if (!bVar1) {
-        return false;
-      }
-    }
-    if (pSymGetLineFromAddr64) {
-      BOOL bGotLine;
-      IMAGEHLP_LINE64 sLineInfo;
-      memset(&sLineInfo, 0, sizeof(sLineInfo));
-      sLineInfo.SizeOfStruct = sizeof(sLineInfo);
-      bGotLine = (*pSymGetLineFromAddr64)(ghCurrentProcessHandle, FOG_DBGHELP_ADDR64(dwQueryAddr, 0), &dwDisplacement, &sLineInfo);
-      if (bGotLine) {
-        strncpy_s(szFileName, 0x100, sLineInfo.FileName, -1);
-        *pdwLineNumber = sLineInfo.LineNumber;
-        return true;
-      }
-    }
-    return false;
-}
-#endif
-
-#if defined(_WIN32)
 bool __stdcall EnumerateLoadedModules(void * pfnModuleCallback, void * pUserContext) {
     CDbgHelpLock tLock;
     if (!hDbgHelpDll && !DEBUG_LoadDbgHelp64Apis()) {
@@ -1546,35 +1427,6 @@ int CompareUintDescending(LPCVOID pLeft, LPCVOID pRight) {
 }
 
 
-void __fastcall FormatAddressDebugString(D2CrashFrameStrc * pAddrInfo, D2FogAddressInfoStrc * pSymInfo, char * szOutput) {
-    int nWritten;
-    char szParamDetail[80];
-    *szOutput = '\0';
-    szParamDetail[0] = '\0';
-    if (pAddrInfo->b10 != '\0') {
-      __snprintf_s(szParamDetail, 0x50, -1, " (%p,%p,%p,%p)", (void*)pAddrInfo->a14[0], (void*)pAddrInfo->a14[1], (void*)pAddrInfo->a14[2], (void*)pAddrInfo->a14[3]);
-    }
-    if (pSymInfo->szSymbol[0] == '\0') {
-      __snprintf_s(szOutput, 0x400, -1, "DBG-ADDR<%p>(\"%s\")%s", (void*)pAddrInfo->dwReturnAddr, pSymInfo->szModule, szParamDetail);
-      return;
-    }
-
-    int nOffset = __snprintf_s(szOutput, 0x400, -1, "%p %s", (void*)pAddrInfo->dwReturnAddr, pSymInfo->szModule);
-    if (0x15 - nOffset > 0) {
-      nWritten = __snprintf_s(szOutput + nOffset, 0x400 - nOffset, -1, "%*s", 0x15 - nOffset, " ");
-      nOffset += nWritten;
-    }
-    if (pSymInfo->szSymbol[0] != '\0' || pSymInfo->dwSymbolDisplacement > 0) {
-      nWritten = __snprintf_s(szOutput + nOffset, 0x400 - nOffset, -1, " %s+%llu", pSymInfo->szSymbol, (unsigned long long)pSymInfo->dwSymbolDisplacement); // codegen-chosen: a 64-bit argument, which reserves the original's 8-byte-aligned frame
-      nOffset += nWritten;
-    }
-
-    nOffset += __snprintf_s(szOutput + nOffset, 0x400 - nOffset, -1, "%s", szParamDetail);
-    if (pSymInfo->szSourceFile[0] != '\0' || pSymInfo->nSourceLine > 0) {
-      __snprintf_s(szOutput + nOffset, 0x400 - nOffset, -1, " (%s,%u)", pSymInfo->szSourceFile, pSymInfo->nSourceLine);
-    }
-}
-
 
 }} // namespace Fog::Debug
 
@@ -1618,69 +1470,6 @@ void __fastcall CRASH_DumpThreadContext(DWORD dwThreadId, void * pContext, fnCra
     }
 
     CRASH_FormatStackTrace(dwThreadId, aFrames, nFrameCount, pOutputCallback, pReport, bIncludeThreadName, bIncludeStackInfo);
-}
-#endif
-
-#if defined(_WIN32)
-// Format stack trace for crash dump. Captures thread context if bIncludeThreadName set, iterates frames and calls callback for each formatted address line. If bIncludeStackInfo set, includes stack space usage info.
-void __fastcall CRASH_FormatStackTrace(DWORD dwThreadId, D2CrashFrameStrc * aFrameAddrs, int32_t nNumFrames, fnCrashOutputLine pOutputCallback, ::Report * pReport, char bIncludeThreadName, char bIncludeStackInfo) {
-    // Frame slots -2012..-16 are ONE object: &dwStackBytesUsed is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t dwStackBytesUsed;
-      D2FogAddressInfoStrc sAddressInfo;
-      char szThreadName[128];
-      char szLineBuffer[1024];
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 1996, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int nWritten;
-    int nChunkLen;
-    uint32_t nLineLen;
-    LPCVOID pThreadStackBase;
-    LPCVOID pThreadEsp;
-    if (bIncludeStackInfo != '\0') {
-      char cTmp;
-      if (_3rdparty::crashy::dwCurrentThreadId == dwThreadId) {
-        strncpy_s(__frame0.szThreadName, 0x80, "Main Thread", -1);
-      } else {
-        __frame0.szThreadName[0] = '\0';
-      }
-
-      cTmp = _3rdparty::crashy::SYSTEM_CaptureThreadContext((int*)&__frame0.dwStackBytesUsed, dwThreadId, &pThreadStackBase, &pThreadEsp);
-      nWritten = __snprintf_s(__frame0.szLineBuffer, 0x400, -1, "Thread 0x%08x", dwThreadId);
-      if (__frame0.szThreadName[0] != '\0') {
-        nChunkLen = __snprintf_s(__frame0.szLineBuffer + nWritten, 0x400 - nWritten, -1, " \"%s\"", __frame0.szThreadName);
-        nWritten += nChunkLen;
-      }
-      if (cTmp != '\0') {
-        nChunkLen = __snprintf_s(__frame0.szLineBuffer + nWritten, 0x400 - nWritten, -1, " [Stack Base: 0x%p Used Space: %llu/%llu bytes]", pThreadStackBase, FOG_PRINTF_U64((intptr_t)pThreadStackBase - (intptr_t)pThreadEsp), FOG_PRINTF_U64(__frame0.dwStackBytesUsed));
-        nWritten += nChunkLen;
-      }
-
-      __snprintf_s(__frame0.szLineBuffer + nWritten, 0x400 - nWritten, -1, "\n");
-      (*pOutputCallback)(pReport, __frame0.szLineBuffer);
-    }
-
-    for (; (uint32_t)nNumFrames > 0; nNumFrames--) {
-      Engine::Application::DEBUG_FormatAddressInfo(aFrameAddrs->dwReturnAddr, &__frame0.sAddressInfo);
-      if (bIncludeThreadName == '\0') {
-        __frame0.sAddressInfo.szSymbol[0] = '\0';
-      }
-
-      FormatAddressDebugString(aFrameAddrs, &__frame0.sAddressInfo, __frame0.szLineBuffer);
-      nLineLen = (int)strlen(__frame0.szLineBuffer);
-      if (nLineLen >= 0x3ff) {
-        __frame0.szLineBuffer[0x3fe] = '\n';
-        __frame0.szLineBuffer[0x3ff] = '\0';
-      } else {
-        __frame0.szLineBuffer[nLineLen] = '\n';
-        __frame0.szLineBuffer[nLineLen + 1] = '\0';
-      }
-
-      (*pOutputCallback)(pReport, __frame0.szLineBuffer);
-      aFrameAddrs++;
-    }
 }
 #endif
 }} // namespace Fog::Debug
@@ -2856,74 +2645,6 @@ static int __stdcall DEBUG_UnwindStackFrames(CONTEXT * pContext, DWORD dwThreadI
 }
 #endif
 
-#if defined(_WIN32)
-bool __stdcall DEBUG_FormatAddressInfo(uintptr_t nAddress, D2FogAddressInfoStrc * pOutput) {
-    char* pSep;
-    char* pBasename;
-    char szModulePath[260];
-    pOutput->dwSymbolDisplacement = 0;
-    char* pSrcFileField = pOutput->szSourceFile;
-    *pSrcFileField = '\0';
-    uint32_t* pLineField = &pOutput->nSourceLine;
-    *pLineField = 0;
-    pOutput->szSymbol[0] = '\0';
-    pOutput->szModule[0] = '\0';
-    uintptr_t nModuleDisp = 0;
-    bool bGotModule = Debug::GetModuleInfoForAddress(nAddress, &nModuleDisp, szModulePath);
-    if (bGotModule) {
-      pSep = strrchr(szModulePath, 0x2f);
-      pBasename = 0;
-      if ((uintptr_t)pSep > 0) {
-        pBasename = pSep;
-      }
-
-      pSep = strrchr(szModulePath, 0x5c);
-      if (pSep && pSep > pBasename) {
-        pBasename = pSep;
-      }
-
-      pSep = strrchr(szModulePath, 0x3a);
-      if (pSep && pSep > pBasename) {
-        pBasename = pSep;
-      }
-
-      pSep = pBasename + 1;
-      if (!pBasename) {
-        pSep = szModulePath;
-      }
-
-      strncpy_s(pOutput->szModule, sizeof(pOutput->szModule), pSep, -1);
-    } else {
-      pOutput->szModule[0] = '\0';
-    }
-
-    Debug::GetSymbolNameForAddress(nAddress, pOutput->szSymbol, &pOutput->dwSymbolDisplacement);
-    Debug::GetSourceLineForAddress(nAddress, szModulePath, pLineField);
-    pSep = strrchr(szModulePath, 0x2f);
-    pBasename = 0;
-    if ((uintptr_t)pSep > 0) {
-      pBasename = pSep;
-    }
-
-    pSep = strrchr(szModulePath, 0x5c);
-    if (pSep && pSep > pBasename) {
-      pBasename = pSep;
-    }
-
-    pSep = strrchr(szModulePath, 0x3a);
-    if (pSep && pSep > pBasename) {
-      pBasename = pSep;
-    }
-
-    pSep = pBasename + 1;
-    if (!pBasename) {
-      pSep = szModulePath;
-    }
-
-    strncpy_s(pSrcFileField, sizeof(pOutput->szSourceFile), pSep, -1);
-    return true;
-}
-#endif
 }}} // namespace Fog::Engine::Application
 
 namespace Fog { namespace _3rdparty { namespace crashy {
