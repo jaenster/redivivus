@@ -101,6 +101,12 @@ LONG CRegKey::SetDWORDValue(LPCSTR pszValueName, DWORD dwValue) {
     return RegSetValueExA(m_hKey, pszValueName, 0, REG_DWORD, (const BYTE*)&dwValue, sizeof(DWORD));
 }
 
+LONG CRegKey::SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType) {
+    if (pszValue == NULL) {
+      AtlThrow(E_FAIL);
+    }
+    return RegSetValueExA(m_hKey, pszValueName, 0, dwType, (const BYTE*)pszValue, (lstrlenA(pszValue) + 1) * sizeof(char));
+}
 } // namespace ATL
 
 static void * keep_006b1a20 = (0 ? (ATL::CAtlException(*(HRESULT *)0), (void *)0) : (void *)0);
