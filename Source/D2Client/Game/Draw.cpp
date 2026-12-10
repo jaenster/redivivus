@@ -348,6 +348,17 @@ static int32_t * __stdcall DRAW_GetIntensityTableForMode(int * pnTableMode, int3
 
 static void * keep_004dedb0 = (0 ? (DRAW_GetIntensityTableForMode(*(int * *)0, *(int32_t *)0, *(int * *)0), (void *)0) : (void *)0);
 
+// codegen-chosen: a forced-inline twin of DRAW_GetIntensityTableForMode, which the original expands
+// into WALL2_DrawUnderFloorTiles alone
+static __forceinline int32_t * DRAW_GetIntensityTableForModeInline(int * pnTableMode, int32_t bPerspective, int * pnIntensityMode) {
+    *pnTableMode = gnIntensityTableModes[*pnIntensityMode];
+    if (bPerspective) {
+      return aIntensityTable_Mode1 + *pnIntensityMode * 0xc;
+    }
+
+    return aIntensityTable_Mode0 + *pnIntensityMode * 0xc;
+}
+
 // Client-side render pass: iterates the under-floor wall-tile node list in a Wall2 cell, expires fade transitions whose timer has elapsed, then draws each visible tile (flag mask 0x1c000 set, 0x408 clear) via D2GFX_DrawWallTile or D2GFX_DrawTransWallTile depending on alpha. Samples DRAW_CoordIsInCoord for per-light RGBA values and fills a local D2GfxLightStrc array. Accounts for perspective vs. isometric screen-coordinate calculation.
 static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wall2CellStrc * pWall2Cell) {
     if (!pWall2Cell->pUnderFloorList) {
@@ -370,23 +381,18 @@ static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wa
         continue;
       }
 
-      const int nDirection = pTileData->pTileLibraryEntry->nDirection;
-      const uint32_t nLightCount = gnIntensityTableModes[nDirection];
-      int32_t* pOffsets;
-      if (pTileData->nTransitionFlags & 1) {
-        pOffsets = &aIntensityTable_Mode1[nDirection * 12];
-      } else {
-        pOffsets = &aIntensityTable_Mode0[nDirection * 12];
-      }
-      D2GfxLightStrc aLights[8];
-      for (uint32_t i = 0; i < nLightCount; i++) {
+      int nLightCount;
+      int32_t* pOffsets = DRAW_GetIntensityTableForModeInline(&nLightCount, pTileData->nTransitionFlags & 1, &pTileData->pTileLibraryEntry->nDirection);
+      // codegen-chosen: the lights as one struct of eight colour words
+      struct { uint32_t aColor[8]; } tLights;
+      for (uint32_t i = 0; i < (uint32_t)nLightCount; i++) {
         uint8_t nIntensity;
         uint8_t nRed;
         uint8_t nGreen;
         uint8_t nBlue;
         View::DRAW_CoordIsInCoord(pEntry->nX + 8 * pOffsets[i * 2], pEntry->nY + 8 * pOffsets[i * 2 + 1], &nIntensity, &nRed, &nGreen, &nBlue);
         nIntensity = nIntensity > 0 ? nIntensity : 0;
-        aLights[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
+        tLights.aColor[i] = (nBlue << 24) | (nGreen << 16) | (nRed << 8) | nIntensity;
       }
 
       const uint8_t nAlpha = pTileData->nCurrentAlpha;
@@ -401,9 +407,9 @@ static void __stdcall WALL2_DrawUnderFloorTiles(D2GameViewStrc * pViewData, D2Wa
       }
       BOOL bDrawn;
       if (nAlpha != 0xff) {
-        bDrawn = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType, nAlpha);
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawTransWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType, nAlpha);
       } else {
-        bDrawn = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, aLights, nBorderType);
+        bDrawn = D2gfx::D2GFX::D2GFX_DrawWallTile(pTileData->pTileLibraryEntry, nScreenX, nScreenY, (D2GfxLightStrc*)&tLights, nBorderType);
       }
       if (bDrawn) {
         pTileData->nFlags |= 0x20000;
