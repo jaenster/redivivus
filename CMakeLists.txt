@@ -92,7 +92,7 @@ option(REDIVIVUS_LAUNCHER
 set(REDIVIVUS_LAUNCHER_ICON "" CACHE FILEPATH
     "An .ico file to give the rebuilt Diablo II.exe as icon group 101 (the original's icon is not in the tree). Empty: no icon.")
 option(REDIVIVUS_TOOLS
-    "Also build Blizzard's MPQ tools (tools/MoPaq: the Mopaq-API library, mopaq, modump, mocheck, moextract, mounpaq, mpqcmp, mpqcrc) Signature (tools/Signature) and the Diablo II installer INSTALL.EXE and uninstaller DIIUnin.exe (tools/DiabInst), linked against the tree's own 1.14d Storm. Nothing of the game build changes either way." OFF)
+    "Also build Blizzard's MPQ tools (tools/MoPaq: the Mopaq-API library, mopaq, modump, mocheck, moextract, mounpaq, mpqcmp, mpqcrc) Signature (tools/Signature) and the Diablo II installer INSTALL.EXE and uninstaller DIIUnin.exe (tools/DiabInst), linked against the tree's own 1.14d Storm, and compile the classic Mac OS installer (tools/StarInstaller, object files only). Nothing of the game build changes either way." OFF)
 if(REDIVIVUS_MODS AND D2_ARCH_X64)
     message(FATAL_ERROR "REDIVIVUS_MODS is 32-bit only: a 64-bit build with mods has never "
         "been verified. Configure it with cmake/mingw-i686.cmake, or turn REDIVIVUS_MODS off.")
@@ -852,10 +852,11 @@ if(REDIVIVUS_SERVER)
     endif()
 endif()
 
-# The MPQ tools, Signature, the installer and the uninstaller (REDIVIVUS_TOOLS). Their own targets only; the game's are
-# untouched.
+# The MPQ tools, Signature, the installer and the uninstaller, and the Mac installer's objects (REDIVIVUS_TOOLS).
+# Their own targets only; the game's are untouched.
 if(REDIVIVUS_TOOLS)
     add_subdirectory(tools/MoPaq)
     add_subdirectory(tools/Signature)
     add_subdirectory(tools/DiabInst)
+    add_subdirectory(tools/StarInstaller)
 endif()
