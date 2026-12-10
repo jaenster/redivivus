@@ -6971,104 +6971,106 @@ void __stdcall INV_ShowTransmogrifyTooltip() {
 
 // 1.14d mac: 000b0cac
 void __stdcall LoadItemDesc(D2UnitStrc * pUnit, int32_t bUsePlayer) {
+    // One index for every buffer-clearing loop below. codegen-chosen: shared loop index
+    int i;
     uint16_t wszWorkBuf[1024];
-    for (int i = 0; i < 1024; i++) {
+    for (i = 0; i < 1024; i++) {
       wszWorkBuf[i] = L'\0';
     }
 
     uint16_t szItemDescription[1024];
-    for (int i = 0; i < 1024; i++) {
+    for (i = 0; i < 1024; i++) {
       szItemDescription[i] = L'\0';
     }
 
     uint16_t wszSocketFiller[512];
-    for (int i = 0; i < 512; i++) {
+    for (i = 0; i < 512; i++) {
       wszSocketFiller[i] = L'\0';
     }
 
     uint16_t wszCharmDesc[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszCharmDesc[i] = L'\0';
     }
 
     uint16_t wszRunewordName[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszRunewordName[i] = L'\0';
     }
 
     uint16_t wszDurability[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszDurability[i] = L'\0';
     }
 
     uint16_t wszStackCount[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszStackCount[i] = L'\0';
     }
 
     uint16_t wszReqStr[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszReqStr[i] = L'\0';
     }
 
     uint16_t wszReqDex[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszReqDex[i] = L'\0';
     }
 
     uint16_t wszWeaponDamage[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszWeaponDamage[i] = L'\0';
     }
 
     uint16_t wszBlockChance[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszBlockChance[i] = L'\0';
     }
 
     uint16_t wszDefenseRange[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszDefenseRange[i] = L'\0';
     }
 
     uint16_t wszArmorClass[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszArmorClass[i] = L'\0';
     }
 
     uint16_t wszUnidentified[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszUnidentified[i] = L'\0';
     }
 
     uint16_t wszClassReq[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszClassReq[i] = L'\0';
     }
 
     uint16_t wszEtherealSock[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszEtherealSock[i] = L'\0';
     }
 
     uint16_t wszStatCost[256];
-    for (int i = 0; i < 256; i++) {
+    for (i = 0; i < 256; i++) {
       wszStatCost[i] = L'\0';
     }
 
     uint16_t wszAttackSpeed[1024];
-    for (int i = 0; i < 1024; i++) {
+    for (i = 0; i < 1024; i++) {
       wszAttackSpeed[i] = L'\0';
     }
 
     int nTooltipArg = 0;
     uint16_t szItemName[1024];
-    for (int i = 0; i < 1024; i++) {
+    for (i = 0; i < 1024; i++) {
       szItemName[i] = L'\0';
     }
 
     uint16_t wszStatBuffs[4096];
-    for (int i = 0; i < 4096; i++) {
+    for (i = 0; i < 4096; i++) {
       wszStatBuffs[i] = L'\0';
     }
 
