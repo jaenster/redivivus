@@ -99,25 +99,36 @@ template<> ::SGAMEDATA * TSExplicitList<SGAMEDATA, -572662307>::DeleteNode(::SGA
 }
 
 // Register arguments: only this (ECX, the hash table); EDX is first written at 0052e653 from [ECX+0x1c] (1.14d asm).
-template<> __attribute__((noinline)) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey) {
-    ::SGAMEDATA* pBucketHead = (::SGAMEDATA*)this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_terminator.m_next;
-    ::SGAMEDATA* pGame = (intptr_t)pBucketHead <= 0 ? nullptr : pBucketHead;
-    while (true) {
-      if ((intptr_t)pGame <= 0) {
-        return nullptr;
-      }
-      if (pGame->m_hashval == dwHashVal) {
-        break;
-      }
-
-#if D2_ARCH_X86
-      pGame = *(::SGAMEDATA**)(pGame->szGameName + this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_linkoffset - 0x26);
-#elif D2_ARCH_X64 || D2_ARCH_ARM64
-      pGame = (::SGAMEDATA*)((TSLink<::SGAMEDATA>*)((char*)pGame + this->tSlotListArray.m_data[dwHashVal & this->nSlotMask].m_linkoffset))->m_next;
+#if defined(_MSC_VER)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define SGAMEDATA_HASH_BARRIER() _ReadWriteBarrier()
+#else
+static inline void SGAMEDATA_HashBarrier() { __asm__ __volatile__("" ::: "memory"); }
+#define SGAMEDATA_HASH_BARRIER() SGAMEDATA_HashBarrier()
 #endif
+
+// codegen-chosen: the bucket list's head and raw next as the original inlines them, through a pointer to the list
+static D2_FORCEINLINE ::SGAMEDATA * SGAMEDATA_ListHead(TSExplicitList<SGAMEDATA, -572662307> * pList) {
+    TSLink<::SGAMEDATA>* pTerminator = &pList->m_terminator;
+    return (intptr_t)pTerminator->m_next <= 0 ? nullptr : (::SGAMEDATA*)pTerminator->m_next;
+}
+
+static D2_FORCEINLINE ::SGAMEDATA * SGAMEDATA_ListRawNext(TSExplicitList<SGAMEDATA, -572662307> * pList, ::SGAMEDATA * pNode) {
+    TSLink<::SGAMEDATA>* pLink = pNode ? (TSLink<::SGAMEDATA>*)((char*)pNode + pList->m_linkoffset) : &pList->m_terminator;
+    return (::SGAMEDATA*)pLink->m_next;
+}
+
+template<> __attribute__((noinline)) inline ::SGAMEDATA * TSHashTable<SGAMEDATA, HASHKEY_NONE>::Ptr(uint32_t dwHashVal, HASHKEY_NONE * pKey) {
+    // codegen-chosen: a compiler barrier in the loop test makes each step re-read the bucket, as the original does
+    for (::SGAMEDATA* pGame = SGAMEDATA_ListHead(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask]); SGAMEDATA_HASH_BARRIER(), (intptr_t)pGame > 0;
+         pGame = SGAMEDATA_ListRawNext(&this->tSlotListArray.m_data[dwHashVal & this->nSlotMask], pGame)) {
+      if (pGame->m_hashval == dwHashVal) {
+        return pGame;
+      }
     }
 
-    return pGame;
+    return nullptr;
 }
 
 // Looks up a game by 32-bit token in the hash-map without acquiring locks. Calls QSERVER_HashMapLookup with token as both key and unused parameter. Returns SGAMEDATA pointer if found, otherwise NULL. Caller must hold appropriate critical section.
@@ -146,7 +157,7 @@ template<> __attribute__((noinline)) inline uint32_t TSExportTableSimple<SGAMEDA
 
 template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATALOCK__*, CCritSect, 0>::Lock(uint32_t nHandle, int32_t * pLockedHandle, int32_t bForWriting) {
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&this->tSync.m_critsect);
-    *pLockedHandle = bForWriting != 0 ? 0x1U : 0xffffffff;
+    *pLockedHandle = bForWriting ? 1 : -1;
     ::SGAMEDATA* pGame = this->TSHashTable<::SGAMEDATA, HASHKEY_NONE>::Ptr(nHandle, &this->tKey);
     if (!pGame) {
       if (*pLockedHandle) {
