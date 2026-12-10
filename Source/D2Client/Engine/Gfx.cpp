@@ -2345,7 +2345,8 @@ BOOL __fastcall GFX_IsUnitInsideBounds(D2UnitStrc * pUnit, int32_t nOriginX, int
 BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t nOriginY, uint32_t nUnused, int32_t bCenterAdjust) {
     D2UnitStrc* pOwner;
     D2InventoryStrc* pInventory;
-    if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
+    // codegen-chosen: no null test on pUnit; it is read unconditionally below
+    if (FlagBit_D2UnitStrc_eUnitFlagsEx_3(pUnit) && D2Common::DATATBLS::ItemStats::ITEMSTATS_CheckUnitHasStateFlagIndex(pUnit, 0x25) && (pOwner = UNIT::CUnit::MISSILE_GetOwnerUnit(pUnit)) != nullptr) {
       pInventory = pOwner->pInventory;
     } else {
       pInventory = pUnit->pInventory;
@@ -2372,12 +2373,15 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
       exit(-1);
     }
 
+    // codegen-chosen: the screen size read into locals ahead of the bounds tests
+    const int nScreenWidth = UI::ui::ScreenSizeX;
+    const int nScreenHeight = UI::Inv::ScreenSizeY;
     int nLeftX = pCofHeader->nXMin + nOriginX;
     if (bCenterAdjust) {
       nLeftX -= (pCofHeader->nYMax - pCofHeader->nYMin) / 2;
     }
 
-    if (nLeftX >= UI::ui::ScreenSizeX - 1) {
+    if (nLeftX >= nScreenWidth - 1) {
       return 0;
     }
 
@@ -2389,7 +2393,7 @@ BOOL __fastcall GFX_IsUnitOnScreen(D2UnitStrc * pUnit, int32_t nOriginX, int32_t
       return 0;
     }
 
-    return pCofHeader->nYMin + nOriginY < UI::Inv::ScreenSizeY - 1;
+    return pCofHeader->nYMin + nOriginY < nScreenHeight - 1;
 }
 
 // Registers: nAct (ECX) is passed by the caller but not read.
