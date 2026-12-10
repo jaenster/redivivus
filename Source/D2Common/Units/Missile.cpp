@@ -14,6 +14,7 @@
 #include "Source/D2Common/Units/Units.inline.h"
 #include "Source/D2Common/Units/Units.twin.inline.h"
 #include "Source/D2Headers/D2UnitAccess.h"
+#include "Source/D2Headers/D2Arch.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
@@ -1064,7 +1065,16 @@ int32_t __stdcall MISSILE_EvalMissileCalc(D2UnitStrc * pMissile, D2UnitStrc * pO
 }; D2_STATIC_GUARD(gaMissileCalcMethods, "D2Common::Units::Missile::MISSILE_EvalMissileCalc::gaMissileCalcMethods");
     static int32_t gnMissileCalcMethodCount = 0x4; D2_STATIC_GUARD(gnMissileCalcMethodCount, "D2Common::Units::Missile::MISSILE_EvalMissileCalc::gnMissileCalcMethodCount");
 
+#if D2_ARCH_X64 || D2_ARCH_ARM64
+    // rand() in a missile calc (GetRandomNumberInRange) takes its seed 0x20 bytes into the context.
+    // The 32-bit context is the 0x10 bytes below the frame pointer, so the original draws from, and
+    // steps, its own nCalcExpression and nMissileId arguments. Here they are the context's seed.
+    D2MissileRandCalcStrc sCalcCtx;
+    sCalcCtx.pSeed.nSeedLow = nCalcExpression;
+    sCalcCtx.pSeed.nSeedHigh = nMissileId;
+#else
     D2MissileCalcContextStrc sCalcCtx;
+#endif
     if (pMissile) {
       if (GetTypeInline(pMissile) != UNIT_MISSILE) {
         return 0;
