@@ -11642,7 +11642,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00605e60	00605ef2	D2CMP::Draw::DRAW_BuildBrightenTable	Source/D2CMP/Draw	sourcemap	55	55	0	1.000	MATCH		146	0
 00605f00	00606887	D2CMP::Draw::DRAW_BuildHSLTransformTables	Source/D2CMP/Draw	sourcemap	749	749	0	1.000	MATCH	29 refs unverified	2392	0
 00606890	0060692d	D2CMP::Draw::DRAW_BuildBrightenLightnessTable	Source/D2CMP/Draw	sourcemap	48	48	0	1.000	MATCH	1 refs unverified	144	0
-00606930	006069ec	D2CMP::Draw::DRAW_BuildAllPaletteTables	Source/D2CMP/Draw	sourcemap	61	61	12	0.967	INSN_COUNT_MATCH	2 refs unverified	182	0
+00606930	006069ec	D2CMP::Draw::DRAW_BuildAllPaletteTables	Source/D2CMP/Draw	sourcemap	61	61	0	0.984	MATCH	3 refs unverified	188	0
 006069f0	00606a09	D2CMP::Draw::DRAW_BuildPaletteTablesWrapper	Source/D2CMP/Draw	sourcemap	9	9	0	1.000	MATCH		25	0
 00606a10	00606aff	D2CMP::SRC::FastCmp::FASTCMP_CompressToRLE	Source/D2CMP/Src/FastCmp	sourcemap	89	89	0	1.000	MATCH		237	0
 00606b00	00606b42	D2CMP::SRC::FastCmp::FASTCMP_RemapFramePaletteIndices	Source/D2CMP/Src/FastCmp	sourcemap	28	28	0	1.000	MATCH		66	0
