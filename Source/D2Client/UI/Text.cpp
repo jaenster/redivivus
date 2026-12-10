@@ -2431,6 +2431,13 @@ D2_INLINE int __fastcall Unreferenced_0049d590(int nValue) {
     return 0x70 - ((uint32_t)nValue >> 10);
 }
 
+// codegen-chosen: a forced-inline draw taking the crop as arguments, which the original computes ahead of the visibility test
+static D2_FORCEINLINE void TEXT_DrawCroppedScrollLine(D2TextLineStrc * pLine, int nY, int nColor, int nCropStart, int nCropHeight) {
+    if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
+      D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, nColor, nCropStart, nCropHeight);
+    }
+}
+
 static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
     // Static local variables (originally global data)
     static uint32_t gnTextScrollBoxLineHeight; D2_STATIC_GUARD_BSS(gnTextScrollBoxLineHeight, "D2Client::UI::Text::TEXT_DrawScrollingTextBox::gnTextScrollBoxLineHeight");
@@ -2446,8 +2453,8 @@ static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
       pTextBox->dwUnused1A = dwNow;
       pTextBox->dwUnused1E = dwNow;
     } else {
-      uint32_t nExtra = 0;
       uint32_t nElapsed = (dwNow - pTextBox->dwUnused1E) >> 2;
+      uint32_t nExtra = 0;
       if (pTextBox->dwUnused1A == dwNow) {
         if (!pTextBox->dwUnused22) {
           pTextBox->wUnused2A++;
@@ -2518,9 +2525,7 @@ static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
         if (pPrevLine) {
           int nY = Unreferenced_0049d590(nFirstPos) - 0x12;
           int nHeight = nY < 0x12 ? nY : 0x12;
-          if (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible) {
-            D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pPrevLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY, 3, 0, nHeight);
-          }
+          TEXT_DrawCroppedScrollLine(pPrevLine, nY, 3, 0, nHeight);
         }
       }
 
@@ -2530,8 +2535,10 @@ static BOOL TEXT_DrawScrollingTextBox(D2TextBoxStrc * pTextBox) {
           int nY = Unreferenced_0049d590(nLastPos + 0x400);
           int nCropStart = nY - 0x5e;
           int nFontHeight = D2Win::Src::D2WinFont::D2WINFONT_GetCurrentFontHeight();
-          if (nCropStart < nFontHeight && (gTextState.nTextDisplayMode || gTextState.bTextScrollBoxVisible)) {
-            D2Win::Src::D2WinFont::D2WINFONT_DrawVerticalCroppedText(pNextLine->wszLine, gnTextBoxExclusionX + 0x10, gnScrollingTextBoxTopY + nY + 0x13, 0, nCropStart, nFontHeight - nCropStart);
+          if (nCropStart < nFontHeight) {
+            const int nCropFirst = nCropStart;
+            nCropStart = nFontHeight - nCropStart;
+            TEXT_DrawCroppedScrollLine(pNextLine, nY + 0x13, 0, nCropFirst, nCropStart);
           }
         }
       }
