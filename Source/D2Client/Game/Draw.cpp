@@ -515,11 +515,12 @@ void __fastcall dWallPass(D2GameViewStrc * pGameView) {
     D2Wall2DrawEntryStrc* pUnitNode;
     int nGridCount = pGameView->sWall2.nWall2GridDim;
     nGridCount *= nGridCount;
+    // codegen-chosen: the cell array read before the empty-grid test
+    D2Wall2CellStrc* pWall2Entry = pGameView->sWall2.pWall2;
     if (!nGridCount) {
       return;
     }
 
-    D2Wall2CellStrc* pWall2Entry = pGameView->sWall2.pWall2;
     do {
       nGridCount--;
       if (pWall2Entry->pWallList) {
