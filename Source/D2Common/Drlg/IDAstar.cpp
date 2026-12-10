@@ -227,6 +227,12 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AdvancePathNodeChain(D2DrlgA
     return pNode;
 }
 
+// codegen-chosen: the bounds test takes the coordinate by value; reading it once as a dword
+// sets the register choice that keeps the two direction arms' tails apart, as the original has them
+static D2_FORCEINLINE int DRLGPATH_IsOutsideSearchArea(const D2DrlgAStarContextStrc * pAStarCtx, D2PathPointStrc tCoord) {
+    return tCoord.nX < pAStarCtx->nMinX || tCoord.nX > pAStarCtx->nMaxX || tCoord.nY < pAStarCtx->nMinY || tCoord.nY > pAStarCtx->nMaxY;
+}
+
 // A*/IDA* pathfinding expansion step over the DRLG room path grid. Walks the open chain from the current node toward the target coords; for each node it tests the 8 directional neighbors, skips out-of-bounds and collision-blocked cells (Collision::CheckCollision_BlockPlayer_Type with the unit width and collision pattern), computes G (2 straight / 3 diagonal), Manhattan-style H and F costs, and links/allocates child nodes (capacity 0x384) from the path memory pool, deriving each child's facing direction (DRLGPATH_GetPathDirectionPacked with optional seeded RNG). Returns a pointer to the reached/best node's nFCost field, or NULL if no path (target unreached, cost over nMaxCost, pool exhausted, or >10000 iterations). Uses ppPathMemory (EDI) as both the node arena and the path-state header.
 static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMaxCost, D2PathTypeArg * pPathTypeArg, D2DrlgAStarContextStrc * pAStarCtx) {
     D2DrlgRoomAStarNodeStrc* pCurNode = pAStarCtx->pOpenListHead;
@@ -238,8 +244,7 @@ static D2DrlgRoomAStarNodeStrc * __stdcall DRLGPATH_AStarExpandNode(int32_t nMax
         return nullptr;
       }
 
-      const D2PathPointStrc tCoord = pCurNode->tCoord;
-      if (tCoord.nX < pAStarCtx->nMinX || tCoord.nX > pAStarCtx->nMaxX || tCoord.nY < pAStarCtx->nMinY || tCoord.nY > pAStarCtx->nMaxY) {
+      if (DRLGPATH_IsOutsideSearchArea(pAStarCtx, pCurNode->tCoord)) {
         break;
       }
 
