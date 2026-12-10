@@ -3041,191 +3041,97 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
 // @renamed-from SBIG_ModSquare (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .Square__FR9BigBufferRC9BigBufferR8BigStack @1009c000 -- 3 args; like .Square it calls no other bignum routine. Called by .PowMod where 1.14d PowMod calls this. Was SBIG_ModSquare.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
+// The used count of a BigBuffer held in a one-field struct, so it is copied before the offset is read.
+struct SBigCountCopy {
+    uint32_t nCount;
+};
+
+// BigBuffer::IsUsed reading the count through its struct copy.
+// codegen-chosen: the count copied into a one-field struct first
+static D2_FORCEINLINE BOOL SBigIsUsedCopied(BigBuffer * pBig, uint32_t nIndex) {
+    const SBigCountCopy tCount = *(const SBigCountCopy*)&pBig->nCount;
+    return nIndex + pBig->nStartWord < tCount.nCount;
+}
+
+// BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, through the copied count.
+static D2_FORCEINLINE uint32_t SBigGetCopied(BigBuffer * pBig, uint32_t nIndex) {
+    return SBigIsUsedCopied(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+}
+
+// BigBuffer::SetCount without the shrink test on the count alone: grow when past both the count and the capacity.
+static D2_FORCEINLINE void SBigSetLengthBoth(BigBuffer * pBig, uint32_t nLength) {
+    if (nLength > pBig->nCount && nLength > pBig->nCapacity) {
+      uint32_t nChunk = pBig->nGrowStep;
+      if (!nChunk) {
+        nChunk = ((TSGrowableArray<uint32_t>*)pBig)->CalcChunkSize(nLength);
+      }
+      TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nLength, nChunk));
+    }
+    pBig->nCount = nLength;
+}
+
+// TSGrowableArray<unsigned int>::CalcChunkSize written out where Square expands it.
+static D2_FORCEINLINE uint32_t SBigUiChunkSizeInline(BigBuffer * pBig, uint32_t nCount) {
+    uint32_t nResult = nCount;
+    if (nCount < 0x40) {
+      while (nResult & (nResult - 1)) {
+        nResult &= nResult - 1;
+      }
+      return nResult < 1 ? 1 : nResult;
+    }
+    pBig->nGrowStep = 0x40;
+    return 0x40;
+}
+
+// BigBuffer::operator[] for writing, growing and zero-filling up to the digit, CalcChunkSize expanded.
+// codegen-chosen: forced inline with the chunk size expanded
+static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nIndex) {
+    const uint32_t nPosition = pBig->nStartWord + nIndex;
+    if (nPosition >= pBig->nCount) {
+      const uint32_t nNewCount = nPosition + 1;
+      if (nNewCount > pBig->nCapacity) {
+        const uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : SBigUiChunkSizeInline(pBig, nNewCount);
+        TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nNewCount, nChunk));
+      }
+      SMem::SMemZero(&pBig->pData[pBig->nCount], (nPosition - pBig->nCount + 1) * sizeof(uint32_t));
+      pBig->nCount = nPosition + 1;
+    }
+    return pBig->pData[pBig->nStartWord + nIndex];
+}
+
 void __stdcall BigBuffer_Square(BigBuffer * pnResult, BigBuffer * pnInput, BigStack * pStack) {
-    uint32_t uGrowStep;
-    uint32_t uBitIter;
-    uint32_t nCapacity;
-    uint32_t uBitIter2;
-    int nArenaTop;
-    uint32_t uNewCapacity;
-    uint64_t carry128;
-    uint32_t uNeededCount;
-    uint32_t dwWordB;
-    uint32_t iInner;
-    uint32_t* pAccData;
-    uint32_t uProduct64;
-    BigBuffer* pnAcc = pnResult;
+    BigBuffer* pnAcc;
     if (pnResult == pnInput) {
-      uNewCapacity = pStack->nUsed;
-      pStack->nUsed = uNewCapacity + 1;
-      pnAcc = pStack->aBuffers + uNewCapacity;
+      D2_ASSUME(pStack->nUsed < 16);
+      pnAcc = &pStack->aBuffers[pStack->nUsed++];
+    } else {
+      pnAcc = pnResult;
     }
 
-    uNewCapacity = pnAcc->nStartWord;
-    if (uNewCapacity > pnAcc->nCount && uNewCapacity > pnAcc->nCapacity) {
-      uGrowStep = pnAcc->nGrowStep;
-      if (!uGrowStep) {
-        uGrowStep = ((TSGrowableArray<uint32_t>*)pnAcc)->CalcChunkSize(uNewCapacity);
-      }
-
-      uBitIter = uNewCapacity;
-      if (uNewCapacity % uGrowStep) {
-        uBitIter = uGrowStep - uNewCapacity % uGrowStep + uNewCapacity;
-      }
-
-      dwWordB = uNewCapacity;
-      TSFixedArray_Ui_ReallocData(pnAcc, uBitIter);
-    }
-
-    pnAcc->nCount = uNewCapacity;
-    uint32_t iOuter = 0;
-    if (pnInput->nStartWord < pnInput->nCount) {
-      uint32_t uGrowStep2;
-      carry128 = 0;
-      iInner = 0;
-      while (true) {
-        do {
-          uNewCapacity = iOuter;
-          uGrowStep = pnInput->nStartWord + iInner;
-          if (uGrowStep < pnInput->nCount) {
-            dwWordB = pnInput->pData[uGrowStep];
-          } else {
-            dwWordB = 0;
-          }
-
-          uBitIter = SBIG_BigBuffer_GetWord(pnInput, iOuter);
-          uProduct64 = dwWordB;
-          dwWordB = iInner + uNewCapacity;
-          uNewCapacity = pnAcc->nStartWord + dwWordB;
-          if (uNewCapacity >= pnAcc->nCount) {
-            uGrowStep = uNewCapacity + 1;
-            if (uGrowStep > pnAcc->nCapacity) {
-              uGrowStep2 = pnAcc->nGrowStep;
-              if (!uGrowStep2) {
-                if (uGrowStep < 0x40) {
-                  uGrowStep2 = uGrowStep;
-                  for (uBitIter2 = uNewCapacity & uGrowStep; uBitIter2; uBitIter2 = uBitIter2 - 1 & uBitIter2) {
-                    uGrowStep2 = uBitIter2;
-                  }
-
-                  if (uGrowStep2 < 1) {
-                    uGrowStep2 = 1;
-                  }
-                } else {
-                  pnAcc->nGrowStep = 0x40;
-                  uGrowStep2 = 0x40;
-                }
-              }
-
-              nCapacity = uGrowStep;
-              if (uGrowStep % uGrowStep2) {
-                nCapacity = uGrowStep2 - uGrowStep % uGrowStep2 + uGrowStep;
-              }
-
-              uNeededCount = uGrowStep;
-              TSFixedArray_Ui_ReallocData(pnAcc, nCapacity);
-            }
-
-            SMem::SMemZero(pnAcc->pData + pnAcc->nCount, (uNewCapacity + 1 - pnAcc->nCount) * sizeof(*pnAcc->pData));
-            pnAcc->nCount = uGrowStep;
-          }
-
-          uNewCapacity = pnAcc->pData[pnAcc->nStartWord + dwWordB];
-          if (iInner < iOuter) {
-            carry128 = uBitIter * (uint64_t)uProduct64 + carry128;
-          }
-
-          uNeededCount = pnAcc->nStartWord + dwWordB;
-          if (uNeededCount >= pnAcc->nCount) {
-            uGrowStep = uNeededCount + 1;
-            if (uGrowStep > pnAcc->nCapacity) {
-              uGrowStep2 = pnAcc->nGrowStep;
-              if (!uGrowStep2) {
-                if (uGrowStep < 0x40) {
-                  uGrowStep2 = uGrowStep;
-                  for (uBitIter2 = uNeededCount & uGrowStep; uBitIter2; uBitIter2 = uBitIter2 - 1 & uBitIter2) {
-                    uGrowStep2 = uBitIter2;
-                  }
-
-                  if (uGrowStep2 < 1) {
-                    uGrowStep2 = 1;
-                  }
-                } else {
-                  pnAcc->nGrowStep = 0x40;
-                  uGrowStep2 = 0x40;
-                }
-              }
-
-              uBitIter2 = uGrowStep;
-              if (uGrowStep % uGrowStep2) {
-                uBitIter2 = uGrowStep2 - uGrowStep % uGrowStep2 + uGrowStep;
-              }
-
-              TSFixedArray_Ui_ReallocData(pnAcc, uBitIter2);
-            }
-
-            SMem::SMemZero(pnAcc->pData + pnAcc->nCount, (uNeededCount + 1 - pnAcc->nCount) * sizeof(*pnAcc->pData));
-            pnAcc->nCount = uGrowStep;
-          }
-
-          pAccData = pnAcc->pData;
-          nArenaTop = pnAcc->nStartWord + dwWordB;
-          uBitIter = SBIG_Accumulator_AddWithCarry(uBitIter * (uint64_t)uProduct64 + (uint64_t)uNewCapacity, &carry128);
-          pAccData[nArenaTop] = uBitIter;
-          iInner++;
-        } while (iInner <= iOuter);
-
-        dwWordB = iInner + iOuter;
-        uNewCapacity = pnAcc->nStartWord + dwWordB;
-        if (uNewCapacity >= pnAcc->nCount) {
-          uGrowStep = uNewCapacity + 1;
-          if (uGrowStep > pnAcc->nCapacity) {
-            uGrowStep2 = pnAcc->nGrowStep;
-            if (!uGrowStep2) {
-              if (uGrowStep < 0x40) {
-                uGrowStep2 = uGrowStep;
-                for (uBitIter2 = uNewCapacity & uGrowStep; uBitIter2; uBitIter2 = uBitIter2 - 1 & uBitIter2) {
-                  uGrowStep2 = uBitIter2;
-                }
-
-                if (uGrowStep2 < 1) {
-                  uGrowStep2 = 1;
-                }
-              } else {
-                pnAcc->nGrowStep = 0x40;
-                uGrowStep2 = 0x40;
-              }
-            }
-
-            uBitIter = uGrowStep;
-            if (uGrowStep % uGrowStep2) {
-              uBitIter = uGrowStep2 - uGrowStep % uGrowStep2 + uGrowStep;
-            }
-
-            uNeededCount = uGrowStep;
-            TSFixedArray_Ui_ReallocData(pnAcc, uBitIter);
-          }
-
-          SMem::SMemZero(pnAcc->pData + pnAcc->nCount, (uNewCapacity + 1 - pnAcc->nCount) * sizeof(*pnAcc->pData));
-          pnAcc->nCount = uGrowStep;
+    SBigSetLengthBoth(pnAcc, pnAcc->nStartWord);
+    for (uint32_t i = 0; SBigIsUsedCopied(pnInput, i); i++) {
+      uint64_t nCarry = 0;
+      uint32_t j;
+      for (j = 0; j <= i; j++) {
+        const uint32_t nDigit = SBigGetCopied(pnInput, j);
+        const uint64_t nProduct = (uint64_t)SBIG_BigBuffer_GetWord(pnInput, i) * nDigit;
+        const uint32_t k = i + j;
+        const uint64_t nSum = SBigAtExpanded(pnAcc, i + j) + nProduct;
+        if (j < i) {
+          nCarry += nProduct;
         }
-
-        pnAcc->pData[pnAcc->nStartWord + dwWordB] = (uint32_t)carry128;
-        iOuter++;
-        if (pnInput->nStartWord + iOuter >= pnInput->nCount) {
-          break;
-        }
-
-        carry128 = 0;
-        iInner = 0;
+        SBigAtExpanded(pnAcc, k) = SBIG_Accumulator_AddWithCarry(nSum, &nCarry);
       }
-    }
-    if (pnResult == pnAcc) {
-      return;
+      SBigAtExpanded(pnAcc, j + i) = (uint32_t)nCarry;
     }
 
-    BigBuffer_Assign(pnResult, pnAcc);
-    pStack->nUsed--;
+    if (pnResult != pnAcc) {
+      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, pnAcc->nCount, pnAcc->pData);
+      pnResult->nGrowStep = pnAcc->nGrowStep;
+      pnResult->nStartWord = pnAcc->nStartWord;
+      D2_ASSUME(1 <= pStack->nUsed);
+      pStack->nUsed--;
+    }
 }
 
 // @renamed-from SBIG_FreeAndDestruct (2026-08-28, Storm PowerPC oracle pass 4)
