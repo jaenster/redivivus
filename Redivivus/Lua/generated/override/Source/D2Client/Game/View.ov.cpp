@@ -6,7 +6,6 @@
 #include "Redivivus/Lua/d2_lua_override_gen.h"
 
 namespace D2Client::GAME::View { constexpr auto d2lua_ov_DRAW_CoordIsInCoord = &DRAW_CoordIsInCoord; static int d2lua_ovid_DRAW_CoordIsInCoord = -1; }
-namespace D2Client::GAME::View { constexpr auto d2lua_ov_DrawLight = static_cast<void (__stdcall *)()>(&DrawLight); static int d2lua_ovid_DrawLight = -1; }
 namespace D2Client::GAME::View { constexpr auto d2lua_ov_VIEW_Init = &VIEW_Init; static int d2lua_ovid_VIEW_Init = -1; }
 namespace D2Client::GAME::View { constexpr auto d2lua_ov_VIEW_AllocByteTable = &VIEW_AllocByteTable; static int d2lua_ovid_VIEW_AllocByteTable = -1; }
 namespace D2Client::GAME::View { constexpr auto d2lua_ov_Unreferenced_00475c30 = &Unreferenced_00475c30; static int d2lua_ovid_Unreferenced_00475c30 = -1; }
@@ -40,7 +39,6 @@ namespace D2Client::Sound { constexpr auto d2lua_ov_SOUND_IsDirectSoundAvailable
 namespace D2Client::Sound { constexpr auto d2lua_ov_SOUND_IsEaxAvailable = &SOUND_IsEaxAvailable; static int d2lua_ovid_SOUND_IsEaxAvailable = -1; }
 
 D2LUA_OV_CHECK("D2Client.GAME.View.DRAW_CoordIsInCoord", ::D2Client::GAME::View::d2lua_ov_DRAW_CoordIsInCoord, "vnnpppp");
-D2LUA_OV_CHECK("D2Client.GAME.View.DrawLight", ::D2Client::GAME::View::d2lua_ov_DrawLight, "v");
 D2LUA_OV_CHECK("D2Client.GAME.View.VIEW_Init", ::D2Client::GAME::View::d2lua_ov_VIEW_Init, "v");
 D2LUA_OV_CHECK("D2Client.GAME.View.VIEW_AllocByteTable", ::D2Client::GAME::View::d2lua_ov_VIEW_AllocByteTable, "pnn");
 D2LUA_OV_CHECK("D2Client.GAME.View.Unreferenced_00475c30", ::D2Client::GAME::View::d2lua_ov_Unreferenced_00475c30, "vp");
@@ -75,7 +73,6 @@ D2LUA_OV_CHECK("D2Client.Sound.SOUND_IsEaxAvailable", ::D2Client::Sound::d2lua_o
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::GAME::View::d2lua_ovid_DRAW_CoordIsInCoord, "D2Client.GAME.View.DRAW_CoordIsInCoord", ::D2Client::GAME::View::d2lua_ov_DRAW_CoordIsInCoord, 4, "vnnpppp", "uint8_t|uint8_t|uint8_t|uint8_t"),
-    D2LUA_OV(::D2Client::GAME::View::d2lua_ovid_DrawLight, "D2Client.GAME.View.DrawLight", ::D2Client::GAME::View::d2lua_ov_DrawLight, 4, "v", ""),
     D2LUA_OV(::D2Client::GAME::View::d2lua_ovid_VIEW_Init, "D2Client.GAME.View.VIEW_Init", ::D2Client::GAME::View::d2lua_ov_VIEW_Init, 4, "v", ""),
     D2LUA_OV(::D2Client::GAME::View::d2lua_ovid_VIEW_AllocByteTable, "D2Client.GAME.View.VIEW_AllocByteTable", ::D2Client::GAME::View::d2lua_ov_VIEW_AllocByteTable, 4, "pnn", "uint8_t"),
     D2LUA_OV(::D2Client::GAME::View::d2lua_ovid_Unreferenced_00475c30, "D2Client.GAME.View.Unreferenced_00475c30", ::D2Client::GAME::View::d2lua_ov_Unreferenced_00475c30, 4, "vp", "LPVOID"),

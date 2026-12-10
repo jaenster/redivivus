@@ -35,6 +35,7 @@ namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_LIGHTMAP_GetQuality
 namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_dLightMapUpdate = &dLightMapUpdate; static int d2lua_ovid_dLightMapUpdate = -1; }
 namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_LIGHTMAP_FreeAll = &LIGHTMAP_FreeAll; static int d2lua_ovid_LIGHTMAP_FreeAll = -1; }
 namespace D2Client::Draw::LightMap { constexpr auto d2lua_ov_ACTCALLBACKFN = &ACTCALLBACKFN; static int d2lua_ovid_ACTCALLBACKFN = -1; }
+namespace D2Client::GAME::View { constexpr auto d2lua_ov_DrawLight = static_cast<void (__stdcall *)()>(&DrawLight); static int d2lua_ovid_DrawLight = -1; }
 
 D2LUA_OV_CHECK("D2Client.Draw.LightMap.WEATHER_ApproximateDistanceCustomCC", ::D2Client::Draw::LightMap::d2lua_ov_WEATHER_ApproximateDistanceCustomCC, "nnn");
 D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_GetLightUnit", ::D2Client::Draw::LightMap::d2lua_ov_LIGHTMAP_GetLightUnit, "wp");
@@ -66,6 +67,7 @@ D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_GetQualityLevel", ::D2Client::Dr
 D2LUA_OV_CHECK("D2Client.Draw.LightMap.dLightMapUpdate", ::D2Client::Draw::LightMap::d2lua_ov_dLightMapUpdate, "v");
 D2LUA_OV_CHECK("D2Client.Draw.LightMap.LIGHTMAP_FreeAll", ::D2Client::Draw::LightMap::d2lua_ov_LIGHTMAP_FreeAll, "v");
 D2LUA_OV_CHECK("D2Client.Draw.LightMap.ACTCALLBACKFN", ::D2Client::Draw::LightMap::d2lua_ov_ACTCALLBACKFN, "vp");
+D2LUA_OV_CHECK("D2Client.GAME.View.DrawLight", ::D2Client::GAME::View::d2lua_ov_DrawLight, "v");
 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::Draw::LightMap::d2lua_ovid_WEATHER_ApproximateDistanceCustomCC, "D2Client.Draw.LightMap.WEATHER_ApproximateDistanceCustomCC", ::D2Client::Draw::LightMap::d2lua_ov_WEATHER_ApproximateDistanceCustomCC, 4, "nnn", ""),
@@ -98,6 +100,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::Draw::LightMap::d2lua_ovid_dLightMapUpdate, "D2Client.Draw.LightMap.dLightMapUpdate", ::D2Client::Draw::LightMap::d2lua_ov_dLightMapUpdate, 4, "v", ""),
     D2LUA_OV(::D2Client::Draw::LightMap::d2lua_ovid_LIGHTMAP_FreeAll, "D2Client.Draw.LightMap.LIGHTMAP_FreeAll", ::D2Client::Draw::LightMap::d2lua_ov_LIGHTMAP_FreeAll, 4, "v", ""),
     D2LUA_OV(::D2Client::Draw::LightMap::d2lua_ovid_ACTCALLBACKFN, "D2Client.Draw.LightMap.ACTCALLBACKFN", ::D2Client::Draw::LightMap::d2lua_ov_ACTCALLBACKFN, 4, "vp", "D2RoomStrc"),
+    D2LUA_OV(::D2Client::GAME::View::d2lua_ovid_DrawLight, "D2Client.GAME.View.DrawLight", ::D2Client::GAME::View::d2lua_ov_DrawLight, 4, "v", ""),
     D2LUA_OV_REFUSED(nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Draw_dLightMap = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

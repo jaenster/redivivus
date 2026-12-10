@@ -12,8 +12,6 @@ namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_ClearCaches = &Clea
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_CheckCutScene = &CheckCutScene; static int d2lua_ovid_CheckCutScene = -1; }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_UpdateScaleFactor = static_cast<void (__fastcall *)(int32_t)>(&UpdateScaleFactor); static int d2lua_ovid_UpdateScaleFactor = -1; }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_GLIDE_SetPerspectiveMode = &GLIDE_SetPerspectiveMode; static int d2lua_ovid_GLIDE_SetPerspectiveMode = -1; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_RENDERER_GLIDE_DrawDebugChar = &RENDERER_GLIDE_DrawDebugChar; static int d2lua_ovid_RENDERER_GLIDE_DrawDebugChar = -1; }
-namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_DrawString = static_cast<void (__fastcall *)(int32_t, int32_t, char *, va_list)>(&DrawString); static int d2lua_ovid_DrawString = -1; }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_RENDERER_GLIDE_DrawLightRadialPoints = &RENDERER_GLIDE_DrawLightRadialPoints; static int d2lua_ovid_RENDERER_GLIDE_DrawLightRadialPoints = -1; }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_RENDERER_GLIDE_DrawLightGradient = &RENDERER_GLIDE_DrawLightGradient; static int d2lua_ovid_RENDERER_GLIDE_DrawLightGradient = -1; }
 namespace D2Glide::Renderer::Glide { constexpr auto d2lua_ov_RENDERER_GLIDE_DrawLightMap = &RENDERER_GLIDE_DrawLightMap; static int d2lua_ovid_RENDERER_GLIDE_DrawLightMap = -1; }
@@ -41,8 +39,6 @@ D2LUA_OV_CHECK("D2Glide.Renderer.Glide.ClearCaches", ::D2Glide::Renderer::Glide:
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.CheckCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_CheckCutScene, "n");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.UpdateScaleFactor", ::D2Glide::Renderer::Glide::d2lua_ov_UpdateScaleFactor, "vn");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.GLIDE_SetPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_GLIDE_SetPerspectiveMode, "vn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawDebugChar", ::D2Glide::Renderer::Glide::d2lua_ov_RENDERER_GLIDE_DrawDebugChar, "nnnn");
-D2LUA_OV_CHECK("D2Glide.Renderer.Glide.DrawString", ::D2Glide::Renderer::Glide::d2lua_ov_DrawString, "vnnpp");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightRadialPoints", ::D2Glide::Renderer::Glide::d2lua_ov_RENDERER_GLIDE_DrawLightRadialPoints, "vnnn");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightGradient", ::D2Glide::Renderer::Glide::d2lua_ov_RENDERER_GLIDE_DrawLightGradient, "v");
 D2LUA_OV_CHECK("D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightMap", ::D2Glide::Renderer::Glide::d2lua_ov_RENDERER_GLIDE_DrawLightMap, "v");
@@ -71,8 +67,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Glide::Renderer::Glide::d2lua_ovid_CheckCutScene, "D2Glide.Renderer.Glide.CheckCutScene", ::D2Glide::Renderer::Glide::d2lua_ov_CheckCutScene, 4, "n", ""),
     D2LUA_OV(::D2Glide::Renderer::Glide::d2lua_ovid_UpdateScaleFactor, "D2Glide.Renderer.Glide.UpdateScaleFactor", ::D2Glide::Renderer::Glide::d2lua_ov_UpdateScaleFactor, 4, "vn", ""),
     D2LUA_OV(::D2Glide::Renderer::Glide::d2lua_ovid_GLIDE_SetPerspectiveMode, "D2Glide.Renderer.Glide.GLIDE_SetPerspectiveMode", ::D2Glide::Renderer::Glide::d2lua_ov_GLIDE_SetPerspectiveMode, 4, "vn", ""),
-    D2LUA_OV(::D2Glide::Renderer::Glide::d2lua_ovid_RENDERER_GLIDE_DrawDebugChar, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawDebugChar", ::D2Glide::Renderer::Glide::d2lua_ov_RENDERER_GLIDE_DrawDebugChar, 4, "nnnn", ""),
-    D2LUA_OV(::D2Glide::Renderer::Glide::d2lua_ovid_DrawString, "D2Glide.Renderer.Glide.DrawString", ::D2Glide::Renderer::Glide::d2lua_ov_DrawString, 4, "vnnpp", "char|va_list"),
     D2LUA_OV(::D2Glide::Renderer::Glide::d2lua_ovid_RENDERER_GLIDE_DrawLightRadialPoints, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightRadialPoints", ::D2Glide::Renderer::Glide::d2lua_ov_RENDERER_GLIDE_DrawLightRadialPoints, 4, "vnnn", ""),
     D2LUA_OV(::D2Glide::Renderer::Glide::d2lua_ovid_RENDERER_GLIDE_DrawLightGradient, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightGradient", ::D2Glide::Renderer::Glide::d2lua_ov_RENDERER_GLIDE_DrawLightGradient, 4, "v", ""),
     D2LUA_OV(::D2Glide::Renderer::Glide::d2lua_ovid_RENDERER_GLIDE_DrawLightMap, "D2Glide.Renderer.Glide.RENDERER_GLIDE_DrawLightMap", ::D2Glide::Renderer::Glide::d2lua_ov_RENDERER_GLIDE_DrawLightMap, 4, "v", ""),

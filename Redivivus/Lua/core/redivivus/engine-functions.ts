@@ -5000,7 +5000,7 @@ export interface NS_D2Client_UNIT_UnitMode<T extends Tier> {
     readonly "UNITMODE_CanInterruptSkill": EngineFunction<(this: void, pUnit: U<T> | undefined) => number>;
     readonly "UNITMODE_ExecuteDeferredAction": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "UNITMODE_ExecuteSkillAction": EngineFunction<(this: void, nActionType: number, pUnit: U<T> | undefined, nTargetOrX: number, nTargetGUIDOrY: number, dwUnused: number) => void>;
-    readonly "UNITMODE_HandleItemOrObjectInteraction": EngineFunction<(this: void, nActionType: number, eTargetType: number, nTargetGUID: number, pTargetUnit: U<T> | undefined, pPlayerUnit: U<T> | undefined) => number>;
+    readonly "UNITMODE_HandleItemOrObjectInteraction": EngineFunction<(this: void, nActionType: number, eTargetType: number, nTargetGUID: number, pPlayerUnit: U<T> | undefined, pTargetUnit: U<T> | undefined) => number>;
     readonly "UNITMODE_HandleMoveAction": EngineFunction<(this: void, pUnit: U<T> | undefined, nActionType: number, eTargetType: number, nTargetGUID: number) => void>;
     readonly "UNITMODE_HandleSkillTargetInteraction": EngineFunction<(this: void, nActionType: number, eTargetType: number, pPlayerUnit: U<T> | undefined, pTargetUnit: U<T> | undefined, nTargetGUID: number) => number>;
     readonly "UNITMODE_IsTargetInActionRange": EngineFunction<(this: void, pUnit: U<T> | undefined, pUnit2: U<T> | undefined, nActionType: number) => number>;
@@ -5009,7 +5009,7 @@ export interface NS_D2Client_UNIT_UnitMode<T extends Tier> {
     readonly "UNITMODE_SetAnimModeSilent": EngineFunction<(this: void, pUnit: U<T> | undefined, nAnimMode: number) => void>;
     readonly "UNITMODE_SetModeAndLoadCof": EngineFunction<(this: void, nAnimMode: number, pUnit: U<T> | undefined) => number>;
     readonly "UNITMODE_ShowElementalHitOverlay": EngineFunction<(this: void, pUnit: U<T> | undefined, nAnimMode: number) => void>;
-    readonly "UNITMODE_TryInteractWithObject": EngineFunction<(this: void, pUnit: U<T> | undefined, eTargetType: number, nActionType: number, pTargetUnit: U<T> | undefined, nTargetGUID: number) => number>;
+    readonly "UNITMODE_TryInteractWithObject": EngineFunction<(this: void, pTargetUnit: U<T> | undefined, pUnit: U<T> | undefined, eTargetType: number, nTargetGUID: number, nActionType: number) => number>;
 }
 export interface NS_D2Client_UNIT_UnitSnd<T extends Tier> {
     readonly "AllocUnitSfxData": EngineFunction<(this: void, pUnit: U<T> | undefined, nChannelHandle: number) => void>;

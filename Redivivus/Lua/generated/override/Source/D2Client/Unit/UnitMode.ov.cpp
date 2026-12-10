@@ -36,7 +36,7 @@ D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_ExecuteSkillAction", ::D2Client:
 D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_HandleMoveAction", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_HandleMoveAction, "vwnnn");
 D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_HandleItemOrObjectInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_HandleItemOrObjectInteraction, "nnnnww");
 D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_HandleSkillTargetInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_HandleSkillTargetInteraction, "nnnwwn");
-D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_TryInteractWithObject", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_TryInteractWithObject, "nwnnwn");
+D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_TryInteractWithObject", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_TryInteractWithObject, "nwwnnn");
 D2LUA_OV_CHECK("D2Client.UNIT.UnitMode.UNITMODE_ExecuteDeferredAction", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_ExecuteDeferredAction, "vw");
 
 static const D2LuaOvEntry s_aEntries[] = {
@@ -54,7 +54,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Client::UNIT::UnitMode::d2lua_ovid_UNITMODE_HandleMoveAction, "D2Client.UNIT.UnitMode.UNITMODE_HandleMoveAction", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_HandleMoveAction, 4, "vwnnn", "D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::UnitMode::d2lua_ovid_UNITMODE_HandleItemOrObjectInteraction, "D2Client.UNIT.UnitMode.UNITMODE_HandleItemOrObjectInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_HandleItemOrObjectInteraction, 4, "nnnnww", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::UnitMode::d2lua_ovid_UNITMODE_HandleSkillTargetInteraction, "D2Client.UNIT.UnitMode.UNITMODE_HandleSkillTargetInteraction", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_HandleSkillTargetInteraction, 4, "nnnwwn", "D2UnitStrc|D2UnitStrc"),
-    D2LUA_OV(::D2Client::UNIT::UnitMode::d2lua_ovid_UNITMODE_TryInteractWithObject, "D2Client.UNIT.UnitMode.UNITMODE_TryInteractWithObject", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_TryInteractWithObject, 4, "nwnnwn", "D2UnitStrc|D2UnitStrc"),
+    D2LUA_OV(::D2Client::UNIT::UnitMode::d2lua_ovid_UNITMODE_TryInteractWithObject, "D2Client.UNIT.UnitMode.UNITMODE_TryInteractWithObject", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_TryInteractWithObject, 4, "nwwnnn", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Client::UNIT::UnitMode::d2lua_ovid_UNITMODE_ExecuteDeferredAction, "D2Client.UNIT.UnitMode.UNITMODE_ExecuteDeferredAction", ::D2Client::UNIT::UnitMode::d2lua_ov_UNITMODE_ExecuteDeferredAction, 4, "vw", "D2UnitStrc"),
     D2LUA_OV_REFUSED(nullptr, nullptr, 0, nullptr, 0),
 };
