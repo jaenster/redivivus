@@ -28,6 +28,7 @@ const gpa = util.gpa;
 pub const ModuleRow = struct { name: []const u8, flags: []const u8 };
 pub const UnitRow = struct { prefix: []const u8, module: []const u8 };
 pub const TuRow = struct { path: []const u8, flags: []const u8 };
+pub const LtcgRow = struct { path: []const u8, group: []const u8 };
 
 pub const Table = struct {
     repo: []const u8,
@@ -35,6 +36,7 @@ pub const Table = struct {
     /// Longest prefix first.
     units: []UnitRow = &.{},
     tus: []TuRow = &.{},
+    ltcgs: []LtcgRow = &.{},
 
     /// The original module a TU belongs to. `tu` is repository-relative, with or without .cpp.
     pub fn moduleOf(t: *const Table, tu: []const u8) ![]const u8 {
@@ -58,9 +60,19 @@ pub const Table = struct {
             mod = try withoutGL(mod);
             own = try withoutGL(own);
         }
-        if (own.len == 0) return mod;
-        if (mod.len == 0) return own;
-        return std.mem.concat(gpa, u8, &.{ mod, " ", own });
+        const both = if (own.len == 0) mod else if (mod.len == 0) own else try std.mem.concat(gpa, u8, &.{ mod, " ", own });
+        // A precompiled header built without /GL cannot serve a /GL compile: /Y- with it.
+        if (t.ltcgGroupOf(tu) != null and !hasGL(both))
+            return if (both.len == 0) "/Y- /GL" else std.mem.concat(gpa, u8, &.{ both, " /Y- /GL" });
+        return both;
+    }
+
+    /// The `ltcg` group of `tu` (repository-relative, with or without .cpp), or null: the TU
+    /// is linked /LTCG with its group alone, not with its module.
+    pub fn ltcgGroupOf(t: *const Table, tu: []const u8) ?[]const u8 {
+        const stem = if (std.mem.endsWith(u8, tu, ".cpp")) tu[0 .. tu.len - 4] else tu;
+        for (t.ltcgs) |r| if (std.mem.eql(u8, r.path[0 .. r.path.len - 4], stem)) return r.group;
+        return null;
     }
 
     /// The flags a `tu` row gives `tu` (repository-relative, with or without .cpp), or "".
@@ -75,6 +87,7 @@ pub const Table = struct {
         var out: std.ArrayList(u8) = .empty;
         for (t.mods) |m| try out.print(gpa, "; {s} {s}", .{ m.name, m.flags });
         if (t.tus.len > 0) try out.print(gpa, "; {d} units with flags of their own", .{t.tus.len});
+        if (t.ltcgs.len > 0) try out.print(gpa, "; {d} units in /LTCG links of their own", .{t.ltcgs.len});
         return out.items;
     }
 };
@@ -126,6 +139,7 @@ pub fn load(path: []const u8, repo: []const u8) !Table {
     var mods: std.ArrayList(ModuleRow) = .empty;
     var units: std.ArrayList(UnitRow) = .empty;
     var tus: std.ArrayList(TuRow) = .empty;
+    var ltcgs: std.ArrayList(LtcgRow) = .empty;
     var it = util.Lines{ .data = data };
     var n: usize = 0;
     while (it.next()) |line| {
@@ -133,7 +147,7 @@ pub fn load(path: []const u8, repo: []const u8) !Table {
         if (std.mem.startsWith(u8, line, "#") or util.strip(line).len == 0) continue;
         const parts = try util.split(line, '\t');
         if (parts.len < 3) {
-            std.debug.print("flags.tsv:{d}: expected 'module<TAB>name<TAB>flags<TAB>evidence', 'unit<TAB>prefix<TAB>module<TAB>evidence' or 'tu<TAB>path.cpp<TAB>flags<TAB>evidence'\n", .{n});
+            std.debug.print("flags.tsv:{d}: expected 'module<TAB>name<TAB>flags<TAB>evidence', 'unit<TAB>prefix<TAB>module<TAB>evidence' or 'tu<TAB>path.cpp<TAB>flags<TAB>evidence' or 'ltcg<TAB>path.cpp<TAB>group<TAB>evidence'\n", .{n});
             return error.BadFlagsRow;
         }
         if (std.mem.eql(u8, parts[0], "module")) {
@@ -163,6 +177,25 @@ pub fn load(path: []const u8, repo: []const u8) !Table {
                 return error.BadFlagsRow;
             }
             try tus.append(gpa, .{ .path = parts[1], .flags = flags });
+        } else if (std.mem.eql(u8, parts[0], "ltcg")) {
+            if (!std.mem.endsWith(u8, parts[1], ".cpp")) {
+                std.debug.print("flags.tsv:{d}: an ltcg row names one .cpp file, not '{s}'\n", .{ n, parts[1] });
+                return error.BadFlagsRow;
+            }
+            for (ltcgs.items) |r| if (std.mem.eql(u8, r.path, parts[1])) {
+                std.debug.print("flags.tsv:{d}: {s} has an ltcg row already\n", .{ n, parts[1] });
+                return error.BadFlagsRow;
+            };
+            if (!util.exists(try util.join(repo, parts[1]))) {
+                std.debug.print("flags.tsv:{d}: {s} does not exist\n", .{ n, parts[1] });
+                return error.BadFlagsRow;
+            }
+            const group = util.strip(parts[2]);
+            if (!validGroup(group)) {
+                std.debug.print("flags.tsv:{d}: ltcg group '{s}': letters, digits, '_' and '-' only\n", .{ n, group });
+                return error.BadFlagsRow;
+            }
+            try ltcgs.append(gpa, .{ .path = parts[1], .group = group });
         } else {
             std.debug.print("flags.tsv:{d}: unknown row kind '{s}'\n", .{ n, parts[0] });
             return error.BadFlagsRow;
@@ -176,11 +209,37 @@ pub fn load(path: []const u8, repo: []const u8) !Table {
     t.mods = mods.items;
     t.units = units.items;
     t.tus = tus.items;
+    t.ltcgs = ltcgs.items;
+    for (t.ltcgs) |r| if (hasNoGL(t.tuFlags(r.path))) {
+        std.debug.print("flags.tsv: {s}: an ltcg row and /GL- in its tu row\n", .{r.path});
+        return error.BadFlagsRow;
+    };
     for (t.tus) |r| if (hasNoGL(r.flags) and !hasGL(t.moduleFlags(try t.moduleOf(r.path)))) {
         std.debug.print("flags.tsv: {s}: /GL- in a tu row of a module not built /GL\n", .{r.path});
         return error.BadFlagsRow;
     };
     return t;
+}
+
+/// A group name is a directory name of the build: letters, digits, '_' and '-'.
+fn validGroup(g: []const u8) bool {
+    if (g.len == 0) return false;
+    for (g) |c| if (!(std.ascii.isAlphanumeric(c) or c == '_' or c == '-')) return false;
+    return true;
+}
+
+test "an ltcg row builds the TU /GL in a group of its own" {
+    var mods = [_]ModuleRow{ .{ .name = "crashy", .flags = "/Y- /GL /Ob1" }, .{ .name = "Fog", .flags = "/EHa" } };
+    var units = [_]UnitRow{ .{ .prefix = "3rdparty/crashy/X_B", .module = "Fog" }, .{ .prefix = "3rdparty/crashy/", .module = "crashy" } };
+    var tus = [_]TuRow{.{ .path = "3rdparty/crashy/X_A.cpp", .flags = "/Ob2" }};
+    var ltcgs = [_]LtcgRow{ .{ .path = "3rdparty/crashy/X_A.cpp", .group = "x-a" }, .{ .path = "3rdparty/crashy/X_B.cpp", .group = "x-b" } };
+    const t = Table{ .repo = "", .mods = &mods, .units = &units, .tus = &tus, .ltcgs = &ltcgs };
+    try std.testing.expectEqualStrings("/Y- /GL /Ob1 /Ob2", try t.flagsOf("3rdparty/crashy/X_A.cpp"));
+    try std.testing.expectEqualStrings("x-a", t.ltcgGroupOf("3rdparty/crashy/X_A").?);
+    try std.testing.expect(t.ltcgGroupOf("3rdparty/crashy/X.cpp") == null);
+    try std.testing.expectEqualStrings("/EHa /Y- /GL", try t.flagsOf("3rdparty/crashy/X_B.cpp"));
+    try std.testing.expect(validGroup("crashy-00401f10"));
+    try std.testing.expect(!validGroup("a/b"));
 }
 
 test "hasGL and withoutGL" {

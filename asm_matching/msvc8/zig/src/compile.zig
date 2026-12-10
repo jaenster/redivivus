@@ -998,20 +998,29 @@ fn winAny(p: []const u8) anyerror![]const u8 {
 
 /// The modules built /GL: their IL objects linked /LTCG together, as the executable's one
 /// link generated their code, and cut back into ordinary objects (ltcg.zig), against the
-/// build's other objects as the outside world.
+/// build's other objects as the outside world. A TU with an `ltcg` row (flags.tsv) is linked
+/// with its group alone, before the modules' link, whose outside world its objects then join.
 fn ltcgModules(all: []const *TU) !void {
     var units: std.ArrayList(ltcg.Unit) = .empty;
     var mods: std.StringArrayHashMapUnmanaged(void) = .empty;
+    var groups: std.StringArrayHashMapUnmanaged(std.ArrayList(ltcg.Unit)) = .empty;
     var gl_objs: std.StringHashMapUnmanaged(void) = .empty;
     for (all) |t| {
         if (!std.mem.eql(u8, t.objdir, OBJ) or !isGL(t.rel)) continue;
         const il = try t.objPath();
         if (!util.exists(il)) continue;
-        try mods.put(gpa, try moduleOf(t.rel), {});
-        try units.append(gpa, .{ .rel = t.rel, .il = il, .out = try t.path(".obj") });
-        try gl_objs.put(gpa, try t.path(".obj"), {});
+        const u: ltcg.Unit = .{ .rel = t.rel, .il = il, .out = try t.path(".obj") };
+        if (FLAGS_TABLE.ltcgGroupOf(t.rel)) |g| {
+            const e = try groups.getOrPut(gpa, g);
+            if (!e.found_existing) e.value_ptr.* = .empty;
+            try e.value_ptr.append(gpa, u);
+        } else {
+            try mods.put(gpa, try moduleOf(t.rel), {});
+            try units.append(gpa, u);
+        }
+        try gl_objs.put(gpa, u.out, {});
     }
-    if (units.items.len == 0) return;
+    if (units.items.len == 0 and groups.count() == 0) return;
     var others: std.ArrayList([]const u8) = .empty;
     for (try ours.completedObjects(OBJ)) |rel| {
         const p = try util.join(OBJ, rel);
@@ -1022,7 +1031,18 @@ fn ltcgModules(all: []const *TU) !void {
     else
         &.{ try util.join(HERE, "vc8.sh"), "link" };
     try startWine();
-    try ltcg.materialize(try std.mem.join(gpa, " ", mods.keys()), units.items, others.items, try util.join(BUILD, "ltcg"), .{ .argv = argv, .win = &winAny });
+    const linker: ltcg.Linker = .{ .argv = argv, .win = &winAny };
+    // The groups first, each against the ordinary objects only: every function a group defines
+    // outside its statics is kept to its declared convention, so the modules' callers need not
+    // be known. Their objects are then ordinary objects to the modules' link.
+    var own_out: std.ArrayList([]const u8) = .empty;
+    for (groups.keys(), groups.values()) |g, gu| {
+        try ltcg.materializeGroup(g, gu.items, others.items, try util.join(BUILD, try std.mem.concat(gpa, u8, &.{ "ltcg-", g })), linker);
+        for (gu.items) |u| if (util.exists(u.out)) try own_out.append(gpa, u.out);
+    }
+    if (units.items.len == 0) return;
+    try others.appendSlice(gpa, own_out.items);
+    try ltcg.materialize(try std.mem.join(gpa, " ", mods.keys()), units.items, others.items, try util.join(BUILD, "ltcg"), linker);
 }
 
 /// Start the wine session before the parallel phase, with no pipes attached: the first wine

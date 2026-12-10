@@ -69,6 +69,18 @@ fn say(comptime f: []const u8, args: anytype) void {
 /// Link the units of the /GL modules (`module`: their names) /LTCG in `work` and write each
 /// unit's object. `others`: the build's completed ordinary objects, the outside world.
 pub fn materialize(module: []const u8, units: []const Unit, others: []const []const u8, work: []const u8, linker: Linker) !void {
+    return run(module, units, others, work, linker, false);
+}
+
+/// Link the units of one `ltcg` group (flags.tsv) /LTCG on their own, as an object linked
+/// /LTCG apart from its module: the link holds only the group, and every function a unit
+/// defines that is not a static is referenced from outside (a root), so it keeps its declared
+/// convention whoever calls it; the code generator chooses for the statics alone.
+pub fn materializeGroup(group: []const u8, units: []const Unit, others: []const []const u8, work: []const u8, linker: Linker) !void {
+    return run(group, units, others, work, linker, true);
+}
+
+fn run(module: []const u8, units: []const Unit, others: []const []const u8, work: []const u8, linker: Linker, root_all: bool) !void {
     if (units.len == 0) return;
     const t0 = proc.now();
     util.makeDirs(work);
@@ -77,6 +89,7 @@ pub fn materialize(module: []const u8, units: []const Unit, others: []const []co
     var key_parts: std.ArrayList([]const u8) = .empty;
     try key_parts.append(gpa, VERSION);
     try key_parts.append(gpa, module);
+    if (root_all) try key_parts.append(gpa, "roots: every public function of the units");
     for (units) |u| {
         try key_parts.append(gpa, u.rel);
         try key_parts.append(gpa, try objcache.shaFile(u.il));
@@ -112,15 +125,19 @@ pub fn materialize(module: []const u8, units: []const Unit, others: []const []co
     if (util.exists(map1)) proc.remove(map1);
     var first = try link(linker, work, "pass1", inputs.items, try util.join(work, "pass1.dll"), map1, true);
     var donors: std.ArrayList([]const u8) = .empty;
+    var roots: std.StringArrayHashMapUnmanaged(void) = .empty;
+    for (names) |nm| try roots.put(gpa, nm, {});
     if (try util.readFileOpt(map1)) |m| {
         var chosen: std.StringArrayHashMapUnmanaged(void) = .empty;
         for (try parseMap(m, units.len)) |ms| {
             if (ms.unit == null or !ms.func) continue;
+            if (root_all and !ms.static) try roots.put(gpa, ms.name, {});
             const donor = outside.inline_defs.get(ms.name) orelse continue;
             try chosen.put(gpa, donor, {});
         }
         try donors.appendSlice(gpa, chosen.keys());
     }
+    if (root_all and roots.count() > names.len) try util.writeFile(referrer, try referrerObject(try sortedKeys(&roots)));
     if (donors.items.len > 0) {
         try inputs.appendSlice(gpa, donors.items);
         first = try link(linker, work, "pass1b", inputs.items, try util.join(work, "pass1.dll"), null, true);
