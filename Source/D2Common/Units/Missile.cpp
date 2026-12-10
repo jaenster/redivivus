@@ -1237,9 +1237,13 @@ void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageDa
       nDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_damagepercent, 0) + nWeaponBonus;
       nItemMinDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_mindamage_percent, 0);
       nItemMaxDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_maxdamage_percent, 0);
-      pMissileDamageData->nDemonDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_demondamage_percent, 0);
-      pMissileDamageData->nUndeadDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_undeaddamage_percent, 0);
-      pMissileDamageData->nDamageTargetAC += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_damagetargetac, 0);
+      // codegen-chosen: each bonus read into a local before it is added
+      const int nDemonPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_demondamage_percent, 0);
+      pMissileDamageData->nDemonDamagePercent += nDemonPercent;
+      const int nUndeadPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_undeaddamage_percent, 0);
+      pMissileDamageData->nUndeadDamagePercent += nUndeadPercent;
+      const int nTargetAC = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_damagetargetac, 0);
+      pMissileDamageData->nDamageTargetAC += nTargetAC;
       if (Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_skill_bypass_undead, 0)) {
         pMissileDamageData->nFlags |= 0x100;
       }
@@ -1259,9 +1263,13 @@ void __stdcall EvaluateMissileFormula(D2MissileDamageDataStrc * pMissileDamageDa
       nDamagePercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_damagepercent, 0);
       nItemMinDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_mindamage_percent, 0);
       nItemMaxDmgPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_maxdamage_percent, 0);
-      pMissileDamageData->nDemonDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_demondamage_percent, 0);
-      pMissileDamageData->nUndeadDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_undeaddamage_percent, 0);
-      pMissileDamageData->nDamageTargetAC += Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_damagetargetac, 0);
+      // codegen-chosen: each bonus read into a local before it is added
+      const int nDemonPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_demondamage_percent, 0);
+      pMissileDamageData->nDemonDamagePercent += nDemonPercent;
+      const int nUndeadPercent = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_undeaddamage_percent, 0);
+      pMissileDamageData->nUndeadDamagePercent += nUndeadPercent;
+      const int nTargetAC = Stats::StatsEx::STATSEX_GetCurrentStat(pUnit2, UNITSTAT_item_damagetargetac, 0);
+      pMissileDamageData->nDamageTargetAC += nTargetAC;
     }
 
     nDamagePercent += Stats::StatsEx::STATSEX_GetCurrentStat(pMissile, UNITSTAT_damagepercent, 0);
