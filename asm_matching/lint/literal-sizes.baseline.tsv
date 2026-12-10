@@ -79,6 +79,7 @@
 2	Source/D2Direct3D/Src/d3dBlocks.cpp
 3	Source/D2Direct3D/Src/d3dSmack.cpp
 2	Source/D2Direct3D/Src/d3dSprite.cpp
+1	Source/D2Game/Game/CCmd.cpp
 4	Source/D2Game/Game/Clients.cpp
 21	Source/D2Game/Game/SCmd.cpp
 23	Source/D2Game/Game/Server.cpp
