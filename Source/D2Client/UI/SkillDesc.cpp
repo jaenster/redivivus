@@ -1712,6 +1712,23 @@ static void __stdcall SKILLDESC_DrawElemDamageWithRange(D2UnitStrc * pUnit, int 
     *pnMaxDamage += nCalcMaxDmg * nSrcDamage / 128;
 }
 
+// SKILLDESC_DrawElemDamageWithRange with the skill passed last, for SKILLDESC_DrawSkillDmgElem2HAlt
+// only. VC8 gives a static helper a register convention from its parameter order, and that
+// caller's registers match the original only under this order, while the other callers need
+// the one above. codegen-chosen: second copy of the static helper
+static void __stdcall SKILLDESC_AddWeaponDamageRatio(D2UnitStrc * pUnit, int * pnMinDamage, int * pnMaxDamage, int32_t * pnColor, D2UnitStrc * pUnit2, int32_t nSrcDamage, D2SkillStrc * pSkill) {
+    if (!nSrcDamage) {
+      return;
+    }
+
+    int nCalcMinDmg = 0;
+    int nCalcMaxDmg = 0;
+    SKILLDESC_CalcWeaponDamageRange(&nCalcMinDmg, &nCalcMaxDmg, pnColor, 0, pSkill, 0x80, pUnit2, 0, pUnit, 0);
+    SKILLDESC_CalcElemDamageRange(pUnit, &nCalcMinDmg, &nCalcMaxDmg, (uint32_t*)pnColor, pSkill);
+    *pnMinDamage += nCalcMinDmg * nSrcDamage / 128;
+    *pnMaxDamage += nCalcMaxDmg * nSrcDamage / 128;
+}
+
 // 1.14d mac: 000e791b
 static void __stdcall SKILLDESC_DrawDamageNumbers(int32_t nMinDamage, int32_t nMaxDamage, int32_t nColor, int32_t nXStart, int32_t nYOffset, int32_t nXEnd) {
     uint16_t wszDmgTextW16[32];
@@ -2321,7 +2338,7 @@ void __fastcall SKILLDESC_DrawSkillDmgElem2HAlt(D2UnitStrc * pUnit, D2SkillStrc 
     uint32_t nElemType = SKILLDESC_ElemTypeToColorIndex((eD2ElementalDamageTypeDWORD)pSkillsTxt->EType);
     int nMinDamage = D2Common::Skills::SKILL_CalcMinDamage(pUnit, (int)pSkillsTxt->skill, nSkillLevel, 0) >> 8;
     int nMaxDamage = D2Common::Skills::SKILL_CalcMaxDamage(pUnit, (int)pSkillsTxt->skill, nSkillLevel, 0) >> 8;
-    SKILLDESC_DrawElemDamageWithRange(pUnit, &nMinDamage, &nMaxDamage, (int32_t*)&nElemType, pSkill, nullptr, (uint32_t)nSrcDam);
+    SKILLDESC_AddWeaponDamageRatio(pUnit, &nMinDamage, &nMaxDamage, (int32_t*)&nElemType, nullptr, (uint32_t)nSrcDam, pSkill);
     if (pSkillsTxt->EType == ELEMENTAL_POISON) {
       const int32_t nLength = D2Common::Skills::SKILLS_GetElementalLength(pUnit, (int)pSkillsTxt->skill, nSkillLevel, 1);
       nMinDamage += D2Common::Skills::SERVER_MinDamage(pUnit, (int)pSkillsTxt->skill, nSkillLevel, 1) * nLength >> 8;
