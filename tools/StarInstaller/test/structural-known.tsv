@@ -1,0 +1,3 @@
+address	field	reason
+10007f4c	calls	Compiler: the source divides the 64-bit free-byte count as signed by 1024 ((SInt64)vpb.ioVFreeBytes / 1024), which Metrowerks compiles to a call of __div2i (r5:r6 = 0:0x400); clang lowers a 64-bit division by a power-of-two constant to shifts even at -O0, so no (sdiv64) call appears on our side
+100134a8	strings	Compiler: the local static 'static const char *terminator = "\r\n";' is initialised by Metrowerks at run time behind a first-call guard (0x1001afdc/0x1001afe0), so the function references the literal; clang constant-initialises the pointer in .data and the function only loads it
