@@ -1430,10 +1430,21 @@ uint32_t __fastcall SKILLPAL_AuraCallback_Redemption(D2SkillCallbackContextStrc 
     return bResult;
 }
 
+// codegen-chosen: a forced-inline skills.txt lookup with the bounds tested as two early returns, as the original's accessor writes it.
+static D2_FORCEINLINE D2SkillsTxt * SKILLPAL_GetSkillsTxtLine(int nSkill) {
+    if (!(nSkill >= 0)) {
+      return nullptr;
+    }
+    if (!(nSkill < D2Common::ITEMS::Items::sgptDataTable->nTxtSkillsCount)) {
+      return nullptr;
+    }
+    return &D2Common::ITEMS::Items::sgptDataTable->pTxtSkills[nSkill];
+}
+
 // Server-side do-function for Paladin skill Holy Shock (skill 82). Validates the skill record's aurastate, calculates mana cost and delay interval, iterates passivestat/passivecalc pairs to build self-buff arrays, then broadcasts SKILLPAL_ApplyAuraStateToTarget to all units in range via SKILLS_InvokeCallbackNoTarget. Outside town, applies lightning damage to enemies in the aura radius via SKILLS_ApplyAreaEffect. Deducts mana from player casters and manages the nomanaregen state.
 // 1.14d mac: 002760a2
 BOOL __fastcall Skills_SrvDoFunc_082_Redemption(::SGAMEDATA * pGame, D2UnitStrc * pUnit, eD2Skills eSkill, int32_t nSkillLvl) {
-    D2SkillsTxt* pSkillsTxt = D2Common::Skills::TXT_Skills_GetLineInline(eSkill);
+    D2SkillsTxt* pSkillsTxt = SKILLPAL_GetSkillsTxtLine(eSkill);
     if (!pSkillsTxt) {
       return 0;
     }
