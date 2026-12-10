@@ -854,7 +854,7 @@ void __stdcall LeaveCriticalSection_System() {
 
 namespace Fog::Debug {
 
-static void InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable);
+static D2FogDebugModuleTableStrc * InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable);
 
 #if defined(_WIN32)
 void __stdcall DebugThread() {
@@ -1638,18 +1638,21 @@ void __fastcall EnumerateAndDumpAllFunctions(fnCrashOutputLine pOutputCallback, 
 }
 #endif
 
-static void InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable) {
+// codegen-chosen: the table handed back, as the original leaves it in eax
+static D2FogDebugModuleTableStrc * InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable) {
     D2FogDebugModuleEntryStrc* pEntryBase = pTable->aEntries;
     int nRemaining = 0xff;
     do {
       pEntryBase->pImageBase = 0;
       pEntryBase->nImageSize = 0;
       pEntryBase->dwPdbSignature = 0;
-      pEntryBase->guidPdb.Data1 = 0;
-      pEntryBase->guidPdb.Data2 = 0;
-      pEntryBase->guidPdb.Data3 = 0;
-      *(uint32_t*)&pEntryBase->guidPdb.Data4[0] = 0;
-      *(uint32_t*)&pEntryBase->guidPdb.Data4[4] = 0;
+      // codegen-chosen: the GUID cleared through its own pointer, which gives the loop the original's second cursor
+      GUID* const pGuid = &pEntryBase->guidPdb;
+      pGuid->Data1 = 0;
+      pGuid->Data2 = 0;
+      pGuid->Data3 = 0;
+      *(uint32_t*)&pGuid->Data4[0] = 0;
+      *(uint32_t*)&pGuid->Data4[4] = 0;
       pEntryBase->dwPdbAge = 0;
       pEntryBase->dwImageTimeDateStamp = 0;
       pEntryBase->dwTimestamp = 0;
@@ -1658,6 +1661,7 @@ static void InitializeDebugInfoTable(D2FogDebugModuleTableStrc * pTable) {
       pEntryBase++;
       nRemaining--;
     } while (nRemaining >= 0);
+    return pTable;
 }
 } // namespace Fog::Debug
 
