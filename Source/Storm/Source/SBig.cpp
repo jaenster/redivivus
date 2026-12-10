@@ -440,18 +440,6 @@ void __fastcall Unreferenced_004212c0(uint8_t * pA, uint8_t * pB) {
     *pB = uVar1;
 }
 
-// @was SBIG_BitSet_GetWord (pass 6, 2026.08.28)
-// @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
-// @oracle-method NOUN CORRECTION ONLY. Reads a limb at an offset. Tail unchanged and unverified.
-// @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-uint32_t __thiscall SBIG_BigBuffer_GetWord(BigBuffer * pThis, int32_t nOffset) {
-    if (pThis->nStartWord + nOffset < pThis->nCount) {
-      return pThis->pData[pThis->nStartWord + nOffset];
-    }
-
-    return 0;
-}
-
 // @was SBIG_BitSet_Compare (pass 6, 2026.08.28)
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method PLAUSIBLE. The module has .Compare__FRC9BigBufferUi, the scalar overload already bound to BigBuffer_Compare_Ui 00422570; this is the two-BigBuffer overload, which MWCC inlined rather than emitting. Naming records the operand type, which is the part that was demonstrably wrong before - see the BitSet note.
@@ -2476,11 +2464,6 @@ static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nInde
     return pBig->pData[pBig->nStartWord + nIndex];
 }
 
-// BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, the offset added first.
-static D2_FORCEINLINE uint32_t SBigGetInRange(BigBuffer * pBig, uint32_t nIndex) {
-    return pBig->nStartWord + nIndex < pBig->nCount ? pBig->pData[pBig->nStartWord + nIndex] : 0;
-}
-
 // A view of a digit array: its data and its count.
 struct SBigDigitView {
     uint32_t * pData;
@@ -2582,45 +2565,6 @@ static void __stdcall BigBuffer_Gcd(BigBuffer * pnA, BigStack * pStack, BigBuffe
     pStack->nUsed -= 2;
 }
 
-// @renamed-from SBIG_MontgomeryMulHelper (2026-08-28, Storm PowerPC oracle pass 4)
-// @oracle Mac PPC 1.10b Storm mangled symbol .Mul__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009d720 -- 4 args; like .Mul it calls no other bignum routine, only array growth. Called by .Rand, .Pow, .PowMod, .InvMod, .IsPrime exactly where 1.14d calls this. There is NO Montgomery arithmetic anywhere in Storm's bignum - was SBIG_MontgomeryMulHelper, an invention.
-// @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-// BigStack::MakeDistinct: a scratch buffer when the result aliases an operand, else the result itself.
-static D2_FORCEINLINE BigBuffer * SBigMakeDistinct(BigStack * pStack, BigBuffer * pOrig, int bRequired) {
-    return bRequired ? &pStack->aBuffers[pStack->nUsed++] : pOrig;
-}
-
-void __stdcall BigBuffer_Mul(BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * pnB, BigStack * pStack) {
-    // codegen-chosen: the operands bound to references before the alias test
-    BigBuffer & tResult = *pnResult;
-    BigBuffer & tLhs = *pnA;
-    BigBuffer & tRhs = *pnB;
-    BigBuffer* pnAcc = SBigMakeDistinct(pStack, &tResult, &tResult == &tLhs || &tResult == &tRhs);
-
-    BigBuffer_SetCount(pnAcc, 0);
-
-    uint32_t i = 0;
-    for (; SBigIsUsedCopied(pnA, i); i++) {
-      uint64_t nData = 0;
-      uint32_t j = 0;
-      for (; SBigIsUsedCopied(pnB, j); j++) {
-        nData += (uint64_t)SBIG_BigBuffer_GetWord(pnA, i) * SBigGetInRange(pnB, j) + SBigAtExpanded(pnAcc, i + j);
-        SBigAtExpanded(pnAcc, i + j) = SBIG_ExtractLowPart(&nData);
-      }
-      SBigAtExpanded(pnAcc, i + j) = SBIG_ExtractLowPart(&nData);
-    }
-
-    if (pnResult != pnAcc) {
-      // codegen-chosen: the source digits read into a view struct before the copy
-      SBigDigitView tView;
-      tView.pData = pnAcc->pData;
-      tView.nCount = pnAcc->nCount;
-      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, tView.nCount, tView.pData);
-      pnResult->nGrowStep = pnAcc->nGrowStep;
-      pnResult->nStartWord = pnAcc->nStartWord;
-      pStack->nUsed--;
-    }
-}
 
 // @renamed-from SBIG_ModMul (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol (no PPC counterpart - MWCC inlined it into the SBigMulMod thunk) -- 1.14d-only factored body of SBigMulMod: Mul into a BigStack temp, then Div reducing that temp by the modulus; the remainder goes to pnResult (Stack[0x4]). Was SBIG_ModMul.

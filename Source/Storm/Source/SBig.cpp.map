@@ -682,36 +682,6 @@
       ]
     },
     {
-      "name": "SBIG_BigBuffer_GetWord",
-      "address": "004212d0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004212d0"
-        }
-      ],
-      "namespace": "Storm::Source::SBig",
-      "calledFunctions": [
-        "SBIG_BigBuffer_GetWord"
-      ],
-      "usedTypes": [
-        "BigBuffer",
-        "int32_t",
-        "uint32_t"
-      ],
-      "dh": "303dc2e1",
-      "paramStorage": [
-        [
-          "pThis",
-          "ECX:4"
-        ],
-        [
-          "nOffset",
-          "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
       "name": "BigBuffer_Compare",
       "address": "004212f0",
       "lines": [
@@ -4159,51 +4129,6 @@
         [
           "pnResult",
           "EDI:4"
-        ]
-      ]
-    },
-    {
-      "name": "BigBuffer_Mul",
-      "address": "004242c0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "004242c0"
-        }
-      ],
-      "namespace": "Storm::Source::SBig",
-      "calledFunctions": [
-        "BigBuffer_Mul",
-        "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
-        "SMemZero",
-        "SBIG_BigBuffer_GetWord",
-        "TSBaseArray_Ui_Copy"
-      ],
-      "usedTypes": [
-        "BigBuffer",
-        "BigStack",
-        "int32_t",
-        "int64_t",
-        "uint32_t"
-      ],
-      "dh": "a8c4b09f",
-      "paramStorage": [
-        [
-          "pnResult",
-          "Stack[0x4]:4"
-        ],
-        [
-          "pnA",
-          "Stack[0x8]:4"
-        ],
-        [
-          "pnB",
-          "Stack[0xc]:4"
-        ],
-        [
-          "pStack",
-          "Stack[0x10]:4"
         ]
       ]
     },
