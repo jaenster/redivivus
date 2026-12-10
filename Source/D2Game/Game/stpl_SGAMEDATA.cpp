@@ -291,6 +291,13 @@ template<> __attribute__((noinline)) inline void TSHashTable<SGAMEDATA, HASHKEY_
     pendingList.m_terminator.m_prevlink->m_next = pendingList.m_terminator.m_next;
 }
 
+// The link's next element, or 0 at the end; forced inline so MonitorFullness takes the link's address first.
+// codegen-chosen: forced-inline next-element read
+static D2_FORCEINLINE intptr_t SlotLinkNext(TSLink<::SGAMEDATA>* pLink) {
+    const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
+    return nNext;
+}
+
 // 1.14d mac: 001af294
 template<> __attribute__((noinline)) inline int32_t TSHashTable<SGAMEDATA, HASHKEY_NONE>::MonitorFullness(uint32_t nSlot) {
     TSLink<::SGAMEDATA>* ppBucket;
@@ -304,32 +311,22 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<SGAMEDATA, HASHK
       this->nFullnessIndicator = 0;
     }
 
-    intptr_t pHashData = this->tSlotListArray.m_data[nSlot].m_terminator.m_next;
-    intptr_t nSize = pHashData <= 0 ? 0 : pHashData;
-    while (true) {
-      TSExplicitList<::SGAMEDATA, -572662307>* pValue;
-      if (nSize <= 0) {
-        return 0;
-      }
-
+    // codegen-chosen: the slot array read through a reference each pass, the grow inside the loop
+    TSExplicitList<::SGAMEDATA, -572662307>* const& pSlotLists = this->tSlotListArray.m_data;
+    for (intptr_t nSize = SlotLinkNext(&pSlotLists[nSlot].m_terminator); nSize > 0; ) {
       this->nFullnessIndicator++;
       if (this->nFullnessIndicator > 0xd) {
-        break;
+        this->nFullnessIndicator = 0;
+        this->GrowListArray();
+        return 1;
       }
 
-      pValue = this->tSlotListArray.m_data + nSlot;
-      if (nSize) {
-        ppBucket = (TSLink<::SGAMEDATA>*)(pValue->m_linkoffset + nSize);
-      } else {
-        ppBucket = &pValue->m_terminator;
-      }
-
+      TSExplicitList<::SGAMEDATA, -572662307>* pValue = &pSlotLists[nSlot];
+      ppBucket = nSize ? (TSLink<::SGAMEDATA>*)(pValue->m_linkoffset + nSize) : &pValue->m_terminator;
       nSize = ppBucket->m_next;
     }
 
-    this->nFullnessIndicator = 0;
-    this->GrowListArray();
-    return 1;
+    return 0;
 }
 
 // Allocates a new SGAMEDATA in the QServer hash map using nHashVal as key. Rehashes the bucket array if overloaded, then calls the vtable CreateGame factory, splices the new game into the active-game doubly-linked list, and sets pGame->nToken. Returns the new game or NULL on allocation failure.
