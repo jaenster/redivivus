@@ -1,0 +1,21 @@
+// The resources of mocheck.exe (mocheck.res), read back from the 2024 release build.
+// BLIZZARDKEY is the public key SFileAuthenticateArchive checks an archive's weak (signature) with:
+// a CryptoAPI PUBLICKEYBLOB, 512-bit RSA, the same 84 bytes as the BLIZZARDKEY resource of the 1.13c
+// Storm.dll. Storm finds it in the module StormGetInstance returns, here the executable.
+
+LANGUAGE 9, 1
+
+STRINGTABLE
+BEGIN
+    1 "bah"
+END
+
+BLIZZARDKEY 256
+BEGIN
+    0x0206, 0x0000, 0x2400, 0x0000, 0x5352, 0x3141, 0x0200, 0x0000,
+    0x0001, 0x0001, 0xd837, 0xed6a, 0x9ea4, 0x3034, 0x18e4, 0x4bc1,
+    0x9fb1, 0x90ee, 0x4262, 0x68c5, 0x8ccb, 0x51b7, 0x57ad, 0x1675,
+    0x0a92, 0xeb0e, 0xf8fa, 0x371b, 0x7c49, 0x47dd, 0x5eda, 0x8d02,
+    0x7596, 0x2721, 0x0459, 0xb1ac, 0xb90c, 0x0523, 0x82cc, 0xbfb8,
+    0x7704, 0x9262
+END

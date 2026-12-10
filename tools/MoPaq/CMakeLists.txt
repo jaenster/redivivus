@@ -7,8 +7,8 @@
 # Standalone:  cmake -S tools/MoPaq -B build-mopaq -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
 # From root:   cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON
 #
-# i686 is the target. x86_64 (cmake/mingw-x86_64.cmake) is a compile and smoke check only: the 1.14d
-# Storm is not proven at 64 bits.
+# i686 is the target. x86_64 (cmake/mingw-x86_64.cmake) is a compile and smoke check, and gives the
+# x64 mpqcmp test/run.sh compares with the x64 original; the 1.14d Storm is not proven at 64 bits.
 cmake_minimum_required(VERSION 3.24)
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     project(MoPaq LANGUAGES C CXX)
@@ -20,6 +20,8 @@ if(NOT WIN32 OR MSVC)
     message(FATAL_ERROR "The MPQ tools target Windows with mingw-w64. Configure with "
         "cmake/mingw-i686.cmake (the target) or cmake/mingw-x86_64.cmake (compile check).")
 endif()
+# mocheck carries a resource script (the key SFileAuthenticateArchive reads).
+enable_language(RC)
 set(MOPAQ_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 set(MOPAQ_X64 OFF)
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)
@@ -102,10 +104,10 @@ target_link_libraries(MoPaqApi PUBLIC MoPaqCompat)
 # returns __cdecl trampolines there (compat/pch.h, compat/cdecl_procs.cpp).
 set_source_files_properties("${MOPAQ_DIR}/src/sign.cpp" PROPERTIES COMPILE_DEFINITIONS MOPAQ_CDECL_PROCS)
 
-# One executable per tool directory that has sources. The tools enter at wmain (bc's main.win32,
-# compat/bc.cpp).
+# One executable per tool directory that has sources, with the directory's resource script if it has
+# one. The tools enter at wmain (bc's main.win32, compat/bc.cpp).
 function(mopaq_tool name dir)
-    file(GLOB _src CONFIGURE_DEPENDS LIST_DIRECTORIES false "${MOPAQ_DIR}/${dir}/*.cpp")
+    file(GLOB _src CONFIGURE_DEPENDS LIST_DIRECTORIES false "${MOPAQ_DIR}/${dir}/*.cpp" "${MOPAQ_DIR}/${dir}/*.rc")
     if(NOT _src)
         return()
     endif()
