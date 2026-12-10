@@ -1482,204 +1482,165 @@ static BOOL __stdcall MONSTERAI_FindSwitchAiTarget(int32_t bNeedLOS, int32_t bRe
 // 5. Set bEngagedInCombat if in melee range
 // 1.14d mac: 001a5dd2
 D2UnitStrc * __fastcall MONSTERAI_FindBestTarget(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2AiGeneralStrc * pMonsterAiGeneral, int32_t * pnDistanceToTarget, BOOL * bEngagedInCombat) {
-    int32_t nAlignment;
-    uint32_t nDist;
-    uint32_t bLOSDrawBlocked;
-    D2UnitNodeStrc* pPlayerNode;
-    D2UnitStrc* pPlayerUnit_lcl;
-    D2AiThreatScanStrc DStack_60;
-    MONSTERAI_FindBestTarget_Slotm30 uSlot30;
-    MONSTERAI_FindBestTarget_Slotm28 uSlot28;
-    int32_t nScanOriginX;
-    int32_t nScanOriginY;
-    int32_t bNeedLOS;
-    int32_t nBestDist;
-    eAct nMonsterAct;
-    uint8_t byScanRadius;
-    D2MonStatsTxt* pMonStatsTxt;
-    uSlot30.pGameSaved = pGame;
-    D2UnitStrc* pSelf = pUnit;
     D2RoomStrc* pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
     if (!pRoom) {
       return nullptr;
     }
 
-    D2RoomCoordListStrc* pbVision = nullptr;
-    int32_t nLastAttackerFlag = 0;
-    uint16_t wAiFlags = (uint16_t)pMonsterAiGeneral->nAiFlags;
+    D2RoomCoordListStrc* pSpawnCoords = nullptr;
+    BOOL bRoomActive = FALSE;
+    BOOL bNeedLOS;
+    const uint16_t wAiFlags = (uint16_t)pMonsterAiGeneral->nAiFlags;
     if (wAiFlags & 0x40) {
-      bNeedLOS = 1;
-      *(uint16_t*)&pMonsterAiGeneral->nAiFlags = wAiFlags & 0xffbf;
+      bNeedLOS = TRUE;
+      *(uint16_t*)&pMonsterAiGeneral->nAiFlags = wAiFlags & ~0x40;
+    } else if (D2Common::DUNGEON::Dungeon::DRLGROOM_CheckLOSDraw(pRoom)) {
+      bNeedLOS = FALSE;
     } else {
-      bLOSDrawBlocked = D2Common::DUNGEON::Dungeon::DRLGROOM_CheckLOSDraw(pRoom);
-      if (bLOSDrawBlocked) {
-        bNeedLOS = 0;
-      } else {
-        bNeedLOS = (int32_t)!((uint8_t)pMonsterAiGeneral->nAiFlags >> 3 & 1);
-        if ((GetTypeInline(pUnit)) == UNIT_MONSTER) {
-          pbVision = MONSTER_GetSpawnCoordList(pUnit);
-          if (bNeedLOS && pbVision) {
-            nLastAttackerFlag = pbVision->nRoomActive;
-            bNeedLOS = (int32_t)!nLastAttackerFlag;
-          }
+      bNeedLOS = ((uint8_t)pMonsterAiGeneral->nAiFlags >> 3 & 1) == 0;
+      if (GetTypeInline(pUnit) == UNIT_MONSTER) {
+        pSpawnCoords = MONSTER_GetSpawnCoordList(pUnit);
+        if (bNeedLOS && pSpawnCoords) {
+          bRoomActive = pSpawnCoords->nRoomActive;
+          bNeedLOS = !bRoomActive;
         }
       }
     }
 
-    D2UnitStrc* pBestTarget = 0;
+    D2UnitStrc* pBestTarget = nullptr;
+    int32_t nBestDist;
     uint32_t nNearestPlayerDist = 0x7fffffff;
-    BOOL bCheckResult = MONSTERAI_FindSwitchAiTarget(bNeedLOS, 0, &pBestTarget, &nBestDist, pGame, pUnit);
-    if (!bCheckResult) {
-      D2RoomStrc* pUnitRoom;
-      nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
-      if (!nAlignment) {
-        uSlot28.ppNodeSlot = pGame->pUnitNodes;
-        pPlayerNode = *uSlot28.ppNodeSlot;
-        pBestTarget = 0;
-        nBestDist = 0x23;
+    if (!MONSTERAI_FindSwitchAiTarget(bNeedLOS, 0, &pBestTarget, &nBestDist, pGame, pUnit)) {
+      if (!D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit)) {
+        // Hostile: the nearest player in the act, then the units in the last two node lists.
+        D2UnitNodeStrc** ppNodeList = pGame->pUnitNodes;
+        D2UnitNodeStrc* pNode = *ppNodeList;
+        pBestTarget = nullptr;
+        nBestDist = 35;
         if (pUnit && UnitGetType(pUnit) == UNIT_MONSTER && pUnit->pUnitData.pUnitDataMonster) {
-          pMonStatsTxt = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
+          D2MonStatsTxt* pMonStatsTxt = pUnit->pUnitData.pUnitDataMonster->pMonStatsTxt;
           if (pMonStatsTxt) {
-            byScanRadius = pMonStatsTxt->aidist[uSlot30.pGameSaved->nDifficulty];
-            if (byScanRadius) {
-              nBestDist = (int32_t)byScanRadius;
+            const uint8_t nAiDist = pMonStatsTxt->aidist[pGame->nDifficulty];
+            if (nAiDist) {
+              nBestDist = nAiDist;
             }
           }
         }
 
-        nMonsterAct = pUnit->nAct;
-        nScanOriginX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
-        nScanOriginY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        uSlot30.nScanIdx = 0;
-        do {
-          if (pPlayerNode) {
-            pPlayerUnit_lcl = pPlayerNode->pUnit;
-            if (!pPlayerUnit_lcl || UnitGetType(pPlayerUnit_lcl) != UNIT_PLAYER) {
+        const eAct nAct = pUnit->nAct;
+        const int32_t nX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+        const int32_t nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
+        for (int32_t i = 0; i < 8; i++) {
+          if (pNode) {
+            D2UnitStrc* pPlayer = pNode->pUnit;
+            if (!pPlayer || UnitGetType(pPlayer) != UNIT_PLAYER) {
               Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f6);
               exit(-1);
             }
-            if (nMonsterAct == pPlayerUnit_lcl->nAct) {
-              pUnitRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
-              if (pUnitRoom) {
-                pUnitRoom = D2Common::Units::UNITS_GetRoom(pPlayerUnit_lcl);
-                bCheckResult = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pUnitRoom);
-                if (!bCheckResult) {
-                  nDist = GetCollisionDistanceFromXY(pPlayerUnit_lcl, nScanOriginX, nScanOriginY);
-                  if (nDist < nNearestPlayerDist) {
-                    nNearestPlayerDist = nDist;
+
+            // Only the list's head is checked for town and death; the rest of its list follows it.
+            if (nAct == pPlayer->nAct && D2Common::Units::UNITS_GetRoom(pPlayer) && !D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pPlayer))) {
+              uint32_t nDist = GetCollisionDistanceFromXY(pPlayer, nX, nY);
+              if (nDist < nNearestPlayerDist) {
+                nNearestPlayerDist = nDist;
+              }
+
+              if (nDist < 55) {
+                if (UNIT::SUnit::CheckForModeZeroDeath(pPlayer)) {
+                  nDist = 0x7fffffff;
+                }
+
+                for (;;) {
+                  if (nDist < (uint32_t)nBestDist && (!bNeedLOS || !D2Common::Units::TestCollisionWithUnit(pUnit, pPlayer, 4))) {
+                    nBestDist = nDist;
+                    pBestTarget = pPlayer;
                   }
 
-                  pUnit = pSelf;
-                  if (nDist < 0x37) {
-                    bCheckResult = UNIT::SUnit::CheckForModeZeroDeath(pPlayerUnit_lcl);
-                    if (bCheckResult) {
-                      nDist = 0x7fffffff;
-                    }
-
-                    while (true) {
-                      if (nDist < (uint32_t)nBestDist && (!bNeedLOS || (bCheckResult = D2Common::Units::TestCollisionWithUnit(pSelf, pPlayerUnit_lcl, 4) , !bCheckResult))) {
-                        pBestTarget = pPlayerUnit_lcl;
-                        nBestDist = nDist;
-                      }
-
-                      pPlayerNode = pPlayerNode->pPrev;
-                      pUnit = pSelf;
-                      if (!pPlayerNode) {
-                        break;
-                      }
-
-                      pPlayerUnit_lcl = pPlayerNode->pUnit;
-                      nDist = GetCollisionDistanceFromXY(pPlayerUnit_lcl, nScanOriginX, nScanOriginY);
-                    }
+                  pNode = pNode->pPrev;
+                  if (!pNode) {
+                    break;
                   }
+
+                  pPlayer = pNode->pUnit;
+                  nDist = GetCollisionDistanceFromXY(pPlayer, nX, nY);
                 }
               }
             }
           }
 
-          pPlayerNode = uSlot28.ppNodeSlot[1];
-          uSlot28.ppNodeSlot++;
-          uSlot30.nScanIdx++;
-        } while (uSlot30.nScanIdx < 8);
+          pNode = *++ppNodeList;
+        }
 
-        for (; pPlayerNode; pPlayerNode = pPlayerNode->pPrev) {
-          pPlayerUnit_lcl = pPlayerNode->pUnit;
-          if (nMonsterAct == pPlayerUnit_lcl->nAct) {
-            nDist = GetCollisionDistanceFromXY(pPlayerUnit_lcl, nScanOriginX, nScanOriginY);
-            pUnit = pSelf;
-            if (nDist < (uint32_t)nBestDist && (!bNeedLOS || (bCheckResult = D2Common::Units::TestCollisionWithUnit(pSelf, pPlayerUnit_lcl, 4) , pUnit = pSelf , !bCheckResult))) {
-              pUnit = pSelf;
-              pBestTarget = pPlayerUnit_lcl;
+        for (; pNode; pNode = pNode->pPrev) {
+          D2UnitStrc* pTarget = pNode->pUnit;
+          if (nAct == pTarget->nAct) {
+            const uint32_t nDist = GetCollisionDistanceFromXY(pTarget, nX, nY);
+            if (nDist < (uint32_t)nBestDist && (!bNeedLOS || !D2Common::Units::TestCollisionWithUnit(pUnit, pTarget, 4))) {
               nBestDist = nDist;
+              pBestTarget = pTarget;
             }
           }
         }
 
-        D2UnitNodeStrc* pSwitchNode = uSlot28.ppNodeSlot[1];
-        uSlot30.pSwitchTarget = 0;
-        uSlot28.nSwitchDist = 0x7fffffff;
+        D2UnitNodeStrc* pSwitchNode = ppNodeList[1];
+        D2UnitStrc* pSwitchTarget = nullptr;
+        uint32_t nSwitchDist = 0x7fffffff;
         if (pSwitchNode) {
           do {
-            pPlayerUnit_lcl = pSwitchNode->pUnit;
-            if (nMonsterAct == pPlayerUnit_lcl->nAct) {
-              nDist = GetCollisionDistanceFromXY(pPlayerUnit_lcl, nScanOriginX, nScanOriginY);
-              if (nDist < uSlot28.nSwitchDist && (!bNeedLOS || (bCheckResult = D2Common::Units::TestCollisionWithUnit(pUnit, pPlayerUnit_lcl, 4) , !bCheckResult))) {
-                uSlot30.pSwitchTarget = pPlayerUnit_lcl;
-                uSlot28.nSwitchDist = nDist;
+            D2UnitStrc* pTarget = pSwitchNode->pUnit;
+            if (nAct == pTarget->nAct) {
+              const uint32_t nDist = GetCollisionDistanceFromXY(pTarget, nX, nY);
+              if (nDist < nSwitchDist && (!bNeedLOS || !D2Common::Units::TestCollisionWithUnit(pUnit, pTarget, 4))) {
+                nSwitchDist = nDist;
+                pSwitchTarget = pTarget;
               }
             }
 
             pSwitchNode = pSwitchNode->pPrev;
           } while (pSwitchNode);
 
-          if (uSlot30.pSwitchTarget) {
-            bCheckResult = MONSTERAI_ValidateSwitchTarget(&pBestTarget, &nBestDist, uSlot30.pSwitchTarget, uSlot28.nSwitchDist, pUnit);
-            pUnit = pSelf;
-            if (bCheckResult) {
-              pBestTarget = uSlot30.pSwitchTarget;
-              nBestDist = uSlot28.nSwitchDist;
-            }
+          if (pSwitchTarget && MONSTERAI_ValidateSwitchTarget(&pBestTarget, &nBestDist, pSwitchTarget, nSwitchDist, pUnit)) {
+            pBestTarget = pSwitchTarget;
+            nBestDist = nSwitchDist;
           }
         }
       } else {
-        nAlignment = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-        DStack_60.nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), nAlignment);
-        DStack_60.nBestDistance = 0x7fffffff;
-        DStack_60.bNeedLOS = bNeedLOS;
-        DStack_60.nLowThreatDistance = 0x7fffffff;
-        DStack_60.pBestUnit = 0;
-        DStack_60.nMaxScanRadius = 0x23;
-        DStack_60.pLowThreatUnit = 0;
-        ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&DStack_60, nullptr, 5);
-        if (!DStack_60.pLowThreatUnit || (bCheckResult = MONSTERAI_ValidateSwitchTarget(&DStack_60.pBestUnit, (int*)&DStack_60.nBestDistance, DStack_60.pLowThreatUnit, DStack_60.nLowThreatDistance, pUnit) , !bCheckResult)) {
-          pBestTarget = DStack_60.pBestUnit;
-          nBestDist = DStack_60.nBestDistance;
+        D2AiThreatScanStrc sThreat;
+        const int32_t nGridIndex = D2Common::DUNGEON::Dungeon::GetGridIndex(pRoom, D2Common::Units::GetXPosFromDynamicPathUnit(pUnit), D2Common::Units::GetYPosFromDynamicPathUnit(pUnit));
+        sThreat.pBestUnit = nullptr;
+        sThreat.nBestDistance = 0x7fffffff;
+        sThreat.bNeedLOS = bNeedLOS;
+        sThreat.nMaxScanRadius = 35;
+        sThreat.nGridIndex = nGridIndex;
+        sThreat.pLowThreatUnit = nullptr;
+        sThreat.nLowThreatDistance = 0x7fffffff;
+        ForEach(pGame, pUnit, (D2MonsterAiParameterStruct*)&sThreat, nullptr, 5);
+        if (sThreat.pLowThreatUnit && MONSTERAI_ValidateSwitchTarget(&sThreat.pBestUnit, (int*)&sThreat.nBestDistance, sThreat.pLowThreatUnit, sThreat.nLowThreatDistance, pUnit)) {
+          pBestTarget = sThreat.pLowThreatUnit;
+          nBestDist = sThreat.nLowThreatDistance;
         } else {
-          pBestTarget = DStack_60.pLowThreatUnit;
-          nBestDist = DStack_60.nLowThreatDistance;
+          pBestTarget = sThreat.pBestUnit;
+          nBestDist = sThreat.nBestDistance;
         }
       }
     }
 
-    pPlayerUnit_lcl = pBestTarget;
     if (!pBestTarget) {
-      *bEngagedInCombat = 0;
+      *bEngagedInCombat = FALSE;
       *pnDistanceToTarget = nNearestPlayerDist;
       return nullptr;
     }
 
-    nAlignment = D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit);
-    if (nAlignment != 2) {
-      *(uint16_t*)&pMonsterAiGeneral->nAiFlags = (uint16_t)pMonsterAiGeneral->nAiFlags | 8;
-      if (pbVision) {
-        pbVision->nRoomActive = (BOOL)!nLastAttackerFlag;
+    if (D2Common::Stats::StatsEx::STATSEX_GetAlignment(pUnit) != 2) {
+      *(uint16_t*)&pMonsterAiGeneral->nAiFlags |= 8;
+      if (pSpawnCoords) {
+        pSpawnCoords->nRoomActive = !bRoomActive;
       }
     }
 
-    bCheckResult = D2Common::Units::IsInMeleeRange(pUnit, pPlayerUnit_lcl, 0);
-    *bEngagedInCombat = bCheckResult;
+    *bEngagedInCombat = D2Common::Units::IsInMeleeRange(pUnit, pBestTarget, 0);
     *pnDistanceToTarget = nBestDist;
-    return pPlayerUnit_lcl;
+    return pBestTarget;
 }
 
 // Finds the nearest valid target unit and computes distance. Returns the target unit pointer and writes distance and melee-range flag to output parameters.
