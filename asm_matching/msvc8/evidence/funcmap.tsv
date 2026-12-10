@@ -4689,13 +4689,13 @@ start	end	name	tu	symbol	method	detail
 004ba020	004ba75c	D2Client::Sound::SOUND_UpdateAllChannels	Source/D2Client/Sound/SoundInst	?SOUND_UpdateAllChannels@Sound@D2Client@@YIXI@Z	sourcemap	sourcemap SoundInst.cpp.map
 004ba760	004ba78d	D2Client::Sound::SOUND_StopUnitSound	Source/D2Client/Sound/SoundInst	?SOUND_StopUnitSound@Sound@D2Client@@YAXPAUD2SoundChannelStrc@@@Z	sourcemap	sourcemap SoundInst.cpp.map
 004ba790	004ba834	D2Client::Sound::SOUND_StopUnitSoundByIndex	Source/D2Client/Sound/SoundInst	?SOUND_StopUnitSoundByIndex@Sound@D2Client@@YIXHPAUD2UnitStrc@@H@Z	sourcemap	sourcemap SoundInst.cpp.map
-004ba840	004ba88e	D2Client::Sound::SOUND_StopById	Source/D2Client/Sound/Sound	?SOUND_StopById@Sound@D2Client@@YIXH@Z	sourcemap	sourcemap Sound.cpp.map
-004ba890	004ba8ec	D2Client::Sound::SOUND_FadeOutMusic	Source/D2Client/Sound/Sound	?SOUND_FadeOutMusic@Sound@D2Client@@YIXH@Z	sourcemap	sourcemap Sound.cpp.map
-004ba8f0	004ba94e	D2Client::Sound::SOUND_StopMusic	Source/D2Client/Sound/Sound	?SOUND_StopMusic@Sound@D2Client@@YGXXZ	sourcemap	sourcemap Sound.cpp.map
-004ba950	004ba9cb	D2Client::Sound::SOUND_SetLeftVolume	Source/D2Client/Sound/Sound	?SOUND_SetLeftVolume@Sound@D2Client@@YIXHH@Z	sourcemap	sourcemap Sound.cpp.map
-004ba9d0	004baa4e	D2Client::Sound::SOUND_SetRightVolume	Source/D2Client/Sound/Sound	?SOUND_SetRightVolume@Sound@D2Client@@YIXHH@Z	sourcemap	sourcemap Sound.cpp.map
-004baa50	004baaa6	D2Client::Sound::SOUND_DebugPrintChannels	Source/D2Client/Sound/Sound	?SOUND_DebugPrintChannels@Sound@D2Client@@YGXXZ	sourcemap	sourcemap Sound.cpp.map
-004baab0	004babbb	D2Client::Sound::SOUND_ShutdownSystem	Source/D2Client/Sound/Sound	?SOUND_ShutdownSystem@Sound@D2Client@@YGXXZ	sourcemap	sourcemap Sound.cpp.map
+004ba840	004ba88e	D2Client::Sound::SOUND_StopById	Source/D2Client/Sound/SoundInst	?SOUND_StopById@Sound@D2Client@@YIXH@Z	sourcemap	sourcemap Sound.cpp.map (the copy the link keeps, Source/D2Client/Sound/SoundInst)
+004ba890	004ba8ec	D2Client::Sound::SOUND_FadeOutMusic	Source/D2Client/Sound/SoundInst	?SOUND_FadeOutMusic@Sound@D2Client@@YIXH@Z	sourcemap	sourcemap Sound.cpp.map (the copy the link keeps, Source/D2Client/Sound/SoundInst)
+004ba8f0	004ba94e	D2Client::Sound::SOUND_StopMusic	Source/D2Client/Sound/SoundInst	?SOUND_StopMusic@Sound@D2Client@@YGXXZ	sourcemap	sourcemap Sound.cpp.map (the copy the link keeps, Source/D2Client/Sound/SoundInst)
+004ba950	004ba9cb	D2Client::Sound::SOUND_SetLeftVolume	Source/D2Client/Sound/SoundInst	?SOUND_SetLeftVolume@Sound@D2Client@@YIXHH@Z	sourcemap	sourcemap Sound.cpp.map (the copy the link keeps, Source/D2Client/Sound/SoundInst)
+004ba9d0	004baa4e	D2Client::Sound::SOUND_SetRightVolume	Source/D2Client/Sound/SoundInst	?SOUND_SetRightVolume@Sound@D2Client@@YIXHH@Z	sourcemap	sourcemap Sound.cpp.map (the copy the link keeps, Source/D2Client/Sound/SoundInst)
+004baa50	004baaa6	D2Client::Sound::SOUND_DebugPrintChannels	Source/D2Client/Sound/SoundInst	?SOUND_DebugPrintChannels@Sound@D2Client@@YGXXZ	sourcemap	sourcemap Sound.cpp.map (the copy the link keeps, Source/D2Client/Sound/SoundInst)
+004baab0	004babbb	D2Client::Sound::SOUND_ShutdownSystem	Source/D2Client/Sound/SoundInst	?SOUND_ShutdownSystem@Sound@D2Client@@YGXXZ	sourcemap	sourcemap Sound.cpp.map (the copy the link keeps, Source/D2Client/Sound/SoundInst)
 004babc0	004babda	D2Client::Sound::SoundChaosDebug	Source/D2Client/Sound/Sound	?SoundChaosDebug@Sound@D2Client@@YGXXZ	sourcemap	sourcemap Sound.cpp.map
 004babe0	004babe9	D2Client::UI::Constructor	Source/D2Client/UI/UIWidget	?Constructor@UI@D2Client@@YIPAUUIWidget@@PAU3@H@Z	sourcemap	sourcemap UIWidget.cpp.map (bare name)
 004babf0	004babfb	ButtonImplementationClass::~ButtonImplementationClass	Source/D2Client/UI/Button/ButtonImplementation	??1ButtonImplementationClass@@QAE@XZ	sourcemap	sourcemap ButtonImplementation.cpp.map
