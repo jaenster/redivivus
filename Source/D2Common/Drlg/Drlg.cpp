@@ -1438,39 +1438,6 @@ BOOL __fastcall DRLGPLACE_OrientedTableLookup(D2DrlgLevelPlacementStrc * pLevelU
     return 1;
 }
 
-// Searches column nX for a warp exit by iterating rows, returns TRUE if found.
-// 1.14d mac: 0015d200
-static void __stdcall DRLGOUTROOM_FindWarpExitInColumn(D2DrlgLevelStrc * pLevel, int nX, int * pFoundX, int * pFoundY) {
-    uint32_t nGridFlags2;
-    int nY;
-    D2DrlgLevelDataWildernessLevel* pWildData = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    for (nY = 1; nY < pWildData->nGridCoordsWidth - 1; nY++) {
-      uint32_t nPresetGridFlags;
-      nPresetGridFlags = DrlgGrid::GetGridFlags(&pWildData->sGridPreset, nX, nY);
-      nGridFlags2 = (uint32_t)DrlgGrid::GetGridFlags(&pWildData->sGridOutdoor, nX, nY) >> 0x10;
-      uint32_t dwWarpExitFlags = nGridFlags2 & 0xf;
-      if (nPresetGridFlags == 0x1c && dwWarpExitFlags == 1) {
-        *pFoundX = nX;
-        *pFoundY = nY;
-        return;
-      }
-    }
-
-    *pFoundX = -1;
-    *pFoundY = -1;
-}
-
-// Finds an exit point at the half-width column of the outdoor level. Wrapper around FindExitPointOnColumn that passes X = (level width / 2) - 1. Called by DRLGOUTROOM_ComputeExitTargetPositions.
-// 1.14d mac: 0015d1d0
-void __fastcall DRLGOUTROOM_FindLeftExitPosition(D2DrlgLevelStrc * pLevel, int * pOutX, int * pOutY) {
-    DRLGOUTROOM_FindWarpExitInColumn(pLevel, pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsWidth / 2 - 1, pOutX, pOutY);
-}
-
-// Finds an exit point at the near-full-width column of the outdoor level. Wrapper around FindExitPointOnColumn that passes X = level width - 2.
-void __fastcall DRLGOUTROOM_FindRightExitPosition(D2DrlgLevelStrc * pLevel, int * pOutX, int * pOutY) {
-    DRLGOUTROOM_FindWarpExitInColumn(pLevel, pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData->nGridCoordsWidth - 2, pOutX, pOutY);
-}
-
 // The 8-bit mask of the set cells around the centre of a 3x3 neighbour buffer, 0 when the centre
 // cell is clear. 006808f0 is the out-of-line copy, with no callers;
 // DRLGOUTROOM_ComputeWallOrientations expands it.
@@ -1618,7 +1585,8 @@ void __fastcall DRLGOUTROOM_InitAct1RoomGridCells(D2DrlgLevelStrc * pLevel, D2Ro
 // NOTE: Callee-saved register params inferred (medium confidence): pint (ESI): int*
 // Takes THREE arguments, two of them in registers: pLevel in ESI, the destination coord pair in ECX and the source vertex in EDX. The body opens MOV EAX,[EDX] / SUB EAX,[ESI+0x1c] / MOV [ECX],EAX, and the caller at 00681210 loads LEA EDI,[EBX+0x1e8] (pVertex = &aExitPoints4[i]) and LEA ECX,[EDI-0x78] (pOutCoords = &aExitPoints3[i]) - the two arrays are 0x78 apart and six entries each. Declaring only pLevel left the other two as uninitialised locals, so the first outdoor level generated wrote through null.
 // 1.14d mac: 001567fc
-static int DRLGOUTROOM_SnapVertexToGrid(D2DrlgLevelStrc * pLevel, int * pOutCoords, int * pVertex) {
+// codegen-chosen: the source vertex before the destination; the parameter order sets the callers' register choice
+static int DRLGOUTROOM_SnapVertexToGrid(D2DrlgLevelStrc * pLevel, int * pVertex, int * pOutCoords) {
     pOutCoords[0] = pVertex[0] - pLevel->sCoordinatesAndSize.WorldPosition.x;
     int nRelativeY = pVertex[1] - pLevel->sCoordinatesAndSize.WorldPosition.y;
     pOutCoords[1] = nRelativeY;
@@ -1743,123 +1711,85 @@ void __stdcall DRLGOUTROOM_BuildExitPointArray(D2DrlgLevelStrc * pLevel) {
 
     for (int i = 0; i < pWildernessData->nExitCount; i++) {
       D2DrlgExitPointStrc* pExitPoint = &pWildernessData->aExitPoints1[i];
-      DRLGOUTROOM_SnapVertexToGrid(pLevel, &pExitPoint[6].nWorldX, &pExitPoint->nWorldX);
+      DRLGOUTROOM_SnapVertexToGrid(pLevel, &pExitPoint->nWorldX, &pExitPoint[6].nWorldX);
     }
 }
 
 // DRLG outdoor wilderness level generation: computes target positions for each of a level's exits, writing into the wilderness level data's aExitPoints4 array. If the level has the left-exit flag (0x10) and DRLGOUTROOM_FindLeftExitPosition yields a valid cell, all exits are placed along that left edge (eType 0 or 2 by X comparison). Otherwise it averages the existing exit grid positions (or uses the grid center for a single exit) and does an 8-ring spiral search (gaExitSpiralOffsetX/Y) for the first empty grid cell via DRLGOUTDOOR_IsGridCellEmpty, placing exit 0 there (eType 4) and copying it to the rest. Finally snaps every exit vertex to the grid via DRLGOUTROOM_SnapVertexToGrid.
 void __stdcall DRLGOUTROOM_ComputeExitTargetPositions(D2DrlgLevelStrc * pLevel) {
-    // Static local variables (originally global data)
-    static uint32_t gaExitSpiralOffsetY[4] = { 0x0, 0x1, 0xffffffff, 0x0 }; D2_STATIC_GUARD(gaExitSpiralOffsetY, "D2Common::Drlg::DRLGOUTROOM_ComputeExitTargetPositions::gaExitSpiralOffsetY");
-    static uint32_t gaExitSpiralOffsetX[4] = { 0xffffffff, 0x0, 0x0, 0x1 }; D2_STATIC_GUARD(gaExitSpiralOffsetX, "D2Common::Drlg::DRLGOUTROOM_ComputeExitTargetPositions::gaExitSpiralOffsetX");
+    static int gaExitSpiralOffsetY[4] = { 0, 1, -1, 0 }; D2_STATIC_GUARD(gaExitSpiralOffsetY, "D2Common::Drlg::DRLGOUTROOM_ComputeExitTargetPositions::gaExitSpiralOffsetY");
+    static int gaExitSpiralOffsetX[4] = { -1, 0, 0, 1 }; D2_STATIC_GUARD(gaExitSpiralOffsetX, "D2Common::Drlg::DRLGOUTROOM_ComputeExitTargetPositions::gaExitSpiralOffsetX");
 
-    D2DrlgExitPointStrc* pExitEntry;
-    int nSumX;
-    int* pExitPt4Iter;
-    int nExitTargetIdx;
-    int nSpiralRadius;
-    int nExitIndex;
-    int nExitCount;
-    int nSumY;
-    D2DrlgLevelDataWildernessLevel* pWildDataInner;
-    bool bFoundSpawnCell;
-    int nExitSrcX;
-    D2DrlgLevelDataWildernessLevel* pDVar1 = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
-    int nLeftExitX = -1;
-    int nLeftExitY = -1;
-    if (!(pDVar1->dwFlags & 0x10) || (DRLGOUTROOM_FindLeftExitPosition(pLevel, &nLeftExitX, &nLeftExitY) , nLeftExitX == -1)) {
-      BOOL bCellEmpty;
-      nExitCount = pDVar1->nExitCount;
-      for (nExitIndex = 0; nExitIndex < nExitCount; nExitIndex++) {
-        if (!nExitIndex) {
-          nSumX = 0;
-          nSumY = 0;
-          if (nExitCount == 1) {
-            nExitCount = pDVar1->nGridCoordsWidth / 2;
-            nSumY = pDVar1->nGridCoordsHeight / 2;
+    // codegen-chosen: structured loops over the exit arrays with the count read through a pointer
+
+    D2DrlgLevelDataWildernessLevel* pOutdoors = pLevel->pDrlgLevelData.pDrlgLevelOutdoorsData;
+    int nX = -1;
+    int nY = -1;
+    if (pOutdoors->dwFlags & 0x10 && (DRLGOUTROOM_FindLeftExitPosition(pLevel, &nX, &nY), nX != -1)) {
+      const int nPosX = pLevel->sCoordinatesAndSize.WorldPosition.x + 8 * nX + 3;
+      const int nPosY = pLevel->sCoordinatesAndSize.WorldPosition.y + 8 * nY + 3;
+      for (int i = 0; i < pOutdoors->nExitCount; ++i) {
+        if (pOutdoors->aExitPoints1[i].nWorldX > nPosX) {
+          pOutdoors->aExitPoints4[i].nWorldX = nPosX + 8;
+          pOutdoors->aExitPoints4[i].eType = 0;
+          pOutdoors->aExitPoints4[i].nWorldY = nPosY;
+        } else {
+          pOutdoors->aExitPoints4[i].nWorldX = nPosX;
+          pOutdoors->aExitPoints4[i].eType = 2;
+          pOutdoors->aExitPoints4[i].nWorldY = nPosY;
+        }
+      }
+    } else {
+      const int* pnCount = &pOutdoors->nExitCount;
+      for (int i = 0; i < *pnCount; ++i) {
+        if (!i) {
+          int nPosX = 0;
+          int nPosY = 0;
+          int j = 0;
+          if (*pnCount == 1) {
+            nPosX = pOutdoors->nGridCoordsWidth / 2;
+            nPosY = pOutdoors->nGridCoordsHeight / 2;
           } else {
-            if (nExitCount > 0) {
-              pExitPt4Iter = &pDVar1->aExitPoints1[0].nWorldY;
-              do {
-                nSumX += ((D2DrlgExitPointStrc*)(pExitPt4Iter - 1))->nWorldX - pLevel->sCoordinatesAndSize.WorldPosition.x;
-                nSumY += *pExitPt4Iter - pLevel->sCoordinatesAndSize.WorldPosition.y;
-                nExitCount--;
-                pExitPt4Iter += 5;
-              } while (nExitCount);
+            for (int m = 0; m < *pnCount; ++m) {
+              nPosX += pOutdoors->aExitPoints1[m].nWorldX - pLevel->sCoordinatesAndSize.WorldPosition.x;
+              nPosY += pOutdoors->aExitPoints1[m].nWorldY - pLevel->sCoordinatesAndSize.WorldPosition.y;
             }
-
-            nSpiralRadius = pDVar1->nExitCount * 8;
-            nExitCount = nSumX / nSpiralRadius;
-            nSumY /= nSpiralRadius;
+            nPosX /= 8 * pOutdoors->nExitCount;
+            nPosY /= 8 * pOutdoors->nExitCount;
           }
 
-          nSumX = 0;
-          bFoundSpawnCell = false;
-          do {
-            if (bFoundSpawnCell) {
+          int bFound = 0;
+          for (; j < 8; ++j) {
+            if (bFound) {
               break;
             }
 
-            for (nSpiralRadius = 0; nSpiralRadius < (int)_countof(gaExitSpiralOffsetX); nSpiralRadius++) {
-              nLeftExitX = gaExitSpiralOffsetX[nSpiralRadius] * nSumX + nExitCount;
-              nLeftExitY = gaExitSpiralOffsetY[nSpiralRadius] * nSumX + nSumY;
-              if (nLeftExitX >= 0 && nLeftExitX < pDVar1->nGridCoordsWidth && nLeftExitY >= 0 && nLeftExitY < pDVar1->nGridCoordsHeight) {
-                bCellEmpty = Outdoors::DRLGOUTDOOR_IsGridCellEmpty(pLevel, nLeftExitX, nLeftExitY);
-                if (bCellEmpty) {
-                  bFoundSpawnCell = true;
+            for (int k = 0; k < 4; ++k) {
+              nX = nPosX + j * gaExitSpiralOffsetX[k];
+              nY = nPosY + j * gaExitSpiralOffsetY[k];
+              if (nX >= 0 && nX < pOutdoors->nGridCoordsWidth && nY >= 0 && nY < pOutdoors->nGridCoordsHeight) {
+                if (Outdoors::DRLGOUTDOOR_IsGridCellEmpty(pLevel, nX, nY)) {
+                  bFound = 1;
                   break;
                 }
               }
             }
-
-            nSumX++;
-          } while (nSumX < 8);
-
-          pDVar1->aExitPoints4[0].nWorldX = pLevel->sCoordinatesAndSize.WorldPosition.x + 3 + nLeftExitX * 8;
-          pDVar1->aExitPoints4[0].nWorldY = pLevel->sCoordinatesAndSize.WorldPosition.y + 3 + nLeftExitY * 8;
-          pDVar1->aExitPoints4[0].eType = 4;
-        } else {
-          pDVar1->aExitPoints4[nExitIndex].nWorldX = pDVar1->aExitPoints4[0].nWorldX;
-          pDVar1->aExitPoints4[nExitIndex].nWorldY = pDVar1->aExitPoints4[0].nWorldY;
-          pDVar1->aExitPoints4[nExitIndex].eType = 4;
-        }
-
-        nExitCount = pDVar1->nExitCount;
-      }
-    } else {
-      nSpiralRadius = pLevel->sCoordinatesAndSize.WorldPosition.y;
-      nSumX = pLevel->sCoordinatesAndSize.WorldPosition.x + 3 + nLeftExitX * 8;
-      nExitTargetIdx = 0;
-      if (pDVar1->nExitCount > 0) {
-        pExitEntry = pDVar1->aExitPoints4;
-        do {
-          nExitSrcX = pExitEntry[-0x12].nWorldX;
-          pExitEntry->nWorldY = nSpiralRadius + 3 + nLeftExitY * 8;
-          if (nExitSrcX > nSumX) {
-            pExitEntry->nWorldX = nSumX + 8;
-            pExitEntry->eType = 0;
-          } else {
-            pExitEntry->nWorldX = nSumX;
-            pExitEntry->eType = 2;
           }
 
-          nExitTargetIdx++;
-          pExitEntry++;
-        } while (nExitTargetIdx < pDVar1->nExitCount);
+          pOutdoors->aExitPoints4[0].nWorldX = pLevel->sCoordinatesAndSize.WorldPosition.x + 8 * nX + 3;
+          pOutdoors->aExitPoints4[0].nWorldY = pLevel->sCoordinatesAndSize.WorldPosition.y + 8 * nY + 3;
+          pOutdoors->aExitPoints4[0].eType = 4;
+        } else {
+          pOutdoors->aExitPoints4[i].nWorldX = pOutdoors->aExitPoints4[0].nWorldX;
+          pOutdoors->aExitPoints4[i].nWorldY = pOutdoors->aExitPoints4[0].nWorldY;
+          pOutdoors->aExitPoints4[i].eType = 4;
+        }
       }
     }
 
-    nExitIndex = 0;
-    if (pDVar1->nExitCount <= 0) {
-      return;
+    for (int i = 0; i < pOutdoors->nExitCount; ++i) {
+      DRLGOUTROOM_SnapVertexToGrid(pLevel, &pOutdoors->aExitPoints4[i].nWorldX, &pOutdoors->aExitPoints3[i].nWorldX);
     }
-
-    pExitEntry = pDVar1->aExitPoints4;
-    do {
-      DRLGOUTROOM_SnapVertexToGrid(pLevel, &pExitEntry[-6].nWorldX, &pExitEntry->nWorldX);
-      nExitIndex++;
-      pExitEntry++;
-    } while (nExitIndex < pDVar1->nExitCount);
 }
 
 // Finalises one outdoor exit path (selected by nPathIdx) in pDrlgLevelData: prepends a head vertex at the near exit endpoint, converts each interior vertex from grid to world coords (x8 + level offset + 3) with seed-driven jitter from dx/dy tables scaled by (seed&1)+2, and appends a tail vertex at the far exit endpoint. Mutates the level's RNG seed.

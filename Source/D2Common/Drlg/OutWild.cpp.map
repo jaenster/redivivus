@@ -4,6 +4,111 @@
   "file": "Source/D2Common/Drlg/OutWild.cpp",
   "functions": [
     {
+      "name": "DRLGOUTROOM_FindWarpExitInColumn",
+      "address": "0067fb90",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067fb90"
+        }
+      ],
+      "namespace": "D2Common::Drlg",
+      "calledFunctions": [
+        "DRLGOUTROOM_FindWarpExitInColumn",
+        "GetGridFlags"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelDataWildernessLevel",
+        "D2DrlgLevelStrc",
+        "uint32_t"
+      ],
+      "dh": "7a38fa4e",
+      "paramStorage": [
+        [
+          "pLevel",
+          "EAX:4"
+        ],
+        [
+          "nX",
+          "EBX:4"
+        ],
+        [
+          "pFoundX",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pFoundY",
+          "Stack[0x8]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGOUTROOM_FindLeftExitPosition",
+      "address": "0067fc20",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067fc20"
+        }
+      ],
+      "namespace": "D2Common::Drlg",
+      "calledFunctions": [
+        "DRLGOUTROOM_FindLeftExitPosition",
+        "DRLGOUTROOM_FindWarpExitInColumn"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc"
+      ],
+      "dh": "6af1fd44",
+      "paramStorage": [
+        [
+          "pLevel",
+          "ECX:4"
+        ],
+        [
+          "pOutX",
+          "EDX:4"
+        ],
+        [
+          "pOutY",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
+      "name": "DRLGOUTROOM_FindRightExitPosition",
+      "address": "0067fc50",
+      "lines": [
+        {
+          "line": 1,
+          "address": "0067fc50"
+        }
+      ],
+      "namespace": "D2Common::Drlg",
+      "calledFunctions": [
+        "DRLGOUTROOM_FindRightExitPosition",
+        "DRLGOUTROOM_FindWarpExitInColumn"
+      ],
+      "usedTypes": [
+        "D2DrlgLevelStrc"
+      ],
+      "dh": "9ab8fd42",
+      "paramStorage": [
+        [
+          "pLevel",
+          "ECX:4"
+        ],
+        [
+          "pOutX",
+          "EDX:4"
+        ],
+        [
+          "pOutY",
+          "Stack[0x4]:4"
+        ]
+      ]
+    },
+    {
       "name": "DRLGOUTROOM_IsGridColumnEmpty",
       "address": "0067fc70",
       "lines": [
