@@ -2627,181 +2627,110 @@ static void __stdcall BigBuffer_Gcd(BigBuffer * pnA, BigStack * pStack, BigBuffe
 // @renamed-from SBIG_MontgomeryMulHelper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .Mul__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009d720 -- 4 args; like .Mul it calls no other bignum routine, only array growth. Called by .Rand, .Pow, .PowMod, .InvMod, .IsPrime exactly where 1.14d calls this. There is NO Montgomery arithmetic anywhere in Storm's bignum - was SBIG_MontgomeryMulHelper, an invention.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
+// The used count of a BigBuffer held in a one-field struct, so it is copied before the offset is read.
+struct SBigCountCopy {
+    uint32_t nCount;
+};
+
+// BigBuffer::IsUsed reading the count through its struct copy.
+// codegen-chosen: the count copied into a one-field struct first
+static D2_FORCEINLINE BOOL SBigIsUsedCopied(BigBuffer * pBig, uint32_t nIndex) {
+    const SBigCountCopy tCount = *(const SBigCountCopy*)&pBig->nCount;
+    return nIndex + pBig->nStartWord < tCount.nCount;
+}
+
+// BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, through the copied count.
+static D2_FORCEINLINE uint32_t SBigGetCopied(BigBuffer * pBig, uint32_t nIndex) {
+    return SBigIsUsedCopied(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+}
+
+// BigBuffer::SetCount without the shrink test on the count alone: grow when past both the count and the capacity.
+static D2_FORCEINLINE void SBigSetLengthBoth(BigBuffer * pBig, uint32_t nLength) {
+    if (nLength > pBig->nCount && nLength > pBig->nCapacity) {
+      uint32_t nChunk = pBig->nGrowStep;
+      if (!nChunk) {
+        nChunk = ((TSGrowableArray<uint32_t>*)pBig)->CalcChunkSize(nLength);
+      }
+      TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nLength, nChunk));
+    }
+    pBig->nCount = nLength;
+}
+
+// TSGrowableArray<unsigned int>::CalcChunkSize written out where Square expands it.
+static D2_FORCEINLINE uint32_t SBigUiChunkSizeInline(BigBuffer * pBig, uint32_t nCount) {
+    uint32_t nResult = nCount;
+    if (nCount < 0x40) {
+      while (nResult & (nResult - 1)) {
+        nResult &= nResult - 1;
+      }
+      return nResult < 1 ? 1 : nResult;
+    }
+    pBig->nGrowStep = 0x40;
+    return 0x40;
+}
+
+// BigBuffer::operator[] for writing, growing and zero-filling up to the digit, CalcChunkSize expanded.
+// codegen-chosen: forced inline with the chunk size expanded
+static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nIndex) {
+    const uint32_t nPosition = pBig->nStartWord + nIndex;
+    if (nPosition >= pBig->nCount) {
+      const uint32_t nNewCount = nPosition + 1;
+      if (nNewCount > pBig->nCapacity) {
+        const uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : SBigUiChunkSizeInline(pBig, nNewCount);
+        TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nNewCount, nChunk));
+      }
+      SMem::SMemZero(&pBig->pData[pBig->nCount], (nPosition - pBig->nCount + 1) * sizeof(uint32_t));
+      pBig->nCount = nPosition + 1;
+    }
+    return pBig->pData[pBig->nStartWord + nIndex];
+}
+
+// BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, the offset added first.
+static D2_FORCEINLINE uint32_t SBigGetInRange(BigBuffer * pBig, uint32_t nIndex) {
+    return pBig->nStartWord + nIndex < pBig->nCount ? pBig->pData[pBig->nStartWord + nIndex] : 0;
+}
+
+// A view of a digit array: its data and its count.
+struct SBigDigitView {
+    uint32_t * pData;
+    uint32_t nCount;
+};
+
+// BigStack::MakeDistinct: a scratch buffer when the result aliases an operand, else the result itself.
+static D2_FORCEINLINE BigBuffer * SBigMakeDistinct(BigStack * pStack, BigBuffer * pOrig, int bRequired) {
+    return bRequired ? &pStack->aBuffers[pStack->nUsed++] : pOrig;
+}
+
 void __stdcall BigBuffer_Mul(BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * pnB, BigStack * pStack) {
-    uint32_t uGrowStep;
-    uint32_t uAlignedCap;
-    uint32_t uLen;
-    uint32_t uNewCapacity;
-    int iInnerNext;
-    BigBuffer* pnAcc;
-    uint32_t dwCarry;
-    int iInner;
-    uint32_t dwWordB;
-    int iAccPos;
-    int64_t llProduct;
-    if (pnResult == pnA || (pnAcc = pnResult , pnResult == pnB)) {
-      uLen = pStack->nUsed;
-      pStack->nUsed = uLen + 1;
-      pnAcc = pStack->aBuffers + uLen;
-    }
+    // codegen-chosen: the operands bound to references before the alias test
+    BigBuffer & tResult = *pnResult;
+    BigBuffer & tLhs = *pnA;
+    BigBuffer & tRhs = *pnB;
+    BigBuffer* pnAcc = SBigMakeDistinct(pStack, &tResult, &tResult == &tLhs || &tResult == &tRhs);
 
-    uLen = pnAcc->nStartWord;
-    if (uLen > pnAcc->nCount && uLen > pnAcc->nCapacity) {
-      uGrowStep = pnAcc->nGrowStep;
-      if (!uGrowStep) {
-        uGrowStep = ((TSGrowableArray<uint32_t>*)pnAcc)->CalcChunkSize(uLen);
+    BigBuffer_SetCount(pnAcc, 0);
+
+    uint32_t i = 0;
+    for (; SBigIsUsedCopied(pnA, i); i++) {
+      uint64_t nData = 0;
+      uint32_t j = 0;
+      for (; SBigIsUsedCopied(pnB, j); j++) {
+        nData += (uint64_t)SBIG_BigBuffer_GetWord(pnA, i) * SBigGetInRange(pnB, j) + SBigAtExpanded(pnAcc, i + j);
+        SBigAtExpanded(pnAcc, i + j) = SBIG_ExtractLowPart(&nData);
       }
-
-      uAlignedCap = uLen;
-      if (uLen % uGrowStep) {
-        uAlignedCap = uGrowStep - uLen % uGrowStep + uLen;
-      }
-
-      TSFixedArray_Ui_ReallocData(pnAcc, uAlignedCap);
+      SBigAtExpanded(pnAcc, i + j) = SBIG_ExtractLowPart(&nData);
     }
 
-    pnAcc->nCount = uLen;
-    int32_t iOuter = 0;
-    if (pnA->nStartWord < pnA->nCount) {
-      uint32_t uBitIter;
-      do {
-        iInnerNext = 0;
-        uLen = pnB->nCount;
-        uGrowStep = pnB->nStartWord;
-        dwCarry = 0;
-        llProduct = 0;
-        iInner = 0;
-        iAccPos = iOuter;
-        if (uGrowStep < uLen) {
-          do {
-            if (uGrowStep + iInner < uLen) {
-              dwWordB = pnB->pData[uGrowStep + iInner];
-            } else {
-              dwWordB = 0;
-            }
-
-            uLen = pnAcc->nStartWord + iAccPos;
-            if (uLen >= pnAcc->nCount) {
-              uGrowStep = uLen + 1;
-              if (uGrowStep > pnAcc->nCapacity) {
-                uAlignedCap = pnAcc->nGrowStep;
-                if (!uAlignedCap) {
-                  if (uGrowStep < 0x40) {
-                    uAlignedCap = uGrowStep;
-                    for (uBitIter = uLen & uGrowStep; uBitIter; uBitIter = uBitIter - 1 & uBitIter) {
-                      uAlignedCap = uBitIter;
-                    }
-
-                    if (uAlignedCap < 1) {
-                      uAlignedCap = 1;
-                    }
-                  } else {
-                    pnAcc->nGrowStep = 0x40;
-                    uAlignedCap = 0x40;
-                  }
-                }
-
-                uBitIter = uGrowStep;
-                if (uGrowStep % uAlignedCap) {
-                  uBitIter = uAlignedCap - uGrowStep % uAlignedCap + uGrowStep;
-                }
-
-                TSFixedArray_Ui_ReallocData(pnAcc, uBitIter);
-              }
-
-              SMem::SMemZero(pnAcc->pData + pnAcc->nCount, (uLen + 1 - pnAcc->nCount) * sizeof(*pnAcc->pData));
-              pnAcc->nCount = uGrowStep;
-            }
-
-            uLen = pnAcc->nStartWord + iAccPos;
-            uNewCapacity = SBIG_BigBuffer_GetWord(pnA, iOuter);
-            llProduct = (uint64_t)uNewCapacity * (uint64_t)dwWordB + (uint64_t)pnAcc->pData[uLen] + (uint64_t)dwCarry;
-            dwCarry = (uint32_t)((uint64_t)llProduct >> 0x20);
-            if (uLen >= pnAcc->nCount) {
-              uGrowStep = uLen + 1;
-              if (uGrowStep > pnAcc->nCapacity) {
-                uAlignedCap = pnAcc->nGrowStep;
-                if (!uAlignedCap) {
-                  if (uGrowStep < 0x40) {
-                    uAlignedCap = uGrowStep;
-                    for (uBitIter = uLen & uGrowStep; uBitIter; uBitIter = uBitIter - 1 & uBitIter) {
-                      uAlignedCap = uBitIter;
-                    }
-
-                    if (uAlignedCap < 1) {
-                      uAlignedCap = 1;
-                    }
-                  } else {
-                    pnAcc->nGrowStep = 0x40;
-                    uAlignedCap = 0x40;
-                  }
-                }
-
-                uNewCapacity = uGrowStep;
-                if (uGrowStep % uAlignedCap) {
-                  uNewCapacity = uAlignedCap - uGrowStep % uAlignedCap + uGrowStep;
-                }
-
-                TSFixedArray_Ui_ReallocData(pnAcc, uNewCapacity);
-              }
-
-              SMem::SMemZero(pnAcc->pData + pnAcc->nCount, (uLen + 1 - pnAcc->nCount) * sizeof(*pnAcc->pData));
-              pnAcc->nCount = uGrowStep;
-            }
-
-            pnAcc->pData[pnAcc->nStartWord + iAccPos] = (uint32_t)llProduct;
-            iAccPos++;
-            iInnerNext = iInner + 1;
-            uLen = pnB->nCount;
-            uGrowStep = pnB->nStartWord;
-            iInner = iInnerNext;
-          } while (uGrowStep + iInnerNext < uLen);
-        }
-
-        dwCarry = (uint32_t)((uint64_t)llProduct >> 0x20);
-        uLen = pnAcc->nStartWord + (iInnerNext + iOuter);
-        if (uLen >= pnAcc->nCount) {
-          uGrowStep = uLen + 1;
-          if (uGrowStep > pnAcc->nCapacity) {
-            uAlignedCap = pnAcc->nGrowStep;
-            if (!uAlignedCap) {
-              if (uGrowStep < 0x40) {
-                uAlignedCap = uGrowStep;
-                for (uBitIter = uLen & uGrowStep; uBitIter; uBitIter = uBitIter - 1 & uBitIter) {
-                  uAlignedCap = uBitIter;
-                }
-
-                if (uAlignedCap < 1) {
-                  uAlignedCap = 1;
-                }
-              } else {
-                pnAcc->nGrowStep = 0x40;
-                uAlignedCap = 0x40;
-              }
-            }
-
-            uNewCapacity = uGrowStep;
-            if (uGrowStep % uAlignedCap) {
-              uNewCapacity = uAlignedCap - uGrowStep % uAlignedCap + uGrowStep;
-            }
-
-            TSFixedArray_Ui_ReallocData(pnAcc, uNewCapacity);
-          }
-
-          SMem::SMemZero(pnAcc->pData + pnAcc->nCount, (uLen + 1 - pnAcc->nCount) * sizeof(*pnAcc->pData));
-          pnAcc->nCount = uGrowStep;
-        }
-
-        pnAcc->pData[pnAcc->nStartWord + (iInnerNext + iOuter)] = dwCarry;
-        iOuter++;
-      } while (pnA->nStartWord + iOuter < pnA->nCount);
+    if (pnResult != pnAcc) {
+      // codegen-chosen: the source digits read into a view struct before the copy
+      SBigDigitView tView;
+      tView.pData = pnAcc->pData;
+      tView.nCount = pnAcc->nCount;
+      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, tView.nCount, tView.pData);
+      pnResult->nGrowStep = pnAcc->nGrowStep;
+      pnResult->nStartWord = pnAcc->nStartWord;
+      pStack->nUsed--;
     }
-    if (pnResult == pnAcc) {
-      return;
-    }
-
-    BigBuffer_Assign(pnResult, pnAcc);
-    pStack->nUsed--;
 }
 
 // @renamed-from SBIG_ModMul (2026-08-28, Storm PowerPC oracle pass 4)
@@ -3041,64 +2970,6 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
 // @renamed-from SBIG_ModSquare (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .Square__FR9BigBufferRC9BigBufferR8BigStack @1009c000 -- 3 args; like .Square it calls no other bignum routine. Called by .PowMod where 1.14d PowMod calls this. Was SBIG_ModSquare.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-// The used count of a BigBuffer held in a one-field struct, so it is copied before the offset is read.
-struct SBigCountCopy {
-    uint32_t nCount;
-};
-
-// BigBuffer::IsUsed reading the count through its struct copy.
-// codegen-chosen: the count copied into a one-field struct first
-static D2_FORCEINLINE BOOL SBigIsUsedCopied(BigBuffer * pBig, uint32_t nIndex) {
-    const SBigCountCopy tCount = *(const SBigCountCopy*)&pBig->nCount;
-    return nIndex + pBig->nStartWord < tCount.nCount;
-}
-
-// BigBuffer's digit nIndex past the offset, 0 beyond the stored digits, through the copied count.
-static D2_FORCEINLINE uint32_t SBigGetCopied(BigBuffer * pBig, uint32_t nIndex) {
-    return SBigIsUsedCopied(pBig, nIndex) ? pBig->pData[pBig->nStartWord + nIndex] : 0;
-}
-
-// BigBuffer::SetCount without the shrink test on the count alone: grow when past both the count and the capacity.
-static D2_FORCEINLINE void SBigSetLengthBoth(BigBuffer * pBig, uint32_t nLength) {
-    if (nLength > pBig->nCount && nLength > pBig->nCapacity) {
-      uint32_t nChunk = pBig->nGrowStep;
-      if (!nChunk) {
-        nChunk = ((TSGrowableArray<uint32_t>*)pBig)->CalcChunkSize(nLength);
-      }
-      TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nLength, nChunk));
-    }
-    pBig->nCount = nLength;
-}
-
-// TSGrowableArray<unsigned int>::CalcChunkSize written out where Square expands it.
-static D2_FORCEINLINE uint32_t SBigUiChunkSizeInline(BigBuffer * pBig, uint32_t nCount) {
-    uint32_t nResult = nCount;
-    if (nCount < 0x40) {
-      while (nResult & (nResult - 1)) {
-        nResult &= nResult - 1;
-      }
-      return nResult < 1 ? 1 : nResult;
-    }
-    pBig->nGrowStep = 0x40;
-    return 0x40;
-}
-
-// BigBuffer::operator[] for writing, growing and zero-filling up to the digit, CalcChunkSize expanded.
-// codegen-chosen: forced inline with the chunk size expanded
-static D2_FORCEINLINE uint32_t & SBigAtExpanded(BigBuffer * pBig, uint32_t nIndex) {
-    const uint32_t nPosition = pBig->nStartWord + nIndex;
-    if (nPosition >= pBig->nCount) {
-      const uint32_t nNewCount = nPosition + 1;
-      if (nNewCount > pBig->nCapacity) {
-        const uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : SBigUiChunkSizeInline(pBig, nNewCount);
-        TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nNewCount, nChunk));
-      }
-      SMem::SMemZero(&pBig->pData[pBig->nCount], (nPosition - pBig->nCount + 1) * sizeof(uint32_t));
-      pBig->nCount = nPosition + 1;
-    }
-    return pBig->pData[pBig->nStartWord + nIndex];
-}
-
 void __stdcall BigBuffer_Square(BigBuffer * pnResult, BigBuffer * pnInput, BigStack * pStack) {
     BigBuffer* pnAcc;
     if (pnResult == pnInput) {
