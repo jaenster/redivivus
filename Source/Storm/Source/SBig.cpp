@@ -2770,6 +2770,45 @@ static void __stdcall BigBuffer_Pow(BigBuffer * pnResult, BigBuffer * pnBase, ui
     }
 }
 
+// BigBuffer::SetCount with the reserve and its chunk size expanded in place.
+// codegen-chosen: forced inline, the reserve written as the count added to the shortfall
+static D2_FORCEINLINE void SBigSetCountExpanded(BigBuffer * pBig, uint32_t nCount) {
+    const uint32_t nLength = pBig->nStartWord + nCount;
+    if (nLength > pBig->nCount) {
+      uint32_t nNeeded = nLength - pBig->nCount;
+      nNeeded += pBig->nCount;
+      if (nNeeded > pBig->nCapacity) {
+        const uint32_t nChunk = pBig->nGrowStep ? pBig->nGrowStep : SBigUiChunkSizeInline(pBig, nNeeded);
+        TSFixedArray_Ui_ReallocData(pBig, D2_RoundUp(nNeeded, nChunk));
+      }
+    }
+    pBig->nCount = nLength;
+}
+
+// BigBuffer::SetCount with the chunk size read first and computed only when the array has none.
+static inline void SBigSetCountChunked(BigBuffer * pBig, uint32_t nCount) {
+    uint32_t nLength = pBig->nStartWord + nCount;
+    if (nLength > pBig->nCount) {
+      uint32_t nNeeded = nLength - pBig->nCount;
+      nNeeded += pBig->nCount;
+      if (nNeeded > pBig->nCapacity) {
+        uint32_t nChunk = pBig->nGrowStep;
+        if (!nChunk) {
+          nChunk = ((TSGrowableArray<uint32_t>*)pBig)->CalcChunkSize(nNeeded);
+        }
+        nNeeded = D2_RoundUp(nNeeded, nChunk);
+        TSFixedArray_Ui_ReallocData(pBig, nNeeded);
+      }
+    }
+    pBig->nCount = nLength;
+}
+
+// BigBuffer's digit nIndex for writing, grown through the out-of-line GrowToIndex.
+static inline uint32_t & SBigRef(BigBuffer * pBig, int nIndex) {
+    SBIG_GrowToIndex(pBig, nIndex);
+    return pBig->pData[pBig->nStartWord + nIndex];
+}
+
 // @renamed-from SBIG_MontgomeryMul (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .Rand__FR9BigBufferRC9BigBufferR9BigBufferR8BigStack @1009c810 -- 4 args; callee set {Mul, Shr, Add, Shl, Div} is exactly .Rand's, and no other BigBuffer routine has that set. Was SBIG_MontgomeryMul, an invention.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
@@ -2777,193 +2816,79 @@ void __stdcall BigBuffer_Rand(BigBuffer * pnResult, BigBuffer * pnModulus, BigBu
     // Static local variables (originally global data)
     static uint8_t gbSBigMontgomeryConstant2[8] = { 0x50, 0x46, 0x0, 0x0, 0x69, 0x90, 0x0, 0x0 }; D2_STATIC_GUARD(gbSBigMontgomeryConstant2, "Storm::Source::SBig::BigBuffer_Rand::gbSBigMontgomeryConstant2");
     static uint8_t gbSBigMontgomeryConstant1[8] = { 0xb5, 0x3b, 0x12, 0x1f, 0xe5, 0x55, 0x9a, 0x15 }; D2_STATIC_GUARD(gbSBigMontgomeryConstant1, "Storm::Source::SBig::BigBuffer_Rand::gbSBigMontgomeryConstant1");
-
-    uint32_t uBitIter;
-    uint32_t uAlignedCap;
+    BigBuffer* pnMul = &pStack->aBuffers[pStack->nUsed++];
+    BigBuffer* pnShiftTmp = &pStack->aBuffers[pStack->nUsed++];
     BigBuffer* pnQuotient;
-    int nByteOffset;
-    uint32_t uNeededCount = pStack->nUsed;
-    BigBuffer* self = pStack->aBuffers + uNeededCount;
-    BigBuffer* pnShiftTmp = pStack->aBuffers + (uNeededCount + 1);
-    pStack->nUsed = uNeededCount + 2;
-    if (pnResult == pnModulus || (pnQuotient = pnResult , pnResult == pnInput)) {
-      pnQuotient = pStack->aBuffers + (uNeededCount + 2);
-      pStack->nUsed = uNeededCount + 3;
+    // codegen-chosen: duplicated arms
+    if (pnResult) {
+      pnQuotient = pnResult;
+    } else {
+      pnQuotient = pnResult;
     }
-
     BigBuffer* pnWork = pnInput;
-    if (pnInput == pnModulus) {
-      pnWork = pStack->aBuffers + pStack->nUsed;
-      pStack->nUsed++;
+    if (pnQuotient == pnModulus || pnQuotient == pnWork) {
+      pnQuotient = &pStack->aBuffers[pStack->nUsed++];
+    }
+    if (pnWork == pnModulus) {
+      pnWork = &pStack->aBuffers[pStack->nUsed++];
     }
 
     SBIG_TrimLeadingZeros(pnWork);
-    uNeededCount = pnWork->nCount;
-    uint32_t uGrowStep = pnWork->nStartWord;
-    uint32_t uNewLen = uGrowStep + 2;
-    if (uNewLen > uNeededCount && uNewLen > pnWork->nCapacity) {
-      uBitIter = pnWork->nGrowStep;
-      if (!uBitIter) {
-        uBitIter = ((TSGrowableArray<uint32_t>*)pnWork)->CalcChunkSize(uNewLen);
+    BOOL bReseed = BigBuffer_Count(pnWork) < 2;
+    SBigSetCountChunked(pnWork, 2);
+    if (bReseed) {
+      for (uint32_t i = 0; i < 8; i++) {
+        ((uint8_t*)&SBigRef(pnWork, 0))[i] = gbSBigMontgomeryConstant1[i];
       }
-
-      uAlignedCap = uNewLen;
-      if (uNewLen % uBitIter) {
-        uAlignedCap = uBitIter - uNewLen % uBitIter + uNewLen;
-      }
-
-      TSFixedArray_Ui_ReallocData(pnWork, uAlignedCap);
     }
 
-    pnWork->nCount = uNewLen;
-    if (uNeededCount - uGrowStep < 2) {
-      uint8_t* pWorkData;
-      uNeededCount = 0;
-      do {
-        SBIG_GrowToIndex(pnWork, 0);
-        nByteOffset = uNeededCount + pnWork->nStartWord * 4;
-        pWorkData = gbSBigMontgomeryConstant1 + uNeededCount;
-        uNeededCount++;
-        *(uint8_t*)(nByteOffset + (char*)pnWork->pData) = *pWorkData;
-      } while (uNeededCount < 8);
+    SBigSetCountChunked(pnMul, 2);
+    for (uint32_t i = 0; i < 8; i++) {
+      ((uint8_t*)&SBigAtExpanded(pnMul, 0))[i] = gbSBigMontgomeryConstant2[i];
     }
 
-    uNeededCount = self->nStartWord + 2;
-    if (uNeededCount > self->nCount && uNeededCount > self->nCapacity) {
-      uGrowStep = self->nGrowStep;
-      if (!uGrowStep) {
-        uGrowStep = ((TSGrowableArray<uint32_t>*)self)->CalcChunkSize(uNeededCount);
-      }
-
-      uAlignedCap = uNeededCount;
-      if (uNeededCount % uGrowStep) {
-        uAlignedCap = uGrowStep - uNeededCount % uGrowStep + uNeededCount;
-      }
-
-      TSFixedArray_Ui_ReallocData(self, uAlignedCap);
+    // codegen-chosen: duplicated arms
+    if (pnInput) {
+      SBIG_TrimLeadingZeros(pnModulus);
+    } else {
+      SBIG_TrimLeadingZeros(pnModulus);
     }
-
-    self->nCount = uNeededCount;
-    uint32_t i = 0;
-    do {
-      uNeededCount = self->nStartWord;
-      if (uNeededCount >= self->nCount) {
-        uNewLen = uNeededCount + 1;
-        if (uNewLen > self->nCapacity) {
-          uGrowStep = self->nGrowStep;
-          if (!uGrowStep) {
-            if (uNewLen < 0x40) {
-              uGrowStep = uNewLen;
-              for (uBitIter = uNeededCount & uNewLen; uBitIter; uBitIter = uBitIter - 1 & uBitIter) {
-                uGrowStep = uBitIter;
-              }
-
-              if (uGrowStep < 1) {
-                uGrowStep = 1;
-              }
-            } else {
-              self->nGrowStep = 0x40;
-              uGrowStep = 0x40;
-            }
-          }
-
-          uAlignedCap = uNewLen;
-          if (uNewLen % uGrowStep) {
-            uAlignedCap = uGrowStep - uNewLen % uGrowStep + uNewLen;
-          }
-
-          TSFixedArray_Ui_ReallocData(self, uAlignedCap);
-        }
-
-        SMem::SMemZero(self->pData + self->nCount, (uNeededCount + 1 - self->nCount) * sizeof(*self->pData));
-        self->nCount = uNewLen;
-      }
-
-      *(uint8_t*)((char*)self->pData + (i + self->nStartWord * 4)) = gbSBigMontgomeryConstant2[i];
-      i++;
-    } while (i < 8);
-
-    SBIG_TrimLeadingZeros(pnModulus);
-    uNeededCount = pnQuotient->nStartWord;
-    if (uNeededCount > pnQuotient->nCount && uNeededCount > pnQuotient->nCapacity) {
-      uNewLen = pnQuotient->nGrowStep;
-      if (!uNewLen) {
-        if (uNeededCount < 0x40) {
-          uNewLen = uNeededCount;
-          for (uBitIter = uNeededCount - 1 & uNeededCount; uBitIter; uBitIter = uBitIter - 1 & uBitIter) {
-            uNewLen = uBitIter;
-          }
-
-          if (uNewLen < 1) {
-            uNewLen = 1;
-          }
-        } else {
-          pnQuotient->nGrowStep = 0x40;
-          uNewLen = 0x40;
-        }
-      }
-
-      uGrowStep = uNeededCount;
-      if (uNeededCount % uNewLen) {
-        uGrowStep = uNewLen - uNeededCount % uNewLen + uNeededCount;
-      }
-
-      TSFixedArray_Ui_ReallocData(pnQuotient, uGrowStep);
+    SBigSetCountExpanded(pnQuotient, 0);
+    uint32_t nBits;
+    // codegen-chosen: duplicated arms
+    if (pStack) {
+      nBits = BigBuffer_Count(pnModulus) * 32;
+    } else {
+      nBits = BigBuffer_Count(pnModulus) * 32;
     }
-
-    pnQuotient->nCount = uNeededCount;
-    i = 0;
-    if (pnModulus->nCount - pnModulus->nStartWord & 0x7ffffff) {
-      do {
-        BigBuffer_Mul(pnWork, pnWork, self, pStack);
-        BigBuffer_Shr(pnShiftTmp, pnWork, 0x10);
-        BigBuffer_Add(pnShiftTmp, pnWork, pnWork);
-        uNeededCount = pnWork->nStartWord + 2;
-        if (uNeededCount > pnWork->nCount && uNeededCount > pnWork->nCapacity) {
-          uNewLen = pnWork->nGrowStep;
-          if (!uNewLen) {
-            if (uNeededCount < 0x40) {
-              uNewLen = uNeededCount;
-              for (uBitIter = pnWork->nStartWord + 1 & uNeededCount; uBitIter; uBitIter = uBitIter - 1 & uBitIter) {
-                uNewLen = uBitIter;
-              }
-
-              if (uNewLen < 1) {
-                uNewLen = 1;
-              }
-            } else {
-              pnWork->nGrowStep = 0x40;
-              uNewLen = 0x40;
-            }
-          }
-
-          uGrowStep = uNeededCount;
-          if (uNeededCount % uNewLen) {
-            uGrowStep = uNewLen - uNeededCount % uNewLen + uNeededCount;
-          }
-
-          TSFixedArray_Ui_ReallocData(pnWork, uGrowStep);
-        }
-
-        pnWork->nCount = uNeededCount;
-        BigBuffer_Shl(pnQuotient, pnQuotient, 0x20);
-        BigBuffer_Add(pnQuotient, pnWork, pnQuotient);
-        BigBuffer_Shr(pnShiftTmp, pnWork, 0x20);
-        BigBuffer_Add(pnQuotient, pnShiftTmp, pnQuotient);
-        i++;
-      } while (i < (pnModulus->nCount - pnModulus->nStartWord << 5) + 0x1f >> 5);
+    for (uint32_t k = 0; k < (nBits + 31) / 32; k++, nBits = pStack ? BigBuffer_Count(pnModulus) * 32 : BigBuffer_Count(pnModulus) * 32) {
+      BigBuffer_Mul(pnWork, pnWork, pnMul, pStack);
+      BigBuffer_Shr(pnShiftTmp, pnWork, 0x10);
+      BigBuffer_Add(pnShiftTmp, pnWork, pnWork);
+      SBigSetCountExpanded(pnWork, 2);
+      BigBuffer_Shl(pnQuotient, pnQuotient, 0x20);
+      BigBuffer_Add(pnQuotient, pnWork, pnQuotient);
+      BigBuffer_Shr(pnShiftTmp, pnWork, 0x20);
+      BigBuffer_Add(pnQuotient, pnShiftTmp, pnQuotient);
     }
 
     BigBuffer_Div(pnShiftTmp, pnQuotient, pnModulus, pStack, pnQuotient);
     if (pnInput != pnWork) {
-      BigBuffer_Assign(pnInput, pnWork);
+      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnInput, pnWork->nCount, pnWork->pData);
+      pnInput->nGrowStep = pnWork->nGrowStep;
+      pnInput->nStartWord = pnWork->nStartWord;
       pStack->nUsed--;
     }
     if (pnResult != pnQuotient) {
-      BigBuffer_Assign(pnResult, pnQuotient);
+      // codegen-chosen: the source digits read into a view struct before the copy
+      SBigDigitView tView;
+      tView.pData = pnQuotient->pData;
+      tView.nCount = pnQuotient->nCount;
+      TSBaseArray_Ui_Copy((TSGrowableArray_Ui*)pnResult, tView.nCount, tView.pData);
+      pnResult->nGrowStep = pnQuotient->nGrowStep;
+      pnResult->nStartWord = pnQuotient->nStartWord;
       pStack->nUsed--;
     }
-
     pStack->nUsed -= 2;
 }
 
