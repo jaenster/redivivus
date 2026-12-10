@@ -1287,31 +1287,6 @@ uint32_t __fastcall DRLGROOMEX_RollLevelSubstitutionMask(D2RoomExStrc * pRoomEx,
     return 0;
 }
 
-// 1.14d mac: 00163c45
-void __fastcall SubTypeWpShrine(D2DrlgWallLayerGridsStrc * pWallLayerGrids) {
-    uint32_t dwSubTypeBitMask;
-    if (pWallLayerGrids->nSubTypeLookupId == -1) {
-      return;
-    }
-
-    D2LvlSubTxt* pLvlSubTxtRecord = DATATBLS::LvlTbls::TXT_LvlSub_GetLineFromSubType(pWallLayerGrids->nSubTypeLookupId);
-    D2PoolManagerStrc* pMemory = pWallLayerGrids->pRoomEx->pLevel->pDrlg->pDS1MemPool;
-    dwSubTypeBitMask = pWallLayerGrids->nSubTypeCount;
-    while (dwSubTypeBitMask) {
-      if (dwSubTypeBitMask & 1) {
-        TileSub::InitializeDrlgFile(pMemory, pLvlSubTxtRecord);
-        if (pLvlSubTxtRecord->CheckAll) {
-          CheckAll(pWallLayerGrids, pLvlSubTxtRecord);
-        } else {
-          DoNotCheckAll(pWallLayerGrids, pLvlSubTxtRecord);
-        }
-      }
-
-      dwSubTypeBitMask >>= 1;
-      pLvlSubTxtRecord++;
-    }
-}
-
 void __fastcall DRLGGRID_OrFlagOnCellList(D2DrlgGridStrc * nGridPtr, D2DrlgVertexStrc * pnCellNode, int32_t nFlag) {
     int nY;
     D2DrlgVertexStrc* pCurrent = pnCellNode;

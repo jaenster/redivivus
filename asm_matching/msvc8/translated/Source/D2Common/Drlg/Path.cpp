@@ -712,6 +712,81 @@ void __fastcall DRLGPATH_NormalizeFixedPointPair(int * pnStepX, int * pnStepY) {
     }
 }
 
+// codegen-chosen: beside DRLGPATH_NormalizeFixedPointPair, whose body must be visible for the step pair to stay in registers
+// Steps a path forward with per-tile collision checking.
+// Computes velocity from DRLGPATH_UpdatePathVelocityAndDirection, normalizes it,
+// then iterates in fixed-point (16.16) increments from current position toward target.
+// At each subtile boundary crossing, calls CheckCollision_BlockAll_Width to test
+// for obstacles. Returns 0 if a collision is detected (path blocked), 1 if the
+// path can proceed or has reached the target. Halts with an error if target
+// position is at the sentinel value -0x7FFF8000.
+uint32_t __fastcall DRLGPATH_StepPathWithCollisionCheck(D2PathTypeArg * pPathTypeArg, D2PathSegmentStrc * pPath) {
+    if (!pPath->nSpeed) {
+      return 0;
+    }
+
+    DRLGPATH_UpdatePathVelocityAndDirection(pPath);
+    if (!pPath->nSpeed) {
+      return 0;
+    }
+
+    int nStepX = pPath->nVelocityX;
+    int nStepY = pPath->nVelocityY;
+    if (!nStepX && !nStepY) {
+      return 0;
+    }
+
+    // 16.16 positions at the centre of each subtile
+    int nX = (pPath->tStart.nX << 16) + 0x8000;
+    int nY = (pPath->tStart.nY << 16) + 0x8000;
+    const int nTargetX = (pPath->tTarget.nX << 16) + 0x8000;
+    const int nTargetY = (pPath->tTarget.nY << 16) + 0x8000;
+    DRLGPATH_NormalizeFixedPointPair(&nStepX, &nStepY);
+
+    int nStep;
+    if ((nStepX >= 0 ? nStepX : -nStepX) > (nStepY >= 0 ? nStepY : -nStepY)) {
+      nStep = nStepX >= 0 ? nStepX : -nStepX;
+    } else {
+      nStep = nStepY >= 0 ? nStepY : -nStepY;
+    }
+
+    D2RoomStrc* pRoom = pPathTypeArg->pRoom;
+    const eD2CollisionUnitSize nUnitSize = pPathTypeArg->nUnitSize;
+    const int32_t nCollisionMask = pPathTypeArg->nCollisionMask;
+    while (true) {
+      const int nDeltaX = nTargetX - nX;
+      if ((nDeltaX >= 0 ? nDeltaX : -nDeltaX) < nStep) {
+        const int nDeltaY = nTargetY - nY;
+        if ((nDeltaY >= 0 ? nDeltaY : -nDeltaY) < nStep) {
+          break;
+        }
+      }
+
+      const int nNewX = nX + nStepX;
+      const int nNewY = nY + nStepY;
+      if ((short)(nX >> 16) != (short)(nNewX >> 16) || (short)(nY >> 16) != (short)(nNewY >> 16)) {
+        if (Collision::CheckCollision_BlockAll_Width(pRoom, (uint16_t)(nNewX >> 16), (uint16_t)(nNewY >> 16), nUnitSize, nCollisionMask)) {
+          return 0;
+        }
+      }
+
+      nX = nNewX;
+      nY = nNewY;
+    }
+
+    if (nX == (int)0x80008000) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1df);
+      exit(-1);
+    }
+
+    if (nY == (int)0x80008000) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1e0);
+      exit(-1);
+    }
+
+    return 1;
+}
+
 // Wrapper that computes the bounding box for A* search by merging the current room and (optionally) the next room extents, padding 10 tiles on any axis that didn't change, then delegates to DRLGPATH_FindPathAStar. nIdaStarVariable is doubled on entry (IDA* depth scaling). Returns the path length from the inner call.
 // 1.14d mac: 0017e67f
 int32_t __fastcall PATH_FindPathAStar(D2PathTypeArg * pPathTypeArg) {
