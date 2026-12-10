@@ -218,7 +218,13 @@ template<> __declspec(noinline) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>
 
     for (uint32_t i = 0; i < nOldCount; i++) {
       intptr_t nNode;
-      while ((nNode = SlotListHead(&this->tSlotListArray.m_data[i])) != 0) {
+      // codegen-chosen: the slot's address taken into a local before its head is read
+      for (;;) {
+        SGameSlotList* pSlot = &this->tSlotListArray.m_data[i];
+        nNode = SlotListHead(pSlot);
+        if (!nNode) {
+          break;
+        }
         SlotListLinkToTail(pTempList, nNode);
       }
     }

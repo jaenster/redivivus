@@ -524,8 +524,15 @@ template<> ::CELLIST * __fastcall TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::In
 }
 
 // Check load factor; if chain too long trigger a rehash of the CelList hash table
+// The link's next element, or 0 at the end; forced inline so MonitorFullness takes the link's address first.
+// codegen-chosen: forced-inline next-element read
+static D2_FORCEINLINE intptr_t CelCmpSlotLinkNext(TSLink<::CELLIST>* pLink) {
+    const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
+    return nNext;
+}
+
 template<> __declspec(noinline) inline int32_t TSHashTable<CELLIST, HASHKEY_NONE>::MonitorFullness(uint32_t nSlot) {
-    TSLink<::CELLIST>* pTVar1;
+    TSLink<::CELLIST>* pLink;
     if (this->nSlotMask >= 0x3ff) {
       return 0;
     }
@@ -535,32 +542,22 @@ template<> __declspec(noinline) inline int32_t TSHashTable<CELLIST, HASHKEY_NONE
       this->nFullnessIndicator = 0;
     }
 
-    intptr_t nChainLen = this->tSlotListArray.m_data[nSlot].m_terminator.m_next;
-    nChainLen = (int)nChainLen <= 0 ? 0 : nChainLen;
-    while (true) {
-      TSExplicitList<::CELLIST, -572662307>* pBucketEntry;
-      if ((int)nChainLen <= 0) {
-        return 0;
-      }
-
+    // codegen-chosen: the slot array read through a reference each pass, the grow inside the loop
+    TSExplicitList<::CELLIST, -572662307>* const& pSlotLists = this->tSlotListArray.m_data;
+    for (intptr_t nChainLen = CelCmpSlotLinkNext(&pSlotLists[nSlot].m_terminator); nChainLen > 0; ) {
       this->nFullnessIndicator++;
       if (this->nFullnessIndicator > 0xd) {
-        break;
+        this->nFullnessIndicator = 0;
+        this->GrowListArray();
+        return 1;
       }
 
-      pBucketEntry = this->tSlotListArray.m_data + nSlot;
-      if (nChainLen) {
-        pTVar1 = (TSLink<::CELLIST>*)(pBucketEntry->m_linkoffset + nChainLen);
-      } else {
-        pTVar1 = &pBucketEntry->m_terminator;
-      }
-
-      nChainLen = pTVar1->m_next;
+      TSExplicitList<::CELLIST, -572662307>* pBucketEntry = &pSlotLists[nSlot];
+      pLink = nChainLen ? (TSLink<::CELLIST>*)(pBucketEntry->m_linkoffset + nChainLen) : &pBucketEntry->m_terminator;
+      nChainLen = pLink->m_next;
     }
 
-    this->nFullnessIndicator = 0;
-    this->GrowListArray();
-    return 1;
+    return 0;
 }
 
 // Clear all bucket chains and free all CelList chunk pools

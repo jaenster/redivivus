@@ -736,124 +736,75 @@ template<> __declspec(noinline) inline TSHashTable<CELLIST, HASHKEY_NONE>::TSHas
     }
 }
 
+// A slot list's storage without its destructor: GrowListArray tears its temporary list down by hand, so no unwind state is kept.
+struct CelSlotListStorage {
+    int m_linkoffset;
+    TSLink<::CELLIST> m_terminator;
+};
+
+typedef TSExplicitList<::CELLIST, -572662307> CelSlotList;
+
+// The link's next element, or 0 at the end.
+static D2_FORCEINLINE intptr_t CelSlotLinkNext(TSLink<::CELLIST>* pLink) {
+    const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
+    return nNext;
+}
+
+// The list's first node, or 0 when it is empty.
+static D2_FORCEINLINE intptr_t CelSlotListHead(CelSlotList* pList) {
+    return CelSlotLinkNext(&pList->m_terminator);
+}
+
+// Links nNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
+// codegen-chosen: forced inline, GrowListArray expands it at both call sites
+static D2_FORCEINLINE void CelSlotListLinkToTail(CelSlotList* pList, intptr_t nNode) {
+    TSLink<::CELLIST>* pLink = (TSLink<::CELLIST>*)(nNode + pList->m_linkoffset);
+    pLink->Unlink();
+    TSLink<::CELLIST>* pPrevLink = pList->m_terminator.m_prevlink;
+    pLink->m_prevlink = pPrevLink;
+    pLink->m_next = pPrevLink->m_next;
+    pPrevLink->m_next = nNode;
+    pList->m_terminator.m_prevlink = pLink;
+}
+
 // Rehash all CelList entries into a doubled bucket array
 // [override: patch]
 template<> void TSHashTable<CELLIST, HASHKEY_NONE>::GrowListArray() {
-    TSHashTable<::CELLIST, HASHKEY_NONE>* pThis = this;
-    // The values VC8 kept in nIndex's one frame slot, one member each: a frame object reaches the slot.
-    union nIndex_u {
-      uint32_t nIndex2;
-      uint32_t nCount;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(nIndex_u) == 4, "nIndex_u must stay one 4-byte frame slot");
-    TSLink<::CELLIST>* pNextLink;
-    TSLink<::CELLIST>* ppDstHead;
-    TSExplicitList<::CELLIST, -572662307>* pPrevLink;
-    TSLink<::CELLIST>** pNodeIt;
-    int nBucketByteOffset;
-    TSExplicitList<::CELLIST, -572662307> nTempSentinel;
-    nIndex_u nIndex;
-    int nBucketOffset;
-    intptr_t nBucketNextLink;
-    TSLink<::CELLIST>* pNodeHead;
-    nTempSentinel.m_terminator.m_prevlink = &nTempSentinel.m_terminator;
-    uint32_t nNewSize = pThis->nSlotMask + 1;
-    uint32_t nDoubleBucketCount = nNewSize * 2;
-    uint32_t* pBucket = (uint32_t*)~(uintptr_t)nTempSentinel.m_terminator.m_prevlink;
-    nTempSentinel.m_linkoffset = -0x22222223;
-    nTempSentinel.m_terminator.m_next = (intptr_t)pBucket;
-    TSHashTable<::CELLIST, HASHKEY_NONE>* pHashTable = pThis;
-    nTempSentinel.UnlinkAll();
-    nTempSentinel.m_terminator.m_prevlink = &nTempSentinel.m_terminator;
-    nTempSentinel.m_linkoffset = offsetof(::CELLIST, m_linktoslot);
-    nTempSentinel.m_terminator.m_next = (intptr_t)pBucket;
-    nIndex.nIndex2 = 0;
-    if (nNewSize) {
-      TSLink<::CELLIST>** pBackLink1;
-      nBucketOffset = 0;
-      ppDstHead = nTempSentinel.m_terminator.m_prevlink;
-      do {
-        while (0 < (nBucketNextLink = pThis->tSlotListArray.m_data[nBucketOffset].m_terminator.m_next)) {
-          pNextLink = &((::CELLIST*)nBucketNextLink)->m_linktoslot;
-          pNodeHead = pNextLink->m_prevlink;
-          if (pNodeHead) {
-            pBackLink1 = (TSLink<::CELLIST>**)D2_StormNextLink(pNextLink, -1);
-            *pBackLink1 = pNodeHead;
-            pNextLink->m_prevlink->m_next = ((::CELLIST*)nBucketNextLink)->m_linktoslot.m_next;
-            pNextLink->m_prevlink = 0;
-            ((::CELLIST*)nBucketNextLink)->m_linktoslot.m_next = 0;
-            ppDstHead = nTempSentinel.m_terminator.m_prevlink;
-          }
+    uint32_t nOldCount = this->nSlotMask + 1;
+    uint32_t nNewCount = 2 * nOldCount;
+    // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
+    CelSlotListStorage tTempStorage;
+    CelSlotList* pTempList = (CelSlotList*)&tTempStorage;
+    pTempList->m_terminator.m_prevlink = &pTempList->m_terminator;
+    pTempList->m_linkoffset = -572662307;
+    pTempList->m_terminator.m_next = ~(uintptr_t)&pTempList->m_terminator;
+    pTempList->ChangeLinkOffset((int)offsetof(::CELLIST, m_linktoslot));
 
-          pNextLink->m_prevlink = ppDstHead;
-          ((::CELLIST*)nBucketNextLink)->m_linktoslot.m_next = ppDstHead->m_next;
-          ppDstHead->m_next = nBucketNextLink;
-          ppDstHead = pNextLink;
-          nTempSentinel.m_terminator.m_prevlink = pNextLink;
-          pThis = pHashTable;
+    for (uint32_t i = 0; i < nOldCount; i++) {
+      intptr_t nNode;
+      // codegen-chosen: the slot's address taken into a local before its head is read
+      for (;;) {
+        CelSlotList* pSlot = &this->tSlotListArray.m_data[i];
+        nNode = CelSlotListHead(pSlot);
+        if (!nNode) {
+          break;
         }
-
-        nBucketOffset++;
-        nIndex.nIndex2++;
-        pThis = pHashTable;
-      } while (nIndex.nIndex2 < nNewSize);
-    }
-
-    uint32_t puVar1 = nDoubleBucketCount;
-    pThis->tSlotListArray.SetCount(nDoubleBucketCount);
-    if (puVar1) {
-      nBucketByteOffset = 0;
-      nIndex.nCount = puVar1;
-      do {
-        pPrevLink = &pThis->tSlotListArray.m_data[nBucketByteOffset];
-        if (pPrevLink->m_linkoffset != offsetof(::CELLIST, m_linktoslot)) {
-          pPrevLink->UnlinkAll();
-          ppDstHead = &pPrevLink->m_terminator;
-          ppDstHead->m_prevlink = ppDstHead;
-          pPrevLink->m_linkoffset = offsetof(::CELLIST, m_linktoslot);
-          pPrevLink->m_terminator.m_next = ~(uintptr_t)ppDstHead;
-        }
-
-        nBucketByteOffset++;
-        nIndex.nCount--;
-      } while (nIndex.nCount);
-
-      nIndex.nIndex2 = 0;
-      puVar1 = nDoubleBucketCount;
-    }
-
-    pThis->nSlotMask = puVar1 - 1;
-    while (0 < nTempSentinel.m_terminator.m_next) {
-      intptr_t nSavedNode = nTempSentinel.m_terminator.m_next; // steer-ok: generated form, kept as emitted
-      pPrevLink = pThis->tSlotListArray.m_data + (*(uint32_t*)nTempSentinel.m_terminator.m_next & pThis->nSlotMask);
-      pNextLink = (TSLink<::CELLIST>*)(pPrevLink->m_linkoffset + nTempSentinel.m_terminator.m_next);
-      ppDstHead = pNextLink->m_prevlink;
-      if (ppDstHead) {
-        pNodeIt = (TSLink<::CELLIST>**)D2_StormNextLink(pNextLink, -1);
-        *pNodeIt = ppDstHead;
-        pNextLink->m_prevlink->m_next = pNextLink->m_next;
-        pNextLink->m_prevlink = 0;
-        pNextLink->m_next = 0;
+        CelSlotListLinkToTail(pTempList, nNode);
       }
-
-      ppDstHead = pPrevLink->m_terminator.m_prevlink;
-      pNextLink->m_prevlink = ppDstHead;
-      pNextLink->m_next = ppDstHead->m_next;
-      ppDstHead->m_next = nSavedNode;
-      pPrevLink->m_terminator.m_prevlink = pNextLink;
     }
 
-    nTempSentinel.UnlinkAll();
-    if (!nTempSentinel.m_terminator.m_prevlink) {
-      return;
+    this->tSlotListArray.SetCount(nNewCount);
+    for (uint32_t i = 0; i < nNewCount; i++) {
+      this->tSlotListArray.m_data[i].ChangeLinkOffset((int)offsetof(::CELLIST, m_linktoslot));
     }
-    if (nTempSentinel.m_terminator.m_next < 0) {
-      *(TSLink<::CELLIST>**)~nTempSentinel.m_terminator.m_next = nTempSentinel.m_terminator.m_prevlink;
-    } else {
-      *(TSLink<::CELLIST>**)(nTempSentinel.m_terminator.m_next + (intptr_t)&nTempSentinel + (4 - nTempSentinel.m_terminator.m_prevlink->m_next)) = nTempSentinel.m_terminator.m_prevlink;
+    this->nSlotMask = nNewCount - 1;
+
+    intptr_t nNode;
+    while ((nNode = CelSlotListHead(pTempList)) != 0) {
+      CelSlotListLinkToTail(&this->tSlotListArray.m_data[*(uint32_t*)nNode & this->nSlotMask], nNode);
     }
 
-    nTempSentinel.m_terminator.m_prevlink->m_next = nTempSentinel.m_terminator.m_next;
+    pTempList->Destructor();
 }
 
 template<> void TSHashTableReuse<CELLIST, HASHKEY_NONE, 0>::InternalDestroy() {
