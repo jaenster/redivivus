@@ -758,22 +758,28 @@ BOOL __fastcall Skills_CltDoFunc_EMon_VineAttack(D2UnitStrc * pUnit, eD2Skills e
 
     const eD2Skills eVineSkillId = D2Common::Skills::GetSkillId(pVineSkill, ".\\SKILLS\\SkillsEMon.cpp", 0x364);
     nSkillLvl = D2Common::Skills::GetSkillLevel(pUnit, pVineSkill, 1);
-    int32_t nHitCount = D2Common::Skills::SKILL_GetParam1(pVineSkill);
-    D2Common::Skills::SKILL_SetParam1(pVineSkill, nHitCount + 1);
-    const int32_t nTargetX = D2Common::Skills::SKILL_GetParam2(pVineSkill);
-    const int32_t nTargetY = D2Common::Skills::SKILL_GetParam3(pVineSkill);
+    // codegen-chosen: the target and the hit count share one small frame struct; the count slot is reused for the range
+    struct {
+      int32_t nTargetX;
+      int32_t nTargetY;
+      int32_t nValue;
+    } sVine;
+    sVine.nValue = D2Common::Skills::SKILL_GetParam1(pVineSkill);
+    D2Common::Skills::SKILL_SetParam1(pVineSkill, sVine.nValue + 1);
+    sVine.nTargetX = D2Common::Skills::SKILL_GetParam2(pVineSkill);
+    sVine.nTargetY = D2Common::Skills::SKILL_GetParam3(pVineSkill);
     BOOL bFire = FALSE;
     D2SkillsTxt* pSkillTxt = D2Common::Skills::TXT_Skills_GetLineInline(eVineSkillId);
     if (!pSkillTxt) {
       return 0;
     }
 
-    if (nHitCount >= D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nSkillLvl)) {
+    if (sVine.nValue >= D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nSkillLvl)) {
       bFire = TRUE;
     }
 
-    const int32_t nMaxDistance = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nSkillLvl);
-    if (D2Common::Collision::GetDistanceToXY(pUnit, nTargetX, nTargetY) >= nMaxDistance) {
+    sVine.nValue = D2Common::Skills::D2GetSkillCalc(pUnit, pSkillTxt->cltcalc[1], eVineSkillId, nSkillLvl);
+    if (D2Common::Collision::GetDistanceToXY(pUnit, sVine.nTargetX, sVine.nTargetY) >= sVine.nValue) {
       bFire = TRUE;
     }
 
@@ -790,9 +796,12 @@ BOOL __fastcall Skills_CltDoFunc_EMon_VineAttack(D2UnitStrc * pUnit, eD2Skills e
         nMissileId = pSkillTxt->cltmissiled;
         break;
 
-      case eD2MonsterAnimMode_ns::Walk:
-        nMissileId = pSkillTxt->cltmissile[3] + D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2);
+      case eD2MonsterAnimMode_ns::Walk: {
+        // codegen-chosen: the roll held in a local ahead of the add
+        const int nRoll = D2Common::Seed::UNIT_GetModuloFromSeed(&pUnit->sSeed, 2);
+        nMissileId = pSkillTxt->cltmissile[3] + nRoll;
         break;
+      }
 
       default:
         return 1;
