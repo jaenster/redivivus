@@ -654,7 +654,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00417e30	00417e50	Storm::Source::SFile::SFILE_CompareFileRecord3	Source/Storm/Source/SFile	sourcemap	14	14	0	1.000	MATCH		32	0
 00417e50	00417e82	Storm::Source::SFile::LINKEDLIST_UnlinkSelf_Unref_00417e50	Source/Storm/Source/SFile	sourcemap	20	20	0	1.000	MATCH		50	0
 00417e90	00417ed2	Storm::Source::SFile::TSList_UnlinkNode_00417e90	Source/Storm/Source/SFile	sourcemap	27	27	0	1.000	MATCH		66	0
-00417ee0	00417f0e	Storm::Source::SFile::Unreferenced_00417ee0	Source/Storm/Source/SFile	name	20	19	0	0.513	OUR-1		19	22
+00417ee0	00417f0e	Storm::Source::SFile::Unreferenced_00417ee0	Source/Storm/Source/SFile	name	20	20	0	1.000	MATCH		46	0
 00417f10	0041813c	Storm::Source::SFile::SFILE_GetFileBlockEntry	Source/Storm/Source/SFile	sourcemap	177	177	0	1.000	MATCH	4 refs unverified	556	0
 00418140	004181e9	Storm::Source::SFile::SFileDdaGetPos	Source/Storm/Source/SFile	sourcemap	62	62	0	1.000	MATCH	3 refs unverified	169	0
 004181f0	004182cf	Storm::Source::SFile::SFileDdaGetVolume	Source/Storm/Source/SFile	sourcemap	79	79	0	1.000	MATCH	5 refs unverified	223	0
@@ -4114,7 +4114,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0049dc40	0049ded1	D2Client::UI::Text::TEXT_DrawChatMessages	Source/D2Client/UI/Text	sourcemap	197	197	0	1.000	MATCH	7 refs unverified	650	0
 0049dee0	0049e06e	D2Client::UI::Text::TEXT_DrawPartyMessages	Source/D2Client/UI/Text	sourcemap	126	126	0	1.000	MATCH	8 refs unverified	398	0
 0049e070	0049e245	D2Client::UI::Text::TEXT_FindNonOverlappingRect	Source/D2Client/UI/Text	sourcemap	153	153	0	1.000	MATCH	13 refs unverified	450	0
-0049e250	0049e273	D2Client::UI::Text::Unreferenced_0049e250	Source/D2Client/UI/Text	name	15	17	0	0.750	OUR+2		29	4
+0049e250	0049e273	D2Client::UI::Text::Unreferenced_0049e250	Source/D2Client/UI/Text	name	15	15	0	1.000	MATCH		35	0
 0049e280	0049e300	D2Client::UI::Text::TEXT_ConvertCharToWideWithLanguage	Source/D2Client/UI/Text	sourcemap	52	52	0	1.000	MATCH		128	0
 0049e300	0049e332	D2Client::UI::Text::TEXT_FreeStaticTextBox	Source/D2Client/UI/Text	sourcemap	15	15	0	1.000	MATCH	2 refs unverified	50	0
 0049e340	0049e387	D2Client::UI::Text::TEXT_DrawAllMessageLog	Source/D2Client/UI/Text	sourcemap	31	31	0	1.000	MATCH	2 refs unverified	68	0
@@ -11748,7 +11748,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060bd90	0060bdad	D2CMP::SRC::Codec::CODEC_RemapBytes	Source/D2CMP/Src/Codec	exact	12	12	0	1.000	MATCH		29	0
 0060bdb0	0060bf14	D2CMP::SRC::Codec::CODEC_EncodeRLE	Source/D2CMP/Src/Codec	sourcemap	129	129	0	1.000	MATCH	1 refs unverified	356	0
 0060bf20	0060bfee	D2CMP::SRC::Codec::CODEC_LoadPaletteFromFile	Source/D2CMP/Src/Codec	sourcemap	82	82	0	1.000	MATCH		206	0
-0060bff0	0060cd24	D2CMP::SRC::Codec::CODEC_DecompressAllFrames	Source/D2CMP/Src/Codec	sourcemap	891	891	1	0.996	INSN_MATCH	53 refs unverified	3368	3
+0060bff0	0060cd24	D2CMP::SRC::Codec::CODEC_DecompressAllFrames	Source/D2CMP/Src/Codec	sourcemap	891	891	0	0.997	MATCH	53 refs unverified	3371	0
 0060cd30	0060cd4c	D2CMP::SRC::CelCmp::GFX_InitGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	28	0
 0060cd50	0060cd6b	D2CMP::SRC::CelCmp::GFX_DestroyGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
 0060cd70	0060cdad	D2CMP::SRC::FindTiles::FINDTILE_ComputeHash	Source/D2CMP/Src/FindTiles	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	61	0

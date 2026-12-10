@@ -46,6 +46,8 @@ Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_ReadBitsInline	48 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_ReadSignedBits	10 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_AlignBitStateToByte	11 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_SkipBits	16 insns
+Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_InitBitState	10 insns
+Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_GetBytePointer	8 insns
 Source/D2CMP/Src/SpriteCache	D2CMP::SRC::SpriteCache::SPRITECACHE_BuildFlatPath	17 insns
 Source/D2CMP/Src/SpriteCache	D2CMP::SRC::SpriteCache::SPRITECACHE_ShouldLoadConverted	32 insns
 Source/D2CMP/Src/Tilecmp	D2PaletteEntryStrc::operator?B	2 insns
@@ -1386,6 +1388,7 @@ Source/Storm/Source/SFile	STORMLIST_GetHead	7 insns
 Source/Storm/Source/SFile	STORMLIST_GetLink	8 insns
 Source/Storm/Source/SFile	strstr	4 insns
 Source/Storm/Source/SFile	D2_StormNextLink	12 insns
+Source/Storm/Source/SFile	Storm::Source::SFile::SFILE_ListFirstNode	7 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::STORMLIST_Head	7 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::StormLinkNext	7 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::StormListIsEmpty	11 insns
