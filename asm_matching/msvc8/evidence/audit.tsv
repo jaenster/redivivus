@@ -10988,7 +10988,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005dd480	005dd503	D2Game::Monster::AI::MONSTERAI_CanSwitchAi	Source/D2Game/Monster/Ai/AiUtil	sourcemap	53	53	0	1.000	MATCH		131	0
 005dd510	005dd604	D2Game::Monster::AI::MONSTERAI_ValidateSwitchTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	95	95	0	1.000	MATCH		244	0
 005dd610	005dd7e8	D2Game::Monster::AI::MONSTERAI_FindSwitchAiTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	167	167	0	1.000	MATCH		454	0
-005dd7f0	005ddc2c	D2Game::Monster::AI::MONSTERAI_FindBestTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	375	381	0	0.397	OUR+6		436	228
+005dd7f0	005ddc2c	D2Game::Monster::AI::MONSTERAI_FindBestTarget	Source/D2Game/Monster/Ai/AiUtil	sourcemap	375	371	0	0.775	OUR-4		874	78
 005ddc30	005ddcf8	D2Game::Monster::AI::FindTargetAndDistance	Source/D2Game/Monster/Ai/AiUtil	sourcemap	89	89	0	1.000	MATCH		200	0
 005ddd00	005dde44	D2Game::Monster::AI::MONSTERAI_ApplyTerrorToMonster	Source/D2Game/Monster/Ai/AiUtil	sourcemap	106	106	0	1.000	MATCH		324	0
 005dde50	005dde77	D2Game::Monster::AI::MONSTERAI_FindTargetInRange	Source/D2Game/Monster/Ai/AiTactics	sourcemap	19	19	0	1.000	MATCH		39	0
