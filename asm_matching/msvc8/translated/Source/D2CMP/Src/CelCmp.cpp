@@ -2494,11 +2494,13 @@ void __stdcall CELCMP_AddCelFrameToCache(uint32_t nCelListKey, uint32_t * pSrcPi
         pNewFrame->m_link.m_next = 0;
       }
 
-      uPrevHeadNode = pHashEntry->m_frames.m_terminator.m_prevlink;
+      // The list terminator through a pointer, as the storm list link does. codegen-chosen: terminator pointer
+      TSLink<::TCELENTRY>* pTerminator = &pHashEntry->m_frames.m_terminator;
+      uPrevHeadNode = pTerminator->m_prevlink;
       pNewFrame->m_link.m_prevlink = uPrevHeadNode;
       pNewFrame->m_link.m_next = uPrevHeadNode->m_next;
       uPrevHeadNode->m_next = (intptr_t)pCacheEntry;
-      pHashEntry->m_frames.m_terminator.m_prevlink = &pNewFrame->m_link;
+      pTerminator->m_prevlink = &pNewFrame->m_link;
       pHashEntry->nFrameCount++;
       pCacheEntry->nPixelCount = nHeight * dwPixelWidth;
       pCacheEntry->nOffsetX = nOffsetX;

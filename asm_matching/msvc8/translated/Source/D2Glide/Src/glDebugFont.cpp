@@ -236,6 +236,10 @@ typedef void (__stdcall *fnBinkFrameCallback)();
 #endif
 
 namespace D2Glide { namespace Renderer { namespace Glide {
+// The texture unit the debug glyphs live on, private to the debug font: it is only read, so
+// VC8 may load it across the glyph copy. codegen-chosen: file-local TMU index
+static uint32_t gnGlideDebugFontTMU = 0; D2_STATIC_GUARD(gnGlideDebugFontTMU, "D2Glide::Renderer::Glide::gnGlideDebugFontTMU");
+
 
 // Rounds a texture-memory address up to the next multiple of nAlignment (a power of two).
 // codegen-chosen: one forced-inline helper for both roundings keeps the original register split
@@ -337,6 +341,53 @@ void __stdcall RENDERER_GLIDE_FreeDebugFont() {
 
     D2_FREE_AT(gpGlideDebugFontTexture, ".\\Src\\glDebugFont.cpp", 0xfb);
     gpGlideDebugFontTexture = 0;
+}
+
+static int32_t __stdcall RENDERER_GLIDE_DrawDebugChar(int32_t nPosX, int32_t nPosY, char byChar) {
+    if (nPosX > 0x280) {
+      return 0;
+    }
+    if (nPosX < 0) {
+      return gaGlideDebugFontCharWidths[byChar];
+    }
+    if ((uint8_t)(byChar - 0x20) <= 0x5f) {
+      const int nRight = nPosX + 8;
+      const int nBottom = nPosY + 0x10;
+      gaGlideDebugFontVertices[0].fX = (float)nPosX;
+      gaGlideDebugFontVertices[0].fY = (float)nPosY;
+      gaGlideDebugFontVertices[1].fX = (float)nPosX;
+      gaGlideDebugFontVertices[1].fY = (float)nBottom;
+      gaGlideDebugFontVertices[2].fX = (float)nRight;
+      gaGlideDebugFontVertices[2].fY = (float)nBottom;
+      gaGlideDebugFontVertices[3].fX = (float)nRight;
+      gaGlideDebugFontVertices[3].fY = (float)nPosY;
+      byChar -= 0x20;
+      (*GLIDEDLL_grTexSource_16)(gnGlideDebugFontTMU, gaGlideDebugFontTexStartAddrs[byChar], 3, &gTexInfoDebugFontGlide);
+      (*GLIDEDLL_grDrawVertexArrayContiguous_16)(5, 4, gaGlideDebugFontVertices, sizeof(D2GlideVertexStrc));
+      return gaGlideDebugFontCharWidths[byChar];
+    }
+
+    return gaGlideDebugFontCharWidths[0];
+}
+
+void __fastcall DrawString(int32_t nPosX, int32_t nPosY, char * szFormat, va_list va) {
+    int nCharIdx;
+    char szBuf[512];
+    int nStrLen = wvsprintfA(szBuf, szFormat, va);
+    int nStartX = nPosX;
+    RENDERER_GLIDE_SetColorCombine(1);
+    RENDERER_GLIDE_SetAlphaBlendMode(1);
+    RENDERER_GLIDE_SetTextureFiltering(1);
+    RENDERER_GLIDE_SetTextureMode(gnGlideDebugFontTMU);
+    for (nCharIdx = 0; nCharIdx < nStrLen; nCharIdx++) {
+      int32_t nCharAdvance;
+      nCharAdvance = RENDERER_GLIDE_DrawDebugChar(nPosX, nPosY, szBuf[nCharIdx]);
+      nPosX += nCharAdvance;
+      if (szBuf[nCharIdx] == '\n') {
+        nPosY += 0xc;
+        nPosX = nStartX;
+      }
+    }
 }
 
 }}} // namespace D2Glide::Renderer::Glide

@@ -162,7 +162,6 @@ namespace D2Client { namespace Draw { namespace LightMap {
 extern uint32_t gbLightmapColorEnabled;
 extern int gnLightmapWorldRefreshFlag;
 extern int gnLightmapBufferState;
-extern D2LightMapStrc * gpLightMap;
 }}} // namespace D2Client::Draw::LightMap
 namespace D2Client { namespace Engine {
 extern uint32_t gaScreenResolutionTableIndexArray;
@@ -232,7 +231,9 @@ extern void * vftable[12];
 namespace D2Client { namespace UI { namespace Automap {
 extern int nAutoMapZoomDivisor;
 extern D2AutomapLayerStrc * sgpAutomapLayer;
-extern D2AutomapLayerStrc * sgpAutomapLayerEx;
+// The automap's current layer is file-local; this reads it for the debug control channel. It
+// keeps the declaration count of this header, which steers VC8's symbol phase.
+D2AutomapLayerStrc * __stdcall AUTOMAP_GetCurrentLayerForDebug();
 extern int nAutoMapScrollX;
 extern int nAutoMapScrollY;
 }}} // namespace D2Client::UI::Automap

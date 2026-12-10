@@ -110,11 +110,6 @@ void __fastcall DRAW_CoordIsInCoord(int32_t nWorldX, int32_t nWorldY, uint8_t * 
     *pOutBlue = t2_r0->nBlue;
 }
 
-// 1.14d mac: 00062570
-void __stdcall DrawLight() {
-    D2gfx::D2GFX::D2GFX_DrawLight((DWORD*)gLightMapBuffer, (DWORD*)D2Client::Draw::LightMap::gaLightMapCells, D2Client::Draw::LightMap::gpLightMap->nGridX, D2Client::Draw::LightMap::gpLightMap->nGridY);
-}
-
 // 1.14d mac: 0006101a
 void __stdcall VIEW_Init() {
     D2Common::DUNGEON::Dungeon::SetActCallbackFunc(Game::sgpDrlgAct, (::ACTCALLBACKFN)D2Client::Draw::LightMap::ACTCALLBACKFN);

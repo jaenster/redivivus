@@ -170,6 +170,9 @@ uint32_t gLightMapBuffer[4096] = {0}; D2_GLOBAL_GUARD(gLightMapBuffer, "gLightMa
 static uint32_t gaLightmapInterpBuffer[4096] = {0}; D2_STATIC_GUARD(gaLightmapInterpBuffer, "gaLightmapInterpBuffer");
 static int32_t gnLightmapInterpDirX = {0}; D2_STATIC_GUARD(gnLightmapInterpDirX, "gnLightmapInterpDirX");
 namespace D2Client { namespace Draw { namespace LightMap {
+// The head of the light list. Only this file reads or writes it, so VC8 knows no store through a
+// light pointer can change it. codegen-chosen: file-local list head
+static D2LightMapStrc * gpLightMap = 0; D2_STATIC_GUARD(gpLightMap, "D2Client::Draw::LightMap::gpLightMap");
 int gnLightmapWorldRefreshFlag = 0; D2_GLOBAL_GUARD(gnLightmapWorldRefreshFlag, "D2Client::Draw::LightMap::gnLightmapWorldRefreshFlag");
 int gnLightmapBufferState = 0; D2_GLOBAL_GUARD(gnLightmapBufferState, "D2Client::Draw::LightMap::gnLightmapBufferState");
 }}} // namespace D2Client::Draw::LightMap
@@ -229,13 +232,21 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlags_21(D2UnitStrc * p) 
     return p->eUnitFlags >> 21 & 1;
 }
 
+// Whether pUnit is a server-side unit (bit 21 of its flags), 0 without a unit. A plain inline
+// helper, not a forced one: its expansion steers AllocLightMap's register choice.
+// codegen-chosen: inline server-side test
+static inline int LIGHTMAP_IsServerSideUnit(D2UnitStrc * pUnit) {
+    if (pUnit) {
+      return (pUnit->eUnitFlags >> 21) & 1;
+    }
+    return 0;
+}
+
 // 1.14d mac: 00060851
 D2LightMapStrc * __fastcall AllocLightMap(D2UnitStrc * pUnit, int32_t nLightType, int32_t nDiameter, uint8_t nGamma, uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
     // Static local variables (originally global data)
     static int nLightMapSize; D2_STATIC_GUARD_BSS(nLightMapSize, "D2Client::Draw::LightMap::AllocLightMap::nLightMapSize");
 
-    DWORD nUnitGUID;
-    int* pPixelMap;
     if (nDiameter > 0) {
       if (nDiameter >= 0x12) {
         nDiameter = 0x12;
@@ -243,45 +254,34 @@ D2LightMapStrc * __fastcall AllocLightMap(D2UnitStrc * pUnit, int32_t nLightType
 
       nLightMapSize++;
       D2LightMapStrc* pLightMap = D2_NEW_AT(D2LightMapStrc, ".\\DRAW\\dLightMap.cpp", 0xff);
-      eD2UnitType eUnitType = UNIT_COUNT;
-      if (pUnit) {
-        eUnitType = UnitGetType(pUnit);
-      }
-
-      pLightMap->eUnitType = eUnitType;
-      if (!pUnit) {
-        nUnitGUID = -1;
+      pLightMap->eUnitType = !pUnit ? UNIT_COUNT : UnitGetType(pUnit);
+      pLightMap->nUnitGUID = !pUnit ? -1 : UnitGetId(pUnit);
+      if (LIGHTMAP_IsServerSideUnit(pUnit)) {
+        pLightMap->bServerSideUnit = 1;
       } else {
-        nUnitGUID = UnitGetId(pUnit);
+        pLightMap->bServerSideUnit = 0;
       }
 
-      pLightMap->nUnitGUID = nUnitGUID;
-      if (!pUnit || !FlagBit_D2UnitStrc_eUnitFlags_21(pUnit)) {
-        pLightMap->bServerSideUnit = '\0';
-      } else {
-        pLightMap->bServerSideUnit = '\x01';
-      }
-
-      uint32_t nPrecision = D2Common::Units::GetPrecisionX(pUnit);
-      pLightMap->nGridX = (nPrecision >> 0xd) + 4;
-      nPrecision = D2Common::Units::GetPrecisionY(pUnit);
-      pLightMap->nGridY = (nPrecision >> 0xd) + 4;
+      pLightMap->nGridX = ((uint32_t)D2Common::Units::GetPrecisionX(pUnit) >> 0xd) + 4;
+      const uint32_t nPrecisionY = D2Common::Units::GetPrecisionY(pUnit);
+      // The gamma and light type are re-read from their argument slots here, where the original
+      // fetches them. codegen-chosen: volatile argument reads
+      const uint8_t nGammaArg = *(volatile uint8_t*)&nGamma;
+      const int32_t nLightTypeArg = *(volatile int32_t*)&nLightType;
+      pLightMap->nGridY = (nPrecisionY >> 0xd) + 4;
       pLightMap->nRadiusX = nDiameter * 8;
       pLightMap->nRadiusY = nDiameter * 8;
-      pLightMap->nGamma = nGamma;
+      pLightMap->nGamma = nGammaArg;
       pLightMap->nRed = nRed;
       pLightMap->nGreen = nGreen;
-      D2LightMapStrc* pPrevHead = gpLightMap;
-      pLightMap->nLightType = nLightType;
+      pLightMap->nLightType = nLightTypeArg;
       pLightMap->bFading = 0;
       pLightMap->nBlue = nBlue;
-      pLightMap->pPrev = pPrevHead;
+      pLightMap->pPrev = gpLightMap;
       pLightMap->bPixelMapReady = 0;
-      if (nLightType == 2) {
-        int nPixelMapDim;
-        nPixelMapDim = nDiameter * 2 + 1;
-        pPixelMap = (int*)D2_ALLOC_AT(nPixelMapDim * nPixelMapDim * sizeof(*pPixelMap), ".\\DRAW\\dLightMap.cpp", 0x116);
-        pLightMap->pPixelMap = pPixelMap;
+      if (nLightTypeArg == 2) {
+        const int nPixelMapDim = nDiameter * 2 + 1;
+        pLightMap->pPixelMap = (int*)D2_ALLOC_AT(nPixelMapDim * nPixelMapDim * sizeof(int), ".\\DRAW\\dLightMap.cpp", 0x116);
       } else {
         pLightMap->pPixelMap = 0;
       }
@@ -1226,3 +1226,14 @@ static void * keep_00474120 = (0 ? (LIGHTMAP_GetLightUnit(*(D2LightMapStrc * *)0
 static void * keep_00474a30 = (0 ? (LIGHTMAP_GetCellCollision(*(int *)0, *(int *)0), (void *)0) : (void *)0);
 
 }}} // namespace D2Client::Draw::LightMap
+
+namespace D2Client { namespace GAME { namespace View {
+
+// The light list's debug draw. It reads the file-local list head, so it lives here, inside the
+// light map's object as in the original (00475b20).
+// 1.14d mac: 00062570
+void __stdcall DrawLight() {
+    D2gfx::D2GFX::D2GFX_DrawLight((DWORD*)gLightMapBuffer, (DWORD*)D2Client::Draw::LightMap::gaLightMapCells, D2Client::Draw::LightMap::gpLightMap->nGridX, D2Client::Draw::LightMap::gpLightMap->nGridY);
+}
+
+}}} // namespace D2Client::GAME::View
