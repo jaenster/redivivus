@@ -692,6 +692,20 @@ static D2_FORCEINLINE void CODEC_SkipBits(D2CodecBitStateStrc * pBitState, int n
     pBitState->pCurWord += nPos / 32;
 }
 
+// The bit stream over nReadSize bytes, read from its first bit.
+// codegen-chosen: the stream setup and the byte pointer stay helper calls, as in the original
+static D2_FORCEINLINE void CODEC_InitBitState(int32_t nReadSize, uint32_t * pdwData, D2CodecBitStateStrc * pBitState) {
+    pBitState->pStreamStart = pdwData;
+    pBitState->pCurWord = pdwData;
+    pBitState->nReserved08 = nReadSize * 8;
+    pBitState->nBitOffset = 0;
+}
+
+// The first whole byte at or after the bit position.
+static D2_FORCEINLINE uint8_t * CODEC_GetBytePointer(const D2CodecBitStateStrc * pBitState) {
+    return (uint8_t*)pBitState->pCurWord + (pBitState->nBitOffset + 7) / 8;
+}
+
 // 1.14d mac: 0012ce1c
 void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2PoolManagerStrc * pMemory, int32_t nReadSize, uint8_t * pCelHeader, D2CelDecodeStateStrc * pDecodeState, int32_t nStartFrame, int32_t nFrameCount, size_t * pnSize, char * szFileName) {
     // Static local variables (originally global data)
@@ -718,10 +732,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
     aFrameHeaderInfo[2] = pCelEntry->nDirections;
     aFrameHeaderInfo[3] = pCelEntry->nFramesPerDirection;
     aFrameHeaderInfo[1] = pCelEntry->dwFlags;
-    sBitState.pStreamStart = pdwCompressedData;
-    sBitState.pCurWord = pdwCompressedData;
-    sBitState.nReserved08 = nReadSize * 8;
-    sBitState.nBitOffset = 0;
+    CODEC_InitBitState(nReadSize, pdwCompressedData, &sBitState);
 
     *pnSize = 0;
     const int nEndFrame = nStartFrame + nFrameCount;
@@ -772,7 +783,7 @@ void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, D2Pool
 
       if (nOptTotal) {
         CODEC_AlignBitStateToByte(&sBitState);
-        uint8_t* pOptData = (uint8_t*)sBitState.pCurWord + (sBitState.nBitOffset + 7) / 8;
+        uint8_t* pOptData = CODEC_GetBytePointer(&sBitState);
         for (D2CodecFrameComponentStrc* pOptComp = gCodecFrameWorkBuffer; pOptComp < pCompEnd; ++pOptComp) {
           if (pOptComp->nDataOffset) {
             pOptComp->pData = pOptData;
