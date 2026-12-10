@@ -38,66 +38,66 @@ void LogRegistryError(const char *key, const char *value, BOOL saving) {
 // 2003 BNUpdate: 0x424b40
 BOOL RegLoadData(const char *key, const char *value, DWORD flags, void *buffer, DWORD buffersize, DWORD *bytes,
                  BOOL logmissing) {
-    if (SRegLoadData(key, value, flags + SREG_FLAG_MACHINEWIDE, buffer, buffersize, bytes))
-        return TRUE;
-    if (SRegLoadData(key, value, flags, buffer, buffersize, bytes))
-        return TRUE;
-    if (buffersize && buffer)
-        *(char *)buffer = 0;
-    if (logmissing || GetLastError() != ERROR_FILE_NOT_FOUND)
-        LogRegistryError(key, value, FALSE);
-    return FALSE;
+    if (!SRegLoadData(key, value, flags + SREG_FLAG_MACHINEWIDE, buffer, buffersize, bytes) && !SRegLoadData(key, value, flags, buffer, buffersize, bytes)) {
+        if (buffersize && buffer)
+            *(char *)buffer = 0;
+        if (logmissing || GetLastError() != ERROR_FILE_NOT_FOUND)
+            LogRegistryError(key, value, FALSE);
+        return FALSE;
+    }
+    return TRUE;
 }
 
 // 2003 BNUpdate: 0x424bc0; 2003 Prepatch: 0x403090
 BOOL RegLoadString(const char *key, const char *value, DWORD flags, char *buffer, unsigned buffersize,
                    BOOL logmissing) {
-    if (SRegLoadString(key, value, flags + SREG_FLAG_MACHINEWIDE, buffer, buffersize))
-        return TRUE;
-    if (SRegLoadString(key, value, flags, buffer, buffersize))
-        return TRUE;
-    if (buffersize && buffer)
-        *buffer = 0;
-    if (logmissing || GetLastError() != ERROR_FILE_NOT_FOUND)
-        LogRegistryError(key, value, FALSE);
-    return FALSE;
+    if (!SRegLoadString(key, value, flags + SREG_FLAG_MACHINEWIDE, buffer, buffersize) && !SRegLoadString(key, value, flags, buffer, buffersize)) {
+        if (buffersize && buffer)
+            *buffer = 0;
+        if (logmissing || GetLastError() != ERROR_FILE_NOT_FOUND)
+            LogRegistryError(key, value, FALSE);
+        return FALSE;
+    }
+    return TRUE;
 }
 
 // 2003 BNUpdate: 0x424c40
 BOOL RegLoadValue(const char *key, const char *value, DWORD flags, DWORD *result, BOOL logmissing) {
-    if (SRegLoadValue(key, value, flags + SREG_FLAG_MACHINEWIDE, result))
-        return TRUE;
-    if (SRegLoadValue(key, value, flags, result))
-        return TRUE;
-    if (result)
-        *result = 0;
-    if (logmissing || GetLastError() != ERROR_FILE_NOT_FOUND)
-        LogRegistryError(key, value, FALSE);
-    return FALSE;
+    if (!SRegLoadValue(key, value, flags + SREG_FLAG_MACHINEWIDE, result) && !SRegLoadValue(key, value, flags, result)) {
+        if (result)
+            *result = 0;
+        if (logmissing || GetLastError() != ERROR_FILE_NOT_FOUND)
+            LogRegistryError(key, value, FALSE);
+        return FALSE;
+    }
+    return TRUE;
 }
 
 // 2003 BNUpdate: 0x424cb0; 2003 Prepatch: 0x403110
 BOOL RegSaveData(const char *key, const char *value, DWORD flags, const void *data, DWORD bytes) {
-    if (SRegSaveData(key, value, flags, data, bytes))
-        return TRUE;
-    LogRegistryError(key, value, TRUE);
-    return FALSE;
+    if (!SRegSaveData(key, value, flags, data, bytes)) {
+        LogRegistryError(key, value, TRUE);
+        return FALSE;
+    }
+    return TRUE;
 }
 
 // 2003 Prepatch: 0x403150
 BOOL RegSaveString(const char *key, const char *value, DWORD flags, const char *string) {
-    if (SRegSaveString(key, value, flags, string))
-        return TRUE;
-    LogRegistryError(key, value, TRUE);
-    return FALSE;
+    if (!SRegSaveString(key, value, flags, string)) {
+        LogRegistryError(key, value, TRUE);
+        return FALSE;
+    }
+    return TRUE;
 }
 
 // 2003 Prepatch: 0x403190
 BOOL RegSaveValue(const char *key, const char *value, DWORD flags, DWORD data) {
-    if (SRegSaveValue(key, value, flags, data))
-        return TRUE;
-    LogRegistryError(key, value, TRUE);
-    return FALSE;
+    if (!SRegSaveValue(key, value, flags, data)) {
+        LogRegistryError(key, value, TRUE);
+        return FALSE;
+    }
+    return TRUE;
 }
 
 // Open questions

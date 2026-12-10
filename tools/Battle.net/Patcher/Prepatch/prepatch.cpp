@@ -351,9 +351,9 @@ static BOOL cmdBackup(char *args) {
 // 2003 Prepatch: 0x401980
 static BOOL IsDirectory(const char *path) {
     DWORD attributes = GetFileAttributesA(path);
-    if (attributes == INVALID_FILE_ATTRIBUTES)
-        return FALSE;
-    return attributes & FILE_ATTRIBUTE_DIRECTORY;
+    if (attributes != INVALID_FILE_ATTRIBUTES)
+        return attributes & FILE_ATTRIBUTE_DIRECTORY;
+    return FALSE;
 }
 
 // TRUE when the path's existence is what `exists` asks for: PathExists(path, FALSE) is TRUE for a
