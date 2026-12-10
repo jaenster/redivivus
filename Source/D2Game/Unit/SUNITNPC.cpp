@@ -1431,9 +1431,11 @@ int32_t __fastcall SUNITNPC_ProcessRepair(::SGAMEDATA * pGame, D2UnitStrc * pUni
     }
 
     if (nRepairFlags & 0x80000000) {
-      const uint8_t nDifficulty = pGame->nDifficulty;
+      // codegen-chosen: the difficulty as an int and the vendor class in a local, as the original reads them.
+      const int32_t nDifficulty = pGame->nDifficulty;
       D2BitBufferStrc* pQuestRecord = D2Common::Units::GetPlayerData(pUnit)->pQuestRecord[nDifficulty];
-      const int32_t nRepairCost = D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(pGame, pUnit, UnitGetClass(pNpcUnit), nDifficulty, pQuestRecord, nullptr);
+      const int32_t nVendorId = UnitGetClass(pNpcUnit);
+      const int32_t nRepairCost = D2Common::ITEMS::Items::ITEMS_CalculateRepairAllCost(pGame, pUnit, nVendorId, nDifficulty, pQuestRecord, nullptr);
       if (!nRepairCost) {
         GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0x9dd), 0x2a, 2, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 1);
         return 0;
@@ -1463,14 +1465,23 @@ int32_t __fastcall SUNITNPC_ProcessRepair(::SGAMEDATA * pGame, D2UnitStrc * pUni
       return 1;
     }
 
-    if (!D2Common::ITEMS::Items::IsStackable(pItem) || !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pItem) || D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItem) || D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0) >= D2Common::ITEMS::Items::ITEM_GetMaxStack(pItem)) {
+    // codegen-chosen: the quantity assigned to a block-scoped local inside the condition, which the original keeps in a parameter's slot.
+    {
+    int32_t nQuantity;
+    if (!D2Common::ITEMS::Items::IsStackable(pItem) || !D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_throwable(pItem) || D2Common::ITEMS::Items::ITEM_GetItemData_eD2ItemFlag_IsEthereal(pItem) || (nQuantity = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pItem, UNITSTAT_quantity, 0)) >= D2Common::ITEMS::Items::ITEM_GetMaxStack(pItem)) {
       BOOL bFullyCharged;
       if (!D2Common::ITEMS::Items::ITEMS_CheckChargedSkillFullyCharged(pItem, &bFullyCharged) || bFullyCharged) {
-        if (!nMaxDurability || nDurability >= nMaxDurability) {
+        // codegen-chosen: the two durability tests share one failure block through a goto, as the original lays them out.
+        if (!nMaxDurability) {
+          goto NotRepairable;
+        }
+        if (nDurability >= nMaxDurability) {
+NotRepairable:
           GAME::SCmd::NET_D2GS_SERVER_Send_0x2A_NpcTransaction(SUnit::SUNIT_GetClient(pUnit, ".\\UNIT\\SUNITNPC.CPP", 0xa21), 0x2a, 9, D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_gold, 0), -1, 0);
           return 1;
         }
       }
+    }
     }
 
     const int32_t nVendorClassId = UnitGetClass(pNpcUnit);
