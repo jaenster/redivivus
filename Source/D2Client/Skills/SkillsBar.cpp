@@ -627,8 +627,11 @@ static BOOL __stdcall CLIENT_PlaySkillSound(D2SkillStrc * pSkill, int32_t bAddDu
 // Client-side landing handler for Barbarian Leap (and general teleport). Checks whether the unit's current collision type already matches the expected post-land type; if not, reads the destination X/Y from skill param1/param2 (or from path if no active skill), removes the stale collision at that position, teleports the unit to the destination via CLIENT_TeleportUnitToPosition, then calls SKILLS_PlaySkillSound to restore collision/path state.
 // 1.14d mac: 00088881
 void __fastcall SKILL_HandleTeleportLanding(D2UnitStrc * pUnit) {
-    int32_t nCollisionType = D2Common::PATH::DynamicPath::GetCollisionType(pUnit->pPath.pDynamicPath);
-    int32_t nLandingCollision = D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER ? 0x100 : 0x80;
+    // codegen-chosen: the path and the unit type read into locals first, as the original orders them
+    D2DynamicPathStrc* const pDynamicPath = pUnit->pPath.pDynamicPath;
+    const int32_t nCollisionType = D2Common::PATH::DynamicPath::GetCollisionType(pDynamicPath);
+    const int32_t nUnitType = pUnit ? (int32_t)pUnit->eUnitType : UNIT_COUNT;
+    const int32_t nLandingCollision = nUnitType == UNIT_MONSTER ? 0x100 : 0x80;
     if (nCollisionType == nLandingCollision) {
       return;
     }
