@@ -517,126 +517,122 @@ void __stdcall Load(D2BNetGatewayAccessStr * pGatewayAccess) {
 // @sourcefile .\BNetGW.cpp
 // 1.14d mac: 0005521e
 void __stdcall UpdateGatewaysFromIni(D2BNetGatewayAccessStr * pClientSideData, char * szText) {
-    uint32_t nSize;
-    uint32_t nIniVersion;
-    char* pRegMultiSzBuf;
-    uint32_t pSectionGateways;
-    char* pIniKeyVal;
-    char* pZoneVal;
-    char* pEnuLineEnd;
-    int nZoneLen;
-    uint32_t nGatewayDataLen;
-    char* nTmp4;
-    int32_t nSystemGmtBias;
-    char* nTmp3;
-    uint32_t nGatewayIniIdx;
-    UpdateGatewaysFromIni_Slotm1c uSlot1C;
+    // codegen-chosen: the original's nested blocks, its line/text record and its cursor arithmetic, which set the frame and the spills
+    int nGatewayIdx = 0;
     char szKeyBuf[16];
-    char cCur;
-    int nFieldLen;
-    int32_t nLine;
-    char* pcVar1 = szText;
-    char* nTmp2 = pcVar1 + strlen(pcVar1);
-    pcVar1 = nTmp2 + 1;
-    char* pCur = FindSection(pClientSideData, szText, "Server List Version");
-    if (!pCur) {
+    struct {
+      char* pLine;
+      char* szIni;
+    } sCursor;
+    sCursor.szIni = szText;
+    sCursor.pLine = 0;
+    char* pIniEnd = strlen(sCursor.szIni) + sCursor.szIni;
+
+    char* pBuffer = FindSection(pClientSideData, sCursor.szIni, "Server List Version");
+    if (!pBuffer) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x277);
       exit(-1);
-    } else {
-      pcVar1 = FindKey(pClientSideData, pCur, "VER");
-      if (!pcVar1) {
-        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27c);
-        exit(-1);
+    }
+
+    pBuffer = FindKey(pClientSideData, pBuffer, "VER");
+    if (!pBuffer) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27c);
+      exit(-1);
+    }
+
+    char* pVersionEnd = pBuffer;
+    const uint32_t nIniVersion = strtoul(pBuffer, &pVersionEnd, 10);
+    pBuffer = 0;
+    {
+      char* pOut = 0;
+      if (nIniVersion <= pClientSideData->nFormatVersion) {
+        return;
       } else {
-        nTmp4 = pcVar1;
-        nIniVersion = strtoul(pcVar1, &nTmp4, 10);
-        nGatewayIniIdx = nIniVersion;
-        if (nIniVersion <= pClientSideData->nFormatVersion) {
-          return;
-        }
+        char* szGatewayName = 0;
+        {
+          int32_t nGmtMinutes = 0;
+          Bnet::BnetLog_WriteLine("Parsing new gateway list (version %d)", nIniVersion);
+          if (pClientSideData->pGatewayData) {
+            nGmtMinutes = GMT(pClientSideData, pClientSideData->nCurGatewayIdx) * 60;
+          } else {
+            nGmtMinutes = GetSystemTimeZone(pClientSideData);
+          }
+          pClientSideData->bDirty = 0;
+          SaveAndUnload(pClientSideData);
+          pClientSideData->nFormatVersion = nIniVersion;
+          pClientSideData->bIsOverride = 0;
+          pClientSideData->bDirty = 1;
 
-        Bnet::BnetLog_WriteLine("Parsing new gateway list (version %d)", nIniVersion);
-        if (pClientSideData->pGatewayData) {
-          nLine = GMT(pClientSideData, pClientSideData->nCurGatewayIdx);
-          nSystemGmtBias = nLine * 0x3c;
-        } else {
-          nSystemGmtBias = GetSystemTimeZone(pClientSideData);
-        }
+          const int nSize = 2 * strlen(sCursor.szIni);
+          pBuffer = (char*)Storm::Source::SMem::SMemAlloc(nSize, ".\\BNetGW.cpp", 0x297, 0);
+          sprintf(pBuffer, "%d", nIniVersion);
+          pOut = pBuffer + Storm::Source::SSTR::SStrLen(pBuffer) + 1;
+          *pOut = '0';
+          pOut++;
+          *pOut++ = '0';
+          *pOut = '\0';
+          pOut++;
+          char* pGatewaysSection = FindSection(pClientSideData, sCursor.szIni, "Server Gateways");
+          nGatewayIdx = 1;
+          sprintf(szKeyBuf, "%d", nGatewayIdx);
+          sCursor.pLine = FindKey(pClientSideData, pGatewaysSection, szKeyBuf);
+          if (sCursor.pLine) {
+            while (1) {
+              int nLen = SkipToEOL(pClientSideData, sCursor.pLine, pIniEnd) - sCursor.pLine;
+              Storm::Source::SSTR::SStrCopy(pOut, sCursor.pLine, nLen + 1);
+              szGatewayName = pOut;
+              char* pGatewaySection = FindSection(pClientSideData, sCursor.szIni, szGatewayName);
+              if (pGatewaySection) {
+                pOut += 1;
+                pOut += nLen;
+                char* pValue = FindKey(pClientSideData, pGatewaySection, "ZONE");
+                if (pValue) {
+                  nLen = SkipToEOL(pClientSideData, pValue, pIniEnd) - pValue;
+                  Storm::Source::SSTR::SStrCopy(pOut, pValue, nLen + 1);
+                } else {
+                  nLen = 1;
+                  Storm::Source::SSTR::SStrCopy(pOut, "0", 2);
+                }
+                pOut += nLen;
+                pOut = pOut + 1;
+                pValue = FindKey(pClientSideData, pGatewaySection, "ENU");
+                if (pValue) {
+                  nLen = SkipToEOL(pClientSideData, pValue, pIniEnd) - pValue;
+                  Storm::Source::SSTR::SStrCopy(pOut, pValue, nLen + 1);
+                } else {
+                  nLen = strlen(szGatewayName);
+                  Storm::Source::SSTR::SStrCopy(pOut, szGatewayName, 1 + nLen);
+                }
+                pOut += nLen + 1;
+              }
 
-        pClientSideData->bDirty = 0;
-        SaveAndUnload(pClientSideData);
-        pClientSideData->nFormatVersion = nIniVersion;
-        pClientSideData->bIsOverride = 0;
-        pClientSideData->bDirty = 1;
-        nSize = (int)strlen(szText) * 2;
-        pRegMultiSzBuf = (char*)Storm::Source::SMem::SMemAlloc(nSize, ".\\BNetGW.cpp", 0x297, 0);
-        sprintf(pRegMultiSzBuf, "%d", nGatewayIniIdx);
-        pSectionGateways = Storm::Source::SSTR::SStrLen(pRegMultiSzBuf);
-        pcVar1 = pRegMultiSzBuf + (pSectionGateways + 1);
-        *pcVar1 = '0';
-        pcVar1[1] = '0';
-        pcVar1[2] = '\0';
-        pcVar1 += 3;
-        pIniKeyVal = FindSection(pClientSideData, szText, "Server Gateways");
-        nGatewayIniIdx = 1;
-        sprintf(szKeyBuf, "%d", 1);
-        pZoneVal = FindKey(pClientSideData, pIniKeyVal, szKeyBuf);
-        while (pZoneVal) {
-          pEnuLineEnd = SkipToEOL(pClientSideData, pZoneVal, nTmp2);
-          uSlot1C.nFieldLen = (int)(pEnuLineEnd - pZoneVal);
-          Storm::Source::SSTR::SStrCopy(pcVar1, pZoneVal, uSlot1C.nFieldLen + 1);
-          nTmp3 = pcVar1;
-          pZoneVal = FindSection(pClientSideData, szText, pcVar1);
-          if (pZoneVal) {
-            uSlot1C.nTmp1 = pcVar1 + (uSlot1C.nFieldLen + 1);
-            pcVar1 = FindKey(pClientSideData, pZoneVal, "ZONE");
-            if (pcVar1) {
-              pEnuLineEnd = SkipToEOL(pClientSideData, pcVar1, nTmp2);
-              nZoneLen = (int)(pEnuLineEnd - pcVar1);
-              nFieldLen = nZoneLen + 1;
-            } else {
-              nFieldLen = 2;
-              pcVar1 = "0";
-              nZoneLen = 1;
+              nGatewayIdx = nGatewayIdx + 1;
+              sprintf(szKeyBuf, "%d", nGatewayIdx);
+              sCursor.pLine = FindKey(pClientSideData, pGatewaysSection, szKeyBuf);
+              if (!sCursor.pLine) {
+                break;
+              }
             }
-
-            Storm::Source::SSTR::SStrCopy(uSlot1C.nTmp1, pcVar1, nFieldLen);
-            uSlot1C.nTmp1 += nZoneLen + 1;
-            pcVar1 = FindKey(pClientSideData, pZoneVal, "ENU");
-            if (pcVar1) {
-              pZoneVal = SkipToEOL(pClientSideData, pcVar1, nTmp2);
-              nFieldLen = (int)(pZoneVal - pcVar1);
-            } else {
-              nFieldLen = (int)strlen(nTmp3);
-              pcVar1 = nTmp3;
-            }
-
-            Storm::Source::SSTR::SStrCopy(uSlot1C.nTmp1, pcVar1, nFieldLen + 1);
-            pcVar1 = uSlot1C.nTmp1 + (nFieldLen + 1);
           }
 
-          nGatewayIniIdx++;
-          sprintf(szKeyBuf, "%d", nGatewayIniIdx);
-          pZoneVal = FindKey(pClientSideData, pIniKeyVal, szKeyBuf);
+          *pOut = '\0';
+          pOut = 1 + pOut;
+          nGatewayIdx = pOut - pBuffer;
+          if (!(nGatewayIdx < nSize)) {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e6);
+            exit(-1);
+          }
+          if (!pBuffer[nGatewayIdx - 1] && !pBuffer[nGatewayIdx - 2]) {
+            pClientSideData->pGatewayData = pBuffer;
+            pClientSideData->nGatewayDataSize = pOut - pBuffer;
+            PickClosestZone(pClientSideData, nGmtMinutes);
+            SaveAndUnload(pClientSideData);
+            Load(pClientSideData);
+          } else {
+            Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
+            exit(-1);
+          }
         }
-
-        *pcVar1 = '\0';
-        nGatewayDataLen = (uint32_t)(pcVar1 - pRegMultiSzBuf + 1);
-        if (!((int)nGatewayDataLen < (int)nSize)) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e6);
-          exit(-1);
-        }
-        if (!(pRegMultiSzBuf[nGatewayDataLen - 1] == '\0' && pRegMultiSzBuf[nGatewayDataLen - 2] == '\0')) {
-          Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e8);
-          exit(-1);
-        }
-
-        pClientSideData->pGatewayData = pRegMultiSzBuf;
-        pClientSideData->nGatewayDataSize = nGatewayDataLen;
-        PickClosestZone(pClientSideData, nSystemGmtBias);
-        SaveAndUnload(pClientSideData);
-        Load(pClientSideData);
-        return;
       }
     }
 }
