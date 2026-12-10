@@ -38,6 +38,10 @@ Source/D2CMP/Src/CelCmp/stpl_CELLIST	D2_StormNextLink	12 insns
 Source/D2CMP/Src/CelCmp/stpl_CELLIST	TSList<>::Constructor	9 insns
 Source/D2CMP/Src/CelCmp/stpl_CELLIST	CELLIST::Constructor	13 insns
 Source/D2CMP/Src/CelCmp/stpl_TCELENTRY	D2_StormNextLink	12 insns
+Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_BeginFrameIteratorInline	13 insns
+Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_ReadBitsExpanded	48 insns
+Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_TestPixelBit	6 insns
+Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_GetBitPosition	6 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_ReadBitsInline	48 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_ReadSignedBits	10 insns
 Source/D2CMP/Src/Codec	D2CMP::SRC::Codec::CODEC_AlignBitStateToByte	11 insns
@@ -83,7 +87,11 @@ Source/D2Client/ClientModeInGame	TSHashTable<>::operator?3	12 insns
 Source/D2Client/ClientModeInGame	TSExportTableSimple<>::~TSExportTableSimple<>	1 insns
 Source/D2Client/ClientModeInGame	USGAMEDATA::TSGrowableArray<>::CopyConstructElement	11 insns
 Source/D2Client/D2ClientRoot	D2Client::WARDEN_SwapBytes	7 insns
+Source/D2Client/D2Hell/Src/Archive	D2Client::Archive::ARCHIVE_HeadRec	7 insns
+Source/D2Client/D2Hell/Src/Archive	D2Client::Archive::ARCHIVE_NextRec	7 insns
 Source/D2Client/D2Hell/Src/Archive	D2_StormNextLink	12 insns
+Source/D2Client/D2Hell/Src/Archive	D2Client::Archive::ARCHIVE_UnlinkLink	20 insns
+Source/D2Client/D2Hell/Src/Archive	D2Client::Archive::ARCHIVE_LinkRecToHead	40 insns
 Source/D2Client/Draw/dFloor	D2GfxLightStrc::D2GfxLightStrc	2 insns
 Source/D2Client/Draw/dFloor	D2GfxLightExStrc::D2GfxLightExStrc	2 insns
 Source/D2Client/Draw/dFloor	operator?_H	20 insns
@@ -112,6 +120,7 @@ Source/D2Client/Engine/Gfx	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Engine/GfxUtil	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Engine/GfxUtil	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/Engine/GfxUtil	D2Client::Engine::GfxUtil::FlagBit_D2UnitStrc_eUnitFlagsEx_3	7 insns
+Source/D2Client/Engine/GfxUtil	D2Client::Engine::GfxUtil::GFXUTIL_GetCompositeInventory	8 insns
 Source/D2Client/Game/Draw	D2Client::GAME::Draw::DRAW_GetIntensityTableForModeInline	17 insns
 Source/D2Client/Game/Env	fabsf	8 insns
 Source/D2Client/Game/Env	fabs	8 insns
@@ -355,6 +364,7 @@ Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::MISSILE_ApplyRatio	56 insn
 Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::MISSILE_RotateOffsetHalf	17 insns
 Source/D2Client/Unit/Missile	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Unit/Missile	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
+Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::MISSILE_RollIdInRange	9 insns
 Source/D2Client/Unit/MonUnique	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Client/Unit/MonUnique	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/Unit/MonUnique	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
@@ -1180,6 +1190,7 @@ Source/D2Gdi/Renderer/Windowed	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_AbsD
 Source/D2Gdi/Renderer/Windowed	D2Gdi::Renderer::Windowed::RENDERER_WINDOWED_RemapSmackerRow	15 insns
 Source/D2Glide/Renderer/Glide	D2GfxLightStrc::operator?B	2 insns
 Source/D2Glide/Renderer/Glide	D2Glide::Renderer::Glide::RENDERER_GLIDE_LoadLibrarySymbols_HaltTail	12 insns
+Source/D2Glide/Renderer/Glide	D2Glide::Renderer::Glide::GLIDE_TruncTexCoord	10 insns
 Source/D2Glide/Renderer/Glide	D2Glide::Renderer::Glide::RENDERER_GLIDE_SetGroundVertex	24 insns
 Source/D2Glide/Renderer/Glide	UD2GfxLightStrc::$d2_bits_of::operator?	2 insns
 Source/D2Glide/Src/glDebugFont	D2Glide::Renderer::Glide::RENDERER_GLIDE_AlignTexAddress	7 insns
@@ -1329,7 +1340,10 @@ Source/Storm/Source/SComp	STORMLIST_LinkNode	70 insns
 Source/Storm/Source/SEVT	TSLink_Construct	3 insns
 Source/Storm/Source/SEVT	Storm::Source::SEVT::SEVT_ComputeNewTableSize	9 insns
 Source/Storm/Source/SEVT	Storm::Source::SEVT::STORMLIST_Head	7 insns
+Source/Storm/Source/SEVT	Storm::Source::SEVT::SEVT_LinkNext	7 insns
+Source/Storm/Source/SEVT	Storm::Source::SEVT::SEVT_BreakCmdHead	7 insns
 Source/Storm/Source/SEVT	D2_StormNextLink	12 insns
+Source/Storm/Source/SEVT	Storm::Source::SEVT::SEVT_DeleteBreakCmdInline	39 insns
 Source/Storm/Source/SErr	TSLink_Construct	3 insns
 Source/Storm/Source/SErr	Storm::Source::SErr::STORMLIST_Head	7 insns
 Source/Storm/Source/SErr	D2_StormNextLink	12 insns
@@ -1342,6 +1356,9 @@ Source/Storm/Source/SFile	D2_StormNextLink	12 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::STORMLIST_Head	7 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::StormLinkNext	7 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::StormListIsEmpty	11 insns
+Source/Storm/Source/SFile	Storm::Source::SFile::SFILE_ConstructArchiveRec	3 insns
+Source/Storm/Source/SFile	Storm::Source::SFile::SFILE_LinkArchiveBefore	30 insns
+Source/Storm/Source/SFile	Storm::Source::SFile::SFILE_LinkNext	7 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::SFILE_OpenDiskFile	52 insns
 Source/Storm/Source/SFile	Storm::Source::SFile::SFILE_GetPrevRequest	9 insns
 Source/Storm/Source/SFile	TSLinkedNode<>::operator?3	10 insns

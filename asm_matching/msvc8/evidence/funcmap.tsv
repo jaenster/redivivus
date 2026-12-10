@@ -2912,7 +2912,7 @@ start	end	name	tu	symbol	method	detail
 00466de0	00466fdc	D2Client::GAME::Select::SetSelectedUnit_I	Source/D2Client/Game/Select	?SetSelectedUnit_I@Select@GAME@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Select.cpp.map
 00466fe0	00466fed	D2Client::GAME::Select::ClearSelectedUnit	Source/D2Client/Game/Select	?ClearSelectedUnit@Select@GAME@D2Client@@YGXXZ	sourcemap	sourcemap Select.cpp.map
 00466ff0	00466ffb	D2Client::GAME::Select::SetCanBeSelectedToFalse	Source/D2Client/Game/Select	?SetCanBeSelectedToFalse@Select@GAME@D2Client@@YGXXZ	sourcemap	sourcemap Select.cpp.map
-00467000	0046709e	D2Client::GAME::Select::SELECT_IsWarpDoubleClicked	Source/D2Client/Game/Select	?SELECT_IsWarpDoubleClicked@Select@GAME@D2Client@@YGHHPAUD2UnitStrc@@HHHPAH0@Z	sourcemap	sourcemap Select.cpp.map
+00467000	0046709e	D2Client::GAME::Select::SELECT_IsWarpDoubleClicked	Source/D2Client/Game/Select	?SELECT_IsWarpDoubleClicked@Select@GAME@D2Client@@YGHHPAUD2UnitStrc@@HHH0PAH@Z	sourcemap	sourcemap Select.cpp.map
 004670a0	00467123	D2Client::GAME::Select::SELECT_ScreenToWorldCoords	Source/D2Client/Game/Select	?SELECT_ScreenToWorldCoords@Select@GAME@D2Client@@YGXPAH0@Z	sourcemap	sourcemap Select.cpp.map
 00467130	00467247	D2Client::GAME::Select::SELECT_HandleMouseInput	Source/D2Client/Game/Select	?SELECT_HandleMouseInput@Select@GAME@D2Client@@YAHPAH0@Z	sourcemap	sourcemap Select.cpp.map
 00467250	00467301	D2Client::GAME::Select::SELECT_IsDoorBlockingUnit	Source/D2Client/Game/Select	?SELECT_IsDoorBlockingUnit@Select@GAME@D2Client@@YGIPAUD2UnitStrc@@0@Z	sourcemap	sourcemap Select.cpp.map
