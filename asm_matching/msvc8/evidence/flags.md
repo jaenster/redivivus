@@ -513,7 +513,7 @@ for `/GL` modules). What each step corrects:
   missing `push edi` showed in the handler's cookie offset (006ca615); without `/GL` the slot had
   hidden it.
 
-Still lost, explained, not modelled:
+Lost under the module's `/GL` alone, recovered by `/GL-` (below):
 
 ```
 00402b60 ZeroStruct36Bytes        mov eax,ecx; zero 0x24 bytes     ECX in, LTCG gives EAX
@@ -529,9 +529,18 @@ object. So the three are COMDATs link.exe took from an ordinary object, as 00401
 are a `thiscall` constructor returning `this` (0x24 bytes = D2CrashFrameStrc, 0x228 =
 D2FogDebugModuleEntryStrc) and an inline `__fastcall` table append (crashy's module enumeration
 expands the same append). Which ordinary object defined them is not in the binary: no code outside
-crashy holds an expanded copy of either constructor or the append. Modelling them needs those
-structs' constructors and the append as header inlines and the non-`/GL` translation unit that used
-them; writing such a use without evidence would be steering, so they stay lost. Net +5.
+crashy holds an expanded copy of either constructor or the append. Net +5 at the time.
+
+Inventing the non-`/GL` translation unit that used them (the structs' constructors and the append
+as header inlines, and a use of each) would be steering. What the binary does show is that their
+code is ordinary code, so each now sits in a file of its own beside crashyRoot.cpp
+(`crashyRoot_<Function>.cpp`) with a `tu` row of `/GL-`: compiled as an ordinary object of
+crashy, outside its `/LTCG` link. Measured `oracle check crashy` on tree c30529b8f: +3 (00402b60,
+00402bc0, 00402c30), -0. The other crashy functions not MATCH were tried the same way on the
+bench (`oracle snippet`, which compiles crashy without `/GL`, with `/Ob2`, `/GS-`, `/Oy`, `/EHa`,
+`/EHsc`): none matches. EnumerateAndDumpAllFunctions (00402ee0) passes the module table to
+00404dc0 in EDI, a convention only LTCG gives, so it is LTCG code itself; the rest differ in
+frame and register allocation that no flag of an ordinary compile reproduces.
 
 ## Per-function settings - DONE: a pragma where one exists, else a file of its own
 
@@ -552,7 +561,9 @@ the function between the pragmas against the same function without them):
 
 So `/Oy`, `/Od` and `/O1`'s favour-size go in the source (`D2_VC8_OPTIMIZE(list, on|off)` ...
 `D2_VC8_OPTIMIZE_END`, which only VC8 sees); `/GS-`, `/EH*` and `/Ob*` for one function need a
-file of its own and a `tu` row in flags.tsv. The `tu` row was checked on PALETTE_LoadFromFile
+file of its own and a `tu` row in flags.tsv. In a `/GL` module the row's `/GL-` takes `/GL` away
+(an ordinary object, outside the `/LTCG` link; zig/src/flagtable.zig); it is refused in a module
+not built `/GL`. The `tu` row was checked on PALETTE_LoadFromFile
 (006009c0) moved into a file of its own: `/Od` alone is ignored under the precompiled header
 (C4653; the loader now refuses an `/O` row without `/Y-`), `/Y- /Od` calls strcpy/strcat instead
 of expanding them, `/Y- /Od /Oi` matches - the same bytes the pragma gives in place, which is

@@ -1530,16 +1530,6 @@ static void DEBUG_SetCurrentProcessHandle(HANDLE hProcess) {
 }
 #endif
 
-uint32_t * __fastcall ZeroStruct36Bytes(uint32_t * pStruct) {
-    *pStruct = 0;
-    pStruct[1] = 0;
-    pStruct[2] = 0;
-    pStruct[3] = 0;
-    *(uint8_t*)(pStruct + 4) = 0;
-    memset(pStruct + 5, 0, 4 * sizeof(pStruct[0]));
-    return pStruct;
-}
-
 static void __stdcall ZeroStruct16Bytes(void * pStruct) {
     *(uint32_t*)pStruct = 0;
     *(uint16_t*)((char*)pStruct + 4) = 0;
@@ -1556,41 +1546,12 @@ static void __stdcall ZeroStruct16BytesDuplicate(void * pStruct) {
     *(uint32_t*)((char*)pStruct + 0xc) = 0;
 }
 
-D2SkillsTxt * __fastcall SKILLSTXT_ZeroOutFields(D2SkillsTxt * pSkillsTxt) {
-    *(uint32_t*)pSkillsTxt = 0;
-    *(uint32_t*)pSkillsTxt->aFlagBytes = 0;
-    pSkillsTxt->EMaxLev[3] = 0;
-    pSkillsTxt->EMaxLev[4] = 0;
-    *(uint16_t*)&pSkillsTxt->EDmgSymPerCalc = 0;
-    *(uint16_t*)((intptr_t)&pSkillsTxt->EDmgSymPerCalc + 2) = 0;
-    pSkillsTxt->ELen = 0;
-    pSkillsTxt->ELevLen[0] = 0;
-    pSkillsTxt->ELevLen[1] = 0;
-    pSkillsTxt->ELevLen[2] = 0;
-    pSkillsTxt->ELenSymPerCalc = 0;
-    pSkillsTxt->aFlagBytes[4] = 0;
-    *(uint8_t*)&pSkillsTxt->tgtoverlay = 0;
-    return pSkillsTxt;
-}
-
 int CompareUintDescending(LPCVOID pLeft, LPCVOID pRight) {
     if (*(uint32_t*)pLeft > *(uint32_t*)pRight) {
       return 1;
     }
 
     return (*(uint32_t*)pLeft < *(uint32_t*)pRight) ? -1 : 0;
-}
-
-bool __fastcall Unreferenced_00402c30(D2FogDebugModuleEntryStrc * pSrcEntry, D2FogDebugModuleTableStrc * pTable) {
-    int iVar1;
-    if (!pTable) {
-      return false;
-    }
-
-    D2FogDebugModuleEntryStrc* pDVar2 = pTable->aEntries + pTable->nCount;
-    *pDVar2 = *pSrcEntry;
-    pTable->nCount++;
-    return pTable->nCount < 0x100;
 }
 
 static void FormatModuleDebugString(char * szText, D2FogDebugModuleEntryStrc * pModule) {

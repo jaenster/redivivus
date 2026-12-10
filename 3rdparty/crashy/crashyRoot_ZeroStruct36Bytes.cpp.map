@@ -1,0 +1,28 @@
+{
+  "source": "Redivivus, https://github.com/jaenster/redivivus (MIT, the Redivivus contributors)",
+  "version": 2,
+  "file": "3rdparty/crashy/crashyRoot_ZeroStruct36Bytes.cpp",
+  "functions": [
+    {
+      "name": "ZeroStruct36Bytes",
+      "address": "00402b60",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00402b60"
+        }
+      ],
+      "namespace": "Fog::Debug",
+      "calledFunctions": [
+        "ZeroStruct36Bytes"
+      ],
+      "dh": "c815976c",
+      "paramStorage": [
+        [
+          "pStruct",
+          "ECX:4"
+        ]
+      ]
+    }
+  ]
+}

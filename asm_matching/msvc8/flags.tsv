@@ -16,6 +16,8 @@
 # function the module's flags cannot reproduce and an in-source pragma cannot either (/GS-, /EH*,
 # /Ob*: evidence/flags.md "Per-function settings"), moved into a file of its own beside its
 # original file. Each row needs the function's own evidence; an /O flag needs /Y- with it.
+# /GL- takes a /GL module's /GL away for that TU: an ordinary object of the module, compiled
+# and linked as any other, outside the module's /LTCG link.
 #
 module	D2Client	/GS-	evidence/flags.md "/GS-"
 module	D2DDraw	/GS-	evidence/flags.md "/GS-"
@@ -33,3 +35,6 @@ module	D2Hell	/Y- /O1 /Oy- /Ob1	evidence/flags.md "/O1 for D2Hell"
 module	crashy	/Y- /GL /DWINSOCK_API_LINKAGE=DECLSPEC_IMPORT	/GL: evidence/flags.md "/GL for crashy": the dbghelp wrappers give the empty CDbgHelpLock no stack slot and its unwind funclet is a bare jmp to the destructor (006ca570), which only /LTCG code generation does. crashy's InternalCheckCorp (004016c0) calls WSAStartup/gethostbyname/WSACleanup through the IAT, the rest of the game through import stubs (vc8_compat.h); /Y- because the precompiled header already fixed the linkage. Not /Ob2: under /Ob2 no caller shape reproduces the original's choice at STRING_CopyStringBounded (00404110), which ExtractFilename (00404010) expands while ExtractDirectory (00403fa0) and AppendBlizzardErrorSubfolderToPath (004040b0) call it; /Ob1 with ~Report marked inline where crashyRoot.cpp defines it matches the scalar deleting destructor (00401090) that expands it and the out-of-line copy (004010d0), while Fog, which sees only the declaration, calls it out of line (DumpLog 004082e0, CRASH_FillupCrashTxt 00408660); defining it inline in crashy.h makes Fog expand it and loses both
 module	zlib	/Y- /Ob2	evidence/flags.md "zlib 1.2.8 genuine sources": the original inlines static helpers (flush_pending, inflateReset) the way /Ob2 does; /Y- so the precompiled header does not drop it
 unit	Source/Storm/3rdparty/zlib/	zlib	zlib 1.2.8 is its own library inside Storm's tree (zlibVersion returns "1.2.8"; evidence/flags.md "zlib 1.2.8 genuine sources")
+tu	3rdparty/crashy/crashyRoot_ZeroStruct36Bytes.cpp	/GL-	/GL-: evidence/flags.md "/GL for crashy" and "Per-function settings": ZeroStruct36Bytes (00402b60), uncalled, takes its argument in ECX where LTCG would give an uncalled function EAX; a COMDAT link.exe took from an ordinary object
+tu	3rdparty/crashy/crashyRoot_SKILLSTXT_ZeroOutFields.cpp	/GL-	/GL-: evidence/flags.md "/GL for crashy" and "Per-function settings": SKILLSTXT_ZeroOutFields (00402bc0), uncalled, takes its argument in ECX where LTCG would give an uncalled function EAX; a COMDAT link.exe took from an ordinary object
+tu	3rdparty/crashy/crashyRoot_Unreferenced_00402c30.cpp	/GL-	/GL-: evidence/flags.md "/GL for crashy" and "Per-function settings": Unreferenced_00402c30 (00402c30), uncalled, takes its argument in ECX where LTCG would give an uncalled function EAX; a COMDAT link.exe took from an ordinary object

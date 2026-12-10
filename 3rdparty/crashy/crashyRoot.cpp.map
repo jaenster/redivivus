@@ -1233,27 +1233,6 @@
       "namespace": "Fog::Debug"
     },
     {
-      "name": "ZeroStruct36Bytes",
-      "address": "00402b60",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00402b60"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "ZeroStruct36Bytes"
-      ],
-      "dh": "c815976c",
-      "paramStorage": [
-        [
-          "pStruct",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "ZeroStruct16Bytes",
       "address": "00402b80",
       "lines": [
@@ -1296,30 +1275,6 @@
       ]
     },
     {
-      "name": "SKILLSTXT_ZeroOutFields",
-      "address": "00402bc0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00402bc0"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "SKILLSTXT_ZeroOutFields"
-      ],
-      "usedTypes": [
-        "D2SkillsTxt"
-      ],
-      "dh": "6ce55a66",
-      "paramStorage": [
-        [
-          "pSkillsTxt",
-          "ECX:4"
-        ]
-      ]
-    },
-    {
       "name": "CompareUintDescending",
       "address": "00402c10",
       "lines": [
@@ -1341,35 +1296,6 @@
         [
           "pRight",
           "Stack[0x8]:4"
-        ]
-      ]
-    },
-    {
-      "name": "Unreferenced_00402c30",
-      "address": "00402c30",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00402c30"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "Unreferenced_00402c30"
-      ],
-      "usedTypes": [
-        "D2FogDebugModuleEntryStrc",
-        "D2FogDebugModuleTableStrc"
-      ],
-      "dh": "10c4a823",
-      "paramStorage": [
-        [
-          "pSrcEntry",
-          "ECX:4"
-        ],
-        [
-          "pTable",
-          "EDX:4"
         ]
       ]
     },
