@@ -1300,37 +1300,6 @@
       ]
     },
     {
-      "name": "FormatModuleDebugString",
-      "address": "00402c60",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00402c60"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "FormatModuleDebugString",
-        "__snprintf_s",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "D2FogDebugModuleEntryStrc",
-        "uint32_t"
-      ],
-      "dh": "ac5e55d4",
-      "paramStorage": [
-        [
-          "szText",
-          "EDI:4"
-        ],
-        [
-          "pModule",
-          "ESI:4"
-        ]
-      ]
-    },
-    {
       "name": "FormatAddressDebugString",
       "address": "00402d60",
       "lines": [
@@ -1362,72 +1331,6 @@
         [
           "szOutput",
           "Stack[0x4]:4"
-        ]
-      ]
-    },
-    {
-      "name": "EnumerateAndDumpAllFunctions",
-      "address": "00402ee0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00402ee0"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "EnumerateAndDumpAllFunctions",
-        "InitializeDebugInfoTable",
-        "DEBUG_EnumerateModulesViaPsapi",
-        "DEBUG_EnumerateModulesViaToolhelp32",
-        "DEBUG_EnumerateModulesViaPEB",
-        "qsort",
-        "FormatModuleDebugString",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "D2FogDebugModuleEntryStrc",
-        "D2FogDebugModuleTableStrc",
-        "Report",
-        "fnCrashOutputLine",
-        "uint32_t"
-      ],
-      "dh": "22408e30",
-      "paramStorage": [
-        [
-          "pOutputCallback",
-          "ECX:4"
-        ],
-        [
-          "pReport",
-          "EDX:4"
-        ]
-      ]
-    },
-    {
-      "name": "InitializeDebugInfoTable",
-      "address": "00402fe0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00402fe0"
-        }
-      ],
-      "namespace": "Fog::Debug",
-      "calledFunctions": [
-        "InitializeDebugInfoTable"
-      ],
-      "usedTypes": [
-        "D2FogDebugModuleEntryStrc",
-        "D2FogDebugModuleTableStrc",
-        "uint16_t",
-        "uint8_t"
-      ],
-      "dh": "8378b94e",
-      "paramStorage": [
-        [
-          "pTable",
-          "EAX:4"
         ]
       ]
     },
@@ -2436,7 +2339,7 @@
       ]
     },
     {
-      "name": "DEBUG_AddModuleToList",
+      "name": "AddModuleToList",
       "address": "00404ab0",
       "lines": [
         {
@@ -2444,7 +2347,7 @@
           "address": "00404ab0"
         }
       ],
-      "namespace": "Fog::Engine::Application",
+      "namespace": "Fog::Engine::Application::DEBUG_ModuleImage",
       "calledFunctions": [
         "DEBUG_AddModuleToList",
         "strrchr",
@@ -2507,32 +2410,6 @@
       ]
     },
     {
-      "name": "DEBUG_EnumerateModulesViaToolhelp32",
-      "address": "00404dc0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00404dc0"
-        }
-      ],
-      "namespace": "Fog::Engine::Application",
-      "calledFunctions": [
-        "DEBUG_EnumerateModulesViaToolhelp32",
-        "DEBUG_AddModuleToList",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "MODULEENTRY32W"
-      ],
-      "dh": "12231ce6",
-      "paramStorage": [
-        [
-          "pModuleList",
-          "EDI:4"
-        ]
-      ]
-    },
-    {
       "name": "DEBUG_EnumerateModulesViaPEB",
       "address": "00404e60",
       "lines": [
@@ -2554,30 +2431,6 @@
         [
           "pModuleList",
           "ECX:4"
-        ]
-      ]
-    },
-    {
-      "name": "DEBUG_EnumerateModules",
-      "address": "00404f20",
-      "lines": [
-        {
-          "line": 1,
-          "address": "00404f20"
-        }
-      ],
-      "namespace": "Fog::Engine::Application",
-      "calledFunctions": [
-        "DEBUG_EnumerateModules",
-        "DEBUG_EnumerateModulesViaPsapi",
-        "DEBUG_EnumerateModulesViaToolhelp32",
-        "DEBUG_EnumerateModulesViaPEB"
-      ],
-      "dh": "8a7aa04e",
-      "paramStorage": [
-        [
-          "pModuleList",
-          "EAX:4"
         ]
       ]
     },
