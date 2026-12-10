@@ -191,7 +191,7 @@ the dialogs and the log.
 
 ## The noise floor (original against original, 2026-12-10)
 
-Fifteen cases, 16395 comparisons per run. Three full runs (each the originals on both sides): 16371, 16372 and 16372 SAME, the rest MASKED, 0 differences; the three runs' original sides against each other (run 2 against run 3): 0 differences. A sensitivity run with the 1.10 beta BNUpdate (v2.70) and the other 2003 Prepatch build as "ours" is caught: the window titles, the log headers, the registry snapshot and the patch executable differ (`$PATCHER/noise-floor.txt`). Everything not listed
+The two `lod-*` cases, measured once with the original stubs on both sides: 35 comparisons, 34 SAME, 1 MASKED, 0 differences; the classic stub in place of the LoD one is caught (the log's product name, `SrcData`, the error dialog's log text). The fifteen classic cases: 16395 comparisons per run. Three full runs (each the originals on both sides): 16371, 16372 and 16372 SAME, the rest MASKED, 0 differences; the three runs' original sides against each other (run 2 against run 3): 0 differences. A sensitivity run with the 1.10 beta BNUpdate (v2.70) and the other 2003 Prepatch build as "ours" is caught: the window titles, the log headers, the registry snapshot and the patch executable differ (`$PATCHER/noise-floor.txt`). Everything not listed
 below is byte-identical between two runs: every patched file and its time stamp, `Patch_D2.mpq` as a
 whole and member by member, `DIIUnin.dat`, `Patch.txt`, the registry, the exit codes, the dialogs,
 the command lines and environments.
