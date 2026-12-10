@@ -641,7 +641,9 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     D2UnitStrc* pTargetUnit = pDynamicPath->pTargetUnit;
     D2UnitStrc* pUnit = pDynamicPath->pOwner;
     if (!pTargetUnit) {
-      if (pDynamicPath->nPathPointIndex >= pDynamicPath->dwPathPoints) {
+      // codegen-chosen: the end test held in an int
+      const int bAtEnd = pDynamicPath->nPathPointIndex >= pDynamicPath->dwPathPoints;
+      if (bAtEnd) {
         D2PathPointStrc tCoord;
         tCoord.nX = pDynamicPath->Coords.tSubtile.nPosX;
         tCoord.nY = pDynamicPath->Coords.tSubtile.nPosY;
@@ -653,7 +655,8 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
       return 1;
     }
 
-    if (Collision::GetDistanceBetweenUnits(pTargetUnit, pUnit) <= (int)pDynamicPath->nStepNum) {
+    const int nDistance = Collision::GetDistanceBetweenUnits(pTargetUnit, pUnit);
+    if (nDistance <= (int)pDynamicPath->nStepNum) {
       return 0;
     }
 
@@ -664,18 +667,9 @@ static uint32_t PATH_CheckIfTargetReached(D2DynamicPathStrc * pDynamicPath) {
     Drlg::Path::DRLGPATH_GetMissileTargetPosition(&tTarget, pDynamicPath);
     pTargetUnit = pDynamicPath->pTargetUnit;
     if (pTargetUnit && (int)UnitGetType(pTargetUnit) >= 0 && (int)UnitGetType(pTargetUnit) <= 1) {
-      int nDeltaX = pDynamicPath->tPrevTargetCoord.nX - tTarget.nX;
-      int nDeltaY = pDynamicPath->tPrevTargetCoord.nY - tTarget.nY;
-      if (nDeltaX < 0) {
-        nDeltaX = -nDeltaX;
-      }
-      if (nDeltaX > 5) {
-        return PATH_RecalculatePath(pUnit, 1);
-      }
-      if (nDeltaY < 0) {
-        nDeltaY = -nDeltaY;
-      }
-      if (nDeltaY > 5) {
+      const int nDeltaX = pDynamicPath->tPrevTargetCoord.nX - tTarget.nX;
+      const int nDeltaY = pDynamicPath->tPrevTargetCoord.nY - tTarget.nY;
+      if ((nDeltaX < 0 ? -nDeltaX : nDeltaX) > 5 || (nDeltaY < 0 ? -nDeltaY : nDeltaY) > 5) {
         return PATH_RecalculatePath(pUnit, 1);
       }
     }
