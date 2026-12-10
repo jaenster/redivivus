@@ -5929,7 +5929,8 @@ void __stdcall INV_HandleMercInvMouseMove(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000bbd2e
-void __fastcall CloseScrollOfWhatever(uint16_t * pThis, int, int32_t nColor) {
+// codegen-chosen: fastcall with the unused language in edx, as the original's caller loads it there
+void __fastcall CloseScrollOfWhatever(uint16_t * pThis, int32_t nLanguage, int32_t nColor) {
     D2Lang::Unicode::UNISYS::STRING_CopyWideString(gpInvRecipeScrollImage, pThis);
     gbInvRecipeScrollOpen = nColor;
     ui::SetUIFlag(UI_RECIPESCROLL, UI_SET, 0);
@@ -8592,122 +8593,91 @@ void __stdcall SelectDefaultTabForNPC() {
 }
 
 // 1.14d mac: 000b67e1
+// codegen-chosen: the shop-page range test as the original expands it, with an early return per bound
+static D2_FORCEINLINE int INV_IsShopPageInline(int nPage) {
+    if (nPage < 2) {
+      return 0;
+    }
+    if (nPage > 4) {
+      return 0;
+    }
+    return 1;
+}
+
 void __stdcall INV_HandleRightClick(D2UIMouseMsgStrc * pMsg) {
-    D2UIMouseMsgStrc* pUnderMouseArg;
-    D2UnitStrc* pMyUnit;
-    pMyUnit = UNIT::Player::GetPlayerUnit_UI();
-    BOOL bResult;
-    bResult = GAME::Game::GAMEDATA_GetExitFlag3();
-    if (bResult) {
-      return;
-    }
-    if (!pMyUnit) {
+    D2UnitStrc* pMyUnit = UNIT::Player::GetPlayerUnit_UI();
+    if (GAME::Game::GAMEDATA_GetExitFlag3() || !pMyUnit || UNIT::Player::IsPlayerDead()) {
       return;
     }
 
-    uint32_t bIsPlayerDead;
-    bIsPlayerDead = UNIT::Player::IsPlayerDead();
-    D2UIMouseMsgStrc* pMouseMsg;
-    pMouseMsg = pMsg;
-    if (bIsPlayerDead) {
-      return;
-    }
-
-    int32_t nMouseX;
-    nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
-    int32_t nMouseY;
-    nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
+    const int32_t nMouseX = (int32_t)pMsg->uLParam.sMousePos.nMouseX;
+    const int32_t nMouseY = (int32_t)pMsg->uLParam.sMousePos.nMouseY;
     if (nMouseX >= pInventoryGridScreenCoordinated.nPixelLeft && nMouseX <= pInventoryGridScreenCoordinated.nRight && nMouseY >= pInventoryGridScreenCoordinated.nTop && nMouseY <= pInventoryGridScreenCoordinated.nBottom) {
       INPUT_InventoryRightClick(pMsg);
       return;
     }
 
-    bResult = Panel::PANEL_CalculateBeltSlotIndex(pMsg);
-    if (bResult == 1) {
+    if (Panel::PANEL_CalculateBeltSlotIndex(pMsg) == 1) {
       return;
     }
 
-    int nCallResult;
-    nCallResult = Cursor::GetItemType();
-    if (nCallResult == 6) {
+    if (Cursor::GetItemType() == 6) {
       ui::UI_DropCursorItemOnGround();
-      goto consume_click;
-    }
-
-    nCallResult = Cursor::GetItemType();
-    if (nCallResult == 8) {
+    } else if (Cursor::GetItemType() == 8) {
       GAME::Msg::NET_D2GS_CLIENT_Send_INT(0x4c, -1);
-      goto consume_click;
-    }
-
-    D2UnitStrc* pCursorItem_lcl;
-    pCursorItem_lcl = D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pMyUnit->pInventory);
-    if (!pCursorItem_lcl) {
-      int32_t nMsg;
-      if (g_nCurrentInventoryPage != 1 && g_nCurrentInventoryPage != 2) {
-        if (g_nCurrentInventoryPage == 0xe) {
-          bResult = IsInTransmogrifyScreenRange(nMouseX, nMouseY);
-          if (!bResult) {
-            goto consume_click;
-          }
-        } else {
-          if (g_nCurrentInventoryPage != 0xc || (bResult = IsInBankPageScreenRange(nMouseX, nMouseY) , !bResult)) {
-            if (g_nCurrentInventoryPage < 2 || g_nCurrentInventoryPage > 4) {
-              goto consume_click;
+    } else if (!D2Common::INVENTORY::Inventory::INVENTORY_GetHandItem(pMyUnit->pInventory)) {
+      if (g_nCurrentInventoryPage == 1 || g_nCurrentInventoryPage == 2) {
+        if (nMouseX >= 0 && nMouseX <= pInventoryScreenCoordinates.nLeft && nMouseY >= 0 && nMouseY <= pInventoryScreenCoordinates.nBottom) {
+          pMsg->bHandled = 1;
+          pMsg->dwResult = 0;
+          Storm::SMsgBreakHandlerChain(pMsg);
+          if (nMouseX >= pNpcInventoryGridScreenCoordinates.nPixelLeft && nMouseX <= pNpcInventoryGridScreenCoordinates.nRight && nMouseY >= pNpcInventoryGridScreenCoordinates.nTop && nMouseY <= pNpcInventoryGridScreenCoordinates.nBottom && pItemToDescribe) {
+            int32_t nNpcGUID;
+            if (!npcmenu::GetInteractedUnitGuid((int*)&nNpcGUID)) {
+              INV_EnterShopMode();
+            } else {
+              D2UnitStrc* pNpcUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nNpcGUID, UNIT_MONSTER);
+              if (!pNpcUnit) {
+                INV_EnterShopMode();
+              } else {
+                const DWORD dwWParam = (DWORD)pMsg->nWParam;
+                if (pItemToDescribe) {
+                  INV_HandleShopAction(nMouseY, pItemToDescribe, pNpcUnit, 0, nMouseX, 1, dwWParam);
+                }
+              }
             }
-
-            goto reenter_shop_mode;
-          }
-
-          bResult = IsInInventoryScreenRange(nMouseX, nMouseY);
-          if (bResult) {
-            INPUT_InventoryRightClick(pMouseMsg);
-            goto consume_click;
-          }
-
-          bResult = IsInBankPageScreenRange(nMouseX, nMouseY);
-          if (bResult) {
-            ClickItemRight(nMouseX, nMouseY, '\x04', pMyUnit, pMyUnit->pInventory);
-            goto consume_click;
+          } else if (INV_CanReturnToShop()) {
+            INV_EnterShopMode();
           }
         }
-
-        UNIT::UnitSnd::UNITSND_PlayPlayerSound(pMyUnit, 0x13);
-        goto consume_click;
-      }
-      if (false || nMouseX > pInventoryScreenCoordinates.nLeft || false || nMouseY > pInventoryScreenCoordinates.nBottom) {
-        goto consume_click;
-      }
-
-      pMouseMsg->bHandled = 1;
-      pMouseMsg->dwResult = 0;
-      Storm::SMsgBreakHandlerChain(pMouseMsg);
-      if (nMouseX < pNpcInventoryGridScreenCoordinates.nPixelLeft || nMouseX > pNpcInventoryGridScreenCoordinates.nRight || nMouseY < pNpcInventoryGridScreenCoordinates.nTop || nMouseY > pNpcInventoryGridScreenCoordinates.nBottom || !pItemToDescribe) {
-        bResult = INV_CanReturnToShop();
-        if (!bResult) {
-          goto consume_click;
+      } else if (g_nCurrentInventoryPage == 0xe) {
+        if (IsInTransmogrifyScreenRange(nMouseX, nMouseY)) {
+          UNIT::UnitSnd::UNITSND_PlayPlayerSound(pMyUnit, 0x13);
         }
-      } else {
-        bResult = npcmenu::GetInteractedUnitGuid((int*)&nMsg);
-        if (bResult) {
-          pMyUnit = UNIT::CUnit::UNITS_FindClientSideUnit(nMsg, UNIT_MONSTER);
-          if (pMyUnit) {
-            INV_HandleShopAction(nMouseY, pItemToDescribe, pMyUnit, 0, nMouseX, 1, (DWORD)pMouseMsg->nWParam);
-
-            goto consume_click;
-          }
+      } else if (g_nCurrentInventoryPage == 0xc && IsInBankPageScreenRange(nMouseX, nMouseY)) {
+        if (IsInInventoryScreenRange(nMouseX, nMouseY)) {
+          INPUT_InventoryRightClick(pMsg);
+        } else if (IsInBankPageScreenRange(nMouseX, nMouseY)) {
+          ClickItemRight(nMouseX, nMouseY, '\x04', pMyUnit, pMyUnit->pInventory);
+        } else {
+          UNIT::UnitSnd::UNITSND_PlayPlayerSound(pMyUnit, 0x13);
         }
+      } else if (INV_IsShopPageInline(g_nCurrentInventoryPage)) {
+        INV_EnterShopMode();
       }
-    } else if (g_nCurrentInventoryPage - 2U > 2) {
-      goto consume_click;
+    } else {
+      switch (g_nCurrentInventoryPage) {
+        case 2:
+        case 3:
+        case 4:
+          INV_EnterShopMode();
+          break;
+      }
     }
 
-    reenter_shop_mode:
-    INV_EnterShopMode();
-    consume_click:
-    pMouseMsg->bHandled = 1;
-    pMouseMsg->dwResult = 0;
-    Storm::SMsgBreakHandlerChain(pMouseMsg);
+    pMsg->bHandled = 1;
+    pMsg->dwResult = 0;
+    Storm::SMsgBreakHandlerChain(pMsg);
 }
 
 // 1.14d mac: 000b6d92

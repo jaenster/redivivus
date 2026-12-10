@@ -5084,21 +5084,23 @@ void __fastcall MISSILE_CltDoFn06_FireWallMaker(D2UnitStrc * pUnit) {
         return;
       }
 
-      nPosX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
+      const int nStartX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x21;
-      sSkillArg.pOwner = pOwner;
-      sSkillArg.nX = nPosX;
+      // codegen-chosen: the owner is read back from its frame slot, which leaves a saved register to the start x
+      sSkillArg.pOwner = *(D2UnitStrc* volatile*)&pOwner;
+      sSkillArg.nX = nStartX;
       sSkillArg.nY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nMissileTxtNo = (eMissilesId)pMissileTxt->CltSubMissile1;
-      if ((int)sSkillArg.nMissileTxtNo < 0 || (int)sSkillArg.nMissileTxtNo >= D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize || !(D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + sSkillArg.nMissileTxtNo)) {
+      D2MissilesTxt* pSubMissileTxt = (int)sSkillArg.nMissileTxtNo >= 0 && (int)sSkillArg.nMissileTxtNo < D2Common::ITEMS::Items::sgptDataTable->nTxtMissilesSize ? D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles + sSkillArg.nMissileTxtNo : nullptr;
+      if (!pSubMissileTxt) {
         MISSILE_RemoveClientSide(pUnit);
         return;
       }
 
-      wSubMissileRange = D2Common::ITEMS::Items::sgptDataTable->pTxtMissiles[sSkillArg.nMissileTxtNo].Range;
+      wSubMissileRange = pSubMissileTxt->Range;
       if (wSubMissileRange) {
         sSkillArg.nFlags = 0x8021;
         sSkillArg.nTotalFrames = (int)wSubMissileRange;
@@ -5131,11 +5133,11 @@ void __fastcall MISSILE_CltDoFn06_FireWallMaker(D2UnitStrc * pUnit) {
 
       sSkillArg.nUnitX = D2Common::Units::GetXPosFromDynamicPathUnit(pUnit);
       sSkillArg.nUnitY = D2Common::Units::GetYPosFromDynamicPathUnit(pUnit);
-      pOwner = Missile::MakeMissile(&sSkillArg);
-      if (pOwner) {
+      D2UnitStrc* pSubMissile = Missile::MakeMissile(&sSkillArg);
+      if (pSubMissile) {
         nPosX = D2Common::Units::GetPrecisionX(pUnit);
         nY = D2Common::Units::GetPrecisionY(pUnit);
-        pSubMissilePath = pOwner->pPath.pDynamicPath;
+        pSubMissilePath = pSubMissile->pPath.pDynamicPath;
         D2Common::PATH::DynamicPath::SetPrecisionX(pSubMissilePath, nPosX);
         D2Common::PATH::DynamicPath::SetPrecisionY(pSubMissilePath, nY);
       }
@@ -7953,48 +7955,48 @@ void __fastcall MISSILE_CltDoFn54_AnyaCenter(D2UnitStrc * pUnit) {
 // Client-side tick for the Ancient Warriors death cloud emitter. Every 3 remaining frames, advances the missile's seed twice and fires one MISSILE_AncientDeathCloud sub-missile; origin is the missile's current tile (±1 random offset from seed LSB), and the sub-missile target is a seeded ±10-tile random scatter from that origin. Falls through to CltDoFunc_001.
 // 1.14d mac: 0011389c
 void __fastcall MISSILE_CltDoFn55_AncientDeathCenter(D2UnitStrc * pUnit) {
-    int nPosXTmp;
-    eD2UnitType eUnitType;
-    int nDestXFinal;
-    int nDestYOffset;
-    uint64_t nSeedRaw1;
-    uint32_t sOriginSeed;
-    D2SeedStrc sSeedStage2;
-    int32_t nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
+    const int32_t nRemainingFrames = D2Common::Units::Missile::GetRemainingFrames(pUnit);
     if (nRemainingFrames % 3 == 0) {
+      D2SeedStrc* pSeed = &pUnit->sSeed;
+      // codegen-chosen: the spread offsets come from two rolls through one 64-bit local, the second on a copy of the seed
+      uint64_t nSeedRoll = (uint64_t)pSeed->nSeedLow * 0x6ac690c5 + (uint64_t)pSeed->nSeedHigh;
+      D2SeedStrc sNextSeed;
+      sNextSeed.nSeedLow = (uint32_t)nSeedRoll;
+      sNextSeed.nSeedHigh = (uint32_t)(nSeedRoll >> 32);
+      const int nOffsetX = (uint32_t)nSeedRoll % 20 - 10;
+      nSeedRoll = (uint64_t)sNextSeed.nSeedLow * 0x6ac690c5 + (uint64_t)sNextSeed.nSeedHigh;
+      pSeed->nSeedHigh = (uint32_t)(nSeedRoll >> 32);
+      pSeed->nSeedLow = (uint32_t)nSeedRoll;
+      const int nOffsetY = (uint32_t)nSeedRoll % 20 - 10;
+      int nPos;
+      eD2UnitType eUnitType = UnitGetType(pUnit);
+      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+        nPos = pUnit->pPath.pStaticPath->nPosX;
+      } else if (pUnit->pPath.pDynamicPath) {
+        nPos = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
+      } else {
+        nPos = 0;
+      }
+
+      const int nDestX = nPos + (D2_SeedRoll(&pUnit->sSeed) & 1) - 1;
+      eUnitType = UnitGetType(pUnit);
+      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+        nPos = pUnit->pPath.pStaticPath->nPosY;
+      } else if (pUnit->pPath.pDynamicPath) {
+        nPos = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
+      } else {
+        nPos = 0;
+      }
+
+      const int nDestY = nPos + (D2_SeedRoll(&pUnit->sSeed) & 1) - 1;
       D2SkillArgStrc sSkillArg;
-      nSeedRaw1 = (uint64_t)pUnit->sSeed.nSeedLow * 0x6ac690c5 + (uint64_t)pUnit->sSeed.nSeedHigh;
-      sSeedStage2 = D2_SEED_NEXT_VAL(nSeedRaw1);
-      pUnit->sSeed = sSeedStage2;
-      eUnitType = UnitGetType(pUnit);
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nPosXTmp = pUnit->pPath.pStaticPath->nPosX;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nPosXTmp = D2Common::PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nPosXTmp = 0;
-      }
-
-      sOriginSeed = D2_SeedRoll(&pUnit->sSeed);
-      nDestXFinal = (sOriginSeed & 1) - 1 + nPosXTmp;
-      eUnitType = UnitGetType(pUnit);
-      if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-        nPosXTmp = pUnit->pPath.pStaticPath->nPosY;
-      } else if (pUnit->pPath.pDynamicPath) {
-        nPosXTmp = D2Common::PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath);
-      } else {
-        nPosXTmp = 0;
-      }
-
-      sOriginSeed = D2_SeedRoll(&pUnit->sSeed);
-      nDestYOffset = (sOriginSeed & 1) - 1 + nPosXTmp;
       memset(&sSkillArg, 0, sizeof(sSkillArg));
       sSkillArg.nFlags = 0x21;
       sSkillArg.pOwner = CUnit::MISSILE_GetOwnerUnit(pUnit);
-      sSkillArg.nX = nDestXFinal;
-      sSkillArg.nY = nDestYOffset;
-      sSkillArg.nUnitX = nDestXFinal + (int)nSeedRaw1 + (int)((uint32_t)nSeedRaw1 / 0x14) * -0x14 - 10;
-      sSkillArg.nUnitY = nDestYOffset + sSeedStage2.nSeedLow + (int)(sSeedStage2.nSeedLow / 0x14) * -0x14 - 10;
+      sSkillArg.nX = nDestX;
+      sSkillArg.nY = nDestY;
+      sSkillArg.nUnitX = nDestX + nOffsetX;
+      sSkillArg.nUnitY = nDestY + nOffsetY;
       sSkillArg.eSkillNo = D2Common::Units::Missile::GetSkillId(pUnit);
       sSkillArg.nSkillLevel = D2Common::Units::Missile::GetLevel(pUnit);
       sSkillArg.nMissileTxtNo = MISSILE_AncientDeathCloud;

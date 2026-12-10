@@ -118,15 +118,18 @@ static BOOL __stdcall WARDEN_VerifyModuleSignature(uint32_t nTotalLen, char * sz
     }
 
     uint32_t nSigOffset = nTotalLen - nKeySize - 4;
+    uint8_t* pSignature;
+    // codegen-chosen: both early failures leave through one return, placed after the tag test
     if (nTotalLen < nKeySize + 4) {
-      return 0;
+      goto fail;
     }
 
-    uint8_t* pSignature = pData + nSigOffset;
+    pSignature = pData + nSigOffset;
     {
       uint32_t nSigMagic;
       Storm::Source::SMem::SMemCopy(&nSigMagic, pSignature, sizeof(nSigMagic));
       if (nSigMagic != 0x5349474e) {
+      fail:
         return 0;
       }
     }

@@ -454,6 +454,31 @@ void __fastcall SetResistances(D2UnitStrc * pUnit, int32_t eModifier, int32_t bA
     }
 }
 
+// codegen-chosen: the monster-data and type-flag reads are forced inline and take the unit type through a
+// local that starts at UNIT_COUNT, as the original expands them
+static D2_FORCEINLINE int MONUNIQUE_GetUnitTypeOrCount(D2UnitStrc * pUnit) {
+    int nType = UNIT_COUNT;
+    if (pUnit) {
+      nType = UnitGetType(pUnit);
+    }
+    return nType;
+}
+
+static D2_FORCEINLINE D2UnitDataMonsterStrc * MONUNIQUE_GetMonsterDataOfType(D2UnitStrc * pUnit) {
+    return MONUNIQUE_GetUnitTypeOrCount(pUnit) == UNIT_MONSTER ? pUnit->pUnitData.pUnitDataMonster : nullptr;
+}
+
+static D2_FORCEINLINE uint32_t MONUNIQUE_TestMonTypeFlag(D2UnitStrc * pUnit, uint8_t nFlag) {
+    D2UnitDataMonsterStrc* pMonData = MONUNIQUE_GetMonsterDataOfType(pUnit);
+    if (!pMonData) {
+      return 0;
+    }
+    if ((uint8_t)pMonData->eMonsterType & nFlag) {
+      return 1;
+    }
+    return 0;
+}
+
 // Dispatches unique/champion modifier init callbacks for a monster unit. Iterates gapMonUniqueModInitFuncs for all active global modifiers, then iterates the unit's MonUModList (up to 9 entries) calling the corresponding init function with the champion flag. Guards: pUnit must be non-null, UNIT_MONSTER, have valid pUnitDataMonster with a non-empty MonUModList.
 // 1.14d mac: 0011c994
 void __fastcall MONUNIQUE_ApplyModifierEffects(D2UnitStrc * pUnit) {
@@ -507,11 +532,7 @@ void __fastcall MONUNIQUE_ApplyModifierEffects(D2UnitStrc * pUnit) {
 }; D2_STATIC_GUARD(gapMonUniqueModInitFuncs, "D2Client::UNIT::MonUnique::MONUNIQUE_ApplyModifierEffects::gapMonUniqueModInitFuncs");
 
     uint32_t bApply;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
-      return;
-    }
-
-    D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
+    D2UnitDataMonsterStrc* pMonData = MONUNIQUE_GetMonsterDataOfType(pUnit);
     if (!pMonData) {
       return;
     }
@@ -520,11 +541,7 @@ void __fastcall MONUNIQUE_ApplyModifierEffects(D2UnitStrc * pUnit) {
     if (!(pTmp && *pTmp)) {
       return;
     }
-    if (false || !pMonData) {
-      bApply = 0;
-    } else {
-      bApply = (uint8_t)((uint8_t)pMonData->eMonsterType >> 3) & 1;
-    }
+    bApply = MONUNIQUE_TestMonTypeFlag(pUnit, 8);
 
     int* pInitFuncIter = gaMonUniqueBaseModIds;
     do {
@@ -1272,48 +1289,29 @@ void __stdcall MONUNIQUE_DispatchModifierByIndex(D2UnitStrc * pUnit, D2UnitStrc 
     nullptr
 }; D2_STATIC_GUARD(gapMonUniqueModDispatchTable, "D2Client::UNIT::Monster::MONUNIQUE_DispatchModifierByIndex::gapMonUniqueModDispatchTable");
 
-    uint32_t bIsChampion;
-    if ((pUnit ? UnitGetType(pUnit) : UNIT_COUNT) != UNIT_MONSTER) {
-      return;
-    }
-
-    D2UnitDataMonsterStrc* pMonData = pUnit->pUnitData.pUnitDataMonster;
-    if (!pMonData) {
-      return;
-    }
-
-    uint8_t* pUModList = pMonData->MonUModList;
+    // codegen-chosen: the mod list and the champion flag come from forced-inline accessors that each test the unit afresh
+    D2UnitDataMonsterStrc* pMonData = UNIT::MonUnique::MONUNIQUE_GetMonsterDataOfType(pUnit);
+    uint8_t* pUModList = pMonData ? pMonData->MonUModList : nullptr;
     if (!pUModList) {
       return;
     }
-    if (false || !pMonData) {
-      bIsChampion = 0;
-    } else {
-      bIsChampion = (uint8_t)((uint8_t)pMonData->eMonsterType >> 3) & 1;
-    }
 
-    int i = 0;
+    const uint32_t bIsChampion = UNIT::MonUnique::MONUNIQUE_TestMonTypeFlag(pUnit, 8);
     if (nIndex != 4) {
-      do {
-        fnMonUniqueModCallback pfnHandler = gapMonUniqueModDispatchTable[nIndex + (uint32_t)pUModList[i] * 5];
+      for (int i = 0; i < 9; i++) {
+        fnMonUniqueModCallback pfnHandler = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + nIndex];
         if (pfnHandler) {
           (*pfnHandler)(pUnit, (uint32_t)pUModList[i], bIsChampion);
         }
-
-        i++;
-      } while (i < 9);
-
-      return;
-    }
-
-    do {
-      fnMonUniqueModCallback pfnHandler2 = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + 4];
-      if (pfnHandler2) {
-        (*pfnHandler2)(pUnit2, (uint32_t)pUModList[i], bIsChampion);
       }
-
-      i++;
-    } while (i < 9);
+    } else {
+      for (int i = 0; i < 9; i++) {
+        fnMonUniqueModCallback pfnHandler2 = gapMonUniqueModDispatchTable[(uint32_t)pUModList[i] * 5 + nIndex];
+        if (pfnHandler2) {
+          (*pfnHandler2)(pUnit2, (uint32_t)pUModList[i], bIsChampion);
+        }
+      }
+    }
 }
 
 // 1.14d mac: 0011d489
