@@ -21,11 +21,13 @@
 # prefixes, null graphics driver, no z: drive, no desktop integration); Node 22.18+ (type stripping);
 # i686-w64-mingw32-gcc (the driver); the inputs below. The comparison is compare.ts against known.tsv
 # (every expected difference, with its cause).
-#   PATCHER_INPUTS   D2Patch_110.mpq, D2Patch_114d.mpq, LODPatch_110.mpq (the archives carved from the
-#                    patch executables)
+#   PATCHER_INPUTS   D2Patch_110.mpq, D2Patch_114d.mpq, LODPatch_110.mpq, LODPatch_114d.mpq (the
+#                    archives carved from the patch executables; LODPatch_114d.mpq only with PATCHER_LOD107)
 #                    default $PATCHER/../scratch
 #   PATCHER_BIN      the original binaries, default $PATCHER/../bin
 #   PATCHER_GAME107  a Game.exe of version 1.07 (the game107 cases)
+#   PATCHER_LOD107   the Lord of Destruction 1.07 fixture (files/, registry.tsv, MANIFEST.tsv; README.md);
+#                    unset or missing: the lod107 cases are skipped
 #   DIABINST_DISCS   the extracted 1.00 discs (tools/DiabInst/test/README.md), read only
 #   MOEXTRACT        moextract.exe from tools/MoPaq
 set -euo pipefail
@@ -56,6 +58,10 @@ for f in "$OS" "$OL" "$OB" "$RS" "$RL" "$RB" "$INPUTS/D2Patch_110.mpq" "$INPUTS/
   [ -f "$f" ] || { echo "missing $f" >&2; exit 1; }
 done
 export PATCHER_ORIG_STUB=$(cd "$(dirname "$OS")" && pwd)/$(basename "$OS")
+export PATCHER_ORIG_STUB_LOD=$(cd "$(dirname "$OL")" && pwd)/$(basename "$OL")
+LOD107=${PATCHER_LOD107:-}
+if [ -n "$LOD107" ] && [ ! -f "$LOD107/MANIFEST.tsv" ]; then echo "PATCHER_LOD107=$LOD107 has no MANIFEST.tsv: the lod107 cases are skipped" >&2; LOD107=; fi
+[ -z "$LOD107" ] || [ -f "$INPUTS/LODPatch_114d.mpq" ] || { echo "missing $INPUTS/LODPatch_114d.mpq (needed with PATCHER_LOD107)" >&2; exit 1; }
 
 mkdir -p "$OUT"
 OUT=$(cd "$OUT" && pwd)
@@ -110,16 +116,41 @@ if [ ! -d "$W/wineprefix-p-d2100" ]; then
   node "$HERE/install100.ts" --stage "$ST"
 fi
 
+# the Lord of Destruction 1.07 install (rebuilt when the fixture's manifest changes): the base prefix,
+# the fixture's files under C:\ with their times, and its registry values in the 32-bit view
+LP=$W/wineprefix-p-lod107
+if [ -z "$LOD107" ]; then
+  rm -rf "$LP"
+elif ! cmp -s "$LOD107/MANIFEST.tsv" "$LP/fixture-MANIFEST.tsv"; then
+  rm -rf "$LP" "$LP.tmp"
+  cp -cRp "$BASE" "$LP.tmp"
+  cp -cRp "$LOD107/files/." "$LP.tmp/drive_c/"
+  tail -n +2 "$LOD107/registry.tsv" | while IFS=$'\t' read -r key value type data why; do
+    wenv WINEPREFIX="$LP.tmp" timeout 120 wine reg add "$key" /v "$value" /t "$type" /d "$data" /reg:32 /f >/dev/null 2>&1 \
+      || { echo "cannot set $key\\$value" >&2; exit 1; }
+  done
+  wenv WINEPREFIX="$LP.tmp" timeout 120 wineserver -w
+  # every file of the manifest is in place
+  tail -n +2 "$LOD107/MANIFEST.tsv" | while IFS=$'\t' read -r path size sha src; do
+    f="$LP.tmp/drive_c/$(printf '%s' "${path#C:\\}" | tr '\\' /)"
+    [ "$(shasum -a 256 "$f" | cut -d' ' -f1)" = "$sha" ] || { echo "fixture: $path does not match MANIFEST.tsv" >&2; exit 1; }
+  done
+  cp "$LOD107/MANIFEST.tsv" "$LP.tmp/fixture-MANIFEST.tsv"
+  mv "$LP.tmp" "$LP"
+fi
+
 # the archives, and the files the cases need from them (control files, BNUpdate.exe, Patch.txt),
 # extracted with moextract in a throwaway clone of the base prefix
-node "$HERE/archives.ts" "$ST" "$INPUTS/D2Patch_110.mpq" "$INPUTS/D2Patch_114d.mpq" "$INPUTS/LODPatch_110.mpq" | tee "$ST/archives.log"
+L114=() A=(110 114d lod110)
+[ -n "$LOD107" ] && L114=("$INPUTS/LODPatch_114d.mpq") A+=(lod114d)
+node "$HERE/archives.ts" "$ST" "$INPUTS/D2Patch_110.mpq" "$INPUTS/D2Patch_114d.mpq" "$INPUTS/LODPatch_110.mpq" ${L114[@]+"${L114[@]}"} | tee "$ST/archives.log"
 XP=$W/wineprefix-p-stage
 wenv WINEPREFIX="$XP" wineserver -k 2>/dev/null || true
 rm -rf "$XP"
 cp -cRp "$BASE" "$XP"
 printf '%s\r\n' prepatch.lst patch.cmd hdfiles.lst patch.lst delete.lst revert.lst BNUpdate.exe Patch.txt > "$XP/drive_c/names.lst"
 cp "$MOEXTRACT" "$XP/drive_c/moextract.exe"
-for a in 110 114d lod110; do
+for a in "${A[@]}"; do
   mkdir -p "$XP/drive_c/x$a"
   cp "$ST/archives/$a.mpq" "$XP/drive_c/$a.mpq"
   (cd "$XP/drive_c/x$a" && wenv WINEPREFIX="$XP" timeout 300 wine 'C:\moextract.exe' "C:\\$a.mpq" 'C:\names.lst' > "$ST/extract-$a.log" 2>&1)

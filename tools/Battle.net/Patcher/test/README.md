@@ -1,7 +1,8 @@
 # The patcher against the original
 
 `run.sh` applies the shipped classic Diablo II patches (1.10 and 1.14d) to a real Diablo II 1.00
-install (and runs the Lord of Destruction 1.10 patch's stub on it) under headless wine, once with the original patcher and once with a rebuilt one, and
+install (and runs the Lord of Destruction 1.10 patch's stub on it), and the Lord of Destruction patches
+(1.10 and 1.14d) to a Lord of Destruction 1.07 install, under headless wine, once with the original patcher and once with a rebuilt one, and
 compares what each run left behind: the processes started (command line, directory, environment,
 exit code), the registry values the updater was started with, every dialog with its texts and the
 button pressed, every file (sha256, size, time), `Patch_D2.mpq` member by member, the logs, the
@@ -19,6 +20,7 @@ export PATCHER=/path/to/workdir          # outside the repo: wine prefixes and r
 export DIABINST_DISCS=$DIABINST/disc100  # the extracted 1.00 discs (tools/DiabInst/test/README.md)
 export MOEXTRACT=build-tools/tools/MoPaq/moextract.exe
 export PATCHER_GAME107=/path/to/1.07/Game.exe
+export PATCHER_LOD107=/path/to/lod-1.07-install  # optional: the LoD 1.07 fixture; without it the lod107 cases are skipped
 # the noise floor: the originals on both sides (they are the --orig-* defaults, in $PATCHER_BIN)
 tools/Battle.net/Patcher/test/run.sh --ours-stub $PATCHER_BIN/Prepatch-2003-classic.exe \
     --ours-stub-lod $PATCHER_BIN/Prepatch-2003-lod.exe --ours-bnupdate $PATCHER_BIN/BNUpdate-2003.exe \
@@ -32,11 +34,12 @@ tools/Battle.net/Patcher/test/run.sh ... --cases apply-110,prepatch-unpack
 ```
 
 Inputs: `PATCHER_INPUTS` (default `$PATCHER/../scratch`) holds `D2Patch_110.mpq`,
-`D2Patch_114d.mpq` and `LODPatch_110.mpq`, the archives carved from the patch executables at
-0x29000; `PATCHER_BIN` (default `$PATCHER/../bin`) the original `Prepatch-2003-classic.exe` (the
+`D2Patch_114d.mpq`, `LODPatch_110.mpq` and (for the lod107 cases) `LODPatch_114d.mpq`, the archives
+carved from the patch executables at 0x29000 (to the end of the file); `PATCHER_BIN` (default `$PATCHER/../bin`) the original `Prepatch-2003-classic.exe` (the
 first 0x29000 bytes of `D2Patch_114d.exe`), `Prepatch-2003-lod.exe` (the same of `LODPatch_114d.exe`;
 `LODPatch_110.exe` has the same stub without the Authenticode directory) and `BNUpdate-2003.exe`;
-`PATCHER_GAME107` a 1.07 `Game.exe` (file version 1.0.7.0) for the wrong-version cases. No network
+`PATCHER_GAME107` a 1.07 `Game.exe` (file version 1.0.7.0) for the wrong-version cases;
+`PATCHER_LOD107` the Lord of Destruction 1.07 fixture (below). No game file is in the repository. No network
 is used and no CD key: the 1.00 install takes the fake key the DiabInst harness uses.
 
 Each case takes 10 to 35 s per side; all seventeen cases on both sides take about 10 minutes, plus
@@ -86,6 +89,31 @@ identical to `d2-patch-extract/1.00-classic-base/pe-files/Game.exe`), `Diablo II
 `patch_d2.mpq` in a 1.00 install (`DeleteFile "$(InstallPath)\patch_d2.mpq"` in `patch.cmd` finds
 nothing). The result is kept as `$PATCHER/wineprefix-p-d2100` with the discs and `D:` removed again,
 and every case starts from an APFS clone of it.
+
+## The Lord of Destruction 1.07 install
+
+The lod107 cases start from a Lord of Destruction 1.07 install that is assembled, not installed. The
+fixture is a directory outside the repository, named by `PATCHER_LOD107`: `files/` (what goes under
+`C:\`), `registry.tsv` (key, value, type, data, why) and `MANIFEST.tsv` (path, size, sha256,
+source). `run.sh` builds `$PATCHER/wineprefix-p-lod107` from it once (again when the manifest
+changes): a clone of the base prefix, the files copied in with their times, each registry value set
+with `reg add ... /reg:32` (the 32-bit view, `Wow6432Node`), every file checked against the
+manifest. With `PATCHER_LOD107` unset, or without a `MANIFEST.tsv` there, the prefix is removed and
+`run.ts` skips every lod107 case with `skipped: no lod107 fixture`.
+
+What the fixture must hold is what a LoD patch reads, from the stub, BNUpdate and the two patches'
+control files:
+
+|What|Why|
+|-|-|
+|`HKLM\Software\Blizzard Entertainment\Diablo II` `InstallPath` = `C:\D2Install`|the stub's `GetGameInstallPath` (`0x4023e0`, machine hive first) and BNUpdate's `BuildDiablo2List` (`0x405200`)|
+|`d2exp.mpq`|`prepatch.lst`: `mustexist d2exp.mpq`; the first source archive (`SrcData`)|
+|`d2char.mpq` with the 1.07 binaries as root members|the second source archive. Every binary is in `revert.lst`, so BNUpdate takes each delta's source from the source archives (`ProcessPatchLine`). A real install has them there because the installer's `do_files_backup.ins` copies them in; without them the 1.10 patch fails with `ERROR: unable to load file 'Bnclient.dll' from archive`. 1.14d ships every binary whole|
+|the 25 binaries of `hdfiles.lst` (1.07)|the files patched; `Game.exe` for `FileVersionLessThan`, `Diablo II.exe` for `SetLauncher`|
+
+Not in it: the other archives, `C:\windows\DIIUnin.dat` and the rest of the uninstall data, the
+shortcuts, the HKCU values, the CD key. Only `SetUninstall $(WinDir)\DIIUnin.dat` would use any of
+it: BNUpdate logs `WARNING: can't open uninstall list file` and ends "succeeded with warnings".
 
 ## The launch contract
 
@@ -155,6 +183,14 @@ outside instead (the driver reads the new process's PEB).
 |`stub-pad200`|archive 512 bytes further on|as `apply-110`|
 |`stub-unaligned`|archive 256 bytes further on|`STORM_ERROR_NOT_ARCHIVE`, exit 1|
 |`lod-mustexist-110`|the Lord of Destruction 1.10 patch (`LODPatch_110.exe`, the LoD stub) on the classic install|its `prepatch.lst` starts `mustexist d2exp.mpq`: `ERROR: 'C:\D2Install\d2exp.mpq' does not exist`, the failure dialog, exit 1; the log names `Diablo II Expansion`|
+|`lod-apply-110`|the LoD 1.10 patch on the LoD 1.07 install, end to end (LoD stub, the archive's BNUpdate)|"The update has completed successfully." (the log: succeeded with the uninstall-list warning); the game started; the 1.07 binaries patched to the held 1.10 files (`D2Sound.dll` renamed `D2sound.dll`), `Patch_D2.mpq` made|
+|`lod-apply-110-bnupdate`|the same through the side's BNUpdate alone, with the LoD stub's launch values|the same|
+|`lod-twice-110`, `-bnupdate`|LoD 1.10 twice|second run: "more up to date", `Game.exe` `1.0.10.39`, `RESULT: Patch failed`|
+|`lod-apply-114d`|the LoD 1.14d patch on the LoD 1.07 install, end to end|success with the uninstall-list warning; the loose DLLs deleted (`delete.lst`; the stub's own `delete` lines run first and warn about `D2CMPd.dll`, which no install has); `Game.exe` 1.14.3.71, `BlizzardError.exe`, `SystemSurvey.exe`|
+|`lod-apply-114d-bnupdate`|the same through the side's BNUpdate alone|the same, without the stub's warning|
+|`lod-twice-114d`, `-bnupdate`|LoD 1.14d twice|second run: "more up to date", `1.14.3.71`|
+|`lod-110-114d`|LoD 1.10, then LoD 1.14d|both succeed; the result matches `lod-apply-114d`'s held-file comparison|
+|`lod-classic110`, `-bnupdate`|the classic 1.10 patch on the LoD 1.07 install|"This patch cannot be applied because it is for a different version of the game." `1.0.7.0`|
 |`lod-unpack-110`|the same with an empty `d2exp.mpq` in the install, BNUpdate terminated on sight|as `prepatch-unpack`, with `Patches` = `C:\patch\LODPatch_110.exe` and `SrcData` = `C:\D2Install\d2exp.mpq;C:\D2Install\d2char.mpq`|
 
 BNUpdate exits 0 in every case, success or failure; the stub exits 1 on failure. The result is in

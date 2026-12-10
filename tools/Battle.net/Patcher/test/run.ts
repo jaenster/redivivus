@@ -12,8 +12,9 @@
 // patch_d2-members.tsv and patch_d2-extract.tsv (when Patch_D2.mpq exists), and files/ (copies of
 // the small changed files).
 //
-// The prefix is $PATCHER/wineprefix-p-run, re-cloned from $PATCHER/wineprefix-p-d2100 before every
-// case (APFS clones: cp -c). Both sides use the same path one after the other, so the environment
+// The prefix is $PATCHER/wineprefix-p-run, re-cloned before every case (APFS clones: cp -c) from
+// $PATCHER/wineprefix-p-d2100, or for the lod107 cases from $PATCHER/wineprefix-p-lod107 (run.sh
+// builds it from the PATCHER_LOD107 fixture; without it those cases are skipped). Both sides use the same path one after the other, so the environment
 // wine hands the programs (WINEPREFIX, WINECONFIGDIR...) is the same on both. Only that prefix's
 // wineserver is ever killed. Wine gets a clean environment: PATH (wine's own directory and /usr/bin,
 // /bin), HOME, USER, LANG=en_US.UTF-8 and the WINE* settings, nothing else of the caller's.
@@ -38,8 +39,10 @@ const outRoot = resolve(arg('out'));
 const want = arg('cases', '').split(',').filter(Boolean);
 const PATCHER = process.env.PATCHER ?? (() => { throw new Error('set PATCHER to the work directory (README.md)'); })();
 const ORIG_STUB = process.env.PATCHER_ORIG_STUB ?? (() => { throw new Error('PATCHER_ORIG_STUB (run.sh sets it)'); })();
+const ORIG_STUB_LOD = process.env.PATCHER_ORIG_STUB_LOD ?? (() => { throw new Error('PATCHER_ORIG_STUB_LOD (run.sh sets it)'); })();
 const GAME107 = process.env.PATCHER_GAME107 ?? '';
-const BASE = join(PATCHER, 'wineprefix-p-d2100');
+const BASES = { d2100: join(PATCHER, 'wineprefix-p-d2100'), lod107: join(PATCHER, 'wineprefix-p-lod107') };
+let BASE = BASES.d2100;
 const P = join(PATCHER, 'wineprefix-p-run');
 const C = join(P, 'drive_c');
 const CASE_SECS = Number(process.env.CASE_TIMEOUT ?? 900);
@@ -64,7 +67,7 @@ const waitPrefix = (secs: number) => {
 const freshPrefix = () => {
   killPrefix();
   if (existsSync(P)) { spawnSync('chmod', ['-R', 'u+w', P]); rmSync(P, { recursive: true, force: true }); }
-  if (spawnSync('cp', ['-cRp', BASE, P]).status !== 0) throw new Error('cannot clone the 1.00 install prefix');
+  if (spawnSync('cp', ['-cRp', BASE, P]).status !== 0) throw new Error('cannot clone the install prefix ' + BASE);
   // guards: no window or file may reach the owner's own desktop or disk
   const user = readdirSync(join(C, 'users')).find(u => u !== 'Public')!;
   for (const d of ['Desktop', 'Documents', 'Downloads', 'Music', 'Pictures', 'Videos'])
@@ -95,24 +98,23 @@ const rulesFor = (r: Run) => {
     writeFileSync(join(C, 'patch', exe), patchExe(isLod(r.archive) ? stubLod : stub, r.archive));
     rules += `launch "C:\\patch" "C:\\patch\\${exe}"\n`;
   } else {
-    if (isLod(r.archive)) throw new Error('a bnupdate run takes a classic archive (launchValues are the classic stub\'s)');
     // what the stub leaves for BNUpdate (README.md, "The launch contract")
-    writeFileSync(join(C, 'patch', exe), patchExe(ORIG_STUB, r.archive));
+    writeFileSync(join(C, 'patch', exe), patchExe(isLod(r.archive) ? ORIG_STUB_LOD : ORIG_STUB, r.archive));
     copyFileSync(bnupdate, join(C, 'D2Install', 'BNUpdate.exe'));
     copyFileSync(join(stage, 'x', base(r.archive), 'Patch.txt'), join(C, 'D2Install', 'Patch.txt'));
-    for (const [n, t, v] of launchValues(exe)) rules += `regset HKCU\\Software\\Battle.net\\Patch "${n}" ${t} ${hex(v)}\n`;
+    for (const [n, t, v] of launchValues(exe, isLod(r.archive))) rules += `regset HKCU\\Software\\Battle.net\\Patch "${n}" ${t} ${hex(v)}\n`;
     rules += 'launch "C:\\D2Install" C:\\D2Install\\BNUpdate\n';
   }
   return rules;
 };
 
 // ---------------------------------------------------------------- capture
-let baseScan: Map<string, Entry> | null = null;
+let baseScan: Map<string, Entry> | null = null, baseScanOf = '';
 const baseReg = () => new Map([...readReg(join(BASE, 'system.reg'), 'HKLM'), ...readReg(join(BASE, 'user.reg'), 'HKCU')]);
 // the member names of Patch_D2.mpq: the first column of each archive's patch.lst
 const patchNames = () => {
   const names = new Set<string>(['(listfile)', '(attributes)', '(signature)']);
-  for (const a of ['110', '114d']) {
+  for (const a of ['110', '114d', 'lod110', 'lod114d']) {
     const f = join(stage, 'x', a, 'patch.lst');
     if (!existsSync(f)) continue;
     for (const l of readFileSync(f, 'latin1').split(/\r?\n/)) if (l.trim()) names.add(l.split(';')[0].trim());
@@ -122,9 +124,9 @@ const patchNames = () => {
 
 const capture = (dir: string, t0: number, t1: number) => {
   mkdirSync(dir, { recursive: true });
-  baseScan ??= scan(join(BASE, 'drive_c'));
+  if (baseScanOf !== BASE) { baseScan = scan(join(BASE, 'drive_c')); baseScanOf = BASE; }
   const now = scan(C, ['h']);
-  const fd = fileDiff(join(BASE, 'drive_c'), baseScan, C, now, t0, t1);
+  const fd = fileDiff(join(BASE, 'drive_c'), baseScan!, C, now, t0, t1);
   writeTsv(join(dir, 'files.tsv'), 'op\tpath\tsize\tmtime\tmode\tsha256', fd.rows);
   keepSmall(C, fd.changed, join(dir, 'files'));
   const reg = new Map([...readReg(join(P, 'system.reg'), 'HKLM'), ...readReg(join(P, 'user.reg'), 'HKCU')]);
@@ -164,6 +166,7 @@ const runCase = async (c: (typeof CASES)[number]) => {
   const out = join(outRoot, c.name);
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
+  BASE = BASES[c.base ?? 'd2100'];
   freshPrefix();
   if (c.prep === 'game107') {
     if (!GAME107 || !existsSync(GAME107)) throw new Error('PATCHER_GAME107: a 1.07 Game.exe (README.md)');
@@ -185,7 +188,11 @@ const runCase = async (c: (typeof CASES)[number]) => {
 const run = async () => {
   if (!existsSync(BASE)) throw new Error(`no 1.00 install prefix ${BASE}: run.sh makes it`);
   mkdirSync(outRoot, { recursive: true });
-  for (const c of CASES) if (!want.length || want.includes(c.name)) await runCase(c);
+  for (const c of CASES) {
+    if (want.length && !want.includes(c.name)) continue;
+    if (c.base && !existsSync(BASES[c.base])) { console.log(`${side}\t${c.name}\tskipped: no ${c.base} fixture (set PATCHER_LOD107, README.md)`); continue; }
+    await runCase(c);
+  }
   killPrefix();
   if (existsSync(P)) { spawnSync('chmod', ['-R', 'u+w', P]); rmSync(P, { recursive: true, force: true }); }
 };
