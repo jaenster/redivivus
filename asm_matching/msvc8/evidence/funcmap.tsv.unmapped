@@ -965,6 +965,7 @@ Source/D2Game/Monster/MonsterAI	D2_StormNextLink	12 insns
 Source/D2Game/Monster/MonsterAI	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Monster/MonsterAI	D2Game::Monster::MonsterAI::GetMonsterAiInline	11 insns
 Source/D2Game/Monster/MonsterAI	D2Game::Monster::MonsterAI::GetMonsterDataInline	8 insns
+Source/D2Game/Monster/MonsterAI	D2Game::Monster::MonsterAI::MERC_SetMonsterComponent	9 insns
 Source/D2Game/Monster/MonsterAI	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Monster/MonsterAI	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Monster/MonsterAI	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
@@ -981,6 +982,7 @@ Source/D2Game/Monster/MonsterMode	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Game/Monster/MonsterMode	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline	11 insns
 Source/D2Game/Monster/MonsterMode	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline	23 insns
 Source/D2Game/Monster/MonsterMode	D2Game::Monster::MonsterMode::FlagBit_D2UnitStrc_eUnitFlags_17	7 insns
+Source/D2Game/Monster/MonsterMode	D2Game::Monster::MonsterMode::MISSILE_GetMaggotTargetCoords	64 insns
 Source/D2Game/Monster/MonsterMode	D2Game::Monster::MonsterMode::FlagBit_D2UnitStrc_eUnitFlags_9	7 insns
 Source/D2Game/Monster/MonsterMode	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Monster/MonsterMode	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
@@ -1080,6 +1082,11 @@ Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::FlagBit_D2UnitStrc
 Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::FlagBit_D2UnitStrc_eUnitFlags_15	7 insns
 Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::FlagBit_D2UnitStrc_eUnitFlags_0	6 insns
 Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::FlagBit_D2UnitStrc_eUnitFlagsEx_0	6 insns
+Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::PLRMODES_HasPendingInteract	13 insns
+Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::PLRMODES_GetQueuedSkill	7 insns
+Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::PLRMODES_GetPendingTargetType	9 insns
+Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::PLRMODES_GetPendingTargetGUID	9 insns
+Source/D2Game/Player/PlayerModes	D2Game::PLAYER::PlayerModes::PLRMODES_ClearPendingInteract	7 insns
 Source/D2Game/Player/PlayerModes	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Player/PlayerModes	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Player/PlayerModes	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
@@ -1243,6 +1250,7 @@ Source/D2Game/Quests/A3Q4	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_N
 Source/D2Game/Quests/A3Q4	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
 Source/D2Game/Quests/A3Q5	D2_StormNextLink	12 insns
 Source/D2Game/Quests/A3Q5	D2Common::Units::GetGUIDInline	6 insns
+Source/D2Game/Quests/A3Q5	D2Game::Quests::QUESTS::A3Q5::A3Q5_GetQuestRecord	9 insns
 Source/D2Game/Quests/A3Q5	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Game/Quests/A3Q5	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Game/Quests/A3Q5	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	7 insns
@@ -1427,6 +1435,7 @@ Source/D2Game/Skills/SkillItem	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Skills/SkillItem	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Skills/SkillItem	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Game/Skills/SkillItem	D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline	10 insns
+Source/D2Game/Skills/SkillItem	D2Game::SKILLS::SkillItem::SKILLITEM_GetItemStatCostLine	10 insns
 Source/D2Game/Skills/SkillItem	D2Game::SKILLS::SkillItem::FlagBit_D2UnitStrc_eUnitFlags_2	7 insns
 Source/D2Game/Skills/SkillItem	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Skills/SkillItem	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
@@ -1464,6 +1473,7 @@ Source/D2Game/Skills/SkillPal	D2_StormNextLink	12 insns
 Source/D2Game/Skills/SkillPal	D2Common::Units::GetTypeInline	6 insns
 Source/D2Game/Skills/SkillPal	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Game/Skills/SkillPal	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
+Source/D2Game/Skills/SkillPal	D2Game::SKILLS::SkillPal::SKILLPAL_GetSkillsTxtLine	10 insns
 Source/D2Game/Skills/SkillPal	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Game/Skills/SkillPal	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Game/Skills/SkillPal	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns

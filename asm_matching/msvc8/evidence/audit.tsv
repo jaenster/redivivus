@@ -7409,7 +7409,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00531750	005317a2	D2Game::PLAYER::PlayerSave::GetCarriedItemsCount	Source/D2Game/Player/PlayerSave	sourcemap	38	38	0	1.000	MATCH		82	0
 005317b0	00531ba8	D2Game::PLAYER::PlayerSave::SAVE_SerializeInventoryItems	Source/D2Game/Player/PlayerSave	sourcemap	312	312	0	1.000	MATCH	1 refs unverified	1016	0
 00531bb0	00531c04	D2Game::PLAYER::PlayerSave::GetCopyInventory	Source/D2Game/Player/PlayerSave	sourcemap	41	41	0	1.000	MATCH		84	0
-00531c10	00531d28	D2Game::PLAYER::PlayerSave::PLRSAVE_SerializeCorpseData	Source/D2Game/Player/PlayerSave	sourcemap	108	108	33	0.926	INSN_COUNT_MATCH	1 refs unverified	264	7
+00531c10	00531d28	D2Game::PLAYER::PlayerSave::PLRSAVE_SerializeCorpseData	Source/D2Game/Player/PlayerSave	sourcemap	108	108	0	0.991	MATCH	1 refs unverified	280	0
 00531d30	00531d5a	D2Game::PLAYER::PlayerSave::PLRSAVE_MakeSaveFileReturnBuffer	Source/D2Game/Player/PlayerSave	sourcemap	18	18	0	1.000	MATCH		42	0
 00531d60	00531dd6	D2Game::PLAYER::PlayerSave::PLAYERSAVE_ByteToHexChar	Source/D2Game/Player/PlayerSave	sourcemap	36	36	0	1.000	MATCH	1 refs unverified	118	0
 00531de0	00531e25	D2Game::PLAYER::PlayerSave::PLAYERSAVE_ByteArrayToHexString	Source/D2Game/Player/PlayerSave	sourcemap	34	34	0	1.000	MATCH		69	0
@@ -7426,7 +7426,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00532c70	00532d00	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart3	Source/D2Game/Player/PlayerSave	sourcemap	58	58	0	1.000	MATCH		144	0
 00532d00	00532d8c	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart4	Source/D2Game/Player/PlayerSave	sourcemap	52	52	0	1.000	MATCH		140	0
 00532d90	00532d99	D2Game::PLAYER::PlayerSave::Unreferenced_00532d90	Source/D2Game/Player/PlayerSave	name	3	3	0	1.000	MATCH		9	0
-00532da0	00532e6e	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart5	Source/D2Game/Player/PlayerSave	sourcemap	82	83	0	0.412	OUR+1		90	38
+00532da0	00532e6e	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart5	Source/D2Game/Player/PlayerSave	sourcemap	82	82	0	1.000	MATCH		202	0
 00532e70	00532e8f	D2Game::PLAYER::PlayerSave::PLAYERSAVE_RestoreSkillLevel	Source/D2Game/Player/PlayerSave	sourcemap	13	13	0	1.000	MATCH		31	0
 00532e90	00532f2a	D2Game::PLAYER::PlayerSave::_oldSaveGameLoadingPart6	Source/D2Game/Player/PlayerSave	sourcemap	61	61	0	1.000	MATCH		154	0
 00532f30	0053334f	D2Game::PLAYER::PlayerSave::PLAYERSAVE_ParseItemFromBuffer	Source/D2Game/Player/PlayerSave	sourcemap	369	369	0	1.000	MATCH		1055	0
@@ -7505,7 +7505,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00535f10	00535f29	D2Game::UNIT::sunitproxy::GetGameNpcByUnit	Source/D2Game/Unit/sunitproxy	sourcemap	10	10	0	1.000	MATCH		25	0
 00535f30	00535fa5	D2Game::UNIT::sunitproxy::SUNITPROXY_AddItemToNpcProxy	Source/D2Game/Unit/sunitproxy	sourcemap	48	48	0	1.000	MATCH		117	0
 00535fb0	0053606b	D2Game::UNIT::sunitproxy::SUNITPROXY_InitNpcTradeItems	Source/D2Game/Unit/sunitproxy	sourcemap	57	57	0	0.982	MATCH	11 refs unverified	187	0
-00536070	00536508	D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl	Source/D2Game/Unit/sunitproxy	sourcemap	260	261	0	0.576	OUR+1	20 table entries differ	559	327
+00536070	00536508	D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl	Source/D2Game/Unit/sunitproxy	sourcemap	260	260	0	0.992	MATCH	13 refs unverified	996	0
 00536510	00536577	D2Game::UNIT::sunitproxy::SUNITPROXY_FreeInventoryItems	Source/D2Game/Unit/sunitproxy	sourcemap	42	42	0	0.976	MATCH	1 refs unverified	103	0
 00536580	0053663d	D2Game::UNIT::sunitproxy::SUNITPROXY_FreeNpcProxyData	Source/D2Game/Unit/sunitproxy	sourcemap	70	70	0	1.000	MATCH		189	0
 00536640	00536753	D2Game::UNIT::sunitproxy::FreeNpcControl	Source/D2Game/Unit/sunitproxy	sourcemap	88	88	0	1.000	MATCH		275	0
@@ -8093,7 +8093,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00549490	005494d7	D2Game::PLAYER::PlayerMsg::CheckIfCanBeSkilled	Source/D2Game/Player/PlayerMsg	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	71	0
 005494e0	00549517	D2Game::PLAYER::PlayerMsg::PLRMSG_CheckOwnedSkill	Source/D2Game/Player/PlayerMsg	sourcemap	21	21	0	1.000	MATCH	1 refs unverified	55	0
 00549520	00549568	D2Game::PLAYER::PlayerMsg::OrficeStaffCheck	Source/D2Game/Player/PlayerMsg	sourcemap	31	31	0	1.000	MATCH		72	0
-00549570	005496e2	D2Game::PLAYER::PlayerMsg::PlayerCanInteractWithWaypoint	Source/D2Game/Player/PlayerMsg	sourcemap	140	145	0	0.667	OUR+5		278	75
+00549570	005496e2	D2Game::PLAYER::PlayerMsg::PlayerCanInteractWithWaypoint	Source/D2Game/Player/PlayerMsg	sourcemap	140	140	0	0.993	MATCH	2 refs unverified	370	0
 005496f0	005497dc	D2Game::PLAYER::PlayerMsg::CheckIfInrangeAndReassign	Source/D2Game/Player/PlayerMsg	sourcemap	88	88	0	1.000	MATCH		236	0
 005497e0	00549822	D2Game::PLAYER::PlayerMsg::SCMD_0x01_WalkToLocation	Source/D2Game/Player/PlayerMsg	sourcemap	32	32	0	1.000	MATCH		66	0
 00549830	00549890	D2Game::PLAYER::PlayerMsg::AnyPacketClickOnMap	Source/D2Game/Player/PlayerMsg	sourcemap	38	38	0	1.000	MATCH		96	0
@@ -8184,7 +8184,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0054c4b0	0054c51b	D2Game::PLAYER::PlayerMsg::SCMD_0x46_NpcInteractMerc	Source/D2Game/Player/PlayerMsg	sourcemap	48	48	0	1.000	MATCH		107	0
 0054c520	0054c586	D2Game::PLAYER::PlayerMsg::SCMD_0x47_CommandMercenary	Source/D2Game/Player/PlayerMsg	sourcemap	42	42	0	1.000	MATCH		102	0
 0054c590	0054c5ca	D2Game::PLAYER::PlayerMsg::SCMD_0x48_CutsceneOver	Source/D2Game/Player/PlayerMsg	sourcemap	24	24	0	1.000	MATCH		58	0
-0054c5d0	0054c68d	D2Game::PLAYER::PlayerMsg::SCMD_0x49_TakeWaypoint	Source/D2Game/Player/PlayerMsg	sourcemap	77	77	15	0.844	INSN_COUNT_MATCH		167	21
+0054c5d0	0054c68d	D2Game::PLAYER::PlayerMsg::SCMD_0x49_TakeWaypoint	Source/D2Game/Player/PlayerMsg	sourcemap	77	77	0	1.000	MATCH		189	0
 0054c690	0054c6c9	D2Game::PLAYER::PlayerMsg::SCMD_0x4D_ResetNpcIntroFlag	Source/D2Game/Player/PlayerMsg	sourcemap	20	20	0	1.000	MATCH	1 refs unverified	57	0
 0054c6d0	0054c751	D2Game::PLAYER::PlayerMsg::SCMD_0x4B_ForceUnitUpdate	Source/D2Game/Player/PlayerMsg	sourcemap	58	58	0	1.000	MATCH		129	0
 0054c760	0054c7b4	D2Game::PLAYER::PlayerMsg::SCMD_0x4C_TransmogrifyItem2	Source/D2Game/Player/PlayerMsg	sourcemap	39	39	0	1.000	MATCH		84	0
@@ -8226,7 +8226,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0054e600	0054ebb4	D2Game::Monsters::Spawn::SpawnMonster	Source/D2Game/Monsters/Spawn	sourcemap	466	466	0	1.000	MATCH	8 refs unverified	1289	0
 0054ebc0	0054ec32	D2Game::Monsters::Spawn::MONSTER_CanSpawnInRoom	Source/D2Game/Monsters/Spawn	sourcemap	40	40	0	1.000	MATCH		114	0
 0054ec40	0054ec85	D2Game::Monsters::Spawn::CheckIfBaseIsFallenOrScarabAndSet	Source/D2Game/Monsters/Spawn	sourcemap	22	22	0	1.000	MATCH	1 refs unverified	69	0
-0054ec90	0054ef42	D2Game::Monsters::Spawn::MONSTER_SpawnRoomMonsters	Source/D2Game/Monsters/Spawn	sourcemap	224	224	724	0.643	INSN_COUNT_MATCH	22 refs differ	428	196
+0054ec90	0054ef42	D2Game::Monsters::Spawn::MONSTER_SpawnRoomMonsters	Source/D2Game/Monsters/Spawn	sourcemap	224	224	0	1.000	MATCH		683	0
 0054ef50	0054efe7	D2Game::Monsters::Spawn::MONSTER_InitWanderingMonsterRegion	Source/D2Game/Monsters/Spawn	sourcemap	57	57	0	1.000	MATCH	3 refs unverified	151	0
 0054eff0	0054f05a	D2Game::Monsters::Spawn::MONSTER_InitWanderingForLevel	Source/D2Game/Monsters/Spawn	sourcemap	42	42	0	1.000	MATCH		106	0
 0054f060	0054f0ca	D2Game::Monsters::Spawn::MONSTER_TrySpawnWanderingMonster	Source/D2Game/Monsters/Spawn	sourcemap	48	48	0	1.000	MATCH		106	0
@@ -8307,7 +8307,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00552f60	00552fcd	D2Game::UNIT::SUnit::FindUnitFromTable	Source/D2Game/Unit/SUnit	sourcemap	39	39	0	0.974	MATCH	2 refs unverified	109	0
 00552fd0	00553002	D2Game::UNIT::SUnit::GetOwnerUnit	Source/D2Game/Unit/SUnit	sourcemap	20	20	0	1.000	MATCH		50	0
 00553010	00553055	D2Game::UNIT::SUnit::GetKillerUnit	Source/D2Game/Unit/SUnit	sourcemap	19	19	0	0.947	MATCH	1 refs unverified	69	0
-00553060	005530e9	D2Game::UNIT::SUnit::UNITS_InsertUnitIntoHashTable	Source/D2Game/Unit/SUnit	sourcemap	48	46	0	0.532	OUR-2		93	31
+00553060	005530e9	D2Game::UNIT::SUnit::UNITS_InsertUnitIntoHashTable	Source/D2Game/Unit/SUnit	sourcemap	48	48	0	0.979	MATCH	2 refs unverified	137	0
 005530f0	00553151	D2Game::UNIT::SUnit::UNITS_RemoveUnitFromHashTable	Source/D2Game/Unit/SUnit	sourcemap	35	35	0	1.000	MATCH	1 refs unverified	97	0
 00553160	00553176	D2Game::UNIT::SUnit::IsRoomOccupied	Source/D2Game/Unit/SUnit	sourcemap	10	10	0	1.000	MATCH		22	0
 00553180	005531c0	D2Game::UNIT::SUnit::SetClient	Source/D2Game/Unit/SUnit	sourcemap	21	21	0	0.952	MATCH	1 refs unverified	64	0
@@ -8321,7 +8321,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00553570	0055358a	D2Game::UNIT::SUnit::FreeCombatAndChangeAnimMode	Source/D2Game/Unit/SUnit	sourcemap	12	12	0	1.000	MATCH		26	0
 00553590	005536dc	D2Game::UNIT::SUnit::LinkPortalCoords	Source/D2Game/Unit/SUnit	sourcemap	130	130	0	0.992	MATCH	1 refs unverified	332	0
 005536e0	0055371e	D2Game::UNIT::SUnit::UNITS_SetStaticPathRoomCoords	Source/D2Game/Unit/SUnit	sourcemap	25	25	0	1.000	MATCH		62	0
-00553720	005537c5	D2Game::UNIT::SUnit::UNITS_FindPortalOwnerUnit	Source/D2Game/Unit/SUnit	sourcemap	60	58	0	0.508	OUR-2		78	38
+00553720	005537c5	D2Game::UNIT::SUnit::UNITS_FindPortalOwnerUnit	Source/D2Game/Unit/SUnit	sourcemap	60	60	0	0.983	MATCH	1 refs unverified	165	0
 005537d0	005538c4	D2Game::UNIT::SUnit::IteratePlayerOrMonsterUnits	Source/D2Game/Unit/SUnit	sourcemap	88	88	0	0.989	MATCH	1 refs unverified	244	0
 005538d0	00553967	D2Game::UNIT::SUnit::IterateAllUnits	Source/D2Game/Unit/SUnit	sourcemap	57	57	0	0.982	MATCH	1 refs unverified	151	0
 00553970	0055397b	D2Game::UNIT::SUnit::SetTimerListIfUnitExists	Source/D2Game/Unit/SUnit	sourcemap	4	4	0	1.000	MATCH		11	0
@@ -8683,7 +8683,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0056ae50	0056af1b	D2Game::PLAYER::PlayerSave2::LoadGolem	Source/D2Game/Player/PlayerSave2	sourcemap	83	83	0	1.000	MATCH		203	0
 0056af20	0056af79	D2Game::PLAYER::PlayerSave2::HOTKEY_GetAssignedItemGUID	Source/D2Game/Player/PlayerSave2	sourcemap	42	42	0	1.000	MATCH		89	0
 0056af80	0056b17f	D2Game::PLAYER::PlayerSave2::SetStatsAndHotkeys	Source/D2Game/Player/PlayerSave2	sourcemap	204	204	0	1.000	MATCH		511	0
-0056b180	0056b3d3	D2Game::PLAYER::PlayerSave2::PLAYERSAVE_LoadModernFormat	Source/D2Game/Player/PlayerSave2	sourcemap	243	243	515	0.819	INSN_COUNT_MATCH	28 refs differ; 1 refs unverified	468	123
+0056b180	0056b3d3	D2Game::PLAYER::PlayerSave2::PLAYERSAVE_LoadModernFormat	Source/D2Game/Player/PlayerSave2	sourcemap	243	243	0	1.000	MATCH	1 refs unverified	595	0
 0056b3e0	0056b6c0	D2Game::SKILLS::SkillsServer::SKILLS_CheckTargetFlags	Source/D2Game/Skills/SkillsServer	sourcemap	239	239	0	1.000	MATCH	2 refs unverified	713	0
 0056b6c0	0056b73a	D2Game::SKILLS::SkillsServer::SKILLS_ClampHpManaStamina	Source/D2Game/Skills/SkillsServer	sourcemap	52	52	0	1.000	MATCH		122	0
 0056b740	0056b765	D2Game::SKILLS::SkillsServer::SKILLS_InvokeCallbackNoTarget	Source/D2Game/Skills/SkillsServer	sourcemap	13	13	0	1.000	MATCH		37	0
@@ -8826,7 +8826,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00571c60	00571cce	D2Game::UNIT::SUnitMsg::SERVER_SendPacket0x23	Source/D2Game/Unit/SUnitMsg	sourcemap	35	35	0	1.000	MATCH		110	0
 00571cd0	00571f3d	D2Game::UNIT::SUnitMsg::SERVER_UnitQueuePacketSend	Source/D2Game/Unit/SUnitMsg	sourcemap	158	158	0	1.000	MATCH		443	0
 00571f40	00571f86	D2Game::UNIT::SUnitMsg::SERVER_UnitQueuePacketFree	Source/D2Game/Unit/SUnitMsg	sourcemap	27	27	0	1.000	MATCH		70	0
-00571f90	00572324	D2Game::UNIT::SUnitMsg::SERVER_SendInitUnitPacket	Source/D2Game/Unit/SUnitMsg	sourcemap	305	305	14	0.964	INSN_MATCH	3 refs unverified	845	18
+00571f90	00572324	D2Game::UNIT::SUnitMsg::SERVER_SendInitUnitPacket	Source/D2Game/Unit/SUnitMsg	sourcemap	305	305	0	0.997	MATCH	3 refs unverified	870	0
 00572330	0057235b	D2Game::PLAYER::PlayerIntro::PLAYERINTRO_GetNPCBitIndex	Source/D2Game/Player/PlayerIntro	sourcemap	14	14	0	0.929	MATCH	3 refs unverified	43	0
 00572360	005723bc	D2Game::PLAYER::PlayerIntro::PLAYER_SetSpokenWithNPC	Source/D2Game/Player/PlayerIntro	sourcemap	36	36	0	0.972	MATCH	3 refs unverified	92	0
 005723c0	0057241c	D2Game::PLAYER::PlayerIntro::PLAYER_CheckIfSpokenWithNPC	Source/D2Game/Player/PlayerIntro	sourcemap	36	36	0	0.972	MATCH	3 refs unverified	92	0
@@ -8860,7 +8860,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00573120	0057313b	D2Game::Monster::MonsterAI::AI_ClearSwitchAiTargetParams	Source/D2Game/Monster/MonsterAI	sourcemap	12	12	0	1.000	MATCH		27	0
 00573140	0057317f	D2Game::Monster::MonsterAI::NpcStateIsntZero	Source/D2Game/Monster/MonsterAI	sourcemap	28	28	0	1.000	MATCH		63	0
 00573180	00573261	D2Game::Monster::MonsterAI::ClearAISub	Source/D2Game/Monster/MonsterAI	sourcemap	79	79	0	1.000	MATCH		225	0
-00573270	00573469	D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc	Source/D2Game/Monster/MonsterAI	sourcemap	182	182	42	0.879	INSN_COUNT_MATCH		457	35
+00573270	00573469	D2Game::Monster::MonsterAI::MERC_HireAndReplaceMerc	Source/D2Game/Monster/MonsterAI	sourcemap	182	182	0	1.000	MATCH		505	0
 00573470	005734b6	D2Game::Monster::MONSTER_GetMonPropTxtRecord	Source/D2Game/Monster/Monster	sourcemap	20	20	0	1.000	MATCH	1 refs unverified	70	0
 005734c0	005734d4	D2Game::Monster::SetAiState	Source/D2Game/Monster/Monster	sourcemap	9	9	0	1.000	MATCH		20	0
 005734e0	005734fa	D2Game::Monster::GetAiState	Source/D2Game/Monster/Monster	sourcemap	11	11	0	1.000	MATCH		26	0
@@ -8953,7 +8953,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00577830	00577f2b	D2Game::UNIT::SUNITNPC::SUNITNPC_BuyItem	Source/D2Game/Unit/SUNITNPC	sourcemap	657	657	0	0.998	MATCH	4 refs unverified	1787	0
 00577f30	00577fd8	D2Game::UNIT::SUNITNPC::SUNITNPC_HandleBuyConfirmation	Source/D2Game/Unit/SUNITNPC	sourcemap	68	68	0	0.985	MATCH	1 refs unverified	168	0
 00577fe0	00578050	D2Game::UNIT::SUNITNPC::NPC_ValidateAndProcessMercHire	Source/D2Game/Unit/SUNITNPC	sourcemap	49	49	0	1.000	MATCH		112	0
-00578050	0057845d	D2Game::UNIT::SUNITNPC::SUNITNPC_ProcessRepair	Source/D2Game/Unit/SUNITNPC	sourcemap	382	383	0	0.865	OUR+1		895	105
+00578050	0057845d	D2Game::UNIT::SUNITNPC::SUNITNPC_ProcessRepair	Source/D2Game/Unit/SUNITNPC	sourcemap	382	382	0	0.997	MATCH	1 refs unverified	1037	0
 00578460	0057860d	D2Game::UNIT::SUNITNPC::SUNITNPC_HandleIdentify	Source/D2Game/Unit/SUNITNPC	sourcemap	162	162	0	1.000	MATCH		429	0
 00578610	0057863b	D2Game::UNIT::SUNITNPC::UnitHasItemInInventory	Source/D2Game/Unit/SUNITNPC	sourcemap	18	18	0	1.000	MATCH		43	0
 00578640	00578692	D2Game::UNIT::SUNITNPC::SUNITNPC_CheckCanIdentify	Source/D2Game/Unit/SUNITNPC	sourcemap	35	35	0	1.000	MATCH		82	0
@@ -9095,7 +9095,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00580a70	00580b6a	D2Game::PLAYER::PlayerModes::PLRMODES_StartModeID	Source/D2Game/Player/PlayerModes	sourcemap	94	94	0	0.989	MATCH	3 refs unverified	250	0
 00580b70	00580bd3	D2Game::PLAYER::PlayerModes::HoverTextEvent	Source/D2Game/Player/PlayerModes	sourcemap	37	37	0	1.000	MATCH		99	0
 00580be0	00580c12	D2Game::PLAYER::PlayerModes::PLRMODES_BroadcastAllyAndPartyInfo	Source/D2Game/Player/PlayerModes	sourcemap	20	20	0	1.000	MATCH		50	0
-00580c20	00580eb5	D2Game::PLAYER::PlayerModes::PLRMODES_ModeCallback_WalkRunBlock	Source/D2Game/Player/PlayerModes	sourcemap	234	227	0	0.612	OUR-7		399	103
+00580c20	00580eb5	D2Game::PLAYER::PlayerModes::PLRMODES_ModeCallback_WalkRunBlock	Source/D2Game/Player/PlayerModes	sourcemap	234	234	0	1.000	MATCH		661	0
 00580ec0	0058101e	D2Game::PLAYER::PlayerModes::PLRMODES_Death	Source/D2Game/Player/PlayerModes	sourcemap	132	132	0	0.992	MATCH	3 refs unverified	350	0
 00581020	005811c7	D2Game::PLAYER::PlayerModes::PLRMODES_OnModeComplete	Source/D2Game/Player/PlayerModes	sourcemap	133	133	0	0.992	MATCH	5 refs unverified	373	0
 005811d0	00581220	D2Game::PLAYER::PlayerModes::PLRMODES_ProcessPlayerMode	Source/D2Game/Player/PlayerModes	sourcemap	36	36	0	1.000	MATCH	2 refs unverified	80	0
@@ -9785,7 +9785,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0059c750	0059c75f	D2Game::Quests::QUESTS::A2Q6::Q14_PlayCompletionSoundAll	Source/D2Game/Quests/A2Q6	sourcemap	5	5	0	1.000	MATCH		15	0
 0059c760	0059c804	D2Game::Quests::QUESTS::A2Q6::Q14_Callback02_NpcDeactivate	Source/D2Game/Quests/A2Q6	sourcemap	60	60	0	1.000	MATCH		164	0
 0059c810	0059c851	D2Game::Quests::QUESTS::A2Q6::Q14_SetDurielComplete	Source/D2Game/Quests/A2Q6	sourcemap	22	22	0	1.000	MATCH		65	0
-0059c860	0059c912	D2Game::Quests::QUESTS::A2Q6::Q14_CheckDurielLairAndComplete	Source/D2Game/Quests/A2Q6	sourcemap	69	68	0	0.730	OUR-1		149	20
+0059c860	0059c912	D2Game::Quests::QUESTS::A2Q6::Q14_CheckDurielLairAndComplete	Source/D2Game/Quests/A2Q6	sourcemap	69	69	0	0.986	MATCH	1 refs unverified	178	0
 0059c920	0059c997	D2Game::Quests::QUESTS::A2Q6::Q14_SetDurielCompleteOnPartyMember	Source/D2Game/Quests/A2Q6	sourcemap	48	48	0	1.000	MATCH		119	0
 0059c9a0	0059c9e8	D2Game::Quests::QUESTS::A2Q6::Q14_PropagateRewardToParty	Source/D2Game/Quests/A2Q6	sourcemap	27	27	0	1.000	MATCH		72	0
 0059c9f0	0059ca50	D2Game::Quests::QUESTS::A2Q6::Q14_SetCannotComplete	Source/D2Game/Quests/A2Q6	sourcemap	38	38	0	1.000	MATCH		96	0
@@ -9825,7 +9825,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0059e060	0059e0ac	D2Game::Quests::QUESTS::A2Q7::Q14_SetTyraelState	Source/D2Game/Quests/A2Q7	sourcemap	28	28	0	1.000	MATCH		76	0
 0059e0b0	0059e0d5	D2Game::Quests::QUESTS::A2Q7::Q15_Callback02_NpcDeactivate	Source/D2Game/Quests/A2Q7	sourcemap	11	11	0	1.000	MATCH		37	0
 0059e0e0	0059e136	D2Game::Quests::QUESTS::A2Q7::Q15_Callback11_ScrollMessage	Source/D2Game/Quests/A2Q7	sourcemap	34	34	0	1.000	MATCH		86	0
-0059e140	0059e297	D2Game::Quests::QUESTS::A2Q7::Q15_Callback00_NpcActivate	Source/D2Game/Quests/A2Q7	sourcemap	130	130	181	0.869	INSN_COUNT_MATCH	10 refs differ	289	26
+0059e140	0059e297	D2Game::Quests::QUESTS::A2Q7::Q15_Callback00_NpcActivate	Source/D2Game/Quests/A2Q7	sourcemap	130	130	0	1.000	MATCH		343	0
 0059e2a0	0059e2a1	D2Game::Quests::QUESTS::A2Q7::Q15_Callback08_MonsterKilled	Source/D2Game/Quests/A2Q7	sourcemap	1	1	0	1.000	MATCH		1	0
 0059e2b0	0059e2b5	D2Game::Quests::QUESTS::A2Q7::Q15_StatusFilter	Source/D2Game/Quests/A2Q7	sourcemap	2	2	0	1.000	MATCH		5	0
 0059e2c0	0059e327	D2Game::Quests::QUESTS::A2Q7::Q15_ActiveFilter	Source/D2Game/Quests/A2Q7	sourcemap	43	43	0	1.000	MATCH		103	0
@@ -9902,7 +9902,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005a1230	005a127c	D2Game::Monsters::Umod::MONUMOD_ApplyPossessed	Source/D2Game/Monster/Monsters	sourcemap	34	34	0	1.000	MATCH		76	0
 005a1280	005a1325	D2Game::Monsters::Umod::MONUMOD_ApplyBerserk	Source/D2Game/Monster/Monsters	sourcemap	63	63	0	1.000	MATCH		165	0
 005a1330	005a1362	D2Game::Monsters::Umod::MONUMOD_SetEventTimer	Source/D2Game/Monster/Monsters	sourcemap	20	20	0	1.000	MATCH		50	0
-005a1370	005a15f2	D2Game::Monsters::Umod::MagicResist	Source/D2Game/Monster/Monsters	sourcemap	261	253	0	0.868	OUR-8		544	72
+005a1370	005a15f2	D2Game::Monsters::Umod::MagicResist	Source/D2Game/Monster/Monsters	sourcemap	261	261	0	1.000	MATCH		642	0
 005a1600	005a1648	D2Game::Monsters::Umod::TeleHeal	Source/D2Game/Monster/Monsters	sourcemap	27	27	0	1.000	MATCH		72	0
 005a1650	005a17d5	D2Game::Monsters::Umod::AuraEnchanted	Source/D2Game/Monster/Monsters	sourcemap	125	125	0	0.984	MATCH	13 refs unverified	389	0
 005a17e0	005a190c	D2Game::Monsters::Umod::ExtraStrong	Source/D2Game/Monster/Monsters	sourcemap	106	106	0	1.000	MATCH	2 refs unverified	300	0
@@ -9934,7 +9934,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005a3040	005a30a4	D2Game::Monsters::UMOD_SetRandomElementalDamage	Source/D2Game/Monster/Monsters	sourcemap	40	40	0	0.950	MATCH	3 refs unverified	100	0
 005a30b0	005a30d1	D2Game::Monsters::UMOD_SetRandomElementalForMissile	Source/D2Game/Monster/Monsters	sourcemap	15	15	0	1.000	MATCH		33	0
 005a30e0	005a3242	D2Game::Monsters::MONSTER_StealPotionFromBelt	Source/D2Game/Monster/Monsters	sourcemap	129	129	0	0.992	MATCH	1 refs unverified	354	0
-005a3250	005a348d	D2Game::Monsters::MONSTER_DispatchSpecialDeath	Source/D2Game/Monster/Monsters	sourcemap	55	50	0	0.571	OUR-5	473 table entries differ	119	45
+005a3250	005a348d	D2Game::Monsters::MONSTER_DispatchSpecialDeath	Source/D2Game/Monster/Monsters	sourcemap	55	55	0	1.000	MATCH		201	0
 005a3490	005a360a	D2Game::Monsters::MONSTER_QueenPoisonCloudDeath	Source/D2Game/Monster/Monsters	sourcemap	136	136	0	0.993	MATCH	1 refs unverified	375	0
 005a3610	005a37cb	D2Game::Monsters::MONSTER_MissileSplitOnHit	Source/D2Game/Monster/Monsters	sourcemap	151	151	0	1.000	MATCH	2 refs unverified	443	0
 005a37d0	005a37fc	D2Game::Monsters::MONSTER_LightningEnchantedModeChange	Source/D2Game/Monster/Monsters	sourcemap	17	17	0	1.000	MATCH		44	0
@@ -9972,7 +9972,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005a54f0	005a555d	D2Game::Monsters::MONSTER_SetSandLeaperHitResultFlag	Source/D2Game/Monster/Monsters	sourcemap	40	40	0	1.000	MATCH	1 refs unverified	109	0
 005a5560	005a5648	D2Game::Monsters::ApplyDamageCritical	Source/D2Game/Monster/Monsters	sourcemap	78	78	0	1.000	MATCH	1 refs unverified	232	0
 005a5650	005a568e	D2Game::Monsters::MONSTER_GetHpPercent128	Source/D2Game/Monster/Monsters	sourcemap	33	33	0	1.000	MATCH		62	0
-005a5690	005a574c	D2Game::PLAYER::PlayerScreen::SendPlayerEvent	Source/D2Game/Player/PlayerScreen	sourcemap	46	46	41	0.935	INSN_COUNT_MATCH	1 refs unverified	133	3
+005a5690	005a574c	D2Game::PLAYER::PlayerScreen::SendPlayerEvent	Source/D2Game/Player/PlayerScreen	sourcemap	46	46	0	1.000	MATCH	1 refs unverified	142	0
 005a5750	005a57a2	D2Game::PLAYER::PlayerScreen::SendPlayerInfo	Source/D2Game/Player/PlayerScreen	sourcemap	33	33	0	1.000	MATCH		82	0
 005a57b0	005a583d	D2Game::PLAYER::PlayerScreen::PARTYSCREEN_SetCorpseLootPermission	Source/D2Game/Player/PlayerScreen	sourcemap	57	57	0	1.000	MATCH		141	0
 005a5840	005a5895	D2Game::PLAYER::PlayerScreen::PARTYSCREEN_UpdateMuteRelation	Source/D2Game/Player/PlayerScreen	sourcemap	38	38	0	1.000	MATCH		85	0
@@ -10012,7 +10012,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005a68e0	005a6912	D2Game::Monster::MonsterMode::SetAiState	Source/D2Game/Monster/MonsterMode	sourcemap	20	20	0	1.000	MATCH		50	0
 005a6920	005a6b0d	D2Game::Monster::MonsterMode::RegenAndPsnDecreaser	Source/D2Game/Monster/MonsterMode	sourcemap	187	187	0	1.000	MATCH		493	0
 005a6b10	005a6b6c	D2Game::Monster::MonsterMode::MONSTER_HasAnimModeSequence	Source/D2Game/Monster/MonsterMode	sourcemap	31	31	0	1.000	MATCH	3 refs unverified	92	0
-005a6b70	005a6d4f	D2Game::Monster::MonsterMode::MISSILE_SpawnFromMaggot	Source/D2Game/Monster/MonsterMode	sourcemap	167	170	0	0.718	OUR+3		360	106
+005a6b70	005a6d4f	D2Game::Monster::MonsterMode::MISSILE_SpawnFromMaggot	Source/D2Game/Monster/MonsterMode	sourcemap	167	167	0	1.000	MATCH	2 refs unverified	479	0
 005a6d50	005a6dd6	D2Game::Monster::MonsterMode::MONSTER_FireSpecialMissile	Source/D2Game/Monster/MonsterMode	sourcemap	63	63	0	1.000	MATCH		134	0
 005a6de0	005a6def	D2Game::Monster::MonsterMode::MONMODE_RemoveModeChangeTimer	Source/D2Game/Monster/MonsterMode	sourcemap	5	5	0	1.000	MATCH		15	0
 005a6df0	005a6ea8	D2Game::Monster::MonsterMode::MONSTERMODE_ApplyDeathAreaDamage	Source/D2Game/Monster/MonsterMode	sourcemap	69	69	0	1.000	MATCH		184	0
@@ -10300,7 +10300,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005b5620	005b5621	D2Game::Quests::QUESTS::A4Q2::Objects_InitFn56_Seal	Source/D2Game/Quests/A4Q2	sourcemap	1	1	0	1.000	MATCH		1	0
 005b5630	005b5730	D2Game::Quests::QUESTS::A4Q2::OBJOP_A4Q2_DiabloSealActivateKillChaos	Source/D2Game/Quests/A4Q2	sourcemap	79	79	0	1.000	MATCH		236	0
 005b5730	005b5748	D2Game::Quests::QUESTS::A4Q2::Q27_IsDiabloSpawned	Source/D2Game/Quests/A4Q2	sourcemap	9	9	0	1.000	MATCH		24	0
-005b5750	005b5806	D2Game::Quests::QUESTS::A4Q3::Q27_SpawnSealBoss	Source/D2Game/Quests/A4Q2	sourcemap	66	66	20	0.894	INSN_COUNT_MATCH	3 refs unverified	159	12
+005b5750	005b5806	D2Game::Quests::QUESTS::A4Q3::Q27_SpawnSealBoss	Source/D2Game/Quests/A4Q2	sourcemap	66	66	0	1.000	MATCH	3 refs unverified	182	0
 005b5810	005b5836	D2Game::Quests::QUESTS::A4Q3::Q27_IsClassicGameCompleted	Source/D2Game/Quests/A4Q2	sourcemap	13	13	0	1.000	MATCH		38	0
 005b5840	005b587c	D2Game::Quests::QUESTS::A4Q3::Objects_InitFn78_LastLastPortal	Source/D2Game/Quests/A4Q2	sourcemap	24	24	0	1.000	MATCH		60	0
 005b5880	005b59b2	D2Game::Quests::QUESTS::A4Q2::OBJOP_A4Q2_PandemoniumFortressGate	Source/D2Game/Quests/A4Q2	sourcemap	113	113	0	1.000	MATCH		306	0
@@ -10462,7 +10462,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005bb770	005bb7a6	D2Game::Quests::QUESTS::A3Q5::Q22_PartyMember_PlayCompleteSound	Source/D2Game/Quests/A3Q5	sourcemap	22	22	0	1.000	MATCH		54	0
 005bb7b0	005bb84e	D2Game::Quests::QUESTS::A3Q5::Q22_PlayerCheckKhalimsWillItems	Source/D2Game/Quests/A3Q5	sourcemap	58	58	0	1.000	MATCH		158	0
 005bb850	005bb976	D2Game::Quests::QUESTS::A3Q5::Q22_PlayerCompleteKhalimsWill	Source/D2Game/Quests/A3Q5	sourcemap	103	103	0	1.000	MATCH		294	0
-005bb980	005bbb6c	D2Game::Quests::QUESTS::A3Q5::OBJOP_A3Q5_SmashCompellingOrb	Source/D2Game/Quests/A3Q5	sourcemap	168	171	0	0.879	OUR+3		448	39
+005bb980	005bbb6c	D2Game::Quests::QUESTS::A3Q5::OBJOP_A3Q5_SmashCompellingOrb	Source/D2Game/Quests/A3Q5	sourcemap	168	168	0	0.994	MATCH	1 refs unverified	492	0
 005bbb70	005bbb95	D2Game::Quests::QUESTS::A3Q5::Objects_InitFn53_MephistoDoor	Source/D2Game/Quests/A3Q5	sourcemap	14	14	0	1.000	MATCH		37	0
 005bbba0	005bbc00	D2Game::Quests::QUESTS::A3Q5::Objects_InitFn60_CompellingOrb	Source/D2Game/Quests/A3Q5	sourcemap	34	34	0	1.000	MATCH		96	0
 005bbc00	005bbe15	D2Game::Quests::QUESTS::A3Q5::Q22_Callback08_MonsterKilled	Source/D2Game/Quests/A3Q5	sourcemap	169	169	0	1.000	MATCH		533	0
@@ -10485,7 +10485,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005bc7c0	005bc808	D2Game::Quests::QUESTS::A3Q6::Q23_PropagateCompletionToParty	Source/D2Game/Quests/A3Q6	sourcemap	27	27	0	1.000	MATCH		72	0
 005bc810	005bc861	D2Game::Quests::QUESTS::A3Q6::Q23_PartyMember_SetCannotComplete	Source/D2Game/Quests/A3Q6	sourcemap	32	32	0	1.000	MATCH		81	0
 005bc870	005bc8a6	D2Game::Quests::QUESTS::A3Q6::Q23_PartyMember_PlayCompleteSound	Source/D2Game/Quests/A3Q6	sourcemap	22	22	0	1.000	MATCH		54	0
-005bc8b0	005bcabc	D2Game::Quests::QUESTS::A3Q6::Q23_Callback08_MonsterKilled	Source/D2Game/Quests/A3Q6	sourcemap	169	169	56	0.905	INSN_COUNT_MATCH	2 refs differ	461	25
+005bc8b0	005bcabc	D2Game::Quests::QUESTS::A3Q6::Q23_Callback08_MonsterKilled	Source/D2Game/Quests/A3Q6	sourcemap	169	169	0	1.000	MATCH		524	0
 005bcac0	005bcb8f	D2Game::Quests::QUESTS::A3Q6::Q23_TimerCallback_MephistoApproach	Source/D2Game/Quests/A3Q6	sourcemap	83	83	0	1.000	MATCH		207	0
 005bcb90	005bcbed	D2Game::Quests::QUESTS::A3Q6::Objects_InitFn45_MephistoBridge	Source/D2Game/Quests/A3Q6	sourcemap	36	36	0	1.000	MATCH		93	0
 005bcbf0	005bcc5c	D2Game::Quests::QUESTS::A3Q6::Objects_InitFn44_HellGatePortal	Source/D2Game/Quests/A3Q6	sourcemap	46	46	0	1.000	MATCH		108	0
@@ -10521,7 +10521,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005be290	005be3e6	D2Game::SKILLS::SkillItem::SKILLITEM_TownPortalScrollSpell	Source/D2Game/Skills/SkillItem	sourcemap	128	128	0	1.000	MATCH		342	0
 005be3f0	005be7a5	D2Game::SKILLS::SkillItem::ITEM_ApplyConsumableEffects	Source/D2Game/Skills/SkillItem	sourcemap	302	302	0	0.997	MATCH	4 refs unverified	854	0
 005be7b0	005beab2	D2Game::SKILLS::SkillItem::ITEM_ApplyConsumableEffectsSimple	Source/D2Game/Skills/SkillItem	sourcemap	273	273	0	0.996	MATCH	4 refs unverified	767	0
-005beac0	005bed9c	D2Game::SKILLS::SkillItem::ITEM_ApplyPercentRestoration	Source/D2Game/Skills/SkillItem	sourcemap	259	261	0	0.573	OUR+2		397	267
+005beac0	005bed9c	D2Game::SKILLS::SkillItem::ITEM_ApplyPercentRestoration	Source/D2Game/Skills/SkillItem	sourcemap	259	259	0	0.996	MATCH	3 refs unverified	729	0
 005beda0	005bef8d	D2Game::SKILLS::SkillItem::ITEM_ApplyTimedBuffStats	Source/D2Game/Skills/SkillItem	sourcemap	182	182	0	0.995	MATCH	3 refs unverified	493	0
 005bef90	005bf058	D2Game::SKILLS::SkillItem::ITEM_RefreshBuffStates	Source/D2Game/Skills/SkillItem	sourcemap	82	82	0	1.000	MATCH	1 refs unverified	200	0
 005bf060	005bf0b1	D2Game::SKILLS::SkillItem::SKILLITEM_pSpell08_AddItemValueToStat	Source/D2Game/Skills/SkillItem	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	81	0
@@ -10553,7 +10553,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005c0670	005c0761	D2Game::SKILLS::SkillItem::ITEMEVENT_CastOnDeath	Source/D2Game/Skills/SkillItem	sourcemap	95	95	0	1.000	MATCH	2 refs unverified	241	0
 005c0770	005c079c	D2Game::SKILLS::SkillItem::ITEMEVENT_SetRestInPeace	Source/D2Game/Skills/SkillItem	sourcemap	17	17	0	1.000	MATCH		44	0
 005c07a0	005c09d4	D2Game::SKILLS::SkillItem::SKILLITEM_ReanimateMonsterCallback	Source/D2Game/Skills/SkillItem	sourcemap	209	209	0	1.000	MATCH	1 refs unverified	564	0
-005c09e0	005c0a87	D2Game::SKILLS::SkillItem::ITEMEVENT_ReviveMonster	Source/D2Game/Skills/SkillItem	sourcemap	74	74	22	0.959	INSN_COUNT_MATCH	2 refs differ	160	4
+005c09e0	005c0a87	D2Game::SKILLS::SkillItem::ITEMEVENT_ReviveMonster	Source/D2Game/Skills/SkillItem	sourcemap	74	74	0	1.000	MATCH		167	0
 005c0a90	005c0acd	D2Game::UNIT::SUnitEvent::UNITEVENT_FreeAllEvents	Source/D2Game/Unit/SUnitEvent	sourcemap	24	24	0	1.000	MATCH		61	0
 005c0ad0	005c0b4b	D2Game::UNIT::SUnitEvent::SUNITEVENT_Alloc	Source/D2Game/Unit/SUnitEvent	sourcemap	44	44	0	1.000	MATCH		123	0
 005c0b50	005c0bd8	D2Game::UNIT::SUnitEvent::SUNITEVENT_RemoveEventsByQueueAndOwner	Source/D2Game/Unit/SUnitEvent	sourcemap	54	54	0	1.000	MATCH		136	0
@@ -10565,9 +10565,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005c0d70	005c0f89	D2Game::SKILLS::Items::ITEMMOD_RollStaffModSkills	Source/D2Game/Skills/Items	sourcemap	192	192	0	1.000	MATCH		537	0
 005c0f90	005c1252	D2Game::SKILLS::Items::STAFFMOD_RollStaffModSkills	Source/D2Game/Skills/Items	sourcemap	246	246	0	1.000	MATCH	1 refs unverified	706	0
 005c1260	005c12e3	D2Game::SKILLS::Items::StaffMod	Source/D2Game/Skills/Items	sourcemap	66	66	0	1.000	MATCH		131	0
-005c12f0	005c14fd	D2Game::SKILLS::Items::ITEMMOD_RollMagicAffixLegacy	Source/D2Game/Skills/Items	sourcemap	187	187	107	0.866	INSN_COUNT_MATCH	2 refs differ	455	50
+005c12f0	005c14fd	D2Game::SKILLS::Items::ITEMMOD_RollMagicAffixLegacy	Source/D2Game/Skills/Items	sourcemap	187	187	0	1.000	MATCH		525	0
 005c1500	005c1552	D2Game::SKILLS::Items::HasSufixOrPrefix	Source/D2Game/Skills/Items	sourcemap	35	35	0	1.000	MATCH		82	0
-005c1560	005c18d3	D2Game::SKILLS::Items::ITEMMOD_RollMagicAffix	Source/D2Game/Skills/Items	sourcemap	306	308	0	0.762	OUR+2		720	140
+005c1560	005c18d3	D2Game::SKILLS::Items::ITEMMOD_RollMagicAffix	Source/D2Game/Skills/Items	sourcemap	306	306	0	1.000	MATCH		883	0
 005c18e0	005c1931	D2Game::SKILLS::Items::ITEMMOD_RollMagicAffixVersioned	Source/D2Game/Skills/Items	sourcemap	41	41	0	1.000	MATCH		81	0
 005c1940	005c1993	D2Game::SKILLS::Items::ITEMMOD_RollMagicAffixVersionedEx	Source/D2Game/Skills/Items	sourcemap	42	42	0	1.000	MATCH		83	0
 005c19a0	005c1aae	D2Game::SKILLS::Items::ITEMMOD_GetMaxAffixGroupClassic	Source/D2Game/Skills/Items	sourcemap	107	107	0	1.000	MATCH		270	0
@@ -10694,7 +10694,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005c9b50	005c9c01	D2Game::SKILLS::SkillSor::Skills_SrvDoFunc_022_Nova_FrostNova	Source/D2Game/Skills/SkillSor	sourcemap	68	68	0	1.000	MATCH	2 refs unverified	177	0
 005c9c10	005c9d8e	D2Game::SKILLS::SkillSor::Skills_SrvDoFunc_023_Blaze_EnergyShield	Source/D2Game/Skills/SkillSor	sourcemap	133	133	0	1.000	MATCH	1 refs unverified	382	0
 005c9d90	005c9e94	D2Game::SKILLS::SkillSor::BlazePath	Source/D2Game/Skills/SkillSor	sourcemap	87	87	0	1.000	MATCH	1 refs unverified	260	0
-005c9ea0	005ca02e	D2Game::SKILLS::SkillSor::Skills_SrvDoFunc_024_FireWall	Source/D2Game/Skills/SkillSor	sourcemap	141	142	0	0.714	OUR+1		318	38
+005c9ea0	005ca02e	D2Game::SKILLS::SkillSor::Skills_SrvDoFunc_024_FireWall	Source/D2Game/Skills/SkillSor	sourcemap	141	141	0	1.000	MATCH	2 refs unverified	398	0
 005ca030	005ca1ae	D2Game::SKILLS::SkillSor::Skills_SrvDoFunc_025_Enchant	Source/D2Game/Skills/SkillSor	sourcemap	138	138	0	1.000	MATCH	2 refs unverified	379	0
 005ca1b0	005ca256	D2Game::SKILLS::SkillSor::Skills_SrvDoFunc_026_ChainLighting	Source/D2Game/Skills/SkillSor	sourcemap	65	65	0	1.000	MATCH	1 refs unverified	166	0
 005ca260	005ca356	D2Game::SKILLS::SkillSor::Skills_SrvDoFunc_151_FireDirectionalMissile	Source/D2Game/Skills/SkillSor	sourcemap	88	88	0	1.000	MATCH	1 refs unverified	246	0
@@ -10783,14 +10783,14 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005d0180	005d019b	D2Game::SKILLS::SkillPal::SKILPAL_SrvStFn36_HolyShield	Source/D2Game/Skills/SkillPal	sourcemap	11	11	0	1.000	MATCH		27	0
 005d01a0	005d02a3	D2Game::SKILLS::SkillPal::SKILLPAL_OnConversionExpire	Source/D2Game/Skills/SkillPal	sourcemap	101	101	0	1.000	MATCH		256	0
 005d02b0	005d034a	D2Game::SKILLS::SkillPal::SKILLPAL_CanConvertTarget	Source/D2Game/Skills/SkillPal	sourcemap	58	58	0	1.000	MATCH	1 refs unverified	154	0
-005d0350	005d0664	D2Game::SKILLS::SkillPal::Skills_SrvDoFunc_079_Conversion	Source/D2Game/Skills/SkillPal	sourcemap	295	295	715	0.803	INSN_COUNT_MATCH	55 refs differ; 2 refs unverified	644	55
+005d0350	005d0664	D2Game::SKILLS::SkillPal::Skills_SrvDoFunc_079_Conversion	Source/D2Game/Skills/SkillPal	sourcemap	295	295	0	1.000	MATCH	2 refs unverified	788	0
 005d0670	005d0765	D2Game::SKILLS::SkillPal::Skills_SrvDoFunc_080_FistOfTheHeavens	Source/D2Game/Skills/SkillPal	sourcemap	91	91	0	1.000	MATCH	2 refs unverified	245	0
 005d0770	005d07bc	D2Game::SKILLS::SkillPal::SKILLPAL_OnFreezeExpire	Source/D2Game/Skills/SkillPal	sourcemap	31	31	0	1.000	MATCH		76	0
 005d07c0	005d0920	D2Game::SKILLS::SkillPal::SKILL_HitTargetApplyDamageAndShatter	Source/D2Game/Skills/SkillPal	sourcemap	131	131	0	1.000	MATCH	1 refs unverified	352	0
 005d0920	005d0c33	D2Game::SKILLS::SkillPal::Skills_SrvDoFunc_081_HolyFreeze	Source/D2Game/Skills/SkillPal	sourcemap	245	245	0	1.000	MATCH	2 refs unverified	787	0
 005d0c40	005d0d6a	D2Game::SKILLS::SkillPal::SKILLPAL_ApplyRedemptionEffect	Source/D2Game/Skills/SkillPal	sourcemap	108	108	0	1.000	MATCH	1 refs unverified	298	0
 005d0d70	005d0e90	D2Game::SKILLS::SkillPal::SKILLPAL_AuraCallback_Redemption	Source/D2Game/Skills/SkillPal	sourcemap	114	114	0	1.000	MATCH	1 refs unverified	288	0
-005d0e90	005d1079	D2Game::SKILLS::SkillPal::Skills_SrvDoFunc_082_Redemption	Source/D2Game/Skills/SkillPal	sourcemap	171	171	32	0.860	INSN_COUNT_MATCH	1 refs unverified	440	37
+005d0e90	005d1079	D2Game::SKILLS::SkillPal::Skills_SrvDoFunc_082_Redemption	Source/D2Game/Skills/SkillPal	sourcemap	171	171	0	1.000	MATCH	1 refs unverified	486	0
 005d1080	005d10bd	D2Game::SKILLS::SkillEMonst::SKILLEMONST_GetThornsPercent	Source/D2Game/Skills/SkillEMonst	sourcemap	29	29	0	1.000	MATCH		61	0
 005d10c0	005d1161	D2Game::SKILLS::SkillEMonst::SKILLEMONST_ApplyReflectedDamage	Source/D2Game/Skills/SkillEMonst	sourcemap	66	66	0	1.000	MATCH		161	0
 005d1170	005d127d	D2Game::SKILLS::SkillEMonst::Skills_SrvDoFunc_125_CatapultFireBomb	Source/D2Game/Skills/SkillEMonst	sourcemap	97	97	0	1.000	MATCH	2 refs unverified	269	0
