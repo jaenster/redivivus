@@ -38,8 +38,8 @@ void LogSetEmpty() {
 
 // Appends `text`; LF becomes CR LF, a CR of its own is dropped. 1.00 INSTALL: 00419400
 void LogAppend(LPCSTR text) {
-    int storm_valid = 1;
-    storm_valid &= (text != 0);
+    int storm_valid = -1;
+    storm_valid &= text ? -1 : 0;
     if (!storm_valid) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return;

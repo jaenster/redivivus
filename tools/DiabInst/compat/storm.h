@@ -112,7 +112,9 @@ BOOL STORMAPI SEvtDestroy();
 BOOL STORMAPI SRgnDestroy();
 
 // Storm's argument checks as the release build expands them: every check is evaluated, and if any
-// fails the function sets ERROR_INVALID_PARAMETER and returns 0.
-#define VALIDATEBEGIN { int storm_valid = 1;
-#define VALIDATE(x)   storm_valid &= ((x) != 0);
+// fails the function sets ERROR_INVALID_PARAMETER and returns 0. The flag starts as all ones and each
+// check ands in an all-ones or zero mask: the installer's one unoptimised function (GetDriveFreeKBEx,
+// 1.00 INSTALL: 004168a0) stores 0xFFFFFFFF and ands in neg/sbb masks.
+#define VALIDATEBEGIN { int storm_valid = -1;
+#define VALIDATE(x)   storm_valid &= (x) ? -1 : 0;
 #define VALIDATEEND   if (!storm_valid) { SErrSetLastError(ERROR_INVALID_PARAMETER); return 0; } }
