@@ -9,6 +9,7 @@ namespace D2Multi::ComCallback { constexpr auto d2lua_ov_COMCALLBACK_HandleBanne
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_Unreferenced_00446ca0 = &Unreferenced_00446ca0; static int d2lua_ovid_Unreferenced_00446ca0 = -1; }
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_COMCALLBACK_GetCurrentChannelName = &COMCALLBACK_GetCurrentChannelName; static int d2lua_ovid_COMCALLBACK_GetCurrentChannelName = -1; }
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_COMCALLBACK_ReturnTrue = &COMCALLBACK_ReturnTrue; static int d2lua_ovid_COMCALLBACK_ReturnTrue = -1; }
+namespace D2Multi::ComCallback { constexpr auto d2lua_ov_COMCALLBACK_GetUserSortRank = &COMCALLBACK_GetUserSortRank; static int d2lua_ovid_COMCALLBACK_GetUserSortRank = -1; }
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_COMCALLBACK_CreateChannelUser = &COMCALLBACK_CreateChannelUser; static int d2lua_ovid_COMCALLBACK_CreateChannelUser = -1; }
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_COMCALLBACK_FormatChannelUserData = &COMCALLBACK_FormatChannelUserData; static int d2lua_ovid_COMCALLBACK_FormatChannelUserData = -1; }
 namespace D2Multi::ComCallback { constexpr auto d2lua_ov_COMCALLBACK_AddOrUpdateChannelUser = &COMCALLBACK_AddOrUpdateChannelUser; static int d2lua_ovid_COMCALLBACK_AddOrUpdateChannelUser = -1; }
@@ -62,6 +63,7 @@ D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_HandleBannerAdFile", ::D2Multi::
 D2LUA_OV_CHECK("D2Multi.ComCallback.Unreferenced_00446ca0", ::D2Multi::ComCallback::d2lua_ov_Unreferenced_00446ca0, "n");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_GetCurrentChannelName", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_GetCurrentChannelName, "p");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_ReturnTrue", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_ReturnTrue, "nnnpp");
+D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_GetUserSortRank", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_GetUserSortRank, "np");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_CreateChannelUser", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_CreateChannelUser, "npnp");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_FormatChannelUserData", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_FormatChannelUserData, "vp");
 D2LUA_OV_CHECK("D2Multi.ComCallback.COMCALLBACK_AddOrUpdateChannelUser", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_AddOrUpdateChannelUser, "vpp");
@@ -116,6 +118,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Multi::ComCallback::d2lua_ovid_Unreferenced_00446ca0, "D2Multi.ComCallback.Unreferenced_00446ca0", ::D2Multi::ComCallback::d2lua_ov_Unreferenced_00446ca0, 4, "n", ""),
     D2LUA_OV(::D2Multi::ComCallback::d2lua_ovid_COMCALLBACK_GetCurrentChannelName, "D2Multi.ComCallback.COMCALLBACK_GetCurrentChannelName", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_GetCurrentChannelName, 4, "p", "char"),
     D2LUA_OV(::D2Multi::ComCallback::d2lua_ovid_COMCALLBACK_ReturnTrue, "D2Multi.ComCallback.COMCALLBACK_ReturnTrue", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_ReturnTrue, 4, "nnnpp", "char|char"),
+    D2LUA_OV(::D2Multi::ComCallback::d2lua_ovid_COMCALLBACK_GetUserSortRank, "D2Multi.ComCallback.COMCALLBACK_GetUserSortRank", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_GetUserSortRank, 4, "np", "D2ChannelUserStrc"),
     D2LUA_OV(::D2Multi::ComCallback::d2lua_ovid_COMCALLBACK_CreateChannelUser, "D2Multi.ComCallback.COMCALLBACK_CreateChannelUser", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_CreateChannelUser, 4, "npnp", "uint8_t|D2ChannelUserStrc"),
     D2LUA_OV(::D2Multi::ComCallback::d2lua_ovid_COMCALLBACK_FormatChannelUserData, "D2Multi.ComCallback.COMCALLBACK_FormatChannelUserData", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_FormatChannelUserData, 4, "vp", "D2ChannelUserStrc"),
     D2LUA_OV(::D2Multi::ComCallback::d2lua_ovid_COMCALLBACK_AddOrUpdateChannelUser, "D2Multi.ComCallback.COMCALLBACK_AddOrUpdateChannelUser", ::D2Multi::ComCallback::d2lua_ov_COMCALLBACK_AddOrUpdateChannelUser, 4, "vpp", "char|uint8_t"),

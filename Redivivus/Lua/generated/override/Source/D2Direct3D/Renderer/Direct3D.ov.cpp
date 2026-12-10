@@ -128,6 +128,9 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_Initialize, "D2Direct3D.Renderer.Initialize", ::D2Direct3D::Renderer::d2lua_ov_Initialize, 4, "np", "HINSTANCE"),
     D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_RENDERER_D3D_ReleaseFontTextures, "D2Direct3D.Renderer.RENDERER_D3D_ReleaseFontTextures", ::D2Direct3D::Renderer::d2lua_ov_RENDERER_D3D_ReleaseFontTextures, 4, "v", ""),
     D2LUA_OV(::D2Direct3D::Renderer::d2lua_ovid_DrawLight, "D2Direct3D.Renderer.DrawLight", ::D2Direct3D::Renderer::d2lua_ov_DrawLight, 4, "vppnn", "DWORD|DWORD"),
+#if defined(_WIN32)
+    D2LUA_OV_REFUSED("D2Direct3D.ATL.CRegKey.Constructor", nullptr, 4, "vp", 9),
+#endif
     D2LUA_OV_REFUSED(nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Direct3D_Renderer_Direct3D = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

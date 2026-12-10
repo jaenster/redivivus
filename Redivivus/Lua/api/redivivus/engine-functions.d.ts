@@ -8055,10 +8055,18 @@ export interface NS_D2DDraw_ddSprite<T extends Tier> {
     readonly "RENDERER_DDRAW_SetHorizontalBounds": EngineFunction<(this: void, bWidescreen: number) => void>;
 }
 export interface NS_D2Direct3D<T extends Tier> {
+    readonly "ATL": NS_D2Direct3D_ATL<T>;
     readonly "Renderer": NS_D2Direct3D_Renderer<T>;
     readonly "d3dFloorCache": NS_D2Direct3D_d3dFloorCache<T>;
     readonly "d3dSubtileCache": NS_D2Direct3D_d3dSubtileCache<T>;
     readonly "d3dTextureCache": NS_D2Direct3D_d3dTextureCache<T>;
+}
+export interface NS_D2Direct3D_ATL<T extends Tier> {
+    readonly "CRegKey": NS_D2Direct3D_ATL_CRegKey<T>;
+}
+export interface NS_D2Direct3D_ATL_CRegKey<T extends Tier> {
+    /** Cannot be overridden: it is a constructor or destructor: the compiler emits several copies of one (complete, base, deleting) and inlines them, so no one entry catches every call. */
+    readonly "Constructor": RefusedFunction;
 }
 export interface NS_D2Direct3D_Renderer<T extends Tier> {
     readonly "ActivateWindow": EngineFunction<(this: void) => number>;
@@ -13722,6 +13730,7 @@ export interface NS_D2Multi_ComCallback<T extends Tier> {
     readonly "COMCALLBACK_FormatWhisperReply": EngineFunction<(this: void, pbReplyText: P<T, "uint8_t"> | undefined, pbSenderName: P<T, "uint8_t"> | undefined, szReplyArg: P<T, "char"> | undefined) => void>;
     readonly "COMCALLBACK_FormatWhisperTo": EngineFunction<(this: void, wszText: P<T, "uint16_t"> | undefined, szTargetName: number) => void>;
     readonly "COMCALLBACK_GetCurrentChannelName": EngineFunction<(this: void) => P<T, "char"> | undefined>;
+    readonly "COMCALLBACK_GetUserSortRank": EngineFunction<(this: void, pUser: P<T, "D2ChannelUserStrc"> | undefined) => number>;
     readonly "COMCALLBACK_HandleBannerAdFile": EngineFunction<(this: void, pBannerAdData: P<T, "D2BnBannerAdMsgStrc"> | undefined) => number>;
     readonly "COMCALLBACK_HandleChannelJoin": EngineFunction<(this: void, dwUnused: number, dwCbArg2: number, szUsername: P<T, "char"> | undefined, pbRawData: P<T, "uint8_t"> | undefined) => number>;
     readonly "COMCALLBACK_HandleChannelUserLeave": EngineFunction<(this: void, dwCbArg1: number, dwCbArg2: number, pUnused: P<T, "uint32_t"> | undefined, dwUnused: number) => number>;
