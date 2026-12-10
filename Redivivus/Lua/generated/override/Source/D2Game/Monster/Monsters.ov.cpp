@@ -136,7 +136,7 @@ D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetBossNo", ::D2Game::Monsters::d2lua_ov
 D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_CanApplyUniqueModifier", ::D2Game::Monsters::d2lua_ov_MONSTER_CanApplyUniqueModifier, "npnw");
 D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_SelectChampionMod", ::D2Game::Monsters::d2lua_ov_MONSTER_SelectChampionMod, "nwp");
 D2LUA_OV_CHECK("D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_MONUMOD_RollRandomModifier, "npwp");
-D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_MONSTER_RollAndAssignUMods, "vwpn");
+D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_MONSTER_RollAndAssignUMods, "vpwn");
 D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_TransferEnchantments", ::D2Game::Monsters::d2lua_ov_MONSTER_TransferEnchantments, "vwnw");
 D2LUA_OV_CHECK("D2Game.Monsters.SERVER_SpawnMonsterInternal", ::D2Game::Monsters::d2lua_ov_SERVER_SpawnMonsterInternal, "wnpppnnnn");
 D2LUA_OV_CHECK("D2Game.Monsters.MONSTER_GetMinion1MonstatId", ::D2Game::Monsters::d2lua_ov_MONSTER_GetMinion1MonstatId, "nw");
@@ -245,7 +245,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::Monsters::d2lua_ovid_MONSTER_CanApplyUniqueModifier, "D2Game.Monsters.MONSTER_CanApplyUniqueModifier", ::D2Game::Monsters::d2lua_ov_MONSTER_CanApplyUniqueModifier, 2, "npnw", "D2MonUModTxt|D2UnitStrc"),
     D2LUA_OV(::D2Game::Monsters::d2lua_ovid_MONSTER_SelectChampionMod, "D2Game.Monsters.MONSTER_SelectChampionMod", ::D2Game::Monsters::d2lua_ov_MONSTER_SelectChampionMod, 2, "nwp", "D2UnitStrc|SGAMEDATA"),
     D2LUA_OV(::D2Game::Monsters::d2lua_ovid_MONUMOD_RollRandomModifier, "D2Game.Monsters.MONUMOD_RollRandomModifier", ::D2Game::Monsters::d2lua_ov_MONUMOD_RollRandomModifier, 2, "npwp", "SGAMEDATA|D2UnitStrc|uint8_t"),
-    D2LUA_OV(::D2Game::Monsters::d2lua_ovid_MONSTER_RollAndAssignUMods, "D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_MONSTER_RollAndAssignUMods, 2, "vwpn", "D2UnitStrc|SGAMEDATA"),
+    D2LUA_OV(::D2Game::Monsters::d2lua_ovid_MONSTER_RollAndAssignUMods, "D2Game.Monsters.MONSTER_RollAndAssignUMods", ::D2Game::Monsters::d2lua_ov_MONSTER_RollAndAssignUMods, 2, "vpwn", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(::D2Game::Monsters::d2lua_ovid_MONSTER_TransferEnchantments, "D2Game.Monsters.MONSTER_TransferEnchantments", ::D2Game::Monsters::d2lua_ov_MONSTER_TransferEnchantments, 2, "vwnw", "D2UnitStrc|D2UnitStrc"),
     D2LUA_OV(::D2Game::Monsters::d2lua_ovid_SERVER_SpawnMonsterInternal, "D2Game.Monsters.SERVER_SpawnMonsterInternal", ::D2Game::Monsters::d2lua_ov_SERVER_SpawnMonsterInternal, 2, "wnpppnnnn", "D2UnitStrc|SGAMEDATA|D2RoomStrc|D2RoomCoordListStrc"),
     D2LUA_OV(::D2Game::Monsters::d2lua_ovid_MONSTER_GetMinion1MonstatId, "D2Game.Monsters.MONSTER_GetMinion1MonstatId", ::D2Game::Monsters::d2lua_ov_MONSTER_GetMinion1MonstatId, 2, "nw", "D2UnitStrc"),

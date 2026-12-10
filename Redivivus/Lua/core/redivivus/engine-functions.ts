@@ -9810,7 +9810,7 @@ export interface NS_D2Game_Monsters<T extends Tier> {
     readonly "MONSTER_PromoteToUnique": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => void>;
     readonly "MONSTER_QueenPoisonCloudDeath": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused1: number, dwUnused2: number) => void>;
     readonly "MONSTER_RecalculateCombatStats": EngineFunction<(this: void, pUnit: U<T> | undefined, eMode: number) => void>;
-    readonly "MONSTER_RollAndAssignUMods": EngineFunction<(this: void, pThis: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, bResult: number) => void>;
+    readonly "MONSTER_RollAndAssignUMods": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, bResult: number) => void>;
     readonly "MONSTER_ScaleMissileDamageByOwner": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, dwUnused1: number, dwUnused2: number) => void>;
     readonly "MONSTER_ScheduleDeathEvent": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, nEventId: number, bShouldTrigger: number) => void>;
     readonly "MONSTER_SelectChampionMod": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
