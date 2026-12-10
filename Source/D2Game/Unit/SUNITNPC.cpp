@@ -188,6 +188,38 @@ typedef void (__fastcall *pfnPetForEachCallback)(::SGAMEDATA * pGame, D2UnitStrc
 
 static uint32_t gnMonsterSpawnTotalCount = 0; D2_STATIC_GUARD(gnMonsterSpawnTotalCount, "gnMonsterSpawnTotalCount");
 
+// codegen-chosen: defined in this file (the original's SUNITNPC.CPP, line 0x60 assert) ahead of
+// SUNITNPC_InitNpcInventory: VC8 schedules that caller's stores by the callee body it has seen
+namespace D2Game::PLAYER::PlayerPets {
+
+// 1.14d mac: 0028529d
+int32_t __fastcall GetHirelingNamesAndSize(::SGAMEDATA * pGame, int32_t nNcpClassId, int * pNameFirst, int * pNameLast, int * pClassId) {
+    int32_t nCount;
+    D2HirelingTxt* pHirelingTxt = D2Common::DATATBLS::MonsterTbls::GetHirelingEntry(pGame->bExpansion, nNcpClassId, 0, nullptr);
+    if (!pHirelingTxt) {
+      *pNameFirst = 0;
+      *pNameLast = 0;
+      *pClassId = 0;
+      nCount = -1;
+    } else {
+      *pNameFirst = pHirelingTxt->nNameFirst;
+      *pNameLast = pHirelingTxt->nNameLast;
+      if (pClassId) {
+        *pClassId = pHirelingTxt->classId;
+      }
+
+      nCount = *pNameLast - *pNameFirst + 1;
+      if (nCount == -1) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x60);
+        exit(-1);
+      }
+    }
+
+    return nCount;
+}
+
+} // namespace D2Game::PLAYER::PlayerPets
+
 namespace D2Game::UNIT::SUNITNPC {
 
 // Server-side: allocates and initializes the NPC inventory/hireling-slot block (0x450 bytes) for a newly spawned NPC unit if not already initialized. Fills up to 10 hireling name slots drawn from GetHirelingNamesAndSize, seeding each slot via the NPC control RNG. Halts fatally if hireling name lookup fails.

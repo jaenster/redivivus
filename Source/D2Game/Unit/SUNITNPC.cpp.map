@@ -4,6 +4,53 @@
   "file": "Source/D2Game/Unit/SUNITNPC.cpp",
   "functions": [
     {
+      "name": "GetHirelingNamesAndSize",
+      "address": "00575ff0",
+      "lines": [
+        {
+          "line": 1,
+          "address": "00575ff0"
+        }
+      ],
+      "namespace": "D2Game::PLAYER::PlayerPets",
+      "calledFunctions": [
+        "GetHirelingNamesAndSize",
+        "GetHirelingEntry",
+        "GetInstructionPointer",
+        "ERROR_UnrecoverableInternalError_Halt",
+        "exit"
+      ],
+      "usedTypes": [
+        "D2HirelingTxt",
+        "SGAMEDATA",
+        "int32_t",
+        "uint32_t"
+      ],
+      "dh": "6151d6a5",
+      "paramStorage": [
+        [
+          "pGame",
+          "ECX:4"
+        ],
+        [
+          "nNcpClassId",
+          "EDX:4"
+        ],
+        [
+          "pNameFirst",
+          "Stack[0x4]:4"
+        ],
+        [
+          "pNameLast",
+          "Stack[0x8]:4"
+        ],
+        [
+          "pClassId",
+          "Stack[0xc]:4"
+        ]
+      ]
+    },
+    {
       "name": "SUNITNPC_InitNpcInventory",
       "address": "00576070",
       "lines": [
