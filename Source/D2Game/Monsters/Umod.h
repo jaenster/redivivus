@@ -34,15 +34,9 @@ void __fastcall MONUMOD_ApplyPossessed(struct D2UnitStrc * pUnit, int32_t nIndex
 void __fastcall MONUMOD_ApplyBerserk(struct D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique);
 void __fastcall MONUMOD_SetEventTimer(struct D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnused);
 // Monster unique-modifier handler that grants resistances. For a monster unit (when bUnknown is set), dispatched by nIndex (modifier id): index 0x1c doubles armorclass and adds 0x32 to damageresist; 8 ("Stone Skin") and 0x1b raise cold/fire/light resist (+0x28 / +0x14) but bail once two or more resists are already capped (>99); single-element mods 9/0x12/0x11/0x17 add +0x4b to fire/cold/light/poison resist, 0x19 adds +0x14 magicresist. Modifies the unit's resist stats in place via STATLIST_SetUnitStat.
-// codegen-chosen: under VC8 it returns int as the original does, which leaves the raised immunity count in EAX on one path and nothing on the others; elsewhere it stays void.
-#if defined(_MSC_VER) && _MSC_VER < 1800
-#define UMOD_MAGICRESIST_RESULT int
-#define UMOD_MAGICRESIST_RETURN(nValue) return nValue
-#else
-#define UMOD_MAGICRESIST_RESULT void
-#define UMOD_MAGICRESIST_RETURN(nValue) return
-#endif
-UMOD_MAGICRESIST_RESULT __fastcall MagicResist(struct D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown);
+// Returns the raised immunity count when the last light-resist raise reaches 100; under VC8 every other path
+// falls off the end as the original does, elsewhere they return 0. Callers ignore the result.
+int __fastcall MagicResist(struct D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown);
 void __fastcall TeleHeal(struct D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnique);
 // Applies the Aura Enchanted monster modifier to pUnit (must be UNIT_MONSTER with bUnknown!=0). Determines an aura tier index (0–8) by comparing the unit's level against eight global threshold globals, then picks a specific aura entry using the monster's name seed as an RNG. Computes skill level from the entry's formula. Special-cases nBossNo==0x25 (Diablo clone) forcing roll=5, and nClassId==0x2c0 (Infector of Souls) hardcoding Conviction at level 20. Sets the chosen aura skill and selects it on the right-hand slot.
 void __fastcall AuraEnchanted(struct D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown);

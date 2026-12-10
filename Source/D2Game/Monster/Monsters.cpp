@@ -1511,8 +1511,8 @@ void __fastcall MONUMOD_SetEventTimer(D2UnitStrc * pUnit, int32_t nIndex, BOOL b
 
 // Monster unique-modifier handler that grants resistances. For a monster unit (when bUnknown is set), dispatched by nIndex (modifier id): index 0x1c doubles armorclass and adds 0x32 to damageresist; 8 ("Stone Skin") and 0x1b raise cold/fire/light resist (+0x28 / +0x14) but bail once two or more resists are already capped (>99); single-element mods 9/0x12/0x11/0x17 add +0x4b to fire/cold/light/poison resist, 0x19 adds +0x14 magicresist. Modifies the unit's resist stats in place via STATLIST_SetUnitStat.
 // 1.14d mac: 001e558b
-UMOD_MAGICRESIST_RESULT __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
-    // codegen-chosen: the body nested under the type and immunity tests instead of early returns, since the VC8 form returns int.
+int __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nIndex, BOOL bUnknown) {
+    // codegen-chosen: the body nested under the type and immunity tests, and under VC8 no value on the paths that fall off the end, as the original.
     if (D2Common::Units::GetTypeInline(pUnit) == UNIT_MONSTER && bUnknown) {
       if (nIndex == 0x1c) {
         const int nDefense = 2 * D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_armorclass, 0);
@@ -1566,7 +1566,7 @@ UMOD_MAGICRESIST_RESULT __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nInde
               const int nNewLightRes = nLightRes + 40;
               D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
               if (nNewLightRes >= 100) {
-                UMOD_MAGICRESIST_RETURN(nImmunities + 1);
+                return nImmunities + 1;
               }
             }
           }
@@ -1600,7 +1600,7 @@ UMOD_MAGICRESIST_RESULT __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nInde
               const int nNewLightRes = nLightRes + 20;
               D2Common::Stats::StatsEx::STATLIST_SetUnitStat(pUnit, UNITSTAT_lightresist, nNewLightRes, 0);
               if (nNewLightRes >= 100) {
-                UMOD_MAGICRESIST_RETURN(nImmunities + 1);
+                return nImmunities + 1;
               }
             }
           }
@@ -1609,6 +1609,9 @@ UMOD_MAGICRESIST_RESULT __fastcall MagicResist(D2UnitStrc * pUnit, int32_t nInde
         }
       }
     }
+#if !(defined(_MSC_VER) && _MSC_VER < 1800)
+    return 0;
+#endif
 }
 
 // 1.14d mac: 001e6570
