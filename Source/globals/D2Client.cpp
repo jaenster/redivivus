@@ -624,7 +624,6 @@ namespace D2Client::Draw::LightMap {
 // =============================================================================
 
 uint32_t gbLightmapColorEnabled = 0x1; D2_GLOBAL_GUARD(gbLightmapColorEnabled, "D2Client::Draw::LightMap::gbLightmapColorEnabled");
-D2LightMapStrc * gpLightMap = 0; D2_GLOBAL_GUARD(gpLightMap, "D2Client::Draw::LightMap::gpLightMap");
 
 } // namespace D2Client::Draw::LightMap
 
