@@ -2750,7 +2750,7 @@ static int32_t __stdcall someStrCompare(char * szText1, char * szText2) {
     return (uint32_t)(nComparison > 0) * 2 - 1;
 }
 
-static BOOL CHATDLG_HandleNotifyCommand(char * szCommand, char * szInput) {
+static BOOL CHATDLG_HandleNotifyCommand(char * szInput, char * szCommand) {
     uint16_t* pwszZeroFill;
     char* pszMsgDst;
     uint16_t wszMessage[256];
@@ -5155,168 +5155,120 @@ namespace D2Multi::ChatDlg {
 
 // The Mac build inlines this into CHAT_SendOutOfGameMessage (1.14d mac: 002d269b).
 void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
-    bool bCmdResult;
-    ::IgnoreList* ppIgnoreListThis;
-    uint16_t* pwszMsg;
-    uint16_t nErrorStrId;
-    uint16_t* pwszFmtTemplate;
-    uint16_t wszOutputBuffer[520];
-    uint16_t wszFormatBuffer[520];
-    char szArgBuffer[260];
-    uint16_t wszNameWide[34];
-    char szChannelName[32];
-    char* szPattern;
     CHATDLG_AppendChatToHistory(szText);
-    uint32_t nHandled;
-    nHandled = OOGUTIL_HandleReplyCommand(szText, "/r");
-    if (nHandled) {
+    if (OOGUTIL_HandleReplyCommand(szText, "/r")) {
       return;
     }
 
-    nHandled = OOGUTIL_HandleReplyCommand(szText, "/reply");
-    if (nHandled) {
+    if (OOGUTIL_HandleReplyCommand(szText, "/reply")) {
       return;
     }
 
-    BOOL nResult;
-    nResult = CHATDLG_HandleNotifyCommand("/d2notify", szText);
-    if (nResult) {
+    if (CHATDLG_HandleNotifyCommand(szText, "/d2notify")) {
       return;
     }
 
-    int32_t nCmdMatch;
-    nCmdMatch = someStrCompare(szText, "/ignorepersist");
-    if (!nCmdMatch) {
-      ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->SavePersistentSetting(!ppIgnoreListThis->GetPersistentSetting());
-      ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nCmdMatch = ppIgnoreListThis->GetPersistentSetting();
-      if (nCmdMatch) {
-        pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba1);
-        CHATDLG_AppendTextToTextBox(pwszMsg, 3);
-        return;
+    // codegen-chosen: one statement per command arm with its own buffers, the original's straight if-chain
+    if (!someStrCompare(szText, "/ignorepersist")) {
+      D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->SavePersistentSetting(!D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->GetPersistentSetting());
+      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->GetPersistentSetting()) {
+        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba1), 3);
+      } else {
+        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba2), 3);
       }
-
-      pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba2);
-      CHATDLG_AppendTextToTextBox(pwszMsg, 3);
       return;
     }
 
-    nCmdMatch = someStrCompare(szText, "/ignore ");
-    if (!nCmdMatch || (nCmdMatch = someStrCompare(szText, "/squelch ") , !nCmdMatch)) {
+    if (!someStrCompare(szText, "/ignore ") || !someStrCompare(szText, "/squelch ")) {
+      uint16_t wszFormatBuffer[0x208];
+      uint16_t wszOutputBuffer[0x208];
+      uint16_t wszNameWide[0x22];
+      char szName[0x11];
       Fog::File::CONTAINER_InitializeBuffer(wszFormatBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
       Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
       Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      szPattern = szChannelName + 0xc;
-      CHATDLG_ParseCommandArgument(0x11, szText, szPattern);
-      nCmdMatch = Storm::Source::SSTR::SStrCmpI(szChannelName + 0xd, OOGUtilities::D2IniData_multiplayer->szLastBnetAccount, 0x7fffffff);
-      if (!nCmdMatch) {
+      CHATDLG_ParseCommandArgument(0x11, szText, szName);
+      if (!Storm::Source::SSTR::SStrCmpI(&szName[1], OOGUtilities::D2IniData_multiplayer->szLastBnetAccount, 0x7fffffff)) {
         return;
       }
 
-      D2Lang::UTF8_ConvertToWideChar(wszNameWide, szPattern, 0x22);
-      ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nCmdMatch = ppIgnoreListThis->AddByPattern(szPattern);
-      if (nCmdMatch) {
-        pwszMsg = wszNameWide;
-        pwszFmtTemplate = D2Lang::StrTable::strtable::GetLocaleString(0x2ba3);
-        goto print_ignore_result;
+      D2Lang::UTF8_ConvertToWideChar(wszNameWide, szName, 0x22);
+      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->AddByPattern(szName)) {
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba3), wszNameWide);
+      } else {
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszNameWide);
       }
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszFormatBuffer);
+      CHATDLG_AppendTextToTextBox(wszOutputBuffer, 3);
+      return;
+    }
 
-      nErrorStrId = 0x2ba4;
-    } else {
-      nCmdMatch = someStrCompare(szText, "/unignore ");
-      if (nCmdMatch) {
-        nCmdMatch = someStrCompare(szText, "/unsquelch ");
-        if (nCmdMatch) {
-          nCmdMatch = someStrCompare(szText, "/filtermsg ");
-          if (!nCmdMatch) {
-            CHATDLG_ParseCommandArgument(0x104, szText, szArgBuffer);
-            ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-            nCmdMatch = ppIgnoreListThis->AddByAccountName(szArgBuffer);
-            if (nCmdMatch) {
-              pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba7);
-              CHATDLG_AppendTextToTextBox(pwszMsg, 3);
-              return;
-            }
+    if (!someStrCompare(szText, "/unignore ") || !someStrCompare(szText, "/unsquelch ")) {
+      uint16_t wszFormatBuffer[0x208];
+      uint16_t wszOutputBuffer[0x208];
+      uint16_t wszNameWide[0x22];
+      char szName[0x11];
+      Fog::File::CONTAINER_InitializeBuffer(wszFormatBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      CHATDLG_ParseCommandArgument(0x11, szText, szName);
+      D2Lang::UTF8_ConvertToWideChar(wszNameWide, szName, 0x22);
+      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->RemoveByPattern(szName)) {
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszNameWide);
+      } else {
+        D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszNameWide);
+      }
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszFormatBuffer);
+      CHATDLG_AppendTextToTextBox(wszOutputBuffer, 3);
+      return;
+    }
 
-            pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba8);
-            CHATDLG_AppendTextToTextBox(pwszMsg, 3);
-            return;
-          }
+    if (!someStrCompare(szText, "/filtermsg ")) {
+      char szFilter[0x104];
+      CHATDLG_ParseCommandArgument(0x104, szText, szFilter);
+      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->AddByAccountName(szFilter)) {
+        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba7), 3);
+      } else {
+        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba8), 3);
+      }
+      return;
+    }
 
-          nCmdMatch = someStrCompare(szText, "/unfiltermsg ");
-          if (!nCmdMatch) {
-            CHATDLG_ParseCommandArgument(0x104, szText, szArgBuffer);
-            ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-            nCmdMatch = ppIgnoreListThis->RemoveByAccountName(szArgBuffer);
-            if (nCmdMatch) {
-              pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2ba9);
-              CHATDLG_AppendTextToTextBox(pwszMsg, 3);
-              return;
-            }
+    if (!someStrCompare(szText, "/unfiltermsg ")) {
+      char szFilter[0x104];
+      CHATDLG_ParseCommandArgument(0x104, szText, szFilter);
+      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->RemoveByAccountName(szFilter)) {
+        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba9), 3);
+      } else {
+        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2baa), 3);
+      }
+      return;
+    }
 
-            pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x2baa);
-            CHATDLG_AppendTextToTextBox(pwszMsg, 3);
-            return;
-          }
+    if (!someStrCompare(szText, "/homechannel ") || !someStrCompare(szText, "/defaultchannel ") || !someStrCompare(szText, "/home ")) {
+      char szChannelName[0x20];
+      CHATDLG_ParseCommandArgument(0x20, szText, szChannelName);
+      Storm::Source::SReg::SRegSaveString("Diablo II", "Default Channel", 0, szChannelName);
+      return;
+    }
 
-          nCmdMatch = someStrCompare(szText, "/homechannel ");
-          if (!nCmdMatch || (nCmdMatch = someStrCompare(szText, "/defaultchannel ") , !nCmdMatch) || (nCmdMatch = someStrCompare(szText, "/home ") , !nCmdMatch)) {
-            CHATDLG_ParseCommandArgument(0x20, szText, szChannelName);
-            Storm::Source::SReg::SRegSaveString("Diablo II", "Default Channel", 0, szChannelName);
-            return;
-          }
-
-          nCmdMatch = someStrCompare(szText, "/home");
-          if (!nCmdMatch) {
-            nCmdMatch = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szChannelName, 0x20);
-            if (!nCmdMatch) {
-              return;
-            }
-
+    if (!someStrCompare(szText, "/home")) {
+      char szChannelName[0x20];
+      if (Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szChannelName, 0x20)) {
 #if !defined(_WIN32) && D2_OS_MAC
-            pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
+        pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
 #endif
-            OOGUtilities::OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
-            return;
-          }
-
-          nResult = pNetworkUnknown->pfnIsSocketConnected();
-          if (!nResult) {
-            pwszMsg = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
-            UIMENU_DrawTitleOnCenterSmaller(pwszMsg, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
-            return;
-          }
-
-          pNetworkUnknown->pfnSendChatCommand((uint8_t*)szText);
-          return;
-        }
+        OOGUtilities::OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
       }
-
-      Fog::File::CONTAINER_InitializeBuffer(wszFormatBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-      szPattern = szChannelName + 0xc;
-      CHATDLG_ParseCommandArgument(0x11, szText, szPattern);
-      D2Lang::UTF8_ConvertToWideChar(wszNameWide, szPattern, 0x22);
-      ppIgnoreListThis = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nCmdMatch = ppIgnoreListThis->RemoveByPattern(szPattern);
-      if (nCmdMatch) {
-        pwszMsg = wszNameWide;
-        pwszFmtTemplate = D2Lang::StrTable::strtable::GetLocaleString(0x2ba5);
-        goto print_ignore_result;
-      }
-
-      nErrorStrId = 0x2ba6;
+      return;
     }
 
-    pwszMsg = wszNameWide;
-    pwszFmtTemplate = D2Lang::StrTable::strtable::GetLocaleString(nErrorStrId);
-    print_ignore_result:
-    D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x208, wszFormatBuffer, pwszFmtTemplate, pwszMsg);
-    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszFormatBuffer);
-    CHATDLG_AppendTextToTextBox(wszOutputBuffer, 3);
+    if (!pNetworkUnknown->pfnIsSocketConnected()) {
+      UIMENU_DrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+      return;
+    }
+
+    pNetworkUnknown->pfnSendChatCommand((uint8_t*)szText);
 }
 
 } // namespace D2Multi::ChatDlg
