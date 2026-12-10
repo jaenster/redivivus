@@ -53,48 +53,52 @@ uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaS
     uint8_t* pCode = pStart;
     D2CalcValueStackStrc tStack;
     tStack.nCount = 0;
-    if (pCode - pStart < nFormulaSize) {
+    // codegen-chosen: every failed read leaves through the shared exit lDone (it decides the loop alignment)
+    if (pCode - pStart >= nFormulaSize) {
+      goto lDone;
+    }
+    {
       do {
         eD2SkillCalcOp nOp = *pCode++;
         switch (nOp) {
           case AST_Callback_Param_UInt8:
             if (!pFunction || pCode - pStart >= nFormulaSize) {
-              return 0;
+              goto lDone;
             }
             SKILLS_PushValue(&tStack, pFunction(*pCode, pContext));
             pCode += sizeof(uint8_t);
             break;
           case AST_Callback_Param_UInt16:
             if (!pFunction || pCode - pStart >= nFormulaSize) {
-              return 0;
+              goto lDone;
             }
             SKILLS_PushValue(&tStack, pFunction(*(int16_t*)pCode, pContext));
             pCode += sizeof(int16_t);
             break;
           case AST_Callback_Param_UInt32:
             if (!pFunction || pCode - pStart >= nFormulaSize) {
-              return 0;
+              goto lDone;
             }
             SKILLS_PushValue(&tStack, pFunction(*(int32_t*)pCode, pContext));
             pCode += sizeof(int32_t);
             break;
           case AST_Raw_Int8:
             if (pCode - pStart >= nFormulaSize) {
-              return 0;
+              goto lDone;
             }
             SKILLS_PushValue(&tStack, *(int8_t*)pCode);
             pCode += sizeof(int8_t);
             break;
           case AST_Raw_Int16:
             if (pCode - pStart >= nFormulaSize) {
-              return 0;
+              goto lDone;
             }
             SKILLS_PushValue(&tStack, *(int16_t*)pCode);
             pCode += sizeof(int16_t);
             break;
           case AST_Raw_Int32:
             if (pCode - pStart >= nFormulaSize) {
-              return 0;
+              goto lDone;
             }
             SKILLS_PushValue(&tStack, *(int32_t*)pCode);
             pCode += sizeof(int32_t);
@@ -227,6 +231,7 @@ uint32_t __stdcall FOG_EvaluateCalcExpression(uint32_t * pFormula, int nFormulaS
         }
       } while (pCode - pStart < nFormulaSize);
     }
+lDone:
     return 0;
 }
 
