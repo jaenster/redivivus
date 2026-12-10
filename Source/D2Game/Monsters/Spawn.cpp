@@ -693,7 +693,7 @@ D2UnitStrc * __fastcall SpawnMonster(::SGAMEDATA * pGame, D2RoomStrc * pRoom, in
     return pMonster;
 }
 
-static BOOL MONSTER_CanSpawnInRoom(D2RoomStrc * pRoom, ::SGAMEDATA * pGame) {
+static BOOL MONSTER_CanSpawnInRoom(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
     eD2LevelId eLevelId = D2Common::DUNGEON::Dungeon::DRLGROOM_GetLevelIdFromRoom(pRoom);
     D2MonsterRegionStrc* pMonsterRegion = Monster::MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevelId);
     if (!pMonsterRegion) {
@@ -736,7 +736,7 @@ BOOL __fastcall CheckIfBaseIsFallenOrScarabAndSet(int32_t nMonstatId) {
 // Server-side: populates a freshly-loaded room with monsters per the level's MonsterRegion density. Clamps the region monster density to 10000, then walks the room's coord-list nodes; for each spawnable rect it computes density slots ((w/3)*(h/3)) and rolls the game seed per slot against density. On a hit it rolls a random monster type (MONREGION_RollRandomMonsterType) and spawns either a unique pack (SpawnUniquePack + boss minions), a formation (SPAWN_SpawnMonsterFormation), or a normal group with minions (SPAWN_SpawnMonsterWithMinions, group size from MonStats MinGrp/MaxGrp, gated by sparsePopulate roll). Increments the region's nRoomsWithMonsters if anything spawned. Mutates pGame->pGameSeed.
 // 1.14d mac: 001df152
 void __fastcall MONSTER_SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
-    if (!MONSTER_CanSpawnInRoom(pRoom, pGame)) {
+    if (!MONSTER_CanSpawnInRoom(pGame, pRoom)) {
       return;
     }
 
@@ -756,7 +756,8 @@ void __fastcall MONSTER_SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoo
         if (sRoomRect.left || sRoomRect.right) {
           D2Common::Drlg::Transform::CoordsRoomToWorld((int32_t*)&sRoomRect.left, (int32_t*)&sRoomRect.top);
           D2Common::Drlg::Transform::CoordsRoomToWorld((int32_t*)&sRoomRect.right, (int32_t*)&sRoomRect.bottom);
-          for (int nSlots = (sRoomRect.right - sRoomRect.left) / 3 * ((sRoomRect.bottom - sRoomRect.top) / 3); nSlots > 0; nSlots--) {
+          // codegen-chosen: the slot count stepped down in both arms of the density roll.
+          for (int nSlots = (sRoomRect.right - sRoomRect.left) / 3 * ((sRoomRect.bottom - sRoomRect.top) / 3); nSlots > 0;) {
             if ((int)(D2_SeedRoll(&pGame->pGameSeed) % 100000) <= pMonsterRegion->nMonsterDensity) {
               D2MonStatsTxt* pMonStatLine;
               const int nClassId = SKILLS::SkillItem::MONREGION_RollRandomMonsterType(pGame, pMonsterRegion, pRoom, &pMonStatLine, 0x14, 0);
@@ -791,9 +792,12 @@ void __fastcall MONSTER_SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoo
                     nMaxGrp = pMonStatLine->MaxGrp;
                   }
                   if (!pMonStatLine->sparsePopulate || (int)(D2_SeedRoll(&pGame->pGameSeed) % 100) <= pMonStatLine->sparsePopulate) {
-                    if (SPAWN_SpawnMonsterWithMinions(pGame, pRoom, pCoordList, nMinGrp, nMaxGrp, nClassId)) {
-                      bSpawned = TRUE;
-                    }
+                    // codegen-chosen: under VC8 the spawned pointer is kept as the flag itself, as the original does.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+                    bSpawned = (BOOL)SPAWN_SpawnMonsterWithMinions(pGame, pRoom, pCoordList, nMinGrp, nMaxGrp, nClassId);
+#else
+                    bSpawned = SPAWN_SpawnMonsterWithMinions(pGame, pRoom, pCoordList, nMinGrp, nMaxGrp, nClassId) != nullptr;
+#endif
                   }
                   break;
                 }
@@ -802,6 +806,9 @@ void __fastcall MONSTER_SpawnRoomMonsters(::SGAMEDATA * pGame, D2RoomStrc * pRoo
               if (bSpawned) {
                 bDidSpawn = TRUE;
               }
+              --nSlots;
+            } else {
+              --nSlots;
             }
           }
         }
