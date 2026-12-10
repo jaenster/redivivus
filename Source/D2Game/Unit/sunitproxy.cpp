@@ -458,14 +458,6 @@ void __fastcall SUNITPROXY_AllocNpcControl(::SGAMEDATA * pGame) {
     }
 }; D2_STATIC_GUARD(gaNpcControlInitTable, "D2Game::UNIT::sunitproxy::SUNITPROXY_AllocNpcControl::gaNpcControlInitTable");
 
-    D2InventoryStrc* pNpcInventory;
-    int nControlTableIdx;
-    int32_t nTradeItemIdx;
-    D2GameNpcStrc* pNpc;
-    int iVar1;
-    int nNpcControlTableSize;
-    bool bFoundInControlTable;
-    uint8_t byNpcControlFlags;
     D2GameNpcArrayStrc* pNpcArray;
     pNpcArray = D2_NEW_POOL_AT(pGame->pMemoryPool, D2GameNpcArrayStrc, ".\\UNIT\\sunitproxy.cpp", 0xb7);
     memset(pNpcArray, 0, sizeof(*pNpcArray));
@@ -486,156 +478,143 @@ void __fastcall SUNITPROXY_AllocNpcControl(::SGAMEDATA * pGame) {
     }
 
     D2Common::DATATBLS::ItemTbls::TXT_Items_GetSize();
-    int nMonStatsTotal;
-    nMonStatsTotal = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-    int nNpcCount;
-    nNpcCount = 0;
-    int nMonStatsIdx;
-    nMonStatsIdx = 0;
-    if (nMonStatsTotal > 0) {
-      D2MonStatsTxt* pMonStatsTxtEntry;
-      pNpc = &pNpcArray->pNpc[0];
-      do {
-        if (nMonStatsIdx >= 0 && nMonStatsIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
-          pMonStatsTxtEntry = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsIdx];
-          if (pMonStatsTxtEntry && pMonStatsTxtEntry->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1]) {
-            pNpc->nMonStatsId = nMonStatsIdx;
-            pNpc->bTrading = 0;
-            pNpcControl->nNpcCount2++;
-            pNpc->pProxyQueue = 0;
-            pNpc->sTrade.bStoreFilled = 0;
-            pNpc->sTrade.bHirelingsInitialized = 0;
-            pNpc->sTrade.dwLastTradeTick = 0;
-            pNpc->sTrade.bHasStore = 0;
-            pNpcInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(pGame->pMemoryPool, nullptr);
-            pNpc->pInventory = pNpcInventory;
-            nControlTableIdx = 0;
-            pNpc->pPlayerInteractions = 0;
-            pNpc->pProxyInventories = 0;
-            pNpc->flags0x0C = 0;
-            nNpcControlTableSize = gnNpcControlInitCount;
-            if (nNpcCount >= 0x40) {
-              Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
-              exit(-1);
-            }
+    // codegen-chosen: the original's loop shape - every monstats row visited with continue, the control-table search as a while loop with a found flag, and one switch over the trading NPCs with a shared goto arm.
+    int nNpcCount = 0;
+    const int nMonStatsTotal = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
+    for (int nMonStatsIdx = 0; nMonStatsIdx < nMonStatsTotal; ++nMonStatsIdx) {
+      D2MonStatsTxt* pMonStatsTxtEntry = nullptr;
+      if (nMonStatsIdx >= 0 && nMonStatsIdx < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize) {
+        pMonStatsTxtEntry = &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nMonStatsIdx];
+      }
+      int bInteract = 0;
+      if (pMonStatsTxtEntry) {
+        bInteract = pMonStatsTxtEntry->aFlagBytes[1] & Fog::BitBuffer::gadwBitMasks[1];
+      }
+      if (!bInteract) {
+        continue;
+      }
 
-            pNpcControl->nNpcCount++;
-            bFoundInControlTable = false;
-            if (nNpcControlTableSize > 0) {
-              do {
-                if (bFoundInControlTable) {
-                  break;
-                }
-                if (gaNpcControlInitTable[nControlTableIdx].nMonStatsId == nMonStatsIdx) {
-                  bFoundInControlTable = true;
-                } else {
-                  nControlTableIdx++;
-                }
-              } while (nControlTableIdx < nNpcControlTableSize);
+      D2GameNpcStrc* pNpc = &pNpcArray->pNpc[nNpcCount];
+      pNpc->nMonStatsId = nMonStatsIdx;
+      pNpc->bTrading = 0;
+      ++pNpcControl->nNpcCount2;
+      pNpc->pProxyQueue = 0;
+      pNpc->sTrade.bStoreFilled = 0;
+      pNpc->sTrade.bHirelingsInitialized = 0;
+      pNpc->sTrade.dwLastTradeTick = 0;
+      pNpc->sTrade.bHasStore = 0;
+      pNpc->pInventory = D2Common::INVENTORY::Inventory::STRUCT_CreatePlayerInventory(pGame->pMemoryPool, nullptr);
+      pNpc->pPlayerInteractions = 0;
+      pNpc->pProxyInventories = 0;
+      pNpc->flags0x0C = 0;
+      if (nNpcCount >= 0x40) {
+        Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
+        exit(-1);
+      }
 
-              if (bFoundInControlTable) {
-                pNpc->sTrade.nAct = gaNpcControlInitTable[nControlTableIdx].nData;
-                byNpcControlFlags = gaNpcControlInitTable[nControlTableIdx].nFlags;
-                pNpc->sTrade.bHasStore = byNpcControlFlags;
-                pNpc->sTrade.unk0x04 = 0;
-                pNpc->sTrade.unk0x05 = 0;
-                pNpc->sTrade.unk0x06 = gaNpcControlInitTable[nControlTableIdx].nName;
-                pNpc->sTrade.bRefillStorePending = 0;
-                if (byNpcControlFlags == 1) {
-                  iVar1 = pNpc->nMonStatsId;
-                  if (iVar1 <= 0x195) {
-                    if (iVar1 != 0x195) {
-                      switch (iVar1) {
-                        case 0x101:
-                          SUNITPROXY_InitNpcTradeItems(0xc, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        pNpc->sTrade.unk0x04 = 1;
-                        pNpc->sTrade.unk0x05 = 1;
-                        break;
-                        case 0xfe:
-                          SUNITPROXY_InitNpcTradeItems(7, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        pNpc->flags0x0C = 1;
-                        break;
-                        case 0x9a:
-                          SUNITPROXY_InitNpcTradeItems(2, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        pNpc->sTrade.unk0x04 = 1;
-                        pNpc->sTrade.unk0x05 = 1;
-                        break;
-                        case 0xb2:
-                          SUNITPROXY_InitNpcTradeItems(3, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        pNpc->sTrade.unk0x04 = 1;
-                        pNpc->sTrade.unk0x05 = 1;
-                        break;
-                        case 0xfc:
-                          SUNITPROXY_InitNpcTradeItems(10, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        pNpc->sTrade.unk0x04 = 1;
-                        pNpc->sTrade.unk0x05 = 1;
-                        break;
-                        case 0xfd:
-                          SUNITPROXY_InitNpcTradeItems(6, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        pNpc->sTrade.unk0x04 = 1;
-                        pNpc->sTrade.unk0x05 = 1;
-                        break;
-                        case 0x94:
-                          SUNITPROXY_InitNpcTradeItems(0, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        break;
-                        case 0xb1:
-                          SUNITPROXY_InitNpcTradeItems(5, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        break;
-                        case 0xca:
-                          SUNITPROXY_InitNpcTradeItems(4, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        break;
-                        case 0xff:
-                          SUNITPROXY_InitNpcTradeItems(8, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        break;
-                        case 0x93:
-                          nTradeItemIdx = 1;
-                        goto init_trade_with_all_flags;
-                        case 199:
-                          SUNITPROXY_InitNpcTradeItems(9, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                        pNpc->flags0x0C = 1;
-                        break;
-                      }
-                    } else {
-                      nTradeItemIdx = 0xd;
-                      init_trade_with_all_flags:
-                      SUNITPROXY_InitNpcTradeItems(nTradeItemIdx, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                      pNpc->sTrade.unk0x04 = 1;
-                      pNpc->sTrade.unk0x05 = 1;
-                      pNpc->flags0x0C = 1;
-                    }
-                  } else {
-                    switch (iVar1) {
-                      case 0x1ff:
-                        SUNITPROXY_InitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                      pNpc->sTrade.unk0x04 = 1;
-                      pNpc->sTrade.unk0x05 = 1;
-                      break;
-                      case 0x202:
-                        SUNITPROXY_InitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                      pNpc->flags0x0C = 1;
-                      break;
-                      case 0x200:
-                        nTradeItemIdx = 0x10;
-                      goto init_trade_with_all_flags;
-                      case 0x201:
-                        SUNITPROXY_InitNpcTradeItems(0xe, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-                      break;
-                    }
-                  }
-                } else {
-                  pNpc->sTrade.pTradeList1 = 0;
-                  pNpc->sTrade.pTradeList2 = 0;
-                }
-              }
-            }
-
-            nNpcCount++;
-            pNpc++;
-          }
+      const int nNpcControlTableSize = gnNpcControlInitCount;
+      ++pNpcControl->nNpcCount;
+      int nControlTableIdx = 0;
+      int bFoundInControlTable = 0;
+      while (nControlTableIdx < nNpcControlTableSize && !bFoundInControlTable) {
+        if (gaNpcControlInitTable[nControlTableIdx].nMonStatsId == nMonStatsIdx) {
+          bFoundInControlTable = 1;
+        } else {
+          ++nControlTableIdx;
         }
+      }
+      if (bFoundInControlTable == 1) {
+        pNpc->sTrade.nAct = gaNpcControlInitTable[nControlTableIdx].nData;
+        pNpc->sTrade.bHasStore = gaNpcControlInitTable[nControlTableIdx].nFlags;
+        pNpc->sTrade.unk0x04 = 0;
+        pNpc->sTrade.unk0x05 = 0;
+        pNpc->sTrade.unk0x06 = gaNpcControlInitTable[nControlTableIdx].nName;
+        pNpc->sTrade.bRefillStorePending = 0;
+        if (pNpc->sTrade.bHasStore == 1) {
+          int32_t nTradeItemIdx;
+          switch (pNpc->nMonStatsId) {
+            case 0x101:
+              SUNITPROXY_InitNpcTradeItems(0xc, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->sTrade.unk0x04 = 1;
+              pNpc->sTrade.unk0x05 = 1;
+              break;
+            case 0xfe:
+              SUNITPROXY_InitNpcTradeItems(7, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->flags0x0C = 1;
+              break;
+            case 0x9a:
+              SUNITPROXY_InitNpcTradeItems(2, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->sTrade.unk0x04 = 1;
+              pNpc->sTrade.unk0x05 = 1;
+              break;
+            case 0xb2:
+              SUNITPROXY_InitNpcTradeItems(3, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->sTrade.unk0x04 = 1;
+              pNpc->sTrade.unk0x05 = 1;
+              break;
+            case 0xfc:
+              SUNITPROXY_InitNpcTradeItems(10, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->sTrade.unk0x04 = 1;
+              pNpc->sTrade.unk0x05 = 1;
+              break;
+            case 0xfd:
+              SUNITPROXY_InitNpcTradeItems(6, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->sTrade.unk0x04 = 1;
+              pNpc->sTrade.unk0x05 = 1;
+              break;
+            case 0x94:
+              SUNITPROXY_InitNpcTradeItems(0, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              break;
+            case 0xb1:
+              SUNITPROXY_InitNpcTradeItems(5, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              break;
+            case 0xca:
+              SUNITPROXY_InitNpcTradeItems(4, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              break;
+            case 0xff:
+              SUNITPROXY_InitNpcTradeItems(8, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              break;
+            case 0x93:
+              nTradeItemIdx = 1;
+              goto init_trade_with_all_flags;
+            case 199:
+              SUNITPROXY_InitNpcTradeItems(9, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->flags0x0C = 1;
+              break;
+            case 0x195:
+              nTradeItemIdx = 0xd;
+init_trade_with_all_flags:
+              SUNITPROXY_InitNpcTradeItems(nTradeItemIdx, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->sTrade.unk0x04 = 1;
+              pNpc->sTrade.unk0x05 = 1;
+              pNpc->flags0x0C = 1;
+              break;
+            case 0x1ff:
+              SUNITPROXY_InitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->sTrade.unk0x04 = 1;
+              pNpc->sTrade.unk0x05 = 1;
+              break;
+            case 0x202:
+              SUNITPROXY_InitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->flags0x0C = 1;
+              break;
+            case 0x200:
+              SUNITPROXY_InitNpcTradeItems(0x10, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              pNpc->sTrade.unk0x04 = 1;
+              pNpc->sTrade.unk0x05 = 1;
+              pNpc->flags0x0C = 1;
+              break;
+            case 0x201:
+              SUNITPROXY_InitNpcTradeItems(0xe, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
+              break;
+          }
+        } else {
+          pNpc->sTrade.pTradeList1 = 0;
+          pNpc->sTrade.pTradeList2 = 0;
+        }
+      }
 
-        nMonStatsIdx++;
-      } while (nMonStatsIdx < nMonStatsTotal);
+      ++nNpcCount;
     }
 
     pNpcControl->pNpc = pNpcArray;
