@@ -33,6 +33,8 @@ clone ([.github/workflows/](../.github/workflows/)).
   `d2videotest` (`build/D2VidTst.exe`, Blizzard's video test rebuilt from the 1.13d
   `D2VidTst.exe` out of `Source/D2VideoTest/` and linked against the tree's Fog, Storm and
   D2Hell; opt-in, `cmake --build build --target d2videotest`, needs the module libraries).
+  `diabinst` and `diiunin` (`INSTALL.exe` and `DIIUnin.exe`, the Diablo II 1.00 installer and
+  uninstaller from `tools/DiabInst/`; opt-in with `-DREDIVIVUS_TOOLS=ON`, [tools/DiabInst/README.md](../tools/DiabInst/README.md)).
   `Redivivus/tools/check-build.sh` builds from a clean clone and checks the result.
 - **For:** shipping. Copy `d2.exe` next to `Game.exe` and run `d2.exe -w`.
 - **Status:** builds strict (`-std=c++17`, no `-fpermissive`) and links with no undefined symbol; a
