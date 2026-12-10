@@ -1776,185 +1776,119 @@ static void __stdcall SKILLDESC_BuildChargeSkillDesc(D2UnitStrc * pUnit, uint16_
 
 // 1.14d mac: 000c28e9
 void __fastcall SKILLDESC_BuildStatBuffDesc(D2UnitStrc * pUnit, uint16_t * wszOutputBuffer, int32_t nMaxBufferSize, int32_t bIncludeUndeadDamage, eD2States eState, eD2States eState2, uint32_t eStatListFlags, int32_t bAppendNewline) {
-    D2PoolManagerStrc* pMemory;
-    D2UnitStrc* pCarriedItem;
-    uint32_t bIsBlunt;
-    int32_t nResult;
-    int pStatDescResult;
-    BOOL BVar1;
-    D2ItemsTxt* pItemsTxtLine;
-    uint16_t* wszLocaleStr;
-    int nStatBonusCount;
-    eD2UnitType eUnitType;
-    int32_t nStatId;
-    uint16_t* pInitDst;
-    int aStatBonusEntries[1022];
-    uint16_t wszTempBuffer[128];
+    // codegen-chosen: both lines are constructor-cleared UTF-16 units, as in SKILLDESC_BuildChargeSkillDesc
+    ChargeDescCharStrc wszDescLineBuf[128];
+    ChargeDescCharStrc wszTempBufferBuf[128];
+    uint16_t* const wszDescLine = (uint16_t*)wszDescLineBuf;
+    uint16_t* const wszTempBuffer = (uint16_t*)wszTempBufferBuf;
     int anStatValues[42];
-    uint16_t wszDescLine[128];
-    D2StatListStrc* pStatListLocal;
-    eD2UnitStat eUnitStat;
-    uint16_t wStatLayer;
-    for (nStatBonusCount = 0; nStatBonusCount < 0x80; nStatBonusCount++) {
-      wszDescLine[nStatBonusCount] = L'\0';
-    }
+    int aStatBonusEntries[1022];
 
-    for (nStatBonusCount = 0; nStatBonusCount < 0x80; nStatBonusCount++) {
-      wszTempBuffer[nStatBonusCount] = L'\0';
-    }
-
-    eD2ItemTypes eItemType;
-    eItemType = D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit);
-    if (eItemType == ITEMTYPE_Elixir) {
+    if (D2Common::ITEMS::Items::ITEM_GetItemData_wType(pUnit) == ITEMTYPE_Elixir) {
       SKILLDESC_BuildChargeSkillDesc(pUnit, wszOutputBuffer, gaSkillChargeDescTable);
       return;
     }
 
-    D2StatListExStrc* pStatListEx;
-    pStatListEx = D2Common::Stats::StatsEx::GetStatList(pUnit, eState, eStatListFlags);
+    D2StatListExStrc* pStatListEx = D2Common::Stats::StatsEx::GetStatList(pUnit, eState, eStatListFlags);
     if (!pStatListEx) {
       return;
     }
-    if (!pUnit) {
-      nStatBonusCount = -1;
-      eUnitType = UNIT_COUNT;
-      pMemory = 0;
-    } else {
-      nStatBonusCount = UnitGetId(pUnit);
-      eUnitType = UnitGetType(pUnit);
-      pMemory = pUnit->pMemory;
-    }
 
-    D2StatListExStrc* pStatListNew;
-    pStatListNew = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(pMemory, 0, 0, eUnitType, nStatBonusCount);
+    D2StatListExStrc* pStatListNew = (D2StatListExStrc*)D2Common::Stats::StatsEx::AllocStatList(!pUnit ? 0 : pUnit->pMemory, 0, 0, !pUnit ? UNIT_COUNT : UnitGetType(pUnit), !pUnit ? -1 : UnitGetId(pUnit));
     D2Common::Stats::StatsEx::STATLIST_MergeBaseStats(pStatListNew, pStatListEx);
     if (eState2 != STATE_none) {
-      pStatListEx = D2Common::Stats::StatsEx::GetStatList(pUnit, eState2, eStatListFlags);
-      if (pStatListEx) {
-        D2Common::Stats::StatsEx::STATLIST_MergeBaseStats(pStatListNew, pStatListEx);
+      D2StatListExStrc* pExtraStats = D2Common::Stats::StatsEx::GetStatList(pUnit, eState2, eStatListFlags);
+      if (pExtraStats) {
+        D2Common::Stats::StatsEx::STATLIST_MergeBaseStats(pStatListNew, pExtraStats);
       }
     }
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pInventory) {
-      D2UnitStrc* pInvItem;
-      pInvItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
-      while (true) {
-        if (!pInvItem) {
-          break;
-        }
 
-        pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM && pUnit->pInventory) {
+      D2UnitStrc* pInvItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
+      while (pInvItem) {
+        D2UnitStrc* pCarriedItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pInvItem);
         if (!pCarriedItem) {
           break;
         }
 
         pInvItem = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pInvItem);
-        pStatListEx = D2Common::Stats::StatsEx::GetStatList(pCarriedItem, eState, eStatListFlags);
-        if (pStatListEx) {
-          D2Common::Stats::StatsEx::STATLIST_MergeBaseStats(pStatListNew, pStatListEx);
+        D2StatListExStrc* pItemStats = D2Common::Stats::StatsEx::GetStatList(pCarriedItem, eState, eStatListFlags);
+        if (pItemStats) {
+          D2Common::Stats::StatsEx::STATLIST_MergeBaseStats(pStatListNew, pItemStats);
         }
       }
     }
 
-    uint16_t* wszNewline;
-    wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
-    uint16_t* wszText2;
-    wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
-    uint16_t* wszSpace;
-    wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
-    if (bIncludeUndeadDamage) {
-      bIsBlunt = D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Blunt);
-      if (bIsBlunt) {
-        nResult = D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undeaddamage_percent, 0);
-        if (!nResult) {
-          DamageToUndeadText(pUnit, (short*)wszTempBuffer, 0x80);
-          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszTempBuffer);
-        }
-      }
+    uint16_t* const wszNewline = D2Lang::StrTable::strtable::GetLocaleString(0xf9e);
+    uint16_t* const wszText2 = D2Lang::StrTable::strtable::GetLocaleString(0xf9b);
+    uint16_t* const wszSpace = D2Lang::StrTable::strtable::GetLocaleString(0xf0c);
+    if (bIncludeUndeadDamage && D2Common::ITEMS::Items::ITEMS_IsA(pUnit, ITEMTYPE_Blunt) && !D2Common::Stats::StatsEx::STATLIST_UnitGetStatValueUnchecked(pUnit, UNITSTAT_item_undeaddamage_percent, 0)) {
+      DamageToUndeadText(pUnit, (short*)wszTempBuffer, 0x80);
+      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszTempBuffer);
     }
 
     SKILLDESC_BuildStatListDesc(pUnit, pStatListNew, anStatValues);
-    bool bHasLine;
-    bHasLine = false;
-    eState2 = STATE_none;
-    D2DataTableTxtStrc* pDataTable;
-    pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-    if (D2Common::ITEMS::Items::sgptDataTable->nItemStatCostDescPrioritySize > 0) {
-      do {
-        nStatId = (int32_t)pDataTable->pItemStatCostDescPriority[eState2];
-        if (nStatId >= 0 && nStatId < pDataTable->nTxtItemStatCostSize) {
-          nResult = D2Common::Stats::StatsEx::STATSEX_CopyStatPairsFromStatList(pStatListNew, nStatId, (D2StatStrc*)aStatBonusEntries, 0x1ff);
-          eState = STATE_none;
-          pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-          if (nResult > 0) {
-            do {
-              nStatBonusCount = aStatBonusEntries[eState * 2 + 1];
-              wStatLayer = *(uint16_t*)(aStatBonusEntries + eState * 2);
-              if (nStatBonusCount) {
-                pStatDescResult = SKILLDESC_BuildStatDescription(nStatId, wszOutputBuffer, anStatValues);
-                if (!pStatDescResult) {
-                  BVar1 = ItemStatCost_DescFunc_DGrpFunc(pUnit, pStatListNew, nStatId, (uint32_t)wStatLayer, nStatBonusCount, wszDescLine);
-                  if (BVar1) {
-                    switch (nStatId) {
-                      case 0x17:
-                        {
-                          eUnitStat = UNITSTAT_mindamage;
-                          skip_if_base_damage:
-                          nStatBonusCount = D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatListNew, eUnitStat, 0);
-                          if (nStatBonusCount) {
-                            goto next_stat_entry;
-                          }
+    BOOL bHasLine = FALSE;
+    for (int i = 0; i < D2Common::ITEMS::Items::sgptDataTable->nItemStatCostDescPrioritySize; i++) {
+      const int32_t nStatId = (int32_t)D2Common::ITEMS::Items::sgptDataTable->pItemStatCostDescPriority[i];
+      if (nStatId < 0 || nStatId >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+        continue;
+      }
 
-                          break;
-                        }
-                      case 0x18:
-                        {
-                          eUnitStat = UNITSTAT_maxdamage;
-                          goto skip_if_base_damage;
-                        }
-                    }
-
-                    if (bAppendNewline) {
-                      D2Lang::Unicode::UNISYS::AppendToBuffer(wszDescLine, wszNewline);
-                    }
-                    if (bHasLine && !bAppendNewline) {
-                      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-                      D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText2);
-                    }
-
-                    bHasLine = true;
-                    D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszDescLine);
-                  }
-                }
-              }
-
-              next_stat_entry:
-              eState += STATE_freeze;
-              pDataTable = D2Common::ITEMS::Items::sgptDataTable;
-            } while ((int)eState < nResult);
-          }
+      const int nCount = D2Common::Stats::StatsEx::STATSEX_CopyStatPairsFromStatList(pStatListNew, nStatId, (D2StatStrc*)aStatBonusEntries, 0x1ff);
+      for (int j = 0; j < nCount; j++) {
+        const int nStatValue = aStatBonusEntries[j * 2 + 1];
+        const int nStatLayer = *(uint16_t*)(aStatBonusEntries + j * 2);
+        if (!nStatValue) {
+          continue;
         }
 
-        eState2 += STATE_freeze;
-      } while ((int)eState2 < pDataTable->nItemStatCostDescPrioritySize);
-    }
-    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
-      pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit));
-      if (pItemsTxtLine->bNoDurability == '\0' && pItemsTxtLine->bDurability != '\0') {
-        nStatBonusCount = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0);
-        if (nStatBonusCount <= 0) {
-          nResult = D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pUnit);
-          if (!nResult) {
-            wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x52f8);
-            if (bHasLine && !bAppendNewline) {
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText2);
-            }
+        if (SKILLDESC_BuildStatDescription((eD2UnitStat)nStatId, wszOutputBuffer, anStatValues)) {
+          continue;
+        }
 
-            D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszLocaleStr);
-            if (bAppendNewline) {
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNewline);
+        if (!ItemStatCost_DescFunc_DGrpFunc(pUnit, pStatListNew, nStatId, nStatLayer, nStatValue, wszDescLine)) {
+          continue;
+        }
+
+        switch (nStatId) {
+          case 0x17:
+            if (D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatListNew, UNITSTAT_mindamage, 0)) {
+              continue;
             }
-          }
+            break;
+          case 0x18:
+            if (D2Common::Stats::StatsEx::STATLIST_GetBaseStatValue(pStatListNew, UNITSTAT_maxdamage, 0)) {
+              continue;
+            }
+            break;
+        }
+
+        if (bAppendNewline) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszDescLine, wszNewline);
+        }
+        if (bHasLine && !bAppendNewline) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText2);
+        }
+
+        bHasLine = TRUE;
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszDescLine);
+      }
+    }
+
+    if (pUnit && UnitGetType(pUnit) == UNIT_ITEM) {
+      D2ItemsTxt* pItemsTxtLine = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pUnit));
+      if (!pItemsTxtLine->bNoDurability && pItemsTxtLine->bDurability && D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_item_indesctructible, 0) <= 0 && !D2Common::Stats::StatsEx::STATLIST_GetMaxDurabilityFromUnit(pUnit)) {
+        uint16_t* const wszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x52f8);
+        if (bHasLine && !bAppendNewline) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszSpace);
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszText2);
+        }
+
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszLocaleStr);
+        if (bAppendNewline) {
+          D2Lang::Unicode::UNISYS::AppendToBuffer(wszOutputBuffer, wszNewline);
         }
       }
     }
