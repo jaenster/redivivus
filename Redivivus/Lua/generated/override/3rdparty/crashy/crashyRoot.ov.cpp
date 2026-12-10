@@ -72,12 +72,7 @@ namespace Fog::Debug { constexpr auto d2lua_ov_DEBUG_SetCurrentProcessHandle = &
 namespace Fog::Debug { constexpr auto d2lua_ov_ZeroStruct16Bytes = &ZeroStruct16Bytes; static int d2lua_ovid_ZeroStruct16Bytes = -1; }
 namespace Fog::Debug { constexpr auto d2lua_ov_ZeroStruct16BytesDuplicate = &ZeroStruct16BytesDuplicate; static int d2lua_ovid_ZeroStruct16BytesDuplicate = -1; }
 namespace Fog::Debug { constexpr auto d2lua_ov_CompareUintDescending = &CompareUintDescending; static int d2lua_ovid_CompareUintDescending = -1; }
-namespace Fog::Debug { constexpr auto d2lua_ov_FormatModuleDebugString = &FormatModuleDebugString; static int d2lua_ovid_FormatModuleDebugString = -1; }
 namespace Fog::Debug { constexpr auto d2lua_ov_FormatAddressDebugString = &FormatAddressDebugString; static int d2lua_ovid_FormatAddressDebugString = -1; }
-#if defined(_WIN32)
-namespace Fog::Debug { constexpr auto d2lua_ov_EnumerateAndDumpAllFunctions = &EnumerateAndDumpAllFunctions; static int d2lua_ovid_EnumerateAndDumpAllFunctions = -1; }
-#endif
-namespace Fog::Debug { constexpr auto d2lua_ov_InitializeDebugInfoTable = &InitializeDebugInfoTable; static int d2lua_ovid_InitializeDebugInfoTable = -1; }
 namespace Fog::File { constexpr auto d2lua_ov_CONTAINER_InitializeBuffer = &CONTAINER_InitializeBuffer; static int d2lua_ovid_CONTAINER_InitializeBuffer = -1; }
 #if defined(_WIN32)
 namespace Fog::Debug { constexpr auto d2lua_ov_CRASH_DumpThreadContext = &CRASH_DumpThreadContext; static int d2lua_ovid_CRASH_DumpThreadContext = -1; }
@@ -164,19 +159,10 @@ namespace Fog::Engine::Application { constexpr auto d2lua_ov_DEBUG_ParseDebugDat
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_DEBUG_ParseModuleHeaders = &DEBUG_ParseModuleHeaders; static int d2lua_ovid_DEBUG_ParseModuleHeaders = -1; }
 #endif
 #if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_DEBUG_AddModuleToList = &DEBUG_AddModuleToList; static int d2lua_ovid_DEBUG_AddModuleToList = -1; }
-#endif
-#if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_DEBUG_EnumerateModulesViaPsapi = &DEBUG_EnumerateModulesViaPsapi; static int d2lua_ovid_DEBUG_EnumerateModulesViaPsapi = -1; }
-#endif
-#if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_DEBUG_EnumerateModulesViaToolhelp32 = &DEBUG_EnumerateModulesViaToolhelp32; static int d2lua_ovid_DEBUG_EnumerateModulesViaToolhelp32 = -1; }
+namespace Fog::Engine::Application { constexpr auto d2lua_ov_DEBUG_ModuleImage_AddModuleToList = static_cast<bool (DEBUG_ModuleImage::*)(int *, LPCWSTR, int32_t)>(&DEBUG_ModuleImage::AddModuleToList); static int d2lua_ovid_DEBUG_ModuleImage_AddModuleToList = -1; }
 #endif
 #if defined(_WIN32)
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_DEBUG_EnumerateModulesViaPEB = &DEBUG_EnumerateModulesViaPEB; static int d2lua_ovid_DEBUG_EnumerateModulesViaPEB = -1; }
-#endif
-#if defined(_WIN32)
-namespace Fog::Engine::Application { constexpr auto d2lua_ov_DEBUG_EnumerateModules = &DEBUG_EnumerateModules; static int d2lua_ovid_DEBUG_EnumerateModules = -1; }
 #endif
 #if defined(_WIN32)
 namespace Fog::Engine::Application { constexpr auto d2lua_ov_DEBUG_ExtractDebugDirectory64 = &DEBUG_ExtractDebugDirectory64; static int d2lua_ovid_DEBUG_ExtractDebugDirectory64 = -1; }
@@ -262,12 +248,7 @@ D2LUA_OV_CHECK("Fog.Debug.DEBUG_SetCurrentProcessHandle", ::Fog::Debug::d2lua_ov
 D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_ZeroStruct16Bytes, "vp");
 D2LUA_OV_CHECK("Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_ZeroStruct16BytesDuplicate, "vp");
 D2LUA_OV_CHECK("Fog.Debug.CompareUintDescending", ::Fog::Debug::d2lua_ov_CompareUintDescending, "npp");
-D2LUA_OV_CHECK("Fog.Debug.FormatModuleDebugString", ::Fog::Debug::d2lua_ov_FormatModuleDebugString, "vpp");
 D2LUA_OV_CHECK("Fog.Debug.FormatAddressDebugString", ::Fog::Debug::d2lua_ov_FormatAddressDebugString, "vppp");
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Debug.EnumerateAndDumpAllFunctions", ::Fog::Debug::d2lua_ov_EnumerateAndDumpAllFunctions, "vpp");
-#endif
-D2LUA_OV_CHECK("Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_InitializeDebugInfoTable, "pp");
 D2LUA_OV_CHECK("Fog.File.CONTAINER_InitializeBuffer", ::Fog::File::d2lua_ov_CONTAINER_InitializeBuffer, "vpnnp");
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Debug.CRASH_DumpThreadContext", ::Fog::Debug::d2lua_ov_CRASH_DumpThreadContext, "vnpppnnn");
@@ -354,19 +335,10 @@ D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseDebugDataDirectory", ::Fog::En
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ParseModuleHeaders", ::Fog::Engine::Application::d2lua_ov_DEBUG_ParseModuleHeaders, "npp");
 #endif
 #if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_AddModuleToList", ::Fog::Engine::Application::d2lua_ov_DEBUG_AddModuleToList, "bppnp");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaPsapi", ::Fog::Engine::Application::d2lua_ov_DEBUG_EnumerateModulesViaPsapi, "bp");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaToolhelp32", ::Fog::Engine::Application::d2lua_ov_DEBUG_EnumerateModulesViaToolhelp32, "bp");
+D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ModuleImage.AddModuleToList", ::Fog::Engine::Application::d2lua_ov_DEBUG_ModuleImage_AddModuleToList, "bpppn");
 #endif
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModulesViaPEB", ::Fog::Engine::Application::d2lua_ov_DEBUG_EnumerateModulesViaPEB, "bp");
-#endif
-#if defined(_WIN32)
-D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_EnumerateModules", ::Fog::Engine::Application::d2lua_ov_DEBUG_EnumerateModules, "bp");
 #endif
 #if defined(_WIN32)
 D2LUA_OV_CHECK("Fog.Engine.Application.DEBUG_ExtractDebugDirectory64", ::Fog::Engine::Application::d2lua_ov_DEBUG_ExtractDebugDirectory64, "vnppp");
@@ -453,12 +425,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::Fog::Debug::d2lua_ovid_ZeroStruct16Bytes, "Fog.Debug.ZeroStruct16Bytes", ::Fog::Debug::d2lua_ov_ZeroStruct16Bytes, 6, "vp", "void"),
     D2LUA_OV(::Fog::Debug::d2lua_ovid_ZeroStruct16BytesDuplicate, "Fog.Debug.ZeroStruct16BytesDuplicate", ::Fog::Debug::d2lua_ov_ZeroStruct16BytesDuplicate, 6, "vp", "void"),
     D2LUA_OV(::Fog::Debug::d2lua_ovid_CompareUintDescending, "Fog.Debug.CompareUintDescending", ::Fog::Debug::d2lua_ov_CompareUintDescending, 6, "npp", "LPCVOID|LPCVOID"),
-    D2LUA_OV(::Fog::Debug::d2lua_ovid_FormatModuleDebugString, "Fog.Debug.FormatModuleDebugString", ::Fog::Debug::d2lua_ov_FormatModuleDebugString, 6, "vpp", "char|D2FogDebugModuleEntryStrc"),
     D2LUA_OV(::Fog::Debug::d2lua_ovid_FormatAddressDebugString, "Fog.Debug.FormatAddressDebugString", ::Fog::Debug::d2lua_ov_FormatAddressDebugString, 6, "vppp", "D2CrashFrameStrc|D2FogAddressInfoStrc|char"),
-#if defined(_WIN32)
-    D2LUA_OV(::Fog::Debug::d2lua_ovid_EnumerateAndDumpAllFunctions, "Fog.Debug.EnumerateAndDumpAllFunctions", ::Fog::Debug::d2lua_ov_EnumerateAndDumpAllFunctions, 6, "vpp", "fnCrashOutputLine|Report"),
-#endif
-    D2LUA_OV(::Fog::Debug::d2lua_ovid_InitializeDebugInfoTable, "Fog.Debug.InitializeDebugInfoTable", ::Fog::Debug::d2lua_ov_InitializeDebugInfoTable, 6, "pp", "D2FogDebugModuleTableStrc|D2FogDebugModuleTableStrc"),
     D2LUA_OV(::Fog::File::d2lua_ovid_CONTAINER_InitializeBuffer, "Fog.File.CONTAINER_InitializeBuffer", ::Fog::File::d2lua_ov_CONTAINER_InitializeBuffer, 6, "vpnnp", "void|CONTAINER_TypeInitialValue"),
 #if defined(_WIN32)
     D2LUA_OV(::Fog::Debug::d2lua_ovid_CRASH_DumpThreadContext, "Fog.Debug.CRASH_DumpThreadContext", ::Fog::Debug::d2lua_ov_CRASH_DumpThreadContext, 6, "vnpppnnn", "void|fnCrashOutputLine|Report"),
@@ -546,19 +513,10 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_ParseModuleHeaders, "Fog.Engine.Application.DEBUG_ParseModuleHeaders", ::Fog::Engine::Application::d2lua_ov_DEBUG_ParseModuleHeaders, 6, "npp", "D2FogDebugModuleEntryStrc|short"),
 #endif
 #if defined(_WIN32)
-    D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_AddModuleToList, "Fog.Engine.Application.DEBUG_AddModuleToList", ::Fog::Engine::Application::d2lua_ov_DEBUG_AddModuleToList, 6, "bppnp", "int|LPCWSTR|short"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_EnumerateModulesViaPsapi, "Fog.Engine.Application.DEBUG_EnumerateModulesViaPsapi", ::Fog::Engine::Application::d2lua_ov_DEBUG_EnumerateModulesViaPsapi, 6, "bp", "int"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_EnumerateModulesViaToolhelp32, "Fog.Engine.Application.DEBUG_EnumerateModulesViaToolhelp32", ::Fog::Engine::Application::d2lua_ov_DEBUG_EnumerateModulesViaToolhelp32, 6, "bp", "int"),
+    D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_ModuleImage_AddModuleToList, "Fog.Engine.Application.DEBUG_ModuleImage.AddModuleToList", ::Fog::Engine::Application::d2lua_ov_DEBUG_ModuleImage_AddModuleToList, 6, "bpppn", "DEBUG_ModuleImage|int|LPCWSTR"),
 #endif
 #if defined(_WIN32)
     D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_EnumerateModulesViaPEB, "Fog.Engine.Application.DEBUG_EnumerateModulesViaPEB", ::Fog::Engine::Application::d2lua_ov_DEBUG_EnumerateModulesViaPEB, 6, "bp", "int"),
-#endif
-#if defined(_WIN32)
-    D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_EnumerateModules, "Fog.Engine.Application.DEBUG_EnumerateModules", ::Fog::Engine::Application::d2lua_ov_DEBUG_EnumerateModules, 6, "bp", "int"),
 #endif
 #if defined(_WIN32)
     D2LUA_OV(::Fog::Engine::Application::d2lua_ovid_DEBUG_ExtractDebugDirectory64, "Fog.Engine.Application.DEBUG_ExtractDebugDirectory64", ::Fog::Engine::Application::d2lua_ov_DEBUG_ExtractDebugDirectory64, 6, "vnppp", "uint32_t|uint32_t|uint8_t"),

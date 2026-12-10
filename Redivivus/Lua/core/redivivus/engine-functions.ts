@@ -14615,7 +14615,7 @@ export interface NS_Fog_Engine<T extends Tier> {
     readonly "Application": NS_Fog_Engine_Application<T>;
 }
 export interface NS_Fog_Engine_Application<T extends Tier> {
-    readonly "DEBUG_AddModuleToList": EngineFunction<(this: void, pModuleList: P<T, "int"> | undefined, szModulePath: P<T, "LPCWSTR"> | undefined, nPathLength: number, pModuleBase: P<T, "short"> | undefined) => boolean>;
+    readonly "DEBUG_ModuleImage": NS_Fog_Engine_Application_DEBUG_ModuleImage<T>;
     readonly "DEBUG_EnumerateModules": EngineFunction<(this: void, pModuleList: P<T, "int"> | undefined) => boolean>;
     readonly "DEBUG_EnumerateModulesViaPEB": EngineFunction<(this: void, pModuleList: P<T, "int"> | undefined) => boolean>;
     readonly "DEBUG_EnumerateModulesViaPsapi": EngineFunction<(this: void, pModuleList: P<T, "int"> | undefined) => boolean>;
@@ -14640,6 +14640,9 @@ export interface NS_Fog_Engine_Application<T extends Tier> {
     readonly "PATH_GetKnownFolderPath": EngineFunction<(this: void, szOutPath: P<T, "LPSTR"> | undefined, nBufferSize: number) => boolean>;
     readonly "Unreferenced_004046d0": EngineFunction<(this: void) => P<T, "_TEB"> | undefined>;
     readonly "Unreferenced_004067c0": EngineFunction<(this: void) => number>;
+}
+export interface NS_Fog_Engine_Application_DEBUG_ModuleImage<T extends Tier> {
+    readonly "AddModuleToList": EngineFunction<(this: void, self: P<T, "DEBUG_ModuleImage">, pModuleList: P<T, "int"> | undefined, szModulePath: P<T, "LPCWSTR"> | undefined, nPathLength: number) => boolean>;
 }
 export interface NS_Fog_File<T extends Tier> {
     readonly "CONTAINER_InitializeBuffer": EngineFunction<(this: void, pBuffer: P<T, "void"> | undefined, nTypeSize: number, nBufferSize: number, fpInitValueCallback: P<T, "CONTAINER_TypeInitialValue"> | undefined) => void>;
