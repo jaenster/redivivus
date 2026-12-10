@@ -1205,9 +1205,22 @@ static D2_FORCEINLINE void SKILLDESC_AddPoisonDamage(D2UnitStrc * pUnit, int * p
         nPoisonLength = D2Common::Stats::StatsEx::STATSEX_GetCurrentStat(pUnit, UNITSTAT_poisonlength, 0) / nPoisonCount;
       }
 
+      nPoisonMax = nPoisonLength * nPoisonMax >> 8;
+      nPoisonMin = nPoisonLength * nPoisonMin >> 8;
       *pnColor = 2;
-      *pnMinDamage += nPoisonLength * nPoisonMin >> 8;
-      *pnMaxDamage += nPoisonLength * nPoisonMax >> 8;
+      *pnMinDamage += nPoisonMin;
+      *pnMaxDamage += nPoisonMax;
+    } else {
+      // codegen-chosen: an empty else arm, which orders the pointer reloads on that path as the original does
+    }
+}
+
+// codegen-chosen: the poison sum and the range clamp as one forced-inline step, the clamp written on the stored values
+static D2_FORCEINLINE void SKILLDESC_AddPoisonDamageAndClamp(D2UnitStrc * pUnit, int * pnMaxDamage, int * pnMinDamage, uint32_t * pnColor) {
+    SKILLDESC_AddPoisonDamage(pUnit, pnMaxDamage, pnMinDamage, pnColor);
+    if (*pnMaxDamage > 0) {
+      *pnMinDamage = *pnMinDamage < 1 ? 1 : *pnMinDamage;
+      *pnMaxDamage = *pnMinDamage + 1 > *pnMaxDamage ? *pnMinDamage + 1 : *pnMaxDamage;
     }
 }
 
@@ -1264,21 +1277,7 @@ int __stdcall SKILLDESC_CalcElemDamageRange(D2UnitStrc * pUnit, int * pnMinDamag
       pElemDmgTypeTable++;
     } while ((intptr_t)pElemStatTable < (intptr_t)((char*)&gaSkillElemDamageStatTriples + sizeof(gaSkillElemDamageStatTriples) + 8));
 
-    SKILLDESC_AddPoisonDamage(pUnit, pnMaxDamage, pnMinDamage, pnColor);
-    if (*pnMaxDamage > 0) {
-      int nMinDamage = *pnMinDamage;
-      if (nMinDamage < 1) {
-        nMinDamage = 1;
-      }
-
-      *pnMinDamage = nMinDamage;
-      int nMaxDamage = nMinDamage + 1;
-      if (nMinDamage + 1 <= *pnMaxDamage) {
-        nMaxDamage = *pnMaxDamage;
-      }
-
-      *pnMaxDamage = nMaxDamage;
-    }
+    SKILLDESC_AddPoisonDamageAndClamp(pUnit, pnMaxDamage, pnMinDamage, pnColor);
     if (pSkill) {
       D2SkillsTxt* pSkillsTxt;
       pSkillsTxt = D2Common::Skills::GetSkillsTxt(pSkill);
