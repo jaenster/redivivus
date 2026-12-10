@@ -296,7 +296,9 @@ static uint16_t * pClientAutomapCellActual = 0; D2_STATIC_GUARD(pClientAutomapCe
 namespace D2Client::UI::Automap {
 int32_t nAutomapCellListSize = 0; D2_GLOBAL_GUARD(nAutomapCellListSize, "D2Client::UI::Automap::nAutomapCellListSize");
 D2AutomapLayerStrc * sgpAutomapLayer = 0; D2_GLOBAL_GUARD(sgpAutomapLayer, "D2Client::UI::Automap::sgpAutomapLayer");
-D2AutomapLayerStrc * sgpAutomapLayerEx = 0; D2_GLOBAL_GUARD(sgpAutomapLayerEx, "D2Client::UI::Automap::sgpAutomapLayerEx");
+// The current layer. Only the automap reads or writes it, so VC8 knows a store into a local
+// cannot change it. codegen-chosen: file-local current layer
+static D2AutomapLayerStrc * sgpAutomapLayerEx = 0; D2_STATIC_GUARD(sgpAutomapLayerEx, "D2Client::UI::Automap::sgpAutomapLayerEx");
 DC6 * pAutoMapDC6[4] = {}; D2_GLOBAL_GUARD(pAutoMapDC6, "D2Client::UI::Automap::pAutoMapDC6");
 int nAutoMapDC6FrameCount[4] = {}; D2_GLOBAL_GUARD(nAutoMapDC6FrameCount, "D2Client::UI::Automap::nAutoMapDC6FrameCount");
 int AutoMapMoveX = 0; D2_GLOBAL_GUARD(AutoMapMoveX, "D2Client::UI::Automap::AutoMapMoveX");
@@ -1014,8 +1016,8 @@ void __stdcall AUTOMAP_SaveCurrentLayer() {
 
     D2AutomapFileEntryStrc sEntry;
     memset(&sEntry.nTileCount, 0, sizeof(sEntry) - sizeof(sEntry.nLayer));
-    sEntry.nTileCount = pLayer->fSaved;
     sEntry.nLayer = pLayer->nLayer;
+    sEntry.nTileCount = pLayer->fSaved;
     sEntry.nMapType = GAME::Game::D2GameGame0x546->nAutomap;
     AUTOMAP_CalcCellTreeSize(pLayer->pFloors, &sEntry.dwFloorDataSize);
     AUTOMAP_CalcCellTreeSize(pLayer->pWalls, &sEntry.dwWallDataSize);
@@ -2778,6 +2780,11 @@ BOOL __stdcall AUTOMAP_GetParty_ForEscMenuItem() {
 static void * keep_00457e40 = (0 ? (AUTOMAP_AddCellByCoords(*(int16_t *)0, *(int16_t *)0, *(int16_t *)0, *(D2AutomapCellStrc * * *)0, *(BOOL *)0), (void *)0) : (void *)0);
 static void * keep_00457450 = (0 ? (Unreferenced_00457450(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00457810 = (0 ? (AUTOMAP_SubtractScroll(*(int * *)0, *(int * *)0), (void *)0) : (void *)0);
+
+// The current layer for the debug control channel (Redivivus/d2_control.cpp); not in the original.
+D2AutomapLayerStrc * __stdcall AUTOMAP_GetCurrentLayerForDebug() {
+    return sgpAutomapLayerEx;
+}
 
 } // namespace D2Client::UI::Automap
 

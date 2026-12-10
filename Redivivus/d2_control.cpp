@@ -551,7 +551,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
             "{\"layers\":%d,\"floors\":%d,\"walls\":%d,\"objects\":%d,\"extras\":%d,\"maxdepth\":%d,"
             "\"head\":\"0x%X\",\"cur\":\"0x%X\",\"fade\":%d,\"zoom\":%d,\"scrollx\":%d,\"scrolly\":%d}",
             nLayers, nFloors, nWalls, nObjects, nExtras, nMaxDepth,
-            (unsigned)(uintptr_t)D2Client::UI::Automap::sgpAutomapLayer, (unsigned)(uintptr_t)D2Client::UI::Automap::sgpAutomapLayerEx,
+            (unsigned)(uintptr_t)D2Client::UI::Automap::sgpAutomapLayer, (unsigned)(uintptr_t)D2Client::UI::Automap::AUTOMAP_GetCurrentLayerForDebug(),
             (int)D2Client::UI::Automap::AUTOMAP_GetFade(), (int)D2Client::UI::Automap::nAutoMapZoomDivisor,
             (int)D2Client::UI::Automap::nAutoMapScrollX, (int)D2Client::UI::Automap::nAutoMapScrollY);
         lstrcpynA(reply, amOut, replyMax);
