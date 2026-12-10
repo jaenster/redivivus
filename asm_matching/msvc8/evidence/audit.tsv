@@ -56,10 +56,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00402bc0	00402c0b	Fog::Debug::SKILLSTXT_ZeroOutFields	3rdparty/crashy/crashyRoot_SKILLSTXT_ZeroOutFields	sourcemap	16	16	0	1.000	MATCH		75	0
 00402c10	00402c2c	Fog::Debug::CompareUintDescending	3rdparty/crashy/crashyRoot	sourcemap	14	14	0	1.000	MATCH		28	0
 00402c30	00402c5f	Fog::Debug::Unreferenced_00402c30	3rdparty/crashy/crashyRoot_Unreferenced_00402c30	sourcemap	20	20	0	1.000	MATCH		47	0
-00402c60	00402d52	Fog::Debug::FormatModuleDebugString	3rdparty/crashy/crashyRoot	sourcemap	77	77	0	1.000	MATCH	4 refs unverified	242	0
+00402c60	00402d52	Fog::Debug::FormatModuleDebugString	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	77	77	0	1.000	MATCH	4 refs unverified	242	0
 00402d60	00402ed5	Fog::Debug::FormatAddressDebugString	3rdparty/crashy/crashyRoot	sourcemap	137	137	0	1.000	MATCH	8 refs unverified	373	0
-00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot	sourcemap	71	71	239	0.521	INSN_COUNT_MATCH	14 refs differ; 1 refs unverified	114	131
-00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	3rdparty/crashy/crashyRoot	sourcemap	26	26	0	1.000	MATCH		86	0
+00402ee0	00402fdf	Fog::Debug::EnumerateAndDumpAllFunctions	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	71	70	0	0.936	OUR-1		244	2
+00402fe0	00403036	Fog::Debug::InitializeDebugInfoTable	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	26	26	0	1.000	MATCH		86	0
 00403040	00403067	Fog::File::CONTAINER_InitializeBuffer	3rdparty/crashy/crashyRoot	sourcemap	20	20	0	1.000	MATCH		39	0
 00403070	004030fe	Fog::Debug::CRASH_DumpThreadContext	3rdparty/crashy/crashyRoot	sourcemap	55	55	0	1.000	MATCH		142	0
 00403100	004032e4	Fog::Debug::CRASH_FormatStackTrace	3rdparty/crashy/crashyRoot	sourcemap	140	138	0	0.482	OUR-2		191	174
@@ -97,11 +97,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004048c0	004048fc	Fog::Engine::Application::DEBUG_ParseDebugInfoFromMemory	3rdparty/crashy/crashyRoot	sourcemap	28	28	0	1.000	MATCH		60	0
 00404900	00404996	Fog::Engine::Application::DEBUG_ParseDebugDataDirectory	3rdparty/crashy/crashyRoot	sourcemap	61	61	0	1.000	MATCH		150	0
 004049a0	00404aa9	Fog::Engine::Application::DEBUG_ParseModuleHeaders	3rdparty/crashy/crashyRoot	sourcemap	104	104	26	0.798	INSN_COUNT_MATCH		237	21
-00404ab0	00404c53	Fog::Engine::Application::DEBUG_AddModuleToList	3rdparty/crashy/crashyRoot	sourcemap	132	136	0	0.440	OUR+4		147	201
-00404c60	00404dbe	Fog::Engine::Application::DEBUG_EnumerateModulesViaPsapi	3rdparty/crashy/crashyRoot	sourcemap	109	107	0	0.556	OUR-2		162	135
-00404dc0	00404e5f	Fog::Engine::Application::DEBUG_EnumerateModulesViaToolhelp32	3rdparty/crashy/crashyRoot	sourcemap	54	53	0	0.654	OUR-1		86	67
-00404e60	00404f15	Fog::Engine::Application::DEBUG_EnumerateModulesViaPEB	3rdparty/crashy/crashyRoot	sourcemap	67	66	0	0.902	OUR-1		166	11
-00404f20	00404f40	Fog::Engine::Application::DEBUG_EnumerateModules	3rdparty/crashy/crashyRoot	sourcemap	14	19	0	0.606	OUR+5		22	5
+00404ab0	00404c53	Fog::Engine::Application::DEBUG_ModuleImage::AddModuleToList	3rdparty/crashy/crashyRoot	sourcemap	132	139	0	0.664	OUR+7		241	148
+00404c60	00404dbe	Fog::Engine::Application::DEBUG_EnumerateModulesViaPsapi	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	109	109	0	1.000	MATCH	4 refs unverified	342	0
+00404dc0	00404e5f	Fog::Engine::Application::DEBUG_EnumerateModulesViaToolhelp32	3rdparty/crashy/crashyRoot_ModuleDump	sourcemap	54	54	0	1.000	MATCH	4 refs unverified	159	0
+00404e60	00404f15	Fog::Engine::Application::DEBUG_EnumerateModulesViaPEB	3rdparty/crashy/crashyRoot	sourcemap	67	67	0	0.985	MATCH	3 refs unverified	181	0
 00404f40	00404f60	Fog::Engine::Application::DEBUG_ExtractDebugDirectory64	3rdparty/crashy/crashyRoot	sourcemap	11	11	0	1.000	MATCH		32	0
 00404f60	00404f80	Fog::Engine::Application::DEBUG_ExtractDebugDirectory32	3rdparty/crashy/crashyRoot	sourcemap	11	11	0	1.000	MATCH		32	0
 00404f80	00404fef	Fog::Engine::Application::DEBUG_ParseNB01DebugInfo	3rdparty/crashy/crashyRoot	sourcemap	36	36	0	1.000	MATCH		111	0
