@@ -5929,7 +5929,8 @@ void __stdcall INV_HandleMercInvMouseMove(D2UIMouseMsgStrc * pMsg) {
 }
 
 // 1.14d mac: 000bbd2e
-void __thiscall CloseScrollOfWhatever(uint16_t * pThis, int32_t nColor) {
+// codegen-chosen: fastcall with the unused language in edx, as the original's caller loads it there
+void __fastcall CloseScrollOfWhatever(uint16_t * pThis, int32_t nLanguage, int32_t nColor) {
     D2Lang::Unicode::UNISYS::STRING_CopyWideString(gpInvRecipeScrollImage, pThis);
     gbInvRecipeScrollOpen = nColor;
     ui::SetUIFlag(UI_RECIPESCROLL, UI_SET, 0);

@@ -3554,166 +3554,116 @@ static void __stdcall TEXT_SetUnitHoverText(uint32_t dwUnused, char * szText, ui
 // Converts and displays game message - handles player names, ignore lists, colored text formatting
 // 1.14d mac: 000f289f
 void __fastcall TEXT_ProcessChatMessage(MessageStrc * pMessage) {
-    uint32_t nCheckResult;
-    char* pszName;
-    char* pbNameScan;
-    int i;
-    uint16_t* pszWideOut;
-    uint16_t wszMsgBuf[612];
-    uint16_t wcWideStart[256];
-    uint16_t wszFormatBuf[612];
-    uint16_t wszMessage[256];
-    uint16_t wszNameBuf2[16];
-    uint16_t wszShortName[16];
-    char szNameBuf[20];
-    char byChar;
-    int32_t nMaxName;
-    uint16_t wcNext;
-    if (!pMessage->entityType) {
-      nCheckResult = GAME::Roster::ROSTER_CheckPlayerNotHostile(pMessage->id);
-      if (!nCheckResult) {
-        return;
-      }
-    }
-
-    D2UnitStrc* unit = UNIT::CUnit::UNITS_FindClientSideUnit(pMessage->id, (eD2UnitType)pMessage->entityType);
-    memset(szNameBuf, 0, 17 * sizeof(szNameBuf[0]));
-    if (unit && UnitGetType(unit) == UNIT_PLAYER || pMessage->name[0] != '\0') {
-      ::IgnoreList* pIgnoreList;
-      nMaxName = 0x11;
-      if (unit) {
-        pszName = D2Common::Units::GetPlayerName(unit);
-      } else {
-        pszName = pMessage->name;
-      }
-
-      Storm::Source::SSTR::SStrCopy(szNameBuf, pszName, nMaxName);
-      pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nMaxName = pIgnoreList->CheckIgnored(szNameBuf);
-      if (nMaxName) {
-        return;
-      }
-
-      pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
-      nMaxName = pIgnoreList->CheckAccountNameIgnored(pMessage->message);
-      if (nMaxName) {
-        return;
-      }
-    }
-
-    for (i = 0; i < 0x100; i++) {
-      wszMessage[i] = L'\0';
-    }
-
-    pszName = pMessage->message;
-    uint8_t byMsgType = TEXT_ConvertCharToWideWithLanguage(pMessage->language, (uint16_t*)wszMessage, pszName);
-    if (!byMsgType) {
+    if (!pMessage->entityType && !GAME::Roster::ROSTER_CheckPlayerNotHostile(pMessage->id)) {
       return;
     }
 
+    D2UnitStrc* unit = UNIT::CUnit::UNITS_FindClientSideUnit(pMessage->id, (eD2UnitType)pMessage->entityType);
+    char szNameBuf[0x11] = {0};
+    if ((unit && UnitGetType(unit) == UNIT_PLAYER) || pMessage->name[0] != '\0') {
+      if (unit) {
+        Storm::Source::SSTR::SStrCopy(szNameBuf, D2Common::Units::GetPlayerName(unit), 0x11);
+      } else {
+        Storm::Source::SSTR::SStrCopy(szNameBuf, pMessage->name, 0x11);
+      }
+
+      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->CheckIgnored(szNameBuf)) {
+        return;
+      }
+      if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->CheckAccountNameIgnored(pMessage->message)) {
+        return;
+      }
+    }
+
+    uint16_t wszMessage[0x100];
+    for (int i = 0; i < 0x100; i++) {
+      wszMessage[i] = L'\0';
+    }
+
+    if (!TEXT_ConvertCharToWideWithLanguage(pMessage->language, (uint16_t*)wszMessage, pMessage->message)) {
+      return;
+    }
     wszMessage[0xff] = L'\0';
+
     if (pMessage->messageType == 4) {
       TEXT_PrintGameString(wszMessage, pMessage->messageColor);
       return;
     }
 
+    uint16_t wszFormatBuf[0x264];
+    uint16_t wszMsgBuf[0x264];
+    uint16_t wszShortName[0x10];
     Fog::File::CONTAINER_InitializeBuffer(wszFormatBuf, 2, 0x264, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
     Fog::File::CONTAINER_InitializeBuffer(wszMsgBuf, 2, 0x264, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
     Fog::File::CONTAINER_InitializeBuffer(wszShortName, 2, 0x10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-    byMsgType = pMessage->messageType;
-    if (byMsgType == 6) {
-      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszMsgBuf, pszName, 0x100);
+    if (pMessage->messageType == 6) {
+      D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszMsgBuf, pMessage->message, 0x100);
       D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszShortName, pMessage->name, 0x10);
       D2Lang::Unicode::UNISYS::UNICODE_FormatWideString(0x264, wszFormatBuf, D2Lang::StrTable::strtable::GetLocaleString(0xe4a), wszShortName, wszMsgBuf);
       ui::UI_RemoveColorCodesFromString(wszFormatBuf);
       TEXT_PrintGameString(wszFormatBuf, 2);
-      return;
-    }
-    if (byMsgType == 2) {
-      pbNameScan = pMessage->name;
-      pbNameScan = pbNameScan + strlen(pbNameScan) + 1;
-      pszName = pszName + strlen(pszName) + 1;
-      if (pbNameScan + (-1 - (intptr_t)(pMessage->name + 1)) < (char*)0xf) {
+    } else if (pMessage->messageType == 2) {
+      const int nNameLen = strlen(pMessage->name);
+      const int nTextLen = strlen(pMessage->message);
+      if (nNameLen >= 1 && nNameLen <= 15) {
         D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszShortName, pMessage->name, 0x10);
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszFormatBuf, wszShortName);
-        pszWideOut = D2Lang::StrTable::strtable::GetLocaleString(0xe46);
-        D2Lang::Unicode::UNISYS::AppendToBuffer(wszFormatBuf, pszWideOut);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszFormatBuf, D2Lang::StrTable::strtable::GetLocaleString(0xe46));
         D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMsgBuf, wszMessage);
         D2Lang::Unicode::UNISYS::AppendToBuffer(wszFormatBuf, wszMsgBuf);
         TEXT_PrintGameString(wszFormatBuf, 2);
         return;
       }
-      if ((intptr_t)pszName - (intptr_t)(pMessage->message + 1) <= 0x131) {
-        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszFormatBuf, wszMessage);
-        TEXT_PrintGameString(wszFormatBuf, 2);
+      if (nTextLen > 0x131) {
         return;
       }
-    } else {
-      switch (byMsgType) {
-        case 1:
-          {
-            if (!pMessage->entityType || pMessage->entityType == 1) {
-              TEXT_PrintGameString(wszMessage, pMessage->messageColor);
-              return;
-            }
-
-            pbNameScan = pMessage->name;
-            pbNameScan = pbNameScan + strlen(pbNameScan) + 1;
-            pszName = pszName + strlen(pszName) + 1;
-            if (pbNameScan + (-1 - (intptr_t)(pMessage->name + 1)) < (char*)0xf) {
-              Fog::File::CONTAINER_InitializeBuffer(wszNameBuf2, 2, 0x10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-              D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNameBuf2, pMessage->name, 0x10);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszFormatBuf, wszNameBuf2);
-              ui::AppendAsWideChar(wszFormatBuf, 4);
-              pszWideOut = D2Lang::StrTable::strtable::GetLocaleString(0xfd0);
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMsgBuf, pszWideOut);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszMsgBuf, wszMessage);
-              ui::AppendAsWideChar(wszMsgBuf, 0);
-              D2Lang::Unicode::UNISYS::AppendToBuffer(wszFormatBuf, wszMsgBuf);
-              TEXT_PrintGameString(wszFormatBuf, pMessage->messageColor);
-              return;
-            }
-            if ((intptr_t)pszName - (intptr_t)(pMessage->message + 1) <= 0x131) {
-              D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszFormatBuf, wszMessage);
-              TEXT_PrintGameString(wszFormatBuf, pMessage->messageColor);
-              return;
-            }
-
-            break;
-          }
-        case 5:
-          {
-            if (unit) {
-              TEXT_SetUnitHoverText((uint32_t)pMessage->language, pszName, pMessage->language, unit);
-              return;
-            }
-
-            break;
-          }
-        case 7:
-          {
-            Fog::File::CONTAINER_InitializeBuffer(wcWideStart, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
-            /* int cchWideChar for MultiByteToWideChar */ /* LPWSTR lpWideCharStr for MultiByteToWideChar */ /* int cbMultiByte for MultiByteToWideChar */ /* LPCSTR lpMultiByteStr for MultiByteToWideChar */ /* DWORD dwFlags for MultiByteToWideChar */ /* UINT CodePage for MultiByteToWideChar */ 
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszFormatBuf, wszMessage);
+      TEXT_PrintGameString(wszFormatBuf, 2);
+    } else if (pMessage->messageType == 1) {
+      if (!pMessage->entityType || pMessage->entityType == 1) {
+        TEXT_PrintGameString(wszMessage, pMessage->messageColor);
+        return;
+      }
+      const int nNameLen = strlen(pMessage->name);
+      const int nTextLen = strlen(pMessage->message);
+      if (nNameLen >= 1 && nNameLen <= 15) {
+        uint16_t wszNameBuf2[0x10];
+        Fog::File::CONTAINER_InitializeBuffer(wszNameBuf2, 2, 0x10, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+        D2Lang::Unicode::UNISYS::STRING_CopyCharToWCharWithSetMaxSize(wszNameBuf2, pMessage->name, 0x10);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszFormatBuf, wszNameBuf2);
+        ui::AppendAsWideChar(wszFormatBuf, 4);
+        D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszMsgBuf, D2Lang::StrTable::strtable::GetLocaleString(0xfd0));
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszMsgBuf, wszMessage);
+        ui::AppendAsWideChar(wszMsgBuf, 0);
+        D2Lang::Unicode::UNISYS::AppendToBuffer(wszFormatBuf, wszMsgBuf);
+        TEXT_PrintGameString(wszFormatBuf, pMessage->messageColor);
+        return;
+      }
+      if (nTextLen > 0x131) {
+        return;
+      }
+      D2Lang::Unicode::UNISYS::STRING_CopyWideString(wszFormatBuf, wszMessage);
+      TEXT_PrintGameString(wszFormatBuf, pMessage->messageColor);
+    } else if (pMessage->messageType == 5) {
+      if (unit) {
+        TEXT_SetUnitHoverText((uint32_t)pMessage->language, pMessage->message, pMessage->language, unit);
+      }
+    } else if (pMessage->messageType == 7) {
+      uint16_t wcWideStart[0x100];
+      Fog::File::CONTAINER_InitializeBuffer(wcWideStart, 2, 0x100, D2Lang::Unicode::UNISYS::STRING_ZeroOneWCHAR);
+      char* pszName = pMessage->message;
 #if !defined(_WIN32) && D2_MAC_CARBON
             MAC_ConvertTextToUnicode(pszName, (char*)wcWideStart, strlen(pszName), 0x200, -0x80);
 #else
             MultiByteToWideChar(0, 1, pszName, 0x100, (LPWSTR)wcWideStart, 0x100);
 #endif
-            byMsgType = pMessage->language;
-            nCheckResult = D2Lang::StrTable::strtable::MISC_GetLanguageCode();
-            if (byMsgType != nCheckResult) {
-              pszWideOut = wcWideStart;
-              wcNext = wcWideStart[0];
-              while (wcNext != L'\0') {
-                pszWideOut++;
-                wcNext = *pszWideOut;
-              }
-            }
-
-            Inv::CloseScrollOfWhatever(wcWideStart, (uint32_t)pMessage->messageColor);
-            break;
-          }
+      const int nLanguage = pMessage->language;
+      if (nLanguage != (int)D2Lang::StrTable::strtable::MISC_GetLanguageCode()) {
+        for (uint16_t* pszWideOut = wcWideStart; *pszWideOut; pszWideOut++) {
+        }
       }
+
+      Inv::CloseScrollOfWhatever(wcWideStart, nLanguage, pMessage->messageColor);
     }
 }
 
