@@ -12681,11 +12681,11 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00633640	0063367d	D2Common::DATATBLS::ItemTbls::ConvertItemCodeToClassIdAndGetItemsTxtLine	Source/D2Common/DataTbls/ItemTbls	sourcemap	21	21	0	1.000	MATCH	2 refs unverified	61	0
 00633680	00633699	D2Common::DATATBLS::ItemTbls::TXT_Items_ConvertItemCodeToItemClassId	Source/D2Common/DataTbls/ItemTbls	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	25	0
 006336a0	0063372a	D2Common::DATATBLS::ItemTbls::ITEMTBLS_ParseSkillMonTypeOrStateId	Source/D2Common/DataTbls/ItemTbls	sourcemap	63	63	0	1.000	MATCH	4 refs unverified	138	0
-00633730	00633e96	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_MagicAffixes	Source/D2Common/DataTbls/ItemTbls	sourcemap	326	326	2	0.994	INSN_MATCH	18 refs unverified	1881	6
+00633730	00633e96	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_MagicAffixes	Source/D2Common/DataTbls/ItemTbls	sourcemap	326	326	0	1.000	MATCH	18 refs unverified	1887	0
 00633ea0	00633ec8	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeMagicAffixes	Source/D2Common/DataTbls/ItemTbls	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	40	0
 00633ed0	00633ed6	D2Common::DATATBLS::ItemTbls::TXT_MagicAffixes_GetTableInfo	Source/D2Common/DataTbls/ItemTbls	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00633ee0	00633f32	D2Common::DATATBLS::ItemTbls::TXT_magicaffixes_GetLine	Source/D2Common/DataTbls/ItemTbls	sourcemap	26	26	0	0.962	MATCH	3 refs unverified	82	0
-00633f40	00634214	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_RareAffixes	Source/D2Common/DataTbls/ItemTbls	sourcemap	164	164	3	0.982	INSN_MATCH	12 refs unverified	715	9
+00633f40	00634214	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_RareAffixes	Source/D2Common/DataTbls/ItemTbls	sourcemap	164	164	0	1.000	MATCH	12 refs unverified	724	0
 00634220	00634248	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeRareAffixes	Source/D2Common/DataTbls/ItemTbls	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	40	0
 00634250	00634256	D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetTableInfo	Source/D2Common/DataTbls/ItemTbls	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00634260	006342ac	D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetLine	Source/D2Common/DataTbls/ItemTbls	sourcemap	25	25	0	0.960	MATCH	3 refs unverified	76	0
@@ -13549,7 +13549,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0065c660	0065c691	D2Common::ITEMS::ItemMods::TXT_magixaffixes_GetModEntry	Source/D2Common/Items/ItemMods	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	49	0
 0065c6a0	0065c6cd	D2Common::ITEMS::ItemMods::TXT_UniqueItems_GetModEntry	Source/D2Common/Items/ItemMods	sourcemap	14	14	0	0.929	MATCH	1 refs unverified	45	0
 0065c6d0	0065c728	D2Common::ITEMS::ItemMods::ITEMMOD_GetMaxLevelAtIndex	Source/D2Common/Items/ItemMods	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	88	0
-0065c730	0065c7a0	D2Common::ITEMS::ItemMods::ITEMMOD_GetPropertyFromAffix	Source/D2Common/Items/ItemMods	sourcemap	24	32	0	0.643	OUR+8	9 table entries differ	63	16
+0065c730	0065c7a0	D2Common::ITEMS::ItemMods::ITEMMOD_GetPropertyFromAffix	Source/D2Common/Items/ItemMods	sourcemap	24	24	0	0.958	MATCH	1 refs unverified	79	0
 0065c7a0	0065c7c2	D2Common::ITEMS::ItemMods::ITEMMODS_UnpackSkillAndLevel	Source/D2Common/Items/ItemMods	sourcemap	13	13	0	1.000	MATCH		34	0
 0065c7d0	0065c811	D2Common::ITEMS::ItemMods::ITEMMODS_UnpackChargedSkill	Source/D2Common/Items/ItemMods	sourcemap	23	23	0	1.000	MATCH		65	0
 0065c820	0065c931	D2Common::ITEMS::ItemMods::ITEMMOD_FindChargedSkill	Source/D2Common/Items/ItemMods	sourcemap	109	109	0	1.000	MATCH	1 refs unverified	273	0
@@ -13625,7 +13625,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0065fd20	0065fd61	D2Common::ITEMS::ItemMods::ITEMPROP_ApplyEthereal	Source/D2Common/Items/ItemMods	sourcemap	28	28	0	1.000	MATCH		65	0
 0065fd70	0065fe0c	D2Common::ITEMS::ItemMods::ITEMMOD_ApplyPropertyToUnitStatsExpansion	Source/D2Common/Items/ItemMods	sourcemap	58	58	0	0.983	MATCH	3 refs unverified	151	0
 0065fe10	0065feb9	D2Common::ITEMS::ItemMods::ITEMMOD_ApplyPropertyToUnitStats	Source/D2Common/Items/ItemMods	sourcemap	67	67	0	0.985	MATCH	4 refs unverified	169	0
-0065fec0	0066009c	D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats	Source/D2Common/Items/ItemMods	sourcemap	173	172	0	0.783	OUR-1	6 table entries differ	343	64
+0065fec0	0066009c	D2Common::ITEMS::ItemMods::ApplyRuneAndGemStats	Source/D2Common/Items/ItemMods	sourcemap	173	175	0	0.874	OUR+2	2 table entries differ	408	25
 006600a0	0066011a	D2Common::ITEMS::ItemMods::RollRunewordMostlikely	Source/D2Common/Items/ItemMods	sourcemap	52	52	0	1.000	MATCH		122	0
 00660120	00660239	D2Common::ITEMS::ItemMods::ITEMMOD_ApplySetBonuses	Source/D2Common/Items/ItemMods	sourcemap	103	103	0	1.000	MATCH	1 refs unverified	281	0
 00660240	0066028a	D2Common::ITEMS::ItemMods::ITEMMOD_ApplyRunewordProperties	Source/D2Common/Items/ItemMods	sourcemap	31	31	0	1.000	MATCH		74	0
@@ -14120,7 +14120,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0067a690	0067a73e	D2Common::Drlg::Path::DRLGPATH_AdvancePathNodeChain	Source/D2Common/Drlg/IDAstar	sourcemap	63	63	0	1.000	MATCH	1 refs unverified	174	0
 0067a740	0067a9e7	D2Common::Drlg::Path::DRLGPATH_AStarExpandNode	Source/D2Common/Drlg/IDAstar	sourcemap	207	205	0	0.927	OUR-2		611	49
 0067a9f0	0067aa9e	D2Common::Drlg::Path::DRLGPATH_ExtractPathFromResult	Source/D2Common/Drlg/IDAstar	sourcemap	69	69	0	1.000	MATCH	1 refs unverified	174	0
-0067aaa0	0067acf8	D2Common::Drlg::Path::DRLGPATH_FindPathAStar	Source/D2Common/Drlg/IDAstar	sourcemap	176	176	100	0.955	INSN_COUNT_MATCH	2 refs unverified	563	0
+0067aaa0	0067acf8	D2Common::Drlg::Path::DRLGPATH_FindPathAStar	Source/D2Common/Drlg/IDAstar	sourcemap	176	176	0	0.994	MATCH	2 refs unverified	597	0
 0067ad00	0067adc0	D2Common::Drlg::Path::PATH_FindPathAStar	Source/D2Common/Drlg/Path	sourcemap	79	79	0	1.000	MATCH		192	0
 0067adc0	0067adf5	D2Common::Drlg::Path::DRLGPATH_GetSimpleDistancePacked2	Source/D2Common/Drlg/Path	sourcemap	24	24	0	1.000	MATCH		53	0
 0067ae00	0067ae4a	D2Common::Drlg::Path::DRLGPATH_FindNodeInOpenList	Source/D2Common/Drlg/Path	sourcemap	26	26	0	0.923	MATCH	2 refs unverified	74	0

@@ -605,6 +605,8 @@ Source/D2Common/Inventory/Inventory	D2Common::INVENTORY::Inventory::GetItemDataI
 Source/D2Common/Items/ItemMods	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Common/Items/ItemMods	D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline	10 insns
 Source/D2Common/Items/ItemMods	D2Common::ITEMS::Items::ITEMS_GetItemStatCostTxtInline	10 insns
+Source/D2Common/Items/ItemMods	D2Common::ITEMS::ItemMods::SetBonusStatListFlags	5 insns
+Source/D2Common/Items/ItemMods	D2Common::ITEMS::ItemMods::SetBonusState	6 insns
 Source/D2Common/Items/ItemMods	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Common/Items/ItemMods	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Common/Items/Items	D2Common::DATATBLS::DataTbls::TXT_States_GetLineInline	13 insns
