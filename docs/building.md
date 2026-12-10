@@ -111,11 +111,14 @@ cmake --build build-launcher --target launcher
 `mopaq`, `modump`, `mocheck`, `moextract`, `mounpaq`, `mpqcmp`, `mpqcrc`) and `Signature`
 (`tools/Signature`) and the Diablo II 1.00 installer and uninstaller (`tools/DiabInst`: `diabinst`
 builds `INSTALL.exe`, `diiunin` builds `DIIUnin.exe`), linked against their own static copy of the
-tree's 1.14d Storm. It is off by default and does not change `d2.exe`:
+tree's 1.14d Storm. It also compiles the classic Mac OS Diablo II 1.00 installer
+(`tools/StarInstaller`: `starinstaller`, an object library). That one is object files only: it is
+classic Mac OS Toolbox code, and nothing here can link or run it (`tools/StarInstaller/README.md`).
+The option is off by default and does not change `d2.exe`:
 
 ```sh
 cmake -S . -B build-tools -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON
-cmake --build build-tools --target mopaq modump mocheck moextract mounpaq mpqcmp mpqcrc Signature diabinst diiunin
+cmake --build build-tools --target mopaq modump mocheck moextract mounpaq mpqcmp mpqcrc Signature diabinst diiunin starinstaller
 ```
 
 The module table is `project.json` (`modules`): each module's directory, kind, dependencies

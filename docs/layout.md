@@ -21,6 +21,7 @@ source paths show where the binaries record them (for example `D2Game/Quests/`, 
 |`3rdparty/luajit/`|LuaJIT 2.1, vendored unmodified for the mod host (`3rdparty/luajit/PROVENANCE`)|
 |`tools/MoPaq/`, `tools/Signature/`|Blizzard's MPQ tools and the map signer, built with `-DREDIVIVUS_TOOLS=ON` against the tree's Storm|
 |`tools/DiabInst/`|the Diablo II 1.00 installer `INSTALL.EXE` and uninstaller `DIIUnin.exe`, built with `-DREDIVIVUS_TOOLS=ON` (`tools/DiabInst/README.md`)|
+|`tools/StarInstaller/`|the classic Mac OS Diablo II 1.00 installer (StarInstaller, PowerPC) and its launcher, compiled to object files only with `-DREDIVIVUS_TOOLS=ON` (`tools/StarInstaller/README.md`)|
 |`project.json`|the module table (below)|
 
 ## Modules
