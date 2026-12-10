@@ -969,7 +969,9 @@ void __stdcall INV_DrawSocketedItems(D2UnitStrc * pUnit, D2GridScreenCoordinates
 
     uint8_t nItemWidth;
     uint8_t nItemHeight;
-    D2UnitStrc* pSocketedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pUnit->pInventory);
+    // The inventory read into its own local first. codegen-chosen: inventory temporary
+    D2InventoryStrc* pInventory = pUnit->pInventory;
+    D2UnitStrc* pSocketedItem = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
     D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pUnit, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
     uint8_t nSocketCount = D2Common::ITEMS::Items::ITEM_GetSocketsCount(pUnit);
     const D2SocketOffsetStrc* pOffsets = gaSocketOffsets[(2 * nSocketCount + nItemWidth) * 4 + nItemHeight - 13];
