@@ -2371,7 +2371,7 @@ start	end	name	tu	symbol	method	detail
 004526c0	004527c8	D2Client::UI::ui::UI_BuildUberBossImmunityString	Source/D2Client/UI/ui	?UI_BuildUberBossImmunityString@ui@UI@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap ui.cpp.map
 004527d0	00452ae8	D2Client::UI::ui::UI_FormatItemNameWithQuality	Source/D2Client/UI/ui	?UI_FormatItemNameWithQuality@ui@UI@D2Client@@YIXPAUD2UnitStrc@@PAGH@Z	sourcemap	sourcemap ui.cpp.map
 00452af0	00452bda	D2Client::UI::ui::UI_FormatPlayerNameAndStatus	Source/D2Client/UI/ui	?UI_FormatPlayerNameAndStatus@ui@UI@D2Client@@YGXPAUD2UnitStrc@@PAGHPAH2@Z	sourcemap	sourcemap ui.cpp.map
-00452be0	00452c69	D2Client::UI::ui::UI_ShowMonsterNameBar	Source/D2Client/UI/ui	?UI_ShowMonsterNameBar@ui@UI@D2Client@@YGXHPAUD2UnitStrc@@@Z	sourcemap	sourcemap ui.cpp.map
+00452be0	00452c69	D2Client::UI::ui::UI_ShowMonsterNameBar	Source/D2Client/UI/ui	?UI_ShowMonsterNameBar@ui@UI@D2Client@@YGXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap ui.cpp.map
 00452c70	00452d18	D2Client::UI::ui::UI_GetRosterPlayerInfoForDisplay	Source/D2Client/UI/ui	?UI_GetRosterPlayerInfoForDisplay@ui@UI@D2Client@@YGIPAGPAHPAUD2UnitStrc@@1@Z	sourcemap	sourcemap ui.cpp.map
 00452d20	00452e43	D2Client::UI::ui::UI_DrawMercenaryHealthBar	Source/D2Client/UI/ui	?UI_DrawMercenaryHealthBar@ui@UI@D2Client@@YGXXZ	sourcemap	sourcemap ui.cpp.map
 00452e50	00453056	D2Client::UI::ui::DRAW_Direct_RectFrame	Source/D2Client/UI/ui	?DRAW_Direct_RectFrame@ui@UI@D2Client@@YIXPAUtagRECT@@@Z	sourcemap	sourcemap ui.cpp.map
@@ -2770,8 +2770,8 @@ start	end	name	tu	symbol	method	detail
 00460ff0	00461004	D2Client::UNIT::Player::PLAYER_FreeUnitLightMap	Source/D2Client/Unit/Player	?PLAYER_FreeUnitLightMap@Player@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 00461010	00461063	D2Client::UNIT::Player::CLIENT_HandlePlayerDeath	Source/D2Client/Unit/Player	?CLIENT_HandlePlayerDeath@Player@UNIT@D2Client@@YAXPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 00461070	004610b3	D2Client::UNIT::Player::CLIENT_PlayIndexedUnitSound	Source/D2Client/Unit/Player	?CLIENT_PlayIndexedUnitSound@Player@UNIT@D2Client@@YGXPAUD2UnitStrc@@H@Z	sourcemap	sourcemap Player.cpp.map
-004610c0	00461154	D2Client::UNIT::Player::PLAYER_CheckSkillUsability	Source/D2Client/Unit/Player	?PLAYER_CheckSkillUsability@Player@UNIT@D2Client@@YGIPAHPAUD2UnitStrc@@PAPAUD2SkillStrc@@@Z	sourcemap	sourcemap Player.cpp.map
-00461160	00461171	D2Client::UNIT::Player::PLAYER_CheckSkillUsability_Extern	Source/D2Client/Unit/Player	?PLAYER_CheckSkillUsability_Extern@Player@UNIT@D2Client@@YGIPAHPAUD2UnitStrc@@PAPAUD2SkillStrc@@@Z	bracket	between 004610c0 and 00461180
+004610c0	00461154	D2Client::UNIT::Player::PLAYER_CheckSkillUsability	Source/D2Client/Unit/Player	?PLAYER_CheckSkillUsability@Player@UNIT@D2Client@@YGIPAPAUD2SkillStrc@@PAHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
+00461160	00461171	D2Client::UNIT::Player::PLAYER_CheckUnderMouseSkill	Source/D2Client/Unit/Player	?PLAYER_CheckUnderMouseSkill@Player@UNIT@D2Client@@YGIPAUD2UnderMouseStrc@@PAH@Z	exact	identical code, 9 insns
 00461180	004611e2	D2Client::UNIT::Player::PLAYER_ValidateSkillMessage	Source/D2Client/Unit/Player	?PLAYER_ValidateSkillMessage@Player@UNIT@D2Client@@YGIPAHPAUD2UnitStrc@@PAUD2ServerMessageHandleStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 004611f0	00461244	D2Client::UNIT::Player::PLAYER_ApplyCurrentSkillFlags	Source/D2Client/Unit/Player	?PLAYER_ApplyCurrentSkillFlags@Player@UNIT@D2Client@@YGXHPAUD2UnitStrc@@@Z	sourcemap	sourcemap Player.cpp.map
 00461250	004616fe	D2Client::UNIT::Player::PlayerMessage	Source/D2Client/Unit/Player	?PlayerMessage@Player@UNIT@D2Client@@YIHHPAUD2UnitStrc@@PAUD2ServerMessageHandleStrc@@H@Z	sourcemap	sourcemap Player.cpp.map
@@ -4347,7 +4347,7 @@ start	end	name	tu	symbol	method	detail
 004aa980	004aa9b8	D2Client::UI::SpellSel::SPELLSEL_FreeSkilltreeGraphic	Source/D2Client/UI/SpellSel	?SPELLSEL_FreeSkilltreeGraphic@SpellSel@UI@D2Client@@YGXXZ	sourcemap	sourcemap SpellSel.cpp.map
 004aa9c0	004aaa4c	D2Client::UI::SpellSel::SPELLSEL_GetSkillTreeRowOffset	Source/D2Client/UI/SpellSel	?SPELLSEL_GetSkillTreeRowOffset@SpellSel@UI@D2Client@@YAHD@Z	sourcemap	sourcemap SpellSel.cpp.map
 004aaa50	004aaa92	D2Client::UI::SpellSel::SPELLSEL_GetSkillTreeColumnOffset	Source/D2Client/UI/SpellSel	?SPELLSEL_GetSkillTreeColumnOffset@SpellSel@UI@D2Client@@YAHD@Z	sourcemap	sourcemap SpellSel.cpp.map
-004aaaa0	004aaad6	D2Client::UI::SpellSel::SPELLSEL_DrawTabHeader	Source/D2Client/UI/SpellSel	?SPELLSEL_DrawTabHeader@SpellSel@UI@D2Client@@YIXPAGHH@Z	sourcemap	sourcemap SpellSel.cpp.map
+004aaaa0	004aaad6	D2Client::UI::SpellSel::SPELLSEL_DrawTabHeader	Source/D2Client/UI/SpellSel	?SPELLSEL_DrawTabHeader@SpellSel@UI@D2Client@@YGXPAGH@Z	sourcemap	sourcemap SpellSel.cpp.map
 004aaae0	004aacd4	D2Client::UI::SpellSel::SPELLSEL_DrawSkilltreeBackground	Source/D2Client/UI/SpellSel	?SPELLSEL_DrawSkilltreeBackground@SpellSel@UI@D2Client@@YGXPAUDC6@@H@Z	sourcemap	sourcemap SpellSel.cpp.map
 004aace0	004ab2ed	D2Client::UI::SpellSel::DRAW_UI_SkillsWindow_II	Source/D2Client/UI/SpellSel	?DRAW_UI_SkillsWindow_II@SpellSel@UI@D2Client@@YGXXZ	sourcemap	sourcemap SpellSel.cpp.map
 004ab2f0	004ab301	D2Client::UI::SpellSel::thunk_D2GFX_GetColorFromPalette_C	Source/D2Client/UI/SpellSel	?thunk_D2GFX_GetColorFromPalette_C@SpellSel@UI@D2Client@@YGXXZ	sourcemap	sourcemap SpellSel.cpp.map
@@ -5665,9 +5665,9 @@ start	end	name	tu	symbol	method	detail
 004e77a0	004e78f9	D2Client::UI::SkillDesc::SKILLDESC_FormatRangeDivided	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatRangeDivided@SkillDesc@UI@D2Client@@YGHPAGGGIIH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e7900	004e7927	D2Client::UI::SkillDesc::SKILLDESC_AppendStringLine	Source/D2Client/UI/SkillDesc	?SKILLDESC_AppendStringLine@SkillDesc@UI@D2Client@@YAHGPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e7930	004e79d1	D2Client::UI::SkillDesc::SKILLDESC_FormatStringWithCalc	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatStringWithCalc@SkillDesc@UI@D2Client@@YGHIGHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
-004e79e0	004e7a90	D2Client::UI::SkillDesc::SKILLDESC_FormatSignedValue	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatSignedValue@SkillDesc@UI@D2Client@@YGHHGHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004e79e0	004e7a90	D2Client::UI::SkillDesc::SKILLDESC_FormatSignedValue	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatSignedValue@SkillDesc@UI@D2Client@@YGHPAGGHH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e7a90	004e7b86	D2Client::UI::SkillDesc::SKILLDESC_FormatDecimalWithStrings	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatDecimalWithStrings@SkillDesc@UI@D2Client@@YGHGGHIPAGH@Z	sourcemap	sourcemap SkillDesc.cpp.map
-004e7b90	004e7c29	D2Client::UI::SkillDesc::SKILLDESC_FormatDecimalWithLabel	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatDecimalWithLabel@SkillDesc@UI@D2Client@@YGHHGHHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004e7b90	004e7c29	D2Client::UI::SkillDesc::SKILLDESC_FormatDecimalWithLabel	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatDecimalWithLabel@SkillDesc@UI@D2Client@@YGHGPAGHHH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e7c30	004e7ce0	D2Client::UI::SkillDesc::SKILLDESC_FormatValuePercentage	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatValuePercentage@SkillDesc@UI@D2Client@@YGHHGHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e7ce0	004e7da1	D2Client::UI::SkillDesc::SKILLDESC_FormatValueTwoStrings	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatValueTwoStrings@SkillDesc@UI@D2Client@@YGHHGGHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004e7db0	004e7e68	D2Client::UI::SkillDesc::SKILLDESC_FormatTwoValuesSigned	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatTwoValuesSigned@SkillDesc@UI@D2Client@@YGHHHHHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
@@ -5733,9 +5733,9 @@ start	end	name	tu	symbol	method	detail
 004ec280	004ec2da	D2Client::UI::SkillDesc::SKILLDESC_DescLine32_MissileDamage	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine32_MissileDamage@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@HHPAGG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004ec2e0	004ec50a	D2Client::UI::SkillDesc::SKILLDESC_DescLine9_ElemDamage	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine9_ElemDamage@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAGHHHI@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004ec510	004ec531	D2Client::UI::SkillDesc::SKILLDESC_DescLine8_AppendToHit	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine8_AppendToHit@SkillDesc@UI@D2Client@@YAHHPAUD2UnitStrc@@PAGH@Z	sourcemap	sourcemap SkillDesc.cpp.map
-004ec540	004ec61f	D2Client::UI::SkillDesc::SKILLDESC_FormatMissileDamage	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatMissileDamage@SkillDesc@UI@D2Client@@YGHHHGPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004ec540	004ec61f	D2Client::UI::SkillDesc::SKILLDESC_FormatMissileDamage	Source/D2Client/UI/SkillDesc	?SKILLDESC_FormatMissileDamage@SkillDesc@UI@D2Client@@YGHGPAGHH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004ec620	004ec6e8	D2Client::UI::SkillDesc::SKILLDESC_DescLine16_MissileDamage	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine16_MissileDamage@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@PAUD2SkillsTxt@@HHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
-004ec6f0	004ec732	D2Client::UI::SkillDesc::SKILLDESC_DescLine1B_AppendDamage	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine1B_AppendDamage@SkillDesc@UI@D2Client@@YGXPAUD2UnitStrc@@HHPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
+004ec6f0	004ec732	D2Client::UI::SkillDesc::SKILLDESC_DescLine1B_AppendDamage	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine1B_AppendDamage@SkillDesc@UI@D2Client@@YGHPAUD2UnitStrc@@PAGHH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004ec740	004ec7d8	D2Client::UI::SkillDesc::SKILLDESC_DescLine1A_SkillDamage	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine1A_SkillDamage@SkillDesc@UI@D2Client@@YGXPAGPAUD2SkillsTxt@@PAUD2UnitStrc@@HH@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004ec7e0	004ec8f7	D2Client::UI::SkillDesc::SKILLDESC_DescLine3F_SignedPctRange	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine3F_SignedPctRange@SkillDesc@UI@D2Client@@YGHHGHHGPAG@Z	sourcemap	sourcemap SkillDesc.cpp.map
 004ec900	004ec9f7	D2Client::UI::SkillDesc::SKILLDESC_DescLine2A_DecimalRange	Source/D2Client/UI/SkillDesc	?SKILLDESC_DescLine2A_DecimalRange@SkillDesc@UI@D2Client@@YGHHGHHGPAGH@Z	sourcemap	sourcemap SkillDesc.cpp.map

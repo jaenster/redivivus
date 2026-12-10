@@ -161,7 +161,10 @@ Source/D2Client/Game/Select	D2Client::GAME::Select::FlagBit_D2UnitStrc_eUnitFlag
 Source/D2Client/Game/Select	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
 Source/D2Client/Game/Select	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$1	3 insns
 Source/D2Client/Game/Select	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ	2 insns
+Source/D2Client/Game/Sound	D2Client::GAME::Sound::SOUND_KeepMatchesSoundId	1 insns
 Source/D2Client/Game/Sound	D2Client::GAME::Sound::SOUND_SetSoundMixerInline	29 insns
+Source/D2Client/Game/View	D2Client::GAME::View::VIEW_SeedStepFrom	13 insns
+Source/D2Client/Game/View	D2Client::GAME::View::VIEW_SeedRollBelow	36 insns
 Source/D2Client/Game/View	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Game/View	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Client/Game/Wall2	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
@@ -233,6 +236,7 @@ Source/D2Client/Skills/SkillsSor	D2Common::Units::GetXPosFromDynamicPathUnitInli
 Source/D2Client/Skills/SkillsSor	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/Skills/SkillsSor	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Skills/SkillsSor	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
+Source/D2Client/Sound/SoundHdr	D2Client::Sound::SOUND_KeepFileExists	1 insns
 Source/D2Client/Sound/SoundInst	D2Client::Sound::FindChannelInline	14 insns
 Source/D2Client/Sound/SoundInst	D2Client::Sound::SOUND_MinFloat	18 insns
 Source/D2Client/Sound/SoundInst	D2Client::Sound::SOUND_MaxFloat	18 insns
@@ -274,6 +278,7 @@ Source/D2Client/UI/Inv	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/UI/Inv	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/Inv	D2Client::UI::Inv::INV_IsPointInBox	16 insns
 Source/D2Client/UI/ListBox/ListBoxImplementation	D2Client::UI::ListBox::ListBoxImplementation::IsMouseInBoundsInline	25 insns
+Source/D2Client/UI/ListBox/ListBoxImplementation	D2Client::UI::ListBox::ListBoxImplementation::LISTBOX_DrawScrollBarTiles	30 insns
 Source/D2Client/UI/ListBox/ListBoxWrapper	D2Client::UI::ListBox::ListBoxWrapper::?1??Destructor::EhState0::EhState0	8 insns
 Source/D2Client/UI/ListBox/ListBoxWrapper	D2Client::UI::ListBox::ListBoxWrapper::?1??Destructor::EhState0::~EhState0	3 insns
 Source/D2Client/UI/ListBox/ListBoxWrapper	_unwindfunclet$?Destructor@ListBoxWrapper@ListBox@UI@D2Client@@YIXPAU1@H@Z$0	2 insns
@@ -375,6 +380,7 @@ Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::FlagBit_D2UnitStrc_eUnitFl
 Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::FlagBit_D2UnitStrc_eUnitFlags_2	7 insns
 Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::FlagBit_D2UnitStrc_eUnitFlags_21	7 insns
 Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::MISSILE_ApplyRatio	56 insns
+Source/D2Client/Unit/Missile	D2Client::UNIT::Missile::MISSILE_RotateOffsetHalf	17 insns
 Source/D2Client/Unit/Missile	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/Unit/Missile	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Client/Unit/Missile	_unwindfunclet$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NONE@@@@QAE@XZ$0	3 insns
@@ -419,6 +425,8 @@ Source/D2Client/Unit/Player	D2Common::Units::GetYPosFromDynamicPathUnitInline	18
 Source/D2Client/Unit/Player	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Unit/Player	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/Unit/Player	D2Common::Units::GetClassIdInline	6 insns
+Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_KeepCheckUnderMouseSkill	3 insns
+Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_CheckSkillUsability_Extern	13 insns
 Source/D2Client/Unit/Player	D2Client::UNIT::Player::PLAYER_ValidateSkillMessage_Extern	11 insns
 Source/D2Client/Unit/Player	D2Client::UNIT::Player::FlagBit_D2UnitStrc_eUnitFlags_6	7 insns
 Source/D2Client/Unit/Player	D2Client::UNIT::Player::CLIENT_MovePlayerToPosition_Extern	12 insns
