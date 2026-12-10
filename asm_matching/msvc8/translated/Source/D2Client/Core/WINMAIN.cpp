@@ -52,7 +52,7 @@ typedef int32_t (__stdcall *pfnSCmdErrorCallback)(uint32_t * pErrorInfo);
 #endif
 #ifndef RECON_FPTD_WndProcB
 #define RECON_FPTD_WndProcB
-typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, uint32_t param_3, LPARAM param_4);
+typedef LRESULT (__stdcall *WndProcB)(HWND param_1, uint32_t uMsg, WPARAM param_3, LPARAM param_4);
 #endif
 #ifndef RECON_FPTD_fpGameLoopFunction
 #define RECON_FPTD_fpGameLoopFunction

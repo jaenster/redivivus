@@ -3974,7 +3974,7 @@ void __stdcall UIMENU_LadderBoard_PrintClassesAndTableHeaders() {
     D2Win::Src::D2WinTextBox::D2WINTEXTBOX_SetColumnAlignment(g_pLadderBoardTextBox, 4, 0x10);
     CHATDLG_ClearLadderBoard();
     ::D2WinTimer* pTimer = (::D2WinTimer*)FORMS_CreateAnyFormFromListEx(0x80);
-    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey((int*)pTimer);
+    D2Win::Src::D2WinTimer::D2WINTIMER_DisableSpaceKey(pTimer);
     D2Win::Src::D2WinTimer::D2WINTIMER_SetRepeating(pTimer);
     gszLadderCharNameFilter[0] = '\0';
 }

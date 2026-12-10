@@ -139,7 +139,7 @@ BOOL __fastcall D2WINMAIN_IsControlActive(struct D2ControlStrc * pControl);
 uint32_t __stdcall FORMS_GetFormTextAndEditBox_Unref_004f97d0();
 void __stdcall DrawCursorOOG();
 void __stdcall DRAW_UI_Sprites();
-LRESULT __stdcall WndProc(HWND hWnd, uint32_t uMsg, uint32_t nWParam, LPARAM lParam);
+LRESULT __stdcall WndProc(HWND hWnd, uint32_t uMsg, WPARAM nWParam, LPARAM lParam);
 int __fastcall Unreferenced_004f9b30(struct D2ControlStrc * pControl);
 void __stdcall INPUT_FormKeyHandler(struct D2UIMouseMsgStrc * pMsg);
 void __stdcall INPUT_FormKeyDownHandler(struct D2UIMouseMsgStrc * pMsg);

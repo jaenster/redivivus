@@ -705,7 +705,7 @@ void __stdcall RENDERER_DrawOutOfGameScene() {
     D2WINMAIN_FreeLeadingFormControls();
 }
 
-LRESULT __stdcall WndProc(HWND hWnd, uint32_t uMsg, uint32_t nWParam, LPARAM lParam) {
+LRESULT __stdcall WndProc(HWND hWnd, uint32_t uMsg, WPARAM nWParam, LPARAM lParam) {
     LRESULT lResult;
     if (!D2GFX::gbGfxWindowCreated) {
       return 0;
