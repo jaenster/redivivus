@@ -13,9 +13,8 @@
 // line -2. The 2003 build passes MSVC raw names (".?AUMOVENODE@@", ".D" for char); here they are
 // GCC's. Storm only uses the tag for its allocation statistics.
 //
-// Mopaq2003/mpqstpl.h has the same list shape for the Mopaq-API's objects. It is not included here
-// because it pulls in Mopaq2003/mpqimports.h, whose SStrChrR is __stdcall where compat/storm.h
-// declares the 2003 __fastcall one.
+// The Mopaq-API (tools/MoPaq/src/MPQAPI.cpp) keeps its own lists in these templates too: it includes
+// this header as common/stpl.h from its host, the patcher.
 //
 // The out-of-line instances in BNUpdate that a writer checks this against: TSList<T>::TSList
 // 0x403fa0, ~TSList 0x422f40 (folded with the Mopaq-API's), TSLink<T>::NextLink 0x410bb0 and

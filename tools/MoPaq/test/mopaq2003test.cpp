@@ -1,5 +1,5 @@
 // Ours: replays BNUpdate's Patch_D2.mpq build through either the original Mopaq-API inside
-// BNUpdate-2003.exe or the rebuild (PatcherMopaq2003), so run.sh can compare the archives.
+// BNUpdate-2003.exe or the rebuild (MoPaqApi), so run.sh can compare the archives.
 //
 //   mopaq2003test <orig|new> <BNUpdate-2003.exe> <base.mpq|-> <out.mpq> <flags> <members.lst> [orig-implode]
 //

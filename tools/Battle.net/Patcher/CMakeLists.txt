@@ -1,5 +1,5 @@
 # tools/Battle.net/Patcher: Blizzard's Battle.net patcher, reconstructed from the 2003 builds that
-# Diablo II 1.10 to 1.14d ship. Built here: BNUpdate.exe (bnupdate/, common/, Mopaq2003/) and the
+# Diablo II 1.10 to 1.14d ship. Built here: BNUpdate.exe (bnupdate/, common/, and tools/MoPaq) and the
 # Prepatch stub that fronts every D2Patch_*.exe (prepatch) and LODPatch_*.exe (prepatch_lod), from
 # Prepatch/ and common/. All link Storm, which is the tree's own 1.14d Storm through the shared
 # storm114 layer (tools/compat) and its own compat/.
@@ -48,9 +48,13 @@ target_compile_options(PatcherCompat PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:${PATCHE
 target_link_libraries(PatcherCompat PUBLIC PatcherCompat114
     "$<LINK_GROUP:RESCAN,ToolsStorm114,ToolsStorm,ToolsStormSupport>")
 
-# The Mopaq-API BNUpdate links statically (Mopaq2003/: MPQAPI.cpp, SIGN.CPP, ...).
-include("${PATCHER_DIR}/Mopaq2003/CMakeLists.txt")
-target_include_directories(PatcherMopaq2003 PRIVATE "${PATCHER_DIR}/compat" "${PATCHER_DIR}")
+# The Mopaq-API BNUpdate links statically: tools/MoPaq (MoPaqApi). It takes its Storm declarations
+# (compat/storm.h) and list templates (common/stpl.h) from here, and PatcherCompat supplies their
+# implementation and the implode (compat/Implode.cpp).
+if(NOT TARGET MoPaqApi)
+    set(MOPAQ_HOST_DIR "${PATCHER_DIR}")
+    add_subdirectory("${D2_ROOT}/tools/MoPaq" "${CMAKE_CURRENT_BINARY_DIR}/MoPaq" EXCLUDE_FROM_ALL)
+endif()
 
 set(PATCHER_LIBS user32 gdi32 advapi32 shell32 comctl32 version ole32)
 
@@ -68,7 +72,7 @@ file(GLOB _bnupdate CONFIGURE_DEPENDS LIST_DIRECTORIES false
 add_executable(bnupdate WIN32 ${_bnupdate})
 set_target_properties(bnupdate PROPERTIES OUTPUT_NAME BNUpdate)
 patcher_unit_flags(bnupdate)
-target_link_libraries(bnupdate PRIVATE PatcherMopaq2003 PatcherCompat ${PATCHER_LIBS})
+target_link_libraries(bnupdate PRIVATE MoPaqApi PatcherCompat ${PATCHER_LIBS})
 target_link_options(bnupdate PRIVATE -static -static-libgcc -static-libstdc++)
 
 # The Prepatch stub. The patch executable is this stub with the patch MPQ appended on a 512-byte

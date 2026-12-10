@@ -9,7 +9,7 @@
 #pragma once
 #include <windows.h>
 #include "compat/storm.h"
-#include "Mopaq2003/mpqapi.h"
+#include "mpqapi.h"
 #include "common/common.h"
 #include "common/stpl.h"
 
