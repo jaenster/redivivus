@@ -1949,17 +1949,32 @@ void __fastcall FaceTarget(D2UnitStrc * pUnit, int32_t bImmediate) {
 
 // Determines whether pUnit may interact with / target pUnit2 (hostility & targetability check). Returns nonzero if interaction allowed, 0 if not. Resolves pets to their player owner via RosterPets::GetRosterOwnerGUID and charmed/owned units. In town: only allows player-vs-player when ROSTER_CheckPlayerCanLoot permits looting a dead party member. Out of town: rejects self/same-unit; player-vs-player uses loot rights then PlayerList party flag (8); against monsters consults MonStats2 alSel/noSel flags (always-selectable / never-selectable); players may always interact with items and objects; otherwise falls back to Path::IsAllyOf (returns true only if NOT an ally). Also blocks a player from interacting with an enemy pet they don't own.
 // 1.14d mac: 000feff4
+// codegen-chosen: IsActive's body as CanInteractWith expands it in its town test
+static D2_FORCEINLINE int CUNIT_IsActiveInline(D2UnitStrc * pUnit) {
+    if (pUnit->eUnitFlags & UNITFLAG_ISDEAD) {
+      return 1;
+    }
+
+    eD2PlayerAnimMode nAnimMode = pUnit->eAnimMode.ePlayerMode;
+    switch (UnitGetType(pUnit)) {
+      case UNIT_PLAYER:
+        if (nAnimMode == Death || nAnimMode == eD2PlayerAnimMode_ns::Dead) {
+          return 1;
+        }
+        break;
+      case UNIT_MONSTER:
+        if (nAnimMode == Death || nAnimMode == Kick) {
+          return 1;
+        }
+        break;
+    }
+
+    return 0;
+}
+
 uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
-    DWORD nUnitGUID2;
-    uint32_t nPartyFlag;
-    int bIsActive;
-    int32_t nClassId2;
-    bool bIsDead;
     eD2UnitType eUnitType1;
     DWORD nUnitGUID1;
-    eD2PlayerAnimMode eAnimMode2;
-    eD2UnitType eUnitType2;
-    eUnitType2 = UNIT_COUNT;
     if (!pUnit) {
       eUnitType1 = UNIT_COUNT;
       nUnitGUID1 = -1;
@@ -1967,121 +1982,86 @@ uint32_t __fastcall CanInteractWith(D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
       eUnitType1 = UnitGetType(pUnit);
       nUnitGUID1 = UnitGetId(pUnit);
     }
-    if (pUnit2) {
-      eUnitType2 = UnitGetType(pUnit2);
-      nUnitGUID2 = UnitGetId(pUnit2);
-    } else {
-      nUnitGUID2 = -1;
-    }
 
-    D2RoomStrc* pRoom;
-    pRoom = D2Common::Units::UNITS_GetRoom(pUnit);
-    BOOL bCheckResult;
-    bCheckResult = D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(pRoom);
-    if (!bCheckResult) {
-      DWORD nOwnerGUID;
-      if (eUnitType1 == UNIT_MONSTER) {
-        nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(nUnitGUID1);
-        if (nOwnerGUID != -1) {
-          eUnitType1 = UNIT_PLAYER;
-          nUnitGUID1 = nOwnerGUID;
-        }
-        if (pUnit && FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit) && pUnit2->eOwnerType == UNIT_PLAYER) {
-          nUnitGUID1 = pUnit->nOwnerGUID;
-          eUnitType1 = UNIT_PLAYER;
-        }
-      }
-      if (eUnitType2 == UNIT_MONSTER) {
-        nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(nUnitGUID2);
-        if (nOwnerGUID != -1) {
-          eUnitType2 = UNIT_PLAYER;
-          nUnitGUID2 = nOwnerGUID;
-        }
-        if (pUnit2 && FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit2) && pUnit2->eOwnerType == UNIT_PLAYER) {
-          nUnitGUID2 = pUnit2->nOwnerGUID;
-          eUnitType2 = UNIT_PLAYER;
-        }
-      }
-      if (eUnitType1 == eUnitType2 && nUnitGUID1 == nUnitGUID2) {
+    eD2UnitType eUnitType2 = !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2);
+    DWORD nUnitGUID2 = !pUnit2 ? -1 : UnitGetId(pUnit2);
+    if (D2Common::DUNGEON::Dungeon::DRLGROOM_IsRoomInTown(D2Common::Units::UNITS_GetRoom(pUnit))) {
+      // codegen-chosen: the dead test is IsActive's body expanded in place, as the original does here
+      if ((!pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2)) == UNIT_PLAYER && CUNIT_IsActiveInline(pUnit2) && !GAME::Roster::ROSTER_CheckPlayerCanLoot(nUnitGUID1, UnitGetId(pUnit2))) {
         return 0;
       }
-      if (eUnitType1 == UNIT_PLAYER && eUnitType2 == UNIT_PLAYER) {
-        if (pUnit2 && UnitGetType(pUnit2) == UNIT_PLAYER) {
-          bIsActive = IsActive(pUnit2);
-          if (bIsActive) {
-            bCheckResult = GAME::Roster::ROSTER_CheckPlayerCanLoot(nUnitGUID1, UnitGetId(pUnit2));
-            if (bCheckResult) {
-              return 1;
-            }
-          }
-        }
 
-        nPartyFlag = PlayerList::GetFlag(nUnitGUID1, nUnitGUID2, 8);
-        return nPartyFlag;
-      }
-      if (eUnitType2 == UNIT_MONSTER) {
-        if (!pUnit2) {
-          nClassId2 = -1;
-        } else {
-          nClassId2 = UnitGetClass(pUnit2);
-        }
-
-        bCheckResult = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nClassId2, alSel);
-        if (bCheckResult) {
-          return 1;
-        }
-        if (!pUnit2) {
-          nClassId2 = -1;
-        } else {
-          nClassId2 = UnitGetClass(pUnit2);
-        }
-
-        bCheckResult = D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(nClassId2, noSel);
-        if (bCheckResult) {
-          return 0;
-        }
-      }
-      if (eUnitType1 == UNIT_PLAYER) {
-        switch (eUnitType2) {
-          case UNIT_ITEM:
-            {
-              return 1;
-            }
-          case UNIT_OBJECT:
-            {
-              return 1;
-            }
-        }
-      }
-
-      bCheckResult = D2Common::PATH::Path::IsAllyOf(pUnit, pUnit2);
-      return (uint32_t)!bCheckResult;
-    }
-    if (!(!pUnit2 || UnitGetType(pUnit2) != UNIT_PLAYER)) {
-      if (!(pUnit2->eUnitFlags & UNITFLAG_ISDEAD)) {
-        eAnimMode2 = pUnit2->eAnimMode.ePlayerMode;
-        if (eAnimMode2 != Death) {
-          bIsDead = false;
-          if (eAnimMode2 == eD2PlayerAnimMode_ns::Dead) {
-            bIsDead = true;
-          }
-          if (!bIsDead) {
-            goto check_foreign_pet;
-          }
-        }
-      }
-
-      bCheckResult = GAME::Roster::ROSTER_CheckPlayerCanLoot(nUnitGUID1, UnitGetId(pUnit2));
-      if (!bCheckResult) {
+      if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER
+        && GAME::RosterPets::GetRosterOwnerGUID(UnitGetId(pUnit2)) != -1 && !SKILL_IsTargetOwnedPet(pUnit, (int*)pUnit2)) {
         return 0;
       }
+
+      return 1;
     }
 
-    check_foreign_pet:
-    if (pUnit && UnitGetType(pUnit) == UNIT_PLAYER && pUnit2 && UnitGetType(pUnit2) == UNIT_MONSTER && (nUnitGUID2 = GAME::RosterPets::GetRosterOwnerGUID(UnitGetId(pUnit2)) , nUnitGUID2 != -1) && (nPartyFlag = SKILL_IsTargetOwnedPet(pUnit, (int*)pUnit2) , !nPartyFlag)) {
+    if (eUnitType1 == UNIT_MONSTER) {
+      const DWORD nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(nUnitGUID1);
+      if (nOwnerGUID != -1) {
+        eUnitType1 = UNIT_PLAYER;
+        nUnitGUID1 = nOwnerGUID;
+      }
+
+      uint32_t bOwned = 0;
+      if (pUnit) {
+        bOwned = FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit);
+      }
+
+      if (bOwned && pUnit2->eOwnerType == UNIT_PLAYER) {
+        eUnitType1 = UNIT_PLAYER;
+        nUnitGUID1 = pUnit->nOwnerGUID;
+      }
+    }
+
+    if (eUnitType2 == UNIT_MONSTER) {
+      const DWORD nOwnerGUID = GAME::RosterPets::GetRosterOwnerGUID(nUnitGUID2);
+      if (nOwnerGUID != -1) {
+        eUnitType2 = UNIT_PLAYER;
+        nUnitGUID2 = nOwnerGUID;
+      }
+
+      uint32_t bOwned = 0;
+      if (pUnit2) {
+        bOwned = FlagBit_D2UnitStrc_eUnitFlagsEx_10(pUnit2);
+      }
+
+      if (bOwned && pUnit2->eOwnerType == UNIT_PLAYER) {
+        nUnitGUID2 = pUnit2->nOwnerGUID;
+        eUnitType2 = UNIT_PLAYER;
+      }
+    }
+
+    if (eUnitType1 == eUnitType2 && nUnitGUID1 == nUnitGUID2) {
       return 0;
     }
-    return 1;
+
+    if (eUnitType1 == UNIT_PLAYER && eUnitType2 == UNIT_PLAYER) {
+      if (pUnit2 && UnitGetType(pUnit2) == UNIT_PLAYER && IsActive(pUnit2) && GAME::Roster::ROSTER_CheckPlayerCanLoot(nUnitGUID1, UnitGetId(pUnit2))) {
+        return 1;
+      }
+
+      return PlayerList::GetFlag(nUnitGUID1, nUnitGUID2, 8);
+    }
+
+    if (eUnitType2 == UNIT_MONSTER) {
+      if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(!pUnit2 ? -1 : UnitGetClass(pUnit2), alSel)) {
+        return 1;
+      }
+
+      if (D2Common::DATATBLS::MonsterTbls::TXT_MonStats_MonStats2_GetFlagsByBitOffset(!pUnit2 ? -1 : UnitGetClass(pUnit2), noSel)) {
+        return 0;
+      }
+    }
+
+    if (eUnitType1 == UNIT_PLAYER && (eUnitType2 == UNIT_ITEM || eUnitType2 == UNIT_OBJECT)) {
+      return 1;
+    }
+
+    return !D2Common::PATH::Path::IsAllyOf(pUnit, pUnit2);
 }
 
 static void RemoveObject(int32_t nUnitGUID, eD2UnitType eUnitType, D2UnitStrc * * ppUnitTable, int32_t nIndex) {
