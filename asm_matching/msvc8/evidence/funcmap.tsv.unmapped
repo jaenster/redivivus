@@ -303,6 +303,7 @@ Source/D2Client/UI/SkillDesc	D2Common::DATATBLS::DataTbls::D2ApplyPercentInline	
 Source/D2Client/UI/SkillDesc	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_ElemTypeToColorIndexInline	14 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_AddPoisonDamage	168 insns
+Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_AddPoisonDamageAndClamp	184 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetPassivePct	10 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetSkillsTxt	10 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetSkillDescTxt	20 insns
@@ -318,6 +319,7 @@ Source/D2Client/UI/Spinner/SpinnerWrapper	_unwindfunclet$?Destructor@SpinnerWrap
 Source/D2Client/UI/Text	D2CoordStrc::D2CoordStrc	2 insns
 Source/D2Client/UI/Text	D2Common::Units::GetClassIdInline	6 insns
 Source/D2Client/UI/Text	D2Client::UI::Text::TEXT_FreeTextBoxInline	10 insns
+Source/D2Client/UI/Text	D2Client::UI::Text::TEXT_DrawCroppedScrollLine	20 insns
 Source/D2Client/UI/Text	D2Client::UI::Text::TextLineCharStrc::TextLineCharStrc	7 insns
 Source/D2Client/UI/Text	D2Client::UI::Text::TEXT_ReadTextLine	60 insns
 Source/D2Client/UI/UseItem	D2Common::Units::GetClassIdInline	6 insns
@@ -427,6 +429,7 @@ Source/D2Client/Unit/Monster	D2Common::Units::GetAnimModeInline	5 insns
 Source/D2Client/Unit/Monster	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetMonStats2Inline	17 insns
 Source/D2Client/Unit/Monster	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetBaseIdInline	11 insns
 Source/D2Client/Unit/Monster	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetUnitBaseIdInline	23 insns
+Source/D2Client/Unit/Monster	D2Client::UNIT::Monster::MONSTER_GetMonStatsLineForced	10 insns
 Source/D2Client/Unit/Monster	D2Client::UNIT::Monster::MONSTER_GetMonStatsTxt	10 insns
 Source/D2Client/Unit/Monster	D2Client::UNIT::Monster::MONSTER_GetMonStats2Txt	17 insns
 Source/D2Client/Unit/Monster	D2Client::UNIT::Monster::MONSTER_HasTypeFlag1	10 insns
@@ -438,6 +441,7 @@ Source/D2Client/Unit/Monster	_ehhandler$??1?$TSHashTable@USGAMEDATA@@VHASHKEY_NO
 Source/D2Client/Unit/Object	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/Unit/Object	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/Unit/Object	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
+Source/D2Client/Unit/Path	D2Client::UNIT::Path::PATH_GetAnimModeForced	6 insns
 Source/D2Client/Unit/Path	D2Client::UNIT::Path::FlagBit_D2UnitStrc_eUnitFlags_23	7 insns
 Source/D2Client/Unit/Path	D2Client::UNIT::Path::FlagBit_D2UnitStrc_eUnitFlagsEx_5	7 insns
 Source/D2Client/Unit/Path	D2Client::UNIT::Path::FlagBit_D2UnitStrc_eUnitFlags_21	7 insns
