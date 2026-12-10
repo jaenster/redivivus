@@ -2242,6 +2242,23 @@ static D2_FORCEINLINE uint32_t FlagBit_D2UnitStrc_eUnitFlagsEx_10(D2UnitStrc * p
     return p->eUnitFlagsEx >> 10 & 1;
 }
 
+// The unit's id, or -1 without a unit, as the original's header getter returns it.
+// codegen-chosen: forced-inline null-guarded id read
+static D2_FORCEINLINE int32_t UnitIdOrMinusOne(D2UnitStrc * p) {
+    if (!p) {
+      return -1;
+    }
+    return UnitGetId(p);
+}
+
+// The stat's ItemStatCost record, or null for an id outside the table.
+static D2_FORCEINLINE D2ItemStatCostTxt * AddMonster_GetItemStatCostTxt(int nStat) {
+    if (nStat >= 0 && nStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      return &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
+    }
+    return 0;
+}
+
 // The 0xAC add-monster packet: a fixed head, then the bit stream of mode, components, unique info and stats.
 #pragma pack(push, 1)
 struct D2GSPacketSrv0xAC {
@@ -2358,7 +2375,7 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
       D2UnitStrc* pOwner = Ai::AiGeneral::GetOwnerUnit(pUnit);
       if (pOwner && UnitGetType(pOwner) == UNIT_PLAYER && PLAYER::PlayerPets::GetOwnersPetType(pOwner, tPacket.nUnitGUID) == 7) {
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 1, 1);
-        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, UnitGetId(pOwner), 32);
+        Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, UnitIdOrMinusOne(pOwner), 32);
       } else {
         Fog::BitBuffer::WriteValueToBitBuffer(&bitBuffer, 0, 1);
       }
@@ -2381,10 +2398,8 @@ void __fastcall NET_D2GS_SERVER_Send_0xAC_AddMonster(D2ClientStrc * pClient, D2U
           uint16_t nLayer = aStats[i].uKey.sKey.wSubIndex;
           int nStat = aStats[i].uKey.sKey.wStatIndex;
           int nValue = aStats[i].nStatValue;
-          D2ItemStatCostTxt* pItemStatCostTxt = nullptr;
-          if (nStat >= 0 && nStat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
-            pItemStatCostTxt = &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
-          }
+          // codegen-chosen: the record looked up from the buffer's stat id again, through a forced-inline getter
+          D2ItemStatCostTxt* pItemStatCostTxt = AddMonster_GetItemStatCostTxt(aStats[i].uKey.sKey.wStatIndex);
           if (pItemStatCostTxt && pItemStatCostTxt->aItemStatFlags[0] & Fog::BitBuffer::gadwBitMasks[0] && pItemStatCostTxt->sendBits > 0) {
             if (!bStatsSent) {
               bStatsSent = TRUE;
