@@ -1049,14 +1049,18 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
     }
 
     int32_t nGridIndex = D2Common::Units::UNITS_GetInventoryRecordId(pUnit, CurrentInventoryPage, GAME::Game::CLIENT_CheckExpansion());
-    for (D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory); pNode; pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode)) {
+    // A walk with one shared advance at next_node, except the page check, which advances on its
+    // own: that is the block layout of the original. codegen-chosen: while loop with goto
+    D2UnitStrc* pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
+    while (pNode) {
       D2UnitStrc* pItem = D2Common::INVENTORY::Inventory::GetCarriedItem(pNode);
       if (!pItem || D2Common::INVENTORY::Inventory::ITEM_GetItemData_eD2InventoryGridType(pNode) != 1) {
-        continue;
+        goto next_node;
       }
 
       int nX;
-      switch (UnitGetType(pItem)) {
+      // codegen-chosen: signed unit-type switch
+      switch ((int)UnitGetType(pItem)) {
         case UNIT_OBJECT:
         case UNIT_ITEM:
         case UNIT_WARP:
@@ -1068,7 +1072,8 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
       }
 
       int nY;
-      switch (UnitGetType(pItem)) {
+      // codegen-chosen: signed unit-type switch
+      switch ((int)UnitGetType(pItem)) {
         case UNIT_OBJECT:
         case UNIT_ITEM:
         case UNIT_WARP:
@@ -1082,6 +1087,7 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
       uint8_t nItemHeight;
       D2Common::ITEMS::Items::ITEM_GetItemsTxt_nWidthAndHeight(pItem, (char*)&nItemWidth, (char*)&nItemHeight, "d:\\diablo2\\Diablo2\\Source\\D2Common/CmnItems.h", 0x6dc);
       if (D2Common::ITEMS::Items::ITEM_GetContainingInventoryPage(pItem) != CurrentInventoryPage) {
+        pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode);
         continue;
       }
 
@@ -1096,14 +1102,15 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
         if (D2Common::ITEMS::Items::ITEM_GetItemsTxt_bHasInv(pItem) && D2Common::ITEMS::Items::ITEM_GetMaxSockCount(pItem) > 0 && D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_SOCKETED, 0x51c, ".\\UI\\inv.cpp")) {
           INV_DrawSocketedItems(pItem, pCoords, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
         }
-        continue;
+        goto next_node;
       }
 
       if (D2Common::ITEMS::Items::ITEM_CheckEquipRequirements(pItem, pPlayer, 0, nullptr, nullptr, nullptr) && !D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_CURSOR, 0x53d, ".\\UI\\inv.cpp") && !UNIT::PlayerIsUnInterruptable(pItem) && D2Common::ITEMS::Items::ITEM_CheckIfItemIsNotBrokenAndNotDisabled(pItem)) {
         if (!D2Common::ITEMS::Items::CheckItemFlag(pItem, ITEMFLAG_IDENTIFIED, 0x541, ".\\UI\\inv.cpp")) {
           DrawItemSolidBackground(pCoords, nX, nY, nItemWidth, nItemHeight, 4);
         } else {
-          D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(UnitGetClass(pItem));
+          const int nClassId = UnitGetClass(pItem);
+          D2ItemsTxt* pItemsTxt = D2Common::DATATBLS::ItemTbls::TXT_Items_GetLine(nClassId);
           int nColor = 2;
           if (pItemsTxt->bQuest && INV_IsQuestItemConsumable(pItemsTxt)) {
             nColor = 0;
@@ -1115,6 +1122,8 @@ void __stdcall DRAW_UI_InventoryContent(D2UnitStrc * pUnit) {
       }
 
       Engine::Gfx::DrawItemGfx(pItem, (uint32_t)pCoords->nCellWidth * nX + pCoords->nPixelLeft, (uint32_t)pCoords->nCellHeight * nY + pCoords->nTop);
+    next_node:
+      pNode = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pNode);
     }
 
     if (UnitGetType(pUnit) == UNIT_MONSTER) {
