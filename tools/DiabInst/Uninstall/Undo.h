@@ -31,7 +31,7 @@ enum {
 // Read. In the uninstaller Apply, the installer's forward action, is a stub that returns FALSE.
 class CUndoItem {
 public:
-    virtual ~CUndoItem() {}
+    virtual ~CUndoItem();
     virtual BOOL Undo() = 0;
     virtual BOOL Apply() = 0;
     virtual BOOL Write(HANDLE file) = 0;

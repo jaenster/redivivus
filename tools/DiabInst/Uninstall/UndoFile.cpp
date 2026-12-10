@@ -60,6 +60,11 @@ static BOOL ReadUndoRecord(CUndoItem **item, HANDLE file) {
     return record->Read(file);
 }
 
+// The records' common destructor, out of line as in the installer.
+// 1.00 DIIUnin: 004030b0
+CUndoItem::~CUndoItem() {
+}
+
 // 1.00 DIIUnin: 004030c0
 CUndo::CUndo() {
 }
