@@ -1479,7 +1479,8 @@ static void __stdcall CLIENT_SendMonsterMoveToRandomNearbyPosMessage(uint32_t nO
     UNIT::Monster::MonsterMessage(nSenderId, pUnit, &sMsg);
 }
 
-static void __stdcall CLIENT_SendMonsterMoveToTargetMessage(int32_t nTargetX, int32_t nTargetY, int32_t nSenderId, int32_t nSkillLvl, D2UnitStrc * pUnit) {
+// codegen-chosen: parameter order sender, unit, x, skill level, y (the file-local register convention)
+static void __stdcall CLIENT_SendMonsterMoveToTargetMessage(int32_t nSenderId, D2UnitStrc * pUnit, int32_t nTargetX, int32_t nSkillLvl, int32_t nTargetY) {
     D2ServerMessageHandleStrc sMsg;
     D2DynamicPathStrc* pDynamicPath = pUnit->pPath.pDynamicPath;
     sMsg.nSkillId = nTargetX;
@@ -1679,6 +1680,15 @@ static void __stdcall CLIENT_MonsterAi_IdleWanderBehavior(D2UnitStrc * pTarget, 
     CLIENT_SendMonsterMoveToRandomNearbyPosMessage(9, 1, 0, pUnit);
 }
 
+// codegen-chosen: the unit's seed rolled as high + a signed 64-bit multiplier * low, which
+// keeps the new high half in a register between the rolls as the original does
+static __forceinline uint32_t CLIENT_RollUnitSeed(D2UnitStrc * pUnit) {
+    const uint64_t lNext = pUnit->sSeed.nSeedHigh + (int64_t)0x6ac690c5 * pUnit->sSeed.nSeedLow;
+    pUnit->sSeed.nSeedHigh = (uint32_t)(lNext >> 32);
+    pUnit->sSeed.nSeedLow = (uint32_t)lNext;
+    return (uint32_t)lNext;
+}
+
 static void CLIENT_MonsterIdleApproach(D2UnitStrc * pUnit) {
     int* pnAiData;
     D2UnitStrc* pTarget;
@@ -1707,19 +1717,19 @@ static void CLIENT_MonsterIdleApproach(D2UnitStrc * pUnit) {
     }
 
     *pnAiData = 1;
-    if (D2_SeedRoll(&pUnit->sSeed) & 1) {
+    if (CLIENT_RollUnitSeed(pUnit) & 1) {
       nOffsetX = 40;
-      nOffsetY = D2_SeedRoll(&pUnit->sSeed) % 40;
+      nOffsetY = CLIENT_RollUnitSeed(pUnit) % 40;
     } else {
-      nOffsetX = D2_SeedRoll(&pUnit->sSeed) % 40;
+      nOffsetX = CLIENT_RollUnitSeed(pUnit) % 40;
       nOffsetY = 40;
     }
 
-    if (D2_SeedRoll(&pUnit->sSeed) & 1) {
+    if (CLIENT_RollUnitSeed(pUnit) & 1) {
       nOffsetX = -nOffsetX;
     }
 
-    if (D2_SeedRoll(&pUnit->sSeed) & 1) {
+    if (CLIENT_RollUnitSeed(pUnit) & 1) {
       nOffsetY = -nOffsetY;
     }
 
@@ -1730,7 +1740,7 @@ static void CLIENT_MonsterIdleApproach(D2UnitStrc * pUnit) {
     nUnitX = D2Common::Units::GetXPosFromDynamicPathUnitInline(pUnit);
     nUnitY = D2Common::Units::GetYPosFromDynamicPathUnitInline(pUnit);
     D2Common::PATH::DynamicPath::OverwriteDistanceAndMaxDistance(pUnit->pPath.pDynamicPath, 90);
-    CLIENT_SendMonsterMoveToTargetMessage(3 * nTargetX - 2 * nUnitX, 3 * nTargetY - 2 * nUnitY, 1, 0, pUnit);
+    CLIENT_SendMonsterMoveToTargetMessage(1, pUnit, 3 * nTargetX - 2 * nUnitX, 0, 3 * nTargetY - 2 * nUnitY);
 }
 
 static void __stdcall CLIENT_MonsterThinkBehavior(D2UnitStrc * pUnit, D2UnitStrc * pTarget) {
