@@ -63,6 +63,11 @@ static int g_na, g_nk;
 static struct { char image[MAX_PATH]; char key[512]; } g_snap[MAXR];
 static int g_ns;
 static NtQIP g_ntqip;
+/* NtSuspendProcess / NtResumeProcess: a new process is held still while its parameter block is read,
+ * because wine's loader in the new process replaces that block while it starts, and a read that
+ * races it sees a part of it freed */
+typedef LONG (WINAPI *NtSR)(HANDLE);
+static NtSR g_ntsuspend, g_ntresume;
 
 static const char *const WINE_OWN[] = {
     "services.exe", "winedevice.exe", "plugplay.exe", "explorer.exe", "rpcss.exe", "svchost.exe",
@@ -242,15 +247,16 @@ static void regSnap(const char *image)
     }
 }
 
-/* how often a process was put off because wine had not finished starting it */
-static int tries(DWORD pid)
+/* how long (ms) a process has been put off because wine had not finished starting it: a count of
+ * polls is not enough, a loaded machine stretches the poll interval */
+static DWORD waited(DWORD pid)
 {
-    static DWORD pids[256];
-    static int n[256], used;
+    static DWORD pids[256], first[256];
+    static int used;
     int i;
-    for (i = 0; i < used; i++) if (pids[i] == pid) return ++n[i];
-    if (used < 256) { pids[used] = pid; n[used++] = 1; }
-    return 1;
+    for (i = 0; i < used; i++) if (pids[i] == pid) return GetTickCount() - first[i];
+    if (used < 256) { pids[used] = pid; first[used++] = GetTickCount(); }
+    return 0;
 }
 
 static int isWineOwn(const char *n)
@@ -267,6 +273,14 @@ static int wasThere(DWORD pid)
     return 0;
 }
 
+/* resume (when scanProcesses suspended it) and close a process handle that is not kept */
+static void release(HANDLE h)
+{
+    if (!h) return;
+    if (g_ntsuspend && g_ntresume) g_ntresume(h);
+    CloseHandle(h);
+}
+
 static void scanProcesses(int initial)
 {
     PROCESSENTRY32 pe;
@@ -280,7 +294,9 @@ static void scanProcesses(int initial)
         HANDLE h;
         if (initial) { if (g_nold < 1024) g_old[g_nold++] = pe.th32ProcessID; continue; }
         if (pe.th32ProcessID == GetCurrentProcessId() || wasThere(pe.th32ProcessID) || procIndex(pe.th32ProcessID) >= 0) continue;
-        h = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ | PROCESS_TERMINATE | SYNCHRONIZE, FALSE, pe.th32ProcessID);
+        h = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ | PROCESS_TERMINATE | PROCESS_SUSPEND_RESUME | SYNCHRONIZE,
+                        FALSE, pe.th32ProcessID);
+        if (h && g_ntsuspend && g_ntresume) g_ntsuspend(h);
         /* a process caught while wine is still starting it has no name and no parameters yet: it is
          * looked at again on the next poll */
         strcpy(name, pe.szExeFile);
@@ -288,9 +304,9 @@ static void scanProcesses(int initial)
             const char *b = strrchr(path, '\\');
             strcpy(name, b ? b + 1 : path);
         }
-        if (!name[0] || (h && !paramsReady(h) && tries(pe.th32ProcessID) < 100)) { if (h) CloseHandle(h); continue; }
-        if (isWineOwn(name)) { if (h) CloseHandle(h); if (g_nold < 1024) g_old[g_nold++] = pe.th32ProcessID; continue; }
-        if (g_np >= MAXP) { if (h) CloseHandle(h); continue; }
+        if (!name[0] || (h && !paramsReady(h) && waited(pe.th32ProcessID) < 10000)) { release(h); continue; }
+        if (isWineOwn(name)) { release(h); if (g_nold < 1024) g_old[g_nold++] = pe.th32ProcessID; continue; }
+        if (g_np >= MAXP) { release(h); continue; }
         i = g_np++;
         g_p[i].pid = pe.th32ProcessID;
         g_p[i].done = 0;
@@ -306,6 +322,7 @@ static void scanProcesses(int initial)
                 logf_("kill #%d \"%s\"\n", i + 1, name);
                 TerminateProcess(h, 0xdead);
             }
+        if (h && g_ntsuspend && g_ntresume) g_ntresume(h);
     }
     CloseHandle(s);
 }
@@ -479,6 +496,8 @@ int main(int argc, char **argv)
     }
     fclose(in);
     g_ntqip = (NtQIP)(void (*)(void))GetProcAddress(GetModuleHandleA("ntdll.dll"), "NtQueryInformationProcess");
+    g_ntsuspend = (NtSR)(void (*)(void))GetProcAddress(GetModuleHandleA("ntdll.dll"), "NtSuspendProcess");
+    g_ntresume = (NtSR)(void (*)(void))GetProcAddress(GetModuleHandleA("ntdll.dll"), "NtResumeProcess");
     scanProcesses(1);
     /* the program under test is started the way the Prepatch stub starts BNUpdate (0x4020b0):
      * CreateProcessA(NULL, <command line>, ..., FALSE, NORMAL_PRIORITY_CLASS, NULL, <directory>) */
