@@ -2671,6 +2671,28 @@ uint32_t __fastcall HitTestScreen(D2UnitStrc * pUnit, int32_t nClickX, int32_t n
     return 0;
 }
 
+// codegen-chosen: a forced-inline twin of UNITS_FindClientSideUnit, which CleanupInventory expands
+static D2_FORCEINLINE D2UnitStrc * UNITS_FindClientSideUnitInline(int32_t nUnitGUID, eD2UnitType eUnitType) {
+    D2UnitStrc* pCurUnit = CUNIT_GetServerSideHashTable(eUnitType)[nUnitGUID & 0x7f];
+    while (true) {
+      if (!pCurUnit) {
+        return nullptr;
+      }
+      if (UnitGetId(pCurUnit) == nUnitGUID) {
+        break;
+      }
+
+      pCurUnit = pCurUnit->pListNext;
+    }
+
+    if (UnitGetType(pCurUnit) != eUnitType) {
+      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5a);
+      exit(-1);
+    }
+
+    return pCurUnit;
+}
+
 // Removes all items from pUnit's inventory: for each item, strips its stats from the owner via ITEM_RemoveItemStatsFromOwner, then removes it from the server-side hash table. If bCheckInventory!=0, skips items that are genuinely still in the inventory. Halts on type mismatch or broken inventory linkage.
 // 1.14d mac: 0010037c
 void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
@@ -2687,8 +2709,7 @@ void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
     D2UnitStrc* pEntry = D2Common::INVENTORY::Inventory::INVENTORY_GetFirstItem(pInventory);
     while (pEntry) {
       D2UnitStrc* pNext = D2Common::INVENTORY::Inventory::INVENTORY_GetNextItem(pEntry);
-      uint32_t nItemGUID = D2Common::INVENTORY::Inventory::ITEM_GetGUID(pEntry);
-      D2UnitStrc* pItem = FindUnit(ServerSideUnitHashTables[UNIT_ITEM], nItemGUID & 0x7f, UNIT_ITEM, nItemGUID);
+      D2UnitStrc* pItem = UNITS_FindClientSideUnitInline(D2Common::INVENTORY::Inventory::ITEM_GetGUID(pEntry), UNIT_ITEM);
       if (pItem) {
         BOOL bRemove = TRUE;
         if (bCheckInventory) {
@@ -2702,7 +2723,7 @@ void __fastcall CleanupInventory(D2UnitStrc * pUnit, int32_t bCheckInventory) {
             exit(-1);
           }
 
-          CUnit::RemoveObject(UnitGetId(pItem), UnitGetType(pItem), ServerSideUnitHashTables[UnitGetType(pItem)], UnitGetId(pItem) & 0x7f);
+          RemoveObjectFromServerObjectTable(UnitGetId(pItem), UnitGetType(pItem));
         } else {
           if (!D2Common::INVENTORY::Inventory::INVENTORY_RemoveItem(pInventory, pItem)) {
             Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa96);
