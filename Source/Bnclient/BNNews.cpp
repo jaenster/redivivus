@@ -367,108 +367,75 @@ void __thiscall BNNEWS_SetNewsEntryCount(D2BnNewsTableStrc * pNewsTable, uint32_
 // Parses news entries from Battle.net packet containing: count(1), unknown(4), motd_timestamp(4), timestamp(4), then array of entries. Each entry: entry_id(4), message(null-terminated). Maintains sorted cache (up to 256 entries) in gpBNetNewsCache, each 0x408 bytes with entry_id at +4 and message at +8. Special case: entry_id=0 triggers callback g_pfnMotdCallback for MOTD. Sorts by entry_id descending, calculates first unread index (g_nFirstUnreadNewsIndex) based on motd_timestamp, saves to disk cache, and invokes UI callbacks.
 // 1.14d mac: 0005c676
 BOOL __fastcall NET_SID_CLIENT_Incoming0x46(char * pBytes, uint32_t nSize) {
-    int iVar1;
-    uint32_t* puVar2;
-    int nCacheByteOffset;
-    uint32_t dwCachedEntryId;
-    int iVar3;
-    int nCopyCount;
-    uint32_t nInsertIndex;
-    uint32_t* pSrcEntry;
-    uint32_t* pMessageText;
-    char* pDstEntry;
-    uint32_t dwEntryId;
-    uint32_t nEntryCount;
-    nEntryCount = (uint32_t)*pBytes;
-    uint32_t dwMotdTimestamp;
-    dwMotdTimestamp = *(uint32_t*)(pBytes + 5);
-    uint32_t dwNewestNewsTimestamp; // steer-ok: generated form, kept as emitted
-    dwNewestNewsTimestamp = *(uint32_t*)(pBytes + 9);
-    uint32_t* pEntryData;
-    pEntryData = (uint32_t*)(pBytes + 0xd);
+    // codegen-chosen: the original's cursor walk with goto-joined insert and update arms
+    const uint32_t nEntryCount = (uint32_t)*pBytes;
+    const char* pCursor = pBytes + 5;
+    const uint32_t dwMotdTimestamp = *(const uint32_t*)pCursor;
+    pCursor += 4;
+    const uint32_t dwNewestNewsTimestamp = *(const uint32_t*)pCursor;
+    pCursor += 4;
     if (nEntryCount > 0x100) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x77);
       exit(-1);
     }
 
-    for (; nEntryCount > 0; nEntryCount--) {
-      dwEntryId = *pEntryData;
-      pMessageText = pEntryData + 1;
-      pEntryData = pMessageText;
-      do {
-        nInsertIndex = *pEntryData;
-        pEntryData = (uint32_t*)((char*)pEntryData + 1);
-      } while ((char)nInsertIndex != '\0');
-
-      if (dwEntryId) {
-        if (g_nNewsMaxCacheSize.nCount) {
-          puVar2 = &g_nNewsMaxCacheSize.pEntries[g_nNewsMaxCacheSize.nCount].dwTimestamp;
-          nInsertIndex = g_nNewsMaxCacheSize.nCount;
-          do {
-            dwCachedEntryId = puVar2[-0x102];
-            nInsertIndex--;
-            if (dwCachedEntryId <= dwEntryId && dwEntryId != dwCachedEntryId) {
-              goto insert_news_entry;
-            }
-            if (dwEntryId == dwCachedEntryId) {
-              puVar2[-0x103] = 0;
-              strncpy((char*)(puVar2 - 0x101), (char*)pMessageText, 0x400);
-              goto next_news_entry;
-            }
-
-            puVar2 += -0x102;
-          } while (nInsertIndex);
-        }
-
-        nInsertIndex = -1;
-        insert_news_entry:
-        nInsertIndex++;
-        BNNEWS_SetNewsEntryCount(&g_nNewsMaxCacheSize, g_nNewsMaxCacheSize.nCount + 1);
-        dwCachedEntryId = g_nNewsMaxCacheSize.nCount - 1;
-        if (dwCachedEntryId > nInsertIndex) {
-          nCacheByteOffset = dwCachedEntryId * 0x408;
-          iVar3 = dwCachedEntryId - nInsertIndex;
-          do {
-            iVar1 = nCacheByteOffset - 8;
-            nCacheByteOffset += -0x408;
-            iVar3--;
-            pSrcEntry = (uint32_t*)(g_nNewsMaxCacheSize.pEntries->szText + iVar1 - 0x408);
-            pDstEntry = g_nNewsMaxCacheSize.pEntries->szText + iVar1;
-            for (nCopyCount = 0x102; nCopyCount; nCopyCount--) {
-              *(uint32_t*)pDstEntry = *pSrcEntry;
-              pSrcEntry++;
-              pDstEntry += 4;
-            }
-          } while (iVar3);
-        }
-
-        g_nNewsMaxCacheSize.pEntries[nInsertIndex].dwFlags = 0;
-        g_nNewsMaxCacheSize.pEntries[nInsertIndex].dwTimestamp = dwEntryId;
-        strncpy(g_nNewsMaxCacheSize.pEntries[nInsertIndex].szText, (char*)pMessageText, 0x400);
-      } else {
-        if (g_pfnMotdCallback) {
-          (*g_pfnMotdCallback)(0, (char*)pMessageText);
-        }
+    for (uint32_t nEntry = 0; nEntry < nEntryCount; ++nEntry) {
+      const uint32_t dwEntryId = *(const uint32_t*)pCursor;
+      pCursor += 4;
+      const char* szMessage = pCursor;
+      while (*pCursor++) {
       }
 
-      next_news_entry:
+      if (dwEntryId) {
+        uint32_t nIndex = g_nNewsMaxCacheSize.nCount;
+        uint32_t* pTimestamp = 0;
+        if (g_nNewsMaxCacheSize.nCount) {
+          pTimestamp = &g_nNewsMaxCacheSize.pEntries[g_nNewsMaxCacheSize.nCount].dwTimestamp;
+          do {
+            pTimestamp = (uint32_t*)((char*)pTimestamp - sizeof(D2BnNewsEntryStrc));
+            --nIndex;
+            if (dwEntryId > *pTimestamp) {
+              goto insert_news_entry;
+            }
+            if (dwEntryId == *pTimestamp) {
+              goto update_news_entry;
+            }
+          } while (nIndex);
+        }
+
+        --nIndex;
+        goto insert_news_entry;
+
+      update_news_entry:
+        pTimestamp[-1] = 0;
+        strncpy((char*)(pTimestamp + 1), szMessage, 0x400);
+        goto next_news_entry;
+
+      insert_news_entry:
+        ++nIndex;
+        BNNEWS_SetNewsEntryCount(&g_nNewsMaxCacheSize, g_nNewsMaxCacheSize.nCount + 1);
+        for (uint32_t nMove = g_nNewsMaxCacheSize.nCount - 1; nMove > nIndex; --nMove) {
+          g_nNewsMaxCacheSize.pEntries[nMove] = g_nNewsMaxCacheSize.pEntries[nMove - 1];
+        }
+
+        g_nNewsMaxCacheSize.pEntries[nIndex].dwFlags = 0;
+        g_nNewsMaxCacheSize.pEntries[nIndex].dwTimestamp = dwEntryId;
+        strncpy(g_nNewsMaxCacheSize.pEntries[nIndex].szText, szMessage, 0x400);
+      } else if (g_pfnMotdCallback) {
+        (*g_pfnMotdCallback)(0, (char*)szMessage);
+      }
+
+    next_news_entry:
       ;
     }
 
-    g_nFirstUnreadNewsIndex = 0;
-    if (g_nNewsMaxCacheSize.nCount > 0) {
-      puVar2 = &g_nNewsMaxCacheSize.pEntries->dwTimestamp;
-      do {
-        if (*puVar2 >= dwMotdTimestamp) {
-          break;
-        }
-
-        g_nFirstUnreadNewsIndex++;
-        puVar2 += 0x102;
-      } while (g_nFirstUnreadNewsIndex < g_nNewsMaxCacheSize.nCount);
+    g_dwNewsTimestamp = dwNewestNewsTimestamp;
+    uint32_t nFirstUnread = 0;
+    while (nFirstUnread < g_nNewsMaxCacheSize.nCount && g_nNewsMaxCacheSize.pEntries[nFirstUnread].dwTimestamp < dwMotdTimestamp) {
+      ++nFirstUnread;
     }
 
-    g_dwNewsTimestamp = dwNewestNewsTimestamp;
+    g_nFirstUnreadNewsIndex = nFirstUnread;
     BNNEWS_SaveToCache();
     BNNEWS_InvokeCallbacks();
     return 1;
