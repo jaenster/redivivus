@@ -348,10 +348,6 @@ extern D2UIFlagInitStrc gUIFlagMapInit[8];
 extern uint32_t gnCursorItemUnitId;
 extern uint32_t gnTextSystemInitFlag;
 }}} // namespace D2Client::UI::UseItem
-namespace D2Client { namespace UI { namespace Waypoint {
-extern uint8_t gbWaypointButtonPressed;
-extern uint32_t ClickingDownOnWaypointEntry;
-}}} // namespace D2Client::UI::Waypoint
 namespace D2Client { namespace UNIT { namespace CUnit {
 extern D2UnitStrc * ClientSideUnitHashTables[6][128];
 extern D2UnitStrc * ServerSideUnitHashTables[6][128];
