@@ -1027,7 +1027,7 @@ start	end	name	tu	symbol	method	detail
 004212a0	004212a9	Storm::Source::SBig::Unreferenced_004212a0	Source/Storm/Source/SBig	?Unreferenced_004212a0@SBig@Source@Storm@@YIXPAI0@Z	sourcemap	sourcemap SBig.cpp.map
 004212b0	004212b1	Storm::_3rdparty::zlib::trees::tr_static_init_Unref_004212b0	Source/Storm/3rdparty/zlib/trees	?tr_static_init_Unref_004212b0@trees@zlib@_3rdparty@Storm@@YAXXZ	sourcemap	sourcemap trees.cpp.map
 004212c0	004212cb	Storm::Source::SBig::Unreferenced_004212c0	Source/Storm/Source/SBig	?Unreferenced_004212c0@SBig@Source@Storm@@YIXPAE0@Z	sourcemap	sourcemap SBig.cpp.map
-004212d0	004212f0	Storm::Source::SBig::SBIG_BigBuffer_GetWord	Source/Storm/Source/SBig	?SBIG_BigBuffer_GetWord@SBig@Source@Storm@@YIIPAUBigBuffer@@HH@Z	sourcemap	sourcemap SBig.cpp.map
+004212d0	004212f0	Storm::Source::SBig::SBIG_BigBuffer_GetWord	Source/Storm/Source/SBig_Mul	?SBIG_BigBuffer_GetWord@SBig@Source@Storm@@YIIPAUBigBuffer@@HH@Z	sourcemap	sourcemap SBig_Mul.cpp.map
 004212f0	004213a7	Storm::Source::SBig::BigBuffer_Compare	Source/Storm/Source/SBig	?BigBuffer_Compare@SBig@Source@Storm@@YGHPAUBigBuffer@@0@Z	sourcemap	sourcemap SBig.cpp.map
 004213b0	0042143e	Storm::Source::SBig::SBIG_BigBuffer_FindHighestBit	Source/Storm/Source/SBig	?SBIG_BigBuffer_FindHighestBit@SBig@Source@Storm@@YGHPAUBigBuffer@@@Z	sourcemap	sourcemap SBig.cpp.map
 00421440	00421469	Storm::Source::SBig::SBIG_BigBuffer_IsLowestBitClear	Source/Storm/Source/SBig	?SBIG_BigBuffer_IsLowestBitClear@SBig@Source@Storm@@YIHPAUBigBuffer@@@Z	sourcemap	sourcemap SBig.cpp.map
@@ -1138,7 +1138,7 @@ start	end	name	tu	symbol	method	detail
 00423d80	00423dbb	Storm::Source::SBig::SBIG_CopyBigNumToTemp	Source/Storm/Source/SBig	?SBIG_CopyBigNumToTemp@SBig@Source@Storm@@YIXPAUBigStack@@HPAUBigBuffer@@1@Z	sourcemap	sourcemap SBig.cpp.map
 00423dc0	00424176	Storm::Source::SBig::BigBuffer_Div	Source/Storm/Source/SBig	?BigBuffer_Div@SBig@Source@Storm@@YGXPAUBigBuffer@@00PAUBigStack@@0@Z	sourcemap	sourcemap SBig.cpp.map
 00424180	004242b2	Storm::Source::SBig::BigBuffer_Gcd	Source/Storm/Source/SBig	?BigBuffer_Gcd@SBig@Source@Storm@@YGXPAUBigBuffer@@PAUBigStack@@00@Z	sourcemap	sourcemap SBig.cpp.map
-004242c0	004245ee	Storm::Source::SBig::BigBuffer_Mul	Source/Storm/Source/SBig	?BigBuffer_Mul@SBig@Source@Storm@@YGXPAUBigBuffer@@00PAUBigStack@@@Z	sourcemap	sourcemap SBig.cpp.map
+004242c0	004245ee	Storm::Source::SBig::BigBuffer_Mul	Source/Storm/Source/SBig_Mul	?BigBuffer_Mul@SBig@Source@Storm@@YGXPAUBigBuffer@@00PAUBigStack@@@Z	sourcemap	sourcemap SBig_Mul.cpp.map
 004245f0	00424632	Storm::Source::SBig::BigBuffer_MulMod	Source/Storm/Source/SBig	?BigBuffer_MulMod@SBig@Source@Storm@@YGXPAUBigBuffer@@000PAUBigStack@@@Z	sourcemap	sourcemap SBig.cpp.map
 00424640	004246f9	Storm::Source::SBig::BigBuffer_Pow	Source/Storm/Source/SBig	?BigBuffer_Pow@SBig@Source@Storm@@YGXPAUBigBuffer@@0IPAUBigStack@@@Z	sourcemap	sourcemap SBig.cpp.map
 00424700	00424af6	Storm::Source::SBig::BigBuffer_Rand	Source/Storm/Source/SBig	?BigBuffer_Rand@SBig@Source@Storm@@YGXPAUBigBuffer@@00PAUBigStack@@@Z	sourcemap	sourcemap SBig.cpp.map

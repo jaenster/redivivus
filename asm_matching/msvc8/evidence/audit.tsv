@@ -1027,7 +1027,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004212a0	004212a9	Storm::Source::SBig::Unreferenced_004212a0	Source/Storm/Source/SBig	sourcemap	5	5	0	1.000	MATCH		9	0
 004212b0	004212b1	Storm::_3rdparty::zlib::trees::tr_static_init_Unref_004212b0	Source/Storm/3rdparty/zlib/trees	sourcemap	1	1	0	1.000	MATCH		1	0
 004212c0	004212cb	Storm::Source::SBig::Unreferenced_004212c0	Source/Storm/Source/SBig	sourcemap	7	7	0	1.000	MATCH		11	0
-004212d0	004212f0	Storm::Source::SBig::SBIG_BigBuffer_GetWord	Source/Storm/Source/SBig	sourcemap	14	14	0	1.000	MATCH		32	0
+004212d0	004212f0	Storm::Source::SBig::SBIG_BigBuffer_GetWord	Source/Storm/Source/SBig_Mul	sourcemap	14	14	0	1.000	MATCH		32	0
 004212f0	004213a7	Storm::Source::SBig::BigBuffer_Compare	Source/Storm/Source/SBig	sourcemap	70	70	0	1.000	MATCH		183	0
 004213b0	0042143e	Storm::Source::SBig::SBIG_BigBuffer_FindHighestBit	Source/Storm/Source/SBig	sourcemap	58	58	0	1.000	MATCH		142	0
 00421440	00421469	Storm::Source::SBig::SBIG_BigBuffer_IsLowestBitClear	Source/Storm/Source/SBig	sourcemap	19	19	0	1.000	MATCH		41	0
@@ -1063,8 +1063,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00421b50	00421b63	BigBuffer::BigBuffer	Source/Storm/Source/SBig	sourcemap	8	8	0	1.000	MATCH		19	0
 00421b70	00421b95	BigStack::BigStack	Source/Storm/Source/SBig	exact	12	12	0	1.000	MATCH		37	0
 00421ba0	00421bcb	Storm::Source::SBig::TSGrowableArray_Ui_Assign	Source/Storm/Source/SBig	sourcemap	21	21	0	1.000	MATCH		43	0
-00421bd0	00421cad	Storm::Source::SBig::BigBuffer_EncodeDataBytes	Source/Storm/Source/SBig	sourcemap	89	89	1	0.989	INSN_MATCH		219	2
-00421cb0	00421d7e	Storm::Source::SBig::BigBuffer_ToBinaryAppend	Source/Storm/Source/SBig	sourcemap	81	80	0	0.547	OUR-1		93	107
+00421bd0	00421cad	Storm::Source::SBig::BigBuffer_EncodeDataBytes	Source/Storm/Source/SBig	sourcemap	89	89	0	1.000	MATCH	1 refs unverified	221	0
+00421cb0	00421d7e	Storm::Source::SBig::BigBuffer_ToBinaryAppend	Source/Storm/Source/SBig	sourcemap	81	81	0	1.000	MATCH		206	0
 00421d80	00421e01	BigData::~BigData	Source/Storm/Source/SBig	sourcemap	45	45	0	0.956	MATCH	3 refs unverified	129	0
 00421e10	00421e97	BigData::BigData	Source/Storm/Source/SBig	sourcemap	46	46	0	1.000	MATCH	1 refs unverified	135	0
 00421ea0	00421f0e	Storm::Source::SBig::SBIG_EnsureCapacity	Source/Storm/Source/SBig	sourcemap	48	48	0	1.000	MATCH		110	0
@@ -1094,7 +1094,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00422d00	00422e69	Storm::Source::SBig::BigBuffer_Shl	Source/Storm/Source/SBig	sourcemap	138	138	0	1.000	MATCH		361	0
 00422e70	00422fba	Storm::Source::SBig::BigBuffer_Shr	Source/Storm/Source/SBig	sourcemap	129	129	0	1.000	MATCH		328	0
 00422fc0	004230f5	Storm::Source::SBig::BigBuffer_Sub_Ui	Source/Storm/Source/SBig	sourcemap	122	122	0	1.000	MATCH		307	0
-00423100	0042324a	Storm::Source::SBig::BigBuffer_Sub	Source/Storm/Source/SBig	sourcemap	130	128	0	0.496	OUR-2		179	133
+00423100	0042324a	Storm::Source::SBig::BigBuffer_Sub	Source/Storm/Source/SBig	sourcemap	130	130	0	1.000	MATCH		330	0
 00423250	00423371	Storm::Source::SBig::BigBuffer_Xor	Source/Storm/Source/SBig	sourcemap	112	112	0	1.000	MATCH		289	0
 00423380	004234a6	Storm::Source::SBig::BigBuffer_FromBinary	Source/Storm/Source/SBig	sourcemap	114	114	0	1.000	MATCH		294	0
 004234b0	004234e5	Storm::Source::SBig::BigBuffer_FromStr	Source/Storm/Source/SBig	sourcemap	24	24	0	1.000	MATCH		53	0
@@ -1138,10 +1138,10 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00423d80	00423dbb	Storm::Source::SBig::SBIG_CopyBigNumToTemp	Source/Storm/Source/SBig	sourcemap	26	26	0	1.000	MATCH		59	0
 00423dc0	00424176	Storm::Source::SBig::BigBuffer_Div	Source/Storm/Source/SBig	sourcemap	347	347	0	1.000	MATCH		950	0
 00424180	004242b2	Storm::Source::SBig::BigBuffer_Gcd	Source/Storm/Source/SBig	sourcemap	118	118	0	1.000	MATCH		306	0
-004242c0	004245ee	Storm::Source::SBig::BigBuffer_Mul	Source/Storm/Source/SBig	sourcemap	295	295	1	0.997	INSN_MATCH		804	3
+004242c0	004245ee	Storm::Source::SBig::BigBuffer_Mul	Source/Storm/Source/SBig_Mul	sourcemap	295	295	0	1.000	MATCH		807	0
 004245f0	00424632	Storm::Source::SBig::BigBuffer_MulMod	Source/Storm/Source/SBig	sourcemap	26	26	0	1.000	MATCH		66	0
 00424640	004246f9	Storm::Source::SBig::BigBuffer_Pow	Source/Storm/Source/SBig	sourcemap	75	75	0	1.000	MATCH		185	0
-00424700	00424af6	Storm::Source::SBig::BigBuffer_Rand	Source/Storm/Source/SBig	sourcemap	362	362	11	0.989	INSN_COUNT_MATCH	2 refs unverified	1002	6
+00424700	00424af6	Storm::Source::SBig::BigBuffer_Rand	Source/Storm/Source/SBig	sourcemap	362	362	0	0.997	MATCH	2 refs unverified	1011	0
 00424b00	00424e3e	Storm::Source::SBig::BigBuffer_Square	Source/Storm/Source/SBig	sourcemap	303	303	0	1.000	MATCH		828	0
 00424e40	00424e66	Storm::Source::SBig::SBigDel	Source/Storm/Source/SBig	sourcemap	16	16	0	1.000	MATCH		38	0
 00424e70	00424eaa	Storm::Source::SBig::SBigDiv	Source/Storm/Source/SBig	sourcemap	21	21	0	1.000	MATCH		58	0

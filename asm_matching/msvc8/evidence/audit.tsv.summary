@@ -1,26 +1,26 @@
-tree 96e47c6d0-dirty; compiler sp1; flags /O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS /D D2_OS_WIN=1 /D D2_ARCH_X86=1 /D D2_TARGET_CLIENT=1; D2Client /GS-; D2DDraw /GS-; D2Direct3D /GS-; D2Gdi /GS-; D2Glide /GS-; D2Launch /GS-; D2MCPClient /GS-; D2Multi /GS-; D2Sound /GS-; D2Win /GS-; D2gfx /GS-; Fog /EHa; D2Hell /Y- /O1 /Oy- /Ob1; crashy /Y- /GL /DWINSOCK_API_LINKAGE=DECLSPEC_IMPORT; zlib /Y- /Ob2; 3 units with flags of their own
-Without the C runtime: 14809 of 14887 functions MATCH (99.48%), 2559539 of 2612819 bytes (97.96%)
+tree d56ad761c-dirty; compiler sp1; flags /O2 /Oy- /Ob1 /EHsc /GS /MT /W1 /D WIN32 /D NDEBUG /D _WINDOWS /D D2_OS_WIN=1 /D D2_ARCH_X86=1 /D D2_TARGET_CLIENT=1; D2Client /GS-; D2DDraw /GS-; D2Direct3D /GS-; D2Gdi /GS-; D2Glide /GS-; D2Launch /GS-; D2MCPClient /GS-; D2Multi /GS-; D2Sound /GS-; D2Win /GS-; D2gfx /GS-; Fog /EHa; D2Hell /Y- /O1 /Oy- /Ob1; crashy /Y- /GL /DWINSOCK_API_LINKAGE=DECLSPEC_IMPORT; zlib /Y- /Ob2; 4 units with flags of their own
+Without the C runtime: 14814 of 14887 functions MATCH (99.51%), 2562124 of 2612819 bytes (98.06%)
   runtime left out: 868 functions (146015 bytes): libmap pairs, the library run 00681a48..006b00b3, import thunks, runtime.tsv
   prebuilt library left out: 16 functions (4397 bytes): byte-identical to the prebuilt library objects in prebuilt.tsv
   compiler EH code left out: 148 functions (2245 bytes): __ehhandler stubs and the unwind funclets their FuncInfo names
 byte kinds of the headline total: 2612819 bytes
-  kind whole       2559539  97.96% functions that compile to the original bytes (MATCH)
-  kind ident         37225   1.42% already right, but the function still differs elsewhere
-  kind operand        8321   0.32% same instruction, other registers or offsets
-  kind differ         6442   0.25% instructions with no matching partner
-  kind noncode         849   0.03% switch tables and padding in functions that still differ
+  kind whole       2562124  98.06% functions that compile to the original bytes (MATCH)
+  kind ident         34928   1.34% already right, but the function still differs elsewhere
+  kind operand        8070   0.31% same instruction, other registers or offsets
+  kind differ         6415   0.25% instructions with no matching partner
+  kind noncode         839   0.03% switch tables and padding in functions that still differ
   kind uncompared      443   0.02% original functions with no counterpart compared
 whole binary:
 original functions: 15919 (2765476 bytes of code)
 mapped and compared: 15661
-  MATCH              15522
+  MATCH              15527
   REF_DIFF               0
-  INSN_MATCH            23
-  INSN_COUNT_MATCH      53
-  OUR+-N                63
+  INSN_MATCH            21
+  INSN_COUNT_MATCH      52
+  OUR+-N                61
   QUARANTINE             0
   MISSING                0
-matched code: 2664588 bytes (96.35% of the original)
+matched code: 2667173 bytes (96.45% of the original)
   of which the statically linked runtime (libmap.tsv): 632 compared (127333 bytes), 573 MATCH (102923 bytes)
 pairings by funcmap tier: sourcemap 14829, lib-exact 512, exact 104, lib-order 81, name 70, lib-similar 39, bracket 15, votes 7, calls 3, refs 1
 globals seen at aligned instructions: 3768, of which consistent 3733 (datamap.tsv)
