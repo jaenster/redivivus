@@ -194,10 +194,10 @@ extern "C" {
 }
 void SErrReportResourceLeak(const char* szType);
 void SErrReportNamedResourceLeak(const char* szType, const char* szName);
-void SSignatureVerifyStream_Begin(D2SsigContextStrc** ppContext, uint32_t nModulusLen, uint32_t nExponentLen);
-uint32_t SSignatureVerifyStream_GetSignatureLength(D2SsigContextStrc* pContext);
-void SSignatureVerifyStream_ProvideData(D2SsigContextStrc* pContext, uint8_t* pData, size_t nSize);
-int SSignatureVerifyStream_Finish(D2SsigContextStrc* pContext, void* pModulus, void* pExponent);
+void SSignatureVerifyStreamBegin(D2SsigContextStrc** ppContext, uint32_t nModulusLen, uint32_t nExponentLen);
+uint32_t SSignatureVerifyStreamGetSignatureLength(D2SsigContextStrc* pContext);
+void SSignatureVerifyStreamProvideData(D2SsigContextStrc* pContext, uint8_t* pData, size_t nSize);
+int SSignatureVerifyStreamFinish(D2SsigContextStrc* pContext, void* pModulus, void* pExponent);
 
 int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTraceFlags, const char* pCustomMsg,
                      int32_t nMessageFlags, UINT nExitCode);

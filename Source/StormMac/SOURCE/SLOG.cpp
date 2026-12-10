@@ -115,10 +115,10 @@ uint32_t g_dwLogSetting2;
 extern uint32_t gbCompressionDebugOutput;
 
 static SLogRecord* LockLog(uint32_t nHandle, uint32_t* pnSlotOut, int32_t bAllocate);
-static void SLOG_FlushLog(SLogRecord* pLog);
+static void FlushLog(SLogRecord* pLog);
 static BOOL OpenLogFile(const char* szFileName, HANDLE* pnFileHandle, uint32_t dwFlags);
 static BOOL SLOG_PrepareLog(SLogRecord* pLog);
-static void SLOG_OutputTime(SLogRecord* pLog, int32_t bHasData);
+static void OutputTime(SLogRecord* pLog, int32_t bHasData);
 static void SLOG_WriteIndentSpaces(SLogRecord* pLog);
 static int STORM_GetMacPathPrefixLength(char* szPath);
 
@@ -129,7 +129,7 @@ void Storm::Source::SLog::SLogClose(uint32_t nHandle) {
         SLogRecord* pLog = LockLog(nHandle, &nSlot, 0);
         if (pLog) {
             if (pLog->hFile) {
-                SLOG_FlushLog(pLog);
+                FlushLog(pLog);
                 CloseHandle(pLog->hFile);
             }
             SLogRecord** ppLink = &s_apHead[nSlot];
@@ -183,7 +183,7 @@ static SLogRecord* LockLog(uint32_t nHandle, uint32_t* pnSlotOut, int32_t bAlloc
 }
 
 // 1.14d mac: 00017da7
-static void SLOG_FlushLog(SLogRecord* pLog) {
+static void FlushLog(SLogRecord* pLog) {
     DWORD dwBytesWritten;
     if (pLog->nUsed) {
         WriteFile(pLog->hFile, pLog->acBuffer, pLog->nUsed, &dwBytesWritten, NULL);
@@ -323,7 +323,7 @@ void Storm::Source::SLog::SLogFlushAll(void) {
         EnterCriticalSection(&s_aCritSect[nSlot]);
         for (SLogRecord* pLog = s_apHead[nSlot]; pLog; pLog = pLog->pNext) {
             if (pLog->hFile) {
-                SLOG_FlushLog(pLog);
+                FlushLog(pLog);
             }
         }
         LeaveCriticalSection(&s_aCritSect[nSlot]);
@@ -339,7 +339,7 @@ void SLogDump(uint32_t nHandle, const uint8_t* pData, uint32_t nLength) {
     }
     if (SLOG_PrepareLog(pLog)) {
         for (uint32_t nRow = 0; nRow < nLength; nRow += 8) {
-            SLOG_OutputTime(pLog, 0);
+            OutputTime(pLog, 0);
             SLOG_WriteIndentSpaces(pLog);
             sprintf(pLog->acBuffer + pLog->nUsed, "%04lx: ", (unsigned long)nRow);
             pLog->nUsed += SStrLen(pLog->acBuffer + pLog->nUsed);
@@ -381,7 +381,7 @@ void SLogDump(uint32_t nHandle, const uint8_t* pData, uint32_t nLength) {
         }
         pLog->nLineStart = pLog->nUsed;
         if (pLog->nUsed > SLOG_FLUSH_THRESHOLD - 1) {
-            SLOG_FlushLog(pLog);
+            FlushLog(pLog);
         }
     }
     LeaveCriticalSection(&s_aCritSect[nSlot]);
@@ -401,7 +401,7 @@ static BOOL SLOG_PrepareLog(SLogRecord* pLog) {
 }
 
 // 1.14d mac: 0001869c
-static void SLOG_OutputTime(SLogRecord* pLog, int32_t bHasData) {
+static void OutputTime(SLogRecord* pLog, int32_t bHasData) {
     if (pLog->bTimestamps) {
         DWORD dwTick = GetTickCount();
         if (dwTick != s_dwLastTick) {
@@ -436,7 +436,7 @@ static void SLOG_WriteIndentSpaces(SLogRecord* pLog) {
 }
 
 // 1.14d mac: 00018810
-void Storm::Source::SLog::SLogInitialize(void) {
+void Storm::Source::SLog::SLogInit(void) {
     if (!s_bInitialized) {
         for (int nSlot = 0; nSlot < SLOG_SLOTS; nSlot++) {
             InitializeCriticalSection(&s_aCritSect[nSlot]);
@@ -497,7 +497,7 @@ void SLogPend(uint32_t nHandle, const char* szFormat, va_list pArgList) {
         return;
     }
     if (SLOG_PrepareLog(pLog)) {
-        SLOG_OutputTime(pLog, 1);
+        OutputTime(pLog, 1);
         SLOG_WriteIndentSpaces(pLog);
         vsprintf(pLog->acBuffer + pLog->nUsed, szFormat, pArgList);
         pLog->nUsed += SStrLen(pLog->acBuffer + pLog->nUsed);
@@ -510,7 +510,7 @@ void SLogPend(uint32_t nHandle, const char* szFormat, va_list pArgList) {
         }
         pLog->nLineStart = pLog->nUsed;
         if (pLog->nUsed > SLOG_FLUSH_THRESHOLD - 1) {
-            SLOG_FlushLog(pLog);
+            FlushLog(pLog);
         }
     }
     LeaveCriticalSection(&s_aCritSect[nSlot]);

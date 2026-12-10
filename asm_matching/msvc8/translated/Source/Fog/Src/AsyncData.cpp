@@ -281,7 +281,7 @@ uint32_t __fastcall ASYNCDATA_IsComplete(D2AsyncData_Line0x128 * pAsyncData) {
 #if !D2_MAC_CARBON
 // Sets pAsyncData->nPriority (+0x44). Halts (AsyncData.cpp lines 0x1da/0x1db/0x1dc) on NULL, a bad 0x41737960 tag in nFlags, or nPriority > 0.
 // While gnAsyncDataPriorityDeferDepth > 0 the change is queued: the first time it saves the old value in nPriorityBeforeDefer, sets nFlags |= 8 and pushes the entry on
-// gpAsyncDataDeferredList (later calls only raise nPriority). Otherwise, if the value changes, it calls SFILE_SetRequestPriorityByBuffer(pReadBuffer, nPriority).
+// gpAsyncDataDeferredList (later calls only raise nPriority). Otherwise, if the value changes, it calls SetRequestPriorityByBuffer(pReadBuffer, nPriority).
 // Entry proven by asm: aligned start after ASYNCDATA_IsComplete's RET, ECX/EDX validated before use; no static callers.
 void __fastcall ASYNCDATA_SetPriority(D2AsyncData_Line0x128 * pAsyncData, int nPriority) {
     if (!pAsyncData) {
@@ -313,7 +313,7 @@ void __fastcall ASYNCDATA_SetPriority(D2AsyncData_Line0x128 * pAsyncData, int nP
     } else {
       if (nPriority != pAsyncData->nPriority) {
         pAsyncData->nPriority = nPriority;
-        Storm::Source::SFile::SFILE_SetRequestPriorityByBuffer(pAsyncData->pReadBuffer, nPriority);
+        Storm::Source::SFile::SetRequestPriorityByBuffer(pAsyncData->pReadBuffer, nPriority);
       }
     }
 }
@@ -330,7 +330,7 @@ void ASYNCDATA_HaltSetPriorityAtLine(int nLine) {
 
 #if !D2_MAC_CARBON
 // bDefer != 0: increments gnAsyncDataPriorityDeferDepth. bDefer == 0: halts if the depth is not > 0 (AsyncData.cpp line 0x211), decrements it, and at 0 walks
-// gpAsyncDataDeferredList: re-applies nPriority through SFILE_SetRequestPriorityByBuffer when it differs from nPriorityBeforeDefer, clears nFlags bit 8,
+// gpAsyncDataDeferredList: re-applies nPriority through SetRequestPriorityByBuffer when it differs from nPriorityBeforeDefer, clears nFlags bit 8,
 // nPriorityBeforeDefer and pNextDeferred, then empties the list.
 // Entry proven by asm: starts right after ASYNCDATA_SetPriority's RET, own prologue PUSH EBX; no static callers.
 void __fastcall ASYNCDATA_DeferPriorityUpdates(BOOL bDefer) {
@@ -356,7 +356,7 @@ void __fastcall ASYNCDATA_DeferPriorityUpdates(BOOL bDefer) {
       while (pEntry) {
         pNext = pEntry->pNextDeferred;
         if (pEntry->nPriority != pEntry->nPriorityBeforeDefer) {
-          Storm::Source::SFile::SFILE_SetRequestPriorityByBuffer(pEntry->pReadBuffer, pEntry->nPriority);
+          Storm::Source::SFile::SetRequestPriorityByBuffer(pEntry->pReadBuffer, pEntry->nPriority);
         }
 
         pEntry->nFlags &= -9;
@@ -395,7 +395,7 @@ void __fastcall ASYNCDATA_WaitForCompletion(D2AsyncData_Line0x128 * pAsyncData) 
 #if D2_MAC_CARBON
       SFilePrioritizeRequest(pAsyncData->pReadBuffer, 1);
 #else
-      Storm::Source::SFile::SFILE_SetRequestPriorityByBuffer(pAsyncData->pReadBuffer, 1);
+      Storm::Source::SFile::SetRequestPriorityByBuffer(pAsyncData->pReadBuffer, 1);
 #endif
       /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ dwWaitResult = WaitForSingleObject(pAsyncData->pSlot->hEvent, -1);
       if (dwWaitResult) {
@@ -492,7 +492,7 @@ void __fastcall ASYNCDATA_Free(D2AsyncData_Line0x128 * pAsyncData) {
 
       bIsComplete = ASYNCDATA_IsComplete(pAsyncData);
       if (!bIsComplete) {
-        Storm::Source::SFile::SFILE_CancelAsyncRequestNoReturn(pAsyncData->pReadBuffer);
+        Storm::Source::SFile::CancelAsyncRequestNoReturn(pAsyncData->pReadBuffer);
         /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(pAsyncData->pSlot->hEvent, -1);
         ASYNCDATA_CancelAndCleanup(pAsyncData);
       }

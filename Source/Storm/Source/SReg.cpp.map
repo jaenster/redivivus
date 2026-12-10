@@ -39,7 +39,7 @@
       ]
     },
     {
-      "name": "SREG_InternalDeleteEntry",
+      "name": "InternalDeleteEntry",
       "address": "00414990",
       "lines": [
         {
@@ -49,7 +49,7 @@
       ],
       "namespace": "Storm::Source::SReg",
       "calledFunctions": [
-        "SREG_InternalDeleteEntry",
+        "InternalDeleteEntry",
         "SRegGetBaseKey",
         "SStrPack",
         "__security_check_cookie"
@@ -75,7 +75,7 @@
       ]
     },
     {
-      "name": "SREG_InternalLoadEntry",
+      "name": "InternalLoadEntry",
       "address": "00414b00",
       "lines": [
         {
@@ -85,7 +85,7 @@
       ],
       "namespace": "Storm::Source::SReg",
       "calledFunctions": [
-        "SREG_InternalLoadEntry",
+        "InternalLoadEntry",
         "SRegGetBaseKey",
         "SStrPack",
         "__security_check_cookie"
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "SREG_InternalSaveEntry",
+      "name": "InternalSaveEntry",
       "address": "00414c70",
       "lines": [
         {
@@ -140,7 +140,7 @@
       ],
       "namespace": "Storm::Source::SReg",
       "calledFunctions": [
-        "SREG_InternalSaveEntry",
+        "InternalSaveEntry",
         "SRegGetBaseKey",
         "SStrPack",
         "__security_check_cookie"
@@ -191,7 +191,7 @@
       "calledFunctions": [
         "SRegDeleteValue",
         "SErrSetLastError",
-        "SREG_InternalDeleteEntry"
+        "InternalDeleteEntry"
       ],
       "usedTypes": [
         "int32_t"
@@ -225,7 +225,7 @@
       "calledFunctions": [
         "SRegLoadData",
         "SErrSetLastError",
-        "SREG_InternalLoadEntry"
+        "InternalLoadEntry"
       ],
       "usedTypes": [
         "LPBYTE",
@@ -274,7 +274,7 @@
       "calledFunctions": [
         "SRegLoadString",
         "SErrSetLastError",
-        "SREG_InternalLoadEntry"
+        "InternalLoadEntry"
       ],
       "usedTypes": [
         "int32_t"
@@ -316,7 +316,7 @@
       "calledFunctions": [
         "SRegLoadValue",
         "SErrSetLastError",
-        "SREG_InternalLoadEntry",
+        "InternalLoadEntry",
         "strtoul",
         "__security_check_cookie"
       ],
@@ -360,7 +360,7 @@
         "SRegSaveValue",
         "SRegSaveData",
         "SErrSetLastError",
-        "SREG_InternalSaveEntry"
+        "InternalSaveEntry"
       ],
       "usedTypes": [
         "int32_t",
@@ -405,7 +405,7 @@
         "SRegSaveString",
         "SErrSetLastError",
         "SStrLen",
-        "SREG_InternalSaveEntry"
+        "InternalSaveEntry"
       ],
       "usedTypes": [
         "int32_t",
@@ -444,7 +444,7 @@
       "calledFunctions": [
         "SRegSaveValue",
         "SErrSetLastError",
-        "SREG_InternalSaveEntry"
+        "InternalSaveEntry"
       ],
       "usedTypes": [
         "int32_t"

@@ -23,7 +23,7 @@
 set(D2_MODULES crashy Fog Game Storm D2Client D2Launch D2Multi D2MCPClient D2gfx D2Win D2Glide D2DDraw D2Sound D2Hell Bnclient D2Lang D2Net D2Game D2CMP D2Common D2Direct3D D2Gdi D2Headers Redivivus libbacktrace)
 
 # crashy -> Fog (import): 1.14-only crash reporter (no 1.13d counterpart); it calls Fog's FILETOOLS_*_UTF8 and STRING_* (00401100, 00401220, 00401790), Safesock WSACleanup (004016c0) and InitializeDebugSubsystem (00401640)
-# crashy -> Storm (import): 1.14-only crash reporter; it frees through Storm's MISC_OperatorDeleteShim (00401090)
+# crashy -> Storm (import): 1.14-only crash reporter; it frees through Storm's OperatorDeleteShim (00401090)
 set(D2_MODULE_crashy_DIR "3rdparty/crashy")
 set(D2_MODULE_crashy_KIND "3rdparty")
 set(D2_MODULE_crashy_DEPENDS Fog Storm)

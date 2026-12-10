@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SComp.cpp",
   "functions": [
     {
-      "name": "LINKEDLIST_NodeDestructor_Unref_0041c3d0",
+      "name": "LinkedListNodeDestructor",
       "address": "0041c3d0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_NodeDestructor_Unref_0041c3d0"
+        "LinkedListNodeDestructor"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_Unlink",
+      "name": "LinkedListUnlink",
       "address": "0041d880",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_Unlink"
+        "LinkedListUnlink"
       ],
       "usedTypes": [
         "D2BitStreamReaderStrc",
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041d8a0",
+      "name": "BitBufferReadBit",
       "address": "0041d8a0",
       "lines": [
         {
@@ -68,7 +68,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041d8a0"
+        "BitBufferReadBit"
       ],
       "usedTypes": [
         "D2BitStreamReader32Strc"
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "BITBUFFER_PeekBits",
+      "name": "BitBufferPeekBits",
       "address": "0041d8d0",
       "lines": [
         {
@@ -92,7 +92,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "BITBUFFER_PeekBits"
+        "BitBufferPeekBits"
       ],
       "usedTypes": [
         "uint16_t",
@@ -116,7 +116,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_Clear",
+      "name": "LinkedListClear",
       "address": "0041d900",
       "lines": [
         {
@@ -126,7 +126,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_Clear"
+        "LinkedListClear"
       ],
       "usedTypes": [
         "int32_t",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_InsertAfter",
+      "name": "LinkedListInsertAfter",
       "address": "0041d920",
       "lines": [
         {
@@ -155,7 +155,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_InsertAfter"
+        "LinkedListInsertAfter"
       ],
       "usedTypes": [
         "D2BitStreamWriterStrc",
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "name": "BITBUFFER_GetRemainingBits",
+      "name": "BitBufferGetRemainingBits",
       "address": "0041d940",
       "lines": [
         {
@@ -189,7 +189,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "BITBUFFER_GetRemainingBits"
+        "BitBufferGetRemainingBits"
       ],
       "usedTypes": [
         "int32_t"
@@ -203,7 +203,7 @@
       ]
     },
     {
-      "name": "BITSTREAM_WriteBits",
+      "name": "BitStreamWriteBits",
       "address": "0041d950",
       "lines": [
         {
@@ -213,7 +213,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "BITSTREAM_WriteBits"
+        "BitStreamWriteBits"
       ],
       "usedTypes": [
         "D2BitStreamWriterStrc",
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "BITSTREAM_Flush",
+      "name": "BitStreamFlush",
       "address": "0041d9a0",
       "lines": [
         {
@@ -247,7 +247,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "BITSTREAM_Flush"
+        "BitStreamFlush"
       ],
       "usedTypes": [
         "D2BitStreamWriterStrc",
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "name": "BITSTREAM_WriteLiteralByte",
+      "name": "BitStreamWriteLiteralByte",
       "address": "0041d9e0",
       "lines": [
         {
@@ -272,8 +272,8 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "BITSTREAM_WriteLiteralByte",
-        "BITSTREAM_WriteBits"
+        "BitStreamWriteLiteralByte",
+        "BitStreamWriteBits"
       ],
       "usedTypes": [
         "D2BitStreamWriterStrc",
@@ -299,7 +299,7 @@
       ]
     },
     {
-      "name": "SCOMP_SelectADPCMParams",
+      "name": "SelectADPCMParams",
       "address": "0041da30",
       "lines": [
         {
@@ -309,7 +309,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_SelectADPCMParams"
+        "SelectADPCMParams"
       ],
       "usedTypes": [
         "uint32_t",
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "name": "SCOMP_ADPCMEncode",
+      "name": "ADPCMEncode",
       "address": "0041da60",
       "lines": [
         {
@@ -342,7 +342,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_ADPCMEncode"
+        "ADPCMEncode"
       ],
       "usedTypes": [
         "int32_t",
@@ -378,7 +378,7 @@
       ]
     },
     {
-      "name": "SCOMP_ADPCMDecode",
+      "name": "ADPCMDecode",
       "address": "0041dce0",
       "lines": [
         {
@@ -388,7 +388,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_ADPCMDecode"
+        "ADPCMDecode"
       ],
       "usedTypes": [
         "int32_t",
@@ -420,7 +420,7 @@
       ]
     },
     {
-      "name": "SCOMP_PkwareBufferRead",
+      "name": "PkwareBufferRead",
       "address": "0041dec0",
       "lines": [
         {
@@ -430,7 +430,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_PkwareBufferRead",
+        "PkwareBufferRead",
         "SMemCopy"
       ],
       "usedTypes": [
@@ -454,7 +454,7 @@
       ]
     },
     {
-      "name": "SCOMP_PkwareBufferWrite",
+      "name": "PkwareBufferWrite",
       "address": "0041df00",
       "lines": [
         {
@@ -464,7 +464,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_PkwareBufferWrite",
+        "PkwareBufferWrite",
         "SMemCopy"
       ],
       "usedTypes": [
@@ -488,7 +488,7 @@
       ]
     },
     {
-      "name": "SCOMP_PkwareCompress",
+      "name": "PkwareCompress",
       "address": "0041df40",
       "lines": [
         {
@@ -498,7 +498,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_PkwareCompress",
+        "PkwareCompress",
         "SMemAlloc",
         "implode",
         "SMemFree"
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "SCOMP_PkwareDecompress",
+      "name": "PkwareDecompress",
       "address": "0041e000",
       "lines": [
         {
@@ -547,7 +547,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_PkwareDecompress",
+        "PkwareDecompress",
         "SMemAlloc",
         "explode",
         "SMemFree"
@@ -582,7 +582,7 @@
       ]
     },
     {
-      "name": "SCOMP_ArenaAlloc",
+      "name": "ArenaAlloc",
       "address": "0041e080",
       "lines": [
         {
@@ -592,7 +592,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_ArenaAlloc",
+        "ArenaAlloc",
         "SMemAlloc"
       ],
       "usedTypes": [
@@ -618,7 +618,7 @@
       ]
     },
     {
-      "name": "SCOMP_ArenaFree",
+      "name": "ArenaFree",
       "address": "0041e0d0",
       "lines": [
         {
@@ -628,7 +628,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_ArenaFree",
+        "ArenaFree",
         "SMemFree"
       ],
       "usedTypes": [
@@ -647,7 +647,7 @@
       ]
     },
     {
-      "name": "SCOMP_ZlibCompress",
+      "name": "ZlibCompress",
       "address": "0041e100",
       "lines": [
         {
@@ -657,7 +657,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_ZlibCompress",
+        "ZlibCompress",
         "deflateInit_",
         "deflate",
         "deflateEnd",
@@ -690,7 +690,7 @@
       ]
     },
     {
-      "name": "SCOMP_ZlibCompressWithLevel",
+      "name": "ZlibCompressWithLevel",
       "address": "0041e1f0",
       "lines": [
         {
@@ -700,8 +700,8 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_ZlibCompressWithLevel",
-        "SCOMP_ZlibCompress"
+        "ZlibCompressWithLevel",
+        "ZlibCompress"
       ],
       "usedTypes": [
         "int32_t",
@@ -737,7 +737,7 @@
       ]
     },
     {
-      "name": "SCOMP_InflateZlibStackArena",
+      "name": "InflateZlibStackArena",
       "address": "0041e250",
       "lines": [
         {
@@ -747,7 +747,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_InflateZlibStackArena",
+        "InflateZlibStackArena",
         "inflateInit_",
         "inflate",
         "inflateEnd",
@@ -781,7 +781,7 @@
       ]
     },
     {
-      "name": "SCOMP_Bzip2Decompress",
+      "name": "Bzip2Decompress",
       "address": "0041e340",
       "lines": [
         {
@@ -791,8 +791,8 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_Bzip2Decompress",
-        "SCOMP_InflateZlibStackArena"
+        "Bzip2Decompress",
+        "InflateZlibStackArena"
       ],
       "usedTypes": [
         "uint32_t",
@@ -823,7 +823,7 @@
       ]
     },
     {
-      "name": "SCOMP_AdpcmMonoCompress",
+      "name": "AdpcmMonoCompress",
       "address": "0041e360",
       "lines": [
         {
@@ -833,9 +833,9 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_AdpcmMonoCompress",
-        "SCOMP_SelectADPCMParams",
-        "SCOMP_ADPCMEncode"
+        "AdpcmMonoCompress",
+        "SelectADPCMParams",
+        "ADPCMEncode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -869,7 +869,7 @@
       ]
     },
     {
-      "name": "SCOMP_AdpcmMonoDecompress",
+      "name": "AdpcmMonoDecompress",
       "address": "0041e3a0",
       "lines": [
         {
@@ -879,8 +879,8 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_AdpcmMonoDecompress",
-        "SCOMP_ADPCMDecode"
+        "AdpcmMonoDecompress",
+        "ADPCMDecode"
       ],
       "usedTypes": [
         "int32_t",
@@ -912,7 +912,7 @@
       ]
     },
     {
-      "name": "SCOMP_AdpcmStereoCompress",
+      "name": "AdpcmStereoCompress",
       "address": "0041e3c0",
       "lines": [
         {
@@ -922,9 +922,9 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_AdpcmStereoCompress",
-        "SCOMP_SelectADPCMParams",
-        "SCOMP_ADPCMEncode"
+        "AdpcmStereoCompress",
+        "SelectADPCMParams",
+        "ADPCMEncode"
       ],
       "usedTypes": [
         "uint32_t"
@@ -958,7 +958,7 @@
       ]
     },
     {
-      "name": "SCOMP_AdpcmStereoDecompress",
+      "name": "AdpcmStereoDecompress",
       "address": "0041e400",
       "lines": [
         {
@@ -968,8 +968,8 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_AdpcmStereoDecompress",
-        "SCOMP_ADPCMDecode"
+        "AdpcmStereoDecompress",
+        "ADPCMDecode"
       ],
       "usedTypes": [
         "int32_t",
@@ -1001,7 +1001,7 @@
       ]
     },
     {
-      "name": "SCOMP_s_AllocDecompressBuffer",
+      "name": "AllocDecompressBuffer",
       "address": "0041e440",
       "lines": [
         {
@@ -1011,7 +1011,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_s_AllocDecompressBuffer",
+        "AllocDecompressBuffer",
         "SMemAlloc",
         "SMemFree"
       ],
@@ -1032,7 +1032,7 @@
       ]
     },
     {
-      "name": "SCOMP_ReleaseTempBuffer",
+      "name": "ReleaseTempBuffer",
       "address": "0041e510",
       "lines": [
         {
@@ -1042,7 +1042,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_ReleaseTempBuffer",
+        "ReleaseTempBuffer",
         "SMemFree"
       ],
       "usedTypes": [
@@ -1073,9 +1073,9 @@
       "calledFunctions": [
         "SCompCompress",
         "SErrSetLastError",
-        "SCOMP_s_AllocDecompressBuffer",
+        "AllocDecompressBuffer",
         "SMemCopy",
-        "SCOMP_ReleaseTempBuffer"
+        "ReleaseTempBuffer"
       ],
       "usedTypes": [
         "uint32_t",
@@ -1127,8 +1127,8 @@
         "SCompDecompress",
         "SErrSetLastError",
         "SMemCopy",
-        "SCOMP_s_AllocDecompressBuffer",
-        "SCOMP_ReleaseTempBuffer"
+        "AllocDecompressBuffer",
+        "ReleaseTempBuffer"
       ],
       "usedTypes": [
         "int32_t",
@@ -1161,7 +1161,7 @@
       ]
     },
     {
-      "name": "SCOMP_CleanupTempBuffer",
+      "name": "FreeTempBuffer",
       "address": "0041e8c0",
       "lines": [
         {
@@ -1171,7 +1171,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_CleanupTempBuffer",
+        "FreeTempBuffer",
         "SMemFree"
       ],
       "dh": "9f6f2639"
@@ -1188,7 +1188,7 @@
       "namespace": "Storm::Source::SComp"
     },
     {
-      "name": "HUFFMAN_GetDecodedOffset",
+      "name": "HuffmanGetDecodedOffset",
       "address": "0041e900",
       "lines": [
         {
@@ -1198,7 +1198,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "HUFFMAN_GetDecodedOffset"
+        "HuffmanGetDecodedOffset"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1218,7 +1218,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041e930",
+      "name": "TSLinkNext",
       "address": "0041e930",
       "lines": [
         {
@@ -1228,7 +1228,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041e930"
+        "TSLinkNext"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1242,7 +1242,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041e940",
+      "name": "Unknown2",
       "address": "0041e940",
       "lines": [
         {
@@ -1252,7 +1252,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041e940"
+        "Unknown2"
       ],
       "usedTypes": [
         "int32_t"
@@ -1266,7 +1266,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_NodeDestructor_Unref_0041e970",
+      "name": "LinkedListNodeDestructor2",
       "address": "0041e970",
       "lines": [
         {
@@ -1276,7 +1276,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_NodeDestructor_Unref_0041e970"
+        "LinkedListNodeDestructor2"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1291,7 +1291,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041e9b0",
+      "name": "TSListInitTerminator",
       "address": "0041e9b0",
       "lines": [
         {
@@ -1301,7 +1301,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041e9b0"
+        "TSListInitTerminator"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -1315,7 +1315,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041e9d0",
+      "name": "Swap",
       "address": "0041e9d0",
       "lines": [
         {
@@ -1325,7 +1325,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041e9d0"
+        "Swap"
       ],
       "dh": "20e60b06",
       "paramStorage": [
@@ -1340,7 +1340,7 @@
       ]
     },
     {
-      "name": "BITBUFFER_ReadBits",
+      "name": "BitBufferReadBits",
       "address": "0041e9e0",
       "lines": [
         {
@@ -1350,7 +1350,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "BITBUFFER_ReadBits"
+        "BitBufferReadBits"
       ],
       "usedTypes": [
         "D2BitStreamReaderStrc",
@@ -1374,7 +1374,7 @@
       ]
     },
     {
-      "name": "SCOMP_DecompressSimple",
+      "name": "DecompressSimple",
       "address": "0041ea20",
       "lines": [
         {
@@ -1384,7 +1384,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_DecompressSimple",
+        "DecompressSimple",
         "SCompDecompress"
       ],
       "usedTypes": [
@@ -1411,7 +1411,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041ea40",
+      "name": "TSLinkNext2",
       "address": "0041ea40",
       "lines": [
         {
@@ -1421,7 +1421,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041ea40"
+        "TSLinkNext2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1435,7 +1435,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041ea50",
+      "name": "TSLinkRawNext",
       "address": "0041ea50",
       "lines": [
         {
@@ -1445,7 +1445,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041ea50"
+        "TSLinkRawNext"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1460,7 +1460,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041ea60",
+      "name": "TSLinkConstruct",
       "address": "0041ea60",
       "lines": [
         {
@@ -1470,7 +1470,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041ea60"
+        "TSLinkConstruct"
       ],
       "dh": "84c21823",
       "paramStorage": [
@@ -1481,7 +1481,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0041ea70",
+      "name": "LinkedListUnlinkSelf",
       "address": "0041ea70",
       "lines": [
         {
@@ -1491,7 +1491,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0041ea70"
+        "LinkedListUnlinkSelf"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1505,7 +1505,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_NodeDestructor_Unref_0041eae0",
+      "name": "LinkedListNodeDestructor3",
       "address": "0041eae0",
       "lines": [
         {
@@ -1515,7 +1515,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_NodeDestructor_Unref_0041eae0"
+        "LinkedListNodeDestructor3"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1530,7 +1530,7 @@
       ]
     },
     {
-      "name": "HUFFMAN_GetNextNodeOrDefault",
+      "name": "HuffmanGetNextNodeOrDefault",
       "address": "0041eb40",
       "lines": [
         {
@@ -1540,7 +1540,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "HUFFMAN_GetNextNodeOrDefault"
+        "HuffmanGetNextNodeOrDefault"
       ],
       "usedTypes": [
         "int32_t"
@@ -1558,7 +1558,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkNode",
+      "name": "LinkedListUnlinkNode",
       "address": "0041eb60",
       "lines": [
         {
@@ -1568,7 +1568,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkNode"
+        "LinkedListUnlinkNode"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1589,7 +1589,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041ebb0",
+      "name": "TSLinkConstruct2",
       "address": "0041ebb0",
       "lines": [
         {
@@ -1599,7 +1599,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041ebb0"
+        "TSLinkConstruct2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1613,7 +1613,7 @@
       ]
     },
     {
-      "name": "HUFFMAN_DecodeSymbol",
+      "name": "HuffmanDecodeSymbol",
       "address": "0041ebc0",
       "lines": [
         {
@@ -1623,7 +1623,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "HUFFMAN_DecodeSymbol"
+        "HuffmanDecodeSymbol"
       ],
       "usedTypes": [
         "D2BitStreamReaderStrc",
@@ -1646,7 +1646,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_NodeDestructor_Unref_0041ed30",
+      "name": "LinkedListNodeDestructor4",
       "address": "0041ed30",
       "lines": [
         {
@@ -1656,7 +1656,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_NodeDestructor_Unref_0041ed30"
+        "LinkedListNodeDestructor4"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1671,7 +1671,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041ed70",
+      "name": "TSListConstruct",
       "address": "0041ed70",
       "lines": [
         {
@@ -1681,7 +1681,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "Unreferenced_0041ed70"
+        "TSListConstruct"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -1695,7 +1695,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_MoveNode",
+      "name": "LinkedListMoveNode",
       "address": "0041ed90",
       "lines": [
         {
@@ -1705,7 +1705,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_MoveNode"
+        "LinkedListMoveNode"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1756,7 +1756,7 @@
       "dh": "42ca7904"
     },
     {
-      "name": "LINKEDLIST_LinkBefore",
+      "name": "LinkedListLinkBefore",
       "address": "0041ee80",
       "lines": [
         {
@@ -1766,7 +1766,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_LinkBefore"
+        "LinkedListLinkBefore"
       ],
       "dh": "e2c25bd2",
       "paramStorage": [
@@ -1777,7 +1777,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_NodeDestructor",
+      "name": "LinkedListNodeDestructor5",
       "address": "0041ee90",
       "lines": [
         {
@@ -1787,7 +1787,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_NodeDestructor"
+        "LinkedListNodeDestructor5"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1801,7 +1801,7 @@
       ]
     },
     {
-      "name": "HUFFMAN_AllocateNode",
+      "name": "HuffmanAllocNode",
       "address": "0041eed0",
       "lines": [
         {
@@ -1811,8 +1811,8 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "HUFFMAN_AllocateNode",
-        "LINKEDLIST_MoveNode"
+        "HuffmanAllocNode",
+        "LinkedListMoveNode"
       ],
       "usedTypes": [
         "D2CompressHuffNodeStrc",
@@ -1832,7 +1832,7 @@
       ]
     },
     {
-      "name": "COMPRESS_InitEncoderContext",
+      "name": "CompressInitEncoderContext",
       "address": "0041ef20",
       "lines": [
         {
@@ -1842,7 +1842,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "COMPRESS_InitEncoderContext",
+        "CompressInitEncoderContext",
         "SMemZero"
       ],
       "usedTypes": [
@@ -1865,7 +1865,7 @@
       ]
     },
     {
-      "name": "COMPRESS_UpdateFrequencies",
+      "name": "CompressUpdateFrequencies",
       "address": "0041f350",
       "lines": [
         {
@@ -1875,7 +1875,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "COMPRESS_UpdateFrequencies"
+        "CompressUpdateFrequencies"
       ],
       "usedTypes": [
         "D2CompressEncoderStrc",
@@ -1895,7 +1895,7 @@
       ]
     },
     {
-      "name": "COMPRESS_FlushEncoderState",
+      "name": "CompressFlushEncoderState",
       "address": "0041f460",
       "lines": [
         {
@@ -1905,7 +1905,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "COMPRESS_FlushEncoderState",
+        "CompressFlushEncoderState",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -1923,7 +1923,7 @@
       ]
     },
     {
-      "name": "HUFFMAN_InitContext",
+      "name": "HuffmanInitContext",
       "address": "0041f4a0",
       "lines": [
         {
@@ -1933,7 +1933,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "HUFFMAN_InitContext"
+        "HuffmanInitContext"
       ],
       "usedTypes": [
         "D2CompressEncoderStrc"
@@ -1947,7 +1947,7 @@
       ]
     },
     {
-      "name": "COMPRESS_EncodeSymbol",
+      "name": "CompressEncodeSymbol",
       "address": "0041f510",
       "lines": [
         {
@@ -1957,8 +1957,8 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "COMPRESS_EncodeSymbol",
-        "COMPRESS_UpdateFrequencies"
+        "CompressEncodeSymbol",
+        "CompressUpdateFrequencies"
       ],
       "usedTypes": [
         "D2CompressEncoderStrc",
@@ -1979,7 +1979,7 @@
       ]
     },
     {
-      "name": "COMPRESS_DestroyEncoderContext",
+      "name": "CompressDestroyEncoderContext",
       "address": "0041f6a0",
       "lines": [
         {
@@ -1989,7 +1989,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "COMPRESS_DestroyEncoderContext",
+        "CompressDestroyEncoderContext",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -2006,7 +2006,7 @@
       ]
     },
     {
-      "name": "HUFFMAN_DecompressBlock",
+      "name": "HuffmanDecompressBlock",
       "address": "0041f740",
       "lines": [
         {
@@ -2016,11 +2016,11 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "HUFFMAN_DecompressBlock",
-        "COMPRESS_InitEncoderContext",
-        "HUFFMAN_DecodeSymbol",
-        "COMPRESS_EncodeSymbol",
-        "COMPRESS_UpdateFrequencies"
+        "HuffmanDecompressBlock",
+        "CompressInitEncoderContext",
+        "HuffmanDecodeSymbol",
+        "CompressEncodeSymbol",
+        "CompressUpdateFrequencies"
       ],
       "usedTypes": [
         "D2BitStreamReaderStrc",
@@ -2051,7 +2051,7 @@
       ]
     },
     {
-      "name": "COMPRESS_EncodeBuffer",
+      "name": "CompressEncodeBuffer",
       "address": "0041f850",
       "lines": [
         {
@@ -2061,13 +2061,13 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "COMPRESS_EncodeBuffer",
-        "COMPRESS_InitEncoderContext",
-        "BITSTREAM_WriteBits",
-        "BITSTREAM_WriteLiteralByte",
-        "BITBUFFER_GetRemainingBits",
-        "COMPRESS_UpdateFrequencies",
-        "COMPRESS_EncodeSymbol"
+        "CompressEncodeBuffer",
+        "CompressInitEncoderContext",
+        "BitStreamWriteBits",
+        "BitStreamWriteLiteralByte",
+        "BitBufferGetRemainingBits",
+        "CompressUpdateFrequencies",
+        "CompressEncodeSymbol"
       ],
       "usedTypes": [
         "D2BitStreamWriterStrc",
@@ -2102,7 +2102,7 @@
       ]
     },
     {
-      "name": "HUFFMAN_Constructor",
+      "name": "HuffmanConstructor",
       "address": "0041f920",
       "lines": [
         {
@@ -2112,8 +2112,8 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "HUFFMAN_Constructor",
-        "HUFFMAN_InitContext"
+        "HuffmanConstructor",
+        "HuffmanInitContext"
       ],
       "usedTypes": [
         "D2CompressEncoderStrc"
@@ -2127,7 +2127,7 @@
       ]
     },
     {
-      "name": "HUFFMAN_ConstructorWithTable",
+      "name": "HuffmanConstructorWithTable",
       "address": "0041f950",
       "lines": [
         {
@@ -2137,8 +2137,8 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "HUFFMAN_ConstructorWithTable",
-        "HUFFMAN_InitContext"
+        "HuffmanConstructorWithTable",
+        "HuffmanInitContext"
       ],
       "usedTypes": [
         "D2HuffmanContextStrc",
@@ -2153,7 +2153,7 @@
       ]
     },
     {
-      "name": "SCOMP_HuffmanCompress",
+      "name": "HuffmanCompress",
       "address": "0041f980",
       "lines": [
         {
@@ -2163,11 +2163,11 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_HuffmanCompress",
-        "LINKEDLIST_InsertAfter",
-        "HUFFMAN_InitContext",
-        "COMPRESS_EncodeBuffer",
-        "COMPRESS_DestroyEncoderContext"
+        "HuffmanCompress",
+        "LinkedListInsertAfter",
+        "HuffmanInitContext",
+        "CompressEncodeBuffer",
+        "CompressDestroyEncoderContext"
       ],
       "usedTypes": [
         "D2BitStreamWriterStrc",
@@ -2204,7 +2204,7 @@
       ]
     },
     {
-      "name": "SCOMP_HuffmanDecompress",
+      "name": "HuffmanDecompress",
       "address": "0041f9e0",
       "lines": [
         {
@@ -2214,11 +2214,11 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "SCOMP_HuffmanDecompress",
-        "LINKEDLIST_Unlink",
-        "HUFFMAN_ConstructorWithTable",
-        "HUFFMAN_DecompressBlock",
-        "COMPRESS_DestroyEncoderContext"
+        "HuffmanDecompress",
+        "LinkedListUnlink",
+        "HuffmanConstructorWithTable",
+        "HuffmanDecompressBlock",
+        "CompressDestroyEncoderContext"
       ],
       "usedTypes": [
         "D2HuffmanContextStrc"
@@ -2248,7 +2248,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_NodeDestructor_Unref_00420430",
+      "name": "LinkedListNodeDestructor6",
       "address": "00420430",
       "lines": [
         {
@@ -2258,7 +2258,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "LINKEDLIST_NodeDestructor_Unref_00420430"
+        "LinkedListNodeDestructor6"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -2273,7 +2273,7 @@
       ]
     },
     {
-      "name": "StaticInit_CriticalSection_00779214",
+      "name": "StaticInitSCompCriticalSection",
       "address": "006ca8c0",
       "lines": [
         {
@@ -2283,13 +2283,13 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "StaticInit_CriticalSection_00779214",
+        "StaticInitSCompCriticalSection",
         "atexit"
       ],
       "dh": "f7b73c25"
     },
     {
-      "name": "StaticFini_CriticalSection_00779214",
+      "name": "StaticFiniSCompCriticalSection",
       "address": "006cb300",
       "lines": [
         {
@@ -2299,7 +2299,7 @@
       ],
       "namespace": "Storm::Source::SComp",
       "calledFunctions": [
-        "StaticFini_CriticalSection_00779214"
+        "StaticFiniSCompCriticalSection"
       ],
       "dh": "2d3ba37f"
     }

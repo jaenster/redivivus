@@ -20,11 +20,11 @@
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SLogStrc {
     /* 0x00 */ uint32_t nHandle; // the HSLOG this entry belongs to (slot = nHandle & 3)
     /* 0x04 */ struct D2SLogStrc * pNext; // next log in the slot's list
-    /* 0x08 */ HANDLE hFile; // WriteFile/FlushFileBuffers target (SLOG_FlushLog); 0xffffffff until opened
+    /* 0x08 */ HANDLE hFile; // WriteFile/FlushFileBuffers target (FlushLog); 0xffffffff until opened
     /* 0x0C */ uint32_t nUsed; // bytes in acBuffer; flushed at >= 0xc000
     /* 0x10 */ uint32_t nLineStart; // start of the current entry (OutputDebugString from here when gbCompressionDebugOutput)
-    /* 0x14 */ int32_t nIndent; // spaces written by SLOG_OutputIndent (capped at 0x80)
-    /* 0x18 */ BOOL bTimestamps; // SLOG_OutputTime writes the time prefix only when set
+    /* 0x14 */ int32_t nIndent; // spaces written by OutputIndent (capped at 0x80)
+    /* 0x18 */ BOOL bTimestamps; // OutputTime writes the time prefix only when set
     /* 0x1C */ char acBuffer[65536];
 }; D2_PACKED_END
 
@@ -37,7 +37,7 @@ void __stdcall SLogClose(uint32_t nHandle);
 // @blizzard SLogCreate (SLOG.CPP)
 BOOL __stdcall SLogCreate(LPCSTR szFileName, uint32_t dwUnused, int * pnHandleOut);
 // Adds nDelta to the log's indent (D2SLogStrc.nIndent) and returns the previous indent; 0 if nHandle has no log.
-// Provenance: 1.14d asm 00420120 (SLOG_LockLog, [ctx+0x14] += delta); caller BNET_LogIndent.
+// Provenance: 1.14d asm 00420120 (LockLog, [ctx+0x14] += delta); caller BNET_LogIndent.
 int32_t __stdcall SLogSetIndent(uint32_t nHandle, int32_t nDelta);
 // @blizzard SLogWrite (SLOG.CPP)
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -53,15 +53,15 @@ void __stdcall SLogDump(uint32_t nHandle, uint8_t * pData, uint32_t nLength);
 void __stdcall SLogFlush(uint32_t nHandle);
 // @blizzard SLogFlushAll (SLOG.CPP)
 void __stdcall SLogFlushAll();
-// @blizzard SLogInitialize (SLOG.CPP)
-void __stdcall SLogInitialize();
+// @blizzard SLogInit (SLOG.CPP)
+void __stdcall SLogInit();
 // @blizzard SLogPend (SLOG.CPP)
 void SLogPend(uint32_t nHandle, char * szFormat, ...);
 // Sets the log's indent (D2SLogStrc.nIndent) to nIndent and returns the previous indent; 0 if nHandle has no log.
-// Provenance: 1.14d asm 004200e0 (SLOG_LockLog, [ctx+0x14] = value).
+// Provenance: 1.14d asm 004200e0 (LockLog, [ctx+0x14] = value).
 int32_t __stdcall SLogSetAbsIndent(uint32_t nHandle, int32_t nIndent);
-// Sets D2SLogStrc.bTimestamps, which makes SLOG_OutputTime prefix each entry with the local time.
-// Provenance: 1.14d asm 00420160 (SLOG_LockLog, [ctx+0x18] = flag); name from the Mac PPC Storm import list (SLogSetTimestamp).
+// Sets D2SLogStrc.bTimestamps, which makes OutputTime prefix each entry with the local time.
+// Provenance: 1.14d asm 00420160 (LockLog, [ctx+0x18] = flag); name from the Mac PPC Storm import list (SLogSetTimestamp).
 void __stdcall SLogSetTimestamp(uint32_t nHandle, uint32_t bTimestamps);
 // @blizzard SLogDestroy (SLOG.CPP)
 void __stdcall SLogDestroy();

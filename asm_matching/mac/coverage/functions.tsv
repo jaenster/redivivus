@@ -106,11 +106,11 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00009671	000096ab	58	Storm::Source::operator_delete[]	StormMac/Storm Mac/SOURCE/STORM.CPP		0	StormMac/Storm Mac/SOURCE/STORM.CPP
 000096b0	000096e6	54	StormMac::STORM::STORM_Alloc	StormMac/Storm Mac/SOURCE/STORM.CPP		0	StormMac/Storm Mac/SOURCE/STORM.CPP
 000096e6	0000973c	86	Storm::Source::StormDestroy			0	
-0000973c	00009818	220	Storm::Source::SSystem::SSYSTEM_SetSystemOption		0041bfc0		
+0000973c	00009818	220	Storm::Source::SSystem::SetSystemOption		0041bfc0		
 00009830	0000989a	106	Storm::STORM_Crc32		0041d810		
-0000989a	000098db	65	Storm::Source::SSignature::CryptRSA_Prepare		00426070		
+0000989a	000098db	65	Storm::Source::SSignature::CryptRSAPrepare		00426070		
 000098dc	00009967	139	Storm::Crypt::RSA::Process		004260a0		
-000099a0	000099ee	78	Storm::Source::SSignature::SSIGNATURE_RsaExportZeroPadded		00426010		
+000099a0	000099ee	78	Storm::Source::SSignature::RsaExportZeroPadded		00426010		
 000099ee	00009d29	827	Storm::Source::LogComputerInfoHeader				
 00009d29	00009d2e	5	Storm::FUN_00009d29				
 00009d2e	0000a480	1874	Storm::Sha1::Pump		00425850		
@@ -118,40 +118,40 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0000a4b8	0000a56d	181	Storm::Sha1::Append		00425dd0		
 0000a56e	0000a629	187	Storm::Sha1::Finalize		00425f00		
 0000a629	0000a645	28	Storm::Source::SBig::SBigAdd		00423790		
-0000a645	0000a71d	216	Storm::Source::SBig::BigBuffer_Add		00422300		
-0000a71d	0000a72c	15	Storm::Source::SBig::SBIG_CompareBigBuffers_ForSha1		00421530		
-0000a72c	0000a7b6	138	Storm::Source::SBig::BigBuffer_Compare		004212f0		
+0000a645	0000a71d	216	Storm::Source::SBig::BigBufferAdd		00422300		
+0000a71d	0000a72c	15	Storm::Source::SBig::CompareBigBuffersForSha1		00421530		
+0000a72c	0000a7b6	138	Storm::Source::SBig::BigBufferCompare		004212f0		
 0000a7b6	0000a86f	185	Storm::Source::SBig::SBigDel		00424e40		
-0000a87e	0000ace5	1127	Storm::Source::SBig::BigBuffer_Div		00423dc0		
+0000a87e	0000ace5	1127	Storm::Source::SBig::BigBufferDiv		00423dc0		
 0000ace5	0000ad01	28	Storm::Source::SBig::SBigFromBinary		00423850		
-0000ad01	0000ada4	163	Storm::Source::SBig::BigBuffer_FromBinary		00423380		
+0000ad01	0000ada4	163	Storm::Source::SBig::BigBufferFromBinary		00423380		
 0000ada4	0000ade7	67	Storm::Source::SBig::SBigFromUnsigned		004238b0		
 0000ade7	0000ae0a	35	Storm::Source::SBig::SBigMul		00424f10		
-0000ae0a	0000afda	464	Storm::Source::SBig::BigBuffer_Mul		004242c0		
-0000afda	0000b032	88	Storm::Source::SBig::BigBuffer_MulMod			3	
+0000ae0a	0000afda	464	Storm::Source::SBig::BigBufferMul		004242c0		
+0000afda	0000b032	88	Storm::Source::SBig::BigBufferMulMod			3	
 0000b032	0000b0fd	203	Storm::Source::SBig::SBigNew	StormMac/Storm Mac/SOURCE/SBig.cpp	00423950		StormMac/Storm Mac/SOURCE/SBig.cpp
 0000b0fd	0000b127	42	Storm::Source::SBig::SBigPowMod		00425330		
-0000b127	0000b38f	616	Storm::Source::SBig::BigBuffer_PowMod			0	
-0000b38f	0000b487	248	Storm::Source::SBig::BigBuffer_Shl		00422d00		
-0000b487	0000b555	206	Storm::Source::SBig::BigBuffer_Shr		00422e70		
-0000b555	0000b731	476	Storm::Source::SBig::BigBuffer_Square		00424b00		
+0000b127	0000b38f	616	Storm::Source::SBig::BigBufferPowMod			0	
+0000b38f	0000b487	248	Storm::Source::SBig::BigBufferShl		00422d00		
+0000b487	0000b555	206	Storm::Source::SBig::BigBufferShr		00422e70		
+0000b555	0000b731	476	Storm::Source::SBig::BigBufferSquare		00424b00		
 0000b731	0000b74d	28	Storm::Source::SBig::SBigSub		00423ac0		
-0000b74d	0000b819	204	Storm::Source::SBig::BigBuffer_Sub		00423100		
+0000b74d	0000b819	204	Storm::Source::SBig::BigBufferSub		00423100		
 0000b819	0000b878	95	Storm::Source::SBig::SBigToBinaryBuffer		00423b30		
 0000b878	0000b92f	183	Storm::Source::SBig::SBIG_ToBinaryAppend			2	
-0000b92f	0000ba3f	272	Storm::Source::SBig::BigBuffer_Div_Ux			0	
-0000ba3f	0000bb07	200	Storm::Source::SBig::BigBuffer_Mul_Ux		004227a0		
-0000bb08	0000bb7c	116	Storm::Source::SBig::TSGrowableArray_Uc_Reserve				
+0000b92f	0000ba3f	272	Storm::Source::SBig::BigBufferDivUx			0	
+0000ba3f	0000bb07	200	Storm::Source::SBig::BigBufferMulUx		004227a0		
+0000bb08	0000bb7c	116	Storm::Source::SBig::TSGrowableArrayUcReserve				
 0000bb7c	0000bc46	202	Storm::Source::SBig::TSBaseArray_Uc_ReallocData			8	
-0000bc46	0000bc80	58	Storm::Source::SBig::SBIG_GrowToIndexNoZero		004220d0		
-0000bc80	0000bcf1	113	Storm::Source::SBig::TSGrowableArray_Ui_Reserve			0	
+0000bc46	0000bc80	58	Storm::Source::SBig::GrowToIndexNoZero		004220d0		
+0000bc80	0000bcf1	113	Storm::Source::SBig::TSGrowableArrayUiReserve			0	
 0000bcf2	0000bdc8	214	Storm::Source::SBig::TSBaseArray_Ui_ReallocData			8	
-0000bdc8	0000be33	107	Storm::Source::SBig::TSBaseArray_Ui_Copy		0041d300		
-0000be34	0000be83	79	Storm::Source::SBig::SBIG_TrimLeadingZeros		00422140		
-0000be84	0000bebb	55	Storm::BigBuffer_SetZero		004215c0		
-0000bebc	0000bf02	70	Storm::Source::SBig::SBIG_BigBuffer_GetWord		004212d0		
+0000bdc8	0000be33	107	Storm::Source::SBig::TSBaseArrayUiCopy		0041d300		
+0000be34	0000be83	79	Storm::Source::SBig::TrimLeadingZeros		00422140		
+0000be84	0000bebb	55	Storm::BigBufferSetZero		004215c0		
+0000bebc	0000bf02	70	Storm::Source::SBig::BigBufferGetWord		004212d0		
 0000bf02	0000bf45	67	Storm::Source::SBig::TSFixedArray_Ui_Set			0	
-0000bf46	0000bf98	82	Storm::Source::SBig::TSFixedArray_Ui_ReallocData			13	
+0000bf46	0000bf98	82	Storm::Source::SBig::TSFixedArrayUiReallocData			13	
 0000c000	0000c0ac	172	Storm::Source::SBlt::SBltDestroy	StormMac/Storm Mac/SOURCE/SBLT.CPP		127	StormMac/Storm Mac/SOURCE/SBLT.CPP
 0000c0ae	0000c421	883	Storm::Source::SBMP::SBmpDecodeImage			1	
 0000c421	0000ccb1	2192	Storm::Source::SBMP::SBmpLoadImage	StormMac/Storm Mac/SOURCE/SBMP.CPP	006c6b70		StormMac/Storm Mac/SOURCE/SBMP.CPP
@@ -162,13 +162,13 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0000d1f8	0000d43e	582	Storm::Source::UncompressPcxImage			5	
 0000d43e	0000d532	244	Storm::Source::SCMD::SCmdDestroy	StormMac/Storm Mac/SOURCE/SCMD.CPP		127	StormMac/Storm Mac/SOURCE/SCMD.CPP
 0000d532	0000d674	322	Storm::Source::SCMD::SCmdProcess		006c4fb0		StormMac/Storm Mac/SOURCE/SCMD.CPP
-0000d674	0000db26	1202	Storm::Source::SCMD::SCMD_ProcessToken	StormMac/Storm Mac/SOURCE/SCMD.CPP		0	StormMac/Storm Mac/SOURCE/SCMD.CPP
-0000db26	0000dc63	317	Storm::Source::SCMD::SCMD_GenerateError		006c3e10		StormMac/Storm Mac/SOURCE/SCMD.CPP
+0000d674	0000db26	1202	Storm::Source::SCMD::ProcessToken	StormMac/Storm Mac/SOURCE/SCMD.CPP		0	StormMac/Storm Mac/SOURCE/SCMD.CPP
+0000db26	0000dc63	317	Storm::Source::SCMD::GenerateError		006c3e10		StormMac/Storm Mac/SOURCE/SCMD.CPP
 0000dc63	0000dce8	133	Storm::Source::SCMD::SCmdRegisterArgList		006c4e50		StormMac/Storm Mac/SOURCE/SCMD.CPP
 0000dce8	0000de3a	338	Storm::Source::SCMD::SCmdRegisterArgument		006c4580		StormMac/Storm Mac/SOURCE/SCMD.CPP
-0000de3a	0000dec7	141	Storm::Source::SCMD::SCMD_ProcessCurrentFlag		006c4980		StormMac/Storm Mac/SOURCE/SCMD.CPP
+0000de3a	0000dec7	141	Storm::Source::SCMD::ProcessCurrentFlag		006c4980		StormMac/Storm Mac/SOURCE/SCMD.CPP
 0000dec7	0000e251	906	Storm::Source::SCMD::PerformConversion	StormMac/Storm Mac/SOURCE/SCMD.CPP	006c4820		StormMac/Storm Mac/SOURCE/SCMD.CPP
-0000e251	0000e2e9	152	Storm::Source::SCMD::SCMD_FindFlagDef		006c42e0		
+0000e251	0000e2e9	152	Storm::Source::SCMD::FindFlagDef		006c42e0		
 0000e2ea	0000e30b	33	Storm::FUN_0000e2ea				
 0000e30c	0000e394	136	TSLIST_DeleteAll			127	
 0000e394	0000e40a	118	Storm::Source::SCMD::TSList_NewNode			0	
@@ -196,8 +196,8 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0000f0e9	0000f14c	99	Storm::SCOMP_DecompressImplode				
 0000f14c	0000f15f	19	Storm::SCOMP_BlastReadCallback				
 0000f15f	0000f191	50	Storm::SCOMP_BlastWriteCallback				
-0000f191	0000f2c1	304	Storm::Source::SSComp::SCOMP_s_AllocDecompressBuffer	StormMac/Storm Mac/SOURCE/SCOMP.CPP	0041e440		StormMac/Storm Mac/SOURCE/SCOMP.CPP
-0000f2c1	0000f32e	109	Storm::Source::SSComp::SCOMP_ReleaseTempBuffer	StormMac/Storm Mac/SOURCE/SCOMP.CPP	0041e510		StormMac/Storm Mac/SOURCE/SCOMP.CPP
+0000f191	0000f2c1	304	Storm::Source::SSComp::AllocDecompressBuffer	StormMac/Storm Mac/SOURCE/SCOMP.CPP	0041e440		StormMac/Storm Mac/SOURCE/SCOMP.CPP
+0000f2c1	0000f32e	109	Storm::Source::SSComp::ReleaseTempBuffer	StormMac/Storm Mac/SOURCE/SCOMP.CPP	0041e510		StormMac/Storm Mac/SOURCE/SCOMP.CPP
 0000f32f	0000f500	465	Storm::Source::SSComp::SCompDecompress		0041e720		StormMac/Storm Mac/SOURCE/SCOMP.CPP
 0000f500	0000f54e	78	Storm::SCOMP::SCOMP_Destroy	StormMac/Storm Mac/SOURCE/SCOMP.CPP		127	StormMac/Storm Mac/SOURCE/SCOMP.CPP
 0000f54e	0000f57f	49	Storm::SCOMP_DecompressADPCMMono				
@@ -212,16 +212,16 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0000fe80	0000febf	63	Storm::SCOMP_InitStatics				
 0000fec0	0000fed4	20	Storm::SERR_SetDisplayErrorCallback		0041c0e0		
 0000fed5	0000ff5c	135	Storm::Source::SErr::SErrDestroy				
-0000ff5d	0000ffaa	77	Storm::Source::SErr::SERR_InternalEnterCriticalSection		0041c1a0		
+0000ff5d	0000ffaa	77	Storm::Source::SErr::InternalEnterCriticalSection		0041c1a0		
 0000ffaa	00010705	1883	Storm::Source::SErr::SErrDisplayError		0041caf0		
 0001071c	0001083c	288	Storm::Source::SErr::SErrGetErrorStr		0041c430		Storm/SOURCE/SERR.CPP
-0001083c	0001088b	79	Storm::Source::SErr::SERR_GetString		0041c170		Storm/SOURCE/SERR.CPP
+0001083c	0001088b	79	Storm::Source::SErr::GetString		0041c170		Storm/SOURCE/SERR.CPP
 0001088b	00010b81	758	Storm::Source::WriteErrorLog			0	Storm/SOURCE/SERR.CPP
 00010b81	00010b95	20	Storm::Source::SErr::SErrSuppressErrors				Storm/SOURCE/SERR.CPP
 00010b98	00010bb0	24	Storm::Source::SErr::SErrSetLastError		0041c340		
 00010bb3	00010bd1	30	Storm::Source::SErr::SErrReportResourceLeak		0041d1e0		
 00010bd1	00010d07	310	Storm::Source::SErr::SErrReportNamedResourceLeak		0041d010		
-00010d08	00010d65	93	Storm::Source::SErr::SERR_AddStormFacility		0041c0f0		
+00010d08	00010d65	93	Storm::Source::SErr::AddStormFacility		0041c0f0		
 00010d65	00010e19	180	Storm::Source::SERR_WriteLine			18	
 00010e19	00010eca	177	Storm::Source::SErr::SERR_WriteLogTextCRLF				
 00010eca	00010eeb	33	Storm::TSLIST_Destructor				
@@ -232,7 +232,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00011040	000110bc	124	Storm::SERR_InitStatics				
 000110bc	00011118	92	Storm::Source::SEVT::SEvtBreakHandlerChain		00426e80		
 00011118	000111df	199	Storm::Source::SEVT::SEvtDestroy			0	
-000111df	00011280	161	Storm::Source::SEVT::SEVT_DeleteIdHashTable	StormMac/Storm Mac/SOURCE/SEVT.CPP	00426210		StormMac/Storm Mac/SOURCE/SEVT.CPP
+000111df	00011280	161	Storm::Source::SEVT::DeleteIdHashTable	StormMac/Storm Mac/SOURCE/SEVT.CPP	00426210		StormMac/Storm Mac/SOURCE/SEVT.CPP
 00011280	00011504	644	Storm::Source::SEVT::SEvtDispatch		00426f90		StormMac/Storm Mac/SOURCE/SEVT.CPP
 00011504	000115a5	161	Storm::Source::SEVT::SEvtPopState		004269c0		StormMac/Storm Mac/SOURCE/SEVT.CPP
 000115a5	0001169c	247	Storm::Source::SEVT::SEvtUnregisterType		00426810		StormMac/Storm Mac/SOURCE/SEVT.CPP
@@ -241,7 +241,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00011c21	00011d2d	268	Storm::Source::SEVT::SEvtUnregisterHandler		00426720		
 00011d2e	00011d4f	33	Storm::TSLIST_Destructor				
 00011d50	00011dc6	118	Storm::TSLIST_NewNode			0	
-00011dc6	00011e36	112	Storm::Source::SSystem::LINKEDLIST_UnlinkFreeAndGetCount		00426f20		
+00011dc6	00011e36	112	Storm::Source::SSystem::LinkedListUnlinkFreeAndGetCount		00426f20		
 00011e36	00011e75	63	Storm::TSLINK_Unlink			0	
 00011e76	00011eab	53	Storm::TSLINK_NextLink				
 00011eac	00011f20	116	Storm::TSLIST_LinkNode				
@@ -249,7 +249,7 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00011f70	00011fec	124	Storm::SEVT_InitStatics				
 00011fec	0001204e	98	Storm::Source::SFile::SFileAuthenticateArchive			0	
 0001204e	00012264	534	Storm::Source::SFile::SFileAuthenticateArchiveEx	StormMac/Storm Mac/SOURCE/SFILE.CPP	00415bb0		StormMac/Storm Mac/SOURCE/SFILE.CPP
-00012264	0001228d	41	Storm::Source::SFile::SFILE_CancelAsyncRequestNoReturn		0041a930		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00012264	0001228d	41	Storm::Source::SFile::CancelAsyncRequestNoReturn		0041a930		StormMac/Storm Mac/SOURCE/SFILE.CPP
 0001228d	0001239c	271	Storm::Source::SFile::SFILE_CancelAsyncRequest		0041a300		StormMac/Storm Mac/SOURCE/SFILE.CPP
 0001239c	00012401	101	Storm::Source::SFile::SFileCloseArchive			0	StormMac/Storm Mac/SOURCE/SFILE.CPP
 00012401	00012465	100	Storm::Source::SFile::SFileCloseFile		004198d0		StormMac/Storm Mac/SOURCE/SFILE.CPP
@@ -257,20 +257,20 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 000128ed	000129bc	207	Storm::Source::SFile::SFileDdaEnd		0041a990		StormMac/Storm Mac/SOURCE/SFILE.CPP
 000129bc	00012ac1	261	Storm::Source::SFile::SFileSetFilePointer		004165a0		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00012ac1	00013080	1471	Storm::Source::SFile::SFileReadFileEx2		0041aad0		StormMac/Storm Mac/SOURCE/SFILE.CPP
-00013080	00013132	178	Storm::Source::SFile::SFILE_FindChunk		0041b210		StormMac/Storm Mac/SOURCE/SFILE.CPP
-00013132	000131d7	165	Storm::Source::SFile::SFILE_CreateCdThread		0041a880		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00013080	00013132	178	Storm::Source::SFile::FindChunk		0041b210		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00013132	000131d7	165	Storm::Source::SFile::CreateCdThread		0041a880		StormMac/Storm Mac/SOURCE/SFILE.CPP
 000131d7	000132d6	255	Storm::Source::SFile::SFileDdaDestroy		00419f30		StormMac/Storm Mac/SOURCE/SFILE.CPP
 000132d6	000133a1	203	Storm::Source::SFile::SFileDdaGetPos		00418140		StormMac/Storm Mac/SOURCE/SFILE.CPP
-000133a1	00013418	119	Storm::Source::SFile::SFILE_GetStreamPosition		00415760		StormMac/Storm Mac/SOURCE/SFILE.CPP
+000133a1	00013418	119	Storm::Source::SFile::GetStreamPosition		00415760		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00013418	0001344b	51	Storm::Source::SFile::SFileDdaInitialize		00415ee0		StormMac/Storm Mac/SOURCE/SFILE.CPP
 0001344b	000136bd	626	Storm::Source::SFile::SFileDestroy	StormMac/Storm Mac/SOURCE/SFILE.CPP	0041a110		StormMac/Storm Mac/SOURCE/SFILE.CPP
 000136bd	000136d6	25	Storm::Source::SFile::SFileEnableDirectAccess		00415f70		StormMac/Storm Mac/SOURCE/SFILE.CPP
 000136d6	000136ea	20	Storm::Source::SFile::SFileEnableSeekOptimization		00415f90		StormMac/Storm Mac/SOURCE/SFILE.CPP
 000136ea	000137af	197	Storm::Source::SFile::SFileFileExistsEx			2	StormMac/Storm Mac/SOURCE/SFILE.CPP
 000137af	0001387f	208	Storm::Source::SFile::SFILE_InitCryptTable	StormMac/Storm Mac/SOURCE/SFILE.CPP		0	StormMac/Storm Mac/SOURCE/SFILE.CPP
-0001387f	00013955	214	Storm::Source::SFile::SFILE_CheckFileExistsOnDisk		00415b00		StormMac/Storm Mac/SOURCE/SFILE.CPP
+0001387f	00013955	214	Storm::Source::SFile::CheckFileExistsOnDisk		00415b00		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00013955	00013a6f	282	Storm::Source::GetFileBlockEntry			1	StormMac/Storm Mac/SOURCE/SFILE.CPP
-00013a6f	00013adb	108	Storm::Source::SFile::SFILE_BuildDefaultBasePath		004158e0		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00013a6f	00013adb	108	Storm::Source::SFile::BuildDefaultBasePath		004158e0		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00013adb	00013b40	101	Storm::Source::SFile::SFileGetFileName		00416230		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00013b40	00013bad	109	Storm::Source::SFile::SFileGetFileSize		00416370		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00013bad	00013c35	136	Storm::Source::SFile::SFileLoadFile		0041b650		StormMac/Storm Mac/SOURCE/SFILE.CPP
@@ -278,27 +278,27 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00013d8b	00013dd3	72	Storm::Source::SFile::SFileLoadFileEx		0041b680		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00013dd3	00014226	1107	Storm::Source::SFile::SFileOpenFileEx	StormMac/Storm Mac/SOURCE/SFILE.CPP	004192f0		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00014226	0001453f	793	Storm::Source::SFile::SFileOpenArchive	StormMac/Storm Mac/SOURCE/SFILE.CPP	0041ba60		StormMac/Storm Mac/SOURCE/SFILE.CPP
-0001453f	000145e7	168	Storm::Source::SFile::SFILE_ConvertRelativePathName		00415a80		StormMac/Storm Mac/SOURCE/SFILE.CPP
-000145e7	00014c64	1661	Storm::Source::SFile::SFILE_s_OpenArchive	StormMac/Storm Mac/SOURCE/SFILE.CPP	0041b6b0		StormMac/Storm Mac/SOURCE/SFILE.CPP
-00014c64	00014d7d	281	Storm::Source::SFile::SFILE_ReadFileChecked		004154b0		StormMac/Storm Mac/SOURCE/SFILE.CPP
-00014d7d	00014de3	102	Storm::Source::SFile::SFILE_Decrypt		004152d0		StormMac/Storm Mac/SOURCE/SFILE.CPP
+0001453f	000145e7	168	Storm::Source::SFile::ConvertRelativePathName		00415a80		StormMac/Storm Mac/SOURCE/SFILE.CPP
+000145e7	00014c64	1661	Storm::Source::SFile::OpenArchive	StormMac/Storm Mac/SOURCE/SFILE.CPP	0041b6b0		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00014c64	00014d7d	281	Storm::Source::SFile::ReadFileChecked		004154b0		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00014d7d	00014de3	102	Storm::Source::SFile::Decrypt		004152d0		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00014de3	00014e4e	107	Storm::Source::SFile::SFileOpenFile		00419980		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00014e4e	00014fbb	365	Storm::Source::SFile::SFilePrioritizeRequest			0	StormMac/Storm Mac/SOURCE/SFILE.CPP
 00014fbb	00014ffd	66	Storm::Source::SFile::SFileReadFile			0	StormMac/Storm Mac/SOURCE/SFILE.CPP
-00014ffd	0001505d	96	Storm::Source::SFile::SFILE_SyncReadFile		00415560		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00014ffd	0001505d	96	Storm::Source::SFile::SyncReadFile		00415560		StormMac/Storm Mac/SOURCE/SFILE.CPP
 0001505d	0001516c	271	Storm::Source::IssueRequest			0	StormMac/Storm Mac/SOURCE/SFILE.CPP
-0001516c	0001545d	753	Storm::Source::SFile::SFILE_InternalReadUnaligned		00417040		StormMac/Storm Mac/SOURCE/SFILE.CPP
+0001516c	0001545d	753	Storm::Source::SFile::InternalReadUnaligned		00417040		StormMac/Storm Mac/SOURCE/SFILE.CPP
 0001545d	00015471	20	Storm::Source::SFile::SFileSetAsyncBudget		004164a0		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00015471	0001553b	202	Storm::Source::SFile::SFileSetBasePath		004164b0		StormMac/Storm Mac/SOURCE/SFILE.CPP
 0001553b	0001556a	47	Storm::Source::SFile::SFileSetDataChunkSize		00416570		StormMac/Storm Mac/SOURCE/SFILE.CPP
 0001556a	0001558c	34	Storm::Source::SFile::SFileSetIoErrorMode		004166b0		StormMac/Storm Mac/SOURCE/SFILE.CPP
 0001558c	000155db	79	Storm::Source::SFile::SFileUnloadFile	StormMac/Storm Mac/SOURCE/SFILE.CPP	00416710		StormMac/Storm Mac/SOURCE/SFILE.CPP
-000155db	00015661	134	Storm::Source::SFile::SFILE_InternalReadAlignedSector		00416fb0		StormMac/Storm Mac/SOURCE/SFILE.CPP
-00015661	00015c1f	1470	Storm::Source::SFile::SFILE_InternalReadAligned	StormMac/Storm Mac/SOURCE/SFILE.CPP	00416ad0		StormMac/Storm Mac/SOURCE/SFILE.CPP
+000155db	00015661	134	Storm::Source::SFile::InternalReadAlignedSector		00416fb0		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00015661	00015c1f	1470	Storm::Source::SFile::InternalReadAligned	StormMac/Storm Mac/SOURCE/SFILE.CPP	00416ad0		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00015c1f	00015c32	19	Storm::SFILE::SFILE_DecompressReadCallback			2	StormMac/Storm Mac/SOURCE/SFILE.CPP
 00015c32	00015c64	50	Storm::Source::SFile::SFILE_DecompressWriteCallback			2	StormMac/Storm Mac/SOURCE/SFILE.CPP
 00015c64	00015e0c	424	Storm::Source::SFile::SFILE_GetHashTableIndex				StormMac/Storm Mac/SOURCE/SFILE.CPP
-00015e0c	00016a2e	3106	Storm::Source::SFile::SFILE_CdThreadProc		0041a550		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00015e0c	00016a2e	3106	Storm::Source::SFile::CdThreadProc		0041a550		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00016a2e	00016a4f	33	Storm::Source::SFile::TSLIST_Destructor				StormMac/Storm Mac/SOURCE/SFILE.CPP
 00016a50	00016a71	33	Storm::Source::SFile::TSLIST_Destructor				StormMac/Storm Mac/SOURCE/SFILE.CPP
 00016a72	00016a88	22	Storm::Source::SFile::CRITSECT_Destroy				StormMac/Storm Mac/SOURCE/SFILE.CPP
@@ -328,8 +328,8 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00017126	0001719c	118	Storm::Source::SFile::TSLIST_NewNode			67	StormMac/Storm Mac/SOURCE/SFILE.CPP
 0001719c	00017210	116	Storm::Source::SFile::TSLIST_LinkNode				StormMac/Storm Mac/SOURCE/SFILE.CPP
 00017210	00017278	104	Storm::Source::SFile::SFILE_ReleaseFileHandle			1	StormMac/Storm Mac/SOURCE/SFILE.CPP
-00017278	00017367	239	Storm::Source::SFile::SFILE_FreeArchiveRecord	StormMac/Storm Mac/SOURCE/SFILE.CPP	00418a50		StormMac/Storm Mac/SOURCE/SFILE.CPP
-0001737c	0001746e	242	Storm::Source::SFile::SFILE_FreeFileRecord	StormMac/Storm Mac/SOURCE/SFILE.CPP	00419070		StormMac/Storm Mac/SOURCE/SFILE.CPP
+00017278	00017367	239	Storm::Source::SFile::FreeArchiveRecord	StormMac/Storm Mac/SOURCE/SFILE.CPP	00418a50		StormMac/Storm Mac/SOURCE/SFILE.CPP
+0001737c	0001746e	242	Storm::Source::SFile::FreeFileRecord	StormMac/Storm Mac/SOURCE/SFILE.CPP	00419070		StormMac/Storm Mac/SOURCE/SFILE.CPP
 00017484	000174d6	82	Storm::Source::SFile::SFILE_FreeStreamRecord			0	
 000174ec	00017545	89	Storm::Source::SFile::SFILE_FreeRequestRecord			0	
 00017546	000175b6	112	Storm::Source::SFile::TSLIST_DeleteNode		00419690		
@@ -348,14 +348,14 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00017be0	00017c32	82	Storm::SGDI_InitStaticLists				
 00017c32	00017ccf	157	Storm::Source::SLog::SLogClose		0041fd00		
 00017ccf	00017da7	216	Storm::Source::LockLog		0041fa80		
-00017da7	00017e0d	102	Storm::Source::SSComp::SLOG_FlushLog		0041fa40		
+00017da7	00017e0d	102	Storm::Source::SSComp::FlushLog		0041fa40		
 00017e0d	00017f20	275	Storm::Source::SLog::SLogCreate			0	
 00017f20	0001829f	843	Storm::Source::OpenLogFile			0	
 0001829f	00018339	154	Storm::Source::SSComp::SLogDestroy		00420220		
 00018339	0001839a	97	Storm::Source::SLog::SLogFlushAll		0041fff0		
 0001839a	00018659	703	Storm::Source::SSComp::SLogDump		0041fdf0		
 00018659	0001869c	67	Storm::Source::SSComp::SLOG_PrepareLog			2	
-0001869c	000187b1	277	Storm::Source::SSComp::SLOG_OutputTime		0041fba0		
+0001869c	000187b1	277	Storm::Source::SSComp::OutputTime		0041fba0		
 000187b1	00018810	95	Storm::Source::SSComp::SLOG_WriteIndentSpaces			2	
 00018810	00018860	80	Storm::SLOG_InitCriticalSections				
 00018860	00018872	18	Storm::SLOG_AreCriticalSectionsInitialized				
@@ -374,29 +374,29 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 00018c67	00018cdb	116	Storm::SMem::SMemInitialize		00411cd0		
 00018cdb	00018ce4	9	Storm::SMsgBreakHandlerChain		00420290		
 00018ce4	00018d1b	55	Storm::Source::SMsg::SMsgDestroy			0	
-00018d1b	00018ddd	194	Storm::WindowHandle::SMSG_DeleteWindow		00420a10		
+00018d1b	00018ddd	194	Storm::WindowHandle::DeleteWindow		00420a10		
 00018ddd	00018f40	355	Storm::WindowHandle::SMsgDispatchMessage		00420b00		
 00018f40	00018f51	17	Storm::Source::SMsg::SMsgGetDefaultWindow		00420310		Storm/SOURCE/SMSG.CPP
 00018f51	00018fb6	101	Storm::WindowHandle::SMsgPopRegisterState		00420320		
 00018fb6	0001901b	101	Storm::WindowHandle::SMsgPushRegisterState		00420360		Storm/SOURCE/SMSG.CPP
 0001901b	00019040	37	Storm::WindowHandle::SMsgRegisterCommand		00420bf0		Storm/SOURCE/SMSG.CPP
-00019040	000190c9	137	Storm::WindowHandle::SMSG_InternalRegister		00420a70		
+00019040	000190c9	137	Storm::WindowHandle::InternalRegister		00420a70		
 000190c9	000190ee	37	Storm::WindowHandle::SMsgRegisterKeyDown		00420c30		Storm/SOURCE/SMSG.CPP
 000190ee	00019113	37	Storm::WindowHandle::SMsgRegisterKeyUp		00420c10		Storm/SOURCE/SMSG.CPP
 00019113	00019138	37	Storm::WindowHandle::SMsgRegisterMessage		00420c50		Storm/SOURCE/SMSG.CPP
 00019138	0001915d	37	Storm::WindowHandle::SMsgUnregisterCommand		00420c70		Storm/SOURCE/SMSG.CPP
-0001915d	000191c6	105	Storm::SMSG::SMSG_InternalUnregister		00420ab0		Storm/SOURCE/SMSG.CPP
+0001915d	000191c6	105	Storm::SMSG::InternalUnregister		00420ab0		Storm/SOURCE/SMSG.CPP
 000191c6	000191eb	37	Storm::WindowHandle::SMsgUnregisterKeyDown		00420cb0		Storm/SOURCE/SMSG.CPP
 000191eb	00019210	37	Storm::WindowHandle::SMsgUnregisterKeyUp		00420c90		Storm/SOURCE/SMSG.CPP
 00019210	00019235	37	Storm::WindowHandle::SMsgUnregisterMessage		00420cd0		Storm/SOURCE/SMSG.CPP
-00019235	00019299	100	Storm::WindowHandle::SMSG_FindWindow		004209e0		
+00019235	00019299	100	Storm::WindowHandle::FindWindow		004209e0		
 0001929a	000192bb	33	Storm::SMSG::TSList_Destructor_Wnd				Storm/SOURCE/SMSG.CPP
 000192bc	00019303	71	Storm::SMSG::TSList_UnlinkAll_Wnd				Storm/SOURCE/SMSG.CPP
 00019304	00019343	63	Storm::SMSG::TSLink_Unlink_Wnd			0	Storm/SOURCE/SMSG.CPP
 00019344	00019379	53	Storm::SMSG::TSLink_NextLink_Wnd				Storm/SOURCE/SMSG.CPP
 0001937a	000193f0	118	Storm::SMSG::TSList_NewNode_Wnd			1	Storm/SOURCE/SMSG.CPP
 000193f0	00019464	116	Storm::SMSG::TSList_LinkNode_Wnd				Storm/SOURCE/SMSG.CPP
-00019464	000194d4	112	Storm::WindowHandle::WND_RemoveAndFreeRecord		00420970		
+00019464	000194d4	112	Storm::WindowHandle::WndRemoveAndFreeRecord		00420970		
 000194e0	00019532	82	Storm::SMSG_InitStaticLists				
 00019532	0001983b	777	Storm::Source::SNet::SNetLeaveGame	StormMac/Storm Mac/SOURCE/SNET.CPP		3	StormMac/Storm Mac/SOURCE/SNET.CPP
 0001983b	00019897	92	StormMac::SNET::SNET_DestroyAllConnections				StormMac/Storm Mac/SOURCE/SNET.CPP
@@ -503,10 +503,10 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0001cfaf	0001d2c2	787	Storm::Source::SSTR::SStrHashHT		00414150		StormMac/Storm Mac/SOURCE/SSTR.CPP
 0001d2f0	0001d2f9	9	Storm::Source::SSTR::SStrUpper		004141e0		StormMac/Storm Mac/SOURCE/SSTR.CPP
 0001d2f9	0001d302	9	Storm::Source::SSTR::SStrLower		00414200		
-0001d302	0001d374	114	Storm::Source::SSignature::SSignatureVerifyStream_Begin	StormMac/Storm Mac/SOURCE/SSignature.cpp	0041d3b0		StormMac/Storm Mac/SOURCE/SSignature.cpp
-0001d374	0001d37f	11	Storm::Source::SSignature::SSignatureVerifyStream_GetSignatureLength		0041d410		StormMac/Storm Mac/SOURCE/SSignature.cpp
-0001d37f	0001d458	217	Storm::Source::SSignature::SSignatureVerifyStream_ProvideData		0041d420		StormMac/Storm Mac/SOURCE/SSignature.cpp
-0001d458	0001d694	486	Storm::Source::SSignature::SSignatureVerifyStream_Finish	StormMac/Storm Mac/SOURCE/SSignature.cpp	0041d6d0		StormMac/Storm Mac/SOURCE/SSignature.cpp
+0001d302	0001d374	114	Storm::Source::SSignature::SSignatureVerifyStreamBegin	StormMac/Storm Mac/SOURCE/SSignature.cpp	0041d3b0		StormMac/Storm Mac/SOURCE/SSignature.cpp
+0001d374	0001d37f	11	Storm::Source::SSignature::SSignatureVerifyStreamGetSignatureLength		0041d410		StormMac/Storm Mac/SOURCE/SSignature.cpp
+0001d37f	0001d458	217	Storm::Source::SSignature::SSignatureVerifyStreamProvideData		0041d420		StormMac/Storm Mac/SOURCE/SSignature.cpp
+0001d458	0001d694	486	Storm::Source::SSignature::SSignatureVerifyStreamFinish	StormMac/Storm Mac/SOURCE/SSignature.cpp	0041d6d0		StormMac/Storm Mac/SOURCE/SSignature.cpp
 0001d69e	0001d720	130	StormMac::STRANS::STRANS_DeleteTransRecord	StormMac/Storm Mac/SOURCE/STRANS.CPP		127	StormMac/Storm Mac/SOURCE/STRANS.CPP
 0001d720	0001d804	228	Storm::Source::STrans::STransDestroy	StormMac/Storm Mac/SOURCE/STRANS.CPP		0	StormMac/Storm Mac/SOURCE/STRANS.CPP
 0001d804	0001d825	33	Storm::TSList_Destructor_STrans				
@@ -517,9 +517,9 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0001d960	0001d9b2	82	Storm::STRANS_InitStatics				
 0001d9b5	0001dacd	280	Storm::Source::SSTR::SUniConvertUTF16to8		006c7130		
 0001dad0	0001dbca	250	Storm::Source::SSTR::UTF8_IsValidString			0	
-0001dbca	0001ddbb	497	Storm::Source::SSTR::UTF8_ToUTF16		006c7410		
-0001ddd4	0001de00	44	Storm::Source::SSTR::TRANSTBL_Latin1ToUnicode		006c7960		
-0001de00	0001de67	103	Storm::Source::SSTR::TRANSTBL_SingleByteToUnicode		006c78c0		
+0001dbca	0001ddbb	497	Storm::Source::SSTR::Utf8ToUTF16		006c7410		
+0001ddd4	0001de00	44	Storm::Source::SSTR::TransTblLatin1ToUnicode		006c7960		
+0001de00	0001de67	103	Storm::Source::SSTR::TransTblSingleByteToUnicode		006c78c0		
 0001de67	0001df6a	259	Storm::Source::SVid::SVidDestroy	StormMac/Storm Mac/SOURCE/SVID.CPP		0	StormMac/Storm Mac/SOURCE/SVID.CPP
 0001df6a	0001e067	253	Storm::Source::SVid::SVidPlayEnd	StormMac/Storm Mac/SOURCE/SVID.CPP		3	StormMac/Storm Mac/SOURCE/SVID.CPP
 0001e067	0001e0cd	102	StormMac::Storm_Mac::SOURCE::SVID::SVID_IsVideoInList				

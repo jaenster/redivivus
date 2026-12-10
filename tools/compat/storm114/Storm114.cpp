@@ -28,7 +28,7 @@ namespace SComp = Storm::Source::SComp;
 namespace SFile = Storm::Source::SFile;
 
 // CMDPARAMS is defined only on the D2Client side (ClientModeInGame.h:29): 28 bytes on x86, the
-// field order of storm114::CmdParams. SCMD_PerformConversion fills it field by field.
+// field order of storm114::CmdParams. PerformConversion fills it field by field.
 #if defined(__i386__)
 static_assert(sizeof(storm114::CmdParams) == 28, "CMDPARAMS");
 #endif
@@ -38,21 +38,21 @@ static_assert(sizeof(storm114::CmdError) == sizeof(CMDERROR), "CMDERROR");
 // table; the tools need the Storm entries only (its critical sections and list heads), in the
 // table's order: [03]-[15], then [63] and [64].
 extern "C" __attribute__((constructor(200))) void Storm114StaticInitializers() {
-    Storm::Source::SFile::StaticInit_gMpqArchiveList();
-    Storm::Source::SFile::StaticInit_gSFileAsyncReqQueue();
-    Storm::Source::SFile::StaticInit_CriticalSection_00779068();
-    Storm::Source::SFile::StaticInit_gSFileOpenFileList();
-    Storm::Source::SFile::StaticInit_gSFileAudioStreamList();
-    Storm::Source::SFile::StaticInit_gSFileStreamRecordList();
-    Storm::Source::SFile::StaticInit_CriticalSection_00779080();
-    Storm::Source::SSystem::StaticInit_6ca890();
-    Storm::Source::SErr::StaticInit_gStormErrorCallbackList();
-    Storm::Source::SComp::StaticInit_CriticalSection_00779214();
-    Storm::WindowHandle::StaticInit_gWndTrackingList();
-    Storm::Source::SEVT::StaticInit_gSevtBreakCmdList();
-    Storm::Source::SEVT::StaticInit_CriticalSection_0077930c();
-    Storm::Source::StaticInit_gStormCmdListBackslash();
-    Storm::Source::StaticInit_gStormCmdListSlash();
+    Storm::Source::SFile::StaticInitGMpqArchiveList();
+    Storm::Source::SFile::StaticInitGSFileAsyncReqQueue();
+    Storm::Source::SFile::StaticInitSFileCriticalSection();
+    Storm::Source::SFile::StaticInitGSFileOpenFileList();
+    Storm::Source::SFile::StaticInitGSFileAudioStreamList();
+    Storm::Source::SFile::StaticInitGSFileStreamRecordList();
+    Storm::Source::SFile::StaticInitLzwCriticalSection();
+    Storm::Source::SSystem::StaticInitSSystem();
+    Storm::Source::SErr::StaticInitGStormErrorCallbackList();
+    Storm::Source::SComp::StaticInitSCompCriticalSection();
+    Storm::WindowHandle::StaticInitGWndTrackingList();
+    Storm::Source::SEVT::StaticInitGSevtBreakCmdList();
+    Storm::Source::SEVT::StaticInitSEvtCriticalSection();
+    Storm::Source::StaticInitGStormCmdListBackslash();
+    Storm::Source::StaticInitGStormCmdListSlash();
 }
 
 namespace storm114 {
@@ -185,13 +185,13 @@ int FileAuthenticateArchive(void *archive, uint32_t *result) {
     return SFile::SFileAuthenticateArchive((D2ArchiveStrc *)archive, result);
 }
 
-// 1.14d's SFILE_GetFileTimestamp is the 2024 SFileGetFileTime: the disk file's last-write time, or the
+// 1.14d's GetFileTimestamp is the 2024 SFileGetFileTime: the disk file's last-write time, or the
 // (attributes) FILETIME of the archive file's block entry, returning 1 even when that is 0.
 int FileGetFileTime(void *file, uint64_t *filetime) {
     FILETIME ft;
     if (!filetime)
-        return SFile::SFILE_GetFileTimestamp((D2MPQFileStrc *)file, nullptr);
-    int result = SFile::SFILE_GetFileTimestamp((D2MPQFileStrc *)file, &ft);
+        return SFile::GetFileTimestamp((D2MPQFileStrc *)file, nullptr);
+    int result = SFile::GetFileTimestamp((D2MPQFileStrc *)file, &ft);
     if (result)
         *filetime = ((uint64_t)ft.dwHighDateTime << 32) | ft.dwLowDateTime;
     return result;
@@ -231,15 +231,15 @@ int FileNativeLocation(void *file, char *path, size_t pathsize, uint64_t *offset
 static_assert(sizeof(D2Sha1ContextStrc) <= kSha1ContextSize, "Sha1 context");
 
 void Sha1Initialize(void *context) {
-    Storm::Source::SSignature::Sha1_Initialize((D2Sha1ContextStrc *)context);
+    Storm::Source::SSignature::Sha1Init((D2Sha1ContextStrc *)context);
 }
 
 void Sha1Append(void *context, const void *data, uint32_t bytes) {
-    Storm::Source::SSignature::Sha1_Append((D2Sha1ContextStrc *)context, (uint8_t *)const_cast<void *>(data), bytes);
+    Storm::Source::SSignature::Sha1Append((D2Sha1ContextStrc *)context, (uint8_t *)const_cast<void *>(data), bytes);
 }
 
 void Sha1Finalize(void *context, unsigned char *digest) {
-    Storm::Source::SSignature::Sha1_Finalize((D2Sha1ContextStrc *)context, digest);
+    Storm::Source::SSignature::Sha1Finalize((D2Sha1ContextStrc *)context, digest);
 }
 
 void RsaNew(void *key[2]) {
@@ -253,12 +253,12 @@ void RsaDelete(void *key[2]) {
 }
 
 void RsaPrepare(void *key[2], const void *modulus, uint32_t modulussize, const void *exponent, uint32_t exponentsize) {
-    Storm::Source::SSignature::CryptRSA_Prepare((BigData **)key, const_cast<void *>(modulus), modulussize,
+    Storm::Source::SSignature::CryptRSAPrepare((BigData **)key, const_cast<void *>(modulus), modulussize,
                                                 const_cast<void *>(exponent), exponentsize);
 }
 
 void RsaProcess(void *key[2], unsigned char *data, uint32_t bytes) {
-    Storm::Source::SSignature::CryptRSA_Process((BigData **)key, data, bytes);
+    Storm::Source::SSignature::CryptRSAProcess((BigData **)key, data, bytes);
 }
 
 // 1.14d has no SBigCompare export (SBig.h). The modulus comes back out little-endian and the two

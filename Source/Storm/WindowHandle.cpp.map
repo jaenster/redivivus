@@ -4,7 +4,7 @@
   "file": "Source/Storm/WindowHandle.cpp",
   "functions": [
     {
-      "name": "SERR_GetLastError",
+      "name": "SErrGetLastError",
       "address": "0041c2a0",
       "lines": [
         {
@@ -14,12 +14,12 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "SERR_GetLastError"
+        "SErrGetLastError"
       ],
       "dh": "123dc32b"
     },
     {
-      "name": "SERR_IsErrorDialogActive",
+      "name": "SErrIsErrorDialogActive",
       "address": "0041c2b0",
       "lines": [
         {
@@ -29,7 +29,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "SERR_IsErrorDialogActive"
+        "SErrIsErrorDialogActive"
       ],
       "usedTypes": [
         "uint32_t"
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "WND_GetActiveWindow",
+      "name": "WndGetActiveWindow",
       "address": "00420310",
       "lines": [
         {
@@ -76,7 +76,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_GetActiveWindow"
+        "WndGetActiveWindow"
       ],
       "dh": "d7ebd275"
     },
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "name": "WND_SetActiveWindow",
+      "name": "WndSetActiveWindow",
       "address": "004203a0",
       "lines": [
         {
@@ -135,7 +135,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_SetActiveWindow"
+        "WndSetActiveWindow"
       ],
       "dh": "9241bd35",
       "paramStorage": [
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004203c0",
+      "name": "TSLinkNext",
       "address": "004203c0",
       "lines": [
         {
@@ -156,7 +156,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_004203c0"
+        "TSLinkNext"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004203d0",
+      "name": "TSLinkRawNext",
       "address": "004203d0",
       "lines": [
         {
@@ -180,7 +180,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_004203d0"
+        "TSLinkRawNext"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "name": "WND_ResolveListOffset",
+      "name": "WndResolveListOffset",
       "address": "004203f0",
       "lines": [
         {
@@ -205,7 +205,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_ResolveListOffset"
+        "WndResolveListOffset"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -225,7 +225,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00420470",
+      "name": "TSListInitTerminator",
       "address": "00420470",
       "lines": [
         {
@@ -235,7 +235,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_00420470"
+        "TSListInitTerminator"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004204f0",
+      "name": "TSLinkNext2",
       "address": "004204f0",
       "lines": [
         {
@@ -259,7 +259,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_004204f0"
+        "TSLinkNext2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00420500",
+      "name": "TSListConstruct",
       "address": "00420500",
       "lines": [
         {
@@ -283,7 +283,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_00420500"
+        "TSListConstruct"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -297,7 +297,7 @@
       ]
     },
     {
-      "name": "WND_GetNodeOrDefault",
+      "name": "WndGetNodeOrDefault",
       "address": "00420520",
       "lines": [
         {
@@ -307,7 +307,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_GetNodeOrDefault"
+        "WndGetNodeOrDefault"
       ],
       "usedTypes": [
         "int32_t"
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "name": "WND_InsertListNode",
+      "name": "WndInsertListNode",
       "address": "00420540",
       "lines": [
         {
@@ -335,7 +335,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_InsertListNode"
+        "WndInsertListNode"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "name": "WND_GetNodeMaskedOffset",
+      "name": "WndGetNodeMaskedOffset",
       "address": "004205f0",
       "lines": [
         {
@@ -375,7 +375,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_GetNodeMaskedOffset"
+        "WndGetNodeMaskedOffset"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -395,7 +395,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00420610",
+      "name": "LinkedListUnlinkSelf",
       "address": "00420610",
       "lines": [
         {
@@ -405,7 +405,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00420610"
+        "LinkedListUnlinkSelf"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -419,7 +419,7 @@
       ]
     },
     {
-      "name": "WND_UnlinkListNode",
+      "name": "WndUnlinkListNode",
       "address": "00420650",
       "lines": [
         {
@@ -429,7 +429,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_UnlinkListNode"
+        "WndUnlinkListNode"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -450,7 +450,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004206a0",
+      "name": "TSListConstruct2",
       "address": "004206a0",
       "lines": [
         {
@@ -460,7 +460,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_004206a0"
+        "TSListConstruct2"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004206c0",
+      "name": "TSListIsEmpty",
       "address": "004206c0",
       "lines": [
         {
@@ -484,7 +484,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_004206c0"
+        "TSListIsEmpty"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -498,7 +498,7 @@
       ]
     },
     {
-      "name": "WND_GetNodeData",
+      "name": "WndGetNodeData",
       "address": "004206e0",
       "lines": [
         {
@@ -508,7 +508,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_GetNodeData"
+        "WndGetNodeData"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -539,7 +539,7 @@
       "namespace": "Storm::WindowHandle"
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00420710",
+      "name": "LinkedListUnlinkSelf2",
       "address": "00420710",
       "lines": [
         {
@@ -549,7 +549,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00420710"
+        "LinkedListUnlinkSelf2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -584,7 +584,7 @@
       "dh": "ed80f61c"
     },
     {
-      "name": "WND_DetachAndClearChildren",
+      "name": "WndDetachAndClearChildren",
       "address": "00420790",
       "lines": [
         {
@@ -594,7 +594,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_DetachAndClearChildren",
+        "WndDetachAndClearChildren",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -612,7 +612,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004207d0",
+      "name": "TSLinkConstruct2",
       "address": "004207d0",
       "lines": [
         {
@@ -622,7 +622,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_004207d0"
+        "TSLinkConstruct2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -636,7 +636,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_004207e0",
+      "name": "LinkedListUnlinkSelf3",
       "address": "004207e0",
       "lines": [
         {
@@ -646,7 +646,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_004207e0"
+        "LinkedListUnlinkSelf3"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -660,7 +660,7 @@
       ]
     },
     {
-      "name": "WND_AllocRecord",
+      "name": "WndAllocRecord",
       "address": "00420820",
       "lines": [
         {
@@ -670,9 +670,9 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_AllocRecord",
+        "WndAllocRecord",
         "SMemAlloc",
-        "WND_InsertListNode"
+        "WndInsertListNode"
       ],
       "usedTypes": [
         "int *",
@@ -700,7 +700,7 @@
       ]
     },
     {
-      "name": "WND_UnlinkAndFreeRecord",
+      "name": "WndUnlinkAndFreeRecord",
       "address": "00420880",
       "lines": [
         {
@@ -710,7 +710,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_UnlinkAndFreeRecord",
+        "WndUnlinkAndFreeRecord",
         "SMemFree"
       ],
       "usedTypes": [
@@ -730,7 +730,7 @@
       ]
     },
     {
-      "name": "SMSG_AddWindow",
+      "name": "AddWindow",
       "address": "004208e0",
       "lines": [
         {
@@ -740,7 +740,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "SMSG_AddWindow",
+        "AddWindow",
         "SMemAlloc"
       ],
       "usedTypes": [
@@ -758,7 +758,7 @@
       ]
     },
     {
-      "name": "WND_RemoveAndFreeRecord",
+      "name": "WndRemoveAndFreeRecord",
       "address": "00420970",
       "lines": [
         {
@@ -768,7 +768,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_RemoveAndFreeRecord",
+        "WndRemoveAndFreeRecord",
         "SMemFree"
       ],
       "usedTypes": [
@@ -791,7 +791,7 @@
       ]
     },
     {
-      "name": "SMSG_FindWindow",
+      "name": "FindWindow",
       "address": "004209e0",
       "lines": [
         {
@@ -801,7 +801,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "SMSG_FindWindow"
+        "FindWindow"
       ],
       "usedTypes": [
         "StormWndRecStrc"
@@ -815,7 +815,7 @@
       ]
     },
     {
-      "name": "SMSG_DeleteWindow",
+      "name": "DeleteWindow",
       "address": "00420a10",
       "lines": [
         {
@@ -825,10 +825,10 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "SMSG_DeleteWindow",
-        "SMSG_FindWindow",
+        "DeleteWindow",
+        "FindWindow",
         "SEvtUnregisterType",
-        "WND_RemoveAndFreeRecord"
+        "WndRemoveAndFreeRecord"
       ],
       "usedTypes": [
         "StormWndRecStrc"
@@ -842,7 +842,7 @@
       ]
     },
     {
-      "name": "SMSG_InternalRegister",
+      "name": "InternalRegister",
       "address": "00420a70",
       "lines": [
         {
@@ -852,10 +852,10 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "SMSG_InternalRegister",
+        "InternalRegister",
         "SErrSetLastError",
-        "SMSG_FindWindow",
-        "SMSG_AddWindow",
+        "FindWindow",
+        "AddWindow",
         "SEvtRegisterHandler"
       ],
       "usedTypes": [
@@ -884,7 +884,7 @@
       ]
     },
     {
-      "name": "SMSG_InternalUnregister",
+      "name": "InternalUnregister",
       "address": "00420ab0",
       "lines": [
         {
@@ -894,9 +894,9 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "SMSG_InternalUnregister",
-        "SMSG_FindWindow",
-        "SMSG_AddWindow",
+        "InternalUnregister",
+        "FindWindow",
+        "AddWindow",
         "SEvtUnregisterHandler"
       ],
       "usedTypes": [
@@ -924,7 +924,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00420ae0",
+      "name": "DeleteAllWindows",
       "address": "00420ae0",
       "lines": [
         {
@@ -934,8 +934,8 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_00420ae0",
-        "SMSG_DeleteWindow"
+        "DeleteAllWindows",
+        "DeleteWindow"
       ],
       "dh": "e3db8c76"
     },
@@ -952,7 +952,7 @@
       "calledFunctions": [
         "SMsgDispatchMessage",
         "SEvtDispatch",
-        "SMSG_DeleteWindow"
+        "DeleteWindow"
       ],
       "usedTypes": [
         "D2UIMouseMsgStrc",
@@ -998,7 +998,7 @@
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
         "SMsgRegisterCommand",
-        "SMSG_InternalRegister"
+        "InternalRegister"
       ],
       "usedTypes": [
         "int32_t",
@@ -1032,7 +1032,7 @@
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
         "SMsgRegisterKeyDown",
-        "SMSG_InternalRegister"
+        "InternalRegister"
       ],
       "usedTypes": [
         "int32_t",
@@ -1066,7 +1066,7 @@
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
         "SMsgRegisterKeyUp",
-        "SMSG_InternalRegister"
+        "InternalRegister"
       ],
       "usedTypes": [
         "int32_t",
@@ -1100,7 +1100,7 @@
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
         "SMsgRegisterMessage",
-        "SMSG_InternalRegister"
+        "InternalRegister"
       ],
       "usedTypes": [
         "int32_t",
@@ -1134,7 +1134,7 @@
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
         "SMsgUnregisterCommand",
-        "SMSG_InternalUnregister"
+        "InternalUnregister"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1167,7 +1167,7 @@
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
         "SMsgUnregisterKeyDown",
-        "SMSG_InternalUnregister"
+        "InternalUnregister"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1200,7 +1200,7 @@
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
         "SMsgUnregisterKeyUp",
-        "SMSG_InternalUnregister"
+        "InternalUnregister"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1233,7 +1233,7 @@
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
         "SMsgUnregisterMessage",
-        "SMSG_InternalUnregister"
+        "InternalUnregister"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1292,7 +1292,7 @@
       ]
     },
     {
-      "name": "WND_GetWndProc",
+      "name": "WndGetWndProc",
       "address": "00420d50",
       "lines": [
         {
@@ -1302,7 +1302,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_GetWndProc",
+        "WndGetWndProc",
         "SErrSetLastError"
       ],
       "usedTypes": [
@@ -1317,7 +1317,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00420d80",
+      "name": "Unknown1",
       "address": "00420d80",
       "lines": [
         {
@@ -1327,7 +1327,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_00420d80"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1341,7 +1341,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00420da0",
+      "name": "BigBufferGetCount",
       "address": "00420da0",
       "lines": [
         {
@@ -1351,7 +1351,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "Unreferenced_00420da0"
+        "BigBufferGetCount"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -1365,7 +1365,7 @@
       ]
     },
     {
-      "name": "WND_ByteBuffer_HasRoom",
+      "name": "WndByteBufferHasRoom",
       "address": "00420db0",
       "lines": [
         {
@@ -1375,7 +1375,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_ByteBuffer_HasRoom"
+        "WndByteBufferHasRoom"
       ],
       "usedTypes": [
         "int32_t",
@@ -1395,7 +1395,7 @@
       ]
     },
     {
-      "name": "WND_EntryArray_AllocNext",
+      "name": "WndEntryArrayAllocNext",
       "address": "00420dd0",
       "lines": [
         {
@@ -1405,7 +1405,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_EntryArray_AllocNext"
+        "WndEntryArrayAllocNext"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -1424,7 +1424,7 @@
       ]
     },
     {
-      "name": "WND_EntryArray_FreeEntries",
+      "name": "WndEntryArrayFreeEntries",
       "address": "00420e00",
       "lines": [
         {
@@ -1434,7 +1434,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_EntryArray_FreeEntries"
+        "WndEntryArrayFreeEntries"
       ],
       "usedTypes": [
         "BigStack",
@@ -1453,7 +1453,7 @@
       ]
     },
     {
-      "name": "WND_EntryArray_AllocOrReuse",
+      "name": "WndEntryArrayAllocOrReuse",
       "address": "00420e10",
       "lines": [
         {
@@ -1463,7 +1463,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "WND_EntryArray_AllocOrReuse"
+        "WndEntryArrayAllocOrReuse"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -1487,7 +1487,7 @@
       ]
     },
     {
-      "name": "StaticInit_gWndTrackingList",
+      "name": "StaticInitGWndTrackingList",
       "address": "006ca8e0",
       "lines": [
         {
@@ -1497,13 +1497,13 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "StaticInit_gWndTrackingList",
+        "StaticInitGWndTrackingList",
         "atexit"
       ],
       "dh": "a74bef08"
     },
     {
-      "name": "StaticFini_gWndTrackingList",
+      "name": "StaticFiniGWndTrackingList",
       "address": "006cb310",
       "lines": [
         {
@@ -1513,7 +1513,7 @@
       ],
       "namespace": "Storm::WindowHandle",
       "calledFunctions": [
-        "StaticFini_gWndTrackingList",
+        "StaticFiniGWndTrackingList",
         "UnlinkAll"
       ],
       "dh": "cfa82aea"

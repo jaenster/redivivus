@@ -416,7 +416,7 @@ BOOL __fastcall NET_SID_CLIENT_Send_0x0E_ChatCommand(uint8_t * szChatText) {
       return FALSE;
     }
 
-    uint32_t nLength = Storm::Source::SSTR::TRANSTBL_Latin1ToUnicode(wUnicodeBuf, szChatText, 0x1ff);
+    uint32_t nLength = Storm::Source::SSTR::TransTblLatin1ToUnicode(wUnicodeBuf, szChatText, 0x1ff);
     if (!nLength) {
       return FALSE;
     }
@@ -1857,9 +1857,9 @@ static __time32_t __stdcall BNSEND_GetTime32(__time32_t * pTime) {
 // Hashes CD key data using Storm SBig (SHA-1-like) algorithm. Used for both 16-char and 26-char CD keys. Produces 20-byte hash output.
 void __fastcall BNSEND_HashCDKeyData(void * pOutHash, void * pTokenData, uint32_t nDataLength) {
     D2Sha1ContextStrc aSHA1Ctx;
-    Storm::Source::SSignature::Sha1_Initialize(&aSHA1Ctx);
-    Storm::Source::SSignature::Sha1_Append(&aSHA1Ctx, (uint8_t*)pTokenData, nDataLength);
-    Storm::Source::SSignature::Sha1_Finalize(&aSHA1Ctx, (uint8_t*)pOutHash);
+    Storm::Source::SSignature::Sha1Init(&aSHA1Ctx);
+    Storm::Source::SSignature::Sha1Append(&aSHA1Ctx, (uint8_t*)pTokenData, nDataLength);
+    Storm::Source::SSignature::Sha1Finalize(&aSHA1Ctx, (uint8_t*)pOutHash);
 }
 
 static void __stdcall BNNEWS_TransformCDKeyCharacter(int nKeyIndex, uint32_t * pValue, uint8_t * pOutChar) {

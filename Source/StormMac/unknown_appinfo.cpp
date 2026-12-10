@@ -778,7 +778,7 @@ void StormMacInit(void) {
     FlushEvents(0xFFFF, 0);
     Mem_SetDefaultAllocators();
     WIN32MAC_Initialize();
-    SLogInitialize();
+    SLogInit();
     SMemInitialize();
 }
 

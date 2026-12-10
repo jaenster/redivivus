@@ -52,11 +52,11 @@ static HWND gpActiveWindow = 0; D2_STATIC_GUARD(gpActiveWindow, "gpActiveWindow"
 
 namespace Storm { namespace WindowHandle {
 
-DWORD __stdcall SERR_GetLastError() {
+DWORD __stdcall SErrGetLastError() {
     return dwLastErrorCode;
 }
 
-uint32_t __stdcall SERR_IsErrorDialogActive() {
+uint32_t __stdcall SErrIsErrorDialogActive() {
     return gbSSystemErrorDialogActive;
 }
 
@@ -89,7 +89,7 @@ WPARAM __stdcall SMsgDoMessageLoop(pfnStormMsgIdleCallback pfnIdleCallback, uint
     }
 }
 
-HWND __stdcall WND_GetActiveWindow() {
+HWND __stdcall WndGetActiveWindow() {
     return gpActiveWindow;
 }
 
@@ -111,20 +111,20 @@ uint32_t __stdcall SMsgPushRegisterState(HWND nSubId) {
     return 1;
 }
 
-BOOL __stdcall WND_SetActiveWindow(HWND pWindow) {
+BOOL __stdcall WndSetActiveWindow(HWND pWindow) {
     gpActiveWindow = pWindow;
     return 1;
 }
 
-intptr_t __fastcall Unreferenced_004203c0(StormLinkStrc * pLink) {
+intptr_t __fastcall TSLinkNext(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-uintptr_t __fastcall Unreferenced_004203d0(StormLinkStrc * pLink) {
+uintptr_t __fastcall TSLinkRawNext(StormLinkStrc * pLink) {
     return pLink->pNext;
 }
 
-StormLinkStrc * __fastcall WND_ResolveListOffset(StormLinkStrc * pNode, int, intptr_t pBase) {
+StormLinkStrc * __fastcall WndResolveListOffset(StormLinkStrc * pNode, int, intptr_t pBase) {
     intptr_t nOffset = pNode->pNext;
     if (nOffset < 0) {
       return (StormLinkStrc*)~nOffset;
@@ -136,24 +136,24 @@ StormLinkStrc * __fastcall WND_ResolveListOffset(StormLinkStrc * pNode, int, int
     return (StormLinkStrc*)(nOffset + pBase);
 }
 
-void __fastcall Unreferenced_00420470(StormLinkedListStrc * pList) {
+void __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-intptr_t __fastcall Unreferenced_004204f0(StormLinkStrc * pLink) {
+intptr_t __fastcall TSLinkNext2(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-void __fastcall Unreferenced_00420500(StormLinkedListStrc * pListHead) {
+void __fastcall TSListConstruct(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-int32_t __fastcall WND_GetNodeOrDefault(int32_t pThis, int, int32_t pNode) {
+int32_t __fastcall WndGetNodeOrDefault(int32_t pThis, int, int32_t pNode) {
     if (pNode) {
       return pNode;
     }
@@ -162,7 +162,7 @@ int32_t __fastcall WND_GetNodeOrDefault(int32_t pThis, int, int32_t pNode) {
     return pNode;
 }
 
-void __fastcall WND_InsertListNode(int * * ppList, int, int * * pNode, int32_t nMode, int * * ppAnchor) {
+void __fastcall WndInsertListNode(int * * ppList, int, int * * pNode, int32_t nMode, int * * ppAnchor) {
     StormLinkStrc* ppCur = (StormLinkStrc*)pNode;
     if (!pNode) {
       ppCur = (StormLinkStrc*)(ppList + 1);
@@ -202,7 +202,7 @@ void __fastcall WND_InsertListNode(int * * ppList, int, int * * pNode, int32_t n
     }
 }
 
-uintptr_t __fastcall WND_GetNodeMaskedOffset(StormLinkedListStrc * pThis, int, StormLinkStrc * pNode) {
+uintptr_t __fastcall WndGetNodeMaskedOffset(StormLinkedListStrc * pThis, int, StormLinkStrc * pNode) {
     if (!pNode) {
       pNode = &pThis->head;
     }
@@ -210,7 +210,7 @@ uintptr_t __fastcall WND_GetNodeMaskedOffset(StormLinkedListStrc * pThis, int, S
     return pNode->pNext <= 0 ? 0 : pNode->pNext;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00420610(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -224,7 +224,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_00420610(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall WND_UnlinkListNode(StormLinkedListStrc * pThis, int, StormLinkStrc * pNode) {
+void __fastcall WndUnlinkListNode(StormLinkedListStrc * pThis, int, StormLinkStrc * pNode) {
     StormLinkStrc** pBacklink;
     if (!pNode) {
       pNode = &pThis->head;
@@ -242,7 +242,7 @@ void __fastcall WND_UnlinkListNode(StormLinkedListStrc * pThis, int, StormLinkSt
     pNode->pNext = 0;
 }
 
-StormLinkedListStrc * __fastcall Unreferenced_004206a0(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall TSListConstruct2(StormLinkedListStrc * pList) {
     TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
@@ -250,11 +250,11 @@ StormLinkedListStrc * __fastcall Unreferenced_004206a0(StormLinkedListStrc * pLi
     return pList;
 }
 
-int __fastcall Unreferenced_004206c0(StormLinkedListStrc * pList) {
+int __fastcall TSListIsEmpty(StormLinkedListStrc * pList) {
     return (uint32_t)!((int)pList->head.pNext <= 0 ? 0 : pList->head.pNext);
 }
 
-intptr_t __fastcall WND_GetNodeData(StormLinkedListStrc * pThis, int, StormLinkStrc * pNode) {
+intptr_t __fastcall WndGetNodeData(StormLinkedListStrc * pThis, int, StormLinkStrc * pNode) {
     if (pNode) {
       return pNode->pNext;
     }
@@ -268,7 +268,7 @@ StormLinkStrc * __fastcall TSLink_Construct_00420700(StormLinkStrc * pLink) {
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00420710(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -307,7 +307,7 @@ template<> __declspec(noinline) inline void TSList<WNDREC, TSGetLink<WNDREC>>::U
 
 namespace Storm { namespace WindowHandle {
 
-void __fastcall WND_DetachAndClearChildren(StormLinkedListStrc * pWindow) {
+void __fastcall WndDetachAndClearChildren(StormLinkedListStrc * pWindow) {
     StormLinkStrc** pBacklink;
     ((TSList<WNDREC, TSGetLink<WNDREC>>*)pWindow)->UnlinkAll();
     StormLinkStrc* pSVar1 = &pWindow->head;
@@ -323,13 +323,13 @@ void __fastcall WND_DetachAndClearChildren(StormLinkedListStrc * pWindow) {
     pSVar1->pNext = 0;
 }
 
-StormLinkStrc * __fastcall Unreferenced_004207d0(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct2(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_004207e0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -343,7 +343,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_004207e0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-int * * __fastcall WND_AllocRecord(int * * ppList, int, int32_t nMode, int32_t nSize, uint32_t dwFlags) {
+int * * __fastcall WndAllocRecord(int * * ppList, int, int32_t nMode, int32_t nSize, uint32_t dwFlags) {
     int** ppRecordNew = (int**)Source::SMem::SMemAlloc(nSize + (uint32_t)sizeof(StormWndRecStrc), s___AUWNDREC___00708850, -2, dwFlags | 8);
     int** ppRecord;
     if (ppRecordNew) {
@@ -354,13 +354,13 @@ int * * __fastcall WND_AllocRecord(int * * ppList, int, int32_t nMode, int32_t n
       ppRecord = 0;
     }
     if (nMode) {
-      vc8_thiscall(WND_InsertListNode)(ppList, ppRecord, nMode, nullptr);
+      vc8_thiscall(WndInsertListNode)(ppList, ppRecord, nMode, nullptr);
     }
 
     return ppRecord;
 }
 
-StormWndRecStrc * __fastcall WND_UnlinkAndFreeRecord(StormWndRecStrc * pRecord, int, uint8_t byFreeFlags) {
+StormWndRecStrc * __fastcall WndUnlinkAndFreeRecord(StormWndRecStrc * pRecord, int, uint8_t byFreeFlags) {
     StormLinkStrc* nNext = pRecord->link.pPrevLink;
     if (nNext) {
       StormLinkStrc** pBacklink;
@@ -378,7 +378,7 @@ StormWndRecStrc * __fastcall WND_UnlinkAndFreeRecord(StormWndRecStrc * pRecord, 
 }
 
 // @blizzard AddWindow (SMSG.CPP)
-void __stdcall SMSG_AddWindow(HWND hWnd) {
+void __stdcall AddWindow(HWND hWnd) {
     StormWndRecStrc* pEntry;
     StormWndRecStrc* pRecord = (StormWndRecStrc*)Source::SMem::SMemAlloc(sizeof(StormWndRecStrc), s___AUWNDREC___00708850, -2, 8);
     if (pRecord) {
@@ -407,7 +407,7 @@ void __stdcall SMSG_AddWindow(HWND hWnd) {
     pEntry->hWnd = hWnd;
 }
 
-uintptr_t __fastcall WND_RemoveAndFreeRecord(StormLinkedListStrc * pListHead, int, StormWndRecStrc * pRecord) {
+uintptr_t __fastcall WndRemoveAndFreeRecord(StormLinkedListStrc * pListHead, int, StormWndRecStrc * pRecord) {
     StormWndRecStrc* pLinkRec = pRecord ? pRecord : (StormWndRecStrc*)&pListHead->head;
 
     uintptr_t nNextRec = (intptr_t)pLinkRec->link.pNext <= 0 ? 0 : pLinkRec->link.pNext;
@@ -431,7 +431,7 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 }
 
 // @blizzard FindWindow (SMSG.CPP)
-StormWndRecStrc * __fastcall SMSG_FindWindow(HWND nHandle) {
+StormWndRecStrc * __fastcall FindWindow(HWND nHandle) {
     // ITERATELIST(WNDREC, s_wndlist, curr): the macro's second loop variable iterate_delete is never set here.
     for (StormWndRecStrc *nRecord = (StormWndRecStrc*)STORMLIST_Head(&gpWndTrackingListHead), *iterate_delete = nullptr;
          (intptr_t)nRecord > 0;
@@ -445,12 +445,12 @@ StormWndRecStrc * __fastcall SMSG_FindWindow(HWND nHandle) {
 }
 
 // @blizzard DeleteWindow (SMSG.CPP)
-static void SMSG_DeleteWindow(HWND hWnd) {
+static void DeleteWindow(HWND hWnd) {
     if (hWnd == gpActiveWindow) {
       gpActiveWindow = (HWND)0x0;
     }
 
-    StormWndRecStrc* pRecord = SMSG_FindWindow(hWnd);
+    StormWndRecStrc* pRecord = FindWindow(hWnd);
     if (!pRecord) {
       return;
     }
@@ -459,17 +459,17 @@ static void SMSG_DeleteWindow(HWND hWnd) {
     Source::SEVT::SEvtUnregisterType(0x534d5348, (uintptr_t)hWnd);
     Source::SEVT::SEvtUnregisterType(0x534d534a, (uintptr_t)hWnd);
     Source::SEVT::SEvtUnregisterType(0x534d5349, (uintptr_t)hWnd);
-    vc8_thiscall(WND_RemoveAndFreeRecord)(&gpWndTrackingListHead, pRecord);
+    vc8_thiscall(WndRemoveAndFreeRecord)(&gpWndTrackingListHead, pRecord);
 }
 
 // @blizzard InternalRegister (SMSG.CPP)
-static int __stdcall SMSG_InternalRegister(HWND hWnd, pfnSEvtHandler pCallback, uint32_t dwEventTag, uint32_t dwContext) {
+static int __stdcall InternalRegister(HWND hWnd, pfnSEvtHandler pCallback, uint32_t dwEventTag, uint32_t dwContext) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pCallback);
     D2_CHECKS_END(Source::SErr::SErrSetLastError(0x57), 0);
-    StormWndRecStrc* nRecord = SMSG_FindWindow(hWnd);
+    StormWndRecStrc* nRecord = FindWindow(hWnd);
     if (!nRecord) {
-      SMSG_AddWindow(hWnd);
+      AddWindow(hWnd);
     }
 
     int nResult = Source::SEVT::SEvtRegisterHandler(dwEventTag, (uintptr_t)hWnd, dwContext, 0, pCallback);
@@ -477,18 +477,18 @@ static int __stdcall SMSG_InternalRegister(HWND hWnd, pfnSEvtHandler pCallback, 
 }
 
 // @blizzard InternalUnregister (SMSG.CPP)
-static void __stdcall SMSG_InternalUnregister(uint32_t nEventId, uint32_t dwKey, pfnSEvtHandler pfnHandler, HWND hWnd) {
-    StormWndRecStrc* nRecord = SMSG_FindWindow(hWnd);
+static void __stdcall InternalUnregister(uint32_t nEventId, uint32_t dwKey, pfnSEvtHandler pfnHandler, HWND hWnd) {
+    StormWndRecStrc* nRecord = FindWindow(hWnd);
     if (!nRecord) {
-      SMSG_AddWindow(hWnd);
+      AddWindow(hWnd);
     }
 
     Source::SEVT::SEvtUnregisterHandler(nEventId, (uintptr_t)hWnd, dwKey, pfnHandler);
 }
 
-int Unreferenced_00420ae0() {
+int DeleteAllWindows() {
     while (StormWndRecStrc* pRecord = (StormWndRecStrc*)STORMLIST_Head(&gpWndTrackingListHead)) {
-      SMSG_DeleteWindow(pRecord->hWnd);
+      DeleteWindow(pRecord->hWnd);
     }
 
     return 1;
@@ -539,7 +539,7 @@ BOOL __stdcall SMsgDispatchMessage(HWND handle, UINT uMsg, WPARAM nWParam, LPARA
       }
       if (!hCur || hCur != gpActiveWindow) {
         if (uMsg == 0x82) {
-          SMSG_DeleteWindow(handle);
+          DeleteWindow(handle);
         }
         if (pbHandled) {
           *pbHandled = hMsgWnd.bHandled;
@@ -557,42 +557,42 @@ BOOL __stdcall SMsgDispatchMessage(HWND handle, UINT uMsg, WPARAM nWParam, LPARA
 
 // @blizzard SMsgRegisterCommand (SMSG.CPP)
 void __stdcall SMsgRegisterCommand(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback) {
-    SMSG_InternalRegister(hWnd, pCallback, 0x534d5348, dwContext);
+    InternalRegister(hWnd, pCallback, 0x534d5348, dwContext);
 }
 
 // @blizzard SMsgRegisterKeyDown (SMSG.CPP)
 void __stdcall SMsgRegisterKeyDown(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback) {
-    SMSG_InternalRegister(hWnd, pCallback, 0x534d5349, dwContext);
+    InternalRegister(hWnd, pCallback, 0x534d5349, dwContext);
 }
 
 // @blizzard SMsgRegisterKeyUp (SMSG.CPP)
 void __stdcall SMsgRegisterKeyUp(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback) {
-    SMSG_InternalRegister(hWnd, pCallback, 0x534d534a, dwContext);
+    InternalRegister(hWnd, pCallback, 0x534d534a, dwContext);
 }
 
 // @blizzard SMsgRegisterMessage (SMSG.CPP)
 void __stdcall SMsgRegisterMessage(HWND hWnd, uint32_t dwContext, pfnSEvtHandler pCallback) {
-    SMSG_InternalRegister(hWnd, pCallback, 0x534d5347, dwContext);
+    InternalRegister(hWnd, pCallback, 0x534d5347, dwContext);
 }
 
 // @blizzard SMsgUnregisterCommand (SMSG.CPP)
 void __stdcall SMsgUnregisterCommand(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler) {
-    SMSG_InternalUnregister(0x534d5348, dwKey, pfnHandler, hWnd);
+    InternalUnregister(0x534d5348, dwKey, pfnHandler, hWnd);
 }
 
 // @blizzard SMsgUnregisterKeyDown (SMSG.CPP)
 void __stdcall SMsgUnregisterKeyDown(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler) {
-    SMSG_InternalUnregister(0x534d5349, dwKey, pfnHandler, hWnd);
+    InternalUnregister(0x534d5349, dwKey, pfnHandler, hWnd);
 }
 
 // @blizzard SMsgUnregisterKeyUp (SMSG.CPP)
 void __stdcall SMsgUnregisterKeyUp(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler) {
-    SMSG_InternalUnregister(0x534d534a, dwKey, pfnHandler, hWnd);
+    InternalUnregister(0x534d534a, dwKey, pfnHandler, hWnd);
 }
 
 // @blizzard SMsgUnregisterMessage (SMSG.CPP)
 void __stdcall SMsgUnregisterMessage(HWND hWnd, uint32_t dwKey, pfnSEvtHandler pfnHandler) {
-    SMSG_InternalUnregister(0x534d5347, dwKey, pfnHandler, hWnd);
+    InternalUnregister(0x534d5347, dwKey, pfnHandler, hWnd);
 }
 
 // Storm's registered window procedure; dispatches through SMsgDispatchMessage.
@@ -609,29 +609,29 @@ LRESULT __stdcall GenericWndProc(HWND hWnd, uint32_t nMsg, WPARAM nWParam, LPARA
     return lResult;
 }
 
-uint8_t * __stdcall WND_GetWndProc(int32_t nResourceId) {
+uint8_t * __stdcall WndGetWndProc(int32_t nResourceId) {
     D2_CHECKS_BEGIN;
     D2_CHECK(!nResourceId);
     D2_CHECKS_END(Source::SErr::SErrSetLastError(0x57), nullptr);
     return (uint8_t*)GenericWndProc;
 }
 
-int __fastcall Unreferenced_00420d80(uint32_t * pData) {
+int __fastcall Unknown1(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     pData[2] = 0;
     return 0;
 }
 
-int __fastcall Unreferenced_00420da0(BigBuffer * pBigBuffer) {
+int __fastcall BigBufferGetCount(BigBuffer * pBigBuffer) {
     return pBigBuffer->nCount - pBigBuffer->nStartWord;
 }
 
-uint32_t __fastcall WND_ByteBuffer_HasRoom(uint8_t * pThis, int, int32_t nAddBytes) {
+uint32_t __fastcall WndByteBufferHasRoom(uint8_t * pThis, int, int32_t nAddBytes) {
     return (uint32_t)((uint32_t)(((BigBuffer*)pThis)->nStartWord + nAddBytes) < ((BigBuffer*)pThis)->nCount);
 }
 
-BigBuffer * __fastcall WND_EntryArray_AllocNext(BigStack * pThis, int, int * pnCount) {
+BigBuffer * __fastcall WndEntryArrayAllocNext(BigStack * pThis, int, int * pnCount) {
     if (pnCount) {
       (*pnCount)++;
     }
@@ -639,11 +639,11 @@ BigBuffer * __fastcall WND_EntryArray_AllocNext(BigStack * pThis, int, int * pnC
     return &pThis->aBuffers[pThis->nUsed++];
 }
 
-void __fastcall WND_EntryArray_FreeEntries(BigStack * pThis, int, int32_t nFreeCount) {
+void __fastcall WndEntryArrayFreeEntries(BigStack * pThis, int, int32_t nFreeCount) {
     pThis->nUsed -= nFreeCount;
 }
 
-BigBuffer * __fastcall WND_EntryArray_AllocOrReuse(BigStack * pThis, int, BigBuffer * pReuseEntry, int32_t bAllocNew) {
+BigBuffer * __fastcall WndEntryArrayAllocOrReuse(BigStack * pThis, int, BigBuffer * pReuseEntry, int32_t bAllocNew) {
     if (bAllocNew) {
       return &pThis->aBuffers[pThis->nUsed++];
     }
@@ -651,13 +651,13 @@ BigBuffer * __fastcall WND_EntryArray_AllocOrReuse(BigStack * pThis, int, BigBuf
     return pReuseEntry;
 }
 
-void StaticInit_gWndTrackingList() {
+void StaticInitGWndTrackingList() {
     gpWndTrackingListHead.head.pNext = ~(uintptr_t)&gpWndTrackingListHead.head;
-    atexit(StaticFini_gWndTrackingList);
+    atexit(StaticFiniGWndTrackingList);
 }
 
 // Runs at exit: removes every element from the tracked window list, then unlinks the list head itself.
-void StaticFini_gWndTrackingList() {
+void StaticFiniGWndTrackingList() {
     StormLinkStrc** pNextLink;
     ((TSList<WNDREC, TSGetLink<WNDREC>>*)&gpWndTrackingListHead)->UnlinkAll();
     if (!gpWndTrackingListHead.head.pPrevLink) {

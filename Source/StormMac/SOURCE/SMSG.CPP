@@ -77,10 +77,10 @@ int g_nActiveWindowState[4];
 // 1.14d mac: 00019464 TSLinkList<SMsgWindowRecord>::DeleteNode
 // 1.14d mac: 000194e0 _GLOBAL__I_a
 
-static void SMSG_DeleteWindow(void* pWindow);
-static SMsgWindowRecord* SMSG_FindWindow(void* hWnd);
-static int SMSG_InternalRegister(uint32_t dwEventType, void* pWindow, uint32_t dwKey, void* pfnHandler);
-static int SMSG_InternalUnregister(uint32_t dwEventType, void* pWindow, uint32_t dwKey, void* pfnHandler);
+static void DeleteWindow(void* pWindow);
+static SMsgWindowRecord* FindWindow(void* hWnd);
+static int InternalRegister(uint32_t dwEventType, void* pWindow, uint32_t dwKey, void* pfnHandler);
+static int InternalUnregister(uint32_t dwEventType, void* pWindow, uint32_t dwKey, void* pfnHandler);
 
 // 1.14d mac: 00018cdb
 int Storm::SMsgBreakHandlerChain(void* pData) {
@@ -90,13 +90,13 @@ int Storm::SMsgBreakHandlerChain(void* pData) {
 // 1.14d mac: 00018ce4
 int SMsgDestroy(void) {
     while (!TSLink<SMsgWindowRecord>::IsTerminator(s_tWindowList.m_terminator.m_next)) {
-        SMSG_DeleteWindow(s_tWindowList.m_terminator.m_next->hWnd);
+        DeleteWindow(s_tWindowList.m_terminator.m_next->hWnd);
     }
     return 1;
 }
 
 // 1.14d mac: 00018d1b
-static void SMSG_DeleteWindow(void* pWindow) {
+static void DeleteWindow(void* pWindow) {
     if (g_pActiveWindow == pWindow) {
         g_pActiveWindow = NULL;
         g_nActiveWindowState[1] = 0;
@@ -104,7 +104,7 @@ static void SMSG_DeleteWindow(void* pWindow) {
         g_nActiveWindowState[3] = 0;
         g_nActiveWindowState[2] = 0;
     }
-    SMsgWindowRecord* pRecord = SMSG_FindWindow(pWindow);
+    SMsgWindowRecord* pRecord = FindWindow(pWindow);
     if (pRecord) {
         SEvtUnregisterType(SMSG_EVENT_MESSAGE, (uint32_t)pWindow);
         SEvtUnregisterType(SMSG_EVENT_COMMAND, (uint32_t)pWindow);
@@ -165,7 +165,7 @@ int Storm::WindowHandle::SMsgDispatchMessage(Win32MacWindow* pWindow, uint32_t n
         bool bOther = pTarget != g_pActiveWindow;
         if (pTarget == NULL || bOther) {
             if (nMsg == WM_NCDESTROY) {
-                SMSG_DeleteWindow(pWindow);
+                DeleteWindow(pWindow);
             }
             if (pbHandled) {
                 *pbHandled = tData.bHandled;
@@ -208,16 +208,16 @@ int Storm::WindowHandle::SMsgPushRegisterState(Win32MacWindow* pParam) {
 
 // 1.14d mac: 0001901b
 void Storm::WindowHandle::SMsgRegisterCommand(Win32MacWindow* hWindow, uint32_t nCommandId, void (*pfnHandler)(void*)) {
-    SMSG_InternalRegister(SMSG_EVENT_COMMAND, hWindow, nCommandId, (void*)pfnHandler);
+    InternalRegister(SMSG_EVENT_COMMAND, hWindow, nCommandId, (void*)pfnHandler);
 }
 
 // 1.14d mac: 00019040
-static int SMSG_InternalRegister(uint32_t dwEventType, void* pWindow, uint32_t dwKey, void* pfnHandler) {
+static int InternalRegister(uint32_t dwEventType, void* pWindow, uint32_t dwKey, void* pfnHandler) {
     if (!pfnHandler) {
         SErrSetLastError(ERROR_INVALID_PARAMETER);
         return 0;
     }
-    if (!SMSG_FindWindow(pWindow)) {
+    if (!FindWindow(pWindow)) {
         SMsgWindowRecord* pRecord = s_tWindowList.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
         pRecord->hWnd = pWindow;
     }
@@ -226,27 +226,27 @@ static int SMSG_InternalRegister(uint32_t dwEventType, void* pWindow, uint32_t d
 
 // 1.14d mac: 000190c9
 void Storm::WindowHandle::SMsgRegisterKeyDown(Win32MacWindow* hWindow, uint32_t nKey, void (*pfnHandler)(void*)) {
-    SMSG_InternalRegister(SMSG_EVENT_KEYDOWN, hWindow, nKey, (void*)pfnHandler);
+    InternalRegister(SMSG_EVENT_KEYDOWN, hWindow, nKey, (void*)pfnHandler);
 }
 
 // 1.14d mac: 000190ee
 void Storm::WindowHandle::SMsgRegisterKeyUp(Win32MacWindow* hWindow, uint32_t nKey, void (*pfnHandler)(void*)) {
-    SMSG_InternalRegister(SMSG_EVENT_KEYUP, hWindow, nKey, (void*)pfnHandler);
+    InternalRegister(SMSG_EVENT_KEYUP, hWindow, nKey, (void*)pfnHandler);
 }
 
 // 1.14d mac: 00019113
 void Storm::WindowHandle::SMsgRegisterMessage(Win32MacWindow* hWindow, uint32_t nMessage, void (*pfnHandler)(void*)) {
-    SMSG_InternalRegister(SMSG_EVENT_MESSAGE, hWindow, nMessage, (void*)pfnHandler);
+    InternalRegister(SMSG_EVENT_MESSAGE, hWindow, nMessage, (void*)pfnHandler);
 }
 
 // 1.14d mac: 00019138
 void Storm::WindowHandle::SMsgUnregisterCommand(Win32MacWindow* hWindow, uint32_t nCommandId, void (*pfnHandler)(void*)) {
-    SMSG_InternalUnregister(SMSG_EVENT_COMMAND, hWindow, nCommandId, (void*)pfnHandler);
+    InternalUnregister(SMSG_EVENT_COMMAND, hWindow, nCommandId, (void*)pfnHandler);
 }
 
 // 1.14d mac: 0001915d
-static int SMSG_InternalUnregister(uint32_t dwEventType, void* pWindow, uint32_t dwKey, void* pfnHandler) {
-    if (!SMSG_FindWindow(pWindow)) {
+static int InternalUnregister(uint32_t dwEventType, void* pWindow, uint32_t dwKey, void* pfnHandler) {
+    if (!FindWindow(pWindow)) {
         SMsgWindowRecord* pRecord = s_tWindowList.NewNode(STORM_LIST_LINK_BEFORE, 0, 0);
         pRecord->hWnd = pWindow;
     }
@@ -255,21 +255,21 @@ static int SMSG_InternalUnregister(uint32_t dwEventType, void* pWindow, uint32_t
 
 // 1.14d mac: 000191c6
 void Storm::WindowHandle::SMsgUnregisterKeyDown(Win32MacWindow* hWindow, uint32_t nKey, void (*pfnHandler)(void*)) {
-    SMSG_InternalUnregister(SMSG_EVENT_KEYDOWN, hWindow, nKey, (void*)pfnHandler);
+    InternalUnregister(SMSG_EVENT_KEYDOWN, hWindow, nKey, (void*)pfnHandler);
 }
 
 // 1.14d mac: 000191eb
 void Storm::WindowHandle::SMsgUnregisterKeyUp(Win32MacWindow* hWindow, uint32_t nKey, void (*pfnHandler)(void*)) {
-    SMSG_InternalUnregister(SMSG_EVENT_KEYUP, hWindow, nKey, (void*)pfnHandler);
+    InternalUnregister(SMSG_EVENT_KEYUP, hWindow, nKey, (void*)pfnHandler);
 }
 
 // 1.14d mac: 00019210
 void Storm::WindowHandle::SMsgUnregisterMessage(Win32MacWindow* hWindow, uint32_t nMessage, void (*pfnHandler)(void*)) {
-    SMSG_InternalUnregister(SMSG_EVENT_MESSAGE, hWindow, nMessage, (void*)pfnHandler);
+    InternalUnregister(SMSG_EVENT_MESSAGE, hWindow, nMessage, (void*)pfnHandler);
 }
 
 // 1.14d mac: 00019235
-static SMsgWindowRecord* SMSG_FindWindow(void* hWnd) {
+static SMsgWindowRecord* FindWindow(void* hWnd) {
     SMsgWindowRecord* pFound = NULL;
     for (SMsgWindowRecord* pRecord = s_tWindowList.Head(); !TSLink<SMsgWindowRecord>::IsTerminator(pRecord);
          pRecord = s_tWindowList.Link(pRecord)->m_next) {

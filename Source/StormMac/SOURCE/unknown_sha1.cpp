@@ -33,7 +33,7 @@ static inline uint32_t Rol(uint32_t dwValue, int nBits) {
 // 1.14d mac: 00009d2e
 // One 512-bit block into the state. External (a class member in the PPC build): the original
 // calls it with its arguments on the stack, not in ecx/edx as a file-local function.
-void Sha1_Pump(uint32_t* pState, const uint8_t* pBlock) {
+void Sha1Pump(uint32_t* pState, const uint8_t* pBlock) {
     uint32_t aMsgSchedule[80];
     for (int i = 0; i < 16; i++) {
         aMsgSchedule[i] = (uint32_t)pBlock[i * 4 + 3] | (uint32_t)pBlock[i * 4 + 2] << 8 |
@@ -79,7 +79,7 @@ void Sha1_Pump(uint32_t* pState, const uint8_t* pBlock) {
 }
 
 // 1.14d mac: 0000a480
-void Sha1_Initialize(Sha1* pContext) {
+void Sha1Init(Sha1* pContext) {
     pContext->qwBitCount = 0;
     pContext->aState[0] = 0x67452301;
     pContext->aState[1] = 0xefcdab89;
@@ -89,7 +89,7 @@ void Sha1_Initialize(Sha1* pContext) {
 }
 
 // 1.14d mac: 0000a4b8
-void Storm::Source::SSignature::Sha1_Append(Sha1* pContext, uint8_t* pData, uint32_t nSize) {
+void Storm::Source::SSignature::Sha1Append(Sha1* pContext, uint8_t* pData, uint32_t nSize) {
     uint32_t i = (uint32_t)(pContext->qwBitCount >> 3) & 0x3f;
     pContext->qwBitCount += (uint64_t)nSize << 3;
     if (i != 0) {
@@ -99,14 +99,14 @@ void Storm::Source::SSignature::Sha1_Append(Sha1* pContext, uint8_t* pData, uint
             for (; i < 0x40; i++) {
                 pContext->abyBlock[i] = pData[i];
             }
-            Sha1_Pump(pContext->aState, pContext->abyBlock);
+            Sha1Pump(pContext->aState, pContext->abyBlock);
             pData += sizeof(pContext->abyBlock);
             nSize -= 0x40;
             i = 0;
         }
     }
     while (nSize >= 0x40) {
-        Sha1_Pump(pContext->aState, pData);
+        Sha1Pump(pContext->aState, pData);
         pData += sizeof(pContext->abyBlock);
         nSize -= 0x40;
     }
@@ -116,7 +116,7 @@ void Storm::Source::SSignature::Sha1_Append(Sha1* pContext, uint8_t* pData, uint
 }
 
 // 1.14d mac: 0000a56e
-void Storm::Source::SSignature::Sha1_Finalize(Sha1* pContext, uint8_t* pDigest) {
+void Storm::Source::SSignature::Sha1Finalize(Sha1* pContext, uint8_t* pDigest) {
     uint8_t abyLength[8];
     uint32_t dwLow = (uint32_t)pContext->qwBitCount;
     uint32_t dwHigh = (uint32_t)(pContext->qwBitCount >> 32);
@@ -126,8 +126,8 @@ void Storm::Source::SSignature::Sha1_Finalize(Sha1* pContext, uint8_t* pDigest) 
         dwShifted = dwShifted >> 8 | dwHigh << 24;
         dwHigh >>= 8;
     }
-    Sha1_Append(pContext, (uint8_t*)g_abySha1Padding, (0x37 - (dwLow >> 3) & 0x3f) + 1);
-    Sha1_Append(pContext, abyLength, 8);
+    Sha1Append(pContext, (uint8_t*)g_abySha1Padding, (0x37 - (dwLow >> 3) & 0x3f) + 1);
+    Sha1Append(pContext, abyLength, 8);
     for (int nWord = 0; nWord != 5; nWord++) {
         uint32_t dwWord = pContext->aState[nWord];
         for (int nByte = 3; nByte >= 0; nByte--) {

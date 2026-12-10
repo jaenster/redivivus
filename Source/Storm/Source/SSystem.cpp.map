@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SSystem.cpp",
   "functions": [
     {
-      "name": "SSYSTEM_Shutdown",
+      "name": "Shutdown",
       "address": "0041beb0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "Storm::Source::SSystem",
       "calledFunctions": [
-        "SSYSTEM_Shutdown",
-        "SSYSTEM_SetShutdownFlag",
+        "Shutdown",
+        "SetShutdownFlag",
         "SLogFlushAll"
       ],
       "usedTypes": [
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "name": "SSYSTEM_Initialize",
+      "name": "Init",
       "address": "0041bee0",
       "lines": [
         {
@@ -40,9 +40,9 @@
       ],
       "namespace": "Storm::Source::SSystem",
       "calledFunctions": [
-        "SSYSTEM_Initialize",
+        "Init",
         "SMemInitialize",
-        "SLogInitialize",
+        "SLogInit",
         "SStrInitialize"
       ],
       "dh": "c49df5c0"
@@ -63,7 +63,7 @@
       "dh": "b482faeb"
     },
     {
-      "name": "SSYSTEM_GetSystemOption",
+      "name": "GetSystemOption",
       "address": "0041bf00",
       "lines": [
         {
@@ -73,7 +73,7 @@
       ],
       "namespace": "Storm::Source::SSystem",
       "calledFunctions": [
-        "SSYSTEM_GetSystemOption",
+        "GetSystemOption",
         "SErrSetLastError"
       ],
       "usedTypes": [
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "SSYSTEM_SetSystemOption",
+      "name": "SetSystemOption",
       "address": "0041bfc0",
       "lines": [
         {
@@ -106,7 +106,7 @@
       ],
       "namespace": "Storm::Source::SSystem",
       "calledFunctions": [
-        "SSYSTEM_SetSystemOption",
+        "SetSystemOption",
         "SErrSetLastError"
       ],
       "usedTypes": [
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "SSYSTEM_InitializeAndReturn",
+      "name": "InitAndReturn",
       "address": "0041c0c0",
       "lines": [
         {
@@ -140,8 +140,8 @@
       ],
       "namespace": "Storm::Source::SSystem",
       "calledFunctions": [
-        "SSYSTEM_InitializeAndReturn",
-        "SSYSTEM_Initialize"
+        "InitAndReturn",
+        "Init"
       ],
       "usedTypes": [
         "uint32_t"
@@ -196,7 +196,7 @@
       "dh": "8b41c07d"
     },
     {
-      "name": "SSYSTEM_SetShutdownFlag",
+      "name": "SetShutdownFlag",
       "address": "0041c360",
       "lines": [
         {
@@ -206,7 +206,7 @@
       ],
       "namespace": "Storm::Source::SSystem",
       "calledFunctions": [
-        "SSYSTEM_SetShutdownFlag"
+        "SetShutdownFlag"
       ],
       "dh": "a278b6ba",
       "paramStorage": [
@@ -228,7 +228,7 @@
       "namespace": "Storm::Source::SSystem"
     },
     {
-      "name": "Unreferenced_0041c380",
+      "name": "TSLinkRawNext",
       "address": "0041c380",
       "lines": [
         {
@@ -238,7 +238,7 @@
       ],
       "namespace": "Storm::Source::SSystem",
       "calledFunctions": [
-        "Unreferenced_0041c380"
+        "TSLinkRawNext"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -253,12 +253,12 @@
       ]
     },
     {
-      "name": "StaticInit_6ca890",
+      "name": "StaticInitSSystem",
       "address": "006ca890",
       "lines": [],
       "namespace": "Storm::Source::SSystem",
       "calledFunctions": [
-        "SSYSTEM_Initialize"
+        "Init"
       ]
     }
   ]

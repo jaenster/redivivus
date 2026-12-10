@@ -460,7 +460,7 @@
       "namespace": "D2Lang::Unicode::UNISYS",
       "calledFunctions": [
         "STRING_ConvertCharToWchar",
-        "UTF8_ToUTF16",
+        "Utf8ToUTF16",
         "__security_check_cookie"
       ],
       "usedTypes": [

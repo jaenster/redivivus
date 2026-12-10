@@ -633,9 +633,9 @@ Neither a flag nor a unit of its own matches anything by itself on the tree of 2
 * `D2_VC8_OPTIMIZE("y", on)` around crashy's three module walkers (00404ab0, 00404c60,
   00404dc0, which omit the frame pointer in the original): all three further off under `/GL`.
 
-`/Ob2` for one file: BigBuffer_Mul (004242c0) matches in `Source/Storm/Source/SBig_Mul.cpp` with a
+`/Ob2` for one file: BigBufferMul (004242c0) matches in `Source/Storm/Source/SBig_Mul.cpp` with a
 `/Y- /Ob2` row, its container helpers written as inline members that `/Ob2` expands by its own
-choice. It also needs SBIG_BigBuffer_GetWord (004212d0), the callee, defined in the same file:
+choice. It also needs BigBufferGetWord (004212d0), the callee, defined in the same file:
 knowing the body, VC8 leaves the unused register slot of the thiscall-as-fastcall translation
 unset and keeps values in the registers the callee does not touch. SBig.cpp's other callers of
 GetWord match with only its declaration. `/GS-` on the whole of SBig.cpp changes none of the

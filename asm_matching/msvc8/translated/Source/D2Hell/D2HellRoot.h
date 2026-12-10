@@ -191,7 +191,7 @@ void __fastcall LINKEDLIST_SetNodeValue(struct StormLinkedListStrc * pNode, int,
 void __fastcall LINKEDLIST_InsertNode(struct StormLinkedListStrc * pList, int, void * pNewItem, int32_t nInsertMode, void * pRefItem);
 intptr_t __fastcall LINKEDLIST_GetNodeAt(int * pList, int, void * nOffset);
 void __fastcall LINKEDLIST_RemoveNode(int * pList, int, struct StormFaultHandlerNodeStrc * pItem);
-// @wasnamed LINKEDLIST_GetCount - one name on two different functions.
+// @wasnamed LinkedListGetCount6 - one name on two different functions.
 // @evidence Calls LINKEDLIST_GetOffset(nOffset,p) then returns node[+4].
 // It counts nothing. 00426a60 is the real count (returns max(pList[+8],0)).
 // @caveat no xrefs - an inlined Storm TS-list template instance. Name is body-derived, not recovered.

@@ -38,36 +38,36 @@ void StaticInit_gLogMessageQueueCS();
 void StaticInit_gLogFileCS();
 }
 namespace Storm::Source::SFile {
-void StaticInit_gMpqArchiveList();
-void StaticInit_gSFileAsyncReqQueue();
-void StaticInit_CriticalSection_00779068();
-void StaticInit_gSFileOpenFileList();
-void StaticInit_gSFileAudioStreamList();
-void StaticInit_gSFileStreamRecordList();
-void StaticInit_CriticalSection_00779080();
+void StaticInitGMpqArchiveList();
+void StaticInitGSFileAsyncReqQueue();
+void StaticInitSFileCriticalSection();
+void StaticInitGSFileOpenFileList();
+void StaticInitGSFileAudioStreamList();
+void StaticInitGSFileStreamRecordList();
+void StaticInitLzwCriticalSection();
 }
 namespace Storm::Source::SSystem {
-void __stdcall StaticInit_6ca890();
+void __stdcall StaticInitSSystem();
 }
 namespace Storm::Source::SErr {
-void StaticInit_gStormErrorCallbackList();
+void StaticInitGStormErrorCallbackList();
 }
 namespace Storm::Source::SComp {
-void StaticInit_CriticalSection_00779214();
+void StaticInitSCompCriticalSection();
 }
 namespace Storm::WindowHandle {
-void StaticInit_gWndTrackingList();
+void StaticInitGWndTrackingList();
 }
 namespace Storm::Source::SEVT {
-void StaticInit_gSevtBreakCmdList();
-void StaticInit_CriticalSection_0077930c();
+void StaticInitGSevtBreakCmdList();
+void StaticInitSEvtCriticalSection();
 }
 namespace D2Hell {
 void StaticInit_gFaultHandlerList();
 }
 namespace Storm::Source {
-void StaticInit_gStormCmdListBackslash();
-void StaticInit_gStormCmdListSlash();
+void StaticInitGStormCmdListBackslash();
+void StaticInitGStormCmdListSlash();
 }
 namespace Fog::_3rdparty::crashy {
 void __stdcall SetCurrentThreadId();
@@ -78,21 +78,21 @@ void __stdcall SetCurrentThreadId();
 extern "C" __attribute__((constructor(200))) void D2VideoTestRunStaticInitializers() {
     Fog::Src::LogManager::StaticInit_gLogMessageQueueCS();
     Fog::Src::LogManager::StaticInit_gLogFileCS();
-    Storm::Source::SFile::StaticInit_gMpqArchiveList();
-    Storm::Source::SFile::StaticInit_gSFileAsyncReqQueue();
-    Storm::Source::SFile::StaticInit_CriticalSection_00779068();
-    Storm::Source::SFile::StaticInit_gSFileOpenFileList();
-    Storm::Source::SFile::StaticInit_gSFileAudioStreamList();
-    Storm::Source::SFile::StaticInit_gSFileStreamRecordList();
-    Storm::Source::SFile::StaticInit_CriticalSection_00779080();
-    Storm::Source::SSystem::StaticInit_6ca890();
-    Storm::Source::SErr::StaticInit_gStormErrorCallbackList();
-    Storm::Source::SComp::StaticInit_CriticalSection_00779214();
-    Storm::WindowHandle::StaticInit_gWndTrackingList();
-    Storm::Source::SEVT::StaticInit_gSevtBreakCmdList();
-    Storm::Source::SEVT::StaticInit_CriticalSection_0077930c();
+    Storm::Source::SFile::StaticInitGMpqArchiveList();
+    Storm::Source::SFile::StaticInitGSFileAsyncReqQueue();
+    Storm::Source::SFile::StaticInitSFileCriticalSection();
+    Storm::Source::SFile::StaticInitGSFileOpenFileList();
+    Storm::Source::SFile::StaticInitGSFileAudioStreamList();
+    Storm::Source::SFile::StaticInitGSFileStreamRecordList();
+    Storm::Source::SFile::StaticInitLzwCriticalSection();
+    Storm::Source::SSystem::StaticInitSSystem();
+    Storm::Source::SErr::StaticInitGStormErrorCallbackList();
+    Storm::Source::SComp::StaticInitSCompCriticalSection();
+    Storm::WindowHandle::StaticInitGWndTrackingList();
+    Storm::Source::SEVT::StaticInitGSevtBreakCmdList();
+    Storm::Source::SEVT::StaticInitSEvtCriticalSection();
     D2Hell::StaticInit_gFaultHandlerList();
-    Storm::Source::StaticInit_gStormCmdListBackslash();
-    Storm::Source::StaticInit_gStormCmdListSlash();
+    Storm::Source::StaticInitGStormCmdListBackslash();
+    Storm::Source::StaticInitGStormCmdListSlash();
     Fog::_3rdparty::crashy::SetCurrentThreadId();
 }

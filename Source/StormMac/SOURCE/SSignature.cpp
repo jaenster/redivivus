@@ -30,9 +30,9 @@ struct D2SsigContextStrc {
 typedef D2SsigContextStrc SsigContext;
 
 void* operator new(size_t nBytes);
-void Sha1_Initialize(Sha1* pContext);
-void CryptRSA_Prepare(BigData** pRsa, const void* pModulus, uint32_t nModulusLen, const void* pExponent, uint32_t nExponentLen);
-void CryptRSA_Process(BigData** pRsa, uint8_t* pData, uint32_t nLen);
+void Sha1Init(Sha1* pContext);
+void CryptRSAPrepare(BigData** pRsa, const void* pModulus, uint32_t nModulusLen, const void* pExponent, uint32_t nExponentLen);
+void CryptRSAProcess(BigData** pRsa, uint8_t* pData, uint32_t nLen);
 
 // A big number for the length of a scope: SBigNew on construction, SBigDel on destruction.
 struct SBigScoped {
@@ -48,30 +48,30 @@ struct RsaKey {
 };
 
 // 1.14d mac: 0001d302
-void SSignatureVerifyStream_Begin(SsigContext** ppContext, uint32_t nModulusLen, uint32_t nExponentLen) {
+void SSignatureVerifyStreamBegin(SsigContext** ppContext, uint32_t nModulusLen, uint32_t nExponentLen) {
     *ppContext = (SsigContext*)operator new(sizeof(SsigContext));
     (*ppContext)->nModulusLen = nModulusLen;
     (*ppContext)->nExponentLen = nExponentLen;
     (*ppContext)->nBytesBuffered = 0;
     (*ppContext)->nBufferSize = nModulusLen + 4;
     (*ppContext)->pDataBuffer = (uint8_t*)SMemAlloc((*ppContext)->nBufferSize, __FILE__, 0x5b, 8);
-    Sha1_Initialize((Sha1*)(*ppContext)->aSha1State);
+    Sha1Init((Sha1*)(*ppContext)->aSha1State);
 }
 
 // 1.14d mac: 0001d374
-uint32_t SSignatureVerifyStream_GetSignatureLength(SsigContext* pContext) {
+uint32_t SSignatureVerifyStreamGetSignatureLength(SsigContext* pContext) {
     return pContext->nBufferSize;
 }
 
 // 1.14d mac: 0001d37f
-void SSignatureVerifyStream_ProvideData(SsigContext* pContext, uint8_t* pData, size_t nDataLen) {
+void SSignatureVerifyStreamProvideData(SsigContext* pContext, uint8_t* pData, size_t nDataLen) {
     uint32_t nBuffered = pContext->nBytesBuffered;
     int nRemaining = nDataLen - pContext->nBufferSize;
     size_t nNewBuffered;
     if (nRemaining < 0) {
         int nFlush = nRemaining + nBuffered;
         if (0 < nFlush) {
-            Sha1_Append((Sha1*)pContext->aSha1State, pContext->pDataBuffer, nFlush);
+            Sha1Append((Sha1*)pContext->aSha1State, pContext->pDataBuffer, nFlush);
             nNewBuffered = pContext->nBytesBuffered - nFlush;
             pContext->nBytesBuffered = nNewBuffered;
             if (0 < (int)nNewBuffered) {
@@ -84,10 +84,10 @@ void SSignatureVerifyStream_ProvideData(SsigContext* pContext, uint8_t* pData, s
         nNewBuffered = nDataLen + pContext->nBytesBuffered;
     } else {
         if (nBuffered != 0) {
-            Sha1_Append((Sha1*)pContext->aSha1State, pContext->pDataBuffer, nBuffered);
+            Sha1Append((Sha1*)pContext->aSha1State, pContext->pDataBuffer, nBuffered);
         }
         if (0 < nRemaining) {
-            Sha1_Append((Sha1*)pContext->aSha1State, pData, nRemaining);
+            Sha1Append((Sha1*)pContext->aSha1State, pData, nRemaining);
         }
         nNewBuffered = pContext->nBufferSize;
         if (0 < (int)nNewBuffered) {
@@ -101,7 +101,7 @@ void SSignatureVerifyStream_ProvideData(SsigContext* pContext, uint8_t* pData, s
 // 1.14d mac: 0001d458
 // Verifies the signature in the window against the SHA-1 of the data that left it, then frees
 // the buffer and the context.
-int SSignatureVerifyStream_Finish(SsigContext* pContext, void* pModulus, void* pExponent) {
+int SSignatureVerifyStreamFinish(SsigContext* pContext, void* pModulus, void* pExponent) {
     int bVerified = 0;
     if (pContext->nBytesBuffered == pContext->nBufferSize) {
         if (*(int*)pContext->pDataBuffer == 0x5349474e) {
@@ -111,14 +111,14 @@ int SSignatureVerifyStream_Finish(SsigContext* pContext, void* pModulus, void* p
             uint8_t* pHash = (uint8_t*)alloca(nSigLen);
             memset(pHash, 0xbb, nSigLen);
             pHash[nSigLen - 1] = 0x0b;
-            Sha1_Finalize((Sha1*)pContext->aSha1State, pHash);
+            Sha1Finalize((Sha1*)pContext->aSha1State, pHash);
             uint8_t* pSig = (uint8_t*)alloca(pContext->nModulusLen);
             if (0 < (int)pContext->nModulusLen) {
                 memmove(pSig, pContext->pDataBuffer + 4, pContext->nModulusLen);
             }
             RsaKey tKey;
-            CryptRSA_Prepare(&tKey.tModulus.pBig, pModulus, pContext->nModulusLen, pExponent, pContext->nExponentLen);
-            CryptRSA_Process(&tKey.tModulus.pBig, (uint8_t*)pSig, pContext->nModulusLen);
+            CryptRSAPrepare(&tKey.tModulus.pBig, pModulus, pContext->nModulusLen, pExponent, pContext->nExponentLen);
+            CryptRSAProcess(&tKey.tModulus.pBig, (uint8_t*)pSig, pContext->nModulusLen);
             bVerified = memcmp(pSig, pHash, pContext->nModulusLen) == 0;
         }
         SMemFree(pContext->pDataBuffer, __FILE__, 0xd4, 0);

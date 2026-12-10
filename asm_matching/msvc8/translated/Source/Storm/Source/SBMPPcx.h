@@ -3,7 +3,7 @@
 #include <cstdint>
 #include "Source/D2Headers/d2_platform.h"
 
-// The PCX file header, as Storm writes it (SBMP_EncodePcx256File) and D2CMP reads it (Draw.cpp).
+// The PCX file header, as Storm writes it (EncodePcx256File) and D2CMP reads it (Draw.cpp).
 #ifndef D2_DEFINED_D2PcxHeaderStrc
 #define D2_DEFINED_D2PcxHeaderStrc
 struct D2PcxHeaderStrc {

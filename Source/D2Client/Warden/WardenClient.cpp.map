@@ -87,12 +87,12 @@
       "namespace": "D2Client::Warden::WardenClient",
       "calledFunctions": [
         "WARDEN_ComputeModuleHash",
-        "Sha1_Initialize",
-        "Sha1_Append",
+        "Sha1Init",
+        "Sha1Append",
         "SStrCopy",
         "SStrUpper",
         "SStrLen",
-        "Sha1_Finalize"
+        "Sha1Finalize"
       ],
       "usedTypes": [
         "D2Sha1ContextStrc",

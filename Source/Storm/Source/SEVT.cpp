@@ -52,11 +52,11 @@ static _RTL_CRITICAL_SECTION lpCriticalSection_0077930c = {}; D2_STATIC_GUARD(lp
 
 namespace Storm::Source::SEVT {
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0040f7c0(int * pList) {
+uint32_t __fastcall LinkedListGetCount(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0040f7d0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -70,27 +70,27 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0040f7d0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_004177c0(int * pList) {
+uint32_t __fastcall LinkedListGetCount2(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t __fastcall Unreferenced_004177d0(int * pList) {
+uint32_t __fastcall TSListHead(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t __fastcall Unreferenced_004177e0(int * pList) {
+uint32_t __fastcall TSListHead2(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t __fastcall Unreferenced_004177f0(int * pList) {
+uint32_t __fastcall TSListHead3(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t __fastcall Unreferenced_00417800(int * pList) {
+uint32_t __fastcall TSListHead4(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00417810(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -104,17 +104,17 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_00417810(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0041c4e0(int * pList) {
+uint32_t __fastcall LinkedListGetCount3(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t * __fastcall Unreferenced_0041c4f0(uint32_t * pData) {
+uint32_t * __fastcall TSLinkConstruct(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c500(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -128,26 +128,26 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c500(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0041eab0(int * pList) {
+uint32_t __fastcall LinkedListGetCount4(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-intptr_t __fastcall Unreferenced_0041eac0(void * pHandle) {
+intptr_t __fastcall Unknown1(void * pHandle) {
     StormLinkStrc* pLink = **(StormLinkStrc***)((char*)pHandle + 4);
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_00420490(int * pList) {
+uint32_t __fastcall LinkedListGetCount5(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t * __fastcall Unreferenced_004204a0(uint32_t * pData) {
+uint32_t * __fastcall TSLinkConstruct2(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_004204b0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf4(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -162,7 +162,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_004204b0(StormLinkStrc * pNode) {
 }
 
 // Calculates the next power of 2 greater than or equal to a given value passed in ECX. Used for sizing hash tables and event handler arrays. Returns the smallest power of 2 that can contain the input value times 2 plus 2.
-uint32_t __fastcall SEVT_NextPowerOf2(uint32_t nValue) {
+uint32_t __fastcall NextPowerOf2(uint32_t nValue) {
     uint32_t nPowerOf2 = 1;
     while (nPowerOf2 <= nValue * 2 + 2) {
       nPowerOf2 *= 2;
@@ -173,7 +173,7 @@ uint32_t __fastcall SEVT_NextPowerOf2(uint32_t nValue) {
 
 // @sourcefile .\SOURCE\SEVT.CPP
 // @blizzard CopyIdHashTable (SEVT.CPP)
-void __stdcall SEVT_CopyIdHashTable(D2SevtHandlerTableStrc * pDstTable, D2SevtHandlerTableStrc * pSrcTable) {
+void __stdcall CopyIdHashTable(D2SevtHandlerTableStrc * pDstTable, D2SevtHandlerTableStrc * pSrcTable) {
     pDstTable->nBucketCount = pSrcTable->nBucketCount;
     pDstTable->nHandlerCount = pSrcTable->nHandlerCount;
     pDstTable->pBuckets = (D2SevtHandlerNodeStrc**)SMem::SMemAlloc(pDstTable->nBucketCount * sizeof(D2SevtHandlerNodeStrc*), ".\\SOURCE\\SEVT.CPP", 0x3e, 0);
@@ -192,7 +192,7 @@ void __stdcall SEVT_CopyIdHashTable(D2SevtHandlerTableStrc * pDstTable, D2SevtHa
 
 // @sourcefile .\SOURCE\SEVT.CPP
 // @blizzard DeleteIdHashTable (SEVT.CPP)
-static void SEVT_DeleteIdHashTable(D2SevtHandlerTableStrc * pTable) {
+static void DeleteIdHashTable(D2SevtHandlerTableStrc * pTable) {
     D2SevtHandlerNodeStrc** pBuckets;
     uint32_t nBucket = 0;
     if (pTable->nBucketCount > 0) {
@@ -216,7 +216,7 @@ static void SEVT_DeleteIdHashTable(D2SevtHandlerTableStrc * pTable) {
 }
 
 // @blizzard FindTypeHashEntry (SEVT.CPP)
-static D2SevtTypeEntryStrc * SEVT_FindTypeHashEntry(uint32_t nEventId, uintptr_t nSubId) {
+static D2SevtTypeEntryStrc * FindTypeHashEntry(uint32_t nEventId, uintptr_t nSubId) {
     if (!(gpEventHashBuckets && gaEventRegistryHead)) {
       return nullptr;
     }
@@ -239,7 +239,7 @@ BOOL SEvtDestroy() {
       for (D2SevtTypeEntryStrc* pEntry = gpEventHashBuckets[i]; pEntry; pEntry = gpEventHashBuckets[i]) {
         for (D2SevtHandlerTableStrc* pTable = pEntry->pHandlerTable; pTable; pTable = pEntry->pHandlerTable) {
           pEntry->pHandlerTable = pTable->pPrevState;
-          SEVT_DeleteIdHashTable(pTable);
+          DeleteIdHashTable(pTable);
         }
 
         gpEventHashBuckets[i] = pEntry->pNext;
@@ -284,7 +284,7 @@ BOOL __stdcall SEvtPushState(uint32_t nEventId, uintptr_t nSubId) {
       }
 
       D2SevtHandlerTableStrc* pNewTable = (D2SevtHandlerTableStrc*)SMem::SMemAlloc(sizeof(D2SevtHandlerTableStrc), ".\\SOURCE\\SEVT.CPP", 0x11c, 0);
-      SEVT_CopyIdHashTable(pNewTable, pTypeEntry->pHandlerTable);
+      CopyIdHashTable(pNewTable, pTypeEntry->pHandlerTable);
       pNewTable->pPrevState = pTypeEntry->pHandlerTable;
       pTypeEntry->pHandlerTable = pNewTable;
       gnSevtSnapshotActive = 1;
@@ -315,7 +315,7 @@ int __stdcall SEvtRegisterHandler(uint32_t dwEventId, uintptr_t dwSubId, uint32_
       return 0;
     }
     EnterCriticalSection(&lpCriticalSection_0077930c);
-    D2SevtTypeEntryStrc* pEvent = SEVT_FindTypeHashEntry(dwEventId, dwSubId);
+    D2SevtTypeEntryStrc* pEvent = FindTypeHashEntry(dwEventId, dwSubId);
     if (!pEvent) {
       // Grow the type hash table when it is half full.
       if (gnSevtRegisteredEventCount >= gaEventRegistryHead >> 1) {
@@ -428,7 +428,7 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
         if ((*ppNext)->dwKey == dwKey && (!pfnHandler || (*ppNext)->pfnHandler == pfnHandler)) {
           D2SevtHandlerNodeStrc* pCur = *ppNext;
           *ppNext = pCur->pNext;
-          SMem::MISC_OperatorDeleteShim(pCur);
+          SMem::OperatorDeleteShim(pCur);
           gnSevtSnapshotActive = 1;
           bSuccess = TRUE;
           --pTypeEntry->pHandlerTable->nHandlerCount;
@@ -467,7 +467,7 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
       D2SevtHandlerTableStrc* pCurTable;
       while ((pCurTable = pTypeEntry->pHandlerTable) != nullptr) {
         pTypeEntry->pHandlerTable = pCurTable->pPrevState;
-        SEVT_DeleteIdHashTable(pCurTable);
+        DeleteIdHashTable(pCurTable);
       }
 
       D2SevtTypeEntryStrc** ppNext = gpEventHashBuckets + ((nEventId ^ nSubId) & (gaEventRegistryHead - 1));
@@ -475,7 +475,7 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
         if (*ppNext == pTypeEntry) {
           D2SevtTypeEntryStrc* pCur = *ppNext;
           *ppNext = pCur->pNext;
-          SMem::MISC_OperatorDeleteShim(pCur);
+          SMem::OperatorDeleteShim(pCur);
           --gnSevtRegisteredEventCount;
         } else {
           ppNext = &(*ppNext)->pNext;
@@ -489,11 +489,11 @@ BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId) {
     return bSuccess;
 }
 
-void * __fastcall Unreferenced_00426900(StormLinkStrc * pLink) {
+void * __fastcall LinkGetNext(StormLinkStrc * pLink) {
     return (void*)(pLink->pNext <= 0 ? 0 : pLink->pNext);
 }
 
-uint32_t __fastcall LINKEDLIST_GetNextOffset(int * pList) {
+uint32_t __fastcall LinkedListGetNextOffset(int * pList) {
     return pList[1];
 }
 
@@ -503,7 +503,7 @@ void __fastcall Unreferenced_00426920(StormLinkStrc * pLink) {
 }
 
 // Calculates the offset position of a node within a linked list structure. Handles both forward and backward traversal using signed offset values. Returns the absolute position when given a node pointer and its offset metadata.
-uintptr_t __thiscall LINKEDLIST_GetNodeOffset(StormLinkStrc * pListInfo, intptr_t pNode) {
+uintptr_t __thiscall LinkedListGetNodeOffset(StormLinkStrc * pListInfo, intptr_t pNode) {
     uintptr_t nOffset = pListInfo->pNext;
     if ((intptr_t)nOffset < 0) {
       return ~nOffset;
@@ -515,7 +515,7 @@ uintptr_t __thiscall LINKEDLIST_GetNodeOffset(StormLinkStrc * pListInfo, intptr_
     return nOffset + pNode;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf5(StormLinkStrc * pNode) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pNext = pNode->pPrevLink;
     if (!pNext) {
@@ -529,7 +529,7 @@ void __fastcall LINKEDLIST_UnlinkSelf(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall Unreferenced_004269a0(StormLinkedListStrc * pList) {
+void __fastcall InitTerminator(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
@@ -564,7 +564,7 @@ BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId) {
       }
 
       D2SevtHandlerTableStrc* pNext = pTypeEntry->pHandlerTable->pPrevState;
-      SEVT_DeleteIdHashTable(pTypeEntry->pHandlerTable);
+      DeleteIdHashTable(pTypeEntry->pHandlerTable);
       pTypeEntry->pHandlerTable = pNext;
     } while (false);
     gnSevtSnapshotActive = 1;
@@ -572,17 +572,17 @@ BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId) {
     return bSuccess;
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount(int * pList) {
+uint32_t __fastcall LinkedListGetCount6(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t * __fastcall Unreferenced_00426a70(uint32_t * pData) {
+uint32_t * __fastcall TSLinkConstructor2(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426a80(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf6(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -597,7 +597,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426a80(StormLinkStrc * pNode) {
 }
 
 // Returns the next node in the linked list, or the head node if the input is NULL. Used for iteration where NULL represents the start position. Adds 4-byte offset to get to the next link field.
-int32_t __thiscall LINKEDLIST_GetNextOrHead(int32_t pThis, int32_t nNode) {
+int32_t __thiscall LinkedListGetNextOrHead(int32_t pThis, int32_t nNode) {
     if (nNode) {
       return nNode;
     }
@@ -618,7 +618,7 @@ int32_t __thiscall LINKEDLIST_GetNextOrHead(int32_t pThis, int32_t nNode) {
 // @note The same relink body is instantiated at least seven more times in 1.14d and is named correctly
 // everywhere else (ARCHIVE_LinkNode @0045bbe0, SFILE_InsertFileRecordIntoList1..5). This was the only
 // false one.
-void __thiscall LINKEDLIST_LinkNode(int * * pList, int * * ppNodeSlot, int32_t nInsertMode, int * * ppTargetList) {
+void __thiscall LinkedListLinkNode(int * * pList, int * * ppNodeSlot, int32_t nInsertMode, int * * ppTargetList) {
     StormLinkStrc* pTargetNode = (StormLinkStrc*)ppNodeSlot;
     if (!ppNodeSlot) {
       pTargetNode = (StormLinkStrc*)(pList + 1);
@@ -659,7 +659,7 @@ void __thiscall LINKEDLIST_LinkNode(int * * pList, int * * ppNodeSlot, int32_t n
 }
 
 // Retrieves the count field from a linked list node with bitwise masking. Returns count masked with sign-extend logic to handle special count encodings. Used for size queries on list structures.
-uintptr_t __thiscall LINKEDLIST_GetCountMasked(StormLinkedListStrc * pThis, StormLinkStrc * nNode) {
+uintptr_t __thiscall LinkedListGetCountMasked(StormLinkedListStrc * pThis, StormLinkStrc * nNode) {
     if (!nNode) {
       nNode = &pThis->head;
     }
@@ -667,7 +667,7 @@ uintptr_t __thiscall LINKEDLIST_GetCountMasked(StormLinkedListStrc * pThis, Stor
     return nNode->pNext <= 0 ? 0 : nNode->pNext;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426bd0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf7(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -681,7 +681,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426bd0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __thiscall LINKEDLIST_GetHead(StormLinkedListStrc * pThis, StormLinkStrc * pListHead) {
+void __thiscall LinkedListGetHead(StormLinkedListStrc * pThis, StormLinkStrc * pListHead) {
     StormLinkStrc** pLinkSlot;
     if (!pListHead) {
       pListHead = &pThis->head;
@@ -699,7 +699,7 @@ void __thiscall LINKEDLIST_GetHead(StormLinkedListStrc * pThis, StormLinkStrc * 
     pListHead->pNext = 0;
 }
 
-StormLinkedListStrc * __fastcall Unreferenced_00426c60(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall TSListConstructor(StormLinkedListStrc * pList) {
     TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
@@ -708,7 +708,7 @@ StormLinkedListStrc * __fastcall Unreferenced_00426c60(StormLinkedListStrc * pLi
 }
 
 // Gets the value stored at a specific index within a linked list. Returns the value field at offset+4 from the node pointer. Handles NULL input by defaulting to the list head at this+8.
-intptr_t __thiscall LINKEDLIST_GetValueAtIndex(StormLinkedListStrc * pListHead, StormLinkStrc * nNode) {
+intptr_t __thiscall LinkedListGetValueAtIndex(StormLinkedListStrc * pListHead, StormLinkStrc * nNode) {
     if (nNode) {
       return nNode->pNext;
     }
@@ -722,7 +722,7 @@ StormLinkStrc * __fastcall TSLink_Construct_00426ca0(StormLinkStrc * pLink) {
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426cb0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf8(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -761,7 +761,7 @@ template<> __attribute__((noinline)) inline void TSList<BREAKCMD, TSGetLink<BREA
 
 namespace Storm::Source::SEVT {
 
-void __fastcall LINKEDLIST_InsertHead(StormLinkedListStrc * pList) {
+void __fastcall LinkedListInsertHead(StormLinkedListStrc * pList) {
     StormLinkStrc** pLinkSlot;
     ((TSList<BREAKCMD, TSGetLink<BREAKCMD>>*)pList)->UnlinkAll();
     StormLinkStrc* pSVar1 = &pList->head;
@@ -777,13 +777,13 @@ void __fastcall LINKEDLIST_InsertHead(StormLinkedListStrc * pList) {
     pSVar1->pNext = 0;
 }
 
-StormLinkStrc * __fastcall Unreferenced_00426d70(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstructor3(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426d80(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf9(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -798,7 +798,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426d80(StormLinkStrc * pNode) {
 }
 
 // Allocates a new linked list node via SMemAlloc with 12 bytes overhead plus data size. Initializes next/prev pointers to NULL. Optionally links the node into an existing list via LINKEDLIST_IsEmpty call.
-int * * __thiscall LINKEDLIST_AllocNode(int * * pListHead, int32_t pList, int32_t nDataSize, uint32_t dwAllocFlags) {
+int * * __thiscall LinkedListAllocNode(int * * pListHead, int32_t pList, int32_t nDataSize, uint32_t dwAllocFlags) {
     int** pNewNodeNew = (int**)SMem::SMemAlloc(nDataSize + (uint32_t)sizeof(StormBreakCmdStrc), s___AUBREAKCMD___007088d8, -2, dwAllocFlags | 8);
     int** pNewNode;
     if (pNewNodeNew) {
@@ -809,14 +809,14 @@ int * * __thiscall LINKEDLIST_AllocNode(int * * pListHead, int32_t pList, int32_
       pNewNode = 0;
     }
     if (pList) {
-      LINKEDLIST_LinkNode(pListHead, pNewNode, pList, nullptr);
+      LinkedListLinkNode(pListHead, pNewNode, pList, nullptr);
     }
 
     return pNewNode;
 }
 
 // Unlinks a node from its doubly-linked list by updating prev/next pointers of adjacent nodes. If bit 0 of bFreeMemory is set, also frees the node memory via SMemFree. Returns the unlinked node pointer.
-int * __thiscall LINKEDLIST_UnlinkAndFree(StormLinkStrc * pNode, uint8_t bFreeMemory) {
+int * __thiscall LinkedListUnlinkAndFree(StormLinkStrc * pNode, uint8_t bFreeMemory) {
     StormLinkStrc* nNextNode = pNode->pPrevLink;
     if (nNextNode) {
       StormLinkStrc** pLinkSlot;
@@ -874,7 +874,7 @@ int __stdcall SEvtBreakHandlerChain(void * pUnderMouse) {
 
 // Unlinks a node from the list, frees its memory, and returns the masked count value. Combines unlinking logic with memory cleanup and count extraction. Always deallocates via SMemFree after unlinking.
 // 1.14d mac: 00011dc6
-BREAKCMD * __thiscall LINKEDLIST_UnlinkFreeAndGetCount(StormLinkedListStrc * pListHead, StormLinkStrc * pNode) {
+BREAKCMD * __thiscall LinkedListUnlinkFreeAndGetCount(StormLinkedListStrc * pListHead, StormLinkStrc * pNode) {
     StormLinkStrc* pLink = pNode ? pNode : &pListHead->head;
 
     BREAKCMD* pNextCmd = (BREAKCMD*)(pLink->pNext <= 0 ? 0 : pLink->pNext);
@@ -971,7 +971,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
       }
       if (!pHandlerNode || gnSevtSnapshotActive) {
         pHandlerNode = 0;
-        pEventEntry = SEVT_FindTypeHashEntry(dwEventId, dwSubId);
+        pEventEntry = FindTypeHashEntry(dwEventId, dwSubId);
         if (pEventEntry && pEventEntry->pHandlerTable->pBuckets && pEventEntry->pHandlerTable->nBucketCount) {
           for (pHandlerNode = pEventEntry->pHandlerTable->pBuckets[(pEventEntry->pHandlerTable->nBucketCount - 1) & dwKey]; pHandlerNode; pHandlerNode = pHandlerNode->pNext) {
             if (pHandlerNode->dwKey == dwKey && pHandlerNode->nPriority < uLastPriority) {
@@ -1011,7 +1011,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
       BREAKCMD* iterate_delete;
       for (nNode = (BREAKCMD*)STORMLIST_Head(&gpSevtBreakCmdListHead), iterate_delete = nullptr;
            (intptr_t)nNode > 0;
-           iterate_delete ? (nNode = LINKEDLIST_UnlinkFreeAndGetCount(&gpSevtBreakCmdListHead, &nNode->m_link), iterate_delete = nullptr, nNode) : nNode = (BREAKCMD*)LINKEDLIST_GetValueAtIndex(&gpSevtBreakCmdListHead, &nNode->m_link)) {
+           iterate_delete ? (nNode = LinkedListUnlinkFreeAndGetCount(&gpSevtBreakCmdListHead, &nNode->m_link), iterate_delete = nullptr, nNode) : nNode = (BREAKCMD*)LinkedListGetValueAtIndex(&gpSevtBreakCmdListHead, &nNode->m_link)) {
         if (nNode->pData == pData) {
           iterate_delete = nNode;
         }
@@ -1023,7 +1023,7 @@ BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKe
     return bResult;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044de90(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf10(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1037,7 +1037,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044de90(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044ecc0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf11(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1051,15 +1051,15 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044ecc0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0044ed00(int * pList) {
+uint32_t __fastcall LinkedListGetCount7(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t __fastcall Unreferenced_0044ed10(int * pList) {
+uint32_t __fastcall Head(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045b9f0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf12(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1073,7 +1073,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045b9f0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045ba30(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf13(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1087,7 +1087,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045ba30(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601bf0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf14(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1101,7 +1101,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601bf0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601d60(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf15(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1115,17 +1115,17 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601d60(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_00601f00(int * pList) {
+uint32_t __fastcall LinkedListGetCount8(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t * __fastcall Unreferenced_00601f10(uint32_t * pData) {
+uint32_t * __fastcall InitLink(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601f20(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf16(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1139,7 +1139,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601f20(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601f60(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf17(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1153,15 +1153,15 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601f60(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_006020b0(int * pList) {
+uint32_t __fastcall LinkedListGetCount9(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t __fastcall Unreferenced_006020c0(int * pList) {
+uint32_t __fastcall Head2(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006020d0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf18(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1175,7 +1175,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_006020d0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006024a0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf19(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1189,7 +1189,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_006024a0(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e3b0(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf20(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1209,7 +1209,7 @@ StormLinkStrc * __fastcall TSLink_Construct_0060e3f0(StormLinkStrc * pLink) {
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e400(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf21(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1223,28 +1223,28 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e400(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0060e440(int * pList) {
+uint32_t __fastcall LinkedListGetCount10(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0060e5d0(int * pList) {
+uint32_t __fastcall LinkedListGetCount11(int * pList) {
     return pList[2] <= 0 ? 0 : pList[2];
 }
 
-uint32_t * __fastcall Unreferenced_0060e5e0(uint32_t * pData) {
+uint32_t * __fastcall Constructor(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
 }
 
-void __fastcall Unreferenced_0060e5f0(StormLinkedListStrc * pListHead) {
+void __fastcall InitTerminator2(StormLinkedListStrc * pListHead) {
     StormLinkStrc* pSVar1 = &pListHead->head;
     pSVar1->pPrevLink = pSVar1;
     pListHead->nLinkOffset = 0;
     pListHead->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e690(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf22(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1258,7 +1258,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e690(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e760(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf23(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1272,7 +1272,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e760(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4070(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf24(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1286,22 +1286,22 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4070(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void StaticInit_gSevtBreakCmdList() {
+void StaticInitGSevtBreakCmdList() {
     gpSevtBreakCmdListHead.head.pNext = ~(uintptr_t)&gpSevtBreakCmdListHead.head;
-    atexit(StaticFini_gSevtBreakCmdList);
+    atexit(StaticFiniGSevtBreakCmdList);
 }
 
-void StaticInit_CriticalSection_0077930c() {
+void StaticInitSEvtCriticalSection() {
     InitializeCriticalSection(&lpCriticalSection_0077930c);
-    atexit(StaticFini_CriticalSection_0077930c);
+    atexit(StaticFiniSEvtCriticalSection);
 }
 
-void StaticFini_CriticalSection_0077930c() {
+void StaticFiniSEvtCriticalSection() {
     DeleteCriticalSection(&lpCriticalSection_0077930c);
 }
 
 // Runs at exit: removes every element from the SEvt break command list, then unlinks the list head itself.
-void StaticFini_gSevtBreakCmdList() {
+void StaticFiniGSevtBreakCmdList() {
     StormLinkStrc** pBackLink;
     ((TSList<BREAKCMD, TSGetLink<BREAKCMD>>*)&gpSevtBreakCmdListHead)->UnlinkAll();
     if (!gpSevtBreakCmdListHead.head.pPrevLink) {

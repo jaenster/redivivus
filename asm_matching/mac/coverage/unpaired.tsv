@@ -45,7 +45,7 @@ addr	class	win_addr	evidence
 0005c676	shared-unpaired	0051d860	SID 0x46 news parser: MOTD id 0 callback, sorted insert, cache save, callbacks; win NET_SID_CLIENT_Incoming0x46 same
 0005ca08	shared-unpaired	0051d590	BNNEWS_DestroyNewsTable: frees pEntries (atexit form of the same destructor)
 0005ca4a	shared-unpaired	0051d6d0	BNNEWS_EnsureCapacityWithGrowth: same reserve/round-up logic, RoundToPowerOfTwo+RoundUpToMultiple inlined
-0005caba	shared-unpaired	004216e0	Same SMemReAlloc-with-alloc/copy/free fallback as win TSFixedArray_Ui_ReallocData (004216e0); here element size 0x408
+0005caba	shared-unpaired	004216e0	Same SMemReAlloc-with-alloc/copy/free fallback as win TSFixedArrayUiReallocData (004216e0); here element size 0x408
 0005cbb0	compiler		Static initialiser zeroing news array globals and __cxa_atexit registration
 0005d12d	shared-unpaired	0044b400	AppModeClientInit: IGNORELIST_Initialize + ServerInit_nullsub, stores module, returns app-mode table
 0005d157	shared-unpaired	0044b420	AppModeClientShutdown: ServerClose_nullsub + CloseProfCore (mac calls the D2Game/D2Common shutdown stubs)

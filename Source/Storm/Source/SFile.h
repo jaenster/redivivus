@@ -309,7 +309,7 @@ namespace Storm::Source::SFile {
 BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableDirectAccess
 // @oracle-basis Two independent facts. (1) The global it writes is read only inside Storm SFile: by
-// SFILE_BuildDefaultOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
+// BuildDefaultOpenFlags, which turns its low bits into the open-flag word every SFileLoadFile call uses,
 // and by SFileDdaBeginEx. Nothing in D2GFX or any other graphics code touches it, so the old
 // D2GFX_ name was a straight misattribution. (2) Its single caller SFILE_InitializeFileSystem is the
 // Storm bootstrap and issues four consecutive SFile API calls: SFileSetBasePath(".\\"), this function
@@ -318,10 +318,10 @@ BOOL __stdcall SFileDdaInitialize(struct IDirectSound * lpDS);
 // remaining slots, and this one takes the BOOL while the other takes the tuning value.
 // @wasnamed D2GFX_SetUseDirect2
 // Enables direct (non-archive) file access. The stored value is consumed by
-// SFILE_BuildDefaultOpenFlags as a bit field, so callers may pass more than 0/1.
+// BuildDefaultOpenFlags as a bit field, so callers may pass more than 0/1.
 int32_t __stdcall SFileEnableDirectAccess(BOOL D2Ini_bUseDirect);
 // @oracle PPC Mac Storm 1.10b export table: SFileEnableSeekOptimization
-// @oracle-basis The global is read at exactly one site, in SFILE_CheckRequests, as a pure boolean
+// @oracle-basis The global is read at exactly one site, in CheckRequests, as a pure boolean
 // gate: when it is zero the scheduler takes the first eligible request in queue order; when it is
 // non-zero it instead computes each request's seek distance from the current file position and picks
 // the nearest, wrapping distant requests by +0x8000000 so they sort last. Selecting the request with
@@ -335,7 +335,7 @@ void __stdcall SFileEnableSeekOptimization(BOOL bEnable);
 // no Storm API claim. Established: this validates a FILE handle (SFILE_ValidateFileHandle), not an
 // archive handle, and bounded-copies the file record's name at +8. So SFILE_GetArchiveInfo was wrong on
 // both halves and has been removed.
-// @oracle-open Which of this and SFILE_CopyFileRecordNameOrAlias (004162a0) is the exported
+// @oracle-open Which of this and CopyFileRecordNameOrAlias (004162a0) is the exported
 // SFileGetFileName cannot be settled from the bodies alone: both validate a file handle and both
 // bounded-copy a name; the only difference is that the other one prefers the alternate name at +0x10c
 // when that field is set. The 337-name list contains exactly one file-name getter, so one of the two is
@@ -404,11 +404,11 @@ int __stdcall SFileCloseArchive(struct D2ArchiveStrc * pArchive);
 // Shuts down async I/O subsystem by setting gbSFileAsyncIOShutdown shutdown flag, waiting for gpCurrentAsyncIORequest to finish (10ms polling, timeout when worker thread dies), then iterating gSFileStreamRecordList.pNext linked list to unlink, decrement refcount, and free all pending async file requests. Frees file record data when refcount hits zero.
 BOOL __stdcall SFileDdaDestroy();
 // Cancels async request without returning status. Validates handle (sets ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(param1, 0). Called by ASYNCDATA_Free to silently cancel pending I/O during cleanup.
-void __stdcall SFILE_CancelAsyncRequestNoReturn(void * nAsyncHandle);
+void __stdcall CancelAsyncRequestNoReturn(void * nAsyncHandle);
 // Cancels all async I/O requests for a file handle. Validates handle, iterates gSFileStreamRecordList.pNext list, cancels any matching requests (including gpCurrentAsyncIORequest if active), unlinks from queue, decrements refcount, and frees when refcount hits zero. Clears file handle's async flag (offset 0x134). Returns 1 on success, 0 if handle invalid.
 BOOL __stdcall SFileDdaEnd(struct D2MPQFileStrc * hFile);
-// Re-prioritises the queued Storm reads into pReadBuffer: SFILE_SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals ghAsyncIOEvent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.pReadBuffer (+0x3c).
-void __stdcall SFILE_SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority);
+// Re-prioritises the queued Storm reads into pReadBuffer: SetRequestUrgentByBuffer(pReadBuffer, nPriority > 0), then signals ghAsyncIOEvent if nPriority > 0. SetLastError(0x57) on a NULL buffer. Fog AsyncData passes D2AsyncData_Line0x128.pReadBuffer (+0x3c).
+void __stdcall SetRequestPriorityByBuffer(void * pReadBuffer, int nPriority);
 // Synchronous or async file read from Storm archive - handles large files with chunked I/O
 // @blizzard SFileReadFileEx2 (Storm 1.10b PPC)
 int __stdcall SFileReadFileEx2(struct D2MPQFileStrc * pFileHandle, void * pOutputBuffer, uint32_t nBytesToRead, uint32_t * pBytesRead, LPOVERLAPPED lpOverlapped, int dwReadFlags, struct D2StormAsyncCompletionStrc * pCompletion);
@@ -419,7 +419,7 @@ int __stdcall SFileReadFile(struct D2MPQFileStrc * pMPQFile, void * pOutputBuffe
 BOOL __stdcall SFileDdaBeginEx(struct D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags, uint32_t dwInitialPos, int32_t lVolume, int32_t lPan, struct IDirectSoundBuffer * lpDSB);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFile"
 // @wasnamed SFILE_LoadFileToMemory
-// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = SFILE_BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
+// @basis behaviour-confirmed as part of a three-way arity lock. The real API has exactly one 5/7/8-parameter family: SFileLoadFile(filename, buffer, bytes, extrabytes, callback) = 5, SFileLoadFileEx(archive, filename, buffer, bytes, extrabytes, flags, callback) = 7, SFileLoadFileEx2(... , readflags) = 8. This is the 5-parameter member; it forwards to the 8-parameter worker with archive = NULL, flags = BuildDefaultOpenFlags() and readflags = 0, which is exactly the set of defaults the 5-parameter signature implies. Note its first parameter is the FILENAME - it is currently mistyped D2ArchiveStrc *, and lands in the worker's filename slot.
 // @seealso SFileLoadFileEx 0041b680, SFileLoadFileEx2 0041af60
 #if !defined(_WIN32) && D2_MAC_CARBON
 uint32_t __stdcall SFileLoadFile(const char * pArchive, void * * ppOutBuffer, DWORD * pdwOutSize, uint32_t nSize, LPOVERLAPPED nReadCtx);
@@ -445,17 +445,17 @@ int __stdcall SFileOpenArchive(char * szArchiveName, uint32_t nPriority, uint32_
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
 // Initializes a 4-element stream buffer structure by copying 4 sequential parameters into consecutive fields (param1→field[0], param2→field[1], param3→field[2], param4→field[3]). Used for stream buffer initialization in custom calling convention (ECX register for destination pointer).
-uint32_t * __thiscall SFILE_SetStreamBuffer4(uint32_t * pdwValues, uint32_t pVal0, uint32_t pVal1, uint32_t pVal2, uint32_t pVal3);
+uint32_t * __thiscall SetStreamBuffer4(uint32_t * pdwValues, uint32_t pVal0, uint32_t pVal1, uint32_t pVal2, uint32_t pVal3);
 // Copies a 4-element stream buffer structure from source to destination by copying 4 consecutive fields. Custom calling convention uses ECX for destination pointer. Used for duplicating stream buffer state.
-uint32_t * __thiscall SFILE_CopyStreamBuffer4(uint32_t * pDest, uint32_t * pSrc);
-int __fastcall Unreferenced_00415190(intptr_t param_1);
-int __fastcall Unreferenced_004151b0(int param_1);
+uint32_t * __thiscall CopyStreamBuffer4(uint32_t * pDest, uint32_t * pSrc);
+int __fastcall Unknown1(intptr_t param_1);
+int __fastcall Unknown2(int param_1);
 // Reads data from an internal buffer with bounds checking. Calculates available bytes (param3[4] - param3[1]), clamps to requested size (*param2), memcpy's from buffer (param3[0] + param3[1]), and advances read position (param3[1] += size). Returns actual bytes read.
 // @blizzard DecompressLzw_BufferRead (SFILE.CPP)
-uint32_t SFILE_DecompressLzw_BufferRead(void * pDstBuf, uint32_t * pnBytesRequested, struct D2LzwBufferStateStrc * pReadState);
+uint32_t DecompressLzw_BufferRead(void * pDstBuf, uint32_t * pnBytesRequested, struct D2LzwBufferStateStrc * pReadState);
 // Writes data to an internal buffer by memcpy'ing *param2 bytes from param1 to the buffer's current write position (param3+8)[param3+0xc], then advances write position by *param2 bytes. No bounds checking performed.
 // @blizzard DecompressLzw_BufferWrite (SFILE.CPP)
-void SFILE_DecompressLzw_BufferWrite(void * pSrc, uint32_t * pnBytes, struct D2LzwBufferStateStrc * pBufState);
+void DecompressLzw_BufferWrite(void * pSrc, uint32_t * pnBytes, struct D2LzwBufferStateStrc * pBufState);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @oracle-checked NOT a contradiction, and no rename. The previous pass flagged this as the clearest
 // unexamined case of an SFile function making a claim the 337-name Storm export list does not contain.
@@ -465,14 +465,14 @@ void SFILE_DecompressLzw_BufferWrite(void * pSrc, uint32_t * pnBytes, struct D2L
 // callbacks. The name is descriptively correct and the @sourcefile stamp already places it in SFILE.CPP,
 // so SFile owning its own explode wrapper alongside SComp's is the real structure, not an error.
 // @blizzard DecompressLzw (SFILE.CPP)
-int32_t __stdcall SFILE_DecompressLzw(uint8_t * pDstData, uint8_t * pSrcData, int32_t nSrcSize);
-void __thiscall SFILE_ShiftSectorTable(struct D2MPQBlockEntryStrc * pSectorTable, uint32_t nSectorCount);
-void __fastcall Unreferenced_00415730(struct D2ArchiveStrc * pArchive);
+int32_t __stdcall DecompressLzw(uint8_t * pDstData, uint8_t * pSrcData, int32_t nSrcSize);
+void __thiscall ShiftSectorTable(struct D2MPQBlockEntryStrc * pSectorTable, uint32_t nSectorCount);
+void __fastcall AddRefArchiveRecord(struct D2ArchiveStrc * pArchive);
 // @blizzard BuildDefaultBasePath (SFILE.CPP)
-void __stdcall SFILE_BuildDefaultBasePath();
+void __stdcall BuildDefaultBasePath();
 // @blizzard CheckForCdRom (SFILE.CPP)
-BOOL __stdcall SFILE_CheckForCdRom(char * szText);
-void __stdcall SFILE_Initialize();
+BOOL __stdcall CheckForCdRom(char * szText);
+void __stdcall Initialize();
 // @sourcefile .\SOURCE\SFILE.CPP
 // Verifies an archive's RSA signature (default key gaSFileSignatureRsaModulus/0x100, gaSFileSignatureRsaExponent/4 when both key pointers are null). Writes 1 or 5 to *pdwAuthResult (5 = verified) and returns result==5. The pArchive, nModulusLen and nExponentLen slots are reused for the verify context, the saved file position and the read count.
 // Provenance: 1.14d asm 00415bb0..00415d40.
@@ -486,7 +486,7 @@ uint32_t __stdcall SFileCalcFileCrc(LPCSTR szFileName);
 // @basis behaviour-confirmed. Stores a (procedure, user-parameter) pair into fpSFileOpenCallback / gpSFileOpenCallbackParam. That pair is invoked from exactly one site, at the tail of SFILE_OpenFileEx and only when the open succeeded - i.e. it is a notification fired after a file is loaded. SFileRegisterLoadNotifyProc is the only registration entry point in the SFile API and the only one taking a proc plus an opaque parameter.
 void __stdcall SFileRegisterLoadNotifyProc(pfnSFileOpenCallback pfnCallback, void * pUserParam);
 // Sets archive priority by modifying the refcount at offset 0x258. Validates archive handle, then increments refcount if param2==0, decrements if param2!=0. Thread-safe via lpCriticalSection_00779068. Returns 1 on success, 0 on invalid handle.
-int __stdcall SFILE_SetArchivePriority(struct D2ArchiveStrc * pArchive, int32_t bDecrement);
+int __stdcall SetArchivePriority(struct D2ArchiveStrc * pArchive, int32_t bDecrement);
 // Retrieves archive type and priority flag. Validates archive handle, then reads type from offset 0x118 into *param2 and priority flag (archive[0x110] == 3) into *param3. Thread-safe via lpCriticalSection_00779068. Returns 1 on success, 0 on invalid handle.
 // @blizzard SFileGetArchiveInfo (SFILE.CPP)
 int __stdcall SFileGetArchiveInfo(struct D2ArchiveStrc * pArchive, int * pnArchiveType, uint32_t * pnIsPriority);
@@ -504,7 +504,7 @@ int __stdcall SFileGetArchiveName(struct D2ArchiveStrc * pArchive, char * szOutB
 // @wasnamed SFILE_GetFileName
 // @basis behaviour-confirmed, and a hard contradiction of the old name. Signature is (char *buffer, size_t size) - there is NO file handle anywhere in the body. It lazily initialises the global base-path buffer lpFilename_00778f28 via SFILE_InitBaseDirectory and copies it into the caller's buffer. The real SFileGetFileName takes a HANDLE and yields the name of an OPEN FILE; this function cannot be it. Same global is written by SFileSetBasePath (004164b0) and consumed by SFILE_BuildFullPath.
 int32_t __stdcall SFileGetBasePath(char * szText, int32_t nMaxLength);
-int32_t __stdcall SFILE_GetFileTime(struct D2MPQFileStrc * pArchive, void * pFileTime);
+int32_t __stdcall SFileGetFileTime(struct D2MPQFileStrc * pArchive, void * pFileTime);
 // @blizzard D2R Storm SFile.cpp trace strings "SFileGetFileCrc()" / "SFileGetFileMD5()"
 // @wasnamed SFILE_GetFileLocale
 // Returns the open MPQ file's (attributes) CRC32 (block entry dwCRC32), not a locale.
@@ -521,7 +521,7 @@ int __stdcall SFileGetFileMD5(struct D2MPQFileStrc * hFile, uint32_t * pMD5Out);
 // @wasnamed SFILE_GetArchiveListFile
 // Copies an open file's name into the caller's buffer, preferring the alternate name at +0x10c.
 // @oracle-note 2026-08-28 pass 4. NOT SFileGetFileName - that is 00416230, settled because D2's PowerPC binary imports SFileGetFileName by name and 00416230 is the only file-name getter 1.14d D2 code calls (D2FILE_GetFileSize / SeekFile / ReadFile). This one has zero callers and returns the +0x10c alias when set, falling back to +8; it is the internal variant. Storm's 337-name export table has exactly one file-name getter, so this is not an export. Left descriptively named.
-int __stdcall SFILE_CopyFileRecordNameOrAlias(struct D2MPQFileStrc * pArchive, char * szOutName, int32_t nBufferOutputLength);
+int __stdcall CopyFileRecordNameOrAlias(struct D2MPQFileStrc * pArchive, char * szOutName, int32_t nBufferOutputLength);
 // @oracle PPC Mac Storm 1.10b export table: SFileGetFileArchive
 // @oracle-basis CONTRADICTION. The old name promised an archive NAME; the function copies no string at
 // all. It validates a FILE handle and, when the record's field at +0x110 equals -1 (the marker for
@@ -533,159 +533,159 @@ int __stdcall SFILE_CopyFileRecordNameOrAlias(struct D2MPQFileStrc * pArchive, c
 // @wasnamed SFILE_GetArchiveName
 // Returns the stored (compressed) size of a file that lives in an archive, else 0; writes 0 to the high-dword out parameter.
 int __stdcall SFileGetFileCompressedSize(struct D2MPQFileStrc * pArchive, void * pdwSizeHigh);
-int __stdcall SFILE_GetFileTimestamp(struct D2MPQFileStrc * pArchive, LPFILETIME pFileTime);
+int __stdcall GetFileTimestamp(struct D2MPQFileStrc * pArchive, LPFILETIME pFileTime);
 void __stdcall SFileSetLocale(uint16_t nLocale);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileSetPlatform"
 // @wasnamed SFILE_SetErrorCallback
-// @basis behaviour-confirmed and sibling-corroborated, contradicting the old name. The body sets one global scalar and registers nothing - there is no function pointer and no error path in it, so it cannot be a callback setter. The global it writes (gnSFileSearchHashOffset) is consumed in exactly one place, SFILE_GetFileBlockEntry, as the argument immediately after gnSFileSearchLocale. gnSFileSearchLocale is written by SFileSetLocale at 004166d0, i.e. the adjacent function. The real API contains exactly one such pair, SFileSetLocale / SFileSetPlatform, and locale + platform are the two MPQ hash-table search selectors.
+// @basis behaviour-confirmed and sibling-corroborated, contradicting the old name. The body sets one global scalar and registers nothing - there is no function pointer and no error path in it, so it cannot be a callback setter. The global it writes (gnSFileSearchHashOffset) is consumed in exactly one place, GetFileBlockEntry, as the argument immediately after gnSFileSearchLocale. gnSFileSearchLocale is written by SFileSetLocale at 004166d0, i.e. the adjacent function. The real API contains exactly one such pair, SFileSetLocale / SFileSetPlatform, and locale + platform are the two MPQ hash-table search selectors.
 void __stdcall SFileSetPlatform(uint8_t byPlatform);
-uintptr_t __thiscall SFILE_CompareFileTime1(struct StormLinkStrc * pLink, intptr_t pLeft);
-intptr_t __fastcall Unreferenced_004167a0(struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_004167b0(struct StormLinkStrc * pNode);
-intptr_t __fastcall Unreferenced_004167f0(struct StormLinkStrc * pLink);
-uintptr_t __fastcall Unreferenced_00416800(struct StormLinkStrc * pLink);
-intptr_t __fastcall Unreferenced_00416820(struct StormLinkStrc * pLink);
-void * __fastcall Unreferenced_00416830(struct StormLinkStrc * pLink);
-uintptr_t __fastcall Unreferenced_00416840(struct StormLinkStrc * pLink);
-intptr_t __fastcall Unreferenced_00416850(struct StormLinkStrc * pLink);
-intptr_t __fastcall Unreferenced_00416860(void * pHandle);
-uintptr_t __thiscall SFILE_CompareFileTime2(struct StormLinkStrc * pLink, intptr_t pLeft);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_004168f0(struct D2ArchiveStrc * pArchive);
-uintptr_t __thiscall SFILE_CompareFileSize1(struct StormLinkStrc * pLink, intptr_t pLeft);
-uintptr_t __thiscall SFILE_CompareFileSize2(struct StormLinkStrc * pLink, intptr_t pLeft);
-uintptr_t __thiscall SFILE_CompareFileName(struct StormLinkStrc * pLink, intptr_t pLeft);
-void __fastcall Unreferenced_004169f0(struct StormLinkedListStrc * pList);
-void __fastcall Unreferenced_00416a00(struct StormLinkedListStrc * pList);
-intptr_t __fastcall Unreferenced_00416a10(struct StormLinkedListStrc * pList);
-intptr_t __fastcall Unreferenced_00416a20(struct StormLinkedListStrc * pList);
-void __fastcall Unreferenced_00416a30(struct StormLinkedListStrc * pList);
-int __fastcall Unreferenced_00416a90(int param_1);
-int __fastcall Unreferenced_00416ab0(intptr_t param_1);
+uintptr_t __thiscall CompareFileTime1(struct StormLinkStrc * pLink, intptr_t pLeft);
+intptr_t __fastcall TSLinkNext(struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf(struct StormLinkStrc * pNode);
+intptr_t __fastcall TSLinkNext2(struct StormLinkStrc * pLink);
+uintptr_t __fastcall TSLinkRawNext(struct StormLinkStrc * pLink);
+intptr_t __fastcall TSLinkNext3(struct StormLinkStrc * pLink);
+void * __fastcall TSLinkNext4(struct StormLinkStrc * pLink);
+uintptr_t __fastcall TSLinkRawNext2(struct StormLinkStrc * pLink);
+intptr_t __fastcall TSLinkNext5(struct StormLinkStrc * pLink);
+intptr_t __fastcall Unknown3(void * pHandle);
+uintptr_t __thiscall CompareFileTime2(struct StormLinkStrc * pLink, intptr_t pLeft);
+void __fastcall CloseAllOpenFiles1(struct D2ArchiveStrc * pArchive);
+uintptr_t __thiscall CompareFileSize1(struct StormLinkStrc * pLink, intptr_t pLeft);
+uintptr_t __thiscall CompareFileSize2(struct StormLinkStrc * pLink, intptr_t pLeft);
+uintptr_t __thiscall CompareFileName(struct StormLinkStrc * pLink, intptr_t pLeft);
+void __fastcall TSListInitTerminator(struct StormLinkedListStrc * pList);
+void __fastcall TSListInitTerminator2(struct StormLinkedListStrc * pList);
+intptr_t __fastcall TSListInitTerminator3(struct StormLinkedListStrc * pList);
+intptr_t __fastcall TSListInitTerminator4(struct StormLinkedListStrc * pList);
+void __fastcall TSListInitTerminator5(struct StormLinkedListStrc * pList);
+int __fastcall Unknown4(int param_1);
+int __fastcall Unknown5(intptr_t param_1);
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard InternalReadAligned (SFILE.CPP)
-uint32_t __stdcall SFILE_InternalReadAligned(struct D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen);
-void * __fastcall Unreferenced_00417770(struct StormLinkStrc * pLink);
-uint32_t * __fastcall Unreferenced_00417780(uint32_t * pData);
-void * __fastcall Unreferenced_00417790(struct StormLinkStrc * pLink);
-intptr_t __fastcall Unreferenced_004177a0(void * pHandle);
-struct StormLinkStrc * __fastcall Unreferenced_00417850(struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00417860(struct StormLinkStrc * pNode);
-intptr_t __fastcall Unreferenced_004178a0(struct StormLinkStrc * pLink);
-uint32_t * __fastcall Unreferenced_004178b0(uint32_t * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_004178c0(struct StormLinkStrc * pNode);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_00417900(struct D2ArchiveStrc * pArchive);
-struct StormLinkStrc * __fastcall Unreferenced_00417940(struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00417950(struct StormLinkStrc * pNode);
-struct StormLinkStrc * __fastcall Unreferenced_00417990(struct StormLinkStrc * pLink);
-void * __fastcall Unreferenced_004179a0(struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_004179b0(struct StormLinkStrc * pNode);
-int __thiscall SFILE_AllocateFileRecord1(int32_t pThis, int32_t pLink);
-int __thiscall SFILE_FreeFileRecord1(int32_t pThis, int32_t pLink);
+uint32_t __stdcall InternalReadAligned(struct D2MPQFileStrc * pMPQFile, uint32_t nFileOffset, uint32_t * pDstBuf, uint32_t nReadLen);
+void * __fastcall TSLinkNext6(struct StormLinkStrc * pLink);
+uint32_t * __fastcall TSLinkConstruct(uint32_t * pData);
+void * __fastcall TSLinkNext7(struct StormLinkStrc * pLink);
+intptr_t __fastcall Unknown6(void * pHandle);
+struct StormLinkStrc * __fastcall TSLinkConstruct2(struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf2(struct StormLinkStrc * pNode);
+intptr_t __fastcall TSLinkNext8(struct StormLinkStrc * pLink);
+uint32_t * __fastcall TSLinkConstruct3(uint32_t * pData);
+void __fastcall LinkedListUnlinkSelf3(struct StormLinkStrc * pNode);
+void __fastcall CloseAllOpenFiles1B(struct D2ArchiveStrc * pArchive);
+struct StormLinkStrc * __fastcall TSLinkConstruct4(struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf4(struct StormLinkStrc * pNode);
+struct StormLinkStrc * __fastcall TSLinkConstruct5(struct StormLinkStrc * pLink);
+void * __fastcall TSLinkNext9(struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf5(struct StormLinkStrc * pNode);
+int __thiscall AllocFileRecord1(int32_t pThis, int32_t pLink);
+int __thiscall FreeFileRecord1(int32_t pThis, int32_t pLink);
 // @blizzard TSList::LinkNode (STORM.H)
-void __thiscall TSList_FILEREC_LinkNode(int * * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
-uintptr_t __thiscall SFILE_CompareFileRecord1(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
-void __fastcall Unreferenced_00417b40(struct StormLinkedListStrc * pListHead);
-int __thiscall SFILE_FreeFileRecord2(int32_t pThis, int32_t pLink);
-void __thiscall SFILE_InsertFileRecordIntoList2(struct StormLinkedListStrc * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
-int __thiscall SFILE_FreeFileRecord3(int32_t pThis, int32_t pLink);
-void __thiscall SFILE_InsertFileRecordIntoList3(int * * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
-uintptr_t __thiscall SFILE_CompareFileRecord2(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
-void __fastcall Unreferenced_00417d40(struct StormLinkedListStrc * pListHead);
-int __thiscall SFILE_FreeFileRecord4(int32_t pThis, int32_t pLink);
-void __thiscall SFILE_InsertFileRecordIntoList4(int * * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
-uintptr_t __thiscall SFILE_CompareFileRecord3(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00417e50(struct StormLinkStrc * pNode);
-void __thiscall TSList_UnlinkNode_00417e90(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
+void __thiscall LinkNode(int * * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
+uintptr_t __thiscall CompareFileRecord1(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
+void __fastcall TSListConstruct(struct StormLinkedListStrc * pListHead);
+int __thiscall FreeFileRecord2(int32_t pThis, int32_t pLink);
+void __thiscall InsertFileRecordIntoList2(struct StormLinkedListStrc * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
+int __thiscall FreeFileRecord3(int32_t pThis, int32_t pLink);
+void __thiscall InsertFileRecordIntoList3(int * * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
+uintptr_t __thiscall CompareFileRecord2(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
+void __fastcall TSListConstruct2(struct StormLinkedListStrc * pListHead);
+int __thiscall FreeFileRecord4(int32_t pThis, int32_t pLink);
+void __thiscall InsertFileRecordIntoList4(int * * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
+uintptr_t __thiscall CompareFileRecord3(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf6(struct StormLinkStrc * pNode);
+void __thiscall TSListUnlinkNode(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
 BOOL __stdcall SFileDdaGetVolume(struct D2MPQFileStrc * hFile, int32_t * plVolume, int32_t * plPan);
 BOOL __stdcall SFileDdaSetVolume(struct D2MPQFileStrc * hFile, int32_t lVolume, int32_t lPan);
 int __stdcall SFileFileExistsEx(struct D2ArchiveStrc * pArchive, char * szFileName, uint32_t dwSearchFlags);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_004183f0(struct D2ArchiveStrc * pArchive);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418430(struct D2ArchiveStrc * pArchive);
-struct StormLinkedListStrc * __fastcall Unreferenced_00418470(struct StormLinkedListStrc * pList);
-int __fastcall Unreferenced_00418490(struct StormLinkedListStrc * pList);
-void __thiscall SFILE_InsertFileRecordIntoList5(int * * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
-void __thiscall TSList_UnlinkNode_00418560(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
-int __fastcall Unreferenced_004185b0(struct StormLinkedListStrc * pList);
-intptr_t __thiscall TSList_RawNext_004185d0(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
-void __thiscall TSList_UnlinkNode_004185f0(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
-void __thiscall TSList_UnlinkNode_00418660(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
-intptr_t __thiscall TSList_RawNext_004186d0(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
-intptr_t __thiscall TSList_RawNext_004186f0(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pRecord);
-void __thiscall TSList_UnlinkNode_00418710(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pNode);
-uint32_t * __fastcall Unreferenced_00418770(uint32_t * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00418780(struct StormLinkStrc * pNode);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_004187c0(struct D2ArchiveStrc * pArchive);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418800(struct D2ArchiveStrc * pArchive);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418840(struct D2ArchiveStrc * pArchive);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418880(struct D2ArchiveStrc * pArchive);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_004188c0(struct D2ArchiveStrc * pArchive);
-struct StormLinkStrc * __fastcall Unreferenced_00418a40(struct StormLinkStrc * pLink);
+void __fastcall CloseAllOpenFiles1C(struct D2ArchiveStrc * pArchive);
+void __fastcall CloseAllOpenFiles1D(struct D2ArchiveStrc * pArchive);
+struct StormLinkedListStrc * __fastcall TSListConstruct3(struct StormLinkedListStrc * pList);
+int __fastcall TSListIsEmpty(struct StormLinkedListStrc * pList);
+void __thiscall InsertFileRecordIntoList5(int * * ppListContainer, int * * pNode, int32_t nInsertMode, int * * ppListHead);
+void __thiscall TSListUnlinkNode2(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
+int __fastcall TSListIsEmpty2(struct StormLinkedListStrc * pList);
+intptr_t __thiscall TSListRawNext(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
+void __thiscall TSListUnlinkNode3(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
+void __thiscall TSListUnlinkNode4(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
+intptr_t __thiscall TSListRawNext2(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pLink);
+intptr_t __thiscall TSListRawNext3(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pRecord);
+void __thiscall TSListUnlinkNode5(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pNode);
+uint32_t * __fastcall TSLinkConstruct7(uint32_t * pData);
+void __fastcall LinkedListUnlinkSelf7(struct StormLinkStrc * pNode);
+void __fastcall CloseAllOpenFiles1E(struct D2ArchiveStrc * pArchive);
+void __fastcall CloseAllOpenFiles1F(struct D2ArchiveStrc * pArchive);
+void __fastcall CloseAllOpenFiles1G(struct D2ArchiveStrc * pArchive);
+void __fastcall CloseAllOpenFiles1H(struct D2ArchiveStrc * pArchive);
+void __fastcall CloseAllOpenFiles1I(struct D2ArchiveStrc * pArchive);
+struct StormLinkStrc * __fastcall TSLinkConstruct8(struct StormLinkStrc * pLink);
 // @sourcefile .\SOURCE\SFILE.CPP
-void __fastcall SFILE_FreeArchiveRecord(struct D2ArchiveStrc * pArchive);
-struct D2ArchiveStrc * __thiscall SFILE_FreeArchiveRecord1(struct D2ArchiveStrc * pArchive, uint8_t byFlags);
-uint32_t __stdcall SFILE_BuildDefaultOpenFlags();
-void __stdcall SFILE_CloseArchiveByName(char * szText);
-void __fastcall SFILE_CloseAllOpenFiles1_Unref_00418ba0(struct D2ArchiveStrc * pArchive);
-void __fastcall SFILE_CloseStream1(struct StormLinkedListStrc * pListHead);
-void __fastcall SFILE_CloseStream2(struct StormLinkedListStrc * pListHead);
-void __fastcall SFILE_CloseStream3(struct StormLinkedListStrc * pListHead);
-void __fastcall SFILE_CloseStream4(struct StormLinkedListStrc * pListHead);
-struct StormLinkedListStrc * __fastcall Unreferenced_00418d80(struct StormLinkedListStrc * pList);
-void __fastcall SFILE_CloseStream5(struct StormLinkedListStrc * pListHead);
-struct StormLinkStrc * __fastcall Unreferenced_00418de0(struct StormLinkStrc * pLink);
-uint32_t * __fastcall Unreferenced_00418df0(uint32_t * pData);
-uint32_t * __fastcall Unreferenced_00418e00(uint32_t * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00418e10(struct StormLinkStrc * pNode);
-struct StormLinkStrc * __fastcall Unreferenced_00418e50(struct StormLinkStrc * pLink);
-struct D2MPQFileStrc * __fastcall Unreferenced_00418e60(struct D2MPQFileStrc * pFile);
-void __fastcall SFILE_DestroyFileRecord(struct D2MPQFileStrc * pMPQFile);
-struct D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord1(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
-struct D2MPQFileStrc * __thiscall SFILE_AllocFileRecord(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
-struct D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord2(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
-struct StormLinkStrc * __fastcall Unreferenced_00418ff0(struct StormLinkStrc * pLink);
-struct D2ArchiveStrc * __thiscall SFILE_FreeArchiveRecord2(struct D2ArchiveStrc * pArchive, uint8_t byFlags);
-struct StormLinkStrc * __fastcall Unreferenced_00419060(struct StormLinkStrc * pLink);
+void __fastcall FreeArchiveRecord(struct D2ArchiveStrc * pArchive);
+struct D2ArchiveStrc * __thiscall FreeArchiveRecord1(struct D2ArchiveStrc * pArchive, uint8_t byFlags);
+uint32_t __stdcall BuildDefaultOpenFlags();
+void __stdcall CloseArchiveByName(char * szText);
+void __fastcall CloseAllOpenFiles1J(struct D2ArchiveStrc * pArchive);
+void __fastcall CloseStream1(struct StormLinkedListStrc * pListHead);
+void __fastcall CloseStream2(struct StormLinkedListStrc * pListHead);
+void __fastcall CloseStream3(struct StormLinkedListStrc * pListHead);
+void __fastcall CloseStream4(struct StormLinkedListStrc * pListHead);
+struct StormLinkedListStrc * __fastcall TSListConstruct7(struct StormLinkedListStrc * pList);
+void __fastcall CloseStream5(struct StormLinkedListStrc * pListHead);
+struct StormLinkStrc * __fastcall TSLinkConstruct9(struct StormLinkStrc * pLink);
+uint32_t * __fastcall TSLinkConstruct10(uint32_t * pData);
+uint32_t * __fastcall TSLinkConstruct11(uint32_t * pData);
+void __fastcall LinkedListUnlinkSelf8(struct StormLinkStrc * pNode);
+struct StormLinkStrc * __fastcall TSLinkConstruct12(struct StormLinkStrc * pLink);
+struct D2MPQFileStrc * __fastcall InitFileRecord(struct D2MPQFileStrc * pFile);
+void __fastcall DestroyFileRecord(struct D2MPQFileStrc * pMPQFile);
+struct D2MPQFileStrc * * __thiscall AllocFileRecord1B(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
+struct D2MPQFileStrc * __thiscall AllocFileRecord(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
+struct D2MPQFileStrc * * __thiscall AllocFileRecord2(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
+struct StormLinkStrc * __fastcall TSLinkConstruct13(struct StormLinkStrc * pLink);
+struct D2ArchiveStrc * __thiscall FreeArchiveRecord2(struct D2ArchiveStrc * pArchive, uint8_t byFlags);
+struct StormLinkStrc * __fastcall TSLinkConstruct14(struct StormLinkStrc * pLink);
 // @sourcefile .\SOURCE\SFILE.CPP
-void __fastcall SFILE_FreeFileRecord(struct D2MPQFileStrc * pMPQFile);
-struct D2ArchiveStrc * __thiscall SFILE_FreeArchiveRecord3(struct D2ArchiveStrc * pArchive, uint8_t byFlags);
-int __stdcall SFILE_EnumFilesInternal(struct D2ArchiveStrc * pArchive, char * szText, int nPriority, int nParam, struct D2ArchiveStrc * * ppArchive);
-struct D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord3(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
-struct StormEventRecStrc * __thiscall SFILE_RemoveAsyncRequestFromQueue(void * pListContext, struct StormEventRecStrc * pNode);
-struct D2MPQFileStrc * * __thiscall SFILE_AllocFileRecord4(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
+void __fastcall FreeFileRecord(struct D2MPQFileStrc * pMPQFile);
+struct D2ArchiveStrc * __thiscall FreeArchiveRecord3(struct D2ArchiveStrc * pArchive, uint8_t byFlags);
+int __stdcall EnumFilesInternal(struct D2ArchiveStrc * pArchive, char * szText, int nPriority, int nParam, struct D2ArchiveStrc * * ppArchive);
+struct D2MPQFileStrc * * __thiscall AllocFileRecord3(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
+struct StormEventRecStrc * __thiscall RemoveAsyncRequestFromQueue(void * pListContext, struct StormEventRecStrc * pNode);
+struct D2MPQFileStrc * * __thiscall AllocFileRecord4(int * * ppArchive, int32_t nInsertMode, int32_t nExtraSize, uint32_t nFlags);
 // Destroys an audio-stream record: releases its MPQ file (refcount +0x144), Releases the DirectSound buffer if owned, unlinks it from the stream list.
 // Provenance: 004199ca..00419a34 field accesses on the 0x50-byte stream record.
 // Deleting destructor of the AUDIOSTREAM record.
 // Name from the PowerPC 1.13c Storm traceback table (AUDIOSTREAM::~AUDIOSTREAM @1001d280).
 // Scalar deleting destructor of the audio-stream record: SFILE_DestroyAudioStream, then frees it when bit0 of the flag is set; returns the record.
 // Provenance: CALL 004199a0, TEST [EBP+8],1, RET 4.
-struct D2StormAudioStreamRec * __thiscall SFILE_DeleteAudioStream(struct D2StormAudioStreamRec * pAudioStream, uint8_t bDelete);
+struct D2StormAudioStreamRec * __thiscall DeleteAudioStream(struct D2StormAudioStreamRec * pAudioStream, uint8_t bDelete);
 // Stream-list delete-node: destroys and frees pNode, returns the next node (NULL at the list end).
 // Provenance: next = [node+4] (<=0 -> NULL), CALL 004199a0, SMemFree(node), RET 4.
-struct D2StormAudioStreamRec * __thiscall SFILE_AudioStreamListDeleteNode(struct StormLinkedListStrc * pList, struct D2StormAudioStreamRec * pNode);
+struct D2StormAudioStreamRec * __thiscall AudioStreamListDeleteNode(struct StormLinkedListStrc * pList, struct D2StormAudioStreamRec * pNode);
 // CD-thread pass that issues refill requests for playing audio streams from their buffer position.
 // Name from the PowerPC 1.13c Storm traceback table (static CheckAudioStreams @1001fdd0).
-void __stdcall SFILE_CheckAudioStreams();
+void __stdcall CheckAudioStreams();
 // Takes a D2StormAsyncOpStrc: drops the request's references to its file record (+0xc) and parent audio stream (+0x30), freeing either at zero, then unlinks the request from its list. Provenance: 1.14d asm 0041a04a/0041a077.
 // Deleting destructor of an async request (D2StormAsyncOpStrc): ~REQUEST, then SMemFree when bit 0 of bParam is set. Provenance: 1.14d asm 0041a0e0; the record is allocated with the REQUEST tag.
-struct D2StormAsyncOpStrc * __thiscall SFILE_DeleteAsyncRequest(struct D2StormAsyncOpStrc * pAsyncOp, uint8_t byFlags);
+struct D2StormAsyncOpStrc * __thiscall DeleteAsyncRequest(struct D2StormAsyncOpStrc * pAsyncOp, uint8_t byFlags);
 // Destroys SFile subsystem. Shuts down async I/O (sets gbAsyncIOWorkerShutdown, signals ghAsyncIOEvent, waits 1s for worker thread), frees gpCurrentAsyncIORequest and all linked lists (gSFileAsyncReqQueue.pNext, gSFileStreamRecordList.pNext pending requests, gSFileOpenFileList.pNext file records, g_pMpqArchiveListHead archives), and deallocates global buffers (g_pStormMpqCryptTable, gpSFileExplodeWorkBuffer, ghAsyncIOCompletionPort). Logs memory leaks via SSYSTEM_DebugMemoryHandleError.
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard SFileDestroy (SFILE.CPP)
 int __stdcall SFileDestroy();
 // Releases and frees one async request (REQUEST tag) and returns the next link of the list it was on (0 at the end). Provenance: 1.14d asm 0041a2c0.
-struct D2StormAsyncOpStrc * __thiscall SFILE_DeleteAsyncRequestGetNext(struct StormLinkedListStrc * pListContext, struct D2StormAsyncOpStrc * pAsyncOp);
+struct D2StormAsyncOpStrc * __thiscall DeleteAsyncRequestGetNext(struct StormLinkedListStrc * pListContext, struct D2StormAsyncOpStrc * pAsyncOp);
 // Cancels a pending async file request. The PPC second parameter is IDirectSoundBuffer*; the Windows typing is unchanged.
 // Name from the PowerPC 1.13c Storm traceback table (static CancelRequest @10020440).
-int __stdcall SFILE_CancelRequest(void * hFileHandle, struct D2MPQFileStrc * pMPQFile);
-void __stdcall SFILE_CheckRequests(struct D2ArchiveStrc * nFileHandle, uint32_t nCurrentFilePos, struct D2StormAsyncOpStrc * * ppReadyRequest, struct D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout);
-// Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SFILE_SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on gnSFileDataChunkSize/gnSFileAsyncBudgetBytesPerSec. Exits when gbAsyncIOWorkerShutdown shutdown flag is set. Updates gpCurrentAsyncIORequest during execution.
+int __stdcall CancelRequest(void * hFileHandle, struct D2MPQFileStrc * pMPQFile);
+void __stdcall CheckRequests(struct D2ArchiveStrc * nFileHandle, uint32_t nCurrentFilePos, struct D2StormAsyncOpStrc * * ppReadyRequest, struct D2StormAsyncOpStrc * * ppTimeoutRequest, int32_t * ppMinTimeout);
+// Async I/O worker thread (lpStartAddress for CreateThread). Main loop: process cancelled requests, select next request (priority vs normal queue), read file via SFILE_ReadFileBytes/SyncReadFile, invoke completion callbacks, signal hCompletionEvent, and free request when done. Throttles based on gnSFileDataChunkSize/gnSFileAsyncBudgetBytesPerSec. Exits when gbAsyncIOWorkerShutdown shutdown flag is set. Updates gpCurrentAsyncIORequest during execution.
 // @blizzard CdThreadProc (SFILE.CPP)
-DWORD __stdcall SFILE_CdThreadProc(void * lpThreadParam);
+DWORD __stdcall CdThreadProc(void * lpThreadParam);
 // @blizzard CreateCdThread (SFILE.CPP)
-void __stdcall SFILE_CreateCdThread();
-int __fastcall Unreferenced_0041a8d0(DWORD * pThreadId, HANDLE * pThreadHandle);
+void __stdcall CreateCdThread();
+int __fastcall GetCdThread(DWORD * pThreadId, HANDLE * pThreadHandle);
 // Cancels async request and returns status. Validates handle (returns 0 + ERROR_INVALID_PARAMETER if zero), then calls SFILE_CancelAsyncRequest(param1, 0) and returns its result (1=success, 0=failure).
-int __stdcall SFILE_CancelAsyncRequestWithStatus(void * nRequestHandle);
+int __stdcall CancelAsyncRequestWithStatus(void * nRequestHandle);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SFileLoadFileEx2"
 // @wasnamed SFILE_LoadFile
 // @basis behaviour-confirmed as part of a three-way arity lock. The 8-parameter worker (archive, filename, buffer, bytes, extrabytes, flags, callback, readflags) that both shorter members forward into: open, size, allocate size+extrabytes, read, close. SFileLoadFileEx2 is the only 8-parameter Load in the real API, and the extra 8th slot is precisely the readflags the 7-parameter caller pins to 0.
@@ -699,7 +699,7 @@ void __stdcall SFileReadFileEx(struct D2MPQFileStrc * pMPQFile, void * pOutputBu
 // Load MPQ attributes from (attributes) file in archive
 // @sourcefile .\SOURCE\SFILE.CPP
 // @blizzard s_OpenArchive (SFILE.CPP, Storm 1.10b PPC)
-int __fastcall SFILE_s_OpenArchive(struct D2ArchiveStrc * ppArchive, uint32_t nFlags, int32_t bAllowEmpty, struct D2ArchiveStrc * * ppArchiveOut);
+int __fastcall OpenArchive(struct D2ArchiveStrc * ppArchive, uint32_t nFlags, int32_t bAllowEmpty, struct D2ArchiveStrc * * ppArchiveOut);
 BOOL __stdcall SFileDdaBegin(struct D2MPQFileStrc * hFile, uint32_t dwBufferBytes, uint32_t dwFlags);
 // @sourcefile .\SOURCE\SFILE.CPP
 // Opens an MPQ that is stored as a file inside another archive.
@@ -708,25 +708,25 @@ int __stdcall SFileOpenFileAsArchive(struct D2ArchiveStrc * pParentArchive, char
 // CRC-32 over a buffer, chained through a running value.
 // Name from the PowerPC 1.13c Storm traceback table (CrcBuffer @100a2330).
 void __fastcall CrcBuffer(uint8_t * pbData, int32_t nLength, uint32_t * pdwCrc, uint8_t byFlags);
-void StaticInit_gMpqArchiveList();
-void StaticInit_gSFileAsyncReqQueue();
-void StaticInit_CriticalSection_00779068();
-void StaticInit_gSFileOpenFileList();
-void StaticInit_gSFileAudioStreamList();
-void StaticInit_gSFileStreamRecordList();
-void StaticInit_CriticalSection_00779080();
-void StaticFini_CriticalSection_00779068();
-void StaticFini_CriticalSection_00779080();
+void StaticInitGMpqArchiveList();
+void StaticInitGSFileAsyncReqQueue();
+void StaticInitSFileCriticalSection();
+void StaticInitGSFileOpenFileList();
+void StaticInitGSFileAudioStreamList();
+void StaticInitGSFileStreamRecordList();
+void StaticInitLzwCriticalSection();
+void StaticFiniSFileCriticalSection();
+void StaticFiniLzwCriticalSection();
 // Runs at exit: removes every element from the open MPQ archive list gMpqArchiveList, then unlinks the list head itself.
-void StaticFini_gMpqArchiveList();
+void StaticFiniGMpqArchiveList();
 // Runs at exit: removes every element from the async file request queue gSFileAsyncReqQueue, then unlinks the list head itself.
-void StaticFini_gSFileAsyncReqQueue();
+void StaticFiniGSFileAsyncReqQueue();
 // Runs at exit: removes every element from the open file list gSFileOpenFileList, then unlinks the list head itself.
-void StaticFini_gSFileOpenFileList();
+void StaticFiniGSFileOpenFileList();
 // Runs at exit: removes every element from the audio stream list gSFileAudioStreamList, then unlinks the list head itself.
-void StaticFini_gSFileAudioStreamList();
+void StaticFiniGSFileAudioStreamList();
 // Runs at exit: removes every element from the stream record list gSFileStreamRecordList, then unlinks the list head itself.
-void StaticFini_gSFileStreamRecordList();
+void StaticFiniGSFileStreamRecordList();
 #endif // D2_MODULE_Storm
 // 20 internal functions (defined in .cpp)
 

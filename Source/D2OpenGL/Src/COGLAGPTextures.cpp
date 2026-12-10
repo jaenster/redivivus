@@ -250,7 +250,7 @@ void COGLAGPTEXTURES_Construct(::COGLAGPTextures * pThis) {
 // 1.14d mac: 002e668a
 void _COGLAGPTextures_D0(::COGLAGPTextures * pThis) {
     _COGLAGPTextures_D2(pThis);
-    Storm::Source::SMem::MISC_OperatorDeleteShim(pThis);
+    Storm::Source::SMem::OperatorDeleteShim(pThis);
 }
 
 // 1.14d mac: 002e66a4

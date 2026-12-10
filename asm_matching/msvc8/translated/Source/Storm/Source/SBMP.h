@@ -94,12 +94,12 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct TGAHeaderStrc {
 namespace Storm { namespace Source { namespace SBMP {
 
 // Function declarations
-// Decodes an image already held in memory. With nFormat 0 it sniffs the first two bytes via SBMP_DetectFormat, then dispatches to SBMP_LoadBMPFromMemory / SBMP_LoadGIFFromMemory / SBMP_LoadFromMemory (TGA).
+// Decodes an image already held in memory. With nFormat 0 it sniffs the first two bytes via SBMP_DetectFormat, then dispatches to SBMP_LoadBMPFromMemory / SBMP_LoadGIFFromMemory / LoadFromMemory (TGA).
 // @oracle SBmpDecodeImage
 // @oracle-source Storm export vector SBmpDecodeImage @100cbc64 -> code 10004d00 = the traceback-named function .SBmpDecodeImage, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour. The only SBmp entry point that touches no file at all: it takes a source pointer and a byte count instead of a path, and it is the only one with an explicit format-selector argument. SBmpAllocLoadImage 006c6e70 calls it twice - once with a NULL destination to probe the dimensions, once to decode - which is what a decode-from-memory primitive is for.
 // @former-name SBMP_LoadImageFromMemory
-// Returns BOOL. Selectors 1, 2 and 3 dispatch to the BMP, PCX and TGA memory decoders. The selector-2 branch calls SBMP_DecodePcxMem at 006c6990.
+// Returns BOOL. Selectors 1, 2 and 3 dispatch to the BMP, PCX and TGA memory decoders. The selector-2 branch calls DecodePcxMem at 006c6990.
 #if !defined(_WIN32) && D2_MAC_CARBON
 BOOL __stdcall SBmpDecodeImage(int nFormat, const void * pData, uint32_t nDataSize, void * pPalette, uint8_t * pbPixels, int nPixelBufSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
 #else
@@ -111,14 +111,14 @@ BOOL __stdcall SBmpDecodeImage(int nFormat, void * pData, uint32_t nDataSize, vo
 // @sourcefile .\SOURCE\SBMP.CPP
 // @blizzard EncodePcx256File (SBMP.CPP)
 // @blizzard CompressGifImage (SBMP.CPP)
-int __fastcall SBMP_CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t * pDstBuf);
+int __fastcall CompressGifImage(int nSrcLen, uint8_t * pSrcPixels, uint8_t * pDstBuf);
 // Loads an image from a named file into a caller-supplied pixel buffer. Opens the file through SFile, reads the first two bytes to pick the format with SBMP_DetectFormat, rewinds, and dispatches to SBMP_ReadBMP / SBMP_ReadGIF / SBMP_ReadTGA, then closes.
 // @oracle SBmpLoadImage
 // @oracle-source Storm export vector SBmpLoadImage @100cbc6c -> code 10004ae0 = the traceback-named function .SBmpLoadImage, in Mac PPC 1.10b Storm
 // @rename-basis Behaviour plus a cross-architecture body match. .SBmpLoadImage @10004ae0 reads r3..r9, i.e. exactly seven arguments, and this is the only SBmp entry point that takes a filename and writes into a caller-supplied bounded buffer. Discriminated from SBmpAllocLoadImage 006c6e70 (allocates the destination) and from SBmpDecodeImage 006c6a80 (takes a memory buffer plus length and an explicit format selector).
 // @former-name SBMP_LoadImageFromFile
 BOOL __stdcall SBmpLoadImage(char * pszPath, void * pPalette, void * pPixels, int nPixelBufferSize, uint32_t * pnWidth, uint32_t * pnHeight, uint32_t * pnBpp);
-// Writes an image to a file, choosing the encoder from the filename extension (.pcx, .gif, .tga, else BMP). Validates the arguments, derives dwStride from width and bpp when it is 0, CreateFileA, dispatches to SBMP_WritePCX / SBMP_WriteGIF / SBMP_WriteTGA / SBMP_WriteBMP, closes.
+// Writes an image to a file, choosing the encoder from the filename extension (.pcx, .gif, .tga, else BMP). Validates the arguments, derives dwStride from width and bpp when it is 0, CreateFileA, dispatches to SBMP_WritePCX / SBMP_WriteGIF / WriteTGA / SBMP_WriteBMP, closes.
 // @oracle SBmpSaveImageEx
 // @oracle-source PEF traceback-table function name .SBmpSaveImageEx @100047c0 in Mac PPC 1.10b Storm. Internal (deliberately NOT in the 337-name export table), but a first-party compiler-emitted symbol.
 // @rename-basis The PPC export vector for SBmpSaveImage points past this function to an 80-byte wrapper at 10004a90 that calls .SBmpSaveImageEx with a zero seventh argument, so the seven-argument extension-dispatching writer is the Ex, not the export. 1.14d has the identical pair: this function plus the six-argument forwarder at 006c7000, which is SBmpSaveImage.

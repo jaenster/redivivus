@@ -1107,7 +1107,7 @@ char * __stdcall SStrChrR(char * szText, char cTarget) {
     return pLastMatch;
 }
 
-char * __stdcall SSTR_FindChar(char * szText, char cTarget, int32_t bFromEnd) {
+char * __stdcall FindChar(char * szText, char cTarget, int32_t bFromEnd) {
     char* pResult;
     D2_CHECKS_BEGIN;
     D2_CHECK(szText);
@@ -1448,7 +1448,7 @@ copy_done:
     return nValid ? (uint32_t)(nOffset - (uintptr_t)szText + uDstLast) : 0;
 }
 
-static uint32_t SSTR_ISStrVPrintf(char * szFormat, size_t nSize, char * pBuffer, va_list pArgs) {
+static uint32_t ISStrVPrintf(char * szFormat, size_t nSize, char * pBuffer, va_list pArgs) {
     if (nSize) {
       if (nSize != 0x7fffffff) {
         uint32_t nWritten = vsnprintf(pBuffer, nSize, szFormat, pArgs);
@@ -1478,7 +1478,7 @@ uint32_t SStrPrintf(char * szOutput, uint32_t nSize, char * Format, ...) {
     D2_CHECK(szOutput);
     D2_CHECK(Format);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    uint32_t nWritten = SSTR_ISStrVPrintf(Format, nSize, szOutput, __va);
+    uint32_t nWritten = ISStrVPrintf(Format, nSize, szOutput, __va);
     return nWritten;
 }
 
@@ -1493,7 +1493,7 @@ uint32_t SStrVPrintf(char * szOutput, uint32_t nSize, char * szFormatString, va_
     D2_CHECK(szOutput);
     D2_CHECK(szFormatString);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    uint32_t nWritten = SSTR_ISStrVPrintf(szFormatString, nSize, szOutput, vaArgs);
+    uint32_t nWritten = ISStrVPrintf(szFormatString, nSize, szOutput, vaArgs);
     return nWritten;
 }
 
@@ -1740,7 +1740,7 @@ ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGL
 
 // Bob Jenkins hash over a byte buffer.
 // Name from the PowerPC 1.13c Storm traceback table (bjhash @10047b40).
-uint32_t __fastcall SSTR_bjhash(uint8_t * pData, uint32_t nLength, uint32_t nInitVal) {
+uint32_t __fastcall Bjhash(uint8_t * pData, uint32_t nLength, uint32_t nInitVal) {
     uint32_t nA, nB, nC, nLen;
     nLen = nLength;
     nA = nB = 0x9e3779b9;
@@ -1815,7 +1815,7 @@ int __stdcall SStrHashHT(uint8_t * pszText) {
     }
 
     *pWrite = 0;
-    return SSTR_bjhash(szUpper, nLen, 0);
+    return Bjhash(szUpper, nLen, 0);
 }
 
 // @renamed-from thunk___strupr (2026-08-28, Storm PowerPC oracle pass 4)
@@ -1860,11 +1860,11 @@ double __fastcall _Pow_int(uint32_t nValue, double dBase) {
 }
 
 // Scales dBase by a power of ten. Returns a double in ST(0), not through a hidden return pointer, so dBase sits at Stack[0x4] and nExp at Stack[0xc]. An 80-bit x87 return type would make Ghidra add a __return_storage_ptr__ at Stack[0x4] and shift every argument by four bytes.
-double SSTR_PowDoubleInt(double dBase, int nExp) {
+double PowDoubleInt(double dBase, int nExp) {
     return pow(dBase, nExp);
 }
 
-void __stdcall SSTR_InitializeFloatDigits() {
+void __stdcall InitializeFloatDigits() {
     for (int nExp = 0; nExp < 20; nExp++) {
       for (int nDigit = 0; nDigit < 10; nDigit++) {
         gdPow10Table[nExp * 10 + nDigit] = pow(10.0, -(nExp + 1)) * nDigit;
@@ -1889,7 +1889,7 @@ char * __stdcall SStrDup(char * szText) {
 }
 
 void __stdcall SStrInitialize() {
-    SSTR_InitializeFloatDigits();
+    InitializeFloatDigits();
     gbSStrConversionTablesInitialized = 1;
 }
 
@@ -2109,7 +2109,7 @@ float __stdcall SStrToFloat(char * pStr) {
     return (float)dResult;
 }
 
-int __stdcall UTF16_CalculateUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCharsRead) {
+int __stdcall Utf16CalcUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCharsRead) {
     int nUTF8Len;
     if (!nMaxChars || !pszUTF16) {
       if (pnCharsRead) {
@@ -2264,7 +2264,7 @@ int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t *
     return iResult;
 }
 
-int __stdcall UTF8_CalculateUTF16Length(char * szText, int nMaxBytes, int * pnBytesRead) {
+int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRead) {
     if (!nMaxBytes || !szText) {
       if (pnBytesRead) {
         *pnBytesRead = 0;
@@ -2330,7 +2330,7 @@ int __stdcall UTF8_CalculateUTF16Length(char * szText, int nMaxBytes, int * pnBy
 }
 
 // The source length and consumption count UTF-8 bytes. Output capacity and written length count WCHAR units. Success writes and counts the terminating NUL and leaves the source cursor at it. Returns zero after writing NUL, one when the output lacks room, or a negative value for an input failure.
-int __stdcall UTF8_ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead) {
+int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead) {
     uint8_t* pInStart = pbUTF8In;
     WCHAR* pOutStart = pszUTF16Out;
     uint8_t* pInEnd = (nInBytes == 0x7fffffff) ? (uint8_t*)-1 : (pbUTF8In + nInBytes);
@@ -2488,23 +2488,23 @@ void __stdcall SUniSPutUTF8(uint32_t uCodepoint, uint8_t * pbOut) {
     *pbOut = 0;
 }
 
-static int __fastcall UTF8_AdvanceToCharBoundary(uint8_t * pszBase, int nPosition, int nDirection) {
+static int __fastcall Utf8AdvanceToCharBoundary(uint8_t * pszBase, int nPosition, int nDirection) {
     for (; nPosition > 0 && pszBase[nPosition] && (pszBase[nPosition] & 0xc0) == 0x80; nPosition += nDirection) {}
 
     return nPosition;
 }
 
-// ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.
-int __stdcall UTF8_StepBackOneChar(uint8_t * str_base, int position) {
-    return UTF8_AdvanceToCharBoundary(str_base, position, -1);
+// ECX is not an argument: neither this body nor Utf8AdvanceToCharBoundary reads it.
+int __stdcall Utf8StepBackOneChar(uint8_t * str_base, int position) {
+    return Utf8AdvanceToCharBoundary(str_base, position, -1);
 }
 
-// ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.
-int __stdcall UTF8_StepForwardOneChar(uint8_t * str_base, int position) {
-    return UTF8_AdvanceToCharBoundary(str_base, position + 1, 1);
+// ECX is not an argument: neither this body nor Utf8AdvanceToCharBoundary reads it.
+int __stdcall Utf8StepForwardOneChar(uint8_t * str_base, int position) {
+    return Utf8AdvanceToCharBoundary(str_base, position + 1, 1);
 }
 
-static int __thiscall TRANSTBL_UnicodeToSingleByte(uint16_t * pThis, uint16_t * pXlatTbl, uint8_t * pbOut, int nCount) {
+static int __thiscall TransTblUnicodeToSingleByte(uint16_t * pThis, uint16_t * pXlatTbl, uint8_t * pbOut, int nCount) {
     uint16_t* pSearchEntry;
     int iSearchIdx;
     if (!nCount) {
@@ -2564,7 +2564,7 @@ static int __thiscall TRANSTBL_UnicodeToSingleByte(uint16_t * pThis, uint16_t * 
 }
 
 // 1.14d mac: 0001de00
-static int __fastcall TRANSTBL_SingleByteToUnicode(uint8_t * pbSrc, int nCount, uint16_t * pDest, uint16_t * pXlatTbl) {
+static int __fastcall TransTblSingleByteToUnicode(uint8_t * pbSrc, int nCount, uint16_t * pDest, uint16_t * pXlatTbl) {
     if (!nCount) {
       return 0;
     }
@@ -2591,32 +2591,32 @@ static int __fastcall TRANSTBL_SingleByteToUnicode(uint8_t * pbSrc, int nCount, 
     return (int)(puVar1 - pDest);
 }
 
-void __stdcall TRANSTBL_UnicodeToLatin1(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
-    TRANSTBL_UnicodeToSingleByte((uint16_t*)pSrcUTF16, gszUnicodeLatin1_1, pbOut, nCount);
+void __stdcall TransTblUnicodeToLatin1(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
+    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, gszUnicodeLatin1_1, pbOut, nCount);
 }
 
-void __stdcall TRANSTBL_UnicodeToLatin2(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
-    TRANSTBL_UnicodeToSingleByte((uint16_t*)pSrcUTF16, gszUnicodeLatin2_1, pbOut, nCount);
+void __stdcall TransTblUnicodeToLatin2(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
+    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, gszUnicodeLatin2_1, pbOut, nCount);
 }
 
-void __stdcall TRANSTBL_UnicodeToKorean(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
-    TRANSTBL_UnicodeToSingleByte((uint16_t*)pSrcUTF16, gszUnicodeKorean_1, pbOut, nCount);
+void __stdcall TransTblUnicodeToKorean(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount) {
+    TransTblUnicodeToSingleByte((uint16_t*)pSrcUTF16, gszUnicodeKorean_1, pbOut, nCount);
 }
 
 // 1.14d mac: 0001ddd4
-int __stdcall TRANSTBL_Latin1ToUnicode(uint16_t * dest, uint8_t * src, int count) {
-    int nCharsWritten = TRANSTBL_SingleByteToUnicode(src, count, dest, gszUnicodeLatin1_1);
+int __stdcall TransTblLatin1ToUnicode(uint16_t * dest, uint8_t * src, int count) {
+    int nCharsWritten = TransTblSingleByteToUnicode(src, count, dest, gszUnicodeLatin1_1);
     return nCharsWritten;
 }
 
-// ECX is not an argument: neither this body nor TRANSTBL_SingleByteToUnicode reads it.
-void __stdcall TRANSTBL_Latin2ToUnicode(uint16_t * dest, uint8_t * src, int count) {
-    TRANSTBL_SingleByteToUnicode(src, count, dest, gszUnicodeLatin2_1);
+// ECX is not an argument: neither this body nor TransTblSingleByteToUnicode reads it.
+void __stdcall TransTblLatin2ToUnicode(uint16_t * dest, uint8_t * src, int count) {
+    TransTblSingleByteToUnicode(src, count, dest, gszUnicodeLatin2_1);
 }
 
-// ECX is not an argument: neither this body nor TRANSTBL_SingleByteToUnicode reads it.
-void __stdcall TRANSTBL_KoreanToUnicode(uint16_t * dest, uint8_t * src, int count) {
-    TRANSTBL_SingleByteToUnicode(src, count, dest, gszUnicodeKorean_1);
+// ECX is not an argument: neither this body nor TransTblSingleByteToUnicode reads it.
+void __stdcall TransTblKoreanToUnicode(uint16_t * dest, uint8_t * src, int count) {
+    TransTblSingleByteToUnicode(src, count, dest, gszUnicodeKorean_1);
 }
 
 } // namespace Storm::Source::SSTR

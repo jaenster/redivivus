@@ -36,49 +36,49 @@ inline uint32_t __fastcall SHA1_Rotl(uint32_t nValue, int nBits) {
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1_Round1, filed under SBig. CONFIRMED CORRECT as to operation and ordering - one of the few Storm names in this database that survived checking. Body: E += rol(A,5) + ((~B & D) | (B & C)) + 0x5A827999 + W; B = rol(B,30). That is Ch with K1, i.e. SHA-1 rounds 0..19. No PPC counterpart: MWCC inlined every round into Sha1::Pump, so these four are MSVC out-of-line COMDAT copies with zero callers in this build. Kept the descriptive name (uppercase SHA1_, deliberately unlike the oracle-derived Sha1_ methods) and moved to the SSignature module.
-inline void __fastcall SHA1_Round1(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
+inline void __fastcall SHA1Round1(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
     *pnE += SHA1_Rotl(nA, 5) + ((*pnB & nC) | (~*pnB & nD)) + *pnW + 0x5a827999;
     *pnB = SHA1_Rotl(*pnB, 30);
     *pnW = 0;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SBIG_SHA1_Round2. Confirmed: E += rol(A,5) + (B ^ C ^ D) + 0x6ED9EBA1 + W - Parity with K2, SHA-1 rounds 20..39. See SHA1_Round1's plate for provenance.
-inline void __fastcall SHA1_Round2(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
+// Was SBIG_SHA1_Round2. Confirmed: E += rol(A,5) + (B ^ C ^ D) + 0x6ED9EBA1 + W - Parity with K2, SHA-1 rounds 20..39. See SHA1Round1's plate for provenance.
+inline void __fastcall SHA1Round2(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
     *pnE += SHA1_Rotl(nA, 5) + (*pnB ^ nC ^ nD) + *pnW + 0x6ed9eba1;
     *pnB = SHA1_Rotl(*pnB, 30);
     *pnW = 0;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SBIG_SHA1_Round3. Confirmed: E += rol(A,5) + ((B & C) | (B & D) | (C & D)) + 0x8F1BBCDC + W - Maj with K3, SHA-1 rounds 40..59. See SHA1_Round1's plate.
-inline void __fastcall SHA1_Round3(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
+// Was SBIG_SHA1_Round3. Confirmed: E += rol(A,5) + ((B & C) | (B & D) | (C & D)) + 0x8F1BBCDC + W - Maj with K3, SHA-1 rounds 40..59. See SHA1Round1's plate.
+inline void __fastcall SHA1Round3(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
     *pnE += SHA1_Rotl(nA, 5) + ((*pnB & nC) | (*pnB & nD) | (nC & nD)) + *pnW + 0x8f1bbcdc;
     *pnB = SHA1_Rotl(*pnB, 30);
     *pnW = 0;
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SBIG_SHA1_Round4. Confirmed: E += rol(A,5) + (B ^ C ^ D) + 0xCA62C1D6 + W - Parity with K4, SHA-1 rounds 60..79. See SHA1_Round1's plate.
-inline void __fastcall SHA1_Round4(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
+// Was SBIG_SHA1_Round4. Confirmed: E += rol(A,5) + (B ^ C ^ D) + 0xCA62C1D6 + W - Parity with K4, SHA-1 rounds 60..79. See SHA1Round1's plate.
+inline void __fastcall SHA1Round4(uint32_t nA, uint32_t * pnB, uint32_t nC, uint32_t nD, uint32_t * pnE, uint32_t * pnW) {
     *pnE += SHA1_Rotl(nA, 5) + (*pnB ^ nC ^ nD) + *pnW + 0xca62c1d6;
     *pnB = SHA1_Rotl(*pnB, 30);
     *pnW = 0;
 }
 
-// Loads a big-endian 32-bit word. Expanded inline by Sha1_Pump; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
-inline void __fastcall Unreferenced_00425830(uint32_t * pValue, uint8_t * pBytes) {
+// Loads a big-endian 32-bit word. Expanded inline by Sha1Pump; 1.14d also keeps an unreferenced out-of-line copy (keep_ below).
+inline void __fastcall LoadBigEndian32(uint32_t * pValue, uint8_t * pBytes) {
     *pValue = (((pBytes[0] << 8 | pBytes[1]) << 8 | pBytes[2]) << 8) | pBytes[3];
 }
 
 // SHA-1 cryptographic hash transform. Processes 512-bit message block in 80 rounds (4 phases with different functions). Updates 5 hash state variables (A,B,C,D,E).
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SBIG_SHA1Transform, and filed under Storm::Source::SBig. Oracle name is the class method Sha1::Pump, PPC mangled symbol ".Pump__4Sha1FPUlPCUc" @100a2ee0 = Pump(unsigned long*, const unsigned char*). Basis: same two arguments (state array, 64-byte block), no callees in either build, and it is the sole callee of Sha1_Append/Sha1::Append. PPC body 1680 bytes vs 1339 here - both fully unrolled. NOT part of SBig: it is a client of SBig's file, not a member; module fixed to SSignature.
-void __fastcall Sha1_Pump(uint32_t * pHashState, uint8_t * pBuffer) {
+// Was SBIG_SHA1Transform, and filed under Storm::Source::SBig. Oracle name is the class method Sha1::Pump, PPC mangled symbol ".Pump__4Sha1FPUlPCUc" @100a2ee0 = Pump(unsigned long*, const unsigned char*). Basis: same two arguments (state array, 64-byte block), no callees in either build, and it is the sole callee of Sha1Append/Sha1::Append. PPC body 1680 bytes vs 1339 here - both fully unrolled. NOT part of SBig: it is a client of SBig's file, not a member; module fixed to SSignature.
+void __fastcall Sha1Pump(uint32_t * pHashState, uint8_t * pBuffer) {
     uint32_t aW[80];
     int i;
     for (i = 0; i < 16; i++) {
-      Unreferenced_00425830(&aW[i], pBuffer);
+      LoadBigEndian32(&aW[i], pBuffer);
       pBuffer += sizeof(uint32_t);
     }
     do {
@@ -92,35 +92,35 @@ void __fastcall Sha1_Pump(uint32_t * pHashState, uint8_t * pBuffer) {
     uint32_t nE = pHashState[4];
     i = 0;
     do {
-      SHA1_Round1(nA, &nB, nC, nD, &nE, &aW[i]);
-      SHA1_Round1(nE, &nA, nB, nC, &nD, &aW[i + 1]);
-      SHA1_Round1(nD, &nE, nA, nB, &nC, &aW[i + 2]);
-      SHA1_Round1(nC, &nD, nE, nA, &nB, &aW[i + 3]);
-      SHA1_Round1(nB, &nC, nD, nE, &nA, &aW[i + 4]);
+      SHA1Round1(nA, &nB, nC, nD, &nE, &aW[i]);
+      SHA1Round1(nE, &nA, nB, nC, &nD, &aW[i + 1]);
+      SHA1Round1(nD, &nE, nA, nB, &nC, &aW[i + 2]);
+      SHA1Round1(nC, &nD, nE, nA, &nB, &aW[i + 3]);
+      SHA1Round1(nB, &nC, nD, nE, &nA, &aW[i + 4]);
       i += 5;
     } while (i < 20);
     do {
-      SHA1_Round2(nA, &nB, nC, nD, &nE, &aW[i]);
-      SHA1_Round2(nE, &nA, nB, nC, &nD, &aW[i + 1]);
-      SHA1_Round2(nD, &nE, nA, nB, &nC, &aW[i + 2]);
-      SHA1_Round2(nC, &nD, nE, nA, &nB, &aW[i + 3]);
-      SHA1_Round2(nB, &nC, nD, nE, &nA, &aW[i + 4]);
+      SHA1Round2(nA, &nB, nC, nD, &nE, &aW[i]);
+      SHA1Round2(nE, &nA, nB, nC, &nD, &aW[i + 1]);
+      SHA1Round2(nD, &nE, nA, nB, &nC, &aW[i + 2]);
+      SHA1Round2(nC, &nD, nE, nA, &nB, &aW[i + 3]);
+      SHA1Round2(nB, &nC, nD, nE, &nA, &aW[i + 4]);
       i += 5;
     } while (i < 40);
     do {
-      SHA1_Round3(nA, &nB, nC, nD, &nE, &aW[i]);
-      SHA1_Round3(nE, &nA, nB, nC, &nD, &aW[i + 1]);
-      SHA1_Round3(nD, &nE, nA, nB, &nC, &aW[i + 2]);
-      SHA1_Round3(nC, &nD, nE, nA, &nB, &aW[i + 3]);
-      SHA1_Round3(nB, &nC, nD, nE, &nA, &aW[i + 4]);
+      SHA1Round3(nA, &nB, nC, nD, &nE, &aW[i]);
+      SHA1Round3(nE, &nA, nB, nC, &nD, &aW[i + 1]);
+      SHA1Round3(nD, &nE, nA, nB, &nC, &aW[i + 2]);
+      SHA1Round3(nC, &nD, nE, nA, &nB, &aW[i + 3]);
+      SHA1Round3(nB, &nC, nD, nE, &nA, &aW[i + 4]);
       i += 5;
     } while (i < 60);
     do {
-      SHA1_Round4(nA, &nB, nC, nD, &nE, &aW[i]);
-      SHA1_Round4(nE, &nA, nB, nC, &nD, &aW[i + 1]);
-      SHA1_Round4(nD, &nE, nA, nB, &nC, &aW[i + 2]);
-      SHA1_Round4(nC, &nD, nE, nA, &nB, &aW[i + 3]);
-      SHA1_Round4(nB, &nC, nD, nE, &nA, &aW[i + 4]);
+      SHA1Round4(nA, &nB, nC, nD, &nE, &aW[i]);
+      SHA1Round4(nE, &nA, nB, nC, &nD, &aW[i + 1]);
+      SHA1Round4(nD, &nE, nA, nB, &nC, &aW[i + 2]);
+      SHA1Round4(nC, &nD, nE, nA, &nB, &aW[i + 3]);
+      SHA1Round4(nB, &nC, nD, nE, &nA, &aW[i + 4]);
       i += 5;
     } while (i < 80);
 
@@ -132,16 +132,16 @@ void __fastcall Sha1_Pump(uint32_t * pHashState, uint8_t * pBuffer) {
 }
 
 static void * keep_00425720 = (0 ? (SHA1_Rotl(*(uint32_t *)0, *(int *)0), (void *)0) : (void *)0);
-static void * keep_00425730 = (0 ? (SHA1_Round1(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
-static void * keep_00425770 = (0 ? (SHA1_Round2(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
-static void * keep_004257b0 = (0 ? (SHA1_Round3(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
-static void * keep_004257f0 = (0 ? (SHA1_Round4(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
-static void * keep_00425830 = (0 ? (Unreferenced_00425830(*(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
+static void * keep_00425730 = (0 ? (SHA1Round1(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00425770 = (0 ? (SHA1Round2(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_004257b0 = (0 ? (SHA1Round3(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_004257f0 = (0 ? (SHA1Round4(*(uint32_t *)0, *(uint32_t * *)0, *(uint32_t *)0, *(uint32_t *)0, *(uint32_t * *)0, *(uint32_t * *)0), (void *)0) : (void *)0);
+static void * keep_00425830 = (0 ? (LoadBigEndian32(*(uint32_t * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_SHA1Init. Oracle ".Initialize__4Sha1Fv" @100a2e60. Basis: both take only 'this'; both write count[0]=count[1]=0 then the five SHA-1 IV words 0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0 at +8..+0x18 (the PPC builds the same five constants with lis/addi pairs). SHA-1 confirmed by constant, not by name.
-void __fastcall Sha1_Initialize(D2Sha1ContextStrc * pCtx) {
+void __fastcall Sha1Init(D2Sha1ContextStrc * pCtx) {
     pCtx->qwBitCount = 0;
     pCtx->aState[0] = 0x67452301;
     pCtx->aState[1] = 0xefcdab89;
@@ -152,8 +152,8 @@ void __fastcall Sha1_Initialize(D2Sha1ContextStrc * pCtx) {
 
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SBIG_SHA1Update. Oracle ".Append__4Sha1FPCvUl" @100a2c10 = Append(const void*, unsigned long). Basis: this+2 args in both; sole callee is Sha1_Pump / Sha1::Pump in both; both update a 64-bit bit counter by (len<<3) with carry before buffering.
-void __fastcall Sha1_Append(D2Sha1ContextStrc * pCtx, int, uint8_t * pData, uint32_t nLen) {
+// Was SBIG_SHA1Update. Oracle ".Append__4Sha1FPCvUl" @100a2c10 = Append(const void*, unsigned long). Basis: this+2 args in both; sole callee is Sha1Pump / Sha1::Pump in both; both update a 64-bit bit counter by (len<<3) with carry before buffering.
+void __fastcall Sha1Append(D2Sha1ContextStrc * pCtx, int, uint8_t * pData, uint32_t nLen) {
     uint32_t nBufIndex = (uint32_t)pCtx->qwBitCount >> 3 & 0x3f;
     pCtx->qwBitCount += (uint64_t)nLen << 3;
     if (nBufIndex) {
@@ -164,7 +164,7 @@ void __fastcall Sha1_Append(D2Sha1ContextStrc * pCtx, int, uint8_t * pData, uint
           pCtx->aBuffer[nBufIndex] = pData[nBufIndex];
         }
 
-        Sha1_Pump(pCtx->aState, pCtx->aBuffer);
+        Sha1Pump(pCtx->aState, pCtx->aBuffer);
         nLen -= sizeof(pCtx->aBuffer);
         pData += sizeof(pCtx->aBuffer);
         nBufIndex = 0;
@@ -172,7 +172,7 @@ void __fastcall Sha1_Append(D2Sha1ContextStrc * pCtx, int, uint8_t * pData, uint
     }
 
     while (nLen >= sizeof(pCtx->aBuffer)) {
-      Sha1_Pump(pCtx->aState, pData);
+      Sha1Pump(pCtx->aState, pData);
       nLen -= sizeof(pCtx->aBuffer);
       pData += sizeof(pCtx->aBuffer);
     }
@@ -182,16 +182,16 @@ void __fastcall Sha1_Append(D2Sha1ContextStrc * pCtx, int, uint8_t * pData, uint
     }
 }
 
-// Stores a 64-bit value big-endian into pbOut[0..7], low byte last, shifting the value right a byte per store. The 64-bit bit-length encoder that Sha1_Finalize / Sha1::Finalize emit inline; zero callers (MSVC out-of-line COMDAT copy).
+// Stores a 64-bit value big-endian into pbOut[0..7], low byte last, shifting the value right a byte per store. The 64-bit bit-length encoder that Sha1Finalize / Sha1::Finalize emit inline; zero callers (MSVC out-of-line COMDAT copy).
 // Descriptive name; corroborated by the Mac PPC 1.10b Storm rlwimi/stb chain at 100a2b00.
-void __fastcall SSIG_StoreBigEndian64(uint8_t * pbOut, int, uint64_t qwValue) {
+void __fastcall StoreBigEndian64(uint8_t * pbOut, int, uint64_t qwValue) {
     for (int i = 7; i >= 0; i--) {
       pbOut[i] = (uint8_t)qwValue;
       qwValue >>= 8;
     }
 }
 
-void __fastcall Unreferenced_00425ee0(int nValue, uint8_t * pBytes) {
+void __fastcall StoreBigEndian32(int nValue, uint8_t * pBytes) {
     for (int i = 3; i >= 0; i--) {
       pBytes[i] = (uint8_t)nValue;
       nValue = (uint32_t)nValue >> 8;
@@ -200,8 +200,8 @@ void __fastcall Unreferenced_00425ee0(int nValue, uint8_t * pBytes) {
 
 // Storm SBig SHA-1 implementation - init, update, and finalize functions
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SBIG_SHA1Final. Oracle ".Finalize__4Sha1FPUc" @100a2ae0 = Finalize(unsigned char*). Basis: this+1 arg in both; sole callee is Sha1_Append / Sha1::Append in both; both emit the 8-byte big-endian bit length and then the 5 state words.
-void __fastcall Sha1_Finalize(D2Sha1ContextStrc * pCtx, int, uint8_t * pDigest) {
+// Was SBIG_SHA1Final. Oracle ".Finalize__4Sha1FPUc" @100a2ae0 = Finalize(unsigned char*). Basis: this+1 arg in both; sole callee is Sha1Append / Sha1::Append in both; both emit the 8-byte big-endian bit length and then the 5 state words.
+void __fastcall Sha1Finalize(D2Sha1ContextStrc * pCtx, int, uint8_t * pDigest) {
     // Static local variables (originally global data)
     static uint8_t gaSha1PaddingBlock[64] = {
     0x80,
@@ -268,7 +268,7 @@ void __fastcall Sha1_Finalize(D2Sha1ContextStrc * pCtx, int, uint8_t * pDigest) 
     0x0,
     0x0,
     0x0
-}; D2_STATIC_GUARD(gaSha1PaddingBlock, "Storm::Source::SSignature::Sha1_Finalize::gaSha1PaddingBlock");
+}; D2_STATIC_GUARD(gaSha1PaddingBlock, "Storm::Source::SSignature::Sha1Finalize::gaSha1PaddingBlock");
 
     uint8_t abyBitLength[8];
     uint64_t qwBitCount = pCtx->qwBitCount;
@@ -277,8 +277,8 @@ void __fastcall Sha1_Finalize(D2Sha1ContextStrc * pCtx, int, uint8_t * pDigest) 
       qwBitCount >>= 8;
     }
 
-    vc8_thiscall(Sha1_Append)(pCtx, gaSha1PaddingBlock, (0x37 - ((uint32_t)pCtx->qwBitCount >> 3) & 0x3f) + 1);
-    vc8_thiscall(Sha1_Append)(pCtx, abyBitLength, 8);
+    vc8_thiscall(Sha1Append)(pCtx, gaSha1PaddingBlock, (0x37 - ((uint32_t)pCtx->qwBitCount >> 3) & 0x3f) + 1);
+    vc8_thiscall(Sha1Append)(pCtx, abyBitLength, 8);
     for (int nWord = 0; nWord < 5; nWord++) {
       uint32_t dwStateWord = pCtx->aState[nWord];
       for (int nByte = 3; nByte >= 0; nByte--) {
@@ -290,7 +290,7 @@ void __fastcall Sha1_Finalize(D2Sha1ContextStrc * pCtx, int, uint8_t * pDigest) 
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_RSA_ModPowWrapper. DESCRIPTIVE, not an oracle name. Body = SBigPowMod(*p4, *p1, *p2, *p3) and nothing else - the middle of Crypt::RSA::Process, which the PPC emits inline. Zero callers: MSVC out-of-line COMDAT copy. Moved from SBig to SSignature.
-BigData * * __fastcall SSIGNATURE_RsaPowMod(BigData * * ppResult, int, BigData * * ppBase, BigData * * ppExponent, BigData * * ppModulus) {
+BigData * * __fastcall RsaPowMod(BigData * * ppResult, int, BigData * * ppBase, BigData * * ppExponent, BigData * * ppModulus) {
     SBig::SBigPowMod(*ppResult, *ppBase, *ppExponent, *ppModulus);
     return ppResult;
 }
@@ -298,7 +298,7 @@ BigData * * __fastcall SSIGNATURE_RsaPowMod(BigData * * ppResult, int, BigData *
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_ExportBytesWithPadding. DESCRIPTIVE, not an oracle name. Body = SBigToBinaryBuffer into the caller's buffer, then zero-fill the remainder to the requested length - the exact tail of Crypt::RSA::Process. Zero callers: MSVC out-of-line COMDAT copy. Moved from SBig to SSignature.
 // 1.14d mac: 000099a0
-void * __fastcall SSIGNATURE_RsaExportZeroPadded(BigData * * ppBig, int, uint8_t * pOutBuf, uint32_t nBufLen) {
+void * __fastcall RsaExportZeroPadded(BigData * * ppBig, int, uint8_t * pOutBuf, uint32_t nBufLen) {
     uint32_t nWritten;
     SBig::SBigToBinaryBuffer(*ppBig, pOutBuf, nBufLen, &nWritten);
     if (nWritten < nBufLen) {
@@ -309,23 +309,23 @@ void * __fastcall SSIGNATURE_RsaExportZeroPadded(BigData * * ppBig, int, uint8_t
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
-// Was SBIG_RSA_LoadComponent. DESCRIPTIVE, not an oracle name - no PPC counterpart exists. Body is a single SBigFromBinary(this[0], bytes, len), i.e. one half of CryptRSA_Prepare. Zero callers in the whole program: an MSVC out-of-line COMDAT copy of a helper that was inlined at every use. Moved out of SBig into SSignature because that is the translation unit it belongs to.
-void __fastcall SSIGNATURE_RsaLoadComponent(BigData * * ppBig, int, void * pBytes, uint32_t nByteCount) {
+// Was SBIG_RSA_LoadComponent. DESCRIPTIVE, not an oracle name - no PPC counterpart exists. Body is a single SBigFromBinary(this[0], bytes, len), i.e. one half of CryptRSAPrepare. Zero callers in the whole program: an MSVC out-of-line COMDAT copy of a helper that was inlined at every use. Moved out of SBig into SSignature because that is the translation unit it belongs to.
+void __fastcall RsaLoadComponent(BigData * * ppBig, int, void * pBytes, uint32_t nByteCount) {
     SBig::SBigFromBinary(*ppBig, pBytes, nByteCount);
 }
 
 // @oracle 2026-08-28 pass 5. Oracle: Mac PPC 1.10b Storm.
 // Was SBIG_RSA_LoadKeyPair. Oracle: ".Prepare__Q25Crypt3RSAFPCvUlPCvUl" @100a2a50 = Crypt::RSA::Prepare(const void*, unsigned long, const void*, unsigned long). Basis: PPC body is exactly two bl .SBigFromBinary calls on this[0] and this[4], and reads r3..r7 = this+4 args; this function is byte-for-byte the same shape with this+4 params. So the object is a pair of BigBuffer handles at +0 and +4.
-// ppKey[0] is the modulus and ppKey[1] the exponent: CryptRSA_Process calls SBigPowMod(out, in, ppKey[1], ppKey[0]). SSignatureGenerate passes one modulus with its private then its public exponent, so neither pair is 'public' or 'private' as a whole.
-void __fastcall CryptRSA_Prepare(BigData * * ppKey, int, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen) {
+// ppKey[0] is the modulus and ppKey[1] the exponent: CryptRSAProcess calls SBigPowMod(out, in, ppKey[1], ppKey[0]). SSignatureGenerate passes one modulus with its private then its public exponent, so neither pair is 'public' or 'private' as a whole.
+void __fastcall CryptRSAPrepare(BigData * * ppKey, int, void * pModulusBytes, uint32_t nModulusLen, void * pExponentBytes, uint32_t nExponentLen) {
     SBig::SBigFromBinary(*ppKey, pModulusBytes, nModulusLen);
     SBig::SBigFromBinary(ppKey[1], pExponentBytes, nExponentLen);
 }
 
-// Crypt::RSA::Process: one RSA operation in place on nDataLen bytes at pData. Loads the bytes into a BigData, computes SBigPowMod(out, in, ppKey[1] exponent, ppKey[0] modulus), writes the result back with SBigToBinaryBuffer and zero-fills any shorter tail; used for both signing (SSignatureGenerate) and verifying (SSignatureVerifyStream_Finish).
+// Crypt::RSA::Process: one RSA operation in place on nDataLen bytes at pData. Loads the bytes into a BigData, computes SBigPowMod(out, in, ppKey[1] exponent, ppKey[0] modulus), writes the result back with SBigToBinaryBuffer and zero-fills any shorter tail; used for both signing (SSignatureGenerate) and verifying (SSignatureVerifyStreamFinish).
 // Provenance: 1.14d asm 004260a0; PPC Storm 1.10b symbol Process__Q25Crypt3RSAFPUcUl with the same callee set.
 // 1.14d mac: 000098dc
-void __fastcall CryptRSA_Process(BigData * * ppKey, int, uint8_t * pData, uint32_t nDataLen) {
+void __fastcall CryptRSAProcess(BigData * * ppKey, int, uint8_t * pData, uint32_t nDataLen) {
     RsaKey* pKey = (RsaKey*)ppKey;
     SBigScoped tInput;
     tInput.FromBinary(pData, nDataLen);

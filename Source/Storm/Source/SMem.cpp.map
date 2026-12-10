@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SMem.cpp",
   "functions": [
     {
-      "name": "MISC_OperatorDeleteShim",
+      "name": "OperatorDeleteShim",
       "address": "004053f0",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "Storm::Source::SMem",
       "definedIn": "Storm/Source/SMem.inline.h",
       "calledFunctions": [
-        "MISC_OperatorDeleteShim",
+        "OperatorDeleteShim",
         "SMemFree"
       ],
       "dh": "89f80f78",
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "name": "SMEM_FatalError",
+      "name": "FatalError",
       "address": "00411620",
       "lines": [
         {
@@ -37,7 +37,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_FatalError",
+        "FatalError",
         "SErrDisplayError"
       ],
       "usedTypes": [
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "SMEM_BlockFromObject",
+      "name": "BlockFromObject",
       "address": "00411640",
       "lines": [
         {
@@ -83,7 +83,7 @@
       "namespace": "Storm::Source::SMem"
     },
     {
-      "name": "SMEM_GetHandleByCaller",
+      "name": "GetHandleByCaller",
       "address": "00411670",
       "lines": [
         {
@@ -93,7 +93,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_GetHandleByCaller",
+        "GetHandleByCaller",
         "SStrHash"
       ],
       "usedTypes": [
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004116e0",
+      "name": "GetPtrByBlockPtr",
       "address": "004116e0",
       "lines": [
         {
@@ -122,7 +122,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "Unreferenced_004116e0"
+        "GetPtrByBlockPtr"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc"
@@ -160,7 +160,7 @@
       ]
     },
     {
-      "name": "SMEM_LockHeapByBlockPtr",
+      "name": "LockHeapByBlockPtr",
       "address": "00411710",
       "lines": [
         {
@@ -170,7 +170,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_LockHeapByBlockPtr"
+        "LockHeapByBlockPtr"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "name": "SMEM_Warning",
+      "name": "Warning",
       "address": "004117a0",
       "lines": [
         {
@@ -234,7 +234,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_Warning",
+        "Warning",
         "SErrSetLastError",
         "SErrDisplayError"
       ],
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "name": "SMEM_UnlockHeap",
+      "name": "UnlockHeap",
       "address": "004117d0",
       "lines": [
         {
@@ -269,7 +269,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_UnlockHeap"
+        "UnlockHeap"
       ],
       "dh": "d5589b8b",
       "paramStorage": [
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "name": "SMEM_AllocateHeap",
+      "name": "AllocateHeap",
       "address": "004117f0",
       "lines": [
         {
@@ -290,8 +290,8 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_AllocateHeap",
-        "SMEM_FatalError",
+        "AllocateHeap",
+        "FatalError",
         "SStrLen",
         "SMemCopy"
       ],
@@ -333,7 +333,7 @@
       ]
     },
     {
-      "name": "SMEM_CheckValidBlock",
+      "name": "CheckValidBlock",
       "address": "00411910",
       "lines": [
         {
@@ -343,8 +343,8 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_CheckValidBlock",
-        "SMEM_Warning"
+        "CheckValidBlock",
+        "Warning"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -383,7 +383,7 @@
       "namespace": "Storm::Source::SMem"
     },
     {
-      "name": "SMemCalculateAllocationLayout",
+      "name": "SMemCalcAllocationLayout",
       "address": "004119b0",
       "lines": [
         {
@@ -393,7 +393,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMemCalculateAllocationLayout"
+        "SMemCalcAllocationLayout"
       ],
       "usedTypes": [
         "uint32_t"
@@ -423,7 +423,7 @@
       ]
     },
     {
-      "name": "SMEM_ComputePageSize",
+      "name": "ComputePageSize",
       "address": "00411a20",
       "lines": [
         {
@@ -433,7 +433,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_ComputePageSize"
+        "ComputePageSize"
       ],
       "usedTypes": [
         "_SYSTEM_INFO",
@@ -442,7 +442,7 @@
       "dh": "e93e4a9f"
     },
     {
-      "name": "SMEM_FillBlockHeaderAndSignatures",
+      "name": "FillBlockHeaderAndSignatures",
       "address": "00411a50",
       "lines": [
         {
@@ -452,7 +452,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_FillBlockHeaderAndSignatures"
+        "FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -485,7 +485,7 @@
       ]
     },
     {
-      "name": "SMEM_FreeHeap",
+      "name": "FreeHeap",
       "address": "00411a80",
       "lines": [
         {
@@ -495,7 +495,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_FreeHeap"
+        "FreeHeap"
       ],
       "dh": "46756a32",
       "paramStorage": [
@@ -506,7 +506,7 @@
       ]
     },
     {
-      "name": "SMEM_FreeHeapBlock",
+      "name": "FreeHeapBlock",
       "address": "00411aa0",
       "lines": [
         {
@@ -516,7 +516,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_FreeHeapBlock"
+        "FreeHeapBlock"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -574,7 +574,7 @@
       ]
     },
     {
-      "name": "SMEM_GrowCommitSize",
+      "name": "GrowCommitSize",
       "address": "00411bd0",
       "lines": [
         {
@@ -584,7 +584,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_GrowCommitSize"
+        "GrowCommitSize"
       ],
       "usedTypes": [
         "D2FogHeapDescStrc",
@@ -604,7 +604,7 @@
       ]
     },
     {
-      "name": "SMEM_SatisfyFreeRequest",
+      "name": "SatisfyFreeRequest",
       "address": "00411c20",
       "lines": [
         {
@@ -614,9 +614,9 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_SatisfyFreeRequest",
+        "SatisfyFreeRequest",
         "SMemFill",
-        "SMEM_FreeHeapBlock"
+        "FreeHeapBlock"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -725,7 +725,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00411da0",
+      "name": "EnsureInitialized",
       "address": "00411da0",
       "lines": [
         {
@@ -735,13 +735,13 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "Unreferenced_00411da0",
+        "EnsureInitialized",
         "SMemInitialize"
       ],
       "dh": "33627e1c"
     },
     {
-      "name": "SMEM_CombineFreeBlocks",
+      "name": "CombineFreeBlocks",
       "address": "00411dc0",
       "lines": [
         {
@@ -751,7 +751,7 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_CombineFreeBlocks"
+        "CombineFreeBlocks"
       ],
       "usedTypes": [
         "D2FogHeapDescStrc",
@@ -768,7 +768,7 @@
       ]
     },
     {
-      "name": "SMEM_DestroyHeap",
+      "name": "DestroyHeap",
       "address": "00411f00",
       "lines": [
         {
@@ -778,11 +778,11 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_DestroyHeap",
-        "SMEM_Warning",
-        "SMEM_FreeHeapBlock",
+        "DestroyHeap",
+        "Warning",
+        "FreeHeapBlock",
         "__security_check_cookie",
-        "SMEM_FreeHeap"
+        "FreeHeap"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -799,7 +799,7 @@
       ]
     },
     {
-      "name": "SMEM_FreeEmptyHeaps",
+      "name": "FreeEmptyHeaps",
       "address": "00412000",
       "lines": [
         {
@@ -809,8 +809,8 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_FreeEmptyHeaps",
-        "SMEM_FreeHeap"
+        "FreeEmptyHeaps",
+        "FreeHeap"
       ],
       "usedTypes": [
         "CRITICAL_SECTION"
@@ -829,11 +829,11 @@
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
         "SMemReallocInPlace",
-        "SMemCalculateAllocationLayout",
-        "SMEM_GrowCommitSize",
+        "SMemCalcAllocationLayout",
+        "GrowCommitSize",
         "SMemCoalesceFreeBlocks",
-        "SMEM_CombineFreeBlocks",
-        "SMEM_FillBlockHeaderAndSignatures"
+        "CombineFreeBlocks",
+        "FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -874,9 +874,9 @@
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
         "SMemShrinkBlock",
-        "SMemCalculateAllocationLayout",
+        "SMemCalcAllocationLayout",
         "SMemCoalesceFreeBlocks",
-        "SMEM_FillBlockHeaderAndSignatures"
+        "FillBlockHeaderAndSignatures"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -918,8 +918,8 @@
       "calledFunctions": [
         "SMemDestroy",
         "SErrReportResourceLeak",
-        "SMEM_FreeHeap",
-        "SMEM_DestroyHeap"
+        "FreeHeap",
+        "DestroyHeap"
       ],
       "usedTypes": [
         "CRITICAL_SECTION"
@@ -939,10 +939,10 @@
       "calledFunctions": [
         "SMemFindNextBlock",
         "SMemInitialize",
-        "SMEM_Warning",
+        "Warning",
         "SErrSetLastError",
         "SMemZero",
-        "SMEM_CheckValidBlock",
+        "CheckValidBlock",
         "SMemGetBlockDataAndSize"
       ],
       "usedTypes": [
@@ -987,7 +987,7 @@
       "calledFunctions": [
         "SMemFindNextHeap",
         "SMemInitialize",
-        "SMEM_Warning",
+        "Warning",
         "SErrSetLastError",
         "SMemZero",
         "SStrCopy"
@@ -1027,9 +1027,9 @@
       "calledFunctions": [
         "SMemFree",
         "SMemInitialize",
-        "SMEM_Warning",
-        "SMEM_CheckValidBlock",
-        "SMEM_SatisfyFreeRequest"
+        "Warning",
+        "CheckValidBlock",
+        "SatisfyFreeRequest"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -1069,8 +1069,8 @@
       "calledFunctions": [
         "SMemGetHeapByCaller",
         "SMemInitialize",
-        "SMEM_Warning",
-        "SMEM_GetHandleByCaller"
+        "Warning",
+        "GetHandleByCaller"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1100,8 +1100,8 @@
       "calledFunctions": [
         "SMemGetHeapByPtr",
         "SMemInitialize",
-        "SMEM_Warning",
-        "SMEM_CheckValidBlock"
+        "Warning",
+        "CheckValidBlock"
       ],
       "usedTypes": [
         "uint32_t",
@@ -1128,8 +1128,8 @@
       "calledFunctions": [
         "SMemGetSize",
         "SMemInitialize",
-        "SMEM_Warning",
-        "SMEM_CheckValidBlock",
+        "Warning",
+        "CheckValidBlock",
         "SMemGetBlockDataAndSize"
       ],
       "usedTypes": [
@@ -1166,8 +1166,8 @@
       "calledFunctions": [
         "SMemHeapCreate",
         "SMemInitialize",
-        "SMEM_Warning",
-        "SMEM_AllocateHeap"
+        "Warning",
+        "AllocateHeap"
       ],
       "usedTypes": [
         "D2FogHeapDescStrc",
@@ -1203,8 +1203,8 @@
       "calledFunctions": [
         "SMemHeapDestroy",
         "SMemInitialize",
-        "SMEM_Warning",
-        "SMEM_DestroyHeap"
+        "Warning",
+        "DestroyHeap"
       ],
       "usedTypes": [
         "int32_t",
@@ -1232,10 +1232,10 @@
       "calledFunctions": [
         "SMemHeapFree",
         "SMemInitialize",
-        "SMEM_Warning",
-        "SMEM_CheckValidBlock",
-        "SMEM_LockHeapByBlockPtr",
-        "SMEM_SatisfyFreeRequest"
+        "Warning",
+        "CheckValidBlock",
+        "LockHeapByBlockPtr",
+        "SatisfyFreeRequest"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -1271,8 +1271,8 @@
       "calledFunctions": [
         "SMemHeapSize",
         "SMemInitialize",
-        "SMEM_Warning",
-        "SMEM_CheckValidBlock",
+        "Warning",
+        "CheckValidBlock",
         "SMemGetBlockDataAndSize"
       ],
       "usedTypes": [
@@ -1296,7 +1296,7 @@
       ]
     },
     {
-      "name": "SMEM_AllocateHeapBlock",
+      "name": "AllocateHeapBlock",
       "address": "00412ba0",
       "lines": [
         {
@@ -1306,15 +1306,15 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_AllocateHeapBlock",
-        "SMemCalculateAllocationLayout",
-        "SMEM_CombineFreeBlocks",
-        "SMEM_AllocateHeap",
-        "SMEM_GrowCommitSize",
+        "AllocateHeapBlock",
+        "SMemCalcAllocationLayout",
+        "CombineFreeBlocks",
+        "AllocateHeap",
+        "GrowCommitSize",
         "SMemCoalesceFreeBlocks",
-        "SMEM_FillBlockHeaderAndSignatures",
-        "SMEM_ComputePageSize",
-        "SMEM_FreeHeapBlock"
+        "FillBlockHeaderAndSignatures",
+        "ComputePageSize",
+        "FreeHeapBlock"
       ],
       "usedTypes": [
         "D2FogHeapBlockHdrStrc",
@@ -1343,7 +1343,7 @@
       ]
     },
     {
-      "name": "SMEM_SatisfyAllocRequest",
+      "name": "SatisfyAllocRequest",
       "address": "00412e40",
       "lines": [
         {
@@ -1353,9 +1353,9 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_SatisfyAllocRequest",
-        "SMEM_FatalError",
-        "SMEM_AllocateHeapBlock",
+        "SatisfyAllocRequest",
+        "FatalError",
+        "AllocateHeapBlock",
         "SMemFill",
         "SMemZero",
         "SMemHeapAlloc"
@@ -1386,7 +1386,7 @@
       ]
     },
     {
-      "name": "SMEM_SatisfyReAllocRequest",
+      "name": "SatisfyReAllocRequest",
       "address": "00412f30",
       "lines": [
         {
@@ -1396,13 +1396,13 @@
       ],
       "namespace": "Storm::Source::SMem",
       "calledFunctions": [
-        "SMEM_SatisfyReAllocRequest",
+        "SatisfyReAllocRequest",
         "SMemGetBlockDataAndSize",
         "SMemShrinkBlock",
         "SMemReallocInPlace",
-        "SMEM_SatisfyAllocRequest",
+        "SatisfyAllocRequest",
         "SMemCopy",
-        "SMEM_SatisfyFreeRequest",
+        "SatisfyFreeRequest",
         "SMemZero",
         "SMemFill"
       ],
@@ -1453,11 +1453,11 @@
       "calledFunctions": [
         "SMemAlloc",
         "SMemInitialize",
-        "SMEM_FatalError",
-        "SMEM_GetHandleByCaller",
-        "SMEM_AllocateHeap",
-        "SMEM_SatisfyAllocRequest",
-        "SMEM_FreeEmptyHeaps"
+        "FatalError",
+        "GetHandleByCaller",
+        "AllocateHeap",
+        "SatisfyAllocRequest",
+        "FreeEmptyHeaps"
       ],
       "usedTypes": [
         "D2FogHeapDescStrc",
@@ -1496,7 +1496,7 @@
       "calledFunctions": [
         "SMemDumpState",
         "SMemInitialize",
-        "SMEM_Warning",
+        "Warning",
         "__security_check_cookie",
         "SErrSetLastError",
         "SMemFindNextHeap"
@@ -1531,9 +1531,9 @@
       "calledFunctions": [
         "SMemHeapAlloc",
         "SMemInitialize",
-        "SMEM_FatalError",
-        "SMEM_SatisfyAllocRequest",
-        "SMEM_FreeEmptyHeaps"
+        "FatalError",
+        "SatisfyAllocRequest",
+        "FreeEmptyHeaps"
       ],
       "usedTypes": [
         "D2FogHeapDescStrc",
@@ -1568,11 +1568,11 @@
       "calledFunctions": [
         "SMemHeapReAlloc",
         "SMemInitialize",
-        "SMEM_FatalError",
-        "SMEM_CheckValidBlock",
-        "SMEM_LockHeapByBlockPtr",
-        "SMEM_SatisfyReAllocRequest",
-        "SMEM_UnlockHeap",
+        "FatalError",
+        "CheckValidBlock",
+        "LockHeapByBlockPtr",
+        "SatisfyReAllocRequest",
+        "UnlockHeap",
         "SMemHeapAlloc"
       ],
       "usedTypes": [
@@ -1613,10 +1613,10 @@
       "calledFunctions": [
         "SMemReAlloc",
         "SMemInitialize",
-        "SMEM_FatalError",
-        "SMEM_CheckValidBlock",
-        "SMEM_LockHeapByBlockPtr",
-        "SMEM_SatisfyReAllocRequest",
+        "FatalError",
+        "CheckValidBlock",
+        "LockHeapByBlockPtr",
+        "SatisfyReAllocRequest",
         "SMemAlloc"
       ],
       "usedTypes": [

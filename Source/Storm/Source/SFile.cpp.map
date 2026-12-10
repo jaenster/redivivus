@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SFile.cpp",
   "functions": [
     {
-      "name": "SFILE_SetStreamBuffer4",
+      "name": "SetStreamBuffer4",
       "address": "00415140",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_SetStreamBuffer4"
+        "SetStreamBuffer4"
       ],
       "usedTypes": [
         "uint32_t"
@@ -44,7 +44,7 @@
       ]
     },
     {
-      "name": "SFILE_CopyStreamBuffer4",
+      "name": "CopyStreamBuffer4",
       "address": "00415160",
       "lines": [
         {
@@ -54,7 +54,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CopyStreamBuffer4"
+        "CopyStreamBuffer4"
       ],
       "usedTypes": [
         "uint32_t"
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00415190",
+      "name": "Unknown1",
       "address": "00415190",
       "lines": [
         {
@@ -82,7 +82,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00415190"
+        "Unknown1"
       ],
       "dh": "7b325499",
       "paramStorage": [
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004151b0",
+      "name": "Unknown2",
       "address": "004151b0",
       "lines": [
         {
@@ -103,7 +103,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_004151b0"
+        "Unknown2"
       ],
       "dh": "14977e2a",
       "paramStorage": [
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "name": "SFILE_DecompressLzw_BufferRead",
+      "name": "DecompressLzw_BufferRead",
       "address": "004151d0",
       "lines": [
         {
@@ -124,7 +124,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_DecompressLzw_BufferRead",
+        "DecompressLzw_BufferRead",
         "SMemCopy"
       ],
       "usedTypes": [
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "SFILE_DecompressLzw_BufferWrite",
+      "name": "DecompressLzw_BufferWrite",
       "address": "00415210",
       "lines": [
         {
@@ -158,7 +158,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_DecompressLzw_BufferWrite",
+        "DecompressLzw_BufferWrite",
         "SMemCopy"
       ],
       "usedTypes": [
@@ -182,7 +182,7 @@
       ]
     },
     {
-      "name": "SFILE_DecompressLzw",
+      "name": "DecompressLzw",
       "address": "00415240",
       "lines": [
         {
@@ -192,7 +192,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_DecompressLzw",
+        "DecompressLzw",
         "SMemAlloc",
         "explode"
       ],
@@ -218,7 +218,7 @@
       ]
     },
     {
-      "name": "SFILE_Decrypt",
+      "name": "Decrypt",
       "address": "004152d0",
       "lines": [
         {
@@ -228,7 +228,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_Decrypt"
+        "Decrypt"
       ],
       "usedTypes": [
         "uint32_t"
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "SFILE_Hash",
+      "name": "Hash",
       "address": "00415330",
       "lines": [
         {
@@ -260,7 +260,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_Hash",
+        "Hash",
         "toupper"
       ],
       "usedTypes": [
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "name": "SFILE_InitializeHashSource",
+      "name": "InitializeHashSource",
       "address": "00415390",
       "lines": [
         {
@@ -290,7 +290,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_InitializeHashSource",
+        "InitializeHashSource",
         "SMemAlloc"
       ],
       "usedTypes": [
@@ -305,7 +305,7 @@
       ]
     },
     {
-      "name": "SFILE_ReadFileChecked",
+      "name": "ReadFileChecked",
       "address": "004154b0",
       "lines": [
         {
@@ -315,7 +315,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_ReadFileChecked",
+        "ReadFileChecked",
         "SErrSetLastError",
         "SErrDisplayError"
       ],
@@ -357,7 +357,7 @@
       ]
     },
     {
-      "name": "SFILE_SyncReadFile",
+      "name": "SyncReadFile",
       "address": "00415560",
       "lines": [
         {
@@ -367,8 +367,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_SyncReadFile",
-        "SFILE_ReadFileChecked"
+        "SyncReadFile",
+        "ReadFileChecked"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -400,7 +400,7 @@
       ]
     },
     {
-      "name": "SFILE_GetBlockTableEntry",
+      "name": "GetBlockTableEntry",
       "address": "004155b0",
       "lines": [
         {
@@ -410,7 +410,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetBlockTableEntry"
+        "GetBlockTableEntry"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -430,7 +430,7 @@
       ]
     },
     {
-      "name": "SFILE_SearchHashTable",
+      "name": "SearchHashTable",
       "address": "004155d0",
       "lines": [
         {
@@ -440,8 +440,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_SearchHashTable",
-        "SFILE_Hash"
+        "SearchHashTable",
+        "Hash"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -471,7 +471,7 @@
       ]
     },
     {
-      "name": "SFILE_ShiftSectorTable",
+      "name": "ShiftSectorTable",
       "address": "004156a0",
       "lines": [
         {
@@ -481,7 +481,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_ShiftSectorTable",
+        "ShiftSectorTable",
         "memmove"
       ],
       "usedTypes": [
@@ -502,7 +502,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00415730",
+      "name": "AddRefArchiveRecord",
       "address": "00415730",
       "lines": [
         {
@@ -512,7 +512,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00415730"
+        "AddRefArchiveRecord"
       ],
       "dh": "711bc836",
       "paramStorage": [
@@ -545,7 +545,7 @@
       "namespace": "Storm::Source::SFile"
     },
     {
-      "name": "SFILE_GetStreamPosition",
+      "name": "GetStreamPosition",
       "address": "00415760",
       "lines": [
         {
@@ -555,7 +555,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetStreamPosition"
+        "GetStreamPosition"
       ],
       "usedTypes": [
         "D2StormAudioStreamRec",
@@ -571,7 +571,7 @@
       ]
     },
     {
-      "name": "SFILE_HandleAsyncReadError",
+      "name": "HandleAsyncReadError",
       "address": "004157c0",
       "lines": [
         {
@@ -581,7 +581,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_HandleAsyncReadError",
+        "HandleAsyncReadError",
         "SMemCopy",
         "SMemFill"
       ],
@@ -600,7 +600,7 @@
       ]
     },
     {
-      "name": "SFILE_BuildDefaultBasePath",
+      "name": "BuildDefaultBasePath",
       "address": "004158e0",
       "lines": [
         {
@@ -610,14 +610,14 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_BuildDefaultBasePath",
+        "BuildDefaultBasePath",
         "SStrChrR",
         "SStrPack"
       ],
       "dh": "c60db5df"
     },
     {
-      "name": "SFILE_CheckArchiveHandle",
+      "name": "CheckArchiveHandle",
       "address": "00415930",
       "lines": [
         {
@@ -627,7 +627,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CheckArchiveHandle"
+        "CheckArchiveHandle"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -646,7 +646,7 @@
       ]
     },
     {
-      "name": "SFILE_CheckFileExists",
+      "name": "CheckFileExists",
       "address": "00415940",
       "lines": [
         {
@@ -656,7 +656,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CheckFileExists"
+        "CheckFileExists"
       ],
       "usedTypes": [
         "uint32_t"
@@ -670,7 +670,7 @@
       ]
     },
     {
-      "name": "SFILE_CheckFileHandle",
+      "name": "CheckFileHandle",
       "address": "00415950",
       "lines": [
         {
@@ -680,7 +680,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CheckFileHandle"
+        "CheckFileHandle"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -699,7 +699,7 @@
       ]
     },
     {
-      "name": "SFILE_CheckForCdRom",
+      "name": "CheckForCdRom",
       "address": "00415960",
       "lines": [
         {
@@ -709,7 +709,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CheckForCdRom",
+        "CheckForCdRom",
         "SStrCopy",
         "SMemZero",
         "__security_check_cookie"
@@ -728,7 +728,7 @@
       ]
     },
     {
-      "name": "SFILE_ConvertRelativePathName",
+      "name": "ConvertRelativePathName",
       "address": "00415a80",
       "lines": [
         {
@@ -738,8 +738,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_ConvertRelativePathName",
-        "SFILE_BuildDefaultBasePath",
+        "ConvertRelativePathName",
+        "BuildDefaultBasePath",
         "SStrChrR",
         "_fullpath",
         "__security_check_cookie"
@@ -765,7 +765,7 @@
       ]
     },
     {
-      "name": "SFILE_CheckFileExistsOnDisk",
+      "name": "CheckFileExistsOnDisk",
       "address": "00415b00",
       "lines": [
         {
@@ -775,9 +775,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CheckFileExistsOnDisk",
-        "SFILE_ConvertRelativePathName",
-        "SFILE_CheckFileExists",
+        "CheckFileExistsOnDisk",
+        "ConvertRelativePathName",
+        "CheckFileExists",
         "strstr",
         "SStrCopy"
       ],
@@ -802,7 +802,7 @@
       ]
     },
     {
-      "name": "SFILE_Initialize",
+      "name": "Initialize",
       "address": "00415b90",
       "lines": [
         {
@@ -812,8 +812,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_Initialize",
-        "SFILE_InitializeHashSource"
+        "Initialize",
+        "InitializeHashSource"
       ],
       "dh": "1662a9a0"
     },
@@ -829,13 +829,13 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileAuthenticateArchiveEx",
-        "SFILE_CheckArchiveHandle",
-        "SSignatureVerifyStream_Begin",
+        "CheckArchiveHandle",
+        "SSignatureVerifyStreamBegin",
         "SMemAlloc",
-        "SSignatureVerifyStream_GetSignatureLength",
-        "SSignatureVerifyStream_ProvideData",
+        "SSignatureVerifyStreamGetSignatureLength",
+        "SSignatureVerifyStreamProvideData",
         "SMemFree",
-        "SSignatureVerifyStream_Finish"
+        "SSignatureVerifyStreamFinish"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -953,7 +953,7 @@
       ]
     },
     {
-      "name": "SFILE_SetArchivePriority",
+      "name": "SetArchivePriority",
       "address": "00415f10",
       "lines": [
         {
@@ -963,8 +963,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_SetArchivePriority",
-        "SFILE_CheckArchiveHandle"
+        "SetArchivePriority",
+        "CheckArchiveHandle"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -1041,7 +1041,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileGetArchiveInfo",
-        "SFILE_CheckArchiveHandle"
+        "CheckArchiveHandle"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -1077,7 +1077,7 @@
         "SStrCopy",
         "SFileGetArchiveName",
         "SErrSetLastError",
-        "SFILE_CheckArchiveHandle"
+        "CheckArchiveHandle"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -1112,7 +1112,7 @@
       "calledFunctions": [
         "SFileSetBasePath",
         "SFileGetBasePath",
-        "SFILE_BuildDefaultBasePath",
+        "BuildDefaultBasePath",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -1131,7 +1131,7 @@
       ]
     },
     {
-      "name": "SFILE_GetFileTime",
+      "name": "SFileGetFileTime",
       "address": "004160f0",
       "lines": [
         {
@@ -1141,9 +1141,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetFileTime",
+        "SFileGetFileTime",
         "SErrSetLastError",
-        "SFILE_CheckFileHandle"
+        "CheckFileHandle"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -1173,7 +1173,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileGetFileCrc",
-        "SFILE_CheckFileHandle"
+        "CheckFileHandle"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -1199,7 +1199,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileGetFileMD5",
-        "SFILE_CheckFileHandle"
+        "CheckFileHandle"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -1228,10 +1228,10 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CopyFileRecordNameOrAlias",
+        "CopyFileRecordNameOrAlias",
         "SFileGetFileName",
         "SErrSetLastError",
-        "SFILE_CheckFileHandle",
+        "CheckFileHandle",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -1255,7 +1255,7 @@
       ]
     },
     {
-      "name": "SFILE_CopyFileRecordNameOrAlias",
+      "name": "CopyFileRecordNameOrAlias",
       "address": "004162a0",
       "lines": [
         {
@@ -1265,9 +1265,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CopyFileRecordNameOrAlias",
+        "CopyFileRecordNameOrAlias",
         "SErrSetLastError",
-        "SFILE_CheckFileHandle",
+        "CheckFileHandle",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -1302,7 +1302,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileGetFileCompressedSize",
-        "SFILE_CheckFileHandle"
+        "CheckFileHandle"
       ],
       "usedTypes": [
         "D2MPQFileStrc"
@@ -1331,7 +1331,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileGetFileSize",
-        "SFILE_CheckFileHandle"
+        "CheckFileHandle"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -1350,7 +1350,7 @@
       ]
     },
     {
-      "name": "SFILE_GetFileTimestamp",
+      "name": "GetFileTimestamp",
       "address": "00416400",
       "lines": [
         {
@@ -1360,9 +1360,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetFileTimestamp",
+        "GetFileTimestamp",
         "SErrSetLastError",
-        "SFILE_CheckFileHandle"
+        "CheckFileHandle"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -1469,7 +1469,7 @@
       "calledFunctions": [
         "SFileSetFilePointer",
         "SErrSetLastError",
-        "SFILE_CheckFileHandle"
+        "CheckFileHandle"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -1596,7 +1596,7 @@
       ]
     },
     {
-      "name": "SFILE_CompareFileTime1",
+      "name": "CompareFileTime1",
       "address": "00416770",
       "lines": [
         {
@@ -1606,7 +1606,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CompareFileTime1"
+        "CompareFileTime1"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1626,7 +1626,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004167a0",
+      "name": "TSLinkNext",
       "address": "004167a0",
       "lines": [
         {
@@ -1636,7 +1636,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_004167a0"
+        "TSLinkNext"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1650,7 +1650,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_004167b0",
+      "name": "LinkedListUnlinkSelf",
       "address": "004167b0",
       "lines": [
         {
@@ -1660,7 +1660,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_004167b0"
+        "LinkedListUnlinkSelf"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1674,7 +1674,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004167f0",
+      "name": "TSLinkNext2",
       "address": "004167f0",
       "lines": [
         {
@@ -1684,7 +1684,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_004167f0"
+        "TSLinkNext2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1698,7 +1698,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416800",
+      "name": "TSLinkRawNext",
       "address": "00416800",
       "lines": [
         {
@@ -1708,7 +1708,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416800"
+        "TSLinkRawNext"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1723,7 +1723,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416820",
+      "name": "TSLinkNext3",
       "address": "00416820",
       "lines": [
         {
@@ -1733,7 +1733,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416820"
+        "TSLinkNext3"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1747,7 +1747,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416830",
+      "name": "TSLinkNext4",
       "address": "00416830",
       "lines": [
         {
@@ -1757,7 +1757,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416830"
+        "TSLinkNext4"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1771,7 +1771,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416840",
+      "name": "TSLinkRawNext2",
       "address": "00416840",
       "lines": [
         {
@@ -1781,7 +1781,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416840"
+        "TSLinkRawNext2"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1796,7 +1796,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416850",
+      "name": "TSLinkNext5",
       "address": "00416850",
       "lines": [
         {
@@ -1806,7 +1806,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416850"
+        "TSLinkNext5"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1820,7 +1820,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416860",
+      "name": "Unknown3",
       "address": "00416860",
       "lines": [
         {
@@ -1830,7 +1830,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416860"
+        "Unknown3"
       ],
       "usedTypes": [
         "int32_t"
@@ -1844,7 +1844,7 @@
       ]
     },
     {
-      "name": "SFILE_CompareFileTime2",
+      "name": "CompareFileTime2",
       "address": "004168c0",
       "lines": [
         {
@@ -1854,7 +1854,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CompareFileTime2"
+        "CompareFileTime2"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1874,7 +1874,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_004168f0",
+      "name": "CloseAllOpenFiles1",
       "address": "004168f0",
       "lines": [
         {
@@ -1884,7 +1884,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_004168f0"
+        "CloseAllOpenFiles1"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -1899,7 +1899,7 @@
       ]
     },
     {
-      "name": "SFILE_CompareFileSize1",
+      "name": "CompareFileSize1",
       "address": "00416930",
       "lines": [
         {
@@ -1909,7 +1909,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CompareFileSize1"
+        "CompareFileSize1"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1929,7 +1929,7 @@
       ]
     },
     {
-      "name": "SFILE_CompareFileSize2",
+      "name": "CompareFileSize2",
       "address": "00416970",
       "lines": [
         {
@@ -1939,7 +1939,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CompareFileSize2"
+        "CompareFileSize2"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1959,7 +1959,7 @@
       ]
     },
     {
-      "name": "SFILE_CompareFileName",
+      "name": "CompareFileName",
       "address": "004169b0",
       "lines": [
         {
@@ -1969,7 +1969,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CompareFileName"
+        "CompareFileName"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1989,7 +1989,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004169f0",
+      "name": "TSListInitTerminator",
       "address": "004169f0",
       "lines": [
         {
@@ -1999,7 +1999,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_004169f0"
+        "TSListInitTerminator"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -2013,7 +2013,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416a00",
+      "name": "TSListInitTerminator2",
       "address": "00416a00",
       "lines": [
         {
@@ -2023,7 +2023,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416a00"
+        "TSListInitTerminator2"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -2037,7 +2037,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416a10",
+      "name": "TSListInitTerminator3",
       "address": "00416a10",
       "lines": [
         {
@@ -2047,7 +2047,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416a10"
+        "TSListInitTerminator3"
       ],
       "usedTypes": [
         "StormLinkedListStrc",
@@ -2062,7 +2062,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416a20",
+      "name": "TSListInitTerminator4",
       "address": "00416a20",
       "lines": [
         {
@@ -2072,7 +2072,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416a20"
+        "TSListInitTerminator4"
       ],
       "usedTypes": [
         "StormLinkedListStrc",
@@ -2087,7 +2087,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416a30",
+      "name": "TSListInitTerminator5",
       "address": "00416a30",
       "lines": [
         {
@@ -2097,7 +2097,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416a30"
+        "TSListInitTerminator5"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -2111,7 +2111,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416a90",
+      "name": "Unknown4",
       "address": "00416a90",
       "lines": [
         {
@@ -2121,7 +2121,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416a90"
+        "Unknown4"
       ],
       "dh": "afd74813",
       "paramStorage": [
@@ -2132,7 +2132,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00416ab0",
+      "name": "Unknown5",
       "address": "00416ab0",
       "lines": [
         {
@@ -2142,7 +2142,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00416ab0"
+        "Unknown5"
       ],
       "dh": "fca8225a",
       "paramStorage": [
@@ -2153,7 +2153,7 @@
       ]
     },
     {
-      "name": "SFILE_InternalReadAligned",
+      "name": "InternalReadAligned",
       "address": "00416ad0",
       "lines": [
         {
@@ -2163,11 +2163,11 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_InternalReadAligned",
-        "SFILE_ReadFileChecked",
-        "SFILE_Decrypt",
+        "InternalReadAligned",
+        "ReadFileChecked",
+        "Decrypt",
         "SMemAlloc",
-        "SFILE_DecompressLzw",
+        "DecompressLzw",
         "SCompDecompress",
         "SErrDisplayError",
         "SMemCopy",
@@ -2200,7 +2200,7 @@
       ]
     },
     {
-      "name": "SFILE_InternalReadAlignedSector",
+      "name": "InternalReadAlignedSector",
       "address": "00416fb0",
       "lines": [
         {
@@ -2210,8 +2210,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_InternalReadAlignedSector",
-        "SFILE_InternalReadAligned"
+        "InternalReadAlignedSector",
+        "InternalReadAligned"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -2231,7 +2231,7 @@
       ]
     },
     {
-      "name": "SFILE_InternalReadUnaligned",
+      "name": "InternalReadUnaligned",
       "address": "00417040",
       "lines": [
         {
@@ -2241,11 +2241,11 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_InternalReadUnaligned",
+        "InternalReadUnaligned",
         "CrcBuffer",
-        "SFILE_InternalReadAlignedSector",
+        "InternalReadAlignedSector",
         "SMemCopy",
-        "SFILE_InternalReadAligned"
+        "InternalReadAligned"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -2286,10 +2286,10 @@
       "calledFunctions": [
         "SFileAuthenticateArchive",
         "SFileAuthenticateArchiveEx",
-        "SFILE_CheckArchiveHandle",
-        "SFILE_SearchHashTable",
+        "CheckArchiveHandle",
+        "SearchHashTable",
         "SMemAlloc",
-        "SFILE_GetBlockTableEntry",
+        "GetBlockTableEntry",
         "StormGetInstance",
         "SMemFree",
         "SErrSetLastError"
@@ -2325,7 +2325,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417770",
+      "name": "TSLinkNext6",
       "address": "00417770",
       "lines": [
         {
@@ -2335,7 +2335,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00417770"
+        "TSLinkNext6"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2349,7 +2349,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417780",
+      "name": "TSLinkConstruct",
       "address": "00417780",
       "lines": [
         {
@@ -2359,7 +2359,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00417780"
+        "TSLinkConstruct"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2373,7 +2373,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417790",
+      "name": "TSLinkNext7",
       "address": "00417790",
       "lines": [
         {
@@ -2383,7 +2383,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00417790"
+        "TSLinkNext7"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2397,7 +2397,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004177a0",
+      "name": "Unknown6",
       "address": "004177a0",
       "lines": [
         {
@@ -2407,7 +2407,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_004177a0"
+        "Unknown6"
       ],
       "usedTypes": [
         "int32_t"
@@ -2421,7 +2421,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417850",
+      "name": "TSLinkConstruct2",
       "address": "00417850",
       "lines": [
         {
@@ -2431,7 +2431,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00417850"
+        "TSLinkConstruct2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2445,7 +2445,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00417860",
+      "name": "LinkedListUnlinkSelf2",
       "address": "00417860",
       "lines": [
         {
@@ -2455,7 +2455,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00417860"
+        "LinkedListUnlinkSelf2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2469,7 +2469,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004178a0",
+      "name": "TSLinkNext8",
       "address": "004178a0",
       "lines": [
         {
@@ -2479,7 +2479,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_004178a0"
+        "TSLinkNext8"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2493,7 +2493,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004178b0",
+      "name": "TSLinkConstruct3",
       "address": "004178b0",
       "lines": [
         {
@@ -2503,7 +2503,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_004178b0"
+        "TSLinkConstruct3"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2517,7 +2517,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_004178c0",
+      "name": "LinkedListUnlinkSelf3",
       "address": "004178c0",
       "lines": [
         {
@@ -2527,7 +2527,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_004178c0"
+        "LinkedListUnlinkSelf3"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2541,7 +2541,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_00417900",
+      "name": "CloseAllOpenFiles1B",
       "address": "00417900",
       "lines": [
         {
@@ -2551,7 +2551,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_00417900"
+        "CloseAllOpenFiles1B"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -2566,7 +2566,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417940",
+      "name": "TSLinkConstruct4",
       "address": "00417940",
       "lines": [
         {
@@ -2576,7 +2576,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00417940"
+        "TSLinkConstruct4"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2590,7 +2590,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00417950",
+      "name": "LinkedListUnlinkSelf4",
       "address": "00417950",
       "lines": [
         {
@@ -2600,7 +2600,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00417950"
+        "LinkedListUnlinkSelf4"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2614,7 +2614,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417990",
+      "name": "TSLinkConstruct5",
       "address": "00417990",
       "lines": [
         {
@@ -2624,7 +2624,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00417990"
+        "TSLinkConstruct5"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2638,7 +2638,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004179a0",
+      "name": "TSLinkNext9",
       "address": "004179a0",
       "lines": [
         {
@@ -2648,7 +2648,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_004179a0"
+        "TSLinkNext9"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2662,7 +2662,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_004179b0",
+      "name": "LinkedListUnlinkSelf5",
       "address": "004179b0",
       "lines": [
         {
@@ -2672,7 +2672,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_004179b0"
+        "LinkedListUnlinkSelf5"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -2686,7 +2686,7 @@
       ]
     },
     {
-      "name": "SFILE_AllocateFileRecord1",
+      "name": "AllocFileRecord1",
       "address": "00417a10",
       "lines": [
         {
@@ -2696,7 +2696,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_AllocateFileRecord1"
+        "AllocFileRecord1"
       ],
       "usedTypes": [
         "int32_t"
@@ -2714,7 +2714,7 @@
       ]
     },
     {
-      "name": "SFILE_FreeFileRecord1",
+      "name": "FreeFileRecord1",
       "address": "00417a50",
       "lines": [
         {
@@ -2724,7 +2724,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FreeFileRecord1"
+        "FreeFileRecord1"
       ],
       "usedTypes": [
         "int32_t"
@@ -2742,7 +2742,7 @@
       ]
     },
     {
-      "name": "TSList_FILEREC_LinkNode",
+      "name": "LinkNode",
       "address": "00417a70",
       "lines": [
         {
@@ -2753,7 +2753,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "LinkNode",
-        "TSList_FILEREC_LinkNode"
+        "LinkNode"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -2783,7 +2783,7 @@
       ]
     },
     {
-      "name": "SFILE_CompareFileRecord1",
+      "name": "CompareFileRecord1",
       "address": "00417b20",
       "lines": [
         {
@@ -2793,7 +2793,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CompareFileRecord1"
+        "CompareFileRecord1"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -2813,7 +2813,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417b40",
+      "name": "TSListConstruct",
       "address": "00417b40",
       "lines": [
         {
@@ -2823,7 +2823,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00417b40"
+        "TSListConstruct"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -2837,7 +2837,7 @@
       ]
     },
     {
-      "name": "SFILE_FreeFileRecord2",
+      "name": "FreeFileRecord2",
       "address": "00417b60",
       "lines": [
         {
@@ -2847,7 +2847,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FreeFileRecord2"
+        "FreeFileRecord2"
       ],
       "usedTypes": [
         "int32_t"
@@ -2865,7 +2865,7 @@
       ]
     },
     {
-      "name": "SFILE_InsertFileRecordIntoList2",
+      "name": "InsertFileRecordIntoList2",
       "address": "00417b80",
       "lines": [
         {
@@ -2875,7 +2875,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_InsertFileRecordIntoList2"
+        "InsertFileRecordIntoList2"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -2907,7 +2907,7 @@
       ]
     },
     {
-      "name": "SFILE_FreeFileRecord3",
+      "name": "FreeFileRecord3",
       "address": "00417c50",
       "lines": [
         {
@@ -2917,7 +2917,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FreeFileRecord3"
+        "FreeFileRecord3"
       ],
       "usedTypes": [
         "int32_t"
@@ -2935,7 +2935,7 @@
       ]
     },
     {
-      "name": "SFILE_InsertFileRecordIntoList3",
+      "name": "InsertFileRecordIntoList3",
       "address": "00417c70",
       "lines": [
         {
@@ -2945,7 +2945,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_InsertFileRecordIntoList3"
+        "InsertFileRecordIntoList3"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -2975,7 +2975,7 @@
       ]
     },
     {
-      "name": "SFILE_CompareFileRecord2",
+      "name": "CompareFileRecord2",
       "address": "00417d20",
       "lines": [
         {
@@ -2985,7 +2985,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CompareFileRecord2"
+        "CompareFileRecord2"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3005,7 +3005,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417d40",
+      "name": "TSListConstruct2",
       "address": "00417d40",
       "lines": [
         {
@@ -3015,7 +3015,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00417d40"
+        "TSListConstruct2"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -3029,7 +3029,7 @@
       ]
     },
     {
-      "name": "SFILE_FreeFileRecord4",
+      "name": "FreeFileRecord4",
       "address": "00417d60",
       "lines": [
         {
@@ -3039,7 +3039,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FreeFileRecord4"
+        "FreeFileRecord4"
       ],
       "usedTypes": [
         "int32_t"
@@ -3057,7 +3057,7 @@
       ]
     },
     {
-      "name": "SFILE_InsertFileRecordIntoList4",
+      "name": "InsertFileRecordIntoList4",
       "address": "00417d80",
       "lines": [
         {
@@ -3067,7 +3067,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_InsertFileRecordIntoList4"
+        "InsertFileRecordIntoList4"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3097,7 +3097,7 @@
       ]
     },
     {
-      "name": "SFILE_CompareFileRecord3",
+      "name": "CompareFileRecord3",
       "address": "00417e30",
       "lines": [
         {
@@ -3107,7 +3107,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CompareFileRecord3"
+        "CompareFileRecord3"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3127,7 +3127,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00417e50",
+      "name": "LinkedListUnlinkSelf6",
       "address": "00417e50",
       "lines": [
         {
@@ -3137,7 +3137,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00417e50"
+        "LinkedListUnlinkSelf6"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -3151,7 +3151,7 @@
       ]
     },
     {
-      "name": "TSList_UnlinkNode_00417e90",
+      "name": "TSListUnlinkNode",
       "address": "00417e90",
       "lines": [
         {
@@ -3161,7 +3161,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "TSList_UnlinkNode_00417e90"
+        "TSListUnlinkNode"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3193,7 +3193,7 @@
       "namespace": "Storm::Source::SFile"
     },
     {
-      "name": "SFILE_GetFileBlockEntry",
+      "name": "GetFileBlockEntry",
       "address": "00417f10",
       "lines": [
         {
@@ -3203,14 +3203,14 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_GetFileBlockEntry",
-        "SFILE_CheckArchiveHandle",
+        "GetFileBlockEntry",
+        "CheckArchiveHandle",
         "__security_check_cookie",
         "SStrCopy",
-        "SFILE_CheckFileExistsOnDisk",
+        "CheckFileExistsOnDisk",
         "SErrSetLastError",
-        "SFILE_SearchHashTable",
-        "SFILE_GetBlockTableEntry"
+        "SearchHashTable",
+        "GetBlockTableEntry"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -3260,9 +3260,9 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileDdaGetPos",
-        "SFILE_CheckFileHandle",
+        "CheckFileHandle",
         "SErrSetLastError",
-        "SFILE_GetStreamPosition"
+        "GetStreamPosition"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -3296,7 +3296,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileDdaGetVolume",
-        "SFILE_CheckFileHandle",
+        "CheckFileHandle",
         "SErrSetLastError"
       ],
       "usedTypes": [
@@ -3332,7 +3332,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileDdaSetVolume",
-        "SFILE_CheckFileHandle",
+        "CheckFileHandle",
         "SErrSetLastError"
       ],
       "usedTypes": [
@@ -3369,8 +3369,8 @@
       "calledFunctions": [
         "SFileFileExistsEx",
         "SErrSetLastError",
-        "SFILE_Initialize",
-        "SFILE_GetFileBlockEntry"
+        "Initialize",
+        "GetFileBlockEntry"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -3393,7 +3393,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_004183f0",
+      "name": "CloseAllOpenFiles1C",
       "address": "004183f0",
       "lines": [
         {
@@ -3403,7 +3403,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_004183f0"
+        "CloseAllOpenFiles1C"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -3418,7 +3418,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_00418430",
+      "name": "CloseAllOpenFiles1D",
       "address": "00418430",
       "lines": [
         {
@@ -3428,7 +3428,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_00418430"
+        "CloseAllOpenFiles1D"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -3443,7 +3443,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00418470",
+      "name": "TSListConstruct3",
       "address": "00418470",
       "lines": [
         {
@@ -3453,7 +3453,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418470"
+        "TSListConstruct3"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -3467,7 +3467,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00418490",
+      "name": "TSListIsEmpty",
       "address": "00418490",
       "lines": [
         {
@@ -3477,7 +3477,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418490"
+        "TSListIsEmpty"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -3491,7 +3491,7 @@
       ]
     },
     {
-      "name": "SFILE_InsertFileRecordIntoList5",
+      "name": "InsertFileRecordIntoList5",
       "address": "004184b0",
       "lines": [
         {
@@ -3501,7 +3501,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_InsertFileRecordIntoList5"
+        "InsertFileRecordIntoList5"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3531,7 +3531,7 @@
       ]
     },
     {
-      "name": "TSList_UnlinkNode_00418560",
+      "name": "TSListUnlinkNode2",
       "address": "00418560",
       "lines": [
         {
@@ -3541,7 +3541,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "TSList_UnlinkNode_00418560"
+        "TSListUnlinkNode2"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3562,7 +3562,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004185b0",
+      "name": "TSListIsEmpty2",
       "address": "004185b0",
       "lines": [
         {
@@ -3572,7 +3572,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_004185b0"
+        "TSListIsEmpty2"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -3586,7 +3586,7 @@
       ]
     },
     {
-      "name": "TSList_RawNext_004185d0",
+      "name": "TSListRawNext",
       "address": "004185d0",
       "lines": [
         {
@@ -3596,7 +3596,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "TSList_RawNext_004185d0"
+        "TSListRawNext"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3616,7 +3616,7 @@
       ]
     },
     {
-      "name": "TSList_UnlinkNode_004185f0",
+      "name": "TSListUnlinkNode3",
       "address": "004185f0",
       "lines": [
         {
@@ -3626,7 +3626,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "TSList_UnlinkNode_004185f0"
+        "TSListUnlinkNode3"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3658,7 +3658,7 @@
       "namespace": "Storm::Source::SFile"
     },
     {
-      "name": "TSList_UnlinkNode_00418660",
+      "name": "TSListUnlinkNode4",
       "address": "00418660",
       "lines": [
         {
@@ -3668,7 +3668,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "TSList_UnlinkNode_00418660"
+        "TSListUnlinkNode4"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3700,7 +3700,7 @@
       "namespace": "Storm::Source::SFile"
     },
     {
-      "name": "TSList_RawNext_004186d0",
+      "name": "TSListRawNext2",
       "address": "004186d0",
       "lines": [
         {
@@ -3710,7 +3710,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "TSList_RawNext_004186d0"
+        "TSListRawNext2"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3730,7 +3730,7 @@
       ]
     },
     {
-      "name": "TSList_RawNext_004186f0",
+      "name": "TSListRawNext3",
       "address": "004186f0",
       "lines": [
         {
@@ -3740,7 +3740,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "TSList_RawNext_004186f0"
+        "TSListRawNext3"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3760,7 +3760,7 @@
       ]
     },
     {
-      "name": "TSList_UnlinkNode_00418710",
+      "name": "TSListUnlinkNode5",
       "address": "00418710",
       "lines": [
         {
@@ -3770,7 +3770,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "TSList_UnlinkNode_00418710"
+        "TSListUnlinkNode5"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -3802,7 +3802,7 @@
       "namespace": "Storm::Source::SFile"
     },
     {
-      "name": "Unreferenced_00418770",
+      "name": "TSLinkConstruct7",
       "address": "00418770",
       "lines": [
         {
@@ -3812,7 +3812,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418770"
+        "TSLinkConstruct7"
       ],
       "usedTypes": [
         "uint32_t"
@@ -3826,7 +3826,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00418780",
+      "name": "LinkedListUnlinkSelf7",
       "address": "00418780",
       "lines": [
         {
@@ -3836,7 +3836,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00418780"
+        "LinkedListUnlinkSelf7"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -3850,7 +3850,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_004187c0",
+      "name": "CloseAllOpenFiles1E",
       "address": "004187c0",
       "lines": [
         {
@@ -3860,7 +3860,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_004187c0"
+        "CloseAllOpenFiles1E"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -3875,7 +3875,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_00418800",
+      "name": "CloseAllOpenFiles1F",
       "address": "00418800",
       "lines": [
         {
@@ -3885,7 +3885,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_00418800"
+        "CloseAllOpenFiles1F"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -3900,7 +3900,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_00418840",
+      "name": "CloseAllOpenFiles1G",
       "address": "00418840",
       "lines": [
         {
@@ -3910,7 +3910,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_00418840"
+        "CloseAllOpenFiles1G"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -3925,7 +3925,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_00418880",
+      "name": "CloseAllOpenFiles1H",
       "address": "00418880",
       "lines": [
         {
@@ -3935,7 +3935,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_00418880"
+        "CloseAllOpenFiles1H"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -3950,7 +3950,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_004188c0",
+      "name": "CloseAllOpenFiles1I",
       "address": "004188c0",
       "lines": [
         {
@@ -3960,7 +3960,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_004188c0"
+        "CloseAllOpenFiles1I"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -4080,7 +4080,7 @@
       "dh": "286b0e61"
     },
     {
-      "name": "Unreferenced_00418a40",
+      "name": "TSLinkConstruct8",
       "address": "00418a40",
       "lines": [
         {
@@ -4090,7 +4090,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418a40"
+        "TSLinkConstruct8"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -4104,7 +4104,7 @@
       ]
     },
     {
-      "name": "SFILE_FreeArchiveRecord",
+      "name": "FreeArchiveRecord",
       "address": "00418a50",
       "lines": [
         {
@@ -4114,7 +4114,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FreeArchiveRecord",
+        "FreeArchiveRecord",
         "SMemFree"
       ],
       "usedTypes": [
@@ -4130,7 +4130,7 @@
       ]
     },
     {
-      "name": "SFILE_FreeArchiveRecord1",
+      "name": "FreeArchiveRecord1",
       "address": "00418b20",
       "lines": [
         {
@@ -4140,8 +4140,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FreeArchiveRecord1",
-        "SFILE_FreeArchiveRecord",
+        "FreeArchiveRecord1",
+        "FreeArchiveRecord",
         "SMemFree"
       ],
       "usedTypes": [
@@ -4161,7 +4161,7 @@
       ]
     },
     {
-      "name": "SFILE_BuildDefaultOpenFlags",
+      "name": "BuildDefaultOpenFlags",
       "address": "00418b50",
       "lines": [
         {
@@ -4171,7 +4171,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_BuildDefaultOpenFlags"
+        "BuildDefaultOpenFlags"
       ],
       "usedTypes": [
         "uint32_t"
@@ -4179,7 +4179,7 @@
       "dh": "2ee75a10"
     },
     {
-      "name": "SFILE_CloseArchiveByName",
+      "name": "CloseArchiveByName",
       "address": "00418b80",
       "lines": [
         {
@@ -4189,8 +4189,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseArchiveByName",
-        "SFILE_BuildDefaultOpenFlags",
+        "CloseArchiveByName",
+        "BuildDefaultOpenFlags",
         "SFileFileExistsEx"
       ],
       "usedTypes": [
@@ -4205,7 +4205,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseAllOpenFiles1_Unref_00418ba0",
+      "name": "CloseAllOpenFiles1J",
       "address": "00418ba0",
       "lines": [
         {
@@ -4215,7 +4215,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseAllOpenFiles1_Unref_00418ba0"
+        "CloseAllOpenFiles1J"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -4280,7 +4280,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseStream1",
+      "name": "CloseStream1",
       "address": "00418c60",
       "lines": [
         {
@@ -4290,7 +4290,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseStream1",
+        "CloseStream1",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -4319,7 +4319,7 @@
       "namespace": "Storm::Source::SFile"
     },
     {
-      "name": "SFILE_CloseStream2",
+      "name": "CloseStream2",
       "address": "00418cc0",
       "lines": [
         {
@@ -4329,7 +4329,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseStream2",
+        "CloseStream2",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -4347,7 +4347,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseStream3",
+      "name": "CloseStream3",
       "address": "00418d00",
       "lines": [
         {
@@ -4357,7 +4357,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseStream3",
+        "CloseStream3",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -4375,7 +4375,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseStream4",
+      "name": "CloseStream4",
       "address": "00418d40",
       "lines": [
         {
@@ -4385,7 +4385,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseStream4",
+        "CloseStream4",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -4403,7 +4403,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00418d80",
+      "name": "TSListConstruct7",
       "address": "00418d80",
       "lines": [
         {
@@ -4413,7 +4413,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418d80"
+        "TSListConstruct7"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -4427,7 +4427,7 @@
       ]
     },
     {
-      "name": "SFILE_CloseStream5",
+      "name": "CloseStream5",
       "address": "00418da0",
       "lines": [
         {
@@ -4437,7 +4437,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CloseStream5",
+        "CloseStream5",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -4455,7 +4455,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00418de0",
+      "name": "TSLinkConstruct9",
       "address": "00418de0",
       "lines": [
         {
@@ -4465,7 +4465,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418de0"
+        "TSLinkConstruct9"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -4479,7 +4479,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00418df0",
+      "name": "TSLinkConstruct10",
       "address": "00418df0",
       "lines": [
         {
@@ -4489,7 +4489,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418df0"
+        "TSLinkConstruct10"
       ],
       "usedTypes": [
         "uint32_t"
@@ -4503,7 +4503,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00418e00",
+      "name": "TSLinkConstruct11",
       "address": "00418e00",
       "lines": [
         {
@@ -4513,7 +4513,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418e00"
+        "TSLinkConstruct11"
       ],
       "usedTypes": [
         "uint32_t"
@@ -4527,7 +4527,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00418e10",
+      "name": "LinkedListUnlinkSelf8",
       "address": "00418e10",
       "lines": [
         {
@@ -4537,7 +4537,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00418e10"
+        "LinkedListUnlinkSelf8"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -4551,7 +4551,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00418e50",
+      "name": "TSLinkConstruct12",
       "address": "00418e50",
       "lines": [
         {
@@ -4561,7 +4561,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418e50"
+        "TSLinkConstruct12"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -4575,7 +4575,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00418e60",
+      "name": "InitFileRecord",
       "address": "00418e60",
       "lines": [
         {
@@ -4585,7 +4585,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418e60"
+        "InitFileRecord"
       ],
       "usedTypes": [
         "D2MPQFileStrc"
@@ -4599,7 +4599,7 @@
       ]
     },
     {
-      "name": "SFILE_DestroyFileRecord",
+      "name": "DestroyFileRecord",
       "address": "00418e90",
       "lines": [
         {
@@ -4609,8 +4609,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_DestroyFileRecord",
-        "SFILE_FreeArchiveRecord",
+        "DestroyFileRecord",
+        "FreeArchiveRecord",
         "SMemFree"
       ],
       "usedTypes": [
@@ -4626,7 +4626,7 @@
       ]
     },
     {
-      "name": "SFILE_AllocFileRecord1",
+      "name": "AllocFileRecord1B",
       "address": "00418ec0",
       "lines": [
         {
@@ -4636,9 +4636,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_AllocFileRecord1",
+        "AllocFileRecord1B",
         "SMemAlloc",
-        "SFILE_InsertFileRecordIntoList5"
+        "InsertFileRecordIntoList5"
       ],
       "usedTypes": [
         "D2MPQFileStrc *",
@@ -4667,7 +4667,7 @@
       ]
     },
     {
-      "name": "SFILE_AllocFileRecord",
+      "name": "AllocFileRecord",
       "address": "00418f20",
       "lines": [
         {
@@ -4677,9 +4677,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_AllocFileRecord",
+        "AllocFileRecord",
         "SMemAlloc",
-        "SFILE_InsertFileRecordIntoList2"
+        "InsertFileRecordIntoList2"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -4708,7 +4708,7 @@
       ]
     },
     {
-      "name": "SFILE_AllocFileRecord2",
+      "name": "AllocFileRecord2",
       "address": "00418f90",
       "lines": [
         {
@@ -4718,9 +4718,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_AllocFileRecord2",
+        "AllocFileRecord2",
         "SMemAlloc",
-        "SFILE_InsertFileRecordIntoList3"
+        "InsertFileRecordIntoList3"
       ],
       "usedTypes": [
         "D2MPQFileStrc *",
@@ -4749,7 +4749,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00418ff0",
+      "name": "TSLinkConstruct13",
       "address": "00418ff0",
       "lines": [
         {
@@ -4759,7 +4759,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00418ff0"
+        "TSLinkConstruct13"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -4773,7 +4773,7 @@
       ]
     },
     {
-      "name": "SFILE_FreeArchiveRecord2",
+      "name": "FreeArchiveRecord2",
       "address": "00419000",
       "lines": [
         {
@@ -4783,7 +4783,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FreeArchiveRecord2",
+        "FreeArchiveRecord2",
         "SMemFree"
       ],
       "usedTypes": [
@@ -4804,7 +4804,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00419060",
+      "name": "TSLinkConstruct14",
       "address": "00419060",
       "lines": [
         {
@@ -4814,7 +4814,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_00419060"
+        "TSLinkConstruct14"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -4828,7 +4828,7 @@
       ]
     },
     {
-      "name": "SFILE_FreeFileRecord",
+      "name": "FreeFileRecord",
       "address": "00419070",
       "lines": [
         {
@@ -4838,9 +4838,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FreeFileRecord",
+        "FreeFileRecord",
         "SMemFree",
-        "SFILE_FreeArchiveRecord"
+        "FreeArchiveRecord"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -4855,7 +4855,7 @@
       ]
     },
     {
-      "name": "SFILE_FreeArchiveRecord3",
+      "name": "FreeArchiveRecord3",
       "address": "00419150",
       "lines": [
         {
@@ -4865,8 +4865,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FreeArchiveRecord3",
-        "SFILE_FreeFileRecord",
+        "FreeArchiveRecord3",
+        "FreeFileRecord",
         "SMemFree"
       ],
       "usedTypes": [
@@ -4886,7 +4886,7 @@
       ]
     },
     {
-      "name": "SFILE_EnumFilesInternal",
+      "name": "EnumFilesInternal",
       "address": "00419180",
       "lines": [
         {
@@ -4896,9 +4896,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_EnumFilesInternal",
+        "EnumFilesInternal",
         "SErrSetLastError",
-        "SFILE_Initialize",
+        "Initialize",
         "SMemAlloc",
         "SStrCopy"
       ],
@@ -4944,13 +4944,13 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileOpenFileEx",
-        "SFILE_Initialize",
-        "SFILE_GetFileBlockEntry",
-        "SFILE_AllocFileRecord",
+        "Initialize",
+        "GetFileBlockEntry",
+        "AllocFileRecord",
         "SStrCopy",
         "SStrDup",
         "SStrChrR",
-        "SFILE_Hash",
+        "Hash",
         "SMemAlloc",
         "SErrSetLastError",
         "__security_check_cookie"
@@ -4983,7 +4983,7 @@
       ]
     },
     {
-      "name": "SFILE_AllocFileRecord3",
+      "name": "AllocFileRecord3",
       "address": "00419630",
       "lines": [
         {
@@ -4993,9 +4993,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_AllocFileRecord3",
+        "AllocFileRecord3",
         "SMemAlloc",
-        "TSList_FILEREC_LinkNode"
+        "LinkNode"
       ],
       "usedTypes": [
         "D2MPQFileStrc *",
@@ -5024,7 +5024,7 @@
       ]
     },
     {
-      "name": "SFILE_RemoveAsyncRequestFromQueue",
+      "name": "RemoveAsyncRequestFromQueue",
       "address": "00419690",
       "lines": [
         {
@@ -5034,7 +5034,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_RemoveAsyncRequestFromQueue",
+        "RemoveAsyncRequestFromQueue",
         "SMemFree"
       ],
       "usedTypes": [
@@ -5056,7 +5056,7 @@
       ]
     },
     {
-      "name": "SFILE_AllocFileRecord4",
+      "name": "AllocFileRecord4",
       "address": "00419700",
       "lines": [
         {
@@ -5066,9 +5066,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_AllocFileRecord4",
+        "AllocFileRecord4",
         "SMemAlloc",
-        "SFILE_InsertFileRecordIntoList4"
+        "InsertFileRecordIntoList4"
       ],
       "usedTypes": [
         "D2MPQFileStrc *",
@@ -5108,7 +5108,7 @@
       "namespace": "Storm::Source::SFile"
     },
     {
-      "name": "SFILE_IssueRequest",
+      "name": "IssueRequest",
       "address": "00419790",
       "lines": [
         {
@@ -5118,7 +5118,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_IssueRequest",
+        "IssueRequest",
         "SErrSetLastError",
         "SMemAlloc",
         "GetTickCount",
@@ -5205,8 +5205,8 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileCloseFile",
-        "SFILE_CheckFileHandle",
-        "SFILE_FreeFileRecord",
+        "CheckFileHandle",
+        "FreeFileRecord",
         "SMemFree"
       ],
       "usedTypes": [
@@ -5234,7 +5234,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileOpenFile",
-        "SFILE_BuildDefaultOpenFlags",
+        "BuildDefaultOpenFlags",
         "SFileOpenFileEx"
       ],
       "usedTypes": [
@@ -5266,7 +5266,7 @@
       "namespace": "AUDIOSTREAM",
       "calledFunctions": [
         "AUDIOSTREAM_Destructor",
-        "SFILE_FreeFileRecord",
+        "FreeFileRecord",
         "SMemFree"
       ],
       "usedTypes": [
@@ -5284,7 +5284,7 @@
       ]
     },
     {
-      "name": "SFILE_DeleteAudioStream",
+      "name": "DeleteAudioStream",
       "address": "00419a50",
       "lines": [
         {
@@ -5294,7 +5294,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_DeleteAudioStream",
+        "DeleteAudioStream",
         "AUDIOSTREAM_Destructor",
         "SMemFree"
       ],
@@ -5326,10 +5326,10 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileCloseArchive",
-        "SFILE_CheckArchiveHandle",
-        "SFILE_FreeArchiveRecord",
+        "CheckArchiveHandle",
+        "FreeArchiveRecord",
         "SMemFree",
-        "SFILE_CheckFileHandle",
+        "CheckFileHandle",
         "SFileCloseFile"
       ],
       "usedTypes": [
@@ -5345,7 +5345,7 @@
       ]
     },
     {
-      "name": "SFILE_AudioStreamListDeleteNode",
+      "name": "AudioStreamListDeleteNode",
       "address": "00419b90",
       "lines": [
         {
@@ -5356,7 +5356,7 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SMemFree",
-        "SFILE_AudioStreamListDeleteNode",
+        "AudioStreamListDeleteNode",
         "AUDIOSTREAM_Destructor"
       ],
       "usedTypes": [
@@ -5376,7 +5376,7 @@
       ]
     },
     {
-      "name": "SFILE_ReleaseAudioStream",
+      "name": "ReleaseAudioStream",
       "address": "00419bd0",
       "lines": [
         {
@@ -5386,7 +5386,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_ReleaseAudioStream",
+        "ReleaseAudioStream",
         "AUDIOSTREAM_Destructor",
         "SMemFree"
       ],
@@ -5403,7 +5403,7 @@
       ]
     },
     {
-      "name": "SFILE_CheckAudioStreams",
+      "name": "CheckAudioStreams",
       "address": "00419c00",
       "lines": [
         {
@@ -5413,10 +5413,10 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CheckAudioStreams",
-        "SFILE_GetStreamPosition",
+        "CheckAudioStreams",
+        "GetStreamPosition",
         "SMemFill",
-        "SFILE_IssueRequest"
+        "IssueRequest"
       ],
       "usedTypes": [
         "D2MPQFileStrc",
@@ -5461,7 +5461,7 @@
       "namespace": "REQUEST",
       "calledFunctions": [
         "SFILE_ReleaseAsyncRequest",
-        "SFILE_FreeFileRecord",
+        "FreeFileRecord",
         "SMemFree",
         "AUDIOSTREAM_Destructor"
       ],
@@ -5481,7 +5481,7 @@
       ]
     },
     {
-      "name": "SFILE_DeleteAsyncRequest",
+      "name": "DeleteAsyncRequest",
       "address": "0041a0e0",
       "lines": [
         {
@@ -5491,7 +5491,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_DeleteAsyncRequest",
+        "DeleteAsyncRequest",
         "SFILE_ReleaseAsyncRequest",
         "SMemFree"
       ],
@@ -5530,8 +5530,8 @@
         "SErrReportResourceLeak",
         "AUDIOSTREAM_Destructor",
         "SErrReportNamedResourceLeak",
-        "SFILE_FreeFileRecord",
-        "SFILE_FreeArchiveRecord"
+        "FreeFileRecord",
+        "FreeArchiveRecord"
       ],
       "usedTypes": [
         "D2StormAsyncOpStrc",
@@ -5540,7 +5540,7 @@
       "dh": "d2e77103"
     },
     {
-      "name": "SFILE_DeleteAsyncRequestGetNext",
+      "name": "DeleteAsyncRequestGetNext",
       "address": "0041a2c0",
       "lines": [
         {
@@ -5550,7 +5550,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_DeleteAsyncRequestGetNext",
+        "DeleteAsyncRequestGetNext",
         "SFILE_ReleaseAsyncRequest",
         "SMemFree"
       ],
@@ -5571,7 +5571,7 @@
       ]
     },
     {
-      "name": "SFILE_CancelRequest",
+      "name": "CancelRequest",
       "address": "0041a300",
       "lines": [
         {
@@ -5581,7 +5581,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CancelRequest",
+        "CancelRequest",
         "SMemAlloc",
         "SFILE_ReleaseAsyncRequest",
         "SMemFree"
@@ -5607,7 +5607,7 @@
       ]
     },
     {
-      "name": "SFILE_CheckRequests",
+      "name": "CheckRequests",
       "address": "0041a450",
       "lines": [
         {
@@ -5617,7 +5617,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CheckRequests",
+        "CheckRequests",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -5652,7 +5652,7 @@
       ]
     },
     {
-      "name": "SFILE_CdThreadProc",
+      "name": "CdThreadProc",
       "address": "0041a550",
       "lines": [
         {
@@ -5662,16 +5662,16 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CdThreadProc",
+        "CdThreadProc",
         "GetTickCount",
-        "SFILE_RemoveAsyncRequestFromQueue",
+        "RemoveAsyncRequestFromQueue",
         "SetEvent",
-        "SFILE_CheckAudioStreams",
-        "SFILE_CheckRequests",
-        "SFILE_InternalReadUnaligned",
+        "CheckAudioStreams",
+        "CheckRequests",
+        "InternalReadUnaligned",
         "CrcBuffer",
-        "SFILE_SyncReadFile",
-        "SFILE_HandleAsyncReadError",
+        "SyncReadFile",
+        "HandleAsyncReadError",
         "SErrDisplayError",
         "SFILE_ReleaseAsyncRequest",
         "SMemFree"
@@ -5695,7 +5695,7 @@
       ]
     },
     {
-      "name": "SFILE_CreateCdThread",
+      "name": "CreateCdThread",
       "address": "0041a880",
       "lines": [
         {
@@ -5705,12 +5705,12 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CreateCdThread"
+        "CreateCdThread"
       ],
       "dh": "b211a5cb"
     },
     {
-      "name": "Unreferenced_0041a8d0",
+      "name": "GetCdThread",
       "address": "0041a8d0",
       "lines": [
         {
@@ -5720,8 +5720,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "Unreferenced_0041a8d0",
-        "SFILE_CreateCdThread"
+        "GetCdThread",
+        "CreateCdThread"
       ],
       "dh": "f8a04cd6",
       "paramStorage": [
@@ -5736,7 +5736,7 @@
       ]
     },
     {
-      "name": "SFILE_SetRequestUrgentByBuffer",
+      "name": "SetRequestUrgentByBuffer",
       "address": "0041a8f0",
       "lines": [
         {
@@ -5746,7 +5746,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_SetRequestUrgentByBuffer"
+        "SetRequestUrgentByBuffer"
       ],
       "usedTypes": [
         "D2StormAsyncOpStrc"
@@ -5764,7 +5764,7 @@
       ]
     },
     {
-      "name": "SFILE_CancelAsyncRequestNoReturn",
+      "name": "CancelAsyncRequestNoReturn",
       "address": "0041a930",
       "lines": [
         {
@@ -5774,9 +5774,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CancelAsyncRequestNoReturn",
+        "CancelAsyncRequestNoReturn",
         "SErrSetLastError",
-        "SFILE_CancelRequest"
+        "CancelRequest"
       ],
       "dh": "9e4464ca",
       "paramStorage": [
@@ -5787,7 +5787,7 @@
       ]
     },
     {
-      "name": "SFILE_CancelAsyncRequestWithStatus",
+      "name": "CancelAsyncRequestWithStatus",
       "address": "0041a960",
       "lines": [
         {
@@ -5797,9 +5797,9 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_CancelAsyncRequestWithStatus",
+        "CancelAsyncRequestWithStatus",
         "SErrSetLastError",
-        "SFILE_CancelRequest"
+        "CancelRequest"
       ],
       "dh": "9fdb088d",
       "paramStorage": [
@@ -5821,8 +5821,8 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileDdaEnd",
-        "SFILE_CheckFileHandle",
-        "SFILE_CancelRequest",
+        "CheckFileHandle",
+        "CancelRequest",
         "AUDIOSTREAM_Destructor",
         "SMemFree"
       ],
@@ -5841,7 +5841,7 @@
       ]
     },
     {
-      "name": "SFILE_SetRequestPriorityByBuffer",
+      "name": "SetRequestPriorityByBuffer",
       "address": "0041aa80",
       "lines": [
         {
@@ -5851,8 +5851,8 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_SetRequestUrgentByBuffer",
-        "SFILE_SetRequestPriorityByBuffer",
+        "SetRequestUrgentByBuffer",
+        "SetRequestPriorityByBuffer",
         "SErrSetLastError",
         "SetEvent"
       ],
@@ -5881,13 +5881,13 @@
       "calledFunctions": [
         "SFileReadFileEx2",
         "SErrSetLastError",
-        "SFILE_CheckFileHandle",
+        "CheckFileHandle",
         "SetEvent",
-        "SFILE_SyncReadFile",
-        "SFILE_InternalReadUnaligned",
+        "SyncReadFile",
+        "InternalReadUnaligned",
         "CrcBuffer",
-        "SFILE_CreateCdThread",
-        "SFILE_IssueRequest",
+        "CreateCdThread",
+        "IssueRequest",
         "SFILE_ReleaseAsyncRequest",
         "SMemFree",
         "SMemCopy",
@@ -6089,7 +6089,7 @@
       ]
     },
     {
-      "name": "SFILE_ReadAdditionalAttributes",
+      "name": "ReadAdditionalAttributes",
       "address": "0041b0b0",
       "lines": [
         {
@@ -6099,7 +6099,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_ReadAdditionalAttributes",
+        "ReadAdditionalAttributes",
         "SFileOpenFileEx",
         "SFileGetFileSize",
         "SMemAlloc",
@@ -6131,7 +6131,7 @@
       ]
     },
     {
-      "name": "SFILE_FindChunk",
+      "name": "FindChunk",
       "address": "0041b210",
       "lines": [
         {
@@ -6141,7 +6141,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_FindChunk",
+        "FindChunk",
         "SFileReadFile",
         "SFileSetFilePointer"
       ],
@@ -6180,15 +6180,15 @@
       "calledFunctions": [
         "SFileDdaBeginEx",
         "SErrSetLastError",
-        "SFILE_CheckFileHandle",
+        "CheckFileHandle",
         "SFileDdaEnd",
         "SMemAlloc",
         "SFileSetFilePointer",
         "SFileReadFileEx2",
-        "SFILE_FindChunk",
+        "FindChunk",
         "SMemZero",
-        "SFILE_AllocFileRecord4",
-        "SFILE_CreateCdThread",
+        "AllocFileRecord4",
+        "CreateCdThread",
         "SetEvent"
       ],
       "usedTypes": [
@@ -6245,7 +6245,7 @@
         "SFileLoadFile",
         "SFileLoadFileEx",
         "SFileLoadFileEx2",
-        "SFILE_BuildDefaultOpenFlags"
+        "BuildDefaultOpenFlags"
       ],
       "usedTypes": [
         "LPOVERLAPPED",
@@ -6329,7 +6329,7 @@
       ]
     },
     {
-      "name": "SFILE_s_OpenArchive",
+      "name": "OpenArchive",
       "address": "0041b6b0",
       "lines": [
         {
@@ -6339,19 +6339,19 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "SFILE_s_OpenArchive",
+        "OpenArchive",
         "SMemAlloc",
-        "SFILE_FreeArchiveRecord",
+        "FreeArchiveRecord",
         "SMemFree",
         "SErrSetLastError",
         "SMemCopy",
-        "SFILE_ReadFileChecked",
-        "SFILE_Hash",
-        "SFILE_Decrypt",
-        "SFILE_ShiftSectorTable",
+        "ReadFileChecked",
+        "Hash",
+        "Decrypt",
+        "ShiftSectorTable",
         "SFileCloseArchive",
-        "SFILE_CreateCdThread",
-        "SFILE_ReadAdditionalAttributes"
+        "CreateCdThread",
+        "ReadAdditionalAttributes"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -6431,14 +6431,14 @@
         "SFileOpenArchive",
         "SErrSetLastError",
         "__security_check_cookie",
-        "SFILE_Initialize",
+        "Initialize",
         "SStrCopy",
-        "SFILE_CheckFileExists",
+        "CheckFileExists",
         "strstr",
-        "SFILE_ConvertRelativePathName",
-        "SFILE_CheckForCdRom",
+        "ConvertRelativePathName",
+        "CheckForCdRom",
         "SMemAlloc",
-        "SFILE_s_OpenArchive"
+        "OpenArchive"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -6478,16 +6478,16 @@
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
         "SFileOpenFileAsArchive",
-        "SFILE_BuildDefaultOpenFlags",
+        "BuildDefaultOpenFlags",
         "SFileOpenFileEx",
         "__security_check_cookie",
-        "SFILE_CheckFileHandle",
+        "CheckFileHandle",
         "SFileCloseFile",
-        "SFILE_CheckFileExistsOnDisk",
+        "CheckFileExistsOnDisk",
         "SFileOpenArchive",
         "SMemAlloc",
         "SStrCopy",
-        "SFILE_s_OpenArchive",
+        "OpenArchive",
         "SErrSetLastError"
       ],
       "usedTypes": [
@@ -6625,7 +6625,7 @@
       ]
     },
     {
-      "name": "StaticInit_gMpqArchiveList",
+      "name": "StaticInitGMpqArchiveList",
       "address": "006ca7b0",
       "lines": [
         {
@@ -6635,13 +6635,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticInit_gMpqArchiveList",
+        "StaticInitGMpqArchiveList",
         "atexit"
       ],
       "dh": "c80ff2e6"
     },
     {
-      "name": "StaticInit_gSFileAsyncReqQueue",
+      "name": "StaticInitGSFileAsyncReqQueue",
       "address": "006ca7d0",
       "lines": [
         {
@@ -6651,13 +6651,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticInit_gSFileAsyncReqQueue",
+        "StaticInitGSFileAsyncReqQueue",
         "atexit"
       ],
       "dh": "fe323cf8"
     },
     {
-      "name": "StaticInit_CriticalSection_00779068",
+      "name": "StaticInitSFileCriticalSection",
       "address": "006ca7f0",
       "lines": [
         {
@@ -6667,13 +6667,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticInit_CriticalSection_00779068",
+        "StaticInitSFileCriticalSection",
         "atexit"
       ],
       "dh": "642ff023"
     },
     {
-      "name": "StaticInit_gSFileOpenFileList",
+      "name": "StaticInitGSFileOpenFileList",
       "address": "006ca810",
       "lines": [
         {
@@ -6683,13 +6683,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticInit_gSFileOpenFileList",
+        "StaticInitGSFileOpenFileList",
         "atexit"
       ],
       "dh": "27641dc1"
     },
     {
-      "name": "StaticInit_gSFileAudioStreamList",
+      "name": "StaticInitGSFileAudioStreamList",
       "address": "006ca830",
       "lines": [
         {
@@ -6699,13 +6699,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticInit_gSFileAudioStreamList",
+        "StaticInitGSFileAudioStreamList",
         "atexit"
       ],
       "dh": "947a5464"
     },
     {
-      "name": "StaticInit_gSFileStreamRecordList",
+      "name": "StaticInitGSFileStreamRecordList",
       "address": "006ca850",
       "lines": [
         {
@@ -6715,13 +6715,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticInit_gSFileStreamRecordList",
+        "StaticInitGSFileStreamRecordList",
         "atexit"
       ],
       "dh": "ea0b0a05"
     },
     {
-      "name": "StaticInit_CriticalSection_00779080",
+      "name": "StaticInitLzwCriticalSection",
       "address": "006ca870",
       "lines": [
         {
@@ -6731,13 +6731,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticInit_CriticalSection_00779080",
+        "StaticInitLzwCriticalSection",
         "atexit"
       ],
       "dh": "5b45d55a"
     },
     {
-      "name": "StaticFini_CriticalSection_00779068",
+      "name": "StaticFiniSFileCriticalSection",
       "address": "006cb0a0",
       "lines": [
         {
@@ -6747,12 +6747,12 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticFini_CriticalSection_00779068"
+        "StaticFiniSFileCriticalSection"
       ],
       "dh": "48c18274"
     },
     {
-      "name": "StaticFini_CriticalSection_00779080",
+      "name": "StaticFiniLzwCriticalSection",
       "address": "006cb0b0",
       "lines": [
         {
@@ -6762,12 +6762,12 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticFini_CriticalSection_00779080"
+        "StaticFiniLzwCriticalSection"
       ],
       "dh": "d80d3465"
     },
     {
-      "name": "StaticFini_gMpqArchiveList",
+      "name": "StaticFiniGMpqArchiveList",
       "address": "006cb0c0",
       "lines": [
         {
@@ -6777,13 +6777,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticFini_gMpqArchiveList",
+        "StaticFiniGMpqArchiveList",
         "UnlinkAll"
       ],
       "dh": "b2a72db8"
     },
     {
-      "name": "StaticFini_gSFileAsyncReqQueue",
+      "name": "StaticFiniGSFileAsyncReqQueue",
       "address": "006cb120",
       "lines": [
         {
@@ -6793,13 +6793,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticFini_gSFileAsyncReqQueue",
+        "StaticFiniGSFileAsyncReqQueue",
         "UnlinkAll"
       ],
       "dh": "7f2ae61d"
     },
     {
-      "name": "StaticFini_gSFileOpenFileList",
+      "name": "StaticFiniGSFileOpenFileList",
       "address": "006cb180",
       "lines": [
         {
@@ -6809,13 +6809,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticFini_gSFileOpenFileList",
+        "StaticFiniGSFileOpenFileList",
         "UnlinkAll"
       ],
       "dh": "388b745a"
     },
     {
-      "name": "StaticFini_gSFileAudioStreamList",
+      "name": "StaticFiniGSFileAudioStreamList",
       "address": "006cb1e0",
       "lines": [
         {
@@ -6825,13 +6825,13 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticFini_gSFileAudioStreamList",
+        "StaticFiniGSFileAudioStreamList",
         "UnlinkAll"
       ],
       "dh": "24001f5e"
     },
     {
-      "name": "StaticFini_gSFileStreamRecordList",
+      "name": "StaticFiniGSFileStreamRecordList",
       "address": "006cb240",
       "lines": [
         {
@@ -6841,7 +6841,7 @@
       ],
       "namespace": "Storm::Source::SFile",
       "calledFunctions": [
-        "StaticFini_gSFileStreamRecordList",
+        "StaticFiniGSFileStreamRecordList",
         "UnlinkAll"
       ],
       "dh": "3ebe5197"

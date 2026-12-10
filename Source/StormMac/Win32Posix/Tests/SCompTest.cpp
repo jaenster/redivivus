@@ -5,7 +5,7 @@
 //   ninja -C <modern build> d2_scomp_test && <modern build>/d2_scomp_test
 //
 // The zlib case (method 0x02) is the one an archive written by a modern tool (StormLib,
-// mpqmin) has: a sector inflated by SCOMP_InflateZlibStackArena. Storm hands zlib's init the
+// mpqmin) has: a sector inflated by InflateZlibStackArena. Storm hands zlib's init the
 // size of its z_stream, which zlib checks against its own; with the 32-bit size written in, a
 // 64-bit build refused every zlib member and the data load halted. The sectors here are made
 // by the reference coders (zlib, and StormLib's implode for PKWARE, method 0x08, the retail
@@ -161,7 +161,7 @@ void TestRoundTrip(uint32_t nMethod, uint32_t nSize) {
 
 int main() {
     Storm::Source::SMem::SMemInitialize();
-    StaticInit_CriticalSection_00779214();
+    StaticInitSCompCriticalSection();
 
     TestReferenceSector(kZlibSector, sizeof(kZlibSector), "zlib");
     TestReferenceSector(kPkwareSector, sizeof(kPkwareSector), "PKWARE");

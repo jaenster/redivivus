@@ -1,5 +1,5 @@
-// BigBuffer_Mul (004242c0), the schoolbook product of two bignums, in a file of its own with
-// SBIG_BigBuffer_GetWord (004212d0). Mul is compiled /Ob2 (asm_matching/msvc8/flags.tsv): the
+// BigBufferMul (004242c0), the schoolbook product of two bignums, in a file of its own with
+// BigBufferGetWord (004212d0). Mul is compiled /Ob2 (asm_matching/msvc8/flags.tsv): the
 // container members it expands are the ones /Ob2 chooses, where Storm's /Ob1 expands only what is
 // marked inline and allocates the registers differently.
 // codegen-chosen: own translation unit with /Ob2
@@ -69,7 +69,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct SBigMulDigits {
             uint32_t nChunk = nGrowStep ? nGrowStep : ((TSGrowableArray<uint32_t>*)this)->CalcChunkSize(nCount);
             nCount = RoundToChunk(nCount, nChunk);
           }
-          vc8_thiscall(TSFixedArray_Ui_ReallocData)((BigBuffer*)this, nCount);
+          vc8_thiscall(TSFixedArrayUiReallocData)((BigBuffer*)this, nCount);
         }
     }
     void SetCount(uint32_t nCount) {
@@ -129,7 +129,7 @@ struct SBigMulStack {
 static_assert(sizeof(SBigMulNum) == sizeof(BigBuffer) && offsetof(SBigMulNum, nStart) == offsetof(BigBuffer, nStartWord), "SBigMulNum is a view of BigBuffer");
 static_assert(sizeof(SBigMulStack) == sizeof(BigStack) && offsetof(SBigMulStack, nUsed) == offsetof(BigStack, nUsed), "SBigMulStack is a view of BigStack");
 
-// SBIG_BigBuffer_GetWord lives in this file with Mul: VC8 compiles it first and, knowing its body,
+// BigBufferGetWord lives in this file with Mul: VC8 compiles it first and, knowing its body,
 // leaves the registers it does not touch live across Mul's call (an unused thiscall slot is not
 // set up). In SBig.cpp its callers see only the declaration, as in the original.
 // codegen-chosen: defined in Mul's translation unit
@@ -137,7 +137,7 @@ static_assert(sizeof(SBigMulStack) == sizeof(BigStack) && offsetof(SBigMulStack,
 // @module-history Pass 5 established the module: this function sits in the contiguous COMDAT run 00420eb0-00421d80 that SBig.cpp instantiates, and it was moved out of D2Client::WindowHandle into Storm::Source::SBig with a mechanical WND_ -> SBIG_ prefix swap, its descriptive tail left unverified. Pass 6 bound the tail.
 // @oracle-method NOUN CORRECTION ONLY. Reads a limb at an offset. Tail unchanged and unverified.
 // @struct The container header is {+0 m_alloc, +4 m_count, +8 m_data, +0xc m_chunk}. BigBuffer extends it with {+0x10 m_offset}, proven by the oracle's .Count__9BigBuffer being m_count - m_offset. The Ghidra type still called D2WndBitSetStrc IS BigBuffer; it is not a bitset. Chunk cap = 256/sizeof(element).
-__declspec(noinline) uint32_t __fastcall SBIG_BigBuffer_GetWord(BigBuffer * pThis, int, int32_t nOffset) {
+__declspec(noinline) uint32_t __fastcall BigBufferGetWord(BigBuffer * pThis, int, int32_t nOffset) {
     if (pThis->nStartWord + nOffset < pThis->nCount) {
       return pThis->pData[pThis->nStartWord + nOffset];
     }
@@ -168,7 +168,7 @@ struct SBigMulView {
 // @renamed-from SBIG_MontgomeryMulHelper (2026-08-28, Storm PowerPC oracle pass 4)
 // @oracle Mac PPC 1.10b Storm mangled symbol .Mul__FR9BigBufferRC9BigBufferRC9BigBufferR8BigStack @1009d720 -- 4 args; like .Mul it calls no other bignum routine, only array growth. Called by .Rand, .Pow, .PowMod, .InvMod, .IsPrime exactly where 1.14d calls this. There is NO Montgomery arithmetic anywhere in Storm's bignum - was SBIG_MontgomeryMulHelper, an invention.
 // @oracle-note Internal, NOT an export: absent from the 337-name export table by design. The real symbol is the free function without a class qualifier; the BigBuffer_ prefix is a local disambiguator, and _Ui / _Ux are the MWCC mangling tokens for the scalar overloads.
-void __stdcall BigBuffer_Mul(BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * pnB, BigStack * pStack) {
+void __stdcall BigBufferMul(BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * pnB, BigStack * pStack) {
     SBigMulStack * pScratch = (SBigMulStack*)pStack;
     SBigMulNum & tResult = *(SBigMulNum*)pnResult;
     const SBigMulNum & tLhs = *(const SBigMulNum*)pnA;
@@ -183,7 +183,7 @@ void __stdcall BigBuffer_Mul(BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * 
       tData.n = 0;
       int32_t j = 0;
       for (; tRhs.IsUsed(j); j++) {
-        tData.n += (uint64_t)vc8_thiscall(SBIG_BigBuffer_GetWord)(pnA, i) * tRhs[j] + tAcc[i + j];
+        tData.n += (uint64_t)vc8_thiscall(BigBufferGetWord)(pnA, i) * tRhs[j] + tAcc[i + j];
         tAcc[i + j] = tData.LowPart();
       }
       tAcc[i + j] = tData.LowPart();
@@ -194,7 +194,7 @@ void __stdcall BigBuffer_Mul(BigBuffer * pnResult, BigBuffer * pnA, BigBuffer * 
       SBigMulView tView;
       tView.pData = tAcc.tDigits.pData;
       tView.nCount = tAcc.tDigits.tCount.n;
-      vc8_thiscall(TSBaseArray_Ui_Copy)((TSGrowableArray_Ui*)pnResult, tView.nCount, tView.pData);
+      vc8_thiscall(TSBaseArrayUiCopy)((TSGrowableArray_Ui*)pnResult, tView.nCount, tView.pData);
       tResult.tDigits.nGrowStep = tAcc.tDigits.nGrowStep;
       tResult.nStart = tAcc.nStart;
       pScratch->nUsed--;

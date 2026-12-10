@@ -106,18 +106,18 @@ uint32_t __fastcall SHA1_ToBigIntBytes(BigData * pBigNum, uint8_t * pOutBuf, uin
 
 // 1.14d mac: 002f74f9
 int32_t __fastcall SHA1_CompareBigInt(BigData * pBigA, BigData * pBigB) {
-    int32_t nCmpResult = Storm::Source::SBig::SBIG_CompareBigBuffers_ForSha1(pBigA, pBigB);
+    int32_t nCmpResult = Storm::Source::SBig::CompareBigBuffersForSha1(pBigA, pBigB);
     return nCmpResult;
 }
 
-// Compares pBigInt with the unsigned dwValue: builds a temporary BigData from dwValue (SBigNew + SBigFromUnsigned), returns SBIG_CompareBigBuffers_ForSha1(pBigInt, tmp) and frees the temporary.
+// Compares pBigInt with the unsigned dwValue: builds a temporary BigData from dwValue (SBigNew + SBigFromUnsigned), returns CompareBigBuffersForSha1(pBigInt, tmp) and frees the temporary.
 // Provenance: 1.14d asm 0052a2f0.
 // 1.14d mac: 002f7502
 int32_t __fastcall SHA1_BigIntCompareValue(BigData * pBigInt, uint32_t dwValue) {
     BigData* pTmpBigInt;
     Storm::Source::SBig::SBigNew(&pTmpBigInt);
     Storm::Source::SBig::SBigFromUnsigned(pTmpBigInt, dwValue);
-    int32_t dwTmp = Storm::Source::SBig::SBIG_CompareBigBuffers_ForSha1(pBigInt, pTmpBigInt);
+    int32_t dwTmp = Storm::Source::SBig::CompareBigBuffersForSha1(pBigInt, pTmpBigInt);
     Storm::Source::SBig::SBigDel(pTmpBigInt);
     return dwTmp;
 }

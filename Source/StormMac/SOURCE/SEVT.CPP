@@ -112,7 +112,7 @@ BOOL SEvtBreakHandlerChain(void* pData) {
 }
 
 // 1.14d mac: 000111df
-static void SEVT_DeleteIdHashTable(SEvtHandlerTable* pTable) {
+static void DeleteIdHashTable(SEvtHandlerTable* pTable) {
     SEvtHandler** ppBuckets = pTable->ppBuckets;
     uint32_t nBuckets = pTable->nBuckets;
     if (nBuckets != 0) {
@@ -144,7 +144,7 @@ BOOL SEvtDestroy(void) {
                 SEvtHandlerTable* pTable = pType->pHandlers;
                 while (pTable != NULL) {
                     pType->pHandlers = pTable->pPrev;
-                    SEVT_DeleteIdHashTable(pTable);
+                    DeleteIdHashTable(pTable);
                     ppTypes = s_ppTypes;
                     pTable = pType->pHandlers;
                 }
@@ -268,7 +268,7 @@ BOOL SEvtUnregisterType(uint32_t nEventId, uint32_t nSubId) {
         SEvtHandlerTable* pTable = pType->pHandlers;
         while (pTable != NULL) {
             pType->pHandlers = pTable->pPrev;
-            SEVT_DeleteIdHashTable(pTable);
+            DeleteIdHashTable(pTable);
             pTable = pType->pHandlers;
         }
         SEvtType** ppLink = &s_ppTypes[(s_nTypeBuckets - 1) & (nEventId ^ nSubId)];
@@ -304,7 +304,7 @@ BOOL SEvtPopState(uint32_t nEventId, uint32_t nSubId) {
         if (pPrevious == NULL) {
             bResult = SEvtUnregisterType(nEventId, nSubId);
         } else {
-            SEVT_DeleteIdHashTable(pType->pHandlers);
+            DeleteIdHashTable(pType->pHandlers);
             pType->pHandlers = pPrevious;
         }
     }

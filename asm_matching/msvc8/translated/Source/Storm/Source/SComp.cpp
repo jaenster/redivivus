@@ -172,23 +172,23 @@ static uint32_t gdwADPCMCoefficient[89] = {
 static const SCompCodecEntryStrc paSCompDecompressCodecTable[5] = {
     {
         /* .dwMethodMask = */ 0x40,
-        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::SCOMP_AdpcmMonoDecompress
+        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::AdpcmMonoDecompress
     },
     {
         /* .dwMethodMask = */ 0x80,
-        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::SCOMP_AdpcmStereoDecompress
+        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::AdpcmStereoDecompress
     },
     {
         /* .dwMethodMask = */ 0x1,
-        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::SCOMP_HuffmanDecompress
+        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::HuffmanDecompress
     },
     {
         /* .dwMethodMask = */ 0x2,
-        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::SCOMP_Bzip2Decompress
+        /* .pfnCodec = */ (pfnSCompCodec)&Storm::Source::SComp::Bzip2Decompress
     },
     {
         /* .dwMethodMask = */ 0x8,
-        /* .pfnCodec = */ &Storm::Source::SComp::SCOMP_PkwareDecompress
+        /* .pfnCodec = */ &Storm::Source::SComp::PkwareDecompress
     }
 }; D2_STATIC_GUARD(paSCompDecompressCodecTable, "paSCompDecompressCodecTable");
 static void * gpScompTempBuffer = 0; D2_STATIC_GUARD(gpScompTempBuffer, "gpScompTempBuffer");
@@ -197,7 +197,7 @@ static _RTL_CRITICAL_SECTION lpCriticalSection_00779214 = {0}; D2_STATIC_GUARD(l
 
 namespace Storm { namespace Source { namespace SComp {
 
-void __fastcall LINKEDLIST_NodeDestructor_Unref_0041c3d0(StormLinkStrc * pNode) {
+void __fastcall LinkedListNodeDestructor(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -211,7 +211,7 @@ void __fastcall LINKEDLIST_NodeDestructor_Unref_0041c3d0(StormLinkStrc * pNode) 
     pNode->pNext = 0;
 }
 
-D2BitStreamReaderStrc * __fastcall LINKEDLIST_Unlink(D2BitStreamReaderStrc * pList, int, uint32_t * pNode) {
+D2BitStreamReaderStrc * __fastcall LinkedListUnlink(D2BitStreamReaderStrc * pList, int, uint32_t * pNode) {
     pList->pCur = (uint16_t*)pNode;
     pList->dwBitBuffer = *pNode;
     pList->pCur = (uint16_t*)(pNode + 1);
@@ -219,7 +219,7 @@ D2BitStreamReaderStrc * __fastcall LINKEDLIST_Unlink(D2BitStreamReaderStrc * pLi
     return pList;
 }
 
-int __fastcall Unreferenced_0041d8a0(D2BitStreamReader32Strc * pReader) {
+int __fastcall BitBufferReadBit(D2BitStreamReader32Strc * pReader) {
     int nBit = pReader->dwBitBuffer & 1;
     pReader->dwBitBuffer >>= 1;
     if (!--pReader->nBitCount) {
@@ -231,7 +231,7 @@ int __fastcall Unreferenced_0041d8a0(D2BitStreamReader32Strc * pReader) {
     return nBit;
 }
 
-uint32_t __fastcall BITBUFFER_PeekBits(D2BitStreamReaderStrc * pBitBuf, int, uint32_t nBits, uint32_t nMask) {
+uint32_t __fastcall BitBufferPeekBits(D2BitStreamReaderStrc * pBitBuf, int, uint32_t nBits, uint32_t nMask) {
     if (pBitBuf->nBitCount <= nBits) {
       pBitBuf->dwBitBuffer |= (uint32_t)*pBitBuf->pCur << D2_SHIFT_COUNT(pBitBuf->nBitCount);
       pBitBuf->nBitCount += 0x10;
@@ -241,12 +241,12 @@ uint32_t __fastcall BITBUFFER_PeekBits(D2BitStreamReaderStrc * pBitBuf, int, uin
     return pBitBuf->dwBitBuffer & nMask;
 }
 
-void __fastcall LINKEDLIST_Clear(uint8_t * pBitBuffer, int, int32_t nBits) {
+void __fastcall LinkedListClear(uint8_t * pBitBuffer, int, int32_t nBits) {
     ((D2BitStreamReaderStrc*)pBitBuffer)->dwBitBuffer >>= D2_SHIFT_COUNT(nBits);
     ((D2BitStreamReaderStrc*)pBitBuffer)->nBitCount -= nBits;
 }
 
-D2BitStreamWriterStrc * __fastcall LINKEDLIST_InsertAfter(D2BitStreamWriterStrc * pList, int, uint8_t * pNode, int32_t pNewNode) {
+D2BitStreamWriterStrc * __fastcall LinkedListInsertAfter(D2BitStreamWriterStrc * pList, int, uint8_t * pNode, int32_t pNewNode) {
     pList->pOutPtr = pNode;
     pList->pOutStart = pNode;
     pList->nBytesRemaining = pNewNode;
@@ -255,11 +255,11 @@ D2BitStreamWriterStrc * __fastcall LINKEDLIST_InsertAfter(D2BitStreamWriterStrc 
     return pList;
 }
 
-int32_t __fastcall BITBUFFER_GetRemainingBits(D2BitStreamWriterStrc * pBitStream) {
+int32_t __fastcall BitBufferGetRemainingBits(D2BitStreamWriterStrc * pBitStream) {
     return (int32_t)(pBitStream->pOutPtr - pBitStream->pOutStart);
 }
 
-void __fastcall BITSTREAM_WriteBits(D2BitStreamWriterStrc * pBitStream, int, int32_t nBitsValue, int32_t nBitCount) {
+void __fastcall BitStreamWriteBits(D2BitStreamWriterStrc * pBitStream, int, int32_t nBitsValue, int32_t nBitCount) {
     uint32_t nBitsHeld;
     pBitStream->nBitAccum |= nBitsValue << D2_SHIFT_COUNT(pBitStream->nBitsHeld);
     nBitsHeld = pBitStream->nBitsHeld + nBitCount;
@@ -277,7 +277,7 @@ void __fastcall BITSTREAM_WriteBits(D2BitStreamWriterStrc * pBitStream, int, int
     }
 }
 
-void __fastcall BITSTREAM_Flush(D2BitStreamWriterStrc * pBitStream) {
+void __fastcall BitStreamFlush(D2BitStreamWriterStrc * pBitStream) {
     while (pBitStream->nBitsHeld) {
       if (pBitStream->nBytesRemaining) {
         *pBitStream->pOutPtr = (uint8_t)pBitStream->nBitAccum;
@@ -291,7 +291,7 @@ void __fastcall BITSTREAM_Flush(D2BitStreamWriterStrc * pBitStream) {
     }
 }
 
-void __fastcall BITSTREAM_WriteLiteralByte(D2CompressEncoderStrc * pHuffState, int, D2BitStreamWriterStrc * pBitStream, int32_t nSymbol) {
+void __fastcall BitStreamWriteLiteralByte(D2CompressEncoderStrc * pHuffState, int, D2BitStreamWriterStrc * pBitStream, int32_t nSymbol) {
     D2CompressHuffNodeStrc* pNode;
     D2CompressHuffNodeStrc* pParent;
     uint32_t nCode = 0;
@@ -303,10 +303,10 @@ void __fastcall BITSTREAM_WriteLiteralByte(D2CompressEncoderStrc * pHuffState, i
       pDVar1 = pParent;
     }
 
-    vc8_thiscall(BITSTREAM_WriteBits)(pBitStream, nCode, nBits);
+    vc8_thiscall(BitStreamWriteBits)(pBitStream, nCode, nBits);
 }
 
-static void SCOMP_SelectADPCMParams(uint32_t nChannels, uint8_t * pnBitsPerSample, uint32_t * pnStepShift) {
+static void SelectADPCMParams(uint32_t nChannels, uint8_t * pnBitsPerSample, uint32_t * pnStepShift) {
     switch (nChannels) {
       case 1:
       case 2:
@@ -330,7 +330,7 @@ struct SCompAdpcmHeader {
 };
 
 // Encodes PCM audio samples to ADPCM format with dynamic bit rate adjustment
-static uint32_t __stdcall SCOMP_ADPCMEncode(uint32_t nMaxOutSize, short * pInSamples, uint32_t nInSize, uint32_t nChannels, uint8_t nBitsPerSample, uint8_t * pOut) {
+static uint32_t __stdcall ADPCMEncode(uint32_t nMaxOutSize, short * pInSamples, uint32_t nInSize, uint32_t nChannels, uint8_t nBitsPerSample, uint8_t * pOut) {
     uint8_t * pOutStart = pOut;
     if (nMaxOutSize < 2) {
       return 2;
@@ -434,7 +434,7 @@ static uint32_t __stdcall SCOMP_ADPCMEncode(uint32_t nMaxOutSize, short * pInSam
     return pOut - pOutStart;
 }
 
-static uint32_t __stdcall SCOMP_ADPCMDecode(short * pOut, uint32_t nOutSize, uint8_t * pIn, int32_t nInSize, uint32_t nChannels) {
+static uint32_t __stdcall ADPCMDecode(short * pOut, uint32_t nOutSize, uint8_t * pIn, int32_t nInSize, uint32_t nChannels) {
     int aPredicted[2];
     int aStepIndex[2];
     uint8_t* pInBase = pIn;
@@ -559,7 +559,7 @@ static uint32_t __stdcall SCOMP_ADPCMDecode(short * pOut, uint32_t nOutSize, uin
 }
 
 // @blizzard PkwareBufferRead (SCOMP.CPP)
-uint32_t SCOMP_PkwareBufferRead(void * pDst, uint32_t * pnReqSize, PKWARE_STREAM * pStream) {
+uint32_t PkwareBufferRead(void * pDst, uint32_t * pnReqSize, PKWARE_STREAM * pStream) {
     uint32_t nAvail = pStream->nInLen - pStream->nInPos;
     uint32_t nSize = *pnReqSize < nAvail ? *pnReqSize : nAvail;
     SMem::SMemCopy(pDst, (char*)pStream->pInBuf + pStream->nInPos, nSize);
@@ -568,7 +568,7 @@ uint32_t SCOMP_PkwareBufferRead(void * pDst, uint32_t * pnReqSize, PKWARE_STREAM
 }
 
 // @blizzard PkwareBufferWrite (SCOMP.CPP)
-void SCOMP_PkwareBufferWrite(void * pSrc, uint32_t * pnReqSize, PKWARE_STREAM * pStream) {
+void PkwareBufferWrite(void * pSrc, uint32_t * pnReqSize, PKWARE_STREAM * pStream) {
     uint32_t nAvail = pStream->nOutLen - pStream->nOutPos;
     uint32_t nSize = *pnReqSize < nAvail ? *pnReqSize : nAvail;
     SMem::SMemCopy((char*)pStream->pOutBuf + pStream->nOutPos, pSrc, nSize);
@@ -577,7 +577,7 @@ void SCOMP_PkwareBufferWrite(void * pSrc, uint32_t * pnReqSize, PKWARE_STREAM * 
 
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareCompress (SCOMP.CPP)
-void __fastcall SCOMP_PkwareCompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, int * pnMode, uint32_t dwUnused) {
+void __fastcall PkwareCompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, int * pnMode, uint32_t dwUnused) {
     PKWARE_STREAM Stream;
     uint32_t nDictSize;
     TCmpStruct* pWorkBuf = (TCmpStruct*)SMem::SMemAlloc(sizeof(TCmpStruct), ".\\SOURCE\\SCOMP.CPP", 0x440, 0);
@@ -594,7 +594,7 @@ void __fastcall SCOMP_PkwareCompress(void * pOutBuf, uint32_t * pdwOutLength, vo
       nDictSize = nInLen < 0x600 ? 0x400 : 0x800;
     }
 
-    _3rdparty::PKWARE::implode::implode((pfnPkwareRead)SCOMP_PkwareBufferRead, (pfnPkwareWrite)SCOMP_PkwareBufferWrite, pWorkBuf, &Stream, &nCompType, &nDictSize);
+    _3rdparty::PKWARE::implode::implode((pfnPkwareRead)PkwareBufferRead, (pfnPkwareWrite)PkwareBufferWrite, pWorkBuf, &Stream, &nCompType, &nDictSize);
     SMem::SMemFree(pWorkBuf, ".\\SOURCE\\SCOMP.CPP", 0x467, 0);
     *pdwOutLength = Stream.nOutPos;
     *pnMode = 0;
@@ -602,7 +602,7 @@ void __fastcall SCOMP_PkwareCompress(void * pOutBuf, uint32_t * pdwOutLength, vo
 
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareDecompress (SCOMP.CPP)
-void __fastcall SCOMP_PkwareDecompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, void * pvUnused) {
+void __fastcall PkwareDecompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, void * pvUnused) {
     PKWARE_STREAM Stream;
     TDcmpStruct* pWorkBuf = (TDcmpStruct*)SMem::SMemAlloc(sizeof(TDcmpStruct), ".\\SOURCE\\SCOMP.CPP", 0x47b, 0);
     Stream.nOutLen = *pdwOutLength;
@@ -611,13 +611,13 @@ void __fastcall SCOMP_PkwareDecompress(void * pOutBuf, uint32_t * pdwOutLength, 
     Stream.pInBuf = pInBuf;
     Stream.nInPos = 0;
     Stream.nInLen = nInLen;
-    _3rdparty::PKWARE::explode::explode((pfnPkwareRead)SCOMP_PkwareBufferRead, (pfnPkwareWrite)SCOMP_PkwareBufferWrite, pWorkBuf, &Stream);
+    _3rdparty::PKWARE::explode::explode((pfnPkwareRead)PkwareBufferRead, (pfnPkwareWrite)PkwareBufferWrite, pWorkBuf, &Stream);
     SMem::SMemFree(pWorkBuf, ".\\SOURCE\\SCOMP.CPP", 0x48d, 0);
     *pdwOutLength = Stream.nOutPos;
 }
 
 // @sourcefile .\SOURCE\SCOMP.CPP
-void * __fastcall SCOMP_ArenaAlloc(D2ScompArenaStrc * pArenaState, int32_t nItems, int32_t nItemSize) {
+void * __fastcall ArenaAlloc(D2ScompArenaStrc * pArenaState, int32_t nItems, int32_t nItemSize) {
     uint32_t nSize = nItems * nItemSize;
     if (nSize & 3) {
       nSize += 4 - (nSize & 3);
@@ -634,7 +634,7 @@ void * __fastcall SCOMP_ArenaAlloc(D2ScompArenaStrc * pArenaState, int32_t nItem
 }
 
 // @sourcefile .\SOURCE\SCOMP.CPP
-void __fastcall SCOMP_ArenaFree(D2ScompArenaStrc * pArenaState, void * pBlock) {
+void __fastcall ArenaFree(D2ScompArenaStrc * pArenaState, void * pBlock) {
     if (!(pBlock < (void*)pArenaState->pBase || pBlock >= (void*)(pArenaState->pBase + pArenaState->nSize))) {
       return;
     }
@@ -642,7 +642,7 @@ void __fastcall SCOMP_ArenaFree(D2ScompArenaStrc * pArenaState, void * pBlock) {
     SMem::SMemFree(pBlock, ".\\SOURCE\\SCOMP.CPP", 0x4cc, 0);
 }
 
-static int __stdcall SCOMP_ZlibCompress(uint8_t * pDst, uint32_t * pnOutLen, uint8_t * pSrc, uint32_t nSrcLen, uint32_t nLevel) {
+static int __stdcall ZlibCompress(uint8_t * pDst, uint32_t * pnOutLen, uint8_t * pSrc, uint32_t nSrcLen, uint32_t nLevel) {
     z_stream zStream;
     D2ScompArenaStrc sArena;
     uint8_t aArenaBuf[300000];
@@ -654,8 +654,8 @@ static int __stdcall SCOMP_ZlibCompress(uint8_t * pDst, uint32_t * pnOutLen, uin
     sArena.pBase = aArenaBuf;
     zStream.opaque = &sArena;
     sArena.nSize = 300000;
-    zStream.zalloc = (z_alloc_func)SCOMP_ArenaAlloc;
-    zStream.zfree = (z_free_func)SCOMP_ArenaFree;
+    zStream.zalloc = (z_alloc_func)ArenaAlloc;
+    zStream.zfree = (z_free_func)ArenaFree;
     int nErr = _3rdparty::zlib::deflate::deflateInit_(&zStream, nLevel, "1.1.3", (int)sizeof(z_stream));
     if (nErr != 0) {
       return nErr;
@@ -672,7 +672,7 @@ static int __stdcall SCOMP_ZlibCompress(uint8_t * pDst, uint32_t * pnOutLen, uin
     return nErr;
 }
 
-void __fastcall SCOMP_ZlibCompressWithLevel(uint8_t * pDst, uint32_t * pnDstLen, uint8_t * pSrc, uint32_t nSrcLen, uint32_t * pUserData, int32_t nLevel) {
+void __fastcall ZlibCompressWithLevel(uint8_t * pDst, uint32_t * pnDstLen, uint8_t * pSrc, uint32_t nSrcLen, uint32_t * pUserData, int32_t nLevel) {
     uint32_t nZlibLevel;
     switch (nLevel) {
       case 1:
@@ -692,7 +692,7 @@ void __fastcall SCOMP_ZlibCompressWithLevel(uint8_t * pDst, uint32_t * pnDstLen,
     }
 
     uint32_t nOutLen = *pnDstLen;
-    int nRet = SCOMP_ZlibCompress(pDst, &nOutLen, pSrc, nSrcLen, nZlibLevel);
+    int nRet = ZlibCompress(pDst, &nOutLen, pSrc, nSrcLen, nZlibLevel);
     if (!nRet) {
       *pnDstLen = nOutLen;
       *pUserData = 0;
@@ -702,13 +702,13 @@ void __fastcall SCOMP_ZlibCompressWithLevel(uint8_t * pDst, uint32_t * pnDstLen,
     *pUserData = 0;
 }
 
-// @wasnamed SCOMP_Bzip2Decompress - one name on two different functions.
+// @wasnamed Bzip2Decompress - one name on two different functions.
 // @evidence Worker CALLed from 0041e340; the two are a wrapper/worker pair, not duplicates.
 // @caveat BOTH bodies are zlib (ZLIB_InflateInit / Inflate / InflateEnd, version string "1.1.3"), not
 // bzip2, so the whole pair may be misnamed. What would
 // settle it is the SCompDecompress method-table entry that points at 0041e340 and the compression id
 // it sits under.
-static int __stdcall SCOMP_InflateZlibStackArena(uint32_t * pnOutLen, uint8_t * pDst, uint32_t nSrcLen, uint8_t * pSrc) {
+static int __stdcall InflateZlibStackArena(uint32_t * pnOutLen, uint8_t * pDst, uint32_t nSrcLen, uint8_t * pSrc) {
     int32_t nRet;
     z_stream zStream;
     uint8_t aArenaBuf[47000];
@@ -718,8 +718,8 @@ static int __stdcall SCOMP_InflateZlibStackArena(uint32_t * pnOutLen, uint8_t * 
     zStream.avail_out = *pnOutLen;
     D2ScompArenaStrc sArena = {aArenaBuf, sizeof(aArenaBuf), aArenaBuf};
     zStream.opaque = &sArena;
-    zStream.zalloc = (z_alloc_func)SCOMP_ArenaAlloc;
-    zStream.zfree = (z_free_func)SCOMP_ArenaFree;
+    zStream.zalloc = (z_alloc_func)ArenaAlloc;
+    zStream.zfree = (z_free_func)ArenaFree;
     int nRetInit = _3rdparty::zlib::inflate::inflateInit_(&zStream, "1.1.3", (int)sizeof(z_stream));
     if (nRetInit) {
       return nRetInit;
@@ -739,41 +739,41 @@ static int __stdcall SCOMP_InflateZlibStackArena(uint32_t * pnOutLen, uint8_t * 
     return nRetInit;
 }
 
-void __fastcall SCOMP_Bzip2Decompress(uint8_t * pDst, uint32_t * pnDstLen, uint8_t * pSrc, uint32_t nSrcLen, void * pUserData) {
-    SCOMP_InflateZlibStackArena(pnDstLen, pDst, nSrcLen, pSrc);
+void __fastcall Bzip2Decompress(uint8_t * pDst, uint32_t * pnDstLen, uint8_t * pSrc, uint32_t nSrcLen, void * pUserData) {
+    InflateZlibStackArena(pnDstLen, pDst, nSrcLen, pSrc);
 }
 
 // @blizzard AdpcmMonoCompress (SCOMP.CPP)
-void __fastcall SCOMP_AdpcmMonoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample) {
+void __fastcall AdpcmMonoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample) {
     uint8_t nLevel;
-    SCOMP_SelectADPCMParams(nBitsPerSample, &nLevel, pUserData);
-    *pnDstLen = SCOMP_ADPCMEncode(*pnDstLen, pSrc, nSrcLen, 1, nLevel, (uint8_t *)pDst);
+    SelectADPCMParams(nBitsPerSample, &nLevel, pUserData);
+    *pnDstLen = ADPCMEncode(*pnDstLen, pSrc, nSrcLen, 1, nLevel, (uint8_t *)pDst);
 }
 
 // @blizzard AdpcmMonoDecompress (SCOMP.CPP)
-void __fastcall SCOMP_AdpcmMonoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t * pSrc, int32_t nSrcLen, void * pUserData) {
-    *pnDstLen = SCOMP_ADPCMDecode(pDst, *pnDstLen, pSrc, nSrcLen, 1);
+void __fastcall AdpcmMonoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t * pSrc, int32_t nSrcLen, void * pUserData) {
+    *pnDstLen = ADPCMDecode(pDst, *pnDstLen, pSrc, nSrcLen, 1);
 }
 
 // @blizzard AdpcmStereoCompress (SCOMP.CPP)
-void __fastcall SCOMP_AdpcmStereoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample) {
+void __fastcall AdpcmStereoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample) {
     uint8_t nLevel;
-    SCOMP_SelectADPCMParams(nBitsPerSample, &nLevel, pUserData);
-    *pnDstLen = SCOMP_ADPCMEncode(*pnDstLen, pSrc, nSrcLen, 2, nLevel, (uint8_t *)pDst);
+    SelectADPCMParams(nBitsPerSample, &nLevel, pUserData);
+    *pnDstLen = ADPCMEncode(*pnDstLen, pSrc, nSrcLen, 2, nLevel, (uint8_t *)pDst);
 }
 
 // @blizzard AdpcmStereoDecompress (SCOMP.CPP)
-void __fastcall SCOMP_AdpcmStereoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t * pSrc, int32_t nSrcLen, void * pUserData) {
-    *pnDstLen = SCOMP_ADPCMDecode(pDst, *pnDstLen, pSrc, nSrcLen, 2);
+void __fastcall AdpcmStereoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t * pSrc, int32_t nSrcLen, void * pUserData) {
+    *pnDstLen = ADPCMDecode(pDst, *pnDstLen, pSrc, nSrcLen, 2);
 }
 
 // @sourcefile .\SOURCE\SCOMP.CPP
 // Returns a scratch buffer for SCompCompress/SCompDecompress, the shared one when it is free.
 // Name from the PowerPC 1.13c Storm traceback table (static s_AllocDecompressBuffer @10049fa0).
 // 1.14d mac: 0000f191
-static uint32_t * SCOMP_s_AllocDecompressBuffer(uint32_t nSize, int32_t * pbShared) {
+static uint32_t * AllocDecompressBuffer(uint32_t nSize, int32_t * pbShared) {
     // Static local variables (originally global data)
-    static uint32_t gnScompTempBufferCapacity; D2_STATIC_GUARD_BSS(gnScompTempBufferCapacity, "Storm::Source::SComp::SCOMP_s_AllocDecompressBuffer::gnScompTempBufferCapacity");
+    static uint32_t gnScompTempBufferCapacity; D2_STATIC_GUARD_BSS(gnScompTempBufferCapacity, "Storm::Source::SComp::AllocDecompressBuffer::gnScompTempBufferCapacity");
 
     uint32_t* pBuf;
     /* LPCRITICAL_SECTION lpCriticalSection for EnterCriticalSection */ EnterCriticalSection(&lpCriticalSection_00779214);
@@ -803,7 +803,7 @@ static uint32_t * SCOMP_s_AllocDecompressBuffer(uint32_t nSize, int32_t * pbShar
 
 // @sourcefile .\SOURCE\SCOMP.CPP
 // 1.14d mac: 0000f2c1
-static void __stdcall SCOMP_ReleaseTempBuffer(int32_t bShared, void * pBuf) {
+static void __stdcall ReleaseTempBuffer(int32_t bShared, void * pBuf) {
     if (!pBuf) {
       return;
     }
@@ -826,29 +826,29 @@ static inline BOOL SCOMP_RangesOverlap(uint8_t* pA, uint8_t* pB, uint32_t nSize)
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SCompCompress". SComp exports exactly two symbols, SCompCompress and SCompDecompress.
 // @wasnamed SCOMP_Compress
-// @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table paSCompCompressCodecTable forward applying each selected codec, ping-pongs between the destination and a scratch buffer from SCOMP_s_AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
+// @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table paSCompCompressCodecTable forward applying each selected codec, ping-pongs between the destination and a scratch buffer from AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
 // @seealso SCompDecompress 0041e720
 BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSrc, uint32_t nSrcLen, uint32_t nMethodMask, uint32_t nLevel, uint32_t dwUserData) {
     static const SCompEncodeCodecEntryStrc paSCompCompressCodecTable[5] = {
     {
         /* .dwMethodMask = */ 0x40,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::SCOMP_AdpcmMonoCompress
+        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::AdpcmMonoCompress
     },
     {
         /* .dwMethodMask = */ 0x80,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::SCOMP_AdpcmStereoCompress
+        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::AdpcmStereoCompress
     },
     {
         /* .dwMethodMask = */ 0x1,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::SCOMP_HuffmanCompress
+        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::HuffmanCompress
     },
     {
         /* .dwMethodMask = */ 0x2,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::SCOMP_ZlibCompressWithLevel
+        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::ZlibCompressWithLevel
     },
     {
         /* .dwMethodMask = */ 0x8,
-        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::SCOMP_PkwareCompress
+        /* .pfnCodec = */ (pfnSCompEncodeCodec)&Storm::Source::SComp::PkwareCompress
     }
 }; D2_STATIC_GUARD(paSCompCompressCodecTable, "Storm::Source::SComp::SCompCompress::paSCompCompressCodecTable");
 
@@ -878,7 +878,7 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
     int32_t bTempBufShared = 0;
     uint8_t* pWorkBuf = nullptr;
     if (nPasses >= 2 || SCOMP_RangesOverlap(pDst, (uint8_t*)pSrc, nSrcLen) && nPasses) {
-      pWorkBuf = (uint8_t*)SCOMP_s_AllocDecompressBuffer(nSrcLen, &bTempBufShared);
+      pWorkBuf = (uint8_t*)AllocDecompressBuffer(nSrcLen, &bTempBufShared);
     }
 
     // Passes alternate between the work buffer and the destination after its method byte.
@@ -916,7 +916,7 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
       }
     }
     *pnDstLen = nInSize;
-    SCOMP_ReleaseTempBuffer(bTempBufShared, pWorkBuf);
+    ReleaseTempBuffer(bTempBufShared, pWorkBuf);
     return 1;
 }
 
@@ -966,7 +966,7 @@ BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t *
     int32_t bTempBufShared = 0;
     uint32_t* pWorkBuf = nullptr;
     if (nOperations >= 2 || (SCOMP_RangesOverlap((uint8_t*)pDst, (uint8_t*)pSrc, nSrcSizeIn) && nOperations)) {
-      pWorkBuf = SCOMP_s_AllocDecompressBuffer(nDestSize, &bTempBufShared);
+      pWorkBuf = AllocDecompressBuffer(nDestSize, &bTempBufShared);
     }
 
     // Apply each method, last table entry first, alternating between the destination and the work buffer.
@@ -991,12 +991,12 @@ BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t *
       SMem::SMemCopy(pDst, pCurrent, nCurrentSize);
     }
     *pnDstSize = nCurrentSize;
-    SCOMP_ReleaseTempBuffer(bTempBufShared, pWorkBuf);
+    ReleaseTempBuffer(bTempBufShared, pWorkBuf);
     return 1;
 }
 
 // @sourcefile .\SOURCE\SCOMP.CPP
-BOOL __stdcall SCOMP_CleanupTempBuffer() {
+BOOL __stdcall FreeTempBuffer() {
     if (gpScompTempBuffer) {
       SMem::SMemFree(gpScompTempBuffer, ".\\SOURCE\\SCOMP.CPP", 0x733, 0);
       gpScompTempBuffer = 0;
@@ -1010,7 +1010,7 @@ void __fastcall Unreferenced_0041e8f0(StormLinkStrc * pLink) {
     pLink->pNext = 0;
 }
 
-StormLinkStrc * __fastcall HUFFMAN_GetDecodedOffset(StormLinkStrc * pNode, int, intptr_t pBase) {
+StormLinkStrc * __fastcall HuffmanGetDecodedOffset(StormLinkStrc * pNode, int, intptr_t pBase) {
     intptr_t nOffset = pNode->pNext;
     if (nOffset < 0) {
       return (StormLinkStrc*)~nOffset;
@@ -1022,16 +1022,16 @@ StormLinkStrc * __fastcall HUFFMAN_GetDecodedOffset(StormLinkStrc * pNode, int, 
     return (StormLinkStrc*)(nOffset + pBase);
 }
 
-intptr_t __fastcall Unreferenced_0041e930(StormLinkStrc * pLink) {
+intptr_t __fastcall TSLinkNext(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-intptr_t __fastcall Unreferenced_0041e940(void * pHandle) {
+intptr_t __fastcall Unknown2(void * pHandle) {
     StormLinkStrc* pLink = **(StormLinkStrc***)pHandle;
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-void __fastcall LINKEDLIST_NodeDestructor_Unref_0041e970(StormLinkStrc * pNode) {
+void __fastcall LinkedListNodeDestructor2(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1045,20 +1045,20 @@ void __fastcall LINKEDLIST_NodeDestructor_Unref_0041e970(StormLinkStrc * pNode) 
     pNode->pNext = 0;
 }
 
-void __fastcall Unreferenced_0041e9b0(StormLinkedListStrc * pList) {
+void __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
 }
 
-int __fastcall Unreferenced_0041e9d0(int * pValueA, int * pValueB) {
+int __fastcall Swap(int * pValueA, int * pValueB) {
     int iVar1 = *pValueA;
     *pValueA = *pValueB;
     *pValueB = iVar1;
     return iVar1;
 }
 
-uint32_t __fastcall BITBUFFER_ReadBits(D2BitStreamReaderStrc * pBitBuf, int, uint32_t nBits, uint32_t nMask) {
+uint32_t __fastcall BitBufferReadBits(D2BitStreamReaderStrc * pBitBuf, int, uint32_t nBits, uint32_t nMask) {
     if (pBitBuf->nBitCount <= nBits) {
       pBitBuf->dwBitBuffer |= (uint32_t)*pBitBuf->pCur << D2_SHIFT_COUNT(pBitBuf->nBitCount);
       pBitBuf->nBitCount += 0x10;
@@ -1071,25 +1071,25 @@ uint32_t __fastcall BITBUFFER_ReadBits(D2BitStreamReaderStrc * pBitBuf, int, uin
     return nValue;
 }
 
-void __stdcall SCOMP_DecompressSimple(uint32_t * pDst, uint32_t * pnDstSize, uint32_t * pSrc, uint32_t nSrcSize) {
+void __stdcall DecompressSimple(uint32_t * pDst, uint32_t * pnDstSize, uint32_t * pSrc, uint32_t nSrcSize) {
     SCompDecompress(pDst, pnDstSize, pSrc, nSrcSize, nullptr);
 }
 
-intptr_t __fastcall Unreferenced_0041ea40(StormLinkStrc * pLink) {
+intptr_t __fastcall TSLinkNext2(StormLinkStrc * pLink) {
     return pLink->pNext <= 0 ? 0 : pLink->pNext;
 }
 
-uintptr_t __fastcall Unreferenced_0041ea50(StormLinkStrc * pLink) {
+uintptr_t __fastcall TSLinkRawNext(StormLinkStrc * pLink) {
     return pLink->pNext;
 }
 
-StormLinkStrc * __fastcall Unreferenced_0041ea60(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct(StormLinkStrc * pLink) {
     pLink->pPrevLink = nullptr;
     pLink->pNext = 0;
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041ea70(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1103,7 +1103,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041ea70(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __fastcall LINKEDLIST_NodeDestructor_Unref_0041eae0(StormLinkStrc * pNode) {
+void __fastcall LinkedListNodeDestructor3(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1117,7 +1117,7 @@ void __fastcall LINKEDLIST_NodeDestructor_Unref_0041eae0(StormLinkStrc * pNode) 
     pNode->pNext = 0;
 }
 
-int32_t __fastcall HUFFMAN_GetNextNodeOrDefault(int32_t pThis, int, int32_t nChildOrDefault) {
+int32_t __fastcall HuffmanGetNextNodeOrDefault(int32_t pThis, int, int32_t nChildOrDefault) {
     if (nChildOrDefault) {
       return nChildOrDefault;
     }
@@ -1126,7 +1126,7 @@ int32_t __fastcall HUFFMAN_GetNextNodeOrDefault(int32_t pThis, int, int32_t nChi
     return nChildOrDefault;
 }
 
-void __fastcall LINKEDLIST_UnlinkNode(StormLinkedListStrc * pThis, int, int * pNode) {
+void __fastcall LinkedListUnlinkNode(StormLinkedListStrc * pThis, int, int * pNode) {
     StormLinkStrc** pPrevLink;
     if (!pNode) {
       pNode = (int*)&pThis->head;
@@ -1144,13 +1144,13 @@ void __fastcall LINKEDLIST_UnlinkNode(StormLinkedListStrc * pThis, int, int * pN
     ((StormLinkStrc*)pNode)->pNext = 0;
 }
 
-uint32_t * __fastcall Unreferenced_0041ebb0(uint32_t * pData) {
+uint32_t * __fastcall TSLinkConstruct2(uint32_t * pData) {
     *pData = 0;
     pData[1] = 0;
     return pData;
 }
 
-int32_t __fastcall HUFFMAN_DecodeSymbol(D2HuffmanContextStrc * pThis, int, D2BitStreamReaderStrc * pBitBuf) {
+int32_t __fastcall HuffmanDecodeSymbol(D2HuffmanContextStrc * pThis, int, D2BitStreamReaderStrc * pBitBuf) {
     if (pBitBuf->nBitCount <= 7) {
       pBitBuf->dwBitBuffer |= (uint32_t)*pBitBuf->pCur << pBitBuf->nBitCount;
       pBitBuf->nBitCount += 0x10;
@@ -1218,7 +1218,7 @@ int32_t __fastcall HUFFMAN_DecodeSymbol(D2HuffmanContextStrc * pThis, int, D2Bit
     return pTreeNode->nSymbol;
 }
 
-void __fastcall LINKEDLIST_NodeDestructor_Unref_0041ed30(StormLinkStrc * pNode) {
+void __fastcall LinkedListNodeDestructor4(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -1232,7 +1232,7 @@ void __fastcall LINKEDLIST_NodeDestructor_Unref_0041ed30(StormLinkStrc * pNode) 
     pNode->pNext = 0;
 }
 
-StormLinkedListStrc * __fastcall Unreferenced_0041ed70(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall TSListConstruct(StormLinkedListStrc * pList) {
     TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
@@ -1240,7 +1240,7 @@ StormLinkedListStrc * __fastcall Unreferenced_0041ed70(StormLinkedListStrc * pLi
     return pList;
 }
 
-void __fastcall LINKEDLIST_MoveNode(int * * pListHead, int, int * * pNode, int32_t nInsertAtHead, int * * pInsertRef) {
+void __fastcall LinkedListMoveNode(int * * pListHead, int, int * * pNode, int32_t nInsertAtHead, int * * pInsertRef) {
     StormLinkStrc* pNodeCur = (StormLinkStrc*)pNode;
     if (!pNode) {
       pNodeCur = (StormLinkStrc*)(pListHead + 1);
@@ -1311,13 +1311,13 @@ template<> __declspec(noinline) inline void TSList<HUFFNODE, TSGetLink<HUFFNODE>
 
 namespace Storm { namespace Source { namespace SComp {
 
-void * __fastcall LINKEDLIST_LinkBefore(void * pNode) {
+void * __fastcall LinkedListLinkBefore(void * pNode) {
     ((D2CompressHuffNodeStrc*)pNode)->pNext = 0;
     ((D2CompressHuffNodeStrc*)pNode)->nPrevOffset = 0;
     return pNode;
 }
 
-void __fastcall LINKEDLIST_NodeDestructor(StormLinkStrc * pNode) {
+void __fastcall LinkedListNodeDestructor5(StormLinkStrc * pNode) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pNext = pNode->pPrevLink;
     if (!pNext) {
@@ -1331,20 +1331,20 @@ void __fastcall LINKEDLIST_NodeDestructor(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-D2CompressHuffNodeStrc * __fastcall HUFFMAN_AllocateNode(D2HuffmanContextStrc * pThis, int, int32_t nInsertMode) {
+D2CompressHuffNodeStrc * __fastcall HuffmanAllocNode(D2HuffmanContextStrc * pThis, int, int32_t nInsertMode) {
     D2CompressHuffNodeStrc* pNode = pThis->nFreeListBack;
     if ((intptr_t)pNode <= 0 || !pNode) {
       pNode = pThis->aNodes + pThis->nNodeCount;
       pThis->nNodeCount++;
     }
 
-    vc8_thiscall(LINKEDLIST_MoveNode)((int**)&pThis->nActiveCount, (int**)pNode, nInsertMode, nullptr);
+    vc8_thiscall(LinkedListMoveNode)((int**)&pThis->nActiveCount, (int**)pNode, nInsertMode, nullptr);
     pNode->pParent = 0;
     pNode->pSibling = 0;
     return pNode;
 }
 
-void __fastcall COMPRESS_InitEncoderContext(D2CompressEncoderStrc * pEncoder, int, uint32_t nTableSel) {
+void __fastcall CompressInitEncoderContext(D2CompressEncoderStrc * pEncoder, int, uint32_t nTableSel) {
     // Static local variables (originally global data)
     static uint8_t gaCompressHuffmanWeightTables[2322] = {
     0xa,
@@ -3669,7 +3669,7 @@ void __fastcall COMPRESS_InitEncoderContext(D2CompressEncoderStrc * pEncoder, in
     0x0,
     0x0,
     0x0
-}; D2_STATIC_GUARD(gaCompressHuffmanWeightTables, "Storm::Source::SComp::COMPRESS_InitEncoderContext::gaCompressHuffmanWeightTables");
+}; D2_STATIC_GUARD(gaCompressHuffmanWeightTables, "Storm::Source::SComp::CompressInitEncoderContext::gaCompressHuffmanWeightTables");
 
     while (D2CompressHuffNodeStrc* pNode = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sSortedList)) {
       STORMLIST_LinkNode(&pEncoder->sFreeList, pNode, STORMLIST_LINK_AFTER, nullptr);
@@ -3757,7 +3757,7 @@ void __fastcall COMPRESS_InitEncoderContext(D2CompressEncoderStrc * pEncoder, in
     pEncoder->nRootWeight = 1;
 }
 
-void __fastcall COMPRESS_UpdateFrequencies(D2CompressEncoderStrc * pEncoder, int, D2CompressHuffNodeStrc * pSymbolNode) {
+void __fastcall CompressUpdateFrequencies(D2CompressEncoderStrc * pEncoder, int, D2CompressHuffNodeStrc * pSymbolNode) {
     while (pSymbolNode) {
       pSymbolNode->nWeight++;
       D2CompressHuffNodeStrc* pPrev = pSymbolNode;
@@ -3793,7 +3793,7 @@ void __fastcall COMPRESS_UpdateFrequencies(D2CompressEncoderStrc * pEncoder, int
     }
 }
 
-void __fastcall COMPRESS_FlushEncoderState(StormLinkedListStrc * pEncoder) {
+void __fastcall CompressFlushEncoderState(StormLinkedListStrc * pEncoder) {
     StormLinkStrc** pPrevLink;
     ((TSList<HUFFNODE, TSGetLink<HUFFNODE>>*)pEncoder)->UnlinkAll();
     StormLinkStrc* pSVar1 = &pEncoder->head;
@@ -3824,8 +3824,8 @@ static inline void StormListConstruct(StormLinkedListStrc * pList) {
 }
 
 // Initialise a Huffman encoder/decoder context: zero all linked-list sentinels, set epoch to 1, clear node-count and quick-table epoch
-D2CompressEncoderStrc * __fastcall HUFFMAN_InitContext(D2CompressEncoderStrc * pEncoder) {
-    _eh_vector_constructor_iterator_(pEncoder->aNodePool, sizeof(D2CompressHuffNodeStrc), 0x203, (void (__fastcall *)(void*))LINKEDLIST_LinkBefore, (void (__fastcall *)(void*))LINKEDLIST_NodeDestructor);
+D2CompressEncoderStrc * __fastcall HuffmanInitContext(D2CompressEncoderStrc * pEncoder) {
+    _eh_vector_constructor_iterator_(pEncoder->aNodePool, sizeof(D2CompressHuffNodeStrc), 0x203, (void (__fastcall *)(void*))LinkedListLinkBefore, (void (__fastcall *)(void*))LinkedListNodeDestructor5);
     StormListConstruct(&pEncoder->sFreeList);
     StormListConstruct(&pEncoder->sSortedList);
     pEncoder->nRootWeight = 1;
@@ -3833,7 +3833,7 @@ D2CompressEncoderStrc * __fastcall HUFFMAN_InitContext(D2CompressEncoderStrc * p
     return pEncoder;
 }
 
-void __fastcall COMPRESS_EncodeSymbol(D2CompressEncoderStrc * pEncoder, int, int nSymbol) {
+void __fastcall CompressEncodeSymbol(D2CompressEncoderStrc * pEncoder, int, int nSymbol) {
     D2CompressHuffNodeStrc* pParent = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sSortedList);
     D2CompressHuffNodeStrc* pMovedNode = (D2CompressHuffNodeStrc*)STORMLIST_GetHead(&pEncoder->sFreeList);
     if (!pMovedNode) {
@@ -3859,11 +3859,11 @@ void __fastcall COMPRESS_EncodeSymbol(D2CompressEncoderStrc * pEncoder, int, int
     pNewNode->pParent = pParent;
     pEncoder->apSymbolNodes[nSymbol] = pNewNode;
     pParent->pSibling = pNewNode;
-    vc8_thiscall(COMPRESS_UpdateFrequencies)(pEncoder, pNewNode);
+    vc8_thiscall(CompressUpdateFrequencies)(pEncoder, pNewNode);
 }
 
 
-void __fastcall COMPRESS_DestroyEncoderContext(D2CompressEncoderStrc * pEncoder) {
+void __fastcall CompressDestroyEncoderContext(D2CompressEncoderStrc * pEncoder) {
     StormLinkStrc** pPrevLink;
     StormLinkedListStrc* pSortedList = &pEncoder->sSortedList;
     ((TSList<HUFFNODE, TSGetLink<HUFFNODE>>*)pSortedList)->UnlinkAll();
@@ -3889,10 +3889,10 @@ void __fastcall COMPRESS_DestroyEncoderContext(D2CompressEncoderStrc * pEncoder)
       pTerminator->pNext = 0;
     }
 
-    _eh_vector_destructor_iterator_(pEncoder->aNodePool, sizeof(D2CompressHuffNodeStrc), sizeof(pEncoder->aNodePool) / sizeof(pEncoder->aNodePool[0]), (void (__fastcall *)(void*))LINKEDLIST_NodeDestructor);
+    _eh_vector_destructor_iterator_(pEncoder->aNodePool, sizeof(D2CompressHuffNodeStrc), sizeof(pEncoder->aNodePool) / sizeof(pEncoder->aNodePool[0]), (void (__fastcall *)(void*))LinkedListNodeDestructor5);
 }
 
-int __fastcall HUFFMAN_DecompressBlock(D2HuffmanContextStrc * pDecoderCtx, int, uint8_t * pDst, int32_t nDstMax, D2BitStreamReaderStrc * pBitBuf) {
+int __fastcall HuffmanDecompressBlock(D2HuffmanContextStrc * pDecoderCtx, int, uint8_t * pDst, int32_t nDstMax, D2BitStreamReaderStrc * pBitBuf) {
     if (!nDstMax) {
       return 0;
     }
@@ -3906,11 +3906,11 @@ int __fastcall HUFFMAN_DecompressBlock(D2HuffmanContextStrc * pDecoderCtx, int, 
     uint32_t dwTableSel = pBitBuf->dwBitBuffer & 0xff;
     pBitBuf->dwBitBuffer >>= 8;
     pBitBuf->nBitCount -= 8;
-    vc8_thiscall(COMPRESS_InitEncoderContext)((D2CompressEncoderStrc*)pDecoderCtx, dwTableSel);
+    vc8_thiscall(CompressInitEncoderContext)((D2CompressEncoderStrc*)pDecoderCtx, dwTableSel);
     pDecoderCtx->nUnused0 = ((uint8_t)dwTableSel == 0);
     uint8_t* pOutCur = pDst;
     do {
-      int32_t nSymbol = vc8_thiscall(HUFFMAN_DecodeSymbol)(pDecoderCtx, pBitBuf);
+      int32_t nSymbol = vc8_thiscall(HuffmanDecodeSymbol)(pDecoderCtx, pBitBuf);
       if (nSymbol == 0x101) {
         if (pBitBuf->nBitCount <= 8) {
           pBitBuf->dwBitBuffer |= (uint32_t)(*pBitBuf->pCur) << pBitBuf->nBitCount;
@@ -3922,9 +3922,9 @@ int __fastcall HUFFMAN_DecompressBlock(D2HuffmanContextStrc * pDecoderCtx, int, 
         pBitBuf->dwBitBuffer >>= 8;
         pBitBuf->nBitCount -= 8;
         nSymbol = dwRawByte;
-        vc8_thiscall(COMPRESS_EncodeSymbol)((D2CompressEncoderStrc*)pDecoderCtx, dwRawByte);
+        vc8_thiscall(CompressEncodeSymbol)((D2CompressEncoderStrc*)pDecoderCtx, dwRawByte);
         if (!pDecoderCtx->nUnused0) {
-          vc8_thiscall(COMPRESS_UpdateFrequencies)((D2CompressEncoderStrc*)pDecoderCtx, pDecoderCtx->_pad306C[dwRawByte]);
+          vc8_thiscall(CompressUpdateFrequencies)((D2CompressEncoderStrc*)pDecoderCtx, pDecoderCtx->_pad306C[dwRawByte]);
         }
       }
       if (nSymbol == 0x100) {
@@ -3936,48 +3936,48 @@ int __fastcall HUFFMAN_DecompressBlock(D2HuffmanContextStrc * pDecoderCtx, int, 
         return (int)(pOutCur - pDst);
       }
       if (pDecoderCtx->nUnused0) {
-        vc8_thiscall(COMPRESS_UpdateFrequencies)((D2CompressEncoderStrc*)pDecoderCtx, pDecoderCtx->_pad306C[nSymbol]);
+        vc8_thiscall(CompressUpdateFrequencies)((D2CompressEncoderStrc*)pDecoderCtx, pDecoderCtx->_pad306C[nSymbol]);
       }
     } while (true);
 
     return (int)(pOutCur - pDst);
 }
 
-int __fastcall COMPRESS_EncodeBuffer(D2CompressEncoderStrc * pHuffCtx, int, D2BitStreamWriterStrc * pBitStream, uint8_t * pbSrc, int32_t nSrcLen, uint32_t nTableSel) {
-    vc8_thiscall(COMPRESS_InitEncoderContext)(pHuffCtx, nTableSel);
+int __fastcall CompressEncodeBuffer(D2CompressEncoderStrc * pHuffCtx, int, D2BitStreamWriterStrc * pBitStream, uint8_t * pbSrc, int32_t nSrcLen, uint32_t nTableSel) {
+    vc8_thiscall(CompressInitEncoderContext)(pHuffCtx, nTableSel);
     pHuffCtx->nReserved00 = (uint8_t)nTableSel == 0;
-    vc8_thiscall(BITSTREAM_WriteBits)(pBitStream, (uint8_t)nTableSel, 8);
+    vc8_thiscall(BitStreamWriteBits)(pBitStream, (uint8_t)nTableSel, 8);
     uint8_t* pbCur = pbSrc;
     while (nSrcLen) {
       nSrcLen--;
       uint32_t nSymbol = *pbCur++;
       if (!pHuffCtx->apSymbolNodes[nSymbol]) {
-        vc8_thiscall(BITSTREAM_WriteLiteralByte)(pHuffCtx, pBitStream, 0x101);
-        vc8_thiscall(BITSTREAM_WriteBits)(pBitStream, nSymbol, 8);
-        vc8_thiscall(COMPRESS_EncodeSymbol)(pHuffCtx, nSymbol);
+        vc8_thiscall(BitStreamWriteLiteralByte)(pHuffCtx, pBitStream, 0x101);
+        vc8_thiscall(BitStreamWriteBits)(pBitStream, nSymbol, 8);
+        vc8_thiscall(CompressEncodeSymbol)(pHuffCtx, nSymbol);
         if (!pHuffCtx->nReserved00) {
-          vc8_thiscall(COMPRESS_UpdateFrequencies)(pHuffCtx, pHuffCtx->apSymbolNodes[nSymbol]);
+          vc8_thiscall(CompressUpdateFrequencies)(pHuffCtx, pHuffCtx->apSymbolNodes[nSymbol]);
         }
       } else {
-        vc8_thiscall(BITSTREAM_WriteLiteralByte)(pHuffCtx, pBitStream, nSymbol);
+        vc8_thiscall(BitStreamWriteLiteralByte)(pHuffCtx, pBitStream, nSymbol);
       }
       if (pHuffCtx->nReserved00) {
-        vc8_thiscall(COMPRESS_UpdateFrequencies)(pHuffCtx, pHuffCtx->apSymbolNodes[nSymbol]);
+        vc8_thiscall(CompressUpdateFrequencies)(pHuffCtx, pHuffCtx->apSymbolNodes[nSymbol]);
       }
     }
 
-    vc8_thiscall(BITSTREAM_WriteLiteralByte)(pHuffCtx, pBitStream, 0x100);
-    BITSTREAM_Flush(pBitStream);
-    return BITBUFFER_GetRemainingBits(pBitStream);
+    vc8_thiscall(BitStreamWriteLiteralByte)(pHuffCtx, pBitStream, 0x100);
+    BitStreamFlush(pBitStream);
+    return BitBufferGetRemainingBits(pBitStream);
 }
 
-D2CompressEncoderStrc * __fastcall HUFFMAN_Constructor(D2CompressEncoderStrc * pEncoder) {
-    HUFFMAN_InitContext(pEncoder);
+D2CompressEncoderStrc * __fastcall HuffmanConstructor(D2CompressEncoderStrc * pEncoder) {
+    HuffmanInitContext(pEncoder);
     return pEncoder;
 }
 
-D2HuffmanContextStrc * __fastcall HUFFMAN_ConstructorWithTable(D2HuffmanContextStrc * pHuffCtx) {
-    HUFFMAN_InitContext((D2CompressEncoderStrc*)pHuffCtx);
+D2HuffmanContextStrc * __fastcall HuffmanConstructorWithTable(D2HuffmanContextStrc * pHuffCtx) {
+    HuffmanInitContext((D2CompressEncoderStrc*)pHuffCtx);
     D2HuffQuickEntryStrc* pQuickEntry = pHuffCtx->aQuickTable;
     int nCount = 0x80;
     do {
@@ -3990,28 +3990,28 @@ D2HuffmanContextStrc * __fastcall HUFFMAN_ConstructorWithTable(D2HuffmanContextS
 }
 
 // @blizzard HuffmanCompress (SCOMP.CPP)
-void __fastcall SCOMP_HuffmanCompress(uint8_t * pBitStreamCtx, uint32_t * pnBytesWritten, uint8_t * pbSrc, int32_t nSrcLen, uint8_t * pbTableSel, uint32_t dwFlags) {
+void __fastcall HuffmanCompress(uint8_t * pBitStreamCtx, uint32_t * pnBytesWritten, uint8_t * pbSrc, int32_t nSrcLen, uint8_t * pbTableSel, uint32_t dwFlags) {
     D2CompressEncoderStrc aHuffCtx;
     D2BitStreamWriterStrc aBitStream;
-    vc8_thiscall(LINKEDLIST_InsertAfter)(&aBitStream, pBitStreamCtx, *pnBytesWritten);
-    HUFFMAN_InitContext(&aHuffCtx);
-    int nBytesWritten = vc8_thiscall(COMPRESS_EncodeBuffer)(&aHuffCtx, &aBitStream, pbSrc, nSrcLen, *pbTableSel);
+    vc8_thiscall(LinkedListInsertAfter)(&aBitStream, pBitStreamCtx, *pnBytesWritten);
+    HuffmanInitContext(&aHuffCtx);
+    int nBytesWritten = vc8_thiscall(CompressEncodeBuffer)(&aHuffCtx, &aBitStream, pbSrc, nSrcLen, *pbTableSel);
     *pnBytesWritten = nBytesWritten;
-    COMPRESS_DestroyEncoderContext(&aHuffCtx);
+    CompressDestroyEncoderContext(&aHuffCtx);
 }
 
 // @blizzard HuffmanDecompress (SCOMP.CPP)
-void __fastcall SCOMP_HuffmanDecompress(uint8_t * pDst, int * pnDstSize, uint32_t * pBitStreamCtx, uint32_t dwFlags, void * pvParam) {
+void __fastcall HuffmanDecompress(uint8_t * pDst, int * pnDstSize, uint32_t * pBitStreamCtx, uint32_t dwFlags, void * pvParam) {
     D2HuffmanContextStrc aHuffCtx;
     D2BitStreamReaderStrc sListHead;
-    vc8_thiscall(LINKEDLIST_Unlink)(&sListHead, pBitStreamCtx);
-    HUFFMAN_ConstructorWithTable(&aHuffCtx);
-    int pBytesWritten = vc8_thiscall(HUFFMAN_DecompressBlock)(&aHuffCtx, pDst, *pnDstSize, &sListHead);
+    vc8_thiscall(LinkedListUnlink)(&sListHead, pBitStreamCtx);
+    HuffmanConstructorWithTable(&aHuffCtx);
+    int pBytesWritten = vc8_thiscall(HuffmanDecompressBlock)(&aHuffCtx, pDst, *pnDstSize, &sListHead);
     *pnDstSize = pBytesWritten;
-    COMPRESS_DestroyEncoderContext((D2CompressEncoderStrc*)&aHuffCtx);
+    CompressDestroyEncoderContext((D2CompressEncoderStrc*)&aHuffCtx);
 }
 
-void __fastcall LINKEDLIST_NodeDestructor_Unref_00420430(StormLinkStrc * pNode) {
+void __fastcall LinkedListNodeDestructor6(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -4025,12 +4025,12 @@ void __fastcall LINKEDLIST_NodeDestructor_Unref_00420430(StormLinkStrc * pNode) 
     pNode->pNext = 0;
 }
 
-void StaticInit_CriticalSection_00779214() {
+void StaticInitSCompCriticalSection() {
     InitializeCriticalSection(&lpCriticalSection_00779214);
-    atexit(StaticFini_CriticalSection_00779214);
+    atexit(StaticFiniSCompCriticalSection);
 }
 
-void StaticFini_CriticalSection_00779214() {
+void StaticFiniSCompCriticalSection() {
     DeleteCriticalSection(&lpCriticalSection_00779214);
 }
 

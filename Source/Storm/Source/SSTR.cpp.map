@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "SSTR_FindChar",
+      "name": "FindChar",
       "address": "00413510",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "SSTR_FindChar",
+        "FindChar",
         "SErrSetLastError",
         "SStrChrR",
         "SStrChr"
@@ -251,7 +251,7 @@
       ]
     },
     {
-      "name": "SSTR_ISStrVPrintf",
+      "name": "ISStrVPrintf",
       "address": "00413a00",
       "lines": [
         {
@@ -261,7 +261,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "SSTR_ISStrVPrintf",
+        "ISStrVPrintf",
         "vsprintf",
         "_vsnprintf"
       ],
@@ -302,7 +302,7 @@
       "calledFunctions": [
         "SStrPrintf",
         "SErrSetLastError",
-        "SSTR_ISStrVPrintf"
+        "ISStrVPrintf"
       ],
       "usedTypes": [
         "uint32_t"
@@ -322,7 +322,7 @@
       "calledFunctions": [
         "SStrVPrintf",
         "SErrSetLastError",
-        "SSTR_ISStrVPrintf"
+        "ISStrVPrintf"
       ],
       "usedTypes": [
         "uint32_t",
@@ -514,7 +514,7 @@
       ]
     },
     {
-      "name": "SSTR_bjhash",
+      "name": "Bjhash",
       "address": "00413f30",
       "lines": [
         {
@@ -524,7 +524,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "SSTR_bjhash"
+        "Bjhash"
       ],
       "usedTypes": [
         "uint32_t",
@@ -558,7 +558,7 @@
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
         "SStrHashHT",
-        "SSTR_bjhash",
+        "Bjhash",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -646,7 +646,7 @@
       ]
     },
     {
-      "name": "SSTR_PowDoubleInt",
+      "name": "PowDoubleInt",
       "address": "00414260",
       "lines": [
         {
@@ -656,7 +656,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "SSTR_PowDoubleInt"
+        "PowDoubleInt"
       ],
       "usedTypes": [
         "uint32_t"
@@ -674,7 +674,7 @@
       ]
     },
     {
-      "name": "SSTR_InitializeFloatDigits",
+      "name": "InitializeFloatDigits",
       "address": "004142a0",
       "lines": [
         {
@@ -684,7 +684,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "SSTR_InitializeFloatDigits"
+        "InitializeFloatDigits"
       ],
       "usedTypes": [
         "uint32_t"
@@ -731,7 +731,7 @@
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
         "SStrInitialize",
-        "SSTR_InitializeFloatDigits"
+        "InitializeFloatDigits"
       ],
       "dh": "44dca0f1"
     },
@@ -749,7 +749,7 @@
         "SStrToInt64",
         "SErrSetLastError",
         "_allmul",
-        "SSTR_PowDoubleInt"
+        "PowDoubleInt"
       ],
       "usedTypes": [
         "int64_t",
@@ -789,7 +789,7 @@
         "SStrToDouble",
         "SErrSetLastError",
         "SStrInitialize",
-        "SSTR_PowDoubleInt",
+        "PowDoubleInt",
         "SStrToInt"
       ],
       "usedTypes": [
@@ -817,7 +817,7 @@
         "SStrToFloat",
         "SErrSetLastError",
         "SStrInitialize",
-        "SSTR_PowDoubleInt",
+        "PowDoubleInt",
         "SStrToInt"
       ],
       "usedTypes": [
@@ -832,7 +832,7 @@
       ]
     },
     {
-      "name": "UTF16_CalculateUTF8Length",
+      "name": "Utf16CalcUTF8Length",
       "address": "006c7030",
       "lines": [
         {
@@ -842,7 +842,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "UTF16_CalculateUTF8Length"
+        "Utf16CalcUTF8Length"
       ],
       "usedTypes": [
         "uint16_t",
@@ -911,7 +911,7 @@
       ]
     },
     {
-      "name": "UTF8_CalculateUTF16Length",
+      "name": "Utf8CalcUTF16Length",
       "address": "006c72f0",
       "lines": [
         {
@@ -921,7 +921,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "UTF8_CalculateUTF16Length"
+        "Utf8CalcUTF16Length"
       ],
       "usedTypes": [
         "uint32_t"
@@ -943,7 +943,7 @@
       ]
     },
     {
-      "name": "UTF8_ToUTF16",
+      "name": "Utf8ToUTF16",
       "address": "006c7410",
       "lines": [
         {
@@ -953,7 +953,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "UTF8_ToUTF16"
+        "Utf8ToUTF16"
       ],
       "usedTypes": [
         "uint32_t",
@@ -1046,7 +1046,7 @@
       ]
     },
     {
-      "name": "UTF8_AdvanceToCharBoundary",
+      "name": "Utf8AdvanceToCharBoundary",
       "address": "006c7790",
       "lines": [
         {
@@ -1056,7 +1056,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "UTF8_AdvanceToCharBoundary"
+        "Utf8AdvanceToCharBoundary"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1078,7 +1078,7 @@
       ]
     },
     {
-      "name": "UTF8_StepBackOneChar",
+      "name": "Utf8StepBackOneChar",
       "address": "006c77b0",
       "lines": [
         {
@@ -1088,8 +1088,8 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "UTF8_StepBackOneChar",
-        "UTF8_AdvanceToCharBoundary"
+        "Utf8StepBackOneChar",
+        "Utf8AdvanceToCharBoundary"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1107,7 +1107,7 @@
       ]
     },
     {
-      "name": "UTF8_StepForwardOneChar",
+      "name": "Utf8StepForwardOneChar",
       "address": "006c77d0",
       "lines": [
         {
@@ -1117,8 +1117,8 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "UTF8_StepForwardOneChar",
-        "UTF8_AdvanceToCharBoundary"
+        "Utf8StepForwardOneChar",
+        "Utf8AdvanceToCharBoundary"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1136,7 +1136,7 @@
       ]
     },
     {
-      "name": "TRANSTBL_UnicodeToSingleByte",
+      "name": "TransTblUnicodeToSingleByte",
       "address": "006c77f0",
       "lines": [
         {
@@ -1146,7 +1146,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "TRANSTBL_UnicodeToSingleByte"
+        "TransTblUnicodeToSingleByte"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1174,7 +1174,7 @@
       ]
     },
     {
-      "name": "TRANSTBL_SingleByteToUnicode",
+      "name": "TransTblSingleByteToUnicode",
       "address": "006c78c0",
       "lines": [
         {
@@ -1184,7 +1184,7 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "TRANSTBL_SingleByteToUnicode"
+        "TransTblSingleByteToUnicode"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1211,7 +1211,7 @@
       ]
     },
     {
-      "name": "TRANSTBL_UnicodeToLatin1",
+      "name": "TransTblUnicodeToLatin1",
       "address": "006c7900",
       "lines": [
         {
@@ -1221,8 +1221,8 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "TRANSTBL_UnicodeToLatin1",
-        "TRANSTBL_UnicodeToSingleByte"
+        "TransTblUnicodeToLatin1",
+        "TransTblUnicodeToSingleByte"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1245,7 +1245,7 @@
       ]
     },
     {
-      "name": "TRANSTBL_UnicodeToLatin2",
+      "name": "TransTblUnicodeToLatin2",
       "address": "006c7920",
       "lines": [
         {
@@ -1255,8 +1255,8 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "TRANSTBL_UnicodeToLatin2",
-        "TRANSTBL_UnicodeToSingleByte"
+        "TransTblUnicodeToLatin2",
+        "TransTblUnicodeToSingleByte"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1279,7 +1279,7 @@
       ]
     },
     {
-      "name": "TRANSTBL_UnicodeToKorean",
+      "name": "TransTblUnicodeToKorean",
       "address": "006c7940",
       "lines": [
         {
@@ -1289,8 +1289,8 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "TRANSTBL_UnicodeToKorean",
-        "TRANSTBL_UnicodeToSingleByte"
+        "TransTblUnicodeToKorean",
+        "TransTblUnicodeToSingleByte"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1313,7 +1313,7 @@
       ]
     },
     {
-      "name": "TRANSTBL_Latin1ToUnicode",
+      "name": "TransTblLatin1ToUnicode",
       "address": "006c7960",
       "lines": [
         {
@@ -1323,8 +1323,8 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "TRANSTBL_Latin1ToUnicode",
-        "TRANSTBL_SingleByteToUnicode"
+        "TransTblLatin1ToUnicode",
+        "TransTblSingleByteToUnicode"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1346,7 +1346,7 @@
       ]
     },
     {
-      "name": "TRANSTBL_Latin2ToUnicode",
+      "name": "TransTblLatin2ToUnicode",
       "address": "006c7980",
       "lines": [
         {
@@ -1356,8 +1356,8 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "TRANSTBL_Latin2ToUnicode",
-        "TRANSTBL_SingleByteToUnicode"
+        "TransTblLatin2ToUnicode",
+        "TransTblSingleByteToUnicode"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1379,7 +1379,7 @@
       ]
     },
     {
-      "name": "TRANSTBL_KoreanToUnicode",
+      "name": "TransTblKoreanToUnicode",
       "address": "006c79a0",
       "lines": [
         {
@@ -1389,8 +1389,8 @@
       ],
       "namespace": "Storm::Source::SSTR",
       "calledFunctions": [
-        "TRANSTBL_KoreanToUnicode",
-        "TRANSTBL_SingleByteToUnicode"
+        "TransTblKoreanToUnicode",
+        "TransTblSingleByteToUnicode"
       ],
       "usedTypes": [
         "uint8_t"

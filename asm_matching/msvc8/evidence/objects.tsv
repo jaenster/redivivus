@@ -14,20 +14,20 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 00409220	Fog::Memory::FindFirstFreeBit	Fog/Memory	convention	ecx			
 0040fe60	Fog::Src::LogManager::DestroyListNodeAndFree	Fog/Src/LogManager	convention	ecx			
 0041b0b0	Storm::Source::SFile::SFILE_LoadAttributes	Storm/Source/SFile	convention	ecx		.\SOURCE\SFILE.CPP	
-0041fa80	Storm::SLOG_LockLog	Storm/H/Storm	object	edi	Storm/Source/SSComp:4		
-0041fce0	Storm::Source::SSComp::SLOG_UnlockLog	Storm/Source/SSComp	object	eax	Storm/H/Storm:2		
-004211c0	Storm::Source::SBig::TSFixedArray_Uc_ReallocData	Storm/Source/SBig	convention	ecx			
-004215c0	Storm::Source::SBig::TSBaseArray_Ui_Copy	Storm/Source/SBig	convention	ecx			
-00421630	Storm::Source::SBig::TSGrowableArray_Uc_Reserve	Storm/Source/SBig	convention	ecx			
-004216e0	Storm::Source::SBig::TSFixedArray_Ui_ReallocData	Storm/Source/SBig	convention	ecx			
-00421770	Storm::Source::SBig::TSFixedArray_UcAlt_ReallocData	Storm/Source/SBig	convention	ecx			
-00421980	Storm::Source::SBig::TSGrowableArray_Uc_SetCount	Storm/Source/SBig	convention	ecx			
-004219f0	Storm::Source::SBig::TSBaseArray_Uc_Copy	Storm/Source/SBig	convention	ecx			
-00421a50	Storm::Source::SBig::TSBaseArray_UcAlt_Copy	Storm/Source/SBig	convention	ecx			
-00421ab0	Storm::Source::SBig::TSGrowableArray_Ui_Reserve	Storm/Source/SBig	convention	ecx			
-00421b00	Storm::Source::SBig::TSGrowableArray_UcAlt_Reserve	Storm/Source/SBig	convention	ecx			
-00421ba0	Storm::Source::SBig::TSGrowableArray_Ui_Assign	Storm/Source/SBig	convention	ecx			
-00421f10	Storm::Source::SBig::TSGrowableArray_Ui_SetCount	Storm/Source/SBig	convention	ecx			
+0041fa80	Storm::LockLog	Storm/H/Storm	object	edi	Storm/Source/SSComp:4		
+0041fce0	Storm::Source::SSComp::UnlockLog	Storm/Source/SSComp	object	eax	Storm/H/Storm:2		
+004211c0	Storm::Source::SBig::TSFixedArrayUcReallocData	Storm/Source/SBig	convention	ecx			
+004215c0	Storm::Source::SBig::TSBaseArrayUiCopy	Storm/Source/SBig	convention	ecx			
+00421630	Storm::Source::SBig::TSGrowableArrayUcReserve	Storm/Source/SBig	convention	ecx			
+004216e0	Storm::Source::SBig::TSFixedArrayUiReallocData	Storm/Source/SBig	convention	ecx			
+00421770	Storm::Source::SBig::TSFixedArrayUcAltReallocData	Storm/Source/SBig	convention	ecx			
+00421980	Storm::Source::SBig::TSGrowableArrayUcSetCount	Storm/Source/SBig	convention	ecx			
+004219f0	Storm::Source::SBig::TSBaseArrayUcCopy	Storm/Source/SBig	convention	ecx			
+00421a50	Storm::Source::SBig::TSBaseArrayUcAltCopy	Storm/Source/SBig	convention	ecx			
+00421ab0	Storm::Source::SBig::TSGrowableArrayUiReserve	Storm/Source/SBig	convention	ecx			
+00421b00	Storm::Source::SBig::TSGrowableArrayUcAltReserve	Storm/Source/SBig	convention	ecx			
+00421ba0	Storm::Source::SBig::TSGrowableArrayUiAssign	Storm/Source/SBig	convention	ecx			
+00421f10	Storm::Source::SBig::TSGrowableArrayUiSetCount	Storm/Source/SBig	convention	ecx			
 0042cc40	Storm::_3rdparty::zlib::trees::copy_block	Storm/3rdparty/zlib/trees	convention	ecx+edx			
 00447fd0	D2Multi::ComCallback::COMCALLBACK_AddUserToChannelList	D2Multi/ComCallback	convention	ecx+edx			
 004481f0	D2Multi::ComCallback::COMCALLBACK_BroadcastChatMessage	D2Multi/ComCallback	convention	ecx	D2Multi/OOGUtilities:1		
@@ -209,6 +209,6 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 006c4230	Storm::Source::SCMD_GetNextOffset	Storm/Source/SCMD	convention	ecx			
 006c4290	Storm::Source::SCMD_UnlinkNode	Storm/Source/SCMD	convention	ecx			
 006c44c0	Storm::Source::SCMD_AllocNode	Storm/Source/SCMD	convention	ecx			
-006c4520	Storm::Source::SCMD_FreeNode	Storm/Source/SCMD	convention	ecx			
+006c4520	Storm::Source::SCmdFreeNode	Storm/Source/SCMD	convention	ecx			
 006c47b0	Storm::Source::SCMD_RemoveNode	Storm/Source/SCMD	convention	ecx			
-006c54d0	Storm::Source::SBMP::SBMP_DecodeBmpFile	Storm/Source/SBMP	convention	ecx+edx			
+006c54d0	Storm::Source::SBMP::DecodeBmpFile	Storm/Source/SBMP	convention	ecx+edx			

@@ -19,7 +19,7 @@
         "SFileEnableDirectAccess",
         "SFileSetIoErrorMode",
         "SFileEnableSeekOptimization",
-        "SSYSTEM_SetSystemOption"
+        "SetSystemOption"
       ],
       "usedTypes": [
         "uint32_t"

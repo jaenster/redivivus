@@ -95,18 +95,18 @@ static uint32_t __stdcall WARDEN_CheckSignatureMagic(int32_t nTotalLen, int32_t 
 static void __stdcall WARDEN_ComputeModuleHash(char * szModuleName, uint8_t * pHashOut, uint8_t * pModuleData, uint32_t nSplitOffset, uint32_t nTotalLen) {
     uint8_t szUpperName[1024];
     D2Sha1ContextStrc sha1Ctx;
-    Storm::Source::SSignature::Sha1_Initialize(&sha1Ctx);
+    Storm::Source::SSignature::Sha1Init(&sha1Ctx);
     if (nSplitOffset) {
-      vc8_thiscall(Storm::Source::SSignature::Sha1_Append)(&sha1Ctx, pModuleData + nSplitOffset, nTotalLen - nSplitOffset);
-      vc8_thiscall(Storm::Source::SSignature::Sha1_Append)(&sha1Ctx, pModuleData, nSplitOffset);
+      vc8_thiscall(Storm::Source::SSignature::Sha1Append)(&sha1Ctx, pModuleData + nSplitOffset, nTotalLen - nSplitOffset);
+      vc8_thiscall(Storm::Source::SSignature::Sha1Append)(&sha1Ctx, pModuleData, nSplitOffset);
     } else {
-      vc8_thiscall(Storm::Source::SSignature::Sha1_Append)(&sha1Ctx, pModuleData, nTotalLen);
+      vc8_thiscall(Storm::Source::SSignature::Sha1Append)(&sha1Ctx, pModuleData, nTotalLen);
     }
     Storm::Source::SSTR::SStrCopy((char*)szUpperName, szModuleName, 0x400);
     Storm::Source::SSTR::SStrUpper((char*)szUpperName);
     uint32_t nNameLen = Storm::Source::SSTR::SStrLen((char*)szUpperName);
-    vc8_thiscall(Storm::Source::SSignature::Sha1_Append)(&sha1Ctx, szUpperName, nNameLen);
-    vc8_thiscall(Storm::Source::SSignature::Sha1_Finalize)(&sha1Ctx, pHashOut);
+    vc8_thiscall(Storm::Source::SSignature::Sha1Append)(&sha1Ctx, szUpperName, nNameLen);
+    vc8_thiscall(Storm::Source::SSignature::Sha1Finalize)(&sha1Ctx, pHashOut);
 }
 
 // Verifies a Warden module's RSA signature: checks the 'NGIS' tag at the end of the module, builds the expected padded SHA-1 hash of the module and its name, decrypts the trailing signature with the supplied modulus and exponent (SBigPowMod) and returns TRUE when the two match.

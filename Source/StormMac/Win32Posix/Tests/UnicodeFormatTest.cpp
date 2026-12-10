@@ -71,7 +71,7 @@ void * __stdcall SMemAlloc(uint32_t, char *, uint32_t, uint32_t) { Unreached("SM
 }  // namespace Storm::Source::SMem
 extern "C" BOOL __stdcall SMemFree(void *, char *, int32_t, DWORD) { Unreached("SMemFree"); }
 namespace Storm::Source::SSTR {
-int UTF8_ToUTF16(uint16_t *, int, uint8_t *, int, int *, int *) { Unreached("UTF8_ToUTF16"); }
+int Utf8ToUTF16(uint16_t *, int, uint8_t *, int, int *, int *) { Unreached("Utf8ToUTF16"); }
 }  // namespace Storm::Source::SSTR
 namespace D2Hell {
 void * __fastcall D2FILE_AllocAndLoadD2File(D2PoolManagerStrc *, char *, uint32_t *, char *, int32_t) { Unreached("D2FILE_AllocAndLoadD2File"); }

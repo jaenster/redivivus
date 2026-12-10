@@ -26,10 +26,10 @@ void __fastcall SFILE_InitializeFileSystem(BOOL bResult, BOOL bSeekOptimization)
     Storm::Source::SFile::SFileEnableSeekOptimization(bSeekOptimization);
     D2Ini_bUseDirect = bResult;
     dwSysOptionBuf[0] = 0x8000;
-    Storm::Source::SSystem::SSYSTEM_SetSystemOption(2, dwSysOptionBuf, 4);
+    Storm::Source::SSystem::SetSystemOption(2, dwSysOptionBuf, 4);
     dwSysOptionBuf[1] = 1;
-    Storm::Source::SSystem::SSYSTEM_SetSystemOption(1, dwSysOptionBuf + 1, 4);
-    Storm::Source::SSystem::SSYSTEM_SetSystemOption(3, dwSysOptionBuf + 1, 4);
+    Storm::Source::SSystem::SetSystemOption(1, dwSysOptionBuf + 1, 4);
+    Storm::Source::SSystem::SetSystemOption(3, dwSysOptionBuf + 1, 4);
 }
 
 // 1.14d mac: 002ef50d

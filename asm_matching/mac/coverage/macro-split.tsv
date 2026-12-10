@@ -181,8 +181,8 @@ Source/D2Launch/Src/MainMenus.cpp	30	CARBON	Mac: #include MacShell/MacShell.h
 Source/D2Launch/Src/MainMenus.cpp	4175	MAC	Mac: gbCinematicsMenuShown/fpInsertPlayCd uint8_t vs uint32_t (1.14d Mac data layout)
 Source/D2Launch/Src/MainMenus.cpp	4184	MAC	Mac: fpLoadAllMediaMpqCallback global vs Win static (1.14d Mac linkage)
 Source/D2Launch/Src/MainMenus.cpp	4190	MAC	Mac: gbCdCheckPassed uint8_t[25] vs uint32_t[25]
-Source/D2Launch/Src/MainMenus.cpp	4238	CARBON	Win: thunk -> Storm COMPRESS_DestroyEncoderContext (Windows Storm only, not StormMac)
-Source/D2Launch/Src/MainMenus.cpp	4244	CARBON	Win: thunk -> Storm COMPRESS_DestroyEncoderContext (Windows Storm only, not StormMac)
+Source/D2Launch/Src/MainMenus.cpp	4238	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
+Source/D2Launch/Src/MainMenus.cpp	4244	CARBON	Win: thunk -> Storm CompressDestroyEncoderContext (Windows Storm only, not StormMac)
 Source/D2Launch/Src/MainMenus.cpp	5722	MAC	Mac: szFileNameBase[15] for "MacCredits.txt"
 Source/D2Launch/Src/MainMenus.cpp	5730	MAC	Mac: memcpy "MacCredits.txt" vs "Credits.txt"
 Source/D2Launch/Src/MainMenus.cpp	6099	CARBON	Mac: MAC_ProcessEvents (MacShell)
@@ -412,11 +412,11 @@ Source/Fog/Source/SFile.cpp	668	MAC	Win: logs "Application Path" via FILETOOLS_G
 Source/Fog/Source/SFile.cpp	678	MAC	Mac: "BOOL" declaration of bGotName, needed because the preceding block (which declares it) is omitted on Mac
 Source/Fog/Source/SFile.h	22	CARBON	Win32 SDK stand-ins, off where a Win32 layer owns the types (Win32Mac or Win32Posix): no-layer fallback _SYSTEM_INFO/_WIN32_FIND_DATAA; Win32Mac.h supplies them.
 Source/Fog/Source/SFile.h	105	NOTWIN	Win: GetAndCreateSavePath (registry+SHGetFolderPath); Mac: FOG_GetSavePath exe dir+"Save\" LAYER (GetModuleFileNameA)
-Source/Fog/Src/AsyncData.cpp	281	CARBON	Win: ASYNCDATA_SetPriority -> Storm SFILE_SetRequestPriorityByBuffer; absent from Mac binary (StormMac SFilePrioritizeRequest)
+Source/Fog/Src/AsyncData.cpp	281	CARBON	Win: ASYNCDATA_SetPriority -> Storm SetRequestPriorityByBuffer; absent from Mac binary (StormMac SFilePrioritizeRequest)
 Source/Fog/Src/AsyncData.cpp	322	CARBON	Win: ASYNCDATA_HaltSetPriorityAtLine, halt tail of ASYNCDATA_SetPriority (absent from Mac binary)
-Source/Fog/Src/AsyncData.cpp	331	CARBON	Win: ASYNCDATA_DeferPriorityUpdates -> Storm SFILE_SetRequestPriorityByBuffer; absent from Mac binary
+Source/Fog/Src/AsyncData.cpp	331	CARBON	Win: ASYNCDATA_DeferPriorityUpdates -> Storm SetRequestPriorityByBuffer; absent from Mac binary
 Source/Fog/Src/AsyncData.cpp	374	CARBON	Mac: SFilePrioritizeRequest decl (StormMac/SOURCE/SFILE.CPP only)
-Source/Fog/Src/AsyncData.cpp	395	CARBON	Mac: SFilePrioritizeRequest (StormMac); Win: Storm SFILE_SetRequestPriorityByBuffer
+Source/Fog/Src/AsyncData.cpp	395	CARBON	Mac: SFilePrioritizeRequest (StormMac); Win: Storm SetRequestPriorityByBuffer
 Source/Fog/Src/D2QSSocket.cpp	11	CARBON	Mac: sizeof(D2QSSocketStrc)==0x1a8, Win32Mac CRITICAL_SECTION = pthread_mutex_t layout
 Source/Fog/Src/D2QSSocket.cpp	15	CARBON	Win: sizeof(D2QSSocketStrc)==0x194 (Win CRITICAL_SECTION 0x18); other half of Win32Mac layout split
 Source/Fog/Src/D2QSSocket.cpp	29	CARBON	Mac: D2_NEW_AT size 0x1a8, Win32Mac pthread-mutex CRITICAL_SECTION layout
@@ -551,9 +551,9 @@ Source/Storm/Source/SSTR.h	108	CARBON	SStrPrintf prototype: Mac const char*/cons
 Source/Storm/Source/SSTR.h	119	CARBON	SStrVPrintf prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source
 Source/Storm/Source/SSTR.h	132	CARBON	SStrTokenize prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source
 Source/Storm/Source/SSTR.h	162	CARBON	SStrDup prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source
-Source/Storm/Source/SSystem.cpp	32	CARBON	Win Storm SSYSTEM_Initialize: SMemInitialize/SLogInitialize/SSTR tables; Mac uses StormMac units instead (mac.cmake)
-Source/Storm/Source/SSystem.cpp	142	CARBON	SSYSTEM_InitializeAndReturn -> SSYSTEM_Initialize; Mac uses StormMac init instead
-Source/Storm/Source/SSystem.cpp	177	CARBON	StaticInit_6ca890 -> SSYSTEM_Initialize; Win Storm static init, Mac uses StormMac
+Source/Storm/Source/SSystem.cpp	32	CARBON	Win Storm Init: SMemInitialize/SLogInit/SSTR tables; Mac uses StormMac units instead (mac.cmake)
+Source/Storm/Source/SSystem.cpp	142	CARBON	InitAndReturn -> Init; Mac uses StormMac init instead
+Source/Storm/Source/SSystem.cpp	177	CARBON	StaticInitSSystem -> Init; Win Storm static init, Mac uses StormMac
 Source/Storm/Storm.h	856	CARBON	SBigFromBinary prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source
 Source/Storm/Storm.h	913	CARBON	SBmpDecodeImage prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source
 Source/Storm/Storm.h	1018	CARBON	SFileSetBasePath prototype: Mac const char*/const void* = StormMac API types; Win = Windows Storm source

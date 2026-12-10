@@ -174,7 +174,7 @@
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
         "SHA1_CompareBigInt",
-        "SBIG_CompareBigBuffers_ForSha1"
+        "CompareBigBuffersForSha1"
       ],
       "usedTypes": [
         "BigData",
@@ -203,7 +203,7 @@
       ],
       "namespace": "Bnclient::SHA",
       "calledFunctions": [
-        "SBIG_CompareBigBuffers_ForSha1",
+        "CompareBigBuffersForSha1",
         "SHA1_BigIntCompareValue",
         "SBigNew",
         "SBigFromUnsigned",

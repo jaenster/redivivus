@@ -4236,13 +4236,13 @@ namespace D2Launch { namespace MainMenus {
 
 #if !D2_MAC_CARBON
 void __fastcall FORMS_DestroyEncoderContext_Thunk_Unref_0041f930(uint32_t * pEncoder) {
-    Storm::Source::SComp::COMPRESS_DestroyEncoderContext((D2CompressEncoderStrc*)pEncoder);
+    Storm::Source::SComp::CompressDestroyEncoderContext((D2CompressEncoderStrc*)pEncoder);
 }
 #endif
 
 #if !D2_MAC_CARBON
 void __fastcall FORMS_DestroyEncoderContext_Thunk_Unref_0041f940(uint32_t * pEncoder) {
-    Storm::Source::SComp::COMPRESS_DestroyEncoderContext((D2CompressEncoderStrc*)pEncoder);
+    Storm::Source::SComp::CompressDestroyEncoderContext((D2CompressEncoderStrc*)pEncoder);
 }
 #endif
 

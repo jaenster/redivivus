@@ -193,7 +193,7 @@ list(REMOVE_DUPLICATES D2_INCLUDE_DIRS)
 # compiles from inside the tree; debug info keeps absolute paths for addr2line.
 # -fwrapv: signed overflow wraps. VC8 never exploits signed-overflow UB, so the
 # original's arithmetic wraps wherever it overflows; GCC without it may assume the
-# overflow away (SEVT_NextPowerOf2 folded its loop that way).
+# overflow away (NextPowerOf2 folded its loop that way).
 # ---------------------------------------------------------------------------
 set(CXX_ONLY "$<COMPILE_LANGUAGE:CXX>")
 add_library(d2_flags INTERFACE)

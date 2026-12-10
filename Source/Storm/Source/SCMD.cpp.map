@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SCMD.cpp",
   "functions": [
     {
-      "name": "SCMD_ConvertBool",
+      "name": "ConvertBool",
       "address": "006c3cb0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_ConvertBool"
+        "ConvertBool"
       ],
       "usedTypes": [
         "CMDDEF",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "SCMD_ConvertNumber",
+      "name": "ConvertNumber",
       "address": "006c3d20",
       "lines": [
         {
@@ -49,7 +49,7 @@
       "calledFunctions": [
         "strtol",
         "strtoul",
-        "SCMD_ConvertNumber",
+        "ConvertNumber",
         "SStrLen",
         "SMemCopy"
       ],
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "SCMD_ConvertString",
+      "name": "ConvertString",
       "address": "006c3da0",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_ConvertString",
+        "ConvertString",
         "SStrLen",
         "SMemFree",
         "SMemAlloc",
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "name": "SCMD_GenerateError",
+      "name": "GenerateError",
       "address": "006c3e10",
       "lines": [
         {
@@ -121,7 +121,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_GenerateError",
+        "GenerateError",
         "StormGetInstance",
         "SStrCopy",
         "strstr",
@@ -151,7 +151,7 @@
       ]
     },
     {
-      "name": "SCMD_ProcessFile",
+      "name": "ProcessFile",
       "address": "006c3f50",
       "lines": [
         {
@@ -161,10 +161,10 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_ProcessFile",
-        "SCMD_GenerateError",
+        "ProcessFile",
+        "GenerateError",
         "SMemAlloc",
-        "SCMD_ProcessString",
+        "ProcessString",
         "SMemFree"
       ],
       "usedTypes": [
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006c4010",
+      "name": "SourceNext",
       "address": "006c4010",
       "lines": [
         {
@@ -208,7 +208,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "Unreferenced_006c4010"
+        "SourceNext"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -233,7 +233,7 @@
       "namespace": "Storm::Source"
     },
     {
-      "name": "Unreferenced_006c40b0",
+      "name": "InitTerminator",
       "address": "006c40b0",
       "lines": [
         {
@@ -243,7 +243,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "Unreferenced_006c40b0"
+        "InitTerminator"
       ],
       "usedTypes": [
         "StormLinkedListStrc",
@@ -258,7 +258,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006c40d0",
+      "name": "SourceNext2",
       "address": "006c40d0",
       "lines": [
         {
@@ -268,7 +268,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "Unreferenced_006c40d0"
+        "SourceNext2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -326,7 +326,7 @@
       "namespace": "Storm::Source"
     },
     {
-      "name": "SCMD_FindFlagDef",
+      "name": "FindFlagDef",
       "address": "006c42e0",
       "lines": [
         {
@@ -336,7 +336,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_FindFlagDef",
+        "FindFlagDef",
         "SStrLen",
         "_strnicmp",
         "strncmp"
@@ -362,7 +362,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006c4360",
+      "name": "Constructor",
       "address": "006c4360",
       "lines": [
         {
@@ -372,7 +372,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "Unreferenced_006c4360"
+        "Constructor"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -408,7 +408,7 @@
       "namespace": "Storm::Source"
     },
     {
-      "name": "Unreferenced_006c4470",
+      "name": "Constructor2",
       "address": "006c4470",
       "lines": [
         {
@@ -418,7 +418,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "Unreferenced_006c4470"
+        "Constructor2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -443,7 +443,7 @@
       "namespace": "Storm::Source"
     },
     {
-      "name": "SCMD_FreeNode",
+      "name": "SCmdFreeNode",
       "address": "006c4520",
       "lines": [
         {
@@ -453,7 +453,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_FreeNode",
+        "SCmdFreeNode",
         "SMemFree"
       ],
       "usedTypes": [
@@ -535,7 +535,7 @@
       ]
     },
     {
-      "name": "SCMD_PerformConversion",
+      "name": "PerformConversion",
       "address": "006c4820",
       "lines": [
         {
@@ -545,10 +545,10 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_PerformConversion",
-        "SCMD_ConvertBool",
-        "SCMD_ConvertNumber",
-        "SCMD_ConvertString",
+        "PerformConversion",
+        "ConvertBool",
+        "ConvertNumber",
+        "ConvertString",
         "SMemFree",
         "SStrLen",
         "SMemAlloc",
@@ -577,7 +577,7 @@
       ]
     },
     {
-      "name": "SCMD_ProcessCurrentFlag",
+      "name": "ProcessCurrentFlag",
       "address": "006c4980",
       "lines": [
         {
@@ -587,9 +587,9 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_ProcessCurrentFlag",
-        "SCMD_PerformConversion",
-        "SCMD_FindFlagDef"
+        "ProcessCurrentFlag",
+        "PerformConversion",
+        "FindFlagDef"
       ],
       "usedTypes": [
         "CMDDEF",
@@ -612,7 +612,7 @@
       ]
     },
     {
-      "name": "SCMD_ProcessFlags",
+      "name": "ProcessFlags",
       "address": "006c4a00",
       "lines": [
         {
@@ -622,14 +622,14 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_ProcessFlags",
+        "ProcessFlags",
         "SStrLen",
         "SStrCopy",
-        "SCMD_FindFlagDef",
-        "SCMD_GenerateError",
+        "FindFlagDef",
+        "GenerateError",
         "__security_check_cookie",
         "SStrChr",
-        "SCMD_ProcessCurrentFlag"
+        "ProcessCurrentFlag"
       ],
       "usedTypes": [
         "CMDDEF",
@@ -654,7 +654,7 @@
       ]
     },
     {
-      "name": "SCMD_ProcessToken",
+      "name": "ProcessToken",
       "address": "006c4bc0",
       "lines": [
         {
@@ -664,13 +664,13 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_ProcessToken",
-        "SCMD_ProcessFile",
+        "ProcessToken",
+        "ProcessFile",
         "SStrChr",
-        "SCMD_ProcessFlags",
-        "SCMD_ProcessCurrentFlag",
-        "SCMD_GenerateError",
-        "SCMD_PerformConversion"
+        "ProcessFlags",
+        "ProcessCurrentFlag",
+        "GenerateError",
+        "PerformConversion"
       ],
       "usedTypes": [
         "CMDDEF *",
@@ -844,7 +844,7 @@
       ]
     },
     {
-      "name": "SCMD_ProcessString",
+      "name": "ProcessString",
       "address": "006c4ec0",
       "lines": [
         {
@@ -854,9 +854,9 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "SCMD_ProcessString",
+        "ProcessString",
         "SStrTokenize",
-        "SCMD_ProcessToken",
+        "ProcessToken",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -928,8 +928,8 @@
         "SErrSetLastError",
         "SStrTokenize",
         "SMemZero",
-        "SCMD_ProcessString",
-        "SCMD_GenerateError",
+        "ProcessString",
+        "GenerateError",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -989,7 +989,7 @@
       ]
     },
     {
-      "name": "StaticInit_gStormCmdListBackslash",
+      "name": "StaticInitGStormCmdListBackslash",
       "address": "006cb030",
       "lines": [
         {
@@ -999,13 +999,13 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "StaticInit_gStormCmdListBackslash",
+        "StaticInitGStormCmdListBackslash",
         "atexit"
       ],
       "dh": "05e89486"
     },
     {
-      "name": "StaticInit_gStormCmdListSlash",
+      "name": "StaticInitGStormCmdListSlash",
       "address": "006cb050",
       "lines": [
         {
@@ -1015,13 +1015,13 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "StaticInit_gStormCmdListSlash",
+        "StaticInitGStormCmdListSlash",
         "atexit"
       ],
       "dh": "4b07d3bf"
     },
     {
-      "name": "StaticFini_gStormCmdListBackslash",
+      "name": "StaticFiniGStormCmdListBackslash",
       "address": "006cb4f0",
       "lines": [
         {
@@ -1031,13 +1031,13 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "StaticFini_gStormCmdListBackslash",
+        "StaticFiniGStormCmdListBackslash",
         "UnlinkAll"
       ],
       "dh": "e15e5fdf"
     },
     {
-      "name": "StaticFini_gStormCmdListSlash",
+      "name": "StaticFiniGStormCmdListSlash",
       "address": "006cb550",
       "lines": [
         {
@@ -1047,7 +1047,7 @@
       ],
       "namespace": "Storm::Source::SCMD",
       "calledFunctions": [
-        "StaticFini_gStormCmdListSlash",
+        "StaticFiniGStormCmdListSlash",
         "UnlinkAll"
       ],
       "dh": "4c36f310"

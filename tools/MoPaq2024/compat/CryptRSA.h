@@ -4,7 +4,7 @@
 // Storm's Crypt::RSA (CryptRSA.h, CryptRSA.cpp): a modulus and an exponent as SBig numbers. Process
 // raises the little-endian number in `data` to the exponent modulo the modulus, in place, and returns
 // whether the input was below the modulus (2024 CryptRSA.cpp:26-42). compat/Crypt.cpp has the bodies,
-// over the 1.14d CryptRSA_Prepare/Process.
+// over the 1.14d CryptRSAPrepare/Process.
 #pragma once
 #include "SBig.h"
 

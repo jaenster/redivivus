@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SEVT.cpp",
   "functions": [
     {
-      "name": "LINKEDLIST_GetCount_Unref_0040f7c0",
+      "name": "LinkedListGetCount",
       "address": "0040f7c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_0040f7c0"
+        "LinkedListGetCount"
       ],
       "usedTypes": [
         "uint32_t"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0040f7d0",
+      "name": "LinkedListUnlinkSelf",
       "address": "0040f7d0",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0040f7d0"
+        "LinkedListUnlinkSelf"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount_Unref_004177c0",
+      "name": "LinkedListGetCount2",
       "address": "004177c0",
       "lines": [
         {
@@ -62,7 +62,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_004177c0"
+        "LinkedListGetCount2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004177d0",
+      "name": "TSListHead",
       "address": "004177d0",
       "lines": [
         {
@@ -86,7 +86,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_004177d0"
+        "TSListHead"
       ],
       "usedTypes": [
         "uint32_t"
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004177e0",
+      "name": "TSListHead2",
       "address": "004177e0",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_004177e0"
+        "TSListHead2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004177f0",
+      "name": "TSListHead3",
       "address": "004177f0",
       "lines": [
         {
@@ -134,7 +134,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_004177f0"
+        "TSListHead3"
       ],
       "usedTypes": [
         "uint32_t"
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00417800",
+      "name": "TSListHead4",
       "address": "00417800",
       "lines": [
         {
@@ -158,7 +158,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_00417800"
+        "TSListHead4"
       ],
       "usedTypes": [
         "uint32_t"
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00417810",
+      "name": "LinkedListUnlinkSelf2",
       "address": "00417810",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00417810"
+        "LinkedListUnlinkSelf2"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -196,7 +196,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount_Unref_0041c4e0",
+      "name": "LinkedListGetCount3",
       "address": "0041c4e0",
       "lines": [
         {
@@ -206,7 +206,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_0041c4e0"
+        "LinkedListGetCount3"
       ],
       "usedTypes": [
         "uint32_t"
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041c4f0",
+      "name": "TSLinkConstruct",
       "address": "0041c4f0",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_0041c4f0"
+        "TSLinkConstruct"
       ],
       "usedTypes": [
         "uint32_t"
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0041c500",
+      "name": "LinkedListUnlinkSelf3",
       "address": "0041c500",
       "lines": [
         {
@@ -254,7 +254,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0041c500"
+        "LinkedListUnlinkSelf3"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -268,7 +268,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount_Unref_0041eab0",
+      "name": "LinkedListGetCount4",
       "address": "0041eab0",
       "lines": [
         {
@@ -278,7 +278,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_0041eab0"
+        "LinkedListGetCount4"
       ],
       "usedTypes": [
         "uint32_t"
@@ -292,7 +292,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0041eac0",
+      "name": "Unknown1",
       "address": "0041eac0",
       "lines": [
         {
@@ -302,7 +302,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_0041eac0"
+        "Unknown1"
       ],
       "usedTypes": [
         "int32_t"
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount_Unref_00420490",
+      "name": "LinkedListGetCount5",
       "address": "00420490",
       "lines": [
         {
@@ -326,7 +326,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_00420490"
+        "LinkedListGetCount5"
       ],
       "usedTypes": [
         "uint32_t"
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004204a0",
+      "name": "TSLinkConstruct2",
       "address": "004204a0",
       "lines": [
         {
@@ -350,7 +350,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_004204a0"
+        "TSLinkConstruct2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_004204b0",
+      "name": "LinkedListUnlinkSelf4",
       "address": "004204b0",
       "lines": [
         {
@@ -374,7 +374,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_004204b0"
+        "LinkedListUnlinkSelf4"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -388,7 +388,7 @@
       ]
     },
     {
-      "name": "SEVT_NextPowerOf2",
+      "name": "NextPowerOf2",
       "address": "00426160",
       "lines": [
         {
@@ -398,7 +398,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "SEVT_NextPowerOf2"
+        "NextPowerOf2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -412,7 +412,7 @@
       ]
     },
     {
-      "name": "SEVT_CopyIdHashTable",
+      "name": "CopyIdHashTable",
       "address": "00426180",
       "lines": [
         {
@@ -422,7 +422,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "SEVT_CopyIdHashTable",
+        "CopyIdHashTable",
         "SMemAlloc",
         "SMemCopy"
       ],
@@ -445,7 +445,7 @@
       ]
     },
     {
-      "name": "SEVT_DeleteIdHashTable",
+      "name": "DeleteIdHashTable",
       "address": "00426210",
       "lines": [
         {
@@ -455,7 +455,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "SEVT_DeleteIdHashTable",
+        "DeleteIdHashTable",
         "SMemFree"
       ],
       "usedTypes": [
@@ -473,7 +473,7 @@
       ]
     },
     {
-      "name": "SEVT_FindTypeHashEntry",
+      "name": "FindTypeHashEntry",
       "address": "00426270",
       "lines": [
         {
@@ -483,7 +483,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "SEVT_FindTypeHashEntry"
+        "FindTypeHashEntry"
       ],
       "usedTypes": [
         "D2SevtTypeEntryStrc",
@@ -513,7 +513,7 @@
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
         "SEvtDestroy",
-        "SEVT_DeleteIdHashTable",
+        "DeleteIdHashTable",
         "SMemFree"
       ],
       "usedTypes": [
@@ -536,7 +536,7 @@
       "calledFunctions": [
         "SEvtPushState",
         "SMemAlloc",
-        "SEVT_CopyIdHashTable"
+        "CopyIdHashTable"
       ],
       "usedTypes": [
         "D2SevtHandlerTableStrc",
@@ -568,7 +568,7 @@
       "calledFunctions": [
         "SEvtRegisterHandler",
         "SErrSetLastError",
-        "SEVT_FindTypeHashEntry",
+        "FindTypeHashEntry",
         "SMemAlloc",
         "SMemFree"
       ],
@@ -617,7 +617,7 @@
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
         "SEvtUnregisterHandler",
-        "MISC_OperatorDeleteShim"
+        "OperatorDeleteShim"
       ],
       "usedTypes": [
         "D2SevtHandlerNodeStrc",
@@ -659,8 +659,8 @@
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
         "SEvtUnregisterType",
-        "SEVT_DeleteIdHashTable",
-        "MISC_OperatorDeleteShim"
+        "DeleteIdHashTable",
+        "OperatorDeleteShim"
       ],
       "usedTypes": [
         "D2SevtHandlerTableStrc",
@@ -681,7 +681,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00426900",
+      "name": "LinkGetNext",
       "address": "00426900",
       "lines": [
         {
@@ -691,7 +691,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_00426900"
+        "LinkGetNext"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -705,7 +705,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetNextOffset",
+      "name": "LinkedListGetNextOffset",
       "address": "00426910",
       "lines": [
         {
@@ -715,7 +715,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetNextOffset"
+        "LinkedListGetNextOffset"
       ],
       "usedTypes": [
         "uint32_t"
@@ -740,7 +740,7 @@
       "namespace": "Storm::Source::SEVT"
     },
     {
-      "name": "LINKEDLIST_GetNodeOffset",
+      "name": "LinkedListGetNodeOffset",
       "address": "00426930",
       "lines": [
         {
@@ -750,7 +750,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetNodeOffset"
+        "LinkedListGetNodeOffset"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -770,7 +770,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf",
+      "name": "LinkedListUnlinkSelf5",
       "address": "00426960",
       "lines": [
         {
@@ -780,7 +780,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf"
+        "LinkedListUnlinkSelf5"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -796,7 +796,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004269a0",
+      "name": "InitTerminator",
       "address": "004269a0",
       "lines": [
         {
@@ -806,7 +806,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_004269a0"
+        "InitTerminator"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -832,7 +832,7 @@
       "calledFunctions": [
         "SEvtPopState",
         "SEvtUnregisterType",
-        "SEVT_DeleteIdHashTable"
+        "DeleteIdHashTable"
       ],
       "usedTypes": [
         "D2SevtHandlerTableStrc",
@@ -852,7 +852,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount",
+      "name": "LinkedListGetCount6",
       "address": "00426a60",
       "lines": [
         {
@@ -862,7 +862,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount"
+        "LinkedListGetCount6"
       ],
       "usedTypes": [
         "uint32_t"
@@ -876,7 +876,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00426a70",
+      "name": "TSLinkConstructor2",
       "address": "00426a70",
       "lines": [
         {
@@ -886,7 +886,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_00426a70"
+        "TSLinkConstructor2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -900,7 +900,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00426a80",
+      "name": "LinkedListUnlinkSelf6",
       "address": "00426a80",
       "lines": [
         {
@@ -910,7 +910,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00426a80"
+        "LinkedListUnlinkSelf6"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -924,7 +924,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetNextOrHead",
+      "name": "LinkedListGetNextOrHead",
       "address": "00426ae0",
       "lines": [
         {
@@ -934,7 +934,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetNextOrHead"
+        "LinkedListGetNextOrHead"
       ],
       "usedTypes": [
         "int32_t"
@@ -952,7 +952,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_LinkNode",
+      "name": "LinkedListLinkNode",
       "address": "00426b00",
       "lines": [
         {
@@ -963,7 +963,7 @@
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
         "LinkNode",
-        "LINKEDLIST_LinkNode"
+        "LinkedListLinkNode"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -993,7 +993,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCountMasked",
+      "name": "LinkedListGetCountMasked",
       "address": "00426bb0",
       "lines": [
         {
@@ -1003,7 +1003,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCountMasked"
+        "LinkedListGetCountMasked"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1023,7 +1023,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00426bd0",
+      "name": "LinkedListUnlinkSelf7",
       "address": "00426bd0",
       "lines": [
         {
@@ -1033,7 +1033,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00426bd0"
+        "LinkedListUnlinkSelf7"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1047,7 +1047,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetHead",
+      "name": "LinkedListGetHead",
       "address": "00426c10",
       "lines": [
         {
@@ -1057,7 +1057,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetHead"
+        "LinkedListGetHead"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1078,7 +1078,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00426c60",
+      "name": "TSListConstructor",
       "address": "00426c60",
       "lines": [
         {
@@ -1088,7 +1088,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_00426c60"
+        "TSListConstructor"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -1102,7 +1102,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetValueAtIndex",
+      "name": "LinkedListGetValueAtIndex",
       "address": "00426c80",
       "lines": [
         {
@@ -1112,7 +1112,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetValueAtIndex"
+        "LinkedListGetValueAtIndex"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1143,7 +1143,7 @@
       "namespace": "Storm::Source::SEVT"
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00426cb0",
+      "name": "LinkedListUnlinkSelf8",
       "address": "00426cb0",
       "lines": [
         {
@@ -1153,7 +1153,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00426cb0"
+        "LinkedListUnlinkSelf8"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1188,7 +1188,7 @@
       "dh": "c23a2398"
     },
     {
-      "name": "LINKEDLIST_InsertHead",
+      "name": "LinkedListInsertHead",
       "address": "00426d30",
       "lines": [
         {
@@ -1198,7 +1198,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_InsertHead",
+        "LinkedListInsertHead",
         "UnlinkAll"
       ],
       "usedTypes": [
@@ -1216,7 +1216,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00426d70",
+      "name": "TSLinkConstructor3",
       "address": "00426d70",
       "lines": [
         {
@@ -1226,7 +1226,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_00426d70"
+        "TSLinkConstructor3"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1240,7 +1240,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00426d80",
+      "name": "LinkedListUnlinkSelf9",
       "address": "00426d80",
       "lines": [
         {
@@ -1250,7 +1250,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00426d80"
+        "LinkedListUnlinkSelf9"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1264,7 +1264,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_AllocNode",
+      "name": "LinkedListAllocNode",
       "address": "00426dc0",
       "lines": [
         {
@@ -1274,9 +1274,9 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_AllocNode",
+        "LinkedListAllocNode",
         "SMemAlloc",
-        "LINKEDLIST_LinkNode"
+        "LinkedListLinkNode"
       ],
       "usedTypes": [
         "int *",
@@ -1304,7 +1304,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkAndFree",
+      "name": "LinkedListUnlinkAndFree",
       "address": "00426e20",
       "lines": [
         {
@@ -1314,7 +1314,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkAndFree",
+        "LinkedListUnlinkAndFree",
         "SMemFree"
       ],
       "usedTypes": [
@@ -1364,7 +1364,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkFreeAndGetCount",
+      "name": "LinkedListUnlinkFreeAndGetCount",
       "address": "00426f20",
       "lines": [
         {
@@ -1374,7 +1374,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkFreeAndGetCount",
+        "LinkedListUnlinkFreeAndGetCount",
         "SMemFree"
       ],
       "usedTypes": [
@@ -1409,9 +1409,9 @@
       "calledFunctions": [
         "SEvtDispatch",
         "SMemFree",
-        "SEVT_FindTypeHashEntry",
-        "LINKEDLIST_UnlinkFreeAndGetCount",
-        "LINKEDLIST_GetValueAtIndex"
+        "FindTypeHashEntry",
+        "LinkedListUnlinkFreeAndGetCount",
+        "LinkedListGetValueAtIndex"
       ],
       "usedTypes": [
         "D2SevtHandlerNodeStrc",
@@ -1440,7 +1440,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0044de90",
+      "name": "LinkedListUnlinkSelf10",
       "address": "0044de90",
       "lines": [
         {
@@ -1450,7 +1450,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0044de90"
+        "LinkedListUnlinkSelf10"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1465,7 +1465,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0044ecc0",
+      "name": "LinkedListUnlinkSelf11",
       "address": "0044ecc0",
       "lines": [
         {
@@ -1475,7 +1475,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0044ecc0"
+        "LinkedListUnlinkSelf11"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1490,7 +1490,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount_Unref_0044ed00",
+      "name": "LinkedListGetCount7",
       "address": "0044ed00",
       "lines": [
         {
@@ -1500,7 +1500,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_0044ed00"
+        "LinkedListGetCount7"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1514,7 +1514,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0044ed10",
+      "name": "Head",
       "address": "0044ed10",
       "lines": [
         {
@@ -1524,7 +1524,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_0044ed10"
+        "Head"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1538,7 +1538,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0045b9f0",
+      "name": "LinkedListUnlinkSelf12",
       "address": "0045b9f0",
       "lines": [
         {
@@ -1548,7 +1548,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0045b9f0"
+        "LinkedListUnlinkSelf12"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1563,7 +1563,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0045ba30",
+      "name": "LinkedListUnlinkSelf13",
       "address": "0045ba30",
       "lines": [
         {
@@ -1573,7 +1573,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0045ba30"
+        "LinkedListUnlinkSelf13"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1588,7 +1588,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00601bf0",
+      "name": "LinkedListUnlinkSelf14",
       "address": "00601bf0",
       "lines": [
         {
@@ -1598,7 +1598,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00601bf0"
+        "LinkedListUnlinkSelf14"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1613,7 +1613,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00601d60",
+      "name": "LinkedListUnlinkSelf15",
       "address": "00601d60",
       "lines": [
         {
@@ -1623,7 +1623,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00601d60"
+        "LinkedListUnlinkSelf15"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1638,7 +1638,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount_Unref_00601f00",
+      "name": "LinkedListGetCount8",
       "address": "00601f00",
       "lines": [
         {
@@ -1648,7 +1648,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_00601f00"
+        "LinkedListGetCount8"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1662,7 +1662,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00601f10",
+      "name": "InitLink",
       "address": "00601f10",
       "lines": [
         {
@@ -1672,7 +1672,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_00601f10"
+        "InitLink"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1686,7 +1686,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00601f20",
+      "name": "LinkedListUnlinkSelf16",
       "address": "00601f20",
       "lines": [
         {
@@ -1696,7 +1696,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00601f20"
+        "LinkedListUnlinkSelf16"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1710,7 +1710,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_00601f60",
+      "name": "LinkedListUnlinkSelf17",
       "address": "00601f60",
       "lines": [
         {
@@ -1720,7 +1720,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_00601f60"
+        "LinkedListUnlinkSelf17"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1735,7 +1735,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount_Unref_006020b0",
+      "name": "LinkedListGetCount9",
       "address": "006020b0",
       "lines": [
         {
@@ -1745,7 +1745,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_006020b0"
+        "LinkedListGetCount9"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1759,7 +1759,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006020c0",
+      "name": "Head2",
       "address": "006020c0",
       "lines": [
         {
@@ -1769,7 +1769,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_006020c0"
+        "Head2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1783,7 +1783,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_006020d0",
+      "name": "LinkedListUnlinkSelf18",
       "address": "006020d0",
       "lines": [
         {
@@ -1793,7 +1793,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_006020d0"
+        "LinkedListUnlinkSelf18"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1807,7 +1807,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_006024a0",
+      "name": "LinkedListUnlinkSelf19",
       "address": "006024a0",
       "lines": [
         {
@@ -1817,7 +1817,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_006024a0"
+        "LinkedListUnlinkSelf19"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1832,7 +1832,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0060e3b0",
+      "name": "LinkedListUnlinkSelf20",
       "address": "0060e3b0",
       "lines": [
         {
@@ -1842,7 +1842,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0060e3b0"
+        "LinkedListUnlinkSelf20"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -1868,7 +1868,7 @@
       "namespace": "Storm::Source::SEVT"
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0060e400",
+      "name": "LinkedListUnlinkSelf21",
       "address": "0060e400",
       "lines": [
         {
@@ -1878,7 +1878,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0060e400"
+        "LinkedListUnlinkSelf21"
       ],
       "usedTypes": [
         "StormLinkStrc"
@@ -1892,7 +1892,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount_Unref_0060e440",
+      "name": "LinkedListGetCount10",
       "address": "0060e440",
       "lines": [
         {
@@ -1902,7 +1902,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_0060e440"
+        "LinkedListGetCount10"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1916,7 +1916,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_GetCount_Unref_0060e5d0",
+      "name": "LinkedListGetCount11",
       "address": "0060e5d0",
       "lines": [
         {
@@ -1926,7 +1926,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_GetCount_Unref_0060e5d0"
+        "LinkedListGetCount11"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1940,7 +1940,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060e5e0",
+      "name": "Constructor",
       "address": "0060e5e0",
       "lines": [
         {
@@ -1950,7 +1950,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_0060e5e0"
+        "Constructor"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1964,7 +1964,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060e5f0",
+      "name": "InitTerminator2",
       "address": "0060e5f0",
       "lines": [
         {
@@ -1974,7 +1974,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "Unreferenced_0060e5f0"
+        "InitTerminator2"
       ],
       "usedTypes": [
         "StormLinkedListStrc"
@@ -1988,7 +1988,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0060e690",
+      "name": "LinkedListUnlinkSelf22",
       "address": "0060e690",
       "lines": [
         {
@@ -1998,7 +1998,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0060e690"
+        "LinkedListUnlinkSelf22"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -2013,7 +2013,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_0060e760",
+      "name": "LinkedListUnlinkSelf23",
       "address": "0060e760",
       "lines": [
         {
@@ -2023,7 +2023,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_0060e760"
+        "LinkedListUnlinkSelf23"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -2038,7 +2038,7 @@
       ]
     },
     {
-      "name": "LINKEDLIST_UnlinkSelf_Unref_006c4070",
+      "name": "LinkedListUnlinkSelf24",
       "address": "006c4070",
       "lines": [
         {
@@ -2048,7 +2048,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "LINKEDLIST_UnlinkSelf_Unref_006c4070"
+        "LinkedListUnlinkSelf24"
       ],
       "usedTypes": [
         "StormLinkStrc",
@@ -2063,7 +2063,7 @@
       ]
     },
     {
-      "name": "StaticInit_gSevtBreakCmdList",
+      "name": "StaticInitGSevtBreakCmdList",
       "address": "006ca900",
       "lines": [
         {
@@ -2073,13 +2073,13 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "StaticInit_gSevtBreakCmdList",
+        "StaticInitGSevtBreakCmdList",
         "atexit"
       ],
       "dh": "919c5bef"
     },
     {
-      "name": "StaticInit_CriticalSection_0077930c",
+      "name": "StaticInitSEvtCriticalSection",
       "address": "006ca920",
       "lines": [
         {
@@ -2089,13 +2089,13 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "StaticInit_CriticalSection_0077930c",
+        "StaticInitSEvtCriticalSection",
         "atexit"
       ],
       "dh": "b2472ac4"
     },
     {
-      "name": "StaticFini_CriticalSection_0077930c",
+      "name": "StaticFiniSEvtCriticalSection",
       "address": "006cb370",
       "lines": [
         {
@@ -2105,12 +2105,12 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "StaticFini_CriticalSection_0077930c"
+        "StaticFiniSEvtCriticalSection"
       ],
       "dh": "c96d5336"
     },
     {
-      "name": "StaticFini_gSevtBreakCmdList",
+      "name": "StaticFiniGSevtBreakCmdList",
       "address": "006cb380",
       "lines": [
         {
@@ -2120,7 +2120,7 @@
       ],
       "namespace": "Storm::Source::SEVT",
       "calledFunctions": [
-        "StaticFini_gSevtBreakCmdList",
+        "StaticFiniGSevtBreakCmdList",
         "UnlinkAll"
       ],
       "dh": "f19a8009"

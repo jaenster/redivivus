@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SBig_Mul.cpp",
   "functions": [
     {
-      "name": "SBIG_BigBuffer_GetWord",
+      "name": "BigBufferGetWord",
       "address": "004212d0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_BigBuffer_GetWord"
+        "BigBufferGetWord"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Mul",
+      "name": "BigBufferMul",
       "address": "004242c0",
       "lines": [
         {
@@ -44,12 +44,12 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Mul",
+        "BigBufferMul",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero",
-        "SBIG_BigBuffer_GetWord",
-        "TSBaseArray_Ui_Copy"
+        "BigBufferGetWord",
+        "TSBaseArrayUiCopy"
       ],
       "usedTypes": [
         "BigBuffer",

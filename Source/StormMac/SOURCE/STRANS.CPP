@@ -302,7 +302,7 @@ report_counts:
 }
 
 // 1.14d mac: 0001dbca
-int Storm::Source::SSTR::UTF8_ToUTF16(uint16_t* pszUTF16Out, int nOutMaxCodeUnits, uint8_t* pbUTF8In, int nInBytes, int* pnCodeUnitsWritten, int* pnBytesRead) {
+int Storm::Source::SSTR::Utf8ToUTF16(uint16_t* pszUTF16Out, int nOutMaxCodeUnits, uint8_t* pbUTF8In, int nInBytes, int* pnCodeUnitsWritten, int* pnBytesRead) {
     if (!UTF8_IsValidString((char*)pbUTF8In)) {
         return -1;
     }
@@ -376,11 +376,11 @@ report_counts:
 // Kept out of line with the table as an argument: the Windows twin (Storm SSTR.cpp) has three
 // callers (Latin1, Latin2, Korean) and the Mac callee takes the table in ecx, so the original TU
 // had them too and the linker dead-stripped two. With only Latin1 here clang would inline it.
-static int TRANSTBL_SingleByteToUnicode(const uint16_t* pXlatTbl, uint16_t* pDest, uint8_t* pbSrc, int nCount) __attribute__((noinline));
+static int TransTblSingleByteToUnicode(const uint16_t* pXlatTbl, uint16_t* pDest, uint8_t* pbSrc, int nCount) __attribute__((noinline));
 // 1.14d mac: 0001de00
 // Expands bytes through a 256-entry table, stopping at the terminating zero (which is
 // written when there is room) or at nCount.
-static int TRANSTBL_SingleByteToUnicode(const uint16_t* pXlatTbl, uint16_t* pDest, uint8_t* pbSrc, int nCount) {
+static int TransTblSingleByteToUnicode(const uint16_t* pXlatTbl, uint16_t* pDest, uint8_t* pbSrc, int nCount) {
     if (nCount == 0) {
         return 0;
     }
@@ -406,8 +406,8 @@ static int TRANSTBL_SingleByteToUnicode(const uint16_t* pXlatTbl, uint16_t* pDes
 }
 
 // 1.14d mac: 0001ddd4
-int Storm::Source::SSTR::TRANSTBL_Latin1ToUnicode(uint16_t* pDest, uint8_t* pbSrc, int nCount) {
-    return TRANSTBL_SingleByteToUnicode(gszUnicodeLatin1_1, pDest, pbSrc, nCount);
+int Storm::Source::SSTR::TransTblLatin1ToUnicode(uint16_t* pDest, uint8_t* pbSrc, int nCount) {
+    return TransTblSingleByteToUnicode(gszUnicodeLatin1_1, pDest, pbSrc, nCount);
 }
 
 #endif  // D2_OS_MAC

@@ -536,7 +536,7 @@ void __fastcall LINKEDLIST_RemoveNode(int * pList, int, StormFaultHandlerNodeStr
     TSLink_TMESSAGESOURCE_Unlink(pNodeLink);
 }
 
-// @wasnamed LINKEDLIST_GetCount - one name on two different functions.
+// @wasnamed LinkedListGetCount6 - one name on two different functions.
 // @evidence Calls LINKEDLIST_GetOffset(nOffset,p) then returns node[+4].
 // It counts nothing. 00426a60 is the real count (returns max(pList[+8],0)).
 // @caveat no xrefs - an inlined Storm TS-list template instance. Name is body-derived, not recovered.
@@ -590,7 +590,7 @@ void * __fastcall LINKEDLIST_AllocAndInsertNode(StormLinkedListStrc * pList, int
 FILE * __fastcall LINKEDLIST_DetachNode(FILE * pFile, int, uint8_t bFree) {
     TSLink_TMESSAGESOURCE_Unlink((StormLinkStrc*)pFile);
     if (bFree & 1) {
-      Storm::Source::SMem::MISC_OperatorDeleteShim(pFile);
+      Storm::Source::SMem::OperatorDeleteShim(pFile);
     }
 
     return pFile;
@@ -950,7 +950,7 @@ int32_t __fastcall D2FILE_VerifySignatureWinTrust(LPCSTR szText) {
           nVerifyResult = dwLastError != 0x800b0100 ? 2 : 1;
         }
 
-        Storm::Source::SMem::MISC_OperatorDeleteShim(pWideStr);
+        Storm::Source::SMem::OperatorDeleteShim(pWideStr);
         return nVerifyResult;
       }
     }
@@ -1014,7 +1014,7 @@ bool __fastcall D2FILE_GetSignerOrganization(LPCSTR szFilePath, LPSTR szOrgOut, 
                     }
                   }
 
-                  Storm::Source::SMem::MISC_OperatorDeleteShim(wszOrgName);
+                  Storm::Source::SMem::OperatorDeleteShim(wszOrgName);
                 }
               }
             }

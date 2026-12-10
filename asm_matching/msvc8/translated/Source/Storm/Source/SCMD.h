@@ -80,7 +80,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct CMDDEF {
     /* 0x04 */ struct CMDDEF * pNext; // walked by SCMD_ParseArgument off gpStormCmdListHeadSlash / gpStormCmdListHeadBackslash
     /* 0x08 */ uint32_t nArgTypeFlags; // &0x30000 selects bool (0) / int (0x10000) / string (0x20000)
     /* 0x0C */ int nCmdGroupId; // command/group id used to match sibling records
-    /* 0x10 */ char szName[16]; // switch name, at most 15 chars. SCmdRegisterArgument: SStrCopy(node+0x10, szText, 0x10); SCMD_PerformConversion passes its address as CMDPARAMS.szName
+    /* 0x10 */ char szName[16]; // switch name, at most 15 chars. SCmdRegisterArgument: SStrCopy(node+0x10, szText, 0x10); PerformConversion passes its address as CMDPARAMS.szName
     /* 0x20 */ uint32_t nTextLen; // SCmdRegisterArgument (006c4580): nTextLen = SStrLen(szText); stored as pPrevLink[8] on the fresh 64-byte node
     /* 0x24 */ uint32_t dwSetValue; // value a boolean switch sets. SCmdRegisterArgument stores dwSetValue here (pPrevLink[9])
     /* 0x28 */ uint32_t dwSetMask; // mask a boolean switch applies. SCmdRegisterArgument stores dwSetMask here (pPrevLink[10])
@@ -116,12 +116,12 @@ BOOL __stdcall SCmdRegisterArgList(struct ARGLIST * pArgList, uint32_t nCount);
 int __stdcall SCmdProcess(char * szCommandLine, int bSkipFirstToken, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-intptr_t __fastcall Unreferenced_006c4010(struct StormLinkStrc * pLink);
-intptr_t __fastcall Unreferenced_006c40b0(struct StormLinkedListStrc * pList);
-intptr_t __fastcall Unreferenced_006c40d0(struct StormLinkStrc * pLink);
-struct StormLinkedListStrc * __fastcall Unreferenced_006c4360(struct StormLinkedListStrc * pList);
-struct StormLinkStrc * __fastcall Unreferenced_006c4470(struct StormLinkStrc * pLink);
-CMDDEF * __fastcall SCMD_FreeNode(CMDDEF * pThis, int, uint8_t bFreeMemory);
+intptr_t __fastcall SourceNext(struct StormLinkStrc * pLink);
+intptr_t __fastcall InitTerminator(struct StormLinkedListStrc * pList);
+intptr_t __fastcall SourceNext2(struct StormLinkStrc * pLink);
+struct StormLinkedListStrc * __fastcall Constructor(struct StormLinkedListStrc * pList);
+struct StormLinkStrc * __fastcall Constructor2(struct StormLinkStrc * pLink);
+CMDDEF * __fastcall SCmdFreeNode(CMDDEF * pThis, int, uint8_t bFreeMemory);
 // @blizzard SCmdCheckId (SCMD.CPP)
 uint32_t __stdcall SCmdCheckId(int nCmdId);
 // Tears the SCmd module down: frees the allocated string value at +0x3c of every string-typed command node in both lists, frees every node in both lists, and clears gbScmdHasPriorityCommand. No arguments.
@@ -145,7 +145,7 @@ int __stdcall SCmdGetNum(int nCmdId);
 // @namespace-fix moved Global -> Storm::Source::SCMD
 uint32_t __stdcall SCmdGetString(int dwCmdId, char * szText, int dwBufferSize);
 // @blizzard ProcessString (SCMD.CPP)
-BOOL __fastcall SCMD_ProcessString(char * * ppszCursor, struct StormCmdProcessingStrc * pProcessing, struct CMDDEF * * pCmdList, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback);
+BOOL __fastcall ProcessString(char * * ppszCursor, struct StormCmdProcessingStrc * pProcessing, struct CMDDEF * * pCmdList, pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback);
 // Returns TRUE when the registered command with this id has a non-zero value. Looks the id up with SCMD_FindCommandValueById 006c4d70 and normalises the result to 0/1 with NEG/SBB/NEG.
 // @oracle SCmdGetBool
 // @oracle-source Storm export vector SCmdGetBool @100cbc84 -> code 10008b10 in Mac PPC 1.10b Storm
@@ -158,12 +158,12 @@ BOOL __stdcall SCmdGetBool(int nCmdId);
 // @rename-basis Cross-architecture body match. PPC 10008640 is a two-argument function that saves both arguments, calls the OS command-line getter at 1006e100, then calls .SCmdProcess with (result, 1, arg1, arg2). This function is the same two-argument wrapper with GetCommandLineA in that slot. It is the only SCmd function that reads the process command line rather than a caller-supplied string.
 // @former-name SCMD_ParseCommandLineFromOS
 void __stdcall SCmdProcessCommandLine(pfnSCmdUnknownArgCallback pfnUnknownCallback, pfnSCmdErrorCallback pfnErrorCallback);
-void StaticInit_gStormCmdListBackslash();
-void StaticInit_gStormCmdListSlash();
+void StaticInitGStormCmdListBackslash();
+void StaticInitGStormCmdListSlash();
 // Runs at exit: removes every element from the Storm command-argument list gStormCmdListHeadBackslash, then unlinks the list head itself.
-void StaticFini_gStormCmdListBackslash();
+void StaticFiniGStormCmdListBackslash();
 // Runs at exit: removes every element from the Storm command-argument list gStormCmdListHeadSlash, then unlinks the list head itself.
-void StaticFini_gStormCmdListSlash();
+void StaticFiniGStormCmdListSlash();
 #endif // D2_MODULE_Storm
 // 9 internal functions (defined in .cpp)
 

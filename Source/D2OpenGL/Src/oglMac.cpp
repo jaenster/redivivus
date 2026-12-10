@@ -749,7 +749,7 @@ BOOL OGL_MacReleaseCutSceneBuffer() {
 
     OGL_CutsceneRestoreGL();
     if (DAT_00552b40) {
-      Storm::Source::SMem::MISC_OperatorDeleteShim((void*)DAT_00552b40);
+      Storm::Source::SMem::OperatorDeleteShim((void*)DAT_00552b40);
       DAT_00552b40 = 0;
     }
 

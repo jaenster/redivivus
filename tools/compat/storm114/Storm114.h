@@ -84,13 +84,13 @@ uint32_t FileGetFileCrc(void *file);
 // the offset of the entry's data. 0 when the entry is compressed, imploded or encrypted.
 int FileNativeLocation(void *file, char *path, size_t pathsize, uint64_t *offset);
 
-// Sha1 (1.14d Sha1_Initialize/Append/Finalize). A context is kSha1ContextSize bytes, 8-aligned.
+// Sha1 (1.14d Sha1Init/Append/Finalize). A context is kSha1ContextSize bytes, 8-aligned.
 enum { kSha1ContextSize = 0x60 };
 void Sha1Initialize(void *context);
 void Sha1Append(void *context, const void *data, uint32_t bytes);
 void Sha1Finalize(void *context, unsigned char *digest);
 
-// Crypt::RSA over SBig (1.14d CryptRSA_Prepare/Process): key[0] modulus, key[1] exponent, both SBigNew'd.
+// Crypt::RSA over SBig (1.14d CryptRSAPrepare/Process): key[0] modulus, key[1] exponent, both SBigNew'd.
 void RsaNew(void *key[2]);
 void RsaDelete(void *key[2]);
 void RsaPrepare(void *key[2], const void *modulus, uint32_t modulussize, const void *exponent, uint32_t exponentsize);

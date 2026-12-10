@@ -42,7 +42,7 @@ void COGLTEXTURES_Construct(::COGLTextures * pThis, int nMemoryBudget) {
 // 1.14d mac: 002de374
 void _COGLTextures_D0(::COGLTextures * pThis) {
     _COGLTextures_D2(pThis);
-    Storm::Source::SMem::MISC_OperatorDeleteShim(pThis);
+    Storm::Source::SMem::OperatorDeleteShim(pThis);
 }
 
 // 1.14d mac: 002de38e

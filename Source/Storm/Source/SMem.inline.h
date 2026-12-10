@@ -21,7 +21,7 @@ namespace Storm::Source::SMem {
 #define D2_DEFINED_INLINE_004053f0
 // Global operator delete: frees p through Storm SMemFree with the delete source tag, and ignores null. Counterpart of MISC_OperatorNewShim.
 // The CRT and std scalar deleting destructors call it, so it is the linked global operator delete.
-__attribute__((noinline)) inline void MISC_OperatorDeleteShim(void * p) {
+__attribute__((noinline)) inline void OperatorDeleteShim(void * p) {
     if (!p) {
       return;
     }

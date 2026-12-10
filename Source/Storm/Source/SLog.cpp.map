@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SLog.cpp",
   "functions": [
     {
-      "name": "SLOG_FlushLog",
+      "name": "FlushLog",
       "address": "0041fa40",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
-        "SLOG_FlushLog"
+        "FlushLog"
       ],
       "usedTypes": [
         "D2SLogStrc"
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "SLOG_LockLog",
+      "name": "LockLog",
       "address": "0041fa80",
       "lines": [
         {
@@ -38,7 +38,7 @@
       ],
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
-        "SLOG_LockLog"
+        "LockLog"
       ],
       "usedTypes": [
         "D2SLogStrc",
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "name": "SLOG_OutputIndent",
+      "name": "OutputIndent",
       "address": "0041fb40",
       "lines": [
         {
@@ -74,7 +74,7 @@
       ],
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
-        "SLOG_OutputIndent",
+        "OutputIndent",
         "memset"
       ],
       "usedTypes": [
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "name": "SLOG_OutputReturn",
+      "name": "OutputReturn",
       "address": "0041fb80",
       "lines": [
         {
@@ -99,7 +99,7 @@
       ],
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
-        "SLOG_OutputReturn",
+        "OutputReturn",
         "SMemCopy"
       ],
       "usedTypes": [
@@ -114,7 +114,7 @@
       ]
     },
     {
-      "name": "SLOG_OutputTime",
+      "name": "OutputTime",
       "address": "0041fba0",
       "lines": [
         {
@@ -124,11 +124,11 @@
       ],
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
-        "SLOG_OutputTime",
+        "OutputTime",
         "GetTickCount",
         "SStrLen",
         "SMemCopy",
-        "SLOG_OutputIndent",
+        "OutputIndent",
         "SMemFill"
       ],
       "usedTypes": [
@@ -150,7 +150,7 @@
       ]
     },
     {
-      "name": "SLOG_UnlockDeleteLog",
+      "name": "UnlockDeleteLog",
       "address": "0041fc80",
       "lines": [
         {
@@ -160,7 +160,7 @@
       ],
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
-        "SLOG_UnlockDeleteLog"
+        "UnlockDeleteLog"
       ],
       "usedTypes": [
         "D2SLogStrc",
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "name": "SLOG_UnlockLog",
+      "name": "UnlockLog",
       "address": "0041fce0",
       "lines": [
         {
@@ -190,7 +190,7 @@
       ],
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
-        "SLOG_UnlockLog"
+        "UnlockLog"
       ],
       "usedTypes": [
         "int32_t"
@@ -215,9 +215,9 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogClose",
-        "SLOG_LockLog",
-        "SLOG_FlushLog",
-        "SLOG_UnlockDeleteLog"
+        "LockLog",
+        "FlushLog",
+        "UnlockDeleteLog"
       ],
       "usedTypes": [
         "D2SLogStrc",
@@ -243,8 +243,8 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogCreate",
-        "SLOG_LockLog",
-        "SLOG_UnlockLog",
+        "LockLog",
+        "UnlockLog",
         "SErrSetLastError"
       ],
       "usedTypes": [
@@ -279,13 +279,13 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogDump",
-        "SLOG_LockLog",
-        "SLOG_OutputTime",
+        "LockLog",
+        "OutputTime",
         "SStrLen",
         "SStrCopy",
-        "SLOG_OutputReturn",
-        "SLOG_FlushLog",
-        "SLOG_UnlockLog"
+        "OutputReturn",
+        "FlushLog",
+        "UnlockLog"
       ],
       "usedTypes": [
         "D2SLogStrc",
@@ -320,9 +320,9 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogFlush",
-        "SLOG_LockLog",
-        "SLOG_FlushLog",
-        "SLOG_UnlockLog"
+        "LockLog",
+        "FlushLog",
+        "UnlockLog"
       ],
       "usedTypes": [
         "D2SLogStrc",
@@ -348,7 +348,7 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogFlushAll",
-        "SLOG_FlushLog"
+        "FlushLog"
       ],
       "usedTypes": [
         "CRITICAL_SECTION",
@@ -358,7 +358,7 @@
       "dh": "3aa8d8ac"
     },
     {
-      "name": "SLogInitialize",
+      "name": "SLogInit",
       "address": "00420040",
       "lines": [
         {
@@ -368,7 +368,7 @@
       ],
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
-        "SLogInitialize"
+        "SLogInit"
       ],
       "usedTypes": [
         "CRITICAL_SECTION",
@@ -388,12 +388,12 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogPend",
-        "SLOG_LockLog",
-        "SLOG_OutputTime",
+        "LockLog",
+        "OutputTime",
         "vsprintf",
         "SStrLen",
-        "SLOG_OutputReturn",
-        "SLOG_UnlockLog"
+        "OutputReturn",
+        "UnlockLog"
       ],
       "usedTypes": [
         "D2SLogStrc",
@@ -413,8 +413,8 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogSetAbsIndent",
-        "SLOG_LockLog",
-        "SLOG_UnlockLog"
+        "LockLog",
+        "UnlockLog"
       ],
       "usedTypes": [
         "D2SLogStrc",
@@ -445,8 +445,8 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogSetIndent",
-        "SLOG_LockLog",
-        "SLOG_UnlockLog"
+        "LockLog",
+        "UnlockLog"
       ],
       "usedTypes": [
         "D2SLogStrc",
@@ -477,8 +477,8 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogSetTimestamp",
-        "SLOG_LockLog",
-        "SLOG_UnlockLog"
+        "LockLog",
+        "UnlockLog"
       ],
       "usedTypes": [
         "D2SLogStrc",
@@ -508,13 +508,13 @@
       "namespace": "Storm::Source::SLog",
       "calledFunctions": [
         "SLogWrite",
-        "SLOG_LockLog",
-        "SLOG_OutputTime",
+        "LockLog",
+        "OutputTime",
         "vsprintf",
         "SStrLen",
-        "SLOG_OutputReturn",
-        "SLOG_FlushLog",
-        "SLOG_UnlockLog"
+        "OutputReturn",
+        "FlushLog",
+        "UnlockLog"
       ],
       "usedTypes": [
         "D2SLogStrc",

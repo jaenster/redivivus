@@ -16,11 +16,11 @@
 
 namespace Storm::Source::SSystem {
 
-int __stdcall SSYSTEM_Shutdown(uint32_t nShutdownCode) {
+int __stdcall Shutdown(uint32_t nShutdownCode) {
     // Static local variables (originally global data)
-    static pfnSSystemShutdown fpSSystemShutdownCallback; D2_STATIC_GUARD_BSS(fpSSystemShutdownCallback, "Storm::Source::SSystem::SSYSTEM_Shutdown::fpSSystemShutdownCallback");
+    static pfnSSystemShutdown fpSSystemShutdownCallback; D2_STATIC_GUARD_BSS(fpSSystemShutdownCallback, "Storm::Source::SSystem::Shutdown::fpSSystemShutdownCallback");
 
-    SSYSTEM_SetShutdownFlag(1);
+    SetShutdownFlag(1);
     SLog::SLogFlushAll();
     if (fpSSystemShutdownCallback) {
       (*fpSSystemShutdownCallback)(nShutdownCode);
@@ -30,9 +30,9 @@ int __stdcall SSYSTEM_Shutdown(uint32_t nShutdownCode) {
 }
 
 #if !D2_MAC_CARBON
-void __stdcall SSYSTEM_Initialize() {
+void __stdcall Init() {
     SMem::SMemInitialize();
-    SLog::SLogInitialize();
+    SLog::SLogInit();
     SSTR::SStrInitialize();
 }
 #endif
@@ -43,7 +43,7 @@ HMODULE __stdcall StormGetInstance() {
     return pHVar1;
 }
 
-BOOL __stdcall SSYSTEM_GetSystemOption(uint32_t nOptionId, uint32_t * pOutValue, uint32_t * pnBufferSize) {
+BOOL __stdcall GetSystemOption(uint32_t nOptionId, uint32_t * pOutValue, uint32_t * pnBufferSize) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pOutValue);
     D2_CHECK(pnBufferSize);
@@ -91,7 +91,7 @@ BOOL __stdcall SSYSTEM_GetSystemOption(uint32_t nOptionId, uint32_t * pOutValue,
 }
 
 // 1.14d mac: 0000973c
-BOOL __stdcall SSYSTEM_SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nValueSize) {
+BOOL __stdcall SetSystemOption(uint32_t nOptionId, uint32_t * pValue, int32_t nValueSize) {
     D2_CHECKS_BEGIN;
     D2_CHECK(pValue);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
@@ -145,8 +145,8 @@ BOOL __stdcall SSYSTEM_SetSystemOption(uint32_t nOptionId, uint32_t * pValue, in
 }
 
 #if !D2_MAC_CARBON
-uint32_t __fastcall SSYSTEM_InitializeAndReturn(uint32_t nFlags) {
-    SSYSTEM_Initialize();
+uint32_t __fastcall InitAndReturn(uint32_t nFlags) {
+    Init();
     return nFlags;
 }
 #endif
@@ -160,7 +160,7 @@ void __stdcall __break() {
     __debugbreak();
 }
 
-void __stdcall SSYSTEM_SetShutdownFlag(BOOL bShutdown) {
+void __stdcall SetShutdownFlag(BOOL bShutdown) {
     gbSSystemShutdownInProgress = bShutdown;
 }
 
@@ -168,14 +168,14 @@ uintptr_t __fastcall TSLink_Next_0041c370(StormLinkStrc * pLink) {
     return (intptr_t)pLink->pNext > 0 ? pLink->pNext : 0;
 }
 
-uintptr_t __fastcall Unreferenced_0041c380(StormLinkStrc * pLink) {
+uintptr_t __fastcall TSLinkRawNext(StormLinkStrc * pLink) {
     return pLink->pNext;
 }
 
 #if !D2_MAC_CARBON
 // JMP thunk
-void __stdcall StaticInit_6ca890() {
-    ::Storm::Source::SSystem::SSYSTEM_Initialize();
+void __stdcall StaticInitSSystem() {
+    ::Storm::Source::SSystem::Init();
 }
 #endif
 

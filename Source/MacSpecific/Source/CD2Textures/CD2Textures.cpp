@@ -117,7 +117,7 @@ void CD2TEXTURES_ReleaseAll(::CD2Textures * pThis) {
 // 1.14d mac: 002b104a
 void _CD2Textures_D0(::CD2Textures * pThis) {
     _CD2Textures_D2(pThis);
-    Storm::Source::SMem::MISC_OperatorDeleteShim(pThis);
+    Storm::Source::SMem::OperatorDeleteShim(pThis);
 }
 
 // Complete-object destructor: runs the destructor body.

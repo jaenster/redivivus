@@ -32,17 +32,17 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ArchiveStrc {
     /* 0x110 */ int nArchiveType;
     /* 0x114 */ int nFlags;
     /* 0x118 */ int nArchivePriority; // SFileOpenArchive's priority; the archive list is kept sorted on it, highest first
-    /* 0x11C */ struct D2MPQFileStrc * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by SFILE_InternalReadAlignedSector (00416ff8), cleared by SFILE_FreeFileRecord (0041908f)
+    /* 0x11C */ struct D2MPQFileStrc * pLastReadFile; // MPQ file whose aligned run is cached in pSectorBuffer: set by InternalReadAlignedSector (00416ff8), cleared by FreeFileRecord (0041908f)
     /* 0x120 */ uint32_t nLastReadOffset; // Sector-aligned byte offset of the cached run (stored 00417005, compared 00416fbe)
     /* 0x124 */ uint32_t nSectorSize;
     /* 0x128 */ void * pSectorBuffer;
-    /* 0x12C */ uint32_t nLastReadResult; // SFILE_InternalReadAligned result for the cached run (stored 00417025); returned on a cache hit (00416fc6)
+    /* 0x12C */ uint32_t nLastReadResult; // InternalReadAligned result for the cached run (stored 00417025); returned on a cache hit (00416fc6)
     /* 0x130 */ uint32_t nArchiveOffset;
     /* 0x134 */ uint32_t nArchiveFileSize;
     /* 0x138 */ struct D2MPQHeaderStrc * pMpqHeader; // MPQ header, SMemAlloc'd copy
     /* 0x13C */ struct D2MPQBlockEntryStrc * pBlockTable; // block table, dwBlockTableSize entries of 0x2c bytes
     /* 0x140 */ struct D2MPQHashEntryStrc * pHashTable; // hash table, dwHashTableSize entries of 16 bytes
-    /* 0x144 */ uint32_t nFilePos; // end of the last checked read (SFILE_ReadFileChecked position out-parameter)
+    /* 0x144 */ uint32_t nFilePos; // end of the last checked read (ReadFileChecked position out-parameter)
     /* 0x148 */ int nRefCount;
     /* 0x14C */ struct D2MPQFileStrc * bDontCloseHandle;
     /* 0x150 */ struct D2ArchiveStrc * pBaseArchive;
@@ -58,14 +58,14 @@ struct D2MPQHashEntryStrc {
     /* 0x04 */ uint32_t dwHashB;
     /* 0x08 */ uint16_t wLocale;
     /* 0x0A */ uint16_t wPlatform;
-    /* 0x0C */ uint32_t dwBlockIndex; // index into the block table; read by SFILE_GetBlockTableEntry
+    /* 0x0C */ uint32_t dwBlockIndex; // index into the block table; read by GetBlockTableEntry
 };
 
 #endif // D2_DEFINED_D2MPQHashEntryStrc
 #ifndef D2_DEFINED_D2MPQHeaderStrc
 #define D2_DEFINED_D2MPQHeaderStrc
 struct D2MPQHeaderStrc {
-    /* 0x00 */ uint32_t dwMagic; // 'MPQ\x1a' (0x1a51504d), checked by SFILE_s_OpenArchive
+    /* 0x00 */ uint32_t dwMagic; // 'MPQ\x1a' (0x1a51504d), checked by OpenArchive
     /* 0x04 */ uint32_t dwHeaderSize; // at least 0x20
     /* 0x08 */ uint32_t dwArchiveSize;
     /* 0x0C */ uint16_t wFormatVersion;

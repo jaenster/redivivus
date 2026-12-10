@@ -174,7 +174,7 @@ BOOL SErrDestroy(void) {
 
 // 1.14d mac: 0000ff5d
 // Makes the critical section on first use, then enters it.
-static void SERR_InternalEnterCriticalSection(void) {
+static void InternalEnterCriticalSection(void) {
     if (InterlockedIncrement(&s_nCriticalSectionState) == 0) {
         InitializeCriticalSection(&s_tCriticalSection);
     } else {
@@ -187,7 +187,7 @@ uint32_t SErrGetErrorStr(uint32_t dwErrCode, char* szBuffer, size_t nBufferSize)
 
 // 1.14d mac: 0001083c
 // The resource string for an index, else the built-in text.
-static const char* SERR_GetString(int32_t nErrorIndex) {
+static const char* GetString(int32_t nErrorIndex) {
     void* hInstance = StormGetInstance();
     const char* szString = s_szStringBuffer;
     if (LoadString((int)hInstance, nErrorIndex + 0x5100, s_szStringBuffer, 0x100) == 0) {
@@ -217,7 +217,7 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
         return 0;
     }
     gbSSystemErrorDialogActive = true;
-    SERR_InternalEnterCriticalSection();
+    InternalEnterCriticalSection();
     SLogFlushAll();
     szModuleFile[0] = '\0';
     szModuleName[0] = '\0';
@@ -238,7 +238,7 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
     szErrorText[0] = '\0';
     SErrGetErrorStr(nErrorCode, szErrorText, 0x100);
     if (szErrorText[0] == '\0') {
-        SStrPrintf(szErrorText, 0x100, SERR_GetString(0), nErrorCode & 0xffff, nErrorCode);
+        SStrPrintf(szErrorText, 0x100, GetString(0), nErrorCode & 0xffff, nErrorCode);
     }
     char* pCursor;
     bool bHasTrace;
@@ -257,9 +257,9 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
     uint32_t nLength = SStrLen(pCursor);
     SStrCopy(pCursor + nLength, szErrorText, (int32_t)(szErrorText - (pCursor + nLength)));
     OutputDebugString(szFullMessage);
-    SStrPrintf(szFullMessage, 0x800, SERR_GetString(1), szErrorText);
+    SStrPrintf(szFullMessage, 0x800, GetString(1), szErrorText);
     uint32_t nUsed = SStrLen(szFullMessage);
-    SStrPrintf(szFullMessage + nUsed, 0x800 - nUsed, SERR_GetString(2), szModuleFile);
+    SStrPrintf(szFullMessage + nUsed, 0x800 - nUsed, GetString(2), szModuleFile);
     int nOffset = SStrLen(szFullMessage + nUsed) + nUsed;
     pCursor = szFullMessage + nOffset;
     if (bHasTrace && *pStackTrace != '\0') {
@@ -268,26 +268,26 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
         switch (nTraceFlags) {
         case -5:
             nStringIndex = 0xe;
-            szFormat = SERR_GetString(nStringIndex);
+            szFormat = GetString(nStringIndex);
             break;
         case -4:
             nStringIndex = 0xb;
-            szFormat = SERR_GetString(nStringIndex);
+            szFormat = GetString(nStringIndex);
             break;
         case -3:
             nStringIndex = 6;
-            szFormat = SERR_GetString(nStringIndex);
+            szFormat = GetString(nStringIndex);
             break;
         case -2:
             nStringIndex = 5;
-            szFormat = SERR_GetString(nStringIndex);
+            szFormat = GetString(nStringIndex);
             break;
         case -1:
             nStringIndex = 4;
-            szFormat = SERR_GetString(nStringIndex);
+            szFormat = GetString(nStringIndex);
             break;
         default:
-            szFormat = SERR_GetString(3);
+            szFormat = GetString(3);
             break;
         }
         SStrPrintf(pCursor, 0x800 - nOffset, szFormat, pStackTrace);
@@ -306,7 +306,7 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
         }
         nTailIndex = 8;
     }
-    SStrPrintf(pCursor, szErrorText - pCursor, SERR_GetString(nTailIndex), szCustom);
+    SStrPrintf(pCursor, szErrorText - pCursor, GetString(nTailIndex), szCustom);
     uint32_t nTailLength = SStrLen(pCursor);
     if (s_pfnDisplayError != NULL) {
         const char* szTrace = "";
@@ -325,14 +325,14 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
     uint32_t nStyle;
     if (!IsDebuggerPresent()) {
         if (nMessageFlags == 0) {
-            SStrCopy(pCursor, SERR_GetString(9), (int32_t)(szErrorText - pCursor));
+            SStrCopy(pCursor, GetString(9), (int32_t)(szErrorText - pCursor));
             nButton = 0;
             nMsgResult = 1;
             nIcon = 0x10;
             nStyle = 0x52000;
             nBreakResult = 0;
         } else {
-            SStrCopy(pCursor, SERR_GetString(10), (int32_t)(szErrorText - pCursor));
+            SStrCopy(pCursor, GetString(10), (int32_t)(szErrorText - pCursor));
             nBreakResult = 0;
             nButton = 1;
             nMsgResult = 2;
@@ -340,14 +340,14 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
             nStyle = 0x52101;
         }
     } else if (nMessageFlags == 0) {
-        SStrCopy(pCursor, SERR_GetString(0xc), (int32_t)(szErrorText - pCursor));
+        SStrCopy(pCursor, GetString(0xc), (int32_t)(szErrorText - pCursor));
         nBreakResult = 6;
         nButton = 0;
         nMsgResult = 7;
         nIcon = 0x10;
         nStyle = 0x52104;
     } else {
-        SStrCopy(pCursor, SERR_GetString(0xd), (int32_t)(szErrorText - pCursor));
+        SStrCopy(pCursor, GetString(0xd), (int32_t)(szErrorText - pCursor));
         nBreakResult = 6;
         nButton = 2;
         nMsgResult = 7;
@@ -400,7 +400,7 @@ int SErrDisplayError(uint32_t nErrorCode, const char* pStackTrace, int32_t nTrac
 
 // 1.14d mac: 00010d08
 // Appends a message source to the facility list.
-static void SERR_AddStormFacility(uint16_t wModuleId) {
+static void AddStormFacility(uint16_t wModuleId) {
     SErrFacility** ppTail = &s_pFacilities;
     while (*ppTail != NULL) {
         ppTail = &(*ppTail)->pNext;
@@ -419,12 +419,12 @@ uint32_t SErrGetErrorStr(uint32_t dwErrCode, char* szBuffer, size_t nBufferSize)
         SetLastError(0x57);
         return 0;
     }
-    SERR_InternalEnterCriticalSection();
+    InternalEnterCriticalSection();
     if (s_bFacilitiesRegistered == 0) {
         s_bFacilitiesRegistered = 1;
-        SERR_AddStormFacility(0x510);
-        SERR_AddStormFacility(0x876);
-        SERR_AddStormFacility(0x878);
+        AddStormFacility(0x510);
+        AddStormFacility(0x876);
+        AddStormFacility(0x878);
     }
     SErrFacility** ppLink = &s_pFacilities;
     void* hModule;

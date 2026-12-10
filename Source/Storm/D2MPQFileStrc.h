@@ -41,7 +41,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2MPQFileStrc {
     /* 0x140 */ uint32_t nBufferSize;
     /* 0x144 */ uint32_t nRefCount;
     /* 0x148 */ uint32_t dwComputedCRC;
-    /* 0x14C */ BOOL bChecksumEnabled; // Read and written as a dword (CMP dword [ESI+0x14c],0 in SFILE_InternalReadUnaligned; SFileOpenFileEx stores a dword)
+    /* 0x14C */ BOOL bChecksumEnabled; // Read and written as a dword (CMP dword [ESI+0x14c],0 in InternalReadUnaligned; SFileOpenFileEx stores a dword)
     /* 0x150 */ uint32_t nChecksumState;
     /* 0x154 */ uint32_t nExpectedFileSize;
 }; D2_PACKED_END

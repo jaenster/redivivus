@@ -39,7 +39,7 @@ BOOL __stdcall SRegGetBaseKey(uint8_t byFlags, char * szText, int32_t nBufSize) 
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 // Worker for SRegDeleteValue: deletes one registry value.
 // Name from the PowerPC 1.13c Storm traceback table (static InternalDeleteEntry @10037640).
-BOOL __fastcall SREG_InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR szValueName) {
+BOOL __fastcall InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR szValueName) {
     LPCSTR szValue = szValueName;
     BOOL bSuccess = FALSE;
     char szKeyPath[MAX_PATH];
@@ -109,7 +109,7 @@ BOOL __fastcall SREG_InternalDeleteEntry(DWORD byFlags, char * pszSubKey, LPCSTR
 // @wasnamed SSTR_RegistryReadValue
 // @basis internal. NOT an exported Storm symbol: no such name on the 337-entry Storm 1.10b export table. Renamed only to correct the module prefix - this is SReg code, not SStr code. Register-convention worker shared by SRegLoadValue, SRegLoadString and SRegLoadData: RegQueryValueExA against HKCU then HKLM, returning the REG type and byte count to the caller, which is what interprets them.
 // @blizzard InternalLoadEntry (SREG.CPP)
-static BOOL __stdcall SREG_InternalLoadEntry(char * pszSubKey, LPCSTR szValueName, uint8_t byFlags, LPDWORD pdwType, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen) {
+static BOOL __stdcall InternalLoadEntry(char * pszSubKey, LPCSTR szValueName, uint8_t byFlags, LPDWORD pdwType, LPBYTE pbData, DWORD dwBufSize, LPDWORD pdwDataLen) {
     char szKeyPath[260];
     *pdwDataLen = 0;
     HKEY hKey;
@@ -152,7 +152,7 @@ static BOOL __stdcall SREG_InternalLoadEntry(char * pszSubKey, LPCSTR szValueNam
 // Storm module with its own nine exported symbols; nothing in this family belongs to the string module.
 // The SReg block occupies 00414930-0041513f, contiguous, between SStr and SFile.
 // @blizzard InternalSaveEntry (SREG.CPP)
-static int __stdcall SREG_InternalSaveEntry(char * pszSubKey, LPCSTR szValueName, uint32_t dwType, uint8_t * pbData, uint32_t dwDataLen, uint32_t dwFlags) {
+static int __stdcall InternalSaveEntry(char * pszSubKey, LPCSTR szValueName, uint32_t dwType, uint8_t * pbData, uint32_t dwDataLen, uint32_t dwFlags) {
     DWORD dwDisposition;
     HKEY hKey;
     char szKeyPath[260];
@@ -207,7 +207,7 @@ BOOL __stdcall SRegDeleteValue(char * pszSubKey, LPCSTR szValueName, DWORD byFla
     D2_CHECK(*szValueName != '\0');
     D2_CHECKS_ASSUME_(*szValueName != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    int nResult = SREG_InternalDeleteEntry(byFlags, pszSubKey, szValueName);
+    int nResult = InternalDeleteEntry(byFlags, pszSubKey, szValueName);
     return nResult;
 }
 
@@ -233,7 +233,7 @@ int32_t __stdcall SRegLoadData(char * pszSubKey, char * szValueName, int32_t nFl
       pdwDataLenActual = (LPDWORD)&pszSubKey;
     }
 
-    BOOL nResult = SREG_InternalLoadEntry(pszSubKey, szValueName, (uint8_t)nFlags, (LPDWORD)&szValueName, pbData, dwBufSize, pdwDataLenActual);
+    BOOL nResult = InternalLoadEntry(pszSubKey, szValueName, (uint8_t)nFlags, (LPDWORD)&szValueName, pbData, dwBufSize, pdwDataLenActual);
     return nResult;
 }
 
@@ -260,7 +260,7 @@ BOOL __stdcall SRegLoadString(char * szSubKey, char * szValueName, int32_t nFlag
     D2_CHECK(dwOutBufSize);
     D2_CHECKS_ASSUME_(dwOutBufSize);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    if (!SREG_InternalLoadEntry(szSubKey, szValueName, (uint8_t)nFlags, &dwType, (LPBYTE)szOutBuf, dwOutBufSize, &dwDataLen)) {
+    if (!InternalLoadEntry(szSubKey, szValueName, (uint8_t)nFlags, &dwType, (LPBYTE)szOutBuf, dwOutBufSize, &dwDataLen)) {
       return 0;
     }
 
@@ -303,7 +303,7 @@ BOOL __stdcall SRegLoadValue(char * pTree, char * pKey, uint8_t byFlags, int32_t
     char szBuffer[256];
     DWORD dwDataLen;
     szBuffer[0] = '\0';
-    if (!SREG_InternalLoadEntry(pTree, pKey, byFlags, &dwType, (LPBYTE)szBuffer, 0x100, &dwDataLen)) {
+    if (!InternalLoadEntry(pTree, pKey, byFlags, &dwType, (LPBYTE)szBuffer, 0x100, &dwDataLen)) {
       return 0;
     }
 
@@ -341,7 +341,7 @@ BOOL __stdcall SRegSaveData(char * pszSubKey, LPCSTR szValueName, uint32_t nFlag
       pbData = (uint8_t*)"";
     }
 
-    int nResult = SREG_InternalSaveEntry(pszSubKey, szValueName, (nFlags & 0x80 | 0x60) >> 5, pbData, dwDataLen, nFlags);
+    int nResult = InternalSaveEntry(pszSubKey, szValueName, (nFlags & 0x80 | 0x60) >> 5, pbData, dwDataLen, nFlags);
     return nResult;
 }
 
@@ -364,7 +364,7 @@ BOOL __stdcall SRegSaveString(char * pszSubKey, LPCSTR szValueName, int32_t nFla
     D2_CHECK(pszValue);
     D2_CHECKS_ASSUME_(pszValue);
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    return SREG_InternalSaveEntry(pszSubKey, szValueName, 1, (uint8_t*)pszValue, SSTR::SStrLen(pszValue) + 1, nFlags);
+    return InternalSaveEntry(pszSubKey, szValueName, 1, (uint8_t*)pszValue, SSTR::SStrLen(pszValue) + 1, nFlags);
 }
 
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SRegSaveValue"
@@ -384,7 +384,7 @@ BOOL __stdcall SRegSaveValue(char * szRegistry, LPCSTR szRegistryKey, int32_t nF
     D2_CHECK(*szRegistryKey != '\0');
     D2_CHECKS_ASSUME_(*szRegistryKey != '\0');
     D2_CHECKS_END(SErr::SErrSetLastError(0x57), 0);
-    int nResult = SREG_InternalSaveEntry(szRegistry, szRegistryKey, 4, (uint8_t*)&nValue, 4, nFlags);
+    int nResult = InternalSaveEntry(szRegistry, szRegistryKey, 4, (uint8_t*)&nValue, 4, nFlags);
     return nResult;
 }
 

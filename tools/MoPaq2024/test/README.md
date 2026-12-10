@@ -73,7 +73,7 @@ what the two SFiles do with a name:
 
 The 2024 SFile hashes a name through `NormalizationTable`, which upper-cases `a`-`z` and turns `/` into
 `\` (`NormalizationTablePreserveSeparators` keeps `/`, but only for search flag 0x10000, which no tool
-passes). The 1.14d `SFILE_Hash` (Source/Storm/Source/SFile.cpp) upper-cases only. `compat/SFile.cpp`
+passes). The 1.14d `Hash` (Source/Storm/Source/SFile.cpp) upper-cases only. `compat/SFile.cpp`
 turns `/` into `\` in the names `SFileOpenFile`, `SFileOpenFileEx`, `SFileOpenFileAsArchive` and
 `SFileLoadFileEx` pass on, so the rebuild behaves as 2024 in all four probes: moextract reports `Can't
 find file` for every name mopaq stored with `/` and goes on, and mpqcmp lists them the same way.

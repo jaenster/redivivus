@@ -42,7 +42,7 @@ BOOL ReadFile(HANDLE hFile, void* pBuffer, DWORD nBytes, DWORD* pnRead, OVERLAPP
 
 // 1.14d mac: 003cf6e8
 // The messages for the errors 0x85100065, 0x8510006d and 0x6e, in that order. The table is in
-// __const and SCMD_GenerateError, its only reader, indexes it off the PIC base: a file-local constant.
+// __const and GenerateError, its only reader, indexes it off the PIC base: a file-local constant.
 static const char* const gaSCMD_FallbackMessages[3] = {
     "Invalid argument: %s",
     "The syntax of the command is incorrect.",
@@ -130,11 +130,11 @@ SCMD_TPL CMDDEF* TSList_NewNode(CMDLIST* pList, int nLinkType, int nExtraBytes, 
 SCMD_TPL void TSList_LinkNode(CMDLIST* pList, CMDDEF* pNode, int nLinkType, void* pExistingLink);
 // The file-local routines are static (LLVM gives them the fast convention: first two arguments
 // in ecx and edx) and stay out of line on their own.
-static void SCMD_GenerateError(CMDERRORCALLBACK pfnError, DWORD dwError, const char* szText);
-static CMDDEF* SCMD_FindFlagDef(const char* szToken, CMDDEF* pFirstDef, int32_t nMinLength);
+static void GenerateError(CMDERRORCALLBACK pfnError, DWORD dwError, const char* szText);
+static CMDDEF* FindFlagDef(const char* szToken, CMDDEF* pFirstDef, int32_t nMinLength);
 static int PerformConversion(CMDDEF* pDef, const char* szValue, uint32_t* pnConsumed);
-static BOOL SCMD_ProcessCurrentFlag(const char* szArgLine, SCMD_PROCESSING* pProcessing, int* pnConsumed);
-static BOOL SCMD_ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF** ppPositional,
+static BOOL ProcessCurrentFlag(const char* szArgLine, SCMD_PROCESSING* pProcessing, int* pnConsumed);
+static BOOL ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF** ppPositional,
                                CMDUNKNOWNCALLBACK pfnExtra, CMDERRORCALLBACK pfnError);
 
 // 1.14d mac: 0000d43e
@@ -173,13 +173,13 @@ int Storm::Source::SCmdProcess(char* szCmdLine, int bSkipProgName, int (*pfnExtr
     memset(&tProcessing, 0, sizeof(tProcessing));
     CMDDEF* pPositional = ListElement(s_tArgList.pFirst);
     int bResult = 0;
-    if (SCMD_ProcessToken(&pszCursor, &tProcessing, &pPositional, pfnExtra, pfnError)) {
+    if (ProcessToken(&pszCursor, &tProcessing, &pPositional, pfnExtra, pfnError)) {
         bResult = 1;
         while (pPositional != NULL) {
             if ((pPositional->dwFlags & 0x3000000) == 0x2000000) {
                 bResult = 0;
                 if (pfnError != NULL) {
-                    SCMD_GenerateError(pfnError, 0x8510006d, "");
+                    GenerateError(pfnError, 0x8510006d, "");
                 }
                 return bResult;
             }
@@ -194,7 +194,7 @@ int Storm::Source::SCmdProcess(char* szCmdLine, int bSkipProgName, int (*pfnExtr
 // One token at a time: "@file" is read and parsed recursively, "-name" and "/name" name
 // switches (letters may be run together), anything else is the value of the switch
 // before it or the next positional argument.
-static BOOL SCMD_ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF** ppPositional,
+static BOOL ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, CMDDEF** ppPositional,
                                CMDUNKNOWNCALLBACK pfnExtra, CMDERRORCALLBACK pfnError) {
     if (**ppszCursor != '\0') {
         char* pszNext = *ppszCursor;
@@ -210,7 +210,7 @@ static BOOL SCMD_ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, C
                     HANDLE hFile = CreateFile(szToken + 1, (DWORD)-0x80000000, 1, 0, 3, 0x8000000, 0);
                     if (hFile == 0) {
                         if (pfnError != NULL) {
-                            SCMD_GenerateError(pfnError, 0x6e, szToken + 1);
+                            GenerateError(pfnError, 0x6e, szToken + 1);
                         }
                         break;
                     }
@@ -221,7 +221,7 @@ static BOOL SCMD_ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, C
                     CloseHandle(hFile);
                     pFileData[nBytesRead] = 0;
                     char* pFileCursor = pFileData;
-                    bOk = SCMD_ProcessToken(&pFileCursor, pProcessing, ppPositional, pfnExtra, pfnError);
+                    bOk = ProcessToken(&pFileCursor, pProcessing, ppPositional, pfnExtra, pfnError);
                     SMemFree(pFileData, SCMD_FILE, 0x16a, 0);
                 } else if (SStrChr("-/", szToken[0]) != NULL && bQuoted == 0) {
                     pProcessing->pCurrent = NULL;
@@ -243,7 +243,7 @@ static BOOL SCMD_ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, C
                         while (nTry != 0) {
                             if ((int)((nTextLen - 1) + nTry) < 0x100) {
                                 SStrCopy(szName + nTry - 1, pszText, 0x100);
-                                pFound = SCMD_FindFlagDef(szName, ListElement(s_tFlagList.pFirst), 0);
+                                pFound = FindFlagDef(szName, ListElement(s_tFlagList.pFirst), 0);
                                 if (pFound != NULL) {
                                     break;
                                 }
@@ -252,7 +252,7 @@ static BOOL SCMD_ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, C
                         }
                         if (pFound == NULL) {
                             if (pfnError != NULL) {
-                                SCMD_GenerateError(pfnError, 0x85100065, pszText);
+                                GenerateError(pfnError, 0x85100065, pszText);
                             }
                             bContinue = false;
                             break;
@@ -273,7 +273,7 @@ static BOOL SCMD_ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, C
                             break;
                         }
                         int nUsed;
-                        if (!SCMD_ProcessCurrentFlag(pszArg, pProcessing, &nUsed)) {
+                        if (!ProcessCurrentFlag(pszArg, pProcessing, &nUsed)) {
                             return *(*ppszCursor) == '\0';
                         }
                         pszText = pszArg + nUsed;
@@ -296,13 +296,13 @@ static BOOL SCMD_ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, C
                     }
                     if (pfnExtra == NULL) {
                         if (pfnError != NULL) {
-                            SCMD_GenerateError(pfnError, 0x85100065, szToken);
+                            GenerateError(pfnError, 0x85100065, szToken);
                         }
                         break;
                     }
                     bOk = pfnExtra(szToken);
                 } else {
-                    bOk = SCMD_ProcessCurrentFlag(szToken, pProcessing, &nConsumed);
+                    bOk = ProcessCurrentFlag(szToken, pProcessing, &nConsumed);
                 }
                 if (bOk == 0) {
                     break;
@@ -317,7 +317,7 @@ static BOOL SCMD_ProcessToken(char** ppszCursor, SCMD_PROCESSING* pProcessing, C
 
 // 1.14d mac: 0000db26
 // The error callback's text: the registered message with the item put in, or a fallback.
-static void SCMD_GenerateError(CMDERRORCALLBACK pfnError, DWORD dwError, const char* szText) {
+static void GenerateError(CMDERRORCALLBACK pfnError, DWORD dwError, const char* szText) {
     int nMessage;
     switch (dwError) {
     case 0x85100065:
@@ -422,7 +422,7 @@ BOOL Storm::Source::SCmdRegisterArgList(ARGLIST* pCmdDefArray, uint32_t nCount) 
 
 // 1.14d mac: 0000de3a
 // Applies the pending switch, and every other definition its name still matches, to a value.
-static BOOL SCMD_ProcessCurrentFlag(const char* szArgLine, SCMD_PROCESSING* pProcessing, int* pnConsumed) {
+static BOOL ProcessCurrentFlag(const char* szArgLine, SCMD_PROCESSING* pProcessing, int* pnConsumed) {
     *pnConsumed = 0;
     CMDDEF* pDef = pProcessing->pCurrent;
     pProcessing->pCurrent = NULL;
@@ -432,7 +432,7 @@ static BOOL SCMD_ProcessCurrentFlag(const char* szArgLine, SCMD_PROCESSING* pPro
             return 0;
         }
         *pnConsumed = *pnConsumed < (int)nArgConsumed ? (int)nArgConsumed : *pnConsumed;
-        pDef = SCMD_FindFlagDef(pProcessing->szName, ListElement(pDef->pNextElement), pProcessing->nNameLen);
+        pDef = FindFlagDef(pProcessing->szName, ListElement(pDef->pNextElement), pProcessing->nNameLen);
     }
     return 1;
 }
@@ -552,7 +552,7 @@ static int PerformConversion(CMDDEF* pDef, const char* szValue, uint32_t* pnCons
 
 // 1.14d mac: 0000e251
 // The longest definition (longer than nMinLength) whose name starts the token, from pFirstDef on.
-static CMDDEF* SCMD_FindFlagDef(const char* szToken, CMDDEF* pFirstDef, int32_t nMinLength) {
+static CMDDEF* FindFlagDef(const char* szToken, CMDDEF* pFirstDef, int32_t nMinLength) {
     int nTokenLen = SStrLen(szToken);
     CMDDEF* pFound = NULL;
     if (pFirstDef != NULL) {

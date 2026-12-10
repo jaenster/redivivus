@@ -24,7 +24,7 @@ struct D2SrpServerSessionStrc;
 #ifndef D2_DEFINED_BigStack
 #define D2_DEFINED_BigStack
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct BigStack {
-    /* 0x000 */ BigBuffer aBuffers[16]; // scratch BigBuffers; BigBuffer_Mul/Div/IsPrime take aBuffers[nUsed] and bump nUsed
+    /* 0x000 */ BigBuffer aBuffers[16]; // scratch BigBuffers; BigBufferMul/Div/IsPrime take aBuffers[nUsed] and bump nUsed
     /* 0x140 */ uint32_t nUsed; // index of the next free scratch buffer (+0x140)
 
     BigStack();

@@ -111,7 +111,7 @@ uint32_t gbCompressionDebugOutput;
 BOOL gbSSystemShutdownInProgress;
 
 // 1.14d mac: 0000973c
-BOOL SSYSTEM_SetSystemOption(uint32_t nOptionId, uint32_t* pValue, int32_t nValueSize) {
+BOOL SetSystemOption(uint32_t nOptionId, uint32_t* pValue, int32_t nValueSize) {
     SErrSetLastError(0x57);
     BOOL bResult = 0;
     if (pValue != NULL) {
@@ -243,31 +243,31 @@ void STORM_Crc32(const uint8_t* pData, int nSize, uint32_t* pCrc, uint32_t dwFla
 // A key is a pair of big numbers: the modulus, then the exponent.
 // 1.14d mac: 0000989a
 // Crypt::RSA::Prepare
-void CryptRSA_Prepare(BigData** ppKey, const void* pModulus, uint32_t nModulusLen, const void* pExponent,
+void CryptRSAPrepare(BigData** ppKey, const void* pModulus, uint32_t nModulusLen, const void* pExponent,
                       uint32_t nExponentLen) {
     SBigFromBinary(ppKey[0], pModulus, nModulusLen);
     SBigFromBinary(ppKey[1], pExponent, nExponentLen);
 }
 
-uint8_t* SSIGNATURE_RsaExportZeroPadded(BigData** ppBig, uint8_t* pOutBuf, uint32_t nBufLen);
+uint8_t* RsaExportZeroPadded(BigData** ppBig, uint8_t* pOutBuf, uint32_t nBufLen);
 
 // 1.14d mac: 000098dc
 // Crypt::RSA::Process: data = data ^ exponent mod modulus, in place.
-void CryptRSA_Process(BigData** pKey, uint8_t* pData, uint32_t nSize) {
+void CryptRSAProcess(BigData** pKey, uint8_t* pData, uint32_t nSize) {
     BigData* pInput;
     BigData* pResult[2];
     SBigNew(&pInput);
     SBigFromBinary(pInput, pData, nSize);
     SBigNew(pResult);
     SBigPowMod(pResult[0], pInput, pKey[1], pKey[0]);
-    SSIGNATURE_RsaExportZeroPadded(pResult, pData, nSize);
+    RsaExportZeroPadded(pResult, pData, nSize);
     SBigDel(pResult[0]);
     SBigDel(pInput);
 }
 
 // 1.14d mac: 000099a0
 // The big number as bytes, the rest of the buffer zeroed.
-uint8_t* SSIGNATURE_RsaExportZeroPadded(BigData** ppBig, uint8_t* pOutBuf, uint32_t nBufLen) {
+uint8_t* RsaExportZeroPadded(BigData** ppBig, uint8_t* pOutBuf, uint32_t nBufLen) {
     uint32_t nWritten;
     SBigToBinaryBuffer(*ppBig, pOutBuf, nBufLen, &nWritten);
     if (nWritten < nBufLen && 0 < (int)(nBufLen - nWritten)) {

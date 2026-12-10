@@ -73,12 +73,12 @@ struct BigData {
 typedef char BigBuffer_size[sizeof(BigBuffer) == 0x14 ? 1 : -1];
 typedef char BigData_size[sizeof(BigData) == 0x168 ? 1 : -1];
 
-void BigBuffer_SetZero(BigBuffer* pBuffer);
-void TSBaseArray_Ui_Copy(BigBuffer* pArray, uint32_t nCount, uint32_t* pSrc);
-void SBIG_GrowToIndexNoZero(BigBuffer* pBuffer, int32_t nIndex);
-void SBIG_TrimLeadingZeros(BigBuffer* pBuffer);
+void BigBufferSetZero(BigBuffer* pBuffer);
+void TSBaseArrayUiCopy(BigBuffer* pArray, uint32_t nCount, uint32_t* pSrc);
+void GrowToIndexNoZero(BigBuffer* pBuffer, int32_t nIndex);
+void TrimLeadingZeros(BigBuffer* pBuffer);
 void TSFixedArray_Ui_Set(BigBuffer* pArray, uint32_t nCount, const uint32_t* pSrc);
-void SBIG_BigBuffer_GetWord(BigStack* pStack, BigBuffer* pDest, BigBuffer* pSource);
+void BigBufferGetWord(BigStack* pStack, BigBuffer* pDest, BigBuffer* pSource);
 // The buffer's element access, inlined everywhere: word i above the start word. Reading a word
 // past the count gives 0; writing one first grows the array to hold it.
 static inline bool BigBuffer_IsUsed(const BigBuffer* pBuffer, uint32_t i) {
@@ -93,42 +93,42 @@ static inline uint32_t BigBuffer_Get(const BigBuffer* pBuffer, uint32_t i) {
 static inline void BigBuffer_SetOffset(BigBuffer* pBuffer, uint32_t nOffset) {
     pBuffer->nStartWord = nOffset;
     if (nOffset != 0) {
-        TSBaseArray_Ui_Copy(pBuffer, nOffset - 1, (uint32_t*)1);
+        TSBaseArrayUiCopy(pBuffer, nOffset - 1, (uint32_t*)1);
     }
 }
 
 static inline uint32_t& BigBuffer_At(BigBuffer* pBuffer, uint32_t i) {
-    TSBaseArray_Ui_Copy(pBuffer, pBuffer->nStartWord + i, (uint32_t*)1);
+    TSBaseArrayUiCopy(pBuffer, pBuffer->nStartWord + i, (uint32_t*)1);
     return pBuffer->pData[pBuffer->nStartWord + i];
 }
 
-SBIG_LOCAL void BigBuffer_Add(BigBuffer* pDest, BigBuffer* pSourceA, BigBuffer* pSourceB);
-SBIG_LOCAL int32_t BigBuffer_Compare(BigBuffer* pA, BigBuffer* pB);
-SBIG_LOCAL void BigBuffer_Div(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBuffer* pDividend, BigBuffer* pDivisor,
+SBIG_LOCAL void BigBufferAdd(BigBuffer* pDest, BigBuffer* pSourceA, BigBuffer* pSourceB);
+SBIG_LOCAL int32_t BigBufferCompare(BigBuffer* pA, BigBuffer* pB);
+SBIG_LOCAL void BigBufferDiv(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBuffer* pDividend, BigBuffer* pDivisor,
                           BigStack* pStack);
-SBIG_LOCAL void BigBuffer_FromBinary(BigBuffer* pResult, const void* pSrcBytes, uint32_t nByteCount);
-SBIG_LOCAL void BigBuffer_Mul(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigStack* pStack);
-SBIG_LOCAL void BigBuffer_MulMod(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigBuffer* pModulus,
+SBIG_LOCAL void BigBufferFromBinary(BigBuffer* pResult, const void* pSrcBytes, uint32_t nByteCount);
+SBIG_LOCAL void BigBufferMul(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigStack* pStack);
+SBIG_LOCAL void BigBufferMulMod(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigBuffer* pModulus,
                              BigStack* pStack);
-SBIG_LOCAL void BigBuffer_PowMod(BigBuffer* pResult, BigBuffer* pBase, BigBuffer* pExponent, BigBuffer* pModulus,
+SBIG_LOCAL void BigBufferPowMod(BigBuffer* pResult, BigBuffer* pBase, BigBuffer* pExponent, BigBuffer* pModulus,
                              BigStack* pStack);
-SBIG_LOCAL void BigBuffer_Shl(BigBuffer* pResult, BigBuffer* pSource, uint32_t nShiftBits);
-SBIG_LOCAL void BigBuffer_Shr(BigBuffer* pResult, BigBuffer* pSource, uint32_t nShiftBits);
-SBIG_LOCAL void BigBuffer_Square(BigBuffer* pResult, BigBuffer* pInput, BigStack* pStack);
-SBIG_LOCAL void BigBuffer_Sub(BigBuffer* pResult, BigBuffer* pLhs, BigBuffer* pRhs);
-SBIG_LOCAL void BigBuffer_Div_Ux(BigBuffer* pQuotient, uint32_t* pnRemainder, BigBuffer* pDividend, uint64_t nDivisor);
-SBIG_LOCAL void BigBuffer_Mul_Ux(BigBuffer* pDest, BigBuffer* pSource, uint64_t nMultiplier);
+SBIG_LOCAL void BigBufferShl(BigBuffer* pResult, BigBuffer* pSource, uint32_t nShiftBits);
+SBIG_LOCAL void BigBufferShr(BigBuffer* pResult, BigBuffer* pSource, uint32_t nShiftBits);
+SBIG_LOCAL void BigBufferSquare(BigBuffer* pResult, BigBuffer* pInput, BigStack* pStack);
+SBIG_LOCAL void BigBufferSub(BigBuffer* pResult, BigBuffer* pLhs, BigBuffer* pRhs);
+SBIG_LOCAL void BigBufferDivUx(BigBuffer* pQuotient, uint32_t* pnRemainder, BigBuffer* pDividend, uint64_t nDivisor);
+SBIG_LOCAL void BigBufferMulUx(BigBuffer* pDest, BigBuffer* pSource, uint64_t nMultiplier);
 SBIG_LOCAL void SBIG_ToBinaryAppend(ByteArray* pBytes, BigBuffer* pBig);
 
 // ---- the exports ----
 
 // 1.14d mac: 0000a629
 void Storm::Source::SBig::SBigAdd(BigData* pResult, BigData* pBigA, BigData* pBigB) {
-    BigBuffer_Add(&pResult->tResult, &pBigA->tResult, &pBigB->tResult);
+    BigBufferAdd(&pResult->tResult, &pBigA->tResult, &pBigB->tResult);
 }
 
 // 1.14d mac: 0000a645
-SBIG_LOCAL void BigBuffer_Add(BigBuffer* pDest, BigBuffer* pSourceA, BigBuffer* pSourceB) {
+SBIG_LOCAL void BigBufferAdd(BigBuffer* pDest, BigBuffer* pSourceA, BigBuffer* pSourceB) {
     uint64_t nCarry = 0;
     uint32_t i;
     for (i = 0; nCarry != 0 || BigBuffer_IsUsed(pSourceA, i) || BigBuffer_IsUsed(pSourceB, i); i++) {
@@ -136,17 +136,17 @@ SBIG_LOCAL void BigBuffer_Add(BigBuffer* pDest, BigBuffer* pSourceA, BigBuffer* 
         BigBuffer_At(pDest, i) = (uint32_t)nCarry;
         nCarry >>= 32;
     }
-    SBIG_GrowToIndexNoZero(pDest, i);
+    GrowToIndexNoZero(pDest, i);
 }
 
 // 1.14d mac: 0000a71d
-// Only the SHA-1 code calls it (a forwarder onto BigBuffer_Compare).
-int32_t Storm::Source::SBig::SBIG_CompareBigBuffers_ForSha1(BigData* pBigA, BigData* pBigB) {
-    return BigBuffer_Compare(&pBigA->tResult, &pBigB->tResult);
+// Only the SHA-1 code calls it (a forwarder onto BigBufferCompare).
+int32_t Storm::Source::SBig::CompareBigBuffersForSha1(BigData* pBigA, BigData* pBigB) {
+    return BigBufferCompare(&pBigA->tResult, &pBigB->tResult);
 }
 
 // 1.14d mac: 0000a72c
-SBIG_LOCAL int32_t BigBuffer_Compare(BigBuffer* pA, BigBuffer* pB) {
+SBIG_LOCAL int32_t BigBufferCompare(BigBuffer* pA, BigBuffer* pB) {
     int32_t nResult = 0;
     for (uint32_t i = 0; BigBuffer_IsUsed(pA, i) || BigBuffer_IsUsed(pB, i); i++) {
         if (BigBuffer_Get(pA, i) != BigBuffer_Get(pB, i)) {
@@ -164,10 +164,10 @@ void Storm::Source::SBig::SBigDel(BigData* pBig) {
 
 // 1.14d mac: 0000a87e
 // quotient and remainder of dividend / divisor; the scratch stack holds the scaled copies.
-SBIG_LOCAL void BigBuffer_Div(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBuffer* pDividend, BigBuffer* pDivisor,
+SBIG_LOCAL void BigBufferDiv(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBuffer* pDividend, BigBuffer* pDivisor,
                           BigStack* pStack) {
-    SBIG_TrimLeadingZeros(pDividend);
-    SBIG_TrimLeadingZeros(pDivisor);
+    TrimLeadingZeros(pDividend);
+    TrimLeadingZeros(pDivisor);
     uint32_t nDividendLen = pDividend->nCount - pDividend->nStartWord;
     uint32_t nDivisorLen = pDivisor->nCount - pDivisor->nStartWord;
     if (nDivisorLen > nDividendLen) {
@@ -176,10 +176,10 @@ SBIG_LOCAL void BigBuffer_Div(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBu
         }
         pRemainder->nGrowStep = pDividend->nGrowStep;
         pRemainder->nStartWord = pDividend->nStartWord;
-        BigBuffer_SetZero(pQuotient);
+        BigBufferSetZero(pQuotient);
     } else if (nDivisorLen <= 1) {
-        BigBuffer_Div_Ux(pQuotient, &BigBuffer_At(pRemainder, 0), pDividend, BigBuffer_Get(pDivisor, 0));
-        SBIG_GrowToIndexNoZero(pRemainder, 1);
+        BigBufferDivUx(pQuotient, &BigBuffer_At(pRemainder, 0), pDividend, BigBuffer_Get(pDivisor, 0));
+        GrowToIndexNoZero(pRemainder, 1);
     } else {
         BigBuffer* pWork = &pStack->atBuffers[pStack->nDepth++];
         BigBuffer* pScaledDivisor = &pStack->atBuffers[pStack->nDepth++];
@@ -207,12 +207,12 @@ SBIG_LOCAL void BigBuffer_Div(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBu
                 }
             }
         }
-        BigBuffer_Shl(pWork, pDividend, nShift);
-        BigBuffer_Shl(pScaledDivisor, pDivisor, nShift);
+        BigBufferShl(pWork, pDividend, nShift);
+        BigBufferShl(pScaledDivisor, pDivisor, nShift);
         uint32_t nTopWord = nDivisorLen - 1;
         uint32_t nEstimator = BigBuffer_At(pScaledDivisor, nTopWord) + 1;
         uint32_t nQuotientLen = nDividendLen + 1 - nDivisorLen;
-        SBIG_GrowToIndexNoZero(pQuotient, nQuotientLen);
+        GrowToIndexNoZero(pQuotient, nQuotientLen);
         // each quotient digit is found with both the quotient and the work buffer windowed at it
         for (uint32_t i = nQuotientLen; i-- > 0;) {
             BigBuffer_SetOffset(pQuotient, i);
@@ -224,29 +224,29 @@ SBIG_LOCAL void BigBuffer_Div(BigBuffer* pQuotient, BigBuffer* pRemainder, BigBu
                     (BigBuffer_At(pWork, nTopWord) + ((uint64_t)BigBuffer_At(pWork, nDivisorLen) << 32)) / nEstimator;
             }
             if (BigBuffer_At(pQuotient, 0) != 0) {
-                BigBuffer_Mul_Ux(pProduct, pScaledDivisor, BigBuffer_At(pQuotient, 0));
-                BigBuffer_Sub(pWork, pWork, pProduct);
+                BigBufferMulUx(pProduct, pScaledDivisor, BigBuffer_At(pQuotient, 0));
+                BigBufferSub(pWork, pWork, pProduct);
             }
-            while (BigBuffer_At(pWork, nDivisorLen) != 0 || BigBuffer_Compare(pWork, pScaledDivisor) >= 0) {
+            while (BigBuffer_At(pWork, nDivisorLen) != 0 || BigBufferCompare(pWork, pScaledDivisor) >= 0) {
                 BigBuffer_At(pQuotient, 0)++;
-                BigBuffer_Sub(pWork, pWork, pScaledDivisor);
+                BigBufferSub(pWork, pWork, pScaledDivisor);
             }
         }
-        BigBuffer_Shr(pRemainder, pWork, nShift);
-        SBIG_TrimLeadingZeros(pRemainder);
+        BigBufferShr(pRemainder, pWork, nShift);
+        TrimLeadingZeros(pRemainder);
         pStack->nDepth = pStack->nDepth - 3;
     }
 }
 
 // 1.14d mac: 0000ace5
 void Storm::Source::SBig::SBigFromBinary(BigData* pDstBignum, const void* pSrcBytes, uint32_t nByteCount) {
-    BigBuffer_FromBinary(&pDstBignum->tResult, pSrcBytes, nByteCount);
+    BigBufferFromBinary(&pDstBignum->tResult, pSrcBytes, nByteCount);
 }
 
 // 1.14d mac: 0000ad01
 // Little-endian bytes into words.
-SBIG_LOCAL void BigBuffer_FromBinary(BigBuffer* pResult, const void* pSrcBytes, uint32_t nByteCount) {
-    BigBuffer_SetZero(pResult);
+SBIG_LOCAL void BigBufferFromBinary(BigBuffer* pResult, const void* pSrcBytes, uint32_t nByteCount) {
+    BigBufferSetZero(pResult);
     for (uint32_t i = 0; i != nByteCount; i++) {
         uint8_t byValue = ((const uint8_t*)pSrcBytes)[i];
         uint32_t nWordIndex = i >> 2;
@@ -254,34 +254,34 @@ SBIG_LOCAL void BigBuffer_FromBinary(BigBuffer* pResult, const void* pSrcBytes, 
         if ((i & 3) == 0) {
             dwCurWord = 0;
         } else {
-            TSBaseArray_Ui_Copy(pResult, pResult->nStartWord + nWordIndex, (uint32_t*)1);
+            TSBaseArrayUiCopy(pResult, pResult->nStartWord + nWordIndex, (uint32_t*)1);
             dwCurWord = pResult->pData[pResult->nStartWord + nWordIndex];
         }
-        TSBaseArray_Ui_Copy(pResult, pResult->nStartWord + nWordIndex, (uint32_t*)1);
+        TSBaseArrayUiCopy(pResult, pResult->nStartWord + nWordIndex, (uint32_t*)1);
         pResult->pData[nWordIndex + pResult->nStartWord] = ((uint32_t)byValue << ((i & 3) << 3)) + dwCurWord;
     }
 }
 
 // 1.14d mac: 0000ada4
 void Storm::Source::SBig::SBigFromUnsigned(BigData* pDstBignum, uint32_t dwValue) {
-    TSBaseArray_Ui_Copy(&pDstBignum->tResult, pDstBignum->tResult.nStartWord, (uint32_t*)1);
+    TSBaseArrayUiCopy(&pDstBignum->tResult, pDstBignum->tResult.nStartWord, (uint32_t*)1);
     pDstBignum->tResult.pData[pDstBignum->tResult.nStartWord] = dwValue;
-    SBIG_GrowToIndexNoZero(&pDstBignum->tResult, 1);
+    GrowToIndexNoZero(&pDstBignum->tResult, 1);
 }
 
 // 1.14d mac: 0000ade7
 void Storm::Source::SBig::SBigMul(BigData* pResult, BigData* pBigA, BigData* pBigB) {
-    BigBuffer_Mul(&pResult->tResult, &pBigA->tResult, &pBigB->tResult, &pResult->tStack);
+    BigBufferMul(&pResult->tResult, &pBigA->tResult, &pBigB->tResult, &pResult->tStack);
 }
 
 // 1.14d mac: 0000ae0a
 // Schoolbook multiplication; into a scratch buffer when the result aliases an operand.
-SBIG_LOCAL void BigBuffer_Mul(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigStack* pStack) {
+SBIG_LOCAL void BigBufferMul(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigStack* pStack) {
     BigBuffer* pArray = pResult;
     if (pResult == pA || pResult == pB) {
         pArray = &pStack->atBuffers[pStack->nDepth++];
     }
-    BigBuffer_SetZero(pArray);
+    BigBufferSetZero(pArray);
     for (uint32_t i = 0; BigBuffer_IsUsed(pA, i); i++) {
         uint64_t nCarry = 0;
         uint32_t j;
@@ -292,18 +292,18 @@ SBIG_LOCAL void BigBuffer_Mul(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, 
         }
         BigBuffer_At(pArray, i + j) = (uint32_t)nCarry;
     }
-    SBIG_BigBuffer_GetWord(pStack, pResult, pArray);
+    BigBufferGetWord(pStack, pResult, pArray);
 }
 
 // 1.14d mac: 0000afda
 // result = a * b mod modulus.
-SBIG_LOCAL void BigBuffer_MulMod(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigBuffer* pModulus,
+SBIG_LOCAL void BigBufferMulMod(BigBuffer* pResult, BigBuffer* pA, BigBuffer* pB, BigBuffer* pModulus,
                              BigStack* pStack) {
     int nDepth = pStack->nDepth;
     pStack->nDepth = nDepth + 1;
     BigBuffer* pTemp = &pStack->atBuffers[nDepth];
-    BigBuffer_Mul(pTemp, pA, pB, pStack);
-    BigBuffer_Div(pTemp, pResult, pTemp, pModulus, pStack);
+    BigBufferMul(pTemp, pA, pB, pStack);
+    BigBufferDiv(pTemp, pResult, pTemp, pModulus, pStack);
     pStack->nDepth = pStack->nDepth - 1;
 }
 
@@ -315,17 +315,17 @@ void Storm::Source::SBig::SBigNew(BigData** ppBigData) {
 
 // 1.14d mac: 0000b0fd
 void Storm::Source::SBig::SBigPowMod(BigData* pResult, BigData* pBase, BigData* pExponent, BigData* pModulus) {
-    BigBuffer_PowMod(&pResult->tResult, &pBase->tResult, &pExponent->tResult, &pModulus->tResult, &pResult->tStack);
+    BigBufferPowMod(&pResult->tResult, &pBase->tResult, &pExponent->tResult, &pModulus->tResult, &pResult->tStack);
 }
 
 // 1.14d mac: 0000b127
 // result = base ^ exponent mod modulus, two exponent bits at a time over the powers
 // base^1 .. base^3.
-SBIG_LOCAL void BigBuffer_PowMod(BigBuffer* pResult, BigBuffer* pBase, BigBuffer* pExponent, BigBuffer* pModulus,
+SBIG_LOCAL void BigBufferPowMod(BigBuffer* pResult, BigBuffer* pBase, BigBuffer* pExponent, BigBuffer* pModulus,
                              BigStack* pStack) {
-    SBIG_TrimLeadingZeros(pExponent);
+    TrimLeadingZeros(pExponent);
     if (pExponent->nCount - pExponent->nStartWord == 0) {
-        SBIG_GrowToIndexNoZero(pResult, 1);
+        GrowToIndexNoZero(pResult, 1);
         BigBuffer_At(pResult, 0) = 1;
         return;
     }
@@ -338,10 +338,10 @@ SBIG_LOCAL void BigBuffer_PowMod(BigBuffer* pResult, BigBuffer* pBase, BigBuffer
     if (pResult == pBase || pResult == pExponent || pResult == pModulus) {
         pAccumulator = &pStack->atBuffers[pStack->nDepth++];
     }
-    BigBuffer_MulMod(pSquare, pBase, pBase, pModulus, pStack);
-    BigBuffer_MulMod(pCube, pSquare, pBase, pModulus, pStack);
+    BigBufferMulMod(pSquare, pBase, pBase, pModulus, pStack);
+    BigBufferMulMod(pCube, pSquare, pBase, pModulus, pStack);
     BigBuffer* apPowers[3] = {pBase, pSquare, pCube};
-    SBIG_GrowToIndexNoZero(pAccumulator, 1);
+    GrowToIndexNoZero(pAccumulator, 1);
     BigBuffer_At(pAccumulator, 0) = 1;
     for (uint32_t i = pExponent->nCount - pExponent->nStartWord; i > 0; i--) {
         uint32_t dwExpWord = BigBuffer_Get(pExponent, i - 1);
@@ -353,22 +353,22 @@ SBIG_LOCAL void BigBuffer_PowMod(BigBuffer* pResult, BigBuffer* pBase, BigBuffer
             }
         }
         for (uint32_t j = 0; j < nBits; j += 2) {
-            BigBuffer_Square(pAccumulator, pAccumulator, pStack);
-            BigBuffer_Div(pQuotientSink, pAccumulator, pAccumulator, pModulus, pStack);
-            BigBuffer_Square(pAccumulator, pAccumulator, pStack);
-            BigBuffer_Div(pQuotientSink, pAccumulator, pAccumulator, pModulus, pStack);
+            BigBufferSquare(pAccumulator, pAccumulator, pStack);
+            BigBufferDiv(pQuotientSink, pAccumulator, pAccumulator, pModulus, pStack);
+            BigBufferSquare(pAccumulator, pAccumulator, pStack);
+            BigBufferDiv(pQuotientSink, pAccumulator, pAccumulator, pModulus, pStack);
             if (dwExpWord >> 30 != 0) {
-                BigBuffer_MulMod(pAccumulator, pAccumulator, apPowers[(dwExpWord >> 30) - 1], pModulus, pStack);
+                BigBufferMulMod(pAccumulator, pAccumulator, apPowers[(dwExpWord >> 30) - 1], pModulus, pStack);
             }
             dwExpWord <<= 2;
         }
     }
-    SBIG_BigBuffer_GetWord(pStack, pResult, pAccumulator);
+    BigBufferGetWord(pStack, pResult, pAccumulator);
     pStack->nDepth = pStack->nDepth - 3;
 }
 
 // 1.14d mac: 0000b38f
-SBIG_LOCAL void BigBuffer_Shl(BigBuffer* pResult, BigBuffer* pSource, uint32_t nShiftBits) {
+SBIG_LOCAL void BigBufferShl(BigBuffer* pResult, BigBuffer* pSource, uint32_t nShiftBits) {
     uint32_t nWords = nShiftBits / 32;
     uint32_t nBits = nShiftBits % 32;
     uint32_t nCount = pSource->nCount - pSource->nStartWord + nWords + 1;
@@ -379,12 +379,12 @@ SBIG_LOCAL void BigBuffer_Shl(BigBuffer* pResult, BigBuffer* pSource, uint32_t n
         }
         BigBuffer_At(pResult, i) = nWord;
     }
-    SBIG_GrowToIndexNoZero(pResult, nCount);
-    SBIG_TrimLeadingZeros(pResult);
+    GrowToIndexNoZero(pResult, nCount);
+    TrimLeadingZeros(pResult);
 }
 
 // 1.14d mac: 0000b487
-SBIG_LOCAL void BigBuffer_Shr(BigBuffer* pResult, BigBuffer* pSrc, uint32_t nShiftBits) {
+SBIG_LOCAL void BigBufferShr(BigBuffer* pResult, BigBuffer* pSrc, uint32_t nShiftBits) {
     uint32_t nWordShift = nShiftBits >> 5;
     uint32_t nSrcCount = pSrc->nCount;
     int nSrcBase = pSrc->nStartWord;
@@ -401,7 +401,7 @@ SBIG_LOCAL void BigBuffer_Shr(BigBuffer* pResult, BigBuffer* pSrc, uint32_t nShi
                 }
                 dwWord = (dwUpper << (0x20U - byShift)) + dwWord;
             }
-            TSBaseArray_Ui_Copy(pResult, pResult->nStartWord + i, (uint32_t*)1);
+            TSBaseArrayUiCopy(pResult, pResult->nStartWord + i, (uint32_t*)1);
             pResult->pData[pResult->nStartWord + i] = dwWord;
             nSrcCount = pSrc->nCount;
             nSrcBase = pSrc->nStartWord;
@@ -409,17 +409,17 @@ SBIG_LOCAL void BigBuffer_Shr(BigBuffer* pResult, BigBuffer* pSrc, uint32_t nShi
             i++;
         } while ((uint32_t)(i + nWordShift + nSrcBase) < nSrcCount);
     }
-    SBIG_GrowToIndexNoZero(pResult, i);
+    GrowToIndexNoZero(pResult, i);
 }
 
 // 1.14d mac: 0000b555
 // Squaring: each cross product is added twice, the diagonal once.
-SBIG_LOCAL void BigBuffer_Square(BigBuffer* pResult, BigBuffer* pInput, BigStack* pStack) {
+SBIG_LOCAL void BigBufferSquare(BigBuffer* pResult, BigBuffer* pInput, BigStack* pStack) {
     BigBuffer* pArray = pResult;
     if (pResult == pInput) {
         pArray = &pStack->atBuffers[pStack->nDepth++];
     }
-    BigBuffer_SetZero(pArray);
+    BigBufferSetZero(pArray);
     uint32_t nCount = pInput->nCount;
     uint32_t nStart = pInput->nStartWord;
     if (nStart < nCount) {
@@ -439,13 +439,13 @@ SBIG_LOCAL void BigBuffer_Square(BigBuffer* pResult, BigBuffer* pInput, BigStack
                 }
                 int iDest = iOuter + iInner;
                 uint64_t nProduct = (uint64_t)nWordInner * (uint64_t)nWordOuter;
-                TSBaseArray_Ui_Copy(pArray, pArray->nStartWord + iDest, (uint32_t*)1);
+                TSBaseArrayUiCopy(pArray, pArray->nStartWord + iDest, (uint32_t*)1);
                 uint64_t nProductPlusOld = nProduct + (uint64_t)pArray->pData[pArray->nStartWord + iDest];
                 if (iInner >= iOuter) {
                     nProduct = 0;
                 }
                 uint64_t nAddend = nProduct + nCarry;
-                TSBaseArray_Ui_Copy(pArray, pArray->nStartWord + iDest, (uint32_t*)1);
+                TSBaseArrayUiCopy(pArray, pArray->nStartWord + iDest, (uint32_t*)1);
                 uint64_t nSum = nAddend + nProductPlusOld;
                 pArray->pData[iDest + pArray->nStartWord] = (uint32_t)nSum;
                 nCarryHigh = (uint32_t)(nSum >> 32);
@@ -458,23 +458,23 @@ SBIG_LOCAL void BigBuffer_Square(BigBuffer* pResult, BigBuffer* pInput, BigStack
                 nStart = pInput->nStartWord;
                 iInner++;
             }
-            TSBaseArray_Ui_Copy(pArray, iInner + 1 + pArray->nStartWord + iOuter, (uint32_t*)1);
+            TSBaseArrayUiCopy(pArray, iInner + 1 + pArray->nStartWord + iOuter, (uint32_t*)1);
             pArray->pData[pArray->nStartWord + iOuter + 1 + iInner] = nCarryHigh;
             nCount = pInput->nCount;
             nStart = pInput->nStartWord;
             iOuter++;
         } while (nStart + iOuter < nCount);
     }
-    SBIG_BigBuffer_GetWord(pStack, pResult, pArray);
+    BigBufferGetWord(pStack, pResult, pArray);
 }
 
 // 1.14d mac: 0000b731
 void Storm::Source::SBig::SBigSub(BigData* pResult, BigData* pBigA, BigData* pBigB) {
-    BigBuffer_Sub(&pResult->tResult, &pBigA->tResult, &pBigB->tResult);
+    BigBufferSub(&pResult->tResult, &pBigA->tResult, &pBigB->tResult);
 }
 
 // 1.14d mac: 0000b74d
-SBIG_LOCAL void BigBuffer_Sub(BigBuffer* pResult, BigBuffer* pLhs, BigBuffer* pRhs) {
+SBIG_LOCAL void BigBufferSub(BigBuffer* pResult, BigBuffer* pLhs, BigBuffer* pRhs) {
     int64_t nBorrow = 0;
     uint32_t i;
     for (i = 0; BigBuffer_IsUsed(pLhs, i) || BigBuffer_IsUsed(pRhs, i); i++) {
@@ -482,7 +482,7 @@ SBIG_LOCAL void BigBuffer_Sub(BigBuffer* pResult, BigBuffer* pLhs, BigBuffer* pR
         BigBuffer_At(pResult, i) = (uint32_t)nBorrow;
         nBorrow = (int32_t)(nBorrow >> 32);
     }
-    SBIG_GrowToIndexNoZero(pResult, i);
+    GrowToIndexNoZero(pResult, i);
 }
 
 // 1.14d mac: 0000b819
@@ -500,7 +500,7 @@ void Storm::Source::SBig::SBigToBinaryBuffer(BigData* pBigNum, void* pDest, uint
     }
 }
 
-void TSGrowableArray_Uc_Reserve(ByteArray* pArray, int nCount, int bRound);
+void TSGrowableArrayUcReserve(ByteArray* pArray, int nCount, int bRound);
 
 // 1.14d mac: 0000b878
 // The bytes of the number, least significant first; zero bytes of the top word are not
@@ -509,7 +509,7 @@ SBIG_LOCAL void SBIG_ToBinaryAppend(ByteArray* pBytes, BigBuffer* pBig) {
     for (uint32_t i = 0; i < (pBig->nCount - pBig->nStartWord) * 4; i++) {
         uint32_t dwValue = BigBuffer_Get(pBig, i / 4) >> (8 * i & 0x18);
         if (dwValue != 0 || i / 4 + 1 < pBig->nCount - pBig->nStartWord) {
-            TSGrowableArray_Uc_Reserve(pBytes, 1, 1);
+            TSGrowableArrayUcReserve(pBytes, 1, 1);
             uint8_t* pByteData = pBytes->pData;
             uint32_t nUsed = pBytes->nCount;
             pBytes->nCount = nUsed + 1;
@@ -520,8 +520,8 @@ SBIG_LOCAL void SBIG_ToBinaryAppend(ByteArray* pBytes, BigBuffer* pBig) {
 
 // 1.14d mac: 0000b92f
 // pQuotient = pDividend / divisor, the remainder to *pnRemainder; the divisor is 64 bits.
-SBIG_LOCAL void BigBuffer_Div_Ux(BigBuffer* pQuotient, uint32_t* pnRemainder, BigBuffer* pDividend, uint64_t nDivisor) {
-    SBIG_GrowToIndexNoZero(pQuotient, pDividend->nCount - pDividend->nStartWord);
+SBIG_LOCAL void BigBufferDivUx(BigBuffer* pQuotient, uint32_t* pnRemainder, BigBuffer* pDividend, uint64_t nDivisor) {
+    GrowToIndexNoZero(pQuotient, pDividend->nCount - pDividend->nStartWord);
     uint64_t nData = 0;
     uint32_t i = pDividend->nCount - pDividend->nStartWord;
     while (i-- > 0) {
@@ -529,12 +529,12 @@ SBIG_LOCAL void BigBuffer_Div_Ux(BigBuffer* pQuotient, uint32_t* pnRemainder, Bi
         BigBuffer_At(pQuotient, i) = (uint32_t)(nData / nDivisor);
         nData %= nDivisor;
     }
-    SBIG_TrimLeadingZeros(pQuotient);
+    TrimLeadingZeros(pQuotient);
     *pnRemainder = (uint32_t)nData;
 }
 
 // 1.14d mac: 0000ba3f
-SBIG_LOCAL void BigBuffer_Mul_Ux(BigBuffer* pDest, BigBuffer* pSource, uint64_t nMultiplier) {
+SBIG_LOCAL void BigBufferMulUx(BigBuffer* pDest, BigBuffer* pSource, uint64_t nMultiplier) {
     uint64_t nCarry = 0;
     uint32_t i;
     for (i = 0; nCarry != 0 || BigBuffer_IsUsed(pSource, i); i++) {
@@ -542,14 +542,14 @@ SBIG_LOCAL void BigBuffer_Mul_Ux(BigBuffer* pDest, BigBuffer* pSource, uint64_t 
         BigBuffer_At(pDest, i) = (uint32_t)nCarry;
         nCarry >>= 32;
     }
-    SBIG_GrowToIndexNoZero(pDest, i);
+    GrowToIndexNoZero(pDest, i);
 }
 
 void TSBaseArray_Uc_ReallocData(ByteArray* pArray, uint32_t nNewMax);
 
 // 1.14d mac: 0000bb08
 // Room for nCount more bytes; the chunk is a power of two up to 0x100.
-void TSGrowableArray_Uc_Reserve(ByteArray* pArray, int nCount, int bRound) {
+void TSGrowableArrayUcReserve(ByteArray* pArray, int nCount, int bRound) {
     uint32_t nNewMax = pArray->nCount + nCount;
     if (nNewMax > pArray->nCapacity) {
         if (bRound != 0) {
@@ -599,13 +599,13 @@ void TSBaseArray_Uc_ReallocData(ByteArray* pArray, uint32_t nNewMax) {
     }
 }
 
-void TSGrowableArray_Ui_Reserve(BigBuffer* pArray, int nCount, int bRound);
+void TSGrowableArrayUiReserve(BigBuffer* pArray, int nCount, int bRound);
 
 // 1.14d mac: 0000bc46
-void SBIG_GrowToIndexNoZero(BigBuffer* pBuffer, int32_t nIndex) {
+void GrowToIndexNoZero(BigBuffer* pBuffer, int32_t nIndex) {
     uint32_t nNewCount = pBuffer->nStartWord + nIndex;
     if (pBuffer->nCount < nNewCount) {
-        TSGrowableArray_Ui_Reserve(pBuffer, nNewCount - pBuffer->nCount, 1);
+        TSGrowableArrayUiReserve(pBuffer, nNewCount - pBuffer->nCount, 1);
     }
     pBuffer->nCount = nNewCount;
 }
@@ -614,7 +614,7 @@ void TSBaseArray_Ui_ReallocData(BigBuffer* pArray, uint32_t nNewMax);
 
 // 1.14d mac: 0000bc80
 // The chunk is a power of two up to 0x40.
-void TSGrowableArray_Ui_Reserve(BigBuffer* pArray, int nCount, int bRound) {
+void TSGrowableArrayUiReserve(BigBuffer* pArray, int nCount, int bRound) {
     uint32_t nNewMax = pArray->nCount + nCount;
     if (nNewMax > pArray->nCapacity) {
         if (bRound != 0) {
@@ -667,10 +667,10 @@ void TSBaseArray_Ui_ReallocData(BigBuffer* pArray, uint32_t nNewMax) {
 // 1.14d mac: 0000bdc8
 // Makes nCount a valid index: grows the count to nCount + 1; a non-null pSrc zeroes the new words.
 // The new words are then constructed in place (a trivial constructor: the loop is left empty).
-void TSBaseArray_Ui_Copy(BigBuffer* pArray, uint32_t nCount, uint32_t* pSrc) {
+void TSBaseArrayUiCopy(BigBuffer* pArray, uint32_t nCount, uint32_t* pSrc) {
     if (nCount >= pArray->nCount) {
         uint32_t nNewCount = nCount + 1;
-        TSGrowableArray_Ui_Reserve(pArray, nNewCount - pArray->nCount, 1);
+        TSGrowableArrayUiReserve(pArray, nNewCount - pArray->nCount, 1);
         if (pSrc != NULL) {
             size_t n = (nNewCount - pArray->nCount) * 4;
             if (0 < (int)n) {
@@ -686,14 +686,14 @@ void TSBaseArray_Ui_Copy(BigBuffer* pArray, uint32_t nCount, uint32_t* pSrc) {
 
 // 1.14d mac: 0000be34
 // Drops the zero words at the top.
-void SBIG_TrimLeadingZeros(BigBuffer* pBuffer) {
+void TrimLeadingZeros(BigBuffer* pBuffer) {
     uint32_t nCount = pBuffer->nCount;
     uint32_t nStart = pBuffer->nStartWord;
     while (nCount != nStart && pBuffer->pData[nCount - 1] == 0) {
         bool bWrapped = nCount == 0;
         nCount--;
         if (bWrapped) {
-            TSGrowableArray_Ui_Reserve(pBuffer, -1, 1);
+            TSGrowableArrayUiReserve(pBuffer, -1, 1);
             nStart = pBuffer->nStartWord;
         }
         pBuffer->nCount = nCount;
@@ -702,20 +702,20 @@ void SBIG_TrimLeadingZeros(BigBuffer* pBuffer) {
 
 // 1.14d mac: 0000be84
 // The number is zero: no words past the start.
-void BigBuffer_SetZero(BigBuffer* pBuffer) {
+void BigBufferSetZero(BigBuffer* pBuffer) {
     uint32_t nStart = pBuffer->nStartWord;
     if (pBuffer->nCount < nStart) {
-        TSGrowableArray_Ui_Reserve(pBuffer, nStart - pBuffer->nCount, 1);
+        TSGrowableArrayUiReserve(pBuffer, nStart - pBuffer->nCount, 1);
     }
     pBuffer->nCount = nStart;
 }
 
-void TSFixedArray_Ui_ReallocData(BigBuffer* pArray, int nCount);
+void TSFixedArrayUiReallocData(BigBuffer* pArray, int nCount);
 
 // 1.14d mac: 0000bebc
 // Takes the scratch buffer's number into the destination and pops the stack, unless the
 // destination is the scratch buffer itself.
-void SBIG_BigBuffer_GetWord(BigStack* pStack, BigBuffer* pDest, BigBuffer* pSource) {
+void BigBufferGetWord(BigStack* pStack, BigBuffer* pDest, BigBuffer* pSource) {
     if (pDest != pSource) {
         TSFixedArray_Ui_Set(pDest, pSource->nCount, pSource->pData);
         pDest->nGrowStep = pSource->nGrowStep;
@@ -726,7 +726,7 @@ void SBIG_BigBuffer_GetWord(BigStack* pStack, BigBuffer* pDest, BigBuffer* pSour
 
 // 1.14d mac: 0000bf02
 void TSFixedArray_Ui_Set(BigBuffer* pArray, uint32_t nCount, const uint32_t* pSrc) {
-    TSFixedArray_Ui_ReallocData(pArray, nCount);
+    TSFixedArrayUiReallocData(pArray, nCount);
     for (uint32_t i = 0; i < nCount; i++) {
         new (&pArray->pData[i]) uint32_t(pSrc[i]);
     }
@@ -734,7 +734,7 @@ void TSFixedArray_Ui_Set(BigBuffer* pArray, uint32_t nCount, const uint32_t* pSr
 }
 
 // 1.14d mac: 0000bf46
-void TSFixedArray_Ui_ReallocData(BigBuffer* pArray, int nCount) {
+void TSFixedArrayUiReallocData(BigBuffer* pArray, int nCount) {
     pArray->nCapacity = nCount;
     if (pArray->pData != NULL || nCount != 0) {
         pArray->pData = (uint32_t*)SMemReAlloc(pArray->pData, nCount * sizeof(uint32_t), "nothing", -2, 0);

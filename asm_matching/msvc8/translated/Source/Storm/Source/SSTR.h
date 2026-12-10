@@ -166,11 +166,11 @@ char * __stdcall SStrDup(char * szText);
 #endif
 int __stdcall SUniConvertUTF16to8(uint8_t * pbUTF8, int nOutMaxChars, uint16_t * pszUTF16Out, int nInBytes, int * pnCharsWritten, int * pnBytesRead);
 // The source length and consumption count UTF-8 bytes. Output capacity and written length count WCHAR units. Success writes and counts the terminating NUL and leaves the source cursor at it. Returns zero after writing NUL, one when the output lacks room, or a negative value for an input failure.
-int __stdcall UTF8_ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead);
-int __stdcall TRANSTBL_Latin1ToUnicode(uint16_t * dest, uint8_t * src, int count);
+int __stdcall Utf8ToUTF16(WCHAR * pszUTF16Out, int nOutMaxCodeUnits, uint8_t * pbUTF8In, int nInBytes, int * pnCodeUnitsWritten, int * pnBytesRead);
+int __stdcall TransTblLatin1ToUnicode(uint16_t * dest, uint8_t * src, int count);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-char * __stdcall SSTR_FindChar(char * szText, char cTarget, int32_t bFromEnd);
+char * __stdcall FindChar(char * szText, char cTarget, int32_t bFromEnd);
 // @oracle PPC Mac Storm 1.10b export table (337 named TVector symbols), the authoritative Storm API.
 // @oracle-signature SStrToInt(const char *)
 // @oracle-basis One parameter. Consumes an optional leading '-', accumulates decimal digits, negates on the sign.
@@ -190,11 +190,11 @@ uint32_t __stdcall SStrToUnsigned(char * szText);
 ULONGLONG __stdcall SStrHash64(uint8_t * pszText, uint8_t bCaseSensitive, ULONGLONG qwSeed);
 // Bob Jenkins hash over a byte buffer.
 // Name from the PowerPC 1.13c Storm traceback table (bjhash @10047b40).
-uint32_t __fastcall SSTR_bjhash(uint8_t * pData, uint32_t nLength, uint32_t nInitVal);
+uint32_t __fastcall Bjhash(uint8_t * pData, uint32_t nLength, uint32_t nInitVal);
 double __fastcall _Pow_int(uint32_t nValue, double dBase);
 // Scales dBase by a power of ten. Returns a double in ST(0), not through a hidden return pointer, so dBase sits at Stack[0x4] and nExp at Stack[0xc]. An 80-bit x87 return type would make Ghidra add a __return_storage_ptr__ at Stack[0x4] and shift every argument by four bytes.
-double SSTR_PowDoubleInt(double dBase, int nExp);
-void __stdcall SSTR_InitializeFloatDigits();
+double PowDoubleInt(double dBase, int nExp);
+void __stdcall InitializeFloatDigits();
 void __stdcall SStrInitialize();
 // Converts a decimal string to a SIGNED 64-bit integer returned in EDX:EAX. Handles a
 // negative sign prefix; returns 0 for NULL input.
@@ -238,21 +238,21 @@ double __stdcall SStrToDouble(char * pStr);
 // returned in ST(0), never in EAX. That explicit 4-byte round-trip is also the evidence that its twin
 // SStrToDouble @004144c0, which has no such narrowing, returns a double.
 float __stdcall SStrToFloat(char * pStr);
-int __stdcall UTF16_CalculateUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCharsRead);
-int __stdcall UTF8_CalculateUTF16Length(char * szText, int nMaxBytes, int * pnBytesRead);
+int __stdcall Utf16CalcUTF8Length(uint16_t * pszUTF16, int nMaxChars, int * pnCharsRead);
+int __stdcall Utf8CalcUTF16Length(char * szText, int nMaxBytes, int * pnBytesRead);
 uint32_t __stdcall UTF8_DecodeNextChar(uint8_t * pbText, int * pnBytesRead);
 void __stdcall SUniSPutUTF8(uint32_t uCodepoint, uint8_t * pbOut);
-// ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.
-int __stdcall UTF8_StepBackOneChar(uint8_t * str_base, int position);
-// ECX is not an argument: neither this body nor UTF8_AdvanceToCharBoundary reads it.
-int __stdcall UTF8_StepForwardOneChar(uint8_t * str_base, int position);
-void __stdcall TRANSTBL_UnicodeToLatin1(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount);
-void __stdcall TRANSTBL_UnicodeToLatin2(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount);
-void __stdcall TRANSTBL_UnicodeToKorean(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount);
-// ECX is not an argument: neither this body nor TRANSTBL_SingleByteToUnicode reads it.
-void __stdcall TRANSTBL_Latin2ToUnicode(uint16_t * dest, uint8_t * src, int count);
-// ECX is not an argument: neither this body nor TRANSTBL_SingleByteToUnicode reads it.
-void __stdcall TRANSTBL_KoreanToUnicode(uint16_t * dest, uint8_t * src, int count);
+// ECX is not an argument: neither this body nor Utf8AdvanceToCharBoundary reads it.
+int __stdcall Utf8StepBackOneChar(uint8_t * str_base, int position);
+// ECX is not an argument: neither this body nor Utf8AdvanceToCharBoundary reads it.
+int __stdcall Utf8StepForwardOneChar(uint8_t * str_base, int position);
+void __stdcall TransTblUnicodeToLatin1(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount);
+void __stdcall TransTblUnicodeToLatin2(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount);
+void __stdcall TransTblUnicodeToKorean(uint8_t * pbOut, uint16_t * pSrcUTF16, int nCount);
+// ECX is not an argument: neither this body nor TransTblSingleByteToUnicode reads it.
+void __stdcall TransTblLatin2ToUnicode(uint16_t * dest, uint8_t * src, int count);
+// ECX is not an argument: neither this body nor TransTblSingleByteToUnicode reads it.
+void __stdcall TransTblKoreanToUnicode(uint16_t * dest, uint8_t * src, int count);
 #endif // D2_MODULE_Storm
 // 4 internal functions (defined in .cpp)
 

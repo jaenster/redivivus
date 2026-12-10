@@ -108,45 +108,45 @@ uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBuffe
 // @module Internal to SErr.cpp; only caller is SERR_RegisterDefaultModules 0041c140.
 // @oracle-negative It is NOT the export SErrRegisterMessageSource (that is 0041c2f0). Both write gpErrorModuleList, but the oracle's SErrRegisterMessageSource @10015890 takes the critical section and does not call GetModuleHandle, while this one calls GetModuleHandleA and takes no lock. It also appends at the tail where the export pushes at the head.
 // @blizzard AddStormFacility (SERR.CPP)
-void __stdcall SERR_AddStormFacility(uint16_t wModuleId);
+void __stdcall AddStormFacility(uint16_t wModuleId);
 // Registers Storm's built-in message-source modules via SERR_RegisterErrorModule. Run once, behind the gbFormatErrorModulesInitialized latch in SErrGetErrorStr 0041c430, which is its only caller.
 // @was SSYSTEM_RegisterDefaultModules (pass 6, 2026.08.28) - operation verified, only the module prefix was wrong.
 // @module Internal to SErr.cpp. Not on the Storm 1.10b export table.
 // @blizzard AddStormMessages (SERR.CPP)
-void __stdcall SERR_AddStormMessages();
+void __stdcall AddStormMessages();
 // Lazily initialises the SErr critical section (InterlockedIncrement guard around InitializeCriticalSection) and enters it.
 // @was SSYSTEM_EnterErrorCriticalSection (pass 6, 2026.08.28) - operation verified, only the module prefix was wrong.
 // @module Internal to SErr.cpp, not an export - it appears nowhere on the Storm 1.10b export table, and MWCC inlined this idiom into every SErr export on the PPC side (which is why all 19 oracle exports show InterlockedIncrement/InitializeCriticalSection/EnterCriticalSection in their raw callee sets).
 // @module-basis All 7 callers are SErr functions: SErrDisplayError, SErrGetErrorStr, SErrPrepareAppFatal, SErrRegisterMessageSource, SErrRegisterHandler, SErrUnregisterHandler, SErrDisplayAppFatal. Nothing outside the module touches it.
 // @blizzard InternalEnterCriticalSection (SERR.CPP)
-void __stdcall SERR_InternalEnterCriticalSection();
+void __stdcall InternalEnterCriticalSection();
 // Leaves the SErr critical section.
 // @was SSYSTEM_LeaveErrorCriticalSection (pass 6, 2026.08.28) - operation verified, only the module prefix was wrong.
 // @module Internal to SErr.cpp. Same 7 callers as SERR_EnterCriticalSection 0041c1a0.
 // @blizzard InternalLeaveCriticalSection (SERR.CPP)
-void __stdcall SERR_InternalLeaveCriticalSection();
+void __stdcall InternalLeaveCriticalSection();
 // Under the error critical section, records a callback and its parameter plus the calling thread id, so a later app-fatal can call back into the caller's context.
 // @was SSYSTEM_SetThreadContext (pass 6, 2026.08.28) - the old name also collided with the Win32 API SetThreadContext, which this is not.
 // @oracle Storm 1.10b PPC export SErrPrepareAppFatal, code vector 10015af0 (TVector 100cbe9c).
 // @oracle-basis Callee set {EnterCriticalSection, GetCurrentThreadId, LeaveCriticalSection} is exactly the oracle's and is unique among all 19 SErr exports and all 82 functions of this namespace - the only other GetCurrentThreadId user, SErrDisplayAppFatal 0041d160, additionally calls memset/vsprintf/DisplayError/ExitProcess. Arity 2 = 2 (PPC prologue saves r3 and r4 only).
 void __stdcall SErrPrepareAppFatal(char * pszContext, int32_t nTraceFlags);
-uintptr_t __thiscall SSYSTEM_ListOffsetToPointer(struct StormLinkStrc * pNode, intptr_t pBase);
-void __fastcall Unreferenced_0041c410(struct StormLinkedListStrc * pList);
-int32_t __thiscall SSYSTEM_ListGetPointer(int32_t pList, int32_t pNode);
-void __thiscall SSYSTEM_ListUnlinkAndInsert(int * * pList, int * * pNode, int32_t nInsertMode, int * * ppTarget);
-uintptr_t __thiscall SSYSTEM_ListGetNext(struct StormLinkedListStrc * pList, struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c650(struct StormLinkStrc * pNode);
-void __thiscall SSYSTEM_ListUnlink(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pNode);
-struct StormLinkedListStrc * __fastcall Unreferenced_0041c6e0(struct StormLinkedListStrc * pList);
-intptr_t __thiscall SSYSTEM_ListGetData(struct StormLinkedListStrc * pList, struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c730(struct StormLinkStrc * pNode);
+uintptr_t __thiscall SSystemListOffsetToPointer(struct StormLinkStrc * pNode, intptr_t pBase);
+void __fastcall TSListInitTerminator(struct StormLinkedListStrc * pList);
+int32_t __thiscall SSystemListGetPointer(int32_t pList, int32_t pNode);
+void __thiscall SSystemListUnlinkAndInsert(int * * pList, int * * pNode, int32_t nInsertMode, int * * ppTarget);
+uintptr_t __thiscall SSystemListGetNext(struct StormLinkedListStrc * pList, struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf(struct StormLinkStrc * pNode);
+void __thiscall SSystemListUnlink(struct StormLinkedListStrc * pThis, struct StormLinkStrc * pNode);
+struct StormLinkedListStrc * __fastcall TSListConstruct(struct StormLinkedListStrc * pList);
+intptr_t __thiscall SSystemListGetData(struct StormLinkedListStrc * pList, struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf2(struct StormLinkStrc * pNode);
 // TSList<HANDLER>::~TSList: UnlinkAll, then unlinks the list's terminator link.
 // Named per redivivus issue #35; T from the UnlinkAll it calls (SErr's .?AUHANDLER@@ list).
-void __fastcall TSList_HANDLER_Destructor(struct StormLinkedListStrc * pList);
-struct StormLinkStrc * __fastcall Unreferenced_0041c7f0(struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c800(struct StormLinkStrc * pNode);
-int * * __thiscall SSYSTEM_ListAllocNode(int * * pList, int32_t nInsertMode, int32_t nDataSize, uint32_t nAllocFlags);
-int * __thiscall SSYSTEM_ListFreeNode(struct StormLinkStrc * pNode, uint8_t bFreeMemory);
+void __fastcall TSListHandlerDestructor(struct StormLinkedListStrc * pList);
+struct StormLinkStrc * __fastcall TSLinkConstruct2(struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf3(struct StormLinkStrc * pNode);
+int * * __thiscall SSystemListAllocNode(int * * pList, int32_t nInsertMode, int32_t nDataSize, uint32_t nAllocFlags);
+int * __thiscall SSystemListFreeNode(struct StormLinkStrc * pNode, uint8_t bFreeMemory);
 // Under the error critical section, SMemAllocs a 12-byte list node, links it into gpStormErrorCallbackListHead and stores the caller's handler pointer at +8.
 // @was SSYSTEM_RegisterErrorCallback (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrRegisterHandler, code vector 10015960 (TVector 100cbea4).
@@ -155,8 +155,8 @@ int * __thiscall SSYSTEM_ListFreeNode(struct StormLinkStrc * pNode, uint8_t bFre
 void __stdcall SErrRegisterHandler(pfnSErrDisplayCallback pfnCallback);
 // TSList<HANDLER>::Clear: unlinks and SMemFrees every node.
 // Named per redivivus issue #35; T from the delete tag .?AUHANDLER@@ (00708434).
-void __fastcall TSList_HANDLER_Clear(struct StormLinkedListStrc * pList);
-::HANDLER * __thiscall SSYSTEM_ListRemoveAndFree(struct StormLinkedListStrc * pList, struct StormLinkStrc * pNode);
+void __fastcall TSListHandlerClear(struct StormLinkedListStrc * pList);
+::HANDLER * __thiscall SSystemListRemoveAndFree(struct StormLinkedListStrc * pList, struct StormLinkStrc * pNode);
 // Displays an error dialog with optional stack trace and custom message. Formats error information, logs to debugger, and either shows MessageBox or calls registered error handler callback.
 // @was SSYSTEM_DisplayErrorDialog (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrDisplayError, code vector 10015f80 (from the TVector export block at 100cbe6c).
@@ -174,7 +174,7 @@ void __stdcall SErrReportNamedResourceLeak(char * szMessage, char * szText);
 // Under the error critical section, walks gpStormErrorCallbackListHead and removes every node whose handler slot (+8) equals the argument.
 // @was SSYSTEM_UnregisterErrorCallback (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrUnregisterHandler, code vector 10015330 (TVector 100cbee4).
-// @oracle-basis Callee set {EnterCriticalSection, <free>, LeaveCriticalSection} with arity 1, operating on the same list SErrRegisterHandler 0041c900 builds. The oracle calls SMemFree directly; MSVC factored the unlink+free into SSYSTEM_ListRemoveAndFree 0041ca10, which calls SMemFree - the same operation one level down. SSYSTEM_ListRemoveAndFree has this function as its only caller.
+// @oracle-basis Callee set {EnterCriticalSection, <free>, LeaveCriticalSection} with arity 1, operating on the same list SErrRegisterHandler 0041c900 builds. The oracle calls SMemFree directly; MSVC factored the unlink+free into SSystemListRemoveAndFree 0041ca10, which calls SMemFree - the same operation one level down. SSystemListRemoveAndFree has this function as its only caller.
 void __stdcall SErrUnregisterHandler(pfnSErrDisplayCallback nCallbackId);
 // @was SSYSTEM_FatalAssert (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrDisplayAppFatal, code vector 100168d0 (TVector 100cbe64).
@@ -185,9 +185,9 @@ void __stdcall SErrDisplayAppFatal(char * szText, ...);
 // @oracle Storm 1.10b PPC export SErrReportResourceLeak, code vector 10015840 (TVector 100cbeb4).
 // @oracle-basis Instruction-for-instruction the same forwarder. The oracle body is li r4,0x0 ; bl 0x100156d0 (= SErrReportNamedResourceLeak) and nothing else; this one is DebugMemoryHandleError(szMessage, NULL). Same argument passed through in slot 1, same NULL in slot 2, same sole callee, one parameter against the target's two.
 void __stdcall SErrReportResourceLeak(char * szMessage);
-void StaticInit_gStormErrorCallbackList();
+void StaticInitGStormErrorCallbackList();
 // Runs at exit: removes every element from the Storm error callback list, then unlinks the list head itself.
-void StaticFini_gStormErrorCallbackList();
+void StaticFiniGStormErrorCallbackList();
 #endif // D2_MODULE_Storm
 // 2 internal functions (defined in .cpp)
 

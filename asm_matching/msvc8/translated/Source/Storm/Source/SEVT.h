@@ -74,27 +74,27 @@ namespace Storm { namespace Source { namespace SEVT {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0040f7c0(int * pList);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0040f7d0(struct StormLinkStrc * pNode);
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_004177c0(int * pList);
-uint32_t __fastcall Unreferenced_004177d0(int * pList);
-uint32_t __fastcall Unreferenced_004177e0(int * pList);
-uint32_t __fastcall Unreferenced_004177f0(int * pList);
-uint32_t __fastcall Unreferenced_00417800(int * pList);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00417810(struct StormLinkStrc * pNode);
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0041c4e0(int * pList);
-uint32_t * __fastcall Unreferenced_0041c4f0(uint32_t * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c500(struct StormLinkStrc * pNode);
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0041eab0(int * pList);
-intptr_t __fastcall Unreferenced_0041eac0(void * pHandle);
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_00420490(int * pList);
-uint32_t * __fastcall Unreferenced_004204a0(uint32_t * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_004204b0(struct StormLinkStrc * pNode);
+uint32_t __fastcall LinkedListGetCount(int * pList);
+void __fastcall LinkedListUnlinkSelf(struct StormLinkStrc * pNode);
+uint32_t __fastcall LinkedListGetCount2(int * pList);
+uint32_t __fastcall TSListHead(int * pList);
+uint32_t __fastcall TSListHead2(int * pList);
+uint32_t __fastcall TSListHead3(int * pList);
+uint32_t __fastcall TSListHead4(int * pList);
+void __fastcall LinkedListUnlinkSelf2(struct StormLinkStrc * pNode);
+uint32_t __fastcall LinkedListGetCount3(int * pList);
+uint32_t * __fastcall TSLinkConstruct(uint32_t * pData);
+void __fastcall LinkedListUnlinkSelf3(struct StormLinkStrc * pNode);
+uint32_t __fastcall LinkedListGetCount4(int * pList);
+intptr_t __fastcall Unknown1(void * pHandle);
+uint32_t __fastcall LinkedListGetCount5(int * pList);
+uint32_t * __fastcall TSLinkConstruct2(uint32_t * pData);
+void __fastcall LinkedListUnlinkSelf4(struct StormLinkStrc * pNode);
 // Calculates the next power of 2 greater than or equal to a given value passed in ECX. Used for sizing hash tables and event handler arrays. Returns the smallest power of 2 that can contain the input value times 2 plus 2.
-uint32_t __fastcall SEVT_NextPowerOf2(uint32_t nValue);
+uint32_t __fastcall NextPowerOf2(uint32_t nValue);
 // @sourcefile .\SOURCE\SEVT.CPP
 // @blizzard CopyIdHashTable (SEVT.CPP)
-void __stdcall SEVT_CopyIdHashTable(struct D2SevtHandlerTableStrc * pDstTable, struct D2SevtHandlerTableStrc * pSrcTable);
+void __stdcall CopyIdHashTable(struct D2SevtHandlerTableStrc * pDstTable, struct D2SevtHandlerTableStrc * pSrcTable);
 // Destroys all registered event handlers and cleans up the global event hash table. Iterates through all hash buckets, frees handler tables for each event, deallocates event structures, and resets global state. Thread-safe via critical section.
 // @oracle SEvtDestroy
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtDestroy @10018210 in Mac PPC 1.10b Storm
@@ -124,23 +124,23 @@ BOOL __stdcall SEvtUnregisterHandler(uint32_t nEventId, uintptr_t nSubId, uint32
 // @rename-basis Behaviour plus argument count, both confirmed against the PPC. Two arguments here, and .SEvtUnregisterType reads only r3 and r4 and then computes "xor r28, r26, r27" - the same eventId ^ subId bucket hash this function uses. With two arguments it cannot name a handler. It walks the event's whole stack of handler tables freeing each with SEVT_FreeEventHandlerTable, then unlinks and frees the event record from its hash bucket and decrements gnSevtRegisteredEventCount. Removing the (eventId, subId) entry itself is what "type" means here.
 // @former-name SEVT_UnregisterEvent (invented)
 BOOL __stdcall SEvtUnregisterType(uint32_t nEventId, uintptr_t nSubId);
-void * __fastcall Unreferenced_00426900(struct StormLinkStrc * pLink);
-uint32_t __fastcall LINKEDLIST_GetNextOffset(int * pList);
+void * __fastcall LinkGetNext(struct StormLinkStrc * pLink);
+uint32_t __fastcall LinkedListGetNextOffset(int * pList);
 // Calculates the offset position of a node within a linked list structure. Handles both forward and backward traversal using signed offset values. Returns the absolute position when given a node pointer and its offset metadata.
-uintptr_t __fastcall LINKEDLIST_GetNodeOffset(struct StormLinkStrc * pListInfo, int, intptr_t pNode);
-void __fastcall LINKEDLIST_UnlinkSelf(struct StormLinkStrc * pNode);
-void __fastcall Unreferenced_004269a0(struct StormLinkedListStrc * pList);
+uintptr_t __fastcall LinkedListGetNodeOffset(struct StormLinkStrc * pListInfo, int, intptr_t pNode);
+void __fastcall LinkedListUnlinkSelf5(struct StormLinkStrc * pNode);
+void __fastcall InitTerminator(struct StormLinkedListStrc * pList);
 // Pops the handler table most recently pushed for an event type. Finds the (eventId, subId) event, frees its current handler table and reinstates the predecessor stored at table[3]; when there is no predecessor it calls SEvtUnregisterType to remove the event entirely.
 // @oracle SEvtPopState
 // @oracle-source PEF traceback-table function name .SEvtPopState @10017bd0 in Mac PPC 1.10b Storm. Internal (not in the 337-name export table), but a first-party compiler-emitted symbol.
 // @rename-basis Behaviour. The exact inverse of SEvtPushState 00426370: it consumes the [3] predecessor link that only PushState writes. Two arguments (eventId, subId), so it names no handler. Not SEvtUnregisterType - it delegates to it in the no-predecessor case, so it cannot be it.
 // @former-name SEVT_UndoLastRegistration
 BOOL __stdcall SEvtPopState(uint32_t nEventId, uintptr_t nSubId);
-uint32_t __fastcall LINKEDLIST_GetCount(int * pList);
-uint32_t * __fastcall Unreferenced_00426a70(uint32_t * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426a80(struct StormLinkStrc * pNode);
+uint32_t __fastcall LinkedListGetCount6(int * pList);
+uint32_t * __fastcall TSLinkConstructor2(uint32_t * pData);
+void __fastcall LinkedListUnlinkSelf6(struct StormLinkStrc * pNode);
 // Returns the next node in the linked list, or the head node if the input is NULL. Used for iteration where NULL represents the start position. Adds 4-byte offset to get to the next link field.
-int32_t __fastcall LINKEDLIST_GetNextOrHead(int32_t pThis, int, int32_t nNode);
+int32_t __fastcall LinkedListGetNextOrHead(int32_t pThis, int, int32_t nNode);
 // @wasnamed LINKEDLIST_IsEmpty - WRONG in kind. It is not a predicate: it returns void and mutates
 // links.
 // @evidence The body unlinks the node from its current list (00426b12..00426b3a) and then relinks it
@@ -153,22 +153,22 @@ int32_t __fastcall LINKEDLIST_GetNextOrHead(int32_t pThis, int, int32_t nNode);
 // @note The same relink body is instantiated at least seven more times in 1.14d and is named correctly
 // everywhere else (ARCHIVE_LinkNode @0045bbe0, SFILE_InsertFileRecordIntoList1..5). This was the only
 // false one.
-void __fastcall LINKEDLIST_LinkNode(int * * pList, int, int * * ppNodeSlot, int32_t nInsertMode, int * * ppTargetList);
+void __fastcall LinkedListLinkNode(int * * pList, int, int * * ppNodeSlot, int32_t nInsertMode, int * * ppTargetList);
 // Retrieves the count field from a linked list node with bitwise masking. Returns count masked with sign-extend logic to handle special count encodings. Used for size queries on list structures.
-uintptr_t __fastcall LINKEDLIST_GetCountMasked(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * nNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426bd0(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_GetHead(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * pListHead);
-struct StormLinkedListStrc * __fastcall Unreferenced_00426c60(struct StormLinkedListStrc * pList);
+uintptr_t __fastcall LinkedListGetCountMasked(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * nNode);
+void __fastcall LinkedListUnlinkSelf7(struct StormLinkStrc * pNode);
+void __fastcall LinkedListGetHead(struct StormLinkedListStrc * pThis, int, struct StormLinkStrc * pListHead);
+struct StormLinkedListStrc * __fastcall TSListConstructor(struct StormLinkedListStrc * pList);
 // Gets the value stored at a specific index within a linked list. Returns the value field at offset+4 from the node pointer. Handles NULL input by defaulting to the list head at this+8.
-intptr_t __fastcall LINKEDLIST_GetValueAtIndex(struct StormLinkedListStrc * pListHead, int, struct StormLinkStrc * nNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426cb0(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_InsertHead(struct StormLinkedListStrc * pList);
-struct StormLinkStrc * __fastcall Unreferenced_00426d70(struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00426d80(struct StormLinkStrc * pNode);
+intptr_t __fastcall LinkedListGetValueAtIndex(struct StormLinkedListStrc * pListHead, int, struct StormLinkStrc * nNode);
+void __fastcall LinkedListUnlinkSelf8(struct StormLinkStrc * pNode);
+void __fastcall LinkedListInsertHead(struct StormLinkedListStrc * pList);
+struct StormLinkStrc * __fastcall TSLinkConstructor3(struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf9(struct StormLinkStrc * pNode);
 // Allocates a new linked list node via SMemAlloc with 12 bytes overhead plus data size. Initializes next/prev pointers to NULL. Optionally links the node into an existing list via LINKEDLIST_IsEmpty call.
-int * * __fastcall LINKEDLIST_AllocNode(int * * pListHead, int, int32_t pList, int32_t nDataSize, uint32_t dwAllocFlags);
+int * * __fastcall LinkedListAllocNode(int * * pListHead, int, int32_t pList, int32_t nDataSize, uint32_t dwAllocFlags);
 // Unlinks a node from its doubly-linked list by updating prev/next pointers of adjacent nodes. If bit 0 of bFreeMemory is set, also frees the node memory via SMemFree. Returns the unlinked node pointer.
-int * __fastcall LINKEDLIST_UnlinkAndFree(struct StormLinkStrc * pNode, int, uint8_t bFreeMemory);
+int * __fastcall LinkedListUnlinkAndFree(struct StormLinkStrc * pNode, int, uint8_t bFreeMemory);
 // Requests that the handler chain currently being dispatched for a given pData be abandoned. Under SEvt's critical section it allocates a 0xc-byte node tagged __AUBREAKCMD__, links it into the break-command list and stores the caller's pData at node[2].
 // @oracle SEvtBreakHandlerChain
 // @oracle-source PEF traceback-table function name .SEvtBreakHandlerChain @10018360 in Mac PPC 1.10b Storm. Internal (not in the 337-name export table), but a first-party compiler-emitted symbol.
@@ -178,43 +178,43 @@ int * __fastcall LINKEDLIST_UnlinkAndFree(struct StormLinkStrc * pNode, int, uin
 // @todo the list head it writes is still labelled gnUnnamedMessageBoxType; it is the SEvt break-command list head at 007088e8.
 int __stdcall SEvtBreakHandlerChain(void * pUnderMouse);
 // Unlinks a node from the list, frees its memory, and returns the masked count value. Combines unlinking logic with memory cleanup and count extraction. Always deallocates via SMemFree after unlinking.
-struct BREAKCMD * __fastcall LINKEDLIST_UnlinkFreeAndGetCount(struct StormLinkedListStrc * pListHead, int, struct StormLinkStrc * pNode);
+struct BREAKCMD * __fastcall LinkedListUnlinkFreeAndGetCount(struct StormLinkedListStrc * pListHead, int, struct StormLinkStrc * pNode);
 // Dispatches an event: looks the (eventId, subId) pair up in the hash table and invokes every handler whose key matches arg3, walking the chain in descending registration-counter (priority) order. Locks SEvt's critical section and drains the break-command queue that SEvtBreakHandlerChain 00426e80 feeds.
 // @oracle SEvtDispatch
 // @oracle-source Storm export name list, and the PEF traceback-named body .SEvtDispatch @10017d50 in Mac PPC 1.10b Storm
 // @rename-basis Behaviour. The only function in SEVT that invokes registered handler callbacks: SEVT_LookupEvent(arg1, arg2), then walks the event's handler table selecting nodes whose node[0] equals arg3 with a strictly decreasing node[1] priority, calling node[2] with arg4 as its single argument, and returning whether any handler ran. Nothing in the body is Windows-message specific - the old name's uMsg is the handler key that SEvtRegisterHandler stores at node[0], and the callback receives only arg4.
 // @former-name SEVT_DispatchWindowMessage (invented. Its caller WND_DispatchWindowMessage 00420b00 is the Windows-message layer; this is not.)
 BOOL __stdcall SEvtDispatch(uint32_t dwEventId, uintptr_t dwSubId, uint32_t dwKey, void * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044de90(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0044ecc0(struct StormLinkStrc * pNode);
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0044ed00(int * pList);
-uint32_t __fastcall Unreferenced_0044ed10(int * pList);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045b9f0(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0045ba30(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601bf0(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601d60(struct StormLinkStrc * pNode);
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_00601f00(int * pList);
-uint32_t * __fastcall Unreferenced_00601f10(uint32_t * pData);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601f20(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_00601f60(struct StormLinkStrc * pNode);
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_006020b0(int * pList);
-uint32_t __fastcall Unreferenced_006020c0(int * pList);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006020d0(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006024a0(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e3b0(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e400(struct StormLinkStrc * pNode);
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0060e440(int * pList);
-uint32_t __fastcall LINKEDLIST_GetCount_Unref_0060e5d0(int * pList);
-uint32_t * __fastcall Unreferenced_0060e5e0(uint32_t * pData);
-void __fastcall Unreferenced_0060e5f0(struct StormLinkedListStrc * pListHead);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e690(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0060e760(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_006c4070(struct StormLinkStrc * pNode);
-void StaticInit_gSevtBreakCmdList();
-void StaticInit_CriticalSection_0077930c();
-void StaticFini_CriticalSection_0077930c();
+void __fastcall LinkedListUnlinkSelf10(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf11(struct StormLinkStrc * pNode);
+uint32_t __fastcall LinkedListGetCount7(int * pList);
+uint32_t __fastcall Head(int * pList);
+void __fastcall LinkedListUnlinkSelf12(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf13(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf14(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf15(struct StormLinkStrc * pNode);
+uint32_t __fastcall LinkedListGetCount8(int * pList);
+uint32_t * __fastcall InitLink(uint32_t * pData);
+void __fastcall LinkedListUnlinkSelf16(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf17(struct StormLinkStrc * pNode);
+uint32_t __fastcall LinkedListGetCount9(int * pList);
+uint32_t __fastcall Head2(int * pList);
+void __fastcall LinkedListUnlinkSelf18(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf19(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf20(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf21(struct StormLinkStrc * pNode);
+uint32_t __fastcall LinkedListGetCount10(int * pList);
+uint32_t __fastcall LinkedListGetCount11(int * pList);
+uint32_t * __fastcall Constructor(uint32_t * pData);
+void __fastcall InitTerminator2(struct StormLinkedListStrc * pListHead);
+void __fastcall LinkedListUnlinkSelf22(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf23(struct StormLinkStrc * pNode);
+void __fastcall LinkedListUnlinkSelf24(struct StormLinkStrc * pNode);
+void StaticInitGSevtBreakCmdList();
+void StaticInitSEvtCriticalSection();
+void StaticFiniSEvtCriticalSection();
 // Runs at exit: removes every element from the SEvt break command list, then unlinks the list head itself.
-void StaticFini_gSevtBreakCmdList();
+void StaticFiniGSevtBreakCmdList();
 #endif // D2_MODULE_Storm
 // 2 internal functions (defined in .cpp)
 

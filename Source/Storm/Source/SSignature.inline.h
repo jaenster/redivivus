@@ -18,9 +18,9 @@
 namespace Storm::Source::SSignature {
 
 // A big number for the length of a scope (Mac SSignature.cpp's SBigScoped): SBigNew on construction,
-// SBigDel on destruction. Its members are inline; SSIG_InitBigNum, SSIG_FreeBigNum,
-// SSIGNATURE_RsaLoadComponent, SSIGNATURE_RsaPowMod and SSIGNATURE_RsaExportZeroPadded are the
-// original's out-of-line copies of them, and CryptRSA_Process's unwind funclets jump to the destructor's.
+// SBigDel on destruction. Its members are inline; InitBigNum, FreeBigNum,
+// RsaLoadComponent, RsaPowMod and RsaExportZeroPadded are the
+// original's out-of-line copies of them, and CryptRSAProcess's unwind funclets jump to the destructor's.
 struct SBigScoped {
     BigData* pBig;
 

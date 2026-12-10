@@ -43,7 +43,7 @@ union D2FogHeapBlockLinkUnion {
     operator uint32_t() const { return *reinterpret_cast<const uint32_t*>(this); }
 
     /* 0x00 */ uint32_t dwHeapSignature;
-    /* 0x00 */ struct { uint16_t wHeapAddr; uint16_t wSignature; } tSignatureWords; // dwHeapSignature as SMEM_AllocateHeap builds it: two word stores, then one dword read
+    /* 0x00 */ struct { uint16_t wHeapAddr; uint16_t wSignature; } tSignatureWords; // dwHeapSignature as AllocateHeap builds it: two word stores, then one dword read
 #if defined(_WIN64) || defined(__LP64__)
     /* 0x00 */ D2SMemLink pNextFree;
 #else
@@ -74,7 +74,7 @@ struct D2FogHeapDescStrc {
     /* 0x38 */ struct D2FogHeapBlockHdrStrc * aFreeBins[9];
 #endif // free-list bin heads; bin = min(blockSize>>5, 8)
     /* 0x5C */ int nSourceLine; // source line passed to SMemCreateHeapMetadata
-    /* 0x60 */ char szName[1]; // heap name, variable length: SMEM_AllocateHeap allocates sizeof(header) + strlen(szName) = name bytes + 0x63, rounded up to 4
+    /* 0x60 */ char szName[1]; // heap name, variable length: AllocateHeap allocates sizeof(header) + strlen(szName) = name bytes + 0x63, rounded up to 4
 };
 
 #endif // D2_MODULE_Storm
@@ -130,7 +130,7 @@ namespace Storm { namespace Source { namespace SMem {
 // Function declarations
 // Global operator delete: frees p through Storm SMemFree with the delete source tag, and ignores null. Counterpart of MISC_OperatorNewShim.
 // The CRT and std scalar deleting destructors call it, so it is the linked global operator delete.
-__declspec(noinline) inline void MISC_OperatorDeleteShim(void * p);
+__declspec(noinline) inline void OperatorDeleteShim(void * p);
 int32_t __stdcall SMemFindNextBlock(HSHEAP nHeapId, uint8_t * pPrevBlock, uint8_t * * ppOutBlock, int * pnInfo);
 int32_t __stdcall SMemFindNextHeap(HSHEAP nCurHeapId, HSHEAP * pnNextHeapId, struct SMemHeapDetailsStrc * pHeapDetails);
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -165,20 +165,20 @@ void __stdcall SMemFill(void * pMemory, size_t nSize, uint8_t bValue);
 void __stdcall SMemZero(void * pMemory, size_t nSize);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-void * __fastcall Unreferenced_004116e0(struct D2FogHeapBlockHdrStrc * pBlockHdr);
+void * __fastcall GetPtrByBlockPtr(struct D2FogHeapBlockHdrStrc * pBlockHdr);
 uint32_t __stdcall SMemExtractBucketIndex(uint32_t nHeapId);
 // @blizzard ComputePageSize (SMEM.CPP)
-void __stdcall SMEM_ComputePageSize();
+void __stdcall ComputePageSize();
 // @blizzard FreeHeap (SMEM.CPP)
-void __fastcall SMEM_FreeHeap(struct D2FogHeapDescStrc * * ppListHead);
+void __fastcall FreeHeap(struct D2FogHeapDescStrc * * ppListHead);
 // @blizzard SMemInitialize (SMEM.CPP)
 void __stdcall SMemInitialize();
 void __stdcall SMemSetDebugFlags(uint32_t dwFlags, uint8_t byMask);
-BOOL Unreferenced_00411da0();
+BOOL EnsureInitialized();
 // @blizzard DestroyHeap (SMEM.CPP)
-struct D2FogHeapDescStrc * * __fastcall SMEM_DestroyHeap(struct D2FogHeapDescStrc * * ppHeap);
+struct D2FogHeapDescStrc * * __fastcall DestroyHeap(struct D2FogHeapDescStrc * * ppHeap);
 // @blizzard FreeEmptyHeaps (SMEM.CPP)
-void __stdcall SMEM_FreeEmptyHeaps();
+void __stdcall FreeEmptyHeaps();
 // @blizzard SMemDestroy (SMEM.CPP)
 BOOL __stdcall SMemDestroy();
 HSHEAP __stdcall SMemGetHeapByPtr(uint8_t * pObject);

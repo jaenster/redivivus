@@ -501,7 +501,7 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "NET_SID_CLIENT_Send_0x0E_ChatCommand",
-        "TRANSTBL_Latin1ToUnicode",
+        "TransTblLatin1ToUnicode",
         "SUniConvertUTF16to8",
         "NET_SID_CLIENT_Send",
         "__security_check_cookie"
@@ -2327,9 +2327,9 @@
       "namespace": "Bnclient::BnSend",
       "calledFunctions": [
         "BNSEND_HashCDKeyData",
-        "Sha1_Initialize",
-        "Sha1_Append",
-        "Sha1_Finalize",
+        "Sha1Init",
+        "Sha1Append",
+        "Sha1Finalize",
         "__security_check_cookie"
       ],
       "usedTypes": [

@@ -6,7 +6,7 @@
 // archive opens. Exceptions:
 //   - SFileGetFileCrc does not exist in 1.14d: read from the block entry (storm114/Storm114.cpp).
 //   - SFileReopenFileNative does not exist in 1.14d: the path and offset come from the file record.
-//   - SFileGetFileTime is 1.14d's internal SFILE_GetFileTimestamp, which behaves as the 2024 export.
+//   - SFileGetFileTime is 1.14d's internal GetFileTimestamp, which behaves as the 2024 export.
 //   - SFileCalcFileCrc is written here: the 1.14d one in Source/Storm/Source/SFile.cpp falls off its
 //     end without returning the CRC, and opens with share mode 1 where 2024 uses 3.
 //   - 1.14d reads v1 archives only, and only the codecs PKWARE, zlib, Huffman and ADPCM.
@@ -20,7 +20,7 @@ namespace {
 
 // 2024 SFile.cpp:1367 hashes a name through NormalizationTable, which upper-cases a-z and turns '/'
 // into '\'. NormalizationTablePreserveSeparators, which keeps '/', is used only for search flag
-// 0x10000 (SearchHashTable, SFile.cpp:2255), and no tool passes it. The 1.14d SFILE_Hash upper-cases
+// 0x10000 (SearchHashTable, SFile.cpp:2255), and no tool passes it. The 1.14d Hash upper-cases
 // and nothing else, so the separators are turned here before a name reaches it. Every other byte
 // passes as it is, as in both tables.
 class HashName {

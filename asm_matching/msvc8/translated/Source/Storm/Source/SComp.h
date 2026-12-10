@@ -120,7 +120,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2CompressEncoderStrc {
     /* 0x0000 */ uint32_t nReserved00; // field at +0
     /* 0x0004 */ uint32_t nRootWeight; // set to 1 after init (root weight or ready flag)
     /* 0x0008 */ D2CompressHuffNodeStrc aNodePool[515]; // Huffman node pool: 515*24=12360 bytes, ends at +0x304f
-    /* 0x3050 */ StormLinkedListStrc sFreeList; // nodes free for reuse; COMPRESS_InitEncoderContext moves every node of sSortedList here, then takes from here before the pool
+    /* 0x3050 */ StormLinkedListStrc sFreeList; // nodes free for reuse; CompressInitEncoderContext moves every node of sSortedList here, then takes from here before the pool
     /* 0x305C */ StormLinkedListStrc sSortedList; // Huffman nodes in weight order, lowest first (STORMLIST_GetHead)
     /* 0x3068 */ int nNodeCount; // +0x3068: nodes allocated from pool so far
     /* 0x306C */ struct D2CompressHuffNodeStrc * apSymbolNodes[258]; // +0x306c: symbol-to-node lookup table (0x102 entries)
@@ -159,46 +159,46 @@ static_assert(sizeof(void*) != 4 || sizeof(D2HuffmanContextStrc) == 0x3A74, "D2H
 namespace Storm { namespace Source { namespace SComp {
 
 // Function declarations
-void __fastcall COMPRESS_DestroyEncoderContext(struct D2CompressEncoderStrc * pEncoder);
+void __fastcall CompressDestroyEncoderContext(struct D2CompressEncoderStrc * pEncoder);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_Storm)
-void __fastcall LINKEDLIST_NodeDestructor_Unref_0041c3d0(struct StormLinkStrc * pNode);
-struct D2BitStreamReaderStrc * __fastcall LINKEDLIST_Unlink(struct D2BitStreamReaderStrc * pList, int, uint32_t * pNode);
-int __fastcall Unreferenced_0041d8a0(struct D2BitStreamReader32Strc * pReader);
-uint32_t __fastcall BITBUFFER_PeekBits(struct D2BitStreamReaderStrc * pBitBuf, int, uint32_t nBits, uint32_t nMask);
-void __fastcall LINKEDLIST_Clear(uint8_t * pBitBuffer, int, int32_t nBits);
-struct D2BitStreamWriterStrc * __fastcall LINKEDLIST_InsertAfter(struct D2BitStreamWriterStrc * pList, int, uint8_t * pNode, int32_t pNewNode);
-int32_t __fastcall BITBUFFER_GetRemainingBits(struct D2BitStreamWriterStrc * pBitStream);
-void __fastcall BITSTREAM_WriteBits(struct D2BitStreamWriterStrc * pBitStream, int, int32_t nBitsValue, int32_t nBitCount);
-void __fastcall BITSTREAM_Flush(struct D2BitStreamWriterStrc * pBitStream);
-void __fastcall BITSTREAM_WriteLiteralByte(struct D2CompressEncoderStrc * pHuffState, int, struct D2BitStreamWriterStrc * pBitStream, int32_t nSymbol);
+void __fastcall LinkedListNodeDestructor(struct StormLinkStrc * pNode);
+struct D2BitStreamReaderStrc * __fastcall LinkedListUnlink(struct D2BitStreamReaderStrc * pList, int, uint32_t * pNode);
+int __fastcall BitBufferReadBit(struct D2BitStreamReader32Strc * pReader);
+uint32_t __fastcall BitBufferPeekBits(struct D2BitStreamReaderStrc * pBitBuf, int, uint32_t nBits, uint32_t nMask);
+void __fastcall LinkedListClear(uint8_t * pBitBuffer, int, int32_t nBits);
+struct D2BitStreamWriterStrc * __fastcall LinkedListInsertAfter(struct D2BitStreamWriterStrc * pList, int, uint8_t * pNode, int32_t pNewNode);
+int32_t __fastcall BitBufferGetRemainingBits(struct D2BitStreamWriterStrc * pBitStream);
+void __fastcall BitStreamWriteBits(struct D2BitStreamWriterStrc * pBitStream, int, int32_t nBitsValue, int32_t nBitCount);
+void __fastcall BitStreamFlush(struct D2BitStreamWriterStrc * pBitStream);
+void __fastcall BitStreamWriteLiteralByte(struct D2CompressEncoderStrc * pHuffState, int, struct D2BitStreamWriterStrc * pBitStream, int32_t nSymbol);
 // @blizzard PkwareBufferRead (SCOMP.CPP)
-uint32_t SCOMP_PkwareBufferRead(void * pDst, uint32_t * pnReqSize, struct PKWARE_STREAM * pStream);
+uint32_t PkwareBufferRead(void * pDst, uint32_t * pnReqSize, struct PKWARE_STREAM * pStream);
 // @blizzard PkwareBufferWrite (SCOMP.CPP)
-void SCOMP_PkwareBufferWrite(void * pSrc, uint32_t * pnReqSize, struct PKWARE_STREAM * pStream);
+void PkwareBufferWrite(void * pSrc, uint32_t * pnReqSize, struct PKWARE_STREAM * pStream);
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareCompress (SCOMP.CPP)
-void __fastcall SCOMP_PkwareCompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, int * pnMode, uint32_t dwUnused);
+void __fastcall PkwareCompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, int * pnMode, uint32_t dwUnused);
 // @sourcefile .\SOURCE\SCOMP.CPP
 // @blizzard PkwareDecompress (SCOMP.CPP)
-void __fastcall SCOMP_PkwareDecompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, void * pvUnused);
+void __fastcall PkwareDecompress(void * pOutBuf, uint32_t * pdwOutLength, void * pInBuf, uint32_t nInLen, void * pvUnused);
 // @sourcefile .\SOURCE\SCOMP.CPP
-void * __fastcall SCOMP_ArenaAlloc(struct D2ScompArenaStrc * pArenaState, int32_t nItems, int32_t nItemSize);
+void * __fastcall ArenaAlloc(struct D2ScompArenaStrc * pArenaState, int32_t nItems, int32_t nItemSize);
 // @sourcefile .\SOURCE\SCOMP.CPP
-void __fastcall SCOMP_ArenaFree(struct D2ScompArenaStrc * pArenaState, void * pBlock);
-void __fastcall SCOMP_ZlibCompressWithLevel(uint8_t * pDst, uint32_t * pnDstLen, uint8_t * pSrc, uint32_t nSrcLen, uint32_t * pUserData, int32_t nLevel);
-void __fastcall SCOMP_Bzip2Decompress(uint8_t * pDst, uint32_t * pnDstLen, uint8_t * pSrc, uint32_t nSrcLen, void * pUserData);
+void __fastcall ArenaFree(struct D2ScompArenaStrc * pArenaState, void * pBlock);
+void __fastcall ZlibCompressWithLevel(uint8_t * pDst, uint32_t * pnDstLen, uint8_t * pSrc, uint32_t nSrcLen, uint32_t * pUserData, int32_t nLevel);
+void __fastcall Bzip2Decompress(uint8_t * pDst, uint32_t * pnDstLen, uint8_t * pSrc, uint32_t nSrcLen, void * pUserData);
 // @blizzard AdpcmMonoCompress (SCOMP.CPP)
-void __fastcall SCOMP_AdpcmMonoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample);
+void __fastcall AdpcmMonoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample);
 // @blizzard AdpcmMonoDecompress (SCOMP.CPP)
-void __fastcall SCOMP_AdpcmMonoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t * pSrc, int32_t nSrcLen, void * pUserData);
+void __fastcall AdpcmMonoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t * pSrc, int32_t nSrcLen, void * pUserData);
 // @blizzard AdpcmStereoCompress (SCOMP.CPP)
-void __fastcall SCOMP_AdpcmStereoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample);
+void __fastcall AdpcmStereoCompress(short * pDst, uint32_t * pnDstLen, short * pSrc, uint32_t nSrcLen, uint32_t * pUserData, uint32_t nBitsPerSample);
 // @blizzard AdpcmStereoDecompress (SCOMP.CPP)
-void __fastcall SCOMP_AdpcmStereoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t * pSrc, int32_t nSrcLen, void * pUserData);
+void __fastcall AdpcmStereoDecompress(short * pDst, uint32_t * pnDstLen, uint8_t * pSrc, int32_t nSrcLen, void * pUserData);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SCompCompress". SComp exports exactly two symbols, SCompCompress and SCompDecompress.
 // @wasnamed SCOMP_Compress
-// @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table paSCompCompressCodecTable forward applying each selected codec, ping-pongs between the destination and a scratch buffer from SCOMP_s_AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
+// @basis behaviour-confirmed. (dst, pdstlen, src, srclen, methodmask, level, userdata). Counts the set bits of the method mask, rejects any bit outside the supported set (mask & 0xffffff34), walks the codec dispatch table paSCompCompressCodecTable forward applying each selected codec, ping-pongs between the destination and a scratch buffer from AllocDecompressBuffer, drops any codec that failed to shrink the data, and writes the surviving method mask as the FIRST OUTPUT BYTE - the byte SCompDecompress reads back.
 // @seealso SCompDecompress 0041e720
 BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSrc, uint32_t nSrcLen, uint32_t nMethodMask, uint32_t nLevel, uint32_t dwUserData);
 // @oracle Storm PPC export table, Mac PPC 1.10b Storm: "SCompDecompress". SComp exports exactly two symbols, SCompCompress and SCompDecompress.
@@ -207,47 +207,47 @@ BOOL __stdcall SCompCompress(uint8_t * pDst, uint32_t * pnDstLen, uint32_t * pSr
 // @seealso SCompCompress 0041e570
 BOOL __stdcall SCompDecompress(uint32_t * pDst, uint32_t * pnDstSize, uint32_t * pSrc, uint32_t nSrcSizeIn, void * pvUserData);
 // @sourcefile .\SOURCE\SCOMP.CPP
-BOOL __stdcall SCOMP_CleanupTempBuffer();
-struct StormLinkStrc * __fastcall HUFFMAN_GetDecodedOffset(struct StormLinkStrc * pNode, int, intptr_t pBase);
-intptr_t __fastcall Unreferenced_0041e930(struct StormLinkStrc * pLink);
-intptr_t __fastcall Unreferenced_0041e940(void * pHandle);
-void __fastcall LINKEDLIST_NodeDestructor_Unref_0041e970(struct StormLinkStrc * pNode);
-void __fastcall Unreferenced_0041e9b0(struct StormLinkedListStrc * pList);
-int __fastcall Unreferenced_0041e9d0(int * pValueA, int * pValueB);
-uint32_t __fastcall BITBUFFER_ReadBits(struct D2BitStreamReaderStrc * pBitBuf, int, uint32_t nBits, uint32_t nMask);
-void __stdcall SCOMP_DecompressSimple(uint32_t * pDst, uint32_t * pnDstSize, uint32_t * pSrc, uint32_t nSrcSize);
-intptr_t __fastcall Unreferenced_0041ea40(struct StormLinkStrc * pLink);
-uintptr_t __fastcall Unreferenced_0041ea50(struct StormLinkStrc * pLink);
-struct StormLinkStrc * __fastcall Unreferenced_0041ea60(struct StormLinkStrc * pLink);
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041ea70(struct StormLinkStrc * pNode);
-void __fastcall LINKEDLIST_NodeDestructor_Unref_0041eae0(struct StormLinkStrc * pNode);
-int32_t __fastcall HUFFMAN_GetNextNodeOrDefault(int32_t pThis, int, int32_t nChildOrDefault);
-void __fastcall LINKEDLIST_UnlinkNode(struct StormLinkedListStrc * pThis, int, int * pNode);
-uint32_t * __fastcall Unreferenced_0041ebb0(uint32_t * pData);
-int32_t __fastcall HUFFMAN_DecodeSymbol(struct D2HuffmanContextStrc * pThis, int, struct D2BitStreamReaderStrc * pBitBuf);
-void __fastcall LINKEDLIST_NodeDestructor_Unref_0041ed30(struct StormLinkStrc * pNode);
-struct StormLinkedListStrc * __fastcall Unreferenced_0041ed70(struct StormLinkedListStrc * pList);
-void __fastcall LINKEDLIST_MoveNode(int * * pListHead, int, int * * pNode, int32_t nInsertAtHead, int * * pInsertRef);
-void * __fastcall LINKEDLIST_LinkBefore(void * pNode);
-void __fastcall LINKEDLIST_NodeDestructor(struct StormLinkStrc * pNode);
-struct D2CompressHuffNodeStrc * __fastcall HUFFMAN_AllocateNode(struct D2HuffmanContextStrc * pThis, int, int32_t nInsertMode);
-void __fastcall COMPRESS_InitEncoderContext(struct D2CompressEncoderStrc * pEncoder, int, uint32_t nTableSel);
-void __fastcall COMPRESS_UpdateFrequencies(struct D2CompressEncoderStrc * pEncoder, int, struct D2CompressHuffNodeStrc * pSymbolNode);
-void __fastcall COMPRESS_FlushEncoderState(struct StormLinkedListStrc * pEncoder);
+BOOL __stdcall FreeTempBuffer();
+struct StormLinkStrc * __fastcall HuffmanGetDecodedOffset(struct StormLinkStrc * pNode, int, intptr_t pBase);
+intptr_t __fastcall TSLinkNext(struct StormLinkStrc * pLink);
+intptr_t __fastcall Unknown2(void * pHandle);
+void __fastcall LinkedListNodeDestructor2(struct StormLinkStrc * pNode);
+void __fastcall TSListInitTerminator(struct StormLinkedListStrc * pList);
+int __fastcall Swap(int * pValueA, int * pValueB);
+uint32_t __fastcall BitBufferReadBits(struct D2BitStreamReaderStrc * pBitBuf, int, uint32_t nBits, uint32_t nMask);
+void __stdcall DecompressSimple(uint32_t * pDst, uint32_t * pnDstSize, uint32_t * pSrc, uint32_t nSrcSize);
+intptr_t __fastcall TSLinkNext2(struct StormLinkStrc * pLink);
+uintptr_t __fastcall TSLinkRawNext(struct StormLinkStrc * pLink);
+struct StormLinkStrc * __fastcall TSLinkConstruct(struct StormLinkStrc * pLink);
+void __fastcall LinkedListUnlinkSelf(struct StormLinkStrc * pNode);
+void __fastcall LinkedListNodeDestructor3(struct StormLinkStrc * pNode);
+int32_t __fastcall HuffmanGetNextNodeOrDefault(int32_t pThis, int, int32_t nChildOrDefault);
+void __fastcall LinkedListUnlinkNode(struct StormLinkedListStrc * pThis, int, int * pNode);
+uint32_t * __fastcall TSLinkConstruct2(uint32_t * pData);
+int32_t __fastcall HuffmanDecodeSymbol(struct D2HuffmanContextStrc * pThis, int, struct D2BitStreamReaderStrc * pBitBuf);
+void __fastcall LinkedListNodeDestructor4(struct StormLinkStrc * pNode);
+struct StormLinkedListStrc * __fastcall TSListConstruct(struct StormLinkedListStrc * pList);
+void __fastcall LinkedListMoveNode(int * * pListHead, int, int * * pNode, int32_t nInsertAtHead, int * * pInsertRef);
+void * __fastcall LinkedListLinkBefore(void * pNode);
+void __fastcall LinkedListNodeDestructor5(struct StormLinkStrc * pNode);
+struct D2CompressHuffNodeStrc * __fastcall HuffmanAllocNode(struct D2HuffmanContextStrc * pThis, int, int32_t nInsertMode);
+void __fastcall CompressInitEncoderContext(struct D2CompressEncoderStrc * pEncoder, int, uint32_t nTableSel);
+void __fastcall CompressUpdateFrequencies(struct D2CompressEncoderStrc * pEncoder, int, struct D2CompressHuffNodeStrc * pSymbolNode);
+void __fastcall CompressFlushEncoderState(struct StormLinkedListStrc * pEncoder);
 // Initialise a Huffman encoder/decoder context: zero all linked-list sentinels, set epoch to 1, clear node-count and quick-table epoch
-struct D2CompressEncoderStrc * __fastcall HUFFMAN_InitContext(struct D2CompressEncoderStrc * pEncoder);
-void __fastcall COMPRESS_EncodeSymbol(struct D2CompressEncoderStrc * pEncoder, int, int nSymbol);
-int __fastcall HUFFMAN_DecompressBlock(struct D2HuffmanContextStrc * pDecoderCtx, int, uint8_t * pDst, int32_t nDstMax, struct D2BitStreamReaderStrc * pBitBuf);
-int __fastcall COMPRESS_EncodeBuffer(struct D2CompressEncoderStrc * pHuffCtx, int, struct D2BitStreamWriterStrc * pBitStream, uint8_t * pbSrc, int32_t nSrcLen, uint32_t nTableSel);
-struct D2CompressEncoderStrc * __fastcall HUFFMAN_Constructor(struct D2CompressEncoderStrc * pEncoder);
-struct D2HuffmanContextStrc * __fastcall HUFFMAN_ConstructorWithTable(struct D2HuffmanContextStrc * pHuffCtx);
+struct D2CompressEncoderStrc * __fastcall HuffmanInitContext(struct D2CompressEncoderStrc * pEncoder);
+void __fastcall CompressEncodeSymbol(struct D2CompressEncoderStrc * pEncoder, int, int nSymbol);
+int __fastcall HuffmanDecompressBlock(struct D2HuffmanContextStrc * pDecoderCtx, int, uint8_t * pDst, int32_t nDstMax, struct D2BitStreamReaderStrc * pBitBuf);
+int __fastcall CompressEncodeBuffer(struct D2CompressEncoderStrc * pHuffCtx, int, struct D2BitStreamWriterStrc * pBitStream, uint8_t * pbSrc, int32_t nSrcLen, uint32_t nTableSel);
+struct D2CompressEncoderStrc * __fastcall HuffmanConstructor(struct D2CompressEncoderStrc * pEncoder);
+struct D2HuffmanContextStrc * __fastcall HuffmanConstructorWithTable(struct D2HuffmanContextStrc * pHuffCtx);
 // @blizzard HuffmanCompress (SCOMP.CPP)
-void __fastcall SCOMP_HuffmanCompress(uint8_t * pBitStreamCtx, uint32_t * pnBytesWritten, uint8_t * pbSrc, int32_t nSrcLen, uint8_t * pbTableSel, uint32_t dwFlags);
+void __fastcall HuffmanCompress(uint8_t * pBitStreamCtx, uint32_t * pnBytesWritten, uint8_t * pbSrc, int32_t nSrcLen, uint8_t * pbTableSel, uint32_t dwFlags);
 // @blizzard HuffmanDecompress (SCOMP.CPP)
-void __fastcall SCOMP_HuffmanDecompress(uint8_t * pDst, int * pnDstSize, uint32_t * pBitStreamCtx, uint32_t dwFlags, void * pvParam);
-void __fastcall LINKEDLIST_NodeDestructor_Unref_00420430(struct StormLinkStrc * pNode);
-void StaticInit_CriticalSection_00779214();
-void StaticFini_CriticalSection_00779214();
+void __fastcall HuffmanDecompress(uint8_t * pDst, int * pnDstSize, uint32_t * pBitStreamCtx, uint32_t dwFlags, void * pvParam);
+void __fastcall LinkedListNodeDestructor6(struct StormLinkStrc * pNode);
+void StaticInitSCompCriticalSection();
+void StaticFiniSCompCriticalSection();
 #endif // D2_MODULE_Storm
 // 7 internal functions (defined in .cpp)
 

@@ -15,7 +15,7 @@
       "namespace": "Storm::Source::SSignature"
     },
     {
-      "name": "SHA1_Round1",
+      "name": "SHA1Round1",
       "address": "00425730",
       "lines": [
         {
@@ -25,7 +25,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SHA1_Round1"
+        "SHA1Round1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "name": "SHA1_Round2",
+      "name": "SHA1Round2",
       "address": "00425770",
       "lines": [
         {
@@ -69,7 +69,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SHA1_Round2"
+        "SHA1Round2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -103,7 +103,7 @@
       ]
     },
     {
-      "name": "SHA1_Round3",
+      "name": "SHA1Round3",
       "address": "004257b0",
       "lines": [
         {
@@ -113,7 +113,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SHA1_Round3"
+        "SHA1Round3"
       ],
       "usedTypes": [
         "uint32_t"
@@ -147,7 +147,7 @@
       ]
     },
     {
-      "name": "SHA1_Round4",
+      "name": "SHA1Round4",
       "address": "004257f0",
       "lines": [
         {
@@ -157,7 +157,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SHA1_Round4"
+        "SHA1Round4"
       ],
       "usedTypes": [
         "uint32_t"
@@ -191,7 +191,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00425830",
+      "name": "LoadBigEndian32",
       "address": "00425830",
       "lines": [
         {
@@ -201,7 +201,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "Unreferenced_00425830"
+        "LoadBigEndian32"
       ],
       "usedTypes": [
         "uint32_t",
@@ -220,7 +220,7 @@
       ]
     },
     {
-      "name": "Sha1_Pump",
+      "name": "Sha1Pump",
       "address": "00425850",
       "lines": [
         {
@@ -230,7 +230,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "Sha1_Pump"
+        "Sha1Pump"
       ],
       "usedTypes": [
         "uint32_t"
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "name": "Sha1_Initialize",
+      "name": "Sha1Init",
       "address": "00425d90",
       "lines": [
         {
@@ -259,7 +259,7 @@
       "namespace": "Storm::Source::SSignature",
       "definedIn": "Storm/Source/SSignature.inline.h",
       "calledFunctions": [
-        "Sha1_Initialize"
+        "Sha1Init"
       ],
       "usedTypes": [
         "D2Sha1ContextStrc"
@@ -273,7 +273,7 @@
       ]
     },
     {
-      "name": "Sha1_Append",
+      "name": "Sha1Append",
       "address": "00425dd0",
       "lines": [
         {
@@ -283,8 +283,8 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "Sha1_Append",
-        "Sha1_Pump"
+        "Sha1Append",
+        "Sha1Pump"
       ],
       "usedTypes": [
         "D2Sha1ContextStrc",
@@ -308,7 +308,7 @@
       ]
     },
     {
-      "name": "SSIG_StoreBigEndian64",
+      "name": "StoreBigEndian64",
       "address": "00425e80",
       "lines": [
         {
@@ -318,7 +318,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSIG_StoreBigEndian64"
+        "StoreBigEndian64"
       ],
       "usedTypes": [
         "uint32_t",
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00425ee0",
+      "name": "StoreBigEndian32",
       "address": "00425ee0",
       "lines": [
         {
@@ -351,7 +351,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "Unreferenced_00425ee0"
+        "StoreBigEndian32"
       ],
       "usedTypes": [
         "uint8_t"
@@ -369,7 +369,7 @@
       ]
     },
     {
-      "name": "Sha1_Finalize",
+      "name": "Sha1Finalize",
       "address": "00425f00",
       "lines": [
         {
@@ -379,8 +379,8 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "Sha1_Finalize",
-        "Sha1_Append",
+        "Sha1Finalize",
+        "Sha1Append",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "name": "SSIGNATURE_RsaPowMod",
+      "name": "RsaPowMod",
       "address": "00425fe0",
       "lines": [
         {
@@ -412,7 +412,7 @@
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
         "SBigPowMod",
-        "SSIGNATURE_RsaPowMod"
+        "RsaPowMod"
       ],
       "usedTypes": [
         "BigData *"
@@ -438,7 +438,7 @@
       ]
     },
     {
-      "name": "SSIGNATURE_RsaExportZeroPadded",
+      "name": "RsaExportZeroPadded",
       "address": "00426010",
       "lines": [
         {
@@ -448,7 +448,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSIGNATURE_RsaExportZeroPadded",
+        "RsaExportZeroPadded",
         "SBigToBinaryBuffer",
         "SMemZero"
       ],
@@ -474,7 +474,7 @@
       ]
     },
     {
-      "name": "SSIGNATURE_RsaLoadComponent",
+      "name": "RsaLoadComponent",
       "address": "00426050",
       "lines": [
         {
@@ -485,7 +485,7 @@
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
         "SBigFromBinary",
-        "SSIGNATURE_RsaLoadComponent"
+        "RsaLoadComponent"
       ],
       "usedTypes": [
         "BigData *",
@@ -508,7 +508,7 @@
       ]
     },
     {
-      "name": "CryptRSA_Prepare",
+      "name": "CryptRSAPrepare",
       "address": "00426070",
       "lines": [
         {
@@ -519,7 +519,7 @@
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
         "SBigPowMod",
-        "CryptRSA_Prepare",
+        "CryptRSAPrepare",
         "SBigFromBinary"
       ],
       "usedTypes": [
@@ -551,7 +551,7 @@
       ]
     },
     {
-      "name": "CryptRSA_Process",
+      "name": "CryptRSAProcess",
       "address": "004260a0",
       "lines": [
         {
@@ -562,7 +562,7 @@
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
         "SBigPowMod",
-        "CryptRSA_Process",
+        "CryptRSAProcess",
         "SBigNew",
         "SBigFromBinary",
         "SBigToBinaryBuffer",
@@ -593,7 +593,7 @@
       ]
     },
     {
-      "name": "_unwindfunclet$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z$0",
+      "name": "_unwindfunclet$?CryptRSAProcess@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z$0",
       "address": "006c9fe0",
       "lines": [
         {
@@ -604,7 +604,7 @@
       "namespace": ""
     },
     {
-      "name": "_unwindfunclet$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z$1",
+      "name": "_unwindfunclet$?CryptRSAProcess@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z$1",
       "address": "006c9fe8",
       "lines": [
         {
@@ -615,7 +615,7 @@
       "namespace": ""
     },
     {
-      "name": "_ehhandler$?CryptRSA_Process@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z",
+      "name": "_ehhandler$?CryptRSAProcess@SSignature@Source@Storm@@YIXPAPAUBigData@@HPAEI@Z",
       "address": "006c9ff0",
       "lines": [
         {

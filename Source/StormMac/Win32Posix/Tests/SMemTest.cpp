@@ -270,7 +270,7 @@ void TestCallerHeaps() {
     for (const Live& t : aLive) {
         CHECK(SMemFree(t.pData, szFile, 3, 0));
     }
-    SMEM_FreeEmptyHeaps();
+    FreeEmptyHeaps();
 }
 
 // More heaps over time than the table has slots: a destroyed heap's slot is reused.

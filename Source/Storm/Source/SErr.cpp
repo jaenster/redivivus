@@ -66,7 +66,7 @@ void __fastcall SErrSetBlizzardErrorFunction(pfnBlizzardError pfnFunc) {
 // @oracle-negative It is NOT the export SErrRegisterMessageSource (that is 0041c2f0). Both write gpErrorModuleList, but the oracle's SErrRegisterMessageSource @10015890 takes the critical section and does not call GetModuleHandle, while this one calls GetModuleHandleA and takes no lock. It also appends at the tail where the export pushes at the head.
 // @blizzard AddStormFacility (SERR.CPP)
 // 1.14d mac: 00010d08
-void __stdcall SERR_AddStormFacility(uint16_t wModuleId) {
+void __stdcall AddStormFacility(uint16_t wModuleId) {
     D2SErrMessageSourceStrc** ppTailLink = &gpErrorModuleList;
     D2SErrMessageSourceStrc* pNewNode;
     while (*ppTailLink) {
@@ -87,10 +87,10 @@ void __stdcall SERR_AddStormFacility(uint16_t wModuleId) {
 // @was SSYSTEM_RegisterDefaultModules (pass 6, 2026.08.28) - operation verified, only the module prefix was wrong.
 // @module Internal to SErr.cpp. Not on the Storm 1.10b export table.
 // @blizzard AddStormMessages (SERR.CPP)
-void __stdcall SERR_AddStormMessages() {
-    SERR_AddStormFacility(0x510);
-    SERR_AddStormFacility(0x876);
-    SERR_AddStormFacility(0x878);
+void __stdcall AddStormMessages() {
+    AddStormFacility(0x510);
+    AddStormFacility(0x876);
+    AddStormFacility(0x878);
 }
 
 // LoadStringA(GetModuleHandleA(NULL), nErrorIndex + 0x5100, gszErrorStringBuffer, 256), falling back to a static table entry when the resource is missing. Takes its argument in ESI (custom convention).
@@ -99,7 +99,7 @@ void __stdcall SERR_AddStormMessages() {
 // @oracle-negative It is NOT SErrGetErrorStr. That export takes 3 arguments and calls FormatMessage; this takes 1 and calls LoadStringA. The real SErrGetErrorStr is 0041c430. On the PPC the oracle inlines this LoadString step directly into SErrDisplayError, so there is no oracle counterpart to name it from.
 // @blizzard GetString (SERR.CPP)
 // 1.14d mac: 0001083c
-static LPSTR * SERR_GetString(int32_t nErrorIndex) {
+static LPSTR * GetString(int32_t nErrorIndex) {
     // Static local variables (originally global data)
     static char * gaSErrMessageStrings[12] = {
     (char*)"ERROR #%u (0x%08x)",
@@ -114,8 +114,8 @@ static LPSTR * SERR_GetString(int32_t nErrorIndex) {
     (char*)"Press OK to terminate the application.",
     (char*)"Do you wish to terminate the application\?",
     (char*)"File:\011%s\012"
-}; D2_STATIC_GUARD(gaSErrMessageStrings, "Storm::Source::SErr::SERR_GetString::gaSErrMessageStrings");
-    static char gszErrorStringBuffer[256] = {}; D2_STATIC_GUARD(gszErrorStringBuffer, "Storm::Source::SErr::SERR_GetString::gszErrorStringBuffer");
+}; D2_STATIC_GUARD(gaSErrMessageStrings, "Storm::Source::SErr::GetString::gaSErrMessageStrings");
+    static char gszErrorStringBuffer[256] = {}; D2_STATIC_GUARD(gszErrorStringBuffer, "Storm::Source::SErr::GetString::gszErrorStringBuffer");
 
     int nLen = 0x100;
     char* szErrorString = gszErrorStringBuffer;
@@ -136,7 +136,7 @@ static LPSTR * SERR_GetString(int32_t nErrorIndex) {
 // @module-basis All 7 callers are SErr functions: SErrDisplayError, SErrGetErrorStr, SErrPrepareAppFatal, SErrRegisterMessageSource, SErrRegisterHandler, SErrUnregisterHandler, SErrDisplayAppFatal. Nothing outside the module touches it.
 // @blizzard InternalEnterCriticalSection (SERR.CPP)
 // 1.14d mac: 0000ff5d
-void __stdcall SERR_InternalEnterCriticalSection() {
+void __stdcall InternalEnterCriticalSection() {
     LONG nRefCount = InterlockedIncrement((LONG*)&gnSErrCriticalSectionInitGuard);
     if (!nRefCount) {
       /* LPCRITICAL_SECTION lpCriticalSection for InitializeCriticalSection */ InitializeCriticalSection(&lpCriticalSection_007790cc);
@@ -151,7 +151,7 @@ void __stdcall SERR_InternalEnterCriticalSection() {
 // @was SSYSTEM_LeaveErrorCriticalSection (pass 6, 2026.08.28) - operation verified, only the module prefix was wrong.
 // @module Internal to SErr.cpp. Same 7 callers as SERR_EnterCriticalSection 0041c1a0.
 // @blizzard InternalLeaveCriticalSection (SERR.CPP)
-void __stdcall SERR_InternalLeaveCriticalSection() {
+void __stdcall InternalLeaveCriticalSection() {
     /* LPCRITICAL_SECTION lpCriticalSection for LeaveCriticalSection */ LeaveCriticalSection(&lpCriticalSection_007790cc);
 }
 
@@ -159,7 +159,7 @@ void __stdcall SERR_InternalLeaveCriticalSection() {
 // @was SSYSTEM_DemangleSymbolName (pass 6, 2026.08.28) - the module prefix was wrong and is corrected; SErr.cpp membership is established (its only caller is SErrDisplayError).
 // @caution The tail "DemangleSymbolName" is NOT verified. It was carried over unchanged rather than guessed at. Only the callee set was checked this pass, not the body. There is no oracle counterpart: MWCC inlined whatever this is into SErrDisplayError on the PPC, so the oracle offers no name for it. If a later pass reads the body, correct or confirm the tail here.
 // @blizzard UndecorateObjectName (SERR.CPP)
-static BOOL __stdcall SERR_UndecorateObjectName(LPSTR szSource, LPSTR szDest, DWORD nDestChars) {
+static BOOL __stdcall UndecorateObjectName(LPSTR szSource, LPSTR szDest, DWORD nDestChars) {
     uint32_t pcMarker = SSTR::SStrLen(szSource);
     if (!(pcMarker >= 6 && *szSource == '.' && szSource[3] == 'U')) {
       return 0;
@@ -197,11 +197,11 @@ static BOOL __stdcall SERR_UndecorateObjectName(LPSTR szSource, LPSTR szDest, DW
 // @oracle Storm 1.10b PPC export SErrPrepareAppFatal, code vector 10015af0 (TVector 100cbe9c).
 // @oracle-basis Callee set {EnterCriticalSection, GetCurrentThreadId, LeaveCriticalSection} is exactly the oracle's and is unique among all 19 SErr exports and all 82 functions of this namespace - the only other GetCurrentThreadId user, SErrDisplayAppFatal 0041d160, additionally calls memset/vsprintf/DisplayError/ExitProcess. Arity 2 = 2 (PPC prologue saves r3 and r4 only).
 void __stdcall SErrPrepareAppFatal(char * pszContext, int32_t nTraceFlags) {
-    SERR_InternalEnterCriticalSection();
+    InternalEnterCriticalSection();
     gpSSystemThreadContextCallback.pszContext = pszContext;
     gpSSystemThreadContextCallback.nTraceFlags = nTraceFlags;
     gpSSystemThreadContextCallback.dwThreadId = GetCurrentThreadId();
-    SERR_InternalLeaveCriticalSection();
+    InternalLeaveCriticalSection();
 }
 
 // Heap-allocates a 12-byte node {wModuleId, hModule, pNext} and pushes it on gpErrorModuleList, the list SErrGetErrorStr 0041c430 searches to pick FormatMessage's lpSource. Returns 1.
@@ -211,7 +211,7 @@ void __stdcall SErrPrepareAppFatal(char * pszContext, int32_t nTraceFlags) {
 // @corroboration Its one caller is D2Client CLIENT_LoadLNG - D2 registering the loaded .LNG string table as an error message source. That is the API's documented purpose and it is a caller from outside Storm, as an export should have.
 // @oracle-note The rival SSYSTEM_RegisterErrorModule 0041c0f0 writes the same gpErrorModuleList but calls GetModuleHandleA and takes no critical section, so it is the internal self-registration helper, not the export. Left under its descriptive name.
 int __stdcall SErrRegisterMessageSource(uint16_t wModuleId, HMODULE dwModuleBase, uint32_t dwParam2) {
-    SERR_InternalEnterCriticalSection();
+    InternalEnterCriticalSection();
     SIZE_T dwBytes = sizeof(D2SErrMessageSourceStrc);
     DWORD dwFlags = 4;
     D2SErrMessageSourceStrc* pNewModule = (D2SErrMessageSourceStrc*)HeapAlloc(GetProcessHeap(), dwFlags, dwBytes);
@@ -219,7 +219,7 @@ int __stdcall SErrRegisterMessageSource(uint16_t wModuleId, HMODULE dwModuleBase
     pNewModule->hModule = dwModuleBase;
     pNewModule->pNext = gpErrorModuleList;
     gpErrorModuleList = pNewModule;
-    SERR_InternalLeaveCriticalSection();
+    InternalLeaveCriticalSection();
     return 1;
 }
 
@@ -232,7 +232,7 @@ void __stdcall SErrSetLastError(DWORD dwErrCode) {
     SetLastError(dwErrCode);
 }
 
-uintptr_t __thiscall SSYSTEM_ListOffsetToPointer(StormLinkStrc * pNode, intptr_t pBase) {
+uintptr_t __thiscall SSystemListOffsetToPointer(StormLinkStrc * pNode, intptr_t pBase) {
     uintptr_t nOffset = pNode->pNext;
     if ((intptr_t)nOffset < 0) {
       return ~nOffset;
@@ -244,7 +244,7 @@ uintptr_t __thiscall SSYSTEM_ListOffsetToPointer(StormLinkStrc * pNode, intptr_t
     return nOffset + pBase;
 }
 
-void __fastcall Unreferenced_0041c410(StormLinkedListStrc * pList) {
+void __fastcall TSListInitTerminator(StormLinkedListStrc * pList) {
     StormLinkStrc* pSVar1 = &pList->head;
     pSVar1->pPrevLink = pSVar1;
     pList->head.pNext = ~(uintptr_t)pSVar1;
@@ -262,10 +262,10 @@ uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBuffe
     D2_CHECK(szText);
     D2_CHECK(nBufferSize);
     D2_CHECKS_END(SErrSetLastError(0x57), 0);
-    SERR_InternalEnterCriticalSection();
+    InternalEnterCriticalSection();
     if (!gbFormatErrorModulesInitialized) {
       gbFormatErrorModulesInitialized = 1;
-      SERR_AddStormMessages();
+      AddStormMessages();
     }
 
     uint16_t wFacility = (uint16_t)((dwMessageId >> 0x10) & 0xfff);
@@ -280,12 +280,12 @@ uint32_t __stdcall SErrGetErrorStr(DWORD dwMessageId, LPSTR szText, DWORD nBuffe
       }
     }
 
-    SERR_InternalLeaveCriticalSection();
+    InternalLeaveCriticalSection();
     *szText = '\0';
     return FormatMessageA(hModule ? 0x800 : 0x1000, (LPCVOID)hModule, dwMessageId, 0x400, szText, nBufferSize, nullptr) != 0;
 }
 
-int32_t __thiscall SSYSTEM_ListGetPointer(int32_t pList, int32_t pNode) {
+int32_t __thiscall SSystemListGetPointer(int32_t pList, int32_t pNode) {
     if (pNode) {
       return pNode;
     }
@@ -294,7 +294,7 @@ int32_t __thiscall SSYSTEM_ListGetPointer(int32_t pList, int32_t pNode) {
     return pNode;
 }
 
-void __thiscall SSYSTEM_ListUnlinkAndInsert(int * * pList, int * * pNode, int32_t nInsertMode, int * * ppTarget) {
+void __thiscall SSystemListUnlinkAndInsert(int * * pList, int * * pNode, int32_t nInsertMode, int * * ppTarget) {
     StormLinkStrc* pEffectiveNode = (StormLinkStrc*)pNode;
     if (!pNode) {
       pEffectiveNode = (StormLinkStrc*)(pList + 1);
@@ -334,7 +334,7 @@ void __thiscall SSYSTEM_ListUnlinkAndInsert(int * * pList, int * * pNode, int32_
     }
 }
 
-uintptr_t __thiscall SSYSTEM_ListGetNext(StormLinkedListStrc * pList, StormLinkStrc * pNode) {
+uintptr_t __thiscall SSystemListGetNext(StormLinkedListStrc * pList, StormLinkStrc * pNode) {
     if (!pNode) {
       pNode = &pList->head;
     }
@@ -342,7 +342,7 @@ uintptr_t __thiscall SSYSTEM_ListGetNext(StormLinkedListStrc * pList, StormLinkS
     return pNode->pNext <= 0 ? 0 : pNode->pNext;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c650(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -356,7 +356,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c650(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-void __thiscall SSYSTEM_ListUnlink(StormLinkedListStrc * pThis, StormLinkStrc * pNode) {
+void __thiscall SSystemListUnlink(StormLinkedListStrc * pThis, StormLinkStrc * pNode) {
     StormLinkStrc** pPrevLink;
     if (!pNode) {
       pNode = &pThis->head;
@@ -374,7 +374,7 @@ void __thiscall SSYSTEM_ListUnlink(StormLinkedListStrc * pThis, StormLinkStrc * 
     pNode->pNext = 0;
 }
 
-StormLinkedListStrc * __fastcall Unreferenced_0041c6e0(StormLinkedListStrc * pList) {
+StormLinkedListStrc * __fastcall TSListConstruct(StormLinkedListStrc * pList) {
     TSLink_Construct(&pList->head);
     pList->head.pPrevLink = &pList->head;
     pList->nLinkOffset = 0;
@@ -382,7 +382,7 @@ StormLinkedListStrc * __fastcall Unreferenced_0041c6e0(StormLinkedListStrc * pLi
     return pList;
 }
 
-intptr_t __thiscall SSYSTEM_ListGetData(StormLinkedListStrc * pList, StormLinkStrc * pNode) {
+intptr_t __thiscall SSystemListGetData(StormLinkedListStrc * pList, StormLinkStrc * pNode) {
     if (pNode) {
       return pNode->pNext;
     }
@@ -395,7 +395,7 @@ StormLinkStrc * __fastcall TSLink_Construct_0041c720(StormLinkStrc * pLink) {
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c730(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf2(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -438,7 +438,7 @@ namespace Storm::Source::SErr {
 
 // TSList<HANDLER>::~TSList: UnlinkAll, then unlinks the list's terminator link.
 // Named per redivivus issue #35; T from the UnlinkAll it calls (SErr's .?AUHANDLER@@ list).
-void __fastcall TSList_HANDLER_Destructor(StormLinkedListStrc * pList) {
+void __fastcall TSListHandlerDestructor(StormLinkedListStrc * pList) {
     StormLinkStrc** pPrevLink;
     ((TSList<::HANDLER, TSGetLink<::HANDLER>>*)pList)->UnlinkAll();
     StormLinkStrc* pSVar1 = &pList->head;
@@ -454,13 +454,13 @@ void __fastcall TSList_HANDLER_Destructor(StormLinkedListStrc * pList) {
     pSVar1->pNext = 0;
 }
 
-StormLinkStrc * __fastcall Unreferenced_0041c7f0(StormLinkStrc * pLink) {
+StormLinkStrc * __fastcall TSLinkConstruct2(StormLinkStrc * pLink) {
     pLink->pPrevLink = 0;
     pLink->pNext = 0;
     return pLink;
 }
 
-void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c800(StormLinkStrc * pNode) {
+void __fastcall LinkedListUnlinkSelf3(StormLinkStrc * pNode) {
     StormLinkStrc** piVar3;
     StormLinkStrc* pSVar1 = pNode->pPrevLink;
     if (!pSVar1) {
@@ -474,7 +474,7 @@ void __fastcall LINKEDLIST_UnlinkSelf_Unref_0041c800(StormLinkStrc * pNode) {
     pNode->pNext = 0;
 }
 
-int * * __thiscall SSYSTEM_ListAllocNode(int * * pList, int32_t nInsertMode, int32_t nDataSize, uint32_t nAllocFlags) {
+int * * __thiscall SSystemListAllocNode(int * * pList, int32_t nInsertMode, int32_t nDataSize, uint32_t nAllocFlags) {
     int** pNodeNew = (int**)SMem::SMemAlloc(nDataSize + (uint32_t)sizeof(::HANDLER), gszSSystemListAllocTag, -2, nAllocFlags | 8);
     int** pNode;
     if (pNodeNew) {
@@ -485,13 +485,13 @@ int * * __thiscall SSYSTEM_ListAllocNode(int * * pList, int32_t nInsertMode, int
       pNode = 0;
     }
     if (nInsertMode) {
-      SSYSTEM_ListUnlinkAndInsert(pList, pNode, nInsertMode, nullptr);
+      SSystemListUnlinkAndInsert(pList, pNode, nInsertMode, nullptr);
     }
 
     return pNode;
 }
 
-int * __thiscall SSYSTEM_ListFreeNode(StormLinkStrc * pNode, uint8_t bFreeMemory) {
+int * __thiscall SSystemListFreeNode(StormLinkStrc * pNode, uint8_t bFreeMemory) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pNext = pNode->pPrevLink;
     if (pNext) {
@@ -517,7 +517,7 @@ void __stdcall SErrRegisterHandler(pfnSErrDisplayCallback pfnCallback) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc** pPrevSlot;
     StormLinkStrc* pNewCallback;
-    SERR_InternalEnterCriticalSection();
+    InternalEnterCriticalSection();
     StormLinkStrc* pNode = (StormLinkStrc*)SMem::SMemAlloc(sizeof(::HANDLER), gszSSystemListAllocTag, -2, 0x8000008);
     if (pNode) {
       pNode->pPrevLink = 0;
@@ -555,12 +555,12 @@ void __stdcall SErrRegisterHandler(pfnSErrDisplayCallback pfnCallback) {
     *pPrevSlot = pNode;
     gnStormErrorCallbackCount.head.pNext = (intptr_t)pNewCallback;
     *(pfnSErrDisplayCallback*)(pNewCallback + 1) = (pfnSErrDisplayCallback)pfnCallback;
-    SERR_InternalLeaveCriticalSection();
+    InternalLeaveCriticalSection();
 }
 
 // TSList<HANDLER>::Clear: unlinks and SMemFrees every node.
 // Named per redivivus issue #35; T from the delete tag .?AUHANDLER@@ (00708434).
-void __fastcall TSList_HANDLER_Clear(StormLinkedListStrc * pList) {
+void __fastcall TSListHandlerClear(StormLinkedListStrc * pList) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pNext;
     while (true) {
@@ -583,7 +583,7 @@ void __fastcall TSList_HANDLER_Clear(StormLinkedListStrc * pList) {
     }
 }
 
-::HANDLER * __thiscall SSYSTEM_ListRemoveAndFree(StormLinkedListStrc * pList, StormLinkStrc * pNode) {
+::HANDLER * __thiscall SSystemListRemoveAndFree(StormLinkedListStrc * pList, StormLinkStrc * pNode) {
     StormLinkStrc** pPrevLink;
     StormLinkStrc* pLink = pNode ? pNode : &pList->head;
 
@@ -605,7 +605,7 @@ void __fastcall TSList_HANDLER_Clear(StormLinkedListStrc * pList) {
 // @oracle Storm 1.10b PPC export SErrDestroy, code vector 10016a10: 0 args, callees {SMemFree, GetProcessHeap, HeapFree, DeleteCriticalSection}.
 // Nothing in 1.14d calls it.
 BOOL __stdcall SErrDestroy() {
-    TSList_HANDLER_Clear(&gnStormErrorCallbackCount);
+    TSListHandlerClear(&gnStormErrorCallbackCount);
     gbFormatErrorModulesInitialized = 0;
     while (gpErrorModuleList) {
       D2SErrMessageSourceStrc* pNext = gpErrorModuleList->pNext;
@@ -635,7 +635,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
     }
 
     gbSSystemErrorDialogActive = 1;
-    SERR_InternalEnterCriticalSection();
+    InternalEnterCriticalSection();
     char szModuleFile[MAX_PATH];
     char szModuleName[MAX_PATH];
     szModuleFile[0] = '\0';
@@ -660,12 +660,12 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
     szErrorText[0] = '\0';
     SErrGetErrorStr(nErrorCode, szErrorText, sizeof(szErrorText));
     if (!szErrorText[0]) {
-      wsprintfA(szErrorText, (LPCSTR)SERR_GetString(0), (uint16_t)nErrorCode, nErrorCode);
+      wsprintfA(szErrorText, (LPCSTR)GetString(0), (uint16_t)nErrorCode, nErrorCode);
     }
 
     char* szObjectName = pStackTrace;
     char szDemangled[256];
-    if (szObjectName && *szObjectName && (nTraceFlags == -2 || nTraceFlags == -3) && SERR_UndecorateObjectName(szObjectName, szDemangled, sizeof(szDemangled))) {
+    if (szObjectName && *szObjectName && (nTraceFlags == -2 || nTraceFlags == -3) && UndecorateObjectName(szObjectName, szDemangled, sizeof(szDemangled))) {
       szObjectName = szDemangled;
     }
 
@@ -684,26 +684,26 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
     pWrite += SSTR::SStrLen(pWrite);
     SSTR::SStrCopy(pWrite, szErrorText, 0x7fffffff);
     OutputDebugStringA(szFullMessage);
-    wsprintfA(szFullMessage, (LPCSTR)SERR_GetString(1), szErrorText);
+    wsprintfA(szFullMessage, (LPCSTR)GetString(1), szErrorText);
     pWrite = szFullMessage + SSTR::SStrLen(szFullMessage);
-    wsprintfA(pWrite, (LPCSTR)SERR_GetString(2), szModuleFile);
+    wsprintfA(pWrite, (LPCSTR)GetString(2), szModuleFile);
     pWrite += SSTR::SStrLen(pWrite);
     if (szObjectName && *szObjectName) {
       switch (nTraceFlags) {
         case -1:
-          wsprintfA(pWrite, (LPCSTR)SERR_GetString(4), szObjectName);
+          wsprintfA(pWrite, (LPCSTR)GetString(4), szObjectName);
           break;
         case -2:
-          wsprintfA(pWrite, (LPCSTR)SERR_GetString(5), szObjectName);
+          wsprintfA(pWrite, (LPCSTR)GetString(5), szObjectName);
           break;
         case -3:
-          wsprintfA(pWrite, (LPCSTR)SERR_GetString(6), szObjectName);
+          wsprintfA(pWrite, (LPCSTR)GetString(6), szObjectName);
           break;
         case -4:
-          wsprintfA(pWrite, (LPCSTR)SERR_GetString(11), szObjectName);
+          wsprintfA(pWrite, (LPCSTR)GetString(11), szObjectName);
           break;
         default:
-          wsprintfA(pWrite, (LPCSTR)SERR_GetString(3), szObjectName, nTraceFlags);
+          wsprintfA(pWrite, (LPCSTR)GetString(3), szObjectName, nTraceFlags);
           break;
       }
 
@@ -711,16 +711,16 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
     }
 
     if (nErrorCode == 0x85100000) {
-      wsprintfA(pWrite, (LPCSTR)SERR_GetString(7), pCustomMsg ? pCustomMsg : "");
+      wsprintfA(pWrite, (LPCSTR)GetString(7), pCustomMsg ? pCustomMsg : "");
     } else {
-      wsprintfA(pWrite, (LPCSTR)SERR_GetString(8), pCustomMsg ? pCustomMsg : "");
+      wsprintfA(pWrite, (LPCSTR)GetString(8), pCustomMsg ? pCustomMsg : "");
     }
 
     pWrite += SSTR::SStrLen(pWrite);
     if (nMessageFlags) {
-      SSTR::SStrCopy(pWrite, (char*)SERR_GetString(10), 0x7fffffff);
+      SSTR::SStrCopy(pWrite, (char*)GetString(10), 0x7fffffff);
     } else {
-      SSTR::SStrCopy(pWrite, (char*)SERR_GetString(9), 0x7fffffff);
+      SSTR::SStrCopy(pWrite, (char*)GetString(9), 0x7fffffff);
     }
 
     if (pfnBlizzardErrorCallback) {
@@ -735,7 +735,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
     for (;;) {
       if ((intptr_t)pHandler <= 0) {
         if (!pfnBlizzardErrorCallback) {
-          HWND hWnd = WindowHandle::WND_GetActiveWindow();
+          HWND hWnd = WindowHandle::WndGetActiveWindow();
           if (!IsWindow(hWnd) || !IsWindowVisible(hWnd)) {
             hWnd = nullptr;
           }
@@ -753,7 +753,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
       pHandler = pHandler->pNext;
     }
 
-    SERR_InternalLeaveCriticalSection();
+    InternalLeaveCriticalSection();
     if (nMessageFlags && nResult == IDNO) {
       gbSSystemErrorDialogActive = 0;
       return 1;
@@ -763,7 +763,7 @@ int __stdcall SErrDisplayError(uint32_t nErrorCode, char * pStackTrace, int32_t 
       SSystem::__break();
     }
 
-    SSystem::SSYSTEM_SetShutdownFlag(1);
+    SSystem::SetShutdownFlag(1);
     {
       DWORD dwExitCode;
       if (!(GetVersion() & 0x80000000) || !GetExitCodeProcess(GetCurrentProcess(), &dwExitCode) || dwExitCode == STILL_ACTIVE) {
@@ -826,19 +826,19 @@ static inline void* STORMLIST_Head(const StormLinkedListStrc* pList) {
 // Under the error critical section, walks gpStormErrorCallbackListHead and removes every node whose handler slot (+8) equals the argument.
 // @was SSYSTEM_UnregisterErrorCallback (pass 6, 2026.08.28)
 // @oracle Storm 1.10b PPC export SErrUnregisterHandler, code vector 10015330 (TVector 100cbee4).
-// @oracle-basis Callee set {EnterCriticalSection, <free>, LeaveCriticalSection} with arity 1, operating on the same list SErrRegisterHandler 0041c900 builds. The oracle calls SMemFree directly; MSVC factored the unlink+free into SSYSTEM_ListRemoveAndFree 0041ca10, which calls SMemFree - the same operation one level down. SSYSTEM_ListRemoveAndFree has this function as its only caller.
+// @oracle-basis Callee set {EnterCriticalSection, <free>, LeaveCriticalSection} with arity 1, operating on the same list SErrRegisterHandler 0041c900 builds. The oracle calls SMemFree directly; MSVC factored the unlink+free into SSystemListRemoveAndFree 0041ca10, which calls SMemFree - the same operation one level down. SSystemListRemoveAndFree has this function as its only caller.
 void __stdcall SErrUnregisterHandler(pfnSErrDisplayCallback nCallbackId) {
-    SERR_InternalEnterCriticalSection();
+    InternalEnterCriticalSection();
     // ITERATELIST: the macro's second loop variable iterate_delete marks the node to delete before the step.
     for (::HANDLER *piEntry = (::HANDLER*)STORMLIST_Head(&gnStormErrorCallbackCount), *iterate_delete = nullptr;
          (intptr_t)piEntry > 0;
-         iterate_delete ? (piEntry = SSYSTEM_ListRemoveAndFree(&gnStormErrorCallbackCount, &piEntry->m_link), iterate_delete = nullptr, piEntry) : piEntry = (::HANDLER*)piEntry->m_link.pNext) {
+         iterate_delete ? (piEntry = SSystemListRemoveAndFree(&gnStormErrorCallbackCount, &piEntry->m_link), iterate_delete = nullptr, piEntry) : piEntry = (::HANDLER*)piEntry->m_link.pNext) {
       if (piEntry->pfnHandler == nCallbackId) {
         iterate_delete = piEntry;
       }
     }
 
-    SERR_InternalLeaveCriticalSection();
+    InternalLeaveCriticalSection();
 }
 
 // @was SSYSTEM_FatalAssert (pass 6, 2026.08.28)
@@ -850,14 +850,14 @@ void __stdcall SErrDisplayAppFatal(char * szText, ...) {
     char szFormatted[1024];
     uint32_t* pContextCallback = nullptr;
     uint32_t nContextParam = 0;
-    SERR_InternalEnterCriticalSection();
+    InternalEnterCriticalSection();
     if (gpSSystemThreadContextCallback.dwThreadId == GetCurrentThreadId()) {
       pContextCallback = (uint32_t*)gpSSystemThreadContextCallback.pszContext;
       nContextParam = gpSSystemThreadContextCallback.nTraceFlags;
       SMem::SMemZero(&gpSSystemThreadContextCallback, sizeof(gpSSystemThreadContextCallback));
     }
 
-    SERR_InternalLeaveCriticalSection();
+    InternalLeaveCriticalSection();
     vsprintf(szFormatted, szText, __va);
     SErrDisplayError(0x85100084, (char*)pContextCallback, nContextParam, szFormatted, 0, 1);
     /* UINT uExitCode for ExitProcess */ ExitProcess(1);
@@ -871,13 +871,13 @@ void __stdcall SErrReportResourceLeak(char * szMessage) {
     SErrReportNamedResourceLeak(szMessage, nullptr);
 }
 
-void StaticInit_gStormErrorCallbackList() {
+void StaticInitGStormErrorCallbackList() {
     gnStormErrorCallbackCount.head.pNext = ~(uintptr_t)&gnStormErrorCallbackCount.head;
-    atexit(StaticFini_gStormErrorCallbackList);
+    atexit(StaticFiniGStormErrorCallbackList);
 }
 
 // Runs at exit: removes every element from the Storm error callback list, then unlinks the list head itself.
-void StaticFini_gStormErrorCallbackList() {
+void StaticFiniGStormErrorCallbackList() {
     StormLinkStrc** pBackLink;
     ((TSList<::HANDLER, TSGetLink<::HANDLER>>*)&gnStormErrorCallbackCount)->UnlinkAll();
     if (!gnStormErrorCallbackCount.head.pPrevLink) {

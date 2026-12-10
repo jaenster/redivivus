@@ -1002,7 +1002,7 @@
       "calledFunctions": [
         "LINKEDLIST_DetachNode",
         "TSLink_TMESSAGESOURCE_Unlink",
-        "MISC_OperatorDeleteShim"
+        "OperatorDeleteShim"
       ],
       "usedTypes": [
         "FILE",
@@ -1405,7 +1405,7 @@
         "D2FILE_VerifySignatureWinTrust",
         "MISC_OperatorNewShim",
         "memset",
-        "MISC_OperatorDeleteShim",
+        "OperatorDeleteShim",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -1436,7 +1436,7 @@
       "calledFunctions": [
         "D2FILE_GetSignerOrganization",
         "MISC_OperatorNewShim",
-        "MISC_OperatorDeleteShim",
+        "OperatorDeleteShim",
         "D2FILE_CleanupCryptHandles"
       ],
       "usedTypes": [

@@ -48,8 +48,8 @@ int SMsgBreakHandlerChain(void*);
 }
 
 namespace Storm { namespace Source { namespace SSignature {
-void Sha1_Append(D2Sha1ContextStrc*, uint8_t*, uint32_t);
-void Sha1_Finalize(D2Sha1ContextStrc*, uint8_t*);
+void Sha1Append(D2Sha1ContextStrc*, uint8_t*, uint32_t);
+void Sha1Finalize(D2Sha1ContextStrc*, uint8_t*);
 }}}
 
 namespace Storm { namespace Source {
@@ -63,7 +63,7 @@ void SBigPowMod(BigData*, BigData*, BigData*, BigData*);
 void SBigFromBinary(BigData*, const void*, uint32_t);
 void SBigFromUnsigned(BigData*, uint32_t);
 void SBigToBinaryBuffer(BigData*, void*, uint32_t, uint32_t*);
-int32_t SBIG_CompareBigBuffers_ForSha1(BigData*, BigData*);
+int32_t CompareBigBuffersForSha1(BigData*, BigData*);
 void SBigAdd(BigData*, BigData*, BigData*);
 void SBigDel(BigData*);
 void SBigMul(BigData*, BigData*, BigData*);
@@ -83,7 +83,7 @@ namespace Storm { namespace Source { namespace SLog {
 int SLogCreate(char const*, uint32_t, int*);
 void SLogFlushAll();
 uint32_t SLogSetIndent(uint32_t, int);
-void SLogInitialize();
+void SLogInit();
 void SLogClose(uint32_t);
 void SLogWrite(uint32_t, const char*, ...);
 }}}
@@ -114,8 +114,8 @@ uint32_t SStrPrintf(char*, uint32_t, const char*, ...);
 uint32_t SStrVPrintf(char*, uint32_t, const char*, char*);
 void SStrTokenize(char**, char*, uint32_t, const char*, uint32_t*);
 int SUniConvertUTF16to8(uint8_t*, int, uint16_t*, int, int*, int*);
-int UTF8_ToUTF16(uint16_t*, int, uint8_t*, int, int*, int*);
-int TRANSTBL_Latin1ToUnicode(uint16_t*, uint8_t*, int);
+int Utf8ToUTF16(uint16_t*, int, uint8_t*, int, int*, int*);
+int TransTblLatin1ToUnicode(uint16_t*, uint8_t*, int);
 char* SStrChr(const char*, char);
 int SStrCmp(const char*, const char*, uint32_t);
 char* SStrDup(const char*);
@@ -155,7 +155,7 @@ void SFileSetDataChunkSize(uint32_t);
 int32_t SFileEnableDirectAccess(int);
 int SFileAuthenticateArchive(D2ArchiveStrc*, uint32_t*);
 void SFileEnableSeekOptimization(int);
-void SFILE_CancelAsyncRequestNoReturn(void*);
+void CancelAsyncRequestNoReturn(void*);
 // The Mac units hold an archive as an opaque handle and the priority as the plain number it is
 // (Storm.h declares the priority a pointer, which the shared callers cast around).
 inline int SFileOpenArchive(const char* szArchiveName, int nPriority, uint32_t dwFlags, void** phArchive) {

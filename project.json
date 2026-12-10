@@ -784,7 +784,7 @@
         {
           "module": "Storm",
           "via": "import",
-          "evidence": "1.14-only crash reporter; it frees through Storm's MISC_OperatorDeleteShim (00401090)"
+          "evidence": "1.14-only crash reporter; it frees through Storm's OperatorDeleteShim (00401090)"
         }
       ],
       "exceptions": [],

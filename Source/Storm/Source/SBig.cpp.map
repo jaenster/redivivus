@@ -37,7 +37,7 @@
       "namespace": "Storm::Source::SBig"
     },
     {
-      "name": "SBIG_Accumulator_AddWithCarry",
+      "name": "AccumulatorAddWithCarry",
       "address": "00420eb0",
       "lines": [
         {
@@ -47,7 +47,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_Accumulator_AddWithCarry",
+        "AccumulatorAddWithCarry",
         "_allmul"
       ],
       "usedTypes": [
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "name": "SBIG_Accumulator_MulAndAdd",
+      "name": "AccumulatorMulAndAdd",
       "address": "00420f30",
       "lines": [
         {
@@ -98,7 +98,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_Accumulator_MulAndAdd",
+        "AccumulatorMulAndAdd",
         "_allmul"
       ],
       "usedTypes": [
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "SBIG_Accumulator_ComputeOffset",
+      "name": "AccumulatorCalcOffset",
       "address": "00420f60",
       "lines": [
         {
@@ -128,7 +128,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_Accumulator_ComputeOffset",
+        "AccumulatorCalcOffset",
         "_allmul"
       ],
       "usedTypes": [
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "BigBuffer_DecodeDataBytes",
+      "name": "BigBufferDecodeDataBytes",
       "address": "00420f80",
       "lines": [
         {
@@ -158,7 +158,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_DecodeDataBytes"
+        "BigBufferDecodeDataBytes"
       ],
       "usedTypes": [
         "uint32_t",
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_Ui_Subscript",
+      "name": "TSBaseArrayUiSubscript",
       "address": "00420fd0",
       "lines": [
         {
@@ -195,7 +195,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_Ui_Subscript"
+        "TSBaseArrayUiSubscript"
       ],
       "usedTypes": [
         "TSGrowableArray_Ui",
@@ -215,7 +215,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_Ui_Top",
+      "name": "TSBaseArrayUiTop",
       "address": "00420fe0",
       "lines": [
         {
@@ -225,7 +225,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_Ui_Top"
+        "TSBaseArrayUiTop"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -240,7 +240,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_Uc_Subscript",
+      "name": "TSBaseArrayUcSubscript",
       "address": "00421000",
       "lines": [
         {
@@ -250,7 +250,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_Uc_Subscript"
+        "TSBaseArrayUcSubscript"
       ],
       "usedTypes": [
         "TSGrowableArray_Uc",
@@ -270,7 +270,7 @@
       ]
     },
     {
-      "name": "SBIG_BigBuffer_GetDataPtr",
+      "name": "BigBufferGetDataPtr",
       "address": "00421010",
       "lines": [
         {
@@ -280,7 +280,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_BigBuffer_GetDataPtr"
+        "BigBufferGetDataPtr"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_Uc_Constructor",
+      "name": "TSBaseArrayUcConstructor",
       "address": "00421020",
       "lines": [
         {
@@ -305,7 +305,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_Uc_Constructor"
+        "TSBaseArrayUcConstructor"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Constructor",
+      "name": "TSBaseArrayUcAltConstructor",
       "address": "00421030",
       "lines": [
         {
@@ -329,7 +329,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Constructor"
+        "TSBaseArrayUcAltConstructor"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -343,7 +343,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00421050",
+      "name": "ConstructCopyUc",
       "address": "00421050",
       "lines": [
         {
@@ -353,7 +353,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "Unreferenced_00421050"
+        "ConstructCopyUc"
       ],
       "usedTypes": [
         "uint8_t"
@@ -371,7 +371,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00421090",
+      "name": "ConstructCopyUc2",
       "address": "00421090",
       "lines": [
         {
@@ -381,7 +381,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "Unreferenced_00421090"
+        "ConstructCopyUc2"
       ],
       "usedTypes": [
         "uint8_t"
@@ -428,7 +428,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_Ui_RoundToChunk",
+      "name": "TSGrowableArrayUiRoundToChunk",
       "address": "004210e0",
       "lines": [
         {
@@ -438,7 +438,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_Ui_RoundToChunk"
+        "TSGrowableArrayUiRoundToChunk"
       ],
       "usedTypes": [
         "uint32_t"
@@ -456,7 +456,7 @@
       ]
     },
     {
-      "name": "SBIG_DynArray_Resize",
+      "name": "DynArrayResize",
       "address": "00421110",
       "lines": [
         {
@@ -466,7 +466,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_DynArray_Resize",
+        "DynArrayResize",
         "SMemReAlloc"
       ],
       "usedTypes": [
@@ -487,7 +487,7 @@
       ]
     },
     {
-      "name": "SBIG_BigBuffer_GetDataPtr_Unref_00421150",
+      "name": "BigBufferGetDataPtr2",
       "address": "00421150",
       "lines": [
         {
@@ -497,7 +497,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_BigBuffer_GetDataPtr_Unref_00421150"
+        "BigBufferGetDataPtr2"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -512,7 +512,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_Uc_CalcChunkSize",
+      "name": "TSGrowableArrayUcCalcChunkSize",
       "address": "00421160",
       "lines": [
         {
@@ -522,7 +522,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_Uc_CalcChunkSize"
+        "TSGrowableArrayUcCalcChunkSize"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -541,7 +541,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_Uc_RoundToChunk",
+      "name": "TSGrowableArrayUcRoundToChunk",
       "address": "004211a0",
       "lines": [
         {
@@ -551,7 +551,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_Uc_RoundToChunk"
+        "TSGrowableArrayUcRoundToChunk"
       ],
       "usedTypes": [
         "uint32_t"
@@ -569,7 +569,7 @@
       ]
     },
     {
-      "name": "TSFixedArray_Uc_ReallocData",
+      "name": "TSFixedArrayUcReallocData",
       "address": "004211c0",
       "lines": [
         {
@@ -579,7 +579,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSFixedArray_Uc_ReallocData",
+        "TSFixedArrayUcReallocData",
         "SMemReAlloc",
         "SMemAlloc",
         "SMemFree"
@@ -602,7 +602,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_UcAlt_CalcChunkSize",
+      "name": "TSGrowableArrayUcAltCalcChunkSize",
       "address": "00421240",
       "lines": [
         {
@@ -612,7 +612,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_UcAlt_CalcChunkSize"
+        "TSGrowableArrayUcAltCalcChunkSize"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -631,7 +631,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_UcAlt_RoundToChunk",
+      "name": "TSGrowableArrayUcAltRoundToChunk",
       "address": "00421280",
       "lines": [
         {
@@ -641,7 +641,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_UcAlt_RoundToChunk"
+        "TSGrowableArrayUcAltRoundToChunk"
       ],
       "usedTypes": [
         "uint32_t"
@@ -659,7 +659,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004212a0",
+      "name": "ConstructCopyUi",
       "address": "004212a0",
       "lines": [
         {
@@ -669,7 +669,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "Unreferenced_004212a0"
+        "ConstructCopyUi"
       ],
       "usedTypes": [
         "uint32_t"
@@ -687,7 +687,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004212c0",
+      "name": "SwapUc",
       "address": "004212c0",
       "lines": [
         {
@@ -697,7 +697,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "Unreferenced_004212c0"
+        "SwapUc"
       ],
       "usedTypes": [
         "uint8_t"
@@ -715,7 +715,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Compare",
+      "name": "BigBufferCompare",
       "address": "004212f0",
       "lines": [
         {
@@ -725,7 +725,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Compare"
+        "BigBufferCompare"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -745,7 +745,7 @@
       ]
     },
     {
-      "name": "SBIG_BigBuffer_FindHighestBit",
+      "name": "BigBufferFindHighestBit",
       "address": "004213b0",
       "lines": [
         {
@@ -755,8 +755,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_BigBuffer_FindHighestBit",
-        "SBIG_BigBuffer_GetWord"
+        "BigBufferFindHighestBit",
+        "BigBufferGetWord"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -772,7 +772,7 @@
       ]
     },
     {
-      "name": "SBIG_BigBuffer_IsLowestBitClear",
+      "name": "BigBufferIsLowestBitClear",
       "address": "00421440",
       "lines": [
         {
@@ -782,7 +782,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_BigBuffer_IsLowestBitClear"
+        "BigBufferIsLowestBitClear"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -797,7 +797,7 @@
       ]
     },
     {
-      "name": "SBIG_BigBuffer_FindLowestBit",
+      "name": "BigBufferFindLowestBit",
       "address": "00421470",
       "lines": [
         {
@@ -807,8 +807,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_BigBuffer_FindLowestBit",
-        "SBIG_BigBuffer_GetWord"
+        "BigBufferFindLowestBit",
+        "BigBufferGetWord"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -824,7 +824,7 @@
       ]
     },
     {
-      "name": "SBIG_BigBuffer_GetFirstWord",
+      "name": "BigBufferGetFirstWord",
       "address": "00421510",
       "lines": [
         {
@@ -834,7 +834,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_BigBuffer_GetFirstWord"
+        "BigBufferGetFirstWord"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -853,7 +853,7 @@
       ]
     },
     {
-      "name": "SBIG_CompareBigBuffers_ForSha1",
+      "name": "CompareBigBuffersForSha1",
       "address": "00421530",
       "lines": [
         {
@@ -863,8 +863,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_CompareBigBuffers_ForSha1",
-        "BigBuffer_Compare"
+        "CompareBigBuffersForSha1",
+        "BigBufferCompare"
       ],
       "usedTypes": [
         "BigData",
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "SBIG_BigBuffer_IsLowestBitClearWrapper",
+      "name": "BigBufferIsLowestBitClearWrapper",
       "address": "00421540",
       "lines": [
         {
@@ -893,8 +893,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_BigBuffer_IsLowestBitClearWrapper",
-        "SBIG_BigBuffer_IsLowestBitClear"
+        "BigBufferIsLowestBitClearWrapper",
+        "BigBufferIsLowestBitClear"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -913,7 +913,7 @@
       ]
     },
     {
-      "name": "SBIG_ArrayDwordReadAtCursor",
+      "name": "ArrayDwordReadAtCursor",
       "address": "00421550",
       "lines": [
         {
@@ -923,8 +923,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_ArrayDwordReadAtCursor",
-        "SBIG_BigBuffer_GetFirstWord"
+        "ArrayDwordReadAtCursor",
+        "BigBufferGetFirstWord"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -947,7 +947,7 @@
       ]
     },
     {
-      "name": "TSFixedArray_Ui_Destructor_Unref_00421570",
+      "name": "TSFixedArrayUiDestructor",
       "address": "00421570",
       "lines": [
         {
@@ -957,7 +957,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSFixedArray_Ui_Destructor_Unref_00421570",
+        "TSFixedArrayUiDestructor",
         "SMemFree"
       ],
       "usedTypes": [
@@ -972,7 +972,7 @@
       ]
     },
     {
-      "name": "TSFixedArray_Ui_Destructor_Unref_00421590",
+      "name": "TSFixedArrayUiDestructor2",
       "address": "00421590",
       "lines": [
         {
@@ -982,7 +982,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSFixedArray_Ui_Destructor_Unref_00421590",
+        "TSFixedArrayUiDestructor2",
         "SMemFree"
       ],
       "usedTypes": [
@@ -997,7 +997,7 @@
       ]
     },
     {
-      "name": "SBIG_BigBuffer_GetDataPtr_Unref_004215b0",
+      "name": "BigBufferGetDataPtr3",
       "address": "004215b0",
       "lines": [
         {
@@ -1007,7 +1007,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_BigBuffer_GetDataPtr_Unref_004215b0"
+        "BigBufferGetDataPtr3"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -1022,7 +1022,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_Ui_Copy",
+      "name": "TSBaseArrayUiCopy",
       "address": "004215c0",
       "lines": [
         {
@@ -1032,7 +1032,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_Ui_Copy",
+        "TSBaseArrayUiCopy",
         "SMemReAlloc"
       ],
       "usedTypes": [
@@ -1056,7 +1056,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_Uc_Reserve",
+      "name": "TSGrowableArrayUcReserve",
       "address": "00421630",
       "lines": [
         {
@@ -1066,9 +1066,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_Uc_Reserve",
-        "TSGrowableArray_Uc_CalcChunkSize",
-        "TSFixedArray_Uc_ReallocData"
+        "TSGrowableArrayUcReserve",
+        "TSGrowableArrayUcCalcChunkSize",
+        "TSFixedArrayUcReallocData"
       ],
       "usedTypes": [
         "int32_t",
@@ -1091,7 +1091,7 @@
       ]
     },
     {
-      "name": "SBIG_ArrayByteSetCapacity",
+      "name": "ArrayByteSetCapacity",
       "address": "00421680",
       "lines": [
         {
@@ -1101,7 +1101,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_ArrayByteSetCapacity",
+        "ArrayByteSetCapacity",
         "SMemReAlloc"
       ],
       "usedTypes": [
@@ -1122,7 +1122,7 @@
       ]
     },
     {
-      "name": "SBIG_ArrayByteAltSetCapacity",
+      "name": "ArrayByteAltSetCapacity",
       "address": "004216b0",
       "lines": [
         {
@@ -1132,7 +1132,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_ArrayByteAltSetCapacity",
+        "ArrayByteAltSetCapacity",
         "SMemReAlloc"
       ],
       "usedTypes": [
@@ -1153,7 +1153,7 @@
       ]
     },
     {
-      "name": "TSFixedArray_Ui_ReallocData",
+      "name": "TSFixedArrayUiReallocData",
       "address": "004216e0",
       "lines": [
         {
@@ -1163,7 +1163,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemReAlloc",
         "SMemAlloc",
         "SMemFree"
@@ -1185,7 +1185,7 @@
       ]
     },
     {
-      "name": "TSFixedArray_UcAlt_ReallocData",
+      "name": "TSFixedArrayUcAltReallocData",
       "address": "00421770",
       "lines": [
         {
@@ -1195,7 +1195,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSFixedArray_UcAlt_ReallocData",
+        "TSFixedArrayUcAltReallocData",
         "SMemReAlloc",
         "SMemAlloc",
         "SMemFree"
@@ -1218,7 +1218,7 @@
       ]
     },
     {
-      "name": "TSFixedArray_Ui_Destructor_Unref_004217f0",
+      "name": "TSFixedArrayUiDestructor3",
       "address": "004217f0",
       "lines": [
         {
@@ -1228,7 +1228,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSFixedArray_Ui_Destructor_Unref_004217f0",
+        "TSFixedArrayUiDestructor3",
         "SMemFree"
       ],
       "usedTypes": [
@@ -1259,7 +1259,7 @@
       "dh": "f4387462"
     },
     {
-      "name": "Unreferenced_00421830",
+      "name": "DestroyBigBufferArray",
       "address": "00421830",
       "lines": [
         {
@@ -1269,7 +1269,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "Unreferenced_00421830"
+        "DestroyBigBufferArray"
       ],
       "dh": "b0ddd7cb",
       "paramStorage": [
@@ -1280,7 +1280,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00421840",
+      "name": "TSGrowableArrayUiDestructor",
       "address": "00421840",
       "lines": [
         {
@@ -1290,7 +1290,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "Unreferenced_00421840",
+        "TSGrowableArrayUiDestructor",
         "SMemFree"
       ],
       "usedTypes": [
@@ -1305,7 +1305,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00421860",
+      "name": "TSGrowableArrayUiConstructor",
       "address": "00421860",
       "lines": [
         {
@@ -1315,7 +1315,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "Unreferenced_00421860"
+        "TSGrowableArrayUiConstructor"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1329,7 +1329,7 @@
       ]
     },
     {
-      "name": "TSFixedArray_Ui_Assign",
+      "name": "TSFixedArrayUiAssign",
       "address": "00421870",
       "lines": [
         {
@@ -1339,8 +1339,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSFixedArray_Ui_Assign",
-        "TSBaseArray_Ui_Copy"
+        "TSFixedArrayUiAssign",
+        "TSBaseArrayUiCopy"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1358,7 +1358,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004218a0",
+      "name": "TSGrowableArrayUiConstructor2",
       "address": "004218a0",
       "lines": [
         {
@@ -1368,7 +1368,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "Unreferenced_004218a0"
+        "TSGrowableArrayUiConstructor2"
       ],
       "dh": "0e4a5543",
       "paramStorage": [
@@ -1379,7 +1379,7 @@
       ]
     },
     {
-      "name": "SBIG_ArrayByteAppendData",
+      "name": "ArrayByteAppendData",
       "address": "004218b0",
       "lines": [
         {
@@ -1389,9 +1389,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_ArrayByteAppendData",
-        "TSGrowableArray_Uc_CalcChunkSize",
-        "TSFixedArray_Uc_ReallocData"
+        "ArrayByteAppendData",
+        "TSGrowableArrayUcCalcChunkSize",
+        "TSFixedArrayUcReallocData"
       ],
       "usedTypes": [
         "TSGrowableArray_Uc",
@@ -1416,7 +1416,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_Uc_New",
+      "name": "TSGrowableArrayUcNew",
       "address": "00421930",
       "lines": [
         {
@@ -1427,9 +1427,9 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "New",
-        "TSGrowableArray_Uc_New",
-        "TSGrowableArray_Uc_CalcChunkSize",
-        "TSFixedArray_Uc_ReallocData"
+        "TSGrowableArrayUcNew",
+        "TSGrowableArrayUcCalcChunkSize",
+        "TSFixedArrayUcReallocData"
       ],
       "usedTypes": [
         "int32_t",
@@ -1444,7 +1444,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_Uc_SetCount",
+      "name": "TSGrowableArrayUcSetCount",
       "address": "00421980",
       "lines": [
         {
@@ -1454,9 +1454,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_Uc_SetCount",
-        "TSGrowableArray_Uc_CalcChunkSize",
-        "TSFixedArray_Uc_ReallocData"
+        "TSGrowableArrayUcSetCount",
+        "TSGrowableArrayUcCalcChunkSize",
+        "TSFixedArrayUcReallocData"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1474,7 +1474,7 @@
       ]
     },
     {
-      "name": "SBIG_ArrayByteAppendByte",
+      "name": "ArrayByteAppendByte",
       "address": "004219d0",
       "lines": [
         {
@@ -1484,8 +1484,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_ArrayByteAppendByte",
-        "SBIG_ArrayByteAppendData"
+        "ArrayByteAppendByte",
+        "ArrayByteAppendData"
       ],
       "usedTypes": [
         "uint32_t",
@@ -1504,7 +1504,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_Uc_Copy",
+      "name": "TSBaseArrayUcCopy",
       "address": "004219f0",
       "lines": [
         {
@@ -1514,7 +1514,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_Uc_Copy",
+        "TSBaseArrayUcCopy",
         "SMemReAlloc"
       ],
       "usedTypes": [
@@ -1539,7 +1539,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Copy",
+      "name": "TSBaseArrayUcAltCopy",
       "address": "00421a50",
       "lines": [
         {
@@ -1549,7 +1549,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Copy",
+        "TSBaseArrayUcAltCopy",
         "SMemReAlloc"
       ],
       "usedTypes": [
@@ -1574,7 +1574,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_Ui_Reserve",
+      "name": "TSGrowableArrayUiReserve",
       "address": "00421ab0",
       "lines": [
         {
@@ -1584,9 +1584,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_Ui_Reserve",
+        "TSGrowableArrayUiReserve",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData"
+        "TSFixedArrayUiReallocData"
       ],
       "usedTypes": [
         "int32_t",
@@ -1609,7 +1609,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_UcAlt_Reserve",
+      "name": "TSGrowableArrayUcAltReserve",
       "address": "00421b00",
       "lines": [
         {
@@ -1619,9 +1619,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_UcAlt_Reserve",
-        "TSGrowableArray_UcAlt_CalcChunkSize",
-        "TSFixedArray_UcAlt_ReallocData"
+        "TSGrowableArrayUcAltReserve",
+        "TSGrowableArrayUcAltCalcChunkSize",
+        "TSFixedArrayUcAltReallocData"
       ],
       "usedTypes": [
         "TSGrowableArray_Uc",
@@ -1658,7 +1658,7 @@
       "dh": "57c9abc1"
     },
     {
-      "name": "TSGrowableArray_Ui_Assign",
+      "name": "TSGrowableArrayUiAssign",
       "address": "00421ba0",
       "lines": [
         {
@@ -1668,8 +1668,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_Ui_Assign",
-        "TSBaseArray_Ui_Copy"
+        "TSGrowableArrayUiAssign",
+        "TSBaseArrayUiCopy"
       ],
       "usedTypes": [
         "TSGrowableArray_Ui",
@@ -1688,7 +1688,7 @@
       ]
     },
     {
-      "name": "BigBuffer_EncodeDataBytes",
+      "name": "BigBufferEncodeDataBytes",
       "address": "00421bd0",
       "lines": [
         {
@@ -1703,9 +1703,9 @@
         "ReallocData",
         "CalcChunkSize",
         "New",
-        "BigBuffer_EncodeDataBytes",
-        "TSFixedArray_Uc_ReallocData",
-        "TSGrowableArray_Uc_CalcChunkSize"
+        "BigBufferEncodeDataBytes",
+        "TSFixedArrayUcReallocData",
+        "TSGrowableArrayUcCalcChunkSize"
       ],
       "usedTypes": [
         "TSGrowableArray_Uc",
@@ -1724,7 +1724,7 @@
       ]
     },
     {
-      "name": "BigBuffer_ToBinaryAppend",
+      "name": "BigBufferToBinaryAppend",
       "address": "00421cb0",
       "lines": [
         {
@@ -1739,9 +1739,9 @@
         "ReallocData",
         "CalcChunkSize",
         "New",
-        "BigBuffer_ToBinaryAppend",
-        "TSGrowableArray_Uc_CalcChunkSize",
-        "TSFixedArray_Uc_ReallocData"
+        "BigBufferToBinaryAppend",
+        "TSGrowableArrayUcCalcChunkSize",
+        "TSFixedArrayUcReallocData"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -1801,7 +1801,7 @@
       "dh": "3d16f6b1"
     },
     {
-      "name": "SBIG_EnsureCapacity",
+      "name": "EnsureCapacity",
       "address": "00421ea0",
       "lines": [
         {
@@ -1811,9 +1811,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_EnsureCapacity",
+        "EnsureCapacity",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -1838,7 +1838,7 @@
       ]
     },
     {
-      "name": "TSGrowableArray_Ui_SetCount",
+      "name": "TSGrowableArrayUiSetCount",
       "address": "00421f10",
       "lines": [
         {
@@ -1848,9 +1848,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSGrowableArray_Ui_SetCount",
+        "TSGrowableArrayUiSetCount",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData"
+        "TSFixedArrayUiReallocData"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -1869,7 +1869,7 @@
       ]
     },
     {
-      "name": "SBIG_AppendBytes",
+      "name": "AppendBytes",
       "address": "00421f60",
       "lines": [
         {
@@ -1879,9 +1879,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_AppendBytes",
-        "TSGrowableArray_UcAlt_CalcChunkSize",
-        "TSFixedArray_UcAlt_ReallocData"
+        "AppendBytes",
+        "TSGrowableArrayUcAltCalcChunkSize",
+        "TSFixedArrayUcAltReallocData"
       ],
       "usedTypes": [
         "TSGrowableArray_Uc",
@@ -1906,7 +1906,7 @@
       ]
     },
     {
-      "name": "SBIG_GrowToIndex",
+      "name": "GrowToIndex",
       "address": "00421fe0",
       "lines": [
         {
@@ -1916,9 +1916,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_GrowToIndex",
+        "GrowToIndex",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -1939,7 +1939,7 @@
       ]
     },
     {
-      "name": "SBIG_GetPtrAtOffset",
+      "name": "GetPtrAtOffset",
       "address": "00422050",
       "lines": [
         {
@@ -1949,8 +1949,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_GetPtrAtOffset",
-        "SBIG_GrowToIndex"
+        "GetPtrAtOffset",
+        "GrowToIndex"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -1970,7 +1970,7 @@
       ]
     },
     {
-      "name": "SBIG_TrimToOffset",
+      "name": "TrimToOffset",
       "address": "00422080",
       "lines": [
         {
@@ -1980,9 +1980,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_TrimToOffset",
+        "TrimToOffset",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData"
+        "TSFixedArrayUiReallocData"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -1997,7 +1997,7 @@
       ]
     },
     {
-      "name": "SBIG_GrowToIndexNoZero",
+      "name": "GrowToIndexNoZero",
       "address": "004220d0",
       "lines": [
         {
@@ -2007,9 +2007,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_GrowToIndexNoZero",
+        "GrowToIndexNoZero",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData"
+        "TSFixedArrayUiReallocData"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2029,7 +2029,7 @@
       ]
     },
     {
-      "name": "SBIG_SetOffset",
+      "name": "SetOffset",
       "address": "00422120",
       "lines": [
         {
@@ -2039,8 +2039,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_SetOffset",
-        "SBIG_GrowToIndex"
+        "SetOffset",
+        "GrowToIndex"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2059,7 +2059,7 @@
       ]
     },
     {
-      "name": "SBIG_TrimLeadingZeros",
+      "name": "TrimLeadingZeros",
       "address": "00422140",
       "lines": [
         {
@@ -2069,10 +2069,10 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_TrimLeadingZeros",
-        "TSBaseArray_Ui_Top",
+        "TrimLeadingZeros",
+        "TSBaseArrayUiTop",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData"
+        "TSFixedArrayUiReallocData"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2087,7 +2087,7 @@
       ]
     },
     {
-      "name": "SBIG_CopyAssign",
+      "name": "CopyAssign",
       "address": "004221b0",
       "lines": [
         {
@@ -2097,8 +2097,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_CopyAssign",
-        "TSBaseArray_Ui_Copy"
+        "CopyAssign",
+        "TSBaseArrayUiCopy"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2117,7 +2117,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Add_Ui",
+      "name": "BigBufferAddUi",
       "address": "004221f0",
       "lines": [
         {
@@ -2127,9 +2127,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Add_Ui",
+        "BigBufferAddUi",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2153,7 +2153,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Add",
+      "name": "BigBufferAdd",
       "address": "00422300",
       "lines": [
         {
@@ -2163,9 +2163,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Add",
+        "BigBufferAdd",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2189,7 +2189,7 @@
       ]
     },
     {
-      "name": "BigBuffer_And",
+      "name": "BigBufferAnd",
       "address": "00422440",
       "lines": [
         {
@@ -2199,9 +2199,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_And",
+        "BigBufferAnd",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2225,7 +2225,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Compare_Ui",
+      "name": "BigBufferCompareUi",
       "address": "00422570",
       "lines": [
         {
@@ -2235,8 +2235,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Compare_Ui",
-        "SBIG_TrimLeadingZeros"
+        "BigBufferCompareUi",
+        "TrimLeadingZeros"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2256,7 +2256,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Div_Ux",
+      "name": "BigBufferDivUx",
       "address": "004225c0",
       "lines": [
         {
@@ -2266,13 +2266,13 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Div_Ux",
+        "BigBufferDivUx",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "_allmul",
         "SMemZero",
         "_aulldvrm",
-        "SBIG_TrimLeadingZeros"
+        "TrimLeadingZeros"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2304,7 +2304,7 @@
       ]
     },
     {
-      "name": "BigBuffer_IsOdd",
+      "name": "BigBufferIsOdd",
       "address": "00422710",
       "lines": [
         {
@@ -2314,8 +2314,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_IsOdd",
-        "SBIG_TrimLeadingZeros"
+        "BigBufferIsOdd",
+        "TrimLeadingZeros"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2330,7 +2330,7 @@
       ]
     },
     {
-      "name": "BigBuffer_IsOne",
+      "name": "BigBufferIsOne",
       "address": "00422750",
       "lines": [
         {
@@ -2340,8 +2340,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_IsOne",
-        "SBIG_TrimLeadingZeros"
+        "BigBufferIsOne",
+        "TrimLeadingZeros"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2356,7 +2356,7 @@
       ]
     },
     {
-      "name": "BigBuffer_IsZero",
+      "name": "BigBufferIsZero",
       "address": "00422780",
       "lines": [
         {
@@ -2366,8 +2366,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_IsZero",
-        "SBIG_TrimLeadingZeros"
+        "BigBufferIsZero",
+        "TrimLeadingZeros"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2382,7 +2382,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Mul_Ux",
+      "name": "BigBufferMulUx",
       "address": "004227a0",
       "lines": [
         {
@@ -2392,10 +2392,10 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Mul_Ux",
+        "BigBufferMulUx",
         "_allmul",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2425,7 +2425,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Not",
+      "name": "BigBufferNot",
       "address": "004228c0",
       "lines": [
         {
@@ -2435,9 +2435,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Not",
+        "BigBufferNot",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2457,7 +2457,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Or",
+      "name": "BigBufferOr",
       "address": "004229d0",
       "lines": [
         {
@@ -2467,9 +2467,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Or",
+        "BigBufferOr",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2493,7 +2493,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Set2Exp",
+      "name": "BigBufferSet2Exp",
       "address": "00422b00",
       "lines": [
         {
@@ -2503,9 +2503,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Set2Exp",
+        "BigBufferSet2Exp",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2525,7 +2525,7 @@
       ]
     },
     {
-      "name": "BigBuffer_SetOne",
+      "name": "BigBufferSetOne",
       "address": "00422c60",
       "lines": [
         {
@@ -2535,10 +2535,10 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_SetOne",
+        "BigBufferSetOne",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
-        "SBIG_GrowToIndex"
+        "TSFixedArrayUiReallocData",
+        "GrowToIndex"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2553,7 +2553,7 @@
       ]
     },
     {
-      "name": "BigBuffer_SetZero",
+      "name": "BigBufferSetZero",
       "address": "00422cc0",
       "lines": [
         {
@@ -2564,9 +2564,9 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SetCount",
-        "BigBuffer_SetZero",
+        "BigBufferSetZero",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData"
+        "TSFixedArrayUiReallocData"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2581,7 +2581,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Shl",
+      "name": "BigBufferShl",
       "address": "00422d00",
       "lines": [
         {
@@ -2591,11 +2591,11 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Shl",
+        "BigBufferShl",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero",
-        "SBIG_TrimLeadingZeros"
+        "TrimLeadingZeros"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2619,7 +2619,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Shr",
+      "name": "BigBufferShr",
       "address": "00422e70",
       "lines": [
         {
@@ -2629,9 +2629,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Shr",
+        "BigBufferShr",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2656,7 +2656,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Sub_Ui",
+      "name": "BigBufferSubUi",
       "address": "00422fc0",
       "lines": [
         {
@@ -2666,9 +2666,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Sub_Ui",
+        "BigBufferSubUi",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2692,7 +2692,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Sub",
+      "name": "BigBufferSub",
       "address": "00423100",
       "lines": [
         {
@@ -2702,9 +2702,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Sub",
+        "BigBufferSub",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2728,7 +2728,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Xor",
+      "name": "BigBufferXor",
       "address": "00423250",
       "lines": [
         {
@@ -2738,9 +2738,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Xor",
+        "BigBufferXor",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2764,7 +2764,7 @@
       ]
     },
     {
-      "name": "BigBuffer_FromBinary",
+      "name": "BigBufferFromBinary",
       "address": "00423380",
       "lines": [
         {
@@ -2774,10 +2774,10 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_FromBinary",
+        "BigBufferFromBinary",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
-        "SBIG_GrowToIndex",
+        "TSFixedArrayUiReallocData",
+        "GrowToIndex",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2802,7 +2802,7 @@
       ]
     },
     {
-      "name": "BigBuffer_FromStr",
+      "name": "BigBufferFromStr",
       "address": "004234b0",
       "lines": [
         {
@@ -2812,10 +2812,10 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_FromStr",
-        "BigBuffer_SetZero",
-        "BigBuffer_Mul_Ux",
-        "BigBuffer_Add_Ui"
+        "BigBufferFromStr",
+        "BigBufferSetZero",
+        "BigBufferMulUx",
+        "BigBufferAddUi"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -2833,7 +2833,7 @@
       ]
     },
     {
-      "name": "BigBuffer_FromStream",
+      "name": "BigBufferFromStream",
       "address": "004234f0",
       "lines": [
         {
@@ -2843,9 +2843,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_FromStream",
-        "BigBuffer_DecodeDataBytes",
-        "BigBuffer_FromBinary"
+        "BigBufferFromStream",
+        "BigBufferDecodeDataBytes",
+        "BigBufferFromBinary"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2873,7 +2873,7 @@
       ]
     },
     {
-      "name": "BigBuffer_FromUnsigned",
+      "name": "BigBufferFromUnsigned",
       "address": "00423540",
       "lines": [
         {
@@ -2883,9 +2883,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_FromUnsigned",
+        "BigBufferFromUnsigned",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
+        "TSFixedArrayUiReallocData",
         "SMemZero"
       ],
       "usedTypes": [
@@ -2905,7 +2905,7 @@
       ]
     },
     {
-      "name": "BigBuffer_ToBinary",
+      "name": "BigBufferToBinary",
       "address": "004235f0",
       "lines": [
         {
@@ -2915,8 +2915,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_ToBinary",
-        "BigBuffer_ToBinaryAppend"
+        "BigBufferToBinary",
+        "BigBufferToBinaryAppend"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2935,7 +2935,7 @@
       ]
     },
     {
-      "name": "BigBuffer_ToStr",
+      "name": "BigBufferToStr",
       "address": "00423600",
       "lines": [
         {
@@ -2945,12 +2945,12 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_ToStr",
-        "TSBaseArray_Ui_Copy",
-        "BigBuffer_Div_Ux",
-        "TSFixedArray_Uc_ReallocData",
-        "BigBuffer_Compare_Ui",
-        "TSGrowableArray_Uc_CalcChunkSize"
+        "BigBufferToStr",
+        "TSBaseArrayUiCopy",
+        "BigBufferDivUx",
+        "TSFixedArrayUcReallocData",
+        "BigBufferCompareUi",
+        "TSGrowableArrayUcCalcChunkSize"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -2977,7 +2977,7 @@
       ]
     },
     {
-      "name": "BigBuffer_ToStream",
+      "name": "BigBufferToStream",
       "address": "00423770",
       "lines": [
         {
@@ -2987,10 +2987,10 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_ToStream",
-        "BigBuffer_ToBinary",
-        "BigBuffer_EncodeDataBytes",
-        "BigBuffer_ToBinaryAppend"
+        "BigBufferToStream",
+        "BigBufferToBinary",
+        "BigBufferEncodeDataBytes",
+        "BigBufferToBinaryAppend"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -3020,7 +3020,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigAdd",
-        "BigBuffer_Add"
+        "BigBufferAdd"
       ],
       "usedTypes": [
         "BigData"
@@ -3053,7 +3053,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigAnd",
-        "BigBuffer_And"
+        "BigBufferAnd"
       ],
       "usedTypes": [
         "BigData"
@@ -3087,7 +3087,7 @@
       "calledFunctions": [
         "SMemReAlloc",
         "SBigCopy",
-        "TSBaseArray_Ui_Copy"
+        "TSBaseArrayUiCopy"
       ],
       "usedTypes": [
         "BigData"
@@ -3116,7 +3116,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigDec",
-        "BigBuffer_Sub_Ui"
+        "BigBufferSubUi"
       ],
       "usedTypes": [
         "BigData"
@@ -3134,7 +3134,7 @@
       ]
     },
     {
-      "name": "SBIG_Destructor",
+      "name": "Destructor",
       "address": "00423820",
       "lines": [
         {
@@ -3144,7 +3144,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_Destructor",
+        "Destructor",
         "BigData_Destructor",
         "SMemFree"
       ],
@@ -3176,7 +3176,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigFromBinary",
-        "BigBuffer_FromBinary"
+        "BigBufferFromBinary"
       ],
       "usedTypes": [
         "BigData",
@@ -3210,7 +3210,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigFromStr",
-        "BigBuffer_FromStr"
+        "BigBufferFromStr"
       ],
       "usedTypes": [
         "BigData"
@@ -3239,7 +3239,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigFromStream",
-        "BigBuffer_FromStream"
+        "BigBufferFromStream"
       ],
       "usedTypes": [
         "BigData",
@@ -3278,7 +3278,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigFromUnsigned",
-        "BigBuffer_FromUnsigned"
+        "BigBufferFromUnsigned"
       ],
       "usedTypes": [
         "BigData",
@@ -3308,7 +3308,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigInc",
-        "BigBuffer_Add_Ui"
+        "BigBufferAddUi"
       ],
       "usedTypes": [
         "BigData"
@@ -3337,7 +3337,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigIsOdd",
-        "BigBuffer_IsOdd"
+        "BigBufferIsOdd"
       ],
       "usedTypes": [
         "BigData"
@@ -3362,7 +3362,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigIsOne",
-        "BigBuffer_IsOne"
+        "BigBufferIsOne"
       ],
       "usedTypes": [
         "BigData"
@@ -3387,7 +3387,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigIsZero",
-        "BigBuffer_IsZero"
+        "BigBufferIsZero"
       ],
       "usedTypes": [
         "BigData"
@@ -3440,7 +3440,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigNot",
-        "BigBuffer_Not"
+        "BigBufferNot"
       ],
       "usedTypes": [
         "BigData"
@@ -3469,7 +3469,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigOr",
-        "BigBuffer_Or"
+        "BigBufferOr"
       ],
       "usedTypes": [
         "BigData"
@@ -3502,7 +3502,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigSet2Exp",
-        "BigBuffer_Set2Exp"
+        "BigBufferSet2Exp"
       ],
       "usedTypes": [
         "BigData",
@@ -3532,7 +3532,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigSetOne",
-        "BigBuffer_SetOne"
+        "BigBufferSetOne"
       ],
       "usedTypes": [
         "BigData"
@@ -3558,7 +3558,7 @@
       "calledFunctions": [
         "SetCount",
         "SBigSetZero",
-        "BigBuffer_SetZero"
+        "BigBufferSetZero"
       ],
       "usedTypes": [
         "BigData"
@@ -3583,7 +3583,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigShl",
-        "BigBuffer_Shl"
+        "BigBufferShl"
       ],
       "usedTypes": [
         "BigData",
@@ -3617,7 +3617,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigShr",
-        "BigBuffer_Shr"
+        "BigBufferShr"
       ],
       "usedTypes": [
         "BigData",
@@ -3651,7 +3651,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigSub",
-        "BigBuffer_Sub"
+        "BigBufferSub"
       ],
       "usedTypes": [
         "BigData"
@@ -3685,9 +3685,9 @@
       "calledFunctions": [
         "SMemFree",
         "SBigToBinaryArray",
-        "BigBuffer_ToBinary",
-        "SBIG_ArrayByteAppendData",
-        "TSBaseArray_Uc_Copy"
+        "BigBufferToBinary",
+        "ArrayByteAppendData",
+        "TSBaseArrayUcCopy"
       ],
       "usedTypes": [
         "BigData",
@@ -3721,7 +3721,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigToBinaryBuffer",
-        "BigBuffer_ToBinary",
+        "BigBufferToBinary",
         "SMemCopy"
       ],
       "usedTypes": [
@@ -3760,7 +3760,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigToBinaryPtr",
-        "BigBuffer_ToBinary"
+        "BigBufferToBinary"
       ],
       "usedTypes": [
         "BigData",
@@ -3795,9 +3795,9 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigToStrArray",
-        "BigBuffer_ToStr",
-        "SBIG_AppendBytes",
-        "TSBaseArray_UcAlt_Copy"
+        "BigBufferToStr",
+        "AppendBytes",
+        "TSBaseArrayUcAltCopy"
       ],
       "usedTypes": [
         "BigData",
@@ -3831,7 +3831,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigToStrBuffer",
-        "BigBuffer_ToStr",
+        "BigBufferToStr",
         "SStrCopy"
       ],
       "usedTypes": [
@@ -3866,7 +3866,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigToStrPtr",
-        "BigBuffer_ToStr"
+        "BigBufferToStr"
       ],
       "usedTypes": [
         "BigData",
@@ -3896,9 +3896,9 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigToStreamArray",
-        "BigBuffer_ToStream",
-        "SBIG_ArrayByteAppendData",
-        "TSBaseArray_Uc_Copy"
+        "BigBufferToStream",
+        "ArrayByteAppendData",
+        "TSBaseArrayUcCopy"
       ],
       "usedTypes": [
         "BigData",
@@ -3932,7 +3932,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigToStreamBuffer",
-        "BigBuffer_ToStream",
+        "BigBufferToStream",
         "SMemCopy"
       ],
       "usedTypes": [
@@ -3971,7 +3971,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigToStreamPtr",
-        "BigBuffer_ToStream"
+        "BigBufferToStream"
       ],
       "usedTypes": [
         "BigData",
@@ -4006,7 +4006,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigXor",
-        "BigBuffer_Xor"
+        "BigBufferXor"
       ],
       "usedTypes": [
         "BigData"
@@ -4028,7 +4028,7 @@
       ]
     },
     {
-      "name": "SBIG_CopyBigNumToTemp",
+      "name": "CopyBigNumToTemp",
       "address": "00423d80",
       "lines": [
         {
@@ -4038,8 +4038,8 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "SBIG_CopyBigNumToTemp",
-        "TSBaseArray_Ui_Copy"
+        "CopyBigNumToTemp",
+        "TSBaseArrayUiCopy"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4062,7 +4062,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Div",
+      "name": "BigBufferDiv",
       "address": "00423dc0",
       "lines": [
         {
@@ -4072,23 +4072,23 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Div",
-        "SBIG_TrimLeadingZeros",
-        "TSBaseArray_Ui_Copy",
-        "BigBuffer_SetZero",
-        "SBIG_BigBuffer_FindHighestBit",
-        "BigBuffer_Shl",
-        "SBIG_GrowToIndex",
-        "SBIG_GrowToIndexNoZero",
+        "BigBufferDiv",
+        "TrimLeadingZeros",
+        "TSBaseArrayUiCopy",
+        "BigBufferSetZero",
+        "BigBufferFindHighestBit",
+        "BigBufferShl",
+        "GrowToIndex",
+        "GrowToIndexNoZero",
         "_allmul",
         "_aulldiv",
-        "BigBuffer_Mul_Ux",
-        "BigBuffer_Sub",
-        "TSFixedArray_Ui_ReallocData",
+        "BigBufferMulUx",
+        "BigBufferSub",
+        "TSFixedArrayUiReallocData",
         "SMemZero",
-        "BigBuffer_Compare",
-        "BigBuffer_Shr",
-        "BigBuffer_Div_Ux"
+        "BigBufferCompare",
+        "BigBufferShr",
+        "BigBufferDivUx"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4123,7 +4123,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Gcd",
+      "name": "BigBufferGcd",
       "address": "00424180",
       "lines": [
         {
@@ -4133,11 +4133,11 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Gcd",
-        "BigBuffer_Compare",
-        "TSBaseArray_Ui_Copy",
-        "BigBuffer_IsZero",
-        "BigBuffer_Div"
+        "BigBufferGcd",
+        "BigBufferCompare",
+        "TSBaseArrayUiCopy",
+        "BigBufferIsZero",
+        "BigBufferDiv"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4166,7 +4166,7 @@
       ]
     },
     {
-      "name": "BigBuffer_MulMod",
+      "name": "BigBufferMulMod",
       "address": "004245f0",
       "lines": [
         {
@@ -4176,9 +4176,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_MulMod",
-        "BigBuffer_Mul",
-        "BigBuffer_Div"
+        "BigBufferMulMod",
+        "BigBufferMul",
+        "BigBufferDiv"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4210,7 +4210,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Pow",
+      "name": "BigBufferPow",
       "address": "00424640",
       "lines": [
         {
@@ -4220,9 +4220,9 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Pow",
-        "TSBaseArray_Ui_Copy",
-        "BigBuffer_Mul"
+        "BigBufferPow",
+        "TSBaseArrayUiCopy",
+        "BigBufferMul"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4250,7 +4250,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Rand",
+      "name": "BigBufferRand",
       "address": "00424700",
       "lines": [
         {
@@ -4260,18 +4260,18 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Rand",
-        "SBIG_TrimLeadingZeros",
+        "BigBufferRand",
+        "TrimLeadingZeros",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
-        "SBIG_GrowToIndex",
+        "TSFixedArrayUiReallocData",
+        "GrowToIndex",
         "SMemZero",
-        "BigBuffer_Mul",
-        "BigBuffer_Shr",
-        "BigBuffer_Add",
-        "BigBuffer_Shl",
-        "BigBuffer_Div",
-        "TSBaseArray_Ui_Copy"
+        "BigBufferMul",
+        "BigBufferShr",
+        "BigBufferAdd",
+        "BigBufferShl",
+        "BigBufferDiv",
+        "TSBaseArrayUiCopy"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4300,7 +4300,7 @@
       ]
     },
     {
-      "name": "BigBuffer_Square",
+      "name": "BigBufferSquare",
       "address": "00424b00",
       "lines": [
         {
@@ -4310,13 +4310,13 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_Square",
+        "BigBufferSquare",
         "TSGrowableArray_Ui_CalcChunkSize",
-        "TSFixedArray_Ui_ReallocData",
-        "SBIG_BigBuffer_GetWord",
+        "TSFixedArrayUiReallocData",
+        "BigBufferGetWord",
         "SMemZero",
-        "SBIG_Accumulator_AddWithCarry",
-        "TSBaseArray_Ui_Copy"
+        "AccumulatorAddWithCarry",
+        "TSBaseArrayUiCopy"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4378,7 +4378,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigDiv",
-        "BigBuffer_Div"
+        "BigBufferDiv"
       ],
       "usedTypes": [
         "BigData",
@@ -4412,7 +4412,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigGcd",
-        "BigBuffer_Gcd"
+        "BigBufferGcd"
       ],
       "usedTypes": [
         "BigData"
@@ -4445,7 +4445,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigMod",
-        "BigBuffer_Div"
+        "BigBufferDiv"
       ],
       "usedTypes": [
         "BigData",
@@ -4479,7 +4479,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigMul",
-        "BigBuffer_Mul"
+        "BigBufferMul"
       ],
       "usedTypes": [
         "BigData"
@@ -4512,7 +4512,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigMulMod",
-        "BigBuffer_MulMod"
+        "BigBufferMulMod"
       ],
       "usedTypes": [
         "BigData"
@@ -4549,7 +4549,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigPow",
-        "BigBuffer_Pow"
+        "BigBufferPow"
       ],
       "usedTypes": [
         "BigData",
@@ -4583,7 +4583,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigRand",
-        "BigBuffer_Rand"
+        "BigBufferRand"
       ],
       "usedTypes": [
         "BigData"
@@ -4616,7 +4616,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigSquare",
-        "BigBuffer_Square"
+        "BigBufferSquare"
       ],
       "usedTypes": [
         "BigData"
@@ -4634,7 +4634,7 @@
       ]
     },
     {
-      "name": "BigBuffer_InvMod",
+      "name": "BigBufferInvMod",
       "address": "00424fb0",
       "lines": [
         {
@@ -4644,15 +4644,15 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_InvMod",
-        "TSBaseArray_Ui_Copy",
-        "BigBuffer_SetOne",
-        "BigBuffer_SetZero",
-        "BigBuffer_IsZero",
-        "BigBuffer_Div",
-        "BigBuffer_Mul",
-        "BigBuffer_Add",
-        "BigBuffer_Sub"
+        "BigBufferInvMod",
+        "TSBaseArrayUiCopy",
+        "BigBufferSetOne",
+        "BigBufferSetZero",
+        "BigBufferIsZero",
+        "BigBufferDiv",
+        "BigBufferMul",
+        "BigBufferAdd",
+        "BigBufferSub"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4680,7 +4680,7 @@
       ]
     },
     {
-      "name": "BigBuffer_PowMod",
+      "name": "BigBufferPowMod",
       "address": "00425150",
       "lines": [
         {
@@ -4690,13 +4690,13 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_PowMod",
-        "SBIG_TrimLeadingZeros",
-        "BigBuffer_SetOne",
-        "BigBuffer_MulMod",
-        "BigBuffer_Square",
-        "BigBuffer_Div",
-        "TSBaseArray_Ui_Copy"
+        "BigBufferPowMod",
+        "TrimLeadingZeros",
+        "BigBufferSetOne",
+        "BigBufferMulMod",
+        "BigBufferSquare",
+        "BigBufferDiv",
+        "TSBaseArrayUiCopy"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4739,7 +4739,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigInvMod",
-        "BigBuffer_InvMod"
+        "BigBufferInvMod"
       ],
       "usedTypes": [
         "BigData"
@@ -4772,7 +4772,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigPowMod",
-        "BigBuffer_PowMod"
+        "BigBufferPowMod"
       ],
       "usedTypes": [
         "BigData"
@@ -4798,7 +4798,7 @@
       ]
     },
     {
-      "name": "BigBuffer_IsPrime",
+      "name": "BigBufferIsPrime",
       "address": "00425350",
       "lines": [
         {
@@ -4808,20 +4808,20 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_IsPrime",
-        "SBIG_TrimLeadingZeros",
-        "BigBuffer_IsZero",
-        "BigBuffer_FromUnsigned",
-        "BigBuffer_Div",
-        "BigBuffer_Div_Ux",
-        "BigBuffer_IsOne",
-        "BigBuffer_Sub_Ui",
-        "TSBaseArray_Ui_Copy",
-        "SBIG_BigBuffer_FindLowestBit",
-        "BigBuffer_Shr",
-        "BigBuffer_Compare",
-        "BigBuffer_PowMod",
-        "BigBuffer_MulMod"
+        "BigBufferIsPrime",
+        "TrimLeadingZeros",
+        "BigBufferIsZero",
+        "BigBufferFromUnsigned",
+        "BigBufferDiv",
+        "BigBufferDivUx",
+        "BigBufferIsOne",
+        "BigBufferSubUi",
+        "TSBaseArrayUiCopy",
+        "BigBufferFindLowestBit",
+        "BigBufferShr",
+        "BigBufferCompare",
+        "BigBufferPowMod",
+        "BigBufferMulMod"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4853,7 +4853,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigIsPrime",
-        "BigBuffer_IsPrime"
+        "BigBufferIsPrime"
       ],
       "usedTypes": [
         "BigData"
@@ -4867,7 +4867,7 @@
       ]
     },
     {
-      "name": "BigBuffer_FindPrime",
+      "name": "BigBufferFindPrime",
       "address": "004255e0",
       "lines": [
         {
@@ -4877,18 +4877,18 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "BigBuffer_FindPrime",
-        "BigBuffer_Set2Exp",
-        "BigBuffer_Add",
-        "BigBuffer_Div",
-        "SBIG_BigBuffer_IsLowestBitClear",
-        "BigBuffer_Add_Ui",
-        "BigBuffer_Sub_Ui",
-        "BigBuffer_IsPrime",
-        "BigBuffer_IsOne",
-        "BigBuffer_Gcd",
-        "BigBuffer_Compare",
-        "BigBuffer_Sub"
+        "BigBufferFindPrime",
+        "BigBufferSet2Exp",
+        "BigBufferAdd",
+        "BigBufferDiv",
+        "BigBufferIsLowestBitClear",
+        "BigBufferAddUi",
+        "BigBufferSubUi",
+        "BigBufferIsPrime",
+        "BigBufferIsOne",
+        "BigBufferGcd",
+        "BigBufferCompare",
+        "BigBufferSub"
       ],
       "usedTypes": [
         "BigBuffer",
@@ -4932,7 +4932,7 @@
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
         "SBigFindPrime",
-        "BigBuffer_FindPrime"
+        "BigBufferFindPrime"
       ],
       "usedTypes": [
         "BigData",
@@ -4959,7 +4959,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Constructor_Unref_0044df10",
+      "name": "TSBaseArrayUcAltConstructor2",
       "address": "0044df10",
       "lines": [
         {
@@ -4969,7 +4969,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Constructor_Unref_0044df10"
+        "TSBaseArrayUcAltConstructor2"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -4983,7 +4983,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Constructor_Unref_00450870",
+      "name": "TSBaseArrayUcAltConstructor3",
       "address": "00450870",
       "lines": [
         {
@@ -4993,7 +4993,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Constructor_Unref_00450870"
+        "TSBaseArrayUcAltConstructor3"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -5007,7 +5007,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Constructor_Unref_0047f930",
+      "name": "TSBaseArrayUcAltConstructor4",
       "address": "0047f930",
       "lines": [
         {
@@ -5017,7 +5017,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Constructor_Unref_0047f930"
+        "TSBaseArrayUcAltConstructor4"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -5031,7 +5031,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Constructor_Unref_0051d2c0",
+      "name": "TSBaseArrayUcAltConstructor5",
       "address": "0051d2c0",
       "lines": [
         {
@@ -5041,7 +5041,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Constructor_Unref_0051d2c0"
+        "TSBaseArrayUcAltConstructor5"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -5055,7 +5055,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Constructor_Unref_00601e00",
+      "name": "TSBaseArrayUcAltConstructor6",
       "address": "00601e00",
       "lines": [
         {
@@ -5065,7 +5065,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Constructor_Unref_00601e00"
+        "TSBaseArrayUcAltConstructor6"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -5079,7 +5079,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Constructor_Unref_00603f40",
+      "name": "TSBaseArrayUcAltConstructor7",
       "address": "00603f40",
       "lines": [
         {
@@ -5089,7 +5089,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Constructor_Unref_00603f40"
+        "TSBaseArrayUcAltConstructor7"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -5103,7 +5103,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Constructor_Unref_0060e200",
+      "name": "TSBaseArrayUcAltConstructor8",
       "address": "0060e200",
       "lines": [
         {
@@ -5113,7 +5113,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Constructor_Unref_0060e200"
+        "TSBaseArrayUcAltConstructor8"
       ],
       "usedTypes": [
         "BigBuffer"
@@ -5127,7 +5127,7 @@
       ]
     },
     {
-      "name": "TSBaseArray_UcAlt_Constructor_Unref_0060e220",
+      "name": "TSBaseArrayUcAltConstructor9",
       "address": "0060e220",
       "lines": [
         {
@@ -5137,7 +5137,7 @@
       ],
       "namespace": "Storm::Source::SBig",
       "calledFunctions": [
-        "TSBaseArray_UcAlt_Constructor_Unref_0060e220"
+        "TSBaseArrayUcAltConstructor9"
       ],
       "usedTypes": [
         "BigBuffer"

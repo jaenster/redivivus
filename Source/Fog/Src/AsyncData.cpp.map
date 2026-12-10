@@ -223,7 +223,7 @@
       ],
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
-        "SFILE_SetRequestPriorityByBuffer",
+        "SetRequestPriorityByBuffer",
         "ASYNCDATA_SetPriority",
         "GetInstructionPointer",
         "ERROR_UnrecoverableInternalError_Halt",
@@ -282,7 +282,7 @@
       "namespace": "Fog::Src::AsyncData",
       "calledFunctions": [
         "ASYNCDATA_DeferPriorityUpdates",
-        "SFILE_SetRequestPriorityByBuffer",
+        "SetRequestPriorityByBuffer",
         "GetInstructionPointer",
         "ERROR_UnrecoverableInternalError_Halt",
         "exit"
@@ -311,7 +311,7 @@
       "calledFunctions": [
         "ASYNCDATA_WaitForCompletion",
         "ASYNCDATA_IsComplete",
-        "SFILE_SetRequestPriorityByBuffer",
+        "SetRequestPriorityByBuffer",
         "ASYNCDATA_CancelAndCleanup",
         "GetInstructionPointer",
         "ERROR_UnrecoverableInternalError_Halt",
@@ -437,7 +437,7 @@
       "calledFunctions": [
         "ASYNCDATA_Free",
         "ASYNCDATA_IsComplete",
-        "SFILE_CancelAsyncRequestNoReturn",
+        "CancelAsyncRequestNoReturn",
         "ASYNCDATA_CancelAndCleanup",
         "FreeServerMemory",
         "GetInstructionPointer",

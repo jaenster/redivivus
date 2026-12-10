@@ -4,7 +4,7 @@
   "file": "Source/Storm/Source/SSignature.cpp",
   "functions": [
     {
-      "name": "SSIG_InitBigNum",
+      "name": "InitBigNum",
       "address": "0041d320",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSIG_InitBigNum",
+        "InitBigNum",
         "SBigNew"
       ],
       "usedTypes": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "SSIG_FreeBigNum",
+      "name": "FreeBigNum",
       "address": "0041d330",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSIG_FreeBigNum",
+        "FreeBigNum",
         "SBigDel"
       ],
       "usedTypes": [
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "Signature_HasMagic",
+      "name": "HasMagic",
       "address": "0041d340",
       "lines": [
         {
@@ -64,7 +64,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "Signature_HasMagic"
+        "HasMagic"
       ],
       "usedTypes": [
         "int32_t",
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "name": "SSIG_HashData",
+      "name": "HashData",
       "address": "0041d370",
       "lines": [
         {
@@ -102,10 +102,10 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSIG_HashData",
-        "Sha1_Initialize",
-        "Sha1_Append",
-        "Sha1_Finalize",
+        "HashData",
+        "Sha1Init",
+        "Sha1Append",
+        "Sha1Finalize",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "SSignatureVerifyStream_Begin",
+      "name": "SSignatureVerifyStreamBegin",
       "address": "0041d3b0",
       "lines": [
         {
@@ -140,9 +140,9 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSignatureVerifyStream_Begin",
+        "SSignatureVerifyStreamBegin",
         "SMemAlloc",
-        "Sha1_Initialize"
+        "Sha1Init"
       ],
       "usedTypes": [
         "D2SsigContextStrc",
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "SSignatureVerifyStream_GetSignatureLength",
+      "name": "SSignatureVerifyStreamGetSignatureLength",
       "address": "0041d410",
       "lines": [
         {
@@ -177,7 +177,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSignatureVerifyStream_GetSignatureLength"
+        "SSignatureVerifyStreamGetSignatureLength"
       ],
       "usedTypes": [
         "D2SsigContextStrc",
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "name": "SSignatureVerifyStream_ProvideData",
+      "name": "SSignatureVerifyStreamProvideData",
       "address": "0041d420",
       "lines": [
         {
@@ -202,8 +202,8 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSignatureVerifyStream_ProvideData",
-        "Sha1_Append",
+        "SSignatureVerifyStreamProvideData",
+        "Sha1Append",
         "SMemCopy",
         "SMemMove"
       ],
@@ -277,14 +277,14 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSIG_HashData",
+        "HashData",
         "SSignatureGenerate",
-        "Signature_HasMagic",
+        "HasMagic",
         "SMemFill",
         "SMemCopy",
         "RsaKey",
-        "CryptRSA_Prepare",
-        "CryptRSA_Process",
+        "CryptRSAPrepare",
+        "CryptRSAProcess",
         "SMemCmp",
         "~RsaKey",
         "__security_check_cookie"
@@ -332,7 +332,7 @@
       ]
     },
     {
-      "name": "SSignatureVerifyStream_Finish",
+      "name": "SSignatureVerifyStreamFinish",
       "address": "0041d6d0",
       "lines": [
         {
@@ -344,12 +344,12 @@
       "calledFunctions": [
         "RsaKey",
         "~RsaKey",
-        "SSignatureVerifyStream_Finish",
+        "SSignatureVerifyStreamFinish",
         "SMemFill",
-        "Sha1_Finalize",
+        "Sha1Finalize",
         "SMemCopy",
-        "CryptRSA_Prepare",
-        "CryptRSA_Process",
+        "CryptRSAPrepare",
+        "CryptRSAProcess",
         "SMemCmp",
         "SMemFree",
         "__security_check_cookie"
@@ -387,9 +387,9 @@
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
         "SSignatureVerify",
-        "SSignatureVerifyStream_Begin",
-        "SSignatureVerifyStream_ProvideData",
-        "SSignatureVerifyStream_Finish"
+        "SSignatureVerifyStreamBegin",
+        "SSignatureVerifyStreamProvideData",
+        "SSignatureVerifyStreamFinish"
       ],
       "usedTypes": [
         "uint32_t",
@@ -462,7 +462,7 @@
       ]
     },
     {
-      "name": "SSIG_FreeBigNum_Unref_00518b80",
+      "name": "FreeBigNum2",
       "address": "00518b80",
       "lines": [
         {
@@ -472,7 +472,7 @@
       ],
       "namespace": "Storm::Source::SSignature",
       "calledFunctions": [
-        "SSIG_FreeBigNum_Unref_00518b80",
+        "FreeBigNum2",
         "SLogClose"
       ],
       "usedTypes": [

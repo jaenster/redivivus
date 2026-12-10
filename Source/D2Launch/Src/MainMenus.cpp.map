@@ -15,7 +15,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "FORMS_DestroyEncoderContext_Thunk_Unref_0041f930",
-        "COMPRESS_DestroyEncoderContext"
+        "CompressDestroyEncoderContext"
       ],
       "usedTypes": [
         "uint32_t"
@@ -40,7 +40,7 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "FORMS_DestroyEncoderContext_Thunk_Unref_0041f940",
-        "COMPRESS_DestroyEncoderContext"
+        "CompressDestroyEncoderContext"
       ],
       "usedTypes": [
         "uint32_t"

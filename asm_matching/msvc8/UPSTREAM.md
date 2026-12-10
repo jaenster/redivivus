@@ -74,7 +74,7 @@ if-chain as comparisons; Ghidra hands the switch back as nested or chained
 ifs. Where the original subtracts, the chain was a switch
 (ERRORMANAGER_ServiceControlHandler, 00406410). A switch whose cases all
 leave the function also comes back as separate ifs, `if (!v) { ...; return
-a; } if (v == 1) { ...; return b; }` (SFILE_ReadFileChecked, 004154b0). Only
+a; } if (v == 1) { ...; return b; }` (ReadFileChecked, 004154b0). Only
 clean chains and such runs on one variable are converted here; the nested
 forms need the decompiler's own switch recovery.
 
@@ -130,7 +130,7 @@ SEED_RollLimitedRandomNumber); likewise the quotient, and a bit test of the
 low dword, `(uint64_t)d2_bits_of(s) & 1`, is `s.nSeedLow & 1`. A zero extension, a
 cast to a byte or a word, comes back as a mask, `nUpper & 0xff`: compiled as
 written VC8 masks (`and eax, 0xff`) where the original has `movzx eax, al`
-(SFILE_Hash, 00415330); `(uint8_t)nUpper` is what it compiles to that.
+(Hash, 00415330); `(uint8_t)nUpper` is what it compiles to that.
 
 **Zero-fills and copies as the loops they were** (`fix_stringops.py`). VC8
 SP1 expands no memset beyond 32 bytes, and an index loop it unrolls or turns
@@ -184,7 +184,7 @@ gets which value is the signature's and the body's to say. The ones an earlier
 version of the fixer retyped with one value were set by hand from EAX at each
 of the original's returns - early exits returning 0 where the end returns 1
 (the SKILLDESC_Format* family, 004e79e0 and on), a callee's result (`return
-SKILLDESC_FormatSignedRangeOrValue(...)`, 004e7f40; SMSG_InternalRegister,
+SKILLDESC_FormatSignedRangeOrValue(...)`, 004e7f40; InternalRegister,
 00420a70), a flag (`return bRechargedAny;`, ITEMMODE_HandleCursorItem,
 0055fe80) or a truth value (`return D2CheckCorpseConsumed(pUnit, 7) != 0;`,
 CorpseConsumedCheck, 005c3300). Two stay `void` for now:
@@ -261,7 +261,7 @@ function with a local D2DamageStrc gets a cookie the original does not have
 member a struct of byte fields. Padding the compiler inserts by itself needs
 no member at all. A local typed by what the function reads of it, `uint8_t
 byFlags`, is loaded into AL and stored as a byte, where the original
-zero-extends the load and stores a dword: it was an int (SMEM_DestroyHeap,
+zero-extends the load and stores a dword: it was an int (DestroyHeap,
 00411f00; `fix_localtype.py`). A packet built on the stack can also come apart:
 NET_SID_CLIENT_Send_0x52_AuthAccountCreate (00522130) fills a salt, a
 verifier and the user name and then sends `nUsernameLen + 0x41` bytes from
