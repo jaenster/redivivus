@@ -1,5 +1,5 @@
 # tools/DiabInst: Blizzard's installer engine. Built here: the Diablo II uninstaller, DIIUnin.exe
-# (Source/, DIIUnin.rc), reconstructed from the 1.00 retail build. It links Storm, which is the tree's
+# (Uninstall/, DIIUnin.rc), reconstructed from the 1.00 retail build. It links Storm, which is the tree's
 # own 1.14d Storm through the MoPaq tools' storm114 layer; compat/ is ours, not original (README.md).
 #
 # Standalone:  cmake -S tools/DiabInst -B build-diabinst -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake
@@ -25,14 +25,14 @@ endif()
 
 set(DIABINST_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 file(GLOB _diiunin CONFIGURE_DEPENDS LIST_DIRECTORIES false
-    "${DIABINST_DIR}/Source/*.cpp" "${DIABINST_DIR}/compat/*.cpp")
+    "${DIABINST_DIR}/Uninstall/*.cpp" "${DIABINST_DIR}/compat/*.cpp")
 add_executable(diiunin WIN32 ${_diiunin} "${DIABINST_DIR}/DIIUnin.rc")
 set_target_properties(diiunin PROPERTIES OUTPUT_NAME DIIUnin)
 target_compile_features(diiunin PRIVATE cxx_std_17)
-target_include_directories(diiunin PRIVATE "${DIABINST_DIR}/Source" "${DIABINST_DIR}/compat" "${D2_ROOT}")
+target_include_directories(diiunin PRIVATE "${DIABINST_DIR}/Uninstall" "${DIABINST_DIR}/compat" "${D2_ROOT}")
 # __FILE__ is the bare file name, as the error dialog shows it from the original's full path.
 target_compile_options(diiunin PRIVATE
-    "$<$<COMPILE_LANGUAGE:CXX>:-g;-Wall;-Wextra;-Werror;-fmacro-prefix-map=${DIABINST_DIR}/Source/=>")
+    "$<$<COMPILE_LANGUAGE:CXX>:-g;-Wall;-Wextra;-Werror;-fmacro-prefix-map=${DIABINST_DIR}/Uninstall/=>")
 target_link_libraries(diiunin PRIVATE
     "$<LINK_GROUP:RESCAN,MoPaqCompat114,MoPaqStorm,MoPaqStormSupport>"
     user32 gdi32 advapi32 shell32 winmm version ole32 comctl32 shlwapi)
