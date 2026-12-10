@@ -15,7 +15,6 @@
 #include "Source/D2Headers/d2_platform.h"
 #include "Source/D2Client/UI/Help.data.h"
 #include "Source/D2Win/Src/D2WinFont.data.h"
-#include "Redivivus/Lua/d2_lua_hooks.h"
 #include "Source/D2Headers/D2MinMax.h"
 static_assert(sizeof(void*) != 4 || offsetof(D2TooltipTextStrc, nX) == 0x800, "the tooltip text buffer is 0x800 bytes");
 
@@ -1270,4 +1269,3 @@ D2TooltipTextStrc DisplayedTooltip = {0}; D2_GLOBAL_GUARD(DisplayedTooltip, "D2W
 
 }}} // namespace D2Win::Src::D2WinFont
 
-D2LUA_WINFONT_ACCESS()

@@ -148,7 +148,6 @@
 #include "Source/D2Game/Unit/SUnit.inline.h"
 #include "Source/D2Game/Monster/Ai/AI.h"
 #include "Source/D2Game/Skills/SkillAss.h"
-#include "Redivivus/Lua/d2_lua_hooks.h"
 #include "Source/D2Headers/D2UnitAccess.h"
 
 using ::D2Common::Units::GetTypeInline;
@@ -2286,7 +2285,6 @@ void __fastcall FreeServerUnit(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
         exit(-1);
       }
 
-      D2LUA_UNIT_FREED(pGame, pUnit);
       UNITS_UnlinkUnitFromRoom(pUnit, pGame, 0);
       pQuestDataList = pUnit->uSideData.pServerSide.pQuestEventList;
       if (pQuestDataList) {

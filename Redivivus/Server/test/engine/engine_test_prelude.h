@@ -3,8 +3,8 @@
 // The engine tests' prelude, forced ahead of Source/D2Headers/d2_platform.h on the native
 // POSIX builds (cmake/server-library.cmake): the C++ library and doctest are read first, with
 // the system's u_long and fd_set moved aside, so the Win32 surface that follows declares its
-// own (as Redivivus/Lua/d2_lua_posix_prelude.h does for the mod runtime). engine_test_main.cpp
-// is compiled with DOCTEST_CONFIG_IMPLEMENT, which brings doctest's implementation in here.
+// own. engine_test_main.cpp is compiled with DOCTEST_CONFIG_IMPLEMENT, which brings doctest's
+// implementation in here.
 #pragma once
 
 #if !defined(_WIN32)

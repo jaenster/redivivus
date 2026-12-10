@@ -187,7 +187,6 @@
 #include "Source/D2Game/Skills/SkillAss.h"
 #include "Source/D2Game/Seed.inline.h"
 #include "Source/Fog/Src/Safesock.h"
-#include "Redivivus/Lua/d2_lua_hooks.h"
 
 #ifndef min
 #define min(a, b) (((a) < (b)) ? (a) : (b))
