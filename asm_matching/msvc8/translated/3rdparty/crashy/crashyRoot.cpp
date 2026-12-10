@@ -2863,8 +2863,10 @@ bool __fastcall DEBUG_EnumerateModulesViaPEB(int * pModuleList) {
 
     // __try / __except (EXCEPTION_EXECUTE_HANDLER): scope table 00702430; a fault in the loader list ends the walk
     D2_SEH_TRY
-      LIST_ENTRY* pListHead = &((D2TebStrc*)NtCurrentTeb())->pProcessEnvironmentBlock->pLdr->tInMemoryOrderModuleList;
-      for (D2LdrMemOrderEntryStrc* pEntry = (D2LdrMemOrderEntryStrc*)pListHead->Flink; &pEntry->tInMemoryOrderLinks != pListHead; pEntry = (D2LdrMemOrderEntryStrc*)pEntry->tInMemoryOrderLinks.Flink) {
+      D2PebLdrDataStrc* pLdr = ((D2TebStrc*)NtCurrentTeb())->pProcessEnvironmentBlock->pLdr;
+      LIST_ENTRY* pListHead = &pLdr->tInMemoryOrderModuleList;
+      for (LIST_ENTRY* pLink = pListHead->Flink; pLink != pListHead; pLink = pLink->Flink) {
+        D2LdrMemOrderEntryStrc* pEntry = (D2LdrMemOrderEntryStrc*)pLink;
         if (!DEBUG_AddModuleToList(pModuleList, pEntry->tFullDllName.wszBuffer, (uint32_t)pEntry->tFullDllName.nLength, (short int*)pEntry->pDllBase)) {
           break;
         }

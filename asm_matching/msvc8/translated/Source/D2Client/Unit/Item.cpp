@@ -1036,7 +1036,8 @@ void __stdcall ITEM_ResetWeaponHandClassIds() {
 
 // Finds the UNITSTAT_item_charged_skill stat matching nParam/nStatLevel on pUnit or any item in its inventory (recursive), then resets the charge count to min(level, nMaxCharge). Used when charged skill charges are restored (e.g. town portal refresh). Returns 1 if the stat was found and updated, 0 otherwise.
 // 1.14d mac: 0010458c
-BOOL __fastcall ITEM_UpdateChargedSkillStat(D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nStatLevel, uint32_t nMaxCharge) {
+// codegen-chosen: nMaxCharge is signed, so the stat-update handler passes its value masked with and, not movzx
+BOOL __fastcall ITEM_UpdateChargedSkillStat(D2UnitStrc * pUnit, int32_t nSkillId, uint32_t nStatLevel, int32_t nMaxCharge) {
     D2StatListExStrc* pStatList;
     D2UnitStrc* pInvItem;
     D2UnitStrc* pCarriedItem;
@@ -1053,14 +1054,14 @@ BOOL __fastcall ITEM_UpdateChargedSkillStat(D2UnitStrc * pUnit, int32_t nSkillId
           return 0;
         }
 
-        nChargeCount = (int)nMaxCharge <= 0 ? 0 : nMaxCharge;
+        nChargeCount = nMaxCharge <= 0 ? 0 : (uint32_t)nMaxCharge;
         if ((int)nChargeCount >= (int)nLevel) {
-          nMaxCharge = nLevel;
+          nMaxCharge = (int32_t)nLevel;
         } else {
-          nMaxCharge = nChargeCount;
+          nMaxCharge = (int32_t)nChargeCount;
         }
 
-        D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(pStatList, UNITSTAT_item_charged_skill, (nLevel << 8) + (nMaxCharge & 0xff), nStatParamPacked, pUnit);
+        D2Common::Stats::StatsEx::STATLIST_SetStatValueInBaseArraySafe(pStatList, UNITSTAT_item_charged_skill, (nLevel << 8) + ((uint32_t)nMaxCharge & 0xff), nStatParamPacked, pUnit);
         return 1;
       }
     }
