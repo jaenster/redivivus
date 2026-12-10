@@ -12191,7 +12191,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0061f380	0061f47a	D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_lvlmaze	Source/D2Common/DataTbls/LvlTbls	sourcemap	56	56	0	1.000	MATCH	2 refs unverified	250	0
 0061f480	0061f48c	D2Common::DATATBLS::LvlTbls::TXT_FreeTxt_LvlMaze	Source/D2Common/DataTbls/LvlTbls	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
 0061f490	0061f4f4	D2Common::DATATBLS::LvlTbls::TXT_LvlMaze_FindLineByLevelId	Source/D2Common/DataTbls/LvlTbls	sourcemap	33	33	0	0.970	MATCH	3 refs unverified	100	0
-0061f500	0061f9b3	D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_lvlsub	Source/D2Common/DataTbls/LvlTbls	sourcemap	243	243	38	0.926	INSN_COUNT_MATCH	2 refs differ; 15 refs unverified	1141	29
+0061f500	0061f9b3	D2Common::DATATBLS::LvlTbls::TXT_AllocTxt_lvlsub	Source/D2Common/DataTbls/LvlTbls	sourcemap	243	243	0	0.996	MATCH	16 refs unverified	1203	0
 0061f9c0	0061fa8e	D2Common::DATATBLS::LvlTbls::TXT_FreeTxt_LvlSub	Source/D2Common/DataTbls/LvlTbls	sourcemap	52	52	0	1.000	MATCH	13 refs unverified	199	0
 0061fa90	0061fae0	D2Common::DATATBLS::LvlTbls::TXT_LvlSub_GetLineFromSubType	Source/D2Common/DataTbls/LvlTbls	sourcemap	24	24	0	0.958	MATCH	3 refs unverified	80	0
 0061fae0	0061fbe2	D2Common::DATATBLS::LvlTbls::LVLTBLS_LoadLvlTypeTileLibraries	Source/D2Common/DataTbls/LvlTbls	sourcemap	81	81	0	0.988	MATCH	8 refs unverified	258	0
@@ -12658,7 +12658,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0062e9e0	0062ea25	D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_magic	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	69	0
 0062ea30	0062ea78	D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_normal	Source/D2Common/Items/Items	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	72	0
 0062ea80	0062eaed	D2Common::ITEMS::Items::ITEM_GetTxtItemTypes_BodyLoc1andBodyLoc2	Source/D2Common/Items/Items	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	109	0
-0062eaf0	0062ed44	D2Common::ITEMS::Items::ITEM_CheckEquipRequirements	Source/D2Common/Items/Items	sourcemap	234	234	30	0.944	INSN_COUNT_MATCH		552	37
+0062eaf0	0062ed44	D2Common::ITEMS::Items::ITEM_CheckEquipRequirements	Source/D2Common/Items/Items	sourcemap	234	234	0	1.000	MATCH		596	0
 0062ed50	0062edc2	D2Common::ITEMS::Items::ITEMS_CheckBodyLocationFit	Source/D2Common/Items/Items	sourcemap	49	49	0	1.000	MATCH		114	0
 0062edd0	0062efb0	D2Common::ITEMS::Items::ITEMS_CalcStaffModsPriceModifier	Source/D2Common/Items/Items	sourcemap	147	147	0	1.000	MATCH	2 refs unverified	480	0
 0062efb0	0062fdc0	D2Common::ITEMS::Items::ITEMS_CalcTransactionCost	Source/D2Common/Items/Items	sourcemap	1197	1197	0	0.999	MATCH	1 refs unverified	3557	0
@@ -12691,7 +12691,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00634260	006342ac	D2Common::DATATBLS::ItemTbls::TXT_RareAffixes_GetLine	Source/D2Common/DataTbls/ItemTbls	sourcemap	25	25	0	0.960	MATCH	3 refs unverified	76	0
 006342b0	00634d8e	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_uniqueitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	422	422	0	0.998	MATCH	11 refs unverified	2782	0
 00634d90	00634db2	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeUniqueItems	Source/D2Common/DataTbls/ItemTbls	sourcemap	8	8	0	1.000	MATCH	3 refs unverified	34	0
-00634dc0	00636726	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_setitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	923	923	60	0.933	INSN_MATCH	2 refs differ; 20 refs unverified	6145	357
+00634dc0	00636726	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_setitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	923	923	0	0.998	MATCH	21 refs unverified	6502	0
 00636730	0063676b	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeSetsAndSetItems	Source/D2Common/DataTbls/ItemTbls	sourcemap	16	16	0	1.000	MATCH	6 refs unverified	59	0
 00636770	00636aff	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_qualityitems	Source/D2Common/DataTbls/ItemTbls	sourcemap	167	167	0	1.000	MATCH	9 refs unverified	911	0
 00636b00	00636b0c	D2Common::DATATBLS::ItemTbls::DATATBLS_UnloadQualityItemsTxt	Source/D2Common/DataTbls/ItemTbls	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
@@ -12726,7 +12726,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00638d80	006393df	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_itemtypes	Source/D2Common/DataTbls/ItemTbls	sourcemap	288	288	0	1.000	MATCH	22 refs unverified	1628	0
 006393e0	00639411	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeItemTypes	Source/D2Common/DataTbls/ItemTbls	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	49	0
 00639420	0063949e	D2Common::DATATBLS::ItemTbls::ITEMTBLS_CheckIfDataFileExists	Source/D2Common/DataTbls/ItemTbls	sourcemap	39	39	0	1.000	MATCH	1 refs unverified	126	0
-006394a0	00639c8e	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_runes	Source/D2Common/DataTbls/ItemTbls	sourcemap	322	322	7	0.984	INSN_COUNT_MATCH	11 refs unverified	2015	13
+006394a0	00639c8e	D2Common::DATATBLS::ItemTbls::TXT_AllocTxt_runes	Source/D2Common/DataTbls/ItemTbls	sourcemap	322	322	0	0.997	MATCH	11 refs unverified	2030	0
 00639c90	00639ca8	D2Common::DATATBLS::ItemTbls::ITEMTBLS_FreeRunes	Source/D2Common/DataTbls/ItemTbls	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	24	0
 00639cb0	00639cb6	D2Common::DATATBLS::ItemTbls::TXT_GetRuneTableSize	Source/D2Common/DataTbls/ItemTbls	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00639cc0	00639d5e	D2Common::DATATBLS::ItemTbls::ITEMTBLS_CopyRunewordRecord	Source/D2Common/DataTbls/ItemTbls	sourcemap	51	51	0	1.000	MATCH	8 refs unverified	158	0
@@ -12877,7 +12877,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0063d690	0063d705	D2Common::INVENTORY::Inventory::ITEM_GetBodyComponents	Source/D2Common/Inventory/Inventory	sourcemap	32	32	0	0.969	MATCH	1 refs unverified	117	0
 0063d710	0063d8f2	D2Common::INVENTORY::Inventory::INVENTORY_InitializeItemTypeTable	Source/D2Common/Inventory/Inventory	sourcemap	135	135	0	1.000	MATCH	16 refs unverified	479	0
 0063d900	0063d92c	D2Common::INVENTORY::Inventory::INVENTORY_GetAlternateGfxIndex	Source/D2Common/Inventory/Inventory	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	44	0
-0063d930	0063da61	D2Common::INVENTORY::Inventory::INVENTORY_UpdateCompositeWeaponGfx	Source/D2Common/Inventory/Inventory	sourcemap	109	109	71	0.789	INSN_COUNT_MATCH	1 refs unverified	234	65
+0063d930	0063da61	D2Common::INVENTORY::Inventory::INVENTORY_UpdateCompositeWeaponGfx	Source/D2Common/Inventory/Inventory	sourcemap	109	109	0	0.991	MATCH	1 refs unverified	305	0
 0063da70	0063db73	D2Common::INVENTORY::Inventory::INVENTORY_SetEquippedItemAppearance	Source/D2Common/Inventory/Inventory	sourcemap	100	100	0	0.990	MATCH	1 refs unverified	259	0
 0063db80	0063db83	D2Common::Monsters::MONSTERS::MONSTERS_OnInitMonster_NoOp_Unref_0063db80	Source/D2Common/Monsters/MONSTERS	sourcemap	1	1	0	1.000	MATCH		3	0
 0063db90	0063dbb8	D2Common::INVENTORY::Inventory::INVENTORY_CalculateSwapActionCode	Source/D2Common/Inventory/Inventory	sourcemap	16	16	0	1.000	MATCH		40	0
@@ -12935,7 +12935,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00641890	00641925	D2Common::Collision::COLLISION_IsUnitInRange	Source/D2Common/Collision	sourcemap	66	66	0	1.000	MATCH		149	0
 00641930	00641998	D2Common::Collision::CoordIsInRoom	Source/D2Common/Collision	sourcemap	50	50	0	1.000	MATCH		104	0
 006419a0	006419f0	D2Common::Collision::COLLISION_IsUnitTargetable	Source/D2Common/Collision	exact	22	22	0	1.000	MATCH		57	0
-006419f0	00641ca4	D2Common::Collision::COLLISION_FindNearbyUnitByCallback	Source/D2Common/Collision	sourcemap	226	225	0	0.585	OUR-1	19 table entries differ	336	232
+006419f0	00641ca4	D2Common::Collision::COLLISION_FindNearbyUnitByCallback	Source/D2Common/Collision	sourcemap	226	226	0	1.000	MATCH		634	0
 00641cb0	00641f1c	D2Common::Collision::CallCollisionFunction	Source/D2Common/Collision	sourcemap	202	202	0	1.000	MATCH		564	0
 00641f20	00641f57	D2Common::Drlg::PLAYER_SetSkillHitFlagAndStoreTarget	Source/D2Common/Drlg/Drlg	sourcemap	23	23	0	1.000	MATCH		55	0
 00641f60	00642008	D2Common::Drlg::DRLGACTMISC_LoadTileProjects	Source/D2Common/Drlg/Drlg	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	168	0
@@ -13579,7 +13579,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0065d7d0	0065d945	D2Common::ITEMS::ItemMods::PropertyFunc_MaxDamage	Source/D2Common/Items/ItemMods	sourcemap	142	142	0	0.993	MATCH	1 refs unverified	373	0
 0065d950	0065db88	D2Common::ITEMS::ItemMods::PropertyFunc_EnhancedDamage	Source/D2Common/Items/ItemMods	sourcemap	220	220	0	0.995	MATCH	1 refs unverified	568	0
 0065db90	0065dbb7	D2Common::ITEMS::ItemMods::PropertyFunc_AllSkills	Source/D2Common/Items/ItemMods	sourcemap	18	18	0	1.000	MATCH		39	0
-0065dbc0	0065dd77	D2Common::ITEMS::ItemMods::PropertyFunc_Charges	Source/D2Common/Items/ItemMods	sourcemap	157	157	22	0.822	INSN_COUNT_MATCH	2 refs unverified	397	37
+0065dbc0	0065dd77	D2Common::ITEMS::ItemMods::PropertyFunc_Charges	Source/D2Common/Items/ItemMods	sourcemap	157	157	0	1.000	MATCH	2 refs unverified	439	0
 0065dd80	0065de38	D2Common::ITEMS::ItemMods::PropertyFunc_PackedStat	Source/D2Common/Items/ItemMods	sourcemap	61	61	0	0.984	MATCH	1 refs unverified	184	0
 0065de40	0065e06f	D2Common::ITEMS::ItemMods::PropertyFunc_MinMaxDamagePair	Source/D2Common/Items/ItemMods	sourcemap	215	215	0	0.995	MATCH	1 refs unverified	559	0
 0065e070	0065e170	D2Common::ITEMS::ItemMods::ITEMMOD_ApplyTripleStat	Source/D2Common/Items/ItemMods	sourcemap	100	100	0	0.990	MATCH	1 refs unverified	256	0
@@ -13671,7 +13671,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00661880	00661992	D2Common::DATATBLS::MissileTbls::MISSILETBLS_ValidateCalcCode	Source/D2Common/DataTbls/MissileTbls	sourcemap	104	104	0	1.000	MATCH	5 refs unverified	274	0
 006619a0	00661a2e	D2Common::DATATBLS::MissileTbls::MissileCalcLinker	Source/D2Common/DataTbls/MissileTbls	sourcemap	49	49	0	1.000	MATCH	4 refs unverified	142	0
 00661a30	00661b20	D2Common::DATATBLS::MissileTbls::MISSILETBLS_ValidateAndClampField	Source/D2Common/DataTbls/MissileTbls	sourcemap	72	72	0	1.000	MATCH	1 refs unverified	200	0
-00661b20	00663205	D2Common::DATATBLS::MissileTbls::TXT_AllocTxt_missiles	Source/D2Common/DataTbls/MissileTbls	sourcemap	821	822	0	0.975	OUR+1		5762	79
+00661b20	00663205	D2Common::DATATBLS::MissileTbls::TXT_AllocTxt_missiles	Source/D2Common/DataTbls/MissileTbls	sourcemap	821	821	0	1.000	MATCH	17 refs unverified	5861	0
 00663210	00663267	D2Common::DATATBLS::MissileTbls::MISSILETBLS_FreeTxt	Source/D2Common/DataTbls/MissileTbls	sourcemap	26	26	0	1.000	MATCH	7 refs unverified	87	0
 00663270	006632b9	D2Common::DATATBLS::MissileTbls::MISSILETBLS_CalculateVelocity	Source/D2Common/DataTbls/MissileTbls	sourcemap	24	24	0	1.000	MATCH	2 refs unverified	73	0
 006632c0	00663303	D2Common::Merc::MERC_GetWeaponAnimIndex	Source/D2Common/Merc	sourcemap	27	27	0	1.000	MATCH	2 refs unverified	64	0
@@ -13905,7 +13905,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0066d290	0066d3ab	D2Common::Drlg::DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid	Source/D2Common/Drlg/DrlgAnim	sourcemap	102	102	0	1.000	MATCH		283	0
 0066d3b0	0066d40e	D2Common::Drlg::DrlgAnim::AnimateTile	Source/D2Common/Drlg/DrlgAnim	sourcemap	36	36	0	1.000	MATCH		94	0
 0066d410	0066d436	D2Common::Drlg::DrlgAnim::AnimateTiles	Source/D2Common/Drlg/DrlgAnim	sourcemap	16	16	0	1.000	MATCH		35	0
-0066d440	0066d6f4	D2Common::Drlg::DrlgAnim::DRLGANIM_AllocAnimatedTiles	Source/D2Common/Drlg/DrlgAnim	sourcemap	225	225	31	0.956	INSN_COUNT_MATCH	2 refs unverified	646	22
+0066d440	0066d6f4	D2Common::Drlg::DrlgAnim::DRLGANIM_AllocAnimatedTiles	Source/D2Common/Drlg/DrlgAnim	sourcemap	225	225	0	0.996	MATCH	2 refs unverified	677	0
 0066d700	0066d74d	D2Common::Drlg::DrlgAnim::DRLGROOMTILE_AllocAnimTiles	Source/D2Common/Drlg/DrlgAnim	sourcemap	37	37	0	1.000	MATCH		77	0
 0066d750	0066d7db	D2Common::Drlg::DRLGANIM_PropagateAnimationData	Source/D2Common/Drlg/RoomTile	sourcemap	60	60	0	1.000	MATCH		133	0
 0066d7e0	0066d7e8	D2Common::Drlg::DrlgAnim::DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0	Source/D2Common/Drlg/DrlgAnim	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	8	0
@@ -14188,7 +14188,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0067d710	0067d7a0	D2Common::Drlg::DRLGROOMEX_InitializeOutdoorRoom	Source/D2Common/Drlg/Drlg	sourcemap	60	60	0	1.000	MATCH		144	0
 0067d7a0	0067d7ac	D2Common::Drlg::DRLGOUTROOM_HasOutdoorBorderFlag	Source/D2Common/Drlg/Drlg	sourcemap	4	4	0	1.000	MATCH		12	0
 0067d7b0	0067d7d8	D2Common::Drlg::DRLGPLACE_SetOrientedSizeInline	Source/D2Common/Drlg/Drlg	exact	10	10	0	1.000	MATCH		40	0
-0067d7e0	0067d82f	D2Common::Drlg::DRLGOUTROOM_SetupRoomCoordsFromTable	Source/D2Common/Drlg/Drlg	sourcemap	22	25	0	0.553	OUR+3		60	19
+0067d7e0	0067d82f	D2Common::Drlg::DRLGOUTROOM_SetupRoomCoordsFromTable	Source/D2Common/Drlg/Drlg	sourcemap	22	22	0	1.000	MATCH	2 refs unverified	79	0
 0067d830	0067d8d3	D2Common::Drlg::DRLGPLACE_OrientedFixedOffset	Source/D2Common/Drlg/Drlg	sourcemap	46	46	0	1.000	MATCH		163	0
 0067d8e0	0067d97f	D2Common::Drlg::DRLGPLACE_OrientedAbsolutePos	Source/D2Common/Drlg/Drlg	sourcemap	43	43	0	1.000	MATCH		159	0
 0067d980	0067da68	D2Common::Drlg::DRLGPLACE_OrientedTableLookup	Source/D2Common/Drlg/Drlg	sourcemap	64	64	0	1.000	MATCH	2 refs unverified	232	0
@@ -14247,7 +14247,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00680070	00680196	D2Common::Drlg::OutWild::DRLGOUTROOM_MarkBorderJunctions	Source/D2Common/Drlg/OutWild	sourcemap	109	109	0	1.000	MATCH		294	0
 006801a0	006801ec	D2Common::Drlg::OutWild::DRLGOUTROOM_SpawnCornerFillPreset	Source/D2Common/Drlg/OutWild	sourcemap	33	33	0	1.000	MATCH		76	0
 006801f0	00680200	D2Common::Drlg::OutWild::Unreferenced_006801f0	Source/D2Common/Drlg/OutWild	sourcemap	5	5	0	1.000	MATCH		16	0
-00680200	006803c3	D2Common::Drlg::OutWild::DRLGOUTROOM_FillBorderCornersAndPresets	Source/D2Common/Drlg/OutWild	sourcemap	155	155	15	0.935	INSN_COUNT_MATCH	1 refs unverified	424	24
+00680200	006803c3	D2Common::Drlg::OutWild::DRLGOUTROOM_FillBorderCornersAndPresets	Source/D2Common/Drlg/OutWild	sourcemap	155	155	0	0.994	MATCH	1 refs unverified	451	0
 006803d0	006804dd	D2Common::Drlg::OutWild::SpawnTownTransitionsAndCaves	Source/D2Common/Drlg/OutWild	sourcemap	96	96	0	0.990	MATCH	1 refs unverified	269	0
 006804e0	00680571	D2Common::Drlg::OutWild::DRLGOUTROOM_SpawnRandomOutdoorDecorations	Source/D2Common/Drlg/OutWild	sourcemap	50	50	0	1.000	MATCH		145	0
 00680580	006807e6	D2Common::Drlg::OutWild::DRLGOUTROOM_SpawnAct1LevelPresets	Source/D2Common/Drlg/OutWild	sourcemap	166	166	0	1.000	MATCH		538	0

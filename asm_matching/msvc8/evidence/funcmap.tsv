@@ -13905,7 +13905,7 @@ start	end	name	tu	symbol	method	detail
 0066d290	0066d3ab	D2Common::Drlg::DrlgAnim::DRLGROOMTILE_CountAnimTilesFromGrid	Source/D2Common/Drlg/DrlgAnim	?DRLGROOMTILE_CountAnimTilesFromGrid@DrlgAnim@Drlg@D2Common@@YIXPAUD2RoomExStrc@@PAUD2DrlgGridStrc@@1HHH@Z	sourcemap	sourcemap DrlgAnim.cpp.map
 0066d3b0	0066d40e	D2Common::Drlg::DrlgAnim::AnimateTile	Source/D2Common/Drlg/DrlgAnim	?AnimateTile@DrlgAnim@Drlg@D2Common@@YAXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap DrlgAnim.cpp.map
 0066d410	0066d436	D2Common::Drlg::DrlgAnim::AnimateTiles	Source/D2Common/Drlg/DrlgAnim	?AnimateTiles@DrlgAnim@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap DrlgAnim.cpp.map
-0066d440	0066d6f4	D2Common::Drlg::DrlgAnim::DRLGANIM_AllocAnimatedTiles	Source/D2Common/Drlg/DrlgAnim	?DRLGANIM_AllocAnimatedTiles@DrlgAnim@Drlg@D2Common@@YIXPAUD2DrlgGridStrc@@PAUD2RoomExStrc@@HPAUD2DrlgTileDataStrc@@H@Z	sourcemap	sourcemap DrlgAnim.cpp.map
+0066d440	0066d6f4	D2Common::Drlg::DrlgAnim::DRLGANIM_AllocAnimatedTiles	Source/D2Common/Drlg/DrlgAnim	?DRLGANIM_AllocAnimatedTiles@DrlgAnim@Drlg@D2Common@@YIXPAUD2RoomExStrc@@HPAUD2DrlgTileDataStrc@@HPAUD2DrlgGridStrc@@H@Z	sourcemap	sourcemap DrlgAnim.cpp.map
 0066d700	0066d74d	D2Common::Drlg::DrlgAnim::DRLGROOMTILE_AllocAnimTiles	Source/D2Common/Drlg/DrlgAnim	?DRLGROOMTILE_AllocAnimTiles@DrlgAnim@Drlg@D2Common@@YIXPAUD2RoomExStrc@@HPAUD2DrlgGridStrc@@H1H1@Z	sourcemap	sourcemap DrlgAnim.cpp.map
 0066d750	0066d7db	D2Common::Drlg::DRLGANIM_PropagateAnimationData	Source/D2Common/Drlg/RoomTile	?DRLGANIM_PropagateAnimationData@Drlg@D2Common@@YIXPAUD2RoomExStrc@@0@Z	sourcemap	sourcemap RoomTile.cpp.map
 0066d7e0	0066d7e8	D2Common::Drlg::DrlgAnim::DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0	Source/D2Common/Drlg/DrlgAnim	?DRLGANIM_GetOrientationFromIndex_Unref_0066d7e0@DrlgAnim@Drlg@D2Common@@YIHH@Z	sourcemap	sourcemap DrlgAnim.cpp.map
@@ -14188,7 +14188,7 @@ start	end	name	tu	symbol	method	detail
 0067d710	0067d7a0	D2Common::Drlg::DRLGROOMEX_InitializeOutdoorRoom	Source/D2Common/Drlg/Drlg	?DRLGROOMEX_InitializeOutdoorRoom@Drlg@D2Common@@YIXPAUD2RoomExStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d7a0	0067d7ac	D2Common::Drlg::DRLGOUTROOM_HasOutdoorBorderFlag	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_HasOutdoorBorderFlag@Drlg@D2Common@@YIIPAUD2RoomExStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d7b0	0067d7d8	D2Common::Drlg::DRLGPLACE_SetOrientedSizeInline	Source/D2Common/Drlg/Drlg	?DRLGPLACE_SetOrientedSizeInline@Drlg@D2Common@@YAXPAUD2DrlgCoordsStrc@@H@Z	exact	identical code, 10 insns
-0067d7e0	0067d82f	D2Common::Drlg::DRLGOUTROOM_SetupRoomCoordsFromTable	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_SetupRoomCoordsFromTable@Drlg@D2Common@@YGHPAUD2DrlgCoordsStrc@@H0H@Z	sourcemap	sourcemap Drlg.cpp.map
+0067d7e0	0067d82f	D2Common::Drlg::DRLGOUTROOM_SetupRoomCoordsFromTable	Source/D2Common/Drlg/Drlg	?DRLGOUTROOM_SetupRoomCoordsFromTable@Drlg@D2Common@@YGXPAUD2DrlgCoordsStrc@@0HH@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d830	0067d8d3	D2Common::Drlg::DRLGPLACE_OrientedFixedOffset	Source/D2Common/Drlg/Drlg	?DRLGPLACE_OrientedFixedOffset@Drlg@D2Common@@YIHPAUD2DrlgLevelPlacementStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d8e0	0067d97f	D2Common::Drlg::DRLGPLACE_OrientedAbsolutePos	Source/D2Common/Drlg/Drlg	?DRLGPLACE_OrientedAbsolutePos@Drlg@D2Common@@YIHPAUD2DrlgLevelPlacementStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map
 0067d980	0067da68	D2Common::Drlg::DRLGPLACE_OrientedTableLookup	Source/D2Common/Drlg/Drlg	?DRLGPLACE_OrientedTableLookup@Drlg@D2Common@@YIHPAUD2DrlgLevelPlacementStrc@@@Z	sourcemap	sourcemap Drlg.cpp.map

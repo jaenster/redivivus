@@ -480,6 +480,9 @@ Source/D2Common/Collision	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 i
 Source/D2Common/Collision	D2Common::Units::GetTypeInline	6 insns
 Source/D2Common/Collision	D2Common::Collision::GetUnitsHalfSizeSum	17 insns
 Source/D2Common/Collision	D2Common::Collision::GetApproxDistance	12 insns
+Source/D2Common/Collision	D2Common::Collision::COLLISION_GetScanUnitX	18 insns
+Source/D2Common/Collision	D2Common::Collision::COLLISION_GetScanUnitY	18 insns
+Source/D2Common/Collision	D2Common::Collision::COLLISION_ScanAbs	4 insns
 Source/D2Common/Collisn/Collisn	D2Common::Collision::COLLISN_GetCellMaskInline	29 insns
 Source/D2Common/Composit/Composit	D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline	10 insns
 Source/D2Common/Composit/Composit	D2Common::COMPOSIT::Composit::FlagBit_D2UnitStrc_eUnitFlagsEx_3	7 insns
@@ -516,6 +519,7 @@ Source/D2Common/Drlg/OutPlace	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Common/Drlg/OutPlace	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Common/Drlg/OutSiege	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Common/Drlg/OutSiege	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
+Source/D2Common/Drlg/OutWild	D2Common::Drlg::OutWild::IsBloodMoorLevel	8 insns
 Source/D2Common/Drlg/OutWild	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Common/Drlg/OutWild	UD2SeedStrc::$D2_SeedRollLimited::operator?	36 insns
 Source/D2Common/Drlg/Outdoors	D2Common::Drlg::DRLGOUTDOOR_GetSecondaryFloorGridFlagsInline	14 insns
@@ -554,7 +558,6 @@ Source/D2Common/Inventory/Inventory	D2Common::INVENTORY::Inventory::GetItemDataO
 Source/D2Common/Inventory/Inventory	D2Common::INVENTORY::Inventory::GetItemInvNodeInline	11 insns
 Source/D2Common/Inventory/Inventory	D2Common::INVENTORY::Inventory::INVENTORY_CanItemBePlacedAtPosInline	24 insns
 Source/D2Common/Inventory/Inventory	D2Common::INVENTORY::Inventory::GetItemDataInline	8 insns
-Source/D2Common/Items/ItemMods	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Common/Items/ItemMods	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Common/Items/ItemMods	D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline	10 insns
 Source/D2Common/Items/ItemMods	D2Common::ITEMS::Items::ITEMS_GetItemStatCostTxtInline	10 insns
