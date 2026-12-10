@@ -1,9 +1,8 @@
 name: linux
 
 # The native Linux build (cmake/linux-clang.cmake, cmake/linux-modern.cmake): clang, SDL3, the
-# Win32Posix layer and D2OpenGL on libGL, for x86_64 and arm64. Each job builds the game with mods
-# (d2_modern), the native dedicated server (d2host) and the Lua host's test, runs that test and the
-# Win32Posix layer's tests headless, builds the server library (redivivus_server, shared and
+# Win32Posix layer and D2OpenGL on libGL, for x86_64 and arm64. Each job builds the game
+# (d2_modern) and the native dedicated server (d2host), runs the Win32Posix layer's tests headless, builds the server library (redivivus_server, shared and
 # static) and runs its C test, checks that the server links no SDL, starts d2host (also in a
 # slim container), and packs a tarball. No MPQs, so neither the game nor a server that listens is
 # run here: the library's test checks its API contract and skips the part that needs the data.
@@ -83,18 +82,15 @@ jobs:
         run: |
           cmake -G Ninja -S . -B build-linux \
             -DCMAKE_TOOLCHAIN_FILE=cmake/linux-clang.cmake -DCMAKE_PREFIX_PATH="$HOME/sdl3" \
-            -DREDIVIVUS_MODS=ON -DREDIVIVUS_SERVER=ON \
+            -DREDIVIVUS_SERVER=ON \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
 
       - name: Build the game, the server and the tests
         run: |
           export CCACHE_DIR=$HOME/.cache/ccache CCACHE_MAXSIZE=2G CCACHE_COMPRESS=true
-          ninja -C build-linux d2_modern d2host d2_lua_host_test \
+          ninja -C build-linux d2_modern d2host \
             d2_win32posix_test d2_win32posix_crt_test d2_sockets_test d2_smem_test d2_fogmem_test d2_scomp_test d2_mpqdir_test \
             redivivus_server redivivus_server_static redivivus_server_test redivivus_server_test_shared
-
-      - name: The Lua host's test
-        run: build-linux/lua-host-test/d2_lua_host_test
 
       - name: The Win32Posix layer's tests
         env:

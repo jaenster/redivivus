@@ -14,7 +14,7 @@
 # Win32Posix layer without its SDL3 units (headless, below), compiled again as position-
 # independent code for the shared library and linked as an archive, so only what the server
 # reaches comes along. It needs no SDL3 to build: a machine with only clang, CMake and Ninja
-# builds it. No mods: the Lua runtime is the game's here.
+# builds it.
 
 set(D2_LINUX_SERVER_MODULES Fog Game Storm D2Hell D2Lang D2Net D2Game D2CMP D2Common)
 

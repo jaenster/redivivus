@@ -83,8 +83,6 @@ option(REDIVIVUS_X64_LOWMEM_SMOKE
     "64-bit smoke test only: link d2 and d2host without large-address awareness, high-entropy VA or ASLR at a low image base, so every address stays below 2 GB and a pointer the code still truncates to 32 bits survives. Never a release setting." OFF)
 option(REDIVIVUS_SERVER
     "Build the dedicated server (d2host.exe) from the server modules, every unit compiled with D2_TARGET_SERVER=1. The game executable leaves the default target in such a build directory." OFF)
-option(REDIVIVUS_MODS
-    "Mods: the mod runtime (Redivivus/Lua, on LuaJIT from 3rdparty/luajit) built, every unit compiled with D2_FEATURE_MODS=1." OFF)
 option(REDIVIVUS_TELNETD
     "Build TelnetD.dll, the 1.07 beta telnet console (Source/TelnetD), linked with the tree's Storm. Not part of the 1.14d build." OFF)
 option(REDIVIVUS_LAUNCHER
@@ -93,10 +91,6 @@ set(REDIVIVUS_LAUNCHER_ICON "" CACHE FILEPATH
     "An .ico file to give the rebuilt Diablo II.exe as icon group 101 (the original's icon is not in the tree). Empty: no icon.")
 option(REDIVIVUS_TOOLS
     "Also build Blizzard's Mopaq-API as the 2003 patcher links it (tools/MoPaq), the 2024 MPQ tools (tools/MoPaq2024: their Mopaq-API, mopaq, modump, mocheck, moextract, mounpaq, mpqcmp, mpqcrc) and Signature (tools/Signature), the Diablo II installer INSTALL.EXE and uninstaller DIIUnin.exe (tools/DiabInst) and the Battle.net patcher BNUpdate.exe and Prepatch stub (tools/Battle.net/Patcher), linked against the tree's own 1.14d Storm (tools/compat), and compile the classic Mac OS installer (tools/StarInstaller, object files only). Nothing of the game build changes either way." OFF)
-if(REDIVIVUS_MODS AND D2_ARCH_X64)
-    message(FATAL_ERROR "REDIVIVUS_MODS is 32-bit only: a 64-bit build with mods has never "
-        "been verified. Configure it with cmake/mingw-i686.cmake, or turn REDIVIVUS_MODS off.")
-endif()
 
 set(D2_ROOT "${CMAKE_SOURCE_DIR}")
 set(D2_SUPPORT "${D2_ROOT}/Redivivus")
@@ -127,19 +121,10 @@ foreach(list D2_SOURCES D2_HEADERS)
     # Vendored C library, built as its own target below; its headers (config.h,
     # internal.h) must not land on the game's include path.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/3rdparty/libbacktrace/")
-    # LuaJIT source, built by its own Makefile (cmake/luajit.cmake).
-    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/3rdparty/luajit/")
     # Mac link dependencies (zlib, blast, MoreFiles, the link stubs): built by cmake/mac.cmake only,
     # and the modern build's (modernstubs) by cmake/mac-modern.cmake only.
     list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/3rdparty/(zlib|blast|MoreFiles|macstubs|modernstubs)/")
-    # The Lua host's own test program has a main(); it is a target of its own below.
-    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Lua/test/")
-    # The override tables: each one #includes its Source unit and takes that unit's place in a
-    # mods build (d2_ov_units below), never a unit of its own.
-    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Lua/generated/override/")
-    # The raw tier's layout dump has a main(); it is a target of its own (cmake/lua-layout-dump.cmake).
-    list(FILTER ${list} EXCLUDE REGEX "^${D2_ROOT}/Redivivus/Lua/generated/ffi/d2_lua_ffi_dump\\.gen\\.cpp$")
-    # The Lua tools' node_modules (packages for the generator and the mod CLI) hold no game code.
+    # Node packages hold no game code.
     list(FILTER ${list} EXCLUDE REGEX "/node_modules/")
     list(FILTER ${list} EXCLUDE REGEX "^${CMAKE_BINARY_DIR}/")
     # The 64-bit shims are their own target below, never part of the Redivivus module.
@@ -183,28 +168,7 @@ endif()
 if(NOT REDIVIVUS_LOUD)
     list(REMOVE_ITEM D2_SOURCES "${D2_SUPPORT}/d2_loud.cpp")
 endif()
-if(NOT REDIVIVUS_MODS)
-    list(FILTER D2_SOURCES EXCLUDE REGEX "^${D2_SUPPORT}/Lua/")
-endif()
 
-# A mods build compiles each Source unit that has an override table through that table
-# (Redivivus/Lua/generated/override/<unit>.ov.cpp, which #includes the unit), in the unit's place:
-# same module, same position in the link order.
-function(d2_ov_units out)
-    set(mapped)
-    foreach(src IN LISTS ARGN)
-        set(ov "")
-        if(REDIVIVUS_MODS AND src MATCHES "^${D2_ROOT}/(Source/.*|3rdparty/crashy/crashyRoot(_[A-Za-z0-9_]+)?)\\.cpp$")
-            set(ov "${D2_SUPPORT}/Lua/generated/override/${CMAKE_MATCH_1}.ov.cpp")
-        endif()
-        if(ov AND EXISTS "${ov}")
-            list(APPEND mapped "${ov}")
-        else()
-            list(APPEND mapped "${src}")
-        endif()
-    endforeach()
-    set(${out} ${mapped} PARENT_SCOPE)
-endfunction()
 
 # Headers are included by tree-relative path ("Source/D2Game/Unit/SUNITNPC.h"),
 # with a handful by bare name from their own directory. link.sh puts every
@@ -269,26 +233,7 @@ endif()
 if(REDIVIVUS_OPENGL AND NOT REDIVIVUS_SERVER)
     target_compile_definitions(d2_flags INTERFACE D2_RENDERER_OPENGL=1)
 endif()
-if(REDIVIVUS_MODS)
-    target_compile_definitions(d2_flags INTERFACE D2_FEATURE_MODS=1)
-    # Function overrides (Redivivus/Lua/d2_lua_override.h): five nops at every entry, entries on 16
-    # bytes so they and the three after them are one aligned 8-byte block. Nothing goes before an
-    # entry: GNU as for PE adds a symbol's offset in its COMDAT section to calls from the same
-    # object, so a label that does not start its section would be called that many bytes in.
-    # REDIVIVUS_MODS_PATCHABLE=OFF leaves them out (every override is then refused): for measuring
-    # what they cost.
-    option(REDIVIVUS_MODS_PATCHABLE "Mods: patchable function entries, which function overrides need." ON)
-    if(REDIVIVUS_MODS_PATCHABLE AND NOT MSVC)
-        target_compile_options(d2_flags INTERFACE "$<${CXX_ONLY}:-fpatchable-function-entry=5,0;-falign-functions=16>")
-    endif()
-endif()
 
-# The raw tier's layout dump, outside `all`, with the game's flags (cmake/lua-layout-dump.cmake).
-include("${D2_ROOT}/cmake/lua-layout-dump.cmake")
-d2_lua_layout_dump_target()
-if(TARGET d2_lua_ffi_dump)
-    target_link_libraries(d2_lua_ffi_dump PRIVATE d2_flags)
-endif()
 
 # The loud build: every game TU gets the checks, the code that reports them does
 # not - a bounds check inside its own handler would recurse, and the crash report
@@ -364,7 +309,6 @@ if(REDIVIVUS_MODULE_LIBRARIES)
             continue()
         endif()
         list(REMOVE_ITEM D2_UNCLAIMED ${srcs})
-        d2_ov_units(srcs ${srcs})
         add_library(${m} STATIC ${srcs})
         target_link_libraries(${m} PRIVATE d2_flags)
         if(D2_MODULE_${m}_KIND STREQUAL "ours")
@@ -408,7 +352,6 @@ if(REDIVIVUS_MODULE_LIBRARIES)
     endforeach()
     # What no module owns: globals.cpp and any root unit.
     if(D2_UNCLAIMED)
-        d2_ov_units(D2_UNCLAIMED ${D2_UNCLAIMED})
         add_library(d2_root STATIC ${D2_UNCLAIMED})
         target_link_libraries(d2_root PRIVATE d2_flags)
         target_compile_definitions(d2_root PRIVATE ${D2_ALL_MODULE_DEFS})
@@ -420,8 +363,7 @@ if(REDIVIVUS_MODULE_LIBRARIES)
         target_link_libraries(d2 PRIVATE "$<LINK_LIBRARY:WHOLE_ARCHIVE,${lib}>")
     endforeach()
 else()
-    d2_ov_units(_d2_units ${D2_SOURCES})
-    add_executable(d2 ${_d2_units})
+    add_executable(d2 ${D2_SOURCES})
     target_link_libraries(d2 PRIVATE d2_flags)
 endif()
 
@@ -510,9 +452,6 @@ if(D2VIDEOTEST_SOURCES AND WIN32 AND REDIVIVUS_MODULE_LIBRARIES AND NOT MSVC
     set_target_properties(d2videotest PROPERTIES OUTPUT_NAME D2VidTst)
     # The tree's libraries reach each other in both directions; one group, rescanned.
     set(_d2vt_group Fog Storm crashy D2Lang D2Hell Redivivus d2_root libbacktrace)
-    if(REDIVIVUS_MODS)
-        list(APPEND _d2vt_group luajit)
-    endif()
     string(JOIN "," _d2vt_group ${_d2vt_group})
     target_link_libraries(d2videotest PRIVATE "$<LINK_GROUP:RESCAN,${_d2vt_group}>"
         kernel32 user32 gdi32 advapi32 shell32 ole32 winmm ws2_32 version imagehlp psapi
@@ -585,41 +524,6 @@ set_target_properties(libbacktrace PROPERTIES C_STANDARD 99 C_EXTENSIONS ON)
 target_include_directories(libbacktrace PRIVATE "${D2_BACKTRACE}")
 target_compile_options(libbacktrace PRIVATE -g -w)
 target_link_libraries(d2 PRIVATE libbacktrace)
-endif()
-
-# ---------------------------------------------------------------------------
-# Mods: the Lua mod runtime (Redivivus/Lua) with LuaJIT 2.1 from source
-# (3rdparty/luajit), built by its own Makefile for this toolchain's target: see
-# cmake/luajit.cmake. A 32-bit target from a Mac builds LuaJIT in docker.
-# The host on its own, for a run without the game:
-#   cmake --build build-lua --target d2_lua_host_test
-#   wine build-lua/d2_lua_host_test.exe
-# ---------------------------------------------------------------------------
-if(REDIVIVUS_MODS)
-    include("${D2_ROOT}/cmake/luajit.cmake")
-    target_link_libraries(d2 PRIVATE luajit)
-    # The host's units are compiled in whichever module library owns Redivivus/ (or in d2):
-    # they get LuaJIT's generated headers, and every game unit waits for the LuaJIT make.
-    file(GLOB _lua_host_sources "${D2_SUPPORT}/Lua/*.cpp" "${D2_SUPPORT}/Lua/generated/*.cpp" "${D2_SUPPORT}/Lua/engine/*.cpp")
-    set_property(SOURCE ${_lua_host_sources} APPEND PROPERTY INCLUDE_DIRECTORIES "${D2_LUAJIT_OUT}/src")
-    # An overridden call goes through these two on every call: optimised (they are the host's own
-    # code, none of it decompiled).
-    if(NOT MSVC)
-        set_property(SOURCE "${D2_SUPPORT}/Lua/d2_lua_override.cpp" "${D2_SUPPORT}/Lua/d2_lua_host.cpp"
-            APPEND PROPERTY COMPILE_OPTIONS -O2)
-        # Their floating point in SSE (LuaJIT needs SSE2 anyway): the x87 conversions cost more
-        # than the rest of a call where the CPU is emulated.
-        if(NOT D2_ARCH_X64)
-            set_property(SOURCE "${D2_SUPPORT}/Lua/d2_lua_override.cpp" "${D2_SUPPORT}/Lua/d2_lua_host.cpp"
-                APPEND PROPERTY COMPILE_OPTIONS -msse2 -mfpmath=sse)
-        endif()
-    endif()
-    add_dependencies(d2_flags luajit_make)
-    include("${D2_ROOT}/cmake/lua-api.cmake")
-    if(D2_LUA_API_CHECK)
-        add_dependencies(d2_flags ${D2_LUA_API_CHECK})
-    endif()
-    add_subdirectory("${D2_SUPPORT}/Lua/test" "${CMAKE_BINARY_DIR}/lua-host-test")
 endif()
 
 if(NOT REDIVIVUS_BUILD_ID)
@@ -833,15 +737,9 @@ if(REDIVIVUS_SERVER)
         target_include_directories(d2host PRIVATE "${D2_SUPPORT}/Server/include")
         target_link_libraries(d2host PRIVATE ${D2_SERVER_LIBRARIES} dbghelp ${D2_SERVER_WIN32_LIBS})
         target_link_options(d2host PRIVATE ${D2_MSVC_LINK_OPTIONS})
-        if(REDIVIVUS_MODS)
-            target_link_libraries(d2host PRIVATE luajit)
-        endif()
     else()
         set(D2_SERVER_LIB_PLATFORM_SOURCES ${D2_SERVER_SUPPORT_SOURCES})
         set(D2_SERVER_LIB_GROUP ${D2_SERVER_LIBRARIES} libbacktrace)
-        if(REDIVIVUS_MODS)
-            list(APPEND D2_SERVER_LIB_GROUP luajit)
-        endif()
         set(D2_SERVER_LIB_SYSTEM_LIBS ${D2_SERVER_WIN32_LIBS})
         set(D2_SERVER_LIB_SETUP d2_server_lib_setup)
         include("${D2_ROOT}/cmake/server-library.cmake")
