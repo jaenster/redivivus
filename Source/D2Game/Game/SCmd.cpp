@@ -1501,16 +1501,23 @@ void __fastcall NET_D2GS_SERVER_Send_0x3F_SETSPELLICON(D2ClientStrc * pClient, D
     D2GSPacketSrv0x3F tPacket;
     memset(&tPacket, 0, sizeof(tPacket));
     tPacket.nPacketId = 0x3f;
+    // codegen-chosen: both arms meet at one GUID store and one send, through gotos, as the original lays them out
     if (bUseUnitGUID) {
+      if (!pUnit) {
+        tPacket.nItemSlot = 0xff;
+        tPacket.nUnitGUID = 0;
+        goto send;
+      }
       tPacket.nItemSlot = 0xff;
-      tPacket.nUnitGUID = pUnit ? UnitGetId(pUnit) : 0;
     } else {
       tPacket.nItemSlot = nItemSlot;
-      if (pUnit) {
-        tPacket.nUnitGUID = UnitGetId(pUnit);
+      if (!pUnit) {
+        goto send;
       }
     }
+    tPacket.nUnitGUID = UnitGetId(pUnit);
 
+send:
     tPacket.nSkillId = nSkillId;
     SCMD_QueuePacketForClient(pClient, &tPacket.nPacketId, 8);
 }
