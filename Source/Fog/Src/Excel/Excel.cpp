@@ -109,7 +109,7 @@ static inline uint32_t EXCEL_HashBucket(uint32_t nHashKey) {
 // Maps each column of the txt header to its field index in pBinFieldInput (0x7fff when no field
 // has that name), then appends the fields no column named. Returns the number of entries written.
 // codegen-chosen: file-static and not inlined; only this file calls it
-static __declspec(noinline) int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
+static __attribute__((noinline)) int __stdcall FOG_ParseBinField(short * pOutMapping, D2BinFieldExcelStrc * pBinFieldExcel, D2BinFieldInputStrc * pBinFieldInput) {
     D2BinFieldHashNodeStrc* aHashBuckets[256];
     D2BinFieldHashNodeStrc aFieldHashNodes[280];
     uint32_t nFieldCount = 0;
