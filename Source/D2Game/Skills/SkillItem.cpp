@@ -971,6 +971,17 @@ BOOL __fastcall ITEM_ApplyConsumableEffectsSimple(::SGAMEDATA * pGame, D2UnitStr
     return bApplied;
 }
 
+// codegen-chosen: a forced-inline itemstatcost.txt lookup with the bounds tested as two early returns, as the original's accessor writes it.
+static D2_FORCEINLINE D2ItemStatCostTxt * SKILLITEM_GetItemStatCostLine(int nStat) {
+    if (nStat < 0) {
+      return nullptr;
+    }
+    if (nStat >= D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
+      return nullptr;
+    }
+    return &D2Common::ITEMS::Items::sgptDataTable->pTxtItemStatCost[nStat];
+}
+
 // Item-skill handler that restores a percentage of capped stats (e.g. healing/mana/rejuvenation potions). Looks up the item's ItemsTxt row, reads its state (wState) and a duration via ITEMS_SearchItemCodeTable. Iterates up to 3 stat slots encoded in the item's szCode block: for each, scales the stat's max value by a percent (D2ApplyPercent), applies BloodGolemLifeLeech adjustment when restoring HP/HP-regen on a player. If duration<=0 the restore is instant (STATLIST_AddUnitStat, clamped to max). If duration>0 it instead attaches/refreshes a timed state-list, blending the buffed amount over remaining frames and registering regen timer events. After processing all slots, if HP was modified on a player it sends the new HP-percent (UnitQueuePacket 0xAB) and updates UNITSTAT_last_sent_hp_pct. Returns bApplied: TRUE if any stat was applied (EAX from [EBP-0x24] at 005bed90).
 // 1.14d mac: 0025bb09
 BOOL __fastcall ITEM_ApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pItem, D2UnitStrc * pTarget, int nX, int nY, eD2Skills eSkill) {
@@ -998,7 +1009,7 @@ BOOL __fastcall ITEM_ApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * p
     BOOL bHpModified = FALSE;
     for (int i = 0; i < 3; ++i) {
       const eD2UnitStat eUnitStat = (eD2UnitStat)pItemTxt->wStat[i];
-      D2ItemStatCostTxt* pStatCost = D2Common::ITEMS::Items::TXT_ItemStatCost_GetLineInline(eUnitStat);
+      D2ItemStatCostTxt* pStatCost = SKILLITEM_GetItemStatCostLine(eUnitStat);
       if (pStatCost && (int)(uint32_t)pStatCost->maxstat < D2Common::ITEMS::Items::sgptDataTable->nTxtItemStatCostSize) {
         const int nPercent = D2Common::ITEMS::Items::ITEMMODS_EvaluateItemFormula(pUnit, pItem, pItemTxt->dwCalc[i]);
         if (nPercent > 0) {
@@ -1008,11 +1019,12 @@ BOOL __fastcall ITEM_ApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * p
             nAddValue = nMaxValue;
           }
 
-          switch (eUnitStat) {
+          switch ((int)eUnitStat) {
             case UNITSTAT_hitpoints:
               bHpModified = TRUE;
             case UNITSTAT_hpregen:
-              if (D2Common::Units::GetType(pUnit) == UNIT_PLAYER) {
+              // codegen-chosen: the player tests written as the original's zero tests of the unit type.
+              if (!D2Common::Units::GetType(pUnit)) {
                 nAddValue = SkillNec::BloodGolemLifeLeech(pGame, pUnit, nAddValue);
               }
               break;
@@ -1036,7 +1048,7 @@ BOOL __fastcall ITEM_ApplyPercentRestoration(::SGAMEDATA * pGame, D2UnitStrc * p
 
               D2Common::Stats::StatsEx::SetState(pStatList, eState);
               D2Common::DATATBLS::ItemStats::SetState(pUnit, eState, 1);
-              if (D2Common::Units::GetType(pUnit) != UNIT_PLAYER) {
+              if (D2Common::Units::GetType(pUnit)) {
                 GAME::Event::EVENT_RemoveUnitTimersByType(pGame, pUnit, UNITEVENTCALLBACK_STATREGEN, 0);
                 GAME::Event::SetEvent(pGame, pUnit, 3, pGame->dwGameFrame + 1, 0, 0);
               }
