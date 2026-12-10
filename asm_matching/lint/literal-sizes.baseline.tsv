@@ -41,7 +41,6 @@
 1	Source/D2Client/UI/EscMenu.cpp
 2	Source/D2Client/UI/Help.cpp
 2	Source/D2Client/UI/Hireables.cpp
-1	Source/D2Client/UI/Inv.cpp
 2	Source/D2Client/UI/MiniPanel.cpp
 5	Source/D2Client/UI/Panel.cpp
 3	Source/D2Client/UI/Party.cpp
