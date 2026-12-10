@@ -35,6 +35,42 @@ static_assert(sizeof(D2D3DDeviceSlotStrc) == 0x3c0 && offsetof(D2D3DDeviceSlotSt
 
 #define DEFAULT_SECURITY_COOKIE 0xBB40E64E
 
+#if defined(_WIN32)
+// Library code, not the program's own: out-of-line ATL members that 1.14d links into this
+// object although nothing calls them (the registry write below expands what it uses).
+
+// ATL's check that _ATL_MIXED is set alike in every object.
+namespace Define_the_symbol__ATL_MIXED {
+struct Thank_you {
+    Thank_you();
+    virtual void one();
+};
+
+Thank_you::Thank_you() {
+}
+
+void Thank_you::one() {
+}
+} // namespace Define_the_symbol__ATL_MIXED
+
+namespace ATL {
+// The registry key wrapper.
+class CRegKey {
+public:
+    HKEY m_hKey;
+
+    CRegKey();
+    operator HKEY() const;
+    LONG Close();
+    LONG Create(HKEY hKeyParent, LPCSTR lpszKeyName, LPSTR lpszClass, DWORD dwOptions, REGSAM samDesired, LPSECURITY_ATTRIBUTES lpSecAttr, LPDWORD lpdwDisposition);
+    LONG SetDWORDValue(LPCSTR pszValueName, DWORD dwValue);
+    LONG SetStringValue(LPCSTR pszValueName, LPCSTR pszValue, DWORD dwType);
+};
+
+} // namespace ATL
+
+#endif
+
 #ifndef D2_FREE_AT
 #define D2_FREE_AT(p, szFile, nLine) Fog::Memory::FreeClientMemory((p), (szFile), (nLine), 0)
 #endif

@@ -4,6 +4,36 @@
   "file": "Source/D2Direct3D/Renderer/Direct3D.cpp",
   "functions": [
     {
+      "name": "Thank_you",
+      "address": "006b1a00",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b1a00"
+        }
+      ],
+      "namespace": "Define_the_symbol__ATL_MIXED::Thank_you",
+      "calledFunctions": [
+        "Thank_you"
+      ],
+      "usedTypes": []
+    },
+    {
+      "name": "one",
+      "address": "006b1a10",
+      "lines": [
+        {
+          "line": 1,
+          "address": "006b1a10"
+        }
+      ],
+      "namespace": "Define_the_symbol__ATL_MIXED::Thank_you",
+      "calledFunctions": [
+        "one"
+      ],
+      "usedTypes": []
+    },
+    {
       "name": "D3D_EnumTextureFormatsCallback",
       "address": "006b1b60",
       "lines": [
