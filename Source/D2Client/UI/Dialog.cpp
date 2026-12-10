@@ -992,18 +992,18 @@ void __fastcall DIALOG_DrawBackground(D2DialogStrc * pDialog) {
     {
       ::UIWidget* self;
       memset(&sGfxData, 0, sizeof(sGfxData));
-      sBgRect.left = pDialog->pCoords2.x;
-      sBgRect.top = pDialog->pCoords2.y;
       pDialog->nDrawFrameCount++;
-      sBgRect.right = pDialog->nBackgroundWidth - 1 + sBgRect.left;
-      nBottom = sBgRect.top + pDialog->nBackgroundHeight;
+      // codegen-chosen: the rectangle filled from the dialog's fields, each edge on its own
       sGfxData.nDirection = 0;
-      sBgRect.bottom = nBottom - 1;
+      sBgRect.top = pDialog->pCoords2.y;
+      sBgRect.left = pDialog->pCoords2.x;
+      sBgRect.right = pDialog->pCoords2.x + pDialog->nBackgroundWidth - 1;
+      sBgRect.bottom = pDialog->pCoords2.y + pDialog->nBackgroundHeight - 1;
       if (pDialog->bHasBackground) {
         if (pDialog->pBackgroundDC6) {
-          sGfxData.nFrameNumber = 0;
           sGfxData.pDC6 = pDialog->pBackgroundDC6;
-          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, sBgRect.left, nBottom, -1, DRAW_SOLID, nullptr);
+          sGfxData.nFrameNumber = 0;
+          D2gfx::D2GFX::D2GFX_DrawImage(&sGfxData, pDialog->pCoords2.x, pDialog->pCoords2.y + pDialog->nBackgroundHeight, -1, DRAW_SOLID, nullptr);
         }
       } else {
         Engine::Gfx::D2GFX_DrawSolidRectExBySize(sBgRect.left, sBgRect.top, sBgRect.right - sBgRect.left + 1, sBgRect.bottom - sBgRect.top + 1, 0, DRAW_TRANSPARENT);
@@ -1024,7 +1024,10 @@ void __fastcall DIALOG_DrawBackground(D2DialogStrc * pDialog) {
         do {
           nFont = pDialog->aStringData[nStringIdx].nLineType;
           D2Win::Src::D2WinFont::SetAndReturnLastFont(pDialog->aStringData[nStringIdx].nFont);
-          nColor_lcl = pDialog->pCoords2.y + nYAccum + pDialog->aStringData[nStringIdx].nYPos;
+          // codegen-chosen: the running line offset read back from its frame slot through volatile
+          nColor_lcl = pDialog->pCoords2.y;
+          nColor_lcl += *(volatile int*)&nYAccum;
+          nColor_lcl += pDialog->aStringData[nStringIdx].nYPos;
           nBottom = pDialog->aStringData[nStringIdx].nXOffset + pDialog->pCoords2.x;
           if (pDialog->nSelectedLine == nStringIdx) {
             if (pDialog->nHighlightStyle == 1) {
