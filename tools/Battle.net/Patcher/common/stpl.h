@@ -68,7 +68,21 @@ public:
     }
 };
 
+// Where a list finds a node's link. A plain list's nodes have the link first, at a link offset fixed
+// at compile time as 0: the 2003 code of TSList adds nothing to the node address and never reads the
+// list's offset field (~TSList 0x422f40, NewNode 0x401d60). An explicit list adds the offset it
+// holds (TSExplicitList's Link 0x404b40: `mov eax,[ecx]; add eax,edx`).
 template <class T>
+struct TSGetLink {
+    static intptr_t Offset(intptr_t) { return 0; }
+};
+
+template <class T>
+struct TSGetExplicitLink {
+    static intptr_t Offset(intptr_t linkoffset) { return linkoffset; }
+};
+
+template <class T, class GETLINK = TSGetLink<T> >
 class TSList {
 public:
     intptr_t m_linkoffset;
@@ -87,7 +101,12 @@ public:
         m_terminator.m_next = (T *)~(uintptr_t)&m_terminator;
     }
 
-    TSLink<T> *Link(const T *node) const { return (TSLink<T> *)((uintptr_t)node + m_linkoffset); }
+    // A node's link; the terminator for no node (0x404b40: `test edx,edx; je; ... lea eax,[ecx+4]`).
+    TSLink<T> *Link(const T *node) const {
+        if (node)
+            return (TSLink<T> *)((uintptr_t)node + GETLINK::Offset(m_linkoffset));
+        return (TSLink<T> *)&m_terminator;
+    }
     T *Head() const { return m_terminator.Next(); }
     T *Next(const T *node) const { return Link(node)->Next(); }
     bool IsEmpty() const { return !Head(); }
@@ -103,7 +122,7 @@ public:
         if (linktype == STPL_LINK_HEAD) {
             link->m_prevlink = &m_terminator;
             link->m_next = m_terminator.m_next;
-            m_terminator.NextLink(m_linkoffset)->m_prevlink = link;
+            m_terminator.NextLink(GETLINK::Offset(m_linkoffset))->m_prevlink = link;
             m_terminator.m_next = node;
         }
         else {
@@ -142,7 +161,7 @@ public:
 // stores. BNUpdate's FILENAME lists are TSExplicitList<FILENAME, 0xDDDDDDDD> (RTTI
 // ".?AV?$TSExplicitList@UFILENAME@@$0?CCCCCCCD@@@").
 template <class T, intptr_t INITIAL>
-class TSExplicitList : public TSList<T> {
+class TSExplicitList : public TSList<T, TSGetExplicitLink<T> > {
 public:
     TSExplicitList() { this->m_linkoffset = INITIAL; }
 
