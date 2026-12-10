@@ -2,6 +2,8 @@
 rem cases.cmd - every comparison case, run once with the original tools and once with the rebuilt ones.
 rem run.sh lays the stage out and calls this from the stage directory (under wine or on Windows):
 rem   bin\orig\*.exe, bin\ours\*.exe   the two builds under the same names
+rem   bin\ours64\mpqcmp.exe           optional x64 rebuild of mpqcmp: when present, the rebuilt side of
+rem                                    every mpqcmp case runs it (the originals are x64)
 rem   work\orig, work\ours             one side each: in\ big\ cfg\ testsig\ intl\ (inputs), out\ x\ log\ (results)
 rem   arch\                            what the reader cases read: the original mopaq's archives
 rem   real\                            optional read-only Blizzard archives (Patch_D2.mpq, d2data.mpq, ...)
@@ -243,7 +245,9 @@ if "%4"=="x" (
   if not exist "x\%2" mkdir "x\%2"
   cd "x\%2"
 )
-"%ROOT%\bin\%1\%3.exe" %A% >"%ROOT%\work\%1\log\%2.out" 2>"%ROOT%\work\%1\log\%2.err" <nul
+set "EXE=%ROOT%\bin\%1\%3.exe"
+if "%1"=="ours" if "%3"=="mpqcmp" if exist "%ROOT%\bin\ours64\mpqcmp.exe" set "EXE=%ROOT%\bin\ours64\mpqcmp.exe"
+"%EXE%" %A% >"%ROOT%\work\%1\log\%2.out" 2>"%ROOT%\work\%1\log\%2.err" <nul
 >"%ROOT%\work\%1\log\%2.rc" echo %ERRORLEVEL%
 popd
 goto :eof

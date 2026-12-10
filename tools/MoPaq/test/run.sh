@@ -1,13 +1,16 @@
 #!/bin/bash
 # run.sh: the original MoPaq/Signature tools against the rebuilt ones, case for case, byte for byte.
 #
-#   tools/MoPaq/test/run.sh --orig <dir> --ours <dir> --out <dir> [--vm <name>] [--real <dir>]
+#   tools/MoPaq/test/run.sh --orig <dir> --ours <dir> --out <dir> [--ours64 <dir>] [--vm <name>] [--real <dir>]
 #
 #   --orig  the 2024 executables (mopaq.exe modump.exe mocheck.exe moextract.exe mounpaq.exe
 #           mpqcmp.exe mpqcrc.exe Signature.exe)
 #   --ours  the rebuilt ones: a build directory (its tools/MoPaq and tools/Signature are searched)
 #           or a directory holding the eight .exe files
 #   --out   a fresh directory for the stage, the results and report.tsv
+#   --ours64  an x86_64 build of the rebuilt tools (cmake/mingw-x86_64.cmake), searched as --ours. Its
+#           mpqcmp.exe then runs the mpqcmp cases on the rebuilt side, so that the x64 original is
+#           compared with an x64 rebuild: the original's defect at mpqcmp.cpp:703 faults only at 64 bits
 #   --vm    run on a Parallels Windows VM (prlctl exec, as SYSTEM, nothing on screen) instead of
 #           under wine. The out directory must be inside the host directory shared into the guest
 #           ($VM_SHARE_HOST, default ~/code, seen as $VM_SHARE_UNC, default \\Mac\code). The cases run
@@ -22,18 +25,19 @@
 # both builds fail the same way.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-ORIG= OURS= OUT= VM= REAL=
+ORIG= OURS= OURS64= OUT= VM= REAL=
 while [ $# -gt 0 ]; do
   case "$1" in
     --orig) ORIG=$2; shift 2 ;;
     --ours) OURS=$2; shift 2 ;;
+    --ours64) OURS64=$2; shift 2 ;;
     --out) OUT=$2; shift 2 ;;
     --vm) VM=$2; shift 2 ;;
     --real) REAL=$2; shift 2 ;;
     *) echo "unknown argument $1" >&2; exit 2 ;;
   esac
 done
-[ -n "$ORIG" ] && [ -n "$OURS" ] && [ -n "$OUT" ] || { sed -n '2,20p' "$0"; exit 2; }
+[ -n "$ORIG" ] && [ -n "$OURS" ] && [ -n "$OUT" ] || { sed -n '2,23p' "$0"; exit 2; }
 TOOLS="mopaq modump mocheck moextract mounpaq mpqcmp mpqcrc Signature"
 
 mkdir -p "$OUT"
@@ -47,6 +51,12 @@ for t in $TOOLS; do
   [ -n "$f" ] || { echo "no $t.exe under $OURS" >&2; exit 1; }
   cp "$f" "$ST/bin/ours/"
 done
+if [ -n "$OURS64" ]; then
+  mkdir -p "$ST/bin/ours64"
+  f=$(find "$OURS64" -maxdepth 3 -name mpqcmp.exe | head -1)
+  [ -n "$f" ] || { echo "no mpqcmp.exe under $OURS64" >&2; exit 1; }
+  cp "$f" "$ST/bin/ours64/"
+fi
 node "$HERE/gen-inputs.ts" "$ST/inputs"
 for side in orig ours; do cp -Rp "$ST/inputs" "$ST/work/$side"; done
 rm -rf "$ST/inputs"

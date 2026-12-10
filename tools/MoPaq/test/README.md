@@ -7,18 +7,21 @@ wrote, byte for byte: archives, extracted trees, signed files, keys, stdout and 
 # build the rebuilt tools (i686, the target)
 cmake -S . -B build32 -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-i686.cmake -DREDIVIVUS_TOOLS=ON
 cmake --build build32 --target mopaq modump mocheck moextract mounpaq mpqcmp mpqcrc Signature
+# and mpqcmp for x86_64, to compare it with the x64 original (see "mpqcmp" below)
+cmake -S . -B build64 -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/mingw-x86_64.cmake -DREDIVIVUS_TOOLS=ON
+cmake --build build64 --target mpqcmp
 
 # under wine
-tools/MoPaq/test/run.sh --orig <dir with the 2024 .exe files> --ours build32 --out /tmp/mopaq-cmp
+tools/MoPaq/test/run.sh --orig <dir with the 2024 .exe files> --ours build32 --ours64 build64 --out /tmp/mopaq-cmp
 # on a Parallels Windows VM (the out directory must be in the folder shared into the guest)
-tools/MoPaq/test/run.sh --orig <dir> --ours build32 --out ~/code/<somewhere> --vm "Windows 11" \
+tools/MoPaq/test/run.sh --orig <dir> --ours build32 --ours64 build64 --out ~/code/<somewhere> --vm "Windows 11" \
     --real <dir with the 1.14d Patch_D2.mpq, d2data.mpq, ver-IX86-1.mpq>
 ```
 
 |File|What it does|
 |-|-|
 |`gen-inputs.ts`|the inputs, from a fixed seed: text, random and empty files, a file of exactly one sector, one over 16 MB, two PCM `.wav` files, a name with spaces, a non-ASCII name, nested folders, order, hardlink, response and list files, and two throwaway 512-bit RSA keys made fresh each run (one in Signature's key format, one as the CryptoAPI blob `mopaq -s` reads)|
-|`cases.cmd`|every case, run once per build in its own copy of the inputs: mopaq with each option and the combinations below, then modump, mocheck, moextract, mounpaq, mpqcmp and mpqcrc on the original mopaq's archives, then the Blizzard archives, then every Signature action|
+|`cases.cmd`|every case, run once per build in its own copy of the inputs: mopaq with each option and the combinations below, then modump, mocheck, moextract, mounpaq, mpqcmp and mpqcrc on the original mopaq's archives, then the Blizzard archives, then every Signature action. With `--ours64`, the rebuilt side of every mpqcmp case runs the x86_64 mpqcmp|
 |`compare.ts`|compares the two sides and writes `report.tsv`; exits 1 on a difference `known.tsv` does not explain|
 |`known.tsv`|every expected difference with its class and cause|
 
@@ -33,23 +36,27 @@ runs all nine actions, and each build verifies what the other signed and signs w
 made.
 
 Masked before comparing, each for the reason given in `compare.ts`: the `__DATE__` in the banners,
-`bin\orig` against `bin\ours` in echoed paths, the time `modump -v` took, the numbers `Signature
+`bin\orig` against `bin\ours` (or `bin\ours64`) in echoed paths, the time `modump -v` took, the numbers `Signature
 Random` and `MakeKey` draw (same shape and length required, key files the same size), and `mopaq -C`
 archives (same size required; see below).
 
-## Results on Windows, 2026-12-09
+## Results on Windows, 2026-12-10
 
-Windows 11 (ARM64, the x64 originals and the i686 rebuild both emulated), the 2024 release builds
-against the rebuild of `origin/main` plus the commit that adds this harness. 300 cases and the 250 files
-they wrote: 550 comparisons. 368 byte-identical, 97 identical after the masks above, 85 different. All
-85 are explained, none is a defect in the reconstruction:
+Windows 11 (ARM64, the x64 originals and the i686 and x64 rebuilds all emulated), the 2024 release builds
+against the rebuild of this branch, mpqcmp from the x86_64 build. 300 cases and the 250 files they
+wrote: 550 comparisons. 448 byte-identical, 100 identical after the masks above, 2 different. Both are
+explained and neither is a defect in the reconstruction:
 
 |Class|Rows|Where|Cause|
 |-|-|-|-|
-|1.14d Storm|71|moextract on every archive with a subfolder, mpqcmp `-l`-less runs, mounpaq probes|`/` in names, below|
-|1.14d Storm|2|mocheck on a signed archive and on `ver-IX86-1.mpq`|`SFileAuthenticateArchive`, below|
-|original bug|10|mpqcmp|the x64 original faults, below|
-|original bug|2|mopaq, non-ASCII name|signed-char hash index, below|
+|original bug|2|mopaq, non-ASCII name (`w43.mpq`, `w44.mpq`)|signed-char hash index, below|
+
+Under wine (same inputs): 547 comparisons, 445 byte-identical, 95 after masks, 7 different. The same 2
+rows, plus 5 that are identical on Windows (`known.tsv` class `wine`): three modump and two mpqcmp runs
+that fault after printing, where wine loses the original's unflushed stdout and not the rebuild's.
+
+The previous run (2026-12-09, before the fixes below) had 85 different rows: 71 for `/` in names, 2 for
+`SFileAuthenticateArchive`, 10 for the x64 mpqcmp fault and the same 2 non-ASCII rows.
 
 ### `/` in archived names
 
@@ -57,29 +64,33 @@ mopaq stores the names it finds by recursion or `-r` with `/` (`sub/a1.txt`, `in
 hashes them as written (Mopaq-API `Hash` upper-cases and nothing else). The probes (`u09`..`u14`) show
 what the two SFiles do with a name:
 
-|Stored|Asked|2024 SFile|1.14d SFile|
-|-|-|-|-|
-|`sub/a1.txt`|`sub/a1.txt`|not found|found|
-|`sub/a1.txt`|`sub\a1.txt`|not found|not found|
-|`data\global\excel\armor.txt` (Patch_D2.mpq)|`data\global\excel\armor.txt`|found|found|
-|`data\global\excel\armor.txt`|`data/global/excel/armor.txt`|found|not found|
+|Stored|Asked|2024 SFile|1.14d SFile|Rebuild|
+|-|-|-|-|-|
+|`sub/a1.txt`|`sub/a1.txt`|not found|found|not found|
+|`sub/a1.txt`|`sub\a1.txt`|not found|not found|not found|
+|`data\global\excel\armor.txt` (Patch_D2.mpq)|`data\global\excel\armor.txt`|found|found|found|
+|`data\global\excel\armor.txt`|`data/global/excel/armor.txt`|found|not found|found|
 
-So the 2024 SFile turns `/` into `\` before it hashes a name, and the 1.14d `SFILE_Hash`
-(Source/Storm/Source/SFile.cpp) hashes the name as given. With the originals, a name mopaq stored with
-`/` cannot be opened by name at all: moextract prints `Can't find file` for each one and goes on. The
-rebuild opens it, then moextract cannot create the file because the subfolder does not exist (it
-creates folders only at `\`), and it stops there with exit code 1. mpqcmp's `+`/`-` lists differ for the
-same reason. The 2024 behaviour could be reproduced in `compat/SFile.cpp` by turning `/` into `\` in the
-names `SFileOpenFile`, `SFileOpenFileEx`, `SFileOpenFileAsArchive` and `SFileLoadFileEx` pass on; that
-is left for now.
+The 2024 SFile hashes a name through `NormalizationTable`, which upper-cases `a`-`z` and turns `/` into
+`\` (`NormalizationTablePreserveSeparators` keeps `/`, but only for search flag 0x10000, which no tool
+passes). The 1.14d `SFILE_Hash` (Source/Storm/Source/SFile.cpp) upper-cases only. `compat/SFile.cpp`
+turns `/` into `\` in the names `SFileOpenFile`, `SFileOpenFileEx`, `SFileOpenFileAsArchive` and
+`SFileLoadFileEx` pass on, so the rebuild behaves as 2024 in all four probes: moextract reports `Can't
+find file` for every name mopaq stored with `/` and goes on, and mpqcmp lists them the same way.
+`Source/Storm` is unchanged.
 
 ### SFileAuthenticateArchive
 
-The 1.14d `SFileAuthenticateArchive` reads the weak-signature public key from a `BLIZZARDKEY` resource
-of type 256 in the Storm module. The tools carry no such resource, so it returns 0 (unable to
-authenticate) where the 2024 Storm, which has the key built in, returns 2 (bad signature) for the
-archive `mopaq -s` signed with the test key and 5 (authentic Blizzard file) for `ver-IX86-1.mpq`. For
-`Patch_D2.mpq` and `d2data.mpq` both report the same.
+Both the 1.14d and the 2024 `SFileAuthenticateArchive` read the weak-signature public key from a
+`BLIZZARDKEY` resource of type 256 in the module `StormGetInstance` returns, which is the executable.
+The 2024 `mocheck.exe` carries it (its PDB lists `mocheck.res`); the other 2024 tools do not, and none
+of them calls the function. `mocheck/mocheck.rc` gives the rebuilt mocheck the same resources: the key,
+an 84-byte CryptoAPI `PUBLICKEYBLOB` (512-bit RSA), and the string table entry 1 the original has. The
+key is the same 84 bytes as the `BLIZZARDKEY` resource of the 1.13c `Storm.dll`. The 1.14d `Game.exe`,
+which links Storm in, has no `BLIZZARDKEY` resource and the key is nowhere in its image, so the 1.14d
+game and the tree's `d2.exe` both report 0 (unable to authenticate) for every archive; BnClient accepts
+0. With the resource, the rebuilt mocheck reports 2 (bad signature) for the archive `mopaq -s` signed
+with the test key and 5 (authentic Blizzard file) for `ver-IX86-1.mpq`, as the originals do.
 
 ### mpqcmp: the x64 original faults
 
@@ -87,18 +98,31 @@ The 2024 `mpqcmp.exe` (and `mpqcmpd`/`mpqcmpae`) dies with an access violation i
 comparison: Fault offset 0x386e in the release build, `MpqCmp::s_ScanListFile`, mpqcmp.cpp line 704
 by the debug build's PDB (`if ((be1->flags & 0xFF00) && suffix)`). The loop marks every hash entry it has
 matched with block 0xFFFFFFFF, and line 703 indexes the block table with it before line 727 checks for
-that marker. On x64 the unsigned index is zero-extended, so the read lands 64 GB past the table. In the
-i686 rebuild the same index wraps to 16 bytes before the table, the read succeeds, and the comparison
-goes on to the right answer. The rebuild built for x64 faults the same way (under wine), so this is the original
-source's defect, not the reconstruction's.
+that marker. On x64 the unsigned index is zero-extended, so the read lands 64 GB past the table. All
+2024 builds of the tools are x64; there is no 32-bit original to compare the i686 rebuild with.
+
+So the harness compares mpqcmp x64 against x64 (`--ours64`): the rebuilt x64 mpqcmp faults at the same
+place, with the same exit code (0xC0000005) and the same output before it, in the ten `c` cases where the
+original faults, and gives the same output in the rest (`c04`, `c08`, the Blizzard archives).
+
+The i686 rebuild does not fault: there the same index wraps to 16 bytes before the block table, the
+read succeeds, and the comparison goes on to the right answer (`No differences found (12 files
+checked)` for `c01`, the `+`/`-` lists for the others). That was measured on 2026-12-09 and is the
+reason the ten rows differed then.
 
 ### Non-ASCII names
 
 Mopaq-API `Hash` indexes `s_hashsource[hashtype][origchar]` with a signed `char`. For a byte of 0x80 or
 more the index is negative: hash types 1 and 2 (the two check values) read the previous row of the
-table and agree, hash type 0 (the hash-table slot) reads memory before the table, which holds different
-data in every build. The file lands in a different slot, so the archives differ in the hash table only.
-The 2024 SFile indexes with an unsigned byte, so neither build's reader finds such a file by name.
+table and agree, hash type 0 (the hash-table slot) reads the 512 bytes before the table. In the 2024
+`mopaq.exe` those bytes are the end of SLog's `s_defaultdir` (`wchar_t[260]`, `.data` offset 0xB750,
+module `SLog.obj`, ending 0xC8 bytes before `s_hashsource`), which only `SLogSetDefaultDirectory` writes
+and nothing in mopaq calls: they read zero, deterministically, and the name `naïve üñi.txt` lands in
+slot 5 of 16. In the rebuild the same bytes are mopaq's own `ShowStatus` buffer (the last status line),
+and the name lands in slot 7. The archives differ in the hash table only. Placing a zero-filled object
+before the table would make them agree, but that is copying a neighbour of the original's link layout,
+not source, so the rows stay in `known.tsv`. The 2024 SFile indexes with an unsigned byte, so neither
+build's reader finds such a file by name.
 
 ### Same in both, and worth knowing
 

@@ -6,7 +6,7 @@
 //
 // Masks, each for a stated reason:
 //   build date      the banners print __DATE__ ("Dec 17 2024" against the rebuild's own date)
-//   side names      bin\orig vs bin\ours, work\orig vs work\ours in echoed paths
+//   side names      bin\orig vs bin\ours (or bin\ours64), work\orig vs work\ours in echoed paths
 //   elapsed time    modump -v ends with the wall-clock time it took
 //   random by design  Signature Random and MakeKey print fresh random numbers: both must print hex of
 //                   the same shape and length; MakeKey's key files must have the same size
@@ -40,7 +40,7 @@ const RANDOM_CASES = /^s0[123]_/;
 const maskText = (t: string, key: string) => {
   t = t.replace(/\r\n/g, '\n')
     .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) [ 0-3]\d \d{4}\b/g, '<DATE>')
-    .replace(/(bin|work)([\\/])(orig|ours)\b/gi, '$1$2<side>')
+    .replace(/(bin|work)([\\/])(orig|ours(?:64)?)\b/gi, '$1$2<side>')
     .replace(/Elapsed time [0-9:.]+/g, 'Elapsed time <t>');
   if (RANDOM_CASES.test(key)) t = t.replace(/[0-9A-F]{16,}/g, m => `<hex:${m.length}>`);
   return t;
