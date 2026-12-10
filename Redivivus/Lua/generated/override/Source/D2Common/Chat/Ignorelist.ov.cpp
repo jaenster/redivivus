@@ -16,7 +16,6 @@ namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_IGNORELIST_Shutdo
 namespace D2Common::Chat::Ignorelist::IgnoreList { constexpr auto d2lua_ov_CloseAppendFile = &CloseAppendFile; static int d2lua_ovid_CloseAppendFile = -1; }
 namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_IGNORELIST_ExtractPrefix = &IGNORELIST_ExtractPrefix; static int d2lua_ovid_IGNORELIST_ExtractPrefix = -1; }
 namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_IGNORELIST_ExtractSuffix = &IGNORELIST_ExtractSuffix; static int d2lua_ovid_IGNORELIST_ExtractSuffix = -1; }
-namespace D2Common::Chat::Ignorelist { constexpr auto d2lua_ov_IGNORELIST_ParsePattern = &IGNORELIST_ParsePattern; static int d2lua_ovid_IGNORELIST_ParsePattern = -1; }
 constexpr auto d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__Clear = static_cast<void (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)()>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::Clear); static int d2lua_ovid_TSHashTable_StringEntryNode_HASHKEY_STRI__Clear = -1;
 constexpr auto d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__DeleteNode = static_cast<::StringEntryNode * (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(::StringEntryNode *)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::DeleteNode); static int d2lua_ovid_TSHashTable_StringEntryNode_HASHKEY_STRI__DeleteNode = -1;
 constexpr auto d2lua_ov_TSHashTable_MappingEntryNode_HASHKEY_STRI__InternalClear = static_cast<void (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(int32_t)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::InternalClear); static int d2lua_ovid_TSHashTable_MappingEntryNode_HASHKEY_STRI__InternalClear = -1;
@@ -103,7 +102,6 @@ D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_Shutdown", ::D2Common::Chat:
 D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IgnoreList.CloseAppendFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_CloseAppendFile, "vp");
 D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_ExtractPrefix", ::D2Common::Chat::Ignorelist::d2lua_ov_IGNORELIST_ExtractPrefix, "vpppn");
 D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_ExtractSuffix", ::D2Common::Chat::Ignorelist::d2lua_ov_IGNORELIST_ExtractSuffix, "vpppn");
-D2LUA_OV_CHECK("D2Common.Chat.Ignorelist.IGNORELIST_ParsePattern", ::D2Common::Chat::Ignorelist::d2lua_ov_IGNORELIST_ParsePattern, "npppn");
 D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__Clear, "vp");
 D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.DeleteNode", ::d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__DeleteNode, "ppp");
 D2LUA_OV_CHECK("D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalClear", ::d2lua_ov_TSHashTable_MappingEntryNode_HASHKEY_STRI__InternalClear, "vpn");
@@ -186,7 +184,6 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ovid_CloseAppendFile, "D2Common.Chat.Ignorelist.IgnoreList.CloseAppendFile", ::D2Common::Chat::Ignorelist::IgnoreList::d2lua_ov_CloseAppendFile, 6, "vp", "IgnoreList"),
     D2LUA_OV(::D2Common::Chat::Ignorelist::d2lua_ovid_IGNORELIST_ExtractPrefix, "D2Common.Chat.Ignorelist.IGNORELIST_ExtractPrefix", ::D2Common::Chat::Ignorelist::d2lua_ov_IGNORELIST_ExtractPrefix, 6, "vpppn", "IgnoreList|char|char"),
     D2LUA_OV(::D2Common::Chat::Ignorelist::d2lua_ovid_IGNORELIST_ExtractSuffix, "D2Common.Chat.Ignorelist.IGNORELIST_ExtractSuffix", ::D2Common::Chat::Ignorelist::d2lua_ov_IGNORELIST_ExtractSuffix, 6, "vpppn", "IgnoreList|char|char"),
-    D2LUA_OV(::D2Common::Chat::Ignorelist::d2lua_ovid_IGNORELIST_ParsePattern, "D2Common.Chat.Ignorelist.IGNORELIST_ParsePattern", ::D2Common::Chat::Ignorelist::d2lua_ov_IGNORELIST_ParsePattern, 6, "npppn", "IgnoreList|char|char"),
     D2LUA_OV(::d2lua_ovid_TSHashTable_StringEntryNode_HASHKEY_STRI__Clear, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.Clear", ::d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__Clear, 6, "vp", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
     D2LUA_OV(::d2lua_ovid_TSHashTable_StringEntryNode_HASHKEY_STRI__DeleteNode, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.DeleteNode", ::d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__DeleteNode, 6, "ppp", "StringEntryNode|TSHashTable_StringEntryNode_HASHKEY_STRI|StringEntryNode"),
     D2LUA_OV(::d2lua_ovid_TSHashTable_MappingEntryNode_HASHKEY_STRI__InternalClear, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.InternalClear", ::d2lua_ov_TSHashTable_MappingEntryNode_HASHKEY_STRI__InternalClear, 6, "vpn", "TSHashTable_MappingEntryNode_HASHKEY_STRI"),
