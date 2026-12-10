@@ -307,7 +307,7 @@ D2LUA_OV_CHECK("D2Game.GAME.Server.NET_D2GS_SERVER_Send_0xB3_SendSaveFile", ::D2
 D2LUA_OV_CHECK("D2Game.GAME.Server.GAME_SendPendingSaveFile", ::D2Game::GAME::Server::d2lua_ov_GAME_SendPendingSaveFile, "vpp");
 D2LUA_OV_CHECK("D2Game.GAME.Server.SendSaveFileToClient", ::D2Game::GAME::Server::d2lua_ov_SendSaveFileToClient, "vp");
 D2LUA_OV_CHECK("D2Game.GAME.Server.FlushClientPackets", ::D2Game::GAME::Server::d2lua_ov_FlushClientPackets, "vpnp");
-D2LUA_OV_CHECK("D2Game.GAME.Server.FlushAllClientPackets", ::D2Game::GAME::Server::d2lua_ov_FlushAllClientPackets, "vp");
+D2LUA_OV_CHECK("D2Game.GAME.Server.FlushAllClientPackets", ::D2Game::GAME::Server::d2lua_ov_FlushAllClientPackets, "vpn");
 D2LUA_OV_CHECK("D2Game.GAME.Server.QSERVER_DestroyGameByToken", ::D2Game::GAME::Server::d2lua_ov_QSERVER_DestroyGameByToken, "vn");
 D2LUA_OV_CHECK("D2Game.GAME.Server.QSERVER_FindAndLockGame", ::D2Game::GAME::Server::d2lua_ov_QSERVER_FindAndLockGame, "pn");
 D2LUA_OV_CHECK("D2Game.GAME.Server.RequestHostedGames", ::D2Game::GAME::Server::d2lua_ov_RequestHostedGames, "vp");
@@ -493,7 +493,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::GAME::Server::d2lua_ovid_GAME_SendPendingSaveFile, "D2Game.GAME.Server.GAME_SendPendingSaveFile", ::D2Game::GAME::Server::d2lua_ov_GAME_SendPendingSaveFile, 2, "vpp", "SGAMEDATA|D2ClientStrc"),
     D2LUA_OV(::D2Game::GAME::Server::d2lua_ovid_SendSaveFileToClient, "D2Game.GAME.Server.SendSaveFileToClient", ::D2Game::GAME::Server::d2lua_ov_SendSaveFileToClient, 2, "vp", "SGAMEDATA"),
     D2LUA_OV(::D2Game::GAME::Server::d2lua_ovid_FlushClientPackets, "D2Game.GAME.Server.FlushClientPackets", ::D2Game::GAME::Server::d2lua_ov_FlushClientPackets, 2, "vpnp", "SGAMEDATA|D2ClientStrc"),
-    D2LUA_OV(::D2Game::GAME::Server::d2lua_ovid_FlushAllClientPackets, "D2Game.GAME.Server.FlushAllClientPackets", ::D2Game::GAME::Server::d2lua_ov_FlushAllClientPackets, 2, "vp", "SGAMEDATA"),
+    D2LUA_OV(::D2Game::GAME::Server::d2lua_ovid_FlushAllClientPackets, "D2Game.GAME.Server.FlushAllClientPackets", ::D2Game::GAME::Server::d2lua_ov_FlushAllClientPackets, 2, "vpn", "SGAMEDATA"),
     D2LUA_OV(::D2Game::GAME::Server::d2lua_ovid_QSERVER_DestroyGameByToken, "D2Game.GAME.Server.QSERVER_DestroyGameByToken", ::D2Game::GAME::Server::d2lua_ov_QSERVER_DestroyGameByToken, 2, "vn", ""),
     D2LUA_OV(::D2Game::GAME::Server::d2lua_ovid_QSERVER_FindAndLockGame, "D2Game.GAME.Server.QSERVER_FindAndLockGame", ::D2Game::GAME::Server::d2lua_ov_QSERVER_FindAndLockGame, 2, "pn", "SGAMEDATA"),
     D2LUA_OV(::D2Game::GAME::Server::d2lua_ovid_RequestHostedGames, "D2Game.GAME.Server.RequestHostedGames", ::D2Game::GAME::Server::d2lua_ov_RequestHostedGames, 2, "vp", "void"),

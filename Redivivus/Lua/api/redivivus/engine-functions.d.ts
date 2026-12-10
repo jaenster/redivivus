@@ -8708,7 +8708,7 @@ export interface NS_D2Game_GAME_Server<T extends Tier> {
     readonly "CheckClientTimeouts": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pbAnyDisconnected: P<T, "int"> | undefined) => void>;
     readonly "CleanupIdleRooms": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
     readonly "FindMe_6E_Handler": EngineFunction<(this: void, nClientId: number) => number>;
-    readonly "FlushAllClientPackets": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined) => void>;
+    readonly "FlushAllClientPackets": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nUnused: number) => void>;
     readonly "FlushClientPackets": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, bSendStatusUpdates: number, pClient: P<T, "D2ClientStrc"> | undefined) => void>;
     readonly "ForEachClient": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, fpFunction: P<T, "fpForEachClientFn"> | undefined, pUnit: P<T, "void"> | undefined) => void>;
     readonly "FreeServer": EngineFunction<(this: void) => number>;
@@ -9092,7 +9092,7 @@ export interface NS_D2Game_ITEMS_Items_Drop<T extends Tier> {
     readonly "ITEM_ApplySpecialTypeProperties": EngineFunction<(this: void, pUnit: U<T> | undefined, pGame: P<T, "SGAMEDATA"> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => void>;
     readonly "ITEM_ApplySpecialTypePropertiesExp": EngineFunction<(this: void, pUnit: U<T> | undefined, pItemGenContext: P<T, "D2ItemGenContextStrc"> | undefined) => void>;
     readonly "ITEM_CalculateDespawnTimer": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined) => number>;
-    readonly "ITEM_CheckUniqueBitmask": EngineFunction<(this: void, nUniqueFileIndex: number, pGame: P<T, "SGAMEDATA"> | undefined) => number>;
+    readonly "ITEM_CheckUniqueBitmask": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, nUniqueFileIndex: number) => number>;
     readonly "ITEM_ClearAllMagicAffixes": EngineFunction<(this: void, ppUnit: P<T, "D2UnitStrc"> | undefined) => void>;
     readonly "ITEM_CloneFromSerializedData": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pUnit: U<T> | undefined, pSourceItem: U<T> | undefined, bCloneSockets: number) => U<T> | undefined>;
     readonly "ITEM_CreateFromSaveData": EngineFunction<(this: void, pGame: P<T, "SGAMEDATA"> | undefined, pRoom: P<T, "D2RoomStrc"> | undefined, pSaveData: P<T, "uint8_t"> | undefined, nSaveDataSize: number, bCheckItemHeader: number, pUnitDataItemDetails: P<T, "D2UnitDataItemDetailsStrc"> | undefined, pnBytesConsumed: P<T, "int"> | undefined, nVersion: number) => U<T> | undefined>;

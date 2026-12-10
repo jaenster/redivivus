@@ -91,7 +91,7 @@ D2LUA_OV_CHECK("D2Game.ITEMS.Items.Drop.ITEMDROP_RollMiscItemClass", ::D2Game::I
 D2LUA_OV_CHECK("D2Game.ITEMS.Items.Drop.ITEMDROP_RollItemClassByLevel", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEMDROP_RollItemClassByLevel, "nppnnnn");
 D2LUA_OV_CHECK("D2Game.ITEMS.Items.Drop.ITEM_RollBaseArmorClass", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_RollBaseArmorClass, "vw");
 D2LUA_OV_CHECK("D2Game.ITEMS.Items.Drop.ITEM_SetBaseDamageStats", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_SetBaseDamageStats, "vw");
-D2LUA_OV_CHECK("D2Game.ITEMS.Items.Drop.ITEM_CheckUniqueBitmask", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_CheckUniqueBitmask, "nnp");
+D2LUA_OV_CHECK("D2Game.ITEMS.Items.Drop.ITEM_CheckUniqueBitmask", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_CheckUniqueBitmask, "npn");
 D2LUA_OV_CHECK("D2Game.ITEMS.Items.Drop.ITEM_IsUniqueAlreadyDropped", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_IsUniqueAlreadyDropped, "npw");
 D2LUA_OV_CHECK("D2Game.ITEMS.Items.Drop.ITEM_MarkUniqueAsDropped", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_MarkUniqueAsDropped, "npw");
 D2LUA_OV_CHECK("D2Game.ITEMS.Items.Drop.ITEM_RollMagicPrefixSuffix", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_RollMagicPrefixSuffix, "npp");
@@ -166,7 +166,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::D2Game::ITEMS::Items::Drop::d2lua_ovid_ITEMDROP_RollItemClassByLevel, "D2Game.ITEMS.Items.Drop.ITEMDROP_RollItemClassByLevel", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEMDROP_RollItemClassByLevel, 2, "nppnnnn", "SGAMEDATA|D2SeedStrc"),
     D2LUA_OV(::D2Game::ITEMS::Items::Drop::d2lua_ovid_ITEM_RollBaseArmorClass, "D2Game.ITEMS.Items.Drop.ITEM_RollBaseArmorClass", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_RollBaseArmorClass, 2, "vw", "D2UnitStrc"),
     D2LUA_OV(::D2Game::ITEMS::Items::Drop::d2lua_ovid_ITEM_SetBaseDamageStats, "D2Game.ITEMS.Items.Drop.ITEM_SetBaseDamageStats", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_SetBaseDamageStats, 2, "vw", "D2UnitStrc"),
-    D2LUA_OV(::D2Game::ITEMS::Items::Drop::d2lua_ovid_ITEM_CheckUniqueBitmask, "D2Game.ITEMS.Items.Drop.ITEM_CheckUniqueBitmask", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_CheckUniqueBitmask, 2, "nnp", "SGAMEDATA"),
+    D2LUA_OV(::D2Game::ITEMS::Items::Drop::d2lua_ovid_ITEM_CheckUniqueBitmask, "D2Game.ITEMS.Items.Drop.ITEM_CheckUniqueBitmask", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_CheckUniqueBitmask, 2, "npn", "SGAMEDATA"),
     D2LUA_OV(::D2Game::ITEMS::Items::Drop::d2lua_ovid_ITEM_IsUniqueAlreadyDropped, "D2Game.ITEMS.Items.Drop.ITEM_IsUniqueAlreadyDropped", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_IsUniqueAlreadyDropped, 2, "npw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(::D2Game::ITEMS::Items::Drop::d2lua_ovid_ITEM_MarkUniqueAsDropped, "D2Game.ITEMS.Items.Drop.ITEM_MarkUniqueAsDropped", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_MarkUniqueAsDropped, 2, "npw", "SGAMEDATA|D2UnitStrc"),
     D2LUA_OV(::D2Game::ITEMS::Items::Drop::d2lua_ovid_ITEM_RollMagicPrefixSuffix, "D2Game.ITEMS.Items.Drop.ITEM_RollMagicPrefixSuffix", ::D2Game::ITEMS::Items::Drop::d2lua_ov_ITEM_RollMagicPrefixSuffix, 2, "npp", "D2ItemGenContextStrc|D2UnitStrc"),
