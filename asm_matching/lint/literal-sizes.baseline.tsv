@@ -49,10 +49,10 @@
 3	Source/D2Client/UI/QuestLog.cpp
 1	Source/D2Client/UI/SkillDesc.cpp
 6	Source/D2Client/UI/SpellSel.cpp
-7	Source/D2Client/UI/Text.cpp
+5	Source/D2Client/UI/Text.cpp
 3	Source/D2Client/UI/Trade.cpp
 2	Source/D2Client/UI/editbox.cpp
-2	Source/D2Client/UI/mods.cpp
+1	Source/D2Client/UI/mods.cpp
 1	Source/D2Client/UI/npcmenu.cpp
 7	Source/D2Client/UI/ui.cpp
 5	Source/D2Client/Unit/Item.cpp
