@@ -52,7 +52,7 @@ typedef void (__fastcall *pfnBlizzardError)(char * szMessage, char * szTitle, ch
 #endif
 
 namespace Fog::Memory {
-uint32_t gpServerMemHeap = 0x1; D2_GLOBAL_GUARD(gpServerMemHeap, "Fog::Memory::gpServerMemHeap");
+pfnBlizzardError gpServerMemHeap = (pfnBlizzardError)0x1; D2_GLOBAL_GUARD(gpServerMemHeap, "Fog::Memory::gpServerMemHeap");
 D2MemoryManagerStrc pGlobalPoolSystem = {}; D2_GLOBAL_GUARD(pGlobalPoolSystem, "Fog::Memory::pGlobalPoolSystem");
 } // namespace Fog::Memory
 
@@ -909,7 +909,7 @@ void * __fastcall ReAlloc(D2PoolManagerStrc * pMemory, void * pMemoryToRealloc, 
 }
 
 void __fastcall FOG_SetServerMemHeap(pfnBlizzardError pfnFunc) {
-    gpServerMemHeap = (uint32_t)(uintptr_t)pfnFunc;
+    gpServerMemHeap = pfnFunc;
 }
 
 // 1.14d mac: 002f3336

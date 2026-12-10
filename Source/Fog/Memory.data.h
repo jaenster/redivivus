@@ -17,8 +17,12 @@
 struct D2MemoryManagerStrc;
 struct D2PoolBlockEntryStrc;
 struct D2PoolBlockStrc;
+#ifndef RECON_FPTD_pfnBlizzardError
+#define RECON_FPTD_pfnBlizzardError
+typedef void (__fastcall *pfnBlizzardError)(char * szMessage, char * szTitle, char * * ppszButtonText, uint32_t dwFlags, uint32_t dwErrorCode, bool bIsFatal);
+#endif
 
 namespace Fog::Memory {
-extern uint32_t gpServerMemHeap;
+extern pfnBlizzardError gpServerMemHeap;
 extern D2MemoryManagerStrc pGlobalPoolSystem;
 } // namespace Fog::Memory

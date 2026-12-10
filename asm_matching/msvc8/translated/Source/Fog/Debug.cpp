@@ -17,9 +17,11 @@
 // Hex address field of the crash-dump lines: 8 digits on x86, the full pointer on x64.
 #if (defined(_WIN64) || defined(__LP64__))
 #define FOG_ADDR_FMT "%016I64X"
+#define FOG_ADDR_FMT_LOWER "%016I64x"
 #define FOG_ADDR_FMT_L "%016I64X"
 #else
 #define FOG_ADDR_FMT "%08X"
+#define FOG_ADDR_FMT_LOWER "%08x"
 #define FOG_ADDR_FMT_L "%08lX"
 #endif
 
@@ -931,7 +933,7 @@ BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CO
     sSymbol.SizeOfStruct = FOG_IMAGEHLP_SYMBOL_SIZE;
     sSymbol.MaxNameLength = 0x100;
 
-    DWORD aStackTrace[64];
+    DWORD_PTR aStackTrace[64];
     int nSymLookupFails = 0;
     int nFrameIdx;
     for (nFrameIdx = 0; nFrameIdx < 16; nFrameIdx++) {
@@ -980,9 +982,9 @@ BOOL __fastcall QuickStackWalkWithSymbols(char * szLogPrefix, HANDLE hThread, CO
             nPad = 1;
           }
 
-          Src::LogManager::LOGMANAGER_TraceToModuleLog(szLogPrefix, "    %08X  %s!%s+%04X  %*s%s,%d", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement, nPad, " ", szFileName, tLine.LineNumber);
+          Src::LogManager::LOGMANAGER_TraceToModuleLog(szLogPrefix, "    " FOG_ADDR_FMT "  %s!%s+%04X  %*s%s,%d", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement, nPad, " ", szFileName, tLine.LineNumber);
         } else {
-          Src::LogManager::LOGMANAGER_TraceToModuleLog(szLogPrefix, "    %08X  %s!%s+%04X", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement);
+          Src::LogManager::LOGMANAGER_TraceToModuleLog(szLogPrefix, "    " FOG_ADDR_FMT "  %s!%s+%04X", tStackFrame.AddrPC.Offset, tModuleInfo.ModuleName, szSymbolName, nSymDisplacement);
         }
       }
     }
@@ -1080,7 +1082,7 @@ BOOL __fastcall FullStackWalkWithAnnotations(HANDLE hThread, CONTEXT * pContext)
       uint32_t nSectionOffset;
       GetLogicalAddress((void*)tStackFrame.AddrPC.Offset, szModulePath, &nSectionIndex, &nSectionOffset, sizeof(szModulePath));
       char* szModuleFile = strrchr(szModulePath, '\\');
-      Src::LogManager::LogWithCategory("", "%08x %08x %-12s ", tStackFrame.AddrPC.Offset, tStackFrame.AddrFrame.Offset, szModuleFile ? szModuleFile + 1 : szModulePath);
+      Src::LogManager::LogWithCategory("", FOG_ADDR_FMT_LOWER " " FOG_ADDR_FMT_LOWER " %-12s ", tStackFrame.AddrPC.Offset, tStackFrame.AddrFrame.Offset, szModuleFile ? szModuleFile + 1 : szModulePath);
 
       tModuleInfo.SizeOfStruct = sizeof(tModuleInfo);
       if (pSymGetModuleInfo(hDupProcess, tStackFrame.AddrPC.Offset, &tModuleInfo)) {
