@@ -12,7 +12,9 @@
 //!
 //!   tu <path> <flags> <evidence>         extra flags for that one TU, after its module's: a
 //!                                          function the module's flags cannot reproduce,
-//!                                          moved into a file of its own
+//!                                          moved into a file of its own. `/GL-` takes the
+//!                                          module's /GL away: an ordinary object of a /GL
+//!                                          module, outside its /LTCG link
 //!
 //! A TU's module is the longest `unit` prefix above it, else the module Source/modules.cmake
 //! puts it in (modules.zig: data units by name, then the longest directory). A module with
@@ -47,10 +49,15 @@ pub const Table = struct {
         return "";
     }
 
-    /// The extra flags of a TU: its module's, then its own `tu` row's.
+    /// The extra flags of a TU: its module's, then its own `tu` row's. A row's `/GL-`
+    /// removes the module's /GL and is not passed on.
     pub fn flagsOf(t: *const Table, tu: []const u8) ![]const u8 {
-        const mod = t.moduleFlags(try t.moduleOf(tu));
-        const own = t.tuFlags(tu);
+        var mod = t.moduleFlags(try t.moduleOf(tu));
+        var own = t.tuFlags(tu);
+        if (hasNoGL(own)) {
+            mod = try withoutGL(mod);
+            own = try withoutGL(own);
+        }
         if (own.len == 0) return mod;
         if (mod.len == 0) return own;
         return std.mem.concat(gpa, u8, &.{ mod, " ", own });
@@ -91,13 +98,21 @@ pub fn hasGL(flags: []const u8) bool {
     return false;
 }
 
-/// `flags` without /GL: what a compile that cannot be linked /LTCG (a single-object trial,
+/// True when `flags` holds /GL- (a `tu` row's: this TU is not built /GL).
+pub fn hasNoGL(flags: []const u8) bool {
+    var it = std.mem.tokenizeAny(u8, flags, " \t");
+    while (it.next()) |f| if (std.ascii.eqlIgnoreCase(f, "/GL-") or std.ascii.eqlIgnoreCase(f, "-GL-")) return true;
+    return false;
+}
+
+/// `flags` without /GL (and /GL-): what a compile that cannot be linked /LTCG (a single-object trial,
 /// the x64 count) uses.
 pub fn withoutGL(flags: []const u8) ![]const u8 {
     var out: std.ArrayList(u8) = .empty;
     var it = std.mem.tokenizeAny(u8, flags, " \t");
     while (it.next()) |f| {
-        if (std.ascii.eqlIgnoreCase(f, "/GL") or std.ascii.eqlIgnoreCase(f, "-GL")) continue;
+        if (std.ascii.eqlIgnoreCase(f, "/GL") or std.ascii.eqlIgnoreCase(f, "-GL") or
+            std.ascii.eqlIgnoreCase(f, "/GL-") or std.ascii.eqlIgnoreCase(f, "-GL-")) continue;
         if (out.items.len > 0) try out.append(gpa, ' ');
         try out.appendSlice(gpa, f);
     }
@@ -161,13 +176,31 @@ pub fn load(path: []const u8, repo: []const u8) !Table {
     t.mods = mods.items;
     t.units = units.items;
     t.tus = tus.items;
+    for (t.tus) |r| if (hasNoGL(r.flags) and !hasGL(t.moduleFlags(try t.moduleOf(r.path)))) {
+        std.debug.print("flags.tsv: {s}: /GL- in a tu row of a module not built /GL\n", .{r.path});
+        return error.BadFlagsRow;
+    };
     return t;
 }
 
 test "hasGL and withoutGL" {
     try std.testing.expect(hasGL("/Y- /GL /O1"));
     try std.testing.expect(!hasGL("/GS- /Gy"));
+    try std.testing.expect(!hasGL("/GL-"));
     try std.testing.expectEqualStrings("/Y- /O1", try withoutGL("/Y- /GL /O1"));
+}
+
+test "a tu row's /GL- takes the module's /GL away" {
+    var mods = [_]ModuleRow{.{ .name = "crashy", .flags = "/Y- /GL /Ob1" }};
+    var units = [_]UnitRow{.{ .prefix = "3rdparty/crashy/", .module = "crashy" }};
+    var tus = [_]TuRow{
+        .{ .path = "3rdparty/crashy/X_A.cpp", .flags = "/GL- /GS-" },
+        .{ .path = "3rdparty/crashy/X_B.cpp", .flags = "/GL-" },
+    };
+    const t = Table{ .repo = "", .mods = &mods, .units = &units, .tus = &tus };
+    try std.testing.expectEqualStrings("/Y- /Ob1 /GS-", try t.flagsOf("3rdparty/crashy/X_A.cpp"));
+    try std.testing.expectEqualStrings("/Y- /Ob1", try t.flagsOf("3rdparty/crashy/X_B"));
+    try std.testing.expectEqualStrings("/Y- /GL /Ob1", try t.flagsOf("3rdparty/crashy/X.cpp"));
 }
 
 test "an /O flag in a tu row needs /Y-" {

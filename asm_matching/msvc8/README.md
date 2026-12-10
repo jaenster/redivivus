@@ -533,9 +533,12 @@ did, and cuts the generated code back into one object per TU (`<tu>.obj`,
 `zig/src/ltcg.zig`): functions become COMDAT sections, fixups and rel32 calls
 become relocations against the symbols at their targets. The other objects'
 references are referenced from outside the link, so a function only the
-module calls is the one whose convention the code generator may change. No
-module row has `/GL` today: evidence/flags.md ("/GL (LTCG) per module") has
-the measurement.
+module calls is the one whose convention the code generator may change. crashy
+is the one module row with `/GL`: evidence/flags.md ("/GL (LTCG) per module",
+"/GL for crashy") has the measurement. A `tu` row with `/GL-` takes the
+module's `/GL` away for that file: it compiles to an ordinary object and stays
+out of the `/LTCG` link, for a function the original link took from an
+ordinary object although it sits among the module's LTCG code.
 
 An experiment builds in `build/experiment-<compiler>-<hash>/`, is audited with
 the baseline's function map (same pairs, other code) and writes its audit
