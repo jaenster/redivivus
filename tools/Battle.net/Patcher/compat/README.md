@@ -1,8 +1,8 @@
 # Patcher compat: the 2003 Storm on top of the 1.14d one
 
 BNUpdate.exe (2003-10-16, "v2.72") and the Prepatch stub (2003-09-10, "v2.70") each link a
-static Storm, built 2003-10-11 like the 1.10f Storm.dll. That Storm is library code and is not
-reconstructed. The patcher calls it through `storm.h`, and `Storm.cpp` forwards each call to the
+static Storm (BNUpdate's is built 2003-10-11, like the 1.10f Storm.dll). That Storm is library
+code and is not reconstructed. The patcher calls it through `storm.h`, and `Storm.cpp` forwards each call to the
 tree's own 1.14d Storm (`Source/Storm`):
 
 - most calls go through `tools/MoPaq/compat/storm114`;
