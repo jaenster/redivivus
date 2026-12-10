@@ -2679,7 +2679,7 @@ export interface NS_D2Client_Source_ClientEngine<T extends Tier> {
     readonly "CLIENT_RegisterActiveUnitInSlot": EngineFunction<(this: void, nUnitId: U<T> | undefined) => void>;
     readonly "CLIENT_SendMonsterAttackMessage": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_SendMonsterMoveToRandomNearbyPosMessage": EngineFunction<(this: void, nOffsetRange: number, nSenderId: number, nSkillLvl: number, pUnit: U<T> | undefined) => void>;
-    readonly "CLIENT_SendMonsterMoveToTargetMessage": EngineFunction<(this: void, nTargetX: number, nTargetY: number, nSenderId: number, nSkillLvl: number, pUnit: U<T> | undefined) => void>;
+    readonly "CLIENT_SendMonsterMoveToTargetMessage": EngineFunction<(this: void, nSenderId: number, pUnit: U<T> | undefined, nTargetX: number, nSkillLvl: number, nTargetY: number) => void>;
     readonly "CLIENT_SendMonsterMoveToUnitMessage": EngineFunction<(this: void, nSenderId: number, nSkillLvl: number, pUnit: U<T> | undefined, pTarget: U<T> | undefined) => void>;
     readonly "CLIENT_SendMonsterWanderMessage": EngineFunction<(this: void, pUnit: U<T> | undefined) => void>;
     readonly "CLIENT_SetMonsterAiTimer": EngineFunction<(this: void, pUnit: U<T> | undefined, sMonsterAi: number) => void>;
