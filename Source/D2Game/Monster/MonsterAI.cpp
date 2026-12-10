@@ -267,7 +267,8 @@ static uint32_t __stdcall NPC_BeginInteraction(::SGAMEDATA * pGame, D2MonsterAiS
 
     pAi->pAiSub = pNewAiSub;
     UNIT::SUNITNPC::SendMercForHireList(GAME::Clients::CLIENT_GetGame(pClient), pClient, pNpcUnit, bFirstInteraction);
-    UNIT::SUnit::SetInteractInfo(pPlayer, UNIT_MONSTER, UnitGetId(pNpcUnit));
+    // codegen-chosen: the NPC id through its null-guarded read
+    UNIT::SUnit::SetInteractInfo(pPlayer, UNIT_MONSTER, !pNpcUnit ? (uint32_t)-1 : UnitGetId(pNpcUnit));
     pNewAiSub->nState = 0;
     D2GSPacketSrv0x27_TextStrc* pTxtMsg = D2Common::Text::STRUCT_AllocTxtMessageForPacket0x27(pGame->pMemoryPool);
     Quests::QUESTS::QUEST_OnNpcInteraction(pClient, pPlayer, pNpcUnit, pTxtMsg);
