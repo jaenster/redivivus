@@ -152,16 +152,11 @@ BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUn
     if (nMode > 1) {
       return 0;
     }
-    if (!pUnit) {
+    // codegen-chosen: the null guards written out in the type tests, as the original evaluates them
+    if (!pUnit || !pUnit2 || (!pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2)) != UNIT_ITEM || ITEMS::Items::GetItemQuality(pUnit2) != 5) {
       return 0;
     }
-    if (!pUnit2 || UnitGetType(pUnit2) != UNIT_ITEM) {
-      return 0;
-    }
-    if (ITEMS::Items::GetItemQuality(pUnit2) != 5) {
-      return 0;
-    }
-    if (UnitGetType(pUnit) == UNIT_ITEM && ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pUnit)) {
+    if ((!pUnit ? UNIT_COUNT : UnitGetType(pUnit)) == UNIT_ITEM && ITEMS::Items::ITEM_CheckItemData_ItemQualityIsMagicOrBetter(pUnit)) {
       return 0;
     }
 
@@ -170,20 +165,25 @@ BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUn
       return 0;
     }
 
-    int nSetId = pSetItemTxt->set;
+    const int nSetId = pSetItemTxt->set;
     if (nSetId < 0 || nSetId >= ITEMS::Items::sgptDataTable->nTxtSetsSize) {
       return 0;
     }
 
-    eD2States eState;
-    D2StatListExStrc* pStatList;
     int nFreeSlot = -1;
-    for (int nSlot = 0; nSlot < 6; nSlot++) {
+    D2StatListExStrc* pStatList;
+    eD2States eState;
+    int nSlot = 0;
+    // codegen-chosen: an unrotated loop, its test at the top
+    for (;;) {
+      if (!(nSlot < 6)) {
+        break;
+      }
       eState = gaSetItemBonusStates[nSlot];
       pStatList = Stats::StatsEx::GetStatsByState(pUnit, eState);
       if (pStatList) {
         if (nSetId == Stats::StatsEx::STATLIST_GetBaseStatValue(pStatList, UNITSTAT_value, 0)) {
-          if (!nMode) {
+          if (nMode == 0) {
             Stats::StatsEx::STATLIST_RemoveAllStats(pStatList);
           }
 
@@ -192,26 +192,34 @@ BOOL __fastcall ITEM_ManageSetBonusStatList(D2UnitStrc * pUnit, D2UnitStrc * pUn
       } else if (nFreeSlot < 0) {
         nFreeSlot = nSlot;
       }
+      ++nSlot;
     }
 
-    if (nMode == 1 || nFreeSlot < 0) {
+    if (nMode == 1) {
+      return 0;
+    }
+    if (nFreeSlot < 0) {
       return 0;
     }
 
     eState = gaSetItemBonusStates[nFreeSlot];
-    pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(pUnit->pMemory, 0, 0, UnitGetType(pUnit2), UnitGetId(pUnit2));
+    {
+      const int nItemId = UnitGetId(pUnit2);
+      D2PoolManagerStrc* const pPool = pUnit->pMemory;
+      pStatList = (D2StatListExStrc*)Stats::StatsEx::AllocStatList(pPool, 0, 0, !pUnit2 ? UNIT_COUNT : UnitGetType(pUnit2), nItemId);
+    }
     Stats::StatsEx::STATLIST_AttachStatListToUnit(pUnit, pStatList, 1);
     Stats::StatsEx::SetState(pStatList, eState);
-    apply_or_remove_set_bonus:
+apply_or_remove_set_bonus:
     switch (nMode) {
       case 0:
         Stats::StatsEx::STATLIST_AddStatValue(pStatList, UNITSTAT_value, nSetId, 0);
         ITEMS::ItemMods::ITEMMOD_ApplySetBonuses(pUnit, pUnit2, eState);
-        return 1;
+        break;
       case 1:
         Stats::StatsEx::STATLIST_RemoveAndRecalc(pUnit, pStatList);
         Stats::StatsEx::FreeStatList(&pStatList->sStatList);
-        return 1;
+        break;
     }
 
     return 1;
