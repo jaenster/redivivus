@@ -864,6 +864,14 @@ template <class TSeed> static D2_SEED_ROLL_INLINE uint32_t D2_SeedRollLimited(TS
 #define D2_VC8_NOTHROW
 #endif
 
+// A function VC8 must know touches no memory but through its pointer arguments, so a caller keeps
+// a value it reads back through one of them in a register, as the original's callers do.
+#if defined(_MSC_VER) && _MSC_VER < 1800
+#define D2_VC8_NOALIAS __declspec(noalias)
+#else
+#define D2_VC8_NOALIAS
+#endif
+
 // One function's code generation as VC8 built it where its module's flags (the oracle's
 // flags.tsv) do not give it: D2_VC8_OPTIMIZE(list, on|off) ahead of the function and
 // D2_VC8_OPTIMIZE_END after it, as #pragma optimize takes them: "y" frame-pointer omission
