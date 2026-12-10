@@ -89,7 +89,8 @@ void TButton::draw(DIBSURFACE *dest, int state, RECT *rect) {
 // 1.00 INSTALL: 0040b380
 // Blizzard's bug, kept: the test includes the right and bottom edges, one pixel too many.
 BOOL TButton::HitTest(int x, int y) {
-    return PtInRectIncl(x, y, RECT{m_nX, m_nY, m_nX + m_nWidth, m_nY + m_nHeight});
+    RECT rect = {m_nX, m_nY, m_nX + m_nWidth, m_nY + m_nHeight};
+    return PtInRectIncl(x, y, rect);
 }
 
 // A zeroed button from Storm's list allocator, not linked. 1.00 INSTALL: 0040b3b0

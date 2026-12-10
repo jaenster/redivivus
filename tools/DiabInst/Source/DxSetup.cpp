@@ -64,7 +64,8 @@ DWORD GetDirectXVersion(void) {
 // The DirectX version built into Windows NT: 0 on Windows 95/98 and before NT 4, 3 on NT 4 with
 // Service Pack 3, 2 on NT 4 otherwise, 7 from NT 5 on. 1.00 INSTALL: 00415a40
 DWORD GetNTDirectXVersion(void) {
-    OSVERSIONINFOA info = {};
+    OSVERSIONINFOA info;
+    memset(&info, 0, sizeof(info));
     info.dwOSVersionInfoSize = sizeof(info);
     if (!GetVersionExA(&info))
         return 0;
