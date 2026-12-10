@@ -548,13 +548,17 @@ void __fastcall SPELLSEL_DrawSkillIcon(short * pSkillId, int32_t nSlotIndex, int
     int nFrame = pSkillDescTxt->iconcel;
     int nMouseX = Cursor::GetMouseX();
     int nMouseY = Cursor::GetMouseY();
-    if (nMouseX >= nIconX && nMouseX <= nIconX + 0x30 && nMouseY >= nIconY - 0x30 && nMouseY <= nIconY) {
-      if (!nGlobalPaletteShift) {
-        nGlobalPaletteShift = 0;
-      } else if (nGlobalPaletteShift == PALETTE_RED) {
-        nGlobalPaletteShift = PALETTE_RED;
-      } else {
-        nGlobalPaletteShift = nGlobalPaletteShift == PALETTE_GOLD ? PALETTE_GOLD : PALETTE_RED;
+    if (nMouseX >= nIconX && nMouseX <= nIconX + 0x30) {
+      // codegen-chosen: the icon y is read back through a volatile once the x test passes, as the original reloads it there
+      nIconY = *(volatile int*)&nIconY;
+      if (nMouseY >= nIconY - 0x30 && nMouseY <= nIconY) {
+        if (!nGlobalPaletteShift) {
+          nGlobalPaletteShift = 0;
+        } else if (nGlobalPaletteShift == PALETTE_RED) {
+          nGlobalPaletteShift = PALETTE_RED;
+        } else {
+          nGlobalPaletteShift = nGlobalPaletteShift == PALETTE_GOLD ? PALETTE_GOLD : PALETTE_RED;
+        }
       }
     }
 
