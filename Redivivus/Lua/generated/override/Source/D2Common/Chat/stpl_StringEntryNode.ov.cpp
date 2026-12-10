@@ -8,6 +8,11 @@
 constexpr auto d2lua_ov_TSGrowableArray_TSExplicitList_StringEntryNode_572662307__OperatorIndex = static_cast<TSExplicitList<::StringEntryNode, -572662307>* (TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::*)(uint32_t)>(&TSGrowableArray<TSExplicitList<StringEntryNode, -572662307>>::OperatorIndex); static int d2lua_ovid_TSGrowableArray_TSExplicitList_StringEntryNode_572662307__OperatorIndex = -1;
 constexpr auto d2lua_ov_TSLink_StringEntryNode__NextLink = static_cast<TSLink<::StringEntryNode>* (TSLink<StringEntryNode>::*)(intptr_t)>(&TSLink<StringEntryNode>::NextLink); static int d2lua_ovid_TSLink_StringEntryNode__NextLink = -1;
 constexpr auto d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot = static_cast<uint32_t (TSHashTable<StringEntryNode, HASHKEY_STRI>::*)(uint32_t)>(&TSHashTable<StringEntryNode, HASHKEY_STRI>::ComputeSlot); static int d2lua_ovid_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot = -1;
+struct D2LuaOvProbe_D2Common_Chat_stpl_StringEntryNode_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot : D2LuaOv::ClassOf<decltype(::d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_D2Common_Chat_stpl_StringEntryNode_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot[] __asm__(D2LUA_OV_SYMBOL("_ZTV101D2LuaOvProbe_D2Common_Chat_stpl_StringEntryNode_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot"));
 
 D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.OperatorIndex", ::d2lua_ov_TSGrowableArray_TSExplicitList_StringEntryNode_572662307__OperatorIndex, "ppn");
 D2LUA_OV_CHECK("D2Common.TSLink_StringEntryNode.NextLink", ::d2lua_ov_TSLink_StringEntryNode__NextLink, "ppn");
@@ -16,7 +21,7 @@ D2LUA_OV_CHECK("D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.ComputeSlot", 
 static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::d2lua_ovid_TSGrowableArray_TSExplicitList_StringEntryNode_572662307__OperatorIndex, "D2Common.TSGrowableArray_TSExplicitList_StringEntryNode_572662307.OperatorIndex", ::d2lua_ov_TSGrowableArray_TSExplicitList_StringEntryNode_572662307__OperatorIndex, 6, "ppn", "TSExplicitList_StringEntryNode_572662307|TSGrowableArray_TSExplicitList_StringEntryNode_572662307"),
     D2LUA_OV(::d2lua_ovid_TSLink_StringEntryNode__NextLink, "D2Common.TSLink_StringEntryNode.NextLink", ::d2lua_ov_TSLink_StringEntryNode__NextLink, 6, "ppn", "TSLink_StringEntryNode|TSLink_StringEntryNode"),
-    D2LUA_OV(::d2lua_ovid_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.ComputeSlot", ::d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot, 6, "npn", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
+    D2LUA_OV_V(::d2lua_ovid_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot, "D2Common.TSHashTable_StringEntryNode_HASHKEY_STRI.ComputeSlot", ::d2lua_ov_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot, d2lua_ovvt_TSHashTable_StringEntryNode_HASHKEY_STRI__ComputeSlot, 6, "npn", "TSHashTable_StringEntryNode_HASHKEY_STRI"),
     D2LUA_OV_REFUSED(nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Chat_stpl_StringEntryNode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

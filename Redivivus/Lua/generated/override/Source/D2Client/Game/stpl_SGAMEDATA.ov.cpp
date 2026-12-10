@@ -32,6 +32,11 @@ constexpr auto d2lua_ov_TSGrowableArray_SGAMEDATA__ReserveNoRound = static_cast<
 constexpr auto d2lua_ov_TSGrowableArray_TSExplicitList_SGAMEDATA_572662307__Destructor_UnwindThunk_Unref_00450f70 = static_cast<void (TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::*)()>(&TSGrowableArray<TSExplicitList<SGAMEDATA, -572662307>>::Destructor_UnwindThunk_Unref_00450f70); static int d2lua_ovid_TSGrowableArray_TSExplicitList_SGAMEDATA_572662307__Destructor_UnwindThunk_Unref_00450f70 = -1;
 constexpr auto d2lua_ov_TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16__NewNode = static_cast<TSHashObjectChunk<::SGAMEDATA, HASHKEY_NONE>* (TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::*)(uint32_t, uint32_t, uint32_t)>(&TSExplicitList<TSHashObjectChunk<SGAMEDATA, HASHKEY_NONE>, 16>::NewNode); static int d2lua_ovid_TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16__NewNode = -1;
 constexpr auto d2lua_ov_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160 = static_cast<void (TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::*)()>(&TSHashTableReuse<SGAMEDATA, HASHKEY_NONE, 0>::Unreferenced_00451160); static int d2lua_ovid_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160 = -1;
+struct D2LuaOvProbe_D2Client_Game_stpl_SGAMEDATA_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160 : D2LuaOv::ClassOf<decltype(::d2lua_ov_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_D2Client_Game_stpl_SGAMEDATA_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160[] __asm__(D2LUA_OV_SYMBOL("_ZTV106D2LuaOvProbe_D2Client_Game_stpl_SGAMEDATA_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160"));
 
 D2LUA_OV_CHECK("D2Client.TSLink_SGAMEDATA.NextLink", ::d2lua_ov_TSLink_SGAMEDATA__NextLink, "ppn");
 D2LUA_OV_CHECK("D2Client.TSLink_SGAMEDATA.LINKEDLIST_UnlinkSelf_Unref_0044ddd0", ::d2lua_ov_TSLink_SGAMEDATA__LINKEDLIST_UnlinkSelf_Unref_0044ddd0, "vp");
@@ -88,7 +93,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::d2lua_ovid_TSGrowableArray_SGAMEDATA__ReserveNoRound, "D2Client.TSGrowableArray_SGAMEDATA.ReserveNoRound", ::d2lua_ov_TSGrowableArray_SGAMEDATA__ReserveNoRound, 4, "vpn", "TSGrowableArray_SGAMEDATA"),
     D2LUA_OV(::d2lua_ovid_TSGrowableArray_TSExplicitList_SGAMEDATA_572662307__Destructor_UnwindThunk_Unref_00450f70, "D2Client.TSGrowableArray_TSExplicitList_SGAMEDATA_572662307.Destructor_UnwindThunk_Unref_00450f70", ::d2lua_ov_TSGrowableArray_TSExplicitList_SGAMEDATA_572662307__Destructor_UnwindThunk_Unref_00450f70, 4, "vp", "TSGrowableArray_TSExplicitList_SGAMEDATA_572662307"),
     D2LUA_OV(::d2lua_ovid_TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16__NewNode, "D2Client.TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16.NewNode", ::d2lua_ov_TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16__NewNode, 4, "ppnnn", "TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE|TSExplicitList_TSHashObjectChunk_SGAMEDATA_HASHKEY_NONE_16"),
-    D2LUA_OV(::d2lua_ovid_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160, "D2Client.TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0.Unreferenced_00451160", ::d2lua_ov_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160, 4, "vp", "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0"),
+    D2LUA_OV_V(::d2lua_ovid_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160, "D2Client.TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0.Unreferenced_00451160", ::d2lua_ov_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160, d2lua_ovvt_TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0__Unreferenced_00451160, 4, "vp", "TSHashTableReuse_SGAMEDATA_HASHKEY_NONE_0"),
     D2LUA_OV_REFUSED(nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Client_Game_stpl_SGAMEDATA = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };

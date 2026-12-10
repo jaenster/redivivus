@@ -14,6 +14,11 @@ constexpr auto d2lua_ov_TSExplicitList_MappingEntryNode_572662307__RawNext = sta
 constexpr auto d2lua_ov_TSExplicitList_MappingEntryNode_572662307__UnlinkNode = static_cast<void (TSExplicitList<MappingEntryNode, -572662307>::*)(::MappingEntryNode *)>(&TSExplicitList<MappingEntryNode, -572662307>::UnlinkNode); static int d2lua_ovid_TSExplicitList_MappingEntryNode_572662307__UnlinkNode = -1;
 constexpr auto d2lua_ov_TSHashObject_MappingEntryNode_HASHKEY_STRI__Destructor = static_cast<void (TSHashObject<MappingEntryNode, HASHKEY_STRI>::*)()>(&TSHashObject<MappingEntryNode, HASHKEY_STRI>::Destructor); static int d2lua_ovid_TSHashObject_MappingEntryNode_HASHKEY_STRI__Destructor = -1;
 constexpr auto d2lua_ov_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next = static_cast<::MappingEntryNode * (TSHashTable<MappingEntryNode, HASHKEY_STRI>::*)(::MappingEntryNode *)>(&TSHashTable<MappingEntryNode, HASHKEY_STRI>::Next); static int d2lua_ovid_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next = -1;
+struct D2LuaOvProbe_D2Common_Drlg_stpl_MappingEntryNode_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next : D2LuaOv::ClassOf<decltype(::d2lua_ov_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next)> {
+    virtual void D2LuaOvKey();
+};
+void D2LuaOvProbe_D2Common_Drlg_stpl_MappingEntryNode_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next::D2LuaOvKey() {}
+extern const void* const d2lua_ovvt_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next[] __asm__(D2LUA_OV_SYMBOL("_ZTV96D2LuaOvProbe_D2Common_Drlg_stpl_MappingEntryNode_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next"));
 
 D2LUA_OV_CHECK("D2Common.TSGrowableArray_TSExplicitList_MappingEntryNode_572662307.RoundToMultiple", ::d2lua_ov_TSGrowableArray_TSExplicitList_MappingEntryNode_572662307__RoundToMultiple, "nnn");
 D2LUA_OV_CHECK("D2Common.TSExplicitList_MappingEntryNode_572662307.Assign", ::d2lua_ov_TSExplicitList_MappingEntryNode_572662307__Assign, "vpp");
@@ -34,7 +39,7 @@ static const D2LuaOvEntry s_aEntries[] = {
     D2LUA_OV(::d2lua_ovid_TSExplicitList_MappingEntryNode_572662307__RawNext, "D2Common.TSExplicitList_MappingEntryNode_572662307.RawNext", ::d2lua_ov_TSExplicitList_MappingEntryNode_572662307__RawNext, 6, "ppp", "MappingEntryNode|TSExplicitList_MappingEntryNode_572662307|MappingEntryNode"),
     D2LUA_OV(::d2lua_ovid_TSExplicitList_MappingEntryNode_572662307__UnlinkNode, "D2Common.TSExplicitList_MappingEntryNode_572662307.UnlinkNode", ::d2lua_ov_TSExplicitList_MappingEntryNode_572662307__UnlinkNode, 6, "vpp", "TSExplicitList_MappingEntryNode_572662307|MappingEntryNode"),
     D2LUA_OV(::d2lua_ovid_TSHashObject_MappingEntryNode_HASHKEY_STRI__Destructor, "D2Common.TSHashObject_MappingEntryNode_HASHKEY_STRI.Destructor", ::d2lua_ov_TSHashObject_MappingEntryNode_HASHKEY_STRI__Destructor, 6, "vp", "TSHashObject_MappingEntryNode_HASHKEY_STRI"),
-    D2LUA_OV(::d2lua_ovid_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Next", ::d2lua_ov_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next, 6, "ppp", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|MappingEntryNode"),
+    D2LUA_OV_V(::d2lua_ovid_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next, "D2Common.TSHashTable_MappingEntryNode_HASHKEY_STRI.Next", ::d2lua_ov_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next, d2lua_ovvt_TSHashTable_MappingEntryNode_HASHKEY_STRI__Next, 6, "ppp", "MappingEntryNode|TSHashTable_MappingEntryNode_HASHKEY_STRI|MappingEntryNode"),
     D2LUA_OV_REFUSED(nullptr, nullptr, 0, nullptr, 0),
 };
 static D2LuaOvTable s_tD2LuaOv_D2Common_Drlg_stpl_MappingEntryNode = { s_aEntries, (int)(sizeof(s_aEntries) / sizeof(s_aEntries[0])) - 1, nullptr };
