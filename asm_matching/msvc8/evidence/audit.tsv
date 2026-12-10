@@ -2789,7 +2789,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00462370	004623c0	D2Client::UNIT::Player::INPUT_ContinuePlayerMovement	Source/D2Client/Unit/Player	sourcemap	31	31	0	1.000	MATCH		80	0
 004623c0	00462560	D2Client::UNIT::Player::PLAYER_CalculateMovementTarget	Source/D2Client/Unit/Player	sourcemap	152	152	0	1.000	MATCH	4 refs unverified	416	0
 00462560	004625aa	D2Client::UNIT::Player::SKILL_IsPassiveSkill	Source/D2Client/Unit/Player	sourcemap	22	22	0	1.000	MATCH	2 refs unverified	74	0
-004625b0	00462915	D2Client::UNIT::Player::INPUT_ExecuteSkillCommand	Source/D2Client/Unit/Player	sourcemap	332	329	0	0.744	OUR-3		637	214
+004625b0	00462915	D2Client::UNIT::Player::INPUT_ExecuteSkillCommand	Source/D2Client/Unit/Player	sourcemap	332	332	0	1.000	MATCH	6 refs unverified	869	0
 00462920	0046292b	D2Client::UNIT::Player::PLAYER_ClearRecursionClick	Source/D2Client/Unit/Player	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
 00462930	004629a0	D2Client::UNIT::Player::IsUnitNotMoving	Source/D2Client/Unit/Player	sourcemap	41	41	0	1.000	MATCH	3 refs unverified	112	0
 004629a0	00462a1a	D2Client::UNIT::Player::INPUT_HandleLeftClickRepeat	Source/D2Client/Unit/Player	sourcemap	40	40	0	1.000	MATCH		122	0
@@ -3131,7 +3131,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0046ddf0	0046deec	D2Client::Engine::Gfx::GFX_LoadAndHashCofArchive	Source/D2Client/Engine/Gfx	sourcemap	83	83	0	0.988	MATCH	2 refs unverified	252	0
 0046def0	0046df3f	D2Client::Engine::Gfx::GFX_SyncStateOverlayPriority	Source/D2Client/Engine/Gfx	sourcemap	31	31	0	1.000	MATCH		79	0
 0046df40	0046e033	D2Client::Engine::Gfx::GFX_RemoveStateOverlayAndReprioritize	Source/D2Client/Engine/Gfx	sourcemap	100	100	0	1.000	MATCH		243	0
-0046e040	0046e0f4	D2Client::Engine::Gfx::GFX_RemoveOverlayFromUnit	Source/D2Client/Engine/Gfx	sourcemap	64	65	0	0.837	OUR+1		169	7
+0046e040	0046e0f4	D2Client::Engine::Gfx::GFX_RemoveOverlayFromUnit	Source/D2Client/Engine/Gfx	sourcemap	64	64	0	0.984	MATCH	1 refs unverified	180	0
 0046e100	0046e14c	D2Client::Engine::Gfx::GFX_HasOverlayOfType	Source/D2Client/Engine/Gfx	sourcemap	27	27	0	0.963	MATCH	1 refs unverified	76	0
 0046e150	0046e1ab	D2Client::Engine::Gfx::GFX_SetOverlayFrame	Source/D2Client/Engine/Gfx	sourcemap	32	32	0	0.969	MATCH	1 refs unverified	91	0
 0046e1b0	0046e2ff	D2Client::Engine::Gfx::GFX_DrawOverlayOnUnit	Source/D2Client/Engine/Gfx	sourcemap	114	114	0	1.000	MATCH	1 refs unverified	329	0
@@ -3890,12 +3890,12 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0048bdf0	0048bdf3	D2Client::UI::Inv::INV_PanelKeyNoOp	Source/D2Client/UI/Inv	sourcemap	1	1	0	1.000	MATCH		3	0
 0048be00	0048be77	D2Client::UI::Inv::INV_ExtractTextBetweenBrackets	Source/D2Client/UI/Inv	sourcemap	41	41	0	1.000	MATCH		119	0
 0048be80	0048c057	D2Client::UI::Inv::wsprintfA	Source/D2Client/UI/Inv	exact	137	137	0	1.000	MATCH		468	0
-0048c060	0048cea0	D2Client::UI::Inv::GetItemName	Source/D2Client/UI/Inv	sourcemap	975	977	0	0.868	OUR+2	3 table entries differ	3185	355
+0048c060	0048cea0	D2Client::UI::Inv::GetItemName	Source/D2Client/UI/Inv	sourcemap	975	975	0	0.999	MATCH	1 refs unverified	3610	0
 0048cea0	0048cfed	D2Client::UI::Inv::INV_FormatItemTooltipWithCost	Source/D2Client/UI/Inv	sourcemap	93	93	0	1.000	MATCH	5 refs unverified	333	0
 0048cff0	0048d1cb	D2Client::UI::Inv::INV_ShowBookTooltip	Source/D2Client/UI/Inv	sourcemap	129	129	0	0.992	MATCH	11 refs unverified	475	0
 0048d1d0	0048db71	D2Client::UI::Inv::ITEM_BuildSetItemTooltip	Source/D2Client/UI/Inv	sourcemap	638	638	0	0.998	MATCH	42 refs unverified	2465	0
 0048db80	0048dd83	D2Client::UI::Inv::INV_ShowTransmogrifyTooltip	Source/D2Client/UI/Inv	sourcemap	136	136	0	0.993	MATCH	9 refs unverified	515	0
-0048dd90	0048edf0	D2Client::UI::Inv::LoadItemDesc	Source/D2Client/UI/Inv	sourcemap	1074	1074	1	0.998	INSN_MATCH	91 refs unverified	4065	4
+0048dd90	0048edf0	D2Client::UI::Inv::LoadItemDesc	Source/D2Client/UI/Inv	sourcemap	1074	1074	2	0.997	INSN_MATCH	91 refs unverified	4061	8
 0048edf0	0048ffd7	D2Client::UI::Inv::DRAW_UI_Inventory	Source/D2Client/UI/Inv	sourcemap	1338	1338	0	1.000	MATCH	244 refs unverified	4583	0
 0048ffe0	00490779	D2Client::UI::Inv::ClickItemLeft	Source/D2Client/UI/Inv	sourcemap	663	663	0	0.998	MATCH	16 refs unverified	1945	0
 00490780	00490b9c	D2Client::UI::Inv::EQUIP_ItemRight	Source/D2Client/UI/Inv	sourcemap	342	342	0	1.000	MATCH	10 refs unverified	1020	0
@@ -4174,7 +4174,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004a18f0	004a190d	D2Client::UI::QuestLog::QUESTLOG_ResetQuestSelections_Unref_004a18f0	Source/D2Client/UI/QuestLog	sourcemap	7	7	0	1.000	MATCH	5 refs unverified	29	0
 004a1910	004a192d	D2Client::UI::QuestLog::QUESTLOG_FindQuestIndexById	Source/D2Client/UI/QuestLog	sourcemap	10	10	0	0.900	MATCH	2 refs unverified	29	0
 004a1930	004a194d	D2Client::UI::QuestLog::QUESTLOG_FindQuestIndexByQuestId	Source/D2Client/UI/QuestLog	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	29	0
-004a1950	004a221a	D2Client::UI::QuestLog::QUESTLOG_PopulateQuestEntry	Source/D2Client/UI/QuestLog	sourcemap	608	605	0	0.651	OUR-3		1503	217
+004a1950	004a221a	D2Client::UI::QuestLog::QUESTLOG_PopulateQuestEntry	Source/D2Client/UI/QuestLog	sourcemap	608	608	0	0.998	MATCH	45 refs unverified	2250	0
 004a2220	004a2300	D2Client::UI::QuestLog::QUESTLOG_SetActiveAct	Source/D2Client/UI/QuestLog	sourcemap	62	62	0	1.000	MATCH	15 refs unverified	205	0
 004a2300	004a238c	D2Client::UI::QuestLog::QUESTLOG_SetActiveActFromPlayerRoom	Source/D2Client/UI/QuestLog	sourcemap	36	36	0	1.000	MATCH	15 refs unverified	140	0
 004a2390	004a23c5	D2Client::UI::QuestLog::QUESTLOG_ResetState	Source/D2Client/UI/QuestLog	sourcemap	11	11	0	1.000	MATCH	9 refs unverified	53	0
@@ -4686,16 +4686,16 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004b9e90	004b9ea2	D2Client::Sound::SOUND_FindChannelForSound	Source/D2Client/Sound/SoundInst	sourcemap	9	9	0	1.000	MATCH		18	0
 004b9eb0	004b9ee1	D2Client::Sound::Unreferenced_004b9eb0	Source/D2Client/Sound/SoundInst	sourcemap	16	16	0	1.000	MATCH		49	0
 004b9ef0	004ba020	D2Client::Sound::SOUND_StopChannelGracefully	Source/D2Client/Sound/SoundInst	sourcemap	111	111	0	0.991	MATCH	2 refs unverified	304	0
-004ba020	004ba75c	D2Client::Sound::SOUND_UpdateAllChannels	Source/D2Client/Sound/SoundInst	sourcemap	594	571	0	0.616	OUR-23		1376	367
+004ba020	004ba75c	D2Client::Sound::SOUND_UpdateAllChannels	Source/D2Client/Sound/SoundInst	sourcemap	594	594	0	0.985	MATCH	24 refs unverified	1849	0
 004ba760	004ba78d	D2Client::Sound::SOUND_StopUnitSound	Source/D2Client/Sound/SoundInst	sourcemap	16	16	0	1.000	MATCH		45	0
 004ba790	004ba834	D2Client::Sound::SOUND_StopUnitSoundByIndex	Source/D2Client/Sound/SoundInst	sourcemap	64	64	0	0.984	MATCH	2 refs unverified	164	0
-004ba840	004ba88e	D2Client::Sound::SOUND_StopById	Source/D2Client/Sound/Sound	sourcemap	32	32	0	1.000	MATCH	1 refs unverified	78	0
-004ba890	004ba8ec	D2Client::Sound::SOUND_FadeOutMusic	Source/D2Client/Sound/Sound	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	92	0
-004ba8f0	004ba94e	D2Client::Sound::SOUND_StopMusic	Source/D2Client/Sound/Sound	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	94	0
-004ba950	004ba9cb	D2Client::Sound::SOUND_SetLeftVolume	Source/D2Client/Sound/Sound	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	123	0
-004ba9d0	004baa4e	D2Client::Sound::SOUND_SetRightVolume	Source/D2Client/Sound/Sound	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	126	0
-004baa50	004baaa6	D2Client::Sound::SOUND_DebugPrintChannels	Source/D2Client/Sound/Sound	sourcemap	33	33	0	1.000	MATCH	1 refs unverified	86	0
-004baab0	004babbb	D2Client::Sound::SOUND_ShutdownSystem	Source/D2Client/Sound/Sound	sourcemap	90	90	0	1.000	MATCH	2 refs unverified	267	0
+004ba840	004ba88e	D2Client::Sound::SOUND_StopById	Source/D2Client/Sound/SoundInst	sourcemap	32	32	0	1.000	MATCH	1 refs unverified	78	0
+004ba890	004ba8ec	D2Client::Sound::SOUND_FadeOutMusic	Source/D2Client/Sound/SoundInst	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	92	0
+004ba8f0	004ba94e	D2Client::Sound::SOUND_StopMusic	Source/D2Client/Sound/SoundInst	sourcemap	38	38	0	1.000	MATCH	1 refs unverified	94	0
+004ba950	004ba9cb	D2Client::Sound::SOUND_SetLeftVolume	Source/D2Client/Sound/SoundInst	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	123	0
+004ba9d0	004baa4e	D2Client::Sound::SOUND_SetRightVolume	Source/D2Client/Sound/SoundInst	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	126	0
+004baa50	004baaa6	D2Client::Sound::SOUND_DebugPrintChannels	Source/D2Client/Sound/SoundInst	sourcemap	33	33	0	1.000	MATCH	1 refs unverified	86	0
+004baab0	004babbb	D2Client::Sound::SOUND_ShutdownSystem	Source/D2Client/Sound/SoundInst	sourcemap	90	90	0	1.000	MATCH	2 refs unverified	267	0
 004babc0	004babda	D2Client::Sound::SoundChaosDebug	Source/D2Client/Sound/Sound	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	26	0
 004babe0	004babe9	D2Client::UI::Constructor	Source/D2Client/UI/UIWidget	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	9	0
 004babf0	004babfb	ButtonImplementationClass::~ButtonImplementationClass	Source/D2Client/UI/Button/ButtonImplementation	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
@@ -15127,7 +15127,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006bcde0	006bcded	Fog::Src::Excel::TXT_GetLinesCountFromBinFieldExcel	Source/Fog/Src/Excel/Excel	sourcemap	6	6	0	1.000	MATCH		13	0
 006bcdf0	006bcdfb	Fog::Src::Excel::EXCEL_HashFieldName	Source/Fog/Src/Excel/Excel	sourcemap	5	5	0	1.000	MATCH		11	0
 006bce00	006bce16	Fog::Src::Excel::EXCEL_HashBucket	Source/Fog/Src/Excel/Excel	sourcemap	9	9	0	1.000	MATCH		22	0
-006bce20	006bd03c	Fog::Src::Excel::FOG_ParseBinField	Source/Fog/Src/Excel/Excel	sourcemap	174	172	0	0.879	OUR-2		468	57
+006bce20	006bd03c	Fog::Src::Excel::FOG_ParseBinField	Source/Fog/Src/Excel/Excel	sourcemap	174	174	0	0.994	MATCH	1 refs unverified	537	0
 006bd040	006bd06a	Fog::Src::Excel::STRUCT_CreateTxtLinkStrc	Source/Fog/Src/Excel/Excel	sourcemap	17	17	0	1.000	MATCH		42	0
 006bd070	006bd0a2	Fog::Src::Excel::STRUCT_FreeTxtLinkNode	Source/Fog/Src/Excel/Excel	sourcemap	18	18	0	1.000	MATCH		50	0
 006bd0b0	006bd125	Fog::Src::Excel::STRUCT_FreeTxtLink	Source/Fog/Src/Excel/Excel	sourcemap	42	42	0	1.000	MATCH		117	0

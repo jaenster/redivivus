@@ -250,11 +250,11 @@ Source/D2Client/Skills/SkillsSor	D2Common::Units::GetXPosFromDynamicPathUnitInli
 Source/D2Client/Skills/SkillsSor	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/Skills/SkillsSor	D2Common::Units::GetTypeInline	6 insns
 Source/D2Client/Skills/SkillsSor	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
-Source/D2Client/Sound/Sound	D2Client::Sound::SOUND_StopChannelGracefullyInline	97 insns
 Source/D2Client/Sound/SoundHdr	D2Client::Sound::SOUND_KeepFileExists	1 insns
 Source/D2Client/Sound/SoundInst	D2Client::Sound::FindChannelInline	14 insns
 Source/D2Client/Sound/SoundInst	D2Client::Sound::SOUND_MinFloat	18 insns
 Source/D2Client/Sound/SoundInst	D2Client::Sound::SOUND_MaxFloat	18 insns
+Source/D2Client/Sound/SoundInst	D2Client::Sound::SOUND_StopChannelGracefullyInline	97 insns
 Source/D2Client/Source/ClientEngine	D2SeedStrc::D2SeedStrc	2 insns
 Source/D2Client/Source/ClientEngine	D2SeedStrc::D2SeedStrc	9 insns
 Source/D2Client/Source/ClientEngine	D2SeedStrc::operator?B	3 insns
@@ -304,6 +304,7 @@ Source/D2Client/UI/Panel	D2Common::Units::GetGUIDInline	6 insns
 Source/D2Client/UI/Party	D2Client::UI::Party::PARTY_InitButton	16 insns
 Source/D2Client/UI/Path	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
 Source/D2Client/UI/Path	D2Common::Units::GetYPosFromDynamicPathUnitInline	18 insns
+Source/D2Client/UI/QuestLog	D2Client::UI::QuestLog::QUESTLOG_GetDenMonstersLeft	6 insns
 Source/D2Client/UI/QuestLog	UD2SeedStrc::$D2_SeedRoll::operator?	14 insns
 Source/D2Client/UI/ShowItems	D2Client::UI::ShowItems::FlagBit_D2UnitStrc_eUnitFlagsEx_7	7 insns
 Source/D2Client/UI/SkillDesc	D2Common::DATATBLS::DataTbls::D2ApplyPercentInline	50 insns
