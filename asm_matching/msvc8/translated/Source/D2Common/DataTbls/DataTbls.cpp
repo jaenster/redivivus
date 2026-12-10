@@ -63,6 +63,24 @@ static char gszMissileNameFormat[11] = {
 }; D2_STATIC_GUARD(gszMissileNameFormat, "gszMissileNameFormat");
 static char gszTxtEventsTableName[7] = { 's', 'k', 'i', 'l', 'l', 's', '\x00' }; D2_STATIC_GUARD(gszTxtEventsTableName, "gszTxtEventsTableName");
 
+namespace D2Common { namespace DATATBLS { namespace MonsterTbls {
+// The skills table pointer and its count (sgtDataTable +0xB98 and +0xBA0) as globals of
+// their own at the same addresses. VC8 keeps a scalar global in a register across the
+// stores into the rest of the table where it reloads a struct member, which decides the
+// skill loops in TXT_AllocTxt_skill_skilldesc. Its build defines them as parts of the
+// table's storage (Source/globals/D2Common.cpp); for other compilers they name the members.
+// codegen-chosen: separate symbols for two members of sgtDataTable
+#if defined(_MSC_VER) && _MSC_VER < 1800
+extern D2SkillsTxt* gpTxtSkills;
+extern int gnTxtSkillsCount;
+#endif
+}}} // namespace D2Common::DATATBLS::MonsterTbls
+#if !(defined(_MSC_VER) && _MSC_VER < 1800)
+// The table is packed there, so the names are the members themselves.
+#define gpTxtSkills sgtDataTable.pTxtSkills
+#define gnTxtSkillsCount sgtDataTable.nTxtSkillsCount
+#endif
+
 namespace D2Common { namespace DATATBLS { namespace DataTbls {
 
 static void DATATBLS_NormalizeCodeTo4Chars(char * szText1, char * szText2) {
@@ -1205,6 +1223,8 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
     int nRecordCount;
     void* pMonStatsTable = 0;
     void* pSkillDescTable = 0;
+    // codegen-chosen: one record pointer for the function, reused by each skill loop
+    D2SkillsTxt* pSkillsTxt = 0;
     D2BinFieldInputStrc pskilldesc[114] = {
       {"skilldesc", FIELDTYPE_NAME_I_WORD, 0, 0, &MonsterTbls::sgtDataTable.pTxtSkillDescLink},
       {"skillpage", FIELDTYPE_CHAR, 0, 2, 0},
@@ -1584,8 +1604,8 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
     }
 
     MonsterTbls::sgtDataTable.pTxtSkillsLink = Fog::Src::Excel::STRUCT_CreateTxtLinkStrc(".\\DATATBLS\\DataTbls.cpp", 0x53c);
-    MonsterTbls::sgtDataTable.pTxtSkills = (D2SkillsTxt*)CompileTxt(pMemory, "skills", skills, &MonsterTbls::sgtDataTable.nTxtSkillsCount, 0x23c);
-    if (!(MonsterTbls::sgtDataTable.nTxtSkillsCount < 0x7fff)) {
+    MonsterTbls::gpTxtSkills = (D2SkillsTxt*)CompileTxt(pMemory, "skills", skills, &MonsterTbls::gnTxtSkillsCount, 0x23c);
+    if (!(MonsterTbls::gnTxtSkillsCount < 0x7fff)) {
       Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x53e);
       exit(-1);
     }
@@ -1613,14 +1633,25 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       (&MonsterTbls::sgtDataTable.pSkillsPerClassCounter->Amazon)[nClass] = 0;
     }
 
-    for (int nSkill = 0; nSkill < MonsterTbls::sgtDataTable.nTxtSkillsCount; nSkill++) {
-      D2SkillsTxt* pSkillsTxt = &MonsterTbls::sgtDataTable.pTxtSkills[nSkill];
+    // codegen-chosen: the counter outside the loop and the passive test written twice, which gives the original's registers
+    int nSkill;
+    for (nSkill = 0; nSkill < MonsterTbls::gnTxtSkillsCount; nSkill++) {
+      pSkillsTxt = &MonsterTbls::gpTxtSkills[nSkill];
       if (pSkillsTxt->charclass >= 0 && pSkillsTxt->charclass < 7) {
         (&MonsterTbls::sgtDataTable.pSkillsPerClassCounter->Amazon)[pSkillsTxt->charclass]++;
       }
-      if (pSkillsTxt->passivestate >= 0) {
-        MonsterTbls::sgtDataTable.nPassiveSkillsCount++;
+      if (nSkill > 0) {
+        if (pSkillsTxt->passivestate < 0) {
+          goto next_skill;
+        }
+      } else {
+        if (pSkillsTxt->passivestate < 0) {
+          goto next_skill;
+        }
       }
+      MonsterTbls::sgtDataTable.nPassiveSkillsCount++;
+    next_skill:
+      ;
     }
 
     MonsterTbls::sgtDataTable.nSkillCountMaxPerClass = 0;
@@ -1639,8 +1670,8 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
     MonsterTbls::sgtDataTable.pPassiveSkillsPerClassStrc = (D2PassiveSkillsPerClassStrc*)D2_ALLOC_POOL_AT(nullptr, MonsterTbls::sgtDataTable.nPassiveSkillsCount * sizeof(D2PassiveSkillsPerClassStrc), ".\\DATATBLS\\DataTbls.cpp", 0x57a);
     memset(MonsterTbls::sgtDataTable.pPassiveSkillsPerClassStrc, 0, MonsterTbls::sgtDataTable.nPassiveSkillsCount * sizeof(D2PassiveSkillsPerClassStrc));
     MonsterTbls::sgtDataTable.nPassiveSkillsCount = 0;
-    for (int nSkill = 0; nSkill < MonsterTbls::sgtDataTable.nTxtSkillsCount; nSkill++) {
-      D2SkillsTxt* pSkillsTxt = &MonsterTbls::sgtDataTable.pTxtSkills[nSkill];
+    for (int nSkill = 0; nSkill < MonsterTbls::gnTxtSkillsCount; nSkill++) {
+      pSkillsTxt = &MonsterTbls::gpTxtSkills[nSkill];
       if (pSkillsTxt->charclass >= 0 && pSkillsTxt->charclass < 7) {
         MonsterTbls::sgtDataTable.pSkillsPerClassStrc[pSkillsTxt->charclass * MonsterTbls::sgtDataTable.nSkillCountMaxPerClass + (&MonsterTbls::sgtDataTable.pSkillsPerClassCounter->Amazon)[pSkillsTxt->charclass]] = (int16_t)nSkill;
         (&MonsterTbls::sgtDataTable.pSkillsPerClassCounter->Amazon)[pSkillsTxt->charclass]++;
@@ -1651,9 +1682,9 @@ void __stdcall TXT_AllocTxt_skill_skilldesc(D2PoolManagerStrc * pMemory) {
       }
     }
 
-    for (int nSkill = 0; nSkill < MonsterTbls::sgtDataTable.nTxtSkillsCount; nSkill++) {
-      if (MonsterTbls::sgtDataTable.pTxtSkills[nSkill].pettype >= 0 && MonsterTbls::sgtDataTable.pTxtSkills[nSkill].pettype < MonsterTbls::sgtDataTable.nTxtPetTypeSize) {
-        D2PetTypeTxt* pPetTypeTxt = &MonsterTbls::sgtDataTable.pTxtPetType[MonsterTbls::sgtDataTable.pTxtSkills[nSkill].pettype];
+    for (int nSkill = 0; nSkill < MonsterTbls::gnTxtSkillsCount; nSkill++) {
+      if (MonsterTbls::gpTxtSkills[nSkill].pettype >= 0 && MonsterTbls::gpTxtSkills[nSkill].pettype < MonsterTbls::sgtDataTable.nTxtPetTypeSize) {
+        D2PetTypeTxt* pPetTypeTxt = &MonsterTbls::sgtDataTable.pTxtPetType[MonsterTbls::gpTxtSkills[nSkill].pettype];
         if (pPetTypeTxt->nSkillIndexCounter < 15) {
           pPetTypeTxt->nSkillId[pPetTypeTxt->nSkillIndexCounter] = (short int)nSkill;
           pPetTypeTxt->nSkillIndexCounter++;
@@ -1701,21 +1732,21 @@ void __stdcall DATATBLS_FreeSkillsTxtTables() {
 
     MonsterTbls::sgtDataTable.nSkillDescCodeSize = 0;
     MonsterTbls::sgtDataTable.nSkillDescCodeCapacity = 0;
-    if (MonsterTbls::sgtDataTable.pTxtSkills) {
+    if (MonsterTbls::gpTxtSkills) {
       D2SkillsTxt* pMemoryToFree;
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;
-        pMemoryToFree = (D2SkillsTxt*)&MonsterTbls::sgtDataTable.pTxtSkills[-1].costadd;
+        pMemoryToFree = (D2SkillsTxt*)&MonsterTbls::gpTxtSkills[-1].costadd;
         D2_FREE_POOL_AT(nullptr, pMemoryToFree, ".\\DATATBLS\\DataTbls.cpp", 0x924);
       } else {
         nTmp = 0x926;
-        pMemoryToFree = MonsterTbls::sgtDataTable.pTxtSkills;
+        pMemoryToFree = MonsterTbls::gpTxtSkills;
         D2_FREE_POOL_AT(nullptr, pMemoryToFree, ".\\DATATBLS\\DataTbls.cpp", 0x926);
       }
     }
 
     Fog::Src::Excel::STRUCT_FreeTxtLink(MonsterTbls::sgtDataTable.pTxtSkillsLink);
-    MonsterTbls::sgtDataTable.nTxtSkillsCount = 0;
+    MonsterTbls::gnTxtSkillsCount = 0;
     if (MonsterTbls::sgtDataTable.pTxtSkillDesc) {
       if (gbTxtAllocCountHeader) {
         nTmp = 0x924;

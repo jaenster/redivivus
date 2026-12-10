@@ -51,7 +51,8 @@ typedef void (__fastcall *fpStatListExChangeCb)(::SGAMEDATA * pGame, D2UnitStrc 
 namespace D2Common { namespace Stats { namespace StatsEx {
 
 // Binary search for a stat entry by ID in a sorted stat array. Takes stat ID in EDI and pointer to stat array descriptor in EAX. Returns index on success, -1 if not found.
-static inline long STATLIST_BinarySearchStatById(int32_t nStatKey, D2StatInfoStrc * pStatInfo) {
+// codegen-chosen: the array before the key, which decides the registers of STATLIST_CalcCombinedStatValue
+static inline long STATLIST_BinarySearchStatById(D2StatInfoStrc * pStatInfo, int32_t nStatKey) {
     const D2StatStrc* pEntries = pStatInfo->pStatInfo;
     int nLo = 0;
     int nHi = pStatInfo->wStatCount;
@@ -113,7 +114,7 @@ static int32_t __stdcall STATLIST_BinarySearchStatInfoArray(int32_t nStatKey, D2
 
 // The stat-array entry with this packed stat key, or nullptr.
 static inline D2StatStrc * STATLIST_FindStatByKeyInline(int32_t nStatKey, D2StatInfoStrc * pStatInfo) {
-    long nStatIdx = STATLIST_BinarySearchStatById(nStatKey, pStatInfo);
+    long nStatIdx = STATLIST_BinarySearchStatById(pStatInfo, nStatKey);
     if (nStatIdx < 0) {
       return nullptr;
     }
@@ -320,7 +321,7 @@ D2_INLINE int32_t __stdcall STATLIST_GetStatValueByIdAndLayer(D2StatListExStrc *
 // Computes the aggregate value of one stat (packed key = wStatIndex<<16 | wSubIndex == nStatId) for a stat-list. Binary-searches the list's own base stats for the value, then if the list is a full/aggregating list (flags bit 0x80000000) walks its active child stat-lists and binary-searches each (its full stats, or base stats if the child isn't aggregating), summing their values. Damage-related stats (ItemStatCost flag) skip children flagged 0x40000000. Returns the summed total. STATLIST_BinarySearchStatById is inlined here.
 static int32_t __stdcall STATLIST_CalcFullStatFromChildren(int32_t nStatId, D2ItemStatCostTxt * pTxtItemStatCostLine, D2StatListExStrc * pStatListEx) {
     D2StatInfoStrc* pBaseStats = &pStatListEx->sStatList.sBaseStats;
-    long nStatIdx = STATLIST_BinarySearchStatById(nStatId, pBaseStats);
+    long nStatIdx = STATLIST_BinarySearchStatById(pBaseStats, nStatId);
     D2StatStrc* pStat = nStatIdx >= 0 ? pBaseStats->pStatInfo + nStatIdx : nullptr;
     int32_t nTotalValue = !pStat ? 0 : pStat->nStatValue;
 
@@ -362,7 +363,7 @@ static int32_t __stdcall STATLIST_PropagateStatDelta(int32_t nShiftedStat, int32
     D2StatStrc* pStatEntry;
     D2StatInfoStrc* pStatArray;
     D2StatInfoStrc* pStatInfo = &pSkillsTxt->sFullStats;
-    long int nStatIdx = STATLIST_BinarySearchStatById(nShiftedStat, pStatInfo);
+    long int nStatIdx = STATLIST_BinarySearchStatById(pStatInfo, nShiftedStat);
     if (nStatIdx < 0 || (pStatEntry = pStatInfo->pStatInfo + nStatIdx , !pStatEntry)) {
       pStatEntry = STATLIST_InsertStatIntoArray(pStatInfo, nShiftedStat, pSkillsTxt->sStatList.pMemory);
     }
@@ -390,7 +391,7 @@ static void __stdcall STATLIST_SetFullStatValue(int32_t nStatKey, int32_t nNewVa
     D2StatStrc* pStatEntry;
     D2StatInfoStrc* pStatArray;
     D2StatInfoStrc* pStatInfo = &pSkillsTxt->sFullStats;
-    long int nStatIdx = STATLIST_BinarySearchStatById(nStatKey, pStatInfo);
+    long int nStatIdx = STATLIST_BinarySearchStatById(pStatInfo, nStatKey);
     if (nStatIdx < 0 || (pStatEntry = pStatInfo->pStatInfo + nStatIdx , !pStatEntry)) {
       if (!nNewValue) {
         return;
@@ -1436,7 +1437,7 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
         case 8:
           if (pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_PLAYER) {
             if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pStatList->pOwner))) {
-              const int32_t nIndex = STATLIST_BinarySearchStatById((uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10, &pStatList->sStatList.sBaseStats);
+              const int32_t nIndex = STATLIST_BinarySearchStatById(&pStatList->sStatList.sBaseStats, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
               D2StatStrc* pBaseStat = nIndex < 0 ? nullptr : &pStatList->sStatList.sBaseStats.pStatInfo[nIndex];
               const int32_t nBaseStatValue = !pBaseStat ? 0 : pBaseStat->nStatValue;
 
@@ -1451,7 +1452,7 @@ int32_t __fastcall STATLIST_CalcCombinedStatValue(D2StatListExStrc * pStatList, 
         case 9:
           if (pStatList->pOwner && UnitGetType(pStatList->pOwner) == UNIT_PLAYER) {
             if (D2CharStatsTxt* pCharStatsTxt = DATATBLS::DataTbls::INV_GetCharStatsTxtLine(UnitGetClass(pStatList->pOwner))) {
-              const int32_t nIndex = STATLIST_BinarySearchStatById((uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10, &pStatList->sStatList.sBaseStats);
+              const int32_t nIndex = STATLIST_BinarySearchStatById(&pStatList->sStatList.sBaseStats, (uint32_t)(uint16_t)pOpRelation->nSourceStat << 0x10);
               D2StatStrc* pBaseStat = nIndex < 0 ? nullptr : &pStatList->sStatList.sBaseStats.pStatInfo[nIndex];
               const int32_t nBaseStatValue = !pBaseStat ? 0 : pBaseStat->nStatValue;
 
@@ -1926,7 +1927,7 @@ void __stdcall STATLIST_AddStatValue(D2StatListExStrc * pStatsEx, eD2UnitStat eU
 
     int32_t nShiftedStat = (eUnitStat << 0x10) + (uint32_t)nSubIndex;
     D2StatInfoStrc* pStatInfo = &pStatsEx->sStatList.sBaseStats;
-    long int nStatIdx = STATLIST_BinarySearchStatById(nShiftedStat, pStatInfo);
+    long int nStatIdx = STATLIST_BinarySearchStatById(pStatInfo, nShiftedStat);
     if (nStatIdx < 0 || (pStatEntry = pStatInfo->pStatInfo + nStatIdx , !pStatEntry)) {
       pStatEntry = STATLIST_InsertStatIntoArray(pStatInfo, nShiftedStat, pStatsEx->sStatList.pMemory);
     }
@@ -1958,7 +1959,7 @@ D2_INLINE BOOL __stdcall STATLIST_SetStatValue(D2StatListExStrc * pStatEx, eD2Un
 
     int32_t nShiftedStat = (eUnitStat << 0x10) + (uint32_t)low;
     D2StatInfoStrc* pStatInfo = &pStatEx->sStatList.sBaseStats;
-    long int nStatIdx = STATLIST_BinarySearchStatById(nShiftedStat, pStatInfo);
+    long int nStatIdx = STATLIST_BinarySearchStatById(pStatInfo, nShiftedStat);
     if (nStatIdx < 0 || (pStatEntry = pStatInfo->pStatInfo + nStatIdx , !pStatEntry)) {
       if (!nValue) {
         return 0;
@@ -2006,7 +2007,7 @@ BOOL __stdcall STATLIST_SetStatValueInBaseArray(D2StatListExStrc * pStatList, eD
 
     int32_t nShiftedStat = (eUnitStat << 0x10) + (uint32_t)nLayer;
     D2StatInfoStrc* pStatInfo = &pStatList->sStatList.sBaseStats;
-    long int nStatIdx = STATLIST_BinarySearchStatById(nShiftedStat, pStatInfo);
+    long int nStatIdx = STATLIST_BinarySearchStatById(pStatInfo, nShiftedStat);
     if (nStatIdx < 0 || (pStatEntry = pStatInfo->pStatInfo + nStatIdx , !pStatEntry)) {
       if (!nValue) {
         return 0;
