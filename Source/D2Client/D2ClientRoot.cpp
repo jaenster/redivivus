@@ -2952,167 +2952,141 @@ pfnWardenCreateInterface __thiscall WARDEN_DecryptBuffer(D2WardenModuleStrc * pp
 #else
 // Decrypt Warden anti-cheat module data using RSA/crypto operations
 uint32_t __thiscall WARDEN_DecryptModule(D2WardenModuleStrc * pModule, uint32_t * pHeader, uint32_t nOutputSize) {
-    FARPROC pProcAddress;
-    HANDLE hProcess;
-    uint32_t nAlignedSize;
-    int nIterCount;
-    uint32_t nHeaderSize;
-    void* pImageWritePtr;
-    uint8_t* ppSectionDataCursor;
-    uint8_t bSehScratch;
-    DWORD dwOldProtect;
-    uint32_t nSectionIdx;
-    uint32_t* pSectionData;
-    void* pCopyDst;
-    uint8_t* pRelocationEntry;
-    int nRelOffset;
-    uint32_t* pModuleBase;
-    uint8_t* ppSectionEntry;
-    uint32_t* pSectEntry;
-    uint32_t nImportIdx;
-    uint32_t nRelocationCount;
-    bool bCopyPass;
-    LPVOID lpAddress;
-    uint8_t nRelocEntryByte;
-    uint32_t nModuleBase;
-    uint8_t* pSavedEsp;
-    pSavedEsp = &bSehScratch;
-    int bFailed;
-    bFailed = 1;
-    D2WardenModuleStrc* ppInputSaved;
+    // The module image's header (0x28 bytes), followed in the raw data by its section table.
+    struct WardenImageHeader {
+        uint32_t dwImageSize;
+        uint32_t dwReserved04;
+        uint32_t dwRelocOffset;
+        uint32_t nRelocCount;
+        uint32_t adwReserved10[3];
+        uint32_t dwImportOffset;
+        uint32_t nImportCount;
+        uint32_t nSections;
+    };
+    struct WardenImageSection {
+        uint32_t dwRva;
+        uint32_t dwSize;
+        uint32_t dwProtect;
+    };
+    struct WardenImageImport {
+        uint32_t dwNameOffset;
+        uint32_t dwThunkOffset;
+    };
+    struct WardenRawImage {
+        WardenImageHeader sHeader;
+        WardenImageSection aSections[1];
+    };
+
+    int bFailed = 1;
     // __try / __except (EXCEPTION_EXECUTE_HANDLER): scope table 007011a0, filter 004e0977; the handler 004e097d resumes at 004e0980, after the __try
+    // codegen-chosen: each failed step leaves the __try by __leave, as the original's scope table shows
+#if defined(_MSC_VER)
+#define WARDEN_LEAVE __leave
+#else
+#define WARDEN_LEAVE goto leave_try
+#endif
     D2_SEH_TRY
-      pModule->nImageSize = pHeader[0];
-      ppInputSaved = pModule;
-      /* DWORD flProtect for VirtualAlloc */ /* DWORD flAllocationType for VirtualAlloc */ /* SIZE_T dwSize for VirtualAlloc */ /* LPVOID lpAddress for VirtualAlloc */ uint32_t* ppFVar7 = (uint32_t*)VirtualAlloc((LPVOID)0x0, (SIZE_T)pModule->nImageSize, 0x1000, 4);
-      pModule->pLibrary = ppFVar7;
-      if (ppFVar7) {
-        HMODULE hModule;
-        memcpy(ppFVar7, pHeader, 0x28);
-        ppFVar7 = (uint32_t*)ppInputSaved->pLibrary;
-        pImageWritePtr = (void*)((intptr_t)pHeader[10] + (intptr_t)ppFVar7);
-        nHeaderSize = *ppFVar7;
-        bCopyPass = true;
-        ppSectionEntry = (uint8_t*)(pHeader + (ppFVar7[9] * 3 + 10));
-        while (true) {
-          pCopyDst = pImageWritePtr;
-          if (pImageWritePtr >= (void*)(nHeaderSize + (char*)ppFVar7)) {
-            break;
-          }
+      WardenRawImage* pRaw = (WardenRawImage*)pHeader;
+      pModule->nImageSize = pRaw->sHeader.dwImageSize;
+      pModule->pLibrary = VirtualAlloc((LPVOID)0x0, (SIZE_T)pModule->nImageSize, 0x1000, 4);
+      if (!pModule->pLibrary) {
+        WARDEN_LEAVE;
+      }
 
-          nModuleBase = (uint32_t)*(uint16_t*)ppSectionEntry;
-          ppSectionDataCursor = (uint8_t*)((char*)ppSectionEntry + 2);
-          if (bCopyPass) {
-            ppSectionEntry = ppSectionDataCursor;
-            memcpy(pImageWritePtr, ppSectionDataCursor, nModuleBase);
-            ppSectionDataCursor = (uint8_t*)((char*)ppSectionDataCursor + (nModuleBase & 0xffff));
-          }
+      *(WardenImageHeader*)pModule->pLibrary = pRaw->sHeader;
 
-          pImageWritePtr = (void*)((char*)pImageWritePtr + (uint32_t)(uint16_t)nModuleBase);
-          pCopyDst = pImageWritePtr;
-          ppSectionEntry = ppSectionDataCursor;
-          if (pImageWritePtr >= (void*)(nHeaderSize + (char*)ppFVar7)) {
-            break;
-          }
-
-          bCopyPass = !bCopyPass;
+      uint8_t* pChunk = (uint8_t*)&pRaw->aSections[((WardenImageHeader*)pModule->pLibrary)->nSections];
+      uint8_t* pDest = (uint8_t*)pModule->pLibrary + pRaw->aSections[0].dwRva;
+      uint8_t* pEnd = (uint8_t*)pModule->pLibrary + ((WardenImageHeader*)pModule->pLibrary)->dwImageSize;
+      bool bCopyPass = true;
+      while (pDest < pEnd) {
+        uint16_t nLength = *(uint16_t*)pChunk;
+        pChunk += 2;
+        if (bCopyPass) {
+          memcpy(pDest, pChunk, nLength);
+          pChunk += nLength;
         }
+
+        pDest += nLength;
+        if (pDest >= pEnd) {
+          break;
+        }
+
+        bCopyPass = !bCopyPass;
+      }
 
 #if D2_ARCH_X86
-        pRelocationEntry = (uint8_t*)(((uint32_t*)ppInputSaved->pLibrary)[2] + (char*)ppInputSaved->pLibrary);
-        nRelOffset = 0;
-        nRelocationCount = 0;
-        while (true) {
-          pModuleBase = (uint32_t*)ppInputSaved->pLibrary;
-          if (nRelocationCount >= pModuleBase[3]) {
-            break;
-          }
+      uint8_t* pReloc = (uint8_t*)pModule->pLibrary + ((WardenImageHeader*)pModule->pLibrary)->dwRelocOffset;
+      uint32_t nRelOffset = 0;
+      for (uint32_t nReloc = 0; nReloc < ((WardenImageHeader*)pModule->pLibrary)->nRelocCount; ++nReloc) {
+        if (pReloc[0] & 0x80) {
+          // the long entry: a 31-bit big-endian offset
+          nRelOffset = (((((pReloc[0] & 0x7f) << 8) + pReloc[1]) << 8) + pReloc[2] << 8) + pReloc[3];
+          pReloc += 4;
+        } else {
+          // the short entry: a 15-bit big-endian delta
+          nRelOffset += (pReloc[0] << 8) + pReloc[1];
+          pReloc += 2;
+        }
 
-          nRelocEntryByte = *pRelocationEntry;
-          if (nRelocEntryByte & 0x80) {
-            nRelOffset = (((nRelocEntryByte & 0x7f) * 0x100 + (uint32_t)pRelocationEntry[1]) * 0x100 + (uint32_t)pRelocationEntry[2]) * 0x100 + (uint32_t)pRelocationEntry[3];
-            pRelocationEntry += sizeof(uint32_t); // the long entry: a 31-bit big-endian offset
-            *(int*)((char*)pModuleBase + nRelOffset) += (int)pModuleBase;
-            nRelocationCount++;
+        *(uint32_t*)((uint8_t*)pModule->pLibrary + nRelOffset) += (uint32_t)pModule->pLibrary;
+      }
+
+      WardenImageImport* pImports = (WardenImageImport*)((uint8_t*)pModule->pLibrary + ((WardenImageHeader*)pModule->pLibrary)->dwImportOffset);
+      for (uint32_t nImport = 0; nImport < ((WardenImageHeader*)pModule->pLibrary)->nImportCount; ++nImport) {
+        const char* const szLibrary = (const char*)pModule->pLibrary + pImports[nImport].dwNameOffset;
+        HMODULE hModule = LoadLibraryA(szLibrary);
+        if (!hModule) {
+          WARDEN_LEAVE;
+        }
+
+        for (uint32_t* pThunk = (uint32_t*)((uint8_t*)pModule->pLibrary + pImports[nImport].dwThunkOffset); *pThunk; ++pThunk) {
+          if (*pThunk & 0x80000000) {
+            *pThunk = (uint32_t)GetProcAddress(hModule, (LPCSTR)(uintptr_t)(*pThunk & 0x7fffffff));
           } else {
-            nRelOffset = (uint32_t)pRelocationEntry[1] + nRelOffset + ((uint32_t)nRelocEntryByte << 8);
-            pRelocationEntry += sizeof(uint16_t); // the short entry: a 15-bit big-endian delta
-            *(int*)((char*)pModuleBase + nRelOffset) += (int)pModuleBase;
-            nRelocationCount++;
+            *pThunk = (uint32_t)GetProcAddress(hModule, (LPCSTR)pModule->pLibrary + *pThunk);
           }
         }
 
-        pModuleBase = (uint32_t*)(pModuleBase[7] + (char*)pModuleBase);
-        for (nImportIdx = 0; nHeaderSize = nImportIdx , ppFVar7 = pModuleBase , nImportIdx < ((uint32_t*)ppInputSaved->pLibrary)[8]; nImportIdx++) {
-          /* LPCSTR lpLibFileName for LoadLibraryA */ hModule = LoadLibraryA((LPCSTR)(pModuleBase[nImportIdx * 2] + (char*)ppInputSaved->pLibrary));
-          if (!hModule) {
-            goto release_if_failed;
-          }
-
-          ppFVar7 = (uint32_t*)(ppFVar7[nHeaderSize * 2 + 1] + (char*)ppInputSaved->pLibrary);
-          while (true) {
-            nHeaderSize = *ppFVar7;
-            pSectionData = ppFVar7;
-            if (!nHeaderSize) {
-              break;
-            }
-            if ((int)nHeaderSize < 0) {
-              /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pProcAddress = GetProcAddress(hModule, (LPCSTR)(uintptr_t)(nHeaderSize & 0x7fffffff));
-              *ppFVar7 = (uint32_t)pProcAddress;
-              ppFVar7++;
-            } else {
-              /* LPCSTR lpProcName for GetProcAddress */ /* HMODULE hModule for GetProcAddress */ pProcAddress = GetProcAddress(hModule, (LPCSTR)((char*)ppInputSaved->pLibrary + nHeaderSize));
-              *ppFVar7 = (uint32_t)pProcAddress;
-              ppFVar7++;
-            }
-          }
-
-          ppInputSaved->nLoadedLibraryCount++;
-        }
+        ++pModule->nLoadedLibraryCount;
+      }
 #else
-        // The module is an x86 image: its relocations and import slots are 32-bit, and an x64 process cannot run it.
-        goto release_if_failed;
+      // The module is an x86 image: its relocations and import slots are 32-bit, and an x64 process cannot run it.
+      WARDEN_LEAVE;
 #endif
 
-        nHeaderSize = 0;
-        while (true) {
-          ppFVar7 = (uint32_t*)ppInputSaved->pLibrary;
-          nSectionIdx = nHeaderSize;
-          if (nHeaderSize >= ppFVar7[9]) {
-            break;
-          }
-
-          pSectEntry = pHeader + (nHeaderSize * 3 + 10);
-          lpAddress = (LPVOID)((intptr_t)pSectEntry[0] + (intptr_t)ppFVar7);
-          /* PDWORD lpflOldProtect for VirtualProtect */ /* DWORD flNewProtect for VirtualProtect */ /* SIZE_T dwSize for VirtualProtect */ /* LPVOID lpAddress for VirtualProtect */ VirtualProtect(lpAddress, (SIZE_T)pSectEntry[1], (DWORD)pSectEntry[2], &dwOldProtect);
-          if ((uintptr_t)pSectEntry[2] & 0xf0) {
-            /* SIZE_T dwSize for FlushInstructionCache */ /* LPCVOID lpBaseAddress for FlushInstructionCache */ hProcess = GetCurrentProcess();
-            /* HANDLE hProcess for FlushInstructionCache */ FlushInstructionCache(hProcess, lpAddress, (SIZE_T)pSectEntry[1]);
-          }
-
-          nHeaderSize++;
+      for (uint32_t nSection = 0; nSection < ((WardenImageHeader*)pModule->pLibrary)->nSections; ++nSection) {
+        WardenImageSection* pSection = &pRaw->aSections[nSection];
+        LPVOID lpAddress = (uint8_t*)pModule->pLibrary + pSection->dwRva;
+        SIZE_T nLength = pSection->dwSize;
+        DWORD dwOldProtect;
+        VirtualProtect(lpAddress, nLength, pSection->dwProtect, &dwOldProtect);
+        if (pSection->dwProtect & 0xf0) {
+          FlushInstructionCache(GetCurrentProcess(), lpAddress, nLength);
         }
-
-        nHeaderSize = ppFVar7[2];
-        if (nHeaderSize < *ppFVar7) {
-          nAlignedSize = nHeaderSize + 0xfff & -4096;
-          if (nAlignedSize >= nHeaderSize && nAlignedSize < *ppFVar7) {
-            /* DWORD dwFreeType for VirtualFree */ /* SIZE_T dwSize for VirtualFree */ /* LPVOID lpAddress for VirtualFree */ VirtualFree((LPVOID)((char*)ppFVar7 + nAlignedSize), *ppFVar7 - nAlignedSize, 0x4000);
-          }
-        }
-
-        bFailed = 0;
       }
+
+      if (((WardenImageHeader*)pModule->pLibrary)->dwRelocOffset < ((WardenImageHeader*)pModule->pLibrary)->dwImageSize) {
+        const uint32_t nRelocStart = ((WardenImageHeader*)pModule->pLibrary)->dwRelocOffset;
+        const uint32_t nAlignedSize = (nRelocStart + 0xfff) & 0xfffff000;
+        if (nAlignedSize >= nRelocStart && nAlignedSize < ((WardenImageHeader*)pModule->pLibrary)->dwImageSize) {
+          VirtualFree((uint8_t*)pModule->pLibrary + nAlignedSize, ((WardenImageHeader*)pModule->pLibrary)->dwImageSize - nAlignedSize, 0x4000);
+        }
+      }
+
+      bFailed = 0;
+#if !defined(_MSC_VER)
+leave_try:;
+#endif
+#undef WARDEN_LEAVE
     D2_SEH_EXCEPT(EXCEPTION_EXECUTE_HANDLER)
     D2_SEH_END
 
-    release_if_failed:
-    nIterCount = bFailed;
     if (bFailed) {
       Warden::WARDEN_FreeModuleLibraries(pModule);
     }
 
-    return (uint32_t)!nIterCount;
+    return !bFailed;
 }
 #endif
 
