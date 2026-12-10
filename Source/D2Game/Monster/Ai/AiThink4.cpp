@@ -3281,6 +3281,27 @@ void __fastcall AITHINK_Fn1_SpecialCountess(::SGAMEDATA * pGame, D2UnitStrc * pU
     PlanNextAiMove(pGameLocal, pUnit, (int)pMonStats->aip[1][nDifficulty]);
 }
 
+// The monster class's genericSpawn flag bit, 0 without a MonStats line.
+// codegen-chosen: one forced-inline lookup-and-test, as the original expands it
+// The MonStats line with its two range checks apart, as the original's getter.
+static inline D2MonStatsTxt * MonStatsLineSplitChecks(int nClassId) {
+    if (!(nClassId >= 0)) {
+      return 0;
+    }
+    if (!(nClassId < D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize)) {
+      return 0;
+    }
+    return &D2Common::ITEMS::Items::sgptDataTable->pTxtMonStats[nClassId];
+}
+
+static D2_FORCEINLINE uint32_t MonStatsGenericSpawnFlag(int nClassId) {
+    D2MonStatsTxt* pMonStatsTxt = MonStatsLineSplitChecks(nClassId);
+    if (!pMonStatsTxt) {
+      return 0;
+    }
+    return (uint32_t)pMonStatsTxt->aFlagBytes[(int)TxtMonStatsField0x0c_ns::genericSpawn >> 3] & Fog::BitBuffer::gadwBitMasks[TxtMonStatsField0x0c_ns::genericSpawn & 7];
+}
+
 // Picks a random spawnable monster class from the current level's MonsterRegion table for use by generic-spawner AI. Uses pUnit's RNG seed to select an entry with genericSpawn=1; falls back to a linear scan if the random pick is invalid. Writes the chosen classId to *pClassId (the caller passes the AI's nGenericSpawnerSpecific). Always returns true.
 // 1.14d mac: 002a3c73
 bool __fastcall AI_GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int * pClassId) {
@@ -3288,14 +3309,14 @@ bool __fastcall AI_GetRandomMonsterClassForLevel(::SGAMEDATA * pGame, D2UnitStrc
     const eD2LevelId eLevel = GetMonsterArea(pUnit);
     D2MonsterRegionStrc* pMonsterRegion = MonsterRegion::ReturnMonsterRegionEntryForLevel(pGame->pMonsterRegion, eLevel);
     const int nClassId = pMonsterRegion->pMonData[D2_SeedRollLimited(&pUnit->sSeed, pMonsterRegion->nCounter)].nClassId;
-    if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nClassId), TxtMonStatsField0x0c_ns::genericSpawn)) {
+    if (MonStatsGenericSpawnFlag(nClassId)) {
       *pClassId = nClassId;
       return true;
     }
 
     for (int nIndex = 0; nIndex < pMonsterRegion->nCounter; nIndex++) {
       const int nFallbackClassId = pMonsterRegion->pMonData[nIndex].nClassId;
-      if (D2Common::DATATBLS::MonsterTbls::MONSTATS_TestFlagInline(D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline(nFallbackClassId), TxtMonStatsField0x0c_ns::genericSpawn)) {
+      if (MonStatsGenericSpawnFlag(nFallbackClassId)) {
         *pClassId = nFallbackClassId;
         return true;
       }
