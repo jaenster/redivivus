@@ -972,74 +972,6 @@ void * __thiscall TSGrowableArray_Ui_Assign(uint32_t * pDest, TSGrowableArray_Ui
     return pDest;
 }
 
-// @oracle 2026-08-28 pass 5. MODULE FILING FIX. This function was filed under D2Client::WindowHandle with a WND_ name. It is not window code: it sits in the contiguous run 00420eb0-00421d80, and every function in that run that has any caller at all is called only from Storm::Source::SBig (BigBuffer_*, SBIG_*, SBig* wrappers). The run is address-adjacent to SBIG_Constructor 00421e10 and is MSVC's COMDAT block for the template containers that SBig.cpp instantiates. The PPC oracle names those templates: TSGrowableArray<Ui,TSCD<Ui>> for the limb array (.SetCount__29TSGrowableArray<Ui,8TSCD<Ui>>FUi @1009b120), TSBaseArray<Ui> for element access (.__vc__15TSBaseArray<Ui>FUi @1009b390, .Top__15TSBaseArray<Ui>Fv @1009c580), TSGrowableArray<Uc,TSCD<Uc>> for the byte output arrays, plus TSFixedArray/TSCD, with methods Reserve(Ui,i), SetCount(Ui), ReallocData(Ui), RoundToChunk(Ui,Ui) const, CalcChunkSize(Ui), operator[](Ui), Top(), New(), NewElement(). Moved to Storm::Source::SBig and re-prefixed SBIG_. THE DESCRIPTIVE TAIL OF THE NAME IS UNCHANGED AND UNVERIFIED - only the module claim was corrected. Mapping the tails onto the TS* method names above is the obvious next pass.
-// @oracle-name EncodeDataBytes(TSGrowableArray<unsigned char>&, unsigned). PPC mangled symbol ".EncodeDataBytes__FR29TSGrowableArray<Uc,8TSCD<Uc>>Ui" @1009b8a0. Established in pass 4 as the extra callee BigBuffer_ToStream has over BigBuffer_ToBinary - the varint length prefix. Free function.
-// TSGrowableArray<unsigned char>::CalcChunkSize written out for the one caller that expands it.
-// codegen-chosen: forced-inline twin of TSGrowableArray_Uc_CalcChunkSize (00421160)
-static D2_FORCEINLINE uint32_t SBigUcCalcChunkSizeInline(TSGrowableArray_Uc * pArray, uint32_t nCount) {
-    if (nCount < 0x100) {
-      while (nCount & (nCount - 1)) {
-        nCount &= nCount - 1;
-      }
-      return nCount < 1 ? 1 : nCount;
-    }
-    pArray->nGrowStep = 0x100;
-    return 0x100;
-}
-
-// nValue rounded up to a multiple of nChunk.
-static D2_FORCEINLINE uint32_t SBigUcRoundUp(uint32_t nValue, uint32_t nChunk) {
-    uint32_t nRemainder = nValue % nChunk;
-    if (nRemainder) {
-      nValue += nChunk - nRemainder;
-    }
-    return nValue;
-}
-
-// TSGrowableArray<unsigned char>::Reserve(1, 1) with the chunk size expanded.
-// codegen-chosen: forced inline, the first New of EncodeDataBytes expands CalcChunkSize
-static D2_FORCEINLINE void SBigUcReserveOneExpanded(TSGrowableArray_Uc * pArray) {
-    uint32_t nCount = pArray->nLen + 1;
-    if (nCount > pArray->nCapacity) {
-      uint32_t nChunk = pArray->nGrowStep;
-      if (!nChunk) {
-        nChunk = SBigUcCalcChunkSizeInline(pArray, nCount);
-      }
-      nCount = SBigUcRoundUp(nCount, nChunk);
-      TSFixedArray_Uc_ReallocData(pArray, nCount);
-    }
-}
-
-// TSGrowableArray<unsigned char>::Reserve(1, 1) calling CalcChunkSize.
-// codegen-chosen: forced inline, the second New of EncodeDataBytes calls CalcChunkSize
-static D2_FORCEINLINE void SBigUcReserveOne(TSGrowableArray_Uc * pArray) {
-    uint32_t nCount = pArray->nLen + 1;
-    if (nCount > pArray->nCapacity) {
-      uint32_t nChunk = pArray->nGrowStep;
-      if (!nChunk) {
-        nChunk = TSGrowableArray_Uc_CalcChunkSize((BigBuffer*)pArray, nCount);
-      }
-      // codegen-chosen: the remainder taken off before the chunk is added
-      if (nCount % nChunk) {
-        nCount -= nCount % nChunk;
-        nCount += nChunk;
-      }
-      TSFixedArray_Uc_ReallocData(pArray, nCount);
-    }
-}
-
-static void BigBuffer_EncodeDataBytes(uint32_t nValue, TSGrowableArray_Uc * pByteBuffer) {
-    while (nValue) {
-      SBigUcReserveOneExpanded(pByteBuffer);
-      uint8_t* pByte = &pByteBuffer->pData[pByteBuffer->nLen++];
-      *pByte = (uint8_t)(nValue % 0xff);
-      nValue /= 0xff;
-    }
-    SBigUcReserveOne(pByteBuffer);
-    uint8_t* pLast = &pByteBuffer->pData[pByteBuffer->nLen++];
-    *pLast = 0xff;
-}
-
 // The digit array and BigBuffer as ToBinaryAppend reads them, and the byte array it appends to,
 // with the containers' members inline.
 // codegen-chosen: view structs with nested Count members and an inline New
@@ -1098,6 +1030,63 @@ struct SBigBinBytes {
         return &pData[nLen++];
     }
 };
+
+// The byte array as EncodeDataBytes appends to it: the same members with CalcChunkSize inline,
+// which VC8 expands in the loop's New and calls out of line in the last one. That call goes to
+// this member's copy of TSGrowableArray_Uc_CalcChunkSize (00421160), the same code.
+// codegen-chosen: a view struct whose inline CalcChunkSize the compiler expands once
+struct SBigLenBytes {
+    uint32_t nCapacity;
+    uint32_t nLen;
+    uint8_t * pData;
+    uint32_t nGrowStep;
+
+    uint32_t CalcChunkSize(uint32_t nCount) {
+        if (nCount < 0x100) {
+          while (nCount & (nCount - 1)) {
+            nCount &= nCount - 1;
+          }
+          return nCount < 1 ? 1 : nCount;
+        }
+        nGrowStep = 0x100;
+        return 0x100;
+    }
+    uint32_t RoundUp(uint32_t nValue, uint32_t nChunk) {
+        uint32_t nRemainder = nValue % nChunk;
+        if (nRemainder) {
+          nValue += nChunk - nRemainder;
+        }
+        return nValue;
+    }
+    void Reserve(uint32_t nCount, BOOL bRound) {
+        nCount += nLen;
+        if (nCount > nCapacity) {
+          if (bRound) {
+            uint32_t nChunk = nGrowStep;
+            if (!nChunk) {
+              nChunk = CalcChunkSize(nCount);
+            }
+            nCount = RoundUp(nCount, nChunk);
+          }
+          TSFixedArray_Uc_ReallocData((TSGrowableArray_Uc*)this, nCount);
+        }
+    }
+    uint8_t * New() {
+        Reserve(1, TRUE);
+        return &pData[nLen++];
+    }
+};
+
+// @oracle 2026-08-28 pass 5. MODULE FILING FIX. This function was filed under D2Client::WindowHandle with a WND_ name. It is not window code: it sits in the contiguous run 00420eb0-00421d80, and every function in that run that has any caller at all is called only from Storm::Source::SBig (BigBuffer_*, SBIG_*, SBig* wrappers). The run is address-adjacent to SBIG_Constructor 00421e10 and is MSVC's COMDAT block for the template containers that SBig.cpp instantiates. The PPC oracle names those templates: TSGrowableArray<Ui,TSCD<Ui>> for the limb array (.SetCount__29TSGrowableArray<Ui,8TSCD<Ui>>FUi @1009b120), TSBaseArray<Ui> for element access (.__vc__15TSBaseArray<Ui>FUi @1009b390, .Top__15TSBaseArray<Ui>Fv @1009c580), TSGrowableArray<Uc,TSCD<Uc>> for the byte output arrays, plus TSFixedArray/TSCD, with methods Reserve(Ui,i), SetCount(Ui), ReallocData(Ui), RoundToChunk(Ui,Ui) const, CalcChunkSize(Ui), operator[](Ui), Top(), New(), NewElement(). Moved to Storm::Source::SBig and re-prefixed SBIG_. THE DESCRIPTIVE TAIL OF THE NAME IS UNCHANGED AND UNVERIFIED - only the module claim was corrected. Mapping the tails onto the TS* method names above is the obvious next pass.
+// @oracle-name EncodeDataBytes(TSGrowableArray<unsigned char>&, unsigned). PPC mangled symbol ".EncodeDataBytes__FR29TSGrowableArray<Uc,8TSCD<Uc>>Ui" @1009b8a0. Established in pass 4 as the extra callee BigBuffer_ToStream has over BigBuffer_ToBinary - the varint length prefix. Free function.
+static void BigBuffer_EncodeDataBytes(uint32_t nValue, TSGrowableArray_Uc * pByteBuffer) {
+    SBigLenBytes * pOut = (SBigLenBytes*)pByteBuffer;
+    while (nValue) {
+      *pOut->New() = (uint8_t)(nValue % 0xff);
+      nValue /= 0xff;
+    }
+    *pOut->New() = 0xff;
+}
 
 // @oracle 2026-08-28 pass 5. MODULE FILING FIX. This function was filed under D2Client::WindowHandle with a WND_ name. It is not window code: it sits in the contiguous run 00420eb0-00421d80, and every function in that run that has any caller at all is called only from Storm::Source::SBig (BigBuffer_*, SBIG_*, SBig* wrappers). The run is address-adjacent to SBIG_Constructor 00421e10 and is MSVC's COMDAT block for the template containers that SBig.cpp instantiates. The PPC oracle names those templates: TSGrowableArray<Ui,TSCD<Ui>> for the limb array (.SetCount__29TSGrowableArray<Ui,8TSCD<Ui>>FUi @1009b120), TSBaseArray<Ui> for element access (.__vc__15TSBaseArray<Ui>FUi @1009b390, .Top__15TSBaseArray<Ui>Fv @1009c580), TSGrowableArray<Uc,TSCD<Uc>> for the byte output arrays, plus TSFixedArray/TSCD, with methods Reserve(Ui,i), SetCount(Ui), ReallocData(Ui), RoundToChunk(Ui,Ui) const, CalcChunkSize(Ui), operator[](Ui), Top(), New(), NewElement(). Moved to Storm::Source::SBig and re-prefixed SBIG_. THE DESCRIPTIVE TAIL OF THE NAME IS UNCHANGED AND UNVERIFIED - only the module claim was corrected. Mapping the tails onto the TS* method names above is the obvious next pass.
 // @oracle-name ToBinaryAppend(TSGrowableArray<unsigned char>&, const BigBuffer&). PPC mangled symbol ".ToBinaryAppend__FR29TSGrowableArray<Uc,8TSCD<Uc>>RC9BigBuffer" @1009ab90. Established in pass 4 as BigBuffer_ToBinary's sole callee and one of BigBuffer_ToStream's; the filing is what was left undone. Free function, not a member - hence the BigBuffer_ disambiguator prefix used throughout this module.
