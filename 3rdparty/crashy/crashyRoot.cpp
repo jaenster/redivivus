@@ -477,18 +477,22 @@ inline Report::~Report() {
     pFile = 0;
 }
 
-int8_t Report::Open(char * szFileName) {
+bool Report::Open(char * szFileName) {
     tm localTime;
     __time64_t tTime = _time64(nullptr);
     _localtime64_s(&localTime, &tTime);
     if (gszCrashLogTempDir[0] == '\0') {
-      if (!Fog::File::FILETOOLS_GetTempPath_UTF8(gszCrashLogTempDir) || !Fog::File::STRING_AppendBlizzardErrorSubfolderToPath(gszCrashLogTempDir)) {
+      if (!Fog::File::FILETOOLS_GetTempPath_UTF8(gszCrashLogTempDir)) {
+        return false;
+      }
+      if (!Fog::File::STRING_AppendBlizzardErrorSubfolderToPath(gszCrashLogTempDir)) {
         return false;
       }
     }
 
     int nLen = Fog::File::STRING_FormatVarArgs(szReportDir, 0x400, "%s/%04d-%02d-%02d %02d.%02d.%02d", gszCrashLogTempDir, localTime.tm_year + 0x76c, localTime.tm_mon + 1, localTime.tm_mday, localTime.tm_hour, localTime.tm_min, localTime.tm_sec);
-    if (!(nLen + 1U < 0x401)) {
+    // codegen-chosen: compared against the buffer size itself, which the original keeps in ESI for both calls
+    if (nLen + 1U > 0x400) {
       return false;
     }
     if (!Fog::File::FILETOOLS_CreateFolder_UTF8(szReportDir)) {
@@ -496,7 +500,7 @@ int8_t Report::Open(char * szFileName) {
     }
 
     nLen = Fog::File::STRING_FormatVarArgs(szFilePath, 0x400, "%s/%s", szReportDir, szFileName);
-    if (!(nLen + 1U < 0x401)) {
+    if (nLen + 1U > 0x400) {
       return false;
     }
 
@@ -1354,65 +1358,52 @@ bool __stdcall WalkStackFrame(HANDLE hThread, void * pStackFrame, void * pContex
 #if defined(_WIN32)
 // Write crash dump via background thread - wrapper for MiniDumpWriteDump on Windows
 void __stdcall WriteCrashDumpViaThread() {
-    // Frame slots -36..-12 are ONE object: &nBufferSize is passed out and the callee reaches the rest by byte offset.
-    // Separate locals let the compiler reorder them, so the run is one struct.
-    struct __frame0_t {
-      uint32_t nBufferSize;
-      char* pUserStreamEnd;
-      char* szUserStreamText;
-      uint32_t nUserStreamCount;
-      uint32_t* pUserStreams;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(__frame0_t) == 20, "frame group __frame0_t must reproduce the Ghidra frame layout");
-    __frame0_t __frame0;
-    int _bDumpOk;
-    bool bDumpOk;
-    void* pExceptParam;
+    D2CrashDumpRequestStrc* pRequest = pCrashDumpInfo;
+    _EXCEPTION_POINTERS** ppExceptionPointers = &pCrashDumpInfo->pExceptionPointers;
     MINIDUMP_EXCEPTION_INFORMATION sExceptionInfo;
-    D2CrashDumpRequestStrc* pDumpInfo;
-    uint32_t dwDumpType;
-    HANDLE hDumpFile;
-    char cCurrent;
-    void* pCallbackParam;
-    uint32_t* pUserStreamInfo;
-    D2CrashDumpRequestStrc* pDVar1 = pCrashDumpInfo;
     sExceptionInfo.ThreadId = pCrashDumpInfo->dwThreadId;
     sExceptionInfo.ExceptionPointers = pCrashDumpInfo->pExceptionPointers;
-    _EXCEPTION_POINTERS** pbHasException = &pCrashDumpInfo->pExceptionPointers;
-    char* szUserStream = pCrashDumpInfo->szComment;
-    __frame0.nUserStreamCount = 0;
+    // dbghelp.h's MINIDUMP_USER_STREAM and MINIDUMP_USER_STREAM_INFORMATION, which the tree does not declare.
+    struct D2MiniDumpUserStreamStrc {
+      ULONG Type;
+      ULONG BufferSize;
+      void* Buffer;
+    };
+    struct D2MiniDumpUserStreamInfoStrc {
+      ULONG UserStreamCount;
+      D2MiniDumpUserStreamStrc* UserStreamArray;
+    };
+    D2MiniDumpUserStreamStrc sUserStream;
+    D2MiniDumpUserStreamInfoStrc sUserStreamInfo;
+    // codegen-chosen: the stream count through one local, which the original merges with the zeroed ClientPointers register
+    ULONG nUserStreamCount = 0;
     sExceptionInfo.ClientPointers = 0;
-    if (szUserStream) {
-      __frame0.nBufferSize = 0x1000;
-      __frame0.pUserStreamEnd = szUserStream;
-      __frame0.pUserStreamEnd = __frame0.pUserStreamEnd + strlen(__frame0.pUserStreamEnd) + 1;
-      __frame0.pUserStreamEnd += 1 - (intptr_t)(szUserStream + 1);
-      __frame0.nUserStreamCount = 1;
-      __frame0.szUserStreamText = szUserStream;
+    char* szComment = pCrashDumpInfo->szComment;
+    if (szComment) {
+      sUserStream.Type = 0x1000;
+      sUserStream.BufferSize = (ULONG)strlen(szComment) + 1;
+      sUserStream.Buffer = szComment;
+      nUserStreamCount = 1;
     }
+    sUserStreamInfo.UserStreamCount = nUserStreamCount;
+    sUserStreamInfo.UserStreamArray = &sUserStream;
 
-    __frame0.pUserStreams = &__frame0.nBufferSize;
     CDbgHelpLock tLock;
     if (!pMiniDumpWriteDumpApi) {
-      pDVar1->bSuccess = 0;
+      pRequest->bSuccess = 0;
     } else {
-      DWORD dwProcessId;
-      pCallbackParam = 0;
-      pUserStreamInfo = &__frame0.nUserStreamCount;
-      hDumpFile = pDVar1->hFile;
-      pExceptParam = *pbHasException ? (void*)&sExceptionInfo : nullptr;
-      dwDumpType = 0x40;
-      dwProcessId = GetCurrentProcessId();
-      _bDumpOk = (*pMiniDumpWriteDumpApi)(ghCurrentProcessHandle, dwProcessId, hDumpFile, dwDumpType, pExceptParam, pUserStreamInfo, pCallbackParam);
-      pDVar1->bSuccess = _bDumpOk != 0;
+      pRequest->bSuccess = (*pMiniDumpWriteDumpApi)(ghCurrentProcessHandle, GetCurrentProcessId(), pRequest->hFile, 0x40,
+          *ppExceptionPointers ? &sExceptionInfo : nullptr, &sUserStreamInfo, 0) != 0;
     }
-
 }
 #endif
 
 #if defined(_WIN32)
 // lpStartAddress parameter of CreateThread
 DWORD __stdcall DEBUG_CrashDumpRequestThreadProc(void * lpThreadParam) {
+    // codegen-chosen: a zeroed volatile slot read back once, the 4-byte frame and load the original opens with
+    volatile int nUnused = 0;
+    (void)nUnused;
     DebugThread();
     /* DWORD dwMilliseconds for WaitForSingleObject */ /* HANDLE hHandle for WaitForSingleObject */ WaitForSingleObject(hCrashDumpRequestEvent, -1);
     while (pCrashDumpInfo) {
