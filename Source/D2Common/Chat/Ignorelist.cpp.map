@@ -314,51 +314,6 @@
       ]
     },
     {
-      "name": "IGNORELIST_ParsePattern",
-      "address": "0060dff0",
-      "lines": [
-        {
-          "line": 1,
-          "address": "0060dff0"
-        }
-      ],
-      "namespace": "D2Common::Chat::Ignorelist",
-      "calledFunctions": [
-        "IGNORELIST_ParsePattern",
-        "GetInstructionPointer",
-        "ERROR_UnrecoverableInternalError_Halt",
-        "exit",
-        "memset",
-        "IGNORELIST_ExtractSuffix",
-        "IGNORELIST_ExtractPrefix",
-        "SStrCopy",
-        "__security_check_cookie"
-      ],
-      "usedTypes": [
-        "IgnoreList",
-        "int32_t"
-      ],
-      "dh": "53d874a7",
-      "paramStorage": [
-        [
-          "pThis",
-          "ECX:4"
-        ],
-        [
-          "szText1",
-          "Stack[0x4]:4"
-        ],
-        [
-          "szText2",
-          "Stack[0x8]:4"
-        ],
-        [
-          "nBufferSize",
-          "Stack[0xc]:4"
-        ]
-      ]
-    },
-    {
       "name": "Clear",
       "address": "0060ed60",
       "lines": [

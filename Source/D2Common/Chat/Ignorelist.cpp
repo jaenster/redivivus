@@ -155,24 +155,6 @@ void __thiscall IGNORELIST_ExtractSuffix(::IgnoreList * pThis, char * szText, ch
     }
 }
 
-// 1.14d mac: 0019801e
-int __thiscall IGNORELIST_ParsePattern(::IgnoreList * pThis, char * szText1, char * szText2, int32_t nBufferSize) {
-    if (!szText2) {
-      Fog::Src::ErrorManager::ERROR_UnrecoverableInternalError_Halt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1a0);
-      exit(-1);
-    }
-
-    *szText2 = '\0';
-    char cPatternBuf[256] = "";
-    IGNORELIST_ExtractSuffix(pThis, szText1, cPatternBuf, 0x100);
-    if (cPatternBuf[0] == '\0') {
-      IGNORELIST_ExtractPrefix(pThis, szText1, cPatternBuf, 0x100);
-    }
-
-    Storm::Source::SSTR::SStrCopy(szText2, cPatternBuf, nBufferSize);
-    return 0;
-}
-
 } // namespace D2Common::Chat::Ignorelist
 
 // D2_RoundUp, rounding up to a granularity, as its callers inlined it: the parameter changed and returned.
