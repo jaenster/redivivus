@@ -21,7 +21,7 @@
 28	Source/D2CMP/Src/FastCmp.cpp
 1	Source/D2CMP/Src/Raw.cpp
 2	Source/D2CMP/Src/SpriteCache.cpp
-18	Source/D2CMP/Src/SubTile.cpp
+16	Source/D2CMP/Src/SubTile.cpp
 13	Source/D2CMP/Src/Tilecmp.cpp
 2	Source/D2Client/ClientModeInGame.cpp
 1	Source/D2Client/Core/WINMAIN.cpp
