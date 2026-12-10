@@ -296,169 +296,128 @@ static inline BOOL COLLISION_IsUnitTargetable(D2UnitStrc * pUnit) {
     return FALSE;
 }
 
-// Collision/proximity scan (apparently unreferenced): finds the first unit adjacent to pUnit that satisfies a caller-supplied predicate. Bails unless pUnit's X-size is 1..3. Gets pUnit's room and dynamic-path X/Y, enumerates the adjacent-room list (DRLGROOM_GetAdjacentRoomsList), and for each candidate player/monster/missile (skipping dead/special anim modes) computes a size-pair-indexed range test (switch on candidateSizeX + unitSizeX*3 - 4) between the two units' positions. On a position match it invokes pfCallback (a __stdcall code pointer, dwCallbackParam appears unused in the call) and returns the candidate unit if the callback returns nonzero. Returns NULL if none match.
+// Collision/proximity scan (apparently unreferenced): finds the first unit adjacent to pUnit that satisfies a caller-supplied predicate. Bails unless pUnit's X-size is 1..3. Gets pUnit's room and dynamic-path X/Y, enumerates the adjacent-room list (DRLGROOM_GetAdjacentRoomsList), and for each living player/monster or missile in a room near the point computes a size-pair-indexed range test (switch on unitSizeX*3 - 3 + candidateSizeX) between the two units' positions. A candidate in range other than pUnit is passed to pfnCallback with pCallbackParam, and returned if the callback returns nonzero. Returns NULL if none match.
+// codegen-chosen: a range flag per size pair, the position reads as forced-inline helpers, and the
+// box tests reading the scan point back through a volatile access, as the original reloads it
+static D2_FORCEINLINE int COLLISION_GetScanUnitX(D2UnitStrc * pUnit) {
+    const eD2UnitType eUnitType = UnitGetType(pUnit);
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      return pUnit->pPath.pStaticPath->nPosX;
+    }
+    return pUnit->pPath.pDynamicPath ? PATH::DynamicPath::GetXPos(pUnit->pPath.pDynamicPath) : 0;
+}
+
+static D2_FORCEINLINE int COLLISION_GetScanUnitY(D2UnitStrc * pUnit) {
+    const eD2UnitType eUnitType = UnitGetType(pUnit);
+    if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
+      return pUnit->pPath.pStaticPath->nPosY;
+    }
+    return pUnit->pPath.pDynamicPath ? PATH::DynamicPath::GetYPos(pUnit->pPath.pDynamicPath) : 0;
+}
+
+static D2_FORCEINLINE int COLLISION_ScanAbs(int n) {
+    return n < 0 ? -n : n;
+}
+
 D2UnitStrc * __stdcall COLLISION_FindNearbyUnitByCallback(D2UnitStrc * pUnit, pfnUnitProximityTest pfnCallback, void * pCallbackParam) {
-    BOOL _bCandidateInRoom;
-    bool bCandidateInRoom;
-    int32_t nCandidateSizeX;
-    int nRoomIdx;
-    int nCandidatePosY;
-    int iVar1;
-    int32_t nCallbackReturn;
-    int nCallbackResult;
-    bool bSignedLessOrEqual;
-    int32_t nAdjacentRoomCount;
-    D2RoomStrc** ppAdjacentRooms;
-    int nAdjRoomIdx;
-    eD2UnitType eUnitType;
-    D2UnitStrc* pCandidate;
-    int32_t nUnitSizeX;
-    nUnitSizeX = Units::GetUnitSizeX(pUnit);
-    if (nUnitSizeX - 1U > 2) {
+    const int nUnitSizeX = Units::GetUnitSizeX(pUnit);
+    if (nUnitSizeX < 1 || nUnitSizeX > 3) {
       return nullptr;
     }
 
-    D2RoomStrc* pUnitRoom;
-    pUnitRoom = Units::UNITS_GetRoom(pUnit);
+    const int nSizeBase = 3 * (nUnitSizeX - 1);
+    D2RoomStrc* pUnitRoom = Units::UNITS_GetRoom(pUnit);
     if (!pUnitRoom) {
       return nullptr;
     }
 
-    int32_t nPosX;
-    nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
-    int32_t nPosY;
-    nPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+    int nPosX = Units::GetXPosFromDynamicPathUnit(pUnit);
+    int nPosY = Units::GetYPosFromDynamicPathUnit(pUnit);
+    D2RoomStrc** ppAdjacentRooms;
+    int32_t nAdjacentRoomCount;
     DUNGEON::Dungeon::DRLGROOM_GetAdjacentRoomsList(pUnitRoom, &ppAdjacentRooms, &nAdjacentRoomCount);
-    for (nAdjRoomIdx = 0; nAdjRoomIdx < nAdjacentRoomCount; nAdjRoomIdx++) {
-      iVar1 = nAdjRoomIdx;
-      _bCandidateInRoom = CoordIsInRoom(ppAdjacentRooms[nAdjRoomIdx], nPosX, nPosY, 2);
-      if (_bCandidateInRoom) {
-        for (pCandidate = ppAdjacentRooms[iVar1]->pUnitList; pCandidate; pCandidate = pCandidate->pRoomNext) {
-          if (!false) {
-            switch (UnitGetType(pCandidate)) {
-              case UNIT_PLAYER:
-                if (pCandidate->eAnimMode.ePlayerMode != Death && pCandidate->eAnimMode.ePlayerMode != eD2PlayerAnimMode_ns::Dead) {
-                  goto case_UNIT_MISSILE;
-                }
-              break;
-              case UNIT_MONSTER:
-                if (pCandidate->eAnimMode.ePlayerMode != Death && pCandidate->eAnimMode.ePlayerMode != Kick) {
-                  goto case_UNIT_MISSILE;
-                }
-              break;
-              case UNIT_MISSILE:
-                case_UNIT_MISSILE:
-                nCandidateSizeX = Units::GetUnitSizeX(pCandidate);
-              if (nCandidateSizeX >= 3) {
-                nCandidateSizeX = 3;
-              } else {
-                if (nCandidateSizeX <= 0) {
-                  break;
-                }
-              }
+    for (int nRoom = 0; nRoom < nAdjacentRoomCount; ++nRoom) {
+      if (!CoordIsInRoom(ppAdjacentRooms[nRoom], nPosX, nPosY, 2)) {
+        continue;
+      }
 
-              eUnitType = UnitGetType(pCandidate);
-              if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-                nRoomIdx = pCandidate->pPath.pStaticPath->nPosX;
-              } else if (pCandidate->pPath.pDynamicPath) {
-                nRoomIdx = PATH::DynamicPath::GetXPos(pCandidate->pPath.pDynamicPath);
-              } else {
-                nRoomIdx = 0;
-              }
+      for (D2UnitStrc* pCandidate = ppAdjacentRooms[nRoom]->pUnitList; pCandidate; pCandidate = pCandidate->pRoomNext) {
+        if (!COLLISION_IsUnitTargetable(pCandidate)) {
+          continue;
+        }
 
-              eUnitType = UnitGetType(pCandidate);
-              if (eUnitType == UNIT_OBJECT || (int)eUnitType > 3 && (int)eUnitType <= 5) {
-                nCandidatePosY = pCandidate->pPath.pStaticPath->nPosY;
-              } else if (pCandidate->pPath.pDynamicPath) {
-                nCandidatePosY = PATH::DynamicPath::GetYPos(pCandidate->pPath.pDynamicPath);
-              } else {
-                nCandidatePosY = 0;
-              }
+        int nCandidateSizeX = Units::GetUnitSizeX(pCandidate);
+        if (nCandidateSizeX >= 3) {
+          nCandidateSizeX = 3;
+        } else if (nCandidateSizeX <= 0) {
+          continue;
+        }
 
-              switch (nCandidateSizeX + (nUnitSizeX * 3 - 4)) {
-                case 0:
-                  if (nPosX != nRoomIdx || nPosY != nCandidatePosY) {
-                    break;
-                  }
-                goto try_candidate;
-                case 1:
-
-                case 3:
-                  iVar1 = nPosX - nRoomIdx;
-                if (iVar1 < 0) {
-                  iVar1 = -iVar1;
-                }
-
-                nCallbackResult = nPosY - nCandidatePosY;
-                if (nCallbackResult < 0) {
-                  nCallbackResult = -nCallbackResult;
-                }
-
-                nCallbackResult += iVar1;
-                bSignedLessOrEqual = nCallbackResult <= 1;
-                goto test_in_range;
-                case 2:
-
-                case 6:
-                  if (nPosX >= nRoomIdx - 1 && nPosX <= nRoomIdx + 1 && nPosY >= nCandidatePosY - 1) {
-                    iVar1 = nCandidatePosY + 1;
-                    test_y_upper_bound:
-                    bSignedLessOrEqual = nPosY <= iVar1;
-                    goto test_in_range;
-                  }
-                break;
-                case 4:
-                  iVar1 = nPosX - nRoomIdx;
-                if (iVar1 < 0) {
-                  iVar1 = -iVar1;
-                }
-
-                nCallbackResult = nPosY - nCandidatePosY;
-                if (nCallbackResult < 0) {
-                  nCallbackResult = -nCallbackResult;
-                }
-
-                nCallbackResult += iVar1;
-                bSignedLessOrEqual = nCallbackResult <= 2;
-                test_in_range:
-                if (bSignedLessOrEqual) {
-                  try_candidate:
-                  if (pCandidate != pUnit && (nCallbackReturn = (*pfnCallback)(pCandidate, pCallbackParam) , nCallbackReturn != 0)) {
-                    return pCandidate;
-                  }
-                }
-                break;
-                case 5:
-
-                case 7:
-                  iVar1 = nPosX - nRoomIdx;
-                if (iVar1 < 0) {
-                  iVar1 = -iVar1;
-                }
-
-                nCallbackResult = nPosY - nCandidatePosY;
-                if (nCallbackResult < 0) {
-                  nCallbackResult = -nCallbackResult;
-                }
-                if (iVar1 <= 2 && nCallbackResult <= 1) {
-                  goto try_candidate;
-                }
-                if (nCallbackResult <= 2) {
-                  bSignedLessOrEqual = iVar1 <= 1;
-                  goto test_in_range;
-                }
-
-                break;
-                case 8:
-                  if (nPosX >= nRoomIdx - 2 && nPosX <= nRoomIdx + 2 && nPosY >= nCandidatePosY - 2) {
-                    iVar1 = nCandidatePosY + 2;
-                    goto test_y_upper_bound;
-                  }
+        const int nCandidateX = COLLISION_GetScanUnitX(pCandidate);
+        const int nCandidateY = COLLISION_GetScanUnitY(pCandidate);
+        BOOL bInRange = FALSE;
+        switch (nSizeBase + nCandidateSizeX) {
+          case 1:
+            if (nPosX == nCandidateX && nPosY == nCandidateY) {
+              if (pCandidate != pUnit && pfnCallback(pCandidate, pCallbackParam)) {
+                return pCandidate;
               }
             }
+            break;
+          case 2:
+          case 4:
+            if (COLLISION_ScanAbs(nPosX - nCandidateX) + COLLISION_ScanAbs(nPosY - nCandidateY) <= 1) {
+              bInRange = TRUE;
+            }
+            break;
+          case 3:
+          case 7: {
+            const int nScanX = *(const volatile int*)&nPosX;
+            if (nScanX >= nCandidateX - 1 && nScanX <= nCandidateX + 1) {
+              const int nScanY = *(const volatile int*)&nPosY;
+              if (nScanY >= nCandidateY - 1 && nScanY <= nCandidateY + 1) {
+                bInRange = TRUE;
+              }
+            }
+            break;
           }
+          case 5:
+            if (COLLISION_ScanAbs(nPosX - nCandidateX) + COLLISION_ScanAbs(nPosY - nCandidateY) <= 2) {
+              bInRange = TRUE;
+            }
+            break;
+          case 6: {
+            const int nDx = COLLISION_ScanAbs(nPosX - nCandidateX);
+            const int nDy = COLLISION_ScanAbs(nPosY - nCandidateY);
+            if ((nDx <= 2 && nDy <= 1) || (nDy <= 2 && nDx <= 1)) {
+              bInRange = TRUE;
+            }
+            break;
+          }
+          case 8: {
+            const int nDx = COLLISION_ScanAbs(nPosX - nCandidateX);
+            const int nDy = COLLISION_ScanAbs(nPosY - nCandidateY);
+            if ((nDx <= 2 && nDy <= 1) || (nDy <= 2 && nDx <= 1)) {
+              bInRange = TRUE;
+            }
+            break;
+          }
+          case 9: {
+            const int nScanX = *(const volatile int*)&nPosX;
+            if (nScanX >= nCandidateX - 2 && nScanX <= nCandidateX + 2) {
+              const int nScanY = *(const volatile int*)&nPosY;
+              if (nScanY >= nCandidateY - 2 && nScanY <= nCandidateY + 2) {
+                bInRange = TRUE;
+              }
+            }
+            break;
+          }
+          default:
+            break;
+        }
 
-
+        if (bInRange && pCandidate != pUnit && pfnCallback(pCandidate, pCallbackParam)) {
+          return pCandidate;
         }
       }
     }
