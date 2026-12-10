@@ -363,8 +363,11 @@ int32_t __fastcall DRLGPATH_FindPathAStar(D2DrlgRoomCoordsStrc * pRoomCoords, in
       sAStarCtx.pSeed = &pPathTypeArg->pDynamicPath->pOwner->sSeed;
     }
 
-    const uint32_t nStartCoord = pPathTypeArg->tStartCoord;
-    const uint32_t nTargetCoord = pPathTypeArg->tTargetCoord;
+    // codegen-chosen: the two points copied as points first, then read packed; the copies give VC8 the original's schedule for the context setup
+    const D2PathPointStrc tStartCoord = pPathTypeArg->tStartCoord;
+    const D2PathPointStrc tTargetCoord = pPathTypeArg->tTargetCoord;
+    const uint32_t nStartCoord = tStartCoord;
+    const uint32_t nTargetCoord = tTargetCoord;
     D2DrlgRoomAStarNodeStrc sStartNode;
     sStartNode.nGCost = 0;
     int nDiffX = -((uint16_t)nStartCoord - (uint16_t)nTargetCoord);
