@@ -46,7 +46,9 @@ and the row below says so.
 |`SCompCompress`|`SCompCompressEx`: a chain of compressors. 2024 `PkwareCompress` is a stub that always fails, and a failed stage abandons the chain, so any request that includes PKWARE stores the data unchanged|`SComp::SCompCompress` for every other type. A request with PKWARE (`0x08`) is copied unchanged, as 2024 does; 1.14d would implode it|
 |`SCompDecompress`|SComp|`SComp::SCompDecompress`|
 |`CrcBuffer`|CRC.obj: CRC-32 in stages (1 init, 2 data, 4 finish)|Written in compat|
-|`SFileOpenArchive`, `SFileCloseArchive`, `SFileOpenFile(Ex)`, `SFileOpenFileAsArchive`, `SFileCloseFile`, `SFileReadFile`, `SFileGetFileSize`, `SFileSetFilePointer`, `SFileLoadFileEx`, `SFileEnableDirectAccess`, `SFileSetBasePath`, `SFileSetLocale`, `SFileAuthenticateArchive`|SFile|The 1.14d functions of the same name, with casts|
+|`SFileOpenArchive`, `SFileCloseArchive`, `SFileCloseFile`, `SFileReadFile`, `SFileGetFileSize`, `SFileSetFilePointer`, `SFileEnableDirectAccess`, `SFileSetBasePath`, `SFileSetLocale`|SFile|The 1.14d functions of the same name, with casts|
+|`SFileOpenFile(Ex)`, `SFileOpenFileAsArchive`, `SFileLoadFileEx`|SFile: the name is hashed through `NormalizationTable` (SFile.cpp:1367), which upper-cases and turns `/` into `\`|The 1.14d functions of the same name, given the name with `/` turned into `\` (1.14d `SFILE_Hash` upper-cases only)|
+|`SFileAuthenticateArchive`|SFile: the weak-signature key is the `BLIZZARDKEY` resource (type 256) of the executable|The 1.14d function, which reads the same resource. Only mocheck calls it, and `mocheck/mocheck.rc` carries the key, as the 2024 mocheck.exe does|
 |`SFileGetFileTime`|SFile|1.14d's internal `SFILE_GetFileTimestamp`, which behaves the same|
 |`SFileGetFileCrc`|SFile: the `(attributes)` CRC of an archived file; 0 for a disk file|Read from the 1.14d block entry (`D2MPQBlockEntryStrc::dwCRC32`); 1.14d has no export for it|
 |`SFileCalcFileCrc`|Opens the disk file (share 3), reads it in 0x8000-byte chunks, CRC-32; 0 on failure|Written in compat. The 1.14d one in `Source/Storm/Source/SFile.cpp` never returns its result|
@@ -70,10 +72,3 @@ and the row below says so.
   key container and the file mapping are left behind; the 2024 build cleans them up.
 - On x86, `src/sign.cpp` gets `__cdecl` trampolines from `GetProcAddress` (`cdecl_procs.cpp`). The
   source declares its CryptoAPI pointers without a calling convention, which only works on x64.
-- The 2024 SFile turns `/` into `\` before it hashes a name; the 1.14d SFile hashes the name as given.
-  mopaq stores nested names with `/`, so the originals cannot open them by name and the rebuild can;
-  a Blizzard name stored with `\` opens under `/` in the originals only. Measured on Windows, see
-  ../test/README.md.
-- `SFileAuthenticateArchive` (1.14d) loads the weak-signature key from a `BLIZZARDKEY` resource the
-  tools do not carry, so it reports "unable to authenticate" where 2024 reports a bad or authentic
-  signature.

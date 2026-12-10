@@ -10,9 +10,37 @@
 //   - SFileCalcFileCrc is written here: the 1.14d one in Source/Storm/Source/SFile.cpp falls off its
 //     end without returning the CRC, and opens with share mode 1 where 2024 uses 3.
 //   - 1.14d reads v1 archives only, and only the codecs PKWARE, zlib, Huffman and ADPCM.
+//   - The names an archive is searched by go through HashName first (below).
 #include <windows.h>
+#include <string>
 #include "storm.h"
 #include "storm114/Storm114.h"
+
+namespace {
+
+// 2024 SFile.cpp:1367 hashes a name through NormalizationTable, which upper-cases a-z and turns '/'
+// into '\'. NormalizationTablePreserveSeparators, which keeps '/', is used only for search flag
+// 0x10000 (SearchHashTable, SFile.cpp:2255), and no tool passes it. The 1.14d SFILE_Hash upper-cases
+// and nothing else, so the separators are turned here before a name reaches it. Every other byte
+// passes as it is, as in both tables.
+class HashName {
+public:
+    explicit HashName(const char *name) : m_given(name) {
+        if (!name)
+            return;
+        m_name = name;
+        for (char &c : m_name)
+            if (c == '/')
+                c = '\\';
+    }
+    operator const char *() const { return m_given ? m_name.c_str() : nullptr; }
+
+private:
+    const char *m_given;
+    std::string m_name;
+};
+
+} // namespace
 
 extern "C" {
 
@@ -25,16 +53,16 @@ int STORMAPI SFileCloseArchive(HSARCHIVE handle) {
 }
 
 unsigned long STORMAPI SFileOpenFile(const char *filename, HSFILE *handle) {
-    return (unsigned long)storm114::FileOpenFile(filename, (void **)handle);
+    return (unsigned long)storm114::FileOpenFile(HashName(filename), (void **)handle);
 }
 
 int STORMAPI SFileOpenFileEx(HSARCHIVE archive, const char *filename, unsigned long searchscope, HSFILE *handle) {
-    return storm114::FileOpenFileEx(archive, filename, (uint32_t)searchscope, (void **)handle);
+    return storm114::FileOpenFileEx(archive, HashName(filename), (uint32_t)searchscope, (void **)handle);
 }
 
 int STORMAPI SFileOpenFileAsArchive(HSARCHIVE archive, const char *filename, int priority, unsigned long flags,
                                     HSARCHIVE *handle) {
-    return storm114::FileOpenFileAsArchive(archive, filename, (uint32_t)priority, (uint32_t)flags,
+    return storm114::FileOpenFileAsArchive(archive, HashName(filename), (uint32_t)priority, (uint32_t)flags,
                                            (void **)handle);
 }
 
@@ -63,7 +91,7 @@ unsigned long STORMAPI SFileSetFilePointer(HSFILE handle, long distancetomove, l
 
 int STORMAPI SFileLoadFileEx(HSARCHIVE archive, const char *filename, void **buffer, unsigned long *bytes,
                              unsigned long extrabytes, unsigned long searchscope, SOVERLAPPED *overlapped) {
-    return (int)storm114::FileLoadFileEx(archive, filename, buffer, (uint32_t *)bytes, (uint32_t)extrabytes,
+    return (int)storm114::FileLoadFileEx(archive, HashName(filename), buffer, (uint32_t *)bytes, (uint32_t)extrabytes,
                                          (uint32_t)searchscope, overlapped);
 }
 
