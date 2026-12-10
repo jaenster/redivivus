@@ -34,6 +34,11 @@ __declspec(noinline) inline uint32_t __fastcall UNIT_GetModuloFromSeed(D2SeedStr
 #ifndef D2_DEFINED_INLINE_0045c3e0
 #define D2_DEFINED_INLINE_0045c3e0
 __declspec(noinline) inline uint32_t __fastcall RANDOM_RandomNumberSelector(D2SeedStrc * pSeed, uint32_t nModulo) {
+#ifdef D2_SEED_SELECTOR_LIMITED_ROLL
+    // codegen-chosen: the forced-inline limited roll keeps a multiply in each arm, as the copy at
+    // 0045c3e0 has; only the TU that copy comes from selects it, so no other TU's symbol phase moves
+    return D2_SeedRollLimited(pSeed, (int)nModulo);
+#else
     uint32_t DVar1;
     if ((int)nModulo <= 0) {
       return 0;
@@ -45,6 +50,7 @@ __declspec(noinline) inline uint32_t __fastcall RANDOM_RandomNumberSelector(D2Se
 
     DVar1 = D2_SeedRoll(pSeed);
     return nModulo - 1 & DVar1;
+#endif
 }
 #endif // D2_DEFINED_INLINE_0045c3e0
 
