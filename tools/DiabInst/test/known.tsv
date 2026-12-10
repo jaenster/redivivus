@@ -1,0 +1,3 @@
+# Expected differences between two sides: <regex on the report key> TAB <class> TAB <cause>.
+# Classes: noise = differs between two runs of the same exe (README.md, noise floor); wine = only under wine;
+# orig-bug = an original defect that cannot come out the same; ours = a reconstruction defect.
