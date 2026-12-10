@@ -173,129 +173,68 @@ template<> ::SGAMEDATA * TSExportTableSync<SGAMEDATA, HSGAMEDATA__*, HSGAMEDATAL
 // QServer game-token hash-table resize/rehash. Grows the game-token bucket array (pGameTokenHashBuckets) to 2*(old mask+1) entries via TSExplicitListArray_EnsureCount, detaching all existing intrusive list nodes into a temporary pending list, re-initializing every new bucket as an empty self-linked intrusive list, updating nGameTokenHashMask, then re-inserting each pending node into its new bucket by (token & newMask). Operates on the QServer (game-gateway) token->game lookup map using the engine's TSIntrusiveList helpers; the heavy negated-pointer arithmetic is the intrusive-list back-link idiom. Internal hash-map maintenance; no network I/O.
 // [override: patch]
 // 1.14d mac: 001af368
-template<> __attribute__((noinline)) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray() {
-    TSHashTable<::SGAMEDATA, HASHKEY_NONE>* pThis = this;
-    // The values VC8 kept in nBucketIdx's one frame slot, one member each: a frame object reaches the slot.
-    union nBucketIdx_u {
-      uint32_t nBucketIdx2;
-      uint32_t* pBucketIdx;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(nBucketIdx_u) == 4, "nBucketIdx_u must stay one 4-byte frame slot");
-    TSLink<::SGAMEDATA>* pBackLink;
-    TSLink<::SGAMEDATA>* pPendingHead2;
-    TSLink<::SGAMEDATA>** pOldBucket2;
-    TSExplicitList<::SGAMEDATA, -572662307>* pNodeNext;
-    TSExplicitList<::SGAMEDATA, -572662307> pendingList;
-    nBucketIdx_u nBucketIdx;
-    int nOldBucketIdx;
-    intptr_t nBucketNextLink;
-    TSLink<::SGAMEDATA>* pNodeData;
-    pendingList.m_terminator.m_prevlink = &pendingList.m_terminator;
-    uint32_t nNewMask = pThis->nSlotMask + 1;
-    uint32_t nNewBucketCount = nNewMask * 2;
-    intptr_t nOldBucket = ~(uintptr_t)pendingList.m_terminator.m_prevlink;
-    pendingList.m_linkoffset = -0x22222223;
-    pendingList.m_terminator.m_next = nOldBucket;
-    TSHashTable<::SGAMEDATA, HASHKEY_NONE>* pQServerStateSaved = pThis;
-    pendingList.UnlinkAll();
-    pendingList.m_terminator.m_prevlink = &pendingList.m_terminator;
-    pendingList.m_linkoffset = (int)offsetof(SGameHashObject, m_linktoslot);
-    pendingList.m_terminator.m_next = nOldBucket;
-    nBucketIdx.nBucketIdx2 = 0;
-    if (nNewMask) {
-      nOldBucketIdx = 0;
-      pPendingHead2 = pendingList.m_terminator.m_prevlink;
-      do {
-        while (0 < (nBucketNextLink = pThis->tSlotListArray.m_data[nOldBucketIdx].m_terminator.m_next)) {
-          pBackLink = &((::SGAMEDATA*)nBucketNextLink)->m_linktoslot;
-          pNodeData = pBackLink->m_prevlink;
-          if (pNodeData) {
-            pOldBucket2 = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pBackLink, -1);
-            *pOldBucket2 = pNodeData;
-            pBackLink->m_prevlink->m_next = ((::SGAMEDATA*)nBucketNextLink)->m_linktoslot.m_next;
-            pBackLink->m_prevlink = 0;
-            ((::SGAMEDATA*)nBucketNextLink)->m_linktoslot.m_next = 0;
-            pPendingHead2 = pendingList.m_terminator.m_prevlink;
-          }
-
-          pBackLink->m_prevlink = pPendingHead2;
-          ((::SGAMEDATA*)nBucketNextLink)->m_linktoslot.m_next = pPendingHead2->m_next;
-          pPendingHead2->m_next = nBucketNextLink;
-          pPendingHead2 = pBackLink;
-          pendingList.m_terminator.m_prevlink = pBackLink;
-          pThis = pQServerStateSaved;
-        }
-
-        nOldBucketIdx++;
-        nBucketIdx.nBucketIdx2++;
-        pThis = pQServerStateSaved;
-      } while (nBucketIdx.nBucketIdx2 < nNewMask);
-    }
-
-    uint32_t pOldBucket = nNewBucketCount;
-    pThis->tSlotListArray.SetCount(nNewBucketCount);
-    if (pOldBucket) {
-      int nResetBucketOffset;
-      uint32_t nResetCount;
-      nResetBucketOffset = 0;
-      nResetCount = pOldBucket;
-      do {
-        pNodeNext = &pThis->tSlotListArray.m_data[nResetBucketOffset];
-        if (pNodeNext->m_linkoffset != (int)offsetof(SGameHashObject, m_linktoslot)) {
-          pNodeNext->UnlinkAll();
-          pPendingHead2 = &pNodeNext->m_terminator;
-          pPendingHead2->m_prevlink = pPendingHead2;
-          pNodeNext->m_linkoffset = (int)offsetof(SGameHashObject, m_linktoslot);
-          pNodeNext->m_terminator.m_next = ~(uintptr_t)pPendingHead2;
-        }
-
-        nResetBucketOffset++;
-        nResetCount--;
-      } while (nResetCount);
-
-      nBucketIdx.nBucketIdx2 = 0;
-      pOldBucket = nNewBucketCount;
-    }
-
-    pThis->nSlotMask = pOldBucket - 1;
-    while (0 < pendingList.m_terminator.m_next) {
-      intptr_t nSavedNode = pendingList.m_terminator.m_next; // steer-ok: generated form, kept as emitted (body pinned for x64 typing)
-      pNodeNext = pThis->tSlotListArray.m_data + (*(uint32_t*)pendingList.m_terminator.m_next & pThis->nSlotMask);
-      pBackLink = (TSLink<::SGAMEDATA>*)(pNodeNext->m_linkoffset + pendingList.m_terminator.m_next);
-      pPendingHead2 = pBackLink->m_prevlink;
-      if (pPendingHead2) {
-        pOldBucket2 = (TSLink<::SGAMEDATA>**)D2_StormNextLink(pBackLink, -1);
-        *pOldBucket2 = pPendingHead2;
-        pBackLink->m_prevlink->m_next = pBackLink->m_next;
-        pBackLink->m_prevlink = 0;
-        pBackLink->m_next = 0;
-      }
-
-      pPendingHead2 = pNodeNext->m_terminator.m_prevlink;
-      pBackLink->m_prevlink = pPendingHead2;
-      pBackLink->m_next = pPendingHead2->m_next;
-      pPendingHead2->m_next = nSavedNode;
-      pNodeNext->m_terminator.m_prevlink = pBackLink;
-    }
-
-    pendingList.UnlinkAll();
-    if (!pendingList.m_terminator.m_prevlink) {
-      return;
-    }
-    if (pendingList.m_terminator.m_next < 0) {
-      *(TSLink<::SGAMEDATA>**)~pendingList.m_terminator.m_next = pendingList.m_terminator.m_prevlink;
-    } else {
-      *(TSLink<::SGAMEDATA>**)(pendingList.m_terminator.m_next + (intptr_t)&pendingList + (4 - pendingList.m_terminator.m_prevlink->m_next)) = pendingList.m_terminator.m_prevlink;
-    }
-
-    pendingList.m_terminator.m_prevlink->m_next = pendingList.m_terminator.m_next;
-}
-
 // The link's next element, or 0 at the end; forced inline so MonitorFullness takes the link's address first.
 // codegen-chosen: forced-inline next-element read
 static D2_FORCEINLINE intptr_t SlotLinkNext(TSLink<::SGAMEDATA>* pLink) {
     const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
     return nNext;
+}
+
+typedef TSExplicitList<::SGAMEDATA, -572662307> SGameSlotList;
+
+// Links pNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
+// codegen-chosen: forced inline, GrowListArray expands it at both call sites
+static D2_FORCEINLINE void SlotListLinkToTail(SGameSlotList* pList, intptr_t nNode) {
+    TSLink<::SGAMEDATA>* pLink = (TSLink<::SGAMEDATA>*)(nNode + pList->m_linkoffset);
+    pLink->Unlink();
+    TSLink<::SGAMEDATA>* pPrevLink = pList->m_terminator.m_prevlink;
+    pLink->m_prevlink = pPrevLink;
+    pLink->m_next = pPrevLink->m_next;
+    pPrevLink->m_next = nNode;
+    pList->m_terminator.m_prevlink = pLink;
+}
+
+// The list's first node, or 0 when it is empty.
+static D2_FORCEINLINE intptr_t SlotListHead(SGameSlotList* pList) {
+    return SlotLinkNext(&pList->m_terminator);
+}
+
+// The list's storage without its destructor: the temporary list is torn down by hand, so no unwind state is kept.
+struct SGameSlotListStorage {
+    int m_linkoffset;
+    TSLink<::SGAMEDATA> m_terminator;
+};
+
+template<> __attribute__((noinline)) inline void TSHashTable<SGAMEDATA, HASHKEY_NONE>::GrowListArray() {
+    uint32_t nOldCount = this->nSlotMask + 1;
+    uint32_t nNewCount = 2 * nOldCount;
+    // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
+    SGameSlotListStorage tTempStorage;
+    SGameSlotList* pTempList = (SGameSlotList*)&tTempStorage;
+    pTempList->m_terminator.m_prevlink = &pTempList->m_terminator;
+    pTempList->m_linkoffset = -572662307;
+    pTempList->m_terminator.m_next = ~(uintptr_t)&pTempList->m_terminator;
+    pTempList->ChangeLinkOffset((int)offsetof(SGameHashObject, m_linktoslot));
+
+    for (uint32_t i = 0; i < nOldCount; i++) {
+      intptr_t nNode;
+      while ((nNode = SlotListHead(&this->tSlotListArray.m_data[i])) != 0) {
+        SlotListLinkToTail(pTempList, nNode);
+      }
+    }
+
+    this->tSlotListArray.SetCount(nNewCount);
+    for (uint32_t i = 0; i < nNewCount; i++) {
+      this->tSlotListArray.m_data[i].ChangeLinkOffset((int)offsetof(SGameHashObject, m_linktoslot));
+    }
+    this->nSlotMask = nNewCount - 1;
+
+    intptr_t nNode;
+    while ((nNode = SlotListHead(pTempList)) != 0) {
+      SlotListLinkToTail(&this->tSlotListArray.m_data[*(uint32_t*)nNode & this->nSlotMask], nNode);
+    }
+
+    pTempList->Destructor();
 }
 
 // 1.14d mac: 001af294
