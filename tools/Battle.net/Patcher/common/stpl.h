@@ -76,10 +76,10 @@ public:
 
     // 2003 BNUpdate: 0x403fa0.
     TSList() : m_linkoffset(0) { InitializeTerminator(); }
-    // Unlinks the nodes without freeing them, then the terminator. 2003 BNUpdate: 0x422f40.
+    // Unlinks the nodes without freeing them; the terminator's own destructor then unlinks it.
+    // 2003 BNUpdate: 0x422f40.
     ~TSList() {
         UnlinkAll();
-        m_terminator.Unlink();
     }
 
     void InitializeTerminator() {
