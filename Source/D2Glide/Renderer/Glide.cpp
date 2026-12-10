@@ -1304,83 +1304,74 @@ BOOL __fastcall RENDERER_GLIDE_DrawShadowTileSimple(D2TileLibraryEntryStrc * pTi
     return bDrawn;
 }
 
+#define GLIDE_VERTEX_IN_BOUNDS(v, r) ((v).fX >= (r).left && (v).fX < (r).right && (v).fY >= (r).top && (v).fY < (r).bottom)
+
 // Renders shadow tile with perspective projection in GLIDE renderer. Takes screen coordinates and alpha, applies perspective transform and blending.
 BOOL __fastcall RENDERER_GLIDE_DrawShadowTilePerspective(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, uint8_t nAlpha, int32_t nScreenPanels) {
-    int nSubtileRow;
-    int nSubtileCol;
-    D2GlideVertexStrc* pfVertexSlot;
-    int nCornerFixedX;
-    RECT nScreenXMax;
-    int nWorldYFixed2;
-    int nWorldYFixed;
-    int nAdjX;
-    float fBoundsLeft;
-    float fScreenXOffset;
-    BOOL bAnyDrawn = 0;
-    int nScreenXOffset = 0;
-    D2TileLibraryEntryStrc* pTileStrc = pTile;
-    RENDERER_GLIDE_CalculateScreenBounds(1, nScreenPanels, &nScreenXMax, &nScreenXOffset);
-    int nCornerFixedY = nPosY * 0x2000;
-    int nWorldXFixed = nPosX * 0x2000;
-    int nSubtileIdx = 0;
+    // codegen-chosen: the original's shape - the corners projected per subtile, a goto into the draw from the
+    // later corner tests, the row shift through a variable, and the row start re-read through volatile
     BOOL bDrawn = 0;
-    if (pTileStrc->nSubTiles > 0) {
-      short int* psSubtile;
-      fBoundsLeft = (float)nScreenXMax.left;
-      do {
-        psSubtile = &pTileStrc->pSubTiles[nSubtileIdx].nOffsetX;
-        nSubtileRow = psSubtile[1] + 0x60 >> 5;
-        nSubtileCol = (int)*psSubtile >> 5;
-        nCornerFixedX = (nSubtileCol + nSubtileRow * 2) * 0x10000 - 0x38000;
-        nSubtileRow = (nSubtileRow * 2 - nSubtileCol) * 0x10000 + 0x18000;
-        nWorldYFixed = nCornerFixedX + nWorldXFixed;
-        Glide::AdjustPerspectivePosition(nWorldYFixed, nCornerFixedY + nSubtileRow, 0, &nAdjX, &nScreenPanels);
-        gaGlidePerspectiveVertices[0].fX = (float)nAdjX;
-        gaGlidePerspectiveVertices[0].fY = (float)nScreenPanels;
-        Glide::AdjustPerspectivePosition(nWorldXFixed + 0x20000 + nCornerFixedX, nCornerFixedY + 0x20000 + nSubtileRow, 0, &nAdjX, &nScreenPanels);
-        gaGlidePerspectiveVertices[0xc].fX = (float)nAdjX;
-        gaGlidePerspectiveVertices[0xc].fY = (float)nScreenPanels;
-        Glide::AdjustPerspectivePosition(nWorldXFixed + 0x30000 + nCornerFixedX, nCornerFixedY + 0x10000 + nSubtileRow, 0, &nAdjX, &nScreenPanels);
-        gaGlidePerspectiveVertices[0xe].fX = (float)nAdjX;
-        gaGlidePerspectiveVertices[0xe].fY = (float)nScreenPanels;
-        Glide::AdjustPerspectivePosition(nWorldXFixed + 0x10000 + nCornerFixedX, nCornerFixedY - 0x10000 + nSubtileRow, 0, &nAdjX, &nScreenPanels);
-        gaGlidePerspectiveVertices[2].fX = (float)nAdjX;
-        gaGlidePerspectiveVertices[2].fY = (float)nScreenPanels;
-        if ((gaGlidePerspectiveVertices[0].fX >= fBoundsLeft && gaGlidePerspectiveVertices[0].fX < (float)nScreenXMax.right && gaGlidePerspectiveVertices[0].fY >= (float)nScreenXMax.top && gaGlidePerspectiveVertices[0].fY < (float)nScreenXMax.bottom)
-            || (gaGlidePerspectiveVertices[0xc].fX >= fBoundsLeft && gaGlidePerspectiveVertices[0xc].fX < (float)nScreenXMax.right && gaGlidePerspectiveVertices[0xc].fY >= (float)nScreenXMax.top && gaGlidePerspectiveVertices[0xc].fY < (float)nScreenXMax.bottom)
-            || (gaGlidePerspectiveVertices[0xe].fX >= fBoundsLeft && gaGlidePerspectiveVertices[0xe].fX < (float)nScreenXMax.right && gaGlidePerspectiveVertices[0xe].fY >= (float)nScreenXMax.top && gaGlidePerspectiveVertices[0xe].fY < (float)nScreenXMax.bottom)
-            || (gaGlidePerspectiveVertices[2].fX >= fBoundsLeft && gaGlidePerspectiveVertices[2].fX < (float)nScreenXMax.right && gaGlidePerspectiveVertices[2].fY >= (float)nScreenXMax.top && gaGlidePerspectiveVertices[2].fY < (float)nScreenXMax.bottom)) {
-          glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTileStrc->pSubTiles[nSubtileIdx]);
-          fScreenXOffset = (float)nScreenXOffset;
-          pfVertexSlot = gaGlidePerspectiveVertices;
-          bAnyDrawn = nCornerFixedY + nSubtileRow;
-          do {
-            nWorldYFixed2 = 3;
-            bDrawn = bAnyDrawn;
-            nSubtileRow = nWorldYFixed;
-            do {
-              Glide::AdjustPerspectivePosition(nSubtileRow, bDrawn, 0, &nAdjX, &nScreenPanels);
-              pfVertexSlot->fY = (float)nScreenPanels;
-              pfVertexSlot->fX = (float)nAdjX + fScreenXOffset;
-              RENDERER_GLIDE_ApplyShadowLighting(pfVertexSlot, nAlpha);
-              nSubtileRow += 0x8000;
-              pfVertexSlot++;
-              bDrawn += -0x8000;
-              nWorldYFixed2--;
-            } while (nWorldYFixed2);
+    int nScreenXOffset = 0;
+    int nOne = 1;
+    RECT tBounds;
+    RENDERER_GLIDE_CalculateScreenBounds(1, nScreenPanels, &tBounds, &nScreenXOffset);
+    nPosX <<= 13;
+    nPosY <<= 13;
+    for (int nSubtileIdx = 0; nSubtileIdx < pTile->nSubTiles; ++nSubtileIdx) {
+      const int nSubtileCol = pTile->pSubTiles[nSubtileIdx].nOffsetX >> 5;
+      const int nSubtileRow = (pTile->pSubTiles[nSubtileIdx].nOffsetY + 0x60) >> 5;
+      const int nCornerX = ((nSubtileCol + nSubtileRow * 2) << 16) - 0x38000;
+      const int nCornerY = (((nSubtileRow << nOne) - nSubtileCol) << 16) + 0x18000;
+      const int nStartY = nPosY + nCornerY;
+      const int nStartX = nPosX + nCornerX;
+      int nAdjX;
+      int nAdjY;
 
-            nWorldYFixed += 0x8000;
-            bAnyDrawn += 0x8000;
-          } while ((intptr_t)pfVertexSlot < (intptr_t)((char*)&gaGlidePerspectiveVertices + sizeof(gaGlidePerspectiveVertices)));
+      Glide::AdjustPerspectivePosition(nStartX, nStartY, 0, &nAdjX, &nAdjY);
+      gaGlidePerspectiveVertices[0].fX = (float)nAdjX;
+      gaGlidePerspectiveVertices[0].fY = (float)nAdjY;
+      Glide::AdjustPerspectivePosition(nPosX + nCornerX + 0x20000, nPosY + nCornerY + 0x20000, 0, &nAdjX, &nAdjY);
+      gaGlidePerspectiveVertices[0xc].fX = (float)nAdjX;
+      gaGlidePerspectiveVertices[0xc].fY = (float)nAdjY;
+      Glide::AdjustPerspectivePosition(nPosX + nCornerX + 0x30000, nPosY + nCornerY + 0x10000, 0, &nAdjX, &nAdjY);
+      gaGlidePerspectiveVertices[0xe].fX = (float)nAdjX;
+      gaGlidePerspectiveVertices[0xe].fY = (float)nAdjY;
+      Glide::AdjustPerspectivePosition(nPosX + nCornerX + 0x10000, nPosY + nCornerY - 0x10000, 0, &nAdjX, &nAdjY);
+      gaGlidePerspectiveVertices[2].fX = (float)nAdjX;
+      gaGlidePerspectiveVertices[2].fY = (float)nAdjY;
 
-          (*GLIDEDLL_grDrawVertexArray_12)(4, 10, gapGlideStripVertexPtrsA);
-          (*GLIDEDLL_grDrawVertexArray_12)(4, 10, gapGlideStripVertexPtrsB);
-          bAnyDrawn = 1;
-        }
+      if (GLIDE_VERTEX_IN_BOUNDS(gaGlidePerspectiveVertices[0], tBounds)) {
+draw_subtile:
+        glBlocks::GLBLOCKS_LoadWallSubtileTexture(&pTile->pSubTiles[nSubtileIdx]);
+        const float fScreenXOffset = (float)nScreenXOffset;
+        D2GlideVertexStrc* pVertex = gaGlidePerspectiveVertices;
+        int nRowY = nStartY;
+        int nRowX = nStartX;
+        do {
+          int nX = nRowX;
+          int nY = *(volatile int*)&nRowY;
+          for (int nColumn = 0; nColumn < 3; ++nColumn) {
+            Glide::AdjustPerspectivePosition(nX, nY, 0, &nAdjX, &nAdjY);
+            pVertex->fY = (float)nAdjY;
+            pVertex->fX = (float)nAdjX + fScreenXOffset;
+            RENDERER_GLIDE_ApplyShadowLighting(pVertex, nAlpha);
+            nX += 0x8000;
+            ++pVertex;
+            nY -= 0x8000;
+          }
 
-        nSubtileIdx++;
-        bDrawn = bAnyDrawn;
-      } while (nSubtileIdx < pTileStrc->nSubTiles);
+          nRowX += 0x8000;
+          nRowY += 0x8000;
+        } while ((intptr_t)pVertex < (intptr_t)((char*)&gaGlidePerspectiveVertices + sizeof(gaGlidePerspectiveVertices)));
+
+        (*GLIDEDLL_grDrawVertexArray_12)(4, 10, gapGlideStripVertexPtrsA);
+        (*GLIDEDLL_grDrawVertexArray_12)(4, 10, gapGlideStripVertexPtrsB);
+        bDrawn = 1;
+      } else if (GLIDE_VERTEX_IN_BOUNDS(gaGlidePerspectiveVertices[0xc], tBounds)
+          || GLIDE_VERTEX_IN_BOUNDS(gaGlidePerspectiveVertices[0xe], tBounds)
+          || GLIDE_VERTEX_IN_BOUNDS(gaGlidePerspectiveVertices[2], tBounds)) {
+        goto draw_subtile;
+      }
     }
 
     return bDrawn;
