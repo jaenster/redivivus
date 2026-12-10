@@ -287,6 +287,7 @@ Source/D2Client/UI/SkillDesc	D2Common::Skills::TXT_Skills_GetLineInline	10 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_ElemTypeToColorIndexInline	14 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_AddPoisonDamage	168 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_AddPoisonDamageAndClamp	184 insns
+Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_AddWeaponDamageRatio	50 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SKILLDESC_GetPassivePct	10 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SkillDescWideChar::SkillDescWideChar	7 insns
 Source/D2Client/UI/SkillDesc	D2Client::UI::SkillDesc::SkillDescWideChar::operator?_F	2 insns

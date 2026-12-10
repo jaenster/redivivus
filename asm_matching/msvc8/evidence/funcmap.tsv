@@ -11762,7 +11762,7 @@ start	end	name	tu	symbol	method	detail
 0060d430	0060d50f	D2CMP::SRC::SubTile::SUBTILE_CompressToRLE	Source/D2CMP/Src/SubTile	?SUBTILE_CompressToRLE@SubTile@SRC@D2CMP@@YIPADPADPAI@Z	sourcemap	sourcemap SubTile.cpp.map
 0060d510	0060d5a4	D2CMP::SRC::SubTile::SUBTILE_AllocAndCompress	Source/D2CMP/Src/SubTile	?SUBTILE_AllocAndCompress@SubTile@SRC@D2CMP@@YIXPAIH@Z	sourcemap	sourcemap SubTile.cpp.map
 0060d5b0	0060d6e2	D2CMP::SRC::SubTile::SUBTILE_ConvertToIndexed	Source/D2CMP/Src/SubTile	?SUBTILE_ConvertToIndexed@SubTile@SRC@D2CMP@@YIXPAUD2GroundSubTileStrc@@0IP6GEEEE@Z@Z	sourcemap	sourcemap SubTile.cpp.map
-0060d6f0	0060d7b8	D2CMP::SRC::SubTile::SUBTILE_ConvertRGBToIndexed	Source/D2CMP/Src/SubTile	?SUBTILE_ConvertRGBToIndexed@SubTile@SRC@D2CMP@@YGPADPADHIP6GEEEE@Z@Z	sourcemap	sourcemap SubTile.cpp.map
+0060d6f0	0060d7b8	D2CMP::SRC::SubTile::SUBTILE_ConvertRGBToIndexed	Source/D2CMP/Src/SubTile	?SUBTILE_ConvertRGBToIndexed@SubTile@SRC@D2CMP@@YGPADPADHUtagPALETTEENTRY@@P6GEEEE@Z@Z	sourcemap	sourcemap SubTile.cpp.map
 0060d7c0	0060d7dd	D2CMP::SRC::SubTile::Unreferenced_0060d7c0	Source/D2CMP/Src/SubTile	?Unreferenced_0060d7c0@SubTile@SRC@D2CMP@@YIHPAE@Z	sourcemap	sourcemap SubTile.cpp.map
 0060d7e0	0060d83a	D2CMP::SRC::SubTile::SUBTILE_CheckIfIsometricEmpty	Source/D2CMP/Src/SubTile	?SUBTILE_CheckIfIsometricEmpty@SubTile@SRC@D2CMP@@YAHPAE@Z	sourcemap	sourcemap SubTile.cpp.map
 0060d840	0060d9b8	D2CMP::SRC::SubTile::SUBTILE_CompressIsometricShape	Source/D2CMP/Src/SubTile	?SUBTILE_CompressIsometricShape@SubTile@SRC@D2CMP@@YGXPAUD2GroundSubTileStrc@@PAD@Z	sourcemap	sourcemap SubTile.cpp.map

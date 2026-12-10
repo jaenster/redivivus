@@ -3738,7 +3738,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00483e10	00483e36	D2Client::UI::Inv::INV_IsPlayerInventoryMode	Source/D2Client/UI/Inv	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	38	0
 00483e40	00483f7c	D2Client::UI::Inv::INV_DrawSocketedItems	Source/D2Client/UI/Inv	sourcemap	114	114	0	1.000	MATCH	2 refs unverified	316	0
 00483f80	00483fe3	D2Client::UI::Inv::INV_IsQuestItemConsumable	Source/D2Client/UI/Inv	sourcemap	35	35	0	1.000	MATCH		99	0
-00483ff0	004843d8	D2Client::UI::Inv::DRAW_UI_InventoryContent	Source/D2Client/UI/Inv	sourcemap	311	311	131	0.733	INSN_COUNT_MATCH	2 refs differ; 18 refs unverified; 6 table entries differ	743	191
+00483ff0	004843d8	D2Client::UI::Inv::DRAW_UI_InventoryContent	Source/D2Client/UI/Inv	sourcemap	311	311	0	1.000	MATCH	18 refs unverified	965	0
 004843e0	00484497	D2Client::UI::Inv::ITEM_CanTheseBeSocketed	Source/D2Client/UI/Inv	sourcemap	65	65	0	1.000	MATCH	1 refs unverified	183	0
 004844a0	00484595	D2Client::UI::Inv::INV_DrawBodySlotCursorHighlight	Source/D2Client/UI/Inv	sourcemap	85	85	0	1.000	MATCH	10 refs unverified	245	0
 004845a0	00484a70	D2Client::UI::Inv::InitInventory	Source/D2Client/UI/Inv	sourcemap	344	344	0	1.000	MATCH	58 refs unverified	1187	0
@@ -4082,7 +4082,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0049cec0	0049cf43	D2Client::UI::Waypoint::INPUT_WaypointTravel	Source/D2Client/UI/Waypoint	sourcemap	39	39	0	1.000	MATCH	3 refs unverified	131	0
 0049cf50	0049cf88	D2Client::UI::Waypoint::WAYPOINT_SendOpenPacket	Source/D2Client/UI/Waypoint	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	56	0
 0049cf90	0049d00c	D2Client::UI::Waypoint::WAYPOINT_Init	Source/D2Client/UI/Waypoint	sourcemap	39	39	0	1.000	MATCH	4 refs unverified	124	0
-0049d010	0049d159	D2Client::UI::Waypoint::INPUT_WaypointMouseUp	Source/D2Client/UI/Waypoint	sourcemap	90	90	53	0.833	INSN_COUNT_MATCH	2 refs differ; 16 refs unverified	287	41
+0049d010	0049d159	D2Client::UI::Waypoint::INPUT_WaypointMouseUp	Source/D2Client/UI/Waypoint	sourcemap	90	90	0	1.000	MATCH	17 refs unverified	329	0
 0049d160	0049d2d9	D2Client::UI::Waypoint::INPUT_WaypointMouseDown	Source/D2Client/UI/Waypoint	sourcemap	113	113	0	1.000	MATCH	13 refs unverified	377	0
 0049d2e0	0049d2ea	UnicodeChar::isASCII	Source/D2Client/UI/Text	sourcemap	4	4	0	1.000	MATCH		10	0
 0049d2f0	0049d2fb	D2Client::UI::Text::TEXT_SetHoverTextOfUnit	Source/D2Client/UI/Text	exact	4	4	0	1.000	MATCH		11	0
@@ -5714,7 +5714,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 004eaa30	004eaa98	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgDualWield	Source/D2Client/UI/SkillDesc	sourcemap	47	47	0	1.000	MATCH		104	0
 004eaaa0	004ead5e	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgComplex	Source/D2Client/UI/SkillDesc	sourcemap	250	250	0	0.984	MATCH	4 refs unverified	702	0
 004ead60	004eae64	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgElem2H	Source/D2Client/UI/SkillDesc	sourcemap	99	99	0	1.000	MATCH		260	0
-004eae70	004eaf86	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgElem2HAlt	Source/D2Client/UI/SkillDesc	sourcemap	108	108	16	0.852	INSN_MATCH		249	25
+004eae70	004eaf86	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgElem2HAlt	Source/D2Client/UI/SkillDesc	sourcemap	108	108	0	1.000	MATCH	1 refs unverified	278	0
 004eaf90	004eb237	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgRanged	Source/D2Client/UI/SkillDesc	sourcemap	248	248	0	0.984	MATCH	4 refs unverified	679	0
 004eb240	004eb28d	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgSimple	Source/D2Client/UI/SkillDesc	sourcemap	37	37	0	1.000	MATCH		77	0
 004eb290	004eb390	D2Client::UI::SkillDesc::SKILLDESC_DrawSkillDmgPoisonRange	Source/D2Client/UI/SkillDesc	sourcemap	97	97	0	1.000	MATCH		256	0
@@ -11762,7 +11762,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0060d430	0060d50f	D2CMP::SRC::SubTile::SUBTILE_CompressToRLE	Source/D2CMP/Src/SubTile	sourcemap	86	86	0	1.000	MATCH		223	0
 0060d510	0060d5a4	D2CMP::SRC::SubTile::SUBTILE_AllocAndCompress	Source/D2CMP/Src/SubTile	sourcemap	53	53	0	0.981	MATCH	1 refs unverified	148	0
 0060d5b0	0060d6e2	D2CMP::SRC::SubTile::SUBTILE_ConvertToIndexed	Source/D2CMP/Src/SubTile	sourcemap	108	108	0	0.991	MATCH	1 refs unverified	306	0
-0060d6f0	0060d7b8	D2CMP::SRC::SubTile::SUBTILE_ConvertRGBToIndexed	Source/D2CMP/Src/SubTile	sourcemap	76	76	132	0.934	INSN_COUNT_MATCH	13 refs differ	188	10
+0060d6f0	0060d7b8	D2CMP::SRC::SubTile::SUBTILE_ConvertRGBToIndexed	Source/D2CMP/Src/SubTile	sourcemap	76	76	0	0.987	MATCH	1 refs unverified	200	0
 0060d7c0	0060d7dd	D2CMP::SRC::SubTile::Unreferenced_0060d7c0	Source/D2CMP/Src/SubTile	sourcemap	11	11	0	1.000	MATCH		29	0
 0060d7e0	0060d83a	D2CMP::SRC::SubTile::SUBTILE_CheckIfIsometricEmpty	Source/D2CMP/Src/SubTile	sourcemap	39	39	0	1.000	MATCH		90	0
 0060d840	0060d9b8	D2CMP::SRC::SubTile::SUBTILE_CompressIsometricShape	Source/D2CMP/Src/SubTile	sourcemap	129	129	0	0.992	MATCH	2 refs unverified	376	0
