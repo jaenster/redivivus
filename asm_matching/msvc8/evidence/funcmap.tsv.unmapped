@@ -30,6 +30,7 @@ Source/D2CMP/Src/CelCmp	TSExportTableSimple<>::~TSExportTableSimple<>	1 insns
 Source/D2CMP/Src/CelCmp/CELLIST	D2_StormNextLink	12 insns
 Source/D2CMP/Src/CelCmp/TCELENTRY	D2_StormNextLink	12 insns
 Source/D2CMP/Src/CelCmp/stpl_CELLIST	D2_RoundUp	11 insns
+Source/D2CMP/Src/CelCmp/stpl_CELLIST	CelCmpSlotLinkNext	7 insns
 Source/D2CMP/Src/CelCmp/stpl_CELLIST	TSHashTableReuse<>::`scalar deleting dtor`	14 insns
 Source/D2CMP/Src/CelCmp/stpl_CELLIST	D2_StormNextLink	12 insns
 Source/D2CMP/Src/CelCmp/stpl_CELLIST	TSExportTableSimple<>::`scalar deleting dtor`	14 insns
@@ -47,6 +48,8 @@ Source/D2CMP/Src/SpriteCache	D2CMP::SRC::SpriteCache::SPRITECACHE_ShouldLoadConv
 Source/D2CMP/Src/Tilecmp	D2PaletteEntryStrc::operator?B	2 insns
 Source/D2CMP/Src/Tilecmp	D2CMP::SRC::Tilecmp::TILECMP_FixupMinimalPointers_HaltTail	12 insns
 Source/D2CMP/Src/Tilecmp	d2_load24	8 insns
+Source/D2CMP/Src/stpl_CELLIST	CelSlotLinkNext	7 insns
+Source/D2CMP/Src/stpl_CELLIST	CelSlotListHead	7 insns
 Source/D2CMP/Src/stpl_CELLIST	TSLink<>::Constructor	3 insns
 Source/D2CMP/Src/stpl_CELLIST	UCELLIST::TSGrowableArray<>::Constructor	7 insns
 Source/D2CMP/Src/stpl_CELLIST	UCELLIST::TSGrowableArray<>::~TSGrowableArray<>	1 insns
@@ -56,9 +59,10 @@ Source/D2CMP/Src/stpl_CELLIST	UCELLIST::TSExplicitList<>::SetLinkOffset	10 insns
 Source/D2CMP/Src/stpl_CELLIST	UCELLIST::TSLink<>::Constructor	3 insns
 Source/D2CMP/Src/stpl_CELLIST	D2_StormNextLink	12 insns
 Source/D2CMP/Src/stpl_CELLIST	TSLink<>::Unlink	20 insns
+Source/D2CMP/Src/stpl_CELLIST	TSExplicitList<>::~TSExplicitList<>	23 insns
 Source/D2CMP/Src/stpl_CELLIST	UCELLIST::TSLink<>::Unlink	20 insns
 Source/D2CMP/Src/stpl_CELLIST	TSLink<>::Unlink	20 insns
-Source/D2CMP/Src/stpl_CELLIST	TSExplicitList<>::~TSExplicitList<>	23 insns
+Source/D2CMP/Src/stpl_CELLIST	CelSlotListLinkToTail	28 insns
 Source/D2CMP/Src/stpl_CELLIST	UCELLIST::TSExplicitList<>::~TSExplicitList<>	23 insns
 Source/D2CMP/Src/stpl_TCELENTRY	TSList<>::SetLinkOffset	10 insns
 Source/D2CMP/Src/stpl_TCELENTRY	TSLink<>::Constructor	3 insns
@@ -496,13 +500,21 @@ Source/D2Common/Chat/Ignorelist	TSLink<>::Unlink	20 insns
 Source/D2Common/Chat/Ignorelist	TSExplicitList<>::~TSExplicitList<>	23 insns
 Source/D2Common/Chat/Ignorelist	TSLink<>::Unlink	20 insns
 Source/D2Common/Chat/Ignorelist	TSExplicitList<>::~TSExplicitList<>	23 insns
+Source/D2Common/Chat/Ignorelist	UMappingEntryNode::$IgnoreSlotListRawNext::operator?	8 insns
+Source/D2Common/Chat/Ignorelist	UStringEntryNode::$IgnoreSlotListRawNext::operator?	8 insns
+Source/D2Common/Chat/Ignorelist	UStringEntryNode::$IgnoreSlotListLinkToTail::operator?	28 insns
 Source/D2Common/Chat/Ignorelist	UStringEntryNode::$IGNORELIST_FirstEntry::operator?	7 insns
+Source/D2Common/Chat/Ignorelist	UMappingEntryNode::$IgnoreSlotListLinkToTail::operator?	28 insns
 Source/D2Common/Chat/Ignorelist	UMappingEntryNode::$IGNORELIST_FirstEntry::operator?	7 insns
 Source/D2Common/Chat/Ignorelist	TSLink<>::Constructor	3 insns
+Source/D2Common/Chat/Ignorelist	UMappingEntryNode::$IgnoreSlotLinkNext::operator?	7 insns
+Source/D2Common/Chat/Ignorelist	UStringEntryNode::$IgnoreSlotLinkNext::operator?	7 insns
 Source/D2Common/Chat/Ignorelist	UMappingEntryNode::TSGrowableArray<>::~TSGrowableArray<>	1 insns
 Source/D2Common/Chat/Ignorelist	UMappingEntryNode::TSGrowableArray<>::ConstructElement	10 insns
 Source/D2Common/Chat/Ignorelist	UStringEntryNode::TSGrowableArray<>::~TSGrowableArray<>	1 insns
 Source/D2Common/Chat/Ignorelist	UStringEntryNode::TSGrowableArray<>::ConstructElement	10 insns
+Source/D2Common/Chat/Ignorelist	UMappingEntryNode::$IgnoreSlotListHead::operator?	7 insns
+Source/D2Common/Chat/Ignorelist	UStringEntryNode::$IgnoreSlotListHead::operator?	7 insns
 Source/D2Common/Chat/Ignorelist	TSHashTable<>::`scalar deleting dtor`	14 insns
 Source/D2Common/Chat/Ignorelist	TSHashTable<>::`scalar deleting dtor`	14 insns
 Source/D2Common/Collision	D2Common::Units::GetXPosFromDynamicPathUnitInline	18 insns
@@ -1777,11 +1789,25 @@ Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Get	9 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Assign	13 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_AssignView	13 insns
 Source/Storm/Source/SBig	BigStack::~BigStack	6 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigUcCalcChunkSizeInline	21 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigUcRoundUp	11 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigUcReserveOneExpanded	38 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigUcReserveOne	24 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigCount	3 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigDigit	8 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigUcNewCalled	30 insns
 Source/Storm/Source/SBig	_allmul	20 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::DigitBuffer_ChunkFor	21 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::DigitBuffer_RoundUp	11 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::DigitBuffer_Append	61 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::DigitBuffer_New	30 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigIsUsedCopied	10 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigGetCopied	10 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigUiChunkSizeInline	22 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigAtExpanded	64 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigGetInRange	9 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigMakeDistinct	14 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigSetCountExpanded	46 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_Reserve	25 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_GrowToFit	43 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_At	13 insns
@@ -1789,6 +1815,10 @@ Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_SetLength	27 insns
 Source/Storm/Source/SBig	Storm::Source::SBig::BigBuffer_SetCount	34 insns
 Source/Storm/Source/SBig	BigStack::`scalar deleting dtor`	18 insns
 Source/Storm/Source/SBig	BigData::`scalar deleting dtor`	14 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigSetLengthBoth	27 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigRef	8 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigSetStart	6 insns
+Source/Storm/Source/SBig	Storm::Source::SBig::SBigSetCountChunked	34 insns
 Source/Storm/Source/SCMD	TSLink_Construct	3 insns
 Source/Storm/Source/SCMD	STORMLIST_GetHead	7 insns
 Source/Storm/Source/SCMD	D2_StormNextLink	12 insns
