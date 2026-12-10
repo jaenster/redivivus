@@ -928,124 +928,76 @@ template<> __attribute__((noinline)) inline void TSGrowableArray<TSExplicitList<
     this->m_count = nCount;
 }
 
+// A slot list's storage without its destructor: GrowListArray tears its temporary list down by hand, so no unwind state is kept.
+template<class T>
+struct IgnoreSlotListStorage {
+    int m_linkoffset;
+    TSLink<T> m_terminator;
+};
+
+// The link's next element, or 0 at the end.
+template<class T>
+static D2_FORCEINLINE intptr_t IgnoreSlotLinkNext(TSLink<T>* pLink) {
+    const intptr_t nNext = pLink->m_next <= 0 ? 0 : pLink->m_next;
+    return nNext;
+}
+
+// The list's first node, or 0 when it is empty.
+template<class T>
+static D2_FORCEINLINE intptr_t IgnoreSlotListHead(TSExplicitList<T, -572662307>* pList) {
+    return IgnoreSlotLinkNext(&pList->m_terminator);
+}
+
+// Links nNode at the tail of pList: takes it out of whatever list holds it, then puts it before the terminator.
+// codegen-chosen: forced inline, GrowListArray expands it at both call sites
+template<class T>
+static D2_FORCEINLINE void IgnoreSlotListLinkToTail(TSExplicitList<T, -572662307>* pList, intptr_t nNode) {
+    TSLink<T>* pLink = (TSLink<T>*)(nNode + pList->m_linkoffset);
+    pLink->Unlink();
+    TSLink<T>* pPrevLink = pList->m_terminator.m_prevlink;
+    pLink->m_prevlink = pPrevLink;
+    pLink->m_next = pPrevLink->m_next;
+    pPrevLink->m_next = nNode;
+    pList->m_terminator.m_prevlink = pLink;
+}
+
 // [override: patch]
 template<> __attribute__((noinline)) inline void TSHashTable<StringEntryNode, HASHKEY_STRI>::GrowListArray() {
-    TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* pThis = this;
-    // The values VC8 kept in nIterCount's one frame slot, one member each: a frame object reaches the slot.
-    union nIterCount_u {
-      uint32_t nIterCount2;
-      uint32_t nIterLeft;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(nIterCount_u) == 4, "nIterCount_u must stay one 4-byte frame slot");
-    TSLink<::StringEntryNode>* pBucket;
-    TSLink<::StringEntryNode>* ppTempHead;
-    TSExplicitList<::StringEntryNode, -572662307>* pPrevPtr;
-    TSLink<::StringEntryNode>** pBackPtr;
-    int nBucketOffset;
-    TSExplicitList<::StringEntryNode, -572662307> tempList;
-    nIterCount_u nIterCount;
-    int nBucketByteOff;
-    intptr_t nBucketNextLink;
-    TSLink<::StringEntryNode>* pPrevLink;
-    tempList.m_terminator.m_prevlink = &tempList.m_terminator;
-    uint32_t nOldBucketCount = pThis->nSlotMask + 1;
-    uint32_t dwNewBucketCount = nOldBucketCount * 2;
-    intptr_t nCurEntry = ~(uintptr_t)tempList.m_terminator.m_prevlink;
-    tempList.m_linkoffset = -0x22222223;
-    tempList.m_terminator.m_next = nCurEntry;
-    TSHashTable<::StringEntryNode, ::HASHKEY_STRI>* nHashTableBase = pThis;
-    tempList.UnlinkAll();
-    tempList.m_terminator.m_prevlink = &tempList.m_terminator;
-    tempList.m_linkoffset = offsetof(::StringEntryNode, m_linktoslot);
-    tempList.m_terminator.m_next = nCurEntry;
-    nIterCount.nIterCount2 = 0;
-    if (nOldBucketCount) {
-      TSLink<::StringEntryNode>** pBackLink1;
-      nBucketByteOff = 0;
-      ppTempHead = tempList.m_terminator.m_prevlink;
-      do {
-        while (0 < (nBucketNextLink = pThis->tSlotListArray.m_data[nBucketByteOff].m_terminator.m_next)) {
-          pBucket = (TSLink<::StringEntryNode>*)(nBucketNextLink + offsetof(::StringEntryNode, m_linktoslot));
-          pPrevLink = pBucket->m_prevlink;
-          if (pPrevLink) {
-            pBackLink1 = (TSLink<::StringEntryNode>**)D2_StormNextLink(pBucket, -1);
-            *pBackLink1 = pPrevLink;
-            pBucket->m_prevlink->m_next = *(intptr_t*)(nBucketNextLink + offsetof(::StringEntryNode, m_linktoslot.m_next));
-            pBucket->m_prevlink = 0;
-            *(intptr_t*)(nBucketNextLink + offsetof(::StringEntryNode, m_linktoslot.m_next)) = 0;
-            ppTempHead = tempList.m_terminator.m_prevlink;
-          }
+    uint32_t nOldCount = this->nSlotMask + 1;
+    uint32_t nNewCount = 2 * nOldCount;
+    // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
+    IgnoreSlotListStorage<::StringEntryNode> tTempStorage;
+    TSExplicitList<::StringEntryNode, -572662307>* pTempList = (TSExplicitList<::StringEntryNode, -572662307>*)&tTempStorage;
+    pTempList->m_terminator.m_prevlink = &pTempList->m_terminator;
+    pTempList->m_linkoffset = -572662307;
+    pTempList->m_terminator.m_next = ~(uintptr_t)&pTempList->m_terminator;
+    pTempList->ChangeLinkOffset((int)offsetof(::StringEntryNode, m_linktoslot));
 
-          pBucket->m_prevlink = ppTempHead;
-          *(intptr_t*)(nBucketNextLink + offsetof(::StringEntryNode, m_linktoslot.m_next)) = ppTempHead->m_next;
-          ppTempHead->m_next = nBucketNextLink;
-          ppTempHead = pBucket;
-          tempList.m_terminator.m_prevlink = pBucket;
-          pThis = nHashTableBase;
+    for (uint32_t i = 0; i < nOldCount; i++) {
+      intptr_t nNode;
+      // codegen-chosen: the slot's address taken into a local before its head is read
+      for (;;) {
+        TSExplicitList<::StringEntryNode, -572662307>* pSlot = &this->tSlotListArray.m_data[i];
+        nNode = IgnoreSlotListHead(pSlot);
+        if (!nNode) {
+          break;
         }
-
-        nBucketByteOff++;
-        nIterCount.nIterCount2++;
-        pThis = nHashTableBase;
-      } while (nIterCount.nIterCount2 < nOldBucketCount);
-    }
-
-    uint32_t dwCurEntry = dwNewBucketCount;
-    pThis->tSlotListArray.SetCount(dwNewBucketCount);
-    if (dwCurEntry) {
-      nBucketOffset = 0;
-      nIterCount.nIterLeft = dwCurEntry;
-      do {
-        pPrevPtr = &pThis->tSlotListArray.m_data[nBucketOffset];
-        if (pPrevPtr->m_linkoffset != (int)offsetof(::StringEntryNode, m_linktoslot)) {
-          pPrevPtr->UnlinkAll();
-          ppTempHead = &pPrevPtr->m_terminator;
-          ppTempHead->m_prevlink = ppTempHead;
-          pPrevPtr->m_linkoffset = offsetof(::StringEntryNode, m_linktoslot);
-          pPrevPtr->m_terminator.m_next = ~(uintptr_t)ppTempHead;
-        }
-
-        nBucketOffset++;
-        nIterCount.nIterLeft -= 1;
-      } while (nIterCount.nIterLeft);
-
-      nIterCount.nIterCount2 = 0;
-      dwCurEntry = dwNewBucketCount;
-    }
-
-    pThis->nSlotMask = dwCurEntry - 1;
-    while (0 < tempList.m_terminator.m_next) {
-      intptr_t nSavedNode = tempList.m_terminator.m_next;
-      pPrevPtr = pThis->tSlotListArray.m_data + (*(uint32_t*)tempList.m_terminator.m_next & pThis->nSlotMask);
-      pBucket = (TSLink<::StringEntryNode>*)(pPrevPtr->m_linkoffset + tempList.m_terminator.m_next);
-      ppTempHead = pBucket->m_prevlink;
-      if (ppTempHead) {
-        intptr_t nUnlinkedNext = pBucket->m_next;
-        pBackPtr = (TSLink<::StringEntryNode>**)D2_StormNextLink(pBucket, -1);
-        *pBackPtr = ppTempHead;
-        pBucket->m_prevlink->m_next = pBucket->m_next;
-        pBucket->m_prevlink = 0;
-        pBucket->m_next = 0;
+        IgnoreSlotListLinkToTail(pTempList, nNode);
       }
-
-      ppTempHead = pPrevPtr->m_terminator.m_prevlink;
-      pBucket->m_prevlink = ppTempHead;
-      pBucket->m_next = ppTempHead->m_next;
-      ppTempHead->m_next = nSavedNode;
-      pPrevPtr->m_terminator.m_prevlink = pBucket;
     }
 
-    tempList.UnlinkAll();
-    if (!tempList.m_terminator.m_prevlink) {
-      return;
+    this->tSlotListArray.SetCount(nNewCount);
+    for (uint32_t i = 0; i < nNewCount; i++) {
+      this->tSlotListArray.m_data[i].ChangeLinkOffset((int)offsetof(::StringEntryNode, m_linktoslot));
     }
-    if (tempList.m_terminator.m_next < 0) {
-      *(TSLink<::StringEntryNode>**)~tempList.m_terminator.m_next = tempList.m_terminator.m_prevlink;
-    } else {
-      *(TSLink<::StringEntryNode>**)(tempList.m_terminator.m_next + (intptr_t)&tempList + ((intptr_t)offsetof(StringEntrySlotList, m_terminator) - tempList.m_terminator.m_prevlink->m_next)) = tempList.m_terminator.m_prevlink;
+    this->nSlotMask = nNewCount - 1;
+
+    intptr_t nNode;
+    while ((nNode = IgnoreSlotListHead(pTempList)) != 0) {
+      IgnoreSlotListLinkToTail(&this->tSlotListArray.m_data[*(uint32_t*)nNode & this->nSlotMask], nNode);
     }
 
-    tempList.m_terminator.m_prevlink->m_next = tempList.m_terminator.m_next;
+    pTempList->Destructor();
 }
 
 
@@ -1265,122 +1217,41 @@ template<> __attribute__((noinline)) inline int32_t TSHashTable<StringEntryNode,
 
 // [override: patch]
 template<> __attribute__((noinline)) inline void TSHashTable<MappingEntryNode, HASHKEY_STRI>::GrowListArray() {
-    TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* pThis = this;
-    // The values VC8 kept in nIterCount's one frame slot, one member each: a frame object reaches the slot.
-    union nIterCount_u {
-      uint32_t nIterCount2;
-      uint32_t pIterCount;
-    };
-    static_assert(sizeof(void*) != 4 || sizeof(nIterCount_u) == 4, "nIterCount_u must stay one 4-byte frame slot");
-    TSLink<::MappingEntryNode>* pBucket;
-    TSLink<::MappingEntryNode>* ppTempListHead;
-    TSExplicitList<::MappingEntryNode, -572662307>* pPrevPtr;
-    TSLink<::MappingEntryNode>** pBackPtr;
-    int nBucketOffset;
-    TSExplicitList<::MappingEntryNode, -572662307> tempList;
-    nIterCount_u nIterCount;
-    int nBucketByteOff;
-    intptr_t nBucketNextLink;
-    TSLink<::MappingEntryNode>* pPrevLink;
-    tempList.m_terminator.m_prevlink = &tempList.m_terminator;
-    uint32_t nOldBucketCount = pThis->nSlotMask + 1;
-    uint32_t nNewBucketCount = nOldBucketCount * 2;
-    intptr_t nCurEntry = ~(uintptr_t)tempList.m_terminator.m_prevlink;
-    tempList.m_linkoffset = -0x22222223;
-    tempList.m_terminator.m_next = nCurEntry;
-    TSHashTable<::MappingEntryNode, ::HASHKEY_STRI>* nHashTableBase = pThis;
-    tempList.UnlinkAll();
-    tempList.m_terminator.m_prevlink = &tempList.m_terminator;
-    tempList.m_linkoffset = offsetof(::MappingEntryNode, m_linktoslot);
-    tempList.m_terminator.m_next = nCurEntry;
-    nIterCount.nIterCount2 = 0;
-    if (nOldBucketCount) {
-      TSLink<::MappingEntryNode>** pBackLink1;
-      nBucketByteOff = 0;
-      ppTempListHead = tempList.m_terminator.m_prevlink;
-      do {
-        while (0 < (nBucketNextLink = pThis->tSlotListArray.m_data[nBucketByteOff].m_terminator.m_next)) {
-          pBucket = (TSLink<::MappingEntryNode>*)(nBucketNextLink + offsetof(::MappingEntryNode, m_linktoslot));
-          pPrevLink = pBucket->m_prevlink;
-          if (pPrevLink) {
-            pBackLink1 = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pBucket, -1);
-            *pBackLink1 = pPrevLink;
-            pBucket->m_prevlink->m_next = *(intptr_t*)(nBucketNextLink + offsetof(::MappingEntryNode, m_linktoslot.m_next));
-            pBucket->m_prevlink = 0;
-            *(intptr_t*)(nBucketNextLink + offsetof(::MappingEntryNode, m_linktoslot.m_next)) = 0;
-            ppTempListHead = tempList.m_terminator.m_prevlink;
-          }
+    uint32_t nOldCount = this->nSlotMask + 1;
+    uint32_t nNewCount = 2 * nOldCount;
+    // codegen-chosen: the temporary list built in raw storage and destroyed explicitly
+    IgnoreSlotListStorage<::MappingEntryNode> tTempStorage;
+    TSExplicitList<::MappingEntryNode, -572662307>* pTempList = (TSExplicitList<::MappingEntryNode, -572662307>*)&tTempStorage;
+    pTempList->m_terminator.m_prevlink = &pTempList->m_terminator;
+    pTempList->m_linkoffset = -572662307;
+    pTempList->m_terminator.m_next = ~(uintptr_t)&pTempList->m_terminator;
+    pTempList->ChangeLinkOffset((int)offsetof(::MappingEntryNode, m_linktoslot));
 
-          pBucket->m_prevlink = ppTempListHead;
-          *(intptr_t*)(nBucketNextLink + offsetof(::MappingEntryNode, m_linktoslot.m_next)) = ppTempListHead->m_next;
-          ppTempListHead->m_next = nBucketNextLink;
-          ppTempListHead = pBucket;
-          tempList.m_terminator.m_prevlink = pBucket;
-          pThis = nHashTableBase;
+    for (uint32_t i = 0; i < nOldCount; i++) {
+      intptr_t nNode;
+      // codegen-chosen: the slot's address taken into a local before its head is read
+      for (;;) {
+        TSExplicitList<::MappingEntryNode, -572662307>* pSlot = &this->tSlotListArray.m_data[i];
+        nNode = IgnoreSlotListHead(pSlot);
+        if (!nNode) {
+          break;
         }
-
-        nBucketByteOff++;
-        nIterCount.nIterCount2++;
-        pThis = nHashTableBase;
-      } while (nIterCount.nIterCount2 < nOldBucketCount);
-    }
-
-    uint32_t pCurEntry = nNewBucketCount;
-    pThis->tSlotListArray.SetCount(nNewBucketCount);
-    if (pCurEntry) {
-      nBucketOffset = 0;
-      nIterCount.pIterCount = pCurEntry;
-      do {
-        pPrevPtr = &pThis->tSlotListArray.m_data[nBucketOffset];
-        if (pPrevPtr->m_linkoffset != (int)offsetof(::MappingEntryNode, m_linktoslot)) {
-          pPrevPtr->UnlinkAll();
-          ppTempListHead = &pPrevPtr->m_terminator;
-          ppTempListHead->m_prevlink = ppTempListHead;
-          pPrevPtr->m_linkoffset = offsetof(::MappingEntryNode, m_linktoslot);
-          pPrevPtr->m_terminator.m_next = ~(uintptr_t)ppTempListHead;
-        }
-
-        nBucketOffset++;
-        nIterCount.pIterCount = nIterCount.pIterCount - 1;
-      } while (nIterCount.pIterCount);
-
-      nIterCount.nIterCount2 = 0;
-      pCurEntry = nNewBucketCount;
-    }
-
-    pThis->nSlotMask = pCurEntry - 1;
-    while (0 < tempList.m_terminator.m_next) {
-      intptr_t nSavedNode = tempList.m_terminator.m_next;
-      pPrevPtr = pThis->tSlotListArray.m_data + (*(uint32_t*)tempList.m_terminator.m_next & pThis->nSlotMask);
-      pBucket = (TSLink<::MappingEntryNode>*)(pPrevPtr->m_linkoffset + tempList.m_terminator.m_next);
-      ppTempListHead = pBucket->m_prevlink;
-      if (ppTempListHead) {
-        intptr_t nUnlinkedNext = pBucket->m_next;
-        pBackPtr = (TSLink<::MappingEntryNode>**)D2_StormNextLink(pBucket, -1);
-        *pBackPtr = ppTempListHead;
-        pBucket->m_prevlink->m_next = pBucket->m_next;
-        pBucket->m_prevlink = 0;
-        pBucket->m_next = 0;
+        IgnoreSlotListLinkToTail(pTempList, nNode);
       }
-
-      ppTempListHead = pPrevPtr->m_terminator.m_prevlink;
-      pBucket->m_prevlink = ppTempListHead;
-      pBucket->m_next = ppTempListHead->m_next;
-      ppTempListHead->m_next = nSavedNode;
-      pPrevPtr->m_terminator.m_prevlink = pBucket;
     }
 
-    tempList.UnlinkAll();
-    if (!tempList.m_terminator.m_prevlink) {
-      return;
+    this->tSlotListArray.SetCount(nNewCount);
+    for (uint32_t i = 0; i < nNewCount; i++) {
+      this->tSlotListArray.m_data[i].ChangeLinkOffset((int)offsetof(::MappingEntryNode, m_linktoslot));
     }
-    if (tempList.m_terminator.m_next < 0) {
-      *(TSLink<::MappingEntryNode>**)~tempList.m_terminator.m_next = tempList.m_terminator.m_prevlink;
-    } else {
-      *(TSLink<::MappingEntryNode>**)(tempList.m_terminator.m_next + (intptr_t)&tempList + ((intptr_t)offsetof(MappingEntrySlotList, m_terminator) - tempList.m_terminator.m_prevlink->m_next)) = tempList.m_terminator.m_prevlink;
+    this->nSlotMask = nNewCount - 1;
+
+    intptr_t nNode;
+    while ((nNode = IgnoreSlotListHead(pTempList)) != 0) {
+      IgnoreSlotListLinkToTail(&this->tSlotListArray.m_data[*(uint32_t*)nNode & this->nSlotMask], nNode);
     }
 
-    tempList.m_terminator.m_prevlink->m_next = tempList.m_terminator.m_next;
+    pTempList->Destructor();
 }
 
 
