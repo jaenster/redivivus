@@ -24,6 +24,7 @@
 
 static_assert(sizeof(void*) != 4 || sizeof(DDCAPS_DX7) == 0x17c, "DDCAPS_DX7: dwSize and the clear after it must be the 0x17c bytes 1.14d uses");
 static_assert(sizeof(void*) != 4 || sizeof(DDSURFACEDESC2) == 0x7c, "DDSURFACEDESC2: dwSize and the clear after it must be the 0x7c bytes 1.14d uses");
+static_assert(sizeof(void*) != 8 || (sizeof(DDSURFACEDESC2) == 0x88 && offsetof(DDSURFACEDESC2, ddpfPixelFormat) == 0x50), "DDSURFACEDESC2: the 64-bit ddraw.h layout");
 static_assert(sizeof(D2D3DDeviceSlotStrc) == 0x3c0 && offsetof(D2D3DDeviceSlotStrc, dwAgpMemTotal) == 0x134, "D2D3DDeviceSlotStrc: the 0x3c0-byte slot whose first 0x134 bytes 1.14d clears");
 
 #ifndef min
@@ -1105,7 +1106,7 @@ Fallback:
     DIRECTD3D_LogError(szText, dwHResult);
 }
 
-HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D2D3DDeviceSlotStrc * pModeList) {
+HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(DDSURFACEDESC2 * pDisplayModeDesc, D2D3DDeviceSlotStrc * pModeList) {
     // Static local variables (originally global data)
     static uint32_t gnD3DEnumDisplayModeCacheWidth = 0x280; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheWidth, "D2Direct3D::Renderer::RENDERER_D3D_EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheWidth");
     static uint32_t gnD3DEnumDisplayModeCacheHeight = 0x320; D2_STATIC_GUARD(gnD3DEnumDisplayModeCacheHeight, "D2Direct3D::Renderer::RENDERER_D3D_EnumDisplayModeCallback::gnD3DEnumDisplayModeCacheHeight");
@@ -1120,7 +1121,7 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
     uint32_t dwModeFlags = 0;
     HRESULT hResult;
     if (pModeList) {
-      if (!pDisplayModeDesc || pDisplayModeDesc[0] != 0x7c) {
+      if (!pDisplayModeDesc || pDisplayModeDesc->dwSize != sizeof(DDSURFACEDESC2)) {
         return 0;
       }
       if (pModeList->nModeCount >= 0x20) {
@@ -1138,15 +1139,15 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
         return 0;
       }
 
-      if (pDisplayModeDesc[0x15] == 0x20 && pDisplayModeDesc[3] == 0x280 && pDisplayModeDesc[2] == 0x1e0) {
+      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == 0x280 && pDisplayModeDesc->dwHeight == 0x1e0) {
         dwModeFlags = Fog::BitBuffer::gadwBitMasks[2];
-      } else if (pDisplayModeDesc[0x15] == 0x18 && pDisplayModeDesc[3] == 0x280 && pDisplayModeDesc[2] == 0x1e0) {
+      } else if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x18 && pDisplayModeDesc->dwWidth == 0x280 && pDisplayModeDesc->dwHeight == 0x1e0) {
         dwModeFlags = Fog::BitBuffer::gadwBitMasks[3];
       }
-      if (pDisplayModeDesc[0x15] == 0x20 && pDisplayModeDesc[3] == gnD3DEnumDisplayModeCacheWidth && pDisplayModeDesc[2] == gnD3DEnumDisplayModeCacheFormat) {
+      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gnD3DEnumDisplayModeCacheWidth && pDisplayModeDesc->dwHeight == gnD3DEnumDisplayModeCacheFormat) {
         dwModeFlags |= Fog::BitBuffer::gadwBitMasks[1];
       }
-      if (pDisplayModeDesc[0x15] == 0x20 && pDisplayModeDesc[3] == gnD3DEnumDisplayModeCacheHeight && pDisplayModeDesc[2] == gnD3DEnumDisplayModeCacheRefreshRate) {
+      if (pDisplayModeDesc->ddpfPixelFormat[3] == 0x20 && pDisplayModeDesc->dwWidth == gnD3DEnumDisplayModeCacheHeight && pDisplayModeDesc->dwHeight == gnD3DEnumDisplayModeCacheRefreshRate) {
         dwModeFlags |= Fog::BitBuffer::gadwBitMasks[0];
       }
       if (dwModeFlags) {
@@ -1156,7 +1157,7 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
           DIRECTD3D_LogError("SetCooperativeLevel (mode enumeration) failed!", hResult);
           goto cleanup;
         }
-        hResult = g_pDirectDraw7->SetDisplayMode(pDisplayModeDesc[3], pDisplayModeDesc[2], pDisplayModeDesc[0x15], pDisplayModeDesc[6], 0);
+        hResult = g_pDirectDraw7->SetDisplayMode(pDisplayModeDesc->dwWidth, pDisplayModeDesc->dwHeight, pDisplayModeDesc->ddpfPixelFormat[3], pDisplayModeDesc->dwMipMapCount, 0);
         if (hResult) {
           DIRECTD3D_LogError("SetDisplayMode (mode enumeration) failed!", hResult);
           goto cleanup;
@@ -1199,10 +1200,10 @@ HRESULT __stdcall RENDERER_D3D_EnumDisplayModeCallback(int * pDisplayModeDesc, D
         {
           D2D3DDisplayModeStrc* pMode = &pModeList->aModes[pModeList->nModeCount];
           pMode->dwModeFlags = dwModeFlags;
-          pMode->dwWidth = pDisplayModeDesc[3];
-          pMode->dwHeight = pDisplayModeDesc[2];
-          pMode->dwBitsPerPixel = pDisplayModeDesc[0x15];
-          pMode->dwRefreshRate = pDisplayModeDesc[6];
+          pMode->dwWidth = pDisplayModeDesc->dwWidth;
+          pMode->dwHeight = pDisplayModeDesc->dwHeight;
+          pMode->dwBitsPerPixel = pDisplayModeDesc->ddpfPixelFormat[3];
+          pMode->dwRefreshRate = pDisplayModeDesc->dwMipMapCount;
           pModeList->nModeCount++;
         }
 

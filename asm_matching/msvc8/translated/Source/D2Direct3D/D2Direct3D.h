@@ -206,7 +206,7 @@ struct DDSCAPS {
 #endif // D2_DEFINED_DDSCAPS
 #ifndef D2_DEFINED_DDSURFACEDESC2
 #define D2_DEFINED_DDSURFACEDESC2
-D2_PACKED_BEGIN __pragma(pack(push, 1)) struct DDSURFACEDESC2 {
+struct DDSURFACEDESC2 {
     /* 0x00 */ DWORD dwSize;
     /* 0x04 */ DWORD dwFlags;
     /* 0x08 */ DWORD dwHeight;
@@ -225,7 +225,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct DDSURFACEDESC2 {
     /* 0x68 */ DWORD dwCaps; // First DWORD of the embedded DDSCAPS2 at offset 104; RENDERER_D3D_InitializeDevice writes 0x6218 here with DDSD_CAPS set
     /* 0x6C */ DWORD ddsCapsRest[3]; // Remaining three DWORDs of the embedded DDSCAPS2 that starts at 104
     /* 0x78 */ DWORD dwTextureStage;
-}; __pragma(pack(pop)) D2_PACKED_END
+};
 #endif // D2_DEFINED_DDSURFACEDESC2
 #ifndef D2_DEFINED_Direct3D7Vtable
 #define D2_DEFINED_Direct3D7Vtable
