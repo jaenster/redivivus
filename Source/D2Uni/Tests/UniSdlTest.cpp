@@ -32,7 +32,7 @@
 
 namespace D2CMP::SRC::SpriteCache {
 // The real one's path for a sprite whose DC6 is already loaded.
-int __stdcall SPRITECACHE_GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int32_t bLoadAsCel) {
+int __stdcall GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int32_t bLoadAsCel) {
     (void)bCheckOnly;
     (void)bLoadAsCel;
     if (!pGfxData || !pGfxData->pDC6) {
@@ -41,7 +41,7 @@ int __stdcall SPRITECACHE_GetOrLoadSprite(D2GfxDataStrc * pGfxData, int32_t bChe
     pGfxData->pDC6Block = D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData(pGfxData);
     return 1;
 }
-BOOL __stdcall SPRITECACHE_AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint32_t dwReserved) {
+BOOL __stdcall AllocEntry(D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint32_t dwReserved) {
     (void)pTile;
     (void)dwFlags;
     (void)dwReserved;

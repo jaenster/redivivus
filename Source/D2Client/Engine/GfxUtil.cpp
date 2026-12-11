@@ -910,12 +910,12 @@ static void GFXUTIL_ConvertDirectionBits(int32_t nToDirs, int32_t nFromDirs, uin
     if (nToDirs == 8) {
       if (nFromDirs == 4) {
         nDirection = *pnDirection * 8 / 64;
-        *pnDirection = D2CMP::SRC::CelCmp::CELCMP_GetPaletteShiftValue(nDirection, 8, 4, 0) * 64 / 8;
+        *pnDirection = D2CMP::SRC::CelCmp::GetPaletteShiftValue(nDirection, 8, 4, 0) * 64 / 8;
         return;
       }
     } else if (nToDirs == 0x10 && nFromDirs == 8) {
       nDirection = *pnDirection * 16 / 64;
-      *pnDirection = D2CMP::SRC::CelCmp::CELCMP_GetPaletteShiftValue(nDirection, 0x10, 8, 0) * 64 / 16;
+      *pnDirection = D2CMP::SRC::CelCmp::GetPaletteShiftValue(nDirection, 0x10, 8, 0) * 64 / 16;
     }
 }
 
@@ -936,7 +936,7 @@ void __fastcall GFXUTIL_CalcDirectionAndFrame(D2UnitStrc * pUnit, int32_t nAnimD
       GFXUTIL_UpdateDirectionForMode(*pnDirection, nAnimMode, pUnit, *pnNumDirections, nNumDirs);
     }
 
-    uint32_t nFrameHandler = D2CMP::SRC::CelCmp::CELCMP_GetFrameDecodeHandlerReverse(*pnDirection, nNumDirs);
+    uint32_t nFrameHandler = D2CMP::SRC::CelCmp::GetFrameDecodeHandlerReverse(*pnDirection, nNumDirs);
     *pnFrameHandler = nFrameHandler;
 }
 
@@ -1475,7 +1475,7 @@ int32_t __fastcall GFXUTIL_CalcMaxSpriteHeight(D2UnitStrc * pUnit, uint8_t * pby
         memset(&sGfxData, 0, sizeof(sGfxData));
         nBuilt = DC6_AssignParams(&sGfxData, pUnit, nullptr, nPaletteShift, nFrame, &nOutItemClassId, nLayerId, -1);
         if (nBuilt) {
-          nSpriteLoaded = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
+          nSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
           if (nSpriteLoaded && sGfxData.pDC6Block) {
             nOffsetY = D2CMP::SRC::CelCmp::GetDC6OffsetY(sGfxData.pDC6Block);
             nOffsetY -= UI::Path::DRAW_GetWorldOffsetY();
@@ -1506,7 +1506,7 @@ int32_t __fastcall GFXUTIL_GetOverlayFrameDelay(D2UnitStrc * pUnit, D2GfxUnknown
       return 1;
     }
 
-    if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {
+    if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1)) {
       return 1;
     }
 
@@ -1522,7 +1522,7 @@ void __fastcall GFXUTIL_GetOverlayDimensions(D2UnitStrc * pUnit, int nPaletteShi
       return;
     }
 
-    int nCofBuilt = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
+    int nCofBuilt = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
     if (!(nCofBuilt && sGfxData.pDC6Block)) {
       return;
     }
@@ -1543,7 +1543,7 @@ uint32_t __fastcall GFXUTIL_IsUnitSpriteOnScreen(D2UnitStrc * pUnit, int32_t nWo
       D2Common::Units::GetShiftedFrameMetrics(pUnit, &nFrameNumber, &nFrameCount);
       D2GfxDataStrc sGfxData;
       memset(&sGfxData, 0, sizeof(sGfxData));
-      if (DC6_AssignParams(&sGfxData, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nFrameNumber, &nWorldY, 1, -1) && D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {
+      if (DC6_AssignParams(&sGfxData, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), nFrameNumber, &nWorldY, 1, -1) && D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1)) {
         if (sGfxData.pDC6Block) {
           return GFXUTIL_IsDC6BlockOnScreen(sGfxData.pDC6Block, nScreenX, nScreenY, 0);
         }

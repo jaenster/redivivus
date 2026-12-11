@@ -129,7 +129,7 @@ void OGLSPRITE_Init() {
     DAT_00552bc0 = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 0x62);
     DAT_00552bc4 = (uint8_t*)D2_ALLOC_AT(0x10000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 99);
     DAT_00552bc8 = (uint8_t*)D2_ALLOC_AT(0x40000, "/Users/bclemetson/dev/diablo2/Diablo2/Source/DiabloAll/../D2OpenGL/Src/oglSprite.cpp", 100);
-    D2CMP::SRC::CelCmp::CELCMP_SetPixelDataFreeCallback((pfnCelPixelDataFree)OGLSPRITE_ReleaseCelTextures);
+    D2CMP::SRC::CelCmp::SetPixelDataFreeCallback((pfnCelPixelDataFree)OGLSPRITE_ReleaseCelTextures);
 }
 
 // Callback that frees the cel's up to 5 cached texture slots.
@@ -165,7 +165,7 @@ void OGLSPRITE_Shutdown() {
       DAT_00552bc8 = 0;
     }
 
-    D2CMP::SRC::CelCmp::CELCMP_SetPixelDataFreeCallback(0);
+    D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(0);
 }
 
 // Glide: draw isometric perspective image with texture filtering and lighting
@@ -283,7 +283,7 @@ void OGL_DrawPerspectiveImage(D2GfxDataStrc * pData, int nX, int nY, DWORD dwGam
 // 1.14d mac: 002e33a9
 static BOOL OGL_GetSpriteMetadata(D2GfxDataStrc * pData, D2OGLSpriteStrc * pSprite) {
     BOOL BVar2 = 0;
-    int bSpriteLoaded = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(pData, 0, 1);
+    int bSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(pData, 0, 1);
     if (!bSpriteLoaded) {
       return BVar2;
     }
@@ -379,7 +379,7 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
       nSlot = nTexMode;
     }
 
-    D2GfxCellNodeStrc* pCellNode = (D2GfxCellNodeStrc*)D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockPixelData(pDVar4);
+    D2GfxCellNodeStrc* pCellNode = (D2GfxCellNodeStrc*)D2CMP::SRC::CelCmp::GetDC6BlockPixelData(pDVar4);
     if (!pCellNode->aModes[nSlot].nSizeClass) {
       iVar6 = pSprite->nWidth;
       if (iVar6 < 0x21) {
@@ -445,11 +445,11 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
       case 1:
 
       case 4:
-        D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, iVar6 - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, iVar6, nPitch, 0, 0, pPalette);
+        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, iVar6 - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, iVar6, nPitch, 0, 0, pPalette);
       break;
       case 2:
         iVar9 = 0;
-      D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, iVar6 - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, iVar6, nPitch, 0, 0, pPalette);
+      D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, -pSprite->nOffsetX, iVar6 - 1 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, iVar6, nPitch, 0, 0, pPalette);
       iVar8 = pSprite->nTexSize;
       if (0 < iVar8) {
         pShiftTable = PTR_005e9e20[0x46];
@@ -465,7 +465,7 @@ static BOOL OGL_PrepareCelTexture(D2OGLSpriteStrc * pSprite, BYTE * pPalette, BY
 
       break;
       case 3:
-        D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pSprite->pGfxData, 1 - pSprite->nOffsetX, iVar6 - 2 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, iVar6, nPitch, 0, 0, 0);
+        D2CMP::SRC::CelCmp::DrawCelFrame(pSprite->pGfxData, 1 - pSprite->nOffsetX, iVar6 - 2 - pSprite->nOffsetY, 0, 0, DAT_00552bc0, iVar6, nPitch, 0, 0, 0);
       if (!DAT_00552bc4) {
         pvVar5 = Fog::Src::ErrorManager::GetInstructionPointer();
         fp_fatal("Unrecoverable internal error %08x line %d", pvVar5, 0x1bb);

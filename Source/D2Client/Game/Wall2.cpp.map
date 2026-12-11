@@ -761,7 +761,7 @@
         "WALL2_CollectRoomTilesAndUnits",
         "DRLGROOM_GetMinimapRect",
         "DRLGROOM_GetWallTilesFromRoom",
-        "TILEPROJECT_GetRoofHeightIndex",
+        "TileProjectGetRoofHeightIndex",
         "DRLG_OrthToIsoCoordsDiv160",
         "WALL2_IsInDrawGrid",
         "WALL2_AddShadowPassTile",

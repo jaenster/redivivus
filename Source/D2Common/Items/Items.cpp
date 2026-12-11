@@ -3268,7 +3268,7 @@ eD2PlayerClassIDDWORD __stdcall TXT_ItemTypes_GetClass(D2UnitStrc * pUnit) {
     return (uint32_t)byClass;
 }
 
-// Resolves the display/transform color (palette index) of an item and writes the raw transform-color code to *pColor. Priority order: (1) owner-unit states whose itemtype matches the item (states.txt itemtrans) override the color; otherwise by quality: magic/rare scan the item's prefix/suffix and automagic affixes for the first MagicAffix with a valid transformcolor; set uses SetItems.txt chrtransform/invtransform; unique uses UniqueItems.txt chrtransform/invtransform; normal socketed items derive color from the first socketed gem (Gems.txt). nTransType selects char (0) vs inventory (nonzero) palette via PALETTE_GetItemPalette, combining the item's bTransform/bInvTrans base. Returns the palette pointer/index, or 0 if no color applies. __stdcall.
+// Resolves the display/transform color (palette index) of an item and writes the raw transform-color code to *pColor. Priority order: (1) owner-unit states whose itemtype matches the item (states.txt itemtrans) override the color; otherwise by quality: magic/rare scan the item's prefix/suffix and automagic affixes for the first MagicAffix with a valid transformcolor; set uses SetItems.txt chrtransform/invtransform; unique uses UniqueItems.txt chrtransform/invtransform; normal socketed items derive color from the first socketed gem (Gems.txt). nTransType selects char (0) vs inventory (nonzero) palette via PaletteGetItemPalette, combining the item's bTransform/bInvTrans base. Returns the palette pointer/index, or 0 if no color applies. __stdcall.
 // 1.14d mac: 00174e30
 uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * pColor, int32_t nTransType) {
     D2MagicAffixTxt* pAffix;
@@ -3281,7 +3281,7 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
             D2StatesTxt* pStatesTxt = DATATBLS::DataTbls::TXT_States_GetLineInline((eD2States)eState);
             if (pStatesTxt && pStatesTxt->itemtrans < 0x15 && ITEMS_IsA(pItem, (int)pStatesTxt->itemtype)) {
               if (D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassId(pItem))) {
-                return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pStatesTxt->itemtrans);
+                return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bTransform, pStatesTxt->itemtrans);
               }
             }
           }
@@ -3298,10 +3298,10 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
               D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
               *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pAffix->transformcolor);
               if (nTransType) {
-                return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pAffix->transformcolor);
+                return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bInvTrans, pAffix->transformcolor);
               }
 
-              return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pAffix->transformcolor);
+              return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bTransform, pAffix->transformcolor);
             }
 
             nAffix++;
@@ -3314,10 +3314,10 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
               D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
               *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pAffix->transformcolor);
               if (nTransType) {
-                return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pAffix->transformcolor);
+                return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bInvTrans, pAffix->transformcolor);
               }
 
-              return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pAffix->transformcolor);
+              return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bTransform, pAffix->transformcolor);
             }
 
             nAffix++;
@@ -3342,14 +3342,14 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
             }
 
             *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pUniqueTxt->chrtransform);
-            return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pUniqueTxt->invtransform);
+            return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bInvTrans, pUniqueTxt->invtransform);
           }
           if (pUniqueTxt->chrtransform < 0) {
             return nullptr;
           }
 
           *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pUniqueTxt->chrtransform);
-          return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pUniqueTxt->chrtransform);
+          return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bTransform, pUniqueTxt->chrtransform);
         }
         case QUALITY_SET: {
           D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
@@ -3367,14 +3367,14 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
             }
 
             *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pSetItemTxt->chrtransform);
-            return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pSetItemTxt->invtransform);
+            return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bInvTrans, pSetItemTxt->invtransform);
           }
           if (pSetItemTxt->chrtransform < 0) {
             return nullptr;
           }
 
           *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pSetItemTxt->chrtransform);
-          return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pSetItemTxt->chrtransform);
+          return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bTransform, pSetItemTxt->chrtransform);
         }
         default:
           if (ITEM_GetItemsTxt_bHasInv(pItem) && ITEM_GetMaxSockCount(pItem) > 0 && CheckItemFlagInline(pItem, ITEMFLAG_SOCKETED)) {
@@ -3393,10 +3393,10 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
                 D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
                 *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, (uint8_t)pGemsTxt->transform);
                 if (nTransType) {
-                  return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, (uint8_t)pGemsTxt->transform);
+                  return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bInvTrans, (uint8_t)pGemsTxt->transform);
                 }
 
-                return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, (uint8_t)pGemsTxt->transform);
+                return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bTransform, (uint8_t)pGemsTxt->transform);
               }
             }
           }
@@ -3408,10 +3408,10 @@ uint8_t * __stdcall GetItemColor(D2UnitStrc * pUnit, D2UnitStrc * pItem, char * 
         D2ItemsTxt* pItemsTxt = DATATBLS::ItemTbls::TXT_Items_GetLine(Units::GetClassIdInline(pItem));
         *pColor = ITEMS_ValidateItemQualityCode(pItemsTxt->bTransform, pAffix->transformcolor);
         if (nTransType) {
-          return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bInvTrans, pAffix->transformcolor);
+          return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bInvTrans, pAffix->transformcolor);
         }
 
-        return D2CMP::Pallete::PALETTE_GetItemPalette(pItemsTxt->bTransform, pAffix->transformcolor);
+        return D2CMP::Pallete::PaletteGetItemPalette(pItemsTxt->bTransform, pAffix->transformcolor);
       }
     }
 

@@ -34,7 +34,7 @@ BOOL __stdcall CreateWindowWithChecks(BOOL bWindowed, int32_t nResolutionMode) {
       return 0;
     }
 
-    D2CMP::SRC::SpriteCache::GFX_InitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
+    D2CMP::SRC::SpriteCache::GfxInitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
     ghwndD2GFX_CachedWindow = D2gfx::D2GFX::GetHwnd();
     gpOutOfGameBackgroundDC6 = 0;
     Src::D2WinMain::pFormsList = 0;
@@ -76,7 +76,7 @@ BOOL __stdcall UI_Init() {
 BOOL __stdcall D2GFX_ShutdownSpriteCacheAndWindow() {
     gbGfxWindowCreated = 0;
     ghwndD2GFX_CachedWindow = (HWND)0x0;
-    D2CMP::SRC::SpriteCache::SPRITECACHE_Shutdown(1);
+    D2CMP::SRC::SpriteCache::Shutdown(1);
     D2gfx::D2GFX::D2GFX_DestroyWindow();
     return 1;
 }
@@ -97,7 +97,7 @@ DWORD __stdcall BeginCutSceneAtResolutionMode0() {
 void __stdcall SetResolutionModeWithEndCutScene(int32_t nResolutionMode) {
     gnResolutionMode = nResolutionMode;
     if (nResolutionMode == 1) {
-      D2CMP::SRC::SpriteCache::SPRITECACHE_Shutdown(1);
+      D2CMP::SRC::SpriteCache::Shutdown(1);
     }
 
     D2gfx::D2GFX::EndCutScene(nResolutionMode);
@@ -105,7 +105,7 @@ void __stdcall SetResolutionModeWithEndCutScene(int32_t nResolutionMode) {
       return;
     }
 
-    D2CMP::SRC::SpriteCache::GFX_InitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
+    D2CMP::SRC::SpriteCache::GfxInitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
 }
 
 // 1.14d mac: 0004a4dc
@@ -122,7 +122,7 @@ static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::D2GFX
     }
 
     gnResolutionMode = nResolutionMode;
-    D2CMP::SRC::SpriteCache::SPRITECACHE_Shutdown(1);
+    D2CMP::SRC::SpriteCache::Shutdown(1);
     BOOL bResult = D2gfx::D2GFX::D2GFX_ResizeWindow(nResolutionMode, 0);
     if (!bResult) {
       Fog::Src::LogManager::LOGFILE_WriteStringToFile("Failed to resize window... this is fatal!");
@@ -130,7 +130,7 @@ static RECT gWindowRect = {0}; D2_STATIC_GUARD(gWindowRect, "D2Win::D2GFX::D2GFX
     }
 
     Src::D2WinPalette::D2WINPALETTE_SetPaletteIndex(0);
-    D2CMP::SRC::SpriteCache::GFX_InitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
+    D2CMP::SRC::SpriteCache::GfxInitCelDataCache(nullptr, 0x800000, 0x7d000, 0);
     return 1;
 }
 

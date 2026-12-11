@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/SpriteCache.cpp",
   "functions": [
     {
-      "name": "SPRITECACHE_Init",
+      "name": "Init",
       "address": "005fde10",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_Init",
-        "LRUCACHE_FreeAll",
+        "Init",
+        "FreeAll",
         "memset",
         "Free"
       ],
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_AllocEntry",
+      "name": "AllocEntry",
       "address": "005fdea0",
       "lines": [
         {
@@ -38,15 +38,15 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_AllocEntry",
-        "LRUCACHE_MoveToFront",
-        "LRUCACHE_GetOrAlloc",
+        "AllocEntry",
+        "MoveToFront",
+        "GetOrAlloc",
         "memset",
         "CheckIfFileExists",
         "D2FILE_SeekFile",
         "D2FILE_ReadFile",
         "D2FILE_CloseFile",
-        "TILECMP_RelocateSubTilePixelData"
+        "RelocateSubTilePixelData"
       ],
       "usedTypes": [
         "D2GroundSubTileStrc",
@@ -71,7 +71,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_FreeEntry",
+      "name": "FreeEntry",
       "address": "005fdf50",
       "lines": [
         {
@@ -81,8 +81,8 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_FreeEntry",
-        "LRUCACHE_FreeEntry"
+        "FreeEntry",
+        "FreeEntry"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc"
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LoadFromFile",
+      "name": "LoadFromFile",
       "address": "005fdf80",
       "lines": [
         {
@@ -106,7 +106,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_LoadFromFile",
+        "LoadFromFile",
         "CheckIfFileExists",
         "__security_check_cookie",
         "D2FILE_ReadFile",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_SetFreeEntryCallback",
+      "name": "SetFreeEntryCallback",
       "address": "005fe000",
       "lines": [
         {
@@ -134,7 +134,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_SetFreeEntryCallback"
+        "SetFreeEntryCallback"
       ],
       "usedTypes": [
         "pfnLruFreeEntry"
@@ -148,7 +148,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_GetStats",
+      "name": "GetStats",
       "address": "005fe010",
       "lines": [
         {
@@ -158,7 +158,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_GetStats"
+        "GetStats"
       ],
       "usedTypes": [
         "ULONG_PTR",
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_Lock",
+      "name": "Lock",
       "address": "005fe060",
       "lines": [
         {
@@ -195,12 +195,12 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_Lock"
+        "Lock"
       ],
       "dh": "d642730d"
     },
     {
-      "name": "SPRITECACHE_Unlock",
+      "name": "Unlock",
       "address": "005fe070",
       "lines": [
         {
@@ -210,13 +210,13 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_Unlock",
-        "LRUCACHE_FreeAll"
+        "Unlock",
+        "FreeAll"
       ],
       "dh": "a1852d2e"
     },
     {
-      "name": "SPRITECACHE_TouchEntry",
+      "name": "TouchEntry",
       "address": "005fe080",
       "lines": [
         {
@@ -226,8 +226,8 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_TouchEntry",
-        "LRUCACHE_FreeEntry"
+        "TouchEntry",
+        "FreeEntry"
       ],
       "usedTypes": [
         "D2TileLibraryHeaderStrc"
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "name": "GFX_InitLRUCache",
+      "name": "GfxInitLRUCache",
       "address": "005fe120",
       "lines": [
         {
@@ -251,9 +251,9 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "GFX_InitLRUCache",
+        "GfxInitLRUCache",
         "memset",
-        "LRUCACHE_Init"
+        "Init"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -272,7 +272,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_ReleaseHashEntry",
+      "name": "ReleaseHashEntry",
       "address": "005fe170",
       "lines": [
         {
@@ -282,11 +282,11 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_ReleaseHashEntry",
+        "ReleaseHashEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFX_UnlinkCacheEntry"
+        "UnlinkCacheEntry2"
       ],
       "usedTypes": [
         "D2GfxHashEntryStrc",
@@ -301,7 +301,7 @@
       ]
     },
     {
-      "name": "IMAGE_ReturnImageExtension",
+      "name": "ImageReturnImageExtension",
       "address": "005fe1f0",
       "lines": [
         {
@@ -311,7 +311,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "IMAGE_ReturnImageExtension"
+        "ImageReturnImageExtension"
       ],
       "usedTypes": [
         "int32_t"
@@ -325,7 +325,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_BuildPath",
+      "name": "BuildPath",
       "address": "005fe210",
       "lines": [
         {
@@ -335,7 +335,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_BuildPath",
+        "BuildPath",
         "vsprintf"
       ],
       "usedTypes": [
@@ -386,7 +386,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_FindOrLoad",
+      "name": "sFindOrLoad",
       "address": "005fe2b0",
       "lines": [
         {
@@ -396,7 +396,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_FindOrLoad"
+        "sFindOrLoad"
       ],
       "usedTypes": [
         "D2GfxDataStrc"
@@ -414,7 +414,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LoadDC6",
+      "name": "sLoadDC6",
       "address": "005fe610",
       "lines": [
         {
@@ -424,7 +424,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_LoadDC6",
+        "sLoadDC6",
         "SStrCmpI"
       ],
       "usedTypes": [
@@ -450,7 +450,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LoadDCC",
+      "name": "sLoadDCC",
       "address": "005fe990",
       "lines": [
         {
@@ -460,19 +460,19 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_LoadDCC",
-        "SPRITECACHE_FindOrLoad",
-        "CELDATAHASH_FindByFilename",
-        "LRUCACHE_MoveToFront",
-        "SPRITECACHE_LoadDC6",
-        "CELDATAHASH_AllocEntry",
-        "LRUCACHE_GetOrAlloc",
+        "sLoadDCC",
+        "sFindOrLoad",
+        "FindByFilename",
+        "MoveToFront",
+        "sLoadDC6",
+        "AllocEntry",
+        "GetOrAlloc",
         "memset",
         "ArchiveOpenD2FileWrap",
         "ErrorManagerFReadFile",
         "ErrorManagerFGetFileSize",
         "ErrorManagerFCloseFile",
-        "CODEC_LoadPaletteFromFile",
+        "LoadPaletteFromFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -502,7 +502,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_FindFrameBlock",
+      "name": "sFindFrameBlock",
       "address": "005feb80",
       "lines": [
         {
@@ -512,8 +512,8 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_FindFrameBlock",
-        "CELCMP_GetDirectionFrameTableIndex"
+        "sFindFrameBlock",
+        "GetDirectionFrameTableIndex"
       ],
       "usedTypes": [
         "D2CelDecodeStateStrc",
@@ -540,7 +540,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_GetFrameBlock",
+      "name": "sGetFrameBlock",
       "address": "005fec50",
       "lines": [
         {
@@ -550,9 +550,9 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_GetFrameBlock",
+        "sGetFrameBlock",
         "GetResult",
-        "SPRITECACHE_FindFrameBlock"
+        "sFindFrameBlock"
       ],
       "usedTypes": [
         "D2CelCacheBlockStrc",
@@ -573,7 +573,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LoadAndCacheDC6",
+      "name": "sLoadAndCacheDC6",
       "address": "005fec90",
       "lines": [
         {
@@ -583,12 +583,12 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_LoadAndCacheDC6",
+        "sLoadAndCacheDC6",
         "AllocServerMemory",
         "memset",
         "GetResult",
-        "SPRITECACHE_FindOrLoad",
-        "SPRITECACHE_LoadDC6",
+        "sFindOrLoad",
+        "sLoadDC6",
         "__security_check_cookie",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -619,7 +619,7 @@
       ]
     },
     {
-      "name": "GFXHASH_InitIgnoreList_Thunk",
+      "name": "GfxHashInitIgnoreListThunk",
       "address": "005fee00",
       "lines": [
         {
@@ -629,13 +629,13 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "GFXHASH_InitIgnoreList_Thunk",
-        "IGNORELIST_Initialize_Unref_0060ab70"
+        "GfxHashInitIgnoreListThunk",
+        "IgnorelistInit"
       ],
       "dh": "320e0c65"
     },
     {
-      "name": "SPRITECACHE_GetMemUsage",
+      "name": "GetMemUsage",
       "address": "005fee10",
       "lines": [
         {
@@ -645,7 +645,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_GetMemUsage"
+        "GetMemUsage"
       ],
       "usedTypes": [
         "uint32_t"
@@ -653,7 +653,7 @@
       "dh": "15f12864"
     },
     {
-      "name": "SPRITECACHE_GetCacheSize",
+      "name": "GetCacheSize",
       "address": "005fee40",
       "lines": [
         {
@@ -663,7 +663,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_GetCacheSize"
+        "GetCacheSize"
       ],
       "usedTypes": [
         "uint32_t"
@@ -671,7 +671,7 @@
       "dh": "7972b651"
     },
     {
-      "name": "CELDATAHASH_InitIgnoreList_Thunk",
+      "name": "CelDataHashInitIgnoreListThunk",
       "address": "005fee50",
       "lines": [
         {
@@ -681,13 +681,13 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "CELDATAHASH_InitIgnoreList_Thunk",
-        "IGNORELIST_Initialize_Unref_0060b130"
+        "CelDataHashInitIgnoreListThunk",
+        "IgnorelistInit"
       ],
       "dh": "e7ed1982"
     },
     {
-      "name": "CELDATACACHE_GetMemUsage",
+      "name": "CelDataCacheGetMemUsage",
       "address": "005fee60",
       "lines": [
         {
@@ -697,12 +697,12 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "CELDATACACHE_GetMemUsage"
+        "CelDataCacheGetMemUsage"
       ],
       "dh": "8dc265d0"
     },
     {
-      "name": "CELDATACACHE_GetMemLimit",
+      "name": "CelDataCacheGetMemLimit",
       "address": "005fee70",
       "lines": [
         {
@@ -712,7 +712,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "CELDATACACHE_GetMemLimit"
+        "CelDataCacheGetMemLimit"
       ],
       "usedTypes": [
         "uint32_t"
@@ -720,7 +720,7 @@
       "dh": "81ed6ce0"
     },
     {
-      "name": "Unreferenced_005fee80",
+      "name": "Unknown1",
       "address": "005fee80",
       "lines": [
         {
@@ -730,7 +730,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "Unreferenced_005fee80"
+        "Unknown1"
       ],
       "dh": "c3f0f361",
       "paramStorage": [
@@ -741,7 +741,7 @@
       ]
     },
     {
-      "name": "GFX_AllocSpriteCache",
+      "name": "GfxAllocSpriteCache",
       "address": "005fee90",
       "lines": [
         {
@@ -751,7 +751,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "GFX_AllocSpriteCache",
+        "GfxAllocSpriteCache",
         "AllocServerMemory",
         "memset"
       ],
@@ -783,7 +783,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_EvictOldest",
+      "name": "sEvictOldest",
       "address": "005ff060",
       "lines": [
         {
@@ -793,7 +793,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_EvictOldest",
+        "sEvictOldest",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -843,7 +843,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_AddToLRU",
+      "name": "AddToLRU",
       "address": "005ff0f0",
       "lines": [
         {
@@ -853,7 +853,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_AddToLRU"
+        "AddToLRU"
       ],
       "usedTypes": [
         "D2GfxMemoryStrc",
@@ -895,7 +895,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_RemoveFromLRU",
+      "name": "sRemoveFromLRU",
       "address": "005ff1b0",
       "lines": [
         {
@@ -905,7 +905,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_RemoveFromLRU",
+        "sRemoveFromLRU",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -928,7 +928,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_CountPendingLoads",
+      "name": "CountPendingLoads",
       "address": "005ff2a0",
       "lines": [
         {
@@ -938,7 +938,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_CountPendingLoads",
+        "CountPendingLoads",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -953,7 +953,7 @@
       "dh": "7bbf1840"
     },
     {
-      "name": "SPRITECACHE_IsLoadPending",
+      "name": "IsLoadPending",
       "address": "005ff300",
       "lines": [
         {
@@ -963,7 +963,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_IsLoadPending",
+        "IsLoadPending",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -992,7 +992,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_CancelPendingLoads",
+      "name": "CancelPendingLoads",
       "address": "005ff3a0",
       "lines": [
         {
@@ -1002,7 +1002,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_CancelPendingLoads",
+        "CancelPendingLoads",
         "IsComplete",
         "Free"
       ],
@@ -1014,7 +1014,7 @@
       "dh": "4ce0a857"
     },
     {
-      "name": "SPRITECACHE_Query",
+      "name": "sQuery",
       "address": "005ff3f0",
       "lines": [
         {
@@ -1024,8 +1024,8 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_Query",
-        "SPRITECACHE_EvictOldest",
+        "sQuery",
+        "sEvictOldest",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1052,7 +1052,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_EvictEntry",
+      "name": "EvictEntry",
       "address": "005ff4a0",
       "lines": [
         {
@@ -1062,10 +1062,10 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_EvictEntry",
-        "SPRITECACHE_AddToLRU",
+        "EvictEntry",
+        "AddToLRU",
         "FreeServerMemory",
-        "SPRITECACHE_RemoveFromLRU"
+        "sRemoveFromLRU"
       ],
       "usedTypes": [
         "D2GfxMemoryStrc",
@@ -1089,7 +1089,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_AllocateMemory",
+      "name": "SpriteCacheAllocMemory",
       "address": "005ff5b0",
       "lines": [
         {
@@ -1099,11 +1099,11 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_AllocateMemory",
+        "SpriteCacheAllocMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SPRITECACHE_RemoveFromLRU",
+        "sRemoveFromLRU",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -1124,7 +1124,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_FreeMemory",
+      "name": "SpriteCacheFreeMemory",
       "address": "005ff630",
       "lines": [
         {
@@ -1134,8 +1134,8 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_FreeMemory",
-        "SPRITECACHE_EvictEntry",
+        "SpriteCacheFreeMemory",
+        "EvictEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1168,7 +1168,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_DecodeFrameByIndex",
+      "name": "DecodeFrameByIndex",
       "address": "005ff6e0",
       "lines": [
         {
@@ -1178,9 +1178,9 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_DecodeFrameByIndex",
-        "CODEC_DecompressAllFrames",
-        "SPRITECACHE_FreeMemory"
+        "DecodeFrameByIndex",
+        "DecompressAllFrames",
+        "SpriteCacheFreeMemory"
       ],
       "usedTypes": [
         "D2SpriteCacheEntryStrc",
@@ -1205,7 +1205,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LoadCelFileAndCache",
+      "name": "sLoadCelFileAndCache",
       "address": "005ff760",
       "lines": [
         {
@@ -1215,10 +1215,10 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_LoadCelFileAndCache",
-        "CELCMP_GetDirectionFrameTableIndex",
-        "SPRITECACHE_FindOrLoad",
-        "SPRITECACHE_LoadDC6",
+        "sLoadCelFileAndCache",
+        "GetDirectionFrameTableIndex",
+        "sFindOrLoad",
+        "sLoadDC6",
         "AllocAsyncDataLine0x128",
         "GetReadSize",
         "__security_check_cookie",
@@ -1265,7 +1265,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LoadFromArchive",
+      "name": "sLoadFromArchive",
       "address": "005ffa20",
       "lines": [
         {
@@ -1275,7 +1275,7 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_LoadFromArchive",
+        "sLoadFromArchive",
         "AllocAsyncDataLine0x128",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1319,7 +1319,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_ReleaseMemory",
+      "name": "SpriteCacheFreeMemory2",
       "address": "005ffbe0",
       "lines": [
         {
@@ -1329,8 +1329,8 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_ReleaseMemory",
-        "SPRITECACHE_EvictEntry",
+        "SpriteCacheFreeMemory2",
+        "EvictEntry",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -1346,7 +1346,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_AllocEntry2",
+      "name": "AllocEntry2",
       "address": "005ffc40",
       "lines": [
         {
@@ -1356,14 +1356,14 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_AllocEntry2",
+        "AllocEntry2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SPRITECACHE_Query",
+        "sQuery",
         "AllocServerMemory",
         "GetTickCount",
-        "SPRITECACHE_EvictEntry"
+        "EvictEntry"
       ],
       "usedTypes": [
         "D2GfxMemoryStrc",
@@ -1393,7 +1393,7 @@
       ]
     },
     {
-      "name": "GFX_InitCelDataCache",
+      "name": "GfxInitCelDataCache",
       "address": "005ffd40",
       "lines": [
         {
@@ -1403,19 +1403,19 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "GFX_InitCelDataCache",
-        "GFX_InitGlobalCriticalSection",
+        "GfxInitCelDataCache",
+        "GfxInitGlobalCriticalSection",
         "GetGlobalPointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CELDATAHASH_InitHashTable",
-        "LRUCACHE_FreeAll",
+        "InitHashTable",
+        "FreeAll",
         "memset",
-        "LRUCACHE_Init",
-        "GFXHASH_InitHashTable",
-        "SPRITECACHE_ReleaseMemory",
-        "GFX_AllocSpriteCache"
+        "Init",
+        "InitHashTable",
+        "SpriteCacheFreeMemory2",
+        "GfxAllocSpriteCache"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -1444,7 +1444,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_Shutdown",
+      "name": "Shutdown",
       "address": "005ffe30",
       "lines": [
         {
@@ -1454,11 +1454,11 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_Shutdown",
-        "SPRITECACHE_ReleaseMemory",
+        "Shutdown",
+        "SpriteCacheFreeMemory2",
         "memset",
-        "LRUCACHE_FreeAll",
-        "GFX_DestroyGlobalCriticalSection"
+        "FreeAll",
+        "GfxFreeGlobalCriticalSection"
       ],
       "usedTypes": [
         "int32_t"
@@ -1472,7 +1472,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LoadDCCAndCache",
+      "name": "sLoadDCCAndCache",
       "address": "005ffe90",
       "lines": [
         {
@@ -1482,16 +1482,16 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_LoadDCCAndCache",
-        "SPRITECACHE_AllocEntry2",
+        "sLoadDCCAndCache",
+        "AllocEntry2",
         "memset",
-        "SPRITECACHE_LoadCelFileAndCache",
-        "GFX_AllocCacheEntry",
+        "sLoadCelFileAndCache",
+        "AllocCacheEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SPRITECACHE_LoadAndCacheDC6",
-        "SPRITECACHE_GetFrameBlock"
+        "sLoadAndCacheDC6",
+        "sGetFrameBlock"
       ],
       "usedTypes": [
         "D2CelCacheBlockStrc",
@@ -1528,7 +1528,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LoadCelAndCache",
+      "name": "sLoadCelAndCache",
       "address": "005fffa0",
       "lines": [
         {
@@ -1538,13 +1538,13 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_LoadCelAndCache",
-        "SPRITECACHE_AllocEntry2",
+        "sLoadCelAndCache",
+        "AllocEntry2",
         "memset",
-        "SPRITECACHE_LoadFromArchive",
-        "SPRITECACHE_EvictEntry",
-        "SPRITECACHE_FreeMemory",
-        "GFX_AllocCacheEntry",
+        "sLoadFromArchive",
+        "EvictEntry",
+        "SpriteCacheFreeMemory",
+        "AllocCacheEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1583,7 +1583,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LoadSpriteWithConversion",
+      "name": "sLoadSpriteWithConversion",
       "address": "006000b0",
       "lines": [
         {
@@ -1593,13 +1593,13 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_LoadSpriteWithConversion",
-        "CELCMP_CanConvertFormat",
-        "GFXHASH_FindEntryByGfxData",
-        "SPRITECACHE_FindOrLoad",
-        "SPRITECACHE_LoadDC6",
-        "SPRITECACHE_LoadDCCAndCache",
-        "SPRITECACHE_LoadCelAndCache",
+        "sLoadSpriteWithConversion",
+        "CanConvertFormat",
+        "FindEntryByGfxData",
+        "sFindOrLoad",
+        "sLoadDC6",
+        "sLoadDCCAndCache",
+        "sLoadCelAndCache",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1644,7 +1644,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_GetOrLoadSprite",
+      "name": "GetOrLoadSprite",
       "address": "006001f0",
       "lines": [
         {
@@ -1654,19 +1654,19 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "__security_check_cookie",
         "CELCMP_GetDC6BlockFromGfxData",
-        "SPRITECACHE_LoadDCC",
-        "GFXHASH_FindEntryByGfxData",
+        "sLoadDCC",
+        "FindEntryByGfxData",
         "IsComplete",
-        "CELCMP_GetPaletteShiftValue",
-        "SPRITECACHE_LoadDC6",
-        "SPRITECACHE_LoadDCCAndCache",
-        "SPRITECACHE_AllocateMemory",
-        "SPRITECACHE_LoadAndCacheDC6",
-        "SPRITECACHE_GetFrameBlock",
-        "SPRITECACHE_LoadSpriteWithConversion"
+        "GetPaletteShiftValue",
+        "sLoadDC6",
+        "sLoadDCCAndCache",
+        "SpriteCacheAllocMemory",
+        "sLoadAndCacheDC6",
+        "sGetFrameBlock",
+        "sLoadSpriteWithConversion"
       ],
       "usedTypes": [
         "D2AsyncData_Line0x128",
@@ -1695,7 +1695,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_PrecacheSpriteSync",
+      "name": "PrecacheSpriteSync",
       "address": "006004e0",
       "lines": [
         {
@@ -1705,17 +1705,17 @@
       ],
       "namespace": "D2CMP::SRC::SpriteCache",
       "calledFunctions": [
-        "SPRITECACHE_PrecacheSpriteSync",
+        "PrecacheSpriteSync",
         "CELCMP_GetDC6BlockFromGfxData",
         "__security_check_cookie",
-        "SPRITECACHE_LoadDCC",
-        "GFXHASH_FindEntryByGfxData",
-        "CELCMP_GetPaletteShiftValue",
+        "sLoadDCC",
+        "FindEntryByGfxData",
+        "GetPaletteShiftValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "SPRITECACHE_LoadDC6",
-        "SPRITECACHE_LoadCelAndCache"
+        "sLoadDC6",
+        "sLoadCelAndCache"
       ],
       "usedTypes": [
         "D2CelFileCacheEntryStrc",

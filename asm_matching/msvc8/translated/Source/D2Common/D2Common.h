@@ -7804,16 +7804,16 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TileLibraryEntryStrc {
     /* 0x1C */ int nSubIndex;
     /* 0x20 */ int nFrame_Rarity;
     /* 0x24 */ int transparentColorRGB24; // Transparent colour, RGB24
-    /* 0x28 */ BYTE abSubTileFlags[25]; // 25 subtile flag bytes (5x5, +0x28..+0x40); TILECMP_SerializeTileSet copies them as 6 dwords + 1 byte (00609c82..00609c92) from D2TileCmpTileSetStrc.abSubTileFlags; TILE_GetTileFlags returns this array.
+    /* 0x28 */ BYTE abSubTileFlags[25]; // 25 subtile flag bytes (5x5, +0x28..+0x40); sSerializeTileSet copies them as 6 dwords + 1 byte (00609c82..00609c92) from D2TileCmpTileSetStrc.abSubTileFlags; TileGetTileFlags returns this array.
     /* 0x41 */ uint8_t field_0x41;
     /* 0x42 */ short nTextureCacheIndex; // 1-based floor-texture cache slot, 0 = not cached: word [tile+0x42] in GLBLOCKS_LoadFloorTileTexture, D3D_RenderFloorTileToTexture, GLFLOOR_EvictLRU/InvalidateByIndex, D3DFLOOR_InvalidateByTilePtr/Free/EnsureAvailableNode.
     /* 0x44 */ int field14_0x44;
-    /* 0x48 */ int dwBlockDataOffset; // Archive byte offset of tile block data; passed to D2FILE_SeekFile in SPRITECACHE_AllocEntry
+    /* 0x48 */ int dwBlockDataOffset; // Archive byte offset of tile block data; passed to D2FILE_SeekFile in AllocEntry
     /* 0x4C */ int nBlockDataSize;
     /* 0x50 */ int nSubTiles; // subtile record count; every tile renderer loops 0..nSubTiles over pSubTiles
     /* 0x54 */ struct D2GroundSubTileStrc * pSubTiles; // 0x14-byte subtile records (x,y at +0/+2, flags at +8, pixel data at +0x10) (D2GroundSubTileStrc; the renderers index it by byte offset)
-    /* 0x58 */ char * szFilePath; // DT1 file path; SPRITECACHE_AllocEntry passes it to CheckIfFileExists and reads nBlockDataSize bytes from it into pSubTiles
-    /* 0x5C */ struct D2LRUCacheNodeStrc * pLruNode; // sprite-cache LRU node; SPRITECACHE_AllocEntry moves it to front, FreeEntry frees it
+    /* 0x58 */ char * szFilePath; // DT1 file path; AllocEntry passes it to CheckIfFileExists and reads nBlockDataSize bytes from it into pSubTiles
+    /* 0x5C */ struct D2LRUCacheNodeStrc * pLruNode; // sprite-cache LRU node; AllocEntry moves it to front, FreeEntry frees it
 }; __pragma(pack(pop)) D2_PACKED_END
 #endif // D2_DEFINED_D2TileLibraryEntryStrc
 #ifndef D2_DEFINED_D2TimerArgStrc
@@ -8774,7 +8774,7 @@ struct D2RuneTableStrc * __stdcall CalculateRunewordByItem(struct D2UnitStrc * p
 int32_t __stdcall TXT_ItemTypes_CheckClass(struct D2UnitStrc * pUnit);
 // Returns a full 32-bit value: every return path writes all of EAX (MOV EAX,imm32 / XOR EAX,EAX / MOVZX EAX,<narrow>).
 eD2PlayerClassIDDWORD __stdcall TXT_ItemTypes_GetClass(struct D2UnitStrc * pUnit);
-// Resolves the display/transform color (palette index) of an item and writes the raw transform-color code to *pColor. Priority order: (1) owner-unit states whose itemtype matches the item (states.txt itemtrans) override the color; otherwise by quality: magic/rare scan the item's prefix/suffix and automagic affixes for the first MagicAffix with a valid transformcolor; set uses SetItems.txt chrtransform/invtransform; unique uses UniqueItems.txt chrtransform/invtransform; normal socketed items derive color from the first socketed gem (Gems.txt). nTransType selects char (0) vs inventory (nonzero) palette via PALETTE_GetItemPalette, combining the item's bTransform/bInvTrans base. Returns the palette pointer/index, or 0 if no color applies. __stdcall.
+// Resolves the display/transform color (palette index) of an item and writes the raw transform-color code to *pColor. Priority order: (1) owner-unit states whose itemtype matches the item (states.txt itemtrans) override the color; otherwise by quality: magic/rare scan the item's prefix/suffix and automagic affixes for the first MagicAffix with a valid transformcolor; set uses SetItems.txt chrtransform/invtransform; unique uses UniqueItems.txt chrtransform/invtransform; normal socketed items derive color from the first socketed gem (Gems.txt). nTransType selects char (0) vs inventory (nonzero) palette via PaletteGetItemPalette, combining the item's bTransform/bInvTrans base. Returns the palette pointer/index, or 0 if no color applies. __stdcall.
 uint8_t * __stdcall GetItemColor(struct D2UnitStrc * pUnit, struct D2UnitStrc * pItem, char * pColor, int32_t nTransType);
 // Returns 1 if pUnit is a valid target for the Imbue quest reward (Charsi). Rejects: NULL (fatal error), gold, monster-dropped items (ITEMFLAG_MONSTER set), non-equippable item types. For equippable items also rejects: non-ethereal throwables, quest items (except "leg"), items with sockets or socket flag, and quality other than normal (not set/unique/magic/rare/crafted/tempered).
 // @sourcefile .\ITEMS\Items.cpp

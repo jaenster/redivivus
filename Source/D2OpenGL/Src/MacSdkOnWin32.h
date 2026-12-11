@@ -107,7 +107,7 @@ void MAC_OnWindowZoom(void) __asm__("__Z12FUN_0019c953v");  // MacShell/unknown_
 intptr_t SendMessageA(void *hWnd, uint32_t nMsg, uintptr_t wParam, intptr_t lParam)
     __asm__("__Z11SendMessageP14Win32MacWindowjji");
 int SetRect(void *pRect, int nLeft, int nTop, int nRight, int nBottom) __asm__("__Z7SetRectP4RECTiiii");
-// Mac 00134d0f: loads a tile's sprite into the cache. It is the shared SPRITECACHE_AllocEntry,
+// Mac 00134d0f: loads a tile's sprite into the cache. It is the shared AllocEntry,
 // whose two further arguments the body never reads and the Mac callers do not pass.
 int SPRITECACHE_EnsureSpriteLoaded(::D2TileLibraryEntryStrc *pTile)
     __asm__("__ZN5D2CMP3SRC11SpriteCache22SPRITECACHE_AllocEntryEP22D2TileLibraryEntryStrcjj");
@@ -381,7 +381,7 @@ void MAC_OnWindowZoom(void);
 int CloseHandle(void *hObject);
 intptr_t SendMessageA(void *hWnd, uint32_t nMsg, uintptr_t wParam, intptr_t lParam);
 int SetRect(void *pRect, int nLeft, int nTop, int nRight, int nBottom);
-// Mac 00134d0f: loads a tile's sprite into the cache. Windows' SPRITECACHE_AllocEntry
+// Mac 00134d0f: loads a tile's sprite into the cache. Windows' AllocEntry
 // (005fdea0) takes two more arguments its body never reads.
 BOOL SPRITECACHE_EnsureSpriteLoaded(::D2TileLibraryEntryStrc *pTile);
 // Bink's DirectSound opener, which the renderer takes the address of

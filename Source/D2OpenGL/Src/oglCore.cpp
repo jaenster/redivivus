@@ -258,7 +258,7 @@ static BOOL OGL_OpenOpenGLWindow(int nResolutionMode) {
       oglSmack::OGLSMACK_Init();
     }
 
-    D2CMP::SRC::CelCmp::GFX_SetSpriteCacheFreeCallback((pfnLruFreeEntry)PTR_OGL_ReleaseTileTextures_0039637c);
+    D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback((pfnLruFreeEntry)PTR_OGL_ReleaseTileTextures_0039637c);
     BVar5 = 1;
     return BVar5;
 }
@@ -288,7 +288,7 @@ void OGL_CloseOpenGLWindow() {
 
     OGL_CloseWindowHook2();
     oglSprite::OGLSPRITE_Shutdown();
-    D2CMP::SRC::CelCmp::GFX_SetSpriteCacheFreeCallback(nullptr);
+    D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback(nullptr);
     OGL_MacCloseWindow();
 }
 

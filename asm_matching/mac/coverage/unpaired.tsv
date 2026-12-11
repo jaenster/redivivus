@@ -389,10 +389,10 @@ addr	class	win_addr	evidence
 0012b62d	mac-only		the Mac build's empty Warden hook WARDEN_Cleanup (the binary carries no Warden); ported in D2Client/Warden/WardenMac.cpp
 0012b632	mac-only		the Mac build's empty Warden hook WARDEN_Initialize (the binary carries no Warden); ported in D2Client/Warden/WardenMac.cpp
 0012b63c	mac-only		the Mac build's empty Warden hook WARDEN_HandleServerPacket (the binary carries no Warden); ported in D2Client/Warden/WardenMac.cpp
-0012ba21	shared-unpaired	006014c0	same-name Windows function 006014c0 (CELCMP_DrawCelFrame); was: CELCMP_DrawCelFrame: Win 006014c0 is a different __stdcall DC6 path; Mac dispatches via RLE row-table pointer
-0012bdac	shared-unpaired	00601a30	win CELCMP_SetPixelDataFreeCallback stores the same callback global
+0012ba21	shared-unpaired	006014c0	same-name Windows function 006014c0 (DrawCelFrame); was: DrawCelFrame: Win 006014c0 is a different __stdcall DC6 path; Mac dispatches via RLE row-table pointer
+0012bdac	shared-unpaired	00601a30	win SetPixelDataFreeCallback stores the same callback global
 0012bdc0	shared-unpaired	00601a50	getter of gpCelPixelDataFreeCallback; win reads the global inline (DeleteCellFile)
-0012bdd1	shared-unpaired	00601b10	win CELCMP_GetDC6BlockPixelData: same null halt line 0x62a, returns the +0x18 field
+0012bdd1	shared-unpaired	00601b10	win GetDC6BlockPixelData: same null halt line 0x62a, returns the +0x18 field
 0012be44	shared-unpaired	00601c70	win TSLink unlink (LINKEDLIST_UnlinkSelf_Unref_00601c70) same body
 0012be84	shared-unpaired	00601c70	win inlines D2_StormNextLink into the unlink
 0012beba	shared-unpaired	00602140	win TSLink unlink (LINKEDLIST_UnlinkSelf_Unref_00602140) same body
@@ -404,39 +404,39 @@ addr	class	win_addr	evidence
 0012c4b8	compiler		TSExplicitList::NewNode template instantiation boilerplate
 0012c720	compiler		TSHashTable destructor template boilerplate
 0012c940	compiler		static initialiser: TSExportTableSync<CELLIST> ctor plus __cxa_atexit registration
-0012c99d	shared-unpaired	0060aeb0	win CELDATAHASH_UnlinkEntry: bucket head advance then free, same line 0x3a
-0012cb1f	shared-unpaired	0060b0b0	GFX_RemoveCacheEntry: same halt line 0xb2, unlink at +0x28/+0x2c, then free the entry
-0012ecd4	shared-unpaired	0060cd30	GFX_InitGlobalCriticalSection: InterlockedIncrement, InitializeCriticalSection when the count is 1
-0012ed3a	shared-unpaired	00606d40	Win D2CMP::SRC::FastCmp FASTCMP_DecompressRLE same name (88B vs 97B)
-0012ed9b	shared-unpaired	00606da0	FASTCMP_DecompressRLEWithClip; same-named Win FastCmp function
-0012ee21	shared-unpaired	00606e40	FASTCMP_DecompressRLEWithBlend; same-named Win FastCmp function
-0012f108	shared-unpaired	00607060	FASTCMP_DecompressRLEWithBlendAndClip; same-named Win FastCmp function
-0012f41c	shared-unpaired	006072f0	FASTCMP_DecompressRLEWithLookup2; same-named Win FastCmp function
-0012f64c	shared-unpaired	00607480	FASTCMP_DecompressRLEWithLookup2AndClip; same-named Win FastCmp function
-0012f8e0	shared-unpaired	00607680	FASTCMP_DecompressRLEWithLookup1; same-named Win FastCmp function
-0012fab0	shared-unpaired	006077c0	FASTCMP_DecompressRLEWithLookup1AndClip; same-named Win FastCmp function
-0012fcd8	shared-unpaired	00607970	FASTCMP_DecompressRLEWithBlend2; same-named Win FastCmp function
-0012ffc0	shared-unpaired	00607b90	FASTCMP_DecompressRLEWithBlend2AndClip; same-named Win FastCmp function
-001302d4	shared-unpaired	00607680	FASTCMP_DecompressRLEWithLookup1_v2 is a Mac duplicate of Lookup1; Win has one copy at 00607680
-001304a4	shared-unpaired	006077c0	FASTCMP_DecompressRLEWithLookup1AndClip_v2 is a Mac duplicate; Win has one copy at 006077c0
-001306cc	shared-unpaired	00608110	FASTCMP_DecompressRLEWithBlend3; same-named Win FastCmp function
-0013093c	shared-unpaired	006082e0	FASTCMP_DecompressRLEWithBlend3AndClip; same-named Win FastCmp function
-00130c01	shared-unpaired	00608540	FASTCMP_DecompressRLEDispatcher: halts 0x5ea/0x5eb, skips rows, picks the FASTCMP row blitter by remap, blend and clip
-001318ac	shared-unpaired	0060a9d0	win GFXHASH_UnlinkCacheEntry: same unlink, async cel data free, free lines 0x82/0x8e
-0013268b	mac-only		evict callback for the cel cache, handed to Storm by GFX_InitCelDataCache (Mac block); win registers nothing; the decode counter at +0x64 of the cache record is a Mac field
-001342e4	shared-unpaired	005fee10	win SPRITECACHE_GetMemUsage: nUsedMemory read under the critical section
-00134317	shared-unpaired	005fee40	win SPRITECACHE_GetCacheSize: pMaxMemory unlocked
-0013432b	shared-unpaired	005fee60	win CELDATACACHE_GetMemUsage returns gCelDataCacheLru.nBytesUsed
-0013433c	shared-unpaired	005fee70	win CELDATACACHE_GetMemLimit returns gCelDataCacheLru.dwBufSize
+0012c99d	shared-unpaired	0060aeb0	win UnlinkEntry: bucket head advance then free, same line 0x3a
+0012cb1f	shared-unpaired	0060b0b0	GfxRemoveCacheEntry: same halt line 0xb2, unlink at +0x28/+0x2c, then free the entry
+0012ecd4	shared-unpaired	0060cd30	GfxInitGlobalCriticalSection: InterlockedIncrement, InitializeCriticalSection when the count is 1
+0012ed3a	shared-unpaired	00606d40	Win D2CMP::SRC::FastCmp DecompressRLE same name (88B vs 97B)
+0012ed9b	shared-unpaired	00606da0	DecompressRLEWithClip; same-named Win FastCmp function
+0012ee21	shared-unpaired	00606e40	DecompressRLEWithBlend; same-named Win FastCmp function
+0012f108	shared-unpaired	00607060	DecompressRLEWithBlendAndClip; same-named Win FastCmp function
+0012f41c	shared-unpaired	006072f0	DecompressRLEWithLookup2; same-named Win FastCmp function
+0012f64c	shared-unpaired	00607480	DecompressRLEWithLookup2AndClip; same-named Win FastCmp function
+0012f8e0	shared-unpaired	00607680	DecompressRLEWithLookup1; same-named Win FastCmp function
+0012fab0	shared-unpaired	006077c0	DecompressRLEWithLookup1AndClip; same-named Win FastCmp function
+0012fcd8	shared-unpaired	00607970	DecompressRLEWithBlend2; same-named Win FastCmp function
+0012ffc0	shared-unpaired	00607b90	DecompressRLEWithBlend2AndClip; same-named Win FastCmp function
+001302d4	shared-unpaired	00607680	DecompressRLEWithLookup1V2 is a Mac duplicate of Lookup1; Win has one copy at 00607680
+001304a4	shared-unpaired	006077c0	DecompressRLEWithLookup1AndClipV2 is a Mac duplicate; Win has one copy at 006077c0
+001306cc	shared-unpaired	00608110	DecompressRLEWithBlend3; same-named Win FastCmp function
+0013093c	shared-unpaired	006082e0	DecompressRLEWithBlend3AndClip; same-named Win FastCmp function
+00130c01	shared-unpaired	00608540	DecompressRLEDispatcher: halts 0x5ea/0x5eb, skips rows, picks the FASTCMP row blitter by remap, blend and clip
+001318ac	shared-unpaired	0060a9d0	win UnlinkCacheEntry: same unlink, async cel data free, free lines 0x82/0x8e
+0013268b	mac-only		evict callback for the cel cache, handed to Storm by GfxInitCelDataCache (Mac block); win registers nothing; the decode counter at +0x64 of the cache record is a Mac field
+001342e4	shared-unpaired	005fee10	win GetMemUsage: nUsedMemory read under the critical section
+00134317	shared-unpaired	005fee40	win GetCacheSize: pMaxMemory unlocked
+0013432b	shared-unpaired	005fee60	win CelDataCacheGetMemUsage returns gCelDataCacheLru.nBytesUsed
+0013433c	shared-unpaired	005fee70	win CelDataCacheGetMemLimit returns gCelDataCacheLru.dwBufSize
 0013434d	shared-unpaired	0089db60	address of the sprite cache D2GfxMemoryStrc; win names the data directly
-00134d0f	shared-unpaired	005fdea0	win SPRITECACHE_AllocEntry: MoveToFront or GetOrAlloc, CheckIfFileExists, seek, read, close, relocate
-00134ebb	shared-unpaired	005fe000	win SPRITECACHE_SetFreeEntryCallback stores its argument in a cache global
-00134ecf	shared-unpaired	005fe010	win SPRITECACHE_GetStats: pool size, hit and miss counts, used percent or -1
-00134f21	shared-unpaired	005fe060	win SPRITECACHE_Lock zeroes gSpriteCacheLru hit and miss counts (misnamed there)
-001351a1	shared-unpaired	0060a4c0	loop body of win TILECMP_RelocateSubTilePixelData (mac 00135375 jumps into it; win inlines it)
-001351e2	shared-unpaired	0060a390	Same name on Win (TILECMP_FixupMinimalPointers) and same fatal line 0x37f shape; not win-decompiled; pairer score -3 rejected
-00135375	shared-unpaired	0060a390	TILECMP_FixupMinimalPointers: null argument halts (line 0x3c9, the HaltTail 0060a3a0) else fixup
-001353b9	shared-unpaired	00604a30	GFX_SetSpriteCacheFreeCallback: forwards to SPRITECACHE_SetFreeEntryCallback
+00134d0f	shared-unpaired	005fdea0	win AllocEntry: MoveToFront or GetOrAlloc, CheckIfFileExists, seek, read, close, relocate
+00134ebb	shared-unpaired	005fe000	win SetFreeEntryCallback stores its argument in a cache global
+00134ecf	shared-unpaired	005fe010	win GetStats: pool size, hit and miss counts, used percent or -1
+00134f21	shared-unpaired	005fe060	win Lock zeroes gSpriteCacheLru hit and miss counts (misnamed there)
+001351a1	shared-unpaired	0060a4c0	loop body of win RelocateSubTilePixelData (mac 00135375 jumps into it; win inlines it)
+001351e2	shared-unpaired	0060a390	Same name on Win (FixupMinimalPointers) and same fatal line 0x37f shape; not win-decompiled; pairer score -3 rejected
+00135375	shared-unpaired	0060a390	FixupMinimalPointers: null argument halts (line 0x3c9, the HaltTail 0060a3a0) else fixup
+001353b9	shared-unpaired	00604a30	GfxSetSpriteCacheFreeCallback: forwards to SetFreeEntryCallback
 001360b9	compiler		Stack-arg thunk forwarding to COLLISN_CheckCellMask_RegArgs
 001361b4	compiler		Stack-arg thunk forwarding to AddCollision_Vector1
 0013629c	compiler		Stack-arg thunk forwarding to RemoveCollision_Vector1

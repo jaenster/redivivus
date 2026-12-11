@@ -983,7 +983,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawShadowTile",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "RENDERER_WINDOWED_CheckBlendedShadowsEnabled"
       ],
       "usedTypes": [
@@ -1026,7 +1026,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawTransWallTile",
-        "SPRITECACHE_AllocEntry"
+        "AllocEntry"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -1073,7 +1073,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawWallTile",
-        "SPRITECACHE_AllocEntry"
+        "AllocEntry"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -1131,7 +1131,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawGroundTile",
-        "SPRITECACHE_AllocEntry"
+        "AllocEntry"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",
@@ -1252,7 +1252,7 @@
         "SFileLoadFileEx",
         "SBmpDecodeImage",
         "SMemFree",
-        "D2GFX_FindNearestPaletteIndex",
+        "FindNearestPaletteIndex",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1290,7 +1290,7 @@
       "calledFunctions": [
         "PlayerSmacker",
         "RENDERER_WINDOWED_BlitSmackerFrame",
-        "D2GFX_FindNearestPaletteIndex",
+        "FindNearestPaletteIndex",
         "CloseSmacker"
       ],
       "usedTypes": [

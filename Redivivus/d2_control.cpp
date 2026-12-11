@@ -693,7 +693,7 @@ static void HandleLine(char* line, char* reply, int replyMax) {
                             aDir[(d >= 0 && d < 16) ? d : 16]++;
                             aOri[(o >= 0 && o < 16) ? o : 16]++;
                             // nSubTiles is the DT1 block count. DrawWallTile bails before writing
-                            // a single pixel when SPRITECACHE_AllocEntry sees it as 0, so a
+                            // a single pixel when AllocEntry sees it as 0, so a
                             // zero here is a wall that is not black but absent.
                             int nBlocks = pEntry->nSubTiles;
                             if (!nBlocks) nZeroBlk++;

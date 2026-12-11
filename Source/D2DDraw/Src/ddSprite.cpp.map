@@ -157,13 +157,13 @@
       "namespace": "D2DDraw::ddSprite",
       "calledFunctions": [
         "DrawImage",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
         "RENDERER_DIRECTDRAW_GetPalettePointer",
-        "CELCMP_DrawCelFrame"
+        "DrawCelFrame"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -211,13 +211,13 @@
       "namespace": "D2DDraw::ddSprite",
       "calledFunctions": [
         "DrawShiftedImage",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
         "RENDERER_DIRECTDRAW_GetPalettePointer",
-        "CELCMP_DrawCelFrame"
+        "DrawCelFrame"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -264,13 +264,13 @@
       "namespace": "D2DDraw::ddSprite",
       "calledFunctions": [
         "DrawVerticalCropImage",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
         "RENDERER_DIRECTDRAW_GetPalettePointer",
-        "CELCMP_DrawCelFrameFromGfxData"
+        "DrawCelFrameFromGfxData"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -317,10 +317,10 @@
       "namespace": "D2DDraw::ddSprite",
       "calledFunctions": [
         "DrawClippedImage",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "RENDERER_DDRAW_ComputeDC6ClipRect",
         "RENDERER_DIRECTDRAW_GetPalettePointer",
-        "CELCMP_DrawCelFrameFromGfxData"
+        "DrawCelFrameFromGfxData"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -363,13 +363,13 @@
       "namespace": "D2DDraw::ddSprite",
       "calledFunctions": [
         "DrawShadow",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
         "RENDERER_DDRAW_AreBlendedShadowsEnabled",
-        "CELCMP_DrawCelFrameCentered"
+        "DrawCelFrameCentered"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -441,7 +441,7 @@
       "namespace": "D2DDraw::ddSprite",
       "calledFunctions": [
         "DebugFillBackBuffer",
-        "DRAW_DebugFillRect",
+        "DrawDebugFillRect",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

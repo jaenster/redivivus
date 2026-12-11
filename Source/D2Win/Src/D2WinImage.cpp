@@ -83,7 +83,7 @@ BOOL __fastcall FORMS_DestroyD2WinImageEx(D2WinImageEx * pWinImageEx) {
     return D2WinMain::FORMS_DestroyControl((D2ControlStrc*)pWinImageEx);
 }
 
-// Sets nFrame (+0x40), clamped to [0, IMAGE_GetFramesCount(pCellFile)-1]; halts unless the control type is 2 (image); returns TRUE.
+// Sets nFrame (+0x40), clamped to [0, ImageGetFramesCount(pCellFile)-1]; halts unless the control type is 2 (image); returns TRUE.
 // The asm clamps the argument and stores it to [ESI+0x40] (004fd156).
 BOOL __stdcall D2WINIMAGE_SetFrame(::D2WinImage * pImage, int32_t nFrame) {
     int32_t nLine;
@@ -92,7 +92,7 @@ BOOL __stdcall D2WINIMAGE_SetFrame(::D2WinImage * pImage, int32_t nFrame) {
       exit(-1);
     }
 
-    nLine = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pImage->sControl.pDC6);
+    nLine = D2CMP::SRC::CelCmp::ImageGetFramesCount(pImage->sControl.pDC6);
     if (nFrame > nLine - 1) {
       nFrame = nLine - 1;
     }
@@ -124,7 +124,7 @@ int __stdcall D2WINIMAGE_GetFrameCount(::D2WinImage * pImage) {
       exit(-1);
     }
 
-    nLine = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pImage->sControl.pDC6);
+    nLine = D2CMP::SRC::CelCmp::ImageGetFramesCount(pImage->sControl.pDC6);
     return nLine;
 }
 

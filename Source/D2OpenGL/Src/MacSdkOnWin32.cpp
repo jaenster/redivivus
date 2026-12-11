@@ -894,7 +894,7 @@ void MAC_OnWindowZoom(void)
 
 BOOL SPRITECACHE_EnsureSpriteLoaded(::D2TileLibraryEntryStrc *pTile)
 {
-    return D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0);
+    return D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0);
 }
 
 int CloseHandle(void *hObject)

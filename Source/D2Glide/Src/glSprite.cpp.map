@@ -97,7 +97,7 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "RENDERER_GLIDE_GetSpriteMetadata",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -161,12 +161,12 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "RENDERER_GLIDE_UploadTextureToCache",
-        "CELCMP_GetDC6BlockPixelData",
+        "GetDC6BlockPixelData",
         "GLTEXCACHE_PromoteNodeToMRU",
         "RENDERER_GLIDE_SetTextureMode",
         "GLTEXCACHE_EnsureCapacity",
         "memset",
-        "CELCMP_DrawCelFrame",
+        "DrawCelFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -771,7 +771,7 @@
       "calledFunctions": [
         "RENDERER_GLIDE_InitSpriteCache",
         "AllocClientMemory",
-        "CELCMP_SetPixelDataFreeCallback",
+        "SetPixelDataFreeCallback",
         "RENDERER_GLIDE_IsPerspectiveMode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

@@ -169,12 +169,12 @@ void __fastcall D2PATCH_ClientPacketHandle(char* pBytes, uint32_t nSize) {
 // The originals, reached INDIRECTLY so the redirects below cannot rewrite them and
 // turn the wrappers into infinite recursion. A `CALL [mem]` is not a `CALL rel32`.
 void (__fastcall* g_pfnLRUCacheFreeEntry)(D2LRUCacheStrc*, D2LRUCacheNodeStrc*) =
-    &D2CMP::SRC::LRUCache::LRUCACHE_FreeEntry;
+    &D2CMP::SRC::LRUCache::FreeEntry;
 void (__fastcall* g_pfnLRUCacheMoveToFront)(D2LRUCacheStrc*, D2LRUCacheNodeStrc*) =
-    &D2CMP::SRC::LRUCache::LRUCACHE_MoveToFront;
+    &D2CMP::SRC::LRUCache::MoveToFront;
 
 // ---------------------------------------------------------------------------
-// LRUCACHE_Unlink writes through a null pointer on a single-entry list:
+// sUnlink writes through a null pointer on a single-entry list:
 //
 //     if (pEntry == pCache->pLRUTail) {
 //         pOldestEntry = pCache->pLRUTail->pPrev;   // null when it is the only node
@@ -185,9 +185,9 @@ void (__fastcall* g_pfnLRUCacheMoveToFront)(D2LRUCacheStrc*, D2LRUCacheNodeStrc*
 // GameCrashFix. Pre-empt the case in a wrapper rather than guarding inside the
 // function, because the wrapper is something we can own.
 //
-// LRUCACHE_Unlink is file-static in the original (VC8 passes it pCache in EDX and
+// sUnlink is file-static in the original (VC8 passes it pCache in EDX and
 // pNode in EAX), so it has no symbol to redirect. Its only two callers are
-// LRUCACHE_FreeEntry and LRUCACHE_MoveToFront, and both call it exactly when the
+// FreeEntry and MoveToFront, and both call it exactly when the
 // cache is not empty and the node is not null; their wrappers repair the list in
 // that same state, before the original runs. Unlink then finds an empty list and
 // returns at once, and the caller goes on as it would have after the old Unlink
@@ -402,12 +402,12 @@ int D2PATCH_RedirectFormatString(const char* pszOld, const char* pszNew, int nEx
 void D2PATCH_InstallAll(void) {
     if (InterlockedExchange(&g_bInstalled, 1)) return;
 
-    // LRUCACHE_FreeEntry: two calls from SpriteCache and two from LRUCache itself
-    // (FreeAll, GetOrAlloc). LRUCACHE_MoveToFront: two calls from SpriteCache. If
+    // FreeEntry: two calls from SpriteCache and two from LRUCache itself
+    // (FreeAll, GetOrAlloc). MoveToFront: two calls from SpriteCache. If
     // that ever stops being true the patch says so and does nothing.
-    D2PATCH_RedirectAllCalls((void*)&D2CMP::SRC::LRUCache::LRUCACHE_FreeEntry,
+    D2PATCH_RedirectAllCalls((void*)&D2CMP::SRC::LRUCache::FreeEntry,
                              (void*)&D2PATCH_LRUCACHE_FreeEntry, kLRUFreeEntryCalls);
-    D2PATCH_RedirectAllCalls((void*)&D2CMP::SRC::LRUCache::LRUCACHE_MoveToFront,
+    D2PATCH_RedirectAllCalls((void*)&D2CMP::SRC::LRUCache::MoveToFront,
                              (void*)&D2PATCH_LRUCACHE_MoveToFront, kLRUMoveToFrontCalls);
 
     // One call each, from NET_D2GS_SERVER_HandleAnyIncomingPacket.

@@ -244,7 +244,7 @@
         {
           "mac": "00134d0f",
           "name": "SPRITECACHE_EnsureSpriteLoaded",
-          "note": "Mac takes the tile only; the adapter calls Windows SPRITECACHE_AllocEntry 005fdea0, whose other two arguments the body never reads"
+          "note": "Mac takes the tile only; the adapter calls Windows AllocEntry 005fdea0, whose other two arguments the body never reads"
         }
       ],
       "platformHeader": "Source/D2OpenGL/Src/MacSdkOnWin32.h",

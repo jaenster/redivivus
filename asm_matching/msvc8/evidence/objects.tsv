@@ -160,7 +160,7 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 005b0da0	D2Game::Monster::AI::AI_CanApplyColdState	D2Game/Monster/AI/AI	convention	ecx			
 005c2970	D2Game::SKILLS::Items::ITEMMOD_GenerateQualityItem	D2Game/SKILLS/Items	convention	ecx			
 00603e70	TSHashTableReuse<>::Constructor	D2CMP/SRC/stpl_CELLIST	convention	ecx	Storm/_unnamespaced:1		
-00609120	D2CMP::SRC::LRUCache::LRUCACHE_PopOldest	D2CMP/SRC/LRUCache	convention	edx			
+00609120	D2CMP::SRC::LRUCache::PopOldest	D2CMP/SRC/LRUCache	convention	edx			
 0060de00	D2Common::Chat::Ignorelist::IgnoreList::SavePersistentSetting	D2Common/Chat/Ignorelist/IgnoreList	convention	ecx			
 0060df10	D2Common::Chat::Ignorelist::IgnoreList::AppendLineToFile	D2Common/Chat/Ignorelist/IgnoreList	convention	ecx			
 0060dff0	D2Common::Chat::Ignorelist::IGNORELIST_ParsePattern	D2Common/Chat/Ignorelist	convention	ecx			

@@ -381,7 +381,7 @@
         "exit",
         "DRLGROOM_GetRoomCoordinates",
         "CoordsMapToScreen",
-        "TILEPROJECT_GetTileCount",
+        "TileProjectGetTileCount",
         "DEBUG_DrawRoomBoundsRect",
         "D2GFX_DrawRect",
         "D2GFX_DrawString",

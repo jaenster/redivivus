@@ -151,7 +151,7 @@ static inline FARPROC GetProcAddress(HMODULE hModule, LPCSTR szProcName) {
 }
 static inline BOOL FreeLibrary(HMODULE hModule) { return FreeLibrary((HANDLE)(intptr_t)hModule); }
 #define OutputDebugStringA OutputDebugString
-// The Mac binary formats with libsystem's sprintf (SPRITECACHE_LoadDC6 0013333b), never wsprintf.
+// The Mac binary formats with libsystem's sprintf (sLoadDC6 0013333b), never wsprintf.
 #define wsprintfA sprintf
 static inline int MessageBoxA(HWND hWnd, LPCSTR szText, LPCSTR szCaption, UINT uType) {
     return MessageBox((void*)hWnd, szText, szCaption, uType);

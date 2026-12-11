@@ -56,7 +56,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "RENDERER_D3D_ExtractSpriteInfo",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6OffsetX",
         "GetDC6Height",
@@ -116,12 +116,12 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "RENDERER_DIRECT3D_UploadTextureToCache",
-        "CELCMP_GetDC6BlockPixelData",
+        "GetDC6BlockPixelData",
         "D3DTEXCACHE_InvalidateByIndex",
         "RENDERER_DIRECT3D_ErrorLog",
         "D3DTEXCACHE_EnsureAvailableNode",
         "memset",
-        "CELCMP_DrawCelFrame",
+        "DrawCelFrame",
         "DIRECTD3D_LogError",
         "RENDERER_D3D_ConvertPalettedTo16Bit",
         "RENDERER_D3D_CopySurfacePixels",
@@ -736,7 +736,7 @@
         "AllocClientMemory",
         "RENDERER_D3D_CreateSystemMemoryTexture",
         "RENDERER_DIRECT3D_ErrorLog",
-        "CELCMP_SetPixelDataFreeCallback",
+        "SetPixelDataFreeCallback",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

@@ -16,8 +16,8 @@
       "calledFunctions": [
         "DRLGROOMTILE_CountAnimTilesFromGrid",
         "GetGridFlags",
-        "TILEPROJECT_LookupTilesInAllProjects",
-        "TILEPROJECT_GetTileCount"
+        "TileProjectFindTilesInAllProjects",
+        "TileProjectGetTileCount"
       ],
       "usedTypes": [
         "D2DrlgGridStrc",
@@ -118,15 +118,15 @@
       "namespace": "D2Common::Drlg::DrlgAnim",
       "calledFunctions": [
         "DRLGANIM_AllocAnimatedTiles",
-        "TILEPROJECT_GetTileCount",
+        "TileProjectGetTileCount",
         "GetGridFlags",
-        "TILEPROJECT_LookupTilesInAllProjects",
+        "TileProjectFindTilesInAllProjects",
         "AllocServerMemory",
         "memset",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TILEPROJECT_GetAnimatedTileDataPtr",
+        "TileProjectGetAnimatedTileDataPtr",
         "DRLGROOMTILE_CreateFloorTileData",
         "DRLGROOMTILE_CreateShadowTileData",
         "DRLGROOMTILE_CreateWallTileData",

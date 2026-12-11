@@ -1449,7 +1449,7 @@
         "sprintf",
         "IMAGE_LoadDC6Ex",
         "UI_GetCursorIconIndex",
-        "IMAGE_GetFramesCount",
+        "ImageGetFramesCount",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width"
       ],

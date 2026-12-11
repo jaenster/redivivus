@@ -24,7 +24,7 @@ namespace D2CMP::Pallete {
 // puts the cookie below the two scalars, and the assertion's constant condition survives.
 D2_VC8_OPTIMIZE("", off)
 // 1.14d mac: 001320db
-void __fastcall PALETTE_LoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
+void __fastcall PaletteLoadFromFile(char * szPaletteName, int32_t nPaletteSet) {
     D2MPQFileStrc* pArchive;
     uint32_t nPaletteDataSize;
     {
@@ -48,21 +48,21 @@ void __fastcall PALETTE_LoadFromFile(char * szPaletteName, int32_t nPaletteSet) 
 D2_VC8_OPTIMIZE_END
 
 // 1.14d mac: 0013204b
-void __stdcall PALETTE_InitItemPalettes() {
-    PALETTE_LoadFromFile("grey", 1);
-    PALETTE_LoadFromFile("grey2", 2);
-    PALETTE_LoadFromFile("gold", 3);
-    PALETTE_LoadFromFile("brown", 4);
-    PALETTE_LoadFromFile("greybrown", 5);
-    PALETTE_LoadFromFile("invgrey", 6);
-    PALETTE_LoadFromFile("invgrey2", 7);
-    PALETTE_LoadFromFile("invgreybrown", 8);
+void __stdcall PaletteInitItemPalettes() {
+    PaletteLoadFromFile("grey", 1);
+    PaletteLoadFromFile("grey2", 2);
+    PaletteLoadFromFile("gold", 3);
+    PaletteLoadFromFile("brown", 4);
+    PaletteLoadFromFile("greybrown", 5);
+    PaletteLoadFromFile("invgrey", 6);
+    PaletteLoadFromFile("invgrey2", 7);
+    PaletteLoadFromFile("invgreybrown", 8);
 }
 
 // 1.14d mac: 0013223f
-void __stdcall PALETTE_SetAct(int32_t nAct) {
+void __stdcall PaletteSetAct(int32_t nAct) {
     // Static local variables (originally global data)
-    static uint32_t nPalleteAct = 0x1; D2_STATIC_GUARD(nPalleteAct, "D2CMP::Pallete::PALETTE_SetAct::nPalleteAct");
+    static uint32_t nPalleteAct = 0x1; D2_STATIC_GUARD(nPalleteAct, "D2CMP::Pallete::PaletteSetAct::nPalleteAct");
 
     if (!(nAct - 1U <= 4)) {
       return;
@@ -72,7 +72,7 @@ void __stdcall PALETTE_SetAct(int32_t nAct) {
 }
 
 // 1.14d mac: 00132244
-uint8_t * __stdcall PALETTE_GetItemPalette(int32_t nPaletteSet, int32_t nRow) {
+uint8_t * __stdcall PaletteGetItemPalette(int32_t nPaletteSet, int32_t nRow) {
     if (nPaletteSet < 9 && nRow < 0x15 && nPaletteSet && (nPaletteSet <= 2 || nPaletteSet > 4)) {
       return gaItemPaletteData + (nPaletteSet * 0x69 + nRow) * 0x100;
     }
@@ -80,12 +80,12 @@ uint8_t * __stdcall PALETTE_GetItemPalette(int32_t nPaletteSet, int32_t nRow) {
     return nullptr;
 }
 
-int __fastcall Unreferenced_00600c60(int param_1) {
+int __fastcall FindLowestSetBitThunk(int param_1) {
     int32_t iVar1 = D2Hell::D2MEM_FindLowestSetBit(param_1);
     return iVar1;
 }
 
-uint32_t __stdcall PALETTE_GetColorShiftIndex(int32_t nIndex, uint32_t dwMask) {
+uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t dwMask) {
     // Static local variables (originally global data)
     static uint32_t gdwPaletteTableSize[736] = {
     0x0,
@@ -824,7 +824,7 @@ uint32_t __stdcall PALETTE_GetColorShiftIndex(int32_t nIndex, uint32_t dwMask) {
     0x3e,
     0x1f,
     0x3f
-}; D2_STATIC_GUARD(gdwPaletteTableSize, "D2CMP::Pallete::PALETTE_GetColorShiftIndex::gdwPaletteTableSize");
+}; D2_STATIC_GUARD(gdwPaletteTableSize, "D2CMP::Pallete::PaletteGetColorShiftIndex::gdwPaletteTableSize");
 
     int32_t nLowestBit = D2Hell::D2MEM_FindLowestSetBit(dwMask);
     return gdwPaletteTableSize[nLowestBit * 0x20 + nIndex];

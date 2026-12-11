@@ -4614,19 +4614,19 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0012b62d	0012b632	5	FUN_0012b62d			9	
 0012b632	0012b63c	10	FUN_0012b632			8	
 0012b63c	0012b641	5	FUN_0012b63c			1	
-0012b641	0012b66d	44	D2CMP::SRC::CelCmp::CELCMP_GetDirectionFrameTableIndex		00600c90		
-0012b66d	0012b6f7	138	D2CMP::SRC::CelCmp::CELCMP_GetPaletteShiftValue		004db290		
-0012b6f7	0012b721	42	D2CMP::SRC::CelCmp::CELCMP_CanConvertFormat		00600d30		
-0012b721	0012b810	239	D2CMP::SRC::CelCmp::CELCMP_GetFrameDecodeHandlerReverse		00600e20		D2CMP/SRC/CelCmp.cpp
-0012b810	0012b91c	268	D2CMP::SRC::CelCmp::CELCMP_FixupPointersAndPrepare	D2CMP/SRC/CelCmp.cpp	00601340		D2CMP/SRC/CelCmp.cpp
+0012b641	0012b66d	44	D2CMP::SRC::CelCmp::GetDirectionFrameTableIndex		00600c90		
+0012b66d	0012b6f7	138	D2CMP::SRC::CelCmp::GetPaletteShiftValue		004db290		
+0012b6f7	0012b721	42	D2CMP::SRC::CelCmp::CanConvertFormat		00600d30		
+0012b721	0012b810	239	D2CMP::SRC::CelCmp::GetFrameDecodeHandlerReverse		00600e20		D2CMP/SRC/CelCmp.cpp
+0012b810	0012b91c	268	D2CMP::SRC::CelCmp::FixupPointersAndPrepare	D2CMP/SRC/CelCmp.cpp	00601340		D2CMP/SRC/CelCmp.cpp
 0012b91c	0012ba21	261	D2CMP::SRC::CelCmp::DeleteCellFile	D2CMP/SRC/CelCmp.cpp	00601a50		D2CMP/SRC/CelCmp.cpp
-0012ba21	0012bbcd	428	D2CMP::CelCmp::CELCMP_DrawCelFrame		006014c0		D2CMP/SRC/CelCmp.cpp
+0012ba21	0012bbcd	428	D2CMP::CelCmp::DrawCelFrame		006014c0		D2CMP/SRC/CelCmp.cpp
 0012bbcd	0012bc75	168	D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockFromGfxData		00601840		D2CMP/SRC/CelCmp.cpp
 0012bc75	0012bcb3	62	D2CMP::SRC::CelCmp::GetDC6Width		006018c0		D2CMP/SRC/CelCmp.cpp
 0012bcb3	0012bcf1	62	D2CMP::SRC::CelCmp::GetDC6Height		006018f0		D2CMP/SRC/CelCmp.cpp
 0012bcf1	0012bd2f	62	D2CMP::SRC::CelCmp::GetDC6OffsetX		00601920		D2CMP/SRC/CelCmp.cpp
 0012bd2f	0012bd6d	62	D2CMP::SRC::CelCmp::GetDC6OffsetY		00601950		D2CMP/SRC/CelCmp.cpp
-0012bd6d	0012bdac	63	D2CMP::SRC::CelCmp::IMAGE_GetFramesCount		006019f0		D2CMP/SRC/CelCmp.cpp
+0012bd6d	0012bdac	63	D2CMP::SRC::CelCmp::ImageGetFramesCount		006019f0		D2CMP/SRC/CelCmp.cpp
 0012bdac	0012bdc0	20	D2CMP::CelCmp::FUN_0012bdac		00601a30		D2CMP/SRC/CelCmp.cpp
 0012bdc0	0012bdd1	17	D2CMP::CelCmp::FUN_0012bdc0				D2CMP/SRC/CelCmp.cpp
 0012bdd1	0012be0f	62	D2CMP::CelCmp::FUN_0012bdd1		00601b10		D2CMP/SRC/CelCmp.cpp
@@ -4663,116 +4663,116 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 0012c812	0012c85d	75	TSExplicitList<TSHashObjectChunk<CELLIST,HASHKEY_NONE>,16>::UnlinkAll		00602690		
 0012c85e	0012c932	212	TSHashTableReuse<CELLIST,_HASHKEY_NONE,_0>::Constructor		00603e70		
 0012c940	0012c97f	63	D2CMP::FUN_0012c940			0	
-0012c97f	0012c99d	30	D2CMP::SRC::CelDataHash::CELDATAHASH_InitHashTable		0060aee0		
+0012c97f	0012c99d	30	D2CMP::SRC::CelDataHash::InitHashTable		0060aee0		
 0012c99d	0012c9f2	85	D2CMP::CelDataHash::CELDATAHASH_FreeEntry	D2CMP/SRC/CelDataHash.cpp	0060aeb0		D2CMP/SRC/CelDataHash.cpp
-0012c9f2	0012ca68	118	D2CMP::SRC::CelDataHash::CELDATAHASH_FindByFilename		0060af90		D2CMP/SRC/CelDataHash.cpp
-0012ca68	0012cb1f	183	D2CMP::SRC::CelDataHash::CELDATAHASH_AllocEntry	D2CMP/SRC/CelDataHash.cpp	0060b010		D2CMP/SRC/CelDataHash.cpp
+0012c9f2	0012ca68	118	D2CMP::SRC::CelDataHash::FindByFilename		0060af90		D2CMP/SRC/CelDataHash.cpp
+0012ca68	0012cb1f	183	D2CMP::SRC::CelDataHash::AllocEntry	D2CMP/SRC/CelDataHash.cpp	0060b010		D2CMP/SRC/CelDataHash.cpp
 0012cb1f	0012cb82	99	D2CMP::CELDATAHASH_RemoveEntry		0060b0b0		
-0012cb82	0012ccbe	316	D2CMP::SRC::Codec::CODEC_EncodeRLE		0060bdb0		
-0012ccbe	0012ce1c	350	D2CMP::SRC::Codec::CODEC_LoadPaletteFromFile		0060bf20		
-0012ce1c	0012eac3	7335	D2CMP::SRC::Codec::CODEC_DecompressAllFrames	D2CMP/SRC/Codec.cpp	0060bff0		D2CMP/SRC/Codec.cpp
-0012eac3	0012eb03	64	D2CMP::SRC::Codec::CODEC_InitializeFrameIterator		0060b4b0		
-0012eb03	0012ecd4	465	D2CMP::SRC::Codec::CODEC_AdvanceFrameIterator		0060b2b0		
-0012ecd4	0012ed06	50	D2CMP::SRC::CelCmp::GFX_InitGlobalCriticalSection		0060cd30		
-0012ed06	0012ed37	49	D2CMP::SRC::CelCmp::GFX_DestroyGlobalCriticalSection		0060cd50		
-0012ed3a	0012ed9b	97	D2CMP::FASTCMP_DecompressRLE		00606d40		
-0012ed9b	0012ee21	134	D2CMP::FASTCMP_DecompressRLEWithClip		00606da0		
-0012ee21	0012f0e8	711	D2CMP::FASTCMP_DecompressRLEWithBlend		00606e40		
-0012f108	0012f3fc	756	D2CMP::FASTCMP_DecompressRLEWithBlendAndClip		00607060		
-0012f41c	0012f62c	528	D2CMP::FASTCMP_DecompressRLEWithLookup2		006072f0		
-0012f64c	0012f8be	626	D2CMP::FASTCMP_DecompressRLEWithLookup2AndClip		00607480		
-0012f8e0	0012fa8e	430	D2CMP::FASTCMP_DecompressRLEWithLookup1		00607680		
-0012fab0	0012fcb8	520	D2CMP::FASTCMP_DecompressRLEWithLookup1AndClip		006077c0		
-0012fcd8	0012ff9f	711	D2CMP::FASTCMP_DecompressRLEWithBlend2		00607970		
-0012ffc0	001302b4	756	D2CMP::FASTCMP_DecompressRLEWithBlend2AndClip		00607b90		
-001302d4	00130482	430	D2CMP::FASTCMP_DecompressRLEWithLookup1_v2				
-001304a4	001306ac	520	D2CMP::FASTCMP_DecompressRLEWithLookup1AndClip_v2				
-001306cc	0013091b	591	D2CMP::FASTCMP_DecompressRLEWithBlend3		00608110		
-0013093c	00130bdd	673	D2CMP::FASTCMP_DecompressRLEWithBlend3AndClip		006082e0		
+0012cb82	0012ccbe	316	D2CMP::SRC::Codec::EncodeRLE		0060bdb0		
+0012ccbe	0012ce1c	350	D2CMP::SRC::Codec::LoadPaletteFromFile		0060bf20		
+0012ce1c	0012eac3	7335	D2CMP::SRC::Codec::DecompressAllFrames	D2CMP/SRC/Codec.cpp	0060bff0		D2CMP/SRC/Codec.cpp
+0012eac3	0012eb03	64	D2CMP::SRC::Codec::sInitFrameIterator		0060b4b0		
+0012eb03	0012ecd4	465	D2CMP::SRC::Codec::sAdvanceFrameIterator		0060b2b0		
+0012ecd4	0012ed06	50	D2CMP::SRC::CelCmp::GfxInitGlobalCriticalSection		0060cd30		
+0012ed06	0012ed37	49	D2CMP::SRC::CelCmp::GfxFreeGlobalCriticalSection		0060cd50		
+0012ed3a	0012ed9b	97	D2CMP::DecompressRLE		00606d40		
+0012ed9b	0012ee21	134	D2CMP::DecompressRLEWithClip		00606da0		
+0012ee21	0012f0e8	711	D2CMP::DecompressRLEWithBlend		00606e40		
+0012f108	0012f3fc	756	D2CMP::DecompressRLEWithBlendAndClip		00607060		
+0012f41c	0012f62c	528	D2CMP::DecompressRLEWithLookup2		006072f0		
+0012f64c	0012f8be	626	D2CMP::DecompressRLEWithLookup2AndClip		00607480		
+0012f8e0	0012fa8e	430	D2CMP::DecompressRLEWithLookup1		00607680		
+0012fab0	0012fcb8	520	D2CMP::DecompressRLEWithLookup1AndClip		006077c0		
+0012fcd8	0012ff9f	711	D2CMP::DecompressRLEWithBlend2		00607970		
+0012ffc0	001302b4	756	D2CMP::DecompressRLEWithBlend2AndClip		00607b90		
+001302d4	00130482	430	D2CMP::DecompressRLEWithLookup1V2				
+001304a4	001306ac	520	D2CMP::DecompressRLEWithLookup1AndClipV2				
+001306cc	0013091b	591	D2CMP::DecompressRLEWithBlend3		00608110		
+0013093c	00130bdd	673	D2CMP::DecompressRLEWithBlend3AndClip		006082e0		
 00130c01	001311d2	1489	D2CMP::D2CMP_DrawRleCelRows		00608540		
-001311d2	00131244	114	D2CMP::SRC::FindTiles::FINDTILE_AllocHashTable	D2CMP/SRC/FindTiles.cpp	0060cdb0		D2CMP/SRC/FindTiles.cpp
-00131244	00131308	196	D2CMP::SRC::FindTiles::FINDTILE_FreeHashTable	D2CMP/SRC/FindTiles.cpp	0060ce00		D2CMP/SRC/FindTiles.cpp
-00131308	0013151c	532	D2CMP::SRC::FindTiles::FINDTILE_Register	D2CMP/SRC/FindTiles.cpp	0060cfa0		D2CMP/SRC/FindTiles.cpp
-0013151c	001315e5	201	D2CMP::SRC::FindTiles::FINDTILE_Lookup		0060d040		
-001315e5	00131603	30	D2CMP::SRC::GfxHash::GFXHASH_InitHashTable		0060aaf0		
-00131603	00131722	287	D2CMP::SRC::GfxHash::GFXHASH_FindEntryByGfxData		0060ace0		D2CMP/SRC/GfxHash.cpp
-00131722	001317dc	186	D2CMP::SRC::GfxHash::GFXHASH_CalcHashKey		0060ac60		D2CMP/SRC/GfxHash.cpp
-001317dc	001318ac	208	D2CMP::SRC::GfxHash::GFX_AllocCacheEntry	D2CMP/SRC/GfxHash.cpp	0060adc0		D2CMP/SRC/GfxHash.cpp
+001311d2	00131244	114	D2CMP::SRC::FindTiles::AllocHashTable	D2CMP/SRC/FindTiles.cpp	0060cdb0		D2CMP/SRC/FindTiles.cpp
+00131244	00131308	196	D2CMP::SRC::FindTiles::FreeHashTable	D2CMP/SRC/FindTiles.cpp	0060ce00		D2CMP/SRC/FindTiles.cpp
+00131308	0013151c	532	D2CMP::SRC::FindTiles::Register	D2CMP/SRC/FindTiles.cpp	0060cfa0		D2CMP/SRC/FindTiles.cpp
+0013151c	001315e5	201	D2CMP::SRC::FindTiles::Find		0060d040		
+001315e5	00131603	30	D2CMP::SRC::GfxHash::InitHashTable		0060aaf0		
+00131603	00131722	287	D2CMP::SRC::GfxHash::FindEntryByGfxData		0060ace0		D2CMP/SRC/GfxHash.cpp
+00131722	001317dc	186	D2CMP::SRC::GfxHash::sCalcHashKey		0060ac60		D2CMP/SRC/GfxHash.cpp
+001317dc	001318ac	208	D2CMP::SRC::GfxHash::AllocCacheEntry	D2CMP/SRC/GfxHash.cpp	0060adc0		D2CMP/SRC/GfxHash.cpp
 001318ac	00131a69	445	D2CMP::GfxHash::GFXHASH_FreeEntry	D2CMP/SRC/GfxHash.cpp	0060a9d0		D2CMP/SRC/GfxHash.cpp
-00131a69	00131b2c	195	D2CMP::SRC::GfxHash::GFXHASH_CalcDirectionIndex		0060ab80		D2CMP/SRC/GfxHash.cpp
-00131b2c	00131c22	246	D2CMP::SRC::LRUCache::LRUCACHE_Init	D2CMP/SRC/LRUCache.cpp	00609020		D2CMP/SRC/LRUCache.cpp
-00131c22	00131c88	102	D2CMP::SRC::LRUCache::LRUCACHE_FreeAll	D2CMP/SRC/LRUCache.cpp	006093e0		D2CMP/SRC/LRUCache.cpp
-00131c88	00131d65	221	D2CMP::SRC::LRUCache::LRUCACHE_FreeEntry	D2CMP/SRC/LRUCache.cpp	006092d0		D2CMP/SRC/LRUCache.cpp
-00131d65	00131e2d	200	D2CMP::SRC::LRUCache::LRUCACHE_GetOrAlloc	D2CMP/SRC/LRUCache.cpp	00609420		D2CMP/SRC/LRUCache.cpp
-00131e2d	00131eed	192	D2CMP::SRC::LRUCache::LRUCACHE_AllocEntry		00609250		D2CMP/SRC/LRUCache.cpp
-00131eed	00131f8d	160	D2CMP::SRC::LRUCache::LRUCACHE_Unlink		00609180		D2CMP/SRC/LRUCache.cpp
-00131f8d	00131ff7	106	D2CMP::SRC::LRUCache::LRUCACHE_MoveToFront		00609380		D2CMP/SRC/LRUCache.cpp
+00131a69	00131b2c	195	D2CMP::SRC::GfxHash::CalcDirectionIndex		0060ab80		D2CMP/SRC/GfxHash.cpp
+00131b2c	00131c22	246	D2CMP::SRC::LRUCache::Init	D2CMP/SRC/LRUCache.cpp	00609020		D2CMP/SRC/LRUCache.cpp
+00131c22	00131c88	102	D2CMP::SRC::LRUCache::FreeAll	D2CMP/SRC/LRUCache.cpp	006093e0		D2CMP/SRC/LRUCache.cpp
+00131c88	00131d65	221	D2CMP::SRC::LRUCache::FreeEntry	D2CMP/SRC/LRUCache.cpp	006092d0		D2CMP/SRC/LRUCache.cpp
+00131d65	00131e2d	200	D2CMP::SRC::LRUCache::GetOrAlloc	D2CMP/SRC/LRUCache.cpp	00609420		D2CMP/SRC/LRUCache.cpp
+00131e2d	00131eed	192	D2CMP::SRC::LRUCache::sAllocEntry		00609250		D2CMP/SRC/LRUCache.cpp
+00131eed	00131f8d	160	D2CMP::SRC::LRUCache::sUnlink		00609180		D2CMP/SRC/LRUCache.cpp
+00131f8d	00131ff7	106	D2CMP::SRC::LRUCache::MoveToFront		00609380		D2CMP/SRC/LRUCache.cpp
 00131ff7	0013204b	84	D2CMP::Draw::D2GFX_GetColorWithAlphaFromPallete		00605210		
-0013204b	001320db	144	D2CMP::Pallete::PALETTE_InitItemPalettes		00600b80		
-001320db	0013223f	356	D2CMP::Pallete::PALETTE_LoadFromFile		006009c0		
-0013223f	00132244	5	D2CMP::Pallete::PALETTE_SetAct		00600c00		
-00132244	00132284	64	D2CMP::Pallete::PALETTE_GetItemPalette		00600c20		
-00132284	001322b6	50	D2CMP::SRC::SpriteCache::IMAGE_ReturnImageExtension		005fe1f0		
+0013204b	001320db	144	D2CMP::Pallete::PaletteInitItemPalettes		00600b80		
+001320db	0013223f	356	D2CMP::Pallete::PaletteLoadFromFile		006009c0		
+0013223f	00132244	5	D2CMP::Pallete::PaletteSetAct		00600c00		
+00132244	00132284	64	D2CMP::Pallete::PaletteGetItemPalette		00600c20		
+00132284	001322b6	50	D2CMP::SRC::SpriteCache::ImageReturnImageExtension		005fe1f0		
 001322b7	00132304	77	D2CMP::SRC::SpriteCache::SetCompressedDataGlobalAndSaveItToRegistry		005fe280		
-00132304	00132439	309	D2CMP::SRC::SpriteCache::GFX_InitCelDataCache		005ffd40		D2CMP/SRC/SpriteCache.cpp
-00132439	00132473	58	D2CMP::SPRITECACHE_LRU_RemoveCacheEntryCallback		005fe1d0		D2CMP/SRC/SpriteCache.cpp
-00132473	001324f5	130	D2CMP::SRC::SpriteCache::SPRITECACHE_ReleaseMemory	D2CMP/SRC/SpriteCache.cpp	005ffbe0		D2CMP/SRC/SpriteCache.cpp
-001324f5	0013260a	277	D2CMP::SRC::SpriteCache::GFX_AllocSpriteCache	D2CMP/SRC/SpriteCache.cpp	005fee90		D2CMP/SRC/SpriteCache.cpp
+00132304	00132439	309	D2CMP::SRC::SpriteCache::GfxInitCelDataCache		005ffd40		D2CMP/SRC/SpriteCache.cpp
+00132439	00132473	58	D2CMP::SpriteCacheLRURemoveCacheEntryCallback		005fe1d0		D2CMP/SRC/SpriteCache.cpp
+00132473	001324f5	130	D2CMP::SRC::SpriteCache::SpriteCacheFreeMemory2	D2CMP/SRC/SpriteCache.cpp	005ffbe0		D2CMP/SRC/SpriteCache.cpp
+001324f5	0013260a	277	D2CMP::SRC::SpriteCache::GfxAllocSpriteCache	D2CMP/SRC/SpriteCache.cpp	005fee90		D2CMP/SRC/SpriteCache.cpp
 0013260a	0013268b	129	D2CMP::SRC::SpriteCache::SPRITECACHE_Validate		005fe170		D2CMP/SRC/SpriteCache.cpp
 0013268b	001326d3	72	D2CMP::SRC::SpriteCache::SPRITECACHE_EvictCelCacheEntry			0	D2CMP/SRC/SpriteCache.cpp
-001326d3	00132763	144	D2CMP::SRC::SpriteCache::SPRITECACHE_Shutdown		005ffe30		
-00132763	0013282d	202	D2CMP::SRC::SpriteCache::SPRITECACHE_DecodeFrameByIndex		005ff6e0		D2CMP/SRC/SpriteCache.cpp
-0013282d	001328f2	197	D2CMP::SRC::SpriteCache::SPRITECACHE_FreeMemory		005ff630		
-001328f2	00132c9b	937	D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite		006001f0		
-00132c9b	00132f89	750	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDCC		005fe990		
-00132f89	00133008	127	D2CMP::SRC::SpriteCache::SPRITECACHE_AllocateMemory		005ff5b0		
-00133008	00133254	588	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadAndCacheDC6	D2CMP/SRC/SpriteCache.cpp	005fec90		D2CMP/SRC/SpriteCache.cpp
+001326d3	00132763	144	D2CMP::SRC::SpriteCache::Shutdown		005ffe30		
+00132763	0013282d	202	D2CMP::SRC::SpriteCache::DecodeFrameByIndex		005ff6e0		D2CMP/SRC/SpriteCache.cpp
+0013282d	001328f2	197	D2CMP::SRC::SpriteCache::SpriteCacheFreeMemory		005ff630		
+001328f2	00132c9b	937	D2CMP::SRC::SpriteCache::GetOrLoadSprite		006001f0		
+00132c9b	00132f89	750	D2CMP::SRC::SpriteCache::sLoadDCC		005fe990		
+00132f89	00133008	127	D2CMP::SRC::SpriteCache::SpriteCacheAllocMemory		005ff5b0		
+00133008	00133254	588	D2CMP::SRC::SpriteCache::sLoadAndCacheDC6	D2CMP/SRC/SpriteCache.cpp	005fec90		D2CMP/SRC/SpriteCache.cpp
 00133254	0013333b	231	D2CMP::SRC::SpriteCache::SPRITECACHE_FindByHash		005fec50		D2CMP/SRC/SpriteCache.cpp
-0013333b	0013365c	801	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDC6		005fe610		D2CMP/SRC/SpriteCache.cpp
-0013365c	001337dc	384	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadSpriteWithConversion		006000b0		D2CMP/SRC/SpriteCache.cpp
-001337dc	00133c8c	1200	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDCCAndCache	D2CMP/SRC/SpriteCache.cpp	005ffe90		D2CMP/SRC/SpriteCache.cpp
-00133ca4	00133ef8	596	D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync		006004e0		D2CMP/SRC/SpriteCache.cpp
-00133ef8	001342e1	1001	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadCelAndCache	D2CMP/SRC/SpriteCache.cpp	005fffa0		D2CMP/SRC/SpriteCache.cpp
+0013333b	0013365c	801	D2CMP::SRC::SpriteCache::sLoadDC6		005fe610		D2CMP/SRC/SpriteCache.cpp
+0013365c	001337dc	384	D2CMP::SRC::SpriteCache::sLoadSpriteWithConversion		006000b0		D2CMP/SRC/SpriteCache.cpp
+001337dc	00133c8c	1200	D2CMP::SRC::SpriteCache::sLoadDCCAndCache	D2CMP/SRC/SpriteCache.cpp	005ffe90		D2CMP/SRC/SpriteCache.cpp
+00133ca4	00133ef8	596	D2CMP::SRC::SpriteCache::PrecacheSpriteSync		006004e0		D2CMP/SRC/SpriteCache.cpp
+00133ef8	001342e1	1001	D2CMP::SRC::SpriteCache::sLoadCelAndCache	D2CMP/SRC/SpriteCache.cpp	005fffa0		D2CMP/SRC/SpriteCache.cpp
 001342e4	00134317	51	D2CMP::SpriteCache::FUN_001342e4		005fee10		D2CMP/SRC/SpriteCache.cpp
 00134317	00134328	17	D2CMP::SpriteCache::FUN_00134317		005fee40		D2CMP/SRC/SpriteCache.cpp
 0013432b	0013433c	17	D2CMP::SRC::SpriteCache::SPRITECACHE_GetCelCacheBytesUsed		005fee60		D2CMP/SRC/SpriteCache.cpp
 0013433c	0013434d	17	D2CMP::SRC::SpriteCache::SPRITECACHE_GetCelCacheBufSize		005fee70		D2CMP/SRC/SpriteCache.cpp
 0013434d	0013435e	17	D2CMP::SpriteCache::FUN_0013434d		0089db60		D2CMP/SRC/SpriteCache.cpp
-0013435e	00134467	265	D2CMP::SRC::SpriteCache::SPRITECACHE_EvictEntry	D2CMP/SRC/SpriteCache.cpp	005ff4a0		D2CMP/SRC/SpriteCache.cpp
-00134467	00134589	290	D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry2	D2CMP/SRC/SpriteCache.cpp	005ffc40		D2CMP/SRC/SpriteCache.cpp
-00134589	00134658	207	D2CMP::SRC::SpriteCache::SPRITECACHE_Query		005ff3f0		
-00134658	001346bc	100	D2CMP::SRC::SpriteCache::SPRITECACHE_AddToLRU		005ff0f0		D2CMP/SRC/SpriteCache.cpp
-001346bc	0013477a	190	D2CMP::SRC::SpriteCache::SPRITECACHE_RemoveFromLRU		005ff1b0		
-0013477a	001347ca	80	D2CMP::SRC::SpriteCache::SPRITECACHE_EvictOldest		005ff060		D2CMP/SRC/SpriteCache.cpp
+0013435e	00134467	265	D2CMP::SRC::SpriteCache::EvictEntry	D2CMP/SRC/SpriteCache.cpp	005ff4a0		D2CMP/SRC/SpriteCache.cpp
+00134467	00134589	290	D2CMP::SRC::SpriteCache::AllocEntry2	D2CMP/SRC/SpriteCache.cpp	005ffc40		D2CMP/SRC/SpriteCache.cpp
+00134589	00134658	207	D2CMP::SRC::SpriteCache::sQuery		005ff3f0		
+00134658	001346bc	100	D2CMP::SRC::SpriteCache::AddToLRU		005ff0f0		D2CMP/SRC/SpriteCache.cpp
+001346bc	0013477a	190	D2CMP::SRC::SpriteCache::sRemoveFromLRU		005ff1b0		
+0013477a	001347ca	80	D2CMP::SRC::SpriteCache::sEvictOldest		005ff060		D2CMP/SRC/SpriteCache.cpp
 001347ca	0013483f	117	D2CMP::SRC::SpriteCache::SPRITECACHE_EvictAll		005ff2a0		
 0013483f	001348c8	137	D2CMP::SRC::SpriteCache::SPRITECACHE_Register		005ff300		D2CMP/SRC/SpriteCache.cpp
 001348c9	0013491f	86	D2CMP::SRC::SpriteCache::SPRITECACHE_Flush		005ff3a0		D2CMP/SRC/SpriteCache.cpp
-0013491f	00134bce	687	D2CMP::SRC::SpriteCache::SPRITECACHE_FindOrLoad		005fe2b0		
-00134bec	00134c52	102	D2CMP::SRC::SpriteCache::GFX_InitLRUCache		005fe120		
-00134c52	00134cb9	103	D2CMP::SPRITECACHE_LRU_FreeEntryCallback		005fde50		D2CMP/SRC/SpriteCache.cpp
-00134cb9	00134d0f	86	D2CMP::SRC::SpriteCache::SPRITECACHE_Init		005fde10		D2CMP/SRC/SpriteCache.cpp
+0013491f	00134bce	687	D2CMP::SRC::SpriteCache::sFindOrLoad		005fe2b0		
+00134bec	00134c52	102	D2CMP::SRC::SpriteCache::GfxInitLRUCache		005fe120		
+00134c52	00134cb9	103	D2CMP::SpriteCacheLRUFreeEntryCallback		005fde50		D2CMP/SRC/SpriteCache.cpp
+00134cb9	00134d0f	86	D2CMP::SRC::SpriteCache::Init		005fde10		D2CMP/SRC/SpriteCache.cpp
 00134d0f	00134e14	261	D2CMP::SRC::SpriteCache::SPRITECACHE_EnsureSpriteLoaded		005fdea0		D2CMP/SRC/SpriteCache.cpp
-00134e14	00134ebb	167	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadFromFile		005fdf80		
+00134e14	00134ebb	167	D2CMP::SRC::SpriteCache::LoadFromFile		005fdf80		
 00134ebb	00134ecf	20	D2CMP::SpriteCache::FUN_00134ebb		005fe000		D2CMP/SRC/SpriteCache.cpp
 00134ecf	00134f21	82	D2CMP::SRC::SpriteCache::SPRITECACHE_GetSpriteCacheStats		005fe010		D2CMP/SRC/SpriteCache.cpp
 00134f21	00134f40	31	D2CMP::SRC::SpriteCache::SPRITECACHE_ResetHitMissCounts		005fe060		D2CMP/SRC/SpriteCache.cpp
-00134f40	00134f5f	31	D2CMP::SRC::SpriteCache::SPRITECACHE_Unlock		005fe070		
-00134f5f	00134fcf	112	D2CMP::SRC::SpriteCache::SPRITECACHE_TouchEntry		005fe080		
-00134fcf	001351a1	466	D2CMP::SRC::Tilecmp::TILECMP_FreeTileCache	D2CMP/SRC/Tilecmp.cpp	00609e90		D2CMP/SRC/Tilecmp.cpp
+00134f40	00134f5f	31	D2CMP::SRC::SpriteCache::Unlock		005fe070		
+00134f5f	00134fcf	112	D2CMP::SRC::SpriteCache::TouchEntry		005fe080		
+00134fcf	001351a1	466	D2CMP::SRC::Tilecmp::FreeTileCache	D2CMP/SRC/Tilecmp.cpp	00609e90		D2CMP/SRC/Tilecmp.cpp
 001351a1	001351e2	65	D2CMP::Tilecmp::FUN_001351a1		0060a4c0		D2CMP/SRC/Tilecmp.cpp
-001351e2	001352d6	244	D2CMP::SRC::Tilecmp::TILECMP_FixupMinimalPointers		0060a390		D2CMP/SRC/Tilecmp.cpp
-001352d6	00135375	159	D2CMP::SRC::Tilecmp::TILECMP_RegisterTilesForLookup		0060a440		
+001351e2	001352d6	244	D2CMP::SRC::Tilecmp::FixupMinimalPointers		0060a390		D2CMP/SRC/Tilecmp.cpp
+001352d6	00135375	159	D2CMP::SRC::Tilecmp::RegisterTilesForLookup		0060a440		
 00135375	001353b9	68	D2CMP::FUN_00135375				
-001353b9	001353c2	9	D2CMP::SRC::CelCmp::GFX_SetSpriteCacheFreeCallback		00604a30		
-001353c2	00135468	166	D2CMP::DUNGEON::Dungeon::TILEPROJECT_AllocSlot		00604a40		
-00135468	00135500	152	D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects		00604ae0		
+001353b9	001353c2	9	D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback		00604a30		
+001353c2	00135468	166	D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot		00604a40		
+00135468	00135500	152	D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects		00604ae0		
 00135500	0013553e	62	D2CMP::DUNGEON::Dungeon::GetOrientation		00604b60		
 0013553e	0013557c	62	D2CMP::DUNGEON::Dungeon::GetIndex		00604b90		
-0013557c	001355bb	63	D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount		00604bc0		
-001355bb	001355f9	62	D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr		00604c20		
+0013557c	001355bb	63	D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount		00604bc0		
+001355bb	001355f9	62	D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr		00604c20		
 001355f9	00135637	62	D2CMP::DUNGEON::Dungeon::GetSubIndex		00604c50		
-00135637	00135675	62	D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetRoofHeightIndex		00604cb0		
-00135675	001356b5	64	D2CMP::DUNGEON::Dungeon::TILE_GetTileFlags		00604ce0		
+00135637	00135675	62	D2CMP::DUNGEON::Dungeon::TileProjectGetRoofHeightIndex		00604cb0		
+00135675	001356b5	64	D2CMP::DUNGEON::Dungeon::TileGetTileFlags		00604ce0		
 001356b5	0013574f	154	D2CMP::SRC::TileProjects::Free	D2CMP/SRC/TileProjects.cpp	006006b0		D2CMP/SRC/TileProjects.cpp
 0013574f	00135922	467	D2CMP::SRC::TileProjects::Alloc	D2CMP/SRC/TileProjects.cpp	00600790		D2CMP/SRC/TileProjects.cpp
 00135922	001359c8	166	D2Common::Chat::Chat::Alloc	D2Common/Chat/Chat.cpp	00661110		D2Common/Chat/Chat.cpp

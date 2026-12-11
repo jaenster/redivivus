@@ -67,9 +67,9 @@ void __stdcall Free() {
     while (pMemoryToFree) {
       D2TileProjectStrc* pDVar1;
       pDVar1 = pMemoryToFree->pNext;
-      Tilecmp::TILECMP_FreeTileCache(pMemoryToFree->pTileLibrary, 0);
+      Tilecmp::FreeTileCache(pMemoryToFree->pTileLibrary, 0);
       pMemoryToFree->pTileLibrary = 0;
-      FindTiles::FINDTILE_FreeHashTable(pMemoryToFree->pHash);
+      FindTiles::FreeHashTable(pMemoryToFree->pHash);
       pMemoryToFree->pHash = 0;
       D2_FREE_AT(pMemoryToFree, ".\\SRC\\TileProjects.cpp", 0x2a);
       pMemoryToFree = pDVar1;
@@ -78,7 +78,7 @@ void __stdcall Free() {
     gpTileProjectListHead = 0;
 }
 
-static D2TileProjectStrc * TILEPROJECT_FindByFilename(char * szFilename) {
+static D2TileProjectStrc * sFindByFilename(char * szFilename) {
     for (D2TileProjectStrc* pProject = gpTileProjectListHead; pProject; pProject = pProject->pNext) {
       if (!strcmp(pProject->szFilename, szFilename)) {
         return pProject;
@@ -88,8 +88,8 @@ static D2TileProjectStrc * TILEPROJECT_FindByFilename(char * szFilename) {
     return nullptr;
 }
 
-D2TileLibraryHashStrc * __stdcall TILEPROJECT_GetProjectId(char * szText) {
-    D2TileProjectStrc* pTileProjectNode = TILEPROJECT_FindByFilename(szText);
+D2TileLibraryHashStrc * __stdcall GetProjectId(char * szText) {
+    D2TileProjectStrc* pTileProjectNode = sFindByFilename(szText);
     if (pTileProjectNode) {
       return pTileProjectNode->pHash;
     }
@@ -102,13 +102,13 @@ D2TileLibraryHashStrc * __stdcall TILEPROJECT_GetProjectId(char * szText) {
 D2TileLibraryHeaderStrc * __stdcall Alloc(D2TileLibraryHashStrc * * ppHash, char * szFilename) {
     D2TileLibraryHeaderStrc* pTileData = 0;
     D2MPQFileStrc* pFile = 0;
-    D2TileProjectStrc* pExistingNode = TILEPROJECT_FindByFilename(szFilename);
+    D2TileProjectStrc* pExistingNode = sFindByFilename(szFilename);
     if (pExistingNode) {
       *ppHash = pExistingNode->pHash;
       return pExistingNode->pTileLibrary;
     }
 
-    uint32_t nFileSize = SpriteCache::SPRITECACHE_LoadFromFile(szFilename);
+    uint32_t nFileSize = SpriteCache::LoadFromFile(szFilename);
     D2TileLibraryHeaderStrc* pTileBuffer = (D2TileLibraryHeaderStrc*)D2_ALLOC_AT(nFileSize, ".\\SRC\\TileProjects.cpp", 0x6b);
     if (!pTileBuffer) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6c);
@@ -119,8 +119,8 @@ D2TileLibraryHeaderStrc * __stdcall Alloc(D2TileLibraryHashStrc * * ppHash, char
     D2Hell::CheckIfFileExists(nullptr, szFilename, &pFile, 0);
     D2Hell::D2FILE_ReadFile(nullptr, pFile, pTileBuffer, nFileSize);
     D2Hell::D2FILE_CloseFile(nullptr, pFile);
-    Tilecmp::TILECMP_FixupMinimalPointers(pTileBuffer, &pTileData, szFilename);
-    D2TileLibraryHashStrc* pNewHash = Tilecmp::TILECMP_RegisterTilesForLookup(pTileData);
+    Tilecmp::FixupMinimalPointers(pTileBuffer, &pTileData, szFilename);
+    D2TileLibraryHashStrc* pNewHash = Tilecmp::RegisterTilesForLookup(pTileData);
     D2TileProjectStrc* pNewNode = D2_NEW_AT(D2TileProjectStrc, ".\\SRC\\TileProjects.cpp", 0x7b);
     if (!pNewNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x7c);
@@ -142,7 +142,7 @@ D2TileLibraryHeaderStrc * __stdcall Alloc(D2TileLibraryHashStrc * * ppHash, char
 namespace D2CMP::Pallete {
 
 // Calls pfnCallback(pTileEntry, pContext) for every tile entry of every loaded tile project (gpTileProjectListHead); returns the call count.
-int32_t __stdcall TILEPROJECT_ForEachTileEntry(pfnTileEntryEnum pfnCallback, void * pContext) {
+int32_t __stdcall TileProjectForEachTileEntry(pfnTileEntryEnum pfnCallback, void * pContext) {
     D2TileProjectStrc* pProject = SRC::TileProjects::gpTileProjectListHead;
     int nInvokeCount = 0;
     if (!pfnCallback) {
@@ -161,7 +161,7 @@ int32_t __stdcall TILEPROJECT_ForEachTileEntry(pfnTileEntryEnum pfnCallback, voi
 }
 
 // Returns the tile library whose pTiles array holds pTargetEntry, or NULL.
-D2TileLibraryHeaderStrc * __stdcall TILEPROJECT_FindLibraryOfTile(D2TileLibraryEntryStrc * pTargetEntry) {
+D2TileLibraryHeaderStrc * __stdcall TileProjectFindLibraryOfTile(D2TileLibraryEntryStrc * pTargetEntry) {
     D2TileLibraryEntryStrc* pTileEntry;
     D2TileLibraryHeaderStrc* pTileBuffer;
     D2TileProjectStrc* pCacheIter = SRC::TileProjects::gpTileProjectListHead;

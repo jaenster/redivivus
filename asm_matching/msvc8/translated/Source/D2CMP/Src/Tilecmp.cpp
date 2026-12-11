@@ -64,7 +64,7 @@ typedef uint8_t (__stdcall *pfnRGBToPaletteIndex)(uint8_t nRed, uint8_t nGreen, 
 namespace D2CMP { namespace SRC { namespace Tilecmp {
 
 // Allocates and zero-initializes a tile node via Fog::Memory::AllocClientMemory; the pointer stays in EAX through the init writes and RET, matching the caller's extraout variable pNewTileNode.
-D2TileCmpTileNodeStrc * __stdcall TILECMP_AllocTileNode() {
+D2TileCmpTileNodeStrc * __stdcall AllocTileNode() {
     D2TileCmpTileNodeStrc* pTileNode = D2_NEW_AT(D2TileCmpTileNodeStrc, ".\\SRC\\Tilecmp.cpp", 0x23);
     if (!pTileNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x24);
@@ -76,7 +76,7 @@ D2TileCmpTileNodeStrc * __stdcall TILECMP_AllocTileNode() {
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-static void TILECMP_FreeTileNode(D2TileCmpTileNodeStrc * pTileNode) {
+static void sFreeTileNode(D2TileCmpTileNodeStrc * pTileNode) {
     if (!pTileNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x31);
       exit(-1);
@@ -91,7 +91,7 @@ static void TILECMP_FreeTileNode(D2TileCmpTileNodeStrc * pTileNode) {
 static_assert(sizeof(void*) != 4 || sizeof(D2TileCmpTileSetStrc) == 0x60, "D2_ALLOC_AT(sizeof(D2TileCmpTileSetStrc)): the 32-bit layout must be the 0x60 bytes 1.14d allocates");
 
 // @sourcefile .\SRC\Tilecmp.cpp
-D2TileCmpTileSetStrc * __stdcall TILECMP_AllocTileSet() {
+D2TileCmpTileSetStrc * __stdcall AllocTileSet() {
     void* pTileSet = D2_ALLOC_AT(sizeof(D2TileCmpTileSetStrc), ".\\SRC\\Tilecmp.cpp", 0x45);
     if (!pTileSet) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x46);
@@ -103,7 +103,7 @@ D2TileCmpTileSetStrc * __stdcall TILECMP_AllocTileSet() {
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-static void TILECMP_FreeTileSet(D2TileCmpTileSetStrc * pTileSet) {
+static void sFreeTileSet(D2TileCmpTileSetStrc * pTileSet) {
     D2TileCmpTileNodeStrc* pNextNode;
     if (!pTileSet) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x54);
@@ -125,7 +125,7 @@ static void TILECMP_FreeTileSet(D2TileCmpTileSetStrc * pTileSet) {
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall TILECMP_AllocTileLink(uint32_t dwTileRef, uint32_t dwLinkData) {
+void __stdcall AllocTileLink(uint32_t dwTileRef, uint32_t dwLinkData) {
     uint32_t* pTileLink = (uint32_t*)D2_ALLOC_AT(4 * sizeof(uint32_t), ".\\SRC\\Tilecmp.cpp", 0x6d);
     if (!pTileLink) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6e);
@@ -138,7 +138,7 @@ void __stdcall TILECMP_AllocTileLink(uint32_t dwTileRef, uint32_t dwLinkData) {
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall TILECMP_FreeTileSetChain(D2TileCmpTileSetListStrc * pTileSetList) {
+void __stdcall FreeTileSetChain(D2TileCmpTileSetListStrc * pTileSetList) {
     D2TileCmpTileSetStrc* pNextTileSet;
     if (!pTileSetList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x80);
@@ -148,20 +148,20 @@ void __stdcall TILECMP_FreeTileSetChain(D2TileCmpTileSetListStrc * pTileSetList)
     D2TileCmpTileSetStrc* pCurTileSet = pTileSetList->pTileSetHead;
     while (pCurTileSet) {
       pNextTileSet = pCurTileSet->pTileSetChain;
-      TILECMP_FreeTileSet(pCurTileSet);
+      sFreeTileSet(pCurTileSet);
       pCurTileSet = pNextTileSet;
     }
 
     D2_FREE_AT(pTileSetList, ".\\SRC\\Tilecmp.cpp", 0x8c);
 }
 
-void __stdcall TILECMP_AddTileToSet(D2TileCmpTileSetListStrc * pTileSetList, uint16_t wFlags, uint16_t wRoofHeight, uint32_t nOrientation, uint32_t nMainIndex, uint32_t nSubIndex, uint32_t nRarity, uint32_t nDirection, uint32_t * pSubTileFlags) {
+void __stdcall AddTileToSet(D2TileCmpTileSetListStrc * pTileSetList, uint16_t wFlags, uint16_t wRoofHeight, uint32_t nOrientation, uint32_t nMainIndex, uint32_t nSubIndex, uint32_t nRarity, uint32_t nDirection, uint32_t * pSubTileFlags) {
     if (!pTileSetList) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa2);
       exit(-1);
     } else {
       D2TileCmpTileSetStrc* pDVar1;
-      pDVar1 = TILECMP_AllocTileSet();
+      pDVar1 = AllocTileSet();
       if (!pDVar1) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xa6);
         exit(-1);
@@ -184,7 +184,7 @@ void __stdcall TILECMP_AddTileToSet(D2TileCmpTileSetListStrc * pTileSetList, uin
     }
 }
 
-static BOOL __stdcall TILECMP_ValidateTilePixels(uint8_t * pTilePixels, int32_t nPitch, D2TileCmpTileSetStrc * pTile) {
+static BOOL __stdcall sCheckTilePixels(uint8_t * pTilePixels, int32_t nPitch, D2TileCmpTileSetStrc * pTile) {
     uint8_t nTileFlags = pTile->field_0x51;
     if (nTileFlags & 2) {
       const uint8_t* pKey = reinterpret_cast<const uint8_t*>(&pTile->sTransparentColor);
@@ -216,7 +216,7 @@ static BOOL __stdcall TILECMP_ValidateTilePixels(uint8_t * pTilePixels, int32_t 
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall TILECMP_CacheTileData(D2TileCmpTileSetStrc * pTileMeasures, uint32_t * pTilePixels, int32_t nPitch, int32_t nOffsetX, int32_t nOffsetY) {
+void __stdcall CacheTileData(D2TileCmpTileSetStrc * pTileMeasures, uint32_t * pTilePixels, int32_t nPitch, int32_t nOffsetX, int32_t nOffsetY) {
     D2TileCmpTileNodeStrc* pNewTileNode;
     void* pNodePixelBuf;
     if (!pTileMeasures) {
@@ -229,12 +229,12 @@ void __stdcall TILECMP_CacheTileData(D2TileCmpTileSetStrc * pTileMeasures, uint3
     }
 
     BOOL bPixelsValid;
-    bPixelsValid = TILECMP_ValidateTilePixels((uint8_t*)pTilePixels, nPitch, pTileMeasures);
+    bPixelsValid = sCheckTilePixels((uint8_t*)pTilePixels, nPitch, pTileMeasures);
     if (bPixelsValid) {
       return;
     }
 
-    pNewTileNode = TILECMP_AllocTileNode();
+    pNewTileNode = AllocTileNode();
     if (!pNewTileNode) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x109);
       exit(-1);
@@ -278,7 +278,7 @@ void __stdcall TILECMP_CacheTileData(D2TileCmpTileSetStrc * pTileMeasures, uint3
     }
 }
 
-static BOOL __stdcall TILECMP_CheckTilePatternRLE(D2PaletteEntryStrc sColorKey, char * pPixelBuf) {
+static BOOL __stdcall sCheckTilePatternRLE(D2PaletteEntryStrc sColorKey, char * pPixelBuf) {
     for (int nCount = 0; nCount < 0x200; nCount++) {
       if ((uint8_t)pPixelBuf[0] != sColorKey.r || (uint8_t)pPixelBuf[1] != sColorKey.g || (uint8_t)pPixelBuf[2] != sColorKey.b) {
         return 1;
@@ -291,7 +291,7 @@ static BOOL __stdcall TILECMP_CheckTilePatternRLE(D2PaletteEntryStrc sColorKey, 
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-static void __stdcall TILECMP_ExtractIsometricSubTile(D2TileCmpTileNodeStrc * pSubTile, void * pTileData, D2PaletteEntryStrc sColorKey, size_t nSubTileIndex, int32_t nSubTileOffset) {
+static void __stdcall sExtractIsometricSubTile(D2TileCmpTileNodeStrc * pSubTile, void * pTileData, D2PaletteEntryStrc sColorKey, size_t nSubTileIndex, int32_t nSubTileOffset) {
     uint8_t* pSubTilePixelBuf = (uint8_t*)D2_ALLOC_AT(0x600, ".\\SRC\\Tilecmp.cpp", 0x154);
     if (!pSubTilePixelBuf) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (uint8_t*)Fog::Src::ErrorManager::GetInstructionPointer(), 0x155);
@@ -328,7 +328,7 @@ static void __stdcall TILECMP_ExtractIsometricSubTile(D2TileCmpTileNodeStrc * pS
       iRow++;
     } while (iRow < 0xf);
 
-    BOOL BVar1 = TILECMP_CheckTilePatternRLE(sColorKey, (char*)pSubTilePixelBuf);
+    BOOL BVar1 = sCheckTilePatternRLE(sColorKey, (char*)pSubTilePixelBuf);
     if (BVar1) {
       pSubTile->wFlags |= 0x2001;
       pSubTile->pPixelBuf = pSubTilePixelBuf;
@@ -340,7 +340,7 @@ static void __stdcall TILECMP_ExtractIsometricSubTile(D2TileCmpTileNodeStrc * pS
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-static void TILECMP_Generate25SubTiles(D2TileCmpTileSetStrc * pTileSet, void * pDT1Data) {
+static void sGenerate25SubTiles(D2TileCmpTileSetStrc * pTileSet, void * pDT1Data) {
     // Static local variables (originally global data)
     static D2TileCmpSubTileOffset gaTileCmpSubTileOffsets[25] = {
     {
@@ -443,14 +443,14 @@ static void TILECMP_Generate25SubTiles(D2TileCmpTileSetStrc * pTileSet, void * p
         /* .nPixelCol = */ 0x40,
         /* .nPixelRow = */ 0x40
     }
-}; D2_STATIC_GUARD(gaTileCmpSubTileOffsets, "D2CMP::SRC::Tilecmp::TILECMP_Generate25SubTiles::gaTileCmpSubTileOffsets");
+}; D2_STATIC_GUARD(gaTileCmpSubTileOffsets, "D2CMP::SRC::Tilecmp::sGenerate25SubTiles::gaTileCmpSubTileOffsets");
 
     for (int iSubTile = 0; iSubTile < (int)_countof(gaTileCmpSubTileOffsets); iSubTile++) {
       char cSubTileCol;
       D2TileCmpTileNodeStrc sSubTile;
       D2TileCmpTileNodeStrc* pNewNode;
       memset(&sSubTile, 0, sizeof(sSubTile));
-      TILECMP_ExtractIsometricSubTile(&sSubTile, pDT1Data, pTileSet->sTransparentColor, gaTileCmpSubTileOffsets[iSubTile].nPixelCol, gaTileCmpSubTileOffsets[iSubTile].nPixelRow);
+      sExtractIsometricSubTile(&sSubTile, pDT1Data, pTileSet->sTransparentColor, gaTileCmpSubTileOffsets[iSubTile].nPixelCol, gaTileCmpSubTileOffsets[iSubTile].nPixelRow);
       cSubTileCol = (char)(iSubTile / 5);
       sSubTile.nSubIdxLo = (char)iSubTile + cSubTileCol * -5;
       sSubTile.nSubIdxHi = cSubTileCol;
@@ -471,7 +471,7 @@ static void TILECMP_Generate25SubTiles(D2TileCmpTileSetStrc * pTileSet, void * p
     }
 }
 
-void __stdcall TILECMP_InitTileSetFromDT1(D2TileCmpTileSetStrc * pTileSet, void * nDT1Data) {
+void __stdcall InitTileSetFromDT1(D2TileCmpTileSetStrc * pTileSet, void * nDT1Data) {
     if (!pTileSet) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1c3);
       exit(-1);
@@ -481,7 +481,7 @@ void __stdcall TILECMP_InitTileSetFromDT1(D2TileCmpTileSetStrc * pTileSet, void 
         exit(-1);
       }
 
-      TILECMP_Generate25SubTiles(pTileSet, nDT1Data);
+      sGenerate25SubTiles(pTileSet, nDT1Data);
       pTileSet->nMinY = 0;
       pTileSet->nMaxY = -0x80;
       pTileSet->nMinX = 0;
@@ -491,7 +491,7 @@ void __stdcall TILECMP_InitTileSetFromDT1(D2TileCmpTileSetStrc * pTileSet, void 
 }
 
 // Copies a tile-set node into its serialized subtile record and moves the pixel buffer with it: the
-// node gives up pPixelBuf. Expanded inline by TILECMP_SerializeTileSet; 1.14d also keeps an
+// node gives up pPixelBuf. Expanded inline by sSerializeTileSet; 1.14d also keeps an
 // unreferenced out-of-line copy (keep_ below).
 static inline void TILECMP_MoveNodeToSubTile(D2GroundSubTileStrc * pDstSubTile, D2TileCmpTileNodeStrc * pSrcNode) {
     pDstSubTile->nOffsetX = pSrcNode->wOffsetX;
@@ -506,7 +506,7 @@ static inline void TILECMP_MoveNodeToSubTile(D2GroundSubTileStrc * pDstSubTile, 
 
 // @sourcefile .\SRC\Tilecmp.cpp
 // @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609c82). It stays because the halt tail at 00609cbb is reached at two stack depths (PUSH 0x202 with ESI/EDI saved, PUSH 0x213 after POP ESI); without it the decompiler reads the 0x213 slot as unaff_ESI.
-static void __stdcall TILECMP_SerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2TileLibraryEntryStrc * pDstEntry, uintptr_t nErrLine) {
+static void __stdcall sSerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSet, D2TileLibraryEntryStrc * pDstEntry, uintptr_t nErrLine) {
     int nCopiedNodes;
     uint16_t wOrientationTmp;
     pDstEntry->nDirection = pSrcTileSet->nDirection;
@@ -556,7 +556,7 @@ static void __stdcall TILECMP_SerializeTileSet(D2TileCmpTileSetStrc * pSrcTileSe
 
 // @sourcefile .\SRC\Tilecmp.cpp
 // @note ESI nErrLine is not a real input (ESI is only saved, then overwritten at 00609df0). It stays because the halt tail at 00609d71 is reached at several stack depths (0x224/0x22d/0x239/0x247); without it the decompiler reads the 0x239 line as unaff_ESI.
-static uint32_t __stdcall TILECMP_ExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileSetList, D2TileLibraryHeaderStrc * * ppOutBuffer, DWORD nErrLine) {
+static uint32_t __stdcall sExportCacheToBuffer(D2TileCmpTileSetListStrc * pTileSetList, D2TileLibraryHeaderStrc * * ppOutBuffer, DWORD nErrLine) {
     D2TileLibraryEntryStrc* pSerialTileSetArray;
     size_t nTileSetArrayBytes;
     D2TileCmpTileSetStrc* pCurTileSetChain;
@@ -603,9 +603,9 @@ static uint32_t __stdcall TILECMP_ExportCacheToBuffer(D2TileCmpTileSetListStrc *
           do {
 #if D2_ARCH_X86
             // &pExportHeader->pTiles[nSerializedTileSets], in the 32-bit build's form (pTileSetList counts 6 records of 0x10 per 0x60-byte entry)
-            TILECMP_SerializeTileSet(pCurTileSetChain, (D2TileLibraryEntryStrc*)(((D2TileLibraryEntryStrc*)(pExportHeader->pTiles->abSubTileFlags - 0x28))->abSubTileFlags + (intptr_t)&pTileSetList[-3].nTileSetCount), (uintptr_t)pCurTileSetChain);
+            sSerializeTileSet(pCurTileSetChain, (D2TileLibraryEntryStrc*)(((D2TileLibraryEntryStrc*)(pExportHeader->pTiles->abSubTileFlags - 0x28))->abSubTileFlags + (intptr_t)&pTileSetList[-3].nTileSetCount), (uintptr_t)pCurTileSetChain);
 #else
-            TILECMP_SerializeTileSet(pCurTileSetChain, &pExportHeader->pTiles[nSerializedTileSets], (uintptr_t)pCurTileSetChain);
+            sSerializeTileSet(pCurTileSetChain, &pExportHeader->pTiles[nSerializedTileSets], (uintptr_t)pCurTileSetChain);
 #endif
             pCurTileSetChain = pCurTileSetChain->pTileSetChain;
             nSerializedTileSets++;
@@ -624,7 +624,7 @@ static uint32_t __stdcall TILECMP_ExportCacheToBuffer(D2TileCmpTileSetListStrc *
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall TILECMP_FreeTileCache(D2TileLibraryHeaderStrc * pTileLibrary, int32_t nUnused) {
+void __stdcall FreeTileCache(D2TileLibraryHeaderStrc * pTileLibrary, int32_t nUnused) {
     D2TileLibraryEntryStrc* pTile;
     int iNode;
     D2GroundSubTileStrc* pSubTile;
@@ -636,7 +636,7 @@ void __stdcall TILECMP_FreeTileCache(D2TileLibraryHeaderStrc * pTileLibrary, int
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x25a);
       exit(-1);
     } else {
-      SpriteCache::SPRITECACHE_TouchEntry(pTileLibrary);
+      SpriteCache::TouchEntry(pTileLibrary);
       if (pTileLibrary->dwFlags & 4U) {
         D2_FREE_AT(pTileLibrary, ".\\SRC\\Tilecmp.cpp", 0x262);
         return;
@@ -679,7 +679,7 @@ void __stdcall TILECMP_FreeTileCache(D2TileLibraryHeaderStrc * pTileLibrary, int
     }
 }
 
-static int32_t __fastcall TILECMP_CalculateCacheSize(D2TileLibraryHeaderStrc * pTileCmpHdr) {
+static int32_t __fastcall CalcCacheSize(D2TileLibraryHeaderStrc * pTileCmpHdr) {
     if (!pTileCmpHdr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x293);
       exit(-1);
@@ -697,7 +697,7 @@ static int32_t __fastcall TILECMP_CalculateCacheSize(D2TileLibraryHeaderStrc * p
     return nTotalBytes;
 }
 
-static uint32_t TILECMP_CopyTileNodes(uint8_t * pDstBuf, D2TileLibraryEntryStrc * pTileSetEntry) {
+static uint32_t sCopyTileNodes(uint8_t * pDstBuf, D2TileLibraryEntryStrc * pTileSetEntry) {
     uint8_t* pBase = pDstBuf;
     uint32_t nCumSize = pTileSetEntry->nSubTiles * sizeof(D2GroundSubTileStrc);
     memcpy(pDstBuf, pTileSetEntry->pSubTiles, nCumSize);
@@ -715,7 +715,7 @@ static uint32_t TILECMP_CopyTileNodes(uint8_t * pDstBuf, D2TileLibraryEntryStrc 
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-void __fastcall TILECMP_DeserializeAndFixup(int32_t pThis, int, D2TileLibraryHeaderStrc * pTileSetData, void * * ppDstBuffer, size_t * pSizeOut) {
+void __fastcall DeserializeAndFixup(int32_t pThis, int, D2TileLibraryHeaderStrc * pTileSetData, void * * ppDstBuffer, size_t * pSizeOut) {
     if (!pTileSetData) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2d9);
       exit(-1);
@@ -731,11 +731,11 @@ void __fastcall TILECMP_DeserializeAndFixup(int32_t pThis, int, D2TileLibraryHea
     } else {
 #if D2_ARCH_X64 || D2_ARCH_ARM64
       // Writes the whole-image form: the 0x114-byte DT1 header and 0x60-byte tile records with
-      // 32-bit offsets. TILECMP_FixupPointersInPlace reads that form on x86 only, so it is x86-only too.
+      // 32-bit offsets. FixupPointersInPlace reads that form on x86 only, so it is x86-only too.
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
       exit(-1);
 #elif D2_ARCH_X86
-      size_t nSize = TILECMP_CalculateCacheSize(pTileSetData);
+      size_t nSize = CalcCacheSize(pTileSetData);
       if (!nSize) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x2e0);
         exit(-1);
@@ -765,7 +765,7 @@ void __fastcall TILECMP_DeserializeAndFixup(int32_t pThis, int, D2TileLibraryHea
       for (int i = 0; i < pTileSetData->nTiles; i++) {
         D2TileLibraryEntryStrc* pSrcTile = &pTileSetData->pTiles[i];
         pDstTiles[i].pSubTiles = nullptr;
-        uint32_t nBlockSize = TILECMP_CopyTileNodes(pCursor, pSrcTile);
+        uint32_t nBlockSize = sCopyTileNodes(pCursor, pSrcTile);
         pDstTiles[i].dwBlockDataOffset = pCursor - pBase;
         pDstTiles[i].nBlockDataSize = nBlockSize;
         pCursor += nBlockSize;
@@ -779,7 +779,7 @@ void __fastcall TILECMP_DeserializeAndFixup(int32_t pThis, int, D2TileLibraryHea
 
 // Turns each subtile's pPixelData from an offset into the tile's block data into a pointer by adding
 // pBlockData, and returns the bytes the tile takes in the image: its subtile records plus every
-// subtile's pixel data. Expanded inline by TILECMP_FixupPointersInPlace; 1.14d also keeps an
+// subtile's pixel data. Expanded inline by FixupPointersInPlace; 1.14d also keeps an
 // unreferenced out-of-line copy (keep_ below).
 static inline int TILECMP_RelocateBlockPixelData(D2TileLibraryEntryStrc * pTile, uint8_t * pBlockData) {
     int nTileDataSize = pTile->nSubTiles * sizeof(D2GroundSubTileStrc);
@@ -792,7 +792,7 @@ static inline int TILECMP_RelocateBlockPixelData(D2TileLibraryEntryStrc * pTile,
     return nTileDataSize;
 }
 
-void __stdcall TILECMP_FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
+void __stdcall FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
     if (pTileCmpHdr->nVersion != 7) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x348);
       exit(-1);
@@ -804,7 +804,7 @@ void __stdcall TILECMP_FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHd
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
     // The whole-image form keeps every subtile block inline behind 32-bit records; only the
-    // minimal form (TILECMP_FixupMinimalPointers, used by TileProjects::Alloc) is widened.
+    // minimal form (FixupMinimalPointers, used by TileProjects::Alloc) is widened.
     Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), __LINE__);
     exit(-1);
 #elif D2_ARCH_X86
@@ -828,7 +828,7 @@ void __stdcall TILECMP_FixupPointersInPlace(D2TileLibraryHeaderStrc * pTileCmpHd
 
 #if D2_ARCH_X64 || D2_ARCH_ARM64
 // Copies the 32-bit DT1 header and tile records of the file image pDt1 into one native allocation
-// (header, then the tile array, so TILECMP_FreeTileCache frees it as a single block once flag 4 is
+// (header, then the tile array, so FreeTileCache frees it as a single block once flag 4 is
 // set) and frees the image. The tile pointer slots start 0, as they are on disk.
 static D2TileLibraryHeaderStrc * TILECMP_WidenTileLibrary(D2TileLibraryHeaderStrc * pDt1) {
     const uint8_t* pImage = (const uint8_t*)pDt1;
@@ -861,7 +861,7 @@ static D2TileLibraryHeaderStrc * TILECMP_WidenTileLibrary(D2TileLibraryHeaderStr
 }
 
 #endif
-void __stdcall TILECMP_FixupMinimalPointers(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
+void __stdcall FixupMinimalPointers(D2TileLibraryHeaderStrc * pTileCmpHdr, D2TileLibraryHeaderStrc * * ppTileCmpHdrOut, char * szText) {
     if (pTileCmpHdr->nVersion != 7) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x37f);
       exit(-1);
@@ -901,11 +901,11 @@ void __stdcall TILECMP_FixupMinimalPointers_HaltTail(int nLine) {
     exit(-1);
 }
 
-// Allocates the 128-slot tile hash table (FINDTILE_AllocHashTable) and registers every tile of the loaded DT1 library, pTiles[0..nTiles) at a 0x60 stride, with FINDTILE_Register; halts on line 0x3b9 (no table) or 0x3ba (null header). Returns the table, which TileProjects Alloc stores as the project node's pHash.
+// Allocates the 128-slot tile hash table (AllocHashTable) and registers every tile of the loaded DT1 library, pTiles[0..nTiles) at a 0x60 stride, with Register; halts on line 0x3b9 (no table) or 0x3ba (null header). Returns the table, which TileProjects Alloc stores as the project node's pHash.
 // Provenance: asm 0060a440..0060a4b6; ECX = header, [ESI+0x10c] count, [ESI+0x110] tile array.
-D2TileLibraryHashStrc * __fastcall TILECMP_RegisterTilesForLookup(D2TileLibraryHeaderStrc * pTileCmpHdr) {
+D2TileLibraryHashStrc * __fastcall RegisterTilesForLookup(D2TileLibraryHeaderStrc * pTileCmpHdr) {
     int iTileIdx;
-    D2TileLibraryHashStrc* pHashTable = FindTiles::FINDTILE_AllocHashTable();
+    D2TileLibraryHashStrc* pHashTable = FindTiles::AllocHashTable();
     if (!pHashTable) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3b9);
       exit(-1);
@@ -918,7 +918,7 @@ D2TileLibraryHashStrc * __fastcall TILECMP_RegisterTilesForLookup(D2TileLibraryH
       iTileIdx = 0;
       if (pTileCmpHdr->nTiles > 0) {
         do {
-          FindTiles::FINDTILE_Register(pHashTable, &pTileCmpHdr->pTiles[iTileIdx]);
+          FindTiles::Register(pHashTable, &pTileCmpHdr->pTiles[iTileIdx]);
           iTileIdx++;
         } while (iTileIdx < pTileCmpHdr->nTiles);
       }
@@ -928,10 +928,10 @@ D2TileLibraryHashStrc * __fastcall TILECMP_RegisterTilesForLookup(D2TileLibraryH
 }
 
 // Turns each subtile's pPixelData from an offset into a pointer: adds pTile->pSubTiles to
-// pSubTiles[i].pPixelData for i < nSubTiles. SPRITECACHE_AllocEntry calls it right after reading the
+// pSubTiles[i].pPixelData for i < nSubTiles. AllocEntry calls it right after reading the
 // tile's block data into pSubTiles. Halts on line 0x3c9 if pTile is null.
 // Provenance: 1.14d asm 0060a4e9..0060a50c (ADD [EAX+ESI+0x10],EDI with EDI = [ECX+0x54]).
-void __stdcall TILECMP_RelocateSubTilePixelData(D2TileLibraryEntryStrc * pTile) {
+void __stdcall RelocateSubTilePixelData(D2TileLibraryEntryStrc * pTile) {
     if (!pTile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x3c9);
       exit(-1);
@@ -944,7 +944,7 @@ void __stdcall TILECMP_RelocateSubTilePixelData(D2TileLibraryEntryStrc * pTile) 
       pSubTile->pPixelData = (uint8_t*)pSubTileBase + (intptr_t)pSubTile->pPixelData;
     }
 #elif D2_ARCH_X64 || D2_ARCH_ARM64
-    // SPRITECACHE_AllocEntry reads the 32-bit block in behind room for the native records.
+    // AllocEntry reads the 32-bit block in behind room for the native records.
     const uint8_t* pBlock = (const uint8_t*)TILECMP_GetSubTileBlock(pTile);
     for (int iSubTile = 0; iSubTile < pTile->nSubTiles; iSubTile++) {
       D2GroundSubTileStrc* pSubTile = &pTile->pSubTiles[iSubTile];
@@ -967,7 +967,7 @@ void * __stdcall TILECMP_GetSubTileBlock(D2TileLibraryEntryStrc * pTile) {
 }
 #endif
 
-static void TILECMP_ApplyFunctionToPixels(uint8_t * pPixelData, int32_t nPixelBytes, pfnTilecmpPixelCallback pPixelCallback) {
+static void sApplyFuncToPixels(uint8_t * pPixelData, int32_t nPixelBytes, pfnTilecmpPixelCallback pPixelCallback) {
     if (nPixelBytes <= 0) {
       return;
     }
@@ -981,13 +981,13 @@ static void TILECMP_ApplyFunctionToPixels(uint8_t * pPixelData, int32_t nPixelBy
 }
 
 // REFUSED 2026-08-29: parameter 2 is one stack slot with two live ranges. On entry it holds the
-// pfnTilecmpPixelCallback that is forwarded to TILECMP_ApplyFunctionToPixels; from the loop onward
+// pfnTilecmpPixelCallback that is forwarded to sApplyFuncToPixels; from the loop onward
 // MSVC reuses the same slot as the node byte iterator (assigned 0, then advanced by 0x14). Ghidra
 // holds one variable per frame offset, so neither type is expressible for both roles: typing the
 // HASH alias pPixelCallback produces "Unable to use type for symbol", and typing the parameter would
 // turn "pNodeByteIter = (void *)0x0" into a void*-to-function-pointer assignment. Costs one
 // conversion error at Tilecmp.cpp:1044. Do not retype either half without solving both roles.
-void __stdcall TILECMP_ProcessAllTilePixels(D2TileLibraryHeaderStrc * pTileCmpHdr, void * pNodeByteIter) {
+void __stdcall ProcessAllTilePixels(D2TileLibraryHeaderStrc * pTileCmpHdr, void * pNodeByteIter) {
     int iNode;
     pfnTilecmpPixelCallback pPixelCallback = (pfnTilecmpPixelCallback)pNodeByteIter;
     if (!pTileCmpHdr) {
@@ -1006,7 +1006,7 @@ void __stdcall TILECMP_ProcessAllTilePixels(D2TileLibraryHeaderStrc * pTileCmpHd
         if (pTileEntry->nSubTiles > 0) {
           do {
             D2GroundSubTileStrc *pNode = &pTileEntry->pSubTiles[iNode];
-            TILECMP_ApplyFunctionToPixels(pNode->pPixelData, pNode->wDataLength, pPixelCallback);
+            sApplyFuncToPixels(pNode->pPixelData, pNode->wDataLength, pPixelCallback);
             iNode++;
           } while (iNode < pTileEntry->nSubTiles);
         }
@@ -1018,7 +1018,7 @@ void __stdcall TILECMP_ProcessAllTilePixels(D2TileLibraryHeaderStrc * pTileCmpHd
 }
 
 // Whether every byte of a sub-tile's indexed pixels is 0 (transparent).
-// 0060a620 is the out-of-line copy, with no callers; TILECMP_CompressSubTile expands it.
+// 0060a620 is the out-of-line copy, with no callers; sCompressSubTile expands it.
 static inline BOOL TILECMP_IsSubTileBlank(D2GroundSubTileStrc * pSubTile) {
     uint8_t* pPixel = pSubTile->pPixelData;
     for (int iPixel = 0; iPixel < pSubTile->wDataLength; iPixel++) {
@@ -1033,7 +1033,7 @@ static inline BOOL TILECMP_IsSubTileBlank(D2GroundSubTileStrc * pSubTile) {
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile, D2GroundSubTileStrc * pSrcSubTile, pfnRGBToPaletteIndex pfnGetPaletteIndex, uint32_t dwColorKey) {
+static void __stdcall sCompressSubTile(D2GroundSubTileStrc * pDstSubTile, D2GroundSubTileStrc * pSrcSubTile, pfnRGBToPaletteIndex pfnGetPaletteIndex, uint32_t dwColorKey) {
     if (!pSrcSubTile->pPixelData) {
       pDstSubTile->wFormat &= 0xfffe;
       pDstSubTile->wDataLength = 0;
@@ -1041,7 +1041,7 @@ static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile,
       return;
     }
 
-    SubTile::SUBTILE_ConvertToIndexed(pDstSubTile, pSrcSubTile, dwColorKey, pfnGetPaletteIndex);
+    SubTile::ConvertToIndexed(pDstSubTile, pSrcSubTile, dwColorKey, pfnGetPaletteIndex);
     if (TILECMP_IsSubTileBlank(pDstSubTile)) {
       D2_FREE_AT(pDstSubTile->pPixelData, ".\\SRC\\Tilecmp.cpp", 0x429);
       pDstSubTile->wFormat &= 0xfffe;
@@ -1051,7 +1051,7 @@ static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile,
     }
 
     if (pDstSubTile->wFormat & 0x1000) {
-      uint8_t* nRLEBufPtr = (uint8_t*)SubTile::SUBTILE_CompressToRLE((char*)pDstSubTile->pPixelData, &dwColorKey);
+      uint8_t* nRLEBufPtr = (uint8_t*)SubTile::CompressToRLE((char*)pDstSubTile->pPixelData, &dwColorKey);
       if (!nRLEBufPtr) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x434);
         exit(-1);
@@ -1072,11 +1072,11 @@ static void __stdcall TILECMP_CompressSubTile(D2GroundSubTileStrc * pDstSubTile,
       exit(-1);
     }
 
-    SubTile::SUBTILE_RecompressExisting(pDstSubTile);
+    SubTile::RecompressExisting(pDstSubTile);
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall TILECMP_DeepCopyWithRecompression(D2TileLibraryHeaderStrc * pSrcTileCmpHdr, D2TileLibraryHeaderStrc * * ppDstTileCmpHdr, void * pPaletteContext) {
+void __stdcall DeepCopyWithRecompression(D2TileLibraryHeaderStrc * pSrcTileCmpHdr, D2TileLibraryHeaderStrc * * ppDstTileCmpHdr, void * pPaletteContext) {
     if (!pSrcTileCmpHdr) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x44f);
       exit(-1);
@@ -1125,7 +1125,7 @@ void __stdcall TILECMP_DeepCopyWithRecompression(D2TileLibraryHeaderStrc * pSrcT
 
         memset(pDstTile->pSubTiles, 0, nSubTilesSize);
         for (int iSubTile = 0; iSubTile < pSrcTile->nSubTiles; iSubTile++) {
-          TILECMP_CompressSubTile(&pDstTile->pSubTiles[iSubTile], &pSrcTile->pSubTiles[iSubTile], (pfnRGBToPaletteIndex)pPaletteContext, (uint32_t)pSrcTile->transparentColorRGB24);
+          sCompressSubTile(&pDstTile->pSubTiles[iSubTile], &pSrcTile->pSubTiles[iSubTile], (pfnRGBToPaletteIndex)pPaletteContext, (uint32_t)pSrcTile->transparentColorRGB24);
         }
       }
     }
@@ -1134,7 +1134,7 @@ void __stdcall TILECMP_DeepCopyWithRecompression(D2TileLibraryHeaderStrc * pSrcT
 }
 
 // @sourcefile .\SRC\Tilecmp.cpp
-void __stdcall TILECMP_ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1, void * * ppDt1Copy, size_t * pnSize) {
+void __stdcall ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1, void * * ppDt1Copy, size_t * pnSize) {
     D2TileLibraryEntryStrc* pTiles;
     int iCount;
     size_t nAllocSize;
@@ -1166,10 +1166,10 @@ void __stdcall TILECMP_ShallowCopyZeroPointers(D2TileLibraryHeaderStrc * pSrcDt1
     }
 }
 
-static void * keep_00609500 = (0 ? (TILECMP_FreeTileNode(*(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
+static void * keep_00609500 = (0 ? (sFreeTileNode(*(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
 static void * keep_0060a260 = (0 ? (TILECMP_RelocateBlockPixelData(*(D2TileLibraryEntryStrc * *)0, *(uint8_t * *)0), (void *)0) : (void *)0);
 static void * keep_00609bf0 = (0 ? (TILECMP_MoveNodeToSubTile(*(D2GroundSubTileStrc * *)0, *(D2TileCmpTileNodeStrc * *)0), (void *)0) : (void *)0);
-static void * keep_00609d60 = (0 ? (TILECMP_ExportCacheToBuffer(*(D2TileCmpTileSetListStrc * *)0, *(D2TileLibraryHeaderStrc * * *)0, *(DWORD *)0), (void *)0) : (void *)0);
+static void * keep_00609d60 = (0 ? (sExportCacheToBuffer(*(D2TileCmpTileSetListStrc * *)0, *(D2TileLibraryHeaderStrc * * *)0, *(DWORD *)0), (void *)0) : (void *)0);
 
 static void * keep_0060a620 = (0 ? (TILECMP_IsSubTileBlank(*(D2GroundSubTileStrc * *)0), (void *)0) : (void *)0);
 

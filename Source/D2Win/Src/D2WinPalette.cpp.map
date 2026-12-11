@@ -103,7 +103,7 @@
       "namespace": "D2Win::Src::D2WinPalette",
       "calledFunctions": [
         "D2GFX_GetColorFromCurrentPallete",
-        "D2GFX_FindNearestPaletteIndex"
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "uint8_t"
@@ -177,7 +177,7 @@
         "ReturnZero",
         "D2FILE_AllocAndLoadD2File",
         "memcpy",
-        "D2GFX_FindNearestPaletteIndex",
+        "FindNearestPaletteIndex",
         "D2WINPALETTE_LoadPalettes",
         "D2GFX_SetPalette",
         "FreeClientMemory"

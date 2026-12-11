@@ -62,7 +62,7 @@ template<> void TSExplicitList<SGAMEDATA, -572662307>::Unreferenced_0044fd50() {
     ((TSHashObject<::SGAMEDATA, HASHKEY_NONE>*)this)->Destructor();
 }
 
-// Constructs a list from a source list's link offset; same code as CELLIST's Unreferenced_00602bd0.
+// Constructs a list from a source list's link offset; same code as CELLIST's ConstructWithLinkOffset.
 // 0044fd60 is an out-of-line COMDAT copy with no callers.
 void __fastcall Unreferenced_0044fd60(StormLinkedListStrc * pList, int32_t * pnLinkOffset) {
     if (!pList) {

@@ -45,7 +45,7 @@ BOOL gbCodecUseFallbackDecompressor = 0; D2_GLOBAL_GUARD(gbCodecUseFallbackDecom
 
 namespace D2CMP { namespace SRC { namespace FastCmp {
 
-static void __stdcall FASTCMP_CompressToRLE(uint8_t * pBaseData, int32_t nWidth, uint32_t nLineCount, uint32_t dwFlags, uint8_t * * ppRLEBuffer, uint32_t * ppRLEEnd) {
+static void __stdcall sCompressToRLE(uint8_t * pBaseData, int32_t nWidth, uint32_t nLineCount, uint32_t dwFlags, uint8_t * * ppRLEBuffer, uint32_t * ppRLEEnd) {
     uint8_t* pRLEBuffer = (uint8_t*)D2_ALLOC_AT((nWidth * 2 + 1) * nLineCount, ".\\SRC\\FastCmp.cpp", 0x25);
     int32_t nLineStride;
     uint8_t* pRLEOut = pRLEBuffer;
@@ -63,7 +63,7 @@ static void __stdcall FASTCMP_CompressToRLE(uint8_t * pBaseData, int32_t nWidth,
     uint8_t* pLineEnd = pBaseData + nWidth;
     while (nLine < nLineCount) {
       if (!*pBaseData) {
-        int32_t nRunLength = D2CMP::SUBTILE_CountRunLength((char*)pBaseData, (char*)pLineEnd, 0x7f, &bRunAtEnd, &bLineAtEnd);
+        int32_t nRunLength = D2CMP::CountRunLength((char*)pBaseData, (char*)pLineEnd, 0x7f, &bRunAtEnd, &bLineAtEnd);
         if (!bLineAtEnd && !bRunAtEnd) {
           *pRLEOut++ = (uint8_t)(nRunLength | 0x80);
           pBaseData += nRunLength;
@@ -75,7 +75,7 @@ static void __stdcall FASTCMP_CompressToRLE(uint8_t * pBaseData, int32_t nWidth,
           ++nLine;
         }
       } else {
-        uint32_t nRunLength = D2CMP::SUBTILE_CountRunLengthForByte((char*)pBaseData, (char*)pLineEnd, '\0', 0x7f, &bRunAtEnd, &bLineAtEnd);
+        uint32_t nRunLength = D2CMP::SubtileCountRunLengthForByte((char*)pBaseData, (char*)pLineEnd, '\0', 0x7f, &bRunAtEnd, &bLineAtEnd);
         *pRLEOut++ = (uint8_t)nRunLength;
         for (uint32_t i = 0; i < nRunLength; ++i) {
           *pRLEOut++ = *pBaseData++;
@@ -96,7 +96,7 @@ static void __stdcall FASTCMP_CompressToRLE(uint8_t * pBaseData, int32_t nWidth,
 }
 
 // Remap the palette indices of one already-decoded DC6 frame in place, walking the frame's RLE stream from +0x20 for nHeight rows and translating each pixel byte through the caller-supplied 256-byte remap table
-void __fastcall FASTCMP_RemapFramePaletteIndices(DC6Block * pFrame, BYTE * pPaletteRemap) {
+void __fastcall RemapFramePaletteIndices(DC6Block * pFrame, BYTE * pPaletteRemap) {
     int nRowsRemaining = pFrame->nHeight;
     uint8_t* pStreamCursor = (uint8_t*)(pFrame + 1);
     while (true) {
@@ -120,7 +120,7 @@ void __fastcall FASTCMP_RemapFramePaletteIndices(DC6Block * pFrame, BYTE * pPale
 }
 
 // Convert a DC6 sprite from RGB pixel data to palette-indexed RLE format using a caller-supplied colour-mapping callback
-void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey) {
+void __fastcall ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, pfnRGBToPaletteIndex pfnPaletteRemap, uint32_t dwColorKey) {
     // The colour key is a packed RGB triple, compared byte by byte.
     const uint8_t* pKeyRGB = (const uint8_t*)&dwColorKey;
     if (!(pDCC->nFlags & 4)) {
@@ -151,7 +151,7 @@ void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, p
 
       uint8_t* pCompressedData;
       uint32_t nCompressedSize;
-      FASTCMP_CompressToRLE(pIndexedBuf, pDCC->pBlocks[nFrameIndex]->nWidth, pDCC->pBlocks[nFrameIndex]->nHeight, pDCC->pBlocks[nFrameIndex]->nFlip, &pCompressedData, &nCompressedSize);
+      sCompressToRLE(pIndexedBuf, pDCC->pBlocks[nFrameIndex]->nWidth, pDCC->pBlocks[nFrameIndex]->nHeight, pDCC->pBlocks[nFrameIndex]->nFlip, &pCompressedData, &nCompressedSize);
       D2_FREE_AT(pIndexedBuf, ".\\SRC\\FastCmp.cpp", 0xf0);
       DC6Block* pNewFrame = (DC6Block*)D2_ALLOC_AT(nCompressedSize + sizeof(DC6Block) + 3, ".\\SRC\\FastCmp.cpp", 0xf2);
       pNewFrame->nFlip = pDCC->pBlocks[nFrameIndex]->nFlip;
@@ -169,7 +169,7 @@ void __fastcall FASTCMP_ConvertDCCWithPaletteRemap(DC6 * pDCC, DC6 * pDCCDest, p
 }
 
 // EAX is loaded from pbRLEData at entry and advanced through the whole RLE-skip loop; RET leaves the advanced pointer in EAX, matching the caller's own extraout variable name pbRLEData.
-D2_INLINE uint8_t * __fastcall FASTCMP_SkipRLERows(uint8_t * pbRLEData, int32_t nRowsToSkip) {
+D2_INLINE uint8_t * __fastcall SkipRLERows(uint8_t * pbRLEData, int32_t nRowsToSkip) {
     uint8_t bRLEToken;
     for (; nRowsToSkip; nRowsToSkip--) {
       while (true) {
@@ -189,7 +189,7 @@ D2_INLINE uint8_t * __fastcall FASTCMP_SkipRLERows(uint8_t * pbRLEData, int32_t 
 }
 
 // 1.14d mac: 0012ed3a
-void __fastcall FASTCMP_DecompressRLE(uint8_t * pImageHeader, uint8_t * pbDstBuffer, int32_t nRowCount, int32_t nDstPitch) {
+void __fastcall DecompressRLE(uint8_t * pImageHeader, uint8_t * pbDstBuffer, int32_t nRowCount, int32_t nDstPitch) {
     uint8_t* pbNextRow = pbDstBuffer + nDstPitch;
     while (true) {
       char nToken = *pImageHeader;
@@ -216,7 +216,7 @@ void __fastcall FASTCMP_DecompressRLE(uint8_t * pImageHeader, uint8_t * pbDstBuf
 }
 
 // 1.14d mac: 0012ed9b
-void __fastcall FASTCMP_DecompressRLEWithClip(uint8_t * pImageHeader, uint8_t * nDstPitch, int32_t nRowCount, int32_t pbDstBuffer, int32_t nDrawStartX, int32_t nDrawEndX, int32_t nImageWidth) {
+void __fastcall DecompressRLEWithClip(uint8_t * pImageHeader, uint8_t * nDstPitch, int32_t nRowCount, int32_t pbDstBuffer, int32_t nDrawStartX, int32_t nDrawEndX, int32_t nImageWidth) {
     int32_t nRowStartX = nDrawStartX;
     uint8_t* pNextRowBase = nDstPitch + pbDstBuffer;
     for (;;) {
@@ -260,7 +260,7 @@ void __fastcall FASTCMP_DecompressRLEWithClip(uint8_t * pImageHeader, uint8_t * 
 }
 
 // 1.14d mac: 0012ee21
-void __fastcall FASTCMP_DecompressRLEWithBlend(uint8_t * pbSrcStream, uint8_t * pbDst, int32_t nRows, int32_t nStride, uint8_t * nBlendTableBase, uint8_t * nBlendTableOffset) {
+void __fastcall DecompressRLEWithBlend(uint8_t * pbSrcStream, uint8_t * pbDst, int32_t nRows, int32_t nStride, uint8_t * nBlendTableBase, uint8_t * nBlendTableOffset) {
     uint8_t* pbNextRow = pbDst + nStride;
     for (;;) {
       char chToken = (char)*pbSrcStream++;
@@ -316,7 +316,7 @@ void __fastcall FASTCMP_DecompressRLEWithBlend(uint8_t * pbSrcStream, uint8_t * 
 }
 
 // 1.14d mac: 0012f108
-void __fastcall FASTCMP_DecompressRLEWithBlendAndClip(uint8_t * pRLEData, uint8_t * nDstBase, int32_t nRows, int32_t nStride, int32_t nClipStartX, int32_t nDrawStartX, int32_t nDrawEndX, uint8_t * pPaletteTrans, uint8_t * nBlendTableOffset) {
+void __fastcall DecompressRLEWithBlendAndClip(uint8_t * pRLEData, uint8_t * nDstBase, int32_t nRows, int32_t nStride, int32_t nClipStartX, int32_t nDrawStartX, int32_t nDrawEndX, uint8_t * pPaletteTrans, uint8_t * nBlendTableOffset) {
     int32_t nStartX = nClipStartX;
     uint8_t* pNextRow = nDstBase + nStride;
     while (true) {
@@ -389,7 +389,7 @@ void __fastcall FASTCMP_DecompressRLEWithBlendAndClip(uint8_t * pRLEData, uint8_
 }
 
 // 1.14d mac: 0012f41c
-void __fastcall FASTCMP_DecompressRLEWithLookup2(uint8_t * pbSrcStream, uint8_t * pDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable1, uint8_t * pLookupTable2) {
+void __fastcall DecompressRLEWithLookup2(uint8_t * pbSrcStream, uint8_t * pDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable1, uint8_t * pLookupTable2) {
     uint8_t* pbNextRow = pDst + nDstPitch;
     for (;;) {
       char chToken = (char)*pbSrcStream++;
@@ -445,7 +445,7 @@ void __fastcall FASTCMP_DecompressRLEWithLookup2(uint8_t * pbSrcStream, uint8_t 
 }
 
 // 1.14d mac: 0012f64c
-void __fastcall FASTCMP_DecompressRLEWithLookup2AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable1, uint8_t * pLookupTable2) {
+void __fastcall DecompressRLEWithLookup2AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable1, uint8_t * pLookupTable2) {
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
@@ -518,7 +518,7 @@ void __fastcall FASTCMP_DecompressRLEWithLookup2AndClip(uint8_t * pbSrcStream, u
     }
 }
 
-void __fastcall FASTCMP_DecompressRLEWithLookup1(uint8_t * pbSrcStream, uint8_t * pDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable) {
+void __fastcall DecompressRLEWithLookup1(uint8_t * pbSrcStream, uint8_t * pDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable) {
     uint8_t* pbNextRow = pDst + nDstPitch;
     for (;;) {
       char chToken = (char)*pbSrcStream++;
@@ -573,7 +573,7 @@ void __fastcall FASTCMP_DecompressRLEWithLookup1(uint8_t * pbSrcStream, uint8_t 
     }
 }
 
-void __fastcall FASTCMP_DecompressRLEWithLookup1AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable) {
+void __fastcall DecompressRLEWithLookup1AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable) {
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
@@ -648,7 +648,7 @@ void __fastcall FASTCMP_DecompressRLEWithLookup1AndClip(uint8_t * pbSrcStream, u
 }
 
 // 1.14d mac: 0012fcd8
-void __fastcall FASTCMP_DecompressRLEWithBlend2(uint8_t * pbSrcStream, uint8_t * pbDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable, uint8_t * pBlendTable) {
+void __fastcall DecompressRLEWithBlend2(uint8_t * pbSrcStream, uint8_t * pbDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable, uint8_t * pBlendTable) {
     uint8_t* pbNextRow = pbDst + nDstPitch;
     for (;;) {
       char chToken = (char)*pbSrcStream++;
@@ -704,7 +704,7 @@ void __fastcall FASTCMP_DecompressRLEWithBlend2(uint8_t * pbSrcStream, uint8_t *
 }
 
 // 1.14d mac: 0012ffc0
-void __fastcall FASTCMP_DecompressRLEWithBlend2AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable, uint8_t * pBlendTable) {
+void __fastcall DecompressRLEWithBlend2AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable, uint8_t * pBlendTable) {
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
@@ -776,7 +776,7 @@ void __fastcall FASTCMP_DecompressRLEWithBlend2AndClip(uint8_t * pbSrcStream, ui
     }
 }
 
-void __fastcall FASTCMP_DecompressRLEWithLookup1_v2(uint8_t * pbSrcStream, uint8_t * pDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable) {
+void __fastcall DecompressRLEWithLookup1V2(uint8_t * pbSrcStream, uint8_t * pDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pLookupTable) {
     uint8_t* pbNextRow = pDst + nDstPitch;
     for (;;) {
       char chToken = (char)*pbSrcStream++;
@@ -831,7 +831,7 @@ void __fastcall FASTCMP_DecompressRLEWithLookup1_v2(uint8_t * pbSrcStream, uint8
     }
 }
 
-void __fastcall FASTCMP_DecompressRLEWithLookup1AndClip_v2(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable) {
+void __fastcall DecompressRLEWithLookup1AndClipV2(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pLookupTable) {
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
@@ -906,7 +906,7 @@ void __fastcall FASTCMP_DecompressRLEWithLookup1AndClip_v2(uint8_t * pbSrcStream
 }
 
 // 1.14d mac: 001306cc
-void __fastcall FASTCMP_DecompressRLEWithBlend3(uint8_t * pbSrcStream, uint8_t * pbDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pBlendTable) {
+void __fastcall DecompressRLEWithBlend3(uint8_t * pbSrcStream, uint8_t * pbDst, int32_t nRowCount, int32_t nDstPitch, uint8_t * pBlendTable) {
     uint8_t* pbNextRow = pbDst + nDstPitch;
     for (;;) {
       char chToken = (char)*pbSrcStream++;
@@ -962,7 +962,7 @@ void __fastcall FASTCMP_DecompressRLEWithBlend3(uint8_t * pbSrcStream, uint8_t *
 }
 
 // 1.14d mac: 0013093c
-void __fastcall FASTCMP_DecompressRLEWithBlend3AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pBlendTable) {
+void __fastcall DecompressRLEWithBlend3AndClip(uint8_t * pbSrcStream, uint8_t * pDstBuffer, int32_t nRowCount, int32_t nDstPitch, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint8_t * pBlendTable) {
     int32_t nStartX = nDrawX;
     uint8_t* pNextRow = pDstBuffer + nDstPitch;
     while (true) {
@@ -1036,7 +1036,7 @@ void __fastcall FASTCMP_DecompressRLEWithBlend3AndClip(uint8_t * pbSrcStream, ui
     }
 }
 
-BOOL __stdcall D2GFX_ToggleLowQuality_Unref_00608520() {
+BOOL __stdcall ToggleLowQuality() {
     int bVar1 = !gbCodecUseFallbackDecompressor;
     gbCodecUseFallbackDecompressor = (uint32_t)bVar1;
     return (uint32_t)bVar1;
@@ -1044,7 +1044,7 @@ BOOL __stdcall D2GFX_ToggleLowQuality_Unref_00608520() {
 
 // Decompress RLE image data - dispatcher to choose optimal decompression path
 // 1.14d mac: 00130c01
-void __fastcall FASTCMP_DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2) {
+void __fastcall DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t * pbDecompressedOutput, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nStartRow, int32_t nRowCount, uint8_t * pLookupTable1, uint8_t * pBlendTable, uint8_t * pLookupTable2) {
     int32_t nStartX = nDrawX;
     int nWidth = ((DC6Block*)pImageHeader)->nWidth;
     if (nDstPitch < (uint32_t)nWidth) {
@@ -1056,7 +1056,7 @@ void __fastcall FASTCMP_DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t 
         exit(-1);
     }
 
-    uint8_t* pbSrc = FASTCMP_SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nStartRow);
+    uint8_t* pbSrc = SkipRLERows((uint8_t*)((DC6Block*)pImageHeader)->data, nStartRow);
     int32_t nStride = (((DC6Block*)pImageHeader)->nFlip & 1) ? nDstPitch : -(int32_t)nDstPitch;
 
     if (gbCodecUseFallbackDecompressor) {
@@ -1155,54 +1155,54 @@ void __fastcall FASTCMP_DecompressRLEDispatcher(uint8_t * pImageHeader, uint8_t 
     if (pLookupTable1) {
         if (pBlendTable) {
             if (bNoClip) {
-                FASTCMP_DecompressRLEWithBlend(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pBlendTable);
+                DecompressRLEWithBlend(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pBlendTable);
             } else {
-                FASTCMP_DecompressRLEWithBlendAndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pBlendTable);
+                DecompressRLEWithBlendAndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pBlendTable);
             }
         } else if (pLookupTable2) {
             if (bNoClip) {
-                FASTCMP_DecompressRLEWithLookup2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pLookupTable2);
+                DecompressRLEWithLookup2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1, pLookupTable2);
             } else {
-                FASTCMP_DecompressRLEWithLookup2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pLookupTable2);
+                DecompressRLEWithLookup2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1, pLookupTable2);
             }
         } else {
             if (bNoClip) {
-                FASTCMP_DecompressRLEWithLookup1(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1);
+                DecompressRLEWithLookup1(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable1);
             } else {
-                FASTCMP_DecompressRLEWithLookup1AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1);
+                DecompressRLEWithLookup1AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable1);
             }
         }
     } else if (pLookupTable2) {
         if (pBlendTable) {
             if (bNoClip) {
-                FASTCMP_DecompressRLEWithBlend2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2, pBlendTable);
+                DecompressRLEWithBlend2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2, pBlendTable);
             } else {
-                FASTCMP_DecompressRLEWithBlend2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2, pBlendTable);
+                DecompressRLEWithBlend2AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2, pBlendTable);
             }
         } else {
             if (bNoClip) {
-                FASTCMP_DecompressRLEWithLookup1_v2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2);
+                DecompressRLEWithLookup1V2(pbSrc, pbDecompressedOutput, nRowCount, nStride, pLookupTable2);
             } else {
-                FASTCMP_DecompressRLEWithLookup1AndClip_v2(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2);
+                DecompressRLEWithLookup1AndClipV2(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pLookupTable2);
             }
         }
     } else if (pBlendTable) {
         if (bNoClip) {
-            FASTCMP_DecompressRLEWithBlend3(pbSrc, pbDecompressedOutput, nRowCount, nStride, pBlendTable);
+            DecompressRLEWithBlend3(pbSrc, pbDecompressedOutput, nRowCount, nStride, pBlendTable);
         } else {
-            FASTCMP_DecompressRLEWithBlend3AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pBlendTable);
+            DecompressRLEWithBlend3AndClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight, pBlendTable);
         }
     } else {
         if (bNoClip) {
-            FASTCMP_DecompressRLE(pbSrc, pbDecompressedOutput, nRowCount, nStride);
+            DecompressRLE(pbSrc, pbDecompressedOutput, nRowCount, nStride);
         } else {
-            FASTCMP_DecompressRLEWithClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight);
+            DecompressRLEWithClip(pbSrc, pbDecompressedOutput, nRowCount, nStride, nDrawX, nClipLeft, nClipRight);
         }
     }
 }
 
 // Decompresses RLE-compressed image data with radial effect mapping for circular/radial patterns
-void __fastcall FASTCMP_DecompressRLEWithEffect(int32_t nStride) {
+void __fastcall DecompressRLEWithEffect(int32_t nStride) {
     int aInside[80][80];
     for (int y = 0; y < 80; ++y) {
       for (int x = 0; x < 80; ++x) {
@@ -1253,7 +1253,7 @@ void __fastcall FASTCMP_DecompressRLEWithEffect(int32_t nStride) {
     }
 }
 
-void __stdcall DRAW_DebugFillRect(uint8_t * nRowStart, int32_t nRowStride) {
+void __stdcall DrawDebugFillRect(uint8_t * nRowStart, int32_t nRowStride) {
     uint8_t* pRow = nRowStart;
     int nTableRow = 0;
     for (int i = 0; i < 40; i++) {
@@ -1305,14 +1305,14 @@ void __stdcall DRAW_DebugFillRect(uint8_t * nRowStart, int32_t nRowStride) {
     }
 }
 
-void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nSkipRows, int32_t nRowCount, BYTE * pBlendTable, uint8_t byBlendColor) {
+void __fastcall DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pDst, int32_t nDrawX, int32_t nClipLeft, int32_t nClipRight, uint32_t nDstPitch, int32_t nSkipRows, int32_t nRowCount, BYTE * pBlendTable, uint8_t byBlendColor) {
     int32_t nStartX = nDrawX;
     if (nDstPitch < (uint32_t)pFrameBlock->nWidth) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 1871);
         exit(-1);
     }
 
-    char* pbSrc = (char*)FASTCMP_SkipRLERows((uint8_t*)pFrameBlock->data, nSkipRows * 2);
+    char* pbSrc = (char*)SkipRLERows((uint8_t*)pFrameBlock->data, nSkipRows * 2);
     int nStep = -(int)nDstPitch;
     uint8_t* pNextRow = pDst + nStep;
     while (true) {
@@ -1373,7 +1373,7 @@ void __fastcall FASTCMP_DecompressRLEWithAlpha(DC6Block * pFrameBlock, BYTE * pD
 }
 
 // Decompress indexed RLE frames from a source DCC linked-list and write palette-converted DC6Block frames into a destination DC6 sprite
-void __fastcall FASTCMP_DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pDCCDest) {
+void __fastcall DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, DC6 * pDCCDest) {
     if (pDCCSrc->dwFlags & 4) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x72);
       exit(-1);
@@ -1385,7 +1385,7 @@ void __fastcall FASTCMP_DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, 
     for (::TCELENTRY * pFrame = (::TCELENTRY *)(nFirstLink <= 0 ? 0 : nFirstLink); 0 < (intptr_t)pFrame; pFrame = (::TCELENTRY *)pFrame->m_link.m_next) {
       uint8_t * pRLEBuffer;
       uint32_t nRLESize;
-      FASTCMP_CompressToRLE(pFrame->pPixels, pFrame->nWidth, pFrame->nHeight, pFrame->dwArg7, &pRLEBuffer, &nRLESize);
+      sCompressToRLE(pFrame->pPixels, pFrame->nWidth, pFrame->nHeight, pFrame->dwArg7, &pRLEBuffer, &nRLESize);
 
       DC6Block * pNewFrame = (DC6Block *)D2_ALLOC_AT(nRLESize + sizeof(DC6Block) + 3, ".\\SRC\\FastCmp.cpp", 0x82);
       pNewFrame->nFlip = pFrame->dwArg7;
@@ -1401,7 +1401,7 @@ void __fastcall FASTCMP_DecompressRLEWithPaletteConversion(::CELLIST * pDCCSrc, 
 
       uint32_t nDirections = pDCCSrc->nDirections;
       uint32_t nDirection = nDirections > 1 ? ((nFrameCounter / nFramesPerDir) << 6) / nDirections : 1;
-      pDCCDest->pBlocks[CelCmp::CELCMP_GetDirectionFrameTableIndex(nDirection, nDirections) * nFramesPerDir + nFrameCounter % nFramesPerDir] = pNewFrame;
+      pDCCDest->pBlocks[CelCmp::GetDirectionFrameTableIndex(nDirection, nDirections) * nFramesPerDir + nFrameCounter % nFramesPerDir] = pNewFrame;
       ++nFrameCounter;
     }
 }

@@ -131,7 +131,7 @@ void OGLBLOCKS_FreeBuffers() {
 // 1.14d mac: 002def7a
 BOOL OGL_PrepareGroundTileTexture(D2TileLibraryEntryStrc * pTile) {
     BOOL bResult = 0;
-    if (!D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (!D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       return bResult;
     }
 

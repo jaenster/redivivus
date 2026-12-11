@@ -968,7 +968,7 @@ D2LvlSubTxt * __fastcall TXT_LvlSub_GetLineFromSubType(int32_t nSubType) {
     }
 }
 
-// Allocates and populates the pExpansionLvlTbls array (one D2ExpansionLvlTblsTxt per LvlTypes row, 0x1000 bytes each). For each LvlTypes row iterates up to 32 File[] entries (stride 60 bytes); skips entries whose filename starts with "0" and skips expansion-only tiles in classic mode. Calls TILEPROJECT_AllocSlot for each valid tile file.
+// Allocates and populates the pExpansionLvlTbls array (one D2ExpansionLvlTblsTxt per LvlTypes row, 0x1000 bytes each). For each LvlTypes row iterates up to 32 File[] entries (stride 60 bytes); skips entries whose filename starts with "0" and skips expansion-only tiles in classic mode. Calls TileProjectAllocSlot for each valid tile file.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 // 1.14d mac: 00145ffc
 void __fastcall LVLTBLS_LoadLvlTypeTileLibraries(D2PoolManagerStrc * pMemory) {
@@ -988,7 +988,7 @@ void __fastcall LVLTBLS_LoadLvlTypeTileLibraries(D2PoolManagerStrc * pMemory) {
           break;
         }
         if (bIsExpansion || !pTxtLvlTypes[i].Expansion) {
-          D2CMP::DUNGEON::Dungeon::TILEPROJECT_AllocSlot((uint8_t*)pExpLvlTblsRow, pTxtLvlTypes[i].File[k]);
+          D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pExpLvlTblsRow, pTxtLvlTypes[i].File[k]);
         }
       }
 

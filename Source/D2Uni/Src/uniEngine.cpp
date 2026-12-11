@@ -25,7 +25,7 @@ static HBINK ghUniBink;             // 10434490
 // the panel, hand it to D2gfx's software floor renderer.
 void __fastcall UniDrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int nPosX, int nPosY,
                                   int nWorldX, int nWorldY, BYTE nAlpha, int nScreenPanels, void * pTileData) {
-    if (!D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (!D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
         return;
     }
 

@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/GfxHash.cpp",
   "functions": [
     {
-      "name": "GFXHASH_UnlinkCacheEntry",
+      "name": "UnlinkCacheEntry",
       "address": "0060a9d0",
       "lines": [
         {
@@ -14,8 +14,8 @@
       ],
       "namespace": "D2CMP::SRC::GfxHash",
       "calledFunctions": [
-        "GFXHASH_UnlinkCacheEntry",
-        "CELCMP_GetPixelDataFreeCallback",
+        "UnlinkCacheEntry",
+        "GetPixelDataFreeCallback",
         "GetResult",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "name": "GFXHASH_InitHashTable",
+      "name": "InitHashTable",
       "address": "0060aaf0",
       "lines": [
         {
@@ -60,7 +60,7 @@
       ],
       "namespace": "D2CMP::SRC::GfxHash",
       "calledFunctions": [
-        "GFXHASH_InitHashTable",
+        "InitHashTable",
         "memset"
       ],
       "dh": "92d98bae",
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "name": "GFX_UnlinkCacheEntry",
+      "name": "UnlinkCacheEntry2",
       "address": "0060ab10",
       "lines": [
         {
@@ -82,11 +82,11 @@
       ],
       "namespace": "D2CMP::SRC::GfxHash",
       "calledFunctions": [
-        "GFX_UnlinkCacheEntry",
+        "UnlinkCacheEntry2",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "GFXHASH_UnlinkCacheEntry"
+        "UnlinkCacheEntry"
       ],
       "usedTypes": [
         "D2GfxHashEntryStrc",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_0060ab70",
+      "name": "IgnorelistInit",
       "address": "0060ab70",
       "lines": [
         {
@@ -120,7 +120,7 @@
       ],
       "namespace": "D2CMP::SRC::GfxHash",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_0060ab70"
+        "IgnorelistInit"
       ],
       "dh": "7ab9a0d3",
       "paramStorage": [
@@ -131,7 +131,7 @@
       ]
     },
     {
-      "name": "GFXHASH_CalcDirectionIndex",
+      "name": "CalcDirectionIndex",
       "address": "0060ab80",
       "lines": [
         {
@@ -141,8 +141,8 @@
       ],
       "namespace": "D2CMP::SRC::GfxHash",
       "calledFunctions": [
-        "GFXHASH_CalcDirectionIndex",
-        "CELCMP_GetDirectionFrameTableIndex"
+        "CalcDirectionIndex",
+        "GetDirectionFrameTableIndex"
       ],
       "usedTypes": [
         "D2CelFileCacheEntryStrc",
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "name": "GFXHASH_CalcHashKey",
+      "name": "sCalcHashKey",
       "address": "0060ac60",
       "lines": [
         {
@@ -177,8 +177,8 @@
       ],
       "namespace": "D2CMP::SRC::GfxHash",
       "calledFunctions": [
-        "GFXHASH_CalcHashKey",
-        "GFXHASH_CalcDirectionIndex",
+        "sCalcHashKey",
+        "CalcDirectionIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -212,7 +212,7 @@
       ]
     },
     {
-      "name": "GFXHASH_FindEntryByGfxData",
+      "name": "FindEntryByGfxData",
       "address": "0060ace0",
       "lines": [
         {
@@ -222,8 +222,8 @@
       ],
       "namespace": "D2CMP::SRC::GfxHash",
       "calledFunctions": [
-        "GFXHASH_FindEntryByGfxData",
-        "GFXHASH_CalcHashKey"
+        "FindEntryByGfxData",
+        "sCalcHashKey"
       ],
       "usedTypes": [
         "D2CelFileCacheEntryStrc",
@@ -258,7 +258,7 @@
       ]
     },
     {
-      "name": "GFX_AllocCacheEntry",
+      "name": "AllocCacheEntry",
       "address": "0060adc0",
       "lines": [
         {
@@ -268,9 +268,9 @@
       ],
       "namespace": "D2CMP::SRC::GfxHash",
       "calledFunctions": [
-        "GFX_AllocCacheEntry",
+        "AllocCacheEntry",
         "AllocServerMemory",
-        "GFXHASH_CalcHashKey"
+        "sCalcHashKey"
       ],
       "usedTypes": [
         "D2CelCacheBlockStrc",

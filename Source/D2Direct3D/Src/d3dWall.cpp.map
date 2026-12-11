@@ -232,7 +232,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "DrawShadowTile",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "RENDERER_D3D_SetBlendMode",
         "RENDERER_D3D_IsShadowBlendingEnabled",
         "SetBlendMode",
@@ -387,7 +387,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "RENDERER_D3D_DrawTransparentWallTile",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "RENDERER_D3D_SetBlendMode",
         "SetBlendMode",
         "RENDERER_D3D_SetTextureFilterMode",
@@ -486,7 +486,7 @@
       "namespace": "D2Direct3D::Renderer::Direct3D",
       "calledFunctions": [
         "DrawWallTile",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "RENDERER_D3D_SetBlendMode",
         "SetBlendMode",
         "RENDERER_D3D_SetTextureFilterMode",

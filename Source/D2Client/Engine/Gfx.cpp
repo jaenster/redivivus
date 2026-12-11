@@ -1267,7 +1267,7 @@ uint32_t __fastcall DrawItemGfx(D2UnitStrc * pUnit, int32_t nX, int32_t nY) {
       return 0;
     }
 
-    int nDrawX = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
+    int nDrawX = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
     uint32_t bOnScreen = nDrawX ? GfxUtil::GFXUTIL_IsDC6BlockOnScreen(sGfxData.pDC6Block, nX, D2CMP::SRC::CelCmp::GetDC6Height(sGfxData.pDC6Block) + nY, 0) : 0;
     if (!bOnScreen) {
       return 0;
@@ -1619,12 +1619,12 @@ static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt
           memset(&sGfxData, 0, sizeof(sGfxData));
           if (GfxUtil::GFXUTIL_InitAndBuildMonsterCofParams(&sGfxData, 0, 0, nComponent, nModeId, nComponentCode, pCofFile, &pComponentTable->nClassId, pMonStatsTxt, nComponentRow)) {
             if (bSync) {
-              if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 1, 1)) {
+              if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 1, 1)) {
                 sGfxData.pDC6 = nullptr;
-                D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sGfxData);
+                D2CMP::SRC::SpriteCache::PrecacheSpriteSync(&sGfxData);
               }
             } else {
-              D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 0);
+              D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 0);
             }
           }
         }
@@ -1633,12 +1633,12 @@ static void __stdcall GFX_PrecacheMonsterCofSprites(D2MonStatsTxt * pMonStatsTxt
         memset(&sGfxData, 0, sizeof(sGfxData));
         if (GfxUtil::GFXUTIL_InitAndBuildMonsterCofParams(&sGfxData, 0, 0, nComponent, nModeId, nComponentCode, pCofFile, &pComponentTable->nClassId, pMonStatsTxt, 0)) {
           if (bSync) {
-            if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 1, 1)) {
+            if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 1, 1)) {
               sGfxData.pDC6 = nullptr;
-              D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sGfxData);
+              D2CMP::SRC::SpriteCache::PrecacheSpriteSync(&sGfxData);
             }
           } else {
-            D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 0);
+            D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 0);
           }
         }
       }
@@ -1850,9 +1850,9 @@ static int __stdcall GFX_AsyncLoadUnitSprites(int32_t nAsyncBlockId, D2UnitStrc 
       memset(&sSpriteParams, 0, sizeof(sSpriteParams));
       int nFrameResult;
       if (GfxUtil::DC6_AssignParams(&sSpriteParams, pUnit, nullptr, D2Common::Units::GetDirection(pUnit), 0, &nFrameResult, nComponent, nAnimMode)) {
-        if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sSpriteParams, nAsyncBlockId, nAsyncBlockId)) {
+        if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sSpriteParams, nAsyncBlockId, nAsyncBlockId)) {
           sSpriteParams.pDC6 = 0;
-          if (!D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync(&sSpriteParams)) {
+          if (!D2CMP::SRC::SpriteCache::PrecacheSpriteSync(&sSpriteParams)) {
             return -1;
           }
 
@@ -1883,7 +1883,7 @@ static void __stdcall GFX_AsyncLoadMonsterSprites(int32_t nAsyncBlockId, int32_t
       } else {
         g_pMonsterSpriteCofStatusTable[nClassId].nModePrecacheStatus[nModeIndex] = 1;
       }
-    } else if (!D2CMP::SRC::SpriteCache::SPRITECACHE_IsLoadPending(eUnitType, nModeIndex, nClassId)) {
+    } else if (!D2CMP::SRC::SpriteCache::IsLoadPending(eUnitType, nModeIndex, nClassId)) {
       g_pMonsterSpriteCofStatusTable[nClassId].nModeLoadStatus[nModeIndex] = 1;
     }
 }
@@ -1930,7 +1930,7 @@ static void __stdcall GFX_AsyncLoadPlayerSprites(int32_t nAsyncBlockId, int32_t 
       } else {
         gaSpriteLoadStatusTable[nClassId].aAsyncPending[nModeIndex] = 1;
       }
-    } else if (!D2CMP::SRC::SpriteCache::SPRITECACHE_IsLoadPending(eUnitType, nModeIndex, nClassId)) {
+    } else if (!D2CMP::SRC::SpriteCache::IsLoadPending(eUnitType, nModeIndex, nClassId)) {
       gaSpriteLoadStatusTable[nClassId].aLoaded[nModeIndex] = 1;
     }
 }
@@ -1964,7 +1964,7 @@ static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
         }
       }
 
-      if (!gnGfxThrottleUpdateFrameCountDynamic && D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads() >= 0x1e) {
+      if (!gnGfxThrottleUpdateFrameCountDynamic && D2CMP::SRC::SpriteCache::CountPendingLoads() >= 0x1e) {
         return;
       }
 
@@ -1985,7 +1985,7 @@ static void Gfx_UpdateNearbyUnitGfx(int32_t bShowLoadingUi) {
           GFX_PrecachePlayerModeSprites(bShowLoadingUi, pUnit);
         }
 
-        if (!gnGfxThrottleUpdateFrameCountDynamic && D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads() >= 0x1e) {
+        if (!gnGfxThrottleUpdateFrameCountDynamic && D2CMP::SRC::SpriteCache::CountPendingLoads() >= 0x1e) {
           return;
         }
       }
@@ -2259,7 +2259,7 @@ void __fastcall GFX_GetUnitSpriteOffset(D2UnitStrc * pUnit, int byComponent, int
       return;
     }
 
-    if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sSpriteParams, 0, 1)) {
+    if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sSpriteParams, 0, 1)) {
       return;
     }
     if (!sSpriteParams.pDC6Block) {
@@ -3183,7 +3183,7 @@ BOOL __fastcall DRAW_WORLD_Unit_1(D2UnitStrc * pUnit, uint32_t nGamma, int32_t n
       return 0;
     }
 
-    if (!D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {
+    if (!D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1)) {
       return 0;
     }
 

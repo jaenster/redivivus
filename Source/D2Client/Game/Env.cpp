@@ -327,7 +327,7 @@ void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel) {
     wsprintfA(szPath, "%s\\UncompOverlays\\Rain4", "DATA\\GLOBAL");
     DC6_UncompOverlays_Rain[3] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     for (int i = 0; i < 4; ++i) {
-      DC6_UncompOverlays_Rain_FrameCount[i] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(DC6_UncompOverlays_Rain[i]);
+      DC6_UncompOverlays_Rain_FrameCount[i] = D2CMP::SRC::CelCmp::ImageGetFramesCount(DC6_UncompOverlays_Rain[i]);
     }
 
     wsprintfA(szPath, "%s\\UncompOverlays\\bubble1", "DATA\\GLOBAL");
@@ -339,7 +339,7 @@ void __fastcall MISC_PrepareWeatherOverlay(eD2LevelId eLevel) {
     wsprintfA(szPath, "%s\\UncompOverlays\\bubble4", "DATA\\GLOBAL");
     DC6_UncompOverlays_bubble[3] = Core::Archive::IMAGE_LoadWeatherDC6ToPointer(szPath, &nDC6Size, FALSE);
     for (int i = 0; i < 4; ++i) {
-      DC6_UncompOverlays_bubble_FrameCount[i] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(DC6_UncompOverlays_bubble[i]);
+      DC6_UncompOverlays_bubble_FrameCount[i] = D2CMP::SRC::CelCmp::ImageGetFramesCount(DC6_UncompOverlays_bubble[i]);
     }
 
     gnWeatherTransitionInitialized = 0.0;

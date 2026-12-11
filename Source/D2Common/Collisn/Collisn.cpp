@@ -45,7 +45,7 @@ static void __stdcall TileLibrary_AddCollision(uint32_t nY, uint32_t nX, D2TileL
       return;
     }
 
-    uint8_t* pTileFlags = D2CMP::DUNGEON::Dungeon::TILE_GetTileFlags(pTileLibraryEntry);
+    uint8_t* pTileFlags = D2CMP::DUNGEON::Dungeon::TileGetTileFlags(pTileLibraryEntry);
     int nGridXSize = pCollisionMap->sCoords.dwXSize;
     int nColStart = (int)nY <= 0 ? 0 : nY;
     int nColEnd = nY + 5;
@@ -68,7 +68,7 @@ static void __stdcall TileLibrary_RemoveCollision(uint32_t nY, uint32_t nX, D2Ti
       return;
     }
 
-    uint8_t* pTileFlags = D2CMP::DUNGEON::Dungeon::TILE_GetTileFlags(pTileLibraryEntry);
+    uint8_t* pTileFlags = D2CMP::DUNGEON::Dungeon::TileGetTileFlags(pTileLibraryEntry);
     int nGridXSize = pCollisionMap->sCoords.dwXSize;
     int nRowStart = (int)nX <= 0 ? 0 : nX;
     int nColStart = (int)nY <= 0 ? 0 : nY;
@@ -91,7 +91,7 @@ static void __stdcall TileLibrary_SetCollision(D2TileLibraryEntryStrc * pTileLib
       return;
     }
 
-    uint8_t* pTileFlags = D2CMP::DUNGEON::Dungeon::TILE_GetTileFlags(pTileLibraryEntry);
+    uint8_t* pTileFlags = D2CMP::DUNGEON::Dungeon::TileGetTileFlags(pTileLibraryEntry);
     int nGridXSize = pCollisionMap->sCoords.dwXSize;
     int nRowStart = nY <= 0 ? 0 : nY;
     int nColStart = nX <= 0 ? 0 : nX;

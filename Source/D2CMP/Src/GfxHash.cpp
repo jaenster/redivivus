@@ -29,7 +29,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2GfxHashEntryStrc) == 0x30, "D2_NE
 typedef void (__fastcall *pfnCelPixelDataFree)(int * pPixelData);
 #endif
 
-// codegen-chosen: two unused declarations set VC8's symbol phase for GFXHASH_UnlinkCacheEntry's reload order
+// codegen-chosen: two unused declarations set VC8's symbol phase for UnlinkCacheEntry's reload order
 extern int gnGfxHashSymbolPhase0;
 extern int gnGfxHashSymbolPhase1;
 
@@ -39,7 +39,7 @@ namespace D2CMP::SRC::GfxHash {
 // async frame buffer (+0x20 -> tDecode) and the entry itself. The entry node struct (+0 hash, +0x20 cache block, +0x28/+0x2c links) is untyped.
 // @sourcefile .\SRC\GfxHash.cpp
 // 1.14d mac: 001318ac
-void __thiscall GFXHASH_UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerStrc * pMemory, D2GfxHashEntryStrc * pEntry) {
+void __thiscall UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2PoolManagerStrc * pMemory, D2GfxHashEntryStrc * pEntry) {
     pfnCelPixelDataFree pFreeCallback;
     uint8_t* pFrameData;
     void* nErrAddress;
@@ -53,7 +53,7 @@ void __thiscall GFXHASH_UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2Pool
     D2AsyncData_Line0x128* pAsyncData = pCacheBlock->tDecode.pAsyncData;
     if (pAsyncData) {
       if (pCacheBlock->tDecode.bFramesBuilt) {
-        pFreeCallback = CelCmp::CELCMP_GetPixelDataFreeCallback(pHashTable);
+        pFreeCallback = CelCmp::GetPixelDataFreeCallback(pHashTable);
         pFrameData = (uint8_t*)Fog::Src::AsyncData::GetResult(pAsyncData);
         if (!pFrameData) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5f);
@@ -91,11 +91,11 @@ void __thiscall GFXHASH_UnlinkCacheEntry(D2GfxHashTableStrc * pHashTable, D2Pool
 }
 
 // 1.14d mac: 001315e5
-void __fastcall GFXHASH_InitHashTable(D2GfxHashTableStrc * pHashTable) {
+void __fastcall InitHashTable(D2GfxHashTableStrc * pHashTable) {
     memset(pHashTable, 0, sizeof(*pHashTable));
 }
 
-void __fastcall GFX_UnlinkCacheEntry(D2PoolManagerStrc * pMemory, D2GfxHashTableStrc * pHashTable, D2GfxHashEntryStrc * pEntry) {
+void __fastcall UnlinkCacheEntry2(D2PoolManagerStrc * pMemory, D2GfxHashTableStrc * pHashTable, D2GfxHashEntryStrc * pEntry) {
     if (!pEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x141);
       exit(-1);
@@ -107,14 +107,14 @@ void __fastcall GFX_UnlinkCacheEntry(D2PoolManagerStrc * pMemory, D2GfxHashTable
       pEntry->pNext->pPrev = pEntry->pPrev;
     }
 
-    GFXHASH_UnlinkCacheEntry(pHashTable, pMemory, pEntry);
+    UnlinkCacheEntry(pHashTable, pMemory, pEntry);
 }
 
-void __fastcall IGNORELIST_Initialize_Unref_0060ab70(D2GfxHashTableStrc * pHashTable) {
+void __fastcall IgnorelistInit(D2GfxHashTableStrc * pHashTable) {
 
 }
 
-uint32_t __fastcall GFXHASH_CalcDirectionIndex(D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDivisor, D2CelFileCacheEntryStrc * pCelEntry) {
+uint32_t __fastcall CalcDirectionIndex(D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDivisor, D2CelFileCacheEntryStrc * pCelEntry) {
     uint32_t nDirFrameIdx = 0;
     *pnDirectionDivisor = 0;
     switch (pGfxData->eUnitType) {
@@ -125,14 +125,14 @@ uint32_t __fastcall GFXHASH_CalcDirectionIndex(D2GfxDataStrc * pGfxData, uint32_
       }
 
       if (!(pCelEntry->byCacheFlags & 1)) {
-        nDirFrameIdx = CelCmp::CELCMP_GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
+        nDirFrameIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
       }
       break;
 
     case UNIT_MONSTER:
       if (!(pCelEntry->byCacheFlags & 1)) {
         *pnDirectionDivisor = pCelEntry->nDirections == 8 ? 4 : 1;
-        nDirFrameIdx = CelCmp::CELCMP_GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
+        nDirFrameIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
       }
       break;
 
@@ -144,7 +144,7 @@ uint32_t __fastcall GFXHASH_CalcDirectionIndex(D2GfxDataStrc * pGfxData, uint32_
         if (pGfxData->eUnitType == UNIT_ITEM) {
           nDirFrameIdx = pGfxData->nDirection;
         } else if (!(pCelEntry->byCacheFlags & 1)) {
-          nDirFrameIdx = CelCmp::CELCMP_GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
+          nDirFrameIdx = CelCmp::GetDirectionFrameTableIndex(pGfxData->nDirection, pCelEntry->nDirections);
         }
       }
       break;
@@ -157,9 +157,9 @@ uint32_t __fastcall GFXHASH_CalcDirectionIndex(D2GfxDataStrc * pGfxData, uint32_
     return nDirFrameIdx / *pnDirectionDivisor;
 }
 
-static uint32_t GFXHASH_CalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDivisor, uint32_t * pnDirectionIndex, D2CelFileCacheEntryStrc * pCelEntry) {
+static uint32_t sCalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirectionDivisor, uint32_t * pnDirectionIndex, D2CelFileCacheEntryStrc * pCelEntry) {
     uint32_t nHashAccum;
-    uint32_t nDirIdx = GFXHASH_CalcDirectionIndex(pGfxData, pnDirectionDivisor, pCelEntry);
+    uint32_t nDirIdx = CalcDirectionIndex(pGfxData, pnDirectionDivisor, pCelEntry);
     *pnDirectionIndex = nDirIdx;
     if (pGfxData->eUnitType == UNIT_COUNT && pGfxData->dwFlags & 2 || pGfxData->eUnitType == UNIT_MISSILE || pGfxData->eUnitType == UNIT_ITEM) {
       if (!pGfxData->szFilename) {
@@ -176,8 +176,8 @@ static uint32_t GFXHASH_CalcHashKey(D2GfxDataStrc * pGfxData, uint32_t * pnDirec
     return ((nHashAccum >> 8 ^ nHashAccum) >> 0x10 ^ nHashAccum >> 8 ^ nHashAccum) & 0x1fff;
 }
 
-D2GfxHashEntryStrc * __fastcall GFXHASH_FindEntryByGfxData(D2GfxHashTableStrc * pHashTable, D2GfxDataStrc * pGfxData, int * pnDirIdx, uint32_t * pnFrameStep, D2CelFileCacheEntryStrc * pCelEntry) {
-    uint32_t nHashKey = GFXHASH_CalcHashKey(pGfxData, pnFrameStep, (uint32_t*)pnDirIdx, pCelEntry);
+D2GfxHashEntryStrc * __fastcall FindEntryByGfxData(D2GfxHashTableStrc * pHashTable, D2GfxDataStrc * pGfxData, int * pnDirIdx, uint32_t * pnFrameStep, D2CelFileCacheEntryStrc * pCelEntry) {
+    uint32_t nHashKey = sCalcHashKey(pGfxData, pnFrameStep, (uint32_t*)pnDirIdx, pCelEntry);
     int nUnitToken = pGfxData->nUnitToken;
     int nCompositToken = pGfxData->nCompositToken;
     int nArmorToken = pGfxData->nArmorToken;
@@ -205,12 +205,12 @@ D2GfxHashEntryStrc * __fastcall GFXHASH_FindEntryByGfxData(D2GfxHashTableStrc * 
 
 // @sourcefile .\SRC\GfxHash.cpp
 // 1.14d mac: 001317dc
-D2GfxHashEntryStrc * __fastcall GFX_AllocCacheEntry(D2PoolManagerStrc * pMemory, D2GfxHashTableStrc * pHashTable, D2CelCacheBlockStrc * pCacheBlock, D2GfxDataStrc * pGfxData, D2CelFileCacheEntryStrc * pCelEntry) {
+D2GfxHashEntryStrc * __fastcall AllocCacheEntry(D2PoolManagerStrc * pMemory, D2GfxHashTableStrc * pHashTable, D2CelCacheBlockStrc * pCacheBlock, D2GfxDataStrc * pGfxData, D2CelFileCacheEntryStrc * pCelEntry) {
     D2GfxHashEntryStrc* pNewEntry = D2_NEW_POOL_AT(pMemory, D2GfxHashEntryStrc, ".\\SRC\\GfxHash.cpp", 0xef);
     D2GfxDataStrc* nGfxDataSaved = pGfxData;
     pNewEntry->pCacheBlock = pCacheBlock;
     pCacheBlock = 0;
-    uint32_t nHashKey = GFXHASH_CalcHashKey(pGfxData, (uint32_t*)&pCacheBlock, (uint32_t*)&pNewEntry->nDirIndex, pCelEntry);
+    uint32_t nHashKey = sCalcHashKey(pGfxData, (uint32_t*)&pCacheBlock, (uint32_t*)&pNewEntry->nDirIndex, pCelEntry);
     pNewEntry->nUnitToken = nGfxDataSaved->nUnitToken;
     pNewEntry->nCompositToken = nGfxDataSaved->nCompositToken;
     pNewEntry->nArmorToken = nGfxDataSaved->nArmorToken;

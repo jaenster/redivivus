@@ -4136,7 +4136,7 @@ void __fastcall TXT_AllocTxt_lvlsub(struct D2PoolManagerStrc * pMemory, int32_t 
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __stdcall TXT_FreeTxt_LvlSub();
 struct D2LvlSubTxt * __fastcall TXT_LvlSub_GetLineFromSubType(int32_t nSubType);
-// Allocates and populates the pExpansionLvlTbls array (one D2ExpansionLvlTblsTxt per LvlTypes row, 0x1000 bytes each). For each LvlTypes row iterates up to 32 File[] entries (stride 60 bytes); skips entries whose filename starts with "0" and skips expansion-only tiles in classic mode. Calls TILEPROJECT_AllocSlot for each valid tile file.
+// Allocates and populates the pExpansionLvlTbls array (one D2ExpansionLvlTblsTxt per LvlTypes row, 0x1000 bytes each). For each LvlTypes row iterates up to 32 File[] entries (stride 60 bytes); skips entries whose filename starts with "0" and skips expansion-only tiles in classic mode. Calls TileProjectAllocSlot for each valid tile file.
 // @sourcefile .\DATATBLS\LvlTbls.cpp
 void __fastcall LVLTBLS_LoadLvlTypeTileLibraries(struct D2PoolManagerStrc * pMemory);
 // @sourcefile .\DATATBLS\LvlTbls.cpp

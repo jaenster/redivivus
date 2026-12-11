@@ -133,9 +133,9 @@ D2TileLibraryEntryStrc * __fastcall DRLG_FindHTile(D2RoomExStrc * pRoomEx, int n
     uint8_t nMainIndex = nGridFlags ? (uint8_t)(nGridFlags >> 20) & 0x3f : 0;
     uint8_t nSubIndex = nGridFlags ? (uint8_t)(nGridFlags >> 8) : 0;
 
-    uint32_t nTileMatchCount = D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects(pRoomEx->apTiles, nTileType, nMainIndex, nSubIndex, aTileResults, _countof(aTileResults));
+    uint32_t nTileMatchCount = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, nTileType, nMainIndex, nSubIndex, aTileResults, _countof(aTileResults));
     if (!nTileMatchCount) {
-      if (!D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects(pRoomEx->apTiles, 10, 0, 0, aTileResults, _countof(aTileResults))) {
+      if (!D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, 10, 0, 0, aTileResults, _countof(aTileResults))) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x73);
         exit(-1);
       }
@@ -150,13 +150,13 @@ D2TileLibraryEntryStrc * __fastcall DRLG_FindHTile(D2RoomExStrc * pRoomEx, int n
         exit(-1);
       }
 
-      nRaritySum += D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr(aTileResults[i]);
+      nRaritySum += D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr(aTileResults[i]);
     }
 
     int nRoll = D2_SeedRollLimited(&pRoomEx->sSeed, nRaritySum) + 1;
     int nSelectedIndex = 0;
     while (nRaritySum && nTileMatchCount > 1 && nRoll > 0) {
-      nRoll -= D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr(aTileResults[nSelectedIndex]);
+      nRoll -= D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr(aTileResults[nSelectedIndex]);
       ++nSelectedIndex;
     }
 
@@ -269,7 +269,7 @@ static D2_INLINE void __stdcall DRLGROOMTILE_SetWallTileFlags(D2RoomExStrc * pRo
       pTileData->nFlags |= 0x2000;
     }
 
-    uint32_t uVar1 = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTileData->pTileLibraryEntry);
+    uint32_t uVar1 = D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(pTileData->pTileLibraryEntry);
     if (uVar1 & 1) {
       pTileData->nFlags |= 4;
     }
@@ -1215,7 +1215,7 @@ void __fastcall DRLGROOMEX_InitTileData(D2RoomExStrc * pRoomEx) {
     uint32_t nDT1Mask = pRoomEx->nDT1Mask;
     for (nMaskBitIndex = 0; nDT1Mask && nMaskBitIndex < 0x20; nMaskBitIndex++) {
       if (nDT1Mask & 1) {
-        D2CMP::DUNGEON::Dungeon::TILEPROJECT_AllocSlot((uint8_t*)pRoomEx->apTiles, pLvlTypesLine->File[nMaskBitIndex]);
+        D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pRoomEx->apTiles, pLvlTypesLine->File[nMaskBitIndex]);
       }
 
       nDT1Mask >>= 1;
@@ -1224,11 +1224,11 @@ void __fastcall DRLGROOMEX_InitTileData(D2RoomExStrc * pRoomEx) {
     char pathBuf[260] = "";
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Outdoors\\Blank.dt1", "DATA\\GLOBAL");
     void** pTileProject = pRoomEx->apTiles;
-    D2CMP::DUNGEON::Dungeon::TILEPROJECT_AllocSlot((uint8_t*)pTileProject, pathBuf);
+    D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pTileProject, pathBuf);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Barracks\\InvisWal.dt1", "DATA\\GLOBAL");
-    D2CMP::DUNGEON::Dungeon::TILEPROJECT_AllocSlot((uint8_t*)pTileProject, pathBuf);
+    D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pTileProject, pathBuf);
     /* LPCSTR param_2 for wsprintfA */ /* LPSTR param_1 for wsprintfA */ wsprintfA(pathBuf, "%s\\Tiles\\Act1\\Barracks\\Warp.dt1", "DATA\\GLOBAL");
-    D2CMP::DUNGEON::Dungeon::TILEPROJECT_AllocSlot((uint8_t*)pTileProject, pathBuf);
+    D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot((uint8_t*)pTileProject, pathBuf);
     pRoomEx->eRoomExFlags |= 0x1000000;
 }
 

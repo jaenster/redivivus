@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Dungeon/Dungeon.cpp",
   "functions": [
     {
-      "name": "TILEPROJECT_AllocSlot",
+      "name": "TileProjectAllocSlot",
       "address": "00604a40",
       "lines": [
         {
@@ -15,7 +15,7 @@
       "namespace": "D2CMP::DUNGEON::Dungeon",
       "calledFunctions": [
         "Alloc",
-        "TILEPROJECT_AllocSlot",
+        "TileProjectAllocSlot",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_FreeSlot",
+      "name": "TileProjectFreeSlot",
       "address": "00604aa0",
       "lines": [
         {
@@ -46,8 +46,8 @@
       ],
       "namespace": "D2CMP::DUNGEON::Dungeon",
       "calledFunctions": [
-        "TILEPROJECT_FreeSlot",
-        "TILEPROJECT_GetProjectId"
+        "TileProjectFreeSlot",
+        "GetProjectId"
       ],
       "usedTypes": [
         "D2TileLibraryHeaderStrc",
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_LookupTilesInAllProjects",
+      "name": "TileProjectFindTilesInAllProjects",
       "address": "00604ae0",
       "lines": [
         {
@@ -76,11 +76,11 @@
       ],
       "namespace": "D2CMP::DUNGEON::Dungeon",
       "calledFunctions": [
-        "TILEPROJECT_LookupTilesInAllProjects",
+        "TileProjectFindTilesInAllProjects",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FINDTILE_Lookup"
+        "Find"
       ],
       "usedTypes": [
         "D2TileLibraryEntryStrc *",
@@ -173,7 +173,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_GetTileCount",
+      "name": "TileProjectGetTileCount",
       "address": "00604bc0",
       "lines": [
         {
@@ -183,7 +183,7 @@
       ],
       "namespace": "D2CMP::DUNGEON::Dungeon",
       "calledFunctions": [
-        "TILEPROJECT_GetTileCount",
+        "TileProjectGetTileCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_GetTileDataPtr",
+      "name": "TileProjectGetTileDataPtr",
       "address": "00604bf0",
       "lines": [
         {
@@ -212,7 +212,7 @@
       ],
       "namespace": "D2CMP::DUNGEON::Dungeon",
       "calledFunctions": [
-        "TILEPROJECT_GetTileDataPtr",
+        "TileProjectGetTileDataPtr",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -230,7 +230,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_GetAnimatedTileDataPtr",
+      "name": "TileProjectGetAnimatedTileDataPtr",
       "address": "00604c20",
       "lines": [
         {
@@ -240,7 +240,7 @@
       ],
       "namespace": "D2CMP::DUNGEON::Dungeon",
       "calledFunctions": [
-        "TILEPROJECT_GetAnimatedTileDataPtr",
+        "TileProjectGetAnimatedTileDataPtr",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_GetTileOrientationIndex",
+      "name": "TileProjectGetTileOrientationIndex",
       "address": "00604c80",
       "lines": [
         {
@@ -296,7 +296,7 @@
       ],
       "namespace": "D2CMP::DUNGEON::Dungeon",
       "calledFunctions": [
-        "TILEPROJECT_GetTileOrientationIndex",
+        "TileProjectGetTileOrientationIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -314,7 +314,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_GetRoofHeightIndex",
+      "name": "TileProjectGetRoofHeightIndex",
       "address": "00604cb0",
       "lines": [
         {
@@ -324,7 +324,7 @@
       ],
       "namespace": "D2CMP::DUNGEON::Dungeon",
       "calledFunctions": [
-        "TILEPROJECT_GetRoofHeightIndex",
+        "TileProjectGetRoofHeightIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -342,7 +342,7 @@
       ]
     },
     {
-      "name": "TILE_GetTileFlags",
+      "name": "TileGetTileFlags",
       "address": "00604ce0",
       "lines": [
         {
@@ -352,7 +352,7 @@
       ],
       "namespace": "D2CMP::DUNGEON::Dungeon",
       "calledFunctions": [
-        "TILE_GetTileFlags",
+        "TileGetTileFlags",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

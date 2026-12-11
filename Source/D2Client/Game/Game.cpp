@@ -824,8 +824,8 @@ void __stdcall GAME_FreeClientSideStructures() {
     }
 
     sgpDrlgAct = 0;
-    D2CMP::SRC::SpriteCache::SPRITECACHE_CancelPendingLoads();
-    D2CMP::SRC::SpriteCache::SPRITECACHE_Unlock();
+    D2CMP::SRC::SpriteCache::CancelPendingLoads();
+    D2CMP::SRC::SpriteCache::Unlock();
     UI::Draw::GFX_ShutdownSpriteCacheAndCofSystem(0);
     View::FreeGameView(D2GameView);
     D2GameView = 0;
@@ -2192,7 +2192,7 @@ void __stdcall GAME_InitClientSide() {
 
     D2Hell::RegisterExitFunction((pfnFaultError)ExitFunction);
     PalShift::InitPal();
-    D2CMP::Pallete::PALETTE_InitItemPalettes();
+    D2CMP::Pallete::PaletteInitItemPalettes();
     UI::Draw::CLIENT_AdjustMemoryBudget(gClientGameData.gpClientPoolManager, 1);
     int initOk = ClientModeInGame::CLIENTMODE_InitializeCallback();
     D2CLIENT_ExitVar3 = (BOOL)(initOk != 0);

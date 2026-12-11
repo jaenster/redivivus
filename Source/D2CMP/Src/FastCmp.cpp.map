@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/FastCmp.cpp",
   "functions": [
     {
-      "name": "FASTCMP_CompressToRLE",
+      "name": "sCompressToRLE",
       "address": "00606a10",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_CompressToRLE",
+        "sCompressToRLE",
         "AllocClientMemory",
-        "SUBTILE_CountRunLength",
-        "SUBTILE_CountRunLengthForByte"
+        "CountRunLength",
+        "SubtileCountRunLengthForByte"
       ],
       "usedTypes": [
         "int32_t",
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "FASTCMP_RemapFramePaletteIndices",
+      "name": "RemapFramePaletteIndices",
       "address": "00606b00",
       "lines": [
         {
@@ -64,7 +64,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_RemapFramePaletteIndices"
+        "RemapFramePaletteIndices"
       ],
       "usedTypes": [
         "DC6Block",
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "name": "FASTCMP_ConvertDCCWithPaletteRemap",
+      "name": "ConvertDCCWithPaletteRemap",
       "address": "00606b50",
       "lines": [
         {
@@ -93,12 +93,12 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_ConvertDCCWithPaletteRemap",
+        "ConvertDCCWithPaletteRemap",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "AllocClientMemory",
-        "FASTCMP_CompressToRLE",
+        "sCompressToRLE",
         "FreeClientMemory",
         "memcpy"
       ],
@@ -130,7 +130,7 @@
       ]
     },
     {
-      "name": "FASTCMP_SkipRLERows",
+      "name": "SkipRLERows",
       "address": "00606d10",
       "lines": [
         {
@@ -140,7 +140,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_SkipRLERows"
+        "SkipRLERows"
       ],
       "usedTypes": [
         "int32_t",
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLE",
+      "name": "DecompressRLE",
       "address": "00606d40",
       "lines": [
         {
@@ -169,7 +169,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLE",
+        "DecompressRLE",
         "memcpy"
       ],
       "usedTypes": [
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithClip",
+      "name": "DecompressRLEWithClip",
       "address": "00606da0",
       "lines": [
         {
@@ -207,7 +207,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithClip",
+        "DecompressRLEWithClip",
         "memcpy"
       ],
       "usedTypes": [
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithBlend",
+      "name": "DecompressRLEWithBlend",
       "address": "00606e40",
       "lines": [
         {
@@ -257,7 +257,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithBlend"
+        "DecompressRLEWithBlend"
       ],
       "usedTypes": [
         "int32_t",
@@ -293,7 +293,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithBlendAndClip",
+      "name": "DecompressRLEWithBlendAndClip",
       "address": "00607060",
       "lines": [
         {
@@ -303,7 +303,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithBlendAndClip"
+        "DecompressRLEWithBlendAndClip"
       ],
       "usedTypes": [
         "int32_t",
@@ -351,7 +351,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithLookup2",
+      "name": "DecompressRLEWithLookup2",
       "address": "006072f0",
       "lines": [
         {
@@ -361,7 +361,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithLookup2"
+        "DecompressRLEWithLookup2"
       ],
       "usedTypes": [
         "int32_t",
@@ -397,7 +397,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithLookup2AndClip",
+      "name": "DecompressRLEWithLookup2AndClip",
       "address": "00607480",
       "lines": [
         {
@@ -407,7 +407,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithLookup2AndClip"
+        "DecompressRLEWithLookup2AndClip"
       ],
       "usedTypes": [
         "int32_t",
@@ -455,7 +455,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithLookup1",
+      "name": "DecompressRLEWithLookup1",
       "address": "00607680",
       "lines": [
         {
@@ -465,7 +465,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithLookup1"
+        "DecompressRLEWithLookup1"
       ],
       "usedTypes": [
         "int32_t",
@@ -497,7 +497,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithLookup1AndClip",
+      "name": "DecompressRLEWithLookup1AndClip",
       "address": "006077c0",
       "lines": [
         {
@@ -507,7 +507,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithLookup1AndClip"
+        "DecompressRLEWithLookup1AndClip"
       ],
       "usedTypes": [
         "int32_t",
@@ -551,7 +551,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithBlend2",
+      "name": "DecompressRLEWithBlend2",
       "address": "00607970",
       "lines": [
         {
@@ -561,7 +561,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithBlend2"
+        "DecompressRLEWithBlend2"
       ],
       "usedTypes": [
         "int32_t",
@@ -597,7 +597,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithBlend2AndClip",
+      "name": "DecompressRLEWithBlend2AndClip",
       "address": "00607b90",
       "lines": [
         {
@@ -607,7 +607,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithBlend2AndClip"
+        "DecompressRLEWithBlend2AndClip"
       ],
       "usedTypes": [
         "int32_t",
@@ -655,7 +655,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithLookup1_v2",
+      "name": "DecompressRLEWithLookup1V2",
       "address": "00607e20",
       "lines": [
         {
@@ -665,7 +665,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithLookup1_v2"
+        "DecompressRLEWithLookup1V2"
       ],
       "usedTypes": [
         "int32_t",
@@ -697,7 +697,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithLookup1AndClip_v2",
+      "name": "DecompressRLEWithLookup1AndClipV2",
       "address": "00607f60",
       "lines": [
         {
@@ -707,7 +707,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithLookup1AndClip_v2"
+        "DecompressRLEWithLookup1AndClipV2"
       ],
       "usedTypes": [
         "int32_t",
@@ -751,7 +751,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithBlend3",
+      "name": "DecompressRLEWithBlend3",
       "address": "00608110",
       "lines": [
         {
@@ -761,7 +761,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithBlend3"
+        "DecompressRLEWithBlend3"
       ],
       "usedTypes": [
         "int32_t",
@@ -793,7 +793,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithBlend3AndClip",
+      "name": "DecompressRLEWithBlend3AndClip",
       "address": "006082e0",
       "lines": [
         {
@@ -803,7 +803,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithBlend3AndClip"
+        "DecompressRLEWithBlend3AndClip"
       ],
       "usedTypes": [
         "int32_t",
@@ -847,7 +847,7 @@
       ]
     },
     {
-      "name": "D2GFX_ToggleLowQuality_Unref_00608520",
+      "name": "ToggleLowQuality",
       "address": "00608520",
       "lines": [
         {
@@ -857,12 +857,12 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "D2GFX_ToggleLowQuality_Unref_00608520"
+        "ToggleLowQuality"
       ],
       "dh": "cf654b7e"
     },
     {
-      "name": "FASTCMP_DecompressRLEDispatcher",
+      "name": "DecompressRLEDispatcher",
       "address": "00608540",
       "lines": [
         {
@@ -872,22 +872,22 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEDispatcher",
-        "FASTCMP_SkipRLERows",
-        "FASTCMP_DecompressRLEWithBlendAndClip",
-        "FASTCMP_DecompressRLEWithBlend",
-        "FASTCMP_DecompressRLEWithLookup2AndClip",
-        "FASTCMP_DecompressRLEWithLookup2",
-        "FASTCMP_DecompressRLEWithLookup1AndClip",
-        "FASTCMP_DecompressRLEWithLookup1",
-        "FASTCMP_DecompressRLEWithLookup1AndClip_v2",
-        "FASTCMP_DecompressRLEWithLookup1_v2",
-        "FASTCMP_DecompressRLEWithBlend2AndClip",
-        "FASTCMP_DecompressRLEWithBlend2",
-        "FASTCMP_DecompressRLEWithClip",
-        "FASTCMP_DecompressRLE",
-        "FASTCMP_DecompressRLEWithBlend3AndClip",
-        "FASTCMP_DecompressRLEWithBlend3",
+        "DecompressRLEDispatcher",
+        "SkipRLERows",
+        "DecompressRLEWithBlendAndClip",
+        "DecompressRLEWithBlend",
+        "DecompressRLEWithLookup2AndClip",
+        "DecompressRLEWithLookup2",
+        "DecompressRLEWithLookup1AndClip",
+        "DecompressRLEWithLookup1",
+        "DecompressRLEWithLookup1AndClipV2",
+        "DecompressRLEWithLookup1V2",
+        "DecompressRLEWithBlend2AndClip",
+        "DecompressRLEWithBlend2",
+        "DecompressRLEWithClip",
+        "DecompressRLE",
+        "DecompressRLEWithBlend3AndClip",
+        "DecompressRLEWithBlend3",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -946,7 +946,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithEffect",
+      "name": "DecompressRLEWithEffect",
       "address": "006089f0",
       "lines": [
         {
@@ -956,7 +956,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithEffect",
+        "DecompressRLEWithEffect",
         "__CIsqrt"
       ],
       "usedTypes": [
@@ -972,7 +972,7 @@
       ]
     },
     {
-      "name": "DRAW_DebugFillRect",
+      "name": "DrawDebugFillRect",
       "address": "00608c00",
       "lines": [
         {
@@ -982,7 +982,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "DRAW_DebugFillRect"
+        "DrawDebugFillRect"
       ],
       "usedTypes": [
         "int32_t",
@@ -1002,7 +1002,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithAlpha",
+      "name": "DecompressRLEWithAlpha",
       "address": "00608d60",
       "lines": [
         {
@@ -1012,7 +1012,7 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithAlpha",
+        "DecompressRLEWithAlpha",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1069,7 +1069,7 @@
       ]
     },
     {
-      "name": "FASTCMP_DecompressRLEWithPaletteConversion",
+      "name": "DecompressRLEWithPaletteConversion",
       "address": "00608ee0",
       "lines": [
         {
@@ -1079,15 +1079,15 @@
       ],
       "namespace": "D2CMP::SRC::FastCmp",
       "calledFunctions": [
-        "FASTCMP_DecompressRLEWithPaletteConversion",
+        "DecompressRLEWithPaletteConversion",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FASTCMP_CompressToRLE",
+        "sCompressToRLE",
         "AllocClientMemory",
         "memcpy",
         "FreeClientMemory",
-        "CELCMP_GetDirectionFrameTableIndex"
+        "GetDirectionFrameTableIndex"
       ],
       "usedTypes": [
         "CELLIST",

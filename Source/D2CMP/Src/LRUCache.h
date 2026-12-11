@@ -51,7 +51,7 @@ struct D2LRUCacheStrc {
     /* 0x1C */ struct D2LRUCacheNodeStrc * pLRUTail; // newest entry (MoveToFront targets here)
     /* 0x20 */ struct D2LRUCacheNodeStrc * pFreeHead; // head of free-node list
     /* 0x24 */ struct D2LRUCacheNodeStrc * pFreeTail; // tail of free-node list
-    /* 0x28 */ void (__fastcall *pfnFreeEntry)(void *); // callback invoked when freeing an entry's data; set from LRUCACHE_Init arg4
+    /* 0x28 */ void (__fastcall *pfnFreeEntry)(void *); // callback invoked when freeing an entry's data; set from Init arg4
     /* 0x2C */ int nMissCount; // incremented by GetOrAlloc on each alloc (miss counter)
     /* 0x30 */ int nHitCount; // incremented by MoveToFront on cache hit
 };
@@ -63,15 +63,15 @@ namespace D2CMP::SRC::LRUCache {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 // @sourcefile .\SRC\LRUCache.cpp
-void __fastcall LRUCACHE_Init(struct D2LRUCacheStrc * pCache, struct D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, uint32_t nMaxCount);
-void __fastcall LRUCACHE_ForEach(struct D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pfnCallback, uint32_t dwCallbackData);
+void __fastcall Init(struct D2LRUCacheStrc * pCache, struct D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, uint32_t nMaxCount);
+void __fastcall ForEach(struct D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pfnCallback, uint32_t dwCallbackData);
 // @sourcefile .\SRC\LRUCache.cpp
-void __fastcall LRUCACHE_FreeEntry(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);
-void __fastcall LRUCACHE_MoveToFront(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);
+void __fastcall FreeEntry(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);
+void __fastcall MoveToFront(struct D2LRUCacheStrc * pCache, struct D2LRUCacheNodeStrc * pNode);
 // @sourcefile .\SRC\LRUCache.cpp
-void __fastcall LRUCACHE_FreeAll(struct D2LRUCacheStrc * pCache);
+void __fastcall FreeAll(struct D2LRUCacheStrc * pCache);
 // @sourcefile .\SRC\LRUCache.cpp
-struct D2LRUCacheNodeStrc * __fastcall LRUCACHE_GetOrAlloc(struct D2LRUCacheStrc * pCache, uint32_t nEntrySize, void * pUserData);
+struct D2LRUCacheNodeStrc * __fastcall GetOrAlloc(struct D2LRUCacheStrc * pCache, uint32_t nEntrySize, void * pUserData);
 #endif // D2_MODULE_D2CMP
 // 2 internal functions (defined in .cpp)
 

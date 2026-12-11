@@ -1130,7 +1130,7 @@
       "namespace": "D2Win::Src::D2WinFont",
       "calledFunctions": [
         "IMAGE_DrawDC6ImageOnScreen",
-        "IMAGE_GetFramesCount",
+        "ImageGetFramesCount",
         "memset",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6Width",

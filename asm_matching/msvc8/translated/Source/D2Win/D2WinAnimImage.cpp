@@ -143,7 +143,7 @@ static BOOL D2WINANIMIMAGE_UpdateFrame(::D2WinAnimImage * pAnimImage) {
     int nFrames = 1;
     DC6** ppBaseImage = pAnimImage->pAnimFrames[pAnimImage->nAnimState].ppBaseImage;
     if (ppBaseImage && *ppBaseImage) {
-      nFrames = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(*ppBaseImage);
+      nFrames = D2CMP::SRC::CelCmp::ImageGetFramesCount(*ppBaseImage);
     }
 
     nAnimState = pAnimImage->nAnimState;
@@ -167,7 +167,7 @@ static BOOL D2WINANIMIMAGE_UpdateFrame(::D2WinAnimImage * pAnimImage) {
     if (nAnimState != pAnimImage->nAnimState) {
       DC6** ppNewBaseImage = pAnimImage->pAnimFrames[pAnimImage->nAnimState].ppBaseImage;
       if (ppNewBaseImage && *ppNewBaseImage) {
-        D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(*ppNewBaseImage);
+        D2CMP::SRC::CelCmp::ImageGetFramesCount(*ppNewBaseImage);
       }
     }
 
@@ -219,14 +219,14 @@ BOOL __fastcall Draw(::D2WinAnimImage * pAnimImage) {
 
       eOverlayDrawMode = eFrameType[pAnimImage->nAnimState].nDrawMode;
       nDrawMode = pAnimImage->eDrawMode;
-      nFrameCount = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pDC6);
+      nFrameCount = D2CMP::SRC::CelCmp::ImageGetFramesCount(pDC6);
       pDC6Block = pAnimImage->pAnimFrames[pAnimImage->nAnimState].nFrameDelay;
     } else {
       pDC6 = pAnimImage->sControl.pDC6;
       pOverlayDC6 = 0;
       nDrawMode = pAnimImage->eDrawMode;
       eOverlayDrawMode = nDrawMode;
-      nFrameCount = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pDC6);
+      nFrameCount = D2CMP::SRC::CelCmp::ImageGetFramesCount(pDC6);
       pDC6Block = pAnimImage->nStaticFrameDelay;
       sGfxData.pDC6 = pDC6;
       sGfxData.nDirection = 0;

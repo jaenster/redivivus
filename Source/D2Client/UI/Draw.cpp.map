@@ -21,8 +21,8 @@
         "exit",
         "LOGFILE_WriteStringToFile",
         "SOUNDHDR_SetGlobal4",
-        "GFX_InitLRUCache",
-        "GFX_InitCelDataCache",
+        "GfxInitLRUCache",
+        "GfxInitCelDataCache",
         "GFX_InitCofSystem"
       ],
       "usedTypes": [
@@ -55,8 +55,8 @@
       "namespace": "D2Client::UI::Draw",
       "calledFunctions": [
         "GFX_ShutdownSpriteCacheAndCofSystem",
-        "SPRITECACHE_Init",
-        "SPRITECACHE_Shutdown",
+        "Init",
+        "Shutdown",
         "GFX_ShutdownCofSystem"
       ],
       "usedTypes": [

@@ -616,7 +616,7 @@
         "D3DFLOOR_Initialize",
         "D3DSUBTILE_Initialize",
         "RENDERER_D3D_InitializeTexturePools",
-        "GFX_SetSpriteCacheFreeCallback"
+        "GfxSetSpriteCacheFreeCallback"
       ],
       "usedTypes": [
         "uint32_t"

@@ -809,7 +809,7 @@ void __fastcall D2WINFONT_DrawTextWithOffsetBackground(uint16_t * wszText, int32
 
 // 1.14d mac: 00048970
 void __fastcall IMAGE_DrawDC6ImageOnScreen(DC6 * pDC6, int32_t nPosX, int32_t nPoxY, int32_t nAlignment, DRAWMODE eDrawMode, GLOBALPALLETE nGlobalPaletteShift) {
-    uint32_t nFrameCount = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pDC6);
+    uint32_t nFrameCount = D2CMP::SRC::CelCmp::ImageGetFramesCount(pDC6);
     uint32_t nTotalWidth;
     D2GfxDataStrc sGfxData;
     memset(&sGfxData, 0, sizeof(sGfxData));

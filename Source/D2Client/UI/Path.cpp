@@ -293,7 +293,7 @@ void __stdcall DRAW_DrawRoomWallTiles(D2RoomStrc * pRoom) {
         continue;
       }
 
-      if (D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTile->pTileLibraryEntry) & 4) {
+      if (D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(pTile->pTileLibraryEntry) & 4) {
         const int nDiamondX = nScreenX + 0x20;
         RECT rect;
         rect.left = nDiamondX - MouseXOffset - 0x10;

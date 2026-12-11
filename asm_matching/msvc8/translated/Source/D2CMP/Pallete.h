@@ -25,18 +25,18 @@ typedef void (__fastcall *pfnTileEntryEnum)(struct D2TileLibraryEntryStrc * pTil
 namespace D2CMP { namespace Pallete {
 
 // Function declarations
-void __stdcall PALETTE_InitItemPalettes();
-void __stdcall PALETTE_SetAct(int32_t nAct);
-uint8_t * __stdcall PALETTE_GetItemPalette(int32_t nPaletteSet, int32_t nRow);
+void __stdcall PaletteInitItemPalettes();
+void __stdcall PaletteSetAct(int32_t nAct);
+uint8_t * __stdcall PaletteGetItemPalette(int32_t nPaletteSet, int32_t nRow);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 // Calls pfnCallback(pTileEntry, pContext) for every tile entry of every loaded tile project (gpTileProjectListHead); returns the call count.
-int32_t __stdcall TILEPROJECT_ForEachTileEntry(pfnTileEntryEnum pfnCallback, void * pContext);
+int32_t __stdcall TileProjectForEachTileEntry(pfnTileEntryEnum pfnCallback, void * pContext);
 // Returns the tile library whose pTiles array holds pTargetEntry, or NULL.
-struct D2TileLibraryHeaderStrc * __stdcall TILEPROJECT_FindLibraryOfTile(struct D2TileLibraryEntryStrc * pTargetEntry);
-void __fastcall PALETTE_LoadFromFile(char * szPaletteName, int32_t nPaletteSet);
-int __fastcall Unreferenced_00600c60(int param_1);
-uint32_t __stdcall PALETTE_GetColorShiftIndex(int32_t nIndex, uint32_t dwMask);
+struct D2TileLibraryHeaderStrc * __stdcall TileProjectFindLibraryOfTile(struct D2TileLibraryEntryStrc * pTargetEntry);
+void __fastcall PaletteLoadFromFile(char * szPaletteName, int32_t nPaletteSet);
+int __fastcall FindLowestSetBitThunk(int param_1);
+uint32_t __stdcall PaletteGetColorShiftIndex(int32_t nIndex, uint32_t dwMask);
 #endif // D2_MODULE_D2CMP
 
 }} // namespace D2CMP::Pallete

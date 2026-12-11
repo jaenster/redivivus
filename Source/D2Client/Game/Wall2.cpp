@@ -1111,7 +1111,7 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
     for (nTileIdx = 0; nTileIdx < nTileCount; nTileIdx++) {
       D2DrlgTileDataStrc* pTile = &pTiles[nTileIdx];
       D2TileLibraryEntryStrc* pTileLibEntry = pTile->pTileLibraryEntry;
-      int nHeight = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetRoofHeightIndex(pTileLibEntry);
+      int nHeight = D2CMP::DUNGEON::Dungeon::TileProjectGetRoofHeightIndex(pTileLibEntry);
       int nIsoY;
       int nIsoX;
       D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);
@@ -1159,7 +1159,7 @@ BOOL __stdcall WALL2_CollectRoomTilesAndUnits(D2RoomStrc * pRoom, D2Wall2DrawCon
     pTiles = D2Common::DUNGEON::Dungeon::DRLGROOM_GetRoofTilesFromRoom(pRoom, (int*)&nTileCount);
     for (nTileIdx = 0; nTileIdx < nTileCount; nTileIdx++) {
       D2DrlgTileDataStrc* pTile = &pTiles[nTileIdx];
-      int nHeight = D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetRoofHeightIndex(pTile->pTileLibraryEntry);
+      int nHeight = D2CMP::DUNGEON::Dungeon::TileProjectGetRoofHeightIndex(pTile->pTileLibraryEntry);
       int nIsoY;
       int nIsoX;
       D2Common::Drlg::Transform::DRLG_OrthToIsoCoordsDiv160(pTile->nScreenX, pTile->nScreenY, &nIsoX, &nIsoY);

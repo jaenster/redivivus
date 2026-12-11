@@ -442,7 +442,7 @@
         "GLFLOOR_Initialize",
         "GLSUBTILE_Initialize",
         "RENDERER_GLIDE_InitSpriteCache",
-        "GFX_SetSpriteCacheFreeCallback",
+        "GfxSetSpriteCacheFreeCallback",
         "LOGFILE_WriteStringToFile"
       ],
       "usedTypes": [

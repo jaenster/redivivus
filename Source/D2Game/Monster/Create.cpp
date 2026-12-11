@@ -517,7 +517,7 @@ BOOL __stdcall FindDiagonalNonCollisionCoords(D2RoomStrc * pRoom, int * pX, int 
     uint32_t nStopTileIdx = nSearchTileIdx - 1;
     for (; nSearchTileIdx != nStopTileIdx; nSearchTileIdx = (nSearchTileIdx + 1) % nFloorTileCount) {
       D2DrlgTileDataStrc* pFloorTile = &pFloorTiles[nSearchTileIdx];
-      if (pFloorTile->pTileLibraryEntry && D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pFloorTile->pTileLibraryEntry) & 2) {
+      if (pFloorTile->pTileLibraryEntry && D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(pFloorTile->pTileLibraryEntry) & 2) {
         int nX = (pFloorTile->nPosX + sRoomCoords.sTileRect.left) * 5 + 3;
         int nY = (pFloorTile->nPosY + sRoomCoords.sTileRect.top) * 5 + 3;
         if (D2Common::Collision::CheckCollision_BlockPlayerMissile(pRoom, nX, nY, COLLIDE_MONSTER) == COLLIDE_NONE) {

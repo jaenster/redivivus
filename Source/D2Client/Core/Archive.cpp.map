@@ -15,10 +15,10 @@
       "namespace": "D2Client::Core::Archive",
       "calledFunctions": [
         "IMAGE_LoadDC6Ex",
-        "IMAGE_ReturnImageExtension",
+        "ImageReturnImageExtension",
         "ReturnZero",
         "D2FILE_AllocAndLoadD2File",
-        "CELCMP_FixupPointersAndPrepare"
+        "FixupPointersAndPrepare"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",
@@ -50,10 +50,10 @@
       "namespace": "D2Client::Core::Archive",
       "calledFunctions": [
         "IMAGE_LoadWeatherDC6ToPointer",
-        "IMAGE_ReturnImageExtension",
+        "ImageReturnImageExtension",
         "ReturnZero",
         "D2FILE_AllocAndLoadD2File",
-        "CELCMP_FixupPointersAndPrepare"
+        "FixupPointersAndPrepare"
       ],
       "usedTypes": [
         "D2PoolManagerStrc",

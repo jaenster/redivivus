@@ -440,7 +440,7 @@
         "DRLGROOM_GetFloorTilesFromRoom",
         "RANDOM_RandomNumberSelector",
         "DRLGROOM_GetRoomCoordinates",
-        "TILEPROJECT_GetTileCount",
+        "TileProjectGetTileCount",
         "CheckCollision_BlockPlayerMissile",
         "CheckCollision_BlockAll_Width"
       ],

@@ -15,9 +15,9 @@
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
         "IMAGE_LoadDC6",
-        "IMAGE_ReturnImageExtension",
+        "ImageReturnImageExtension",
         "D2FILE_AllocAndLoadD2File",
-        "CELCMP_FixupPointersAndPrepare"
+        "FixupPointersAndPrepare"
       ],
       "usedTypes": [
         "DC6",
@@ -47,9 +47,9 @@
       "namespace": "D2Win::Src::D2WinArchive",
       "calledFunctions": [
         "D2WINARCHIVE_LoadImageFromArchive",
-        "IMAGE_ReturnImageExtension",
+        "ImageReturnImageExtension",
         "D2FILE_AllocAndLoadD2File",
-        "CELCMP_FixupPointersAndPrepare"
+        "FixupPointersAndPrepare"
       ],
       "usedTypes": [
         "DC6",

@@ -1331,7 +1331,7 @@ draw_subtile:
 
 BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels) {
     BOOL bResult = FALSE;
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       RENDERER_GLIDE_SetColorCombine(1);
       if (RENDERER_GLIDE_AreBlendedShadowsEnabled()) {
         RENDERER_GLIDE_SetAlphaBlendMode(4);
@@ -1482,7 +1482,7 @@ static int32_t __stdcall RENDERER_GLIDE_DrawWallTilePerspective(D2TileLibraryEnt
 
 static BOOL __stdcall RENDERER_GLIDE_DrawTransparentWallTile(int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, uint8_t nColor, D2TileLibraryEntryStrc * pTileLibraryEntry, int32_t nScreenPanels) {
     BOOL bResult = FALSE;
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTileLibraryEntry, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTileLibraryEntry, 1, 0)) {
       RENDERER_GLIDE_SetColorCombine(1);
       if (nColor == 0xff) {
         RENDERER_GLIDE_SetAlphaBlendMode(1);
@@ -1509,7 +1509,7 @@ BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX,
 
 BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels) {
     BOOL bResult = FALSE;
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       RENDERER_GLIDE_SetColorCombine(1);
       RENDERER_GLIDE_SetAlphaBlendMode(1);
       RENDERER_GLIDE_SetTextureFiltering(1);

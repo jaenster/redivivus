@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/Codec.cpp",
   "functions": [
     {
-      "name": "CODEC_ReadBits",
+      "name": "sReadBits",
       "address": "0060b200",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_ReadBits"
+        "sReadBits"
       ],
       "usedTypes": [
         "D2CodecBitStateStrc",
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "CODEC_ReadBitsWithTransparency",
+      "name": "sReadBitsWithTransparency",
       "address": "0060b280",
       "lines": [
         {
@@ -44,8 +44,8 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_ReadBitsWithTransparency",
-        "CODEC_ReadBits"
+        "sReadBitsWithTransparency",
+        "sReadBits"
       ],
       "usedTypes": [
         "D2CodecBitStateStrc",
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "name": "CODEC_AdvanceFrameIterator",
+      "name": "sAdvanceFrameIterator",
       "address": "0060b2b0",
       "lines": [
         {
@@ -83,7 +83,7 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_AdvanceFrameIterator"
+        "sAdvanceFrameIterator"
       ],
       "usedTypes": [
         "D2CodecFrameBoundsStrc",
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "CODEC_InitializeFrameIterator",
+      "name": "sInitFrameIterator",
       "address": "0060b4b0",
       "lines": [
         {
@@ -138,9 +138,9 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_InitializeFrameIterator",
+        "sInitFrameIterator",
         "memset",
-        "CODEC_AdvanceFrameIterator"
+        "sAdvanceFrameIterator"
       ],
       "usedTypes": [
         "D2CodecFrameBoundsStrc"
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "name": "CODEC_CalculateFrameBounds",
+      "name": "sCalcFrameBounds",
       "address": "0060b530",
       "lines": [
         {
@@ -164,7 +164,7 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_CalculateFrameBounds"
+        "sCalcFrameBounds"
       ],
       "usedTypes": [
         "D2CodecFrameBoundsStrc",
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "CODEC_BuildInversePalette",
+      "name": "sBuildInversePalette",
       "address": "0060b5f0",
       "lines": [
         {
@@ -203,7 +203,7 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_BuildInversePalette"
+        "sBuildInversePalette"
       ],
       "usedTypes": [
         "int32_t",
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "name": "CODEC_BuildInversePaletteFromBitmask",
+      "name": "BuildInversePaletteFromBitmask",
       "address": "0060b640",
       "lines": [
         {
@@ -241,7 +241,7 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_BuildInversePaletteFromBitmask",
+        "BuildInversePaletteFromBitmask",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -286,7 +286,7 @@
       ]
     },
     {
-      "name": "CODEC_DecodeFramePixels",
+      "name": "sDecodeFramePixels",
       "address": "0060b7b0",
       "lines": [
         {
@@ -296,8 +296,8 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_DecodeFramePixels",
-        "CODEC_ReadBits",
+        "sDecodeFramePixels",
+        "sReadBits",
         "memset",
         "memcpy",
         "__security_check_cookie"
@@ -334,7 +334,7 @@
       ]
     },
     {
-      "name": "CODEC_DecompressFrameData",
+      "name": "DecompressFrameData",
       "address": "0060b9a0",
       "lines": [
         {
@@ -344,10 +344,10 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_DecompressFrameData",
+        "DecompressFrameData",
         "memset",
-        "CODEC_AdvanceFrameIterator",
-        "CODEC_ReadBits"
+        "sAdvanceFrameIterator",
+        "sReadBits"
       ],
       "usedTypes": [
         "D2CodecBitStateStrc",
@@ -398,7 +398,7 @@
       ]
     },
     {
-      "name": "CODEC_EncodeRLE",
+      "name": "EncodeRLE",
       "address": "0060bdb0",
       "lines": [
         {
@@ -408,7 +408,7 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_EncodeRLE",
+        "EncodeRLE",
         "memcpy",
         "LOGFILE_WriteStringToFile"
       ],
@@ -435,7 +435,7 @@
       ]
     },
     {
-      "name": "CODEC_LoadPaletteFromFile",
+      "name": "LoadPaletteFromFile",
       "address": "0060bf20",
       "lines": [
         {
@@ -445,7 +445,7 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_LoadPaletteFromFile",
+        "LoadPaletteFromFile",
         "ArchiveOpenD2FileWrap",
         "ErrorManagerFReadFile",
         "ErrorManagerFGetFileSize",
@@ -470,7 +470,7 @@
       ]
     },
     {
-      "name": "CODEC_DecompressAllFrames",
+      "name": "DecompressAllFrames",
       "address": "0060bff0",
       "lines": [
         {
@@ -480,17 +480,17 @@
       ],
       "namespace": "D2CMP::SRC::Codec",
       "calledFunctions": [
-        "CODEC_DecompressAllFrames",
+        "DecompressAllFrames",
         "AllocServerMemory",
-        "CODEC_ReadBits",
-        "CODEC_CalculateFrameBounds",
-        "CODEC_InitializeFrameIterator",
+        "sReadBits",
+        "sCalcFrameBounds",
+        "sInitFrameIterator",
         "memset",
-        "CODEC_BuildInversePaletteFromBitmask",
-        "CODEC_DecompressFrameData",
-        "CODEC_AdvanceFrameIterator",
-        "CODEC_DecodeFramePixels",
-        "CODEC_EncodeRLE",
+        "BuildInversePaletteFromBitmask",
+        "DecompressFrameData",
+        "sAdvanceFrameIterator",
+        "sDecodeFramePixels",
+        "EncodeRLE",
         "LOGFILE_WriteStringToFile",
         "sprintf",
         "GetInstructionPointer",

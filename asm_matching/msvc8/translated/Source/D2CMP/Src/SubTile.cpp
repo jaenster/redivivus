@@ -33,7 +33,7 @@ typedef uint8_t (__stdcall *pfnRGBToPaletteIndex)(uint8_t nRed, uint8_t nGreen, 
 
 namespace D2CMP { namespace SRC { namespace SubTile {
 
-int __fastcall SUBTILE_CountRunLength(char byRunValue, char * pCur, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
+int __fastcall CountRunLength(char byRunValue, char * pCur, char * pEnd, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
     if (pCur >= pEnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x45);
       exit(-1);
@@ -62,7 +62,7 @@ int __fastcall SUBTILE_CountRunLength(char byRunValue, char * pCur, char * pEnd,
     return nCount;
 }
 
-char * __fastcall SUBTILE_CompressToRLE(char * pDataStart, uint32_t * ppCompressedEnd) {
+char * __fastcall CompressToRLE(char * pDataStart, uint32_t * ppCompressedEnd) {
     char* pWorkBuf = (char*)D2_ALLOC_AT(0xc20, ".\\SRC\\SubTile.cpp", 0x1c);
     char* pDstPtr = pWorkBuf;
     uint32_t iRow = 0;
@@ -71,7 +71,7 @@ char * __fastcall SUBTILE_CompressToRLE(char * pDataStart, uint32_t * ppCompress
     int bAtEnd;
     uint32_t bExactMatch;
     while (iRow < SUBTILE_ROWS) {
-      uint32_t nZeroRun = SubTile::SUBTILE_CountRunLength('\0', pDataStart, pRowEnd, 0x7f, &bAtEnd, &bExactMatch);
+      uint32_t nZeroRun = SubTile::CountRunLength('\0', pDataStart, pRowEnd, 0x7f, &bAtEnd, &bExactMatch);
       pDataStart += nZeroRun;
       if (bAtEnd || bExactMatch) {
         *pDstPtr++ = '\0';
@@ -83,7 +83,7 @@ char * __fastcall SUBTILE_CompressToRLE(char * pDataStart, uint32_t * ppCompress
       } else if (nZeroRun == 0x7f) {
         *pDstPtr++ = (char)nZeroRun;
       } else {
-        uint32_t nLiteralCount = SUBTILE_CountRunLengthForByte(pDataStart, pRowEnd, '\0', 0x7f, &bAtEnd, &bExactMatch);
+        uint32_t nLiteralCount = SubtileCountRunLengthForByte(pDataStart, pRowEnd, '\0', 0x7f, &bAtEnd, &bExactMatch);
         *pDstPtr++ = (char)nZeroRun;
         *pDstPtr++ = (char)nLiteralCount;
         for (uint32_t i = 0; i < nLiteralCount; ++i) {
@@ -105,7 +105,7 @@ char * __fastcall SUBTILE_CompressToRLE(char * pDataStart, uint32_t * ppCompress
     return pWorkBuf;
 }
 
-void __fastcall SUBTILE_AllocAndCompress(uint32_t * pRawData, int bIsRaw) {
+void __fastcall AllocAndCompress(uint32_t * pRawData, int bIsRaw) {
     uint8_t* pPixelData;
     int nDataLength;
     uint32_t nCompressedSize;
@@ -114,7 +114,7 @@ void __fastcall SUBTILE_AllocAndCompress(uint32_t * pRawData, int bIsRaw) {
       memcpy(pPixelData, pRawData, 0xc00);
       nDataLength = 0xc00;
     } else {
-      pPixelData = (uint8_t*)SUBTILE_CompressToRLE((char*)pRawData, &nCompressedSize);
+      pPixelData = (uint8_t*)CompressToRLE((char*)pRawData, &nCompressedSize);
       nDataLength = nCompressedSize;
     }
 
@@ -129,7 +129,7 @@ void __fastcall SUBTILE_AllocAndCompress(uint32_t * pRawData, int bIsRaw) {
     pSubTileEntry->pPixelData = pPixelData;
 }
 
-void __fastcall SUBTILE_ConvertToIndexed(D2GroundSubTileStrc * pDstFrame, D2GroundSubTileStrc * pSrcFrame, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex) {
+void __fastcall ConvertToIndexed(D2GroundSubTileStrc * pDstFrame, D2GroundSubTileStrc * pSrcFrame, uint32_t dwColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex) {
     short int sVar1;
     uint8_t bVar2;
     uint16_t uVar3;
@@ -194,7 +194,7 @@ void __fastcall SUBTILE_ConvertToIndexed(D2GroundSubTileStrc * pDstFrame, D2Grou
 
 // File-local, with the colour key passed as the palette entry it is: VC8 then divides the size
 // straight from its stack slot, as the original does. codegen-chosen: static, key by value
-static char * __stdcall SUBTILE_ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSize, PALETTEENTRY tColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex) {
+static char * __stdcall ConvertRGBToIndexed(char * pSrcRGBData, int nRGBDataSize, PALETTEENTRY tColorKey, pfnRGBToPaletteIndex pfnGetPaletteIndex) {
     int nPixelCount = nRGBDataSize / 3;
     uint8_t* pIndexedBuf = (uint8_t*)D2_ALLOC_AT(nPixelCount, ".\\SRC\\SubTile.cpp", 0xd8);
     if (!pIndexedBuf) {
@@ -224,7 +224,7 @@ static char * __stdcall SUBTILE_ConvertRGBToIndexed(char * pSrcRGBData, int nRGB
     return (char*)pIndexedBuf;
 }
 
-D2_INLINE int __fastcall Unreferenced_0060d7c0(uint8_t * pData) {
+D2_INLINE int __fastcall IsBlockEmpty(uint8_t * pData) {
     int iVar1 = 0;
     do {
       if (*pData != '\0') {
@@ -238,7 +238,7 @@ D2_INLINE int __fastcall Unreferenced_0060d7c0(uint8_t * pData) {
     return 1;
 }
 
-static BOOL SUBTILE_CheckIfIsometricEmpty(uint8_t * pSubTileData) {
+static BOOL sCheckIfIsometricEmpty(uint8_t * pSubTileData) {
     int iCol;
     int iRow = 0;
     int nXOff = 0xe;
@@ -265,7 +265,7 @@ static BOOL SUBTILE_CheckIfIsometricEmpty(uint8_t * pSubTileData) {
     return 0;
 }
 
-static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubTileEntry, char * pPixelData) {
+static void __stdcall sCompressIsometricShape(D2GroundSubTileStrc * pSubTileEntry, char * pPixelData) {
     char* pWorkBuf = (char*)D2_ALLOC_AT(0x5af, ".\\SRC\\SubTile.cpp", 0x128);
     if (!pWorkBuf) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x129);
@@ -280,7 +280,7 @@ static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubT
     int bAtEnd;
     uint32_t bExactMatch;
     while (iRow < 0xf) {
-      int nZeroRun = SubTile::SUBTILE_CountRunLength('\0', pPixelData, pRowEnd, 0x7f, &bAtEnd, &bExactMatch);
+      int nZeroRun = SubTile::CountRunLength('\0', pPixelData, pRowEnd, 0x7f, &bAtEnd, &bExactMatch);
       pPixelData += nZeroRun;
       if (bAtEnd || bExactMatch) {
         *pDst++ = '\0';
@@ -292,7 +292,7 @@ static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubT
       } else if (nZeroRun == 0x7f) {
         *pDst++ = (char)nZeroRun;
       } else {
-        int nLiteralCount = SUBTILE_CountRunLengthForByte(pPixelData, pRowEnd, '\0', 0x7f, &bAtEnd, &bExactMatch);
+        int nLiteralCount = SubtileCountRunLengthForByte(pPixelData, pRowEnd, '\0', 0x7f, &bAtEnd, &bExactMatch);
         *pDst++ = (char)nZeroRun;
         *pDst++ = (char)nLiteralCount;
         for (int i = 0; i < nLiteralCount; ++i) {
@@ -330,7 +330,7 @@ static void __stdcall SUBTILE_CompressIsometricShape(D2GroundSubTileStrc * pSubT
     D2_FREE_AT(pWorkBuf, ".\\SRC\\SubTile.cpp", 0x176);
 }
 
-void __stdcall SUBTILE_ExtractIsometricPixels(D2GroundSubTileStrc * pSubTileEntry, uint8_t * pSrcPixelData) {
+void __stdcall ExtractIsometricPixels(D2GroundSubTileStrc * pSubTileEntry, uint8_t * pSrcPixelData) {
     uint8_t* pDst = (uint8_t*)D2_ALLOC_AT(0x100, ".\\SRC\\SubTile.cpp", 0x185);
     if (!pDst) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x186);
@@ -362,9 +362,9 @@ void __stdcall SUBTILE_ExtractIsometricPixels(D2GroundSubTileStrc * pSubTileEntr
     pSubTileEntry->pPixelData = pPixelBuf;
 }
 
-static void __stdcall SUBTILE_CompressWithColorKey(pfnRGBToPaletteIndex pfnGetPaletteIndex, D2GroundSubTileStrc * pSrcSubTile, D2GroundSubTileStrc * pDstSubTile, PALETTEENTRY tColorKey) {
-    uint8_t* pPixels = (uint8_t*)SUBTILE_ConvertRGBToIndexed((char*)pSrcSubTile->pPixelData, (uint32_t)pSrcSubTile->wDataLength, tColorKey, pfnGetPaletteIndex);
-    if (Unreferenced_0060d7c0(pPixels)) {
+static void __stdcall sCompressWithColorKey(pfnRGBToPaletteIndex pfnGetPaletteIndex, D2GroundSubTileStrc * pSrcSubTile, D2GroundSubTileStrc * pDstSubTile, PALETTEENTRY tColorKey) {
+    uint8_t* pPixels = (uint8_t*)ConvertRGBToIndexed((char*)pSrcSubTile->pPixelData, (uint32_t)pSrcSubTile->wDataLength, tColorKey, pfnGetPaletteIndex);
+    if (IsBlockEmpty(pPixels)) {
       pDstSubTile->wFormat = 0;
       pDstSubTile->wDataLength = 0;
       pDstSubTile->pPixelData = 0;
@@ -372,28 +372,28 @@ static void __stdcall SUBTILE_CompressWithColorKey(pfnRGBToPaletteIndex pfnGetPa
       return;
     }
 
-    if (SUBTILE_CheckIfIsometricEmpty(pPixels)) {
-      SUBTILE_CompressIsometricShape(pDstSubTile, (char*)pPixels);
+    if (sCheckIfIsometricEmpty(pPixels)) {
+      sCompressIsometricShape(pDstSubTile, (char*)pPixels);
     } else {
-      SUBTILE_ExtractIsometricPixels(pDstSubTile, pPixels);
+      ExtractIsometricPixels(pDstSubTile, pPixels);
     }
 
     D2_FREE_AT(pPixels, ".\\SRC\\SubTile.cpp", 0x1c7);
 }
 
-void __fastcall SUBTILE_RecompressExisting(D2GroundSubTileStrc * pSubTileEntry) {
+void __fastcall RecompressExisting(D2GroundSubTileStrc * pSubTileEntry) {
     uint8_t* pMemoryToFree = pSubTileEntry->pPixelData;
-    BOOL bIsEmpty = SUBTILE_CheckIfIsometricEmpty(pMemoryToFree);
+    BOOL bIsEmpty = sCheckIfIsometricEmpty(pMemoryToFree);
     if (bIsEmpty) {
-      SUBTILE_CompressIsometricShape(pSubTileEntry, (char*)pMemoryToFree);
+      sCompressIsometricShape(pSubTileEntry, (char*)pMemoryToFree);
     } else {
-      SUBTILE_ExtractIsometricPixels(pSubTileEntry, pMemoryToFree);
+      ExtractIsometricPixels(pSubTileEntry, pMemoryToFree);
     }
 
     D2_FREE_AT(pMemoryToFree, ".\\SRC\\SubTile.cpp", 0x1de);
 }
 
-void __fastcall CELCMP_CompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pSrcCelFile, D2TileLibraryEntryStrc * pDstCelFile, uint32_t dwColorKey, uint8_t * pfnGetPaletteIndex) {
+void __fastcall CelCmpCompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pSrcCelFile, D2TileLibraryEntryStrc * pDstCelFile, uint32_t dwColorKey, uint8_t * pfnGetPaletteIndex) {
     if (!pSrcCelFile) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ec);
       exit(-1);
@@ -417,7 +417,7 @@ void __fastcall CELCMP_CompressAllFramesWithColorKey(D2TileLibraryEntryStrc * pS
       *pDstFrame = *pSrcFrameData;
       pDstFrame->pPixelData = nullptr;
       if (pSrcFrameData->pPixelData) {
-        SUBTILE_CompressWithColorKey((pfnRGBToPaletteIndex)pfnGetPaletteIndex, pSrcFrameData, pDstFrame, *(PALETTEENTRY*)&dwColorKey);
+        sCompressWithColorKey((pfnRGBToPaletteIndex)pfnGetPaletteIndex, pSrcFrameData, pDstFrame, *(PALETTEENTRY*)&dwColorKey);
         if (pDstFrame->wFormat & 4) {
           ((uint8_t*)&pDstCelFile->field14_0x44)[2] |= 0x10;
         }

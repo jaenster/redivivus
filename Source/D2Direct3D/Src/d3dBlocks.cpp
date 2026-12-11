@@ -154,7 +154,7 @@ void __stdcall D3D_RenderTileComponentsToPixelBuffer(D2TileLibraryEntryStrc * pT
 
 BOOL __fastcall D3D_RenderFloorTileToTexture(D2TileLibraryEntryStrc * pTileLibraryEntry) {
     BOOL bResult = FALSE;
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTileLibraryEntry, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTileLibraryEntry, 1, 0)) {
       if (pTileLibraryEntry->nTextureCacheIndex < 0) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x191);
         exit(-1);

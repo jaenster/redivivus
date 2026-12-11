@@ -683,10 +683,10 @@ symbol	address	uses	other_addresses
 ?gaButtonDescriptors@@3PAGA	007275a8	1	
 ?gaCDKeyCharLookup@?1??BNSEND_CalculateCDKeyChecksum@BnSend@Bnclient@@YAXPADPAI@Z@4PAEA	006df238	2	
 ?gaCalcOpcodePrecedence@?1??SKILLS_PendingOpPrecedesInline@Skills@Fog@@YAHEE@Z@4PAEA	006fc874	2	
-?gaCelCmpPaletteShift4To8bppHigh@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5db8	1	
-?gaCelCmpPaletteShift4To8bppLow@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5da0	1	
-?gaCelCmpPaletteShift8To16bppHigh@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5dc0	1	
-?gaCelCmpPaletteShift8To16bppLow@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5da8	1	
+?gaCelCmpPaletteShift4To8bppHigh@?1??GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5db8	1	
+?gaCelCmpPaletteShift4To8bppLow@?1??GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5da0	1	
+?gaCelCmpPaletteShift8To16bppHigh@?1??GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5dc0	1	
+?gaCelCmpPaletteShift8To16bppLow@?1??GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	006e5da8	1	
 ?gaCelDataHashTable@@3UD2CelDataHashTableStrc@@A	0088cb20	3	
 ?gaChampionModifierTitles@?1??DefineSuperMonster@MonUnique@UNIT@D2Client@@YIXPAUD2UnitStrc@@HH@Z@4PAIA	006da488	2	
 ?gaChatCommandTable@?1??CHAT_ParseCommand@Chat@UI@D2Client@@YGHPAPADPAEPAD@Z@4PAUD2ChatCommandStrc@@A	00712f7c	5	
@@ -900,7 +900,7 @@ symbol	address	uses	other_addresses
 ?gaTextAnimBounds@?1??TEXT_DrawQuestScrollAnimation@Text@UI@D2Client@@YGXH@Z@4PAHA	00722ee0	2	
 ?gaTextDrawAnimPos@?1??TEXT_DrawQuestScrollAnimation@Text@UI@D2Client@@YGXH@Z@4PAHA	00722eb8	1	
 ?gaTextNonOverlapRects@?1??TEXT_FindNonOverlappingRect@Text@UI@D2Client@@YG_NHPAUtagRECT@@@Z@4PAIA	00722654	1	
-?gaTileCmpSubTileOffsets@?1??TILECMP_Generate25SubTiles@Tilecmp@SRC@D2CMP@@YAXPAUD2TileCmpTileSetStrc@@PAX@Z@4PAUD2TileCmpSubTileOffset@@A	00743500	2	
+?gaTileCmpSubTileOffsets@?1??sGenerate25SubTiles@Tilecmp@SRC@D2CMP@@YAXPAUD2TileCmpTileSetStrc@@PAX@Z@4PAUD2TileCmpSubTileOffset@@A	00743500	2	
 ?gaTombCanyonPresetOffsets@@3UD2TombCanyonPresetRegionStrc@@A	006f2610	6	
 ?gaTownLevelIdByAct@?1??GetTownLevelIdFromActNo@Dungeon@DUNGEON@D2Common@@YGIE@Z@4PAIA	006e7d1c	1	
 ?gaTurretAimOffsets@?1??AI_Fn1_DesertTurret@AI@Monster@D2Game@@YIXPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2AiParamStrc@@@Z@4PAHA	006e33a0	2	
@@ -940,8 +940,8 @@ symbol	address	uses	other_addresses
 ?gapGlideGroundStripVertexPtrs@Glide@Renderer@D2Glide@@3PAPAXA	00880a68	2	
 ?gapSkillDispatchTableBase@@3PAXA	007415f0	1	
 ?gapTreasureClassChestParsedData@?1??TXT_AllocParsedTreasureClassDiffActChestABC@MonsterTbls@DATATBLS@D2Common@@YGXXZ@4PAPADA	00745a1c	2	
-?gapfnCelDecodeCachedByFormat@?1??CELCMP_CreateCelFileFromCache@CelCmp@SRC@D2CMP@@YGIIPAPAUDC6@@@Z@4PAP6IXPAUCELLIST@@PAU5@@ZA	006e3680	1	
-?gapfnCelRemapFrameByFormat@?1??CELCMP_InvokeFormatSpecificCleanup@CelCmp@SRC@D2CMP@@YGXPAUDC6@@PAE@Z@4PAP6IXPAUDC6Block@@1@ZA	006e3698	1	
+?gapfnCelDecodeCachedByFormat@?1??CreateCelFileFromCache@CelCmp@SRC@D2CMP@@YGIIPAPAUDC6@@@Z@4PAP6IXPAUCELLIST@@PAU5@@ZA	006e3680	1	
+?gapfnCelRemapFrameByFormat@?1??InvokeFormatSpecificCleanup@CelCmp@SRC@D2CMP@@YGXPAUDC6@@PAE@Z@4PAP6IXPAUDC6Block@@1@ZA	006e3698	1	
 ?gapfnClientDrawProcs@?1??GAMEDATA_SetDrawFunction@Game@GAME@D2Client@@YIXH@Z@4PAP6IXH@ZA	0070ef0c	1	
 ?gaszDialogBackgroundNames@?1??AllocDialogStrcWithBackground@Dialog@UI@D2Client@@YIPAUD2DialogStrc@@HHP6GHXZ0HH@Z@4PAPADA	007274ac	1	
 ?gaszQuestIconNames@?1??QUESTLOG_LoadQuestIconsForAct@QuestLog@UI@D2Client@@YGXHH@Z@4PAPADA	006da2c8	1	
@@ -1057,8 +1057,8 @@ symbol	address	uses	other_addresses
 ?gdwBinkVideoLastClickTick@?1??BINK_PlayVideoFile@DirectDraw@Renderer@D2DDraw@@YIXPADHP6GXXZ@Z@4IA	008816d4	1	
 ?gdwBloodParticleThrottleNextTick@?1??Skills_CltDoFunc_State_OpenWounds@SkillsPal@SKILLS@D2Client@@YIHPAUD2UnitStrc@@IH@Z@4IA	007c78b0	2	
 ?gdwCacheLastTickCount@?1??CACHE_GetFileTime@Cache@Bnclient@@YAPAU_FILETIME@@I@Z@4IA	008818b4	2	
-?gdwCelCmpCacheSize@?1??CELCMP_GetFrameDecodeHandlerForward@CelCmp@SRC@D2CMP@@YGIII@Z@4PAIA	006e4da0	1	
-?gdwCelCmpCompressionBuffer@?1??CELCMP_GetFrameDecodeHandlerReverse@CelCmp@SRC@D2CMP@@YGIII@Z@4PAIA	006e55a0	1	
+?gdwCelCmpCacheSize@?1??GetFrameDecodeHandlerForward@CelCmp@SRC@D2CMP@@YGIII@Z@4PAIA	006e4da0	1	
+?gdwCelCmpCompressionBuffer@?1??GetFrameDecodeHandlerReverse@CelCmp@SRC@D2CMP@@YGIII@Z@4PAIA	006e55a0	1	
 ?gdwCrc32Table1@?1??crc32_little@crc32@zlib@_3rdparty@Storm@@YAIPAEII@Z@4PAIA	006d1bc8	9	
 ?gdwCrc32Table2@?1??crc32_little@crc32@zlib@_3rdparty@Storm@@YAIPAEII@Z@4PAIA	006d1fc8	9	
 ?gdwCrc32Table3@?1??crc32_little@crc32@zlib@_3rdparty@Storm@@YAIPAEII@Z@4PAIA	006d23c8	9	
@@ -1099,7 +1099,7 @@ symbol	address	uses	other_addresses
 ?gdwMonStatAnimFlagsTable@?1??MONSTERS_GetUpgradeSkillsAndCount@MONSTERS@Monsters@D2Common@@YGXPAUD2UnitStrc@@PAI1@Z@4PAUD2MonStatAnimEntryStrc@@A	006ea9d0	2	
 ?gdwOOGLobbyGameListRefreshTick@?1??JoinOrCreateGame@OOGUtilities@D2Multi@@YGHK@Z@4IA	0077bdbc	2	
 ?gdwObjectSpawnChance3@?1??Objects_PopulateFn1@Objects@D2Game@@YIPAUD2UnitStrc@@PAUSGAMEDATA@@PAUD2RoomStrc@@EHG@Z@4PAHA	00731d80	1	
-?gdwPaletteTableSize@?1??PALETTE_GetColorShiftIndex@Pallete@D2CMP@@YGIHI@Z@4PAIA	006e3a20	1	
+?gdwPaletteTableSize@?1??PaletteGetColorShiftIndex@Pallete@D2CMP@@YGIHI@Z@4PAIA	006e3a20	1	
 ?gdwPlayerSaveVersion@?1??PLAYERSAVE_LoadModernFormat@PlayerSave2@PLAYER@D2Game@@YIHPAUSGAMEDATA@@PAUD2ClientStrc@@PAUD2SaveFileHeaderStrc@@HPAPAUD2UnitStrc@@PAUD2RoomStrc@@II@Z@4PAIA	006e1208	1	
 ?gdwQ08QuestStateMessages@?1??Q12_Callback00_NpcActivate@A2Q4@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z@4PAHA	00738d44	1	
 ?gdwQ09QuestStateMessages@?1??Q09_Callback00_NpcActivate@A2Q1@QUESTS@Quests@D2Game@@YIXPAUD2QuestDataStrc@@PAUD2QuestArgStrc@@@Z@4PAHA	007398fc	1	
@@ -1189,7 +1189,7 @@ symbol	address	uses	other_addresses
 ?gnCachedPeriodOfDay@?1??UpdateObjectAutoLightOnPeriodChange@CUnit@UNIT@D2Client@@YGXXZ@4IA	007a6a74	2	
 ?gnCameraWorldDeltaX@@3HA	007a0678	4	
 ?gnCameraWorldDeltaY@@3HA	007a067c	4	
-?gnCelDataCacheInitFlag@?1??GFX_InitCelDataCache@SpriteCache@SRC@D2CMP@@YGXPAUD2PoolManagerStrc@@III@Z@4IA	00741ef8	1	
+?gnCelDataCacheInitFlag@?1??GfxInitCelDataCache@SpriteCache@SRC@D2CMP@@YGXPAUD2PoolManagerStrc@@III@Z@4IA	00741ef8	1	
 ?gnCharSelCreateNewButtonClickCount@@3IA	00779ddc	1	
 ?gnCharSelLoadedCharCount@@3IA	00779dd8	7	
 ?gnCharSelSelectedIndex@@3IA	00779c6c	10	00779dc8:1
@@ -1692,7 +1692,7 @@ symbol	address	uses	other_addresses
 ?gpfnProfCoreInitCallback@?1??Unreferenced_00611650@ProfCore@Logging@D2Common@@YAHXZ@4P6AHXZA	0096bc24	1	
 ?gpfnProfCoreRegisterCallback@?1??PROFCORE_RegisterSlot@ProfCore@Logging@D2Common@@YIXIPAEI@Z@4P6GXI0I@ZA	0096bc28	1	
 ?gpfnSpriteCacheFreeEntry@@3P6IXPAX@ZA	0088cb1c	3	
-?gpfnSpriteCacheValidateCallback@?1??SPRITECACHE_ReleaseHashEntry@SpriteCache@SRC@D2CMP@@YIXPAUD2GfxHashEntryStrc@@@Z@4P6IXIHH@ZA	0089db5c	1	
+?gpfnSpriteCacheValidateCallback@?1??ReleaseHashEntry@SpriteCache@SRC@D2CMP@@YIXPAUD2GfxHashEntryStrc@@@Z@4P6IXIHH@ZA	0089db5c	1	
 ?gpnLightmapRowPointers@Glide@Renderer@D2Glide@@3PAPAEA	00880454	2	
 ?gpnLvlSubTypeToIndex@@3PAHA	0096ca18	4	
 ?gpsPresetObjectTable@D2Common@@3PAHA	00748ad8	2	
@@ -1753,7 +1753,7 @@ symbol	address	uses	other_addresses
 ?lpAddend_007076b8@?1??DumpLog@ErrorManager@Src@Fog@@YIHPAUD2CrashReportStrc@@PAX@Z@4HA	007076b8	2	
 ?lpAddend_007076bc@?1??CrashFillupCrashTxt@ErrorManager@Src@Fog@@YI_NPAD0PAPADII_N@Z@4HA	007076bc	3	
 ?lpAddend_00883d64@?1??NET_D2GS_SERVER_ProcessClientMessage_System@Server@GAME@D2Game@@YIXPAEH@Z@4JA	00883d64	3	
-?lpBuffer_008e8d28@?1??DRAW_InitPalette@Draw@D2CMP@@YGHPBDHH@Z@4PAEA	008e8d28	4	
+?lpBuffer_008e8d28@?1??InitPalette@Draw@D2CMP@@YGHPBDHH@Z@4PAEA	008e8d28	4	
 ?lpCriticalSection_0077ae28@ChatDlg@D2Multi@@3U_RTL_CRITICAL_SECTION@@A	0077ae28	13	
 ?lpCriticalSection_00881f64@BnDownload@Bnclient@@3U_RTL_CRITICAL_SECTION@@A	00881f64	12	
 ?lpCriticalSection_00882004@Bnclient@@3U_RTL_CRITICAL_SECTION@@A	00882004	23	
@@ -1810,7 +1810,7 @@ symbol	address	uses	other_addresses
 ?nMercNameId@npcmenu@UI@D2Client@@3FA	00725494	4	
 ?nMercReviveCost@Merc@D2Client@@3HA	007c0dd0	2	
 ?nNextGUID@?1??CreateMissileOrMonster@CUnit@UNIT@D2Client@@YIPAUD2UnitStrc@@HHHIH@Z@4IA	00711f30	4	
-?nPalleteAct@?1??PALETTE_SetAct@Pallete@D2CMP@@YGXH@Z@4IA	00741f08	1	
+?nPalleteAct@?1??PaletteSetAct@Pallete@D2CMP@@YGXH@Z@4IA	00741f08	1	
 ?nPlayerInventoryPageSize@?1??UNITS_GetInventoryRecordId@Units@D2Common@@YGHPAUD2UnitStrc@@EH@Z@4IA	0074457c	1	
 ?nQuestDataSimpleSize@?1??AllocQuestControl@QUESTS@Quests@D2Game@@YIXPAUSGAMEDATA@@@Z@4HA	007318ac	2	
 ?nScreenMode@Inv@UI@D2Client@@3IA	007a5218	54	

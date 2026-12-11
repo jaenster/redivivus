@@ -33,11 +33,11 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GfxDataStrc {
     /* 0x14 */ int nOverlayId; // Overlay texture ID (used for UNIT_WARP/overlays)
     /* 0x18 */ union {
         /* 0x18 */ uint32_t nUnitToken; // Four-character COF token for the unit, the first of the token group with nCompositToken / nArmorToken / nModeToken. GFXUTIL_GetUnitToken @004daa00 returns it in EAX as a dword (MOV EAX,[EAX+0x10] / [EAX+0x20]); it was typed void * and its one caller round-tripped the dword through a float conversion.
-        /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: SPRITECACHE_LoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
+        /* 0x18 */ char szUnitToken[4]; // the same token read byte by byte: sLoadDC6 @005fe610 builds the path from the bytes at +0x18..+0x1a (MOVZX byte loads)
     };
     /* 0x1C */ union {
         /* 0x1C */ uint32_t nCompositToken; // Composit token (from gTxtCompositTokens indexed by component type)
-        /* 0x1C */ char szCompositToken[4]; // byte view: SPRITECACHE_LoadDC6 @005fe610 reads +0x1c..+0x1e as bytes
+        /* 0x1C */ char szCompositToken[4]; // byte view: sLoadDC6 @005fe610 reads +0x1c..+0x1e as bytes
     };
     /* 0x20 */ uint32_t nArmorToken; // Weapon/armor token string (4-char, e.g. lit, xxx)
     /* 0x24 */ uint32_t nModeToken; // Mode token (from gPlrModeTokens/gMonModeTokens/gObjModeTokens)
@@ -47,7 +47,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GfxDataStrc {
     /* 0x34 */ struct DC6 * pDC6; // DC6 sprite file pointer
     /* 0x38 */ int bLoaded; // Sprite loaded/valid flag
     /* 0x3C */ struct DC6Block * pDC6Block; // DC6 frame block (specific frame data, loaded by sprite cache)
-    /* 0x40 */ int nDirection; // direction in 1/64 turns (0..0x3f): scaled nDirection*nDirections>>6 to a sprite direction (SPRITECACHE_GetOrLoadSprite/PrecacheSpriteSync), bounded < 0x40 in CELCMP_GetDC6BlockFromGfxData; used directly as the frame for UNIT_ITEM in LoadCelFileAndCache
+    /* 0x40 */ int nDirection; // direction in 1/64 turns (0..0x3f): scaled nDirection*nDirections>>6 to a sprite direction (GetOrLoadSprite/PrecacheSpriteSync), bounded < 0x40 in CELCMP_GetDC6BlockFromGfxData; used directly as the frame for UNIT_ITEM in LoadCelFileAndCache
     /* 0x44 */ uint32_t dwRenderFlags; // Rendering flags: bit1=apply palette color transform
 }; __pragma(pack(pop)) D2_PACKED_END
 

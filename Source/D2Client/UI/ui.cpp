@@ -4544,7 +4544,7 @@ void * __fastcall UI_LoadFileToMemory(LPCSTR szFilename, DWORD * pSize) {
     char szNameCopy[260];
     DWORD dwBytesRead;
     strcpy(szNameCopy, szFilename);
-    strcat(szNameCopy, D2CMP::SRC::SpriteCache::IMAGE_ReturnImageExtension(0));
+    strcat(szNameCopy, D2CMP::SRC::SpriteCache::ImageReturnImageExtension(0));
     HANDLE hFile = CreateFileA(szFilename, 0x80000000, 0, nullptr, 3, 0x80, nullptr);
     if (hFile == (HANDLE)-1) {
       return nullptr;
@@ -4586,7 +4586,7 @@ void __stdcall CleanupAfterLoadingAct() {
       Core::Archive::DC6_FreeAndDelete(gpLoadingScreenDC6);
       gpLoadingScreenDC6 = 0;
       D2Win::Src::D2WinPalette::D2WINPAL_LoadActPalette((uint8_t)nLoadedActNo);
-      D2CMP::Pallete::PALETTE_SetAct(nLoadedActNo);
+      D2CMP::Pallete::PaletteSetAct(nLoadedActNo);
       Automap::AUTOMAP_InitPaletteColors();
       Inv::InitializeColors();
       Party::SetPartyColors();
@@ -5837,7 +5837,7 @@ void __fastcall Draw_UI_LoadGame(int32_t bAdvanceFrame) {
           }
         }
 
-        nResult = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(gpLoadingScreenDC6);
+        nResult = D2CMP::SRC::CelCmp::ImageGetFramesCount(gpLoadingScreenDC6);
         if (gnLoadScreenAnimFrame >= nResult) {
           gnLoadScreenAnimFrame = nResult - 1;
         }

@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/Raw.cpp",
   "functions": [
     {
-      "name": "RAW_CreateCelFrames",
+      "name": "CreateCelFrames",
       "address": "0060d190",
       "lines": [
         {
@@ -14,10 +14,10 @@
       ],
       "namespace": "D2CMP::SRC::Raw",
       "calledFunctions": [
-        "RAW_CreateCelFrames",
+        "CreateCelFrames",
         "AllocClientMemory",
         "memcpy",
-        "CELCMP_GetDirectionFrameTableIndex"
+        "GetDirectionFrameTableIndex"
       ],
       "usedTypes": [
         "CELLIST",

@@ -302,7 +302,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) DC6Block {
     /* 0x0C */ int nOffsetX;
     /* 0x10 */ int nOffsetY;
     /* 0x14 */ int nAllocSize;
-    /* 0x18 */ intptr_t nNextBlock; // on disk a 32-bit field; after load the frame's 0x2c-byte renderer record (CELCMP_GetDC6BlockPixelData), so pointer-sized in memory
+    /* 0x18 */ intptr_t nNextBlock; // on disk a 32-bit field; after load the frame's 0x2c-byte renderer record (GetDC6BlockPixelData), so pointer-sized in memory
     /* 0x1C */ int nLength;
     /* 0x20 */ char data[0];
 }; D2_PACKED_END
@@ -465,7 +465,7 @@ void __fastcall D2WINTEXTBOX_SetTextW(::D2WinTextBox * pTextBox, uint16_t * wszT
 // Sets the image control's position: writes nPosX/nPosY to sControl +0xc/+0x10; halts unless the control type is 2 (image); returns TRUE.
 // The asm stores both arguments to [EAX+0xc]/[EAX+0x10] (004fd0dd/004fd0e0).
 BOOL __stdcall D2WINIMAGE_SetPosition(::D2WinImage * pImage, int32_t nPosX, int32_t nPosY);
-// Sets nFrame (+0x40), clamped to [0, IMAGE_GetFramesCount(pCellFile)-1]; halts unless the control type is 2 (image); returns TRUE.
+// Sets nFrame (+0x40), clamped to [0, ImageGetFramesCount(pCellFile)-1]; halts unless the control type is 2 (image); returns TRUE.
 // The asm clamps the argument and stores it to [ESI+0x40] (004fd156).
 BOOL __stdcall D2WINIMAGE_SetFrame(::D2WinImage * pImage, int32_t nFrame);
 // Sets eDrawMode (+0x44) to DRAW_SOLID; the second argument is never read (the only caller passes DRAW_LIGHTTRANSPARENT, Mac 1.14d also stores 5); halts unless the control type is 2 (image); returns TRUE.

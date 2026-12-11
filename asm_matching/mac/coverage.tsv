@@ -1334,8 +1334,8 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 0012c4b8	TSExplicitList<CELLIST,-572662307>::NewNode	152	D2CMP/SRC/CelCmp.cpp	file-map	-	compiler	missing		-			
 0012c720	TSHashTable<CELLIST,_HASHKEY_NONE>::~TSHashTable	9	D2CMP/SRC/CelCmp.cpp	file-map	-	compiler	missing		-			
 0012c940	D2CMP::FUN_0012c940	63	?	unpaired	-	compiler	missing		-			
-001302d4	D2CMP::FASTCMP_DecompressRLEWithLookup1_v2	430	?	unpaired	?	shared-unpaired	missing		-	00607680		
-001304a4	D2CMP::FASTCMP_DecompressRLEWithLookup1AndClip_v2	520	?	unpaired	?	shared-unpaired	missing		-	006077c0		
+001302d4	D2CMP::DecompressRLEWithLookup1V2	430	?	unpaired	?	shared-unpaired	missing		-	00607680		
+001304a4	D2CMP::DecompressRLEWithLookup1AndClipV2	520	?	unpaired	?	shared-unpaired	missing		-	006077c0		
 0013268b	D2CMP::SRC::SpriteCache::SPRITECACHE_EvictCelCacheEntry	72	D2CMP/SRC/SpriteCache.cpp	file-map	Source/D2CMP/SRC/SpriteCache.cpp	blizzard-mac	match	Source/D2CMP/Src/SpriteCache.cpp	yes			the tree file of its paired neighbours: Source/D2CMP/Src/SpriteCache.cpp
 00135375	D2CMP::FUN_00135375	68	?	unpaired	?	shared-unpaired	missing		-	0060a390		
 001360b9	D2Common::Collision::Collision::COLLISN_CheckCellMask	38	D2Common/COLLISN/Collisn.cpp	file-map	-	compiler	missing		-			

@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/CelCmp.cpp",
   "functions": [
     {
-      "name": "CELCMP_GetDirectionFrameTableIndex",
+      "name": "GetDirectionFrameTableIndex",
       "address": "00600c90",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_GetDirectionFrameTableIndex",
+        "GetDirectionFrameTableIndex",
         "D2MEM_FindLowestSetBit"
       ],
       "usedTypes": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "name": "CELCMP_GetPaletteShiftValue",
+      "name": "GetPaletteShiftValue",
       "address": "00600cb0",
       "lines": [
         {
@@ -44,7 +44,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_GetPaletteShiftValue",
+        "GetPaletteShiftValue",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "name": "CELCMP_CanConvertFormat",
+      "name": "CanConvertFormat",
       "address": "00600d30",
       "lines": [
         {
@@ -84,7 +84,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_CanConvertFormat"
+        "CanConvertFormat"
       ],
       "usedTypes": [
         "int32_t"
@@ -102,7 +102,7 @@
       ]
     },
     {
-      "name": "CELCMP_GetFrameDecodeHandlerForward",
+      "name": "GetFrameDecodeHandlerForward",
       "address": "00600d60",
       "lines": [
         {
@@ -112,7 +112,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_GetFrameDecodeHandlerForward",
+        "GetFrameDecodeHandlerForward",
         "D2MEM_FindLowestSetBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "name": "CELCMP_GetFrameDecodeHandlerReverse",
+      "name": "GetFrameDecodeHandlerReverse",
       "address": "00600e20",
       "lines": [
         {
@@ -145,7 +145,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_GetFrameDecodeHandlerReverse",
+        "GetFrameDecodeHandlerReverse",
         "D2MEM_FindLowestSetBit",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "CELCMP_ValidateCelFilePointer",
+      "name": "CheckCelFilePointer",
       "address": "00600ee0",
       "lines": [
         {
@@ -178,7 +178,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_ValidateCelFilePointer",
+        "CheckCelFilePointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "name": "CELCMP_AllocateDecodedCelFile",
+      "name": "AllocDecodedCelFile",
       "address": "00600f10",
       "lines": [
         {
@@ -209,7 +209,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_AllocateDecodedCelFile",
+        "AllocDecodedCelFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "CELCMP_FixupOffsetsAndSerialize",
+      "name": "FixupOffsetsAndSerialize",
       "address": "00600fb0",
       "lines": [
         {
@@ -252,7 +252,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_FixupOffsetsAndSerialize",
+        "FixupOffsetsAndSerialize",
         "AllocClientMemory",
         "memcpy",
         "GetInstructionPointer",
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "name": "CELCMP_ApplyPaletteToAllFrames",
+      "name": "ApplyPaletteToAllFrames",
       "address": "00601180",
       "lines": [
         {
@@ -290,8 +290,8 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_ApplyPaletteToAllFrames",
-        "CELCMP_ApplyColorKeyToAllPixels",
+        "ApplyPaletteToAllFrames",
+        "ApplyColorKeyToAllPixels",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -315,7 +315,7 @@
       ]
     },
     {
-      "name": "CELCMP_SerializeCelFileToMemory",
+      "name": "SerializeCelFileToMemory",
       "address": "006011f0",
       "lines": [
         {
@@ -325,7 +325,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_SerializeCelFileToMemory",
+        "SerializeCelFileToMemory",
         "AllocClientMemory",
         "memcpy",
         "FreeClientMemory"
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "name": "CELCMP_FixupPointersAndPrepare",
+      "name": "FixupPointersAndPrepare",
       "address": "00601340",
       "lines": [
         {
@@ -363,7 +363,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_FixupPointersAndPrepare",
+        "FixupPointersAndPrepare",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -405,7 +405,7 @@
       ]
     },
     {
-      "name": "CELCMP_FreeCelFileMemory",
+      "name": "FreeCelFileMemory",
       "address": "00601410",
       "lines": [
         {
@@ -415,7 +415,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_FreeCelFileMemory",
+        "FreeCelFileMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -433,7 +433,7 @@
       ]
     },
     {
-      "name": "CELCMP_InvokeFormatSpecificCleanup",
+      "name": "InvokeFormatSpecificCleanup",
       "address": "00601450",
       "lines": [
         {
@@ -443,7 +443,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_InvokeFormatSpecificCleanup",
+        "InvokeFormatSpecificCleanup",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -466,7 +466,7 @@
       ]
     },
     {
-      "name": "CELCMP_DrawCelFrame",
+      "name": "DrawCelFrame",
       "address": "006014c0",
       "lines": [
         {
@@ -476,7 +476,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_DrawCelFrame",
+        "DrawCelFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -536,7 +536,7 @@
       ]
     },
     {
-      "name": "CELCMP_CopyCelDataToBuffer",
+      "name": "CopyCelDataToBuffer",
       "address": "006015d0",
       "lines": [
         {
@@ -546,8 +546,8 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_CopyCelDataToBuffer",
-        "CELCMP_GetDirectionFrameTableIndex",
+        "CopyCelDataToBuffer",
+        "GetDirectionFrameTableIndex",
         "memcpy",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -580,7 +580,7 @@
       ]
     },
     {
-      "name": "CELCMP_DrawCelFrameFromGfxData",
+      "name": "DrawCelFrameFromGfxData",
       "address": "00601650",
       "lines": [
         {
@@ -590,7 +590,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_DrawCelFrameFromGfxData",
+        "DrawCelFrameFromGfxData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -658,7 +658,7 @@
       ]
     },
     {
-      "name": "CELCMP_DrawCelFrameCentered",
+      "name": "DrawCelFrameCentered",
       "address": "00601730",
       "lines": [
         {
@@ -668,8 +668,8 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_DrawCelFrameCentered",
-        "FASTCMP_DecompressRLEWithAlpha",
+        "DrawCelFrameCentered",
+        "DecompressRLEWithAlpha",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -726,7 +726,7 @@
       ]
     },
     {
-      "name": "CELCMP_ValidateGfxDataIndexInRange",
+      "name": "CheckGfxDataIndexInRange",
       "address": "00601810",
       "lines": [
         {
@@ -736,7 +736,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_ValidateGfxDataIndexInRange"
+        "CheckGfxDataIndexInRange"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -894,7 +894,7 @@
       ]
     },
     {
-      "name": "CELCMP_GetDC6BlockDataPointer",
+      "name": "GetDC6BlockDataPointer",
       "address": "00601980",
       "lines": [
         {
@@ -904,7 +904,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_GetDC6BlockDataPointer",
+        "GetDC6BlockDataPointer",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -921,7 +921,7 @@
       ]
     },
     {
-      "name": "CELCMP_GetDC6DirectionCount",
+      "name": "GetDC6DirectionCount",
       "address": "006019b0",
       "lines": [
         {
@@ -931,7 +931,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_GetDC6DirectionCount",
+        "GetDC6DirectionCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -948,7 +948,7 @@
       ]
     },
     {
-      "name": "IMAGE_GetFramesCount",
+      "name": "ImageGetFramesCount",
       "address": "006019f0",
       "lines": [
         {
@@ -958,7 +958,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "IMAGE_GetFramesCount",
+        "ImageGetFramesCount",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -976,7 +976,7 @@
       ]
     },
     {
-      "name": "CELCMP_SetPixelDataFreeCallback",
+      "name": "SetPixelDataFreeCallback",
       "address": "00601a30",
       "lines": [
         {
@@ -986,7 +986,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_SetPixelDataFreeCallback"
+        "SetPixelDataFreeCallback"
       ],
       "usedTypes": [
         "pfnCelPixelDataFree"
@@ -1000,7 +1000,7 @@
       ]
     },
     {
-      "name": "CELCMP_GetPixelDataFreeCallback",
+      "name": "GetPixelDataFreeCallback",
       "address": "00601a40",
       "lines": [
         {
@@ -1010,7 +1010,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_GetPixelDataFreeCallback"
+        "GetPixelDataFreeCallback"
       ],
       "usedTypes": [
         "pfnCelPixelDataFree"
@@ -1049,7 +1049,7 @@
       ]
     },
     {
-      "name": "CELCMP_GetDC6BlockPixelData",
+      "name": "GetDC6BlockPixelData",
       "address": "00601b10",
       "lines": [
         {
@@ -1059,7 +1059,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_GetDC6BlockPixelData",
+        "GetDC6BlockPixelData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1077,7 +1077,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00601b40",
+      "name": "Unknown1",
       "address": "00601b40",
       "lines": [
         {
@@ -1087,12 +1087,12 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "Unreferenced_00601b40"
+        "Unknown1"
       ],
       "dh": "eceaa278"
     },
     {
-      "name": "CELCMP_RoundUpToMultiple",
+      "name": "RoundUpToMultiple",
       "address": "00601e60",
       "lines": [
         {
@@ -1102,7 +1102,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_RoundUpToMultiple"
+        "RoundUpToMultiple"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1120,7 +1120,7 @@
       ]
     },
     {
-      "name": "CELCMP_FreeCelFileAndData",
+      "name": "FreeCelFileAndData",
       "address": "00601ea0",
       "lines": [
         {
@@ -1130,7 +1130,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_FreeCelFileAndData",
+        "FreeCelFileAndData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1150,7 +1150,7 @@
       ]
     },
     {
-      "name": "CELCMP_AddCelFrameToCache",
+      "name": "AddCelFrameToCache",
       "address": "00603860",
       "lines": [
         {
@@ -1160,7 +1160,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_AddCelFrameToCache",
+        "AddCelFrameToCache",
         "Ptr",
         "SMemAlloc",
         "AllocClientMemory",
@@ -1215,7 +1215,7 @@
       ]
     },
     {
-      "name": "CELCMP_FreeCachedCelFrame",
+      "name": "FreeCachedCelFrame",
       "address": "006039c0",
       "lines": [
         {
@@ -1225,7 +1225,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_FreeCachedCelFrame",
+        "FreeCachedCelFrame",
         "Ptr",
         "FreeClientMemory",
         "Clear",
@@ -1244,7 +1244,7 @@
       ]
     },
     {
-      "name": "CELCMP_CreateCelFileFromCache",
+      "name": "CreateCelFileFromCache",
       "address": "00603a70",
       "lines": [
         {
@@ -1254,10 +1254,10 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_CreateCelFileFromCache",
+        "CreateCelFileFromCache",
         "Ptr",
         "AllocClientMemory",
-        "RAW_CreateCelFrames"
+        "CreateCelFrames"
       ],
       "usedTypes": [
         "CELLIST",
@@ -1278,7 +1278,7 @@
       ]
     },
     {
-      "name": "CELCMP_RoundUpToMultiple_Unreferenced",
+      "name": "RoundUpToMultiple2",
       "address": "00603f20",
       "lines": [
         {
@@ -1288,7 +1288,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_RoundUpToMultiple_Unreferenced"
+        "RoundUpToMultiple2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1306,7 +1306,7 @@
       ]
     },
     {
-      "name": "GFX_SetSpriteCacheFreeCallback",
+      "name": "GfxSetSpriteCacheFreeCallback",
       "address": "00604a30",
       "lines": [
         {
@@ -1316,8 +1316,8 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "GFX_SetSpriteCacheFreeCallback",
-        "SPRITECACHE_SetFreeEntryCallback"
+        "GfxSetSpriteCacheFreeCallback",
+        "SetFreeEntryCallback"
       ],
       "usedTypes": [
         "pfnLruFreeEntry"
@@ -1331,7 +1331,7 @@
       ]
     },
     {
-      "name": "BITSTREAM_InitWriter",
+      "name": "sBitStreamInitWriter",
       "address": "0060b140",
       "lines": [
         {
@@ -1341,7 +1341,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "BITSTREAM_InitWriter"
+        "sBitStreamInitWriter"
       ],
       "usedTypes": [
         "D2CodecBitStateStrc",
@@ -1365,7 +1365,7 @@
       ]
     },
     {
-      "name": "BITSTREAM_CopyState",
+      "name": "BitStreamCopyState",
       "address": "0060b160",
       "lines": [
         {
@@ -1375,7 +1375,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "BITSTREAM_CopyState"
+        "BitStreamCopyState"
       ],
       "usedTypes": [
         "D2CodecBitStateStrc"
@@ -1393,7 +1393,7 @@
       ]
     },
     {
-      "name": "BITSTREAM_GetByteOffset",
+      "name": "BitStreamGetByteOffset",
       "address": "0060b180",
       "lines": [
         {
@@ -1403,7 +1403,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "BITSTREAM_GetByteOffset"
+        "BitStreamGetByteOffset"
       ],
       "usedTypes": [
         "D2CodecBitStateStrc",
@@ -1418,7 +1418,7 @@
       ]
     },
     {
-      "name": "BITSTREAM_AdvanceBits",
+      "name": "BitStreamAdvanceBits",
       "address": "0060b1a0",
       "lines": [
         {
@@ -1428,7 +1428,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "BITSTREAM_AdvanceBits"
+        "BitStreamAdvanceBits"
       ],
       "usedTypes": [
         "int32_t",
@@ -1470,7 +1470,7 @@
       "namespace": "D2CMP::SRC::CelCmp"
     },
     {
-      "name": "GFX_InitGlobalCriticalSection",
+      "name": "GfxInitGlobalCriticalSection",
       "address": "0060cd30",
       "lines": [
         {
@@ -1480,12 +1480,12 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "GFX_InitGlobalCriticalSection"
+        "GfxInitGlobalCriticalSection"
       ],
       "dh": "23df428f"
     },
     {
-      "name": "GFX_DestroyGlobalCriticalSection",
+      "name": "GfxFreeGlobalCriticalSection",
       "address": "0060cd50",
       "lines": [
         {
@@ -1495,12 +1495,12 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "GFX_DestroyGlobalCriticalSection"
+        "GfxFreeGlobalCriticalSection"
       ],
       "dh": "45d25af4"
     },
     {
-      "name": "CELCMP_ApplyColorKeyToAllPixels",
+      "name": "ApplyColorKeyToAllPixels",
       "address": "0060d110",
       "lines": [
         {
@@ -1510,7 +1510,7 @@
       ],
       "namespace": "D2CMP::SRC::CelCmp",
       "calledFunctions": [
-        "CELCMP_ApplyColorKeyToAllPixels"
+        "ApplyColorKeyToAllPixels"
       ],
       "usedTypes": [
         "pfnTilecmpPixelCallback",

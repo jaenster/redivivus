@@ -839,7 +839,7 @@ BOOL __fastcall InitPerspective(D2GfxSettingsStrc * pSettings, ::D2GfxHelperStrc
 
 BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, int32_t nDrawMode, int32_t nScreenPanels) {
     BOOL bAnyDrawn = 0;
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       int nClipLeft = -0x20;
       int nClipRight = RENDERER_nWindowWidth;
       const int nClipBottom = RENDERER_nWindowHeight + 0x20;
@@ -872,7 +872,7 @@ BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, in
 
 BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels, int32_t nAlpha) {
     BOOL bAnyDrawn = 0;
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       int nClipLeft = -0x20;
       int nClipRight = RENDERER_nWindowWidth;
       const int nClipBottom = RENDERER_nWindowHeight + 0x20;
@@ -907,7 +907,7 @@ BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX,
 
 BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int32_t nPosY, D2GfxLightStrc * pLight, int32_t nScreenPanels) {
     BOOL bAnyDrawn = 0;
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       int nClipLeft = -0x20;
       int nClipRight = RENDERER_nWindowWidth;
       const int nClipBottom = RENDERER_nWindowHeight + 0x20;
@@ -939,7 +939,7 @@ BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int32_t nPosX, int3
 }
 
 BOOL __fastcall DrawGroundTile(D2TileLibraryEntryStrc * pTile, D2GfxLightExStrc * pLight, int32_t nPosX, int32_t nPosY, int32_t nWorldXpos, int32_t nWorldYpos, BYTE nAlpha, int32_t nScreenPanels, void * pTileData) {
-    BOOL bDrawResult = D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0);
+    BOOL bDrawResult = D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0);
     if (bDrawResult) {
       nPosX -= 0x50;
       switch (nScreenPanels) {
@@ -1045,7 +1045,7 @@ void __fastcall DecodeSmacker(char * szSmacker, D2SmackerContextStrc * pBuffer, 
         if (bDecoded && nImageHeight == 0x1d4 && nImageWidth == 0x3c && nBitDepth == 8) {
           nColorIdx = 0;
           do {
-            bVar1 = D2CMP::Draw::D2GFX_FindNearestPaletteIndex((LPPALETTEENTRY)gaDirectDrawDitherPaletteRemap, 0x100, (uint32_t)aPaletteRgb[nColorIdx * 4], (uint32_t)aPaletteRgb[nColorIdx * 4 + 1], (uint32_t)aPaletteRgb[nColorIdx * 4 + 2]);
+            bVar1 = D2CMP::Draw::FindNearestPaletteIndex((LPPALETTEENTRY)gaDirectDrawDitherPaletteRemap, 0x100, (uint32_t)aPaletteRgb[nColorIdx * 4], (uint32_t)aPaletteRgb[nColorIdx * 4 + 1], (uint32_t)aPaletteRgb[nColorIdx * 4 + 2]);
             gaSmackerPaletteRemap[nColorIdx] = bVar1;
             nColorIdx++;
           } while (nColorIdx < 0x100);
@@ -1082,7 +1082,7 @@ void __fastcall PlayerSmacker(D2SmackerContextStrc * pContext) {
             nWaitResult = 0;
             pPaletteEntry = ((Smack*)nSmackHandle)->Palette + 1;
             do {
-              bVar1 = D2CMP::Draw::D2GFX_FindNearestPaletteIndex((LPPALETTEENTRY)gaDirectDrawDitherPaletteRemap, 0x100, (uint32_t)pPaletteEntry[-1], (uint32_t)*pPaletteEntry, (uint32_t)pPaletteEntry[1]);
+              bVar1 = D2CMP::Draw::FindNearestPaletteIndex((LPPALETTEENTRY)gaDirectDrawDitherPaletteRemap, 0x100, (uint32_t)pPaletteEntry[-1], (uint32_t)*pPaletteEntry, (uint32_t)pPaletteEntry[1]);
               gaSmackerPaletteRemap[nWaitResult] = bVar1;
               nWaitResult++;
               pPaletteEntry += 3;

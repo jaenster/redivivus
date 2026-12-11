@@ -151,13 +151,13 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawImage",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
         "RENDERER_WINDOWED_GetPalettePointer",
-        "CELCMP_DrawCelFrame"
+        "DrawCelFrame"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -204,13 +204,13 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawShiftedImage",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
         "RENDERER_WINDOWED_GetPalettePointer",
-        "CELCMP_DrawCelFrame"
+        "DrawCelFrame"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -256,13 +256,13 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawVerticalCropImage",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
         "RENDERER_WINDOWED_GetPalettePointer",
-        "CELCMP_DrawCelFrameFromGfxData"
+        "DrawCelFrameFromGfxData"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -308,10 +308,10 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawClippedImage",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "RENDERER_WINDOWED_CalculateCropRect",
         "RENDERER_WINDOWED_GetPalettePointer",
-        "CELCMP_DrawCelFrameFromGfxData"
+        "DrawCelFrameFromGfxData"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -355,13 +355,13 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DrawShadow",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height",
         "GetDC6OffsetX",
         "GetDC6OffsetY",
         "RENDERER_WINDOWED_CheckBlendedShadowsEnabled",
-        "CELCMP_DrawCelFrameCentered"
+        "DrawCelFrameCentered"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -431,7 +431,7 @@
       "namespace": "D2Gdi::Renderer::Windowed",
       "calledFunctions": [
         "DebugFillBackBuffer",
-        "DRAW_DebugFillRect",
+        "DrawDebugFillRect",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

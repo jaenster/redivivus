@@ -861,7 +861,7 @@
         "AllocServerMemory",
         "memset",
         "D2CheckExpansionGame",
-        "TILEPROJECT_AllocSlot"
+        "TileProjectAllocSlot"
       ],
       "usedTypes": [
         "D2LvlTypeTileLibrariesStrc",

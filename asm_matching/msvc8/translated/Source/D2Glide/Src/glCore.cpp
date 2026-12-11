@@ -593,7 +593,7 @@ BOOL __stdcall RENDERER_GLIDE_InitTextureMemory() {
     }
 
     RENDERER_GLIDE_InitSpriteCache();
-    D2CMP::SRC::CelCmp::GFX_SetSpriteCacheFreeCallback((pfnLruFreeEntry)glBlocks::GLBLOCKS_ReleaseTileTextures);
+    D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback((pfnLruFreeEntry)glBlocks::GLBLOCKS_ReleaseTileTextures);
     return 1;
 }
 

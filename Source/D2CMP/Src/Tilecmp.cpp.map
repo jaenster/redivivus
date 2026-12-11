@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/Tilecmp.cpp",
   "functions": [
     {
-      "name": "TILECMP_AllocTileNode",
+      "name": "AllocTileNode",
       "address": "006094b0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_AllocTileNode",
+        "AllocTileNode",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -27,7 +27,7 @@
       "dh": "942caeae"
     },
     {
-      "name": "TILECMP_FreeTileNode",
+      "name": "sFreeTileNode",
       "address": "00609500",
       "lines": [
         {
@@ -37,7 +37,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_FreeTileNode",
+        "sFreeTileNode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "TILECMP_AllocTileSet",
+      "name": "AllocTileSet",
       "address": "00609550",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_AllocTileSet",
+        "AllocTileSet",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -80,7 +80,7 @@
       "dh": "91fed5bb"
     },
     {
-      "name": "TILECMP_FreeTileSet",
+      "name": "sFreeTileSet",
       "address": "006095a0",
       "lines": [
         {
@@ -90,7 +90,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_FreeTileSet",
+        "sFreeTileSet",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "name": "TILECMP_AllocTileLink",
+      "name": "AllocTileLink",
       "address": "00609620",
       "lines": [
         {
@@ -120,7 +120,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_AllocTileLink",
+        "AllocTileLink",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -143,7 +143,7 @@
       ]
     },
     {
-      "name": "TILECMP_FreeTileSetChain",
+      "name": "FreeTileSetChain",
       "address": "00609670",
       "lines": [
         {
@@ -153,11 +153,11 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_FreeTileSetChain",
+        "FreeTileSetChain",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TILECMP_FreeTileSet",
+        "sFreeTileSet",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -174,7 +174,7 @@
       ]
     },
     {
-      "name": "TILECMP_AddTileToSet",
+      "name": "AddTileToSet",
       "address": "006096d0",
       "lines": [
         {
@@ -184,8 +184,8 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_AddTileToSet",
-        "TILECMP_AllocTileSet",
+        "AddTileToSet",
+        "AllocTileSet",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "name": "TILECMP_ValidateTilePixels",
+      "name": "sCheckTilePixels",
       "address": "00609770",
       "lines": [
         {
@@ -247,7 +247,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_ValidateTilePixels"
+        "sCheckTilePixels"
       ],
       "usedTypes": [
         "D2TileCmpTileSetStrc",
@@ -272,7 +272,7 @@
       ]
     },
     {
-      "name": "TILECMP_CacheTileData",
+      "name": "CacheTileData",
       "address": "00609810",
       "lines": [
         {
@@ -282,9 +282,9 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_CacheTileData",
-        "TILECMP_ValidateTilePixels",
-        "TILECMP_AllocTileNode",
+        "CacheTileData",
+        "sCheckTilePixels",
+        "AllocTileNode",
         "AllocClientMemory",
         "memset",
         "D2MEM_CopyRows",
@@ -323,7 +323,7 @@
       ]
     },
     {
-      "name": "TILECMP_CheckTilePatternRLE",
+      "name": "sCheckTilePatternRLE",
       "address": "00609940",
       "lines": [
         {
@@ -333,7 +333,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_CheckTilePatternRLE"
+        "sCheckTilePatternRLE"
       ],
       "usedTypes": [
         "D2PaletteEntryStrc"
@@ -351,7 +351,7 @@
       ]
     },
     {
-      "name": "TILECMP_ExtractIsometricSubTile",
+      "name": "sExtractIsometricSubTile",
       "address": "00609980",
       "lines": [
         {
@@ -361,14 +361,14 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_ExtractIsometricSubTile",
+        "sExtractIsometricSubTile",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "memset",
         "memcpy",
-        "TILECMP_CheckTilePatternRLE",
+        "sCheckTilePatternRLE",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -402,7 +402,7 @@
       ]
     },
     {
-      "name": "TILECMP_Generate25SubTiles",
+      "name": "sGenerate25SubTiles",
       "address": "00609aa0",
       "lines": [
         {
@@ -412,8 +412,8 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_Generate25SubTiles",
-        "TILECMP_ExtractIsometricSubTile",
+        "sGenerate25SubTiles",
+        "sExtractIsometricSubTile",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -438,7 +438,7 @@
       ]
     },
     {
-      "name": "TILECMP_InitTileSetFromDT1",
+      "name": "InitTileSetFromDT1",
       "address": "00609b90",
       "lines": [
         {
@@ -448,8 +448,8 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_InitTileSetFromDT1",
-        "TILECMP_Generate25SubTiles",
+        "InitTileSetFromDT1",
+        "sGenerate25SubTiles",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -496,7 +496,7 @@
       ]
     },
     {
-      "name": "TILECMP_SerializeTileSet",
+      "name": "sSerializeTileSet",
       "address": "00609c30",
       "lines": [
         {
@@ -506,7 +506,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_SerializeTileSet",
+        "sSerializeTileSet",
         "AllocClientMemory",
         "memset",
         "GetInstructionPointer",
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "TILECMP_ExportCacheToBuffer",
+      "name": "sExportCacheToBuffer",
       "address": "00609d60",
       "lines": [
         {
@@ -547,10 +547,10 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_ExportCacheToBuffer",
+        "sExportCacheToBuffer",
         "AllocClientMemory",
         "memset",
-        "TILECMP_SerializeTileSet",
+        "sSerializeTileSet",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -579,7 +579,7 @@
       ]
     },
     {
-      "name": "TILECMP_FreeTileCache",
+      "name": "FreeTileCache",
       "address": "00609e90",
       "lines": [
         {
@@ -589,8 +589,8 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_FreeTileCache",
-        "SPRITECACHE_TouchEntry",
+        "FreeTileCache",
+        "TouchEntry",
         "FreeClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -614,7 +614,7 @@
       ]
     },
     {
-      "name": "TILECMP_CalculateCacheSize",
+      "name": "CalcCacheSize",
       "address": "00609fd0",
       "lines": [
         {
@@ -624,7 +624,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_CalculateCacheSize",
+        "CalcCacheSize",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -643,7 +643,7 @@
       ]
     },
     {
-      "name": "TILECMP_CopyTileNodes",
+      "name": "sCopyTileNodes",
       "address": "0060a050",
       "lines": [
         {
@@ -653,7 +653,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_CopyTileNodes",
+        "sCopyTileNodes",
         "memcpy"
       ],
       "usedTypes": [
@@ -674,7 +674,7 @@
       ]
     },
     {
-      "name": "TILECMP_DeserializeAndFixup",
+      "name": "DeserializeAndFixup",
       "address": "0060a0f0",
       "lines": [
         {
@@ -684,12 +684,12 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_DeserializeAndFixup",
-        "TILECMP_CalculateCacheSize",
+        "DeserializeAndFixup",
+        "CalcCacheSize",
         "AllocClientMemory",
         "memset",
         "memcpy",
-        "TILECMP_CopyTileNodes",
+        "sCopyTileNodes",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -746,7 +746,7 @@
       ]
     },
     {
-      "name": "TILECMP_FixupPointersInPlace",
+      "name": "FixupPointersInPlace",
       "address": "0060a290",
       "lines": [
         {
@@ -756,7 +756,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_FixupPointersInPlace",
+        "FixupPointersInPlace",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -784,7 +784,7 @@
       ]
     },
     {
-      "name": "TILECMP_FixupMinimalPointers",
+      "name": "FixupMinimalPointers",
       "address": "0060a390",
       "lines": [
         {
@@ -794,7 +794,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_FixupMinimalPointers",
+        "FixupMinimalPointers",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -845,7 +845,7 @@
       ]
     },
     {
-      "name": "TILECMP_RegisterTilesForLookup",
+      "name": "RegisterTilesForLookup",
       "address": "0060a440",
       "lines": [
         {
@@ -855,9 +855,9 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_RegisterTilesForLookup",
-        "FINDTILE_AllocHashTable",
-        "FINDTILE_Register",
+        "RegisterTilesForLookup",
+        "AllocHashTable",
+        "Register",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -876,7 +876,7 @@
       ]
     },
     {
-      "name": "TILECMP_RelocateSubTilePixelData",
+      "name": "RelocateSubTilePixelData",
       "address": "0060a4c0",
       "lines": [
         {
@@ -886,7 +886,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_RelocateSubTilePixelData",
+        "RelocateSubTilePixelData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -905,7 +905,7 @@
       ]
     },
     {
-      "name": "TILECMP_ApplyFunctionToPixels",
+      "name": "sApplyFuncToPixels",
       "address": "0060a520",
       "lines": [
         {
@@ -915,7 +915,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_ApplyFunctionToPixels"
+        "sApplyFuncToPixels"
       ],
       "usedTypes": [
         "int32_t",
@@ -939,7 +939,7 @@
       ]
     },
     {
-      "name": "TILECMP_ProcessAllTilePixels",
+      "name": "ProcessAllTilePixels",
       "address": "0060a570",
       "lines": [
         {
@@ -949,8 +949,8 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_ProcessAllTilePixels",
-        "TILECMP_ApplyFunctionToPixels",
+        "ProcessAllTilePixels",
+        "sApplyFuncToPixels",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -993,7 +993,7 @@
       ]
     },
     {
-      "name": "TILECMP_CompressSubTile",
+      "name": "sCompressSubTile",
       "address": "0060a650",
       "lines": [
         {
@@ -1003,10 +1003,10 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_CompressSubTile",
-        "SUBTILE_ConvertToIndexed",
-        "SUBTILE_RecompressExisting",
-        "SUBTILE_CompressToRLE",
+        "sCompressSubTile",
+        "ConvertToIndexed",
+        "RecompressExisting",
+        "CompressToRLE",
         "FreeClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -1040,7 +1040,7 @@
       ]
     },
     {
-      "name": "TILECMP_DeepCopyWithRecompression",
+      "name": "DeepCopyWithRecompression",
       "address": "0060a750",
       "lines": [
         {
@@ -1050,10 +1050,10 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_DeepCopyWithRecompression",
+        "DeepCopyWithRecompression",
         "AllocClientMemory",
         "memset",
-        "TILECMP_CompressSubTile",
+        "sCompressSubTile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1081,7 +1081,7 @@
       ]
     },
     {
-      "name": "TILECMP_ShallowCopyZeroPointers",
+      "name": "ShallowCopyZeroPointers",
       "address": "0060a910",
       "lines": [
         {
@@ -1091,7 +1091,7 @@
       ],
       "namespace": "D2CMP::SRC::Tilecmp",
       "calledFunctions": [
-        "TILECMP_ShallowCopyZeroPointers",
+        "ShallowCopyZeroPointers",
         "AllocClientMemory",
         "memset",
         "memcpy",

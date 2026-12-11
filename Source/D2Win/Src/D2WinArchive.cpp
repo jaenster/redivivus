@@ -25,10 +25,10 @@ namespace D2Win::Src::D2WinArchive {
 DC6 * __fastcall IMAGE_LoadDC6(char * szFilename, BOOL bUseDccExtension) {
     char szFullPath[260];
     strcpy(szFullPath, szFilename);
-    strcat(szFullPath, D2CMP::SRC::SpriteCache::IMAGE_ReturnImageExtension(bUseDccExtension));
+    strcat(szFullPath, D2CMP::SRC::SpriteCache::ImageReturnImageExtension(bUseDccExtension));
     DC6* pOutDC6;
     DC6* pRawArchiveData = (DC6*)D2Hell::D2FILE_AllocAndLoadD2File(nullptr, szFullPath, nullptr, ".\\Src\\D2WinArchive.cpp", 0x41);
-    D2CMP::SRC::CelCmp::CELCMP_FixupPointersAndPrepare(pRawArchiveData, &pOutDC6, ".\\Src\\D2WinArchive.cpp", 0x42, -1, nullptr);
+    D2CMP::SRC::CelCmp::FixupPointersAndPrepare(pRawArchiveData, &pOutDC6, ".\\Src\\D2WinArchive.cpp", 0x42, -1, nullptr);
     return pOutDC6;
 }
 
@@ -36,10 +36,10 @@ DC6 * __fastcall IMAGE_LoadDC6(char * szFilename, BOOL bUseDccExtension) {
 int * __fastcall D2WINARCHIVE_LoadImageFromArchive(char * szText, uint32_t * pnSize, BOOL bUseDccExtension) {
     char szFilePath[260];
     strcpy(szFilePath, szText);
-    strcat(szFilePath, D2CMP::SRC::SpriteCache::IMAGE_ReturnImageExtension(bUseDccExtension));
+    strcat(szFilePath, D2CMP::SRC::SpriteCache::ImageReturnImageExtension(bUseDccExtension));
     DC6* pDC6Result;
     DC6* pRawArchiveData = (DC6*)D2Hell::D2FILE_AllocAndLoadD2File(nullptr, szFilePath, pnSize, ".\\Src\\D2WinArchive.cpp", 0x52);
-    D2CMP::SRC::CelCmp::CELCMP_FixupPointersAndPrepare(pRawArchiveData, &pDC6Result, ".\\Src\\D2WinArchive.cpp", 0x53, -1, nullptr);
+    D2CMP::SRC::CelCmp::FixupPointersAndPrepare(pRawArchiveData, &pDC6Result, ".\\Src\\D2WinArchive.cpp", 0x53, -1, nullptr);
     return &pDC6Result->nVersion;
 }
 

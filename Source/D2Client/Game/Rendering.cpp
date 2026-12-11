@@ -82,7 +82,7 @@ void __stdcall DrawRenderStats() {
     int nMisses;
     ULONG_PTR nAccesses;
     D2FloatIntUnion fValue;
-    D2CMP::SRC::SpriteCache::SPRITECACHE_GetStats(&nCacheSize, &nMisses, &nAccesses, &nPercentUtilized);
+    D2CMP::SRC::SpriteCache::GetStats(&nCacheSize, &nMisses, &nAccesses, &nPercentUtilized);
     if ((int)nAccesses > 0) {
       fValue.fValue = (float)nMisses * 100.0 / (float)(int)nAccesses;
       sprintf(szStatLine, "Tile Cache: (%.2fK) %3.2f%%, Misses: %d, %d percent utilized\n", (double)((float)nCacheSize * 0.0009765625), (double)fValue.fValue, nMisses, nPercentUtilized);
@@ -214,13 +214,13 @@ void __stdcall DRAW_UI_FPSStats() {
     D2gfx::D2GFX::D2GFX_DrawString(10, 0x78, "GFX Memory->%i", nMemory);
     nMemory = Engine::Gfx::GFX_GetCofCacheMemLimit();
     D2gfx::D2GFX::D2GFX_DrawString(10, 0x84, "COF Memory->%i of %i", Engine::Gfx::GFX_GetCofCacheMemUsage(), nMemory);
-    dwSpriteCacheSize = D2CMP::SRC::SpriteCache::SPRITECACHE_GetCacheSize();
-    nCacheTotal = D2CMP::SRC::SpriteCache::SPRITECACHE_GetMemUsage();
+    dwSpriteCacheSize = D2CMP::SRC::SpriteCache::GetCacheSize();
+    nCacheTotal = D2CMP::SRC::SpriteCache::GetMemUsage();
     D2gfx::D2GFX::D2GFX_DrawString(10, 0x90, "Sprite Cache Memory->%i of %i", nCacheTotal, dwSpriteCacheSize);
     nAsyncFiles = Fog::GetAsyncFileCountReturnZero2();
     D2gfx::D2GFX::D2GFX_DrawString(10, 0x9c, "Async Files->%i", nAsyncFiles);
-    nCelCacheCurrent = D2CMP::SRC::SpriteCache::CELDATACACHE_GetMemLimit();
-    D2gfx::D2GFX::D2GFX_DrawString(10, 0xa8, "CelData Cache Memory->%i of %i", D2CMP::SRC::SpriteCache::CELDATACACHE_GetMemUsage(), nCelCacheCurrent);
+    nCelCacheCurrent = D2CMP::SRC::SpriteCache::CelDataCacheGetMemLimit();
+    D2gfx::D2GFX::D2GFX_DrawString(10, 0xa8, "CelData Cache Memory->%i of %i", D2CMP::SRC::SpriteCache::CelDataCacheGetMemUsage(), nCelCacheCurrent);
     D2Client::Sound::SoundHdr::SOUNDHDR_Nop();
     DrawRenderStats();
     return;
@@ -245,7 +245,7 @@ void __stdcall ResetStats() {
       memset(pRenderStats + 0x18, 0, 3 * sizeof(pRenderStats[0]));
     }
 
-    D2CMP::SRC::SpriteCache::SPRITECACHE_Lock();
+    D2CMP::SRC::SpriteCache::Lock();
 }
 
 // 1.14d mac: 0005f478

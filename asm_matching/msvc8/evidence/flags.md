@@ -389,7 +389,7 @@ experiment   gained   lost   TUs that gain
   module walkers (00404ab0, 00404c60, 00404dc0) and FILETOOLS_CheckIfFileExists_UTF8
   (00404330) also omit the frame in the original. A per-function setting
   (`#pragma optimize("y", on)` in the source), not a TU flag.
-* **/Od.** PALETTE_LoadFromFile (006009c0) is unoptimised code in the original
+* **/Od.** PaletteLoadFromFile (006009c0) is unoptimised code in the original
   (every argument spilled, the path literal copied with `rep movsd`); under
   `/Od` alone it goes from OUR-32 to OUR-22, the rest is its body. The other
   seven functions of D2CMP/Pallete are optimised: again a per-function setting.
@@ -616,7 +616,7 @@ So `/Oy`, `/Od` and `/O1`'s favour-size go in the source (`D2_VC8_OPTIMIZE(list,
 `D2_VC8_OPTIMIZE_END`, which only VC8 sees); `/GS-`, `/EH*` and `/Ob*` for one function need a
 file of its own and a `tu` row in flags.tsv. In a `/GL` module the row's `/GL-` takes `/GL` away
 (an ordinary object, outside the `/LTCG` link; zig/src/flagtable.zig); it is refused in a module
-not built `/GL`. The `tu` row was checked on PALETTE_LoadFromFile
+not built `/GL`. The `tu` row was checked on PaletteLoadFromFile
 (006009c0) moved into a file of its own: `/Od` alone is ignored under the precompiled header
 (C4653; the loader now refuses an `/O` row without `/Y-`), `/Y- /Od` calls strcpy/strcat instead
 of expanding them, `/Y- /Od /Oi` matches - the same bytes the pragma gives in place, which is
@@ -652,7 +652,7 @@ does. This gives `/Ob2` to one function without a file of its own, provided the 
 matches the same way.
 
 What did match: the original's unoptimised functions, written out in the form `/Od` keeps -
-PALETTE_LoadFromFile (006009c0) and PALSHIFT_LoadMonsterPalShift (00477170) - and
+PaletteLoadFromFile (006009c0) and PALSHIFT_LoadMonsterPalShift (00477170) - and
 TriggerManualStackDump (0040d7d0), whose register capture is inline assembly. Under `/Od` the
 frame order follows the block nesting, not the declaration order (all 24 orders of
 PALSHIFT_LoadMonsterPalShift's four scalars gave the same frame); a static callee's parameter

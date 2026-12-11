@@ -1143,7 +1143,7 @@
         "STATSEX_GetCurrentStat",
         "memset",
         "DC6_AssignParams",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Height",
         "GFXUTIL_IsDC6BlockOnScreen",
         "GetItemColor",
@@ -1744,8 +1744,8 @@
         "GFXUTIL_Identity",
         "GFXUTIL_GetCofLayerData",
         "GFXUTIL_InitAndBuildMonsterCofParams",
-        "SPRITECACHE_GetOrLoadSprite",
-        "SPRITECACHE_PrecacheSpriteSync",
+        "GetOrLoadSprite",
+        "PrecacheSpriteSync",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2014,8 +2014,8 @@
         "GFXUTIL_GetCofLayerData",
         "memset",
         "DC6_AssignParams",
-        "SPRITECACHE_GetOrLoadSprite",
-        "SPRITECACHE_PrecacheSpriteSync",
+        "GetOrLoadSprite",
+        "PrecacheSpriteSync",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -2062,7 +2062,7 @@
         "GetAnimOrSeqMode",
         "SKILLS_GetStateTransformGfx",
         "GFX_AsyncLoadUnitSprites",
-        "SPRITECACHE_IsLoadPending"
+        "IsLoadPending"
       ],
       "usedTypes": [
         "D2GfxInfoUnkStrc",
@@ -2134,7 +2134,7 @@
         "GetAnimOrSeqMode",
         "SKILLS_GetStateTransformGfx",
         "GFX_AsyncLoadUnitSprites",
-        "SPRITECACHE_IsLoadPending"
+        "IsLoadPending"
       ],
       "usedTypes": [
         "D2GfxInfoUnkStrc",
@@ -2173,7 +2173,7 @@
         "GetPlayerUnit_UI",
         "UNITS_GetRoom",
         "DRLGROOM_GetAdjacentRoomsList",
-        "SPRITECACHE_CountPendingLoads",
+        "CountPendingLoads",
         "Draw_UI_LoadGame",
         "GetAnimOrSeqMode",
         "SKILLS_GetStateTransformGfx",
@@ -2407,7 +2407,7 @@
         "memset",
         "GetDirection",
         "DC6_AssignParams",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -3040,7 +3040,7 @@
         "STATSEX_GetCurrentStat",
         "memset",
         "DC6_AssignParams",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "DRAW_GetWorldOffsetX",
         "DRAW_GetWorldOffsetY",
         "DRAW_GetTypeOfBorder",

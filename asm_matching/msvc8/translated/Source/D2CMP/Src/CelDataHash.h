@@ -41,16 +41,16 @@ namespace D2CMP { namespace SRC { namespace CelDataHash {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 // @sourcefile .\SRC\CelDataHash.cpp
-void __fastcall CELDATAHASH_UnlinkEntry(struct D2CelDataHashTableStrc * pHashTable, struct D2CelDataHashEntryStrc * pEntry, struct D2PoolManagerStrc * pMemory);
-void __fastcall CELDATAHASH_InitHashTable(struct D2CelDataHashTableStrc * pHashTable);
+void __fastcall UnlinkEntry(struct D2CelDataHashTableStrc * pHashTable, struct D2CelDataHashEntryStrc * pEntry, struct D2PoolManagerStrc * pMemory);
+void __fastcall InitHashTable(struct D2CelDataHashTableStrc * pHashTable);
 // @sourcefile .\SRC\CelDataHash.cpp
-void __fastcall GFX_FreeAllCacheEntries(struct D2PoolManagerStrc * pMemory, struct D2CelDataHashTableStrc * pHashTable);
-struct D2CelDataHashEntryStrc * __fastcall CELDATAHASH_FindByFilename(struct D2CelDataHashTableStrc * pHashTable, char * szFileName);
+void __fastcall GfxFreeAllCacheEntries(struct D2PoolManagerStrc * pMemory, struct D2CelDataHashTableStrc * pHashTable);
+struct D2CelDataHashEntryStrc * __fastcall FindByFilename(struct D2CelDataHashTableStrc * pHashTable, char * szFileName);
 // @sourcefile .\SRC\CelDataHash.cpp
-struct D2CelDataHashEntryStrc * __fastcall CELDATAHASH_AllocEntry(struct D2PoolManagerStrc * pPoolManager, struct D2CelDataHashTableStrc * pHashTable, void * nRefCount, char * szFileName);
+struct D2CelDataHashEntryStrc * __fastcall AllocEntry(struct D2PoolManagerStrc * pPoolManager, struct D2CelDataHashTableStrc * pHashTable, void * nRefCount, char * szFileName);
 // @sourcefile .\SRC\CelDataHash.cpp
-void __fastcall GFX_RemoveCacheEntry(struct D2PoolManagerStrc * pMemory, struct D2CelDataHashTableStrc * pHashTable, struct D2CelDataHashEntryStrc * pEntry);
-void __fastcall IGNORELIST_Initialize_Unref_0060b130(struct D2CelDataHashTableStrc * pHashTable);
+void __fastcall GfxRemoveCacheEntry(struct D2PoolManagerStrc * pMemory, struct D2CelDataHashTableStrc * pHashTable, struct D2CelDataHashEntryStrc * pEntry);
+void __fastcall IgnorelistInit(struct D2CelDataHashTableStrc * pHashTable);
 #endif // D2_MODULE_D2CMP
 
 }}} // namespace D2CMP::SRC::CelDataHash

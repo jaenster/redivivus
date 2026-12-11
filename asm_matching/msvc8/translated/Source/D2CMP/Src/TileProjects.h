@@ -30,9 +30,9 @@ struct D2TileLibraryHashStrc {
 #define D2_DEFINED_D2TileLibraryHeaderStrc
 struct D2TileLibraryHeaderStrc {
     /* 0x000 */ int nVersion; // DT1 header major version
-    /* 0x004 */ int dwFlags; // DT1 header second dword; TILECMP_FreeTileCache tests 4 (single block, free only the header) and 8 (halt)
+    /* 0x004 */ int dwFlags; // DT1 header second dword; FreeTileCache tests 4 (single block, free only the header) and 8 (halt)
     /* 0x008 */ char szLibraryName[260];
-    /* 0x10C */ int nTiles; // tile count; TILECMP_FreeTileCache walks pTiles[0..nTiles)
+    /* 0x10C */ int nTiles; // tile count; FreeTileCache walks pTiles[0..nTiles)
     /* 0x110 */ struct D2TileLibraryEntryStrc * pTiles; // 0x60-byte tile records (file offset relocated to a pointer)
 };
 
@@ -40,9 +40,9 @@ struct D2TileLibraryHeaderStrc {
 #ifndef D2_DEFINED_D2TileProjectStrc
 #define D2_DEFINED_D2TileProjectStrc
 struct D2TileProjectStrc {
-    /* 0x000 */ char szFilename[260]; // DT1 path; TILEPROJECT_FindByFilename compares it
-    /* 0x104 */ struct D2TileLibraryHeaderStrc * pTileLibrary; // freed by TILECMP_FreeTileCache in TileProjects::Free
-    /* 0x108 */ struct D2TileLibraryHashStrc * pHash; // freed by FINDTILE_FreeHashTable
+    /* 0x000 */ char szFilename[260]; // DT1 path; sFindByFilename compares it
+    /* 0x104 */ struct D2TileLibraryHeaderStrc * pTileLibrary; // freed by FreeTileCache in TileProjects::Free
+    /* 0x108 */ struct D2TileLibraryHashStrc * pHash; // freed by FreeHashTable
     /* 0x10C */ struct D2TileProjectStrc * pNext; // next loaded tile project
 };
 
@@ -56,7 +56,7 @@ struct D2TileLibraryHeaderStrc * __stdcall Alloc(struct D2TileLibraryHashStrc * 
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 // @sourcefile .\SRC\TileProjects.cpp
 void __stdcall Free();
-struct D2TileLibraryHashStrc * __stdcall TILEPROJECT_GetProjectId(char * szText);
+struct D2TileLibraryHashStrc * __stdcall GetProjectId(char * szText);
 #endif // D2_MODULE_D2CMP
 // 1 internal function (defined in .cpp)
 

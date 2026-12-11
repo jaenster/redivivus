@@ -568,7 +568,7 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawShadowTile",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "RENDERER_GLIDE_SetColorCombine",
         "RENDERER_GLIDE_AreBlendedShadowsEnabled",
         "RENDERER_GLIDE_SetAlphaBlendMode",
@@ -714,7 +714,7 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "RENDERER_GLIDE_DrawTransparentWallTile",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "RENDERER_GLIDE_SetColorCombine",
         "RENDERER_GLIDE_SetAlphaBlendMode",
         "RENDERER_GLIDE_SetTextureFiltering",
@@ -815,7 +815,7 @@
       "namespace": "D2Glide::Renderer::Glide",
       "calledFunctions": [
         "DrawWallTile",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "RENDERER_GLIDE_SetColorCombine",
         "RENDERER_GLIDE_SetAlphaBlendMode",
         "RENDERER_GLIDE_SetTextureFiltering",

@@ -652,7 +652,7 @@ void __stdcall RENDERER_D3D_AllocateTextureCaches() {
     d3dTextureCache::RENDERER_D3D_InitializeTextureCachePool(gD3DGenericTextureCache.aCaches + 2, nMemoryUsed, nVideoMemory, 0x20, 0x20);
     gnTextureMemoryUsageBytes.nGlideLargeTextureCacheMemBytes = gD3DGenericTextureCache.aCaches[2].nMaxNodes * g_nBytesPerPixel * 0x400;
     RENDERER_D3D_InitializeTexturePools();
-    D2CMP::SRC::CelCmp::GFX_SetSpriteCacheFreeCallback((pfnLruFreeEntry)d3dFloorCache::D3D_InvalidateTileCachesForEntry);
+    D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback((pfnLruFreeEntry)d3dFloorCache::D3D_InvalidateTileCachesForEntry);
 }
 
 void __stdcall RENDERER_D3D_FreeTextureCaches() {

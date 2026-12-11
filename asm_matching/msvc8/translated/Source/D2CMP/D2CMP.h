@@ -52,8 +52,8 @@ struct D2CelDecodeStateStrc {
     /* 0x05 */ uint8_t field_0x5;
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
-    /* 0x08 */ int32_t bFramesBuilt; // tested 0 and set 1 by SPRITECACHE_LoadAndCacheDC6
-    /* 0x0C */ int32_t aDirOffsets[33]; // CODEC_DecompressAllFrames writes [nStart+i]
+    /* 0x08 */ int32_t bFramesBuilt; // tested 0 and set 1 by sLoadAndCacheDC6
+    /* 0x0C */ int32_t aDirOffsets[33]; // DecompressAllFrames writes [nStart+i]
     /* 0x90 */ struct D2AsyncData_Line0x128 * pAsyncData;
     /* 0x94 */ struct D2SpriteCacheEntryStrc * pCacheEntry;
 };
@@ -79,7 +79,7 @@ struct D2CelFileCacheEntryStrc {
     /* 0x04 */ uint32_t dwVersion; // DC6 header +0x00
     /* 0x08 */ uint32_t dwFlags; // DC6 header +0x04
     /* 0x0C */ uint32_t dwEncoding; // DC6 header +0x08
-    /* 0x10 */ uint32_t dwUnused10; // not written by SPRITECACHE_LoadDCC (header +0x0c termination is skipped)
+    /* 0x10 */ uint32_t dwUnused10; // not written by sLoadDCC (header +0x0c termination is skipped)
     /* 0x14 */ uint32_t nDirections; // DC6 header +0x10; at most 0x20
     /* 0x18 */ uint32_t nFramesPerDirection; // DC6 header +0x14
     /* 0x1C */ uint32_t adwDirectionOffsets[33]; // file offset of each direction's first frame (frame pointer table [dir*frames]), then the file size
@@ -177,7 +177,7 @@ struct D2LRUCacheStrc {
     /* 0x1C */ struct D2LRUCacheNodeStrc * pLRUTail; // newest entry (MoveToFront targets here)
     /* 0x20 */ struct D2LRUCacheNodeStrc * pFreeHead; // head of free-node list
     /* 0x24 */ struct D2LRUCacheNodeStrc * pFreeTail; // tail of free-node list
-    /* 0x28 */ void (__fastcall *pfnFreeEntry)(void *); // callback invoked when freeing an entry's data; set from LRUCACHE_Init arg4
+    /* 0x28 */ void (__fastcall *pfnFreeEntry)(void *); // callback invoked when freeing an entry's data; set from Init arg4
     /* 0x2C */ int nMissCount; // incremented by GetOrAlloc on each alloc (miss counter)
     /* 0x30 */ int nHitCount; // incremented by MoveToFront on cache hit
 };
@@ -239,9 +239,9 @@ struct D2TileCmpTileNodeStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TileCmpTileSetStrc {
     /* 0x00 */ int nMinX; // Bounding min X; serialized: width = nMaxX - nMinX
     /* 0x04 */ int nMinY; // Bounding min Y; serialized: height = nMaxY - nMinY
-    /* 0x08 */ int nMaxX; // bounding max X; TILECMP_InitTileSetFromDT1 sets 0xa0, TILECMP_SerializeTileSet writes width = nMaxX - nMinX
-    /* 0x0C */ int nMaxY; // bounding max Y; TILECMP_InitTileSetFromDT1 sets -0x80, TILECMP_SerializeTileSet writes height = nMaxY - nMinY
-    /* 0x10 */ int32_t nDirection; // DT1 direction; TILECMP_SerializeTileSet copies it to the entry's nDirection (+0x0)
+    /* 0x08 */ int nMaxX; // bounding max X; InitTileSetFromDT1 sets 0xa0, sSerializeTileSet writes width = nMaxX - nMinX
+    /* 0x0C */ int nMaxY; // bounding max Y; InitTileSetFromDT1 sets -0x80, sSerializeTileSet writes height = nMaxY - nMinY
+    /* 0x10 */ int32_t nDirection; // DT1 direction; sSerializeTileSet copies it to the entry's nDirection (+0x0)
     /* 0x14 */ short wRoofHeight; // serialized to the entry's nRoofHeight (+0x4)
     /* 0x16 */ short wFlags; // serialized to the entry's nFlags (+0x6)
     /* 0x18 */ int nTileSetCount; // Child tile set count (incremented by AddTileToSet)
@@ -255,7 +255,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TileCmpTileSetStrc {
     /* 0x2C */ int32_t nSubIndex; // serialized to the entry's nSubIndex (+0x1c)
     /* 0x30 */ int32_t nRarity; // serialized to the entry's nFrame_Rarity (+0x20)
     /* 0x34 */ D2PaletteEntryStrc sTransparentColor; // copied from the list's colour key by AddTileToSet; serialized to the entry's transparent colour; Generate25SubTiles keys on it
-    /* 0x38 */ BYTE abSubTileFlags[25]; // the 25 subtile flag bytes (5x5); TILECMP_SerializeTileSet copies them (6 dwords + 1 byte) to the DT1 entry's subtile flags at +0x28. The byte after them (+0x51) is set to 2 by AddTileToSet.
+    /* 0x38 */ BYTE abSubTileFlags[25]; // the 25 subtile flag bytes (5x5); sSerializeTileSet copies them (6 dwords + 1 byte) to the DT1 entry's subtile flags at +0x28. The byte after them (+0x51) is set to 2 by AddTileToSet.
     /* 0x51 */ uint8_t field_0x51;
     /* 0x52 */ uint8_t field_0x52;
     /* 0x53 */ uint8_t field_0x53;
@@ -291,50 +291,50 @@ struct D2TileLibraryHashStrc {
 #define D2_DEFINED_D2TileLibraryHeaderStrc
 struct D2TileLibraryHeaderStrc {
     /* 0x000 */ int nVersion; // DT1 header major version
-    /* 0x004 */ int dwFlags; // DT1 header second dword; TILECMP_FreeTileCache tests 4 (single block, free only the header) and 8 (halt)
+    /* 0x004 */ int dwFlags; // DT1 header second dword; FreeTileCache tests 4 (single block, free only the header) and 8 (halt)
     /* 0x008 */ char szLibraryName[260];
-    /* 0x10C */ int nTiles; // tile count; TILECMP_FreeTileCache walks pTiles[0..nTiles)
+    /* 0x10C */ int nTiles; // tile count; FreeTileCache walks pTiles[0..nTiles)
     /* 0x110 */ struct D2TileLibraryEntryStrc * pTiles; // 0x60-byte tile records (file offset relocated to a pointer)
 };
 #endif // D2_DEFINED_D2TileLibraryHeaderStrc
 #ifndef D2_DEFINED_D2TileProjectStrc
 #define D2_DEFINED_D2TileProjectStrc
 struct D2TileProjectStrc {
-    /* 0x000 */ char szFilename[260]; // DT1 path; TILEPROJECT_FindByFilename compares it
-    /* 0x104 */ struct D2TileLibraryHeaderStrc * pTileLibrary; // freed by TILECMP_FreeTileCache in TileProjects::Free
-    /* 0x108 */ struct D2TileLibraryHashStrc * pHash; // freed by FINDTILE_FreeHashTable
+    /* 0x000 */ char szFilename[260]; // DT1 path; sFindByFilename compares it
+    /* 0x104 */ struct D2TileLibraryHeaderStrc * pTileLibrary; // freed by FreeTileCache in TileProjects::Free
+    /* 0x108 */ struct D2TileLibraryHashStrc * pHash; // freed by FreeHashTable
     /* 0x10C */ struct D2TileProjectStrc * pNext; // next loaded tile project
 };
 #endif // D2_DEFINED_D2TileProjectStrc
 
 // Functions
 namespace D2CMP { namespace Draw {
-uint8_t __stdcall D2GFX_FindNearestPaletteIndex(LPPALETTEENTRY pPallete, uint32_t nPaletteSize, int32_t nRed, int32_t nGreen, int32_t nBlue);
+uint8_t __stdcall FindNearestPaletteIndex(LPPALETTEENTRY pPallete, uint32_t nPaletteSize, int32_t nRed, int32_t nGreen, int32_t nBlue);
 }} // namespace D2CMP::Draw
 namespace D2CMP { namespace DUNGEON { namespace Dungeon {
 // Tail-calls TileProjects::Alloc (already int* returning) and passes its result straight through unmodified to RET.
-int * __stdcall TILEPROJECT_AllocSlot(void * pTileProject, char * szFilename);
-uint32_t __stdcall TILEPROJECT_LookupTilesInAllProjects(void * * ppProjects, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex, struct D2TileLibraryEntryStrc * * pnFoundTiles, uint32_t nMaxTiles);
+int * __stdcall TileProjectAllocSlot(void * pTileProject, char * szFilename);
+uint32_t __stdcall TileProjectFindTilesInAllProjects(void * * ppProjects, int32_t nTileType, int32_t nTileSubType, int32_t nSubIndex, struct D2TileLibraryEntryStrc * * pnFoundTiles, uint32_t nMaxTiles);
 int32_t __stdcall GetOrientation(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
 int32_t __stdcall GetIndex(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
-uint32_t __stdcall TILEPROJECT_GetTileCount(struct D2TileLibraryEntryStrc * pTileEntry);
-int __stdcall TILEPROJECT_GetAnimatedTileDataPtr(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
+uint32_t __stdcall TileProjectGetTileCount(struct D2TileLibraryEntryStrc * pTileEntry);
+int __stdcall TileProjectGetAnimatedTileDataPtr(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
 int32_t __stdcall GetSubIndex(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
-int __stdcall TILEPROJECT_GetRoofHeightIndex(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
-BYTE * __stdcall TILE_GetTileFlags(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
+int __stdcall TileProjectGetRoofHeightIndex(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
+BYTE * __stdcall TileGetTileFlags(struct D2TileLibraryEntryStrc * pTileLibraryEntry);
 }}} // namespace D2CMP::DUNGEON::Dungeon
 namespace D2CMP { namespace Pallete {
-void __stdcall PALETTE_InitItemPalettes();
-void __stdcall PALETTE_SetAct(int32_t nAct);
-uint8_t * __stdcall PALETTE_GetItemPalette(int32_t nPaletteSet, int32_t nRow);
+void __stdcall PaletteInitItemPalettes();
+void __stdcall PaletteSetAct(int32_t nAct);
+uint8_t * __stdcall PaletteGetItemPalette(int32_t nPaletteSet, int32_t nRow);
 }} // namespace D2CMP::Pallete
 namespace D2CMP { namespace SRC { namespace CelCmp {
-uint32_t __stdcall CELCMP_GetPaletteShiftValue(uint32_t nPaletteIndex, uint32_t nBitsPerPixel, int32_t nSrcBitsPerPixel, int32_t bIsHigherPalette);
-uint32_t __stdcall CELCMP_GetFrameDecodeHandlerReverse(uint32_t nGameDirection, uint32_t nLevelOfRotation);
-void __stdcall CELCMP_FixupPointersAndPrepare(struct DC6 * pDC6, struct DC6 * * ppDC6Out, char * szFile, int32_t nLine, int32_t nExpectedFormat, char * szName);
-void __stdcall CELCMP_DrawCelFrame(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, uint32_t nDstPitch, BYTE * pRenderArg1, BYTE * pRenderArg2, BYTE * pPalette);
-void __stdcall CELCMP_DrawCelFrameFromGfxData(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nViewportHeight, uint32_t nDstPitch, uint8_t * pLookupTable1, uint8_t * pBlendTable, int32_t nClipTop, int32_t nClipBottom, uint8_t * pLookupTable2);
-void __stdcall CELCMP_DrawCelFrameCentered(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, int32_t nDstPitch, BYTE * pBlendTable, uint8_t byBlendColor);
+uint32_t __stdcall GetPaletteShiftValue(uint32_t nPaletteIndex, uint32_t nBitsPerPixel, int32_t nSrcBitsPerPixel, int32_t bIsHigherPalette);
+uint32_t __stdcall GetFrameDecodeHandlerReverse(uint32_t nGameDirection, uint32_t nLevelOfRotation);
+void __stdcall FixupPointersAndPrepare(struct DC6 * pDC6, struct DC6 * * ppDC6Out, char * szFile, int32_t nLine, int32_t nExpectedFormat, char * szName);
+void __stdcall DrawCelFrame(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, uint32_t nDstPitch, BYTE * pRenderArg1, BYTE * pRenderArg2, BYTE * pPalette);
+void __stdcall DrawCelFrameFromGfxData(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nViewportHeight, uint32_t nDstPitch, uint8_t * pLookupTable1, uint8_t * pBlendTable, int32_t nClipTop, int32_t nClipBottom, uint8_t * pLookupTable2);
+void __stdcall DrawCelFrameCentered(struct D2GfxDataStrc * pGfxData, int32_t nDrawX, int32_t nDrawY, int32_t nClipLeft, int32_t nClipRight, BYTE * pDstBits, int32_t nDstHeight, int32_t nDstPitch, BYTE * pBlendTable, uint8_t byBlendColor);
 // D2CMP exports with C linkage: under /EHsc VC8 then knows they cannot throw, so the spinner
 // constructor (004bc340) gives its spilled DC6 pointer the EH this slot, as 1.14d does.
 extern "C" struct DC6Block * __stdcall CELCMP_GetDC6BlockFromGfxData(struct D2GfxDataStrc * pGfxData);
@@ -342,43 +342,43 @@ extern "C" int32_t __stdcall GetDC6Width(struct DC6Block * pDC6Block);
 extern "C" int32_t __stdcall GetDC6Height(struct DC6Block * pDC6Block);
 int32_t __stdcall GetDC6OffsetX(struct DC6Block * pDC6Block);
 int32_t __stdcall GetDC6OffsetY(struct DC6Block * pDC6Block);
-int32_t __stdcall IMAGE_GetFramesCount(struct DC6 * pDC6);
-void __stdcall CELCMP_SetPixelDataFreeCallback(pfnCelPixelDataFree pfnFreeCallback);
+int32_t __stdcall ImageGetFramesCount(struct DC6 * pDC6);
+void __stdcall SetPixelDataFreeCallback(pfnCelPixelDataFree pfnFreeCallback);
 BOOL __stdcall DeleteCellFile(struct DC6 * pDC6);
-uint8_t * __stdcall CELCMP_GetDC6BlockPixelData(struct DC6Block * pDC6Block);
-void __stdcall GFX_SetSpriteCacheFreeCallback(pfnLruFreeEntry pfnFreeEntry);
+uint8_t * __stdcall GetDC6BlockPixelData(struct DC6Block * pDC6Block);
+void __stdcall GfxSetSpriteCacheFreeCallback(pfnLruFreeEntry pfnFreeEntry);
 }}} // namespace D2CMP::SRC::CelCmp
 namespace D2CMP { namespace SRC { namespace FastCmp {
-void __stdcall DRAW_DebugFillRect(uint8_t * nRowStart, int32_t nRowStride);
+void __stdcall DrawDebugFillRect(uint8_t * nRowStart, int32_t nRowStride);
 }}} // namespace D2CMP::SRC::FastCmp
 namespace D2CMP { namespace SRC { namespace SpriteCache {
-void __stdcall SPRITECACHE_Init(BOOL bFreeAll);
-BOOL __stdcall SPRITECACHE_AllocEntry(struct D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint32_t dwReserved);
-void __stdcall SPRITECACHE_GetStats(size_t * pnSize, int * phHandle, ULONG_PTR * pnHitCount, uint32_t * pnUsedPercent);
-void __stdcall SPRITECACHE_Lock();
-void __stdcall SPRITECACHE_Unlock();
-void __stdcall GFX_InitLRUCache(struct D2PoolManagerStrc * pMemory, uint32_t pPoolManager);
-char * __stdcall IMAGE_ReturnImageExtension(int32_t bUseDcc);
+void __stdcall Init(BOOL bFreeAll);
+BOOL __stdcall AllocEntry(struct D2TileLibraryEntryStrc * pTile, uint32_t dwFlags, uint32_t dwReserved);
+void __stdcall GetStats(size_t * pnSize, int * phHandle, ULONG_PTR * pnHitCount, uint32_t * pnUsedPercent);
+void __stdcall Lock();
+void __stdcall Unlock();
+void __stdcall GfxInitLRUCache(struct D2PoolManagerStrc * pMemory, uint32_t pPoolManager);
+char * __stdcall ImageReturnImageExtension(int32_t bUseDcc);
 void __stdcall SetCompressedDataGlobalAndSaveItToRegistry(BOOL bUseCompressedData);
-uint32_t __stdcall SPRITECACHE_GetMemUsage();
-uint32_t __stdcall SPRITECACHE_GetCacheSize();
-int __stdcall CELDATACACHE_GetMemUsage();
-uint32_t __stdcall CELDATACACHE_GetMemLimit();
+uint32_t __stdcall GetMemUsage();
+uint32_t __stdcall GetCacheSize();
+int __stdcall CelDataCacheGetMemUsage();
+uint32_t __stdcall CelDataCacheGetMemLimit();
 // Counts the LRU cache blocks whose async load has not completed (IsComplete == 0); halts on a block with no pAsyncData.
 // It frees nothing, it only counts (returns nPendingCount).
-uint32_t __stdcall SPRITECACHE_CountPendingLoads();
+uint32_t __stdcall CountPendingLoads();
 // TRUE when an LRU cache block keyed (eUnitType, nMode, nClassId) is still loading (IsComplete == 0).
 // It compares the block key at +0/+4/+8 and polls.
-BOOL __stdcall SPRITECACHE_IsLoadPending(eD2UnitType eUnitType, int32_t nMode, int32_t nClassId);
+BOOL __stdcall IsLoadPending(eD2UnitType eUnitType, int32_t nMode, int32_t nClassId);
 // Frees the async request of every LRU cache block whose load is still pending and clears tDecode.pAsyncData.
 // Completed blocks are left untouched.
-void __stdcall SPRITECACHE_CancelPendingLoads();
+void __stdcall CancelPendingLoads();
 // Initialises the sprite/CEL data cache. All four parameters are stack scalars, none a pointer: dwCacheBytes (0x800000) and dwUnitCacheBytes (0x7d000) are byte counts, the latter forwarded as a size to 00609020. dwAvailMemOverride, when 0, makes the function query system memory and apply SUB EAX,0xb00000 / CMP EAX,0x4000000. Typed as pointers, the 0x800000 byte count was emitted as a pointer into whatever object happened to contain that address.
-void __stdcall GFX_InitCelDataCache(struct D2PoolManagerStrc * nFlags, uint32_t dwCacheBytes, uint32_t dwUnitCacheBytes, uint32_t dwAvailMemOverride);
-void __stdcall SPRITECACHE_Shutdown(int32_t bReleaseMemory);
-int __stdcall SPRITECACHE_GetOrLoadSprite(struct D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int32_t bLoadAsCel);
+void __stdcall GfxInitCelDataCache(struct D2PoolManagerStrc * nFlags, uint32_t dwCacheBytes, uint32_t dwUnitCacheBytes, uint32_t dwAvailMemOverride);
+void __stdcall Shutdown(int32_t bReleaseMemory);
+int __stdcall GetOrLoadSprite(struct D2GfxDataStrc * pGfxData, int32_t bCheckOnly, int32_t bLoadAsCel);
 // Server sprite precache sync. GuardStack tail confirms BOOL return: GuardStack(1) on two early-out success paths, GuardStack(nLoadResult) on the cache-and-load path, GuardStack(0) on failure.
-BOOL __stdcall SPRITECACHE_PrecacheSpriteSync(struct D2GfxDataStrc * pGfxData);
+BOOL __stdcall PrecacheSpriteSync(struct D2GfxDataStrc * pGfxData);
 }}} // namespace D2CMP::SRC::SpriteCache
 namespace D2CMP { namespace SRC { namespace TileProjects {
 // @sourcefile .\SRC\TileProjects.cpp

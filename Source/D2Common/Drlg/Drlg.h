@@ -346,7 +346,7 @@ struct D2DrlgActWarpsInfoStrc * __fastcall DRLGACT_AllocWarpsInfo(struct D2DrlgS
 struct D2DrlgActWarpsInfoStrc * __fastcall DRLGACT_SetWarpConnection(struct D2DrlgActWarpsInfoStrc * pDrlgActWarpsInfo, eD2LevelId eLevel, int32_t nWarpId, int32_t nWarpInfoIndex);
 eAct __stdcall TXT_LvlTypes_GetActFromLvlTypeId(int32_t nLvlTypeId);
 BOOL __fastcall DRLGACTMISC_CheckFlag0x1(struct D2DrlgStrc * pDrlg);
-// Initializes the per-act tile cache entry (D2DrlgTileDataStrc) for a given D2DrlgStrc by looking up the first matching tile from all tile projects using TILEPROJECT_LookupTilesInAllProjects, then populating pDrlgActSub18 via DRLGROOMTILE_FillTileData. Act 0 uses tile type 0/subtype 0, Act 1 uses subtype 1, Act 2 uses type 0x1d/subtype 0xC. Halts on null inputs or no tile found.
+// Initializes the per-act tile cache entry (D2DrlgTileDataStrc) for a given D2DrlgStrc by looking up the first matching tile from all tile projects using TileProjectFindTilesInAllProjects, then populating pDrlgActSub18 via DRLGROOMTILE_FillTileData. Act 0 uses tile type 0/subtype 0, Act 1 uses subtype 1, Act 2 uses type 0x1d/subtype 0xC. Halts on null inputs or no tile found.
 void __fastcall InitCache(struct D2DrlgStrc * pDrlg, struct D2DrlgTileDataStrc * pDrlgActSub18);
 // Allocates and initializes a D2DrlgLevelStrc (0x230 bytes).
 // Sets eDrlgType from LevelDefs.txt DrlgType, then dispatches:

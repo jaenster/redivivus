@@ -91,19 +91,19 @@ void __fastcall CLIENT_AdjustMemoryBudget(D2PoolManagerStrc * pMemory, int32_t b
     nRemainingBytes = dwAvailMemOverride - dwCelCacheSize;
     if (bInitSpriteCache) {
       nRemainingBytes -= 0x600000;
-      D2CMP::SRC::SpriteCache::GFX_InitLRUCache(pMemory, 0x600000);
+      D2CMP::SRC::SpriteCache::GfxInitLRUCache(pMemory, 0x600000);
     }
 
     nRemainingBytes -= 0x200000;
     dwCelCacheSize = min(max(nRemainingBytes / 3, 0x1800000), 0x4000000); // steer-ok: windef.h min/max macros
-    D2CMP::SRC::SpriteCache::GFX_InitCelDataCache(pMemory, dwCelCacheSize, 0x7d000, dwAvailMemOverride);
+    D2CMP::SRC::SpriteCache::GfxInitCelDataCache(pMemory, dwCelCacheSize, 0x7d000, dwAvailMemOverride);
     Engine::Gfx::GFX_InitCofSystem(0x200000);
 }
 
 // 1.14d mac: 0005d2d3
 void __fastcall GFX_ShutdownSpriteCacheAndCofSystem(int32_t nMemoryPoolHandle) {
-    D2CMP::SRC::SpriteCache::SPRITECACHE_Init(nMemoryPoolHandle);
-    D2CMP::SRC::SpriteCache::SPRITECACHE_Shutdown(nMemoryPoolHandle);
+    D2CMP::SRC::SpriteCache::Init(nMemoryPoolHandle);
+    D2CMP::SRC::SpriteCache::Shutdown(nMemoryPoolHandle);
     Engine::Gfx::GFX_ShutdownCofSystem();
 }
 

@@ -30,7 +30,7 @@ namespace D2CMP { namespace SRC { namespace LRUCache {
 
 // @sourcefile .\SRC\LRUCache.cpp
 // 1.14d mac: 00131b2c
-void __fastcall LRUCACHE_Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, uint32_t nMaxCount) {
+void __fastcall Init(D2LRUCacheStrc * pCache, D2PoolManagerStrc * pMemory, uint32_t dwBufSize, pfnLruFreeEntry pfnFreeEntry, uint32_t nMaxCount) {
     pCache->pAllocator = pMemory;
     pCache->dwBufSize = dwBufSize;
     pCache->nBytesUsed = 0;
@@ -86,7 +86,7 @@ static void LRUCACHE_AppendToFreeTail(D2LRUCacheStrc * pCache, D2LRUCacheNodeStr
     pCache->pFreeTail = pNode;
 }
 
-static D2_INLINE D2LRUCacheNodeStrc * LRUCACHE_PopOldest(D2LRUCacheStrc * pCache) {
+static D2_INLINE D2LRUCacheNodeStrc * PopOldest(D2LRUCacheStrc * pCache) {
     D2LRUCacheNodeStrc* pOldestEntry = pCache->pLRUHead;
     if (!pOldestEntry) {
       return nullptr;
@@ -125,7 +125,7 @@ static D2LRUCacheNodeStrc * LRUCACHE_PopFreeHead(D2LRUCacheStrc * pCache) {
     return pNode;
 }
 
-static void LRUCACHE_Unlink(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+static void sUnlink(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
     void* pPrev;
     if (!pCache->pLRUHead) {
       return;
@@ -135,7 +135,7 @@ static void LRUCACHE_Unlink(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode)
       exit(-1);
     }
     if (pNode == pCache->pLRUHead) {
-      LRUCACHE_PopOldest(pCache);
+      PopOldest(pCache);
       return;
     }
     if (pNode == pCache->pLRUTail) {
@@ -152,7 +152,7 @@ static void LRUCACHE_Unlink(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode)
     pNode->pPrev = 0;
 }
 
-void __fastcall LRUCACHE_ForEach(D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pfnCallback, uint32_t dwCallbackData) {
+void __fastcall ForEach(D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pfnCallback, uint32_t dwCallbackData) {
     if (!pCache) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19c);
       exit(-1);
@@ -170,7 +170,7 @@ void __fastcall LRUCACHE_ForEach(D2LRUCacheStrc * pCache, fpLRUCacheForEachFn pf
 }
 
 // 1.14d mac: 00131e2d
-static D2LRUCacheNodeStrc * LRUCACHE_AllocEntry(D2LRUCacheStrc * pCache, int32_t nEntrySize) {
+static D2LRUCacheNodeStrc * sAllocEntry(D2LRUCacheStrc * pCache, int32_t nEntrySize) {
     if (pCache->nCount == pCache->nMaxCount) {
       return nullptr;
     }
@@ -214,14 +214,14 @@ static D2LRUCacheNodeStrc * LRUCACHE_AllocEntry(D2LRUCacheStrc * pCache, int32_t
 
 // @sourcefile .\SRC\LRUCache.cpp
 // 1.14d mac: 00131c88
-void __fastcall LRUCACHE_FreeEntry(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+void __fastcall FreeEntry(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
     if (!pCache->nCount) {
       return;
     }
     if (!pNode) {
-      pNode = LRUCACHE_PopOldest(pCache);
+      pNode = PopOldest(pCache);
     } else {
-      LRUCACHE_Unlink(pCache, pNode);
+      sUnlink(pCache, pNode);
     }
     if (pNode) {
       pCache->nBytesUsed -= pNode->nBufSize;
@@ -248,7 +248,7 @@ void __fastcall LRUCACHE_FreeEntry(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc *
 }
 
 // 1.14d mac: 00131f8d
-void __fastcall LRUCACHE_MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
+void __fastcall MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc * pNode) {
     if (!pCache->nCount) {
       return;
     }
@@ -259,7 +259,7 @@ void __fastcall LRUCACHE_MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc
       exit(-1);
     }
 
-    LRUCACHE_Unlink(pCache, pNode);
+    sUnlink(pCache, pNode);
     if (!pCache->pLRUTail) {
       pCache->pLRUHead = pNode;
     } else {
@@ -272,10 +272,10 @@ void __fastcall LRUCACHE_MoveToFront(D2LRUCacheStrc * pCache, D2LRUCacheNodeStrc
 
 // @sourcefile .\SRC\LRUCache.cpp
 // 1.14d mac: 00131c22
-void __fastcall LRUCACHE_FreeAll(D2LRUCacheStrc * pCache) {
+void __fastcall FreeAll(D2LRUCacheStrc * pCache) {
     int nRemaining = pCache->nCount;
     while (nRemaining) {
-      LRUCACHE_FreeEntry(pCache, nullptr);
+      FreeEntry(pCache, nullptr);
       nRemaining = pCache->nCount;
     }
 
@@ -289,7 +289,7 @@ void __fastcall LRUCACHE_FreeAll(D2LRUCacheStrc * pCache) {
 
 // @sourcefile .\SRC\LRUCache.cpp
 // 1.14d mac: 00131d65
-D2LRUCacheNodeStrc * __fastcall LRUCACHE_GetOrAlloc(D2LRUCacheStrc * pCache, uint32_t nEntrySize, void * pUserData) {
+D2LRUCacheNodeStrc * __fastcall GetOrAlloc(D2LRUCacheStrc * pCache, uint32_t nEntrySize, void * pUserData) {
     void* nAddress;
     if (!(nEntrySize < pCache->dwBufSize)) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x76);
@@ -300,10 +300,10 @@ D2LRUCacheNodeStrc * __fastcall LRUCACHE_GetOrAlloc(D2LRUCacheStrc * pCache, uin
       D2LRUCacheNodeStrc* ppAllocEntry;
       pCache->nMissCount++;
       pCache->nHitCount++;
-      ppAllocEntry = LRUCACHE_AllocEntry(pCache, nEntrySize);
+      ppAllocEntry = sAllocEntry(pCache, nEntrySize);
       while (!ppAllocEntry) {
-        LRUCACHE_FreeEntry(pCache, nullptr);
-        ppAllocEntry = LRUCACHE_AllocEntry(pCache, nEntrySize);
+        FreeEntry(pCache, nullptr);
+        ppAllocEntry = sAllocEntry(pCache, nEntrySize);
       }
 
       nAddress = D2_ALLOC_POOL_AT((D2PoolManagerStrc*)pCache->pAllocator, nEntrySize, ".\\SRC\\LRUCache.cpp", 0x84);

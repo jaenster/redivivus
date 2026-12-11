@@ -45,11 +45,11 @@
       "namespace": "D2Common::Drlg",
       "calledFunctions": [
         "DRLG_FindHTile",
-        "TILEPROJECT_LookupTilesInAllProjects",
+        "TileProjectFindTilesInAllProjects",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "TILEPROJECT_GetAnimatedTileDataPtr"
+        "TileProjectGetAnimatedTileDataPtr"
       ],
       "usedTypes": [
         "D2RoomExStrc",
@@ -140,7 +140,7 @@
       "calledFunctions": [
         "DRLGROOMTILE_SetWallTileFlags",
         "CreatesPresets",
-        "TILEPROJECT_GetTileCount"
+        "TileProjectGetTileCount"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -251,7 +251,7 @@
         "CoordsMiniMapToScreen",
         "DRLGROOMTILE_SetWallTileFlags",
         "DRLG_FindHTile",
-        "TILEPROJECT_GetTileCount"
+        "TileProjectGetTileCount"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -306,7 +306,7 @@
       "calledFunctions": [
         "DRLGROOMTILE_FillTileData",
         "CoordsMiniMapToScreen",
-        "TILEPROJECT_GetTileCount"
+        "TileProjectGetTileCount"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -405,7 +405,7 @@
       "calledFunctions": [
         "DRLGROOMTILE_CreateShadowTileData",
         "CoordsMiniMapToScreen",
-        "TILEPROJECT_GetTileCount"
+        "TileProjectGetTileCount"
       ],
       "usedTypes": [
         "D2DrlgTileDataStrc",
@@ -1498,7 +1498,7 @@
       "calledFunctions": [
         "DRLGROOMEX_InitTileData",
         "TXT_LvlTypes_GetLine",
-        "TILEPROJECT_AllocSlot",
+        "TileProjectAllocSlot",
         "memset",
         "__security_check_cookie"
       ],

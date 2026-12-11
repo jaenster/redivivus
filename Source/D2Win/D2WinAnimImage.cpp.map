@@ -139,7 +139,7 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "D2WINANIMIMAGE_HitTest",
-        "IMAGE_GetFramesCount",
+        "ImageGetFramesCount",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -175,7 +175,7 @@
         "exit",
         "memset",
         "D2WINANIMIMAGE_UpdateFrame",
-        "IMAGE_GetFramesCount",
+        "ImageGetFramesCount",
         "CELCMP_GetDC6BlockFromGfxData",
         "GetDC6OffsetY",
         "GetDC6OffsetX",

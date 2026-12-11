@@ -4765,7 +4765,7 @@
         "ITEMS_IsA",
         "GetClassId",
         "TXT_Items_GetLine",
-        "PALETTE_GetItemPalette",
+        "PaletteGetItemPalette",
         "TXT_magicaffixes_GetLine",
         "ITEM_GetItemData_nFileIndex",
         "GetSetItemsLine",

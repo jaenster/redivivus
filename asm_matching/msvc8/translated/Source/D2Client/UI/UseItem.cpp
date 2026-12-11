@@ -404,7 +404,7 @@ void __stdcall DRAW_UI_CASH() {
         return;
       }
 
-      nSpriteHandleResult = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
+      nSpriteHandleResult = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
       if (!(nSpriteHandleResult && sGfxData.pDC6Block)) {
         return;
       }

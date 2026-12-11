@@ -179,7 +179,7 @@ BOOL __fastcall GLBLOCKS_LoadFloorTileTexture(D2TileLibraryEntryStrc * pTileLibr
     FxU32 startAddress;
     int nNodeIndex;
     BOOL bResult = 0;
-    BOOL bAllocOk = D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTileLibraryEntry, 1, 0);
+    BOOL bAllocOk = D2CMP::SRC::SpriteCache::AllocEntry(pTileLibraryEntry, 1, 0);
     if (bAllocOk) {
       short int nCacheSlot;
       nCacheSlot = pTileLibraryEntry->nTextureCacheIndex;

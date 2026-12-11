@@ -55,7 +55,7 @@
       "calledFunctions": [
         "DRLGACTMISC_LoadTileProjects",
         "memset",
-        "TILEPROJECT_AllocSlot",
+        "TileProjectAllocSlot",
         "__security_check_cookie"
       ],
       "usedTypes": [
@@ -806,7 +806,7 @@
       "calledFunctions": [
         "InitCache",
         "memset",
-        "TILEPROJECT_LookupTilesInAllProjects",
+        "TileProjectFindTilesInAllProjects",
         "DRLGROOMTILE_FillTileData",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

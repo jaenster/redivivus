@@ -11328,108 +11328,108 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 005fda80	005fdc98	D2Game::Monster::AI::AI_Monster_CastItemEffectSkill	Source/D2Game/Monster/Ai/AiTailB	sourcemap	193	193	0	1.000	MATCH	2 refs unverified	518	0
 005fdca0	005fdd5d	D2Game::Monster::AI::SKILL_CastOnTargetUnit	Source/D2Game/Monster/Ai/AiTailB	sourcemap	82	82	0	1.000	MATCH		189	0
 005fdd60	005fde05	D2Game::Monster::AI::MONSTERAI_CastItemEffectSkill	Source/D2Game/Monster/Ai/AiTailB	sourcemap	80	80	0	1.000	MATCH		165	0
-005fde10	005fde50	D2CMP::SRC::SpriteCache::SPRITECACHE_Init	Source/D2CMP/Src/SpriteCache	sourcemap	17	17	0	1.000	MATCH	4 refs unverified	64	0
-005fde50	005fde9f	D2CMP::SPRITECACHE_LRU_FreeEntryCallback	Source/D2CMP/D2CMPRoot	sourcemap	23	23	0	0.957	MATCH	3 refs unverified	79	0
-005fdea0	005fdf46	D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry	Source/D2CMP/Src/SpriteCache	sourcemap	63	63	0	1.000	MATCH	2 refs unverified	166	0
-005fdf50	005fdf71	D2CMP::SRC::SpriteCache::SPRITECACHE_FreeEntry	Source/D2CMP/Src/SpriteCache	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	33	0
-005fdf80	005fdff9	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadFromFile	Source/D2CMP/Src/SpriteCache	sourcemap	39	39	0	1.000	MATCH	1 refs unverified	121	0
-005fe000	005fe007	D2CMP::SRC::SpriteCache::SPRITECACHE_SetFreeEntryCallback	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-005fe010	005fe05f	D2CMP::SRC::SpriteCache::SPRITECACHE_GetStats	Source/D2CMP/Src/SpriteCache	sourcemap	26	26	0	1.000	MATCH	5 refs unverified	79	0
-005fe060	005fe06d	D2CMP::SRC::SpriteCache::SPRITECACHE_Lock	Source/D2CMP/Src/SpriteCache	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	13	0
-005fe070	005fe07a	D2CMP::SRC::SpriteCache::SPRITECACHE_Unlock	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
-005fe080	005fe0dd	D2CMP::SRC::SpriteCache::SPRITECACHE_TouchEntry	Source/D2CMP/Src/SpriteCache	sourcemap	34	34	0	1.000	MATCH	1 refs unverified	85	0
+005fde10	005fde50	D2CMP::SRC::SpriteCache::Init	Source/D2CMP/Src/SpriteCache	sourcemap	17	17	0	1.000	MATCH	4 refs unverified	64	0
+005fde50	005fde9f	D2CMP::SpriteCacheLRUFreeEntryCallback	Source/D2CMP/D2CMPRoot	sourcemap	23	23	0	0.957	MATCH	3 refs unverified	79	0
+005fdea0	005fdf46	D2CMP::SRC::SpriteCache::AllocEntry	Source/D2CMP/Src/SpriteCache	sourcemap	63	63	0	1.000	MATCH	2 refs unverified	166	0
+005fdf50	005fdf71	D2CMP::SRC::SpriteCache::FreeEntry	Source/D2CMP/Src/SpriteCache	sourcemap	13	13	0	1.000	MATCH	1 refs unverified	33	0
+005fdf80	005fdff9	D2CMP::SRC::SpriteCache::LoadFromFile	Source/D2CMP/Src/SpriteCache	sourcemap	39	39	0	1.000	MATCH	1 refs unverified	121	0
+005fe000	005fe007	D2CMP::SRC::SpriteCache::SetFreeEntryCallback	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+005fe010	005fe05f	D2CMP::SRC::SpriteCache::GetStats	Source/D2CMP/Src/SpriteCache	sourcemap	26	26	0	1.000	MATCH	5 refs unverified	79	0
+005fe060	005fe06d	D2CMP::SRC::SpriteCache::Lock	Source/D2CMP/Src/SpriteCache	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	13	0
+005fe070	005fe07a	D2CMP::SRC::SpriteCache::Unlock	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
+005fe080	005fe0dd	D2CMP::SRC::SpriteCache::TouchEntry	Source/D2CMP/Src/SpriteCache	sourcemap	34	34	0	1.000	MATCH	1 refs unverified	85	0
 005fe0e0	005fe0e1	D2Common::Chat::Ignorelist::IGNORELIST_Initialize_Unref_005fe0e0	Source/D2Common/Chat/Ignorelist	sourcemap	1	1	0	1.000	MATCH		1	0
 005fe0f0	005fe0f1	D2Common::Chat::Ignorelist::IGNORELIST_Initialize_Unref_005fe0f0	Source/D2Common/Chat/Ignorelist	sourcemap	1	1	0	1.000	MATCH		1	0
 005fe100	005fe103	D2Common::Units::Return_Unref_005fe100	Source/D2Common/Units/Units	sourcemap	1	1	0	1.000	MATCH		3	0
 005fe110	005fe111	D2Common::Chat::Ignorelist::IGNORELIST_Initialize_Unref_005fe110	Source/D2Common/Chat/Ignorelist	sourcemap	1	1	0	1.000	MATCH		1	0
-005fe120	005fe165	D2CMP::SRC::SpriteCache::GFX_InitLRUCache	Source/D2CMP/Src/SpriteCache	sourcemap	20	20	0	0.950	MATCH	5 refs unverified	69	0
-005fe170	005fe1c3	D2CMP::SRC::SpriteCache::SPRITECACHE_ReleaseHashEntry	Source/D2CMP/Src/SpriteCache	sourcemap	29	29	0	0.966	MATCH	4 refs unverified	83	0
-005fe1d0	005fe1ec	D2CMP::SPRITECACHE_LRU_RemoveCacheEntryCallback	Source/D2CMP/D2CMPRoot	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	28	0
-005fe1f0	005fe210	D2CMP::SRC::SpriteCache::IMAGE_ReturnImageExtension	Source/D2CMP/Src/SpriteCache	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	32	0
-005fe210	005fe272	D2CMP::SRC::SpriteCache::SPRITECACHE_BuildPath	Source/D2CMP/Src/SpriteCache	sourcemap	40	40	0	1.000	MATCH	3 refs unverified	98	0
+005fe120	005fe165	D2CMP::SRC::SpriteCache::GfxInitLRUCache	Source/D2CMP/Src/SpriteCache	sourcemap	20	20	0	0.950	MATCH	5 refs unverified	69	0
+005fe170	005fe1c3	D2CMP::SRC::SpriteCache::ReleaseHashEntry	Source/D2CMP/Src/SpriteCache	sourcemap	29	29	0	0.966	MATCH	4 refs unverified	83	0
+005fe1d0	005fe1ec	D2CMP::SpriteCacheLRURemoveCacheEntryCallback	Source/D2CMP/D2CMPRoot	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	28	0
+005fe1f0	005fe210	D2CMP::SRC::SpriteCache::ImageReturnImageExtension	Source/D2CMP/Src/SpriteCache	sourcemap	10	10	0	1.000	MATCH	3 refs unverified	32	0
+005fe210	005fe272	D2CMP::SRC::SpriteCache::BuildPath	Source/D2CMP/Src/SpriteCache	sourcemap	40	40	0	1.000	MATCH	3 refs unverified	98	0
 005fe280	005fe2ad	D2CMP::SRC::SpriteCache::SetCompressedDataGlobalAndSaveItToRegistry	Source/D2CMP/Src/SpriteCache	sourcemap	12	12	0	1.000	MATCH	2 refs unverified	45	0
-005fe2b0	005fe602	D2CMP::SRC::SpriteCache::SPRITECACHE_FindOrLoad	Source/D2CMP/Src/SpriteCache	sourcemap	169	169	0	1.000	MATCH	3 refs unverified	501	0
-005fe610	005fe98e	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDC6	Source/D2CMP/Src/SpriteCache	sourcemap	191	191	0	0.995	MATCH	3 refs unverified	575	0
-005fe990	005feb80	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDCC	Source/D2CMP/Src/SpriteCache	sourcemap	167	167	0	0.994	MATCH	8 refs unverified	488	0
-005feb80	005fec43	D2CMP::SRC::SpriteCache::SPRITECACHE_FindFrameBlock	Source/D2CMP/Src/SpriteCache	sourcemap	86	86	0	1.000	MATCH		195	0
-005fec50	005fec8a	D2CMP::SRC::SpriteCache::SPRITECACHE_GetFrameBlock	Source/D2CMP/Src/SpriteCache	sourcemap	23	23	0	1.000	MATCH		58	0
-005fec90	005fedfe	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadAndCacheDC6	Source/D2CMP/Src/SpriteCache	sourcemap	103	103	0	0.990	MATCH	3 refs unverified	361	0
-005fee00	005fee0a	D2CMP::SRC::SpriteCache::GFXHASH_InitIgnoreList_Thunk	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
-005fee10	005fee31	D2CMP::SRC::SpriteCache::SPRITECACHE_GetMemUsage	Source/D2CMP/Src/SpriteCache	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	33	0
-005fee40	005fee46	D2CMP::SRC::SpriteCache::SPRITECACHE_GetCacheSize	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-005fee50	005fee5a	D2CMP::SRC::SpriteCache::CELDATAHASH_InitIgnoreList_Thunk	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
-005fee60	005fee66	D2CMP::SRC::SpriteCache::CELDATACACHE_GetMemUsage	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-005fee70	005fee76	D2CMP::SRC::SpriteCache::CELDATACACHE_GetMemLimit	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-005fee80	005fee89	D2CMP::SRC::SpriteCache::Unreferenced_005fee80	Source/D2CMP/Src/SpriteCache	sourcemap	4	4	0	1.000	MATCH		9	0
-005fee90	005ff058	D2CMP::SRC::SpriteCache::GFX_AllocSpriteCache	Source/D2CMP/Src/SpriteCache	sourcemap	151	151	0	1.000	MATCH		456	0
-005ff060	005ff0cf	D2CMP::SRC::SpriteCache::SPRITECACHE_EvictOldest	Source/D2CMP/Src/SpriteCache	sourcemap	38	38	0	1.000	MATCH		111	0
+005fe2b0	005fe602	D2CMP::SRC::SpriteCache::sFindOrLoad	Source/D2CMP/Src/SpriteCache	sourcemap	169	169	0	1.000	MATCH	3 refs unverified	501	0
+005fe610	005fe98e	D2CMP::SRC::SpriteCache::sLoadDC6	Source/D2CMP/Src/SpriteCache	sourcemap	191	191	0	0.995	MATCH	3 refs unverified	575	0
+005fe990	005feb80	D2CMP::SRC::SpriteCache::sLoadDCC	Source/D2CMP/Src/SpriteCache	sourcemap	167	167	0	0.994	MATCH	8 refs unverified	488	0
+005feb80	005fec43	D2CMP::SRC::SpriteCache::sFindFrameBlock	Source/D2CMP/Src/SpriteCache	sourcemap	86	86	0	1.000	MATCH		195	0
+005fec50	005fec8a	D2CMP::SRC::SpriteCache::sGetFrameBlock	Source/D2CMP/Src/SpriteCache	sourcemap	23	23	0	1.000	MATCH		58	0
+005fec90	005fedfe	D2CMP::SRC::SpriteCache::sLoadAndCacheDC6	Source/D2CMP/Src/SpriteCache	sourcemap	103	103	0	0.990	MATCH	3 refs unverified	361	0
+005fee00	005fee0a	D2CMP::SRC::SpriteCache::GfxHashInitIgnoreListThunk	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
+005fee10	005fee31	D2CMP::SRC::SpriteCache::GetMemUsage	Source/D2CMP/Src/SpriteCache	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	33	0
+005fee40	005fee46	D2CMP::SRC::SpriteCache::GetCacheSize	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+005fee50	005fee5a	D2CMP::SRC::SpriteCache::CelDataHashInitIgnoreListThunk	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	10	0
+005fee60	005fee66	D2CMP::SRC::SpriteCache::CelDataCacheGetMemUsage	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+005fee70	005fee76	D2CMP::SRC::SpriteCache::CelDataCacheGetMemLimit	Source/D2CMP/Src/SpriteCache	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+005fee80	005fee89	D2CMP::SRC::SpriteCache::Unknown1	Source/D2CMP/Src/SpriteCache	sourcemap	4	4	0	1.000	MATCH		9	0
+005fee90	005ff058	D2CMP::SRC::SpriteCache::GfxAllocSpriteCache	Source/D2CMP/Src/SpriteCache	sourcemap	151	151	0	1.000	MATCH		456	0
+005ff060	005ff0cf	D2CMP::SRC::SpriteCache::sEvictOldest	Source/D2CMP/Src/SpriteCache	sourcemap	38	38	0	1.000	MATCH		111	0
 005ff0d0	005ff0eb	D2CMP::SRC::SpriteCache::SPRITECACHE_AppendToFreeTail	Source/D2CMP/Src/SpriteCache	sourcemap	11	11	0	1.000	MATCH		27	0
-005ff0f0	005ff162	D2CMP::SRC::SpriteCache::SPRITECACHE_AddToLRU	Source/D2CMP/Src/SpriteCache	sourcemap	53	53	0	1.000	MATCH		114	0
+005ff0f0	005ff162	D2CMP::SRC::SpriteCache::AddToLRU	Source/D2CMP/Src/SpriteCache	sourcemap	53	53	0	1.000	MATCH		114	0
 005ff170	005ff1a4	D2CMP::SRC::SpriteCache::SPRITECACHE_PopFreeHead	Source/D2CMP/Src/SpriteCache	sourcemap	24	24	0	1.000	MATCH		52	0
-005ff1b0	005ff299	D2CMP::SRC::SpriteCache::SPRITECACHE_RemoveFromLRU	Source/D2CMP/Src/SpriteCache	sourcemap	90	90	0	0.989	MATCH	1 refs unverified	233	0
-005ff2a0	005ff300	D2CMP::SRC::SpriteCache::SPRITECACHE_CountPendingLoads	Source/D2CMP/Src/SpriteCache	sourcemap	36	36	0	0.972	MATCH	2 refs unverified	96	0
-005ff300	005ff383	D2CMP::SRC::SpriteCache::SPRITECACHE_IsLoadPending	Source/D2CMP/Src/SpriteCache	sourcemap	52	52	0	0.981	MATCH	2 refs unverified	131	0
+005ff1b0	005ff299	D2CMP::SRC::SpriteCache::sRemoveFromLRU	Source/D2CMP/Src/SpriteCache	sourcemap	90	90	0	0.989	MATCH	1 refs unverified	233	0
+005ff2a0	005ff300	D2CMP::SRC::SpriteCache::CountPendingLoads	Source/D2CMP/Src/SpriteCache	sourcemap	36	36	0	0.972	MATCH	2 refs unverified	96	0
+005ff300	005ff383	D2CMP::SRC::SpriteCache::IsLoadPending	Source/D2CMP/Src/SpriteCache	sourcemap	52	52	0	0.981	MATCH	2 refs unverified	131	0
 005ff390	005ff391	D2Common::Chat::Ignorelist::IGNORELIST_Initialize_Unref_005ff390	Source/D2Common/Chat/Ignorelist	sourcemap	1	1	0	1.000	MATCH		1	0
-005ff3a0	005ff3e7	D2CMP::SRC::SpriteCache::SPRITECACHE_CancelPendingLoads	Source/D2CMP/Src/SpriteCache	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	71	0
-005ff3f0	005ff494	D2CMP::SRC::SpriteCache::SPRITECACHE_Query	Source/D2CMP/Src/SpriteCache	sourcemap	61	61	0	0.984	MATCH	1 refs unverified	164	0
-005ff4a0	005ff5ae	D2CMP::SRC::SpriteCache::SPRITECACHE_EvictEntry	Source/D2CMP/Src/SpriteCache	sourcemap	109	109	0	1.000	MATCH		270	0
-005ff5b0	005ff627	D2CMP::SRC::SpriteCache::SPRITECACHE_AllocateMemory	Source/D2CMP/Src/SpriteCache	sourcemap	42	42	0	0.976	MATCH	1 refs unverified	119	0
-005ff630	005ff6da	D2CMP::SRC::SpriteCache::SPRITECACHE_FreeMemory	Source/D2CMP/Src/SpriteCache	sourcemap	62	62	0	0.984	MATCH	1 refs unverified	170	0
-005ff6e0	005ff757	D2CMP::SRC::SpriteCache::SPRITECACHE_DecodeFrameByIndex	Source/D2CMP/Src/SpriteCache	sourcemap	45	45	0	1.000	MATCH	2 refs unverified	119	0
-005ff760	005ffa20	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadCelFileAndCache	Source/D2CMP/Src/SpriteCache	sourcemap	197	197	0	0.995	MATCH	4 refs unverified	704	0
-005ffa20	005ffbda	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadFromArchive	Source/D2CMP/Src/SpriteCache	sourcemap	151	151	0	0.993	MATCH	2 refs unverified	442	0
-005ffbe0	005ffc39	D2CMP::SRC::SpriteCache::SPRITECACHE_ReleaseMemory	Source/D2CMP/Src/SpriteCache	sourcemap	28	28	0	1.000	MATCH		89	0
-005ffc40	005ffd35	D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry2	Source/D2CMP/Src/SpriteCache	sourcemap	93	93	0	0.989	MATCH	1 refs unverified	245	0
-005ffd40	005ffe2e	D2CMP::SRC::SpriteCache::GFX_InitCelDataCache	Source/D2CMP/Src/SpriteCache	sourcemap	67	67	0	0.970	MATCH	14 refs unverified	238	0
-005ffe30	005ffe88	D2CMP::SRC::SpriteCache::SPRITECACHE_Shutdown	Source/D2CMP/Src/SpriteCache	sourcemap	28	28	0	1.000	MATCH	5 refs unverified	88	0
-005ffe90	005fff9c	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadDCCAndCache	Source/D2CMP/Src/SpriteCache	sourcemap	99	99	0	0.990	MATCH	4 refs unverified	268	0
-005fffa0	006000ab	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadCelAndCache	Source/D2CMP/Src/SpriteCache	sourcemap	96	96	0	0.990	MATCH	5 refs unverified	267	0
-006000b0	006001e9	D2CMP::SRC::SpriteCache::SPRITECACHE_LoadSpriteWithConversion	Source/D2CMP/Src/SpriteCache	sourcemap	114	114	0	0.991	MATCH	3 refs unverified	313	0
-006001f0	006004d8	D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite	Source/D2CMP/Src/SpriteCache	sourcemap	226	226	0	1.000	MATCH	6 refs unverified	744	0
-006004e0	006006a4	D2CMP::SRC::SpriteCache::SPRITECACHE_PrecacheSpriteSync	Source/D2CMP/Src/SpriteCache	sourcemap	148	148	0	0.993	MATCH	4 refs unverified	452	0
+005ff3a0	005ff3e7	D2CMP::SRC::SpriteCache::CancelPendingLoads	Source/D2CMP/Src/SpriteCache	sourcemap	27	27	0	1.000	MATCH	1 refs unverified	71	0
+005ff3f0	005ff494	D2CMP::SRC::SpriteCache::sQuery	Source/D2CMP/Src/SpriteCache	sourcemap	61	61	0	0.984	MATCH	1 refs unverified	164	0
+005ff4a0	005ff5ae	D2CMP::SRC::SpriteCache::EvictEntry	Source/D2CMP/Src/SpriteCache	sourcemap	109	109	0	1.000	MATCH		270	0
+005ff5b0	005ff627	D2CMP::SRC::SpriteCache::SpriteCacheAllocMemory	Source/D2CMP/Src/SpriteCache	sourcemap	42	42	0	0.976	MATCH	1 refs unverified	119	0
+005ff630	005ff6da	D2CMP::SRC::SpriteCache::SpriteCacheFreeMemory	Source/D2CMP/Src/SpriteCache	sourcemap	62	62	0	0.984	MATCH	1 refs unverified	170	0
+005ff6e0	005ff757	D2CMP::SRC::SpriteCache::DecodeFrameByIndex	Source/D2CMP/Src/SpriteCache	sourcemap	45	45	0	1.000	MATCH	2 refs unverified	119	0
+005ff760	005ffa20	D2CMP::SRC::SpriteCache::sLoadCelFileAndCache	Source/D2CMP/Src/SpriteCache	sourcemap	197	197	0	0.995	MATCH	4 refs unverified	704	0
+005ffa20	005ffbda	D2CMP::SRC::SpriteCache::sLoadFromArchive	Source/D2CMP/Src/SpriteCache	sourcemap	151	151	0	0.993	MATCH	2 refs unverified	442	0
+005ffbe0	005ffc39	D2CMP::SRC::SpriteCache::SpriteCacheFreeMemory2	Source/D2CMP/Src/SpriteCache	sourcemap	28	28	0	1.000	MATCH		89	0
+005ffc40	005ffd35	D2CMP::SRC::SpriteCache::AllocEntry2	Source/D2CMP/Src/SpriteCache	sourcemap	93	93	0	0.989	MATCH	1 refs unverified	245	0
+005ffd40	005ffe2e	D2CMP::SRC::SpriteCache::GfxInitCelDataCache	Source/D2CMP/Src/SpriteCache	sourcemap	67	67	0	0.970	MATCH	14 refs unverified	238	0
+005ffe30	005ffe88	D2CMP::SRC::SpriteCache::Shutdown	Source/D2CMP/Src/SpriteCache	sourcemap	28	28	0	1.000	MATCH	5 refs unverified	88	0
+005ffe90	005fff9c	D2CMP::SRC::SpriteCache::sLoadDCCAndCache	Source/D2CMP/Src/SpriteCache	sourcemap	99	99	0	0.990	MATCH	4 refs unverified	268	0
+005fffa0	006000ab	D2CMP::SRC::SpriteCache::sLoadCelAndCache	Source/D2CMP/Src/SpriteCache	sourcemap	96	96	0	0.990	MATCH	5 refs unverified	267	0
+006000b0	006001e9	D2CMP::SRC::SpriteCache::sLoadSpriteWithConversion	Source/D2CMP/Src/SpriteCache	sourcemap	114	114	0	0.991	MATCH	3 refs unverified	313	0
+006001f0	006004d8	D2CMP::SRC::SpriteCache::GetOrLoadSprite	Source/D2CMP/Src/SpriteCache	sourcemap	226	226	0	1.000	MATCH	6 refs unverified	744	0
+006004e0	006006a4	D2CMP::SRC::SpriteCache::PrecacheSpriteSync	Source/D2CMP/Src/SpriteCache	sourcemap	148	148	0	0.993	MATCH	4 refs unverified	452	0
 006006b0	00600709	D2CMP::SRC::TileProjects::Free	Source/D2CMP/Src/TileProjects	sourcemap	30	30	0	1.000	MATCH	2 refs unverified	89	0
-00600710	0060075b	D2CMP::SRC::TileProjects::TILEPROJECT_FindByFilename	Source/D2CMP/Src/TileProjects	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	75	0
-00600760	00600781	D2CMP::SRC::TileProjects::TILEPROJECT_GetProjectId	Source/D2CMP/Src/TileProjects	sourcemap	14	14	0	1.000	MATCH		33	0
+00600710	0060075b	D2CMP::SRC::TileProjects::sFindByFilename	Source/D2CMP/Src/TileProjects	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	75	0
+00600760	00600781	D2CMP::SRC::TileProjects::GetProjectId	Source/D2CMP/Src/TileProjects	sourcemap	14	14	0	1.000	MATCH		33	0
 00600790	006008c2	D2CMP::SRC::TileProjects::Alloc	Source/D2CMP/Src/TileProjects	sourcemap	108	108	0	0.991	MATCH	3 refs unverified	303	0
-006008d0	00600951	D2CMP::Pallete::TILEPROJECT_ForEachTileEntry	Source/D2CMP/Src/TileProjects	sourcemap	45	45	0	1.000	MATCH	1 refs unverified	129	0
-00600960	006009b9	D2CMP::Pallete::TILEPROJECT_FindLibraryOfTile	Source/D2CMP/Src/TileProjects	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	78	0
-006009c0	00600b7d	D2CMP::Pallete::PALETTE_LoadFromFile	Source/D2CMP/Pallete	sourcemap	113	113	0	0.982	MATCH	5 refs unverified	445	0
-00600b80	00600bf8	D2CMP::Pallete::PALETTE_InitItemPalettes	Source/D2CMP/Pallete	sourcemap	24	24	0	1.000	MATCH		120	0
-00600c00	00600c17	D2CMP::Pallete::PALETTE_SetAct	Source/D2CMP/Pallete	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
-00600c20	00600c58	D2CMP::Pallete::PALETTE_GetItemPalette	Source/D2CMP/Pallete	sourcemap	23	23	0	1.000	MATCH	1 refs unverified	56	0
-00600c60	00600c6a	D2CMP::Pallete::Unreferenced_00600c60	Source/D2CMP/Pallete	sourcemap	4	4	0	1.000	MATCH		10	0
-00600c70	00600c90	D2CMP::Pallete::PALETTE_GetColorShiftIndex	Source/D2CMP/Pallete	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	32	0
-00600c90	00600cb0	D2CMP::SRC::CelCmp::CELCMP_GetDirectionFrameTableIndex	Source/D2CMP/Src/CelCmp	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	32	0
-00600cb0	00600d30	D2CMP::SRC::CelCmp::CELCMP_GetPaletteShiftValue	Source/D2CMP/Src/CelCmp	sourcemap	41	41	0	0.976	MATCH	5 refs unverified	128	0
-00600d30	00600d55	D2CMP::SRC::CelCmp::CELCMP_CanConvertFormat	Source/D2CMP/Src/CelCmp	sourcemap	15	15	0	1.000	MATCH		37	0
-00600d60	00600e11	D2CMP::SRC::CelCmp::CELCMP_GetFrameDecodeHandlerForward	Source/D2CMP/Src/CelCmp	sourcemap	61	61	0	0.984	MATCH	2 refs unverified	177	0
-00600e20	00600ed1	D2CMP::SRC::CelCmp::CELCMP_GetFrameDecodeHandlerReverse	Source/D2CMP/Src/CelCmp	sourcemap	61	61	0	0.984	MATCH	2 refs unverified	177	0
-00600ee0	00600f0c	D2CMP::SRC::CelCmp::CELCMP_ValidateCelFilePointer	Source/D2CMP/Src/CelCmp	sourcemap	14	14	0	0.929	MATCH	1 refs unverified	44	0
-00600f10	00600fa8	D2CMP::SRC::CelCmp::CELCMP_AllocateDecodedCelFile	Source/D2CMP/Src/CelCmp	sourcemap	48	48	0	0.958	MATCH	2 refs unverified	152	0
-00600fb0	00601178	D2CMP::SRC::CelCmp::CELCMP_FixupOffsetsAndSerialize	Source/D2CMP/Src/CelCmp	sourcemap	160	160	0	0.994	MATCH	3 refs unverified	456	0
-00601180	006011ee	D2CMP::SRC::CelCmp::CELCMP_ApplyPaletteToAllFrames	Source/D2CMP/Src/CelCmp	sourcemap	43	43	0	0.977	MATCH	1 refs unverified	110	0
-006011f0	00601335	D2CMP::SRC::CelCmp::CELCMP_SerializeCelFileToMemory	Source/D2CMP/Src/CelCmp	sourcemap	113	113	0	1.000	MATCH	2 refs unverified	325	0
-00601340	00601407	D2CMP::SRC::CelCmp::CELCMP_FixupPointersAndPrepare	Source/D2CMP/Src/CelCmp	sourcemap	73	73	0	0.986	MATCH	1 refs unverified	199	0
-00601410	0060144e	D2CMP::SRC::CelCmp::CELCMP_FreeCelFileMemory	Source/D2CMP/Src/CelCmp	sourcemap	19	19	0	0.947	MATCH	1 refs unverified	62	0
-00601450	006014b9	D2CMP::SRC::CelCmp::CELCMP_InvokeFormatSpecificCleanup	Source/D2CMP/Src/CelCmp	sourcemap	39	39	0	0.974	MATCH	2 refs unverified	105	0
-006014c0	006015c7	D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame	Source/D2CMP/Src/CelCmp	sourcemap	103	103	0	0.990	MATCH	2 refs unverified	263	0
-006015d0	00601645	D2CMP::SRC::CelCmp::CELCMP_CopyCelDataToBuffer	Source/D2CMP/Src/CelCmp	sourcemap	40	40	0	0.975	MATCH	2 refs unverified	117	0
-00601650	00601730	D2CMP::SRC::CelCmp::CELCMP_DrawCelFrameFromGfxData	Source/D2CMP/Src/CelCmp	sourcemap	88	88	0	0.989	MATCH	2 refs unverified	224	0
-00601730	00601805	D2CMP::SRC::CelCmp::CELCMP_DrawCelFrameCentered	Source/D2CMP/Src/CelCmp	sourcemap	89	89	0	0.989	MATCH	1 refs unverified	213	0
-00601810	0060183c	D2CMP::SRC::CelCmp::CELCMP_ValidateGfxDataIndexInRange	Source/D2CMP/Src/CelCmp	sourcemap	19	19	0	1.000	MATCH		44	0
+006008d0	00600951	D2CMP::Pallete::TileProjectForEachTileEntry	Source/D2CMP/Src/TileProjects	sourcemap	45	45	0	1.000	MATCH	1 refs unverified	129	0
+00600960	006009b9	D2CMP::Pallete::TileProjectFindLibraryOfTile	Source/D2CMP/Src/TileProjects	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	78	0
+006009c0	00600b7d	D2CMP::Pallete::PaletteLoadFromFile	Source/D2CMP/Pallete	sourcemap	113	113	0	0.982	MATCH	5 refs unverified	445	0
+00600b80	00600bf8	D2CMP::Pallete::PaletteInitItemPalettes	Source/D2CMP/Pallete	sourcemap	24	24	0	1.000	MATCH		120	0
+00600c00	00600c17	D2CMP::Pallete::PaletteSetAct	Source/D2CMP/Pallete	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	23	0
+00600c20	00600c58	D2CMP::Pallete::PaletteGetItemPalette	Source/D2CMP/Pallete	sourcemap	23	23	0	1.000	MATCH	1 refs unverified	56	0
+00600c60	00600c6a	D2CMP::Pallete::FindLowestSetBitThunk	Source/D2CMP/Pallete	sourcemap	4	4	0	1.000	MATCH		10	0
+00600c70	00600c90	D2CMP::Pallete::PaletteGetColorShiftIndex	Source/D2CMP/Pallete	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	32	0
+00600c90	00600cb0	D2CMP::SRC::CelCmp::GetDirectionFrameTableIndex	Source/D2CMP/Src/CelCmp	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	32	0
+00600cb0	00600d30	D2CMP::SRC::CelCmp::GetPaletteShiftValue	Source/D2CMP/Src/CelCmp	sourcemap	41	41	0	0.976	MATCH	5 refs unverified	128	0
+00600d30	00600d55	D2CMP::SRC::CelCmp::CanConvertFormat	Source/D2CMP/Src/CelCmp	sourcemap	15	15	0	1.000	MATCH		37	0
+00600d60	00600e11	D2CMP::SRC::CelCmp::GetFrameDecodeHandlerForward	Source/D2CMP/Src/CelCmp	sourcemap	61	61	0	0.984	MATCH	2 refs unverified	177	0
+00600e20	00600ed1	D2CMP::SRC::CelCmp::GetFrameDecodeHandlerReverse	Source/D2CMP/Src/CelCmp	sourcemap	61	61	0	0.984	MATCH	2 refs unverified	177	0
+00600ee0	00600f0c	D2CMP::SRC::CelCmp::CheckCelFilePointer	Source/D2CMP/Src/CelCmp	sourcemap	14	14	0	0.929	MATCH	1 refs unverified	44	0
+00600f10	00600fa8	D2CMP::SRC::CelCmp::AllocDecodedCelFile	Source/D2CMP/Src/CelCmp	sourcemap	48	48	0	0.958	MATCH	2 refs unverified	152	0
+00600fb0	00601178	D2CMP::SRC::CelCmp::FixupOffsetsAndSerialize	Source/D2CMP/Src/CelCmp	sourcemap	160	160	0	0.994	MATCH	3 refs unverified	456	0
+00601180	006011ee	D2CMP::SRC::CelCmp::ApplyPaletteToAllFrames	Source/D2CMP/Src/CelCmp	sourcemap	43	43	0	0.977	MATCH	1 refs unverified	110	0
+006011f0	00601335	D2CMP::SRC::CelCmp::SerializeCelFileToMemory	Source/D2CMP/Src/CelCmp	sourcemap	113	113	0	1.000	MATCH	2 refs unverified	325	0
+00601340	00601407	D2CMP::SRC::CelCmp::FixupPointersAndPrepare	Source/D2CMP/Src/CelCmp	sourcemap	73	73	0	0.986	MATCH	1 refs unverified	199	0
+00601410	0060144e	D2CMP::SRC::CelCmp::FreeCelFileMemory	Source/D2CMP/Src/CelCmp	sourcemap	19	19	0	0.947	MATCH	1 refs unverified	62	0
+00601450	006014b9	D2CMP::SRC::CelCmp::InvokeFormatSpecificCleanup	Source/D2CMP/Src/CelCmp	sourcemap	39	39	0	0.974	MATCH	2 refs unverified	105	0
+006014c0	006015c7	D2CMP::SRC::CelCmp::DrawCelFrame	Source/D2CMP/Src/CelCmp	sourcemap	103	103	0	0.990	MATCH	2 refs unverified	263	0
+006015d0	00601645	D2CMP::SRC::CelCmp::CopyCelDataToBuffer	Source/D2CMP/Src/CelCmp	sourcemap	40	40	0	0.975	MATCH	2 refs unverified	117	0
+00601650	00601730	D2CMP::SRC::CelCmp::DrawCelFrameFromGfxData	Source/D2CMP/Src/CelCmp	sourcemap	88	88	0	0.989	MATCH	2 refs unverified	224	0
+00601730	00601805	D2CMP::SRC::CelCmp::DrawCelFrameCentered	Source/D2CMP/Src/CelCmp	sourcemap	89	89	0	0.989	MATCH	1 refs unverified	213	0
+00601810	0060183c	D2CMP::SRC::CelCmp::CheckGfxDataIndexInRange	Source/D2CMP/Src/CelCmp	sourcemap	19	19	0	1.000	MATCH		44	0
 00601840	006018b9	CELCMP_GetDC6BlockFromGfxData	Source/D2CMP/Src/CelCmp	sourcemap	45	45	0	0.978	MATCH	2 refs unverified	121	0
 006018c0	006018f0	GetDC6Width	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
 006018f0	00601920	GetDC6Height	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
 00601920	00601950	D2CMP::SRC::CelCmp::GetDC6OffsetX	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
 00601950	00601980	D2CMP::SRC::CelCmp::GetDC6OffsetY	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-00601980	006019b0	D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockDataPointer	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-006019b0	006019e1	D2CMP::SRC::CelCmp::CELCMP_GetDC6DirectionCount	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	49	0
-006019f0	00601a21	D2CMP::SRC::CelCmp::IMAGE_GetFramesCount	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	49	0
-00601a30	00601a3f	D2CMP::SRC::CelCmp::CELCMP_SetPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00601a40	00601a46	D2CMP::SRC::CelCmp::CELCMP_GetPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00601980	006019b0	D2CMP::SRC::CelCmp::GetDC6BlockDataPointer	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
+006019b0	006019e1	D2CMP::SRC::CelCmp::GetDC6DirectionCount	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	49	0
+006019f0	00601a21	D2CMP::SRC::CelCmp::ImageGetFramesCount	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	49	0
+00601a30	00601a3f	D2CMP::SRC::CelCmp::SetPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00601a40	00601a46	D2CMP::SRC::CelCmp::GetPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00601a50	00601b07	D2CMP::SRC::CelCmp::DeleteCellFile	Source/D2CMP/Src/CelCmp	sourcemap	66	66	0	0.985	MATCH	3 refs unverified	183	0
-00601b10	00601b40	D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockPixelData	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-00601b40	00601b41	D2CMP::SRC::CelCmp::Unreferenced_00601b40	Source/D2CMP/Src/CelCmp	sourcemap	1	1	0	1.000	MATCH		1	0
+00601b10	00601b40	D2CMP::SRC::CelCmp::GetDC6BlockPixelData	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
+00601b40	00601b41	D2CMP::SRC::CelCmp::Unknown1	Source/D2CMP/Src/CelCmp	sourcemap	1	1	0	1.000	MATCH		1	0
 00601b50	00601b51	D2Common::Chat::Ignorelist::IGNORELIST_Initialize_Unref_00601b50	Source/D2Common/Chat/Ignorelist	sourcemap	1	1	0	1.000	MATCH		1	0
 00601b60	00601b70	Fog::Src::LogManager::LogLink::Next	Source/Fog/Src/LogManager	exact	7	7	0	1.000	MATCH		16	0
 00601b70	00601b74	D2Common::Chat::Ignorelist::Unreferenced_00601b70	Source/D2Common/Chat/Ignorelist	sourcemap	2	2	0	1.000	MATCH		4	0
@@ -11458,9 +11458,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00601e00	00601e0d	Storm::Source::SBig::TSBaseArrayUcAltConstructor6	Source/Storm/Source/SBig	sourcemap	6	6	0	1.000	MATCH		13	0
 00601e10	00601e1b	Unreferenced_00601e10	Source/D2CMP/Src/stpl_CELLIST	sourcemap	5	5	0	1.000	MATCH		11	0
 00601e20	00601e59	UCELLIST::TSGrowableArray<>::CalcChunkSize	Source/D2CMP/Src/stpl_CELLIST	sourcemap	21	21	0	1.000	MATCH		57	0
-00601e60	00601e7f	D2CMP::SRC::CelCmp::CELCMP_RoundUpToMultiple	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	1.000	MATCH		31	0
+00601e60	00601e7f	D2CMP::SRC::CelCmp::RoundUpToMultiple	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	1.000	MATCH		31	0
 00601e80	00601e98	TSExplicitList<>::Assign	Source/D2CMP/Src/stpl_CELLIST	sourcemap	11	11	0	1.000	MATCH		24	0
-00601ea0	00601ef3	D2CMP::SRC::CelCmp::CELCMP_FreeCelFileAndData	Source/D2CMP/Src/CelCmp	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	83	0
+00601ea0	00601ef3	D2CMP::SRC::CelCmp::FreeCelFileAndData	Source/D2CMP/Src/CelCmp	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	83	0
 00601f00	00601f10	Storm::Source::SEVT::LinkedListGetCount8	Source/Storm/Source/SEVT	sourcemap	7	7	0	1.000	MATCH		16	0
 00601f10	00601f20	Storm::Source::SEVT::InitLink	Source/Storm/Source/SEVT	sourcemap	4	4	0	1.000	MATCH		16	0
 00601f20	00601f52	Storm::Source::SEVT::LinkedListUnlinkSelf16	Source/Storm/Source/SEVT	sourcemap	20	20	0	1.000	MATCH		50	0
@@ -11519,7 +11519,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00602ae0	00602b1c	Destructor_Unreferenced	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	23	23	0	1.000	MATCH		60	0
 00602b20	00602b69	CELLIST::Destructor	Source/D2CMP/Src/stpl_CELLIST	sourcemap	28	28	0	1.000	MATCH		73	0
 00602b70	00602bd0	TSExplicitList<>::ScalarDeletingDestructor	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	38	38	0	1.000	MATCH		96	0
-00602bd0	00602bf0	D2CMP::SRC::CelCmp::CELLIST::Unreferenced_00602bd0	Source/D2CMP/Src/CelCmp/CELLIST	sourcemap	11	11	0	1.000	MATCH		32	0
+00602bd0	00602bf0	D2CMP::SRC::CelCmp::CELLIST::ConstructWithLinkOffset	Source/D2CMP/Src/CelCmp/CELLIST	sourcemap	11	11	0	1.000	MATCH		32	0
 00602bf0	00602c3e	TSList<>::Clear	Source/D2CMP/Src/CelCmp/stpl_TCELENTRY	sourcemap	32	32	0	0.969	MATCH	1 refs unverified	78	0
 00602c40	00602caa	TSList<>::DeleteNode	Source/D2CMP/Src/CelCmp/stpl_TCELENTRY	sourcemap	44	44	0	0.977	MATCH	1 refs unverified	106	0
 00602cb0	00602d1b	D2CMP::SRC::CelCmp::CELLIST::ScalarDeletingDestructor	Source/D2CMP/Src/CelCmp/CELLIST	sourcemap	42	42	0	1.000	MATCH		107	0
@@ -11555,9 +11555,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006037b0	006037db	TSHashTable<>::`scalar deleting dtor`	Source/D2CMP/Src/stpl_CELLIST	sourcemap	18	18	0	1.000	MATCH		43	0
 006037e0	00603842	TSHashObjectChunk<>::ScalarDeletingDestructor	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	39	39	0	1.000	MATCH		98	0
 00603850	00603859	SetCount_Unreferenced	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	4	4	0	1.000	MATCH		9	0
-00603860	006039bd	D2CMP::SRC::CelCmp::CELCMP_AddCelFrameToCache	Source/D2CMP/Src/CelCmp	sourcemap	116	116	0	0.983	MATCH	7 refs unverified	349	0
-006039c0	00603a64	D2CMP::SRC::CelCmp::CELCMP_FreeCachedCelFrame	Source/D2CMP/Src/CelCmp	sourcemap	55	55	0	1.000	MATCH	8 refs unverified	164	0
-00603a70	00603b58	D2CMP::SRC::CelCmp::CELCMP_CreateCelFileFromCache	Source/D2CMP/Src/CelCmp	sourcemap	79	79	0	1.000	MATCH	6 refs unverified	232	0
+00603860	006039bd	D2CMP::SRC::CelCmp::AddCelFrameToCache	Source/D2CMP/Src/CelCmp	sourcemap	116	116	0	0.983	MATCH	7 refs unverified	349	0
+006039c0	00603a64	D2CMP::SRC::CelCmp::FreeCachedCelFrame	Source/D2CMP/Src/CelCmp	sourcemap	55	55	0	1.000	MATCH	8 refs unverified	164	0
+00603a70	00603b58	D2CMP::SRC::CelCmp::CreateCelFileFromCache	Source/D2CMP/Src/CelCmp	sourcemap	79	79	0	1.000	MATCH	6 refs unverified	232	0
 00603b60	00603bcb	UCELLIST::TSExplicitList<>::Clear	Source/D2CMP/Src/stpl_CELLIST	sourcemap	42	42	0	0.976	MATCH	1 refs unverified	107	0
 00603bd0	00603c7b	TSHashTable<>::TSHashTable<>	Source/D2CMP/Src/stpl_CELLIST	sourcemap	62	62	0	1.000	MATCH	1 refs unverified	171	0
 00603c80	00603e43	TSHashTable<>::GrowListArray	Source/D2CMP/Src/stpl_CELLIST	sourcemap	162	162	0	1.000	MATCH		440	0
@@ -11565,7 +11565,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00603e70	00603ed0	TSHashTableReuse<>::TSHashTableReuse<>	Source/D2CMP/Src/stpl_CELLIST	sourcemap	34	34	0	0.971	MATCH	1 refs unverified	96	0
 00603ed0	00603ed6	TSHashTableReuse<>::Unreferenced_00603ed0	Source/D2CMP/Src/stpl_CELLIST	sourcemap	3	3	0	1.000	MATCH		6	0
 00603ee0	00603f19	TSGrowableArray<>::CalcChunkSize	Source/D2CMP/Src/stpl_CELLIST	sourcemap	21	21	0	1.000	MATCH		57	0
-00603f20	00603f3f	D2CMP::SRC::CelCmp::CELCMP_RoundUpToMultiple_Unreferenced	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	1.000	MATCH		31	0
+00603f20	00603f3f	D2CMP::SRC::CelCmp::RoundUpToMultiple2	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	1.000	MATCH		31	0
 00603f40	00603f4d	Storm::Source::SBig::TSBaseArrayUcAltConstructor7	Source/Storm/Source/SBig	sourcemap	6	6	0	1.000	MATCH		13	0
 00603f50	00603f68	UCELLIST::TSExplicitList<>::Assign	Source/D2CMP/Src/stpl_CELLIST	sourcemap	11	11	0	1.000	MATCH		24	0
 00603f70	00603f83	UCELLIST::TSExplicitList<>::Unreferenced_00603f70	Source/D2CMP/Src/stpl_CELLIST	sourcemap	7	7	0	1.000	MATCH		19	0
@@ -11598,182 +11598,182 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006048a0	006048b5	TSExportTableSync<>::~TSExportTableSync<>	Source/D2CMP/Src/CelCmp	sourcemap	8	8	0	1.000	MATCH		21	0
 006048c0	006048fa	TSExportTableSync<>::NewLock	Source/D2CMP/Src/CelCmp/stpl_CELLIST	sourcemap	23	23	0	1.000	MATCH		58	0
 00604900	00604937	TSExportTableSync<>::`scalar deleting dtor`	Source/D2CMP/Src/CelCmp	sourcemap	22	22	0	1.000	MATCH		55	0
-00604940	00604a25	D2CMP::CELCMP_AllocateCelListKey	Source/D2CMP/D2CMPRoot	sourcemap	79	79	0	0.987	MATCH	3 refs unverified	229	0
-00604a30	00604a3f	D2CMP::SRC::CelCmp::GFX_SetSpriteCacheFreeCallback	Source/D2CMP/Src/CelCmp	sourcemap	6	6	0	1.000	MATCH		15	0
-00604a40	00604a9e	D2CMP::DUNGEON::Dungeon::TILEPROJECT_AllocSlot	Source/D2CMP/Dungeon/Dungeon	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	94	0
-00604aa0	00604adc	D2CMP::DUNGEON::Dungeon::TILEPROJECT_FreeSlot	Source/D2CMP/Dungeon/Dungeon	sourcemap	23	23	0	1.000	MATCH		60	0
-00604ae0	00604b58	D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects	Source/D2CMP/Dungeon/Dungeon	sourcemap	53	53	0	0.981	MATCH	1 refs unverified	120	0
+00604940	00604a25	D2CMP::CelCmpAllocCelListKey	Source/D2CMP/D2CMPRoot	sourcemap	79	79	0	0.987	MATCH	3 refs unverified	229	0
+00604a30	00604a3f	D2CMP::SRC::CelCmp::GfxSetSpriteCacheFreeCallback	Source/D2CMP/Src/CelCmp	sourcemap	6	6	0	1.000	MATCH		15	0
+00604a40	00604a9e	D2CMP::DUNGEON::Dungeon::TileProjectAllocSlot	Source/D2CMP/Dungeon/Dungeon	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	94	0
+00604aa0	00604adc	D2CMP::DUNGEON::Dungeon::TileProjectFreeSlot	Source/D2CMP/Dungeon/Dungeon	sourcemap	23	23	0	1.000	MATCH		60	0
+00604ae0	00604b58	D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects	Source/D2CMP/Dungeon/Dungeon	sourcemap	53	53	0	0.981	MATCH	1 refs unverified	120	0
 00604b60	00604b8d	D2CMP::DUNGEON::Dungeon::GetOrientation	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	45	0
 00604b90	00604bbd	D2CMP::DUNGEON::Dungeon::GetIndex	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	45	0
-00604bc0	00604bee	D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	46	0
-00604bf0	00604c1d	D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileDataPtr	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	45	0
-00604c20	00604c4d	D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	45	0
+00604bc0	00604bee	D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	46	0
+00604bf0	00604c1d	D2CMP::DUNGEON::Dungeon::TileProjectGetTileDataPtr	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	45	0
+00604c20	00604c4d	D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	45	0
 00604c50	00604c7d	D2CMP::DUNGEON::Dungeon::GetSubIndex	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	45	0
-00604c80	00604cac	D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileOrientationIndex	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	44	0
-00604cb0	00604ce0	D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetRoofHeightIndex	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-00604ce0	00604d10	D2CMP::DUNGEON::Dungeon::TILE_GetTileFlags	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-00604d10	00604d40	D2CMP::TILEPROJECT_GetSoundIndexIndex	Source/D2CMP/D2CMPRoot	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-00604d40	00604d71	D2CMP::TILEPROJECT_GetMainIndex	Source/D2CMP/D2CMPRoot	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	49	0
-00604d80	00604db0	D2CMP::TILEPROJECT_GetAnimatedSubstDataPtr	Source/D2CMP/D2CMPRoot	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
-00604db0	00604dce	D2CMP::D2CMP_MaxDouble	Source/D2CMP/D2CMPRoot	sourcemap	14	14	0	1.000	MATCH		30	0
-00604dd0	00604dee	D2CMP::D2CMP_MinDouble	Source/D2CMP/D2CMPRoot	sourcemap	14	14	0	1.000	MATCH		30	0
-00604df0	00604fd3	D2CMP::Draw::DRAW_ConvertPaletteRGBtoHSL	Source/D2CMP/Draw	sourcemap	188	188	0	0.995	MATCH	10 refs unverified	476	0
-00604fe0	0060507b	D2CMP::Draw::DRAW_GetHueSector	Source/D2CMP/Draw	sourcemap	64	64	0	1.000	MATCH	4 refs unverified	155	0
-00605080	006051e6	D2CMP::Draw::DRAW_ConvertPaletteHSLtoRGB	Source/D2CMP/Draw	sourcemap	115	115	0	1.000	MATCH	8 refs unverified	358	0
-006051f0	00605203	D2CMP::Draw::thunk_D2MEM_VirtualFree	Source/D2CMP/Draw	sourcemap	8	8	0	1.000	MATCH		19	0
-00605210	0060527e	D2CMP::Draw::D2GFX_FindNearestPaletteIndex	Source/D2CMP/Draw	sourcemap	46	46	0	1.000	MATCH		110	0
-00605280	006052ee	D2CMP::Draw::DRAW_FindFarthestPaletteColor	Source/D2CMP/Draw	sourcemap	46	46	0	1.000	MATCH		110	0
-006052f0	00605317	D2CMP::Draw::Unreferenced_006052f0	Source/D2CMP/Draw	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	30	0
-00605320	00605340	D2CMP::Draw::DRAW_SetTransparentColorRGB	Source/D2CMP/Draw	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	32	0
-00605340	006054e1	D2CMP::Draw::DRAW_LoadPaletteFromPCX	Source/D2CMP/Draw	sourcemap	122	122	0	1.000	MATCH	4 refs unverified	417	0
-006054f0	006056bc	D2CMP::Draw::DRAW_InitPalette	Source/D2CMP/Draw	sourcemap	136	136	0	0.993	MATCH	19 refs unverified	460	0
-006056c0	006056cf	D2CMP::Draw::DRAW_SetTransparentColorEnabled	Source/D2CMP/Draw	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-006056d0	00605796	D2CMP::Draw::DRAW_FindNearestPaletteColor	Source/D2CMP/Draw	sourcemap	60	60	0	1.000	MATCH	13 refs unverified	198	0
-006057a0	00605831	D2CMP::Draw::DRAW_ConvertRGBAToIndexed	Source/D2CMP/Draw	sourcemap	57	57	0	1.000	MATCH	2 refs unverified	145	0
-00605840	0060584f	D2CMP::Draw::DRAW_SetDarkThresholdEnabled	Source/D2CMP/Draw	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
-00605850	00605874	D2CMP::Draw::DRAW_SetPaletteMask	Source/D2CMP/Draw	sourcemap	13	13	0	1.000	MATCH	2 refs unverified	36	0
-00605880	006059af	D2CMP::Draw::DRAW_BuildAlphaBlendTables	Source/D2CMP/Draw	sourcemap	96	96	0	1.000	MATCH		294	0
-006059b0	00605a81	D2CMP::Draw::DRAW_BuildAdditiveBlendTable	Source/D2CMP/Draw	sourcemap	69	69	0	1.000	MATCH		206	0
-00605a90	00605aa0	D2CMP::Draw::PALETTE_BuildAdditiveBlendTable_Callback	Source/D2CMP/Draw	sourcemap	7	7	0	1.000	MATCH		16	0
-00605aa0	00605b67	D2CMP::Draw::DRAW_BuildMultiplicativeBlendTable	Source/D2CMP/Draw	sourcemap	64	64	0	1.000	MATCH		196	0
-00605b70	00605d1e	D2CMP::Draw::DRAW_BuildScreenBlendAndDesatTable	Source/D2CMP/Draw	sourcemap	149	149	0	1.000	MATCH		424	0
-00605d20	00605de0	D2CMP::Draw::DRAW_BuildColorTintTable	Source/D2CMP/Draw	sourcemap	66	66	0	1.000	MATCH		192	0
-00605de0	00605e57	D2CMP::Draw::DRAW_BuildDarkenTable	Source/D2CMP/Draw	sourcemap	46	46	0	1.000	MATCH		119	0
-00605e60	00605ef2	D2CMP::Draw::DRAW_BuildBrightenTable	Source/D2CMP/Draw	sourcemap	55	55	0	1.000	MATCH		146	0
-00605f00	00606887	D2CMP::Draw::DRAW_BuildHSLTransformTables	Source/D2CMP/Draw	sourcemap	749	749	0	1.000	MATCH	29 refs unverified	2392	0
-00606890	0060692d	D2CMP::Draw::DRAW_BuildBrightenLightnessTable	Source/D2CMP/Draw	sourcemap	48	48	0	1.000	MATCH	1 refs unverified	144	0
-00606930	006069ec	D2CMP::Draw::DRAW_BuildAllPaletteTables	Source/D2CMP/Draw	sourcemap	61	61	0	0.984	MATCH	3 refs unverified	188	0
-006069f0	00606a09	D2CMP::Draw::DRAW_BuildPaletteTablesWrapper	Source/D2CMP/Draw	sourcemap	9	9	0	1.000	MATCH		25	0
-00606a10	00606aff	D2CMP::SRC::FastCmp::FASTCMP_CompressToRLE	Source/D2CMP/Src/FastCmp	sourcemap	89	89	0	1.000	MATCH		237	0
-00606b00	00606b42	D2CMP::SRC::FastCmp::FASTCMP_RemapFramePaletteIndices	Source/D2CMP/Src/FastCmp	sourcemap	28	28	0	1.000	MATCH		66	0
-00606b50	00606d02	D2CMP::SRC::FastCmp::FASTCMP_ConvertDCCWithPaletteRemap	Source/D2CMP/Src/FastCmp	sourcemap	150	150	0	0.993	MATCH	2 refs unverified	434	0
-00606d10	00606d33	D2CMP::SRC::FastCmp::FASTCMP_SkipRLERows	Source/D2CMP/Src/FastCmp	sourcemap	17	17	0	1.000	MATCH		35	0
-00606d40	00606d98	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLE	Source/D2CMP/Src/FastCmp	sourcemap	42	42	0	1.000	MATCH	1 refs unverified	88	0
-00606da0	00606e39	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithClip	Source/D2CMP/Src/FastCmp	sourcemap	66	66	0	1.000	MATCH	1 refs unverified	153	0
-00606e40	00607054	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithBlend	Source/D2CMP/Src/FastCmp	sourcemap	161	161	0	1.000	MATCH		498	0
-00607060	006072e8	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithBlendAndClip	Source/D2CMP/Src/FastCmp	sourcemap	200	200	0	1.000	MATCH		615	0
-006072f0	00607478	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithLookup2	Source/D2CMP/Src/FastCmp	sourcemap	112	112	0	1.000	MATCH		349	0
-00607480	00607678	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithLookup2AndClip	Source/D2CMP/Src/FastCmp	sourcemap	151	151	0	1.000	MATCH		471	0
-00607680	006077b4	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithLookup1	Source/D2CMP/Src/FastCmp	sourcemap	93	93	0	1.000	MATCH		274	0
-006077c0	00607964	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithLookup1AndClip	Source/D2CMP/Src/FastCmp	sourcemap	130	130	0	1.000	MATCH		386	0
-00607970	00607b84	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithBlend2	Source/D2CMP/Src/FastCmp	sourcemap	161	161	0	1.000	MATCH		498	0
-00607b90	00607e14	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithBlend2AndClip	Source/D2CMP/Src/FastCmp	sourcemap	198	198	0	1.000	MATCH		610	0
-00607e20	00607f54	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithLookup1_v2	Source/D2CMP/Src/FastCmp	sourcemap	93	93	0	1.000	MATCH		274	0
-00607f60	00608104	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithLookup1AndClip_v2	Source/D2CMP/Src/FastCmp	sourcemap	130	130	0	1.000	MATCH		386	0
-00608110	006082d4	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithBlend3	Source/D2CMP/Src/FastCmp	sourcemap	140	140	0	1.000	MATCH		417	0
-006082e0	00608518	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithBlend3AndClip	Source/D2CMP/Src/FastCmp	sourcemap	178	178	0	1.000	MATCH		536	0
-00608520	00608531	D2CMP::SRC::FastCmp::D2GFX_ToggleLowQuality_Unref_00608520	Source/D2CMP/Src/FastCmp	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
-00608540	006089ea	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEDispatcher	Source/D2CMP/Src/FastCmp	sourcemap	498	498	0	0.998	MATCH	2 refs unverified	1194	0
-006089f0	00608bf5	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithEffect	Source/D2CMP/Src/FastCmp	sourcemap	162	162	0	1.000	MATCH	9 refs unverified	517	0
-00608c00	00608d60	D2CMP::SRC::FastCmp::DRAW_DebugFillRect	Source/D2CMP/Src/FastCmp	sourcemap	112	112	0	1.000	MATCH	12 refs unverified	349	0
-00608d60	00608ed2	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithAlpha	Source/D2CMP/Src/FastCmp	sourcemap	143	143	0	0.993	MATCH	1 refs unverified	370	0
-00608ee0	0060901a	D2CMP::SRC::FastCmp::FASTCMP_DecompressRLEWithPaletteConversion	Source/D2CMP/Src/FastCmp	sourcemap	112	112	0	0.991	MATCH	2 refs unverified	314	0
-00609020	006090d1	D2CMP::SRC::LRUCache::LRUCACHE_Init	Source/D2CMP/Src/LRUCache	sourcemap	71	71	0	1.000	MATCH		177	0
+00604c80	00604cac	D2CMP::DUNGEON::Dungeon::TileProjectGetTileOrientationIndex	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	44	0
+00604cb0	00604ce0	D2CMP::DUNGEON::Dungeon::TileProjectGetRoofHeightIndex	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
+00604ce0	00604d10	D2CMP::DUNGEON::Dungeon::TileGetTileFlags	Source/D2CMP/Dungeon/Dungeon	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
+00604d10	00604d40	D2CMP::TileProjectGetSoundIndexIndex	Source/D2CMP/D2CMPRoot	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
+00604d40	00604d71	D2CMP::TileProjectGetMainIndex	Source/D2CMP/D2CMPRoot	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	49	0
+00604d80	00604db0	D2CMP::TileProjectGetAnimatedSubstDataPtr	Source/D2CMP/D2CMPRoot	sourcemap	16	16	0	0.938	MATCH	1 refs unverified	48	0
+00604db0	00604dce	D2CMP::MaxDouble	Source/D2CMP/D2CMPRoot	sourcemap	14	14	0	1.000	MATCH		30	0
+00604dd0	00604dee	D2CMP::MinDouble	Source/D2CMP/D2CMPRoot	sourcemap	14	14	0	1.000	MATCH		30	0
+00604df0	00604fd3	D2CMP::Draw::ConvertPaletteRGBtoHSL	Source/D2CMP/Draw	sourcemap	188	188	0	0.995	MATCH	10 refs unverified	476	0
+00604fe0	0060507b	D2CMP::Draw::GetHueSector	Source/D2CMP/Draw	sourcemap	64	64	0	1.000	MATCH	4 refs unverified	155	0
+00605080	006051e6	D2CMP::Draw::sConvertPaletteHSLtoRGB	Source/D2CMP/Draw	sourcemap	115	115	0	1.000	MATCH	8 refs unverified	358	0
+006051f0	00605203	D2CMP::Draw::D2MemVirtualFreeThunk	Source/D2CMP/Draw	sourcemap	8	8	0	1.000	MATCH		19	0
+00605210	0060527e	D2CMP::Draw::FindNearestPaletteIndex	Source/D2CMP/Draw	sourcemap	46	46	0	1.000	MATCH		110	0
+00605280	006052ee	D2CMP::Draw::FindFarthestPaletteColor	Source/D2CMP/Draw	sourcemap	46	46	0	1.000	MATCH		110	0
+006052f0	00605317	D2CMP::Draw::InitColorDistanceTable	Source/D2CMP/Draw	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	30	0
+00605320	00605340	D2CMP::Draw::SetTransparentColorRGB	Source/D2CMP/Draw	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	32	0
+00605340	006054e1	D2CMP::Draw::LoadPaletteFromPCX	Source/D2CMP/Draw	sourcemap	122	122	0	1.000	MATCH	4 refs unverified	417	0
+006054f0	006056bc	D2CMP::Draw::InitPalette	Source/D2CMP/Draw	sourcemap	136	136	0	0.993	MATCH	19 refs unverified	460	0
+006056c0	006056cf	D2CMP::Draw::SetTransparentColorEnabled	Source/D2CMP/Draw	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+006056d0	00605796	D2CMP::Draw::FindNearestPaletteColor	Source/D2CMP/Draw	sourcemap	60	60	0	1.000	MATCH	13 refs unverified	198	0
+006057a0	00605831	D2CMP::Draw::ConvertRGBAToIndexed	Source/D2CMP/Draw	sourcemap	57	57	0	1.000	MATCH	2 refs unverified	145	0
+00605840	0060584f	D2CMP::Draw::SetDarkThresholdEnabled	Source/D2CMP/Draw	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	15	0
+00605850	00605874	D2CMP::Draw::SetPaletteMask	Source/D2CMP/Draw	sourcemap	13	13	0	1.000	MATCH	2 refs unverified	36	0
+00605880	006059af	D2CMP::Draw::BuildAlphaBlendTables	Source/D2CMP/Draw	sourcemap	96	96	0	1.000	MATCH		294	0
+006059b0	00605a81	D2CMP::Draw::BuildAdditiveBlendTable	Source/D2CMP/Draw	sourcemap	69	69	0	1.000	MATCH		206	0
+00605a90	00605aa0	D2CMP::Draw::PaletteBuildAdditiveBlendTableCallback	Source/D2CMP/Draw	sourcemap	7	7	0	1.000	MATCH		16	0
+00605aa0	00605b67	D2CMP::Draw::BuildMultiplicativeBlendTable	Source/D2CMP/Draw	sourcemap	64	64	0	1.000	MATCH		196	0
+00605b70	00605d1e	D2CMP::Draw::BuildScreenBlendAndDesatTable	Source/D2CMP/Draw	sourcemap	149	149	0	1.000	MATCH		424	0
+00605d20	00605de0	D2CMP::Draw::BuildColorTintTable	Source/D2CMP/Draw	sourcemap	66	66	0	1.000	MATCH		192	0
+00605de0	00605e57	D2CMP::Draw::BuildDarkenTable	Source/D2CMP/Draw	sourcemap	46	46	0	1.000	MATCH		119	0
+00605e60	00605ef2	D2CMP::Draw::BuildBrightenTable	Source/D2CMP/Draw	sourcemap	55	55	0	1.000	MATCH		146	0
+00605f00	00606887	D2CMP::Draw::BuildHSLTransformTables	Source/D2CMP/Draw	sourcemap	749	749	0	1.000	MATCH	29 refs unverified	2392	0
+00606890	0060692d	D2CMP::Draw::sBuildBrightenLightnessTable	Source/D2CMP/Draw	sourcemap	48	48	0	1.000	MATCH	1 refs unverified	144	0
+00606930	006069ec	D2CMP::Draw::BuildAllPaletteTables	Source/D2CMP/Draw	sourcemap	61	61	0	0.984	MATCH	3 refs unverified	188	0
+006069f0	00606a09	D2CMP::Draw::BuildPaletteTablesWrapper	Source/D2CMP/Draw	sourcemap	9	9	0	1.000	MATCH		25	0
+00606a10	00606aff	D2CMP::SRC::FastCmp::sCompressToRLE	Source/D2CMP/Src/FastCmp	sourcemap	89	89	0	1.000	MATCH		237	0
+00606b00	00606b42	D2CMP::SRC::FastCmp::RemapFramePaletteIndices	Source/D2CMP/Src/FastCmp	sourcemap	28	28	0	1.000	MATCH		66	0
+00606b50	00606d02	D2CMP::SRC::FastCmp::ConvertDCCWithPaletteRemap	Source/D2CMP/Src/FastCmp	sourcemap	150	150	0	0.993	MATCH	2 refs unverified	434	0
+00606d10	00606d33	D2CMP::SRC::FastCmp::SkipRLERows	Source/D2CMP/Src/FastCmp	sourcemap	17	17	0	1.000	MATCH		35	0
+00606d40	00606d98	D2CMP::SRC::FastCmp::DecompressRLE	Source/D2CMP/Src/FastCmp	sourcemap	42	42	0	1.000	MATCH	1 refs unverified	88	0
+00606da0	00606e39	D2CMP::SRC::FastCmp::DecompressRLEWithClip	Source/D2CMP/Src/FastCmp	sourcemap	66	66	0	1.000	MATCH	1 refs unverified	153	0
+00606e40	00607054	D2CMP::SRC::FastCmp::DecompressRLEWithBlend	Source/D2CMP/Src/FastCmp	sourcemap	161	161	0	1.000	MATCH		498	0
+00607060	006072e8	D2CMP::SRC::FastCmp::DecompressRLEWithBlendAndClip	Source/D2CMP/Src/FastCmp	sourcemap	200	200	0	1.000	MATCH		615	0
+006072f0	00607478	D2CMP::SRC::FastCmp::DecompressRLEWithLookup2	Source/D2CMP/Src/FastCmp	sourcemap	112	112	0	1.000	MATCH		349	0
+00607480	00607678	D2CMP::SRC::FastCmp::DecompressRLEWithLookup2AndClip	Source/D2CMP/Src/FastCmp	sourcemap	151	151	0	1.000	MATCH		471	0
+00607680	006077b4	D2CMP::SRC::FastCmp::DecompressRLEWithLookup1	Source/D2CMP/Src/FastCmp	sourcemap	93	93	0	1.000	MATCH		274	0
+006077c0	00607964	D2CMP::SRC::FastCmp::DecompressRLEWithLookup1AndClip	Source/D2CMP/Src/FastCmp	sourcemap	130	130	0	1.000	MATCH		386	0
+00607970	00607b84	D2CMP::SRC::FastCmp::DecompressRLEWithBlend2	Source/D2CMP/Src/FastCmp	sourcemap	161	161	0	1.000	MATCH		498	0
+00607b90	00607e14	D2CMP::SRC::FastCmp::DecompressRLEWithBlend2AndClip	Source/D2CMP/Src/FastCmp	sourcemap	198	198	0	1.000	MATCH		610	0
+00607e20	00607f54	D2CMP::SRC::FastCmp::DecompressRLEWithLookup1V2	Source/D2CMP/Src/FastCmp	sourcemap	93	93	0	1.000	MATCH		274	0
+00607f60	00608104	D2CMP::SRC::FastCmp::DecompressRLEWithLookup1AndClipV2	Source/D2CMP/Src/FastCmp	sourcemap	130	130	0	1.000	MATCH		386	0
+00608110	006082d4	D2CMP::SRC::FastCmp::DecompressRLEWithBlend3	Source/D2CMP/Src/FastCmp	sourcemap	140	140	0	1.000	MATCH		417	0
+006082e0	00608518	D2CMP::SRC::FastCmp::DecompressRLEWithBlend3AndClip	Source/D2CMP/Src/FastCmp	sourcemap	178	178	0	1.000	MATCH		536	0
+00608520	00608531	D2CMP::SRC::FastCmp::ToggleLowQuality	Source/D2CMP/Src/FastCmp	sourcemap	5	5	0	1.000	MATCH	2 refs unverified	17	0
+00608540	006089ea	D2CMP::SRC::FastCmp::DecompressRLEDispatcher	Source/D2CMP/Src/FastCmp	sourcemap	498	498	0	0.998	MATCH	2 refs unverified	1194	0
+006089f0	00608bf5	D2CMP::SRC::FastCmp::DecompressRLEWithEffect	Source/D2CMP/Src/FastCmp	sourcemap	162	162	0	1.000	MATCH	9 refs unverified	517	0
+00608c00	00608d60	D2CMP::SRC::FastCmp::DrawDebugFillRect	Source/D2CMP/Src/FastCmp	sourcemap	112	112	0	1.000	MATCH	12 refs unverified	349	0
+00608d60	00608ed2	D2CMP::SRC::FastCmp::DecompressRLEWithAlpha	Source/D2CMP/Src/FastCmp	sourcemap	143	143	0	0.993	MATCH	1 refs unverified	370	0
+00608ee0	0060901a	D2CMP::SRC::FastCmp::DecompressRLEWithPaletteConversion	Source/D2CMP/Src/FastCmp	sourcemap	112	112	0	0.991	MATCH	2 refs unverified	314	0
+00609020	006090d1	D2CMP::SRC::LRUCache::Init	Source/D2CMP/Src/LRUCache	sourcemap	71	71	0	1.000	MATCH		177	0
 006090e0	006090fb	D2CMP::SRC::LRUCache::LRUCACHE_AppendToLRUTail	Source/D2CMP/Src/LRUCache	sourcemap	11	11	0	1.000	MATCH		27	0
 00609100	0060911b	D2CMP::SRC::LRUCache::LRUCACHE_AppendToFreeTail	Source/D2CMP/Src/LRUCache	sourcemap	11	11	0	1.000	MATCH		27	0
-00609120	0060914e	D2CMP::SRC::LRUCache::LRUCACHE_PopOldest	Source/D2CMP/Src/LRUCache	sourcemap	22	22	0	1.000	MATCH		46	0
+00609120	0060914e	D2CMP::SRC::LRUCache::PopOldest	Source/D2CMP/Src/LRUCache	sourcemap	22	22	0	1.000	MATCH		46	0
 00609150	0060917e	D2CMP::SRC::LRUCache::LRUCACHE_PopFreeHead	Source/D2CMP/Src/LRUCache	sourcemap	22	22	0	1.000	MATCH		46	0
-00609180	006091f7	D2CMP::SRC::LRUCache::LRUCACHE_Unlink	Source/D2CMP/Src/LRUCache	sourcemap	34	34	0	0.971	MATCH	1 refs unverified	119	0
-00609200	0060924d	D2CMP::SRC::LRUCache::LRUCACHE_ForEach	Source/D2CMP/Src/LRUCache	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	77	0
-00609250	006092cf	D2CMP::SRC::LRUCache::LRUCACHE_AllocEntry	Source/D2CMP/Src/LRUCache	sourcemap	48	48	0	0.979	MATCH	1 refs unverified	127	0
-006092d0	00609379	D2CMP::SRC::LRUCache::LRUCACHE_FreeEntry	Source/D2CMP/Src/LRUCache	sourcemap	67	67	0	1.000	MATCH		169	0
-00609380	006093db	D2CMP::SRC::LRUCache::LRUCACHE_MoveToFront	Source/D2CMP/Src/LRUCache	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	91	0
-006093e0	0060941f	D2CMP::SRC::LRUCache::LRUCACHE_FreeAll	Source/D2CMP/Src/LRUCache	sourcemap	21	21	0	1.000	MATCH		63	0
-00609420	006094ab	D2CMP::SRC::LRUCache::LRUCACHE_GetOrAlloc	Source/D2CMP/Src/LRUCache	sourcemap	52	52	0	0.981	MATCH	1 refs unverified	139	0
-006094b0	006094f4	D2CMP::SRC::Tilecmp::TILECMP_AllocTileNode	Source/D2CMP/Src/Tilecmp	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	68	0
-00609500	00609546	D2CMP::SRC::Tilecmp::TILECMP_FreeTileNode	Source/D2CMP/Src/Tilecmp	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	70	0
-00609550	00609597	D2CMP::SRC::Tilecmp::TILECMP_AllocTileSet	Source/D2CMP/Src/Tilecmp	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	71	0
-006095a0	00609611	D2CMP::SRC::Tilecmp::TILECMP_FreeTileSet	Source/D2CMP/Src/Tilecmp	sourcemap	40	40	0	0.975	MATCH	1 refs unverified	113	0
-00609620	0060966d	D2CMP::SRC::Tilecmp::TILECMP_AllocTileLink	Source/D2CMP/Src/Tilecmp	sourcemap	26	26	0	0.962	MATCH	1 refs unverified	77	0
-00609670	006096cb	D2CMP::SRC::Tilecmp::TILECMP_FreeTileSetChain	Source/D2CMP/Src/Tilecmp	sourcemap	34	34	0	0.971	MATCH	1 refs unverified	91	0
-006096d0	00609764	D2CMP::SRC::Tilecmp::TILECMP_AddTileToSet	Source/D2CMP/Src/Tilecmp	sourcemap	50	50	0	0.980	MATCH	1 refs unverified	148	0
-00609770	00609808	D2CMP::SRC::Tilecmp::TILECMP_ValidateTilePixels	Source/D2CMP/Src/Tilecmp	sourcemap	65	65	0	1.000	MATCH		152	0
-00609810	00609934	D2CMP::SRC::Tilecmp::TILECMP_CacheTileData	Source/D2CMP/Src/Tilecmp	sourcemap	94	94	0	0.989	MATCH	1 refs unverified	292	0
-00609940	0060997d	D2CMP::SRC::Tilecmp::TILECMP_CheckTilePatternRLE	Source/D2CMP/Src/Tilecmp	sourcemap	25	25	0	1.000	MATCH		61	0
-00609980	00609a9d	D2CMP::SRC::Tilecmp::TILECMP_ExtractIsometricSubTile	Source/D2CMP/Src/Tilecmp	sourcemap	97	97	0	0.990	MATCH	2 refs unverified	285	0
-00609aa0	00609b90	D2CMP::SRC::Tilecmp::TILECMP_Generate25SubTiles	Source/D2CMP/Src/Tilecmp	sourcemap	77	77	0	0.961	MATCH	5 refs unverified	240	0
-00609b90	00609bef	D2CMP::SRC::Tilecmp::TILECMP_InitTileSetFromDT1	Source/D2CMP/Src/Tilecmp	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	95	0
+00609180	006091f7	D2CMP::SRC::LRUCache::sUnlink	Source/D2CMP/Src/LRUCache	sourcemap	34	34	0	0.971	MATCH	1 refs unverified	119	0
+00609200	0060924d	D2CMP::SRC::LRUCache::ForEach	Source/D2CMP/Src/LRUCache	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	77	0
+00609250	006092cf	D2CMP::SRC::LRUCache::sAllocEntry	Source/D2CMP/Src/LRUCache	sourcemap	48	48	0	0.979	MATCH	1 refs unverified	127	0
+006092d0	00609379	D2CMP::SRC::LRUCache::FreeEntry	Source/D2CMP/Src/LRUCache	sourcemap	67	67	0	1.000	MATCH		169	0
+00609380	006093db	D2CMP::SRC::LRUCache::MoveToFront	Source/D2CMP/Src/LRUCache	sourcemap	35	35	0	0.971	MATCH	1 refs unverified	91	0
+006093e0	0060941f	D2CMP::SRC::LRUCache::FreeAll	Source/D2CMP/Src/LRUCache	sourcemap	21	21	0	1.000	MATCH		63	0
+00609420	006094ab	D2CMP::SRC::LRUCache::GetOrAlloc	Source/D2CMP/Src/LRUCache	sourcemap	52	52	0	0.981	MATCH	1 refs unverified	139	0
+006094b0	006094f4	D2CMP::SRC::Tilecmp::AllocTileNode	Source/D2CMP/Src/Tilecmp	sourcemap	22	22	0	0.955	MATCH	1 refs unverified	68	0
+00609500	00609546	D2CMP::SRC::Tilecmp::sFreeTileNode	Source/D2CMP/Src/Tilecmp	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	70	0
+00609550	00609597	D2CMP::SRC::Tilecmp::AllocTileSet	Source/D2CMP/Src/Tilecmp	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	71	0
+006095a0	00609611	D2CMP::SRC::Tilecmp::sFreeTileSet	Source/D2CMP/Src/Tilecmp	sourcemap	40	40	0	0.975	MATCH	1 refs unverified	113	0
+00609620	0060966d	D2CMP::SRC::Tilecmp::AllocTileLink	Source/D2CMP/Src/Tilecmp	sourcemap	26	26	0	0.962	MATCH	1 refs unverified	77	0
+00609670	006096cb	D2CMP::SRC::Tilecmp::FreeTileSetChain	Source/D2CMP/Src/Tilecmp	sourcemap	34	34	0	0.971	MATCH	1 refs unverified	91	0
+006096d0	00609764	D2CMP::SRC::Tilecmp::AddTileToSet	Source/D2CMP/Src/Tilecmp	sourcemap	50	50	0	0.980	MATCH	1 refs unverified	148	0
+00609770	00609808	D2CMP::SRC::Tilecmp::sCheckTilePixels	Source/D2CMP/Src/Tilecmp	sourcemap	65	65	0	1.000	MATCH		152	0
+00609810	00609934	D2CMP::SRC::Tilecmp::CacheTileData	Source/D2CMP/Src/Tilecmp	sourcemap	94	94	0	0.989	MATCH	1 refs unverified	292	0
+00609940	0060997d	D2CMP::SRC::Tilecmp::sCheckTilePatternRLE	Source/D2CMP/Src/Tilecmp	sourcemap	25	25	0	1.000	MATCH		61	0
+00609980	00609a9d	D2CMP::SRC::Tilecmp::sExtractIsometricSubTile	Source/D2CMP/Src/Tilecmp	sourcemap	97	97	0	0.990	MATCH	2 refs unverified	285	0
+00609aa0	00609b90	D2CMP::SRC::Tilecmp::sGenerate25SubTiles	Source/D2CMP/Src/Tilecmp	sourcemap	77	77	0	0.961	MATCH	5 refs unverified	240	0
+00609b90	00609bef	D2CMP::SRC::Tilecmp::InitTileSetFromDT1	Source/D2CMP/Src/Tilecmp	sourcemap	29	29	0	0.966	MATCH	1 refs unverified	95	0
 00609bf0	00609c2a	D2CMP::SRC::Tilecmp::TILECMP_MoveNodeToSubTile	Source/D2CMP/Src/Tilecmp	sourcemap	16	16	0	1.000	MATCH		58	0
-00609c30	00609d58	D2CMP::SRC::Tilecmp::TILECMP_SerializeTileSet	Source/D2CMP/Src/Tilecmp	sourcemap	98	98	0	0.990	MATCH	1 refs unverified	296	0
-00609d60	00609e83	D2CMP::SRC::Tilecmp::TILECMP_ExportCacheToBuffer	Source/D2CMP/Src/Tilecmp	sourcemap	94	94	0	0.989	MATCH	1 refs unverified	291	0
-00609e90	00609fc8	D2CMP::SRC::Tilecmp::TILECMP_FreeTileCache	Source/D2CMP/Src/Tilecmp	sourcemap	100	100	0	0.990	MATCH	1 refs unverified	312	0
-00609fd0	0060a041	D2CMP::SRC::Tilecmp::TILECMP_CalculateCacheSize	Source/D2CMP/Src/Tilecmp	sourcemap	41	41	0	0.976	MATCH	1 refs unverified	113	0
-0060a050	0060a0e5	D2CMP::SRC::Tilecmp::TILECMP_CopyTileNodes	Source/D2CMP/Src/Tilecmp	sourcemap	64	64	0	1.000	MATCH	2 refs unverified	149	0
-0060a0f0	0060a254	D2CMP::SRC::Tilecmp::TILECMP_DeserializeAndFixup	Source/D2CMP/Src/Tilecmp	sourcemap	113	113	0	0.991	MATCH	3 refs unverified	346	0
+00609c30	00609d58	D2CMP::SRC::Tilecmp::sSerializeTileSet	Source/D2CMP/Src/Tilecmp	sourcemap	98	98	0	0.990	MATCH	1 refs unverified	296	0
+00609d60	00609e83	D2CMP::SRC::Tilecmp::sExportCacheToBuffer	Source/D2CMP/Src/Tilecmp	sourcemap	94	94	0	0.989	MATCH	1 refs unverified	291	0
+00609e90	00609fc8	D2CMP::SRC::Tilecmp::FreeTileCache	Source/D2CMP/Src/Tilecmp	sourcemap	100	100	0	0.990	MATCH	1 refs unverified	312	0
+00609fd0	0060a041	D2CMP::SRC::Tilecmp::CalcCacheSize	Source/D2CMP/Src/Tilecmp	sourcemap	41	41	0	0.976	MATCH	1 refs unverified	113	0
+0060a050	0060a0e5	D2CMP::SRC::Tilecmp::sCopyTileNodes	Source/D2CMP/Src/Tilecmp	sourcemap	64	64	0	1.000	MATCH	2 refs unverified	149	0
+0060a0f0	0060a254	D2CMP::SRC::Tilecmp::DeserializeAndFixup	Source/D2CMP/Src/Tilecmp	sourcemap	113	113	0	0.991	MATCH	3 refs unverified	346	0
 0060a260	0060a28f	D2CMP::SRC::Tilecmp::TILECMP_RelocateBlockPixelData	Source/D2CMP/Src/Tilecmp	sourcemap	20	20	0	1.000	MATCH		47	0
-0060a290	0060a38e	D2CMP::SRC::Tilecmp::TILECMP_FixupPointersInPlace	Source/D2CMP/Src/Tilecmp	sourcemap	86	86	0	0.988	MATCH	1 refs unverified	254	0
-0060a390	0060a440	D2CMP::SRC::Tilecmp::TILECMP_FixupMinimalPointers	Source/D2CMP/Src/Tilecmp	sourcemap	57	57	0	0.982	MATCH	1 refs unverified	176	0
-0060a440	0060a4b7	D2CMP::SRC::Tilecmp::TILECMP_RegisterTilesForLookup	Source/D2CMP/Src/Tilecmp	sourcemap	43	43	0	0.977	MATCH	1 refs unverified	116	0
-0060a4c0	0060a511	D2CMP::SRC::Tilecmp::TILECMP_RelocateSubTilePixelData	Source/D2CMP/Src/Tilecmp	sourcemap	31	31	0	0.968	MATCH	1 refs unverified	81	0
-0060a520	0060a563	D2CMP::SRC::Tilecmp::TILECMP_ApplyFunctionToPixels	Source/D2CMP/Src/Tilecmp	sourcemap	27	27	0	1.000	MATCH		67	0
-0060a570	0060a612	D2CMP::SRC::Tilecmp::TILECMP_ProcessAllTilePixels	Source/D2CMP/Src/Tilecmp	sourcemap	56	56	0	0.982	MATCH	1 refs unverified	162	0
+0060a290	0060a38e	D2CMP::SRC::Tilecmp::FixupPointersInPlace	Source/D2CMP/Src/Tilecmp	sourcemap	86	86	0	0.988	MATCH	1 refs unverified	254	0
+0060a390	0060a440	D2CMP::SRC::Tilecmp::FixupMinimalPointers	Source/D2CMP/Src/Tilecmp	sourcemap	57	57	0	0.982	MATCH	1 refs unverified	176	0
+0060a440	0060a4b7	D2CMP::SRC::Tilecmp::RegisterTilesForLookup	Source/D2CMP/Src/Tilecmp	sourcemap	43	43	0	0.977	MATCH	1 refs unverified	116	0
+0060a4c0	0060a511	D2CMP::SRC::Tilecmp::RelocateSubTilePixelData	Source/D2CMP/Src/Tilecmp	sourcemap	31	31	0	0.968	MATCH	1 refs unverified	81	0
+0060a520	0060a563	D2CMP::SRC::Tilecmp::sApplyFuncToPixels	Source/D2CMP/Src/Tilecmp	sourcemap	27	27	0	1.000	MATCH		67	0
+0060a570	0060a612	D2CMP::SRC::Tilecmp::ProcessAllTilePixels	Source/D2CMP/Src/Tilecmp	sourcemap	56	56	0	0.982	MATCH	1 refs unverified	162	0
 0060a620	0060a648	D2CMP::SRC::Tilecmp::TILECMP_IsSubTileBlank	Source/D2CMP/Src/Tilecmp	sourcemap	16	16	0	1.000	MATCH		40	0
-0060a650	0060a743	D2CMP::SRC::Tilecmp::TILECMP_CompressSubTile	Source/D2CMP/Src/Tilecmp	sourcemap	83	83	0	0.988	MATCH	1 refs unverified	243	0
-0060a750	0060a910	D2CMP::SRC::Tilecmp::TILECMP_DeepCopyWithRecompression	Source/D2CMP/Src/Tilecmp	sourcemap	142	142	0	0.993	MATCH	1 refs unverified	445	0
-0060a910	0060a9c8	D2CMP::SRC::Tilecmp::TILECMP_ShallowCopyZeroPointers	Source/D2CMP/Src/Tilecmp	sourcemap	63	63	0	0.984	MATCH	2 refs unverified	184	0
-0060a9d0	0060aaee	D2CMP::SRC::GfxHash::GFXHASH_UnlinkCacheEntry	Source/D2CMP/Src/GfxHash	sourcemap	89	89	0	0.989	MATCH	1 refs unverified	286	0
-0060aaf0	0060ab01	D2CMP::SRC::GfxHash::GFXHASH_InitHashTable	Source/D2CMP/Src/GfxHash	sourcemap	6	6	0	1.000	MATCH		17	0
-0060ab10	0060ab64	D2CMP::SRC::GfxHash::GFX_UnlinkCacheEntry	Source/D2CMP/Src/GfxHash	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	84	0
-0060ab70	0060ab71	D2CMP::SRC::GfxHash::IGNORELIST_Initialize_Unref_0060ab70	Source/D2CMP/Src/GfxHash	sourcemap	1	1	0	1.000	MATCH		1	0
-0060ab80	0060ac4c	D2CMP::SRC::GfxHash::GFXHASH_CalcDirectionIndex	Source/D2CMP/Src/GfxHash	sourcemap	82	82	0	1.000	MATCH		204	0
+0060a650	0060a743	D2CMP::SRC::Tilecmp::sCompressSubTile	Source/D2CMP/Src/Tilecmp	sourcemap	83	83	0	0.988	MATCH	1 refs unverified	243	0
+0060a750	0060a910	D2CMP::SRC::Tilecmp::DeepCopyWithRecompression	Source/D2CMP/Src/Tilecmp	sourcemap	142	142	0	0.993	MATCH	1 refs unverified	445	0
+0060a910	0060a9c8	D2CMP::SRC::Tilecmp::ShallowCopyZeroPointers	Source/D2CMP/Src/Tilecmp	sourcemap	63	63	0	0.984	MATCH	2 refs unverified	184	0
+0060a9d0	0060aaee	D2CMP::SRC::GfxHash::UnlinkCacheEntry	Source/D2CMP/Src/GfxHash	sourcemap	89	89	0	0.989	MATCH	1 refs unverified	286	0
+0060aaf0	0060ab01	D2CMP::SRC::GfxHash::InitHashTable	Source/D2CMP/Src/GfxHash	sourcemap	6	6	0	1.000	MATCH		17	0
+0060ab10	0060ab64	D2CMP::SRC::GfxHash::UnlinkCacheEntry2	Source/D2CMP/Src/GfxHash	sourcemap	33	33	0	0.970	MATCH	1 refs unverified	84	0
+0060ab70	0060ab71	D2CMP::SRC::GfxHash::IgnorelistInit	Source/D2CMP/Src/GfxHash	sourcemap	1	1	0	1.000	MATCH		1	0
+0060ab80	0060ac4c	D2CMP::SRC::GfxHash::CalcDirectionIndex	Source/D2CMP/Src/GfxHash	sourcemap	82	82	0	1.000	MATCH		204	0
 0060ac50	0060ac51	D2Common::Chat::Ignorelist::IGNORELIST_Initialize_Unref_0060ac50	Source/D2Common/Chat/Ignorelist	sourcemap	1	1	0	1.000	MATCH		1	0
-0060ac60	0060acde	D2CMP::SRC::GfxHash::GFXHASH_CalcHashKey	Source/D2CMP/Src/GfxHash	sourcemap	48	48	0	0.979	MATCH	1 refs unverified	126	0
-0060ace0	0060adb2	D2CMP::SRC::GfxHash::GFXHASH_FindEntryByGfxData	Source/D2CMP/Src/GfxHash	sourcemap	81	81	0	1.000	MATCH		210	0
-0060adc0	0060ae75	D2CMP::SRC::GfxHash::GFX_AllocCacheEntry	Source/D2CMP/Src/GfxHash	sourcemap	62	62	0	1.000	MATCH		181	0
+0060ac60	0060acde	D2CMP::SRC::GfxHash::sCalcHashKey	Source/D2CMP/Src/GfxHash	sourcemap	48	48	0	0.979	MATCH	1 refs unverified	126	0
+0060ace0	0060adb2	D2CMP::SRC::GfxHash::FindEntryByGfxData	Source/D2CMP/Src/GfxHash	sourcemap	81	81	0	1.000	MATCH		210	0
+0060adc0	0060ae75	D2CMP::SRC::GfxHash::AllocCacheEntry	Source/D2CMP/Src/GfxHash	sourcemap	62	62	0	1.000	MATCH		181	0
 0060ae80	0060aea2	D2CMP::SRC::CelDataHash::CELDATAHASH_GetBucketIndex	Source/D2CMP/Src/CelDataHash	sourcemap	14	14	0	1.000	MATCH		34	0
-0060aeb0	0060aedf	D2CMP::SRC::CelDataHash::CELDATAHASH_UnlinkEntry	Source/D2CMP/Src/CelDataHash	sourcemap	15	15	0	1.000	MATCH		47	0
-0060aee0	0060aef1	D2CMP::SRC::CelDataHash::CELDATAHASH_InitHashTable	Source/D2CMP/Src/CelDataHash	sourcemap	6	6	0	1.000	MATCH		17	0
-0060af00	0060af83	D2CMP::SRC::CelDataHash::GFX_FreeAllCacheEntries	Source/D2CMP/Src/CelDataHash	sourcemap	48	48	0	0.979	MATCH	1 refs unverified	128	0
-0060af90	0060b00b	D2CMP::SRC::CelDataHash::CELDATAHASH_FindByFilename	Source/D2CMP/Src/CelDataHash	sourcemap	55	55	0	1.000	MATCH		123	0
-0060b010	0060b0a1	D2CMP::SRC::CelDataHash::CELDATAHASH_AllocEntry	Source/D2CMP/Src/CelDataHash	sourcemap	54	54	0	1.000	MATCH		145	0
-0060b0b0	0060b122	D2CMP::SRC::CelDataHash::GFX_RemoveCacheEntry	Source/D2CMP/Src/CelDataHash	sourcemap	40	40	0	0.975	MATCH	1 refs unverified	114	0
-0060b130	0060b131	D2CMP::SRC::CelDataHash::IGNORELIST_Initialize_Unref_0060b130	Source/D2CMP/Src/CelDataHash	sourcemap	1	1	0	1.000	MATCH		1	0
-0060b140	0060b160	D2CMP::SRC::CelCmp::BITSTREAM_InitWriter	Source/D2CMP/Src/CelCmp	sourcemap	10	10	0	1.000	MATCH		32	0
-0060b160	0060b177	D2CMP::SRC::CelCmp::BITSTREAM_CopyState	Source/D2CMP/Src/CelCmp	sourcemap	9	9	0	1.000	MATCH		23	0
-0060b180	0060b193	D2CMP::SRC::CelCmp::BITSTREAM_GetByteOffset	Source/D2CMP/Src/CelCmp	sourcemap	8	8	0	1.000	MATCH		19	0
-0060b1a0	0060b1c5	D2CMP::SRC::CelCmp::BITSTREAM_AdvanceBits	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	1.000	MATCH		37	0
+0060aeb0	0060aedf	D2CMP::SRC::CelDataHash::UnlinkEntry	Source/D2CMP/Src/CelDataHash	sourcemap	15	15	0	1.000	MATCH		47	0
+0060aee0	0060aef1	D2CMP::SRC::CelDataHash::InitHashTable	Source/D2CMP/Src/CelDataHash	sourcemap	6	6	0	1.000	MATCH		17	0
+0060af00	0060af83	D2CMP::SRC::CelDataHash::GfxFreeAllCacheEntries	Source/D2CMP/Src/CelDataHash	sourcemap	48	48	0	0.979	MATCH	1 refs unverified	128	0
+0060af90	0060b00b	D2CMP::SRC::CelDataHash::FindByFilename	Source/D2CMP/Src/CelDataHash	sourcemap	55	55	0	1.000	MATCH		123	0
+0060b010	0060b0a1	D2CMP::SRC::CelDataHash::AllocEntry	Source/D2CMP/Src/CelDataHash	sourcemap	54	54	0	1.000	MATCH		145	0
+0060b0b0	0060b122	D2CMP::SRC::CelDataHash::GfxRemoveCacheEntry	Source/D2CMP/Src/CelDataHash	sourcemap	40	40	0	0.975	MATCH	1 refs unverified	114	0
+0060b130	0060b131	D2CMP::SRC::CelDataHash::IgnorelistInit	Source/D2CMP/Src/CelDataHash	sourcemap	1	1	0	1.000	MATCH		1	0
+0060b140	0060b160	D2CMP::SRC::CelCmp::sBitStreamInitWriter	Source/D2CMP/Src/CelCmp	sourcemap	10	10	0	1.000	MATCH		32	0
+0060b160	0060b177	D2CMP::SRC::CelCmp::BitStreamCopyState	Source/D2CMP/Src/CelCmp	sourcemap	9	9	0	1.000	MATCH		23	0
+0060b180	0060b193	D2CMP::SRC::CelCmp::BitStreamGetByteOffset	Source/D2CMP/Src/CelCmp	sourcemap	8	8	0	1.000	MATCH		19	0
+0060b1a0	0060b1c5	D2CMP::SRC::CelCmp::BitStreamAdvanceBits	Source/D2CMP/Src/CelCmp	sourcemap	16	16	0	1.000	MATCH		37	0
 0060b1d0	0060b1ec	D2CMP::SRC::CelCmp::BITSTREAM_AlignToByte_Unref_0060b1d0	Source/D2CMP/Src/CelCmp	sourcemap	11	11	0	1.000	MATCH		28	0
 0060b1f0	0060b1ff	D2CMP::SRC::CelCmp::BITSTREAM_GetBitPosition_Unref_0060b1f0	Source/D2CMP/Src/CelCmp	sourcemap	6	6	0	1.000	MATCH		15	0
-0060b200	0060b280	D2CMP::SRC::Codec::CODEC_ReadBits	Source/D2CMP/Src/Codec	sourcemap	54	54	0	1.000	MATCH	3 refs unverified	128	0
-0060b280	0060b2af	D2CMP::SRC::Codec::CODEC_ReadBitsWithTransparency	Source/D2CMP/Src/Codec	sourcemap	15	15	0	0.933	MATCH	3 refs unverified	47	0
-0060b2b0	0060b473	D2CMP::SRC::Codec::CODEC_AdvanceFrameIterator	Source/D2CMP/Src/Codec	sourcemap	184	184	0	1.000	MATCH		448	0
+0060b200	0060b280	D2CMP::SRC::Codec::sReadBits	Source/D2CMP/Src/Codec	sourcemap	54	54	0	1.000	MATCH	3 refs unverified	128	0
+0060b280	0060b2af	D2CMP::SRC::Codec::sReadBitsWithTransparency	Source/D2CMP/Src/Codec	sourcemap	15	15	0	0.933	MATCH	3 refs unverified	47	0
+0060b2b0	0060b473	D2CMP::SRC::Codec::sAdvanceFrameIterator	Source/D2CMP/Src/Codec	sourcemap	184	184	0	1.000	MATCH		448	0
 0060b480	0060b4a5	D2CMP::SRC::Codec::CODEC_BeginFrameIterator	Source/D2CMP/Src/Codec	sourcemap	13	13	0	1.000	MATCH		37	0
-0060b4b0	0060b527	D2CMP::SRC::Codec::CODEC_InitializeFrameIterator	Source/D2CMP/Src/Codec	sourcemap	43	43	0	1.000	MATCH		119	0
-0060b530	0060b5e6	D2CMP::SRC::Codec::CODEC_CalculateFrameBounds	Source/D2CMP/Src/Codec	sourcemap	71	71	0	1.000	MATCH		182	0
-0060b5f0	0060b631	D2CMP::SRC::Codec::CODEC_BuildInversePalette	Source/D2CMP/Src/Codec	sourcemap	24	24	0	1.000	MATCH		65	0
-0060b640	0060b77e	D2CMP::SRC::Codec::CODEC_BuildInversePaletteFromBitmask	Source/D2CMP/Src/Codec	sourcemap	88	88	0	1.000	MATCH	5 refs unverified	315	0
+0060b4b0	0060b527	D2CMP::SRC::Codec::sInitFrameIterator	Source/D2CMP/Src/Codec	sourcemap	43	43	0	1.000	MATCH		119	0
+0060b530	0060b5e6	D2CMP::SRC::Codec::sCalcFrameBounds	Source/D2CMP/Src/Codec	sourcemap	71	71	0	1.000	MATCH		182	0
+0060b5f0	0060b631	D2CMP::SRC::Codec::sBuildInversePalette	Source/D2CMP/Src/Codec	sourcemap	24	24	0	1.000	MATCH		65	0
+0060b640	0060b77e	D2CMP::SRC::Codec::BuildInversePaletteFromBitmask	Source/D2CMP/Src/Codec	sourcemap	88	88	0	1.000	MATCH	5 refs unverified	315	0
 0060b780	0060b7a5	D2CMP::SRC::Codec::CODEC_GetRunBits	Source/D2CMP/Src/Codec	sourcemap	13	13	0	1.000	MATCH		37	0
-0060b7b0	0060b993	D2CMP::SRC::Codec::CODEC_DecodeFramePixels	Source/D2CMP/Src/Codec	sourcemap	170	170	0	1.000	MATCH	3 refs unverified	480	0
-0060b9a0	0060bd87	D2CMP::SRC::Codec::CODEC_DecompressFrameData	Source/D2CMP/Src/Codec	sourcemap	321	321	0	1.000	MATCH	14 refs unverified	994	0
+0060b7b0	0060b993	D2CMP::SRC::Codec::sDecodeFramePixels	Source/D2CMP/Src/Codec	sourcemap	170	170	0	1.000	MATCH	3 refs unverified	480	0
+0060b9a0	0060bd87	D2CMP::SRC::Codec::DecompressFrameData	Source/D2CMP/Src/Codec	sourcemap	321	321	0	1.000	MATCH	14 refs unverified	994	0
 0060bd90	0060bdad	D2CMP::SRC::Codec::CODEC_RemapBytes	Source/D2CMP/Src/Codec	exact	12	12	0	1.000	MATCH		29	0
-0060bdb0	0060bf14	D2CMP::SRC::Codec::CODEC_EncodeRLE	Source/D2CMP/Src/Codec	sourcemap	129	129	0	1.000	MATCH	1 refs unverified	356	0
-0060bf20	0060bfee	D2CMP::SRC::Codec::CODEC_LoadPaletteFromFile	Source/D2CMP/Src/Codec	sourcemap	82	82	0	1.000	MATCH		206	0
-0060bff0	0060cd24	D2CMP::SRC::Codec::CODEC_DecompressAllFrames	Source/D2CMP/Src/Codec	sourcemap	891	891	0	0.997	MATCH	53 refs unverified	3371	0
-0060cd30	0060cd4c	D2CMP::SRC::CelCmp::GFX_InitGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	28	0
-0060cd50	0060cd6b	D2CMP::SRC::CelCmp::GFX_DestroyGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
-0060cd70	0060cdad	D2CMP::SRC::FindTiles::FINDTILE_ComputeHash	Source/D2CMP/Src/FindTiles	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	61	0
-0060cdb0	0060cdfa	D2CMP::SRC::FindTiles::FINDTILE_AllocHashTable	Source/D2CMP/Src/FindTiles	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	74	0
-0060ce00	0060ce95	D2CMP::SRC::FindTiles::FINDTILE_FreeHashTable	Source/D2CMP/Src/FindTiles	sourcemap	53	53	0	1.000	MATCH		149	0
-0060cea0	0060cef6	D2CMP::SRC::FindTiles::FINDTILE_AddTileToChain	Source/D2CMP/Src/FindTiles	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	86	0
-0060cf00	0060cf91	D2CMP::SRC::FindTiles::FINDTILE_AllocHashEntry	Source/D2CMP/Src/FindTiles	sourcemap	47	47	0	0.979	MATCH	1 refs unverified	145	0
-0060cfa0	0060d033	D2CMP::SRC::FindTiles::FINDTILE_Register	Source/D2CMP/Src/FindTiles	sourcemap	59	59	0	0.983	MATCH	1 refs unverified	147	0
-0060d040	0060d105	D2CMP::SRC::FindTiles::FINDTILE_Lookup	Source/D2CMP/Src/FindTiles	sourcemap	81	81	0	0.988	MATCH	1 refs unverified	197	0
-0060d110	0060d18e	D2CMP::SRC::CelCmp::CELCMP_ApplyColorKeyToAllPixels	Source/D2CMP/Src/CelCmp	sourcemap	51	51	0	1.000	MATCH		126	0
-0060d190	0060d27f	D2CMP::SRC::Raw::RAW_CreateCelFrames	Source/D2CMP/Src/Raw	sourcemap	87	87	0	1.000	MATCH	1 refs unverified	233	0
-0060d280	0060d30f	D2CMP::SUBTILE_CountRunLength	Source/D2CMP/D2CMPRoot	sourcemap	57	57	0	0.982	MATCH	1 refs unverified	143	0
-0060d310	0060d39d	D2CMP::SRC::SubTile::SUBTILE_CountRunLength	Source/D2CMP/Src/SubTile	sourcemap	55	55	0	0.982	MATCH	1 refs unverified	138	0
-0060d3a0	0060d42f	D2CMP::SUBTILE_CountRunLengthForByte	Source/D2CMP/D2CMPRoot	sourcemap	57	57	0	0.982	MATCH	1 refs unverified	143	0
-0060d430	0060d50f	D2CMP::SRC::SubTile::SUBTILE_CompressToRLE	Source/D2CMP/Src/SubTile	sourcemap	86	86	0	1.000	MATCH		223	0
-0060d510	0060d5a4	D2CMP::SRC::SubTile::SUBTILE_AllocAndCompress	Source/D2CMP/Src/SubTile	sourcemap	53	53	0	0.981	MATCH	1 refs unverified	148	0
-0060d5b0	0060d6e2	D2CMP::SRC::SubTile::SUBTILE_ConvertToIndexed	Source/D2CMP/Src/SubTile	sourcemap	108	108	0	0.991	MATCH	1 refs unverified	306	0
-0060d6f0	0060d7b8	D2CMP::SRC::SubTile::SUBTILE_ConvertRGBToIndexed	Source/D2CMP/Src/SubTile	sourcemap	76	76	0	0.987	MATCH	1 refs unverified	200	0
-0060d7c0	0060d7dd	D2CMP::SRC::SubTile::Unreferenced_0060d7c0	Source/D2CMP/Src/SubTile	sourcemap	11	11	0	1.000	MATCH		29	0
-0060d7e0	0060d83a	D2CMP::SRC::SubTile::SUBTILE_CheckIfIsometricEmpty	Source/D2CMP/Src/SubTile	sourcemap	39	39	0	1.000	MATCH		90	0
-0060d840	0060d9b8	D2CMP::SRC::SubTile::SUBTILE_CompressIsometricShape	Source/D2CMP/Src/SubTile	sourcemap	129	129	0	0.992	MATCH	2 refs unverified	376	0
-0060d9c0	0060da7e	D2CMP::SRC::SubTile::SUBTILE_ExtractIsometricPixels	Source/D2CMP/Src/SubTile	sourcemap	63	63	0	0.984	MATCH	2 refs unverified	190	0
-0060da80	0060db11	D2CMP::SRC::SubTile::SUBTILE_CompressWithColorKey	Source/D2CMP/Src/SubTile	sourcemap	51	51	0	1.000	MATCH		145	0
-0060db20	0060db59	D2CMP::SRC::SubTile::SUBTILE_RecompressExisting	Source/D2CMP/Src/SubTile	sourcemap	23	23	0	1.000	MATCH		57	0
-0060db60	0060dc25	D2CMP::SRC::SubTile::CELCMP_CompressAllFramesWithColorKey	Source/D2CMP/Src/SubTile	sourcemap	71	71	0	0.986	MATCH	1 refs unverified	197	0
+0060bdb0	0060bf14	D2CMP::SRC::Codec::EncodeRLE	Source/D2CMP/Src/Codec	sourcemap	129	129	0	1.000	MATCH	1 refs unverified	356	0
+0060bf20	0060bfee	D2CMP::SRC::Codec::LoadPaletteFromFile	Source/D2CMP/Src/Codec	sourcemap	82	82	0	1.000	MATCH		206	0
+0060bff0	0060cd24	D2CMP::SRC::Codec::DecompressAllFrames	Source/D2CMP/Src/Codec	sourcemap	891	891	0	0.997	MATCH	53 refs unverified	3371	0
+0060cd30	0060cd4c	D2CMP::SRC::CelCmp::GfxInitGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	28	0
+0060cd50	0060cd6b	D2CMP::SRC::CelCmp::GfxFreeGlobalCriticalSection	Source/D2CMP/Src/CelCmp	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	27	0
+0060cd70	0060cdad	D2CMP::SRC::FindTiles::CalcHash	Source/D2CMP/Src/FindTiles	sourcemap	23	23	0	0.957	MATCH	1 refs unverified	61	0
+0060cdb0	0060cdfa	D2CMP::SRC::FindTiles::AllocHashTable	Source/D2CMP/Src/FindTiles	sourcemap	25	25	0	0.960	MATCH	1 refs unverified	74	0
+0060ce00	0060ce95	D2CMP::SRC::FindTiles::FreeHashTable	Source/D2CMP/Src/FindTiles	sourcemap	53	53	0	1.000	MATCH		149	0
+0060cea0	0060cef6	D2CMP::SRC::FindTiles::sAddTileToChain	Source/D2CMP/Src/FindTiles	sourcemap	30	30	0	0.967	MATCH	1 refs unverified	86	0
+0060cf00	0060cf91	D2CMP::SRC::FindTiles::sAllocHashEntry	Source/D2CMP/Src/FindTiles	sourcemap	47	47	0	0.979	MATCH	1 refs unverified	145	0
+0060cfa0	0060d033	D2CMP::SRC::FindTiles::Register	Source/D2CMP/Src/FindTiles	sourcemap	59	59	0	0.983	MATCH	1 refs unverified	147	0
+0060d040	0060d105	D2CMP::SRC::FindTiles::Find	Source/D2CMP/Src/FindTiles	sourcemap	81	81	0	0.988	MATCH	1 refs unverified	197	0
+0060d110	0060d18e	D2CMP::SRC::CelCmp::ApplyColorKeyToAllPixels	Source/D2CMP/Src/CelCmp	sourcemap	51	51	0	1.000	MATCH		126	0
+0060d190	0060d27f	D2CMP::SRC::Raw::CreateCelFrames	Source/D2CMP/Src/Raw	sourcemap	87	87	0	1.000	MATCH	1 refs unverified	233	0
+0060d280	0060d30f	D2CMP::CountRunLength	Source/D2CMP/D2CMPRoot	sourcemap	57	57	0	0.982	MATCH	1 refs unverified	143	0
+0060d310	0060d39d	D2CMP::SRC::SubTile::CountRunLength	Source/D2CMP/Src/SubTile	sourcemap	55	55	0	0.982	MATCH	1 refs unverified	138	0
+0060d3a0	0060d42f	D2CMP::SubtileCountRunLengthForByte	Source/D2CMP/D2CMPRoot	sourcemap	57	57	0	0.982	MATCH	1 refs unverified	143	0
+0060d430	0060d50f	D2CMP::SRC::SubTile::CompressToRLE	Source/D2CMP/Src/SubTile	sourcemap	86	86	0	1.000	MATCH		223	0
+0060d510	0060d5a4	D2CMP::SRC::SubTile::AllocAndCompress	Source/D2CMP/Src/SubTile	sourcemap	53	53	0	0.981	MATCH	1 refs unverified	148	0
+0060d5b0	0060d6e2	D2CMP::SRC::SubTile::ConvertToIndexed	Source/D2CMP/Src/SubTile	sourcemap	108	108	0	0.991	MATCH	1 refs unverified	306	0
+0060d6f0	0060d7b8	D2CMP::SRC::SubTile::ConvertRGBToIndexed	Source/D2CMP/Src/SubTile	sourcemap	76	76	0	0.987	MATCH	1 refs unverified	200	0
+0060d7c0	0060d7dd	D2CMP::SRC::SubTile::IsBlockEmpty	Source/D2CMP/Src/SubTile	sourcemap	11	11	0	1.000	MATCH		29	0
+0060d7e0	0060d83a	D2CMP::SRC::SubTile::sCheckIfIsometricEmpty	Source/D2CMP/Src/SubTile	sourcemap	39	39	0	1.000	MATCH		90	0
+0060d840	0060d9b8	D2CMP::SRC::SubTile::sCompressIsometricShape	Source/D2CMP/Src/SubTile	sourcemap	129	129	0	0.992	MATCH	2 refs unverified	376	0
+0060d9c0	0060da7e	D2CMP::SRC::SubTile::ExtractIsometricPixels	Source/D2CMP/Src/SubTile	sourcemap	63	63	0	0.984	MATCH	2 refs unverified	190	0
+0060da80	0060db11	D2CMP::SRC::SubTile::sCompressWithColorKey	Source/D2CMP/Src/SubTile	sourcemap	51	51	0	1.000	MATCH		145	0
+0060db20	0060db59	D2CMP::SRC::SubTile::RecompressExisting	Source/D2CMP/Src/SubTile	sourcemap	23	23	0	1.000	MATCH		57	0
+0060db60	0060dc25	D2CMP::SRC::SubTile::CelCmpCompressAllFramesWithColorKey	Source/D2CMP/Src/SubTile	sourcemap	71	71	0	0.986	MATCH	1 refs unverified	197	0
 0060dc30	0060dc64	D2CMP::SRC::SubTile::Unreferenced_0060dc30	Source/D2CMP/Src/SubTile	sourcemap	23	23	0	1.000	MATCH		52	0
 0060dc70	0060dc88	Constructor_Unreferenced	Source/D2Common/stpl_HASHKEY_STRI	sourcemap	12	12	0	1.000	MATCH		24	0
 0060dc90	0060dca9	HASHKEY_STRI::Destructor_Unref_0060dc90	Source/D2Common/stpl_HASHKEY_STRI	sourcemap	9	9	0	1.000	MATCH		25	0

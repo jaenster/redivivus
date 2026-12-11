@@ -156,7 +156,7 @@ static BOOL __stdcall RENDERER_D3D_ExtractSpriteInfo(D2GfxDataStrc * pSprite, D2
     int32_t nOffsetX;
     int32_t nHeight;
     int32_t nOffsetY;
-    int bSpriteLoaded = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(pSprite, 0, 1);
+    int bSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(pSprite, 0, 1);
     if (!bSpriteLoaded) {
       return 0;
     }
@@ -201,7 +201,7 @@ static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoS
       exit(-1);
     }
 
-    D2GfxCellNodeStrc* pCellNode = (D2GfxCellNodeStrc*)D2CMP::SRC::CelCmp::CELCMP_GetDC6BlockPixelData(pDC6Block);
+    D2GfxCellNodeStrc* pCellNode = (D2GfxCellNodeStrc*)D2CMP::SRC::CelCmp::GetDC6BlockPixelData(pDC6Block);
     int32_t nOrigMode = nMode;
     if (nMode == 4) {
       nMode = 1;
@@ -273,12 +273,12 @@ static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoS
     switch (nMode) {
       case 1:
       case 4:
-        D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nOffsetX, pTexInfo->nTexHeight - pTexInfo->nOffsetY - 1, 0, 0, pPixels, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
+        D2CMP::SRC::CelCmp::DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nOffsetX, pTexInfo->nTexHeight - pTexInfo->nOffsetY - 1, 0, 0, pPixels, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
         break;
 
       case 2:
         {
-          D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nOffsetX, pTexInfo->nTexHeight - pTexInfo->nOffsetY - 1, 0, 0, pPixels, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
+          D2CMP::SRC::CelCmp::DrawCelFrame(pTexInfo->pSprite, -pTexInfo->nOffsetX, pTexInfo->nTexHeight - pTexInfo->nOffsetY - 1, 0, 0, pPixels, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, pPalette);
           uint8_t* pPixel = gpD3DTextureSpritePoolMemory0;
           uint8_t* pRemapTable = gpPaletteTable[0x46];
           for (int i = 0; i < pTexInfo->nTexArea; i++) {
@@ -292,7 +292,7 @@ static int32_t __stdcall RENDERER_DIRECT3D_UploadTextureToCache(D2D3DSpriteInfoS
 
       case 3:
         {
-          D2CMP::SRC::CelCmp::CELCMP_DrawCelFrame(pTexInfo->pSprite, 1 - pTexInfo->nOffsetX, pTexInfo->nTexHeight - pTexInfo->nOffsetY - 2, 0, 0, pPixels, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, nullptr);
+          D2CMP::SRC::CelCmp::DrawCelFrame(pTexInfo->pSprite, 1 - pTexInfo->nOffsetX, pTexInfo->nTexHeight - pTexInfo->nOffsetY - 2, 0, 0, pPixels, pTexInfo->nTexHeight, pTexInfo->nTexWidth, nullptr, nullptr, nullptr);
           uint8_t* pOutline = (uint8_t*)gpD3DTextureSpritePoolMemory1;
           if (!pOutline) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19a);
@@ -934,7 +934,7 @@ void __stdcall RENDERER_D3D_InitializeTexturePools() {
           }
 
           gd3dVertexBufferOffset = 0;
-          D2CMP::SRC::CelCmp::CELCMP_SetPixelDataFreeCallback(D3D_PixelDataFreeCallback_ClearCacheNodes);
+          D2CMP::SRC::CelCmp::SetPixelDataFreeCallback(D3D_PixelDataFreeCallback_ClearCacheNodes);
           return;
         }
       }

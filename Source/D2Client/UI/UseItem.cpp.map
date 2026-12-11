@@ -311,7 +311,7 @@
         "UNITS_FindClientSideUnit",
         "memset",
         "DC6_AssignParams",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GFXUTIL_GetOverlayDimensions",
         "ChangeAnimMode",
         "DrawItemGfx",

@@ -160,7 +160,7 @@
       "namespace": "D2Client::GAME::Rendering",
       "calledFunctions": [
         "DrawRenderStats",
-        "SPRITECACHE_GetStats",
+        "GetStats",
         "sprintf",
         "D2GFX_DrawString",
         "D2GFX_GetRenderStatistics"
@@ -193,11 +193,11 @@
         "GFX_GetGfxMemory",
         "GFX_GetCofCacheMemLimit",
         "GFX_GetCofCacheMemUsage",
-        "SPRITECACHE_GetCacheSize",
-        "SPRITECACHE_GetMemUsage",
+        "GetCacheSize",
+        "GetMemUsage",
         "GetAsyncFileCountReturnZero2",
-        "CELDATACACHE_GetMemLimit",
-        "CELDATACACHE_GetMemUsage",
+        "CelDataCacheGetMemLimit",
+        "CelDataCacheGetMemUsage",
         "SOUNDHDR_Nop",
         "DrawRenderStats"
       ],
@@ -222,7 +222,7 @@
       "calledFunctions": [
         "ResetStats",
         "D2GFX_GetRenderStatistics",
-        "SPRITECACHE_Lock"
+        "Lock"
       ],
       "dh": "513b332b"
     },

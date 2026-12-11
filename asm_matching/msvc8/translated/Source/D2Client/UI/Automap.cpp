@@ -2268,34 +2268,34 @@ void __stdcall AUTOMAP_LoadDC6Sprites() {
         {
           sprintf(szPath, "%s\\UI\\AutoMap\\MaxiMapS", "DATA\\GLOBAL");
           pAutoMapDC6[0] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-          nAutoMapDC6FrameCount[0] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pAutoMapDC6[0]);
+          nAutoMapDC6FrameCount[0] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[0]);
           sprintf(szPath, "%s\\UI\\AutoMap\\Act2MapS", "DATA\\GLOBAL");
           pAutoMapDC6[1] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-          nAutoMapDC6FrameCount[1] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pAutoMapDC6[1]);
+          nAutoMapDC6FrameCount[1] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[1]);
           sprintf(szPath, "%s\\UI\\AutoMap\\Act4MapS", "DATA\\GLOBAL");
           pAutoMapDC6[2] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-          nAutoMapDC6FrameCount[2] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pAutoMapDC6[2]);
+          nAutoMapDC6FrameCount[2] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[2]);
           sprintf(szPath, "%s\\UI\\AutoMap\\ExTnMapS", "DATA\\GLOBAL");
           pAutoMapDC6[3] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-          nAutoMapDC6FrameCount[3] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pAutoMapDC6[3]);
+          nAutoMapDC6FrameCount[3] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[3]);
           break;
         }
       default:
         {
           sprintf(szPath, "%s\\UI\\AutoMap\\MaxiMap", "DATA\\GLOBAL");
           pAutoMapDC6[0] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-          nAutoMapDC6FrameCount[0] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pAutoMapDC6[0]);
+          nAutoMapDC6FrameCount[0] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[0]);
           sprintf(szPath, "%s\\UI\\AutoMap\\Act2Map", "DATA\\GLOBAL");
           pAutoMapDC6[1] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-          nAutoMapDC6FrameCount[1] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pAutoMapDC6[1]);
+          nAutoMapDC6FrameCount[1] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[1]);
           sprintf(szPath, "%s\\UI\\AutoMap\\Act4Map", "DATA\\GLOBAL");
           pAutoMapDC6[2] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-          nAutoMapDC6FrameCount[2] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pAutoMapDC6[2]);
+          nAutoMapDC6FrameCount[2] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[2]);
           bIsExpansion = Fog::D2CheckExpansionGame();
           if (bIsExpansion) {
             sprintf(szPath, "%s\\UI\\AutoMap\\ExTnMap", "DATA\\GLOBAL");
             pAutoMapDC6[3] = Core::Archive::IMAGE_LoadDC6Ex(szPath, 0);
-            nAutoMapDC6FrameCount[3] = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pAutoMapDC6[3]);
+            nAutoMapDC6FrameCount[3] = D2CMP::SRC::CelCmp::ImageGetFramesCount(pAutoMapDC6[3]);
           } else {
             pAutoMapDC6[3] = 0;
             nAutoMapDC6FrameCount[3] = 0;

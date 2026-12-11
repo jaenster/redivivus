@@ -66,7 +66,7 @@ namespace D2CMP::SRC::CelCmp::CELLIST {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
-void __fastcall Unreferenced_00602bd0(struct StormLinkedListStrc * pList, int32_t * pnLinkOffset);
+void __fastcall ConstructWithLinkOffset(struct StormLinkedListStrc * pList, int32_t * pnLinkOffset);
 ::CELLIST * __thiscall ScalarDeletingDestructor(::CELLIST * pThis, uint32_t dwFlags);
 #endif // D2_MODULE_D2CMP
 

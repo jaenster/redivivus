@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/FindTiles.cpp",
   "functions": [
     {
-      "name": "FINDTILE_ComputeHash",
+      "name": "CalcHash",
       "address": "0060cd70",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2CMP::SRC::FindTiles",
       "calledFunctions": [
-        "FINDTILE_ComputeHash",
+        "CalcHash",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "name": "FINDTILE_AllocHashTable",
+      "name": "AllocHashTable",
       "address": "0060cdb0",
       "lines": [
         {
@@ -49,7 +49,7 @@
       ],
       "namespace": "D2CMP::SRC::FindTiles",
       "calledFunctions": [
-        "FINDTILE_AllocHashTable",
+        "AllocHashTable",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -63,7 +63,7 @@
       "dh": "c86a4ad9"
     },
     {
-      "name": "FINDTILE_FreeHashTable",
+      "name": "FreeHashTable",
       "address": "0060ce00",
       "lines": [
         {
@@ -73,7 +73,7 @@
       ],
       "namespace": "D2CMP::SRC::FindTiles",
       "calledFunctions": [
-        "FINDTILE_FreeHashTable",
+        "FreeHashTable",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "name": "FINDTILE_AddTileToChain",
+      "name": "sAddTileToChain",
       "address": "0060cea0",
       "lines": [
         {
@@ -100,7 +100,7 @@
       ],
       "namespace": "D2CMP::SRC::FindTiles",
       "calledFunctions": [
-        "FINDTILE_AddTileToChain",
+        "sAddTileToChain",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "name": "FINDTILE_AllocHashEntry",
+      "name": "sAllocHashEntry",
       "address": "0060cf00",
       "lines": [
         {
@@ -135,7 +135,7 @@
       ],
       "namespace": "D2CMP::SRC::FindTiles",
       "calledFunctions": [
-        "FINDTILE_AllocHashEntry",
+        "sAllocHashEntry",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "name": "FINDTILE_Register",
+      "name": "Register",
       "address": "0060cfa0",
       "lines": [
         {
@@ -171,10 +171,10 @@
       ],
       "namespace": "D2CMP::SRC::FindTiles",
       "calledFunctions": [
-        "FINDTILE_Register",
-        "FINDTILE_ComputeHash",
-        "FINDTILE_AddTileToChain",
-        "FINDTILE_AllocHashEntry",
+        "Register",
+        "CalcHash",
+        "sAddTileToChain",
+        "sAllocHashEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "name": "FINDTILE_Lookup",
+      "name": "Find",
       "address": "0060d040",
       "lines": [
         {
@@ -210,8 +210,8 @@
       ],
       "namespace": "D2CMP::SRC::FindTiles",
       "calledFunctions": [
-        "FINDTILE_Lookup",
-        "FINDTILE_ComputeHash",
+        "Find",
+        "CalcHash",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

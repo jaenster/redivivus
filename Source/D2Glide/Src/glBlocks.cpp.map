@@ -111,7 +111,7 @@
       "namespace": "D2Glide::glBlocks",
       "calledFunctions": [
         "GLBLOCKS_LoadFloorTileTexture",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "GLBLOCKS_RenderTileSubBlocks",
         "GLFLOOR_EnsureCapacity",
         "GetInstructionPointer",

@@ -24,7 +24,7 @@ static_assert(sizeof(void*) != 4 || sizeof(::D2CelDataHashEntryStrc) == 0x30, "D
 namespace D2CMP::SRC::CelDataHash {
 
 // The cel-cache bucket of a file name: its case-folded Storm hash, folded to 9 bits.
-// 0060ae80 is the out-of-line copy, with no callers; CELDATAHASH_AllocEntry expands it (the Mac too).
+// 0060ae80 is the out-of-line copy, with no callers; AllocEntry expands it (the Mac too).
 static inline uint32_t CELDATAHASH_GetBucketIndex(char * szFileName) {
     uint32_t nRawHash = Storm::Source::SSTR::SStrHash(szFileName, 1, 0);
     return ((nRawHash >> 8 ^ nRawHash) >> 0x10 ^ nRawHash >> 8 ^ nRawHash) & 0x1ff;
@@ -32,7 +32,7 @@ static inline uint32_t CELDATAHASH_GetBucketIndex(char * szFileName) {
 
 // @sourcefile .\SRC\CelDataHash.cpp
 // 1.14d mac: 0012c99d
-void __fastcall CELDATAHASH_UnlinkEntry(D2CelDataHashTableStrc * pHashTable, D2CelDataHashEntryStrc * pEntry, D2PoolManagerStrc * pMemory) {
+void __fastcall UnlinkEntry(D2CelDataHashTableStrc * pHashTable, D2CelDataHashEntryStrc * pEntry, D2PoolManagerStrc * pMemory) {
     if (pHashTable->apBuckets[pEntry->nBucket] == pEntry) {
       pHashTable->apBuckets[pEntry->nBucket] = pEntry->pNext;
     }
@@ -41,12 +41,12 @@ void __fastcall CELDATAHASH_UnlinkEntry(D2CelDataHashTableStrc * pHashTable, D2C
 }
 
 // 1.14d mac: 0012c97f
-void __fastcall CELDATAHASH_InitHashTable(D2CelDataHashTableStrc * pHashTable) {
+void __fastcall InitHashTable(D2CelDataHashTableStrc * pHashTable) {
     memset(pHashTable, 0, sizeof(*pHashTable));
 }
 
 // @sourcefile .\SRC\CelDataHash.cpp
-void __fastcall GFX_FreeAllCacheEntries(D2PoolManagerStrc * pMemory, D2CelDataHashTableStrc * pHashTable) {
+void __fastcall GfxFreeAllCacheEntries(D2PoolManagerStrc * pMemory, D2CelDataHashTableStrc * pHashTable) {
     D2CelDataHashEntryStrc* pNextEntry;
     uint32_t nBucketIdx = 0;
     while (true) {
@@ -77,7 +77,7 @@ void __fastcall GFX_FreeAllCacheEntries(D2PoolManagerStrc * pMemory, D2CelDataHa
 }
 
 // 1.14d mac: 0012c9f2
-D2CelDataHashEntryStrc * __fastcall CELDATAHASH_FindByFilename(D2CelDataHashTableStrc * pHashTable, char * szFileName) {
+D2CelDataHashEntryStrc * __fastcall FindByFilename(D2CelDataHashTableStrc * pHashTable, char * szFileName) {
     if (*szFileName == '\0') {
       return nullptr;
     }
@@ -101,7 +101,7 @@ D2CelDataHashEntryStrc * __fastcall CELDATAHASH_FindByFilename(D2CelDataHashTabl
 
 // @sourcefile .\SRC\CelDataHash.cpp
 // 1.14d mac: 0012ca68
-D2CelDataHashEntryStrc * __fastcall CELDATAHASH_AllocEntry(D2PoolManagerStrc * pPoolManager, D2CelDataHashTableStrc * pHashTable, void * nRefCount, char * szFileName) {
+D2CelDataHashEntryStrc * __fastcall AllocEntry(D2PoolManagerStrc * pPoolManager, D2CelDataHashTableStrc * pHashTable, void * nRefCount, char * szFileName) {
     D2CelDataHashEntryStrc* pNewEntry = D2_NEW_POOL_AT(pPoolManager, D2CelDataHashEntryStrc, ".\\SRC\\CelDataHash.cpp", 0x88);
     pNewEntry->pData = nRefCount;
     uint32_t nBucketIdx = CELDATAHASH_GetBucketIndex(szFileName);
@@ -121,7 +121,7 @@ D2CelDataHashEntryStrc * __fastcall CELDATAHASH_AllocEntry(D2PoolManagerStrc * p
 
 // @sourcefile .\SRC\CelDataHash.cpp
 // 1.14d mac: 0012cb1f
-void __fastcall GFX_RemoveCacheEntry(D2PoolManagerStrc * pMemory, D2CelDataHashTableStrc * pHashTable, D2CelDataHashEntryStrc * pEntry) {
+void __fastcall GfxRemoveCacheEntry(D2PoolManagerStrc * pMemory, D2CelDataHashTableStrc * pHashTable, D2CelDataHashEntryStrc * pEntry) {
     if (!pEntry) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xb2);
       exit(-1);
@@ -139,7 +139,7 @@ void __fastcall GFX_RemoveCacheEntry(D2PoolManagerStrc * pMemory, D2CelDataHashT
     D2_FREE_POOL_AT(pMemory, pEntry, ".\\SRC\\CelDataHash.cpp", 0x3a);
 }
 
-void __fastcall IGNORELIST_Initialize_Unref_0060b130(D2CelDataHashTableStrc * pHashTable) {
+void __fastcall IgnorelistInit(D2CelDataHashTableStrc * pHashTable) {
 
 }
 

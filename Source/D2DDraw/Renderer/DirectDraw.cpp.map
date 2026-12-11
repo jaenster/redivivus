@@ -963,7 +963,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "DrawShadowTile",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "RENDERER_DDRAW_AreBlendedShadowsEnabled"
       ],
       "usedTypes": [
@@ -1006,7 +1006,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "DrawTransWallTile",
-        "SPRITECACHE_AllocEntry"
+        "AllocEntry"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -1054,7 +1054,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "DrawWallTile",
-        "SPRITECACHE_AllocEntry"
+        "AllocEntry"
       ],
       "usedTypes": [
         "D2GfxLightStrc",
@@ -1098,7 +1098,7 @@
       "namespace": "D2DDraw::Renderer::DirectDraw",
       "calledFunctions": [
         "DrawGroundTile",
-        "SPRITECACHE_AllocEntry"
+        "AllocEntry"
       ],
       "usedTypes": [
         "D2GfxLightExStrc",
@@ -1221,7 +1221,7 @@
         "SFileLoadFileEx",
         "SBmpDecodeImage",
         "SMemFree",
-        "D2GFX_FindNearestPaletteIndex",
+        "FindNearestPaletteIndex",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -1259,7 +1259,7 @@
       "calledFunctions": [
         "PlayerSmacker",
         "RENDERER_DDRAW_BlitSmackerFrame",
-        "D2GFX_FindNearestPaletteIndex",
+        "FindNearestPaletteIndex",
         "CloseSmacker"
       ],
       "usedTypes": [

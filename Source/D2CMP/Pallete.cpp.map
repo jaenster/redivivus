@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Pallete.cpp",
   "functions": [
     {
-      "name": "PALETTE_LoadFromFile",
+      "name": "PaletteLoadFromFile",
       "address": "006009c0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2CMP::Pallete",
       "calledFunctions": [
-        "PALETTE_LoadFromFile",
+        "PaletteLoadFromFile",
         "CheckIfFileExists",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "name": "PALETTE_InitItemPalettes",
+      "name": "PaletteInitItemPalettes",
       "address": "00600b80",
       "lines": [
         {
@@ -52,13 +52,13 @@
       ],
       "namespace": "D2CMP::Pallete",
       "calledFunctions": [
-        "PALETTE_InitItemPalettes",
-        "PALETTE_LoadFromFile"
+        "PaletteInitItemPalettes",
+        "PaletteLoadFromFile"
       ],
       "dh": "a549c82a"
     },
     {
-      "name": "PALETTE_SetAct",
+      "name": "PaletteSetAct",
       "address": "00600c00",
       "lines": [
         {
@@ -68,7 +68,7 @@
       ],
       "namespace": "D2CMP::Pallete",
       "calledFunctions": [
-        "PALETTE_SetAct"
+        "PaletteSetAct"
       ],
       "usedTypes": [
         "int32_t"
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "name": "PALETTE_GetItemPalette",
+      "name": "PaletteGetItemPalette",
       "address": "00600c20",
       "lines": [
         {
@@ -92,7 +92,7 @@
       ],
       "namespace": "D2CMP::Pallete",
       "calledFunctions": [
-        "PALETTE_GetItemPalette"
+        "PaletteGetItemPalette"
       ],
       "usedTypes": [
         "int32_t",
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00600c60",
+      "name": "FindLowestSetBitThunk",
       "address": "00600c60",
       "lines": [
         {
@@ -121,7 +121,7 @@
       ],
       "namespace": "D2CMP::Pallete",
       "calledFunctions": [
-        "Unreferenced_00600c60",
+        "FindLowestSetBitThunk",
         "D2MEM_FindLowestSetBit"
       ],
       "dh": "1a1cbc3d",
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "PALETTE_GetColorShiftIndex",
+      "name": "PaletteGetColorShiftIndex",
       "address": "00600c70",
       "lines": [
         {
@@ -143,7 +143,7 @@
       ],
       "namespace": "D2CMP::Pallete",
       "calledFunctions": [
-        "PALETTE_GetColorShiftIndex",
+        "PaletteGetColorShiftIndex",
         "D2MEM_FindLowestSetBit"
       ],
       "usedTypes": [

@@ -19,7 +19,7 @@
 
 namespace D2CMP { namespace SRC { namespace Raw {
 
-void __fastcall RAW_CreateCelFrames(::CELLIST * pRawFile, DC6 * pCelFile) {
+void __fastcall CreateCelFrames(::CELLIST * pRawFile, DC6 * pCelFile) {
     uint32_t nDirAngle;
     uint32_t nDirIndex;
     ::TCELENTRY* nDirCount;
@@ -48,7 +48,7 @@ void __fastcall RAW_CreateCelFrames(::CELLIST * pRawFile, DC6 * pCelFile) {
         nDirAngle = 1;
       }
 
-      nDirIndex = CelCmp::CELCMP_GetDirectionFrameTableIndex(nDirAngle, uVar1);
+      nDirIndex = CelCmp::GetDirectionFrameTableIndex(nDirAngle, uVar1);
       uVar1 = iFrame % nFramesPerDir;
       pCelFile->pBlocks[nDirIndex * nFramesPerDir + uVar1] = pNewFrame;
       iFrame++;

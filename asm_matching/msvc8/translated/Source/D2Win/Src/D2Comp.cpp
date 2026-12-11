@@ -2499,7 +2499,7 @@ static int32_t __stdcall D2COMP_LoadLayerSpritesAndCalcHeight(uint8_t * pbLayerC
         sGfxData.nComponentType = nComponentType;
         D2COMP_PopulateComponentFromCOF(nCOFContext, &sGfxData);
         sGfxData.dwRenderFlags |= 2;
-        nLoadedCount = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
+        nLoadedCount = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
         if (nLoadedCount && sGfxData.pDC6Block) {
           nLoadedCount = D2CMP::SRC::CelCmp::GetDC6OffsetY(sGfxData.pDC6Block);
           nLoadedCount += nCOFContext->nScreenX;
@@ -3228,9 +3228,9 @@ static int32_t __stdcall D2COMP_ResolveWeaponClass(int32_t nPlayerClassId, uint8
 // 1.14d mac: 00040e8c
 void __stdcall D2COMP_SetSelectionAndAuraImages(DC6 * pDC6, DC6 * pDC62) {
     gpUniqueCursorDC6 = pDC6;
-    gnUniqueCursorMaxFrames = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pDC6);
+    gnUniqueCursorMaxFrames = D2CMP::SRC::CelCmp::ImageGetFramesCount(pDC6);
     gpPentaSpinCursorDC6 = pDC62;
-    gnPentaSpinCursorMaxFrames = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(pDC62);
+    gnPentaSpinCursorMaxFrames = D2CMP::SRC::CelCmp::ImageGetFramesCount(pDC62);
 }
 
 // 1.14d mac: 00041752

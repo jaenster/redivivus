@@ -9,7 +9,7 @@
 
 namespace D2CMP { namespace SRC { namespace CelCmp { namespace CELLIST {
 
-void __fastcall Unreferenced_00602bd0(StormLinkedListStrc * pList, int32_t * pnLinkOffset) {
+void __fastcall ConstructWithLinkOffset(StormLinkedListStrc * pList, int32_t * pnLinkOffset) {
     if (!pList) {
       return;
     }

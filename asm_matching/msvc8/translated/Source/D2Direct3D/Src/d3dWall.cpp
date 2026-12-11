@@ -649,7 +649,7 @@ draw_subtile:
 
 BOOL __fastcall DrawShadowTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, int nDrawMode, int nScreenPanels) {
     BOOL bRendered = 0;
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       uint8_t nAlpha = 0xff;
       RENDERER_D3D_SetBlendMode(1);
       if (RENDERER_D3D_IsShadowBlendingEnabled()) {
@@ -820,7 +820,7 @@ static BOOL __stdcall RENDERER_D3D_RenderWallTileWithPerspective(D2TileLibraryEn
 }
 
 static BOOL __stdcall RENDERER_D3D_DrawTransparentWallTile(D2TileLibraryEntryStrc * pTile, uint8_t nAlpha, int nPosX, int nPosY, D2GfxLightStrc * pLight, int nScreenPanels) {
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       RENDERER_D3D_SetBlendMode(1);
       int nBlendMode = 1;
       if (nAlpha != 0xff) {
@@ -845,7 +845,7 @@ BOOL __fastcall DrawTransWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int
 
 BOOL __fastcall DrawWallTile(D2TileLibraryEntryStrc * pTile, int nPosX, int nPosY, D2GfxLightStrc * pLight, int nScreenPanels) {
     BOOL bResult = 0;
-    if (D2CMP::SRC::SpriteCache::SPRITECACHE_AllocEntry(pTile, 1, 0)) {
+    if (D2CMP::SRC::SpriteCache::AllocEntry(pTile, 1, 0)) {
       RENDERER_D3D_SetBlendMode(1);
       SetBlendMode(1);
       RENDERER_D3D_SetTextureFilterMode(1);

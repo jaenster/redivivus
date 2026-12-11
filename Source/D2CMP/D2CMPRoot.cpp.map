@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/D2CMPRoot.cpp",
   "functions": [
     {
-      "name": "SPRITECACHE_LRU_FreeEntryCallback",
+      "name": "SpriteCacheLRUFreeEntryCallback",
       "address": "005fde50",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "SPRITECACHE_LRU_FreeEntryCallback",
+        "SpriteCacheLRUFreeEntryCallback",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "name": "SPRITECACHE_LRU_RemoveCacheEntryCallback",
+      "name": "SpriteCacheLRURemoveCacheEntryCallback",
       "address": "005fe1d0",
       "lines": [
         {
@@ -41,8 +41,8 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "SPRITECACHE_LRU_RemoveCacheEntryCallback",
-        "GFX_RemoveCacheEntry"
+        "SpriteCacheLRURemoveCacheEntryCallback",
+        "GfxRemoveCacheEntry"
       ],
       "usedTypes": [
         "D2LRUCacheNodeStrc"
@@ -56,7 +56,7 @@
       ]
     },
     {
-      "name": "CELCMP_AllocateCelListKey",
+      "name": "CelCmpAllocCelListKey",
       "address": "00604940",
       "lines": [
         {
@@ -66,7 +66,7 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "CELCMP_AllocateCelListKey",
+        "CelCmpAllocCelListKey",
         "NewLock",
         "Clear",
         "GetInstructionPointer",
@@ -100,7 +100,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_GetSoundIndexIndex",
+      "name": "TileProjectGetSoundIndexIndex",
       "address": "00604d10",
       "lines": [
         {
@@ -110,7 +110,7 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "TILEPROJECT_GetSoundIndexIndex",
+        "TileProjectGetSoundIndexIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -128,7 +128,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_GetMainIndex",
+      "name": "TileProjectGetMainIndex",
       "address": "00604d40",
       "lines": [
         {
@@ -138,7 +138,7 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "TILEPROJECT_GetMainIndex",
+        "TileProjectGetMainIndex",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -157,7 +157,7 @@
       ]
     },
     {
-      "name": "TILEPROJECT_GetAnimatedSubstDataPtr",
+      "name": "TileProjectGetAnimatedSubstDataPtr",
       "address": "00604d80",
       "lines": [
         {
@@ -167,7 +167,7 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "TILEPROJECT_GetAnimatedSubstDataPtr",
+        "TileProjectGetAnimatedSubstDataPtr",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "name": "D2CMP_MaxDouble",
+      "name": "MaxDouble",
       "address": "00604db0",
       "lines": [
         {
@@ -195,7 +195,7 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "D2CMP_MaxDouble"
+        "MaxDouble"
       ],
       "dh": "114b7cca",
       "paramStorage": [
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "name": "D2CMP_MinDouble",
+      "name": "MinDouble",
       "address": "00604dd0",
       "lines": [
         {
@@ -220,7 +220,7 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "D2CMP_MinDouble"
+        "MinDouble"
       ],
       "dh": "dc4a2cf3",
       "paramStorage": [
@@ -235,7 +235,7 @@
       ]
     },
     {
-      "name": "SUBTILE_CountRunLength",
+      "name": "CountRunLength",
       "address": "0060d280",
       "lines": [
         {
@@ -245,7 +245,7 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "SUBTILE_CountRunLength",
+        "CountRunLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -279,7 +279,7 @@
       ]
     },
     {
-      "name": "SUBTILE_CountRunLengthForByte",
+      "name": "SubtileCountRunLengthForByte",
       "address": "0060d3a0",
       "lines": [
         {
@@ -289,7 +289,7 @@
       ],
       "namespace": "D2CMP",
       "calledFunctions": [
-        "SUBTILE_CountRunLengthForByte",
+        "SubtileCountRunLengthForByte",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

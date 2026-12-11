@@ -168,7 +168,7 @@
       ],
       "namespace": "D2Win::Src::D2WinImage",
       "calledFunctions": [
-        "IMAGE_GetFramesCount",
+        "ImageGetFramesCount",
         "D2WINIMAGE_SetFrame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -238,7 +238,7 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "IMAGE_GetFramesCount"
+        "ImageGetFramesCount"
       ],
       "usedTypes": [
         "D2WinImage",

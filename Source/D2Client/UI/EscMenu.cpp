@@ -59346,7 +59346,7 @@ void __stdcall ESCMENU_Initialize() {
     gpEscMenuOptSkullDC6 = Core::Archive::IMAGE_LoadDC6Ex(szWidgetPath, 0);
     memset(&sStarGfxData, 0, sizeof(sStarGfxData));
     sStarGfxData.pDC6 = ui::UI_GetCursorIconIndex();
-    uint32_t nStarFrameCount = D2CMP::SRC::CelCmp::IMAGE_GetFramesCount(sStarGfxData.pDC6);
+    uint32_t nStarFrameCount = D2CMP::SRC::CelCmp::ImageGetFramesCount(sStarGfxData.pDC6);
     int32_t nMaxStarWidth = 0;
     sStarGfxData.nFrameNumber = 0;
     if (nStarFrameCount > 0) {

@@ -1564,7 +1564,7 @@
         "DC6_FreeAndDelete",
         "sprintf",
         "IMAGE_LoadDC6Ex",
-        "IMAGE_GetFramesCount",
+        "ImageGetFramesCount",
         "D2CheckExpansionGame"
       ],
       "usedTypes": [

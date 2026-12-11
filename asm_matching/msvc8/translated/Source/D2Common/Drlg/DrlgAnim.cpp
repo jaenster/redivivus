@@ -96,8 +96,8 @@ void __fastcall DRLGROOMTILE_CountAnimTilesFromGrid(D2RoomExStrc * pRoomEx, D2Dr
             nSubIndex = 0;
           }
 
-          uint32_t nMatchCount = D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects(pRoomEx->apTiles, nOrientation, nMainIndex, nSubIndex, aTileResults, 0x28);
-          if (nMatchCount && (D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(aTileResults[0]) & 0x100)) {
+          uint32_t nMatchCount = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, nOrientation, nMainIndex, nSubIndex, aTileResults, 0x28);
+          if (nMatchCount && (D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(aTileResults[0]) & 0x100)) {
             if (nGridFlags & 2) {
               pRoomTiles->nFloorTilesCount += nMatchCount - 1;
             } else if (nGridFlags & 1) {
@@ -143,7 +143,7 @@ void __fastcall AnimateTiles(D2RoomExStrc * pRoomEx) {
     }
 }
 
-// Builds the animated-tile frame chains for a generated room. Scans the room's tile-entry array (stride 0x30 (0xc dwords)) for tiles flagged animated (TILEPROJECT_GetTileCount bit 0x100), looks up all project tile variants into a 40-entry result buffer, allocates a D2DrlgAnimTileGridStrc from the DRLG memory pool plus a per-frame ppTileData array, and creates floor/shadow/wall tile data for each animation frame (selecting CreateFloor/Shadow/WallTileData by entry type), tagging each with flag 8. Links the new anim-tile grid onto the room's pRoomTiles->pAnimTiles list. Halts on frame-count inconsistencies. Stack-guarded.
+// Builds the animated-tile frame chains for a generated room. Scans the room's tile-entry array (stride 0x30 (0xc dwords)) for tiles flagged animated (TileProjectGetTileCount bit 0x100), looks up all project tile variants into a 40-entry result buffer, allocates a D2DrlgAnimTileGridStrc from the DRLG memory pool plus a per-frame ppTileData array, and creates floor/shadow/wall tile data for each animation frame (selecting CreateFloor/Shadow/WallTileData by entry type), tagging each with flag 8. Links the new anim-tile grid onto the room's pRoomTiles->pAnimTiles list. Halts on frame-count inconsistencies. Stack-guarded.
 // @sourcefile .\DRLG\DrlgAnim.cpp
 // 1.14d mac: 0014da2a
 // codegen-chosen: file-local and not inlined, parameters ordered room first, so VC8 picks the
@@ -161,7 +161,7 @@ static __declspec(noinline) void __fastcall DRLGANIM_AllocAnimatedTiles(D2RoomEx
     D2TileLibraryEntryStrc* aTileResults[40];
     for (int i = 0; i < nTileCount; ++i) {
       D2DrlgTileDataStrc* pTile = &pTiles[i];
-      if (pTile->pTileLibraryEntry && (D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetTileCount(pTile->pTileLibraryEntry) & 0x100)) {
+      if (pTile->pTileLibraryEntry && (D2CMP::DUNGEON::Dungeon::TileProjectGetTileCount(pTile->pTileLibraryEntry) & 0x100)) {
         const int nGridIndex = ((uint32_t)pTile->nFlags >> 0xe & 7) - 1;
         const uint32_t nCellGridFlags = DrlgGrid::GetGridFlags(&pGrids[nGridIndex], pTile->nPosX, pTile->nPosY);
         uint8_t nStyle;
@@ -174,7 +174,7 @@ static __declspec(noinline) void __fastcall DRLGANIM_AllocAnimatedTiles(D2RoomEx
           nSequence = 0;
         }
 
-        const uint32_t nFrames = D2CMP::DUNGEON::Dungeon::TILEPROJECT_LookupTilesInAllProjects(pRoomEx->apTiles, pTile->nTileType, nStyle, nSequence, aTileResults, 40);
+        const uint32_t nFrames = D2CMP::DUNGEON::Dungeon::TileProjectFindTilesInAllProjects(pRoomEx->apTiles, pTile->nTileType, nStyle, nSequence, aTileResults, 40);
         D2DrlgAnimTileGridStrc* pAnimTileGrid = D2_NEW_POOL_AT(pMemory, D2DrlgAnimTileGridStrc, ".\\DRLG\\DrlgAnim.cpp", 0x9b);
         memset(pAnimTileGrid, 0, sizeof(D2DrlgAnimTileGridStrc));
         pAnimTileGrid->nFrames = nFrames;
@@ -187,7 +187,7 @@ static __declspec(noinline) void __fastcall DRLGANIM_AllocAnimatedTiles(D2RoomEx
 
         uint32_t nEntryIndex;
         for (nEntryIndex = 0; nEntryIndex < nFrames; ++nEntryIndex) {
-          if (!D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr(aTileResults[nEntryIndex])) {
+          if (!D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr(aTileResults[nEntryIndex])) {
             break;
           }
         }
@@ -208,7 +208,7 @@ static __declspec(noinline) void __fastcall DRLGANIM_AllocAnimatedTiles(D2RoomEx
         for (uint32_t nRarity = 1; nRarity < nFrames; ++nRarity) {
           uint32_t nEntry;
           for (nEntry = 0; nEntry < nFrames; ++nEntry) {
-            if (D2CMP::DUNGEON::Dungeon::TILEPROJECT_GetAnimatedTileDataPtr(aTileResults[nEntry]) == nRarity) {
+            if (D2CMP::DUNGEON::Dungeon::TileProjectGetAnimatedTileDataPtr(aTileResults[nEntry]) == nRarity) {
               break;
             }
           }

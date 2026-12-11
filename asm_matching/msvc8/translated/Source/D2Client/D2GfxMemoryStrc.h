@@ -49,7 +49,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2GfxMemoryStrc {
 #ifndef D2_DEFINED_D2SpriteCache
 #define D2_DEFINED_D2SpriteCache
 struct D2SpriteCache {
-    /* 0x00 */ D2SpriteCacheEntryStrc aEntries[5120]; // 5120 entries of 0x1C bytes = 0x23000, the exact AllocServerMemory size in GFX_AllocSpriteCache (.\SRC\SpriteCache.cpp:2273)
+    /* 0x00 */ D2SpriteCacheEntryStrc aEntries[5120]; // 5120 entries of 0x1C bytes = 0x23000, the exact AllocServerMemory size in GfxAllocSpriteCache (.\SRC\SpriteCache.cpp:2273)
 };
 
 #endif // D2_DEFINED_D2SpriteCache

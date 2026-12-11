@@ -908,7 +908,7 @@
       "namespace": "D2Client::Engine::GfxUtil",
       "calledFunctions": [
         "GFXUTIL_ConvertDirectionBits",
-        "CELCMP_GetPaletteShiftValue"
+        "GetPaletteShiftValue"
       ],
       "usedTypes": [
         "int32_t",
@@ -945,7 +945,7 @@
         "GFXUTIL_GetNumDirectionsForUnit",
         "GFXUTIL_ConvertDirectionBits",
         "GFXUTIL_UpdateDirectionForMode",
-        "CELCMP_GetFrameDecodeHandlerReverse"
+        "GetFrameDecodeHandlerReverse"
       ],
       "usedTypes": [
         "D2UnitStrc",
@@ -1404,7 +1404,7 @@
         "exit",
         "memset",
         "GFXUTIL_BuildCofParams",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6OffsetY",
         "DRAW_GetWorldOffsetY",
         "GetScreenY"
@@ -1459,7 +1459,7 @@
         "memset",
         "GetDirection",
         "GFXUTIL_BuildCofParams",
-        "SPRITECACHE_GetOrLoadSprite"
+        "GetOrLoadSprite"
       ],
       "usedTypes": [
         "D2GfxDataStrc",
@@ -1495,7 +1495,7 @@
         "GFXUTIL_GetOverlayDimensions",
         "memset",
         "GFXUTIL_BuildCofParams",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GetDC6Width",
         "GetDC6Height"
       ],
@@ -1548,7 +1548,7 @@
         "memset",
         "GetDirection",
         "GFXUTIL_BuildCofParams",
-        "SPRITECACHE_GetOrLoadSprite",
+        "GetOrLoadSprite",
         "GFXUTIL_IsDC6BlockOnScreen"
       ],
       "usedTypes": [

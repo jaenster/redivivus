@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Draw.cpp",
   "functions": [
     {
-      "name": "DRAW_ConvertPaletteRGBtoHSL",
+      "name": "ConvertPaletteRGBtoHSL",
       "address": "00604df0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_ConvertPaletteRGBtoHSL",
+        "ConvertPaletteRGBtoHSL",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "name": "DRAW_GetHueSector",
+      "name": "GetHueSector",
       "address": "00604fe0",
       "lines": [
         {
@@ -48,7 +48,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_GetHueSector"
+        "GetHueSector"
       ],
       "dh": "a153b503",
       "paramStorage": [
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "name": "DRAW_ConvertPaletteHSLtoRGB",
+      "name": "sConvertPaletteHSLtoRGB",
       "address": "00605080",
       "lines": [
         {
@@ -77,8 +77,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_ConvertPaletteHSLtoRGB",
-        "DRAW_GetHueSector"
+        "sConvertPaletteHSLtoRGB",
+        "GetHueSector"
       ],
       "usedTypes": [
         "D2HSLColorStrc",
@@ -97,7 +97,7 @@
       ]
     },
     {
-      "name": "thunk_D2MEM_VirtualFree",
+      "name": "D2MemVirtualFreeThunk",
       "address": "006051f0",
       "lines": [
         {
@@ -107,7 +107,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "thunk_D2MEM_VirtualFree",
+        "D2MemVirtualFreeThunk",
         "D2MEM_VirtualFree"
       ],
       "dh": "d8a91842",
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "name": "D2GFX_FindNearestPaletteIndex",
+      "name": "FindNearestPaletteIndex",
       "address": "00605210",
       "lines": [
         {
@@ -129,7 +129,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "D2GFX_FindNearestPaletteIndex"
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "LPPALETTEENTRY",
@@ -162,7 +162,7 @@
       ]
     },
     {
-      "name": "DRAW_FindFarthestPaletteColor",
+      "name": "FindFarthestPaletteColor",
       "address": "00605280",
       "lines": [
         {
@@ -172,7 +172,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_FindFarthestPaletteColor"
+        "FindFarthestPaletteColor"
       ],
       "usedTypes": [
         "uint32_t",
@@ -203,7 +203,7 @@
       ]
     },
     {
-      "name": "Unreferenced_006052f0",
+      "name": "InitColorDistanceTable",
       "address": "006052f0",
       "lines": [
         {
@@ -213,12 +213,12 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "Unreferenced_006052f0"
+        "InitColorDistanceTable"
       ],
       "dh": "9a6ed1ce"
     },
     {
-      "name": "DRAW_SetTransparentColorRGB",
+      "name": "SetTransparentColorRGB",
       "address": "00605320",
       "lines": [
         {
@@ -228,7 +228,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_SetTransparentColorRGB"
+        "SetTransparentColorRGB"
       ],
       "usedTypes": [
         "uint32_t"
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "name": "DRAW_LoadPaletteFromPCX",
+      "name": "LoadPaletteFromPCX",
       "address": "00605340",
       "lines": [
         {
@@ -252,7 +252,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_LoadPaletteFromPCX",
+        "LoadPaletteFromPCX",
         "__security_check_cookie",
         "memset"
       ],
@@ -271,7 +271,7 @@
       ]
     },
     {
-      "name": "DRAW_InitPalette",
+      "name": "InitPalette",
       "address": "006054f0",
       "lines": [
         {
@@ -281,9 +281,9 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_InitPalette",
+        "InitPalette",
         "SStrLen",
-        "DRAW_LoadPaletteFromPCX",
+        "LoadPaletteFromPCX",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -310,7 +310,7 @@
       ]
     },
     {
-      "name": "DRAW_SetTransparentColorEnabled",
+      "name": "SetTransparentColorEnabled",
       "address": "006056c0",
       "lines": [
         {
@@ -320,7 +320,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_SetTransparentColorEnabled"
+        "SetTransparentColorEnabled"
       ],
       "dh": "e153809d",
       "paramStorage": [
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "DRAW_FindNearestPaletteColor",
+      "name": "FindNearestPaletteColor",
       "address": "006056d0",
       "lines": [
         {
@@ -341,7 +341,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_FindNearestPaletteColor"
+        "FindNearestPaletteColor"
       ],
       "usedTypes": [
         "uint32_t",
@@ -364,7 +364,7 @@
       ]
     },
     {
-      "name": "DRAW_ConvertRGBAToIndexed",
+      "name": "ConvertRGBAToIndexed",
       "address": "006057a0",
       "lines": [
         {
@@ -374,7 +374,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_ConvertRGBAToIndexed"
+        "ConvertRGBAToIndexed"
       ],
       "usedTypes": [
         "pfnRGBToPaletteIndex",
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "name": "DRAW_SetDarkThresholdEnabled",
+      "name": "SetDarkThresholdEnabled",
       "address": "00605840",
       "lines": [
         {
@@ -411,7 +411,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_SetDarkThresholdEnabled"
+        "SetDarkThresholdEnabled"
       ],
       "dh": "258191b4",
       "paramStorage": [
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "name": "DRAW_SetPaletteMask",
+      "name": "SetPaletteMask",
       "address": "00605850",
       "lines": [
         {
@@ -432,7 +432,7 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_SetPaletteMask"
+        "SetPaletteMask"
       ],
       "usedTypes": [
         "uint8_t"
@@ -446,7 +446,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildAlphaBlendTables",
+      "name": "BuildAlphaBlendTables",
       "address": "00605880",
       "lines": [
         {
@@ -456,8 +456,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildAlphaBlendTables",
-        "D2GFX_FindNearestPaletteIndex"
+        "BuildAlphaBlendTables",
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "LPPALETTEENTRY",
@@ -472,7 +472,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildAdditiveBlendTable",
+      "name": "BuildAdditiveBlendTable",
       "address": "006059b0",
       "lines": [
         {
@@ -482,8 +482,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildAdditiveBlendTable",
-        "D2GFX_FindNearestPaletteIndex"
+        "BuildAdditiveBlendTable",
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "LPPALETTEENTRY",
@@ -498,7 +498,7 @@
       ]
     },
     {
-      "name": "PALETTE_BuildAdditiveBlendTable_Callback",
+      "name": "PaletteBuildAdditiveBlendTableCallback",
       "address": "00605a90",
       "lines": [
         {
@@ -508,8 +508,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "PALETTE_BuildAdditiveBlendTable_Callback",
-        "DRAW_BuildAdditiveBlendTable"
+        "PaletteBuildAdditiveBlendTableCallback",
+        "BuildAdditiveBlendTable"
       ],
       "usedTypes": [
         "LPPALETTEENTRY"
@@ -527,7 +527,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildMultiplicativeBlendTable",
+      "name": "BuildMultiplicativeBlendTable",
       "address": "00605aa0",
       "lines": [
         {
@@ -537,8 +537,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildMultiplicativeBlendTable",
-        "D2GFX_FindNearestPaletteIndex"
+        "BuildMultiplicativeBlendTable",
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "LPPALETTEENTRY"
@@ -552,7 +552,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildScreenBlendAndDesatTable",
+      "name": "BuildScreenBlendAndDesatTable",
       "address": "00605b70",
       "lines": [
         {
@@ -562,8 +562,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildScreenBlendAndDesatTable",
-        "D2GFX_FindNearestPaletteIndex"
+        "BuildScreenBlendAndDesatTable",
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "LPPALETTEENTRY",
@@ -579,7 +579,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildColorTintTable",
+      "name": "BuildColorTintTable",
       "address": "00605d20",
       "lines": [
         {
@@ -589,8 +589,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildColorTintTable",
-        "D2GFX_FindNearestPaletteIndex"
+        "BuildColorTintTable",
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "LPPALETTEENTRY",
@@ -606,7 +606,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildDarkenTable",
+      "name": "BuildDarkenTable",
       "address": "00605de0",
       "lines": [
         {
@@ -616,8 +616,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildDarkenTable",
-        "D2GFX_FindNearestPaletteIndex"
+        "BuildDarkenTable",
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "LPPALETTEENTRY",
@@ -632,7 +632,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildBrightenTable",
+      "name": "BuildBrightenTable",
       "address": "00605e60",
       "lines": [
         {
@@ -642,8 +642,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildBrightenTable",
-        "D2GFX_FindNearestPaletteIndex"
+        "BuildBrightenTable",
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "LPPALETTEENTRY",
@@ -659,7 +659,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildHSLTransformTables",
+      "name": "BuildHSLTransformTables",
       "address": "00605f00",
       "lines": [
         {
@@ -669,9 +669,9 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildHSLTransformTables",
-        "DRAW_ConvertPaletteHSLtoRGB",
-        "D2GFX_FindNearestPaletteIndex",
+        "BuildHSLTransformTables",
+        "sConvertPaletteHSLtoRGB",
+        "FindNearestPaletteIndex",
         "__CIsqrt"
       ],
       "usedTypes": [
@@ -693,7 +693,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildBrightenLightnessTable",
+      "name": "sBuildBrightenLightnessTable",
       "address": "00606890",
       "lines": [
         {
@@ -703,9 +703,9 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildBrightenLightnessTable",
-        "DRAW_ConvertPaletteHSLtoRGB",
-        "D2GFX_FindNearestPaletteIndex"
+        "sBuildBrightenLightnessTable",
+        "sConvertPaletteHSLtoRGB",
+        "FindNearestPaletteIndex"
       ],
       "usedTypes": [
         "D2HSLColorStrc",
@@ -726,7 +726,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildAllPaletteTables",
+      "name": "BuildAllPaletteTables",
       "address": "00606930",
       "lines": [
         {
@@ -736,21 +736,21 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildAllPaletteTables",
+        "BuildAllPaletteTables",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "D2MEM_VirtualAlloc",
-        "DRAW_ConvertPaletteRGBtoHSL",
-        "DRAW_BuildAlphaBlendTables",
-        "DRAW_BuildDarkenTable",
-        "DRAW_BuildBrightenTable",
-        "DRAW_BuildAdditiveBlendTable",
-        "DRAW_BuildMultiplicativeBlendTable",
-        "DRAW_BuildHSLTransformTables",
-        "DRAW_BuildBrightenLightnessTable",
-        "DRAW_BuildScreenBlendAndDesatTable",
-        "DRAW_BuildColorTintTable"
+        "ConvertPaletteRGBtoHSL",
+        "BuildAlphaBlendTables",
+        "BuildDarkenTable",
+        "BuildBrightenTable",
+        "BuildAdditiveBlendTable",
+        "BuildMultiplicativeBlendTable",
+        "BuildHSLTransformTables",
+        "sBuildBrightenLightnessTable",
+        "BuildScreenBlendAndDesatTable",
+        "BuildColorTintTable"
       ],
       "usedTypes": [
         "D2HSLColorStrc",
@@ -767,7 +767,7 @@
       ]
     },
     {
-      "name": "DRAW_BuildPaletteTablesWrapper",
+      "name": "BuildPaletteTablesWrapper",
       "address": "006069f0",
       "lines": [
         {
@@ -777,8 +777,8 @@
       ],
       "namespace": "D2CMP::Draw",
       "calledFunctions": [
-        "DRAW_BuildPaletteTablesWrapper",
-        "DRAW_BuildAllPaletteTables"
+        "BuildPaletteTablesWrapper",
+        "BuildAllPaletteTables"
       ],
       "usedTypes": [
         "tagPALETTEENTRY",

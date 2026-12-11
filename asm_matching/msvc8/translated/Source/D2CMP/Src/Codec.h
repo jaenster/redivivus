@@ -52,7 +52,7 @@ struct D2CodecFrameBoundsStrc {
     /* 0x14 */ int32_t nHeight; // nMaxYExtent - nMinY
     /* 0x18 */ int32_t nMaxXAccum; // widest nXOffset + nWidth seen while scanning the components
     /* 0x1C */ int32_t nFrameCount;
-    /* 0x20 */ int32_t nIterSteps; // counted by CODEC_InitializeFrameIterator
+    /* 0x20 */ int32_t nIterSteps; // counted by sInitFrameIterator
     /* 0x24 */ int32_t nBlockCount; // ((h+3)/4)*((w+3)/4); one 20-byte decode record per block
     /* 0x28 */ int32_t nBlockStride; // (w+3)/4
 };
@@ -125,10 +125,10 @@ namespace D2CMP { namespace SRC { namespace Codec {
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2CMP)
 struct D2CodecPaletteMapStrc;
 // Decompress frame pixel data from bit streams. Processes frame iterator list, decodes pixels via two bit buffers (one for pixel delta, one for colors). Fills output buffer row-by-row. Returns bits read into pBitsRead and buffer advance into pBitOffsets.
-void __stdcall CODEC_DecompressFrameData(struct D2CodecFrameBoundsStrc * nCodecState, struct D2CodecPixelBufferEntryStrc * pBitState1, struct D2CodecBitStateStrc * nBits1, struct D2CodecBitStateStrc * pBitState2, struct D2CodecBitStateStrc * nBits2, struct D2CodecBitStateStrc * pBitState3, struct D2CodecBitStateStrc * pBitOffsets, uint8_t * * ppOutBuffer, int * pBitsRead);
-BOOL __fastcall CODEC_EncodeRLE(struct D2CodecFrameComponentStrc * pSrcImage, struct DC6Block * pFrameHeader, uint8_t * pOutBuf);
-int __fastcall CODEC_LoadPaletteFromFile(char * szText, struct D2CelFileCacheEntryStrc * pCelEntry);
-void * __fastcall CODEC_DecompressAllFrames(uint32_t * pdwCompressedData, struct D2PoolManagerStrc * pMemory, int32_t nReadSize, uint8_t * pCelHeader, struct D2CelDecodeStateStrc * pDecodeState, int32_t nStartFrame, int32_t nFrameCount, size_t * pnSize, char * szFileName);
+void __stdcall DecompressFrameData(struct D2CodecFrameBoundsStrc * nCodecState, struct D2CodecPixelBufferEntryStrc * pBitState1, struct D2CodecBitStateStrc * nBits1, struct D2CodecBitStateStrc * pBitState2, struct D2CodecBitStateStrc * nBits2, struct D2CodecBitStateStrc * pBitState3, struct D2CodecBitStateStrc * pBitOffsets, uint8_t * * ppOutBuffer, int * pBitsRead);
+BOOL __fastcall EncodeRLE(struct D2CodecFrameComponentStrc * pSrcImage, struct DC6Block * pFrameHeader, uint8_t * pOutBuf);
+int __fastcall LoadPaletteFromFile(char * szText, struct D2CelFileCacheEntryStrc * pCelEntry);
+void * __fastcall DecompressAllFrames(uint32_t * pdwCompressedData, struct D2PoolManagerStrc * pMemory, int32_t nReadSize, uint8_t * pCelHeader, struct D2CelDecodeStateStrc * pDecodeState, int32_t nStartFrame, int32_t nFrameCount, size_t * pnSize, char * szFileName);
 #endif // D2_MODULE_D2CMP
 // 7 internal functions (defined in .cpp)
 

@@ -24,7 +24,7 @@
       ]
     },
     {
-      "name": "CELDATAHASH_UnlinkEntry",
+      "name": "UnlinkEntry",
       "address": "0060aeb0",
       "lines": [
         {
@@ -34,7 +34,7 @@
       ],
       "namespace": "D2CMP::SRC::CelDataHash",
       "calledFunctions": [
-        "CELDATAHASH_UnlinkEntry",
+        "UnlinkEntry",
         "FreeServerMemory"
       ],
       "usedTypes": [
@@ -59,7 +59,7 @@
       ]
     },
     {
-      "name": "CELDATAHASH_InitHashTable",
+      "name": "InitHashTable",
       "address": "0060aee0",
       "lines": [
         {
@@ -69,7 +69,7 @@
       ],
       "namespace": "D2CMP::SRC::CelDataHash",
       "calledFunctions": [
-        "CELDATAHASH_InitHashTable",
+        "InitHashTable",
         "memset"
       ],
       "dh": "19c5730d",
@@ -81,7 +81,7 @@
       ]
     },
     {
-      "name": "GFX_FreeAllCacheEntries",
+      "name": "GfxFreeAllCacheEntries",
       "address": "0060af00",
       "lines": [
         {
@@ -91,7 +91,7 @@
       ],
       "namespace": "D2CMP::SRC::CelDataHash",
       "calledFunctions": [
-        "GFX_FreeAllCacheEntries",
+        "GfxFreeAllCacheEntries",
         "FreeServerMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "name": "CELDATAHASH_FindByFilename",
+      "name": "FindByFilename",
       "address": "0060af90",
       "lines": [
         {
@@ -127,7 +127,7 @@
       ],
       "namespace": "D2CMP::SRC::CelDataHash",
       "calledFunctions": [
-        "CELDATAHASH_FindByFilename",
+        "FindByFilename",
         "SStrHash"
       ],
       "usedTypes": [
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "name": "CELDATAHASH_AllocEntry",
+      "name": "AllocEntry",
       "address": "0060b010",
       "lines": [
         {
@@ -159,7 +159,7 @@
       ],
       "namespace": "D2CMP::SRC::CelDataHash",
       "calledFunctions": [
-        "CELDATAHASH_AllocEntry",
+        "AllocEntry",
         "AllocServerMemory",
         "SStrHash"
       ],
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "name": "GFX_RemoveCacheEntry",
+      "name": "GfxRemoveCacheEntry",
       "address": "0060b0b0",
       "lines": [
         {
@@ -200,7 +200,7 @@
       ],
       "namespace": "D2CMP::SRC::CelDataHash",
       "calledFunctions": [
-        "GFX_RemoveCacheEntry",
+        "GfxRemoveCacheEntry",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -229,7 +229,7 @@
       ]
     },
     {
-      "name": "IGNORELIST_Initialize_Unref_0060b130",
+      "name": "IgnorelistInit",
       "address": "0060b130",
       "lines": [
         {
@@ -239,7 +239,7 @@
       ],
       "namespace": "D2CMP::SRC::CelDataHash",
       "calledFunctions": [
-        "IGNORELIST_Initialize_Unref_0060b130"
+        "IgnorelistInit"
       ],
       "dh": "61de8d36",
       "paramStorage": [

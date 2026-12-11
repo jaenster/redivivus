@@ -54,7 +54,7 @@ static inline double DRAW_MinChannel(double a, double b) {
     return a < b ? a : b;
 }
 
-void __fastcall DRAW_ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * pRGBIn) {
+void __fastcall ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * pRGBIn) {
     for (uint32_t i = 0; i < 256; ++i) {
       const double dRed = pRGBIn[0] / 255.0;
       const double dGreen = pRGBIn[1] / 255.0;
@@ -110,7 +110,7 @@ void __fastcall DRAW_ConvertPaletteRGBtoHSL(D2HSLColorStrc * pHSLOut, uint8_t * 
     }
 }
 
-// DRAW_ConvertPaletteRGBtoHSL for DRAW_BuildAllPaletteTables alone: the same conversion, RGB first.
+// ConvertPaletteRGBtoHSL for BuildAllPaletteTables alone: the same conversion, RGB first.
 // codegen-chosen: a file-local copy whose register convention VC8 picks (HSL in ECX, RGB in EDX, the
 // count in ESI) gives the caller the original's argument order; the counter runs down, same 256 steps.
 static __attribute__((noinline)) void DRAW_ConvertPaletteRGBtoHSLLocal(uint8_t * pRGBIn, D2HSLColorStrc * pHSLOut) {
@@ -170,7 +170,7 @@ static __attribute__((noinline)) void DRAW_ConvertPaletteRGBtoHSLLocal(uint8_t *
 }
 
 // No register arguments: EAX is first written by FNSTSW AX at 00604fee and only carries the x87 status word (1.14d asm).
-double __stdcall DRAW_GetHueSector(double m1, double m2, double dHue) {
+double __stdcall GetHueSector(double m1, double m2, double dHue) {
     if (dHue > 360.0) {
       dHue -= 360.0;
     }
@@ -190,7 +190,7 @@ double __stdcall DRAW_GetHueSector(double m1, double m2, double dHue) {
     return m1;
 }
 
-static void DRAW_ConvertPaletteHSLtoRGB(D2HSLColorStrc * pHSLIn, uint8_t * pRGBOut) {
+static void sConvertPaletteHSLtoRGB(D2HSLColorStrc * pHSLIn, uint8_t * pRGBOut) {
     double m1;
     uint8_t byGreen;
     double dVar1;
@@ -211,13 +211,13 @@ static void DRAW_ConvertPaletteHSLtoRGB(D2HSLColorStrc * pHSLIn, uint8_t * pRGBO
         }
 
         m1 = pHSLIn->dLightness + pHSLIn->dLightness - dP;
-        dVar1 = DRAW_GetHueSector(m1, dP, pHSLIn->dHue + 120.0);
+        dVar1 = GetHueSector(m1, dP, pHSLIn->dHue + 120.0);
         byChannel = (uint8_t)(int)(dVar1 * 255.0);
         byRed = byChannel;
-        dVar1 = DRAW_GetHueSector(m1, dP, pHSLIn->dHue);
+        dVar1 = GetHueSector(m1, dP, pHSLIn->dHue);
         byChannel = (uint8_t)(int)(dVar1 * 255.0);
         byGreen = byChannel;
-        dP = DRAW_GetHueSector(m1, dP, pHSLIn->dHue - 120.0);
+        dP = GetHueSector(m1, dP, pHSLIn->dHue - 120.0);
         byChannel = (uint8_t)(int)(dP * 255.0);
       }
 
@@ -230,7 +230,7 @@ static void DRAW_ConvertPaletteHSLtoRGB(D2HSLColorStrc * pHSLIn, uint8_t * pRGBO
     } while (nPaletteCount);
 }
 
-void __stdcall thunk_D2MEM_VirtualFree(LPVOID pMemory) {
+void __stdcall D2MemVirtualFreeThunk(LPVOID pMemory) {
     if (!pMemory) {
       return;
     }
@@ -239,7 +239,7 @@ void __stdcall thunk_D2MEM_VirtualFree(LPVOID pMemory) {
 }
 
 // 1.14d mac: 00131ff7
-uint8_t __stdcall D2GFX_FindNearestPaletteIndex(LPPALETTEENTRY pPallete, uint32_t nPaletteSize, int32_t nRed, int32_t nGreen, int32_t nBlue) {
+uint8_t __stdcall FindNearestPaletteIndex(LPPALETTEENTRY pPallete, uint32_t nPaletteSize, int32_t nRed, int32_t nGreen, int32_t nBlue) {
     int nRedDiff;
     uint8_t bVar1 = 0;
     uint32_t nMinDistance = -1;
@@ -264,7 +264,7 @@ uint8_t __stdcall D2GFX_FindNearestPaletteIndex(LPPALETTEENTRY pPallete, uint32_
     return bVar1;
 }
 
-uint8_t __stdcall DRAW_FindFarthestPaletteColor(uint8_t * pPalette, int nPaletteSize, int nRed, int nGreen, int nBlue) {
+uint8_t __stdcall FindFarthestPaletteColor(uint8_t * pPalette, int nPaletteSize, int nRed, int nGreen, int nBlue) {
     uint8_t* pbCurEntry;
     uint8_t byBestIndex = '\0';
     uint32_t nMaxDistance = 0;
@@ -290,7 +290,7 @@ uint8_t __stdcall DRAW_FindFarthestPaletteColor(uint8_t * pPalette, int nPalette
     return byBestIndex;
 }
 
-int Unreferenced_006052f0() {
+int InitColorDistanceTable() {
     int iVar1 = -0x100;
     do {
       gaColorDistanceLookupTable[iVar1 + 0x100] = iVar1 * iVar1;
@@ -300,11 +300,11 @@ int Unreferenced_006052f0() {
     return iVar1;
 }
 
-void __stdcall DRAW_SetTransparentColorRGB(uint32_t nRGB) {
+void __stdcall SetTransparentColorRGB(uint32_t nRGB) {
     gnDrawTransparentColorRGB = (uint32_t)((uint16_t)(uint8_t)(char)nRGB << 8 | (uint16_t)(uint8_t)(char)(nRGB >> 8)) << 8 | (uint8_t)(nRGB >> 0x10);
 }
 
-BOOL __fastcall DRAW_LoadPaletteFromPCX(LPCSTR szFilePath) {
+BOOL __fastcall LoadPaletteFromPCX(LPCSTR szFilePath) {
     PcxPaletteTrailer pcxPaletteTrailer;
     D2PcxHeaderStrc sPcxHeader;
     HANDLE hFile = CreateFileA(szFilePath, 0x80000000, 1, (LPSECURITY_ATTRIBUTES)0x0, 3, 0, (HANDLE)0x0);
@@ -345,9 +345,9 @@ BOOL __fastcall DRAW_LoadPaletteFromPCX(LPCSTR szFilePath) {
     return 0;
 }
 
-BOOL __stdcall DRAW_InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex) {
+BOOL __stdcall InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndIndex) {
     // Static local variables (originally global data)
-    static uint8_t lpBuffer_008e8d28[768] = {}; D2_STATIC_GUARD(lpBuffer_008e8d28, "D2CMP::Draw::DRAW_InitPalette::lpBuffer_008e8d28");
+    static uint8_t lpBuffer_008e8d28[768] = {}; D2_STATIC_GUARD(lpBuffer_008e8d28, "D2CMP::Draw::InitPalette::lpBuffer_008e8d28");
 
     uint8_t byPaletteValue;
     int nDelta;
@@ -414,7 +414,7 @@ BOOL __stdcall DRAW_InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndI
         }
 
         /* HANDLE hObject for CloseHandle */ CloseHandle(hFile);
-        gbPaletteLoaded = DRAW_LoadPaletteFromPCX(lpFileName);
+        gbPaletteLoaded = LoadPaletteFromPCX(lpFileName);
         return gbPaletteLoaded;
       }
 
@@ -432,11 +432,11 @@ BOOL __stdcall DRAW_InitPalette(LPCSTR szPaletteFile, int nStartIndex, int nEndI
     }
 }
 
-void __stdcall DRAW_SetTransparentColorEnabled(BOOL bEnabled) {
+void __stdcall SetTransparentColorEnabled(BOOL bEnabled) {
     gbTransparentColorEnabled = bEnabled;
 }
 
-uint8_t __stdcall DRAW_FindNearestPaletteColor(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
+uint8_t __stdcall FindNearestPaletteColor(uint8_t nRed, uint8_t nGreen, uint8_t nBlue) {
     uint32_t nDistance;
     uint32_t nMinDistance = 0x7fffffff;
     uint32_t nBestIndex = 0;
@@ -461,11 +461,11 @@ uint8_t __stdcall DRAW_FindNearestPaletteColor(uint8_t nRed, uint8_t nGreen, uin
     return (uint8_t)nBestIndex;
 }
 
-int __stdcall DRAW_ConvertRGBAToIndexed(uint8_t * pRGBAIn, uint8_t * pIndexedOut, int nPixelCount, pfnRGBToPaletteIndex pfnCustomColorFinder) {
+int __stdcall ConvertRGBAToIndexed(uint8_t * pRGBAIn, uint8_t * pIndexedOut, int nPixelCount, pfnRGBToPaletteIndex pfnCustomColorFinder) {
     uint8_t* pSrcPixel = pRGBAIn;
     uint8_t* pDstPixel = pIndexedOut;
     if (gbPaletteLoaded) {
-      pfnRGBToPaletteIndex pfnColorFinder = !pfnCustomColorFinder ? DRAW_FindNearestPaletteColor : pfnCustomColorFinder;
+      pfnRGBToPaletteIndex pfnColorFinder = !pfnCustomColorFinder ? FindNearestPaletteColor : pfnCustomColorFinder;
       for (uint32_t i = 0; i < (uint32_t)nPixelCount; i++) {
         uint8_t nRed = *pSrcPixel++;
         uint8_t nGreen = *pSrcPixel++;
@@ -483,16 +483,16 @@ int __stdcall DRAW_ConvertRGBAToIndexed(uint8_t * pRGBAIn, uint8_t * pIndexedOut
     return 0;
 }
 
-void __stdcall DRAW_SetDarkThresholdEnabled(BOOL bEnabled) {
+void __stdcall SetDarkThresholdEnabled(BOOL bEnabled) {
     gbBlackColorIsTransparent = bEnabled;
 }
 
-void __stdcall DRAW_SetPaletteMask(uint8_t * pMaskData) {
+void __stdcall SetPaletteMask(uint8_t * pMaskData) {
     memcpy(gaPaletteMaskData, pMaskData, sizeof(gaPaletteMaskData));
     gbPaletteMaskEnabled = 1;
 }
 
-void __stdcall DRAW_BuildAlphaBlendTables(LPPALETTEENTRY pPalette) {
+void __stdcall BuildAlphaBlendTables(LPPALETTEENTRY pPalette) {
     uint32_t nAlphaLevel = 0;
     if (3 > nAlphaLevel) {
       do {
@@ -515,7 +515,7 @@ void __stdcall DRAW_BuildAlphaBlendTables(LPPALETTEENTRY pPalette) {
         const int iAlphaFactor = 0xff - nAlphaValue;
         while (nOuter < 0x100) {
           for (int nInner = 0; 0x100 > nInner; nInner++) {
-            ((uint8_t*)pPalette)[0x3500 + (nAlphaLevel << 16) + nInner * 0x100 + nOuter] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100,
+            ((uint8_t*)pPalette)[0x3500 + (nAlphaLevel << 16) + nInner * 0x100 + nOuter] = FindNearestPaletteIndex(pPalette, 0x100,
               (uint8_t)((uint32_t)(pPalette[nInner].peRed * iAlphaFactor + pPalette[nOuter].peRed * nAlphaValue) / 0xff),
               (uint8_t)((uint32_t)(pPalette[nInner].peGreen * iAlphaFactor + pPalette[nOuter].peGreen * nAlphaValue) / 0xff),
               (uint8_t)((uint32_t)(pPalette[nInner].peBlue * iAlphaFactor + pPalette[nOuter].peBlue * nAlphaValue) / 0xff));
@@ -529,27 +529,27 @@ void __stdcall DRAW_BuildAlphaBlendTables(LPPALETTEENTRY pPalette) {
     }
 }
 
-void __stdcall DRAW_BuildAdditiveBlendTable(LPPALETTEENTRY pPalette) {
+void __stdcall BuildAdditiveBlendTable(LPPALETTEENTRY pPalette) {
     uint8_t* pTables = (uint8_t*)pPalette;
     for (int nOuter = 0; nOuter < 0x100; nOuter++) {
       for (int nInner = 0; nInner < 0x100; nInner++) {
         const uint8_t nRed = (uint8_t)((uint32_t)(pPalette[nInner].peRed + pPalette[nOuter].peRed) < 0xff ? (pPalette[nInner].peRed + pPalette[nOuter].peRed) : 0xff);
         const uint8_t nGreen = (uint8_t)((uint32_t)(pPalette[nInner].peGreen + pPalette[nOuter].peGreen) < 0xff ? (pPalette[nInner].peGreen + pPalette[nOuter].peGreen) : 0xff);
         const uint8_t nBlue = (uint8_t)((uint32_t)(pPalette[nInner].peBlue + pPalette[nOuter].peBlue) < 0xff ? (pPalette[nInner].peBlue + pPalette[nOuter].peBlue) : 0xff);
-        pTables[0x33500 + nInner * 0x100 + nOuter] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, nRed, nGreen, nBlue);
+        pTables[0x33500 + nInner * 0x100 + nOuter] = FindNearestPaletteIndex(pPalette, 0x100, nRed, nGreen, nBlue);
       }
     }
 }
 
-void __stdcall PALETTE_BuildAdditiveBlendTable_Callback(LPPALETTEENTRY pPalette, int unused) {
-    DRAW_BuildAdditiveBlendTable(pPalette);
+void __stdcall PaletteBuildAdditiveBlendTableCallback(LPPALETTEENTRY pPalette, int unused) {
+    BuildAdditiveBlendTable(pPalette);
 }
 
-void __stdcall DRAW_BuildMultiplicativeBlendTable(LPPALETTEENTRY pPalette) {
+void __stdcall BuildMultiplicativeBlendTable(LPPALETTEENTRY pPalette) {
     uint8_t* pTables = (uint8_t*)pPalette;
     for (int nOuter = 0; nOuter < 0x100; nOuter++) {
       for (int nInner = 0; nInner < 0x100; nInner++) {
-        pTables[0x43500 + nInner * 0x100 + nOuter] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100,
+        pTables[0x43500 + nInner * 0x100 + nOuter] = FindNearestPaletteIndex(pPalette, 0x100,
           (uint8_t)((uint32_t)(pPalette[nInner].peRed * pPalette[nOuter].peRed) / 0xff),
           (uint8_t)((uint32_t)(pPalette[nInner].peGreen * pPalette[nOuter].peGreen) / 0xff),
           (uint8_t)((uint32_t)(pPalette[nInner].peBlue * pPalette[nOuter].peBlue) / 0xff));
@@ -557,7 +557,7 @@ void __stdcall DRAW_BuildMultiplicativeBlendTable(LPPALETTEENTRY pPalette) {
     }
 }
 
-void __stdcall DRAW_BuildScreenBlendAndDesatTable(LPPALETTEENTRY pPalette) {
+void __stdcall BuildScreenBlendAndDesatTable(LPPALETTEENTRY pPalette) {
     uint8_t* pTables = (uint8_t*)pPalette;
     for (uint32_t nColorIndex = 0; nColorIndex < 0x100; nColorIndex++) {
       uint8_t nRed = pTables[nColorIndex * 4 + 0];
@@ -572,14 +572,14 @@ void __stdcall DRAW_BuildScreenBlendAndDesatTable(LPPALETTEENTRY pPalette) {
       if (nGreen > 0) {
         nGreen += nGreen / -3;
       }
-      pTables[0x6b500 + nColorIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, nRed, nGreen, nBlue);
+      pTables[0x6b500 + nColorIndex] = FindNearestPaletteIndex(pPalette, 0x100, nRed, nGreen, nBlue);
     }
 
     for (uint32_t nOuter = 0; nOuter < 0x100; nOuter++) {
       const uint32_t nScreenWeight = max(max(pTables[nOuter * 4 + 0], pTables[nOuter * 4 + 1]), pTables[nOuter * 4 + 2]);
       const uint32_t nInverseWeight = 0xff - nScreenWeight;
       for (uint32_t nInner = 0; nInner < 0x100; nInner++) {
-        pTables[0x5b500 + nInner * 0x100 + nOuter] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100,
+        pTables[0x5b500 + nInner * 0x100 + nOuter] = FindNearestPaletteIndex(pPalette, 0x100,
           (uint8_t)((pTables[nOuter * 4 + 0] * nScreenWeight + pTables[nInner * 4 + 0] * nInverseWeight) / 0xff),
           (uint8_t)((pTables[nOuter * 4 + 1] * nScreenWeight + pTables[nInner * 4 + 1] * nInverseWeight) / 0xff),
           (uint8_t)((pTables[nOuter * 4 + 2] * nScreenWeight + pTables[nInner * 4 + 2] * nInverseWeight) / 0xff));
@@ -587,12 +587,12 @@ void __stdcall DRAW_BuildScreenBlendAndDesatTable(LPPALETTEENTRY pPalette) {
     }
 }
 
-void __stdcall DRAW_BuildColorTintTable(LPPALETTEENTRY pPalette) {
+void __stdcall BuildColorTintTable(LPPALETTEENTRY pPalette) {
     uint8_t* pTables = (uint8_t*)pPalette;
     for (int nTint = 0; nTint < 12; nTint++) {
       for (int nColorIndex = 0; nColorIndex < 0x100; nColorIndex++) {
         const int nValue = pTables[4 * nColorIndex];
-        pTables[0x6b727 + 0x100 * nTint + nColorIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100,
+        pTables[0x6b727 + 0x100 * nTint + nColorIndex] = FindNearestPaletteIndex(pPalette, 0x100,
           (uint8_t)(pTables[0x6b603 + 3 * nTint] * nValue / 0xff),
           (uint8_t)(pTables[0x6b604 + 3 * nTint] * nValue / 0xff),
           (uint8_t)(pTables[0x6b605 + 3 * nTint] * nValue / 0xff));
@@ -600,11 +600,11 @@ void __stdcall DRAW_BuildColorTintTable(LPPALETTEENTRY pPalette) {
     }
 }
 
-void __stdcall DRAW_BuildDarkenTable(LPPALETTEENTRY pPalette) {
+void __stdcall BuildDarkenTable(LPPALETTEENTRY pPalette) {
     uint8_t* pTables = (uint8_t*)pPalette;
     for (uint32_t nDarkenLevel = 0; nDarkenLevel < 0x20; nDarkenLevel++) {
       for (uint32_t nColorIndex = 0; nColorIndex < 0x100; nColorIndex++) {
-        pTables[0x400 + nDarkenLevel * 0x100 + nColorIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100,
+        pTables[0x400 + nDarkenLevel * 0x100 + nColorIndex] = FindNearestPaletteIndex(pPalette, 0x100,
           pTables[nColorIndex * 4 + 0] * (nDarkenLevel + 1) >> 5,
           pTables[nColorIndex * 4 + 1] * (nDarkenLevel + 1) >> 5,
           pTables[nColorIndex * 4 + 2] * (nDarkenLevel + 1) >> 5);
@@ -612,7 +612,7 @@ void __stdcall DRAW_BuildDarkenTable(LPPALETTEENTRY pPalette) {
     }
 }
 
-void __stdcall DRAW_BuildBrightenTable(LPPALETTEENTRY pPalette) {
+void __stdcall BuildBrightenTable(LPPALETTEENTRY pPalette) {
     uint32_t nRow = 0;
     uint8_t (*pTables)[0x100] = (uint8_t (*)[0x100])&pPalette[0x900];
     do {
@@ -620,7 +620,7 @@ void __stdcall DRAW_BuildBrightenTable(LPPALETTEENTRY pPalette) {
       uint32_t nBrightenLevel = nRow + 1;
       LPPALETTEENTRY pEntry = pPalette;
       do {
-        pTables[nRow][nColorIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, ((0xff - (uint32_t)pEntry->peRed) * nBrightenLevel >> 4) + (uint32_t)pEntry->peRed, ((0xff - (uint32_t)pEntry->peGreen) * nBrightenLevel >> 4) + (uint32_t)pEntry->peGreen, ((0xff - (uint32_t)pEntry->peBlue) * nBrightenLevel >> 4) + (uint32_t)pEntry->peBlue);
+        pTables[nRow][nColorIndex] = FindNearestPaletteIndex(pPalette, 0x100, ((0xff - (uint32_t)pEntry->peRed) * nBrightenLevel >> 4) + (uint32_t)pEntry->peRed, ((0xff - (uint32_t)pEntry->peGreen) * nBrightenLevel >> 4) + (uint32_t)pEntry->peGreen, ((0xff - (uint32_t)pEntry->peBlue) * nBrightenLevel >> 4) + (uint32_t)pEntry->peBlue);
         nColorIndex++;
         pEntry++;
       } while (nColorIndex < 0x100);
@@ -628,7 +628,7 @@ void __stdcall DRAW_BuildBrightenTable(LPPALETTEENTRY pPalette) {
     } while (nRow < 0x10);
 }
 
-void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorStrc * pHSLPalette) {
+void __stdcall BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorStrc * pHSLPalette) {
     PALETTEENTRY aRGBBuffer[256];
     D2HSLColorStrc aHSLBuffer[256];
     uint32_t nShift;
@@ -644,9 +644,9 @@ void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorS
           aHSLBuffer[nColor].dHue -= 360.0;
         }
       }
-      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
       for (nColor = 0; nColor < 0x100; nColor++) {
-        ((uint8_t*)pPalette)[0x53500 + 0x100 * nShift + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+        ((uint8_t*)pPalette)[0x53500 + 0x100 * nShift + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
       }
     }
 
@@ -664,9 +664,9 @@ void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorS
           aHSLBuffer[nColor].dLightness = 0.0;
         }
       }
-      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
       for (nIndex = 0; nIndex < 0x100; nIndex++) {
-        ((uint8_t*)pPalette)[0x54d00 + 0x100 * nShift + nIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nIndex].peRed, aRGBBuffer[nIndex].peGreen, aRGBBuffer[nIndex].peBlue);
+        ((uint8_t*)pPalette)[0x54d00 + 0x100 * nShift + nIndex] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nIndex].peRed, aRGBBuffer[nIndex].peGreen, aRGBBuffer[nIndex].peBlue);
       }
     }
 
@@ -684,9 +684,9 @@ void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorS
           aHSLBuffer[nColor].dLightness = 1.0;
         }
       }
-      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
       for (nColor = 0; nColor < 0x100; nColor++) {
-        ((uint8_t*)pPalette)[0x56500 + 0x100 * nShift + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+        ((uint8_t*)pPalette)[0x56500 + 0x100 * nShift + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
       }
     }
 
@@ -695,9 +695,9 @@ void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorS
       aHSLBuffer[nColor].dSaturation = 0.0;
       aHSLBuffer[nColor].dLightness *= 0.5;
     }
-    DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+    sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
     for (nColor = 0; nColor < 0x100; nColor++) {
-      ((uint8_t*)pPalette)[0x57d00 + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+      ((uint8_t*)pPalette)[0x57d00 + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
     }
 
     for (nColor = 0; nColor < 0x100; nColor++) {
@@ -705,9 +705,9 @@ void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorS
       aHSLBuffer[nColor].dSaturation = 0.0;
       aHSLBuffer[nColor].dLightness = (aHSLBuffer[nColor].dLightness + 0.2f) / 1.2f;
     }
-    DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+    sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
     for (nColor = 0; nColor < 0x100; nColor++) {
-      ((uint8_t*)pPalette)[0x57e00 + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+      ((uint8_t*)pPalette)[0x57e00 + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
     }
 
     for (nShift = 0; nShift < 24; nShift++) {
@@ -720,9 +720,9 @@ void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorS
           }
         }
       }
-      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
       for (nColor = 0; nColor < 0x100; nColor++) {
-        ((uint8_t*)pPalette)[0x57f00 + 0x100 * nShift + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+        ((uint8_t*)pPalette)[0x57f00 + 0x100 * nShift + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
       }
     }
 
@@ -733,21 +733,21 @@ void __stdcall DRAW_BuildHSLTransformTables(LPPALETTEENTRY pPalette, D2HSLColorS
         aHSLBuffer[nColor].dHue = dHue;
         aHSLBuffer[nColor].dSaturation = 1.0;
       }
-      DRAW_ConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
+      sConvertPaletteHSLtoRGB(aHSLBuffer, &aRGBBuffer[0].peRed);
       for (nColor = 0; nColor < 0x100; nColor++) {
-        ((uint8_t*)pPalette)[0x59800 + 0x100 * nShift + nColor] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
+        ((uint8_t*)pPalette)[0x59800 + 0x100 * nShift + nColor] = FindNearestPaletteIndex(pPalette, 0x100, aRGBBuffer[nColor].peRed, aRGBBuffer[nColor].peGreen, aRGBBuffer[nColor].peBlue);
       }
     }
 
     for (nIndex = 0; nIndex < 0x100; nIndex++) {
       const uint8_t nGrey = (uint8_t)sqrt((double)(pPalette[nIndex].peGreen * pPalette[nIndex].peGreen + pPalette[nIndex].peRed * pPalette[nIndex].peRed + pPalette[nIndex].peBlue * pPalette[nIndex].peBlue));
-      ((uint8_t*)pPalette)[0x5a400 + nIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, nGrey, 0, 0);
-      ((uint8_t*)pPalette)[0x5a500 + nIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, 0, nGrey, 0);
-      ((uint8_t*)pPalette)[0x5a600 + nIndex] = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, 0, 0, nGrey);
+      ((uint8_t*)pPalette)[0x5a400 + nIndex] = FindNearestPaletteIndex(pPalette, 0x100, nGrey, 0, 0);
+      ((uint8_t*)pPalette)[0x5a500 + nIndex] = FindNearestPaletteIndex(pPalette, 0x100, 0, nGrey, 0);
+      ((uint8_t*)pPalette)[0x5a600 + nIndex] = FindNearestPaletteIndex(pPalette, 0x100, 0, 0, nGrey);
     }
 }
 
-static void DRAW_BuildBrightenLightnessTable(LPPALETTEENTRY pPalette, D2HSLColorStrc * pHSLPalette) {
+static void sBuildBrightenLightnessTable(LPPALETTEENTRY pPalette, D2HSLColorStrc * pHSLPalette) {
     tagRGBQUAD rgbWorkBuffer[256];
     double dOldLightness;
     double* pdHSLEntry = &pHSLPalette[0].dLightness;
@@ -765,17 +765,17 @@ static void DRAW_BuildBrightenLightnessTable(LPPALETTEENTRY pPalette, D2HSLColor
       nColorIndex--;
     } while (nColorIndex);
 
-    DRAW_ConvertPaletteHSLtoRGB(pHSLPalette, &rgbWorkBuffer[0].rgbBlue);
+    sConvertPaletteHSLtoRGB(pHSLPalette, &rgbWorkBuffer[0].rgbBlue);
     uint32_t nOutputIndex = 0;
     do {
       uint8_t bVar1;
-      bVar1 = D2GFX_FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbBlue, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbGreen, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbRed);
+      bVar1 = FindNearestPaletteIndex(pPalette, 0x100, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbBlue, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbGreen, (uint32_t)rgbWorkBuffer[nOutputIndex].rgbRed);
       (&pPalette[0xd00].peRed)[nOutputIndex] = bVar1;
       nOutputIndex++;
     } while (nOutputIndex < 0x100);
 }
 
-LPPALETTEENTRY __stdcall DRAW_BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) {
+LPPALETTEENTRY __stdcall BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEntry) {
     // Static local variables (originally global data)
     static uint8_t gpPaletteArray[39] = {
     0xff, 0xff, 0xff,
@@ -791,7 +791,7 @@ LPPALETTEENTRY __stdcall DRAW_BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEn
     0x0, 0x80, 0x0,
     0xae, 0x0, 0xff,
     0x0, 0xc8, 0x0
-}; D2_STATIC_GUARD(gpPaletteArray, "D2CMP::Draw::DRAW_BuildAllPaletteTables::gpPaletteArray");
+}; D2_STATIC_GUARD(gpPaletteArray, "D2CMP::Draw::BuildAllPaletteTables::gpPaletteArray");
 
     D2HSLColorStrc ahslColors[256];
     if (!pPaletteEntry) {
@@ -802,22 +802,22 @@ LPPALETTEENTRY __stdcall DRAW_BuildAllPaletteTables(tagPALETTEENTRY * pPaletteEn
     LPPALETTEENTRY pPaletteData = (LPPALETTEENTRY)D2Hell::D2MEM_VirtualAlloc(0x6c327);
     memcpy(pPaletteData, pPaletteEntry, 256 * sizeof(tagPALETTEENTRY));
     DRAW_ConvertPaletteRGBtoHSLLocal(&pPaletteData->peRed, ahslColors);
-    DRAW_BuildAlphaBlendTables(pPaletteData);
-    DRAW_BuildDarkenTable(pPaletteData);
-    DRAW_BuildBrightenTable(pPaletteData);
-    DRAW_BuildAdditiveBlendTable(pPaletteData);
-    DRAW_BuildMultiplicativeBlendTable(pPaletteData);
-    DRAW_BuildHSLTransformTables(pPaletteData, ahslColors);
-    DRAW_BuildBrightenLightnessTable(pPaletteData, ahslColors);
-    DRAW_BuildScreenBlendAndDesatTable(pPaletteData);
+    BuildAlphaBlendTables(pPaletteData);
+    BuildDarkenTable(pPaletteData);
+    BuildBrightenTable(pPaletteData);
+    BuildAdditiveBlendTable(pPaletteData);
+    BuildMultiplicativeBlendTable(pPaletteData);
+    BuildHSLTransformTables(pPaletteData, ahslColors);
+    sBuildBrightenLightnessTable(pPaletteData, ahslColors);
+    BuildScreenBlendAndDesatTable(pPaletteData);
     memcpy(pPaletteData + 0x1ad80, gpPaletteArray, sizeof(gpPaletteArray));
-    DRAW_BuildColorTintTable(pPaletteData);
+    BuildColorTintTable(pPaletteData);
     return pPaletteData;
 }
 
-void __stdcall DRAW_BuildPaletteTablesWrapper(tagPALETTEENTRY * pPaletteEntry, uint32_t * pdwSizeOut) {
+void __stdcall BuildPaletteTablesWrapper(tagPALETTEENTRY * pPaletteEntry, uint32_t * pdwSizeOut) {
     *pdwSizeOut = 0x6c327;
-    DRAW_BuildAllPaletteTables(pPaletteEntry);
+    BuildAllPaletteTables(pPaletteEntry);
 }
 
 } // namespace D2CMP::Draw

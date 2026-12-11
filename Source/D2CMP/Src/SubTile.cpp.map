@@ -4,7 +4,7 @@
   "file": "Source/D2CMP/Src/SubTile.cpp",
   "functions": [
     {
-      "name": "SUBTILE_CountRunLength",
+      "name": "CountRunLength",
       "address": "0060d310",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_CountRunLength",
+        "CountRunLength",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -52,7 +52,7 @@
       ]
     },
     {
-      "name": "SUBTILE_CompressToRLE",
+      "name": "CompressToRLE",
       "address": "0060d430",
       "lines": [
         {
@@ -62,10 +62,10 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_CompressToRLE",
+        "CompressToRLE",
         "AllocClientMemory",
-        "SUBTILE_CountRunLength",
-        "SUBTILE_CountRunLengthForByte"
+        "CountRunLength",
+        "SubtileCountRunLengthForByte"
       ],
       "usedTypes": [
         "uint32_t"
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "name": "SUBTILE_AllocAndCompress",
+      "name": "AllocAndCompress",
       "address": "0060d510",
       "lines": [
         {
@@ -93,8 +93,8 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_AllocAndCompress",
-        "SUBTILE_CompressToRLE",
+        "AllocAndCompress",
+        "CompressToRLE",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -118,7 +118,7 @@
       ]
     },
     {
-      "name": "SUBTILE_ConvertToIndexed",
+      "name": "ConvertToIndexed",
       "address": "0060d5b0",
       "lines": [
         {
@@ -128,7 +128,7 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_ConvertToIndexed",
+        "ConvertToIndexed",
         "AllocClientMemory",
         "memset",
         "GetInstructionPointer",
@@ -163,7 +163,7 @@
       ]
     },
     {
-      "name": "SUBTILE_ConvertRGBToIndexed",
+      "name": "ConvertRGBToIndexed",
       "address": "0060d6f0",
       "lines": [
         {
@@ -173,7 +173,7 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_ConvertRGBToIndexed",
+        "ConvertRGBToIndexed",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -207,7 +207,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0060d7c0",
+      "name": "IsBlockEmpty",
       "address": "0060d7c0",
       "lines": [
         {
@@ -217,7 +217,7 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "Unreferenced_0060d7c0"
+        "IsBlockEmpty"
       ],
       "usedTypes": [
         "uint8_t"
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "name": "SUBTILE_CheckIfIsometricEmpty",
+      "name": "sCheckIfIsometricEmpty",
       "address": "0060d7e0",
       "lines": [
         {
@@ -241,7 +241,7 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_CheckIfIsometricEmpty"
+        "sCheckIfIsometricEmpty"
       ],
       "usedTypes": [
         "uint8_t"
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "name": "SUBTILE_CompressIsometricShape",
+      "name": "sCompressIsometricShape",
       "address": "0060d840",
       "lines": [
         {
@@ -265,11 +265,11 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_CompressIsometricShape",
+        "sCompressIsometricShape",
         "AllocClientMemory",
         "memset",
-        "SUBTILE_CountRunLength",
-        "SUBTILE_CountRunLengthForByte",
+        "CountRunLength",
+        "SubtileCountRunLengthForByte",
         "memcpy",
         "FreeClientMemory",
         "GetInstructionPointer",
@@ -295,7 +295,7 @@
       ]
     },
     {
-      "name": "SUBTILE_ExtractIsometricPixels",
+      "name": "ExtractIsometricPixels",
       "address": "0060d9c0",
       "lines": [
         {
@@ -305,7 +305,7 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_ExtractIsometricPixels",
+        "ExtractIsometricPixels",
         "AllocClientMemory",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "SUBTILE_CompressWithColorKey",
+      "name": "sCompressWithColorKey",
       "address": "0060da80",
       "lines": [
         {
@@ -341,11 +341,11 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_CompressWithColorKey",
-        "SUBTILE_ConvertRGBToIndexed",
-        "SUBTILE_CheckIfIsometricEmpty",
-        "SUBTILE_ExtractIsometricPixels",
-        "SUBTILE_CompressIsometricShape",
+        "sCompressWithColorKey",
+        "ConvertRGBToIndexed",
+        "sCheckIfIsometricEmpty",
+        "ExtractIsometricPixels",
+        "sCompressIsometricShape",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -374,7 +374,7 @@
       ]
     },
     {
-      "name": "SUBTILE_RecompressExisting",
+      "name": "RecompressExisting",
       "address": "0060db20",
       "lines": [
         {
@@ -384,10 +384,10 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "SUBTILE_RecompressExisting",
-        "SUBTILE_CheckIfIsometricEmpty",
-        "SUBTILE_ExtractIsometricPixels",
-        "SUBTILE_CompressIsometricShape",
+        "RecompressExisting",
+        "sCheckIfIsometricEmpty",
+        "ExtractIsometricPixels",
+        "sCompressIsometricShape",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "name": "CELCMP_CompressAllFramesWithColorKey",
+      "name": "CelCmpCompressAllFramesWithColorKey",
       "address": "0060db60",
       "lines": [
         {
@@ -413,8 +413,8 @@
       ],
       "namespace": "D2CMP::SRC::SubTile",
       "calledFunctions": [
-        "CELCMP_CompressAllFramesWithColorKey",
-        "SUBTILE_CompressWithColorKey",
+        "CelCmpCompressAllFramesWithColorKey",
+        "sCompressWithColorKey",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"

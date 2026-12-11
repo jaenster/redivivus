@@ -20,7 +20,7 @@
 namespace D2CMP {
 
 // 1.14d mac: 00134c52
-void __fastcall SPRITECACHE_LRU_FreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
+void __fastcall SpriteCacheLRUFreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
     D2TileLibraryEntryStrc* pCacheData = (D2TileLibraryEntryStrc*)pEntry->pUserData;
     if (gpfnSpriteCacheFreeEntry) {
       BOOL BVar1;
@@ -38,13 +38,13 @@ void __fastcall SPRITECACHE_LRU_FreeEntryCallback(D2LRUCacheNodeStrc * pEntry) {
 }
 
 // 1.14d mac: 00132439
-void __fastcall SPRITECACHE_LRU_RemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEntry) {
+void __fastcall SpriteCacheLRURemoveCacheEntryCallback(D2LRUCacheNodeStrc * pEntry) {
     D2CelDataHashEntryStrc* pEntry_00 = (D2CelDataHashEntryStrc*)pEntry->pUserData;
     pEntry_00->pData = 0;
-    SRC::CelDataHash::GFX_RemoveCacheEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, pEntry_00);
+    SRC::CelDataHash::GfxRemoveCacheEntry((D2PoolManagerStrc*)gCelDataCacheLru.pAllocator, &gaCelDataHashTable, pEntry_00);
 }
 
-uint32_t __stdcall CELCMP_AllocateCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
+uint32_t __stdcall CelCmpAllocCelListKey(uint32_t nFormat, uint32_t dwNumDirections, void * * ppRawData, int32_t bRawData) {
     if (D2CMP_BITCOUNT(dwNumDirections) != 1) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1ff);
       exit(-1);
@@ -82,7 +82,7 @@ uint32_t __stdcall CELCMP_AllocateCelListKey(uint32_t nFormat, uint32_t dwNumDir
     return nKey;
 }
 
-int __stdcall TILEPROJECT_GetSoundIndexIndex(D2TileLibraryEntryStrc * pComp8) {
+int __stdcall TileProjectGetSoundIndexIndex(D2TileLibraryEntryStrc * pComp8) {
     if (!pComp8) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x82);
       exit(-1);
@@ -91,7 +91,7 @@ int __stdcall TILEPROJECT_GetSoundIndexIndex(D2TileLibraryEntryStrc * pComp8) {
     return pComp8->nHeightToBottom;
 }
 
-uint16_t __stdcall TILEPROJECT_GetMainIndex(D2TileLibraryEntryStrc * pComp24) {
+uint16_t __stdcall TileProjectGetMainIndex(D2TileLibraryEntryStrc * pComp24) {
     if (!pComp24) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x83);
       exit(-1);
@@ -100,7 +100,7 @@ uint16_t __stdcall TILEPROJECT_GetMainIndex(D2TileLibraryEntryStrc * pComp24) {
     return pComp24->nRoofHeight;
 }
 
-char * __stdcall TILEPROJECT_GetAnimatedSubstDataPtr(D2TileLibraryEntryStrc * pComp24) {
+char * __stdcall TileProjectGetAnimatedSubstDataPtr(D2TileLibraryEntryStrc * pComp24) {
     if (!pComp24) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x84);
       exit(-1);
@@ -110,7 +110,7 @@ char * __stdcall TILEPROJECT_GetAnimatedSubstDataPtr(D2TileLibraryEntryStrc * pC
 }
 
 // Returns the larger of two doubles; fParam2 when equal or unordered (FCOM, TEST AH,0x41).
-double __stdcall D2CMP_MaxDouble(double fParam1, double fParam2) {
+double __stdcall MaxDouble(double fParam1, double fParam2) {
     if (fParam1 > fParam2) {
       return fParam1;
     }
@@ -119,7 +119,7 @@ double __stdcall D2CMP_MaxDouble(double fParam1, double fParam2) {
 }
 
 // Returns the smaller of two doubles; fParam2 when equal or unordered (FCOM, TEST AH,0x5 / JP).
-double __stdcall D2CMP_MinDouble(double fParam1, double fParam2) {
+double __stdcall MinDouble(double fParam1, double fParam2) {
     if (fParam1 < fParam2) {
       return fParam1;
     }
@@ -127,7 +127,7 @@ double __stdcall D2CMP_MinDouble(double fParam1, double fParam2) {
     return fParam2;
 }
 
-int32_t __fastcall SUBTILE_CountRunLength(char * pDataStart, char * pDataEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag) {
+int32_t __fastcall CountRunLength(char * pDataStart, char * pDataEnd, int32_t nMaxRunLength, BOOL * pIsAtEndFlag, uint32_t * pIsExactMatchFlag) {
     int32_t nLine;
     if (pDataStart >= pDataEnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x19);
@@ -158,7 +158,7 @@ int32_t __fastcall SUBTILE_CountRunLength(char * pDataStart, char * pDataEnd, in
     return nLine;
 }
 
-int32_t __fastcall SUBTILE_CountRunLengthForByte(char * pCur, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
+int32_t __fastcall SubtileCountRunLengthForByte(char * pCur, char * pEnd, char cSkipByte, int32_t nMaxRunLen, BOOL * pbAtEnd, uint32_t * pbExactMatch) {
     int32_t nLine;
     if (pCur >= pEnd) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x6f);

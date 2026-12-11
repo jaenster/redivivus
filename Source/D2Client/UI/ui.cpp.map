@@ -1964,7 +1964,7 @@
       "namespace": "D2Client::UI::ui",
       "calledFunctions": [
         "UI_LoadFileToMemory",
-        "IMAGE_ReturnImageExtension",
+        "ImageReturnImageExtension",
         "AllocClientMemory",
         "memset"
       ],
@@ -2056,7 +2056,7 @@
         "CleanupAfterLoadingAct",
         "DC6_FreeAndDelete",
         "D2WINPAL_LoadActPalette",
-        "PALETTE_SetAct",
+        "PaletteSetAct",
         "AUTOMAP_InitPaletteColors",
         "InitializeColors",
         "SetPartyColors",
@@ -2739,7 +2739,7 @@
         "D2GFX_DrawSolidRectEx",
         "LOADING_GetProgressRatio",
         "D2GFX_DrawSolidRectExBySize",
-        "IMAGE_GetFramesCount",
+        "ImageGetFramesCount",
         "D2GFX_DrawImage",
         "D2GFX_EndScene",
         "UI_ResetInputState",

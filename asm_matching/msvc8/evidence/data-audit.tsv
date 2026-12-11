@@ -2364,19 +2364,19 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006e363c	13	13	.rdata	D2CMP	gszDccTokenNoCompress			strlit	use	char[13]	MATCH		-1	0	13	typed string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006e364c	22	24	.rdata	D2CMP	gszSrcFileSpriteCache	_gszSrcFileSpriteCache	Source/D2CMP/Src/SpriteCache	data	name	char[22]	MATCH		-1	0	22	
 006e3664	23	23	.rdata	D2CMP	gszSrcFileTileProjects	_gszSrcFileTileProjects	Source/D2CMP/Src/TileProjects	data	name	char[23]	MATCH		-1	0	23	
-006e3680	8	8	.rdata	D2CMP	gapfnCelDecodeCachedByFormat	?gapfnCelDecodeCachedByFormat@?1??CELCMP_CreateCelFileFromCache@CelCmp@SRC@D2CMP@@YGIIPAPAUDC6@@@Z@4PAP6IIPAUCELLIST@@PAU5@@ZA	Source/D2CMP/Src/CelCmp	data	name	fpCelDecodeCachedByFormat *[2]	MATCH		-1	0	8	
+006e3680	8	8	.rdata	D2CMP	gapfnCelDecodeCachedByFormat	?gapfnCelDecodeCachedByFormat@?1??CreateCelFileFromCache@CelCmp@SRC@D2CMP@@YGIIPAPAUDC6@@@Z@4PAP6IIPAUCELLIST@@PAU5@@ZA	Source/D2CMP/Src/CelCmp	data	name	fpCelDecodeCachedByFormat *[2]	MATCH		-1	0	8	
 006e3688	8	8	.rdata	D2CMP	gaaCelDrawFuncTable	_gaaCelDrawFuncTable	Source/D2CMP/Src/CelCmp	data	name	fpCelDrawFrameByFormat *[2]	MATCH		-1	0	8	
-006e3690	8	8	.rdata	D2CMP	gapfnCelAllocDecodedByFormat	?gapfnCelAllocDecodedByFormat@?1??CELCMP_AllocateDecodedCelFile@CelCmp@SRC@D2CMP@@YGIPAUDC6@@PAPAU5@PAEI@Z@4PAP6IX002I@ZA	Source/D2CMP/Src/CelCmp	data	name	fpCelAllocDecodedByFormat *[2]	MATCH		-1	0	8	
-006e3698	8	8	.rdata	D2CMP	gapfnCelRemapFrameByFormat	?gapfnCelRemapFrameByFormat@?1??CELCMP_InvokeFormatSpecificCleanup@CelCmp@SRC@D2CMP@@YGXPAUDC6@@PAE@Z@4PAP6IXPAUDC6Block@@1@ZA	Source/D2CMP/Src/CelCmp	data	name	fpCelRemapFrameByFormat *[2]	MATCH		-1	0	8	
+006e3690	8	8	.rdata	D2CMP	gapfnCelAllocDecodedByFormat	?gapfnCelAllocDecodedByFormat@?1??AllocDecodedCelFile@CelCmp@SRC@D2CMP@@YGIPAUDC6@@PAPAU5@PAEI@Z@4PAP6IX002I@ZA	Source/D2CMP/Src/CelCmp	data	name	fpCelAllocDecodedByFormat *[2]	MATCH		-1	0	8	
+006e3698	8	8	.rdata	D2CMP	gapfnCelRemapFrameByFormat	?gapfnCelRemapFrameByFormat@?1??InvokeFormatSpecificCleanup@CelCmp@SRC@D2CMP@@YGXPAUDC6@@PAE@Z@4PAP6IXPAUDC6Block@@1@ZA	Source/D2CMP/Src/CelCmp	data	name	fpCelRemapFrameByFormat *[2]	MATCH		-1	0	8	
 006e36a0	896	896	.rdata	D2CMP	gaCelCmpDataBlock_006e36a0	?gaCelCmpDataBlock_006e36a0@CelCmp@SRC@D2CMP@@3PAIA	Source/globals/D2CMP	data	name	uint[224]	MATCH		-1	0	896	
-006e3a20	2944	2944	.rdata	D2CMP	gdwPaletteTableSize	?gdwPaletteTableSize@?1??PALETTE_GetColorShiftIndex@Pallete@D2CMP@@YGIHI@Z@4PAIA	Source/D2CMP/Pallete	data	name	uint[736]	MATCH		-1	0	2944	
+006e3a20	2944	2944	.rdata	D2CMP	gdwPaletteTableSize	?gdwPaletteTableSize@?1??PaletteGetColorShiftIndex@Pallete@D2CMP@@YGIHI@Z@4PAIA	Source/D2CMP/Pallete	data	name	uint[736]	MATCH		-1	0	2944	
 006e45a0	2048	2048	.rdata	D2CMP	gaCelCmpDirectionLookupByDirectionAndFrame	_gaCelCmpDirectionLookupByDirectionAndFrame	Source/D2CMP/Src/CelCmp	data	name	uint[512]	MATCH		-1	0	2048	
-006e4da0	2048	2048	.rdata	D2CMP	gdwCelCmpCacheSize	?gdwCelCmpCacheSize@?1??CELCMP_GetFrameDecodeHandlerForward@CelCmp@SRC@D2CMP@@YGIII@Z@4PAIA	Source/D2CMP/Src/CelCmp	data	name	uint[512]	MATCH		-1	0	2048	
-006e55a0	2048	2048	.rdata	D2CMP	gdwCelCmpCompressionBuffer	?gdwCelCmpCompressionBuffer@?1??CELCMP_GetFrameDecodeHandlerReverse@CelCmp@SRC@D2CMP@@YGIII@Z@4PAIA	Source/D2CMP/Src/CelCmp	data	name	uint[512]	MATCH		-1	0	2048	
-006e5da0	8	8	.rdata	D2CMP	gaCelCmpPaletteShift4To8bppLow	?gaCelCmpPaletteShift4To8bppLow@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	Source/D2CMP/Src/CelCmp	data	name	byte[8]	MATCH		-1	0	8	
-006e5da8	16	16	.rdata	D2CMP	gaCelCmpPaletteShift8To16bppLow	?gaCelCmpPaletteShift8To16bppLow@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	Source/D2CMP/Src/CelCmp	data	name	byte[16]	MATCH		-1	0	16	
-006e5db8	8	8	.rdata	D2CMP	gaCelCmpPaletteShift4To8bppHigh	?gaCelCmpPaletteShift4To8bppHigh@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	Source/D2CMP/Src/CelCmp	data	name	byte[8]	MATCH		-1	0	8	
-006e5dc0	16	16	.rdata	D2CMP	gaCelCmpPaletteShift8To16bppHigh	?gaCelCmpPaletteShift8To16bppHigh@?1??CELCMP_GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	Source/D2CMP/Src/CelCmp	data	name	byte[16]	MATCH		-1	0	16	
+006e4da0	2048	2048	.rdata	D2CMP	gdwCelCmpCacheSize	?gdwCelCmpCacheSize@?1??GetFrameDecodeHandlerForward@CelCmp@SRC@D2CMP@@YGIII@Z@4PAIA	Source/D2CMP/Src/CelCmp	data	name	uint[512]	MATCH		-1	0	2048	
+006e55a0	2048	2048	.rdata	D2CMP	gdwCelCmpCompressionBuffer	?gdwCelCmpCompressionBuffer@?1??GetFrameDecodeHandlerReverse@CelCmp@SRC@D2CMP@@YGIII@Z@4PAIA	Source/D2CMP/Src/CelCmp	data	name	uint[512]	MATCH		-1	0	2048	
+006e5da0	8	8	.rdata	D2CMP	gaCelCmpPaletteShift4To8bppLow	?gaCelCmpPaletteShift4To8bppLow@?1??GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	Source/D2CMP/Src/CelCmp	data	name	byte[8]	MATCH		-1	0	8	
+006e5da8	16	16	.rdata	D2CMP	gaCelCmpPaletteShift8To16bppLow	?gaCelCmpPaletteShift8To16bppLow@?1??GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	Source/D2CMP/Src/CelCmp	data	name	byte[16]	MATCH		-1	0	16	
+006e5db8	8	8	.rdata	D2CMP	gaCelCmpPaletteShift4To8bppHigh	?gaCelCmpPaletteShift4To8bppHigh@?1??GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	Source/D2CMP/Src/CelCmp	data	name	byte[8]	MATCH		-1	0	8	
+006e5dc0	16	16	.rdata	D2CMP	gaCelCmpPaletteShift8To16bppHigh	?gaCelCmpPaletteShift8To16bppHigh@?1??GetPaletteShiftValue@CelCmp@SRC@D2CMP@@YGIIIHH@Z@4PAEA	Source/D2CMP/Src/CelCmp	data	name	byte[16]	MATCH		-1	0	16	
 006e5dd0	17	17	.rdata	D2CMP	s___SRC_CelCmp_cpp_006e5dd0			strlit	use	TerminatedCString	MATCH		-1	0	17	untyped string, 11 code and 0 data uses in the original; 11 of 11 uses agree
 006e5e38	8	8	.rdata	D2CMP	gdConst360	__real@4076800000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
 006e5e40	8	8	.rdata	D2CMP	gdConst60	__real@404e000000000000	Source/D2CMP/Draw	literal	datamap	double	MATCH		-1	0	8	
@@ -7229,17 +7229,17 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00741b54	4	4	.data	D2Game	gnLightningFuryBoltCount	?gnLightningFuryBoltCount@?1??SKILLAMZ_CreateLightningFuryBolts@SkillBar@SKILLS@D2Game@@YGIPAUSGAMEDATA@@IPAUD2UnitStrc@@@Z@4HA	Source/D2Game/Skills/SkillBar	data	name	int	MATCH		-1	0	4	
 00741b58	180	180	.data	D2Game	gaAmzLightningFuryBoltTable	?gaAmzLightningFuryBoltTable@?1??SKILLAMZ_CreateLightningFuryBolts@SkillBar@SKILLS@D2Game@@YGIPAUSGAMEDATA@@IPAUD2UnitStrc@@@Z@4PAY02IA	Source/D2Game/Skills/SkillBar	data	name	uint[15][3]	MATCH		-1	0	180	
 00741d74	28	28	.data	D2Game	gaMapAiDirectionHandlers	?gaMapAiDirectionHandlers@?1??AI_Monster_ExecuteMapAiBehavior@AI@Monster@D2Game@@YI_NPAUSGAMEDATA@@PAUD2UnitStrc@@PAUD2AiParamStrc@@@Z@4PAP6I_N01PAXPAUD2PathPosStrc@@@ZA	Source/D2Game/Monster/Ai/AiThink4	data	name	pfnAiMapDirectionHandler *[7]	MATCH		-1	0	28	
-00741ef8	4	4	.data	D2CMP	gnCelDataCacheInitFlag	?gnCelDataCacheInitFlag@?1??GFX_InitCelDataCache@SpriteCache@SRC@D2CMP@@YGXPAUD2PoolManagerStrc@@III@Z@4IA	Source/D2CMP/Src/SpriteCache	data	name	undefined4	MATCH		-1	0	4	
+00741ef8	4	4	.data	D2CMP	gnCelDataCacheInitFlag	?gnCelDataCacheInitFlag@?1??GfxInitCelDataCache@SpriteCache@SRC@D2CMP@@YGXPAUD2PoolManagerStrc@@III@Z@4IA	Source/D2CMP/Src/SpriteCache	data	name	undefined4	MATCH		-1	0	4	
 00741efc	4	4	.data	D2CMP	bUseCompressedData	_gbUseCompressedData	Source/D2CMP/Src/SpriteCache	data	datamap	BOOL	MATCH		-1	0	4	
 00741f00	4	4	.data	D2CMP	gpszExtDcc	_gpszExtDcc	Source/D2CMP/Src/SpriteCache	data	name	pointer	MATCH		-1	0	4	
 00741f04	4	4	.data	D2CMP	gpszExtDc6	_gpszExtDc6	Source/D2CMP/Src/SpriteCache	data	name	pointer	MATCH		-1	0	4	
-00741f08	4	4	.data	D2CMP	nPalleteAct	?nPalleteAct@?1??PALETTE_SetAct@Pallete@D2CMP@@YGXH@Z@4IA	Source/D2CMP/Pallete	data	name	undefined4	MATCH		-1	0	4	
+00741f08	4	4	.data	D2CMP	nPalleteAct	?nPalleteAct@?1??PaletteSetAct@Pallete@D2CMP@@YGXH@Z@4IA	Source/D2CMP/Pallete	data	name	undefined4	MATCH		-1	0	4	
 00741f14	16	16	.data	D2CMP	s_.?AUTCELENTRY@@_00741f14	?s___AUTCELENTRY___00741f14@CelCmp@SRC@D2CMP@@3PADA	Source/globals/D2CMP	data	name-address	char[16]	MATCH		-1	0	16	
 00741f2c	16	16	.data	D2CMP	s_.?AUCELLIST@@_00741f2c	?s___AUCELLIST___00741f2c@CELLIST@CelCmp@SRC@D2CMP@@3PADA	Source/globals/D2CMP	data	name-address	char[16]	MATCH		-1	0	16	
 00741f44	48	48	.data	D2CMP	s_.?AV?$TSExplicitList@UCELLIST@@$_00741f44	?s___AV__TSExplicitList_UCELLIST____00741f44@D2CMP@@3PADA	Source/globals/D2CMP	data	name-address	char[48]	MATCH		-1	0	48	
 00741fb4	52	52	.data	D2CMP	s_.?AV?$TSHashObjectChunk@UCELLIST_00741fb4	?s___AV__TSHashObjectChunk_UCELLIST_00741fb4@Draw@D2CMP@@3PADA	Source/globals/D2CMP	data	name-address	char[52]	MATCH		-1	0	52	
-007434d8	38	38	.data	D2CMP	gpPaletteArray	?gpPaletteArray@?1??DRAW_BuildAllPaletteTables@Draw@D2CMP@@YGPAUtagPALETTEENTRY@@PAU4@@Z@4PAEA	Source/D2CMP/Draw	data	name	byte[38]	MATCH		-1	0	38	
-00743500	200	200	.data	D2CMP	gaTileCmpSubTileOffsets	?gaTileCmpSubTileOffsets@?1??TILECMP_Generate25SubTiles@Tilecmp@SRC@D2CMP@@YAXPAUD2TileCmpTileSetStrc@@PAX@Z@4PAUD2TileCmpSubTileOffset@@A	Source/D2CMP/Src/Tilecmp	data	name	D2TileCmpSubTileOffset[25]	MATCH		-1	0	200	
+007434d8	38	38	.data	D2CMP	gpPaletteArray	?gpPaletteArray@?1??BuildAllPaletteTables@Draw@D2CMP@@YGPAUtagPALETTEENTRY@@PAU4@@Z@4PAEA	Source/D2CMP/Draw	data	name	byte[38]	MATCH		-1	0	38	
+00743500	200	200	.data	D2CMP	gaTileCmpSubTileOffsets	?gaTileCmpSubTileOffsets@?1??sGenerate25SubTiles@Tilecmp@SRC@D2CMP@@YAXPAUD2TileCmpTileSetStrc@@PAX@Z@4PAUD2TileCmpSubTileOffset@@A	Source/D2CMP/Src/Tilecmp	data	name	D2TileCmpSubTileOffset[25]	MATCH		-1	0	200	
 0074362c	24	24	.data	D2Common	s_.?AUMappingEntryNode@@_0074362c	?s___AUMappingEntryNode___0074362c@MappingEntryNode@Ignorelist@Chat@D2Common@@3PADA	Source/globals/D2Common	data	name-address	char[24]	MATCH		-1	0	24	
 0074364c	24	24	.data	D2Common	s_.?AUStringEntryNode@@_0074364c	?s___AUStringEntryNode___0074364c@StringEntryNode@Ignorelist@Chat@D2Common@@3PADA	Source/globals/D2Common	data	name-address	char[24]	MATCH		-1	0	24	
 0074366c	56	56	.data	D2Common	s_.?AV?$TSExplicitList@UStringEntr_0074366c	?s___AV__TSExplicitList_UStringEntr_0074366c@D2Common@@3PADA	Source/globals/D2Common	data	name-address	char[56]	MATCH		-1	0	56	
@@ -9514,15 +9514,15 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0088db20	52	52	.bss	D2CMP	gCelDataCacheLru	?gCelDataCacheLru@@3UD2LRUCacheStrc@@A	Source/D2CMP/Src/SpriteCache	data	name	D2LRUCacheStrc	MATCH		-1	0	52	
 0088db58	65536	65536	.bss	D2CMP	gaGfxHashTable	_gaGfxHashTable	Source/D2CMP/Src/SpriteCache	data	name	BYTE[65536]	MATCH		-1	0	65536	
 0089db58	4	4	.bss	D2CMP	gbSpriteCacheConversionEnabled	_gbSpriteCacheConversionEnabled	Source/D2CMP/Src/SpriteCache	data	name	undefined4	MATCH		-1	0	4	
-0089db5c	4	4	.bss	D2CMP	gpfnSpriteCacheValidateCallback	?gpfnSpriteCacheValidateCallback@?1??SPRITECACHE_ReleaseHashEntry@SpriteCache@SRC@D2CMP@@YIXPAUD2GfxHashEntryStrc@@@Z@4P6IXIHH@ZA	Source/D2CMP/Src/SpriteCache	data	name	pfnSpriteCacheValidate *	MATCH		-1	0	4	
+0089db5c	4	4	.bss	D2CMP	gpfnSpriteCacheValidateCallback	?gpfnSpriteCacheValidateCallback@?1??ReleaseHashEntry@SpriteCache@SRC@D2CMP@@YIXPAUD2GfxHashEntryStrc@@@Z@4P6IXIHH@ZA	Source/D2CMP/Src/SpriteCache	data	name	pfnSpriteCacheValidate *	MATCH		-1	0	4	
 0089db60	80	80	.bss	D2CMP	D2GfxMemoryStrc_0089db60	_D2GfxMemoryStrc_0089db60	Source/D2CMP/Src/SpriteCache	data	name	D2GfxMemoryStrc	MATCH		-1	0	80	
-0089dbb0	65536	65536	.bss	D2CMP	gdwSpriteCacheThreshold	?gdwSpriteCacheThreshold@?1??SPRITECACHE_LoadDCC@SpriteCache@SRC@D2CMP@@YGPAUD2CelFileCacheEntryStrc@@PAD0PAUD2GfxDataStrc@@@Z@4PAIA	Source/D2CMP/Src/SpriteCache	data	name	uint[16384]	MATCH		-1	0	65536	
-008adbb0	4	4	.bss	D2CMP	gbSpriteCachePaletteReloadNeeded	?gbSpriteCachePaletteReloadNeeded@?1??SPRITECACHE_GetOrLoadSprite@SpriteCache@SRC@D2CMP@@YGHPAUD2GfxDataStrc@@HH@Z@4IA	Source/D2CMP/Src/SpriteCache	data	name	undefined4	MATCH		-1	0	4	
+0089dbb0	65536	65536	.bss	D2CMP	gdwSpriteCacheThreshold	?gdwSpriteCacheThreshold@?1??sLoadDCC@SpriteCache@SRC@D2CMP@@YGPAUD2CelFileCacheEntryStrc@@PAD0PAUD2GfxDataStrc@@@Z@4PAIA	Source/D2CMP/Src/SpriteCache	data	name	uint[16384]	MATCH		-1	0	65536	
+008adbb0	4	4	.bss	D2CMP	gbSpriteCachePaletteReloadNeeded	?gbSpriteCachePaletteReloadNeeded@?1??GetOrLoadSprite@SpriteCache@SRC@D2CMP@@YGHPAUD2GfxDataStrc@@HH@Z@4IA	Source/D2CMP/Src/SpriteCache	data	name	undefined4	MATCH		-1	0	4	
 008adbb4	4	4	.bss	D2CMP	gpTileProjectListHead	?gpTileProjectListHead@TileProjects@SRC@D2CMP@@3PAUD2TileProjectStrc@@A	Source/D2CMP/Src/TileProjects	data	name	D2TileProjectStrc *	MATCH		-1	0	4	
 008adbb8	241920	241920	.bss	D2CMP	gaItemPaletteData	_gaItemPaletteData	Source/D2CMP/Pallete	data	name	byte[241920]	MATCH		-1	0	241920	
 008e8cb8	4	4	.bss	D2CMP	gpCelPixelDataFreeCallback	_gpCelPixelDataFreeCallback	Source/D2CMP/Src/CelCmp	data	name	pfnCelPixelDataFree *	MATCH		-1	0	4	
 008e8cc0	104	104	.bss	D2CMP	gCelCmpCacheHandler	?gCelCmpCacheHandler@CelCmp@SRC@D2CMP@@3V?$TSExportTableSync@UCELLIST@@PAUHCELLIST__@@PAUHLOCKEDCELLIST__@@VCCritSect@@$0A@@@A	Source/globals/D2CMP	data	name	TSExportTableSync<CELLIST,HCELLIST__*,HLOCKEDCELLIST__*,CCritSect,0>	MATCH		-1	0	104	
-008e8d28	768	768	.bss	D2CMP	lpBuffer_008e8d28	?lpBuffer_008e8d28@?1??DRAW_InitPalette@Draw@D2CMP@@YGHPBDHH@Z@4PAEA	Source/D2CMP/Draw	data	name	byte[768]	MATCH		-1	0	768	
+008e8d28	768	768	.bss	D2CMP	lpBuffer_008e8d28	?lpBuffer_008e8d28@?1??InitPalette@Draw@D2CMP@@YGHPBDHH@Z@4PAEA	Source/D2CMP/Draw	data	name	byte[768]	MATCH		-1	0	768	
 008e9028	4	4	.bss	D2CMP	gbTransparentColorEnabled	_gbTransparentColorEnabled	Source/D2CMP/Draw	data	name	undefined4	MATCH		-1	0	4	
 008e902c	4	4	.bss	D2CMP	gnPaletteMaxIndex	_gnPaletteMaxIndex	Source/D2CMP/Draw	data	name	undefined4	MATCH		-1	0	4	
 008e9030	2048	2048	.bss	D2CMP	gaColorDistanceLookupTable	_gaColorDistanceLookupTable	Source/D2CMP/Draw	data	name	uint32_t[512]	MATCH		-1	0	2048	
@@ -9541,10 +9541,10 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 008f03c8	4	4	.bss	D2CMP	gbCodecUseFallbackDecompressor	?gbCodecUseFallbackDecompressor@FastCmp@SRC@D2CMP@@3HA	Source/D2CMP/Src/FastCmp	data	name	BOOL	MATCH		-1	0	4	
 008f03cc	24	24	.bss	D2CMP	lpCriticalSection_008f03cc	?lpCriticalSection_008f03cc@CelCmp@SRC@D2CMP@@3U_RTL_CRITICAL_SECTION@@A	Source/globals/D2CMP	data	name	_RTL_CRITICAL_SECTION	MATCH		-1	0	24	
 008f03e4	4	4	.bss	D2CMP	lpAddend_008f03e4	_lpAddend_008f03e4	Source/D2CMP/Src/CelCmp	data	name	LONG *	MATCH		-1	0	4	
-008f03e8	120000	120000	.bss	D2CMP	gaCodecFrameOutputBase	?gaCodecFrameOutputBase@?1??CODEC_DecompressAllFrames@Codec@SRC@D2CMP@@YIPAXPAIPAUD2PoolManagerStrc@@HPAEPAUD2CelDecodeStateStrc@@HH0PAD@Z@4PAEA	Source/D2CMP/Src/Codec	data	name	byte[120000]	MATCH		-1	0	120000	
+008f03e8	120000	120000	.bss	D2CMP	gaCodecFrameOutputBase	?gaCodecFrameOutputBase@?1??DecompressAllFrames@Codec@SRC@D2CMP@@YIPAXPAIPAUD2PoolManagerStrc@@HPAEPAUD2CelDecodeStateStrc@@HH0PAD@Z@4PAEA	Source/D2CMP/Src/Codec	data	name	byte[120000]	MATCH		-1	0	120000	
 0090d8a8	262144	262144	.bss	D2CMP	gaCodecFrameWorkBuffer2	?gaCodecFrameWorkBuffer2@@3PAEA	Source/D2CMP/Src/Codec	data	name	byte[262144]	MATCH		-1	0	262144	
 0094d8a8	112500	112500	.bss	D2CMP	gaCodecFrameDecodeBuffer	?gaCodecFrameDecodeBuffer@@3PAUD2CodecPixelBufferEntryStrc@@A	Source/D2CMP/Src/Codec	data	name	D2CodecPixelBufferEntryStrc[5625]	MATCH		-1	0	112500	
-00969020	11264	11264	.bss	D2CMP	gCodecFrameWorkBuffer	?gCodecFrameWorkBuffer@?1??CODEC_DecompressAllFrames@Codec@SRC@D2CMP@@YIPAXPAIPAUD2PoolManagerStrc@@HPAEPAUD2CelDecodeStateStrc@@HH0PAD@Z@4PAUD2CodecFrameComponentStrc@@A	Source/D2CMP/Src/Codec	data	name	D2CodecFrameComponentStrc[256]	MATCH		-1	0	11264	
+00969020	11264	11264	.bss	D2CMP	gCodecFrameWorkBuffer	?gCodecFrameWorkBuffer@?1??DecompressAllFrames@Codec@SRC@D2CMP@@YIPAXPAIPAUD2PoolManagerStrc@@HPAEPAUD2CelDecodeStateStrc@@HH0PAD@Z@4PAUD2CodecFrameComponentStrc@@A	Source/D2CMP/Src/Codec	data	name	D2CodecFrameComponentStrc[256]	MATCH		-1	0	11264	
 0096bc20	4	4	.bss	D2Common	gpIgnoreList	_gpIgnoreList	Source/D2Common/Chat/Ignorelist	data	name	IgnoreList *	MATCH		-1	0	4	
 0096bc24	4	4	.bss	D2Common	gpfnProfCoreInitCallback	?gpfnProfCoreInitCallback@?1??Unreferenced_00611650@ProfCore@Logging@D2Common@@YAHXZ@4P6AHXZA	Source/D2Common/Logging/ProfCore	data	name	fpProfCoreInitCb *	MATCH		-1	0	4	
 0096bc28	4	4	.bss	D2Common	gpfnProfCoreRegisterCallback	?gpfnProfCoreRegisterCallback@?1??PROFCORE_RegisterSlot@ProfCore@Logging@D2Common@@YIXIPAEI@Z@4P6GXI0I@ZA	Source/D2Common/Logging/ProfCore	data	name	fpProfCoreRegisterSlotCb *	MATCH		-1	0	4	

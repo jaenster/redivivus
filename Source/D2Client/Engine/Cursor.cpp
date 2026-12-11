@@ -454,7 +454,7 @@ void __stdcall DrawCursor() {
       memset(&sGfxData, 0, sizeof(sGfxData));
       nResult = Engine::GfxUtil::DC6_AssignParams(&sGfxData, pUnit, nullptr, 0, 0, &nOutValue, '\x01', -1);
       if (nResult) {
-        nSpriteLoaded = D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1);
+        nSpriteLoaded = D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1);
         if (nSpriteLoaded) {
           if (!sGfxData.pDC6Block) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x27d);
@@ -481,7 +481,7 @@ void __stdcall UI_DrawCursorWithItem() {
     if (pCursorItem && UnitGetType(pCursorItem) == UNIT_ITEM) {
       memset(&sGfxData, 0, sizeof(sGfxData));
       int nOutValue;
-      if (Engine::GfxUtil::DC6_AssignParams(&sGfxData, pCursorItem, nullptr, 0, 0, &nOutValue, '\x01', -1) && D2CMP::SRC::SpriteCache::SPRITECACHE_GetOrLoadSprite(&sGfxData, 0, 1)) {
+      if (Engine::GfxUtil::DC6_AssignParams(&sGfxData, pCursorItem, nullptr, 0, 0, &nOutValue, '\x01', -1) && D2CMP::SRC::SpriteCache::GetOrLoadSprite(&sGfxData, 0, 1)) {
         if (!sGfxData.pDC6Block) {
           Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 699);
           exit(-1);

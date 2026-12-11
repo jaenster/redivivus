@@ -15,7 +15,7 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "TileLibrary_AddCollision",
-        "TILE_GetTileFlags"
+        "TileGetTileFlags"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -56,7 +56,7 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "TileLibrary_RemoveCollision",
-        "TILE_GetTileFlags"
+        "TileGetTileFlags"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",
@@ -97,7 +97,7 @@
       "namespace": "D2Common::Collision::Collision",
       "calledFunctions": [
         "TileLibrary_SetCollision",
-        "TILE_GetTileFlags"
+        "TileGetTileFlags"
       ],
       "usedTypes": [
         "D2RoomCollisionGridStrc",

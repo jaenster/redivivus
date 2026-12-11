@@ -116,7 +116,7 @@
       "namespace": "D2Direct3D::d3dFloorCache",
       "calledFunctions": [
         "D3D_RenderFloorTileToTexture",
-        "SPRITECACHE_AllocEntry",
+        "AllocEntry",
         "D3DFLOOR_EnsureAvailableNode",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
