@@ -115,7 +115,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA1Q4Strc {
     /* 0x018 */ D2QuestDataA1Q4SubStrc sSub; // Cairn stones, tree, portal state
     /* 0x098 */ int32_t nCainPortalGUID;
     /* 0x09C */ POINT ptCainPos;
-    /* 0x0A4 */ int32_t nCageObjectGUID;
+    /* 0x0A4 */ int32_t nCainTownPortalGUID;
     /* 0x0A8 */ int32_t nPortalX;
     /* 0x0AC */ int32_t nPortalY;
     /* 0x0B0 */ int32_t nCainUnitGUID;
@@ -319,7 +319,7 @@ struct D2QuestDataA2Q6Strc {
     /* 0x0A */ uint8_t bDragoneyeSpokenFlag; // set in Callback_11 Drognan msg 0x1ba
     /* 0x0B */ uint8_t bPortalCreated; // returned directly by GetPortalCreatedFlag / IsPortalNotCreated
     /* 0x0C */ uint8_t nStateResumeFlag; // set in Callback_13, checked in ActiveFilter
-    /* 0x0D */ uint8_t field_0xD; // set in Callback_13
+    /* 0x0D */ uint8_t bPortalCreatePending; // set in Callback_13
     /* 0x0E */ uint8_t bStaffInserted; // set=1 in OnStaffUsedInOrifice; blocks Izual placement when set
     /* 0x0F */ uint8_t bTyraelPortalSpawnLock; // lock flag for portal spawn in Callback_11
     /* 0x10 */ uint8_t bIzualLocationSet; // set/cleared in SetTyraelState (aliased as A4Q1.bIzualLocationSet off +0x10); Izual/Tyrael placement located
@@ -446,9 +446,9 @@ struct D2QuestDataA3Q3Strc {
     /* 0x02 */ bool bCanDropBlade; // Enables serpent boss drop check in Callback_08
     /* 0x03 */ bool bSerpentArrived; // Set when serpent spawns near player
     /* 0x04 */ uint8_t nBladeGivenFlag; // Blade given flag (byte at +4 used as bool in GetBladeHasBeenGiven)
-    /* 0x05 */ uint8_t field_0x5;
-    /* 0x06 */ uint8_t field_0x6;
-    /* 0x07 */ uint8_t field_0x7;
+    /* 0x05 */ uint8_t bSpawnTimerStarted;
+    /* 0x06 */ uint8_t bAltarCanBeActivated;
+    /* 0x07 */ uint8_t bGidbinnBroughtToOrmus;
     /* 0x08 */ int32_t nGidbinnX; // X of the Gidbinn object (objects.txt InitFn 25, InitFuncGidbinn); QuestUpdate passes it as the X of FindRoomBySubtileCoordinates
     /* 0x0C */ int32_t nGidbinnY; // Y of the Gidbinn object (InitFn 25); the Y of FindRoomBySubtileCoordinates in QuestUpdate
     /* 0x10 */ int32_t nAltarX; // X of the Gidbinn altar object (InitFn 39, InitFuncGidbinnAltar); GetSerpentLocation returns it as X
@@ -502,7 +502,7 @@ struct D2QuestDataA3Q5Strc {
     /* 0x06 */ uint8_t field_0x6;
     /* 0x07 */ uint8_t field_0x7;
     /* 0x08 */ int32_t bLamEsenComplete; // Set from Lam Esen quest state
-    /* 0x0C */ bool bJerhynAiActive; // Jerhyn/Ormus quest AI active flag. Set in OBJOP altar after Khalim's Will used; read by Objects_InitFn53/ActiveFilter to gate post-completion appearance/gossip
+    /* 0x0C */ bool bOrbSmashed; // Set when the Compelling Orb is smashed (altar operate) or Khalim's Will was already completed; InitFn53/InitFn60 then show the altar/orb in mode 2
     /* 0x0D */ bool bFirstFlailDropped; // First Khalim's Flail dropped
     /* 0x0E */ bool bBoxDropped; // Box dropped from council
     /* 0x0F */ uint8_t field_0x0F;
@@ -581,7 +581,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA4Q1Strc {
     /* 0x12 */ uint8_t bTalkedToIzualNpc; // Set on Izual NPC 0x196 msg 0x2A3
     /* 0x13 */ uint8_t field_0x13; // padding
     /* 0x14 */ struct D2UnitStrc * pIzualUnit; // struct D2UnitStrc* killed Izual unit
-    /* 0x18 */ int field_0x18; // unused/reserved
+    /* 0x18 */ int bCloseToIzual; // byte-accessed: a unit within distance 5 of pIzualUnit
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_D2QuestDataA4Q1Strc
@@ -665,7 +665,7 @@ struct D2QuestDataA5Q1Strc {
 #define D2_DEFINED_D2QuestDataA5Q2Strc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q2Strc {
     /* 0x000 */ D2QuestGUIDStrc sQuestGUID;
-    /* 0x084 */ uint8_t bQuestCompleted; // Set when quest accepted (gossip line 0x4e80 in Q32_Callback_11); cleared after reward claimed
+    /* 0x084 */ uint8_t bQualKehkActivated; // Set when quest accepted (gossip line 0x4e80 in Q32_Callback_11); cleared after reward claimed
     /* 0x085 */ uint8_t field_0x85;
     /* 0x086 */ uint8_t abGroupAllFreed[3]; // one per barricade group; GetRemainingPrisonersCount tests +0x86..+0x88
     /* 0x089 */ uint8_t field_0x89;
@@ -735,8 +735,8 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q3Strc {
     /* 0x0E2 */ uint8_t bScrollOfResistanceFound; // Set when a party member holds the Scroll of Resistance quest item (CheckPlayerHasScrollOfResistance)
     /* 0x0E3 */ uint8_t bFrozenAnyaDespawned; // Set to 1 by OnFrozenAnyaKilled after frozen-Anya placeholder monster is killed/despawned on reward
     /* 0x0E4 */ int32_t nPresetObjectGUID; // Preset object GUID for spawn
-    /* 0x0E8 */ int32_t field_0xE8;
-    /* 0x0EC */ int32_t field_0xEC;
+    /* 0x0E8 */ int32_t nPresetObjectX;
+    /* 0x0EC */ int32_t nPresetObjectY;
     /* 0x0F0 */ int32_t nTransformX; // Transform Anya spawn X
     /* 0x0F4 */ int32_t nTransformY; // Transform Anya spawn Y
     /* 0x0F8 */ int32_t nAnyaStartObjectGUID;
@@ -764,7 +764,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q4Strc {
     /* 0x86 */ uint8_t bAcceptedQuest; // Player accepted quest
     /* 0x87 */ uint8_t bNotifiedCompletion; // Completion notification sent
     /* 0x88 */ uint8_t bPortalSpawned; // Portal to Nihlathaks Temple spawned
-    /* 0x89 */ uint8_t bHallsOfPainWaypoint; // Player has Halls of Pain waypoint
+    /* 0x89 */ uint8_t bWaypointNotActivated; // Set when the player lacks the Halls of Pain waypoint; the Nihlathak temple portal is spawned while set
     /* 0x8A */ uint8_t field_0x8A;
     /* 0x8B */ uint8_t field_0x8B;
     /* 0x8C */ uint8_t * pRoomTarget; // Room where Nihlathak was killed
@@ -827,17 +827,17 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2QuestDataA5Q6Strc {
     /* 0x91 */ uint8_t field_0x91;
     /* 0x92 */ uint8_t field_0x92;
     /* 0x93 */ uint8_t field_0x93;
-    /* 0x94 */ int32_t nField_0x94; // Initialized to 1
+    /* 0x94 */ int32_t nBaalPortalObjectMode; // Initialized to 1
     /* 0x98 */ uint8_t bCreatedTentacle; // Baal tentacle object spawned
     /* 0x99 */ uint8_t field_0x99;
     /* 0x9A */ uint8_t field_0x9A;
     /* 0x9B */ uint8_t field_0x9B;
-    /* 0x9C */ int32_t nField_0x9C; // Initialized to 1
-    /* 0xA0 */ uint8_t field_0xA0;
+    /* 0x9C */ int32_t nLastPortalObjectMode; // Initialized to 1
+    /* 0xA0 */ uint8_t bZooInitialized;
     /* 0xA1 */ uint8_t field_0xa1;
     /* 0xA2 */ uint8_t field_0xa2;
     /* 0xA3 */ uint8_t field_0xa3;
-    /* 0xA4 */ int32_t nQuestFlags; // Quest state flags bitmask sent to client in 0x50 QuestSpecial packet (sSendQuestSpecialPacket)
+    /* 0xA4 */ int32_t nZooMonsterId; // MonStats row rolled by InitFuncZoo; sent as the uint16 payload in 0x50 QuestSpecial packet (sSendQuestSpecialPacket)
 }; __pragma(pack(pop)) D2_PACKED_END
 
 #endif // D2_DEFINED_D2QuestDataA5Q6Strc

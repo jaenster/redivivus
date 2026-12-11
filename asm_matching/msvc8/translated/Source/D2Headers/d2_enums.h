@@ -17608,11 +17608,11 @@ constexpr eSkillEType Lightning = 2;
 constexpr eSkillEType Magic = 3;
 constexpr eSkillEType Cold = 4;
 constexpr eSkillEType Poison = 5;
-constexpr eSkillEType unk1 = 6;
-constexpr eSkillEType unk2 = 7;
-constexpr eSkillEType unk3 = 8;
-constexpr eSkillEType uknw4Stun = 9;
-constexpr eSkillEType unkwn5 = 10;
+constexpr eSkillEType LifeDrain = 6;
+constexpr eSkillEType ManaDrain = 7;
+constexpr eSkillEType StaminaDrain = 8;
+constexpr eSkillEType Stun = 9;
+constexpr eSkillEType RandomElement = 10;
 }
 using eSkillEType_ns::Physical;
 using eSkillEType_ns::Fire;
@@ -17620,11 +17620,11 @@ using eSkillEType_ns::Lightning;
 using eSkillEType_ns::Magic;
 using eSkillEType_ns::Cold;
 using eSkillEType_ns::Poison;
-using eSkillEType_ns::unk1;
-using eSkillEType_ns::unk2;
-using eSkillEType_ns::unk3;
-using eSkillEType_ns::uknw4Stun;
-using eSkillEType_ns::unkwn5;
+using eSkillEType_ns::LifeDrain;
+using eSkillEType_ns::ManaDrain;
+using eSkillEType_ns::StaminaDrain;
+using eSkillEType_ns::Stun;
+using eSkillEType_ns::RandomElement;
 
 typedef uint8_t eTCFlags;
 namespace eTCFlags_ns {

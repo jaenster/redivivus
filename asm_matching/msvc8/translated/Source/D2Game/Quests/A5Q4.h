@@ -65,7 +65,7 @@ bool __fastcall ActiveFilter(struct D2QuestDataStrc * pQuestData, int32_t nTarge
 void __fastcall SetAnyaTimerEvent(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A5Q4 (Betrayal of Harrogath) timer/event variant of the portal spawn. Only fires when bNotifiedCompletion is set and bPortalSpawned is 0. Spawns the LEVEL_NihlathaksTemple red portal (classId 0x3c) at unit +(10,5) via SpawnPortal; on success sets bPortalSpawned and clears bNotifiedCompletion. No QuestRecord access.
 void __fastcall SpawnNihlathakPortalTimer(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// A5Q4 (Betrayal of Harrogath) quest-state-0xd handler. Intro path: forces nStateFlag=5 and, if the Halls of Pain waypoint is not yet found, flags field_0x89 for a deferred portal spawn. Active path: when not RewardAwaits, reads Step0x03/Step0x02 bits and advances group progression, broadcasting nStateFlag 2 or 3 via SetStateAndBroadcast.
+// A5Q4 (Betrayal of Harrogath) quest-state-0xd handler. Intro path: forces nStateFlag=5 and, if the Halls of Pain waypoint is not yet found, flags bWaypointNotActivated for a deferred portal spawn. Active path: when not RewardAwaits, reads Step0x03/Step0x02 bits and advances group progression, broadcasting nStateFlag 2 or 3 via SetStateAndBroadcast.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q34_Callback_03 (Betrayal of Harrogath). Gossip/choice handler. On Nihlathak menu (textControl 0x6d) at state-flag 2: advances to state-flag 3 and iterates UpdateQuestStep. On choice index 0x79 (decline): broadcasts state-flag 2 and clears bAcceptedQuest. No direct QuestRecord access.
@@ -78,7 +78,7 @@ void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 void __fastcall ClaimReward(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // OnNihlathakAI (Betrayal of Harrogath). Nihlathak AI hook: while in intro and prev-state < 3, broadcasts state-flag 3 (NotifyQuestState) — advances the quest when the player engages Nihlathak. No QuestRecord access.
 void __fastcall OnNihlathakAI(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
-// A5Q4 (Betrayal of Harrogath) deferred-portal spawner. If field_0x89 is set and the unit is currently in Act V, spawns the LEVEL_NihlathaksTemple portal (classId 0x3c) at unit +(10,5) and clears field_0x89 on success. Handles the case where the portal could not spawn earlier (e.g. Halls of Pain waypoint not yet found). No QuestRecord access.
+// A5Q4 (Betrayal of Harrogath) deferred-portal spawner. If bWaypointNotActivated is set and the unit is currently in Act V, spawns the LEVEL_NihlathaksTemple portal (classId 0x3c) at unit +(10,5) and clears bWaypointNotActivated on success. Handles the case where the portal could not spawn earlier (e.g. Halls of Pain waypoint not yet found). No QuestRecord access.
 void __fastcall NpcSpawnPortalInAct5(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 #endif // D2_MODULE_D2Game
 // 1 internal function (defined in .cpp)

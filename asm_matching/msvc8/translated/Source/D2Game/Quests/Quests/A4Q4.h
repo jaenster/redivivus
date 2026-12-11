@@ -31,7 +31,7 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A4Q4 {
 // Flow: only fires when the talk target is Tyrael (0x198). Gates on Hell's Forge (Act4 Q3, QUEST id 0x1b):
 // if Hell's Forge is NOT yet Completed/RewardAwaits/JustCompleted -> show pre-forge gossip line (idx 0).
 // Otherwise, once forge is done, if Terror's End (Act4 Q4 / Diablo kill, QUESTINT_TerrorsEnd) quest-data is
-// missing or its per-game flag field_0x14==0 (Diablo not yet slain / portal-to-Harrogath not opened) ->
+// missing or its per-game flag bDiabloKilledBroadcast==0 (Diablo not yet slain / portal-to-Harrogath not opened) ->
 // show the post-forge "go kill Diablo / move to Act 5" gossip line (idx 1). Reads only; no state writes.
 void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // StatusFilter — stub, always returns false. Q30 (internal "Spoke to Malachai") contributes no

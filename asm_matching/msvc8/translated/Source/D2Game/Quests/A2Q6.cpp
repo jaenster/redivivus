@@ -220,7 +220,7 @@ void __fastcall PlayCompletionSoundAll(::SGAMEDATA * pGame) {
     UNIT::SUnit::IteratePlayerOrMonsterUnits(pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayCompletionSound);
 }
 
-// A2Q6 "The Seven Tombs" — talk callback for state 2 (slot fpQuestStateHandler[2]). On talking to Cain(0xfb): if bCainSaved, broadcasts quest state 4 then clears the slot. On talking to Jerhyn(0xc9): if field_0x08 set, broadcasts state 1; else if field_0x0A set, broadcasts state 6; then clears the slot and re-syncs every player's quest record via UpdateQuestRecordStep. Drives the post-Duriel Jerhyn/Cain dialogue that gates the reward & Act3 travel. (eFlags zeroed before each broadcast.)
+// A2Q6 "The Seven Tombs" — talk callback for state 2 (slot fpQuestStateHandler[2]). On talking to Cain(0xfb): if bCainSaved, broadcasts quest state 4 then clears the slot. On talking to Jerhyn(0xc9): if bJerhynSpokeFlag set, broadcasts state 1; else if bDragoneyeSpokenFlag set, broadcasts state 6; then clears the slot and re-syncs every player's quest record via UpdateQuestRecordStep. Drives the post-Duriel Jerhyn/Cain dialogue that gates the reward & Act3 travel. (eFlags zeroed before each broadcast.)
 // 1.14d mac: 002292ed
 void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame;
@@ -667,7 +667,7 @@ BOOL __fastcall CheckTombEntryAndPropagate(::SGAMEDATA * pGame, D2UnitStrc * pUn
     return 0;
 }
 
-// A2Q6 "The Seven Tombs" — state-8 callback: fired when a player enters Duriel's chamber (the true tomb). Sets nStateFlag 3 and arms the OnEndCallback quest timer (8). For the triggering player, if record lacks Completed/Step0x03/Step0x04/Step0x05, sets record Step0x05 and propagates to party (SetTombEntryOnPartyMember). Clears handler slots [2] and [8], flags field_0x01, stores the room ptr, notifies players of event 8, fans out CheckTombEntryAndPropagate, and (if viper-amulet object initialized) re-enables the chamber object event. Sets specific-data byte[1]=2.
+// A2Q6 "The Seven Tombs" — state-8 callback: fired when a player enters Duriel's chamber (the true tomb). Sets nStateFlag 3 and arms the OnEndCallback quest timer (8). For the triggering player, if record lacks Completed/Step0x03/Step0x04/Step0x05, sets record Step0x05 and propagates to party (SetTombEntryOnPartyMember). Clears handler slots [2] and [8], flags bTombEntered, stores the room ptr, notifies players of event 8, fans out CheckTombEntryAndPropagate, and (if viper-amulet object initialized) re-enables the chamber object event. Sets specific-data byte[1]=2.
 // 1.14d mac: 00229574
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     uint16_t nPartyId;
@@ -800,7 +800,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     UpdateQuestRecordStep(pQuestArgs->pGame, pQuestArgs->pPlayer, nullptr);
 }
 
-// A2Q6 "The Seven Tombs" — fpActiveFilter: decides whether a given NPC currently has active quest dialogue. Jerhyn(0xc9): active only while not Completed and (flag set & not Step0x03 & not Step0x04) OR record Step0x03. Drognan(0xd2): active iff record Step0x04. Cain(0xfb): active iff bIsNotIntroduction & specific-data field_0x01 & !bJerhynInitial. Other NPCs (Tyrael 0xb1, Meshif 0xb0, Geglash 0xaf, Warriv 0xca, Lysander 0xf4, Fara 0xb2): active only post-JustCompleted and only if their per-NPC "talked" record bit (Step0x06..0x11) is NOT yet set. Read-only on quest state.
+// A2Q6 "The Seven Tombs" — fpActiveFilter: decides whether a given NPC currently has active quest dialogue. Jerhyn(0xc9): active only while not Completed and (flag set & not Step0x03 & not Step0x04) OR record Step0x03. Drognan(0xd2): active iff record Step0x04. Cain(0xfb): active iff bIsNotIntroduction & specific-data bTombEntered & !bJerhynInitial. Other NPCs (Tyrael 0xb1, Meshif 0xb0, Geglash 0xaf, Warriv 0xca, Lysander 0xf4, Fara 0xb2): active only post-JustCompleted and only if their per-NPC "talked" record bit (Step0x06..0x11) is NOT yet set. Read-only on quest state.
 // 1.14d mac: 00228424
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, eD2MonsterClassId nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     if (nTargetClassId == MonsterUnitJerhyn) {
@@ -897,7 +897,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheHoradricStaff, QUESTSTATE_Completed);
     if (bQuestState) {
       pQuestData->pQuestSpecificData.pA2Q6->nStateResumeFlag = 1;
-      pQuestData->pQuestSpecificData.pA2Q6->field_0xD = 1;
+      pQuestData->pQuestSpecificData.pA2Q6->bPortalCreatePending = 1;
     }
 
     /* GetQuestState(nQuestIdReal=TheSevenTombs, 0=Completed) — if complete, mark
@@ -1049,7 +1049,7 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
     D2UnitStrc* pUnit;
     D2QuestDataA2Q6Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA2Q6;
     int nObjectsReady = 0;
-    if (pQuestSpecific->field_0xD == 1) {
+    if (pQuestSpecific->bPortalCreatePending == 1) {
       D2UnitStrc* pDVar1;
       if (pQuestSpecific->bChamberObjectPresent) {
         pDVar1 = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pQuestSpecific->nChamberObjectGUID);
@@ -1092,7 +1092,7 @@ uint8_t __fastcall TimerCreatePortal(::SGAMEDATA * pGame, D2QuestDataStrc * pQue
       }
 
       pQuestSpecific->bPortalCreated = 1;
-      pQuestSpecific->field_0xD = 0;
+      pQuestSpecific->bPortalCreatePending = 0;
     }
 
     pQuestSpecific->bPortalTimerArmed = 0;
@@ -1111,7 +1111,7 @@ void __fastcall TakeStairs(D2ObjectOperateFnArg * pOperateArg) {
     }
 }
 
-// Q14 object OperateFn: stairs/warp into the Tal Rasha tombs. Allows traversal only if The Seven Tombs isn't introduced yet OR the Duriel-area portal has already been created (field_0x0B), and the warp object is in Walk (open) anim. Calls TakeStairs. No quest-state transition.
+// Q14 object OperateFn: stairs/warp into the Tal Rasha tombs. Allows traversal only if The Seven Tombs isn't introduced yet OR the Duriel-area portal has already been created (bPortalCreated), and the warp object is in Walk (open) anim. Calls TakeStairs. No quest-state transition.
 uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     D2QuestDataStrc* pDVar2 = GetQuestDataByQuestNoInternal(pOperateArg->sArg.pGame, QUESTINT_TheSevenTombs);
     if (!(!pDVar2 || pDVar2->bIsNotIntroduction != '\x01' || pDVar2->pQuestSpecificData.pA2Q6->bPortalCreated)) {
@@ -1127,7 +1127,7 @@ uint32_t __fastcall OperateStairsToTombs(D2ObjectOperateFnArg * pOperateArg) {
     return 0;
 }
 
-// Q14 object InitFn (InitFuncTombChamberObject): on spawn of a Q14 quest object, records its GUID into A2Q6 data (field_0x28) and marks it present (field_0x6=1). Sets the object's client visibility/update mode: hidden(2) if quest not introduced or already-portal-created flag set, else visible(0). No quest-record state change.
+// Q14 object InitFn (InitFuncTombChamberObject): on spawn of a Q14 quest object, records its GUID into A2Q6 data (nChamberObjectGUID) and marks it present (bChamberObjectPresent=1). Sets the object's client visibility/update mode: hidden(2) if quest not introduced or already-portal-created flag set, else visible(0). No quest-record state change.
 // 1.14d mac: 00229a5b
 void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheSevenTombs);
@@ -1139,7 +1139,7 @@ void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
       } else if (pA2Q6Data->bPortalCreated == 1) {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
-      } else if (pA2Q6Data->field_0xD == 1) {
+      } else if (pA2Q6Data->bPortalCreatePending == 1) {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
       } else {
         D2Common::Units::ChangeAnimMode(pInitArg->pObject, 0);
@@ -1149,7 +1149,7 @@ void __fastcall InitFuncTombChamberObject(D2ObjectInitFnArg * pInitArg) {
     }
 }
 
-// Q14 object InitFn (Objects_InitFn38): records this object's GUID into A2Q6 data and sets bAllPlayersLeft. Update mode = hidden(2) if quest not introduced, else field_0x18. No quest-record state change.
+// Q14 object InitFn (Objects_InitFn38): records this object's GUID into A2Q6 data and sets bAllPlayersLeft. Update mode = hidden(2) if quest not introduced, else nDurielState. No quest-record state change.
 // 1.14d mac: 00229ad1
 void __fastcall InitFuncTyraelsDoor(D2ObjectInitFnArg * pInitArg) {
     int nObjectGUID;
@@ -1175,7 +1175,7 @@ void __fastcall InitFuncTyraelsDoor(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, pDVar1->nDurielState);
 }
 
-// Q14 predicate: true if The Seven Tombs is introduced AND the Duriel/town portal has NOT yet been created (!field_0x0B). Inverse of GetPortalCreatedFlag.
+// Q14 predicate: true if The Seven Tombs is introduced AND the Duriel/town portal has NOT yet been created (!bPortalCreated). Inverse of GetPortalCreatedFlag.
 // 1.14d mac: 00229b32
 BOOL __fastcall IsPortalNotCreated(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
@@ -1322,7 +1322,7 @@ BOOL __fastcall OperateFuncUseHoradricOrifice(D2ObjectOperateFnArg * pOperation)
     return 0;
 }
 
-// Q14 core event: the Horadric Staff has been placed in the orifice. Completes The Horadric Staff quest record (Completed+JustCompleted) for the acting player and every party member, strips the staff component items, broadcasts event 3 (cinematic/quest log), flags Jerhyn to spawn (bShouldSpawnJerhyn) + field_0x0E, arms TimerCreatePortal (delay derived from missile 0x152 Range), and toggles HasPortal flags on the chamber rooms. This is the Seven Tombs / Tal Rasha chamber opening trigger.
+// Q14 core event: the Horadric Staff has been placed in the orifice. Completes The Horadric Staff quest record (Completed+JustCompleted) for the acting player and every party member, strips the staff component items, broadcasts event 3 (cinematic/quest log), flags Jerhyn to spawn (bShouldSpawnJerhyn) + bStaffInserted, arms TimerCreatePortal (delay derived from missile 0x152 Range), and toggles HasPortal flags on the chamber rooms. This is the Seven Tombs / Tal Rasha chamber opening trigger.
 // 1.14d mac: 0022a10b
 void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2UnitStrc * pUnit2) {
     D2MissilesTxt* pMissileTxt;
@@ -1350,7 +1350,7 @@ void __fastcall OnStaffUsedInOrifice(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2
     const int32_t nPortalDelay = (pMissileTxt->Range - 0x4b) / 0x14;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSevenTombs);
     D2QuestDataA2Q6Strc* pA2Q4Data = pQuestData->pQuestSpecificData.pA2Q6;
-    pA2Q4Data->field_0xD = 1;
+    pA2Q4Data->bPortalCreatePending = 1;
     pA2Q4Data->bStaffInserted = 1;
     if (!pA2Q4Data->bPortalTimerArmed) {
       AddQuestTimer(pQuestData, TimerCreatePortal, nPortalDelay);

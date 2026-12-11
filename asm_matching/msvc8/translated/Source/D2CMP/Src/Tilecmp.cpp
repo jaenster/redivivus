@@ -178,14 +178,14 @@ void __stdcall AddTileToSet(D2TileCmpTileSetListStrc * pTileSetList, uint16_t wF
       pDVar1->nRarity = nRarity;
       pDVar1->nDirection = nDirection;
       pDVar1->sTransparentColor = pTileSetList->dwColorKey;
-      pDVar1->field_0x51 = 2;
+      pDVar1->nPixelFormatFlags = 2;
       memcpy(pDVar1->abSubTileFlags, pSubTileFlags, sizeof(pDVar1->abSubTileFlags));
       return;
     }
 }
 
 static BOOL __stdcall sCheckTilePixels(uint8_t * pTilePixels, int32_t nPitch, D2TileCmpTileSetStrc * pTile) {
-    uint8_t nTileFlags = pTile->field_0x51;
+    uint8_t nTileFlags = pTile->nPixelFormatFlags;
     if (nTileFlags & 2) {
       const uint8_t* pKey = reinterpret_cast<const uint8_t*>(&pTile->sTransparentColor);
       const int nRgbRemainder = nPitch - 0x60;

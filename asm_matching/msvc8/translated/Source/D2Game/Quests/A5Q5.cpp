@@ -906,7 +906,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     return false;
 }
 
-// [A5Q5 = Rite of Passage] Q35_Callback_13 (sub-handler idx 0xd): on game load, reconstructs live nStateFlag/nStateFlagPrev from the saved quest record. Completed/FinishedInPreviousGame -> set field_0x4A (done). Step0x03 -> nStateFlag 3. Step0x02 -> nStateFlag 2. Read-only on records.
+// [A5Q5 = Rite of Passage] Q35_Callback_13 (sub-handler idx 0xd): on game load, reconstructs live nStateFlag/nStateFlagPrev from the saved quest record. Completed/FinishedInPreviousGame -> set bQuestCompleted (done). Step0x03 -> nStateFlag 3. Step0x02 -> nStateFlag 2. Read-only on records.
 // 1.14d mac: 00241ef4
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     ::SGAMEDATA* pGame = pQuestArgs->pGame;
@@ -1021,7 +1021,7 @@ void __fastcall OnUniqueMonsterSpawned(::SGAMEDATA * pGame, D2UnitStrc * pUnit) 
 
 }
 
-// [A5Q5 = Rite of Passage] IsAncientsActive: returns 1 if the Ancients fight is currently engaged (field_0x11). No quest-state writes.
+// [A5Q5 = Rite of Passage] IsAncientsActive: returns 1 if the Ancients fight is currently engaged (bAncientsFightStarted). No quest-state writes.
 BOOL __fastcall IsAncientsActive(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_RiteOfPassage);
     if (pQuestData && pQuestData->pQuestSpecificData.pA5Q5->bAncientsFightStarted) {
@@ -1174,7 +1174,7 @@ void __fastcall InitFuncAncientsAltar(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, pQuestData->pQuestSpecificData.pA5Q5->nAltarObjectMode);
 }
 
-// [A5Q5 = Rite of Passage] Objects_InitFn73: object init for the Worldstone Keep entrance portal — shows it (anim 2) if field_0x4A (quest done) else hides (0). No quest-state writes.
+// [A5Q5 = Rite of Passage] Objects_InitFn73: object init for the Worldstone Keep entrance portal — shows it (anim 2) if bQuestCompleted (quest done) else hides (0). No quest-state writes.
 // 1.14d mac: 00242386
 void __fastcall InitFuncAncientsDoor(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_RiteOfPassage);
@@ -1309,7 +1309,7 @@ BOOL __fastcall OperateFuncWorldstonePortalActivate(D2ObjectOperateFnArg * pOper
     return 0;
 }
 
-// [A5Q5 = Rite of Passage] ResurrectAncients: per-player callback — counts living players still on the Arreat Summit (field_0x54). Used to decide whether to reset the arena when everyone leaves. No quest-state writes.
+// [A5Q5 = Rite of Passage] ResurrectAncients: per-player callback — counts living players still on the Arreat Summit (nPlayersOnSummit). Used to decide whether to reset the arena when everyone leaves. No quest-state writes.
 // 1.14d mac: 00242819
 BOOL __fastcall CountLivingPlayersOnSummit(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2QuestDataStrc* pQuestData;
@@ -1405,7 +1405,7 @@ void __fastcall InitFuncSummitDoor(D2ObjectInitFnArg * pInitArg) {
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, 1);
 }
 
-// [A5Q5 = Rite of Passage] OperateFuncWorldstoneStairPortal: operate handler for the Worldstone stairway. If the Ancients are dead (field_0x00) lets the player TakeStairs into the Worldstone Keep; otherwise plays the locked sound and keeps it sealed. No quest-record writes.
+// [A5Q5 = Rite of Passage] OperateFuncWorldstoneStairPortal: operate handler for the Worldstone stairway. If the Ancients are dead (bAncientsDefeated) lets the player TakeStairs into the Worldstone Keep; otherwise plays the locked sound and keeps it sealed. No quest-record writes.
 // 1.14d mac: 0024296e
 BOOL __fastcall OperateFuncWorldstoneStairPortal(D2ObjectOperateFnArg * pOperation) {
     eD2ObjectAnimMode eAnimMode;

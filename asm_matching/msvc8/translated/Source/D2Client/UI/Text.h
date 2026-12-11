@@ -55,7 +55,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2ScreenMessageListStrc {
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2TextBoxStrc {
     /* 0x00 */ struct D2TextLineStrc * pLineList; // head of the 8-byte line nodes {WCHAR *pwszLine; next} from ParseMultilineString / WordWrapString; freed by sFreeTextLineList
     /* 0x04 */ int nLineCount; // line count written by ParseMultilineString / WordWrapString
-    /* 0x08 */ int unk0x08; // zeroed by sRecalcTextBoxDimensions
+    /* 0x08 */ int nScrollPos; // zeroed by sRecalcTextBoxDimensions
     /* 0x0C */ int nScrollRateCopy; // sRecalcTextBoxDimensions copies nScrollRate here (+8 is zeroed beside it)
     /* 0x10 */ uint16_t nWidth; // widest line + 0x14 (sRecalcTextBoxDimensions), 0x145 before the recalc
     /* 0x12 */ uint16_t nHeight; // nLineCount*0xf + 6 (sRecalcTextBoxDimensions), 0x70 before the recalc

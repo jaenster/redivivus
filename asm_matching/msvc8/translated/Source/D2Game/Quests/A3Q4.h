@@ -99,14 +99,14 @@ void __fastcall PlayerStartedGameCallback(struct D2QuestDataStrc * pQuestData, s
 void __fastcall PlayerLeavesGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q21_Callback_09 (__fastcall) -- Golden Bird "quest item lost/removed" event (event 9). Decrements
 // pA3Q4->nBirdItemCount. If the count drops to 0 while the quest is active, the bird item was given,
-// and state flag < 4, it sets a re-show guard (field_0x15=1), clears eFlags, and broadcasts state 6
+// and state flag < 4, it sets a re-show guard (bReShowPending=1), clears eFlags, and broadcasts state 6
 // (SetStateAndBroadcast 6, notify=PlayerNotifyCompleted) -- i.e. player no longer holds a
 // bird/jade item, roll the quest-log step back. No QuestRecord (Get/Set)QuestState calls.
 void __fastcall PlayerDroppedWithQuestItemCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q21_Callback_14 (__fastcall) -- Golden Bird "quest item gained (re-count)" event (event 0xe).
 // Recomputes pA3Q4->nBirdItemCount by checking whether the player holds the Jade ("j34") and/or the
 // Golden Bird ("g34"), bumping the count per item held. If count>0, quest active, and the re-show guard
-// (field_0x15) is set, clears the guard + eFlags and broadcasts the matching log step:
+// (bReShowPending) is set, clears the guard + eFlags and broadcasts the matching log step:
 // state 3 if the player now holds the Golden Bird, else state 1 (Jade). No QuestRecord state calls.
 void __fastcall PlayerJoinedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // InitData -- Golden Bird quest registration/init (called once at quest-table setup). Allocates the

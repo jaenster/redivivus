@@ -113,7 +113,7 @@ BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
 // target classId 0xfd (council/boss path): if pending flag set, broadcasts quest state 2 (a log
 // step) via PlayerNotifyCompleted, clears the pending flag, and refreshes every player's log
 // (PlayerUpdateBladeState).
-// target 0xff (Khalim/orb NPC path): consumes the field_0x07 trigger, sets field_0x06 (orb ready).
+// target 0xff (Khalim/orb NPC path): consumes the bGidbinnBroughtToOrmus trigger, sets bAltarCanBeActivated (orb ready).
 // 1.14d mac: 0022f610
 void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     int32_t nTargetClassId = !pQuestArgs->pTarget ? -1 : UnitGetClass(pQuestArgs->pTarget);
@@ -136,8 +136,8 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 // Gate: if prereq QUEST_AbleGoToAct3 not complete -> code 0 (hidden).
 // If Khalim's Will Completed -> 0x0b, +2 (=0x0d) if JustCompleted (fresh completion glow).
 // Else: holds quest item(0x20333367) -> 0x04 (have the Will/parts).
-// field_0x03 GUID flag set -> 0x07 (+1 in SP -> 0x08).
-// Step0x06 not set branch (still gathering): Step0x04->2(+field_0x00), Step0x03->2, Step0x02->1.
+// bQuestItemLost GUID flag set -> 0x07 (+1 in SP -> 0x08).
+// Step0x06 not set branch (still gathering): Step0x04->2(+bSerpentItemDropped), Step0x03->2, Step0x02->1.
 // Step0x06 set branch (Will assembled, smashing orb): not Step0x08 ->6, not Step0x07 ->5.
 // The Step0x07/0x08 pair tracks the two outcomes after smashing the Compelling Orb.
 // 1.14d mac: 0022e75b
@@ -459,7 +459,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           if (bQuestState) {
             bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_BladeOfTheOldReligion, QUESTSTATE_Step0x08);
             if (!bQuestState) {
-              pQuestData->pQuestSpecificData.pA3Q3->field_0x7 = 1;
+              pQuestData->pQuestSpecificData.pA3Q3->bGidbinnBroughtToOrmus = 1;
               RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20333367);
               pQuestData->pQuestSpecificData.pA3Q3->nBladeItemCount--;
               /* SetQuestState Step0x06: Khalim's Will consumed / Compelling Orb smashed
@@ -671,7 +671,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 }
 
 // A3Q3 "Khalim's Will" — callback #9: fires when the quest item (0x20333367) is destroyed/removed.
-// Decrements the outstanding-item counter (aPlayerGUID[2]); when it hits 0 and field_0x00 is set
+// Decrements the outstanding-item counter (aPlayerGUID[2]); when it hits 0 and bSerpentItemDropped is set
 // during real play with nStateFlag<5, raises the aPlayerGUID[3] flag (signals the orb/serpent object
 // should re-trigger). No quest-state bit writes.
 // 1.14d mac: 0022f8da
@@ -868,7 +868,7 @@ static inline bool CanSpawnSerpentInline(D2QuestDataA3Q3Strc * pQuestSpecific) {
 // 1.14d mac: 0022fb83
 uint8_t __fastcall QuestUpdate(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     D2QuestDataA3Q3Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA3Q3;
-    pQuestSpecific->field_0x5 = 0;
+    pQuestSpecific->bSpawnTimerStarted = 0;
     if (CanSpawnSerpentInline(pQuestSpecific)) {
       if (pGame->pAct[2]) {
         D2RoomStrc* pSpawnRoom = D2Common::DUNGEON::Dungeon::FindRoomBySubtileCoordinates(pGame->pAct[2], pQuestSpecific->nGidbinnX, pQuestSpecific->nGidbinnY);
@@ -1000,14 +1000,14 @@ void __fastcall Unknown1(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     pDVar1->bCharsiNotified = 0;
 }
 
-// A3Q3 "Khalim's Will" — accessor: when the serpent/orb-object "pending" flag (field_0x06) is set,
+// A3Q3 "Khalim's Will" — accessor: when the serpent/orb-object "pending" flag (bAltarCanBeActivated) is set,
 // returns the altar position (nAltarX, nAltarY) into pdwOut[0..1] and 1; else 0. Read-only.
 BOOL __fastcall GetSerpentLocation(::SGAMEDATA * pGame, uint32_t * pdwOut) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BladeOfTheOldReligion);
     if (pQuestData) {
       D2QuestDataA3Q3Strc* pA3Q3Data;
       pA3Q3Data = pQuestData->pQuestSpecificData.pA3Q3;
-      if (pA3Q3Data->field_0x6) {
+      if (pA3Q3Data->bAltarCanBeActivated) {
         *pdwOut = pA3Q3Data->nAltarX;
         pdwOut[1] = pA3Q3Data->nAltarY;
         return 1;
@@ -1028,7 +1028,7 @@ void __fastcall ActivateSerpentObject(::SGAMEDATA * pGame) {
     }
 
     D2QuestDataA3Q3Strc* pA2Q3Data = pQuestData->pQuestSpecificData.pA3Q3;
-    pA2Q3Data->field_0x6 = 0;
+    pA2Q3Data->bAltarCanBeActivated = 0;
     D2UnitStrc* pSerpentObj = UNIT::SUnit::FindUnitFromTable(pGame, UNIT_OBJECT, pA2Q3Data->nSerpentObjectGUID);
     if (!pSerpentObj) {
       return;

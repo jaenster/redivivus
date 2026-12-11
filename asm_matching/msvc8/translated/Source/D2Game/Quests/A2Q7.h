@@ -34,7 +34,7 @@ uint8_t __fastcall IsSevenTombsNotStarted(::SGAMEDATA * pGame);
 uint8_t __fastcall IsSevenTombsAtState1(::SGAMEDATA * pGame);
 // Q14 predicate: returns false (0) whenever The Seven Tombs is introduced (the inner test is a decompiler tautology bVar1||!bVar1). Effectively: true (1) only if quest data missing or not introduced. Used as a "not active yet" gate.
 bool __fastcall IsSevenTombsProgressed(::SGAMEDATA * pGame);
-// Q14 accessor: returns the "town/Duriel portal already created" flag from A2Q6 data (field_0x0B). Returns 1 (treat as created) if quest not introduced. Used to gate the stairs-to-tombs operate and portal creation.
+// Q14 accessor: returns the "town/Duriel portal already created" flag from A2Q6 data (bPortalCreated). Returns 1 (treat as created) if quest not introduced. Used to gate the stairs-to-tombs operate and portal creation.
 uint8_t __fastcall GetPortalCreatedFlag(struct D2QuestArgStrc * pQuestArgs);
 // IterateAllUnits callback for IsNpcStationary: if the player is within collision
 // distance < 0xC of pA2Q6Data->pTyraelSpawnAnchor (+0x40), sets
@@ -48,7 +48,7 @@ BOOL __fastcall IsNpcStationary(::SGAMEDATA * pGame, struct D2UnitStrc * pNpc);
 bool __fastcall IsSevenTombsLessThanState4(::SGAMEDATA * pGame);
 // Q14: compute Tyrael's post-Duriel spawn coordinates. Only if the portal-spawn-in-progress flag is set: picks a spot in Lut Gholein (LEVEL_LutGholein) near object class 0xc, finds free WARP-collision coords, writes x/y into pPoint and the room into *pdwParam. Returns 1 on success, 0 otherwise.
 BOOL __fastcall GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, struct D2RoomStrc * * ppSpawnRoom);
-// Q14: set/clear the Izual(Tyrael) placement flag in A2Q6 data, only while the quest is introduced and field_0x0E unset. cParam==0 -> mark located (bIzualLocationSet=1) and set pIzualUnit sentinel (8 single-player / 9 multiplayer); cParam!=0 -> clear bIzualLocationSet. No quest-record state change.
+// Q14: set/clear the Izual(Tyrael) placement flag in A2Q6 data, only while the quest is introduced and bStaffInserted unset. cParam==0 -> mark located (bIzualLocationSet=1) and set pIzualUnit sentinel (8 single-player / 9 multiplayer); cParam!=0 -> clear bIzualLocationSet. No quest-record state change.
 void __fastcall SetTyraelState(struct D2QuestDataStrc * pQuestData, char bClear);
 // Q15 (Act2Guard4Gossip / Jerhyn gossip pseudo-quest) state-2 handler. When the kill/target unit is Jerhyn (classId 0x179) and the one-shot bBloodRavenKilled-style flag is set, clears it and unhooks itself (handler[2]=null). One-time post-trigger cleanup; no quest-record write.
 void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);

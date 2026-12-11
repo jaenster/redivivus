@@ -57,7 +57,7 @@ bool __fastcall IsSevenTombsProgressed(::SGAMEDATA * pGame) {
     return true;
 }
 
-// Q14 accessor: returns the "town/Duriel portal already created" flag from A2Q6 data (field_0x0B). Returns 1 (treat as created) if quest not introduced. Used to gate the stairs-to-tombs operate and portal creation.
+// Q14 accessor: returns the "town/Duriel portal already created" flag from A2Q6 data (bPortalCreated). Returns 1 (treat as created) if quest not introduced. Used to gate the stairs-to-tombs operate and portal creation.
 // 1.14d mac: 002299da
 uint8_t __fastcall GetPortalCreatedFlag(D2QuestArgStrc * pQuestArgs) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pQuestArgs->pGame, QUESTINT_TheSevenTombs);
@@ -138,7 +138,7 @@ BOOL __fastcall GetTyraelSpawnCoords(::SGAMEDATA * pGame, POINT * pPoint, D2Room
     return 0;
 }
 
-// Q14: set/clear the Izual(Tyrael) placement flag in A2Q6 data, only while the quest is introduced and field_0x0E unset. cParam==0 -> mark located (bIzualLocationSet=1) and set pIzualUnit sentinel (8 single-player / 9 multiplayer); cParam!=0 -> clear bIzualLocationSet. No quest-record state change.
+// Q14: set/clear the Izual(Tyrael) placement flag in A2Q6 data, only while the quest is introduced and bStaffInserted unset. cParam==0 -> mark located (bIzualLocationSet=1) and set pIzualUnit sentinel (8 single-player / 9 multiplayer); cParam!=0 -> clear bIzualLocationSet. No quest-record state change.
 // 1.14d mac: 0022a556
 void __fastcall SetTyraelState(D2QuestDataStrc * pQuestData, char bClear) {
     D2QuestDataStrc* pA4Q1Data = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheSevenTombs);

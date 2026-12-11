@@ -377,12 +377,12 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
       if (pEntry->dwFlags) {
         pEntry->dwFlags = 0;
       }
-      if ((uint8_t)pEntry->field_0x1a > 0x40) {
+      if ((uint8_t)pEntry->nNumDirections > 0x40) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x126);
         exit(-1);
       }
 
-      pRecordCursor = (uint8_t*)&pEntry->field_0x18;
+      pRecordCursor = (uint8_t*)&pEntry->nNumLayers;
       pEntry->pFileData = pRecordCursor;
       if ((uint32_t)(int)strlen(pEntry->szName) >= 8) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
@@ -411,7 +411,7 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
     size_t nNativeSize = 0;
     for (int nOff = 0; nOff < nDiskSize; ) {
       uint32_t nFileSize = *(const uint32_t*)(pDisk + nOff + 8);
-      nNativeSize += (offsetof(D2CofTextureCacheEntryStrc, field_0x18) + nFileSize + 7) & ~(size_t)7;
+      nNativeSize += (offsetof(D2CofTextureCacheEntryStrc, nNumLayers) + nFileSize + 7) & ~(size_t)7;
       nOff += nDiskHeader + (int)nFileSize;
     }
 
@@ -432,13 +432,13 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
       pEntry->dwFlags = 0;
       pEntry->nFileSize = nFileSize;
       memcpy(pEntry->szName, pDisk + nOff + 0xc, sizeof(pEntry->szName));
-      memcpy(&pEntry->field_0x18, pDisk + nOff + nDiskHeader, nFileSize);
-      if ((uint8_t)pEntry->field_0x1a > 0x40) {
+      memcpy(&pEntry->nNumLayers, pDisk + nOff + nDiskHeader, nFileSize);
+      if ((uint8_t)pEntry->nNumDirections > 0x40) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x126);
         exit(-1);
       }
 
-      pEntry->pFileData = (uint8_t*)&pEntry->field_0x18;
+      pEntry->pFileData = (uint8_t*)&pEntry->nNumLayers;
       if ((uint32_t)(int)strnlen(pEntry->szName, sizeof(pEntry->szName)) >= 8) { // steer-ok: CRT function
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x79);
         exit(-1);
@@ -452,7 +452,7 @@ static void __stdcall sLoadAndHashCofArchive(char * szPath, D2CofCacheStrc * pCa
       nBucket &= 0x1ff;
       pEntry->pNext = pCache->apBuckets[nBucket];
       pCache->apBuckets[nBucket] = pEntry;
-      pRecordCursor += (offsetof(D2CofTextureCacheEntryStrc, field_0x18) + nFileSize + 7) & ~(size_t)7;
+      pRecordCursor += (offsetof(D2CofTextureCacheEntryStrc, nNumLayers) + nFileSize + 7) & ~(size_t)7;
       nOff += nDiskHeader + (int)nFileSize;
     }
 
@@ -465,18 +465,18 @@ static void sSyncStateOverlayPriority(D2GfxUnknown_0xa8 * pOverlay, D2GfxInfoStr
     D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList;
     do {
       if (!pCur) {
-        *(uint32_t*)&pOverlay->field_0x3c = 1;
+        *(uint32_t*)&pOverlay->bStateOverlayActive = 1;
         pOverlay->nValue0 = 0;
         return;
       }
       if (pCur->nOverlayType == 8 && pCur != pOverlay) {
         if (pCur->nStatePriorityValue == pOverlay->nStatePriorityValue) {
-          *(uint32_t*)&pOverlay->field_0x3c = *(uint32_t*)&pCur->field_0x3c;
+          *(uint32_t*)&pOverlay->bStateOverlayActive = *(uint32_t*)&pCur->bStateOverlayActive;
           pOverlay->nValue0 = pCur->nValue0;
           return;
         }
-        if (*(int*)&pCur->field_0x3c) {
-          *(uint32_t*)&pOverlay->field_0x3c = 0;
+        if (*(int*)&pCur->bStateOverlayActive) {
+          *(uint32_t*)&pOverlay->bStateOverlayActive = 0;
           return;
         }
       }
@@ -506,7 +506,7 @@ static void __stdcall sRemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2G
 
     for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
       if (pCur->nStatePriorityValue == nState && pCur->nOverlayType == 8) {
-        *(uint32_t*)&pCur->field_0x3c = 0;
+        *(uint32_t*)&pCur->bStateOverlayActive = 0;
         pCur->nValue0 = -1;
       }
     }
@@ -530,7 +530,7 @@ static void __stdcall sRemoveStateOverlayAndReprioritize(D2UnitStrc * pUnit, D2G
 
     for (D2GfxUnknown_0xa8* pCur = pGfxInfo->pOverlayList; pCur; pCur = pCur->pNext) {
       if (pCur->nStatePriorityValue == nNextHigher && pCur->nOverlayType == 8) {
-        *(uint32_t*)&pCur->field_0x3c = 1;
+        *(uint32_t*)&pCur->bStateOverlayActive = 1;
         pCur->nValue0 = 0;
       }
     }
@@ -648,7 +648,7 @@ void __fastcall DrawOverlayOnUnit(D2UnitStrc * pUnit, int32_t nOverlayId, int32_
         if (pCur->nOverlayType == 6 && !pCur->nValue0) {
           bShow = FALSE;
         }
-        if (pCur->nOverlayType == 8 && !*(int*)&pCur->field_0x3c) {
+        if (pCur->nOverlayType == 8 && !*(int*)&pCur->bStateOverlayActive) {
           bShow = FALSE;
         }
 
@@ -731,7 +731,7 @@ void __stdcall DrawUnitStates(D2UnitStrc * pUnit, int32_t nBlendMode, int32_t bS
       if (pCur->nOverlayType == 6 && !pCur->nValue0) {
         bShow = FALSE;
       }
-      if (pCur->nOverlayType == 8 && !*(int*)&pCur->field_0x3c) {
+      if (pCur->nOverlayType == 8 && !*(int*)&pCur->bStateOverlayActive) {
         bShow = FALSE;
       }
       if (!bShow) {
@@ -2423,7 +2423,7 @@ void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
     while (true) {
       D2GfxUnknown_0xa8* pOverlayCur;
       for (pOverlayCur = pGfxInfo->pOverlayList; pOverlayCur; pOverlayCur = pOverlayCur->pNext) {
-        if (*(DWORD*)&pOverlayCur->field_0x2c != nTickCount) {
+        if (*(DWORD*)&pOverlayCur->dwLastUpdateTick != nTickCount) {
           break;
         }
       }
@@ -2431,7 +2431,7 @@ void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
         return;
       }
 
-      *(DWORD*)&pOverlayCur->field_0x2c = nTickCount;
+      *(DWORD*)&pOverlayCur->dwLastUpdateTick = nTickCount;
       BOOL bRemove = FALSE;
       switch (pOverlayCur->nOverlayType) {
         case 0:
@@ -2452,7 +2452,7 @@ void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
           break;
         case 6:
           if (!pOverlayCur->nValue0) {
-            if (GetTickCount() - *(DWORD*)&pOverlayCur->field_0x30 < (uint32_t)pOverlayCur->nLoopWaitTime) {
+            if (GetTickCount() - *(DWORD*)&pOverlayCur->dwLoopWaitStartTick < (uint32_t)pOverlayCur->nLoopWaitTime) {
               continue;
             }
             pOverlayCur->nValue0 = 1;
@@ -2461,7 +2461,7 @@ void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
         case 8:
           if (!D2Common::DATATBLS::ItemStats::StatsGetState(pUnit, pOverlayCur->nStatePriorityValue)) {
             bRemove = TRUE;
-          } else if (*(int*)&pOverlayCur->field_0x3c) {
+          } else if (*(int*)&pOverlayCur->bStateOverlayActive) {
             if ((int)pOverlayCur->nValue0 >= 0x32) {
               sRemoveStateOverlayAndReprioritize(pUnit, pGfxInfo, pOverlayCur);
             } else {
@@ -2527,7 +2527,7 @@ void __fastcall UpdateOverlayAnimations(D2UnitStrc * pUnit) {
         case 6:
           pOverlayCur->nRandomOffset -= pOverlayCur->nFrameDelay;
           pOverlayCur->nValue0 = 0;
-          *(DWORD*)&pOverlayCur->field_0x30 = GetTickCount();
+          *(DWORD*)&pOverlayCur->dwLoopWaitStartTick = GetTickCount();
           break;
         case 7:
           RemoveOverlayFromUnit(pUnit, pOverlayCur);

@@ -35,8 +35,8 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A5Q2 {
 BOOL __fastcall NotifyQuestState(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // Q32_Callback_02 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[2] ("in progress" tick).
 // Fires when the target is Qual-Kehk (classId 0x203) and prisoners-killed-by-monsters (nPrisonersKilledByMonsters)
-// is still < 5 and the in-progress flag (field_0x84) is set. Transitions quest stateFlag back to 1 ("log/active"),
-// clears field_0x84 and detaches itself (handler[2]=null) so it runs once. Broadcasts via NotifyQuestState.
+// is still < 5 and the in-progress flag (bQualKehkActivated) is set. Transitions quest stateFlag back to 1 ("log/active"),
+// clears bQualKehkActivated and detaches itself (handler[2]=null) so it runs once. Broadcasts via NotifyQuestState.
 void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // UpdateQuestStep (A5Q2 Rescue on Mount Arreat) -- per-player QuestRecord sync.
 // Iterated over all players (IteratePlayerOrMonsterUnits). If quest not yet Completed(0) and not yet
@@ -45,7 +45,7 @@ void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struc
 // progress and let Q32_Callback_13 restore stateFlag on re-entry.
 BOOL __fastcall UpdateQuestStep(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // Q32_Callback_11 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[0xb], Qual-Kehk (0x203) dialog/reward handler.
-// On talk-completed gossip line 0x4e80 ("accept quest"): marks bQuestCompleted, bumps server stateFlag->2 and
+// On talk-completed gossip line 0x4e80 ("accept quest"): marks bQualKehkActivated, bumps server stateFlag->2 and
 // syncs step bits (UpdateQuestStep). On line 0x4e8e ("claim reward"): only if RewardAwaits(1) set. If
 // JustCompleted(0xd) is set, advances stateFlag->5, runs the sequence filter, broadcasts JustCompleted(0xd) and
 // detaches handler[2]. Reward count depends on which completion step bit is set: Step0x06->2 items, Step0x07->1 item,
@@ -64,7 +64,7 @@ void __fastcall NpcActivateCallback(struct D2QuestDataStrc * pQuestData, struct 
 // PropagateCompleteToParty / ExecuteFunctionForEveryPartyMember). If that member hasn't already
 // Completed(0) or RewardAwaits(1) and is physically in Act V, marks the quest done for them: sets
 // JustCompleted(0xd) + RewardAwaits(1), then records the survival tier as a step bit based on the quest's
-// field_0xAC counter: 0xf->Step0x05 (all/most freed), 0xe->Step0x06, else->Step0x07 (fewest freed).
+// nPrisonersFreed counter: 0xf->Step0x05 (all/most freed), 0xe->Step0x06, else->Step0x07 (fewest freed).
 // This is how rescue credit (and the reward tier) propagates to nearby party members.
 void __fastcall SetCompleteForPartyMember(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, void * pArg);
 // Q32_Callback_10 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[0xa], player-leave/cleanup.
@@ -85,15 +85,15 @@ int32_t __fastcall FindBarricadeGroup(struct D2QuestDataStrc * pQuestData, struc
 // Q32_Callback_08 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[8], death/kill bookkeeping.
 // Fired on monster death. If the dead unit is a barricade (classId 0x1b2): toggle the room portal flag and
 // scan adjacent rooms for caged barbarian prisoners (classId 0x216) within collision range, registering their
-// GUIDs into the group's prisoner list (field_0xAC++ per registered). Otherwise the dead unit is counted: if it
+// GUIDs into the group's prisoner list (nPrisonersFreed++ per registered). Otherwise the dead unit is counted: if it
 // matches a tracked prisoner GUID, bump that barricade group's per-group kill count (>=5 marks the group's
-// 'all dead' byte at +0x54); if untracked, increment field_0xA8 = total prisoners-killed-by-monsters. When
-// field_0xA8 exceeds 4, broadcasts stateFlag 0xc ("failed/wussie" branch) and runs SetCannotComplete on
+// 'all dead' byte at +0x54); if untracked, increment nPrisonersKilledByMonsters = total prisoners-killed-by-monsters. When
+// nPrisonersKilledByMonsters exceeds 4, broadcasts stateFlag 0xc ("failed/wussie" branch) and runs SetCannotComplete on
 // all players (quest can no longer be completed -> state 0xe).
 void __fastcall MonsterKilledCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // Q32_Callback_03 (A5Q2 Rescue on Mount Arreat) -- state-handler slot[3], travel/dialog trigger.
 // Path A: when player enters one of the trigger areas (field0.nIndex in {0x6f,0x70}) and quest not failed
-// (field_0xA8 < 5): bumps server stateFlag->3 if it was 0 or 2, and if stateFlagPrev was 0 broadcasts
+// (nPrisonersKilledByMonsters < 5): bumps server stateFlag->3 if it was 0 or 2, and if stateFlagPrev was 0 broadcasts
 // stateFlag 1 ("quest now in log"), then syncs step bits to all players via UpdateQuestStep.
 // Path B: on the textControl==0x6d gossip event, if stateFlag==2 and the player's QuestRecord shows the quest
 // neither Completed(0) nor RewardAwaits(1), advances stateFlag->3, re-syncs step bits, and (if fresh) broadcasts
@@ -135,9 +135,9 @@ void __fastcall InitData(struct D2QuestDataStrc * pQuestData);
 int32_t __fastcall SpawnBarricadePrisoners(struct D2QuestDataStrc * pQuestData, struct D2ObjectInitFnArg * nBarricadeObjPtr, int32_t nBarricadeGroupIdx);
 // Objects_InitFn62 (A5Q2 Rescue on Mount Arreat) -- object init fn for the barricade object.
 // Runs when a barricade object is created in the level. If quest in log: bumps server stateFlag->2 if below 2, and
-// if stateFlagPrev==0 and quest not failed (field_0xA8 < 5) broadcasts stateFlag 1 ("in log"). De-dupes the
+// if stateFlagPrev==0 and quest not failed (nPrisonersKilledByMonsters < 5) broadcasts stateFlag 1 ("in log"). De-dupes the
 // barricade (max 3 groups) by (game,object) pair, records the barricade object, then calls SpawnBarricadePrisoners
-// to populate that group with caged barbarians (field_0xA4 += spawned) and marks the group slot initialized.
+// to populate that group with caged barbarians (nTotalPrisonersToFree += spawned) and marks the group slot initialized.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q2.cpp
 void __fastcall InitFuncCagedWussie(struct D2ObjectInitFnArg * pInitArg);
 // PropagateCompleteToParty (A5Q2 Rescue on Mount Arreat) -- iterated over players.
@@ -163,22 +163,22 @@ void __fastcall IncrementWussieKillCount(::SGAMEDATA * pGame, int32_t nUnused, s
 // When a barricade is destroyed, finds its group, scans adjacent rooms for a caged barbarian (classId 0x1b2 in Kick
 // anim) within range, then spawns a town-portal-like UNIT_OBJECT 0xbd (the escape portal) near it and schedules the
 // prisoner to walk out (Event type 7). Sets player QuestRecord Step0x04 ("a barricade was freed"). When the overall
-// freed/lost accounting (field_0x08 counts freed; cross-checked against the three group flags +0x72/+0x73/+0x1d) shows
-// the quest is satisfied: if too few freed (field_0x08 < 0xc) -> SetCannotComplete (state 0xe, quest failed);
+// freed/lost accounting (nPrisonersFreed counts freed; cross-checked against the three group flags +0x72/+0x73/+0x1d) shows
+// the quest is satisfied: if too few freed (nPrisonersFreed < 0xc) -> SetCannotComplete (state 0xe, quest failed);
 // otherwise broadcasts stateFlag 3 and, if not already Completed(0)/RewardAwaits(1), sets JustCompleted(0xd)+RewardAwaits(1)
-// plus the survival-tier step bit (field_0x08==0xf->Step0x05, ==0xe->Step0x06, else Step0x07), then propagates completion
+// plus the survival-tier step bit (nPrisonersFreed==0xf->Step0x05, ==0xe->Step0x06, else Step0x07), then propagates completion
 // to the party (PropagateCompleteToParty), marks others CannotComplete and plays the completion sound. The three
 // near-identical blocks are CreateUnit-failure fallback retries with relocated portal coords.
 void __fastcall OnBarricadeDestroyed(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pBarricadeUnit);
 // GetRemainingPrisonersCount (A5Q2 Rescue on Mount Arreat) -- accounting helper, no quest-state.
-// Computes prisoners still to be freed: spawned total (field_0xA4) minus registered (field_0xAC) minus
-// killed-by-monsters (field_0xA8), clamped to >=0. Also tallies +5 per barricade group not yet initialized
+// Computes prisoners still to be freed: spawned total (nTotalPrisonersToFree) minus registered (nPrisonersFreed) minus
+// killed-by-monsters (nPrisonersKilledByMonsters), clamped to >=0. Also tallies +5 per barricade group not yet initialized
 // (bytes +0x86/0x87/0x88 == 0). Used to gauge quest progress / how many barbarians remain.
 int32_t __fastcall GetRemainingPrisonersCount(struct D2QuestDataStrc * pQuestData);
 // PrisonerTimerCallback (A5Q2 Rescue on Mount Arreat) -- per-frame timer (Event type 7) driving a freed barbarian.
 // Matches pUnit's GUID to one of the 3 group prisoner-leader GUIDs (nKillCount_Grp0...). Based on the prisoner's
 // anim mode, advances its escort/escape behavior: Neutral->update mode 2 (stand), Walk->count walk ticks toward the
-// portal (>5 sets the 'arrived' flag field_0x10B) then update mode 3, Run->update mode 4. Re-arms the timer
+// portal (>5 sets the 'arrived' flag abPrisonerArrivedAtPortal) then update mode 3, Run->update mode 4. Re-arms the timer
 // (SetEvent +0x19 frames) until the prisoner reaches the portal. No QuestRecord access.
 void __fastcall PrisonerTimerCallback(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
 // FindBarricadePortal (A5Q2 Rescue on Mount Arreat) -- lookup, no quest-state.
@@ -187,7 +187,7 @@ void __fastcall PrisonerTimerCallback(struct D2QuestDataStrc * pQuestData, struc
 // the prisoner-escape town portal created by OnBarricadeDestroyed.
 BOOL __fastcall FindBarricadePortal(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * * ppPortalOut);
 // OnWussieAllPrisonersFreed (A5Q2 Rescue on Mount Arreat) -- broadcasts the "all freed cleanly" state.
-// If quest in log, not already at stateFlagPrev 5, and quest not failed (field_0xA8 < 5), broadcasts server
+// If quest in log, not already at stateFlagPrev 5, and quest not failed (nPrisonersKilledByMonsters < 5), broadcasts server
 // stateFlag 5 (terminal "fully complete, top reward tier" state) via NotifyQuestState. Triggered when all
 // barbarians were freed without losses.
 void __fastcall OnWussieAllPrisonersFreed(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit1, struct D2UnitStrc * pUnit2);

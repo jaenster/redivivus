@@ -40,14 +40,14 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A3Q6 {
 uint8_t __fastcall IsBlackenedTempleNotDone(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheBlackenedTemple);
     if (pQuestData) {
-      return pQuestData->pQuestSpecificData.pA3Q5->bJerhynAiActive ? 0 : 1;
+      return pQuestData->pQuestSpecificData.pA3Q5->bOrbSmashed ? 0 : 1;
     }
 
     return 1;
 }
 
 // [The Guardian (Q23)] Predicate: returns 0 if the unit is in Durance of Hate Level 2, OR if the prior
-// Blackened-Temple quest AI flag is already active; else returns !bJerhynAiActive. Gates whether to keep
+// Blackened-Temple quest AI flag is already active; else returns !bOrbSmashed. Gates whether to keep
 // running the Mephisto approach/spawn logic on Durance L2.
 // 1.14d mac: 002326cf
 uint32_t __fastcall CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
@@ -61,7 +61,7 @@ uint32_t __fastcall CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, D2UnitStrc * p
       }
     }
     if (pQuestData) {
-      return (uint32_t)!pQuestData->pQuestSpecificData.pA3Q5->bJerhynAiActive;
+      return (uint32_t)!pQuestData->pQuestSpecificData.pA3Q5->bOrbSmashed;
     }
 
     return 0;

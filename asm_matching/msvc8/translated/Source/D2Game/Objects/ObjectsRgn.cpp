@@ -293,7 +293,7 @@ bool __fastcall CheckPoints2Capacity(::SGAMEDATA * pGame, eD2LevelId eLevel) {
 // 1.14d mac: 001f5bc1
 uint8_t __fastcall CheckDensityThreshold(::SGAMEDATA * pGame, eD2LevelId eLevel) {
     D2ObjectRngStrc* pLevelRng = pGame->pObjectControl->aLevelsRng[eLevel];
-    if (pLevelRng->nLevelRooms > 0 && (pLevelRng->pad_0x4 << 7) / pLevelRng->nLevelRooms > 0x60 && !pLevelRng->pad_0x10) {
+    if (pLevelRng->nLevelRooms > 0 && (pLevelRng->nRoomsProcessed << 7) / pLevelRng->nLevelRooms > 0x60 && !pLevelRng->nHealthShrines) {
       return 1;
     }
 
@@ -317,7 +317,7 @@ bool __fastcall CheckPointsCapacity(::SGAMEDATA * pGame, eD2LevelId eLevel) {
 
 // 1.14d mac: 001f5c36
 void __fastcall IncrementLevelSpawnCount(::SGAMEDATA * pGame, eD2LevelId eLevel) {
-    pGame->pObjectControl->aLevelsRng[eLevel]->pad_0x10++;
+    pGame->pObjectControl->aLevelsRng[eLevel]->nHealthShrines++;
 }
 
 // 1.14d mac: 001f5c4e

@@ -95,7 +95,7 @@ void __fastcall ClearGoldenBirdQuestFlag(::SGAMEDATA * pGame) {
     pQuestData->pQuestSpecificData.pA3Q4->bBirdDropped = '\0';
 }
 
-// ActiveFilter (BLACKENED TEMPLE, real quest id 0x15=21) — fpActiveFilter: decides whether the quest log entry is "active"/should react for a given target. Returns false once the quest is Completed. Otherwise: target 0xff (special/self) is active while internal nStateFlag!=0; target 0xf5 (Ormus NPC class) is active only when quest is at Step0x04 AND Jerhyn/Ormus AI not yet active (bJerhynAiActive==0). Read-only quest-record probe.
+// ActiveFilter (BLACKENED TEMPLE, real quest id 0x15=21) — fpActiveFilter: decides whether the quest log entry is "active"/should react for a given target. Returns false once the quest is Completed. Otherwise: target 0xff (special/self) is active while internal nStateFlag!=0; target 0xf5 (Ormus NPC class) is active only when quest is at Step0x04 AND Jerhyn/Ormus AI not yet active (bOrbSmashed==0). Read-only quest-record probe.
 // 1.14d mac: 00231134
 bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassId, D2UnitStrc * pUnit, D2BitBufferStrc * pBitBuffer, D2UnitStrc * pUnitEx) {
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Completed);
@@ -110,7 +110,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
       /* GetQuestState(Blackened Temple=0x15, Step0x04=4): Ormus(0xf5) path active
                          only when quest reached step 4 (council slain, go kill Travincal) */ if (nTargetClassId == 0xf5) {
         bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_TheBlackenedTemple, QUESTSTATE_Step0x04);
-        if (bQuestState && !pQuestData->pQuestSpecificData.pA3Q5->bJerhynAiActive) {
+        if (bQuestState && !pQuestData->pQuestSpecificData.pA3Q5->bOrbSmashed) {
           return true;
         }
       }
@@ -274,7 +274,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 
     BOOL bJustCompleted = D2Common::QuestRecord::GetQuestState(pBitBuffer, pQuestData->nQuestIdReal, QUESTSTATE_Step0x04);
     if (bJustCompleted) {
-      if (pQuestData->pQuestSpecificData.pA3Q5->bJerhynAiActive) {
+      if (pQuestData->pQuestSpecificData.pA3Q5->bOrbSmashed) {
         return;
       }
 
@@ -481,7 +481,7 @@ bool __fastcall SequenceFilter(D2QuestDataStrc * pQuestData) {
     return false;
 }
 
-// Q22_Callback_13 (BLACKENED TEMPLE) — quest-state[0xd] init/resume handler that reconstructs the live nStateFlag from the player's saved quest record when a game (re)loads. Sets bJerhynAiActive if Khalim's Will is done. If the record is Completed OR at Step0x04, marks the shared record JustCompleted and ends intro. Otherwise reads Lam Esen's Tome completion into pPortalSpawnRoom, then maps record Step0x02/Step0x03 to live nStateFlag (2/3 -> Step0x02 partial; 4/5 -> Step0x03), choosing the value by Lam Esen completion. Pure resume logic; one record write (JustCompleted).
+// Q22_Callback_13 (BLACKENED TEMPLE) — quest-state[0xd] init/resume handler that reconstructs the live nStateFlag from the player's saved quest record when a game (re)loads. Sets bOrbSmashed if Khalim's Will is done. If the record is Completed OR at Step0x04, marks the shared record JustCompleted and ends intro. Otherwise reads Lam Esen's Tome completion into pPortalSpawnRoom, then maps record Step0x02/Step0x03 to live nStateFlag (2/3 -> Step0x02 partial; 4/5 -> Step0x03), choosing the value by Lam Esen completion. Pure resume logic; one record write (JustCompleted).
 // State flow: derive live nStateFlag {2,3,4,5} from record steps; record Completed/Step0x04 -> SetQuestRecordState JustCompleted + end intro.
 // 1.14d mac: 00232501
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
@@ -490,7 +490,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
     D2BitBufferStrc* pBitBuffer = D2Common::Units::GetPlayerData(pQuestArgs->pPlayer)->pQuestRecord[pGame->nDifficulty];
     BOOL bQuestState = D2Common::QuestRecord::GetQuestState(pBitBuffer, QUEST_KhalimsWill, QUESTSTATE_Completed);
     if (bQuestState) {
-      pLamEsenResult->bJerhynAiActive = true;
+      pLamEsenResult->bOrbSmashed = true;
     }
 
     /* GetQuestState(Blackened Temple=0x15, Completed=0): if done -> jump to
@@ -808,7 +808,7 @@ BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
           D2ObjectsTxt* pObjectsTxt = D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(!pOperation->sArg.pVictim ? -1 : UnitGetClass(pOperation->sArg.pVictim));
           ::SGAMEDATA* pGame = pOperation->sArg.pGame;
           GAME::Event::SetEvent(pGame, pOperation->sArg.pVictim, 1, (pObjectsTxt->FrameCnt[1] >> 8) + pGame->dwGameFrame, 0, 0);
-          pA3Q5Data->bJerhynAiActive = true;
+          pA3Q5Data->bOrbSmashed = true;
           NotifyPlayersAboutEvent(pQuestData->pGame, 10);
           if (IsBadCodePtr((FARPROC)pQuestData->fpSequenceFilter)) {
             Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x353);
@@ -832,18 +832,18 @@ BOOL __fastcall OperateFuncSmashCompellingOrb(D2ObjectOperateFnArg * pOperation)
 #pragma inline_depth()
 #endif
 
-// Objects_InitFn53 (BLACKENED TEMPLE) — object InitFn for the Compelling Orb altar. If Jerhyn/Ormus AI is active (bJerhynAiActive in quest-specific data), sets the object's update flag 2 (post-completion appearance). No quest-record state calls.
+// Objects_InitFn53 (BLACKENED TEMPLE) — object InitFn for the Compelling Orb altar. If Jerhyn/Ormus AI is active (bOrbSmashed in quest-specific data), sets the object's update flag 2 (post-completion appearance). No quest-record state calls.
 // 1.14d mac: 00231a0b
 void __fastcall InitFuncMephistoDoor(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheBlackenedTemple);
-    if (!pQuestData->pQuestSpecificData.pA3Q5->bJerhynAiActive) {
+    if (!pQuestData->pQuestSpecificData.pA3Q5->bOrbSmashed) {
       return;
     }
 
     D2Common::Units::ChangeAnimMode(pInitArg->pObject, 2);
 }
 
-// Objects_InitFn60 (BLACKENED TEMPLE) — object InitFn that spawns the Compelling-Orb amulet/guardian. If the in-memory init flag (field_0x0C) is set, marks the object updated. If the amulet hasn't been spawned yet (bHasViperAmulet false), spawns monster class 0x16e (the orb/amulet unit) Neutral, flags it, records its GUID, and marks bHasViperAmulet. No quest-record state calls.
+// Objects_InitFn60 (BLACKENED TEMPLE) — object InitFn that spawns the Compelling-Orb amulet/guardian. If the in-memory init flag (bOrbSmashed) is set, marks the object updated. If the amulet hasn't been spawned yet (bHasViperAmulet false), spawns monster class 0x16e (the orb/amulet unit) Neutral, flags it, records its GUID, and marks bHasViperAmulet. No quest-record state calls.
 // 1.14d mac: 00231a49
 void __fastcall InitFuncCompellingOrb(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_TheBlackenedTemple);
@@ -931,7 +931,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
 
           pDVar1->nLastKilledCouncilGUID = nTargetGUID;
           pQuestData->nQuestPacketFlags = '\0';
-          if (pDVar1->bJerhynAiActive) {
+          if (pDVar1->bOrbSmashed) {
             SetStateFlag(pQuestData, 7, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q5.cpp", 0x3cc);
             _byBroadcastState = 0xd;
           } else {

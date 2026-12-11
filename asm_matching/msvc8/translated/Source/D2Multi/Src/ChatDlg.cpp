@@ -5326,7 +5326,7 @@ int __fastcall SendChatMessage(char * szText, int32_t bUseChannelPrefix) {
       strcpy(OOGUtilities::gszOogChatInputBuffer, szText);
     }
 
-    if (sFindSubstringMatch(szText, *(int32_t*)OOGUtilities::D2IniData_multiplayer->padding_0x3C3, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->padding_0x3C3 + 4))) {
+    if (sFindSubstringMatch(szText, *(int32_t*)OOGUtilities::D2IniData_multiplayer->abPasswordHashAndLength, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->abPasswordHashAndLength + 4))) {
       UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b37), D2Lang::StrTable::strtable::GetLocaleString(0x2b38));
       OOGUtilities::gszOogChatInputBuffer[0] = '\0';
       return 0;

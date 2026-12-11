@@ -5231,11 +5231,11 @@ void __stdcall UIMenuCreateBattleNetAccount() {
     gpBnetPasswordEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x55);
     D2Win::Src::D2WinEditBox::SetFilterCallback(gpBnetPasswordEditBox, EditBoxFilterBnetAccountFormsPassword);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordEditBox, 0xd);
-    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetPasswordEditBox, D2IniData_launcher->szLastKnownIpTcpIp);
+    D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpBnetPasswordEditBox, D2IniData_launcher->szBnetPassword);
     gpBnetPasswordConfirmEditBox = (::D2WinEditBox*)FormsCreateAnyFormFromListExEx(0x56);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpBnetPasswordConfirmEditBox, 0xd);
     if (D2IniData_launcher->szLastBnetAccount[0] != '\0') {
-      if (D2IniData_launcher->szLastKnownIpTcpIp[0] != '\0') {
+      if (D2IniData_launcher->szBnetPassword[0] != '\0') {
         D2Win::Src::D2WinMain::SetFocusedControl(&gpBnetPasswordConfirmEditBox->sControl);
       } else {
         D2Win::Src::D2WinMain::SetFocusedControl(&gpBnetPasswordEditBox->sControl);
@@ -6471,11 +6471,11 @@ static void sSaveAccountAndPasswordToINI(D2ControlStrc * pAccountEditBox, D2Cont
     }
 
     pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(pIpEditBox);
-    D2Lang::Unicode::UNISYS::WideToMultiByte(D2IniData_launcher->szLastKnownIpTcpIp, (uint16_t*)pwszValue, 0x100);
-    int nIpHash = Storm::Source::SSTR::SStrHashHT((uint8_t*)D2IniData_launcher->szLastKnownIpTcpIp);
-    *(int*)D2IniData_launcher->padding_0x3C3 = nIpHash;
-    uint32_t pnIpLength = Storm::Source::SSTR::SStrLen(D2IniData_launcher->szLastKnownIpTcpIp);
-    *(uint32_t*)(D2IniData_launcher->padding_0x3C3 + 4) = pnIpLength;
+    D2Lang::Unicode::UNISYS::WideToMultiByte(D2IniData_launcher->szBnetPassword, (uint16_t*)pwszValue, 0x100);
+    int nPasswordHash = Storm::Source::SSTR::SStrHashHT((uint8_t*)D2IniData_launcher->szBnetPassword);
+    *(int*)D2IniData_launcher->abPasswordHashAndLength = nPasswordHash;
+    uint32_t nPasswordLength = Storm::Source::SSTR::SStrLen(D2IniData_launcher->szBnetPassword);
+    *(uint32_t*)(D2IniData_launcher->abPasswordHashAndLength + 4) = nPasswordLength;
 }
 
 // Shows password change UI. Sets gbPasswordChangeInProgress flag, creates form with old/new password fields, email input. Validates Battle.net connectivity before showing.
@@ -8558,7 +8558,7 @@ int32_t __fastcall AppModeLauncherReturnAppModeCaller(D2IniConfigStrc * pD2IniDa
     ImageFreePredefinedImages();
     D2Lang::StrTable::strtable::StringTableFreeStringTables();
     D2IniConfigStrc* pIniData = D2IniData_launcher;
-    memset(pIniData->szLastKnownIpTcpIp, 0, sizeof(pIniData->szLastKnownIpTcpIp));
+    memset(pIniData->szBnetPassword, 0, sizeof(pIniData->szBnetPassword));
     D2Win::Src::D2WinMain::FreeInGameGFX();
     return gnSelectedCharGameState;
 }

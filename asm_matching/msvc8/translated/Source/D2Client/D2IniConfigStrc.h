@@ -349,7 +349,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2IniConfigStrc {
     /* 0x08B */ bool bASSASSIN;
     /* 0x08C */ bool bINVINCIBLE;
     /* 0x08D */ char szLastBnetAccount[24];
-    /* 0x0A5 */ char szLastKnownIpTcpIp[24];
+    /* 0x0A5 */ char szBnetPassword[24];
     /* 0x0BD */ char szNAME[24];
     /* 0x0D5 */ char szREALM[24];
     /* 0x0ED */ D2CharSelSaveDataStrc CharSelSaveDataStrc;
@@ -403,7 +403,7 @@ D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2IniConfigStrc {
     /* 0x3B1 */ uint8_t abSelCharEquip2[16]; // selected character's appearance (abEquipSlot2)
     /* 0x3C1 */ uint8_t nSelCharLevel; // selected character's level (1 for a new character)
     /* 0x3C2 */ uint8_t isLadder;
-    /* 0x3C3 */ uint8_t padding_0x3C3[8];
+    /* 0x3C3 */ uint8_t abPasswordHashAndLength[8];
     /* 0x3CB */ eD2PlayerStatus neD2PlayerStatus;
 }; __pragma(pack(pop)) D2_PACKED_END
 

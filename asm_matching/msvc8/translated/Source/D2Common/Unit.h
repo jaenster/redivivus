@@ -115,8 +115,8 @@ struct D2UnitDataItemStrc {
     /* 0x10 */ int nModSeed; // Modifier seed for affixes
     /* 0x14 */ eD2ItemCmd eItemCmd; // Current item command/action
     /* 0x18 */ eD2ItemFlag dwItemFlags; // Item flags bitmask
-    /* 0x1C */ int unk0x1C;
-    /* 0x20 */ int unk0x20;
+    /* 0x1C */ int nRealmData0;
+    /* 0x20 */ int nRealmData1;
     /* 0x24 */ int nActionStamp; // Action timestamp
     /* 0x28 */ int nFileIndex; // File/record index
     /* 0x2C */ int nItemLevel; // Item level (ilvl)
@@ -143,7 +143,7 @@ struct D2UnitDataItemStrc {
 #define D2_DEFINED_D2UnitDataMissileStrc
 D2_PACKED_BEGIN __pragma(pack(push, 1)) struct D2UnitDataMissileStrc {
     /* 0x00 */ int unk0x00; // Unknown dword 0
-    /* 0x04 */ int unk0x04; // Unknown dword 1
+    /* 0x04 */ int dwStreamMissileAndRange; // two int16: nStreamMissile at +0x04, nStreamRange at +0x06
     /* 0x08 */ int16_t nActivateFrame; // Frame at which missile activates
     /* 0x0A */ int16_t nSkillNo; // Skill ID that created this missile
     /* 0x0C */ int16_t nSkillLevel; // Level of skill that created this missile

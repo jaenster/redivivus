@@ -26,7 +26,7 @@ struct D3DTextureCacheNodeStrc {
     /* 0x00 */ int nIndex;
     /* 0x04 */ struct D2GfxCellNodeStrc * pAssociatedTilePtr; // the cel frame whose texture this node holds
     /* 0x08 */ int32_t nTileSlotIndex; // its D2GfxCellNodeStrc::aModes slot
-    /* 0x0C */ void * field_0x0C;
+    /* 0x0C */ void * pPalette;
     /* 0x10 */ struct IDirectDrawSurface7 * pSurface;
     /* 0x14 */ struct IDirect3DTexture2 * pTexture;
     /* 0x18 */ struct D3DTextureCacheNodeStrc * pNext;

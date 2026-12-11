@@ -523,7 +523,7 @@ static void sSendQuestSpecialPacket(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     sPacket.nPacketId = 'P';
     sPacket.nMessageType = 0x24;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_EveOfDestruction);
-    sPacket.aPayload[0] = (uint16_t)pQuestData->pQuestSpecificData.pA5Q6->nQuestFlags;
+    sPacket.aPayload[0] = (uint16_t)pQuestData->pQuestSpecificData.pA5Q6->nZooMonsterId;
     GAME::SCmd::SendQuestSpecial(pClient, &sPacket);
 }
 
@@ -739,8 +739,8 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestData->nSequenceQuestId = QUEST_PrisonOfIce;
     memset(pQuestSpecificData, 0, sizeof(*pQuestSpecificData));
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID);
-    pQuestSpecificData->nField_0x94 = 1;
-    pQuestSpecificData->nField_0x9C = 1;
+    pQuestSpecificData->nBaalPortalObjectMode = 1;
+    pQuestSpecificData->nLastPortalObjectMode = 1;
 }
 
 // A5Q6 Eve of Destruction. Sets bStairsOpened on the quest struct (the descent into the Worldstone Chamber is opened); if quest is active and not yet at state 3, advance live nStateFlag to 3 and broadcast. Called when the player opens the path down to Baal.
@@ -775,8 +775,8 @@ BOOL __fastcall IsBaalAlive(::SGAMEDATA * pGame) {
 void __fastcall InitFuncBaalsPortal(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_EveOfDestruction);
     D2QuestDataA5Q6Strc* pA5Q6SpecificData = pQuestData->pQuestSpecificData.pA5Q6;
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pA5Q6SpecificData->nField_0x94);
-    pA5Q6SpecificData->nField_0x94 = 2;
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pA5Q6SpecificData->nBaalPortalObjectMode);
+    pA5Q6SpecificData->nBaalPortalObjectMode = 2;
 }
 
 // A5Q6 Eve of Destruction. Operate-fn for the stairway between LEVEL_ThroneOfDestruction and LEVEL_TheWorldstoneChamber. In the Throne with quest accepted -> descend to the Worldstone Chamber (Baal's lair); otherwise -> go (back) up to the Throne of Destruction.
@@ -810,8 +810,8 @@ BOOL __fastcall OperateFuncWorldstoneLevelTransition(D2ObjectOperateFnArg * pOpe
 void __fastcall InitFuncLastPortal(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_EveOfDestruction);
     D2QuestDataA5Q6Strc* pQuestSpecificA1Q3 = pQuestData->pQuestSpecificData.pA5Q6;
-    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pQuestSpecificA1Q3->nField_0x9C);
-    pQuestSpecificA1Q3->nField_0x9C = 2;
+    D2Common::Units::ChangeAnimMode(pInitArg->pObject, pQuestSpecificA1Q3->nLastPortalObjectMode);
+    pQuestSpecificA1Q3->nLastPortalObjectMode = 2;
 }
 
 // A5Q6 Eve of Destruction. Operate-fn for Tyrael's red portal in the Worldstone Chamber (after Baal dies). Only active when quest-specific nQuestItemCount==2 (portal spawned). If the player has NOT yet JustCompleted -> just play attach-sound event 0x13. If JustCompleted -> warp the player to LEVEL_Harrogath (town), save char, clear interaction, send 0x61 CanGoToAct(7), and set Step0x10. This is the trip back to town that ends the game.
@@ -821,7 +821,7 @@ BOOL __fastcall OperateFuncTyraelPortalToEnd(D2ObjectOperateFnArg * pOperation) 
     int32_t nTradeTick;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_EveOfDestruction);
     D2QuestSpecificDataUnion t2_c0 = pQuestData->pQuestSpecificData;
-    if (t2_c0.pA5Q6->nField_0x9C != 2) {
+    if (t2_c0.pA5Q6->nLastPortalObjectMode != 2) {
       return 0;
     }
 
@@ -860,36 +860,36 @@ using ::D2Common::DATATBLS::MonsterTbls::TXT_MonStats_GetLineInline;
 void __fastcall InitFuncZoo(D2ObjectInitFnArg * pInitArg) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pInitArg->pGame, QUESTINT_EveOfDestruction);
     D2QuestDataA5Q6Strc* pA5Q6Data = pQuestData->pQuestSpecificData.pA5Q6;
-    if (pA5Q6Data->field_0xA0) {
+    if (pA5Q6Data->bZooInitialized) {
       return;
     }
 
     int nAttempt = 0;
     int nMonStatsSize = D2Common::ITEMS::Items::sgptDataTable->nTxtMonStatsSize;
-    while (!pA5Q6Data->field_0xA0) {
+    while (!pA5Q6Data->bZooInitialized) {
       if (nAttempt >= 10) {
         break;
       }
 
-      pA5Q6Data->nQuestFlags = Seed::RollRange(GetQuestControlSeed(pQuestData->pGame), 1, nMonStatsSize);
+      pA5Q6Data->nZooMonsterId = Seed::RollRange(GetQuestControlSeed(pQuestData->pGame), 1, nMonStatsSize);
       ++nAttempt;
-      D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(pA5Q6Data->nQuestFlags);
+      D2MonStatsTxt* pMonStatsTxt = TXT_MonStats_GetLineInline(pA5Q6Data->nZooMonsterId);
       int bZoo = 0;
       if (pMonStatsTxt) {
         bZoo = pMonStatsTxt->aFlagBytes[2] & Fog::BitBuffer::gadwBitMasks[6];
       }
 
       if (bZoo) {
-        pA5Q6Data->field_0xA0 = 1;
+        pA5Q6Data->bZooInitialized = 1;
       }
     }
 
-    if (!pA5Q6Data->field_0xA0) {
-      pA5Q6Data->field_0xA0 = 1;
-      pA5Q6Data->nQuestFlags = 0;
+    if (!pA5Q6Data->bZooInitialized) {
+      pA5Q6Data->bZooInitialized = 1;
+      pA5Q6Data->nZooMonsterId = 0;
     }
 
-    if (pA5Q6Data->field_0xA0) {
+    if (pA5Q6Data->bZooInitialized) {
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pInitArg->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SendQuestSpecialPacketCallback);
     }
 }

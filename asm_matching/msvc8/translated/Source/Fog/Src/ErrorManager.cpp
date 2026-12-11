@@ -5366,7 +5366,7 @@ void FOG_InitErrorManager(void* pUnused, char* szText, int bStoreStartupInfo) {
     Gestalt('ram ', (SInt32*)&nGestaltResult);
     gSystemInfo.dwTotalPhysicalMemory = nGestaltResult;
     Gestalt('lram', (SInt32*)&nGestaltResult);
-    gSystemInfo.dwUnknown10 = nGestaltResult;
+    gSystemInfo.dwLogicalMemorySize = nGestaltResult;
     memset(&gSystemInfo.sWinSystemInfo, 0, sizeof(gSystemInfo.sWinSystemInfo));
     gSystemInfo.sWinSystemInfo.dwNumberOfProcessors = 1;
     gSystemInfo.bInitialized = 1;

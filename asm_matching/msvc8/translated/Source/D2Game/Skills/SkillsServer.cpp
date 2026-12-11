@@ -1493,13 +1493,13 @@ void __fastcall SetSkillDataByEType(D2UnitStrc * pUnitStrc, D2DamageStrc * nUnit
     }
 }
 
-// Accumulates one elemental damage component (fire/lightning/magic/cold/poison/life-leech/mana-leech/stam-leech/stun/burn/freeze) into a D2DamageStrc event for pUnit. If eSkillType is unkwn5, rolls pUnit's seed to pick a random element from geSkillETypeTable and writes the resolved type back via pnParam. Sets dwHitClass and optionally outputs a hit-SFX id to pdwHitSfxOut.
+// Accumulates one elemental damage component (fire/lightning/magic/cold/poison/life-leech/mana-leech/stam-leech/stun/burn/freeze) into a D2DamageStrc event for pUnit. If eSkillType is RandomElement, rolls pUnit's seed to pick a random element from geSkillETypeTable and writes the resolved type back via pnParam. Sets dwHitClass and optionally outputs a hit-SFX id to pdwHitSfxOut.
 // 1.14d mac: 0026a800
 void __fastcall AppendDamageToUnitEvent(D2UnitStrc * pUnit, D2DamageStrc * pEvent, eSkillEType eSkillType, int32_t randomizeValue, int32_t nDuration, uint32_t * pdwHitSfxOut, int * pnSkillETypeOut) {
     // Static local variables (originally global data)
     static int geSkillETypeTable[4] = { 0x1, 0x2, 0x4, 0x5 }; D2_STATIC_GUARD(geSkillETypeTable, "D2Game::SKILLS::SkillsServer::AppendDamageToUnitEvent::geSkillETypeTable");
 
-    if (eSkillType == unkwn5) {
+    if (eSkillType == RandomElement) {
       uint32_t sRolledSeed;
       sRolledSeed = D2_SeedRoll(&pUnit->sSeed);
       eSkillType = geSkillETypeTable[sRolledSeed & 3];
@@ -1539,24 +1539,24 @@ void __fastcall AppendDamageToUnitEvent(D2UnitStrc * pUnit, D2DamageStrc * pEven
       pEvent->dwHitClass = 0x50;
       dwHitSfxId = 0x2d;
       break;
-      case unk1:
+      case LifeDrain:
         pEvent->dwLifeLeech += randomizeValue;
       break;
-      case unk2:
+      case ManaDrain:
         pEvent->dwManaLeech += randomizeValue;
       break;
-      case unk3:
+      case StaminaDrain:
         pEvent->dwStamLeech += randomizeValue;
       break;
-      case uknw4Stun:
+      case Stun:
         pEvent->dwStunLen += randomizeValue + nDuration;
       pEvent->dwHitClass = 0x60;
       break;
-      case unkwn5 | Fire:
+      case RandomElement | Fire:
         pEvent->dwBurnDmg += randomizeValue;
       pEvent->dwBurnLen = nDuration;
       break;
-      case unk3 | Cold:
+      case StaminaDrain | Cold:
         pEvent->dwColdDmg += randomizeValue;
       pEvent->dwFrzLength = nDuration;
       pEvent->dwHitClass = 0x30;

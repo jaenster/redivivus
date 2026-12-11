@@ -622,7 +622,7 @@ void __fastcall SpawnNihlathakPortalTimer(::SGAMEDATA * pGame, D2UnitStrc * pUni
     GAME::Event::SetEvent(pGame, pUnit, 7, pGame->dwGameFrame + 0xc, 0, 0);
 }
 
-// A5Q4 (Betrayal of Harrogath) quest-state-0xd handler. Intro path: forces nStateFlag=5 and, if the Halls of Pain waypoint is not yet found, flags field_0x89 for a deferred portal spawn. Active path: when not RewardAwaits, reads Step0x03/Step0x02 bits and advances group progression, broadcasting nStateFlag 2 or 3 via SetStateAndBroadcast.
+// A5Q4 (Betrayal of Harrogath) quest-state-0xd handler. Intro path: forces nStateFlag=5 and, if the Halls of Pain waypoint is not yet found, flags bWaypointNotActivated for a deferred portal spawn. Active path: when not RewardAwaits, reads Step0x03/Step0x02 bits and advances group progression, broadcasting nStateFlag 2 or 3 via SetStateAndBroadcast.
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a5q4.cpp
 // 1.14d mac: 002404cb
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
@@ -646,7 +646,7 @@ void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestA
       if (bQuestState) {
         _bHasWaypoint = D2Common::Waypoints::CheckWaypoint(pWaypoint, (uint16_t)nWaypointId);
         if (!_bHasWaypoint) {
-          pA5Q4Data->bHallsOfPainWaypoint = 1;
+          pA5Q4Data->bWaypointNotActivated = 1;
           return;
         }
       }
@@ -747,7 +747,7 @@ void __fastcall OnNihlathakAI(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     SetStateAndBroadcast(pQuestData, 3, nullptr, (::fpExecuteOnUnitFunction)NotifyQuestState, 1);
 }
 
-// A5Q4 (Betrayal of Harrogath) deferred-portal spawner. If field_0x89 is set and the unit is currently in Act V, spawns the LEVEL_NihlathaksTemple portal (classId 0x3c) at unit +(10,5) and clears field_0x89 on success. Handles the case where the portal could not spawn earlier (e.g. Halls of Pain waypoint not yet found). No QuestRecord access.
+// A5Q4 (Betrayal of Harrogath) deferred-portal spawner. If bWaypointNotActivated is set and the unit is currently in Act V, spawns the LEVEL_NihlathaksTemple portal (classId 0x3c) at unit +(10,5) and clears bWaypointNotActivated on success. Handles the case where the portal could not spawn earlier (e.g. Halls of Pain waypoint not yet found). No QuestRecord access.
 // 1.14d mac: 0024096a
 void __fastcall NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int nUnitPosY;
@@ -755,7 +755,7 @@ void __fastcall NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     int nPortalSpawned;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_BetrayalOfHaggorath);
     D2QuestDataA5Q4Strc* pA5Q4Data = pQuestData->pQuestSpecificData.pA5Q4;
-    if (!pA5Q4Data->bHallsOfPainWaypoint) {
+    if (!pA5Q4Data->bWaypointNotActivated) {
       return;
     }
 
@@ -795,7 +795,7 @@ void __fastcall NpcSpawnPortalInAct5(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    pA5Q4Data->bHallsOfPainWaypoint = 0;
+    pA5Q4Data->bWaypointNotActivated = 0;
 }
 
 }}}} // namespace D2Game::Quests::QUESTS::A5Q4

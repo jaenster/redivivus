@@ -145,7 +145,7 @@ void __fastcall SetRosterPlayerHpPercent(int32_t nRosterGUID, uint8_t nHpPercent
 int32_t __fastcall GetRosterPlayerHpPercent(int32_t nRosterGUID);
 // Adds or refreshes a player entry in gpRosterPlayers. Looks up the player by name/GUID; if absent, allocates a new D2RosterStrc (recycling from gpRosterOther if available), attaches a fresh player list, populates fields via InitFields, and prepends to gpRosterPlayers. If the player already exists, only refreshes fields. Always rebuilds the party list and resets the party UI afterward.
 // @sourcefile .\GAME\Roster.cpp
-void __fastcall AllocOrUpdatePlayer(int nPlayerGUID, int nCharType, char * szPlayerName, short nUnitLevel, short nPartyId, short nUnk1, int bInParty, short nGuildFlags, char * szGuildTag, char * szGuildName);
+void __fastcall AllocOrUpdatePlayer(int nPlayerGUID, int nCharType, char * szPlayerName, short nUnitLevel, short nPartyId, short nUnused, int bInParty, short nGuildFlags, char * szGuildTag, char * szGuildName);
 void __fastcall UpdatePlayerPartyInfo(int32_t nUnitGuid, int16_t nPartyId, int16_t nUnitLevel, uint32_t nRelationship, BOOL bInParty);
 // Removes a departing player from gpRosterPlayers by nPlayerUid (GUID). Unlinks the matching D2RosterStrc, frees its pPlayerList and pRosterLinkList chain, then frees the node itself. Always calls RebuildPlayerParty and ResetPartyUi at the end, whether or not the player was found.
 // @sourcefile .\GAME\Roster.cpp

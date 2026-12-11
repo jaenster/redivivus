@@ -82,7 +82,7 @@ void __fastcall PlayerLeavesGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
     ::D2Game::Quests::QUESTS::SetRewardAndFinishFlags(pQuestData, pQuestArgs);
 }
 
-// A2Q1 callback[2]: Radament-proximity retrigger. When the event target is Atma (class 0xb0) and the quest-specific field_0x08 flag (A2Q1 bSpokeToAtma-area marker) == 1, advances quest to state 1 and broadcasts via SetStateAndBroadcast (notify fn = NotifyRadamentComplete), clears the marker, and unhooks itself (state-handler[2]=null) so it runs once.
+// A2Q1 callback[2]: Radament-proximity retrigger. When the event target is Atma (class 0xb0) and the quest-specific bSpokeToAtma flag (A2Q1 bSpokeToAtma-area marker) == 1, advances quest to state 1 and broadcasts via SetStateAndBroadcast (notify fn = NotifyRadamentComplete), clears the marker, and unhooks itself (state-handler[2]=null) so it runs once.
 // 1.14d mac: 002229eb
 void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0xb0)) {

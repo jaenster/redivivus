@@ -262,7 +262,7 @@ BOOL __fastcall PlayCompletionSound(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     return 0;
 }
 
-// A2Q5 "The Summoner" - quest-timer end callback (scheduled by Callback_08 via AddQuestTimer). First invocation: sets pA2Q5->bCainSaved flag and iterates players running PlayCompletionSound (play the completion jingle). Second invocation (flag already set): clears eFlags and broadcasts quest state 4 (post-kill stage; notify=NotifySummonerComplete), then clears field_0x08. Drives the delayed completion sequence after the Summoner dies.
+// A2Q5 "The Summoner" - quest-timer end callback (scheduled by Callback_08 via AddQuestTimer). First invocation: sets pA2Q5->bCainSaved flag and iterates players running PlayCompletionSound (play the completion jingle). Second invocation (flag already set): clears eFlags and broadcasts quest state 4 (post-kill stage; notify=NotifySummonerComplete), then clears bEndCallbackScheduled. Drives the delayed completion sequence after the Summoner dies.
 // 1.14d mac: 0022b081
 uint8_t __fastcall OnEndCallbackAndNotify(::SGAMEDATA * pGame, D2QuestDataStrc * pQuestData) {
     D2QuestDataA2Q5Strc* pQuestSpecificData = pQuestData->pQuestSpecificData.pA2Q5;

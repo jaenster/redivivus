@@ -284,7 +284,7 @@ BOOL __fastcall StoreCairnStonesPosition(::SGAMEDATA * pGame, struct D2UnitStrc 
 // near the stones, recording its GUID. Restores quest object state after zoning.
 void __fastcall InitTristramObjects(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A1Q4 — SetTristramActiveFlag: sets the quest sub-struct "Tristram active"
-// byte (field_0x92) to 1. Setter only.
+// byte (bCainTownPortalClosing) to 1. Setter only.
 void __fastcall SetTristramActiveFlag(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // A1Q4 — IsTristramActive: returns the quest sub-struct bAnyaMonsterAlive/Tristram
 // flag (whether the Tristram area is currently live). Getter only.
@@ -295,7 +295,7 @@ uint32_t __fastcall IsTristramActive(::SGAMEDATA * pGame);
 // counter is exhausted. No quest record transition.
 void __fastcall DropShieldRewards(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
 // A1Q4 — SetCainUnitGUID: stores Cain's unit GUID into the quest sub-struct
-// (field_0xB0). Setter only.
+// (nCainUnitGUID). Setter only.
 void __fastcall SetCainUnitGUID(::SGAMEDATA * pThis, int, int32_t nCainGUID);
 // A1Q4 — ForceStartQuestProgression: one-shot (guarded by flag 0x65) debug/forced
 // advance that activates the quest objects (sActivateCairnStonesAndTree) and jumps the

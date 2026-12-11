@@ -51,7 +51,7 @@ struct D2ChannelUserStrc {
     /* 0x66 */ uint8_t pbCharData[16]; // Character visual data (class, items)
     /* 0x76 */ char szCharItems[16]; // Item/equipment string data
     /* 0x86 */ uint8_t nCharClassId; // Character class ID passed to AllocCharSelectComponent; 7=unknown
-    /* 0x87 */ uint8_t pad_0x87[3]; // Padding after nCharClassId
+    /* 0x87 */ uint8_t abCharLevel[3]; // +0 padding after nCharClassId, +1..+2 the uint16 character level
     /* 0x8A */ uint16_t nFlags; // Bits: 0x8=moderator, 0x4=squelch, 0x20=expansion, 0x1F00=level tier
     /* 0x8C */ int nCharLevel; // Char level/progress (low short) from ReadEncodedInt14Bit(+4)
     /* 0x90 */ uint32_t nStatusFlags; // Bits: 0x1=DND, 0x2=away, 0x8=channel op, 0x20=friend

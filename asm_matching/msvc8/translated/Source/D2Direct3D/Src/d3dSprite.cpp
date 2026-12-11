@@ -222,7 +222,7 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
 
     D3DTextureCacheStrc* pCache = &gD3DGenericTextureCache.aCaches[pModeCache->nSizeClass - 1];
     HRESULT hResult;
-    if (pModeCache->nCacheNode && (pCache->pNodeBuffer[pModeCache->nCacheNode - 1].field_0x0C == pPalette || nOrigMode == 4)) {
+    if (pModeCache->nCacheNode && (pCache->pNodeBuffer[pModeCache->nCacheNode - 1].pPalette == pPalette || nOrigMode == 4)) {
       d3dTextureCache::InvalidateByIndex(pCache, pModeCache->nCacheNode);
       D3DTextureCacheNodeStrc* pHitNode = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
       hResult = g_pD3DDevice->SetTexture(0, pHitNode->pTexture);
@@ -251,7 +251,7 @@ static int32_t __stdcall UploadTextureToCache(D2D3DSpriteInfoStrc * pTexInfo, BY
     D3DTextureCacheNodeStrc* pNode = &pCache->pNodeBuffer[pModeCache->nCacheNode - 1];
     pNode->pAssociatedTilePtr = pCellNode;
     pNode->nTileSlotIndex = nMode;
-    pNode->field_0x0C = pPalette;
+    pNode->pPalette = pPalette;
     if (!pNode->pSurface) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x16d);
       exit(-1);

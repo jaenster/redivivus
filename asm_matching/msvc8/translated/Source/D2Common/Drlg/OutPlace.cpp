@@ -2801,7 +2801,7 @@ retry:
             for (x = 0; x < nCellsX; x++) {
                 aSubLevels[nSub].pCellMap[nCell] = pFlagMap[(aSubLevels[nSub].nGridY + y) * nGridW + x + aSubLevels[nSub].nGridX];
                 if (aSubLevels[nSub].pCellMap[nCell] > 0x23e) {
-                    (*(int32_t*)&aSubLevels[nSub].field_0x34)++;
+                    (*(int32_t*)&aSubLevels[nSub].nSpecialPresetCellCount)++;
                 }
                 nCell++;
             }
@@ -2825,7 +2825,7 @@ retry:
     for (int nSub = 0; nSub < 3; nSub++) {
         pSubLevel = GetLevelAndAlloc(pDrlg, nSub + 0x4c);
         pSubLevel->pAutomapEx = aSubLevels[nSub].pCellMap;
-        pSubLevel->nSpecialPresetCellCount = *(uint32_t*)&aSubLevels[nSub].field_0x34;
+        pSubLevel->nSpecialPresetCellCount = *(uint32_t*)&aSubLevels[nSub].nSpecialPresetCellCount;
         pSubLevel->sCoordinatesAndSize.WorldPosition.x = aSubLevels[nSub].sCoords.WorldPosition.x;
         pSubLevel->sCoordinatesAndSize.WorldPosition.y = aSubLevels[nSub].sCoords.WorldPosition.y;
         pSubLevel->sCoordinatesAndSize.WorldSize.x = aSubLevels[nSub].sCoords.WorldSize.x;

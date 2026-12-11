@@ -43,7 +43,7 @@ namespace D2Game { namespace Quests { namespace QUESTS { namespace A3Q6 {
 // AI not yet active for the prior quest chain (predicate used to gate Mephisto-quest progression).
 uint8_t __fastcall IsBlackenedTempleNotDone(::SGAMEDATA * pGame);
 // [The Guardian (Q23)] Predicate: returns 0 if the unit is in Durance of Hate Level 2, OR if the prior
-// Blackened-Temple quest AI flag is already active; else returns !bJerhynAiActive. Gates whether to keep
+// Blackened-Temple quest AI flag is already active; else returns !bOrbSmashed. Gates whether to keep
 // running the Mephisto approach/spawn logic on Durance L2.
 uint32_t __fastcall CheckDuranceOfHateLevel2(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit);
 // [The Guardian (Q23)] NPC gossip active-filter. Decides if Mephisto-quest gossip lines are offered:

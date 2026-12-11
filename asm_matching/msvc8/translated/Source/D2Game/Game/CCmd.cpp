@@ -78,7 +78,7 @@ void __fastcall ProcessClientMessageGameSetup(D2GSClientMsgEnvelopeStrc * pPacke
     switch (((D2GSGameSetupMsgUnion*)pPacket)->nOpcode) {
       case 'g':
         /* D2GS_GAMELOGON_SP */ if (Server::InitGameChecks(nClientId, &((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP)) {
-          Server::CreateSingleplayerGame(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.szGameName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.eHostGameType, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.ePlayerClass, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.szCharName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nArena, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.eArenaFlags, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nTemplate, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.field_0x2b, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.field_0x2c, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nDifficulty, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nLanguageCode, 0, 0);
+          Server::CreateSingleplayerGame(nClientId, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.szGameName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.eHostGameType, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.ePlayerClass, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.szCharName, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nArena, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.eArenaFlags, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nTemplate, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nArenaReserved1, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nArenaReserved2, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nDifficulty, ((D2GSGameSetupMsgUnion*)pPacket)->sGameLogonSP.nLanguageCode, 0, 0);
         }
         break;
 
