@@ -3772,7 +3772,7 @@ namespace D2Client { namespace Engine {
 // both references (00460568, 00460608) only register the address with MOV ECX,0x460490 / CALL
 // 00451bb0 - neither loads ESI. Here the funcdef was right and the implementation was the outlier.
 uint32_t __stdcall fpGameLoopFunction(uint32_t dwUnused);
-BOOL fpRequiredUserAction();
+BOOL RequiredUserAction();
 }} // namespace D2Client::Engine
 namespace D2Client { namespace GAME { namespace Game {
 ::SGAMEDATA * __fastcall ScalarDeletingDestructor(::SGAMEDATA * pThis, int, uint32_t dwFlags);

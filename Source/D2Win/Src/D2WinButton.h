@@ -31,7 +31,7 @@ namespace D2Win::Src::D2WinButton {
 
 // Function declarations
 // Returns TRUE when both bPressed and bPressedInside (+0x44/+0x48) are set: the toggle state of a toggle button (read only for the create-game level-restriction checkbox). Halts at line 0x65 if pButton is not FORM_Button.
-// Provenance: asm 00500960; 5 readers, all on gUIGameListLevelRestrictionCheckbox (00798c40): OOGUTIL_RefreshGameList 0044373c, OOGUTIL_RefreshGameListWithDelay 004451c6, NET_MCP_CLIENT_PrepareGameCreatePacket 00445771/0044599f, OOGUTIL_OnPressLevelRestrictionCheckbox 00445556.
+// Provenance: asm 00500960; 5 readers, all on gUIGameListLevelRestrictionCheckbox (00798c40): RefreshGameList 0044373c, OOGUTIL_RefreshGameListWithDelay 004451c6, MCPPrepareGameCreatePacket 00445771/0044599f, OnPressLevelRestrictionCheckbox 00445556.
 BOOL __fastcall IsPressed(::D2WinButton * pButton);
 // Sets the button's bPressed and bPressedInside (+0x44/+0x48) to bPressed; the ladder tabs and dialog buttons use it to show one button held down. Halts at line 0x72 if pButton is not FORM_Button.
 // Provenance: asm 005009a0..005009c7; callers pass 0/1 in EDX.

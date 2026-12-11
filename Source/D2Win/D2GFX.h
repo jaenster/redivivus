@@ -29,8 +29,8 @@ BOOL __stdcall UIInit();
 BOOL __stdcall ShutdownSpriteCacheAndWindow();
 // The whole body is two instructions - MOV dword ptr [gnResolutionMode],0x0 then
 // JMP 004f5d60 - i.e. it forces resolution mode 0 and tail-calls the dispatcher. It is the
-// entry point the cutscene players use (PlaysBlizzardNorthCutScene, UIMENU_PlayCutScene,
-// UIMENU_PlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
+// entry point the cutscene players use (PlaysBlizzardNorthCutScene, sUIMenuPlayCutScene,
+// UIMenuPlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
 // SetResolutionModeWithEndCutScene @004f9060, which takes the mode as a parameter.
 // 004f5d60 is the driver dispatch through RENDERER_CurrentRenderedFunctions->nfpBeginCutScene
 // (BeginCutScene).

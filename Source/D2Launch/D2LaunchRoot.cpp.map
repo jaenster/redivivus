@@ -43,7 +43,7 @@
       "dh": "0575b4fb"
     },
     {
-      "name": "thunk__strstr",
+      "name": "StrstrThunk",
       "address": "0042e5b0",
       "lines": [
         {
@@ -53,7 +53,7 @@
       ],
       "namespace": "D2Launch",
       "calledFunctions": [
-        "thunk__strstr",
+        "StrstrThunk",
         "strstr"
       ],
       "dh": "4f5d5657",
@@ -80,7 +80,7 @@
       "namespace": "D2Launch",
       "calledFunctions": [
         "MAINMENU_ShowBnetConnectionError",
-        "FORMS_CreateAnyFormFromList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "SetTextFromAnsiSimple"
@@ -88,7 +88,7 @@
       "dh": "c58c1921"
     },
     {
-      "name": "UIMENU_ToggleHardcoreMode",
+      "name": "UIMenuToggleHardcoreMode",
       "address": "00430730",
       "lines": [
         {
@@ -98,7 +98,7 @@
       ],
       "namespace": "D2Launch",
       "calledFunctions": [
-        "UIMENU_ToggleHardcoreMode"
+        "UIMenuToggleHardcoreMode"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -112,7 +112,7 @@
       ]
     },
     {
-      "name": "UIMENU_DisconnectAndReturnToMainMenu",
+      "name": "UIMenuDisconnectAndReturnToMainMenu",
       "address": "00434dd0",
       "lines": [
         {
@@ -122,9 +122,9 @@
       ],
       "namespace": "D2Launch",
       "calledFunctions": [
-        "UIMENU_DisconnectAndReturnToMainMenu",
-        "LAUNCHER_DisconnectFromBnet",
-        "UIMENU_MainMenu"
+        "UIMenuDisconnectAndReturnToMainMenu",
+        "DisconnectFromBnet",
+        "UIMenuMainMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -138,7 +138,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ConnectViaTCPIPAndSelectChar",
+      "name": "MainMenuConnectViaTCPIPAndSelectChar",
       "address": "00435d80",
       "lines": [
         {
@@ -148,13 +148,13 @@
       ],
       "namespace": "D2Launch",
       "calledFunctions": [
-        "MAINMENU_ConnectViaTCPIPAndSelectChar",
+        "MainMenuConnectViaTCPIPAndSelectChar",
         "GetLocalIp",
-        "SAVEFILE_FindAllSaveFiles",
-        "UIMENU_CreateHeroSinglePlayer",
+        "SaveFileFindAllSaveFiles",
+        "UIMenuCreateHeroSinglePlayer",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressSkipEmailAddress",
+      "name": "MainMenuOnPressSkipEmailAddress",
       "address": "00436c70",
       "lines": [
         {
@@ -178,7 +178,7 @@
       ],
       "namespace": "D2Launch",
       "calledFunctions": [
-        "MAINMENU_OnPressSkipEmailAddress",
+        "MainMenuOnPressSkipEmailAddress",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -193,7 +193,7 @@
       ]
     },
     {
-      "name": "thunk_UIMENU_MainMenuAgain",
+      "name": "UIMenuMainMenuAgainThunk",
       "address": "004370b0",
       "lines": [
         {
@@ -203,8 +203,8 @@
       ],
       "namespace": "D2Launch",
       "calledFunctions": [
-        "thunk_UIMENU_MainMenuAgain",
-        "UIMENU_MainMenuAgain"
+        "UIMenuMainMenuAgainThunk",
+        "UIMenuMainMenuAgain"
       ],
       "usedTypes": [
         "D2ControlStrc"

@@ -4,7 +4,7 @@
   "file": "Source/D2Multi/Src/ComCallback.cpp",
   "functions": [
     {
-      "name": "COMCALLBACK_HandleBannerAdFile",
+      "name": "sHandleBannerAdFile",
       "address": "00446b70",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleBannerAdFile",
+        "sHandleBannerAdFile",
         "CloseAndDeleteFile",
         "CreateFileAThunk",
         "WriteFileThunk",
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00446ca0",
+      "name": "LoadBannerAdFile",
       "address": "00446ca0",
       "lines": [
         {
@@ -46,7 +46,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "Unreferenced_00446ca0",
+        "LoadBannerAdFile",
         "strrchr",
         "tolower",
         "LoadAndDecodeSmacker"
@@ -54,7 +54,7 @@
       "dh": "9cf89e18"
     },
     {
-      "name": "COMCALLBACK_GetCurrentChannelName",
+      "name": "GetCurrentChannelName",
       "address": "00446cf0",
       "lines": [
         {
@@ -64,12 +64,12 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_GetCurrentChannelName"
+        "GetCurrentChannelName"
       ],
       "dh": "c4994bc2"
     },
     {
-      "name": "COMCALLBACK_ReturnTrue",
+      "name": "Unknown1",
       "address": "00446d20",
       "lines": [
         {
@@ -79,7 +79,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ReturnTrue"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_CreateChannelUser",
+      "name": "sCreateChannelUser",
       "address": "00446d90",
       "lines": [
         {
@@ -136,7 +136,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_CreateChannelUser",
+        "sCreateChannelUser",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_FormatChannelUserData",
+      "name": "sFormatChannelUserData",
       "address": "004471b0",
       "lines": [
         {
@@ -176,7 +176,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_FormatChannelUserData",
+        "sFormatChannelUserData",
         "win2Unicode",
         "memset",
         "SStrChr",
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_AddOrUpdateChannelUser",
+      "name": "AddOrUpdateChannelUser",
       "address": "00447400",
       "lines": [
         {
@@ -209,7 +209,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_AddOrUpdateChannelUser",
+        "AddOrUpdateChannelUser",
         "SStrChr",
         "FreeClientMemory",
         "AllocClientMemory"
@@ -231,7 +231,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_FormatChatMessage",
+      "name": "FormatChatMessage",
       "address": "00447560",
       "lines": [
         {
@@ -241,7 +241,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_FormatChatMessage",
+        "FormatChatMessage",
         "SStrCopy",
         "SStrChr",
         "_stricmp",
@@ -271,7 +271,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_HandleGameListError",
+      "name": "HandleGameListError",
       "address": "00447700",
       "lines": [
         {
@@ -281,8 +281,8 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleGameListError",
-        "CHATDLG_ResetButtonsAndForms"
+        "HandleGameListError",
+        "ResetButtonsAndForms"
       ],
       "usedTypes": [
         "uint32_t"
@@ -308,7 +308,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ReturnFalse",
+      "name": "IgnoreChatEvent",
       "address": "00447730",
       "lines": [
         {
@@ -318,7 +318,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ReturnFalse"
+        "IgnoreChatEvent"
       ],
       "usedTypes": [
         "uint32_t"
@@ -344,7 +344,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_CheckUserListFlags",
+      "name": "sCheckUserListFlags",
       "address": "00447740",
       "lines": [
         {
@@ -354,7 +354,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_CheckUserListFlags"
+        "sCheckUserListFlags"
       ],
       "usedTypes": [
         "int32_t",
@@ -369,7 +369,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ClearChannelUserList",
+      "name": "ClearChannelUserList",
       "address": "004477a0",
       "lines": [
         {
@@ -379,7 +379,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ClearChannelUserList",
+        "ClearChannelUserList",
         "FormsTextInputGetValue",
         "strlen",
         "SetControlVisible",
@@ -393,7 +393,7 @@
       "dh": "26d8ecf7"
     },
     {
-      "name": "COMCALLBACK_FormatWhisperFrom",
+      "name": "FormatWhisperFrom",
       "address": "00447870",
       "lines": [
         {
@@ -403,7 +403,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_FormatWhisperFrom",
+        "FormatWhisperFrom",
         "GetLocaleString",
         "strcpy",
         "toUnicode",
@@ -430,7 +430,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_FormatWhisperTo",
+      "name": "FormatWhisperTo",
       "address": "00447940",
       "lines": [
         {
@@ -440,7 +440,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_FormatWhisperTo",
+        "FormatWhisperTo",
         "GetLocaleString",
         "strcpy",
         "toUnicode",
@@ -467,7 +467,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ValidateGameJoinability",
+      "name": "CheckGameJoinability",
       "address": "00447a10",
       "lines": [
         {
@@ -477,10 +477,10 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ValidateGameJoinability",
-        "COMCALLBACK_CheckUserListFlags",
+        "CheckGameJoinability",
+        "sCheckUserListFlags",
         "SStrCopy",
-        "COMCALLBACK_HandleBannerAdFile"
+        "sHandleBannerAdFile"
       ],
       "usedTypes": [
         "D2BnBannerAdMsgStrc"
@@ -488,7 +488,7 @@
       "dh": "9f90f93f"
     },
     {
-      "name": "CHATDLG_OpenChatCommandsDialogRestoreFocus2",
+      "name": "ChatDlgOpenChatCommandsDialogRestoreFocus2",
       "address": "00447a90",
       "lines": [
         {
@@ -498,9 +498,9 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "CHATDLG_OpenChatCommandsDialogRestoreFocus2",
-        "UIMENU_DialogWindowChatCommands",
-        "LAUNCHER_RestoreFocusToControl"
+        "ChatDlgOpenChatCommandsDialogRestoreFocus2",
+        "UIMenuDialogWindowChatCommands",
+        "LauncherRestoreFocusToControl"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -526,8 +526,8 @@
       "calledFunctions": [
         "PrintChannelText",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR",
@@ -546,7 +546,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_AppendChatWithUser",
+      "name": "sAppendChatWithUser",
       "address": "00447b00",
       "lines": [
         {
@@ -556,13 +556,13 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_AppendChatWithUser",
+        "sAppendChatWithUser",
         "win2Unicode",
-        "OOGUTIL_AppendChatText",
-        "COMCALLBACK_FormatWhisperTo",
-        "COMCALLBACK_FormatWhisperFrom",
+        "AppendChatText",
+        "FormatWhisperTo",
+        "FormatWhisperFrom",
         "toUnicode",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR",
@@ -594,7 +594,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_UpdateChannelUserList",
+      "name": "UpdateChannelUserList",
       "address": "00447bb0",
       "lines": [
         {
@@ -604,7 +604,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_UpdateChannelUserList",
+        "UpdateChannelUserList",
         "SetScreenX",
         "SetFlags"
       ],
@@ -620,7 +620,7 @@
       "dh": "8cfd61ac"
     },
     {
-      "name": "COMCALLBACK_AddUserToChannelList",
+      "name": "sAddUserToChannelList",
       "address": "00447fd0",
       "lines": [
         {
@@ -630,13 +630,13 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_AddUserToChannelList",
-        "COMCALLBACK_CreateChannelUser",
+        "sAddUserToChannelList",
+        "sCreateChannelUser",
         "SStrCopy",
         "D2CheckExpansionGame",
         "CreateCompositeUnit",
-        "COMCALLBACK_FormatChannelUserData",
-        "COMCALLBACK_UpdateChannelUserList"
+        "sFormatChannelUserData",
+        "UpdateChannelUserList"
       ],
       "usedTypes": [
         "D2ChannelUserStrc",
@@ -664,7 +664,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ClearChannelListView",
+      "name": "ClearChannelListView",
       "address": "00448050",
       "lines": [
         {
@@ -674,14 +674,14 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ClearChannelListView",
+        "ClearChannelListView",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetFlags",
         "SetFlags",
-        "CHATDLG_IsLobbyInitialized",
-        "COMCALLBACK_ClearChannelUserList"
+        "IsLobbyInitialized",
+        "ClearChannelUserList"
       ],
       "usedTypes": [
         "int32_t",
@@ -690,7 +690,7 @@
       "dh": "db3985bd"
     },
     {
-      "name": "COMCALLBACK_HandleChannelJoin",
+      "name": "HandleChannelJoin",
       "address": "004480d0",
       "lines": [
         {
@@ -700,8 +700,8 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleChannelJoin",
-        "COMCALLBACK_AddUserToChannelList"
+        "HandleChannelJoin",
+        "sAddUserToChannelList"
       ],
       "usedTypes": [
         "uint32_t",
@@ -728,7 +728,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_AppendServerMessage",
+      "name": "AppendServerMessage",
       "address": "00448150",
       "lines": [
         {
@@ -738,10 +738,10 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_AppendServerMessage",
+        "AppendServerMessage",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR"
@@ -759,7 +759,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_AppendChatWithColor",
+      "name": "sAppendChatWithColor",
       "address": "004481b0",
       "lines": [
         {
@@ -769,9 +769,9 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_AppendChatWithColor",
+        "sAppendChatWithColor",
         "sprintf",
-        "COMCALLBACK_AppendChatWithUser"
+        "sAppendChatWithUser"
       ],
       "usedTypes": [
         "uint32_t"
@@ -797,7 +797,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_BroadcastChatMessage",
+      "name": "BroadcastChatMessage",
       "address": "004481f0",
       "lines": [
         {
@@ -807,12 +807,12 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_BroadcastChatMessage",
+        "BroadcastChatMessage",
         "SStrCopy",
         "SStrChr",
-        "COMCALLBACK_FormatChatMessage",
+        "FormatChatMessage",
         "sprintf",
-        "COMCALLBACK_AppendChatWithUser"
+        "sAppendChatWithUser"
       ],
       "usedTypes": [
         "D2ChannelUserStrc",
@@ -829,7 +829,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_HandleWhisperMessage",
+      "name": "HandleWhisperMessage",
       "address": "00448370",
       "lines": [
         {
@@ -839,11 +839,11 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleWhisperMessage",
-        "COMCALLBACK_FormatChatMessage",
+        "HandleWhisperMessage",
+        "FormatChatMessage",
         "MISC_GetIgnorelist",
         "sprintf",
-        "COMCALLBACK_AppendChatWithColor"
+        "sAppendChatWithColor"
       ],
       "usedTypes": [
         "D2ChannelUserStrc",
@@ -873,7 +873,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_AppendErrorMessage",
+      "name": "AppendErrorMessage",
       "address": "004484e0",
       "lines": [
         {
@@ -883,10 +883,10 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_AppendErrorMessage",
+        "AppendErrorMessage",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR",
@@ -913,7 +913,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_AppendInfoMessage",
+      "name": "AppendInfoMessage",
       "address": "00448540",
       "lines": [
         {
@@ -923,10 +923,10 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_AppendInfoMessage",
+        "AppendInfoMessage",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR",
@@ -953,7 +953,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_HandleInfoRequest1",
+      "name": "HandleInfoRequest1",
       "address": "004485a0",
       "lines": [
         {
@@ -963,11 +963,11 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleInfoRequest1",
+        "HandleInfoRequest1",
         "sprintf",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR",
@@ -994,7 +994,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_HandleInfoRequest2",
+      "name": "HandleInfoRequest2",
       "address": "00448610",
       "lines": [
         {
@@ -1004,11 +1004,11 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleInfoRequest2",
+        "HandleInfoRequest2",
         "sprintf",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1035,7 +1035,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ValidateWhisperTarget",
+      "name": "CheckWhisperTarget",
       "address": "00448680",
       "lines": [
         {
@@ -1045,11 +1045,11 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ValidateWhisperTarget",
+        "CheckWhisperTarget",
         "sprintf",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR"
@@ -1067,7 +1067,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ProcessWhisperCommand",
+      "name": "ProcessWhisperCommand",
       "address": "004486f0",
       "lines": [
         {
@@ -1077,11 +1077,11 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ProcessWhisperCommand",
-        "COMCALLBACK_FormatChatMessage",
+        "ProcessWhisperCommand",
+        "FormatChatMessage",
         "MISC_GetIgnorelist",
         "sprintf",
-        "COMCALLBACK_ValidateWhisperTarget"
+        "CheckWhisperTarget"
       ],
       "usedTypes": [
         "IgnoreList",
@@ -1108,7 +1108,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_FormatWhisperReply",
+      "name": "sFormatWhisperReply",
       "address": "00448810",
       "lines": [
         {
@@ -1118,12 +1118,12 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_FormatWhisperReply",
+        "sFormatWhisperReply",
         "sprintf",
         "SStrChr",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1146,7 +1146,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_HandleWhisperReply",
+      "name": "HandleWhisperReply",
       "address": "00448920",
       "lines": [
         {
@@ -1156,12 +1156,12 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleWhisperReply",
-        "COMCALLBACK_FormatChatMessage",
+        "HandleWhisperReply",
+        "FormatChatMessage",
         "MISC_GetIgnorelist",
         "sprintf",
         "SStrChr",
-        "COMCALLBACK_FormatWhisperReply"
+        "sFormatWhisperReply"
       ],
       "usedTypes": [
         "IgnoreList",
@@ -1189,7 +1189,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ValidateEmoteTarget",
+      "name": "CheckEmoteTarget",
       "address": "00448a60",
       "lines": [
         {
@@ -1199,11 +1199,11 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ValidateEmoteTarget",
+        "CheckEmoteTarget",
         "sprintf",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback"
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback"
       ],
       "usedTypes": [
         "WCHAR"
@@ -1221,7 +1221,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ProcessEmoteCommand",
+      "name": "ProcessEmoteCommand",
       "address": "00448ad0",
       "lines": [
         {
@@ -1231,10 +1231,10 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ProcessEmoteCommand",
-        "COMCALLBACK_FormatChatMessage",
+        "ProcessEmoteCommand",
+        "FormatChatMessage",
         "SStrChr",
-        "COMCALLBACK_ValidateEmoteTarget",
+        "CheckEmoteTarget",
         "sprintf"
       ],
       "usedTypes": [
@@ -1261,7 +1261,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ScrollChannelUserList",
+      "name": "ScrollChannelUserList",
       "address": "00448bd0",
       "lines": [
         {
@@ -1271,8 +1271,8 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ScrollChannelUserList",
-        "COMCALLBACK_UpdateChannelUserList",
+        "ScrollChannelUserList",
+        "UpdateChannelUserList",
         "SetControlVisible"
       ],
       "usedTypes": [
@@ -1288,7 +1288,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_HandleUserListClick",
+      "name": "HandleUserListClick",
       "address": "00448c70",
       "lines": [
         {
@@ -1298,19 +1298,19 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleUserListClick",
-        "OOGUTIL_CloseProfileDialog",
+        "HandleUserListClick",
+        "CloseProfileDialog",
         "SStrChr",
-        "OOGUTIL_CreateEditProfileDialog",
-        "OOGUTIL_CreateViewProfileDialog",
+        "CreateEditProfileDialog",
+        "CreateViewProfileDialog",
         "GetTickCount",
-        "COMCALLBACK_ClearChannelListView",
+        "ClearChannelListView",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "GetFlags",
         "SetFlags",
-        "COMCALLBACK_ClearChannelUserList"
+        "ClearChannelUserList"
       ],
       "usedTypes": [
         "D2ChannelUserStrc",
@@ -1328,7 +1328,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_HandleGameListError1",
+      "name": "HandleGameListError1",
       "address": "00448e30",
       "lines": [
         {
@@ -1338,13 +1338,13 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleGameListError1",
+        "HandleGameListError1",
         "GetTickCount",
         "SStrChr",
         "sprintf",
-        "COMCALLBACK_ClearChannelListView",
+        "ClearChannelListView",
         "GetLocaleString",
-        "UIMENU_DrawTitleOnCenterSmaller",
+        "UIMenuDrawTitleOnCenterSmaller",
         "SetTextWide",
         "SStrCmpI",
         "MISC_GetIgnorelist"
@@ -1364,7 +1364,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_HandleGameListError2",
+      "name": "HandleGameListError2",
       "address": "00448f60",
       "lines": [
         {
@@ -1374,13 +1374,13 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleGameListError2",
+        "HandleGameListError2",
         "GetTickCount",
         "SStrChr",
         "sprintf",
-        "COMCALLBACK_ClearChannelListView",
+        "ClearChannelListView",
         "GetLocaleString",
-        "UIMENU_DrawTitleOnCenterSmaller",
+        "UIMenuDrawTitleOnCenterSmaller",
         "SetTextWide",
         "MISC_GetIgnorelist"
       ],
@@ -1399,7 +1399,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_CreateChannelUserEntry",
+      "name": "CreateChannelUserEntry",
       "address": "00449050",
       "lines": [
         {
@@ -1410,10 +1410,10 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "Name",
-        "COMCALLBACK_CreateChannelUserEntry",
+        "CreateChannelUserEntry",
         "AllocClientMemory",
         "memset",
-        "COMCALLBACK_CreateChannelUser",
+        "sCreateChannelUser",
         "D2CheckExpansionGame",
         "AllocCharSelectComponent",
         "SetScreenY",
@@ -1423,18 +1423,18 @@
         "GetNumFrames",
         "rand",
         "SetCurrentFrame",
-        "COMCALLBACK_FormatChannelUserData",
-        "COMCALLBACK_AddOrUpdateChannelUser",
+        "sFormatChannelUserData",
+        "AddOrUpdateChannelUser",
         "sprintf",
         "win2Unicode",
-        "FORMS_DisplayBattleNetNews",
-        "COMCALLBACK_ScrollChannelUserList",
-        "COMCALLBACK_UpdateChannelUserList",
+        "FormsDisplayBattleNetNews",
+        "ScrollChannelUserList",
+        "UpdateChannelUserList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "strchr",
-        "COMCALLBACK_AddUserToChannelList"
+        "sAddUserToChannelList"
       ],
       "usedTypes": [
         "D2ChannelUserStrc",
@@ -1490,7 +1490,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_AddChannelUser",
+      "name": "AddChannelUser",
       "address": "00449330",
       "lines": [
         {
@@ -1500,8 +1500,8 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_AddChannelUser",
-        "COMCALLBACK_CreateChannelUserEntry"
+        "AddChannelUser",
+        "CreateChannelUserEntry"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1527,7 +1527,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_OnChannelUserJoined",
+      "name": "sOnChannelUserJoined",
       "address": "00449350",
       "lines": [
         {
@@ -1537,8 +1537,8 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_OnChannelUserJoined",
-        "COMCALLBACK_CreateChannelUserEntry",
+        "sOnChannelUserJoined",
+        "CreateChannelUserEntry",
         "sprintf",
         "PrintChannelText"
       ],
@@ -1563,7 +1563,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_OnChannelUserJoinedCallback",
+      "name": "OnChannelUserJoinedCallback",
       "address": "004493c0",
       "lines": [
         {
@@ -1573,8 +1573,8 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_OnChannelUserJoinedCallback",
-        "COMCALLBACK_OnChannelUserJoined"
+        "OnChannelUserJoinedCallback",
+        "sOnChannelUserJoined"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1600,7 +1600,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_RemoveChannelUser",
+      "name": "RemoveChannelUser",
       "address": "004493e0",
       "lines": [
         {
@@ -1611,15 +1611,15 @@
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
         "Name",
-        "COMCALLBACK_RemoveChannelUser",
+        "RemoveChannelUser",
         "sprintf",
         "win2Unicode",
-        "FORMS_DisplayBattleNetNews",
-        "COMCALLBACK_ScrollChannelUserList",
-        "COMCALLBACK_UpdateChannelUserList",
+        "FormsDisplayBattleNetNews",
+        "ScrollChannelUserList",
+        "UpdateChannelUserList",
         "strchr",
         "PrintChannelText",
-        "COMCALLBACK_ClearChannelListView",
+        "ClearChannelListView",
         "DestroyCompositeUnit",
         "FreeClientMemory"
       ],
@@ -1637,7 +1637,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_ClearAllChannelUsers",
+      "name": "ClearAllChannelUsers",
       "address": "004495a0",
       "lines": [
         {
@@ -1647,14 +1647,14 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_ClearAllChannelUsers",
-        "COMCALLBACK_ClearChannelListView",
+        "ClearAllChannelUsers",
+        "ClearChannelListView",
         "DestroyCompositeUnit",
         "FreeClientMemory",
         "sprintf",
         "win2Unicode",
-        "FORMS_DisplayBattleNetNews",
-        "COMCALLBACK_ScrollChannelUserList"
+        "FormsDisplayBattleNetNews",
+        "ScrollChannelUserList"
       ],
       "usedTypes": [
         "D2ChannelUserNameNodeStrc",
@@ -1664,7 +1664,7 @@
       "dh": "138ca975"
     },
     {
-      "name": "COMCALLBACK_HandleChannelUserLeave",
+      "name": "HandleChannelUserLeave",
       "address": "00449690",
       "lines": [
         {
@@ -1674,8 +1674,8 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleChannelUserLeave",
-        "COMCALLBACK_RemoveChannelUser"
+        "HandleChannelUserLeave",
+        "RemoveChannelUser"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1701,7 +1701,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_HandleJoinedChannel",
+      "name": "HandleJoinedChannel",
       "address": "004496b0",
       "lines": [
         {
@@ -1711,14 +1711,14 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_HandleJoinedChannel",
+        "HandleJoinedChannel",
         "sprintf",
         "StringConvertCharToWchar",
-        "OOGUTIL_AppendChatText",
-        "CHATDLG_AppendTextToTextBox_ForComCallback",
+        "AppendChatText",
+        "AppendTextToTextBoxForComCallback",
         "SetControlVisible",
         "SetControlActive",
-        "COMCALLBACK_ClearAllChannelUsers"
+        "ClearAllChannelUsers"
       ],
       "usedTypes": [
         "D2WinButton *",
@@ -1764,7 +1764,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_RemoveUserFromList",
+      "name": "RemoveUserFromList",
       "address": "00449890",
       "lines": [
         {
@@ -1774,7 +1774,7 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_RemoveUserFromList"
+        "RemoveUserFromList"
       ],
       "usedTypes": [
         "uint32_t",
@@ -1793,7 +1793,7 @@
       ]
     },
     {
-      "name": "COMCALLBACK_DetectCDKeyInMessage",
+      "name": "DetectCDKeyInMessage",
       "address": "00449920",
       "lines": [
         {
@@ -1803,8 +1803,8 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "COMCALLBACK_DetectCDKeyInMessage",
-        "COMCALLBACK_RemoveUserFromList",
+        "DetectCDKeyInMessage",
+        "RemoveUserFromList",
         "tolower",
         "toupper",
         "SStrCopy",

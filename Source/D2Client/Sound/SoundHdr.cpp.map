@@ -945,7 +945,7 @@
       ],
       "namespace": "D2Client",
       "calledFunctions": [
-        "fpRequiredUserAction",
+        "RequiredUserAction",
         "NET_D2GS_CLIENT_Send_0x6D_PING",
         "ExitGamePlayCutScene",
         "GetInstructionPointer",

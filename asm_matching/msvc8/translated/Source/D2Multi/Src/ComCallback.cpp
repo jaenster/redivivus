@@ -306,30 +306,30 @@ static uint8_t gaBnetCdKeyCharDecodeTable[256] = {
 }; D2_STATIC_GUARD(gaBnetCdKeyCharDecodeTable, "gaBnetCdKeyCharDecodeTable");
 static uint32_t gnCurrentChannelContextId = -0x1; D2_STATIC_GUARD(gnCurrentChannelContextId, "gnCurrentChannelContextId");
 static pfnComCallback gaComCallbackDispatch[24] = {
-    &D2Multi::ComCallback::COMCALLBACK_ReturnTrue,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_AddChannelUser,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_OnChannelUserJoinedCallback,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_HandleChannelUserLeave,
-    &D2Multi::ComCallback::COMCALLBACK_HandleWhisperReply,
-    &D2Multi::ComCallback::COMCALLBACK_HandleWhisperMessage,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_AppendErrorMessage,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_HandleJoinedChannel,
-    &D2Multi::ComCallback::COMCALLBACK_ReturnFalse,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_HandleChannelJoin,
-    &D2Multi::ComCallback::COMCALLBACK_ProcessEmoteCommand,
-    &D2Multi::ComCallback::COMCALLBACK_ReturnFalse,
-    &D2Multi::ComCallback::COMCALLBACK_ReturnFalse,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_HandleInfoRequest1,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_HandleGameListError,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_HandleInfoRequest2,
-    &D2Multi::ComCallback::COMCALLBACK_ReturnFalse,
-    &D2Multi::ComCallback::COMCALLBACK_ReturnFalse,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_AppendErrorMessage,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_AppendInfoMessage,
-    &D2Multi::ComCallback::COMCALLBACK_ReturnFalse,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_AppendErrorMessage,
-    (pfnComCallback)&D2Multi::ComCallback::COMCALLBACK_AppendErrorMessage,
-    &D2Multi::ComCallback::COMCALLBACK_ProcessWhisperCommand
+    &D2Multi::ComCallback::Unknown1,
+    (pfnComCallback)&D2Multi::ComCallback::AddChannelUser,
+    (pfnComCallback)&D2Multi::ComCallback::OnChannelUserJoinedCallback,
+    (pfnComCallback)&D2Multi::ComCallback::HandleChannelUserLeave,
+    &D2Multi::ComCallback::HandleWhisperReply,
+    &D2Multi::ComCallback::HandleWhisperMessage,
+    (pfnComCallback)&D2Multi::ComCallback::AppendErrorMessage,
+    (pfnComCallback)&D2Multi::ComCallback::HandleJoinedChannel,
+    &D2Multi::ComCallback::IgnoreChatEvent,
+    (pfnComCallback)&D2Multi::ComCallback::HandleChannelJoin,
+    &D2Multi::ComCallback::ProcessEmoteCommand,
+    &D2Multi::ComCallback::IgnoreChatEvent,
+    &D2Multi::ComCallback::IgnoreChatEvent,
+    (pfnComCallback)&D2Multi::ComCallback::HandleInfoRequest1,
+    (pfnComCallback)&D2Multi::ComCallback::HandleGameListError,
+    (pfnComCallback)&D2Multi::ComCallback::HandleInfoRequest2,
+    &D2Multi::ComCallback::IgnoreChatEvent,
+    &D2Multi::ComCallback::IgnoreChatEvent,
+    (pfnComCallback)&D2Multi::ComCallback::AppendErrorMessage,
+    (pfnComCallback)&D2Multi::ComCallback::AppendInfoMessage,
+    &D2Multi::ComCallback::IgnoreChatEvent,
+    (pfnComCallback)&D2Multi::ComCallback::AppendErrorMessage,
+    (pfnComCallback)&D2Multi::ComCallback::AppendErrorMessage,
+    &D2Multi::ComCallback::ProcessWhisperCommand
 }; D2_STATIC_GUARD(gaComCallbackDispatch, "gaComCallbackDispatch");
 // also labelled: gszChannelUserCountFormat
 char gszCurrentChannelName[256] = {0}; D2_GLOBAL_GUARD(gszCurrentChannelName, "gszCurrentChannelName");
@@ -344,7 +344,7 @@ uint32_t gdwLastChatSendTick = 0; D2_GLOBAL_GUARD(gdwLastChatSendTick, "gdwLastC
 
 namespace D2Multi { namespace ComCallback {
 
-static int COMCALLBACK_HandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
+static int sHandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
     char* pszExtension;
     int nExtChar;
     char szTempFileName[260];
@@ -378,7 +378,7 @@ static int COMCALLBACK_HandleBannerAdFile(D2BnBannerAdMsgStrc * pBannerAdData) {
     return 1;
 }
 
-int Unreferenced_00446ca0() {
+int LoadBannerAdFile() {
     if (lpFileName_00798e30[0] == '\0') {
       return 0;
     }
@@ -394,26 +394,26 @@ int Unreferenced_00446ca0() {
 // Returns gszCurrentChannelName, the name of the chat channel last joined (copied there by the "You have joined channel: %s" handler COMCALLBACK_HandleChannelError).
 // Provenance: asm 00446cf0 (MOV EAX,0x798d30); its one caller prefills the Create/Join Channels name edit box with it.
 // 1.14d mac: 002d5842
-char * __stdcall COMCALLBACK_GetCurrentChannelName() {
+char * __stdcall GetCurrentChannelName() {
     return gszCurrentChannelName;
 }
 
 // 1.14d mac: 002d5853
-BOOL __fastcall COMCALLBACK_ReturnTrue(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2) {
+BOOL __fastcall Unknown1(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2) {
     return 1;
 }
 
 static char gbChannelUserCountFormatPadding[50] = {0}; D2_STATIC_GUARD(gbChannelUserCountFormatPadding, "gbChannelUserCountFormatPadding");
 
 // Keeps the text of a banner message (type 2). 00446d00 is the out-of-line copy, with no callers;
-// COMCALLBACK_ValidateGameJoinability expands it, as the Mac (002d48cc) does.
+// CheckGameJoinability expands it, as the Mac (002d48cc) does.
 static inline BOOL COMCALLBACK_StoreBannerText(char * szText) {
     Storm::Source::SSTR::SStrCopy(gbChannelUserCountFormatPadding, szText, 0x32);
     return 1;
 }
 
 // The user's place in the channel list order: operator 4, speaker 3, admin 2, else the squelch bit.
-// 00446d30 is the out-of-line copy, with no callers; COMCALLBACK_UpdateChannelUserList expands it
+// 00446d30 is the out-of-line copy, with no callers; UpdateChannelUserList expands it
 // twice, as the Mac (002d4bac) does.
 static inline uint32_t COMCALLBACK_GetUserSortRank(D2ChannelUserStrc * pUser) {
     uint32_t dwFlags = pUser->nStatusFlags;
@@ -435,7 +435,7 @@ static inline uint32_t COMCALLBACK_GetUserSortRank(D2ChannelUserStrc * pUser) {
 
 // Whether the portrait for a character class is male: the dead-hardcore ghost is 8 for a male and
 // 9 for a female class (Amazon, Sorceress, Assassin, and the female ghost portrait itself).
-// 00446d60 is the out-of-line copy, with no callers; COMCALLBACK_CreateChannelUser expands it, and
+// 00446d60 is the out-of-line copy, with no callers; sCreateChannelUser expands it, and
 // the Mac (002d71f4) expands it too.
 static D2_INLINE BOOL COMCALLBACK_IsMaleClass(int nClass) {
     switch (nClass) {
@@ -451,7 +451,7 @@ static D2_INLINE BOOL COMCALLBACK_IsMaleClass(int nClass) {
 
 // Parses BNet channel user data blob into D2ChannelUserStrc. Reads product tag (D2DV/D2XP/STAR/etc.) from pbRawData, extracts char class, experience, quest flags, merc data. Returns nCharClassId for the character portrait.
 // 1.14d mac: 002d6e7c
-static uint8_t COMCALLBACK_CreateChannelUser(uint8_t * pbRawData, uint32_t nStatusFlags, D2ChannelUserStrc * pUser) {
+static uint8_t sCreateChannelUser(uint8_t * pbRawData, uint32_t nStatusFlags, D2ChannelUserStrc * pUser) {
     uint8_t byPortraitId = 7;
     BOOL bIsCharacter = FALSE;
     int nLength = (int)strlen((char*)pbRawData);
@@ -657,7 +657,7 @@ reset_char_data:
 
 // Formats D2ChannelUserStrc data for display: splits clan*charname, converts to wide strings, extracts realm name, calls SetUnitDisplayStrings with portrait/name/realm/clan strings.
 // 1.14d mac: 002d729b
-static void COMCALLBACK_FormatChannelUserData(D2ChannelUserStrc * pChannelUser) {
+static void sFormatChannelUserData(D2ChannelUserStrc * pChannelUser) {
     char* pCharName;
     int nProductTag;
     uint16_t wszRealmName[52];
@@ -735,8 +735,8 @@ static inline char* COMCALLBACK_GetAccountName(char* szUserName) {
 }
 
 // Compares the account parts of two Battle.net user names, as strcmp does.
-// 00447390 is the out-of-line copy, with no callers; COMCALLBACK_CreateChannelUserEntry and
-// COMCALLBACK_RemoveChannelUser expand it.
+// 00447390 is the out-of-line copy, with no callers; CreateChannelUserEntry and
+// RemoveChannelUser expand it.
 static inline int COMCALLBACK_CompareAccountNames(char * szUserName, char * szOtherUserName) {
     char* szAccountName = COMCALLBACK_GetAccountName(szUserName); // steer-ok: the copy strips the first name before the second
     return strcmp(szAccountName, COMCALLBACK_GetAccountName(szOtherUserName));
@@ -744,7 +744,7 @@ static inline int COMCALLBACK_CompareAccountNames(char * szUserName, char * szOt
 
 // Adds or updates a channel user in gpChannelUserLinkedListHead sorted list. Allocates 0x48-byte node, copies username and raw BNet data. Updates existing entry if username matches.
 // 1.14d mac: 002d62e5
-void __fastcall COMCALLBACK_AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData) {
+void __fastcall AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData) {
     D2ChannelUserNameNodeStrc* pNode = gpChannelUserLinkedListHead;
     D2ChannelUserNameNodeStrc* pPrevNode = nullptr;
     char* pszStarPos = Storm::Source::SSTR::SStrChr(szUsername, '*');
@@ -785,7 +785,7 @@ void __fastcall COMCALLBACK_AddOrUpdateChannelUser(char * szUsername, uint8_t * 
 }
 
 // 1.14d mac: 002d6066
-void __fastcall COMCALLBACK_FormatChatMessage(char * szText1, char * szText2, char * szFormattedOutput) {
+void __fastcall FormatChatMessage(char * szText1, char * szText2, char * szFormattedOutput) {
     *szFormattedOutput = '\0';
     *szText2 = '\0';
     if (*szText1 == '*') {
@@ -837,18 +837,18 @@ void __fastcall COMCALLBACK_FormatChatMessage(char * szText1, char * szText2, ch
 }
 
 // 1.14d mac: 002d66da
-BOOL __fastcall COMCALLBACK_HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szChannelName) {
+BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szChannelName) {
     pNetworkUnknown->pfnSendJoinChannel(szChannelName, 1, 0);
-    ChatDlg::CHATDLG_ResetButtonsAndForms();
+    ChatDlg::ResetButtonsAndForms();
     return 1;
 }
 
 // 1.14d mac: 002d6b90
-BOOL __fastcall COMCALLBACK_ReturnFalse(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2) {
+BOOL __fastcall IgnoreChatEvent(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2) {
     return 0;
 }
 
-static int32_t COMCALLBACK_CheckUserListFlags(uint32_t * pnEventData) {
+static int32_t sCheckUserListFlags(uint32_t * pnEventData) {
     uint32_t nEventId = pnEventData[0];
     uint32_t nArg1 = pnEventData[1];
     uint32_t nArg2 = pnEventData[2];
@@ -865,7 +865,7 @@ static int32_t COMCALLBACK_CheckUserListFlags(uint32_t * pnEventData) {
 }
 
 // 1.14d mac: 002d5272
-void __stdcall COMCALLBACK_ClearChannelUserList() {
+void __stdcall ClearChannelUserList() {
     uint32_t dwCompFlags;
     uint16_t* wszString;
     wszString = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpChatDlgInputEditBox->sControl);
@@ -913,7 +913,7 @@ void __stdcall COMCALLBACK_ClearChannelUserList() {
 }
 
 // 1.14d mac: 002d6b97
-void __fastcall COMCALLBACK_FormatWhisperFrom(uint16_t * wszText, int szSenderName) {
+void __fastcall FormatWhisperFrom(uint16_t * wszText, int szSenderName) {
     int i;
     uint16_t wszBuffer[512];
     char szFormatted[4];
@@ -945,7 +945,7 @@ void __fastcall COMCALLBACK_FormatWhisperFrom(uint16_t * wszText, int szSenderNa
 }
 
 // 1.14d mac: 002d6cae
-void __fastcall COMCALLBACK_FormatWhisperTo(uint16_t * wszText, int szTargetName) {
+void __fastcall FormatWhisperTo(uint16_t * wszText, int szTargetName) {
     int i;
     uint16_t wszBuffer[512];
     char szFormatted[4];
@@ -981,7 +981,7 @@ void __fastcall COMCALLBACK_FormatWhisperTo(uint16_t * wszText, int szTargetName
 }
 
 // 1.14d mac: 002d4861
-BOOL __stdcall COMCALLBACK_ValidateGameJoinability() {
+BOOL __stdcall CheckGameJoinability() {
     D2BnBannerAdMsgStrc msgBuffer[12];
     int nMsgType;
     int nResult = pNetworkUnknown->pfnDequeueMessage(&nMsgType, msgBuffer);
@@ -992,7 +992,7 @@ BOOL __stdcall COMCALLBACK_ValidateGameJoinability() {
     switch (nMsgType) {
       case 0:
         {
-          COMCALLBACK_CheckUserListFlags(&msgBuffer[0].dwBannerId);
+          sCheckUserListFlags(&msgBuffer[0].dwBannerId);
           break;
         }
       case 2:
@@ -1001,7 +1001,7 @@ BOOL __stdcall COMCALLBACK_ValidateGameJoinability() {
         }
       case 3:
         {
-          COMCALLBACK_HandleBannerAdFile(msgBuffer);
+          sHandleBannerAdFile(msgBuffer);
           return 1;
         }
     }
@@ -1010,9 +1010,9 @@ BOOL __stdcall COMCALLBACK_ValidateGameJoinability() {
 }
 
 // 1.14d mac: 002d537a
-BOOL __stdcall CHATDLG_OpenChatCommandsDialogRestoreFocus2(D2ControlMsg * pControlMsg) {
-    OOGUtilities::UIMENU_DialogWindowChatCommands();
-    ChatDlg::LAUNCHER_RestoreFocusToControl();
+BOOL __stdcall ChatDlgOpenChatCommandsDialogRestoreFocus2(D2ControlMsg * pControlMsg) {
+    OOGUtilities::UIMenuDialogWindowChatCommands();
+    ChatDlg::LauncherRestoreFocusToControl();
     return 1;
 }
 
@@ -1026,13 +1026,13 @@ static int __fastcall PrintChannelText(char * szText, int32_t nColor) {
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szText, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszText);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, nColor);
+    OOGUtilities::AppendChatText(wszText);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszText, nColor);
     return 1;
 }
 
 // 1.14d mac: 002d61ff
-static void __stdcall COMCALLBACK_AppendChatWithUser(char * szUsername, char * szMessage, int dwToTarget, int32_t nColor) {
+static void __stdcall sAppendChatWithUser(char * szUsername, char * szMessage, int dwToTarget, int32_t nColor) {
     int i;
     uint16_t* pStr;
     uint16_t wszMessage[576];
@@ -1047,12 +1047,12 @@ static void __stdcall COMCALLBACK_AppendChatWithUser(char * szUsername, char * s
 
     D2Lang::Unicode::UNISYS::win2Unicode(wszMain, szUsername, 0x240);
     D2Lang::Unicode::UNISYS::win2Unicode(wszMessage, szMessage, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszMain);
-    OOGUtilities::OOGUTIL_AppendChatText(wszMessage);
-    COMCALLBACK_FormatWhisperTo(wszMain, dwToTarget);
-    COMCALLBACK_FormatWhisperFrom(wszMain, nColor);
+    OOGUtilities::AppendChatText(wszMain);
+    OOGUtilities::AppendChatText(wszMessage);
+    FormatWhisperTo(wszMain, dwToTarget);
+    FormatWhisperFrom(wszMain, nColor);
     D2Lang::Unicode::UNISYS::toUnicode(wszMain, wszMessage);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszMain, nColor);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszMain, nColor);
 }
 
 #if defined(_MSC_VER)
@@ -1121,7 +1121,7 @@ static inline int COMCALLBACK_GetTitleTier(D2ChannelUserStrc * pUser) {
 }
 
 // 1.14d mac: 002d4bac
-void __stdcall COMCALLBACK_UpdateChannelUserList() {
+void __stdcall UpdateChannelUserList() {
     int nIndex;
     if (gpChannelUserListHead) {
       // Insertion sort by status rank, highest first.
@@ -1220,9 +1220,9 @@ void __stdcall COMCALLBACK_UpdateChannelUserList() {
 
 // Adds channel user to the visual list: stores status flags, parses raw data via CreateChannelUser, copies username, creates D2COMP composite, formats display data, updates channel user list UI.
 // 1.14d mac: 002d5e02
-static void __stdcall COMCALLBACK_AddUserToChannelList(D2ChannelUserStrc * pChannelUser, char * szUsername, uint8_t * pbRawData, uint32_t nStatusFlags) {
+static void __stdcall sAddUserToChannelList(D2ChannelUserStrc * pChannelUser, char * szUsername, uint8_t * pbRawData, uint32_t nStatusFlags) {
     pChannelUser->nStatusFlags = nStatusFlags;
-    uint8_t nCharClass = COMCALLBACK_CreateChannelUser(pbRawData, nStatusFlags, pChannelUser);
+    uint8_t nCharClass = sCreateChannelUser(pbRawData, nStatusFlags, pChannelUser);
     Storm::Source::SSTR::SStrCopy(pChannelUser->szUsername, szUsername, 0x7fffffff);
     int nPaletteShift = 5;
     if (pChannelUser->nFlags & 4 && !(pChannelUser->nFlags & 8) && (Fog::D2CheckExpansionGame() || nCharClass < 5)) {
@@ -1230,12 +1230,12 @@ static void __stdcall COMCALLBACK_AddUserToChannelList(D2ChannelUserStrc * pChan
     }
 
     D2Win::Src::D2Comp::CreateCompositeUnit(pChannelUser->pComposite, nCharClass, nPaletteShift, pChannelUser->pbCharData, pChannelUser->szCharItems);
-    COMCALLBACK_FormatChannelUserData(pChannelUser);
-    COMCALLBACK_UpdateChannelUserList();
+    sFormatChannelUserData(pChannelUser);
+    UpdateChannelUserList();
 }
 
 // 1.14d mac: 002d51d3
-void __stdcall COMCALLBACK_ClearChannelListView() {
+void __stdcall ClearChannelListView() {
     uint32_t dwFlags;
     if (gpCurrentChatRoomContext) {
       if (!gpCurrentChatRoomContext->pComposite) {
@@ -1249,22 +1249,22 @@ void __stdcall COMCALLBACK_ClearChannelListView() {
       gnCurrentChannelContextId = -1;
     }
 
-    BOOL nLauncherFlag = ChatDlg::CHATDLG_IsLobbyInitialized();
+    BOOL nLauncherFlag = ChatDlg::IsLobbyInitialized();
     if (nLauncherFlag) {
       return;
     }
 
-    COMCALLBACK_ClearChannelUserList();
+    ClearChannelUserList();
 }
 
 // Handles BNet channel join event. Finds matching user in gpChannelUserListHead by username, then calls AddUserToChannelList to build the visual composite. Returns 1 on match, 0 if not found.
 // 1.14d mac: 002d5da6
-BOOL __fastcall COMCALLBACK_HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbArg2, char * szUsername, uint8_t * pbRawData) {
+BOOL __fastcall HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbArg2, char * szUsername, uint8_t * pbRawData) {
     D2ChannelUserStrc* pChannelUser = gpChannelUserListHead;
     if (gpChannelUserListHead) {
       do {
         if (!strcmp(pChannelUser->szUsername, szUsername)) {
-          COMCALLBACK_AddUserToChannelList(pChannelUser, szUsername, pbRawData, dwUnused);
+          sAddUserToChannelList(pChannelUser, szUsername, pbRawData, dwUnused);
           return 1;
         }
 
@@ -1275,7 +1275,7 @@ BOOL __fastcall COMCALLBACK_HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbAr
     return 0;
 }
 
-BOOL __stdcall COMCALLBACK_AppendServerMessage(uint32_t dwParam, char * szText) {
+BOOL __stdcall AppendServerMessage(uint32_t dwParam, char * szText) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1284,21 +1284,21 @@ BOOL __stdcall COMCALLBACK_AppendServerMessage(uint32_t dwParam, char * szText) 
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szText, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszText);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 0);
+    OOGUtilities::AppendChatText(wszText);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszText, 0);
     return 1;
 }
 
 // Formats and displays a Battle.net channel chat message with the username prefix in angle brackets, then forwards to the chat text display function.
-static void __stdcall COMCALLBACK_AppendChatWithColor(char * szUsername, int nColor, char * szMessage, int nParam) {
+static void __stdcall sAppendChatWithColor(char * szUsername, int nColor, char * szMessage, int nParam) {
     char szPrefixed[256];
     sprintf(szPrefixed, "<%s> ", szUsername);
-    COMCALLBACK_AppendChatWithUser(szPrefixed, szMessage, nParam, nColor);
+    sAppendChatWithUser(szPrefixed, szMessage, nParam, nColor);
 }
 
 // Broadcasts chat message from local player to Battle.net channel. Retrieves current username from network interface, finds matching user in channel list to determine status flags (operator/speaker/moderator), formats message with username and clan tag prefix, then dispatches to chat system with appropriate color based on user status (0=operator red, 3=speaker/moderator yellow, 4=normal white).
 // 1.14d mac: 002d5eaa
-void __fastcall COMCALLBACK_BroadcastChatMessage(char * szMessageBody) {
+void __fastcall BroadcastChatMessage(char * szMessageBody) {
     char* pszNameKey;
     char szChatMessageBuffer[256];
     char szClanTag[256];
@@ -1341,7 +1341,7 @@ void __fastcall COMCALLBACK_BroadcastChatMessage(char * szMessageBody) {
       }
     }
 
-    COMCALLBACK_FormatChatMessage(szUsername, szChatMessageBuffer, szClanTag);
+    FormatChatMessage(szUsername, szChatMessageBuffer, szClanTag);
     if (strlen(szClanTag)) {
       if (strlen(szChatMessageBuffer)) {
         sprintf(szFormattedMessage, "<%s%s> ", szChatMessageBuffer, szClanTag);
@@ -1352,16 +1352,16 @@ void __fastcall COMCALLBACK_BroadcastChatMessage(char * szMessageBody) {
       sprintf(szFormattedMessage, "<%s> ", szUsername);
     }
 
-    COMCALLBACK_AppendChatWithUser(szFormattedMessage, szMessageBody, dwStatusRank, nChatColor);
+    sAppendChatWithUser(szFormattedMessage, szMessageBody, dwStatusRank, nChatColor);
 }
 
 // Handles incoming BNet whisper message. Checks ignore list, finds sender in channel user list for status flags, formats sender/message and appends to chat with appropriate color.
 // 1.14d mac: 002d6438
-BOOL __fastcall COMCALLBACK_HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szUsername, char * szText) {
+BOOL __fastcall HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szUsername, char * szText) {
     char szOutput[256];
     char szClanTag[256];
     char szFormattedSender[256];
-    COMCALLBACK_FormatChatMessage(szUsername, szClanTag, szFormattedSender);
+    FormatChatMessage(szUsername, szClanTag, szFormattedSender);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
     if (pIgnoreList->CheckIgnored(szUsername)) {
       return 1;
@@ -1398,16 +1398,16 @@ BOOL __fastcall COMCALLBACK_HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwC
         strcpy(szOutput, szFormattedSender);
       }
 
-      COMCALLBACK_AppendChatWithColor(szOutput, nChatColor, szText, nStatusRank);
+      sAppendChatWithColor(szOutput, nChatColor, szText, nStatusRank);
     } else {
-      COMCALLBACK_AppendChatWithColor(szUsername, nChatColor, szText, nStatusRank);
+      sAppendChatWithColor(szUsername, nChatColor, szText, nStatusRank);
     }
 
     return 1;
 }
 
 // 1.14d mac: 002d65dc
-BOOL __fastcall COMCALLBACK_AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText) {
+BOOL __fastcall AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1416,13 +1416,13 @@ BOOL __fastcall COMCALLBACK_AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbA
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szText, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszText);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 3);
+    OOGUtilities::AppendChatText(wszText);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszText, 3);
     return 1;
 }
 
 // 1.14d mac: 002d65f9
-BOOL __fastcall COMCALLBACK_AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText) {
+BOOL __fastcall AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1431,13 +1431,13 @@ BOOL __fastcall COMCALLBACK_AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbAr
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szText, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszText);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 1);
+    OOGUtilities::AppendChatText(wszText);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszText, 1);
     return 1;
 }
 
 // 1.14d mac: 002d6616
-BOOL __fastcall COMCALLBACK_HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szInfoArg) {
+BOOL __fastcall HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szInfoArg) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1448,13 +1448,13 @@ BOOL __fastcall COMCALLBACK_HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbA
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szFormatted, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszText);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 1);
+    OOGUtilities::AppendChatText(wszText);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszText, 1);
     return 1;
 }
 
 // 1.14d mac: 002d6678
-BOOL __fastcall COMCALLBACK_HandleInfoRequest2(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szInfoArg) {
+BOOL __fastcall HandleInfoRequest2(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szInfoArg) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1465,12 +1465,12 @@ BOOL __fastcall COMCALLBACK_HandleInfoRequest2(uint32_t dwCbArg1, uint32_t dwCbA
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szFormatted, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszText);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 1);
+    OOGUtilities::AppendChatText(wszText);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszText, 1);
     return 1;
 }
 
-static void __fastcall COMCALLBACK_ValidateWhisperTarget(char * szUsername, char * szMessage) {
+static void __fastcall CheckWhisperTarget(char * szUsername, char * szMessage) {
     int i;
     uint16_t* pStr;
     uint16_t wszText[576];
@@ -1481,16 +1481,16 @@ static void __fastcall COMCALLBACK_ValidateWhisperTarget(char * szUsername, char
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszText, szFormatted, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszText);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszText, 5);
+    OOGUtilities::AppendChatText(wszText);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszText, 5);
 }
 
 // 1.14d mac: 002d6716
-BOOL __fastcall COMCALLBACK_ProcessWhisperCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szRawText, char * szWhisperText) {
+BOOL __fastcall ProcessWhisperCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szRawText, char * szWhisperText) {
     char szFormattedMsg[256];
     char szWhisperBody[256];
     char szWhisperTarget[256];
-    COMCALLBACK_FormatChatMessage(szRawText, szWhisperTarget, szWhisperBody);
+    FormatChatMessage(szRawText, szWhisperTarget, szWhisperBody);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
     ::IgnoreList* pAccountIgnoreList;
     if (pIgnoreList->CheckIgnored(szRawText)
@@ -1504,16 +1504,16 @@ BOOL __fastcall COMCALLBACK_ProcessWhisperCommand(uint32_t dwCbArg1, uint32_t dw
       } else {
         strcpy(szFormattedMsg, szWhisperBody);
       }
-      COMCALLBACK_ValidateWhisperTarget(szFormattedMsg, szWhisperText);
+      CheckWhisperTarget(szFormattedMsg, szWhisperText);
     } else {
-      COMCALLBACK_ValidateWhisperTarget(szRawText, szWhisperText);
+      CheckWhisperTarget(szRawText, szWhisperText);
     }
 
     return 1;
 }
 
 // 1.14d mac: 002d697d
-static void __stdcall COMCALLBACK_FormatWhisperReply(uint8_t * pbReplyText, uint8_t * pbSenderName, char * szReplyArg) {
+static void __stdcall sFormatWhisperReply(uint8_t * pbReplyText, uint8_t * pbSenderName, char * szReplyArg) {
     uint8_t* pbScanReply;
     int nCmp;
     uint16_t* pwszClear;
@@ -1558,8 +1558,8 @@ static void __stdcall COMCALLBACK_FormatWhisperReply(uint8_t * pbReplyText, uint
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszUnicode, szFormatted, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszUnicode);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszUnicode, 2);
+    OOGUtilities::AppendChatText(wszUnicode);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszUnicode, 2);
 }
 
 // The account part of a "character*account" chat name: the text after the '*', or the whole name
@@ -1577,11 +1577,11 @@ static inline char* COMCALLBACK_SkipCharacterName(char* szName) {
 }
 
 // 1.14d mac: 002d6837
-BOOL __fastcall COMCALLBACK_HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szAccountName) {
+BOOL __fastcall HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szAccountName) {
     char szWhisperBody[256];
     char szWhisperTarget[256];
     char szFormattedMsg[256];
-    COMCALLBACK_FormatChatMessage(szText, szWhisperTarget, szWhisperBody);
+    FormatChatMessage(szText, szWhisperTarget, szWhisperBody);
     ::IgnoreList* pIgnoreList = D2Common::Chat::Ignorelist::MISC_GetIgnorelist();
     ::IgnoreList* pAccountIgnoreList;
     if (pIgnoreList->CheckIgnored(szText)
@@ -1595,15 +1595,15 @@ BOOL __fastcall COMCALLBACK_HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbA
       } else {
         strcpy(szFormattedMsg, szWhisperBody);
       }
-      COMCALLBACK_FormatWhisperReply((uint8_t*)szFormattedMsg, (uint8_t*)COMCALLBACK_SkipCharacterName(szText), szAccountName);
+      sFormatWhisperReply((uint8_t*)szFormattedMsg, (uint8_t*)COMCALLBACK_SkipCharacterName(szText), szAccountName);
     } else {
-      COMCALLBACK_FormatWhisperReply(nullptr, (uint8_t*)COMCALLBACK_SkipCharacterName(szText), szAccountName);
+      sFormatWhisperReply(nullptr, (uint8_t*)COMCALLBACK_SkipCharacterName(szText), szAccountName);
     }
 
     return 1;
 }
 
-static void __fastcall COMCALLBACK_ValidateEmoteTarget(char * szPlayerName, char * szEmoteText) {
+static void __fastcall CheckEmoteTarget(char * szPlayerName, char * szEmoteText) {
     int i;
     uint16_t* pwszClear;
     uint16_t aWStack_678[576];
@@ -1614,16 +1614,16 @@ static void __fastcall COMCALLBACK_ValidateEmoteTarget(char * szPlayerName, char
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(aWStack_678, szFormatted, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(aWStack_678);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(aWStack_678, 2);
+    OOGUtilities::AppendChatText(aWStack_678);
+    ChatDlg::AppendTextToTextBoxForComCallback(aWStack_678, 2);
 }
 
 // 1.14d mac: 002d6a83
-BOOL __fastcall COMCALLBACK_ProcessEmoteCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szEmoteArg) {
+BOOL __fastcall ProcessEmoteCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szEmoteArg) {
     char szEmoteBody[256];
     char szEmoteTarget[256];
     char szFormattedMsg[256];
-    COMCALLBACK_FormatChatMessage(szText, szEmoteTarget, szEmoteBody);
+    FormatChatMessage(szText, szEmoteTarget, szEmoteBody);
     if (strlen(szEmoteBody) != 0) {
       if (strlen(szEmoteTarget) != 0) {
         sprintf(szFormattedMsg, "%s%s", szEmoteTarget, szEmoteBody);
@@ -1631,7 +1631,7 @@ BOOL __fastcall COMCALLBACK_ProcessEmoteCommand(uint32_t dwCbArg1, uint32_t dwCb
         strcpy(szFormattedMsg, szEmoteBody);
       }
 
-      COMCALLBACK_ValidateEmoteTarget(szFormattedMsg, szEmoteArg);
+      CheckEmoteTarget(szFormattedMsg, szEmoteArg);
       return 1;
     }
 
@@ -1642,14 +1642,14 @@ BOOL __fastcall COMCALLBACK_ProcessEmoteCommand(uint32_t dwCbArg1, uint32_t dwCb
       pszNameKey = szText;
     }
 
-    COMCALLBACK_ValidateEmoteTarget(pszNameKey, szEmoteArg);
+    CheckEmoteTarget(pszNameKey, szEmoteArg);
     return 1;
 }
 
-// Scrolls the chat-lobby user list by nScrollDelta rows: clamps gnChannelUserListScrollOffset to 0..gnChannelUserCount-11 (0 when fewer than 12 users), rebuilds the list through COMCALLBACK_UpdateChannelUserList when the offset changed, and shows the back/forward scroll buttons only when there is something to scroll to.
+// Scrolls the chat-lobby user list by nScrollDelta rows: clamps gnChannelUserListScrollOffset to 0..gnChannelUserCount-11 (0 when fewer than 12 users), rebuilds the list through UpdateChannelUserList when the offset changed, and shows the back/forward scroll buttons only when there is something to scroll to.
 // Provenance: asm 00448bd0..00448c6c; the four user-list scroll buttons call it with -10, 10, -1 and 1.
 // 1.14d mac: 002d4b01
-void __fastcall COMCALLBACK_ScrollChannelUserList(int32_t nScrollDelta) {
+void __fastcall ScrollChannelUserList(int32_t nScrollDelta) {
     int nOldOffset = gnChannelUserListScrollOffset;
     BOOL bShowUpArrows = FALSE;
     BOOL bShowDownArrows = FALSE;
@@ -1667,7 +1667,7 @@ void __fastcall COMCALLBACK_ScrollChannelUserList(int32_t nScrollDelta) {
     }
 
     if (gnChannelUserListScrollOffset != nOldOffset) {
-      COMCALLBACK_UpdateChannelUserList();
+      UpdateChannelUserList();
     }
 
     D2Win::Src::D2WinMain::SetControlVisible(gpLobbyForm0.pCtlLobbyUserListPrevPageButton, bShowUpArrows);
@@ -1677,9 +1677,9 @@ void __fastcall COMCALLBACK_ScrollChannelUserList(int32_t nScrollDelta) {
 }
 
 // 1.14d mac: 002d4ff8
-BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
+BOOL __stdcall HandleUserListClick(D2ControlMsg * pnClickMsg) {
     // Static local variables (originally global data)
-    static int gbLastChatSendTickPadding; D2_STATIC_GUARD_BSS(gbLastChatSendTickPadding, "D2Multi::ComCallback::COMCALLBACK_HandleUserListClick::gbLastChatSendTickPadding");
+    static int gbLastChatSendTickPadding; D2_STATIC_GUARD_BSS(gbLastChatSendTickPadding, "D2Multi::ComCallback::HandleUserListClick::gbLastChatSendTickPadding");
 
     // The bound test opens the search loop (as on the Mac): the clicked button falls out of it
     // into the handler, so every path of the handler shares the one final return 1.
@@ -1699,7 +1699,7 @@ BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
       int nIndex = 0;
       for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
         if (nIndex == nUserIndex) {
-          OOGUtilities::OOGUTIL_CloseProfileDialog();
+          OOGUtilities::CloseProfileDialog();
           char* szName = pUser->szUsername;
           char* szAccount = Storm::Source::SSTR::SStrChr(szName, '*');
           if (szAccount && szAccount[1]) {
@@ -1709,22 +1709,22 @@ BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
           }
 
           if (!strcmp(szAccount, OOGUtilities::D2IniData_multiplayer->szLastBnetAccount)) {
-            OOGUtilities::OOGUTIL_CreateEditProfileDialog(pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
+            OOGUtilities::CreateEditProfileDialog(pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
             return 1;
           }
 
-          OOGUtilities::OOGUTIL_CreateViewProfileDialog(szName, pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
+          OOGUtilities::CreateViewProfileDialog(szName, pUser->szFormattedName, pUser->nHardcoreFlag, pUser->nExpansionFlag);
           return 1;
         }
       }
     } else {
       DWORD dwTick = GetTickCount();
       if (nUserIndex == gnCurrentChannelContextId) {
-        COMCALLBACK_ClearChannelListView();
+        ClearChannelListView();
         return 1;
       }
       if (nUserIndex < gnChannelUserCount) {
-        COMCALLBACK_ClearChannelListView();
+        ClearChannelListView();
         int nIndex = 0;
         for (D2ChannelUserStrc* pUser = gpChannelUserListHead; pUser; ++nIndex, pUser = pUser->pNext) {
           if (nIndex == nUserIndex) {
@@ -1738,7 +1738,7 @@ BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
             gpCurrentChatRoomContext = pUser;
             gnCurrentChannelContextId = nUserIndex;
             gbLastChatSendTickPadding = dwTick;
-            COMCALLBACK_ClearChannelUserList();
+            ClearChannelUserList();
           }
         }
       }
@@ -1749,7 +1749,7 @@ BOOL __stdcall COMCALLBACK_HandleUserListClick(D2ControlMsg * pnClickMsg) {
 
 // Handles Battle.net game list errors by auto-squelching spamming users. When chat room context exists and throttle timer expires (1000ms cooldown), extracts username from context (strips clan tag *prefix), formats "/squelch *username" command, sends to network layer, clears channel view, and optionally adds user to ignore list if not self-squelching. Returns 1 on success, 0 if network send fails.
 // 1.14d mac: 002d54c0
-BOOL __stdcall COMCALLBACK_HandleGameListError1(D2ControlMsg * pControlMsg) {
+BOOL __stdcall HandleGameListError1(D2ControlMsg * pControlMsg) {
     ::IgnoreList* pIgnoreList;
     char szSquelchCommand[256];
     char szUsername[256];
@@ -1770,12 +1770,12 @@ BOOL __stdcall COMCALLBACK_HandleGameListError1(D2ControlMsg * pControlMsg) {
     }
 
     sprintf(szSquelchCommand, "/squelch *%s", pchScan);
-    COMCALLBACK_ClearChannelListView();
+    ClearChannelListView();
     BOOL nSendResult = pNetworkUnknown->pfnIsSocketConnected();
     if (!nSendResult) {
       uint16_t* wszTitle;
       wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
-      ChatDlg::UIMENU_DrawTitleOnCenterSmaller(wszTitle, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
       return 0;
     }
 
@@ -1796,7 +1796,7 @@ BOOL __stdcall COMCALLBACK_HandleGameListError1(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 002d5649
-BOOL __stdcall COMCALLBACK_HandleGameListError2(D2ControlMsg * pControlMsg) {
+BOOL __stdcall HandleGameListError2(D2ControlMsg * pControlMsg) {
     uint8_t szSquelchCommand[256];
     char szUsername[256];
     if (!gpCurrentChatRoomContext) {
@@ -1816,12 +1816,12 @@ BOOL __stdcall COMCALLBACK_HandleGameListError2(D2ControlMsg * pControlMsg) {
     }
 
     sprintf((char*)szSquelchCommand, "/unsquelch *%s", pchScan);
-    COMCALLBACK_ClearChannelListView();
+    ClearChannelListView();
     BOOL nSendResult = pNetworkUnknown->pfnIsSocketConnected();
     if (!nSendResult) {
       uint16_t* wszTitle;
       wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
-      ChatDlg::UIMENU_DrawTitleOnCenterSmaller(wszTitle, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
       return 0;
     }
 
@@ -1832,17 +1832,17 @@ BOOL __stdcall COMCALLBACK_HandleGameListError2(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// Creates or updates Battle.net channel user entry. If user doesn't exist in list, allocates D2ChannelUserStrc (180 bytes), copies username and character data, creates character composite sprite with class/items/level, randomizes animation frame, formats display name, appends to linked list, increments channel user count, formats channel title "Channel Name (N)" as Unicode, displays in chat window, sorts list, and updates UI. If user exists, updates via COMCALLBACK_AddUserToChannelList instead.
+// Creates or updates Battle.net channel user entry. If user doesn't exist in list, allocates D2ChannelUserStrc (180 bytes), copies username and character data, creates character composite sprite with class/items/level, randomizes animation frame, formats display name, appends to linked list, increments channel user count, formats channel title "Channel Name (N)" as Unicode, displays in chat window, sorts list, and updates UI. If user exists, updates via sAddUserToChannelList instead.
 // 1.14d mac: 002d7573
-D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUsername, uint32_t * pCharDataAndItems, uint32_t dwStatusFlags) {
+D2ChannelUserStrc * __stdcall CreateChannelUserEntry(char * szUsername, uint32_t * pCharDataAndItems, uint32_t dwStatusFlags) {
     // Static local variables (originally global data)
-    static uint32_t gbChannelUserSeedInitialized; D2_STATIC_GUARD_BSS(gbChannelUserSeedInitialized, "D2Multi::ComCallback::COMCALLBACK_CreateChannelUserEntry::gbChannelUserSeedInitialized");
+    static uint32_t gbChannelUserSeedInitialized; D2_STATIC_GUARD_BSS(gbChannelUserSeedInitialized, "D2Multi::ComCallback::CreateChannelUserEntry::gbChannelUserSeedInitialized");
 
     D2ChannelUserStrc* pUser = gpChannelUserListHead;
     if (gpChannelUserListHead) {
       while (pUser) {
         if (!COMCALLBACK_CompareAccountNames(pUser->szUsername, szUsername)) {
-          COMCALLBACK_AddUserToChannelList(pUser, szUsername, (uint8_t*)pCharDataAndItems, dwStatusFlags);
+          sAddUserToChannelList(pUser, szUsername, (uint8_t*)pCharDataAndItems, dwStatusFlags);
           return pUser;
         }
 
@@ -1854,7 +1854,7 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
     memset(pUser, 0, sizeof(*pUser));
     strcpy(pUser->szUsername, szUsername);
     pUser->nStatusFlags = dwStatusFlags;
-    uint8_t nCharClassId = COMCALLBACK_CreateChannelUser((uint8_t*)pCharDataAndItems, dwStatusFlags, pUser);
+    uint8_t nCharClassId = sCreateChannelUser((uint8_t*)pCharDataAndItems, dwStatusFlags, pUser);
     int nMode = 5;
     if (pUser->nFlags & 4 && !(pUser->nFlags & 8) && !(pUser->nStatusFlags & 2) && (Fog::D2CheckExpansionGame() || nCharClassId < 5)) {
       nMode = 1;
@@ -1890,7 +1890,7 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
 
     int nFrames = D2Win::Src::D2Comp::GetNumFrames(pUser->pComposite) << 8;
     D2Win::Src::D2Comp::SetCurrentFrame(pUser->pComposite, rand() % nFrames);
-    COMCALLBACK_FormatChannelUserData(pUser);
+    sFormatChannelUserData(pUser);
     if (gpChannelUserListHead) {
       D2ChannelUserStrc* pTail = gpChannelUserListHead;
       while (pTail->pNext) {
@@ -1902,7 +1902,7 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
       gpChannelUserListHead = pUser;
     }
 
-    COMCALLBACK_AddOrUpdateChannelUser(pUser->szUsername, (uint8_t*)pUser->szFormattedName);
+    AddOrUpdateChannelUser(pUser->szUsername, (uint8_t*)pUser->szFormattedName);
     char szChannelUserCount[256];
     gnChannelUserCount++;
     sprintf(szChannelUserCount, "%s (%d)", gszCurrentChannelName, gnChannelUserCount);
@@ -1912,26 +1912,26 @@ D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUserna
     }
 
     D2Lang::Unicode::UNISYS::win2Unicode(wszChannelTitleBuffer, szChannelUserCount, 0x240);
-    ChatDlg::FORMS_DisplayBattleNetNews(wszChannelTitleBuffer);
-    COMCALLBACK_ScrollChannelUserList(0);
-    COMCALLBACK_UpdateChannelUserList();
+    ChatDlg::FormsDisplayBattleNetNews(wszChannelTitleBuffer);
+    ScrollChannelUserList(0);
+    UpdateChannelUserList();
     return pUser;
 }
 
-// Creates the channel user entry for a joining user, as COMCALLBACK_AddChannelUser does. Unreferenced in 1.14d.
+// Creates the channel user entry for a joining user, as AddChannelUser does. Unreferenced in 1.14d.
 static D2ChannelUserStrc * COMCALLBACK_AddChannelUserEntry(char * szUsername, uint32_t * pCharData, uint32_t dwStatusFlags) {
-    return COMCALLBACK_CreateChannelUserEntry(szUsername, pCharData, dwStatusFlags);
+    return CreateChannelUserEntry(szUsername, pCharData, dwStatusFlags);
 }
 
 // 1.14d mac: 002d585d
-BOOL __fastcall COMCALLBACK_AddChannelUser(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pszUsername, uint32_t * pCharData) {
-    COMCALLBACK_CreateChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
+BOOL __fastcall AddChannelUser(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pszUsername, uint32_t * pCharData) {
+    CreateChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
     return 1;
 }
 
-static void COMCALLBACK_OnChannelUserJoined(uint32_t * pCharData, uint32_t dwStatusFlags, uint32_t * pszUsername) {
+static void sOnChannelUserJoined(uint32_t * pCharData, uint32_t dwStatusFlags, uint32_t * pszUsername) {
     char szNotifyMsg[500];
-    D2ChannelUserStrc* pCreatedUser = COMCALLBACK_CreateChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
+    D2ChannelUserStrc* pCreatedUser = CreateChannelUserEntry((char*)pszUsername, pCharData, dwStatusFlags);
     if (!gnNotifyEnabled) {
       return;
     }
@@ -1946,14 +1946,14 @@ static void COMCALLBACK_OnChannelUserJoined(uint32_t * pCharData, uint32_t dwSta
 }
 
 // 1.14d mac: 002d587e
-BOOL __fastcall COMCALLBACK_OnChannelUserJoinedCallback(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pCharData, uint32_t * pszUsername) {
-    COMCALLBACK_OnChannelUserJoined(pszUsername, dwStatusFlags, pCharData);
+BOOL __fastcall OnChannelUserJoinedCallback(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pCharData, uint32_t * pszUsername) {
+    sOnChannelUserJoined(pszUsername, dwStatusFlags, pCharData);
     return 1;
 }
 
 // Removes user from Battle.net channel list. Searches linked list for username match (strips clan tag *prefix for comparison), unlinks from list, displays "username has left the channel" message if gnNotifyEnabled flag set, clears channel view if was selected user, destroys character composite sprite, frees D2ChannelUserStrc memory, decrements global channel user count, formats updated channel title "Channel Name (N)" as Unicode, and refreshes UI. Returns after first match found.
 // 1.14d mac: 002d5a7a
-void __stdcall COMCALLBACK_RemoveChannelUser(char * szUsername) {
+void __stdcall RemoveChannelUser(char * szUsername) {
     uint16_t wszChannelTitleBuffer[576];
     char szChannelUserCount[256];
     D2ChannelUserStrc* pPreviousUser = nullptr;
@@ -1984,7 +1984,7 @@ void __stdcall COMCALLBACK_RemoveChannelUser(char * szUsername) {
         gpChannelUserListHead = pUser->pNext;
       }
       if (gpCurrentChatRoomContext == pUser) {
-        COMCALLBACK_ClearChannelListView();
+        ClearChannelListView();
       }
 
       D2Win::Src::D2Comp::DestroyCompositeUnit(pUser->pComposite, 1);
@@ -1999,19 +1999,19 @@ void __stdcall COMCALLBACK_RemoveChannelUser(char * szUsername) {
     }
 
     D2Lang::Unicode::UNISYS::win2Unicode(wszChannelTitleBuffer, szChannelUserCount, 0x240);
-    ChatDlg::FORMS_DisplayBattleNetNews(wszChannelTitleBuffer);
-    COMCALLBACK_ScrollChannelUserList(0);
-    COMCALLBACK_UpdateChannelUserList();
+    ChatDlg::FormsDisplayBattleNetNews(wszChannelTitleBuffer);
+    ScrollChannelUserList(0);
+    UpdateChannelUserList();
 }
 
 // 1.14d mac: 002d5914
-void __stdcall COMCALLBACK_ClearAllChannelUsers() {
+void __stdcall ClearAllChannelUsers() {
     int i;
     uint16_t* pwszClear;
     uint16_t wszUserCountText[576];
     char szChannelUserCount[256];
     D2ChannelUserStrc* pNextUser;
-    COMCALLBACK_ClearChannelListView();
+    ClearChannelListView();
     D2ChannelUserStrc* pMemoryToFree = gpChannelUserListHead;
     while (pMemoryToFree) {
       pNextUser = pMemoryToFree->pNext;
@@ -2039,20 +2039,20 @@ void __stdcall COMCALLBACK_ClearAllChannelUsers() {
     }
 
     D2Lang::Unicode::UNISYS::win2Unicode(wszUserCountText, szChannelUserCount, 0x240);
-    ChatDlg::FORMS_DisplayBattleNetNews(wszUserCountText);
+    ChatDlg::FormsDisplayBattleNetNews(wszUserCountText);
     gnChannelUserListScrollOffset = 0;
-    COMCALLBACK_ScrollChannelUserList(0);
+    ScrollChannelUserList(0);
 }
 
-BOOL __fastcall COMCALLBACK_HandleChannelUserLeave(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t * pUnused, uint32_t dwUnused) {
-    COMCALLBACK_RemoveChannelUser((char*)pUnused);
+BOOL __fastcall HandleChannelUserLeave(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t * pUnused, uint32_t dwUnused) {
+    RemoveChannelUser((char*)pUnused);
     return 1;
 }
 
 // Chat event handler at gaComCallbackDispatch[7]: prints "You have joined channel: %s" to the chat box, copies szChannelName into gszCurrentChannelName and the multiplayer ini data (last channel, and the first-channel slot if empty), shows every gaChatUserListButtonArray button, deactivates gpCtlLobbyAccountList and clears the channel user list. Returns 1.
 // Provenance: asm 004496b0 (string "You have joined channel: %s"); dispatch slot 0070ec3c.
 // 1.14d mac: 002d5c32
-BOOL __fastcall COMCALLBACK_HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwUnused, char * szChannelName) {
+BOOL __fastcall HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwUnused, char * szChannelName) {
     int i;
     uint16_t* pwszClear;
     uint16_t wszChannelMsg[576];
@@ -2063,8 +2063,8 @@ BOOL __fastcall COMCALLBACK_HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCb
     }
 
     D2Lang::Unicode::UNISYS::StringConvertCharToWchar(wszChannelMsg, szFormatted, 0x240);
-    OOGUtilities::OOGUTIL_AppendChatText(wszChannelMsg);
-    ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback(wszChannelMsg, 5);
+    OOGUtilities::AppendChatText(wszChannelMsg);
+    ChatDlg::AppendTextToTextBoxForComCallback(wszChannelMsg, 5);
     strcpy((char*)gszCurrentChannelName, szChannelName);
     strcpy(OOGUtilities::D2IniData_multiplayer->szChannel, gszCurrentChannelName);
     if (!OOGUtilities::D2IniData_multiplayer->szFirstChannel[0]) {
@@ -2078,25 +2078,25 @@ BOOL __fastcall COMCALLBACK_HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCb
     } while ((intptr_t)ppChatUserBtn < (intptr_t)((char*)&gaChatUserListButtonArray + sizeof(gaChatUserListButtonArray)));
 
     D2Win::Src::D2WinMain::SetControlActive(gpCtlLobbyAccountList, 0);
-    COMCALLBACK_ClearAllChannelUsers();
+    ClearAllChannelUsers();
     return 1;
 }
 
 // The value of a CD-key character, -1 for a character a key cannot hold.
-// 004497c0 is the out-of-line copy, with no callers; COMCALLBACK_RemoveUserFromList expands it.
+// 004497c0 is the out-of-line copy, with no callers; RemoveUserFromList expands it.
 D2_INLINE int __fastcall COMCALLBACK_LookupCDKeyChar(uint8_t chKey) {
     return (char)gaBnetCdKeyCharDecodeTable[chKey];
 }
 
 // The value of a hex digit, either case.
-// 004497d0 is the out-of-line copy, with no callers; COMCALLBACK_DetectCDKeyInMessage expands it.
+// 004497d0 is the out-of-line copy, with no callers; DetectCDKeyInMessage expands it.
 D2_INLINE int __fastcall COMCALLBACK_HexDigitValue(char cHexDigit) {
     char cLower = (char)tolower((int)cHexDigit);
     return cLower >= 'a' ? cLower - 0x57 : cLower - 0x30;
 }
 
 // Whether every character of a string is one a CD key can hold.
-// 00449860 is the out-of-line copy, with no callers; COMCALLBACK_DetectCDKeyInMessage expands it.
+// 00449860 is the out-of-line copy, with no callers; DetectCDKeyInMessage expands it.
 D2_INLINE BOOL __fastcall COMCALLBACK_IsCDKeyText(const uint8_t * pbText) {
     while (*pbText) {
       if (gaBnetCdKeyCharDecodeTable[*pbText++] > 0x17) {
@@ -2108,7 +2108,7 @@ D2_INLINE BOOL __fastcall COMCALLBACK_IsCDKeyText(const uint8_t * pbText) {
 }
 
 // The upper-case hex digit of the low nibble of nValue.
-// 00449840 is the out-of-line copy, with no callers; COMCALLBACK_RemoveUserFromList expands it.
+// 00449840 is the out-of-line copy, with no callers; RemoveUserFromList expands it.
 D2_INLINE uint32_t __fastcall COMCALLBACK_ToHexDigit(uint32_t nValue) {
     uint32_t nDigit = nValue & 0xf;
     if (nDigit >= 10) {
@@ -2120,7 +2120,7 @@ D2_INLINE uint32_t __fastcall COMCALLBACK_ToHexDigit(uint32_t nValue) {
 }
 
 // 1.14d mac: 002dca5f
-void __fastcall COMCALLBACK_RemoveUserFromList(char * nStrBase, uint32_t * pnCarryMask) {
+void __fastcall RemoveUserFromList(char * nStrBase, uint32_t * pnCarryMask) {
     uint32_t nBitMask = 1;
     *pnCarryMask = 0;
     uint8_t* pbHexPair = (uint8_t*)(nStrBase + 1);
@@ -2140,7 +2140,7 @@ void __fastcall COMCALLBACK_RemoveUserFromList(char * nStrBase, uint32_t * pnCar
 }
 
 // 1.14d mac: 002dc8cc
-BOOL __fastcall COMCALLBACK_DetectCDKeyInMessage(char * szChatText, uint32_t * pnKeyHi, uint32_t * pnKeyLo) {
+BOOL __fastcall DetectCDKeyInMessage(char * szChatText, uint32_t * pnKeyHi, uint32_t * pnKeyLo) {
     uint8_t byChar;
     int nVal;
     int nDelta;
@@ -2154,7 +2154,7 @@ BOOL __fastcall COMCALLBACK_DetectCDKeyInMessage(char * szChatText, uint32_t * p
       return 0;
     }
 
-    COMCALLBACK_RemoveUserFromList((char*)abKeyBuf, &nChecksum);
+    RemoveUserFromList((char*)abKeyBuf, &nChecksum);
     uint32_t nHash = 3;
     uint32_t nIdx = 0;
     do {

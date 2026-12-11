@@ -36,7 +36,7 @@ typedef BOOL (*fpRequiredUserAction)();
 #ifndef D2_DEFINED_D2BNetRealmEntryStrc
 #define D2_DEFINED_D2BNetRealmEntryStrc
 struct D2BNetRealmEntryStrc {
-    /* 0x00 */ char * szName; // realm name, AllocClientMemory copy (MAINMENU_QueryAndBuildRealmList 0x119f); qsort key of MAINMENU_CompareRealmNames
+    /* 0x00 */ char * szName; // realm name, AllocClientMemory copy (QueryAndBuildRealmList 0x119f); qsort key of CompareRealmNames
     /* 0x04 */ char * szDescription; // realm description (0x11a4)
 };
 #endif // D2_DEFINED_D2BNetRealmEntryStrc
@@ -97,7 +97,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CharSelStrc {
     /* 0x33C */ uint8_t pad_0x33c[4];
     /* 0x340 */ uint32_t ftLastWriteTimeLow; // FILETIME.dwLowDateTime of .d2s (sort key)
     /* 0x344 */ uint32_t ftLastWriteTimeHigh; // FILETIME.dwHighDateTime of .d2s (sort key)
-    /* 0x348 */ uint32_t dwRealmParam; // Realm-specific parameter from CHARSEL_ParseRealmCharList
+    /* 0x348 */ uint32_t dwRealmParam; // Realm-specific parameter from ParseRealmCharList
     /* 0x34C */ struct D2CharSelStrc * pNext; // Next entry in char select linked list (sorted by recency)
 }; D2_PACKED_END
 #endif // D2_DEFINED_D2CharSelStrc
@@ -154,15 +154,15 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2WinAnimImageNotifyStrc {
 
 // Functions
 namespace D2Launch {
-// App mode launcher init: stash module handle and return pointer to fAPPMODE_launcher_ReturnAppMode_Caller.
+// App mode launcher init: stash module handle and return pointer to AppModeLauncherReturnAppModeCaller.
 fnAppModeRun * (__fastcall AppModeLauncherInit)(HMODULE hModule);
 // Launcher app mode shutdown (no-op).
 void __stdcall AppModeLauncherShutdown();
 } // namespace D2Launch
 namespace D2Launch::MainMenus {
-BOOL fpRequiredUserAction();
-BOOL fpInsertPlayCd();
-BOOL fpInsertExpansionCd();
+BOOL RequiredUserAction();
+BOOL InsertPlayCd();
+BOOL InsertExpansionCd();
 } // namespace D2Launch::MainMenus
 
 // Globals

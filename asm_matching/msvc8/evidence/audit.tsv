@@ -908,8 +908,8 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0041f740	0041f84c	Storm::Source::SComp::HuffmanDecompressBlock	Source/Storm/Source/SComp	sourcemap	104	104	0	1.000	MATCH		268	0
 0041f850	0041f915	Storm::Source::SComp::CompressEncodeBuffer	Source/Storm/Source/SComp	sourcemap	71	71	0	1.000	MATCH		197	0
 0041f920	0041f92c	Storm::Source::SComp::HuffmanConstructor	Source/Storm/Source/SComp	sourcemap	6	6	0	1.000	MATCH		12	0
-0041f930	0041f935	D2Launch::MainMenus::FORMS_DestroyEncoderContext_Thunk_Unref_0041f930	Source/D2Launch/Src/MainMenus	sourcemap	1	1	0	1.000	MATCH		5	0
-0041f940	0041f945	D2Launch::MainMenus::FORMS_DestroyEncoderContext_Thunk_Unref_0041f940	Source/D2Launch/Src/MainMenus	sourcemap	1	1	0	1.000	MATCH		5	0
+0041f930	0041f935	D2Launch::MainMenus::FormsFreeEncoderContextThunk	Source/D2Launch/Src/MainMenus	sourcemap	1	1	0	1.000	MATCH		5	0
+0041f940	0041f945	D2Launch::MainMenus::FormsFreeEncoderContextThunk2	Source/D2Launch/Src/MainMenus	sourcemap	1	1	0	1.000	MATCH		5	0
 0041f950	0041f975	Storm::Source::SComp::HuffmanConstructorWithTable	Source/Storm/Source/SComp	sourcemap	12	12	0	1.000	MATCH		37	0
 0041f980	0041f9d9	Storm::Source::SComp::HuffmanCompress	Source/Storm/Source/SComp	sourcemap	31	31	0	1.000	MATCH		89	0
 0041f9e0	0041fa32	Storm::Source::SComp::HuffmanDecompress	Source/Storm/Source/SComp	sourcemap	29	29	0	1.000	MATCH		82	0
@@ -1305,604 +1305,604 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 0042e120	0042e58d	Storm::_3rdparty::zlib::inftrees::inflate_table	Source/Storm/3rdparty/zlib/inftrees	sourcemap	363	363	0	1.000	MATCH	5 refs unverified	1114	0
 0042e590	0042e59c	D2Launch::AppModeLauncherInit	Source/D2Launch/D2LaunchRoot	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	12	0
 0042e5a0	0042e5a1	D2Launch::AppModeLauncherShutdown	Source/D2Launch/D2LaunchRoot	sourcemap	1	1	0	1.000	MATCH		1	0
-0042e5b0	0042e5b9	D2Launch::thunk__strstr	Source/D2Launch/D2LaunchRoot	sourcemap	4	4	0	1.000	MATCH		9	0
-0042e5c0	0042e5c8	D2Launch::MainMenus::Unreferenced_0042e5c0	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		8	0
-0042e5d0	0042e5f5	D2Launch::MainMenus::CRYPTO_ByteSwap16Array	Source/D2Launch/Src/MainMenus	sourcemap	13	13	0	1.000	MATCH		30	0
-0042e600	0042e610	D2Launch::MainMenus::CRYPTO_ByteSwap32Array	Source/D2Launch/Src/MainMenus	sourcemap	7	7	0	1.000	MATCH		16	0
-0042e610	0042e614	D2Launch::MainMenus::Unreferenced_0042e610	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		4	0
-0042e620	0042e62a	D2Launch::MainMenus::Unreferenced_0042e620	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		10	0
-0042e630	0042e650	D2Launch::MainMenus::Unreferenced_0042e630	Source/D2Launch/Src/MainMenus	sourcemap	12	12	0	1.000	MATCH		32	0
-0042e650	0042e67e	D2Launch::MainMenus::CRYPTO_ByteSwap64Array	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	46	0
+0042e5b0	0042e5b9	D2Launch::StrstrThunk	Source/D2Launch/D2LaunchRoot	sourcemap	4	4	0	1.000	MATCH		9	0
+0042e5c0	0042e5c8	D2Launch::MainMenus::ByteSwap16	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		8	0
+0042e5d0	0042e5f5	D2Launch::MainMenus::CryptoByteSwap16Array	Source/D2Launch/Src/MainMenus	sourcemap	13	13	0	1.000	MATCH		30	0
+0042e600	0042e610	D2Launch::MainMenus::CryptoByteSwap32Array	Source/D2Launch/Src/MainMenus	sourcemap	7	7	0	1.000	MATCH		16	0
+0042e610	0042e614	D2Launch::MainMenus::GetWideChar	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		4	0
+0042e620	0042e62a	D2Launch::MainMenus::IsNewline	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		10	0
+0042e630	0042e650	D2Launch::MainMenus::IsAsciiAlpha	Source/D2Launch/Src/MainMenus	sourcemap	12	12	0	1.000	MATCH		32	0
+0042e650	0042e67e	D2Launch::MainMenus::CryptoByteSwap64Array	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	46	0
 0042e680	0042e68d	D2Client::BNGatewayAccess::NumGateways	Source/D2Client/BNGatewayAccess	sourcemap	6	6	0	1.000	MATCH		13	0
 0042e690	0042e69d	D2Client::BNGatewayAccess::CurGateway	Source/D2Client/BNGatewayAccess	sourcemap	6	6	0	1.000	MATCH		13	0
-0042e6a0	0042e6a7	D2Launch::MainMenus::MAINMENU_SetGlobalValue1	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-0042e6b0	0042e6bb	D2Launch::MainMenus::MAINMENU_SetGlobalFlag	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-0042e6c0	0042e6c6	D2Launch::MainMenus::MAINMENU_GetMainMenuUIActive	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0042e6d0	0042ef4f	D2Launch::MainMenus::IMAGE_LoadPredefinedImages	Source/D2Launch/Src/MainMenus	sourcemap	554	554	0	1.000	MATCH	50 refs unverified	2175	0
-0042ef50	0042f2db	D2Launch::MainMenus::IMAGE_FreePredefinedImages	Source/D2Launch/Src/MainMenus	sourcemap	188	188	0	1.000	MATCH	78 refs unverified	907	0
-0042f2e0	0042f362	D2Launch::MainMenus::D2GFX_SetPaletteForDraw	Source/D2Launch/Src/MainMenus	sourcemap	42	42	0	1.000	MATCH	2 refs unverified	130	0
-0042f370	0042f393	D2Launch::MainMenus::Unreferenced_0042f370	Source/D2Launch/Src/MainMenus	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	35	0
-0042f3a0	0042f3f0	D2Launch::MainMenus::FORMS_CreateAnyFormFromList	Source/D2Launch/Src/MainMenus	sourcemap	20	20	0	0.950	MATCH	6 refs unverified	80	0
-0042f3f0	0042f42a	D2Launch::MainMenus::FORMS_DestroyList	Source/D2Launch/Src/MainMenus	sourcemap	19	19	0	1.000	MATCH	5 refs unverified	58	0
-0042f430	0042f480	D2Launch::MainMenus::FORMS_CreateAnyFormFromListExEx	Source/D2Launch/Src/MainMenus	sourcemap	20	20	0	0.950	MATCH	6 refs unverified	80	0
-0042f480	0042f522	D2Launch::MainMenus::FORMS_DestroyLists	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH	12 refs unverified	162	0
+0042e6a0	0042e6a7	D2Launch::MainMenus::SetGlobalValue1	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+0042e6b0	0042e6bb	D2Launch::MainMenus::SetGlobalFlag	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+0042e6c0	0042e6c6	D2Launch::MainMenus::GetMainMenuUIActive	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0042e6d0	0042ef4f	D2Launch::MainMenus::ImageLoadPredefinedImages	Source/D2Launch/Src/MainMenus	sourcemap	554	554	0	1.000	MATCH	50 refs unverified	2175	0
+0042ef50	0042f2db	D2Launch::MainMenus::ImageFreePredefinedImages	Source/D2Launch/Src/MainMenus	sourcemap	188	188	0	1.000	MATCH	78 refs unverified	907	0
+0042f2e0	0042f362	D2Launch::MainMenus::SetPaletteForDraw	Source/D2Launch/Src/MainMenus	sourcemap	42	42	0	1.000	MATCH	2 refs unverified	130	0
+0042f370	0042f393	D2Launch::MainMenus::ResetFecharPalette	Source/D2Launch/Src/MainMenus	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	35	0
+0042f3a0	0042f3f0	D2Launch::MainMenus::FormsCreateAnyFormFromList	Source/D2Launch/Src/MainMenus	sourcemap	20	20	0	0.950	MATCH	6 refs unverified	80	0
+0042f3f0	0042f42a	D2Launch::MainMenus::FormsFreeList	Source/D2Launch/Src/MainMenus	sourcemap	19	19	0	1.000	MATCH	5 refs unverified	58	0
+0042f430	0042f480	D2Launch::MainMenus::FormsCreateAnyFormFromListExEx	Source/D2Launch/Src/MainMenus	sourcemap	20	20	0	0.950	MATCH	6 refs unverified	80	0
+0042f480	0042f522	D2Launch::MainMenus::FormsFreeLists	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH	12 refs unverified	162	0
 0042f530	0042f536	D2Lang::Unicode::UNISYS::StringZeroOneWCHAR	Source/D2Client/UI/ui	sourcemap	2	2	0	1.000	MATCH		6	0
-0042f540	0042f6bc	D2Launch::MainMenus::MAINMENU_CreateMessageBox	Source/D2Launch/Src/MainMenus	sourcemap	118	118	0	0.992	MATCH	11 refs unverified	380	0
-0042f6c0	0042f6cb	D2Launch::MainMenus::MAINMENU_SetConnectFlag	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-0042f6d0	0042f6d6	D2Launch::MainMenus::MAINMENU_GetGlobalValue2	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0042f6e0	0042f78f	D2Launch::MainMenus::UIMENU_PleaseWaitWithCancelButton	Source/D2Launch/Src/MainMenus	sourcemap	49	49	0	1.000	MATCH	4 refs unverified	175	0
-0042f790	0042f7f7	D2Launch::MainMenus::MAINMENU_OnPressShowBnetConnectFailedPopup	Source/D2Launch/Src/MainMenus	sourcemap	29	29	0	1.000	MATCH	1 refs unverified	103	0
-0042f800	0042f87a	D2Launch::MainMenus::UIMENU_PleaseWaitWithWorkingCancelButton	Source/D2Launch/Src/MainMenus	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	122	0
-0042f880	0042f885	D2Launch::MainMenus::FORMS_DestroyListJmp	Source/D2Launch/Src/MainMenus	sourcemap	1	1	0	1.000	MATCH		5	0
-0042f890	0042f98d	D2Launch::MainMenus::UIMENU_DownloadingPatch	Source/D2Launch/Src/MainMenus	sourcemap	78	78	0	1.000	MATCH	6 refs unverified	253	0
-0042f990	0042fa11	D2Launch::MainMenus::MAINMENU_UpdateProgressBar	Source/D2Launch/Src/MainMenus	sourcemap	44	44	0	1.000	MATCH	5 refs unverified	129	0
-0042fa20	0042fa2b	D2Launch::MainMenus::LAUNCHER_ClearPatchDownloadFlag	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-0042fa30	0042fa36	D2Launch::MainMenus::LAUNCHER_GetPatchDownloadFlag	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0042fa40	0042faa7	D2Launch::MainMenus::MAINMENU_ReadBattleNetRegistry	Source/D2Launch/Src/MainMenus	sourcemap	35	35	0	1.000	MATCH		103	0
-0042fab0	0042fb12	D2Launch::MainMenus::MAINMENU_CheckBattleNetIPFlag	Source/D2Launch/Src/MainMenus	sourcemap	39	39	0	1.000	MATCH	1 refs unverified	98	0
-0042fb20	0042fcd1	D2Launch::MainMenus::UIMENU_MainScreenBeforeMenu	Source/D2Launch/Src/MainMenus	sourcemap	117	117	0	1.000	MATCH		433	0
-0042fce0	0042fd0c	D2Launch::MainMenus::MAINMENU_CheckFileExists	Source/D2Launch/Src/MainMenus	sourcemap	21	21	0	1.000	MATCH		44	0
-0042fd10	0042fdc4	D2Launch::MainMenus::MAINMENU_GetLocalizedFilePath	Source/D2Launch/Src/MainMenus	sourcemap	73	73	0	1.000	MATCH		180	0
-0042fdd0	0042fddf	D2Launch::MainMenus::MAINMENU_CloseAndLaunchCharSelect	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		15	0
-0042fde0	0042fe5b	D2Launch::MainMenus::MAINMENU_ValidateCharNameChar	Source/D2Launch/Src/MainMenus	sourcemap	21	21	0	1.000	MATCH		56	0
-0042fe60	0042fe68	D2Launch::MainMenus::MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		8	0
-0042fe70	0042feeb	D2Launch::MainMenus::MAINMENU_ValidateGameNameChar	Source/D2Launch/Src/MainMenus	sourcemap	21	21	0	1.000	MATCH		56	0
-0042fef0	0042fef9	D2Launch::MainMenus::MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		9	0
-0042ff00	0042ff08	D2Launch::MainMenus::MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		8	0
-0042ff10	0042ff17	D2Launch::MainMenus::MAINMENU_SetGlobalValue3	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
-0042ff20	0042ffc8	D2Launch::MainMenus::MAINMENU_UpdateIPAddressDisplay	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH	9 refs unverified	168	0
-0042ffd0	0042ffdd	D2Launch::MainMenus::MAINMENU_OnPressUpdateIpAddressDisplay	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-0042ffe0	0043011d	D2Launch::MainMenus::UIMENU_TCPIPOptions	Source/D2Launch/Src/MainMenus	sourcemap	69	69	0	1.000	MATCH	14 refs unverified	317	0
-00430120	00430155	D2Launch::MainMenus::MAINMENU_DisableControlIfDataNonZero	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	53	0
-00430160	00430195	D2Launch::MainMenus::MAINMENU_DisableControlIfDataNonZero2	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	53	0
-004301a0	0043038d	D2Launch::MainMenus::UIMENU_CreateBattleNetAccount	Source/D2Launch/Src/MainMenus	sourcemap	117	117	0	1.000	MATCH	19 refs unverified	493	0
-00430390	004303d2	D2Launch::MainMenus::UIMENU_BackgroundAndExpansionText	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH		66	0
-004303e0	004303ff	D2Launch::MainMenus::MAINMENU_FilterNewlineKey	Source/D2Launch/Src/MainMenus	sourcemap	13	13	0	1.000	MATCH		31	0
-00430400	00430425	D2Launch::MainMenus::MAINMENU_PollRevisionCheckPump	Source/D2Launch/Src/MainMenus	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	37	0
-00430430	0043043d	D2Launch::MainMenus::MAINMENU_OnPressCreateBattleNetAccount	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00430440	004304af	D2Launch::MainMenus::MAINMENU_ScrollListExUp	Source/D2Launch/Src/MainMenus	sourcemap	35	35	0	0.971	MATCH	4 refs unverified	111	0
-004304b0	0043051b	D2Launch::MainMenus::MAINMENU_ScrollListExDown	Source/D2Launch/Src/MainMenus	sourcemap	33	33	0	0.970	MATCH	4 refs unverified	107	0
-00430520	00430590	D2Launch::MainMenus::UIMENU_AreYouSureToCreateHardcoreCharacter	Source/D2Launch/Src/MainMenus	sourcemap	36	36	0	1.000	MATCH		112	0
-00430590	004305fc	D2Launch::MainMenus::MAINMENU_ValidateCharacterName	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH		108	0
+0042f540	0042f6bc	D2Launch::MainMenus::CreateMessageBox	Source/D2Launch/Src/MainMenus	sourcemap	118	118	0	0.992	MATCH	11 refs unverified	380	0
+0042f6c0	0042f6cb	D2Launch::MainMenus::SetConnectFlag	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+0042f6d0	0042f6d6	D2Launch::MainMenus::GetGlobalValue2	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0042f6e0	0042f78f	D2Launch::MainMenus::UIMenuPleaseWaitWithCancelButton	Source/D2Launch/Src/MainMenus	sourcemap	49	49	0	1.000	MATCH	4 refs unverified	175	0
+0042f790	0042f7f7	D2Launch::MainMenus::OnPressShowBnetConnectFailedPopup	Source/D2Launch/Src/MainMenus	sourcemap	29	29	0	1.000	MATCH	1 refs unverified	103	0
+0042f800	0042f87a	D2Launch::MainMenus::UIMenuPleaseWaitWithWorkingCancelButton	Source/D2Launch/Src/MainMenus	sourcemap	32	32	0	1.000	MATCH	2 refs unverified	122	0
+0042f880	0042f885	D2Launch::MainMenus::FormsFreeListJmp	Source/D2Launch/Src/MainMenus	sourcemap	1	1	0	1.000	MATCH		5	0
+0042f890	0042f98d	D2Launch::MainMenus::UIMenuDownloadingPatch	Source/D2Launch/Src/MainMenus	sourcemap	78	78	0	1.000	MATCH	6 refs unverified	253	0
+0042f990	0042fa11	D2Launch::MainMenus::UpdateProgressBar	Source/D2Launch/Src/MainMenus	sourcemap	44	44	0	1.000	MATCH	5 refs unverified	129	0
+0042fa20	0042fa2b	D2Launch::MainMenus::ClearPatchDownloadFlag	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+0042fa30	0042fa36	D2Launch::MainMenus::GetPatchDownloadFlag	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0042fa40	0042faa7	D2Launch::MainMenus::ReadBattleNetRegistry	Source/D2Launch/Src/MainMenus	sourcemap	35	35	0	1.000	MATCH		103	0
+0042fab0	0042fb12	D2Launch::MainMenus::CheckBattleNetIPFlag	Source/D2Launch/Src/MainMenus	sourcemap	39	39	0	1.000	MATCH	1 refs unverified	98	0
+0042fb20	0042fcd1	D2Launch::MainMenus::UIMenuMainScreenBeforeMenu	Source/D2Launch/Src/MainMenus	sourcemap	117	117	0	1.000	MATCH		433	0
+0042fce0	0042fd0c	D2Launch::MainMenus::CheckFileExists	Source/D2Launch/Src/MainMenus	sourcemap	21	21	0	1.000	MATCH		44	0
+0042fd10	0042fdc4	D2Launch::MainMenus::sGetLocalizedFilePath	Source/D2Launch/Src/MainMenus	sourcemap	73	73	0	1.000	MATCH		180	0
+0042fdd0	0042fddf	D2Launch::MainMenus::CloseAndLaunchCharSelect	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		15	0
+0042fde0	0042fe5b	D2Launch::MainMenus::CheckCharNameChar	Source/D2Launch/Src/MainMenus	sourcemap	21	21	0	1.000	MATCH		56	0
+0042fe60	0042fe68	D2Launch::MainMenus::EditBoxFilterReturnTrueForMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		8	0
+0042fe70	0042feeb	D2Launch::MainMenus::CheckGameNameChar	Source/D2Launch/Src/MainMenus	sourcemap	21	21	0	1.000	MATCH		56	0
+0042fef0	0042fef9	D2Launch::MainMenus::EditBoxFilterCheckCharNameForBnetDisconnect	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		9	0
+0042ff00	0042ff08	D2Launch::MainMenus::EditBoxFilterReturnTrueForBnetAccountForms	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		8	0
+0042ff10	0042ff17	D2Launch::MainMenus::SetGlobalValue3	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
+0042ff20	0042ffc8	D2Launch::MainMenus::UpdateIPAddressDisplay	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH	9 refs unverified	168	0
+0042ffd0	0042ffdd	D2Launch::MainMenus::OnPressUpdateIpAddressDisplay	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+0042ffe0	0043011d	D2Launch::MainMenus::UIMenuTCPIPOptions	Source/D2Launch/Src/MainMenus	sourcemap	69	69	0	1.000	MATCH	14 refs unverified	317	0
+00430120	00430155	D2Launch::MainMenus::DisableControlIfDataNonZero	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	53	0
+00430160	00430195	D2Launch::MainMenus::DisableControlIfDataNonZero2	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH	1 refs unverified	53	0
+004301a0	0043038d	D2Launch::MainMenus::UIMenuCreateBattleNetAccount	Source/D2Launch/Src/MainMenus	sourcemap	117	117	0	1.000	MATCH	19 refs unverified	493	0
+00430390	004303d2	D2Launch::MainMenus::UIMenuBackgroundAndExpansionText	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH		66	0
+004303e0	004303ff	D2Launch::MainMenus::FilterNewlineKey	Source/D2Launch/Src/MainMenus	sourcemap	13	13	0	1.000	MATCH		31	0
+00430400	00430425	D2Launch::MainMenus::PollRevisionCheckPump	Source/D2Launch/Src/MainMenus	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	37	0
+00430430	0043043d	D2Launch::MainMenus::OnPressCreateBattleNetAccount	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00430440	004304af	D2Launch::MainMenus::ScrollListExUp	Source/D2Launch/Src/MainMenus	sourcemap	35	35	0	0.971	MATCH	4 refs unverified	111	0
+004304b0	0043051b	D2Launch::MainMenus::ScrollListExDown	Source/D2Launch/Src/MainMenus	sourcemap	33	33	0	0.970	MATCH	4 refs unverified	107	0
+00430520	00430590	D2Launch::MainMenus::UIMenuAreYouSureToCreateHardcoreCharacter	Source/D2Launch/Src/MainMenus	sourcemap	36	36	0	1.000	MATCH		112	0
+00430590	004305fc	D2Launch::MainMenus::CheckCharacterName	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH		108	0
 00430600	00430620	D2Launch::MainMenus::MAINMENU_CountNameSeparators	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	1.000	MATCH		32	0
-00430620	004306b6	D2Launch::MainMenus::MAINMENU_ValidateCharacterNameCallback	Source/D2Launch/Src/MainMenus	sourcemap	58	58	0	1.000	MATCH	2 refs unverified	150	0
-004306c0	00430722	D2Launch::MainMenus::MAINMENU_ValidatePasswordChangeForm	Source/D2Launch/Src/MainMenus	sourcemap	36	36	0	1.000	MATCH	3 refs unverified	98	0
-00430730	00430745	D2Launch::UIMENU_ToggleHardcoreMode	Source/D2Launch/D2LaunchRoot	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	21	0
-00430750	00430765	D2Launch::MainMenus::MAINMENU_OnPressToggleLadderFlag	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	21	0
-00430770	00430791	D2Launch::MainMenus::MAINMENU_OnPressToggleExpansionFlag	Source/D2Launch/Src/MainMenus	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	33	0
-004307a0	00430837	D2Launch::MainMenus::MAINMENU_SetClassDescriptionTooltip	Source/D2Launch/Src/MainMenus	sourcemap	43	43	0	1.000	MATCH	9 refs unverified	151	0
-00430840	00430866	D2Launch::MainMenus::MAINMENU_SetSorceressDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		38	0
-00430870	00430893	D2Launch::MainMenus::MAINMENU_SetAmazonDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		35	0
-004308a0	004308d3	D2Launch::MainMenus::MAINMENU_SetAssassinDescription	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH		51	0
-004308e0	00430913	D2Launch::MainMenus::MAINMENU_SetDruidDescription	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH		51	0
-00430920	00430946	D2Launch::MainMenus::MAINMENU_SetNecromancerDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		38	0
-00430950	00430976	D2Launch::MainMenus::MAINMENU_SetBarbarianDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		38	0
-00430980	004309a6	D2Launch::MainMenus::MAINMENU_SetPaladinDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		38	0
-004309b0	004309bb	D2Launch::MainMenus::LAUNCHER_SetExitAppModeResult	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-004309c0	00430a1a	D2Launch::MainMenus::MAINMENU_AddRealmToList	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	0.967	MATCH	3 refs unverified	90	0
-00430a20	00430af2	D2Launch::MainMenus::MAINMENU_FreeRealmList	Source/D2Launch/Src/MainMenus	sourcemap	55	55	0	0.982	MATCH	8 refs unverified	210	0
-00430b00	00430b38	D2Launch::MainMenus::MAINMENU_CompareRealmNames	Source/D2Launch/Src/MainMenus	sourcemap	27	27	0	1.000	MATCH		56	0
-00430b40	00430b46	D2Launch::MainMenus::MAINMENU_GetRealmCount	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00430b50	00430b7e	D2Launch::MainMenus::MAINMENU_GetRealmName	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	0.929	MATCH	2 refs unverified	46	0
-00430b80	00430baf	D2Launch::MainMenus::MAINMENU_GetRealmDescription	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	0.929	MATCH	2 refs unverified	47	0
-00430bb0	00430bb8	D2Launch::MainMenus::MAINMENU_ReturnTrue	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		8	0
-00430bc0	00430c23	D2Launch::MainMenus::SAVEFILE_FindAllSaveFiles	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	1.000	MATCH		99	0
-00430c30	00430c47	D2Launch::MainMenus::MAINMENU_OnPressGotoCharacterSelect	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH		23	0
+00430620	004306b6	D2Launch::MainMenus::CheckCharacterNameCallback	Source/D2Launch/Src/MainMenus	sourcemap	58	58	0	1.000	MATCH	2 refs unverified	150	0
+004306c0	00430722	D2Launch::MainMenus::ValidatePasswordChangeForm	Source/D2Launch/Src/MainMenus	sourcemap	36	36	0	1.000	MATCH	3 refs unverified	98	0
+00430730	00430745	D2Launch::UIMenuToggleHardcoreMode	Source/D2Launch/D2LaunchRoot	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	21	0
+00430750	00430765	D2Launch::MainMenus::OnPressToggleLadderFlag	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	21	0
+00430770	00430791	D2Launch::MainMenus::OnPressToggleExpansionFlag	Source/D2Launch/Src/MainMenus	sourcemap	8	8	0	1.000	MATCH	1 refs unverified	33	0
+004307a0	00430837	D2Launch::MainMenus::SetClassDescriptionTooltip	Source/D2Launch/Src/MainMenus	sourcemap	43	43	0	1.000	MATCH	9 refs unverified	151	0
+00430840	00430866	D2Launch::MainMenus::SetSorceressDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		38	0
+00430870	00430893	D2Launch::MainMenus::SetAmazonDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		35	0
+004308a0	004308d3	D2Launch::MainMenus::SetAssassinDescription	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH		51	0
+004308e0	00430913	D2Launch::MainMenus::SetDruidDescription	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	1.000	MATCH		51	0
+00430920	00430946	D2Launch::MainMenus::SetNecromancerDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		38	0
+00430950	00430976	D2Launch::MainMenus::SetBarbarianDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		38	0
+00430980	004309a6	D2Launch::MainMenus::SetPaladinDescription	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH		38	0
+004309b0	004309bb	D2Launch::MainMenus::SetExitAppModeResult	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+004309c0	00430a1a	D2Launch::MainMenus::AddRealmToList	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	0.967	MATCH	3 refs unverified	90	0
+00430a20	00430af2	D2Launch::MainMenus::FreeRealmList	Source/D2Launch/Src/MainMenus	sourcemap	55	55	0	0.982	MATCH	8 refs unverified	210	0
+00430b00	00430b38	D2Launch::MainMenus::CompareRealmNames	Source/D2Launch/Src/MainMenus	sourcemap	27	27	0	1.000	MATCH		56	0
+00430b40	00430b46	D2Launch::MainMenus::GetRealmCount	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00430b50	00430b7e	D2Launch::MainMenus::GetRealmName	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	0.929	MATCH	2 refs unverified	46	0
+00430b80	00430baf	D2Launch::MainMenus::GetRealmDescription	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	0.929	MATCH	2 refs unverified	47	0
+00430bb0	00430bb8	D2Launch::MainMenus::MenuFrameCallback	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		8	0
+00430bc0	00430c23	D2Launch::MainMenus::SaveFileFindAllSaveFiles	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	1.000	MATCH		99	0
+00430c30	00430c47	D2Launch::MainMenus::OnPressGotoCharacterSelect	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH		23	0
 00430c50	00430c7b	D2Launch::MainMenus::Test	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH		43	0
-00430c80	00430cc7	D2Launch::MainMenus::MAINMENU_AppendCreditsEnd	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	0.938	MATCH	5 refs unverified	63	0
-00430cd0	00430ee8	D2Launch::MainMenus::MAINMENU_LoadCreditsFile	Source/D2Launch/Src/MainMenus	sourcemap	178	178	0	0.989	MATCH	4 refs unverified	533	0
-00430ef0	00431012	D2Launch::MainMenus::MAINMENU_SyncCreditsColumns	Source/D2Launch/Src/MainMenus	sourcemap	68	68	0	0.882	MATCH	23 refs unverified	259	0
-00431020	00431040	D2Launch::MainMenus::Unreferenced_00431020	Source/D2Launch/Src/MainMenus	sourcemap	6	6	0	0.667	MATCH	4 refs unverified	32	0
-00431040	00431050	D2Launch::MainMenus::Unreferenced_00431040	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	0.667	MATCH	2 refs unverified	16	0
-00431050	004312b5	D2Launch::MainMenus::MAINMENU_DisplayCredits	Source/D2Launch/Src/MainMenus	sourcemap	156	156	0	0.955	MATCH	17 refs unverified	604	0
-004312c0	0043139c	D2Launch::MainMenus::MAINMENU_InitCreditsScreen	Source/D2Launch/Src/MainMenus	sourcemap	47	47	0	1.000	MATCH	9 refs unverified	220	0
+00430c80	00430cc7	D2Launch::MainMenus::AppendCreditsEnd	Source/D2Launch/Src/MainMenus	sourcemap	16	16	0	0.938	MATCH	5 refs unverified	63	0
+00430cd0	00430ee8	D2Launch::MainMenus::LoadCreditsFile	Source/D2Launch/Src/MainMenus	sourcemap	178	178	0	0.989	MATCH	4 refs unverified	533	0
+00430ef0	00431012	D2Launch::MainMenus::SyncCreditsColumns	Source/D2Launch/Src/MainMenus	sourcemap	68	68	0	0.882	MATCH	23 refs unverified	259	0
+00431020	00431040	D2Launch::MainMenus::ClearCreditsPairText	Source/D2Launch/Src/MainMenus	sourcemap	6	6	0	0.667	MATCH	4 refs unverified	32	0
+00431040	00431050	D2Launch::MainMenus::ClearCreditsLineText	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	0.667	MATCH	2 refs unverified	16	0
+00431050	004312b5	D2Launch::MainMenus::DisplayCredits	Source/D2Launch/Src/MainMenus	sourcemap	156	156	0	0.955	MATCH	17 refs unverified	604	0
+004312c0	0043139c	D2Launch::MainMenus::InitCreditsScreen	Source/D2Launch/Src/MainMenus	sourcemap	47	47	0	1.000	MATCH	9 refs unverified	220	0
 004313a0	004313cb	D2Launch::MainMenus::MAINMENU_GetCinematicsLevel	Source/D2Launch/Src/MainMenus	sourcemap	24	24	0	1.000	MATCH		43	0
-004313d0	00431568	D2Launch::MainMenus::UIMENU_SelectCinematics	Source/D2Launch/Src/MainMenus	sourcemap	114	114	0	1.000	MATCH		384	0
-00431570	004315f9	D2Launch::MainMenus::UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton	Source/D2Launch/Src/MainMenus	sourcemap	46	46	0	1.000	MATCH		137	0
-00431600	004317c4	D2Launch::MainMenus::MAINMENU_ShowCinematicsMenu	Source/D2Launch/Src/MainMenus	sourcemap	137	137	0	1.000	MATCH	1 refs unverified	427	0
+004313d0	00431568	D2Launch::MainMenus::UIMenuSelectCinematics	Source/D2Launch/Src/MainMenus	sourcemap	114	114	0	1.000	MATCH		384	0
+00431570	004315f9	D2Launch::MainMenus::UIMenuPleaseInsertExpansionCdWithNotWorkingCancelButton	Source/D2Launch/Src/MainMenus	sourcemap	46	46	0	1.000	MATCH		137	0
+00431600	004317c4	D2Launch::MainMenus::ShowCinematicsMenu	Source/D2Launch/Src/MainMenus	sourcemap	137	137	0	1.000	MATCH	1 refs unverified	427	0
 004317d0	00431868	D2Launch::MainMenus::GetAndDispatchAllPossible	Source/D2Launch/Src/MainMenus	sourcemap	53	53	0	1.000	MATCH		131	0
-00431870	00431907	D2Launch::MainMenus::UIMENU_PlayCutScene	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH		151	0
-00431910	0043191d	D2Launch::MainMenus::MAINMENU_OnPressSetInsertPlayCd	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
-00431920	0043192d	D2Launch::MainMenus::MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
-00431930	0043194a	D2Launch::MainMenus::MAINMENU_ShowCinematicsMenuAndSetFlag	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
-00431950	0043196f	D2Launch::MainMenus::MAINMENU_PollDisconnectFlagPump	Source/D2Launch/Src/MainMenus	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	31	0
-00431970	004319fe	D2Launch::MainMenus::UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH		142	0
-00431a00	00431a3a	D2Launch::MainMenus::fpRequiredUserAction	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	0.909	MATCH	6 refs unverified	58	0
-00431a40	00431a57	D2Launch::MainMenus::MAINMENU_OnPressTcpIpOptions	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
-00431a60	00431ae4	D2Launch::MainMenus::MAINMENU_DetectDoubleClick	Source/D2Launch/Src/MainMenus	sourcemap	47	47	0	1.000	MATCH	6 refs unverified	132	0
-00431af0	00431c27	D2Launch::MainMenus::UIMENU_ShowRealmNameOnButton	Source/D2Launch/Src/MainMenus	sourcemap	82	82	0	1.000	MATCH	3 refs unverified	300	0
-00431c30	00431c51	D2Launch::MainMenus::MAINMENU_CleanupSoundAndClearMessageLoop	Source/D2Launch/Src/MainMenus	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	33	0
-00431c60	00431c85	D2Launch::MainMenus::Unreferenced_00431c60	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	37	0
-00431c90	00431d05	D2Launch::MainMenus::MAINMENU_HandleNetworkPacket	Source/D2Launch/Src/MainMenus	sourcemap	31	31	0	1.000	MATCH	4 refs unverified	117	0
-00431d10	00431d1d	D2Launch::MainMenus::MAINMENU_ClearLoopFlagPump	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00431d20	00431df1	D2Launch::MainMenus::UIMENU_TCPIPAddressInput	Source/D2Launch/Src/MainMenus	sourcemap	49	49	0	1.000	MATCH	8 refs unverified	209	0
-00431e00	00431e2e	D2Launch::MainMenus::MAINMENU_OnPressStartTcpIpTimer	Source/D2Launch/Src/MainMenus	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	46	0
-00431e30	00431e67	D2Launch::MainMenus::MAINMENU_CreateGameServerThreadPump	Source/D2Launch/Src/MainMenus	sourcemap	13	13	0	1.000	MATCH	2 refs unverified	55	0
-00431e70	00431f4c	D2Launch::MainMenus::MAINMENU_SetSelectedClassInINI	Source/D2Launch/Src/MainMenus	sourcemap	53	53	0	1.000	MATCH	15 refs unverified	220	0
-00431f50	00431f67	D2Launch::MainMenus::MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH		23	0
-00431f70	00432018	D2Launch::MainMenus::MAINMENU_CheckCharacterSaveFileExists	Source/D2Launch/Src/MainMenus	sourcemap	47	47	0	1.000	MATCH	1 refs unverified	168	0
-00432020	00432037	D2Launch::MainMenus::MAINMENU_OnPressGotoCharacterSelect_Unref_00432020	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH		23	0
-00432040	00432057	D2Launch::MainMenus::MAINMENU_OnPressGotoCharacterSelect_Unref_00432040	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH		23	0
-00432060	00432073	D2Launch::MainMenus::MAINMENU_OnPressInvokeCurrentMenuInstance	Source/D2Launch/Src/MainMenus	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	19	0
-00432080	004320ff	D2Launch::MainMenus::MAINMENU_SaveAccountAndPasswordToINI	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	1.000	MATCH	6 refs unverified	127	0
-00432100	004322fc	D2Launch::MainMenus::UIMENU_ChangePassword	Source/D2Launch/Src/MainMenus	sourcemap	117	117	0	1.000	MATCH	19 refs unverified	508	0
-00432300	0043230d	D2Launch::MainMenus::MAINMENU_OnPressChangePassword_Unref_00432300	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00432310	00432340	D2Launch::MainMenus::MAINMENU_OnPressSaveAccountNameAndShowDisconnected	Source/D2Launch/Src/MainMenus	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	48	0
-00432340	0043234d	D2Launch::MainMenus::MAINMENU_OnPressShowDisconnectedFromBattleNet2	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00432350	004323f6	D2Launch::MainMenus::MAINMENU_IsD2GSJoinErrorRecoverable	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH		31	0
-00432400	0043244f	D2Launch::MainMenus::MAINMENU_PollMCPThreadStatus	Source/D2Launch/Src/MainMenus	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	79	0
-00432450	0043247a	D2Launch::MainMenus::MAINMENU_PollMCPThreadStatusPump	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	42	0
-00432480	004325a7	D2Launch::MainMenus::MAINMENU_ConnectToRealm	Source/D2Launch/Src/MainMenus	sourcemap	100	100	0	1.000	MATCH	7 refs unverified	295	0
-004325b0	004326ec	D2Launch::MainMenus::UIMENU_PleaseReadAfterCreatingAccount	Source/D2Launch/Src/MainMenus	sourcemap	94	94	0	1.000	MATCH		316	0
-004326f0	00432ede	D2Launch::MainMenus::IMAGE_LoadPredefinedImagesEx	Source/D2Launch/Src/MainMenus	sourcemap	511	511	0	1.000	MATCH	50 refs unverified	2030	0
-00432ee0	00432eed	D2Launch::MainMenus::MAINMENU_OnPressDestroyFormList	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00432ef0	00432f92	D2Launch::MainMenus::MAINMENU_AdjustFormsForKorean	Source/D2Launch/Src/MainMenus	sourcemap	22	22	0	0.955	MATCH	16 refs unverified	162	0
-00432fa0	00432fd4	D2Launch::MainMenus::MAINMENU_PollMCPConnectionPump	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
-00432fe0	00433014	D2Launch::MainMenus::MAINMENU_PollMCPCharLogonPump	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
-00433020	00433054	D2Launch::MainMenus::MAINMENU_PollMCPJoinGamePump	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
-00433060	00433094	D2Launch::MainMenus::MAINMENU_PollMCPCreateGamePump	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
-004330a0	00433126	D2Launch::MainMenus::MAINMENU_SetMultilineText	Source/D2Launch/Src/MainMenus	sourcemap	44	44	0	1.000	MATCH		134	0
-00433130	004331bf	D2Launch::MainMenus::UIMENU_CreatePopupWithContent	Source/D2Launch/Src/MainMenus	sourcemap	52	52	0	1.000	MATCH	1 refs unverified	143	0
-004331c0	004332ad	D2Launch::MainMenus::UIMENU_CreatePopupWithContentAndFooter	Source/D2Launch/Src/MainMenus	sourcemap	86	86	0	1.000	MATCH	2 refs unverified	237	0
-004332b0	0043337d	D2Launch::MainMenus::UIMENU_CrashingCantTestIt	Source/D2Launch/Src/MainMenus	sourcemap	72	72	0	1.000	MATCH	1 refs unverified	205	0
-00433380	00433438	D2Launch::MainMenus::MAINMENU_ShowPopupDialog	Source/D2Launch/Src/MainMenus	sourcemap	61	61	0	1.000	MATCH	2 refs unverified	184	0
-00433440	00433448	D2Launch::MainMenus::Unreferenced_00433440	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		8	0
-00433450	00433458	D2Launch::MainMenus::MAINMENU_ShowPopupWithCancel	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		8	0
-00433460	004334cd	D2Launch::MainMenus::UIMENU_CreateSmallPopup	Source/D2Launch/Src/MainMenus	sourcemap	41	41	0	1.000	MATCH	1 refs unverified	109	0
-004334d0	004334dd	D2Launch::MainMenus::MAINMENU_DismissPopup	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-004334e0	00433631	D2Launch::MainMenus::MAINMENU_PlayExpansionIntro	Source/D2Launch/Src/MainMenus	sourcemap	104	104	0	0.962	MATCH	5 refs unverified	337	0
-00433640	004336b9	D2Launch::MainMenus::MAINMENU_PlayD2Intro	Source/D2Launch/Src/MainMenus	sourcemap	38	38	0	1.000	MATCH		121	0
-004336c0	0043380d	D2Launch::MainMenus::UIMENU_MainMenu	Source/D2Launch/Src/MainMenus	sourcemap	93	93	0	1.000	MATCH	5 refs unverified	333	0
-00433810	00433bcc	D2Launch::MainMenus::UIMENU_ShowTermsOfService	Source/D2Launch/Src/MainMenus	sourcemap	279	279	0	1.000	MATCH	4 refs unverified	947	0
-00433bd0	00433bdd	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00433be0	00433bed	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00431870	00431907	D2Launch::MainMenus::sUIMenuPlayCutScene	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH		151	0
+00431910	0043191d	D2Launch::MainMenus::OnPressSetInsertPlayCd	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
+00431920	0043192d	D2Launch::MainMenus::OnPressSetInsertPlayCdForCinematicDisc	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
+00431930	0043194a	D2Launch::MainMenus::ShowCinematicsMenuAndSetFlag	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	26	0
+00431950	0043196f	D2Launch::MainMenus::PollDisconnectFlagPump	Source/D2Launch/Src/MainMenus	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	31	0
+00431970	004319fe	D2Launch::MainMenus::UIMenuPleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons	Source/D2Launch/Src/MainMenus	sourcemap	45	45	0	1.000	MATCH		142	0
+00431a00	00431a3a	D2Launch::MainMenus::RequiredUserAction	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	0.909	MATCH	6 refs unverified	58	0
+00431a40	00431a57	D2Launch::MainMenus::OnPressTcpIpOptions	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
+00431a60	00431ae4	D2Launch::MainMenus::DetectDoubleClick	Source/D2Launch/Src/MainMenus	sourcemap	47	47	0	1.000	MATCH	6 refs unverified	132	0
+00431af0	00431c27	D2Launch::MainMenus::UIMenuShowRealmNameOnButton	Source/D2Launch/Src/MainMenus	sourcemap	82	82	0	1.000	MATCH	3 refs unverified	300	0
+00431c30	00431c51	D2Launch::MainMenus::FreeSoundAndClearMessageLoop	Source/D2Launch/Src/MainMenus	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	33	0
+00431c60	00431c85	D2Launch::MainMenus::ReceiveConnectionStatus	Source/D2Launch/Src/MainMenus	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	37	0
+00431c90	00431d05	D2Launch::MainMenus::HandleNetworkPacket	Source/D2Launch/Src/MainMenus	sourcemap	31	31	0	1.000	MATCH	4 refs unverified	117	0
+00431d10	00431d1d	D2Launch::MainMenus::ClearLoopFlagPump	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00431d20	00431df1	D2Launch::MainMenus::UIMenuTCPIPAddressInput	Source/D2Launch/Src/MainMenus	sourcemap	49	49	0	1.000	MATCH	8 refs unverified	209	0
+00431e00	00431e2e	D2Launch::MainMenus::OnPressStartTcpIpTimer	Source/D2Launch/Src/MainMenus	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	46	0
+00431e30	00431e67	D2Launch::MainMenus::CreateGameServerThreadPump	Source/D2Launch/Src/MainMenus	sourcemap	13	13	0	1.000	MATCH	2 refs unverified	55	0
+00431e70	00431f4c	D2Launch::MainMenus::sSetSelectedClassInINI	Source/D2Launch/Src/MainMenus	sourcemap	53	53	0	1.000	MATCH	15 refs unverified	220	0
+00431f50	00431f67	D2Launch::MainMenus::OnPressGotoCharacterSelect2	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH		23	0
+00431f70	00432018	D2Launch::MainMenus::CheckCharacterSaveFileExists	Source/D2Launch/Src/MainMenus	sourcemap	47	47	0	1.000	MATCH	1 refs unverified	168	0
+00432020	00432037	D2Launch::MainMenus::OnPressGotoCharacterSelect3	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH		23	0
+00432040	00432057	D2Launch::MainMenus::OnPressGotoCharacterSelect4	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH		23	0
+00432060	00432073	D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance	Source/D2Launch/Src/MainMenus	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	19	0
+00432080	004320ff	D2Launch::MainMenus::sSaveAccountAndPasswordToINI	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	1.000	MATCH	6 refs unverified	127	0
+00432100	004322fc	D2Launch::MainMenus::UIMenuChangePassword	Source/D2Launch/Src/MainMenus	sourcemap	117	117	0	1.000	MATCH	19 refs unverified	508	0
+00432300	0043230d	D2Launch::MainMenus::OnPressChangePassword	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00432310	00432340	D2Launch::MainMenus::OnPressSaveAccountNameAndShowDisconnected	Source/D2Launch/Src/MainMenus	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	48	0
+00432340	0043234d	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00432350	004323f6	D2Launch::MainMenus::sIsD2GSJoinErrorRecoverable	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH		31	0
+00432400	0043244f	D2Launch::MainMenus::PollMCPThreadStatus	Source/D2Launch/Src/MainMenus	sourcemap	25	25	0	1.000	MATCH	1 refs unverified	79	0
+00432450	0043247a	D2Launch::MainMenus::PollMCPThreadStatusPump	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH	2 refs unverified	42	0
+00432480	004325a7	D2Launch::MainMenus::ConnectToRealm	Source/D2Launch/Src/MainMenus	sourcemap	100	100	0	1.000	MATCH	7 refs unverified	295	0
+004325b0	004326ec	D2Launch::MainMenus::UIMenuPleaseReadAfterCreatingAccount	Source/D2Launch/Src/MainMenus	sourcemap	94	94	0	1.000	MATCH		316	0
+004326f0	00432ede	D2Launch::MainMenus::ImageLoadPredefinedImagesEx	Source/D2Launch/Src/MainMenus	sourcemap	511	511	0	1.000	MATCH	50 refs unverified	2030	0
+00432ee0	00432eed	D2Launch::MainMenus::OnPressDestroyFormList	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00432ef0	00432f92	D2Launch::MainMenus::AdjustFormsForKorean	Source/D2Launch/Src/MainMenus	sourcemap	22	22	0	0.955	MATCH	16 refs unverified	162	0
+00432fa0	00432fd4	D2Launch::MainMenus::PollMCPConnectionPump	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
+00432fe0	00433014	D2Launch::MainMenus::PollMCPCharLogonPump	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
+00433020	00433054	D2Launch::MainMenus::PollMCPJoinGamePump	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
+00433060	00433094	D2Launch::MainMenus::PollMCPCreateGamePump	Source/D2Launch/Src/MainMenus	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
+004330a0	00433126	D2Launch::MainMenus::sSetMultilineText	Source/D2Launch/Src/MainMenus	sourcemap	44	44	0	1.000	MATCH		134	0
+00433130	004331bf	D2Launch::MainMenus::UIMenuCreatePopupWithContent	Source/D2Launch/Src/MainMenus	sourcemap	52	52	0	1.000	MATCH	1 refs unverified	143	0
+004331c0	004332ad	D2Launch::MainMenus::UIMenuCreatePopupWithContentAndFooter	Source/D2Launch/Src/MainMenus	sourcemap	86	86	0	1.000	MATCH	2 refs unverified	237	0
+004332b0	0043337d	D2Launch::MainMenus::UIMenuCrashingCantTestIt	Source/D2Launch/Src/MainMenus	sourcemap	72	72	0	1.000	MATCH	1 refs unverified	205	0
+00433380	00433438	D2Launch::MainMenus::ShowPopupDialog	Source/D2Launch/Src/MainMenus	sourcemap	61	61	0	1.000	MATCH	2 refs unverified	184	0
+00433440	00433448	D2Launch::MainMenus::ShowPopupNoCancel	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		8	0
+00433450	00433458	D2Launch::MainMenus::ShowPopupWithCancel	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		8	0
+00433460	004334cd	D2Launch::MainMenus::UIMenuCreateSmallPopup	Source/D2Launch/Src/MainMenus	sourcemap	41	41	0	1.000	MATCH	1 refs unverified	109	0
+004334d0	004334dd	D2Launch::MainMenus::DismissPopup	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+004334e0	00433631	D2Launch::MainMenus::PlayExpansionIntro	Source/D2Launch/Src/MainMenus	sourcemap	104	104	0	0.962	MATCH	5 refs unverified	337	0
+00433640	004336b9	D2Launch::MainMenus::PlayD2Intro	Source/D2Launch/Src/MainMenus	sourcemap	38	38	0	1.000	MATCH		121	0
+004336c0	0043380d	D2Launch::MainMenus::UIMenuMainMenu	Source/D2Launch/Src/MainMenus	sourcemap	93	93	0	1.000	MATCH	5 refs unverified	333	0
+00433810	00433bcc	D2Launch::MainMenus::UIMenuShowTermsOfService	Source/D2Launch/Src/MainMenus	sourcemap	279	279	0	1.000	MATCH	4 refs unverified	947	0
+00433bd0	00433bdd	D2Launch::MainMenus::EditboxCallbackMainMenuCheckCharacterNameCallback	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00433be0	00433bed	D2Launch::MainMenus::EditboxCallbackMainMenuValidatePasswordChangeForm	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
 00433bf0	0043405c	D2Launch::MainMenus::ClickOnClassCreate	Source/D2Launch/Src/MainMenus	sourcemap	283	283	0	1.000	MATCH	53 refs unverified	1076	0
-00434060	004341e4	D2Launch::MainMenus::MAINMENU_QueryAndBuildRealmList	Source/D2Launch/Src/MainMenus	sourcemap	124	124	0	0.992	MATCH	10 refs unverified	385	0
-004341f0	00434213	D2Launch::MainMenus::MAINMENU_OnPressCreditsEndCheck	Source/D2Launch/Src/MainMenus	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	35	0
-00434220	004342d8	D2Launch::MainMenus::fpInsertPlayCd	Source/D2Launch/Src/MainMenus	sourcemap	48	48	0	0.979	MATCH	6 refs unverified	184	0
-004342e0	0043431a	D2Launch::MainMenus::fpInsertExpansionCd	Source/D2Launch/Src/MainMenus	sourcemap	12	12	0	0.917	MATCH	6 refs unverified	58	0
-00434320	00434375	D2Launch::MainMenus::MAINMENU_OnPressPlayIntroCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
-00434380	004343d5	D2Launch::MainMenus::MAINMENU_OnPressPlayAct2StartCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
-004343e0	00434435	D2Launch::MainMenus::MAINMENU_OnPressPlayAct3StartCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
-00434440	00434495	D2Launch::MainMenus::MAINMENU_OnPressPlayAct4StartCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
-004344a0	004344f5	D2Launch::MainMenus::MAINMENU_OnPressPlayAct4EndCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
-00434500	00434553	D2Launch::MainMenus::MAINMENU_OnPressPlayExpansionIntroCinematic	Source/D2Launch/Src/MainMenus	sourcemap	26	26	0	1.000	MATCH	2 refs unverified	83	0
-00434560	004345b3	D2Launch::MainMenus::MAINMENU_OnPressPlayExpansionOutroCinematic	Source/D2Launch/Src/MainMenus	sourcemap	26	26	0	1.000	MATCH	2 refs unverified	83	0
-004345c0	004345fc	D2Launch::MainMenus::MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu	Source/D2Launch/Src/MainMenus	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	60	0
-00434600	004346fb	D2Launch::MainMenus::MAINMENU_OnPressShowGatewaySelect	Source/D2Launch/Src/MainMenus	sourcemap	70	70	0	1.000	MATCH	7 refs unverified	251	0
+00434060	004341e4	D2Launch::MainMenus::QueryAndBuildRealmList	Source/D2Launch/Src/MainMenus	sourcemap	124	124	0	0.992	MATCH	10 refs unverified	385	0
+004341f0	00434213	D2Launch::MainMenus::OnPressCreditsEndCheck	Source/D2Launch/Src/MainMenus	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	35	0
+00434220	004342d8	D2Launch::MainMenus::InsertPlayCd	Source/D2Launch/Src/MainMenus	sourcemap	48	48	0	0.979	MATCH	6 refs unverified	184	0
+004342e0	0043431a	D2Launch::MainMenus::InsertExpansionCd	Source/D2Launch/Src/MainMenus	sourcemap	12	12	0	0.917	MATCH	6 refs unverified	58	0
+00434320	00434375	D2Launch::MainMenus::OnPressPlayIntroCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
+00434380	004343d5	D2Launch::MainMenus::OnPressPlayAct2StartCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
+004343e0	00434435	D2Launch::MainMenus::OnPressPlayAct3StartCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
+00434440	00434495	D2Launch::MainMenus::OnPressPlayAct4StartCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
+004344a0	004344f5	D2Launch::MainMenus::OnPressPlayAct4EndCinematic	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH	1 refs unverified	85	0
+00434500	00434553	D2Launch::MainMenus::OnPressPlayExpansionIntroCinematic	Source/D2Launch/Src/MainMenus	sourcemap	26	26	0	1.000	MATCH	2 refs unverified	83	0
+00434560	004345b3	D2Launch::MainMenus::OnPressPlayExpansionOutroCinematic	Source/D2Launch/Src/MainMenus	sourcemap	26	26	0	1.000	MATCH	2 refs unverified	83	0
+004345c0	004345fc	D2Launch::MainMenus::OnPressReloadMediaMpqAndReturnToMainMenu	Source/D2Launch/Src/MainMenus	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	60	0
+00434600	004346fb	D2Launch::MainMenus::OnPressShowGatewaySelect	Source/D2Launch/Src/MainMenus	sourcemap	70	70	0	1.000	MATCH	7 refs unverified	251	0
 00434700	0043475a	D2Launch::MainMenus::StorePreferedRealmAgain	Source/D2Launch/Src/MainMenus	sourcemap	29	29	0	1.000	MATCH	2 refs unverified	90	0
-00434760	00434785	D2Launch::MainMenus::MAINMENU_OnPressDestroyListsAndReturnToMainMenu	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH		37	0
-00434790	00434954	D2Launch::MainMenus::UIMENU_ConnectToServerCallback	Source/D2Launch/Src/MainMenus	sourcemap	111	111	0	0.991	MATCH	14 refs unverified	449	0
-00434960	004349aa	D2Launch::MainMenus::MAINMENU_DeleteCharacterOnRealm	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH		74	0
-004349b0	004349ff	D2Launch::MainMenus::MAINMENU_UpgradeCharacterToExpansion	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	1.000	MATCH		79	0
+00434760	00434785	D2Launch::MainMenus::OnPressDestroyListsAndReturnToMainMenu	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH		37	0
+00434790	00434954	D2Launch::MainMenus::UIMenuConnectToServerCallback	Source/D2Launch/Src/MainMenus	sourcemap	111	111	0	0.991	MATCH	14 refs unverified	449	0
+00434960	004349aa	D2Launch::MainMenus::DeleteCharacterOnRealm	Source/D2Launch/Src/MainMenus	sourcemap	28	28	0	1.000	MATCH		74	0
+004349b0	004349ff	D2Launch::MainMenus::UpgradeCharacterToExpansion	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	1.000	MATCH		79	0
 00434a00	00434d84	D2Launch::MainMenus::SelectedCharBnetSingleTcpIp	Source/D2Launch/Src/MainMenus	sourcemap	233	233	0	1.000	MATCH	30 refs unverified	900	0
-00434d90	00434db2	D2Launch::MainMenus::UIMENU_PlayIntroAndReturnToMainScreen	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH		34	0
-00434dc0	00434dcd	D2Launch::MainMenus::thunk_UIMENU_MainMenu	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00434dd0	00434de2	D2Launch::UIMENU_DisconnectAndReturnToMainMenu	Source/D2Launch/D2LaunchRoot	sourcemap	4	4	0	1.000	MATCH		18	0
-00434df0	00434dfd	D2Launch::MainMenus::MAINMENU_OnPressReturnToMainMenu	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00434e00	00435020	D2Launch::MainMenus::UIMENU_AndOneMorePleaseWait	Source/D2Launch/Src/MainMenus	sourcemap	146	146	0	0.993	MATCH	32 refs unverified	541	0
-00435020	0043502d	D2Launch::MainMenus::MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00435030	00435179	D2Launch::MainMenus::MAINMENU_HandlePasswordChange	Source/D2Launch/Src/MainMenus	sourcemap	98	98	0	1.000	MATCH	11 refs unverified	329	0
-00435180	004351ff	D2Launch::MainMenus::UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection	Source/D2Launch/Src/MainMenus	sourcemap	46	46	0	1.000	MATCH	1 refs unverified	127	0
-00435200	00435221	D2Launch::MainMenus::MAINMENU_OnPressCancelTermsOfServiceDownload	Source/D2Launch/Src/MainMenus	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	33	0
+00434d90	00434db2	D2Launch::MainMenus::UIMenuPlayIntroAndReturnToMainScreen	Source/D2Launch/Src/MainMenus	sourcemap	9	9	0	1.000	MATCH		34	0
+00434dc0	00434dcd	D2Launch::MainMenus::UIMenuMainMenuThunk	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00434dd0	00434de2	D2Launch::UIMenuDisconnectAndReturnToMainMenu	Source/D2Launch/D2LaunchRoot	sourcemap	4	4	0	1.000	MATCH		18	0
+00434df0	00434dfd	D2Launch::MainMenus::OnPressReturnToMainMenu	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00434e00	00435020	D2Launch::MainMenus::UIMenuAndOneMorePleaseWait	Source/D2Launch/Src/MainMenus	sourcemap	146	146	0	0.993	MATCH	32 refs unverified	541	0
+00435020	0043502d	D2Launch::MainMenus::OnPressReturnToMainMenuForCreditsAndMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00435030	00435179	D2Launch::MainMenus::HandlePasswordChange	Source/D2Launch/Src/MainMenus	sourcemap	98	98	0	1.000	MATCH	11 refs unverified	329	0
+00435180	004351ff	D2Launch::MainMenus::UIMenuAnotherSmallPopupWithContentAndSomeKindofTypeSelection	Source/D2Launch/Src/MainMenus	sourcemap	46	46	0	1.000	MATCH	1 refs unverified	127	0
+00435200	00435221	D2Launch::MainMenus::OnPressCancelTermsOfServiceDownload	Source/D2Launch/Src/MainMenus	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	33	0
 00435230	00435322	D2Launch::MainMenus::PlaysBlizzardNorthCutScene	Source/D2Launch/Src/MainMenus	sourcemap	74	74	0	0.986	MATCH	2 refs unverified	242	0
-00435330	00435578	D2Launch::MainMenus::UIMENU_MainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	147	147	0	1.000	MATCH	20 refs unverified	584	0
-00435580	004359ce	D2Launch::MainMenus::UIMENU_CreateHeroSinglePlayer	Source/D2Launch/Src/MainMenus	sourcemap	255	255	0	1.000	MATCH	58 refs unverified	1102	0
-004359d0	00435cc1	D2Launch::MainMenus::fAPPMODE_launcher_ReturnAppMode_Caller	Source/D2Launch/Src/MainMenus	sourcemap	185	185	0	0.995	MATCH	22 refs unverified	753	0
-00435cd0	00435d08	D2Launch::MainMenus::MAINMENU_OnPressSinglePlayer	Source/D2Launch/Src/MainMenus	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	56	0
-00435d10	00435d27	D2Launch::MainMenus::MAINMENU_OnPressSelectOpenBattleNet	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
-00435d30	00435d47	D2Launch::MainMenus::MAINMENU_OnPressSelectBattleNet	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
-00435d50	00435d77	D2Launch::MainMenus::MAINMENU_OnPressRealmList	Source/D2Launch/Src/MainMenus	sourcemap	17	17	0	1.000	MATCH		39	0
-00435d80	00435df5	D2Launch::MAINMENU_ConnectViaTCPIPAndSelectChar	Source/D2Launch/D2LaunchRoot	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	117	0
-00435e00	00435e0d	D2Launch::MainMenus::thunk_UIMENU_CreateHeroSinglePlayer	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00435e10	004361ae	D2Launch::MainMenus::NET_MCP_CLIENT_HandleCharCreation	Source/D2Launch/Src/MainMenus	sourcemap	208	208	0	1.000	MATCH	15 refs unverified	839	0
-004361b0	00436262	D2Launch::MainMenus::MAINMENU_OnPressLogIn	Source/D2Launch/Src/MainMenus	sourcemap	51	51	0	1.000	MATCH	6 refs unverified	178	0
-00436270	0043627d	D2Launch::MainMenus::MAINMENU_OnPressReturnToMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00436280	004362fe	D2Launch::MainMenus::MAINMENU_OnPressNewAccountNoticeOk	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	1.000	MATCH	4 refs unverified	126	0
-00436300	00436312	D2Launch::MainMenus::MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		18	0
-00436320	00436337	D2Launch::MainMenus::MAINMENU_SetUIActiveAndMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
-00436340	0043635c	D2Launch::MainMenus::Unreferenced_00436340	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	28	0
-00436360	00436587	D2Launch::MainMenus::MAINMENU_OnPressCommitNewCharacterAndStartGame	Source/D2Launch/Src/MainMenus	sourcemap	105	105	0	1.000	MATCH	24 refs unverified	551	0
-00436590	004365a2	D2Launch::MainMenus::MAINMENU_OnPressCreateHeroSinglePlayer	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		18	0
-004365b0	00436906	D2Launch::MainMenus::UIMENU_ConfirmCreateCharacter	Source/D2Launch/Src/MainMenus	sourcemap	196	196	0	1.000	MATCH	38 refs unverified	854	0
-00436910	004369e2	D2Launch::MainMenus::MAINMENU_OnSubmitCreateBattleNetAccount	Source/D2Launch/Src/MainMenus	sourcemap	67	67	0	1.000	MATCH	5 refs unverified	210	0
-004369f0	00436ab8	D2Launch::MainMenus::MAINMENU_OnPressCreateCharacterOk	Source/D2Launch/Src/MainMenus	sourcemap	57	57	0	1.000	MATCH	2 refs unverified	200	0
-00436ac0	00436acd	D2Launch::MainMenus::MAINMENU_ClearBnetProgressBarAndTimer	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	13	0
-00436ad0	00436c0c	D2Launch::MainMenus::MAINMENU_BnetConnectionProgress	Source/D2Launch/Src/MainMenus	sourcemap	66	66	0	1.000	MATCH	16 refs unverified	288	0
-00436c10	00436c6d	D2Launch::MainMenus::MAINMENU_IsValidEmailAddress	Source/D2Launch/Src/MainMenus	sourcemap	42	42	0	1.000	MATCH		93	0
-00436c70	00436c8f	D2Launch::MAINMENU_OnPressSkipEmailAddress	Source/D2Launch/D2LaunchRoot	sourcemap	7	7	0	0.857	MATCH	2 refs unverified	31	0
-00436c90	00436cc3	D2Launch::MainMenus::MAINMENU_OnPressConfirmSkipEmailPopup	Source/D2Launch/Src/MainMenus	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	51	0
-00436cd0	00436ce7	D2Launch::MainMenus::MAINMENU_OnPressAcceptEmailAddress	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
-00436cf0	00436d3b	D2Launch::MainMenus::MAINMENU_EnterEmailCleanup	Source/D2Launch/Src/MainMenus	sourcemap	25	25	0	1.000	MATCH	3 refs unverified	75	0
-00436d40	00436d4d	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_EnterEmailCleanup	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00436d50	00436e88	D2Launch::MainMenus::UIMENU_EnterEmailAddress	Source/D2Launch/Src/MainMenus	sourcemap	75	75	0	1.000	MATCH	9 refs unverified	312	0
-00436e90	00436e98	D2Launch::MainMenus::MAINMENU_ReturnOnePump	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		8	0
-00436ea0	00436ea6	D2Launch::MainMenus::MAINMENU_EnterEmailCallback	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-00436eb0	00436f13	D2Launch::MainMenus::MAINMENU_ShowDisconnectMessage	Source/D2Launch/Src/MainMenus	sourcemap	29	29	0	1.000	MATCH	3 refs unverified	99	0
-00436f20	00436f2d	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_ShowDisconnectMessage	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00436f30	004370b0	D2Launch::MainMenus::UIMENU_YouWereDisconnectedFromBattleNet	Source/D2Launch/Src/MainMenus	sourcemap	92	92	0	1.000	MATCH	13 refs unverified	384	0
-004370b0	004370bd	D2Launch::thunk_UIMENU_MainMenuAgain	Source/D2Launch/D2LaunchRoot	sourcemap	3	3	0	1.000	MATCH		13	0
-004370c0	004371a7	D2Launch::MainMenus::UIMENU_YouWereDisconnectedFromBattleNet2	Source/D2Launch/Src/MainMenus	sourcemap	65	65	0	1.000	MATCH	1 refs unverified	231	0
-004371b0	004371bd	D2Launch::MainMenus::MAINMENU_OnPressChangePassword	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-004371c0	004371cd	D2Launch::MainMenus::MAINMENU_OnPressShowDisconnectedFromBattleNet	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-004371d0	004371dd	D2Launch::MainMenus::MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-004371e0	004372a0	D2Launch::MainMenus::MAINMENU_ShowDisconnectMessage2	Source/D2Launch/Src/MainMenus	sourcemap	49	49	0	1.000	MATCH	5 refs unverified	192	0
-004372a0	004372ad	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-004372b0	004374da	D2Launch::MainMenus::UIMENU_YouWereDisconnectedFromBattleNet3	Source/D2Launch/Src/MainMenus	sourcemap	130	130	0	1.000	MATCH	19 refs unverified	554	0
-004374e0	004374ed	D2Launch::MainMenus::MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-004374f0	00437549	D2Launch::MainMenus::LAUNCHER_BnetConnectionPollCallback	Source/D2Launch/Src/MainMenus	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	89	0
-00437550	00437618	D2Launch::MainMenus::UIMENU_ConnectinToBattleNetWitProgressDots	Source/D2Launch/Src/MainMenus	sourcemap	52	52	0	0.981	MATCH	6 refs unverified	200	0
-00437620	00437705	D2Launch::MainMenus::MAINMENU_OnPressSubmitEmailAddress	Source/D2Launch/Src/MainMenus	sourcemap	69	69	0	1.000	MATCH	3 refs unverified	229	0
-00437710	0043771d	D2Launch::MainMenus::MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00437720	0043772d	D2Launch::MainMenus::thunk_UIMENU_YouWereDisconnectedFromBattleNet3	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
-00437730	004378cd	D2Launch::MainMenus::MAINMENU_HandleEmailChange	Source/D2Launch/Src/MainMenus	sourcemap	120	120	0	1.000	MATCH	7 refs unverified	413	0
-004378d0	004379b9	D2Launch::MainMenus::MAINMENU_OnSubmitResetPassword	Source/D2Launch/Src/MainMenus	sourcemap	68	68	0	0.985	MATCH	6 refs unverified	233	0
-004379c0	004379ca	D2Launch::MainMenus::MAINMENU_GetTime32	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		10	0
-004379d0	004379d6	D2Launch::MainMenus::MAINMENU_TestFlag0x20	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		6	0
-004379e0	004379e9	D2Launch::MainMenus::MAINMENU_GetFlagBits8To12	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		9	0
+00435330	00435578	D2Launch::MainMenus::UIMenuMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	147	147	0	1.000	MATCH	20 refs unverified	584	0
+00435580	004359ce	D2Launch::MainMenus::UIMenuCreateHeroSinglePlayer	Source/D2Launch/Src/MainMenus	sourcemap	255	255	0	1.000	MATCH	58 refs unverified	1102	0
+004359d0	00435cc1	D2Launch::MainMenus::AppModeLauncherReturnAppModeCaller	Source/D2Launch/Src/MainMenus	sourcemap	185	185	0	0.995	MATCH	22 refs unverified	753	0
+00435cd0	00435d08	D2Launch::MainMenus::OnPressSinglePlayer	Source/D2Launch/Src/MainMenus	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	56	0
+00435d10	00435d27	D2Launch::MainMenus::OnPressSelectOpenBattleNet	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
+00435d30	00435d47	D2Launch::MainMenus::OnPressSelectBattleNet	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
+00435d50	00435d77	D2Launch::MainMenus::OnPressRealmList	Source/D2Launch/Src/MainMenus	sourcemap	17	17	0	1.000	MATCH		39	0
+00435d80	00435df5	D2Launch::MainMenuConnectViaTCPIPAndSelectChar	Source/D2Launch/D2LaunchRoot	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	117	0
+00435e00	00435e0d	D2Launch::MainMenus::UIMenuCreateHeroSinglePlayerThunk	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00435e10	004361ae	D2Launch::MainMenus::MCPHandleCharCreation	Source/D2Launch/Src/MainMenus	sourcemap	208	208	0	1.000	MATCH	15 refs unverified	839	0
+004361b0	00436262	D2Launch::MainMenus::OnPressLogIn	Source/D2Launch/Src/MainMenus	sourcemap	51	51	0	1.000	MATCH	6 refs unverified	178	0
+00436270	0043627d	D2Launch::MainMenus::OnPressReturnToMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00436280	004362fe	D2Launch::MainMenus::OnPressNewAccountNoticeOk	Source/D2Launch/Src/MainMenus	sourcemap	30	30	0	1.000	MATCH	4 refs unverified	126	0
+00436300	00436312	D2Launch::MainMenus::OnPressDestroyListAndReturnToMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		18	0
+00436320	00436337	D2Launch::MainMenus::SetUIActiveAndMainMenuAgain	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
+00436340	0043635c	D2Launch::MainMenus::OnPressBackToMainMenu	Source/D2Launch/Src/MainMenus	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	28	0
+00436360	00436587	D2Launch::MainMenus::OnPressCommitNewCharacterAndStartGame	Source/D2Launch/Src/MainMenus	sourcemap	105	105	0	1.000	MATCH	24 refs unverified	551	0
+00436590	004365a2	D2Launch::MainMenus::OnPressCreateHeroSinglePlayer	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		18	0
+004365b0	00436906	D2Launch::MainMenus::UIMenuConfirmCreateCharacter	Source/D2Launch/Src/MainMenus	sourcemap	196	196	0	1.000	MATCH	38 refs unverified	854	0
+00436910	004369e2	D2Launch::MainMenus::OnSubmitCreateBattleNetAccount	Source/D2Launch/Src/MainMenus	sourcemap	67	67	0	1.000	MATCH	5 refs unverified	210	0
+004369f0	00436ab8	D2Launch::MainMenus::OnPressCreateCharacterOk	Source/D2Launch/Src/MainMenus	sourcemap	57	57	0	1.000	MATCH	2 refs unverified	200	0
+00436ac0	00436acd	D2Launch::MainMenus::ClearBnetProgressBarAndTimer	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	2 refs unverified	13	0
+00436ad0	00436c0c	D2Launch::MainMenus::BnetConnectionProgress	Source/D2Launch/Src/MainMenus	sourcemap	66	66	0	1.000	MATCH	16 refs unverified	288	0
+00436c10	00436c6d	D2Launch::MainMenus::sIsValidEmailAddress	Source/D2Launch/Src/MainMenus	sourcemap	42	42	0	1.000	MATCH		93	0
+00436c70	00436c8f	D2Launch::MainMenuOnPressSkipEmailAddress	Source/D2Launch/D2LaunchRoot	sourcemap	7	7	0	0.857	MATCH	2 refs unverified	31	0
+00436c90	00436cc3	D2Launch::MainMenus::OnPressConfirmSkipEmailPopup	Source/D2Launch/Src/MainMenus	sourcemap	13	13	0	0.923	MATCH	1 refs unverified	51	0
+00436cd0	00436ce7	D2Launch::MainMenus::OnPressAcceptEmailAddress	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
+00436cf0	00436d3b	D2Launch::MainMenus::EnterEmailCleanup	Source/D2Launch/Src/MainMenus	sourcemap	25	25	0	1.000	MATCH	3 refs unverified	75	0
+00436d40	00436d4d	D2Launch::MainMenus::EditboxCallbackMainMenuEnterEmailCleanup	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00436d50	00436e88	D2Launch::MainMenus::UIMenuEnterEmailAddress	Source/D2Launch/Src/MainMenus	sourcemap	75	75	0	1.000	MATCH	9 refs unverified	312	0
+00436e90	00436e98	D2Launch::MainMenus::ReturnOnePump	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH		8	0
+00436ea0	00436ea6	D2Launch::MainMenus::EnterEmailCallback	Source/D2Launch/Src/MainMenus	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00436eb0	00436f13	D2Launch::MainMenus::ShowDisconnectMessage	Source/D2Launch/Src/MainMenus	sourcemap	29	29	0	1.000	MATCH	3 refs unverified	99	0
+00436f20	00436f2d	D2Launch::MainMenus::EditboxCallbackMainMenuShowDisconnectMessage	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00436f30	004370b0	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet	Source/D2Launch/Src/MainMenus	sourcemap	92	92	0	1.000	MATCH	13 refs unverified	384	0
+004370b0	004370bd	D2Launch::UIMenuMainMenuAgainThunk	Source/D2Launch/D2LaunchRoot	sourcemap	3	3	0	1.000	MATCH		13	0
+004370c0	004371a7	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet2	Source/D2Launch/Src/MainMenus	sourcemap	65	65	0	1.000	MATCH	1 refs unverified	231	0
+004371b0	004371bd	D2Launch::MainMenus::OnPressChangePassword2	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+004371c0	004371cd	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+004371d0	004371dd	D2Launch::MainMenus::OnPressReturnToMainMenuAgainForBnetDisconnected2	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+004371e0	004372a0	D2Launch::MainMenus::ShowDisconnectMessage2	Source/D2Launch/Src/MainMenus	sourcemap	49	49	0	1.000	MATCH	5 refs unverified	192	0
+004372a0	004372ad	D2Launch::MainMenus::EditboxCallbackMainMenuShowDisconnectMessage2	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+004372b0	004374da	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet3	Source/D2Launch/Src/MainMenus	sourcemap	130	130	0	1.000	MATCH	19 refs unverified	554	0
+004374e0	004374ed	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+004374f0	00437549	D2Launch::MainMenus::BnetConnectionPollCallback	Source/D2Launch/Src/MainMenus	sourcemap	26	26	0	1.000	MATCH	4 refs unverified	89	0
+00437550	00437618	D2Launch::MainMenus::UIMenuConnectinToBattleNetWitProgressDots	Source/D2Launch/Src/MainMenus	sourcemap	52	52	0	0.981	MATCH	6 refs unverified	200	0
+00437620	00437705	D2Launch::MainMenus::OnPressSubmitEmailAddress	Source/D2Launch/Src/MainMenus	sourcemap	69	69	0	1.000	MATCH	3 refs unverified	229	0
+00437710	0043771d	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2Alt2	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00437720	0043772d	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet3Thunk	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		13	0
+00437730	004378cd	D2Launch::MainMenus::HandleEmailChange	Source/D2Launch/Src/MainMenus	sourcemap	120	120	0	1.000	MATCH	7 refs unverified	413	0
+004378d0	004379b9	D2Launch::MainMenus::OnSubmitResetPassword	Source/D2Launch/Src/MainMenus	sourcemap	68	68	0	0.985	MATCH	6 refs unverified	233	0
+004379c0	004379ca	D2Launch::MainMenus::GetTime32	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		10	0
+004379d0	004379d6	D2Launch::MainMenus::TestFlag0x20	Source/D2Launch/Src/MainMenus	sourcemap	3	3	0	1.000	MATCH		6	0
+004379e0	004379e9	D2Launch::MainMenus::GetFlagBits8To12	Source/D2Launch/Src/MainMenus	sourcemap	4	4	0	1.000	MATCH		9	0
 004379f0	004379f5	D2Launch::MainMenus::Unreferenced_004379f0	Source/D2Launch/Src/MainMenus	sourcemap	1	1	0	1.000	MATCH		5	0
-00437a00	00437a13	D2Launch::CharSel::MAINMENU_GetRealmNameIfValid	Source/D2Launch/Src/CharSel	sourcemap	7	7	0	1.000	MATCH		19	0
-00437a20	00437a57	D2Launch::CharSel::CHARSEL_FindRealmByName	Source/D2Launch/Src/CharSel	sourcemap	23	23	0	1.000	MATCH		55	0
+00437a00	00437a13	D2Launch::CharSel::MainMenuGetRealmNameIfValid	Source/D2Launch/Src/CharSel	sourcemap	7	7	0	1.000	MATCH		19	0
+00437a20	00437a57	D2Launch::CharSel::sFindRealmByName	Source/D2Launch/Src/CharSel	sourcemap	23	23	0	1.000	MATCH		55	0
 00437a60	00437a65	D2Launch::CharSel::Unreferenced_00437a60	Source/D2Launch/Src/CharSel	sourcemap	1	1	0	1.000	MATCH		5	0
-00437a70	00437aa9	D2Launch::CharSel::CHARSEL_GetCachedRealmData	Source/D2Launch/Src/CharSel	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	57	0
-00437ab0	00437b86	D2Launch::CharSel::CHARSEL_CacheRealmData	Source/D2Launch/Src/CharSel	sourcemap	76	76	0	1.000	MATCH	5 refs unverified	214	0
-00437b90	00437be1	D2Launch::CharSel::CHARSEL_FreeCachedRealmData	Source/D2Launch/Src/CharSel	sourcemap	25	25	0	1.000	MATCH	2 refs unverified	81	0
-00437bf0	00437c88	D2Launch::CharSel::UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide	Source/D2Launch/Src/CharSel	sourcemap	41	41	0	1.000	MATCH	7 refs unverified	152	0
+00437a70	00437aa9	D2Launch::CharSel::GetCachedRealmData	Source/D2Launch/Src/CharSel	sourcemap	24	24	0	1.000	MATCH	1 refs unverified	57	0
+00437ab0	00437b86	D2Launch::CharSel::CacheRealmData	Source/D2Launch/Src/CharSel	sourcemap	76	76	0	1.000	MATCH	5 refs unverified	214	0
+00437b90	00437be1	D2Launch::CharSel::FreeCachedRealmData	Source/D2Launch/Src/CharSel	sourcemap	25	25	0	1.000	MATCH	2 refs unverified	81	0
+00437bf0	00437c88	D2Launch::CharSel::UIMenuItsLikeRealmSelectionMenuButOffsetToRightSide	Source/D2Launch/Src/CharSel	sourcemap	41	41	0	1.000	MATCH	7 refs unverified	152	0
 00437c90	00437caa	D2Launch::CharSel::CHARSEL_ResetRealmLineColors	Source/D2Launch/Src/CharSel	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	26	0
-00437cb0	00437cfa	D2Launch::CharSel::CHARSEL_SelectRealmInDropdown	Source/D2Launch/Src/CharSel	sourcemap	26	26	0	1.000	MATCH	2 refs unverified	74	0
+00437cb0	00437cfa	D2Launch::CharSel::sSelectRealmInDropdown	Source/D2Launch/Src/CharSel	sourcemap	26	26	0	1.000	MATCH	2 refs unverified	74	0
 00437d00	00437d06	D2Launch::CharSel::GetPreferedRealm	Source/D2Launch/Src/CharSel	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00437d10	00437d13	D2Client::UI::ui::UI_GoldInputCallback_ReturnZero_Unref_00437d10	Source/D2Client/UI/ui	sourcemap	2	2	0	1.000	MATCH		3	0
-00437d20	00437f2c	D2Launch::CharSel::CHARSEL_IsBetaRealm	Source/D2Launch/Src/CharSel	sourcemap	103	103	0	0.932	MATCH	18 refs unverified	524	0
-00437f30	00437f56	D2Launch::CharSel::Unreferenced_00437f30	Source/D2Launch/Src/CharSel	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	35	0
-00437f60	00438024	D2Launch::CharSel::CHARSEL_GetClassNameString	Source/D2Launch/Src/CharSel	sourcemap	43	43	0	1.000	MATCH		168	0
-00438030	0043805e	D2Launch::CharSel::CHARSEL_ClassHasAlternateDeath	Source/D2Launch/Src/CharSel	sourcemap	8	8	0	1.000	MATCH		28	0
-00438060	004380a3	D2Launch::CharSel::CHARSEL_DestroySelectedChar	Source/D2Launch/Src/CharSel	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	67	0
-004380b0	004380e1	D2Launch::CharSel::CHARSEL_GetDaysUntilExpiry	Source/D2Launch/Src/CharSel	sourcemap	25	25	0	1.000	MATCH		49	0
-004380f0	00438554	D2Launch::CharSel::DRAW_LocalCharsInSelectionScreen	Source/D2Launch/Src/CharSel	sourcemap	317	317	0	0.997	MATCH	23 refs unverified	1090	0
-00438560	00438ac8	D2Launch::CharSel::DRAW_LocalCharsInSelectionScreen0	Source/D2Launch/Src/CharSel	sourcemap	401	401	0	0.995	MATCH	30 refs unverified	1381	0
-00438ad0	00438e9a	D2Launch::CharSel::SAVEFILE_ParseSaveData	Source/D2Launch/Src/CharSel	sourcemap	270	270	0	0.996	MATCH	6 refs unverified	935	0
-00438ea0	00438f34	D2Launch::CharSel::CHARSEL_DestroyAllCharEntries	Source/D2Launch/Src/CharSel	sourcemap	44	44	0	1.000	MATCH	8 refs unverified	148	0
-00438f40	00438f6f	D2Launch::CharSel::Unreferenced_00438f40	Source/D2Launch/Src/CharSel	sourcemap	20	20	0	1.000	MATCH		47	0
-00438f70	0043909a	D2Launch::CharSel::CHARSEL_EnumerateLocalSaves	Source/D2Launch/Src/CharSel	sourcemap	84	84	0	1.000	MATCH	8 refs unverified	289	0
-004390a0	00439206	D2Launch::CharSel::CHARSEL_UpdateSelectionExpansion	Source/D2Launch/Src/CharSel	sourcemap	97	97	0	1.000	MATCH	24 refs unverified	358	0
-00439210	00439775	D2Launch::CharSel::CHARSEL_UpdateSelectedCharDisplay	Source/D2Launch/Src/CharSel	sourcemap	375	375	0	0.995	MATCH	62 refs unverified	1381	0
-00439780	0043983d	D2Launch::CharSel::UIMENU_SelectDifficultySinglePlayerOrTcpip	Source/D2Launch/Src/CharSel	sourcemap	62	62	0	1.000	MATCH		189	0
+00437d20	00437f2c	D2Launch::CharSel::sIsBetaRealm	Source/D2Launch/Src/CharSel	sourcemap	103	103	0	0.932	MATCH	18 refs unverified	524	0
+00437f30	00437f56	D2Launch::CharSel::CopySaveFileBaseName	Source/D2Launch/Src/CharSel	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	35	0
+00437f60	00438024	D2Launch::CharSel::sGetClassNameString	Source/D2Launch/Src/CharSel	sourcemap	43	43	0	1.000	MATCH		168	0
+00438030	0043805e	D2Launch::CharSel::sClassHasAlternateDeath	Source/D2Launch/Src/CharSel	sourcemap	8	8	0	1.000	MATCH		28	0
+00438060	004380a3	D2Launch::CharSel::FreeSelectedChar	Source/D2Launch/Src/CharSel	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	67	0
+004380b0	004380e1	D2Launch::CharSel::sGetDaysUntilExpiry	Source/D2Launch/Src/CharSel	sourcemap	25	25	0	1.000	MATCH		49	0
+004380f0	00438554	D2Launch::CharSel::DrawLocalCharsInSelectionScreen	Source/D2Launch/Src/CharSel	sourcemap	317	317	0	0.997	MATCH	23 refs unverified	1090	0
+00438560	00438ac8	D2Launch::CharSel::DrawLocalCharsInSelectionScreen0	Source/D2Launch/Src/CharSel	sourcemap	401	401	0	0.995	MATCH	30 refs unverified	1381	0
+00438ad0	00438e9a	D2Launch::CharSel::sSaveFileParseSaveData	Source/D2Launch/Src/CharSel	sourcemap	270	270	0	0.996	MATCH	6 refs unverified	935	0
+00438ea0	00438f34	D2Launch::CharSel::FreeAllCharEntries	Source/D2Launch/Src/CharSel	sourcemap	44	44	0	1.000	MATCH	8 refs unverified	148	0
+00438f40	00438f6f	D2Launch::CharSel::IsValidCharName	Source/D2Launch/Src/CharSel	sourcemap	20	20	0	1.000	MATCH		47	0
+00438f70	0043909a	D2Launch::CharSel::EnumLocalSaves	Source/D2Launch/Src/CharSel	sourcemap	84	84	0	1.000	MATCH	8 refs unverified	289	0
+004390a0	00439206	D2Launch::CharSel::UpdateSelectionExpansion	Source/D2Launch/Src/CharSel	sourcemap	97	97	0	1.000	MATCH	24 refs unverified	358	0
+00439210	00439775	D2Launch::CharSel::UpdateSelectedCharDisplay	Source/D2Launch/Src/CharSel	sourcemap	375	375	0	0.995	MATCH	62 refs unverified	1381	0
+00439780	0043983d	D2Launch::CharSel::UIMenuSelectDifficultySinglePlayerOrTcpip	Source/D2Launch/Src/CharSel	sourcemap	62	62	0	1.000	MATCH		189	0
 00439840	00439aef	D2Launch::CharSel::SelectCharHandler	Source/D2Launch/Src/CharSel	sourcemap	181	181	0	0.994	MATCH	24 refs unverified	687	0
-00439af0	00439b73	D2Launch::CharSel::UIMENU_CALLBACK_SetDificultySingleplayerTcpIp	Source/D2Launch/Src/CharSel	sourcemap	41	41	0	1.000	MATCH	3 refs unverified	131	0
-00439b80	00439b96	D2Launch::CharSel::UIMENU_Callback_NormalButtonSingleplayerTcpIp	Source/D2Launch/Src/CharSel	sourcemap	8	8	0	1.000	MATCH		22	0
-00439ba0	00439bb9	D2Launch::CharSel::UIMENU_Callback_NightmareButtonSingleplayerTcpIp	Source/D2Launch/Src/CharSel	sourcemap	8	8	0	1.000	MATCH		25	0
-00439bc0	00439bd9	D2Launch::CharSel::UIMENU_Callback_HellButtonSingleplayerTcpIp	Source/D2Launch/Src/CharSel	sourcemap	8	8	0	1.000	MATCH		25	0
-00439be0	00439c9b	D2Launch::CharSel::MAINMENU_OnPressShowExpansionCreditsPage	Source/D2Launch/Src/CharSel	sourcemap	57	57	0	1.000	MATCH		187	0
-00439ca0	00439cb6	D2Launch::CharSel::MAINMENU_OnPressDestroyFormListIfExpansion	Source/D2Launch/Src/CharSel	sourcemap	6	6	0	1.000	MATCH		22	0
-00439cc0	00439d35	D2Launch::CharSel::UIMENU_AreYouSureWouWantToDeleteThisCharacter	Source/D2Launch/Src/CharSel	sourcemap	37	37	0	1.000	MATCH		117	0
-00439d40	00439d4d	D2Launch::CharSel::CHARSEL_OnPressDestroyFormList	Source/D2Launch/Src/CharSel	sourcemap	3	3	0	1.000	MATCH		13	0
-00439d50	00439d5d	D2Launch::CharSel::CHARSEL_OnPressConfirmDeleteCharacter	Source/D2Launch/Src/CharSel	sourcemap	3	3	0	1.000	MATCH		13	0
-00439d60	00439d92	D2Launch::CharSel::CHARSEL_OnPressScrollCharListUp	Source/D2Launch/Src/CharSel	sourcemap	10	10	0	1.000	MATCH	4 refs unverified	50	0
-00439da0	00439de2	D2Launch::CharSel::CHARSEL_OnPressScrollCharListDown	Source/D2Launch/Src/CharSel	sourcemap	15	15	0	1.000	MATCH	6 refs unverified	66	0
-00439df0	00439e53	D2Launch::CharSel::MAINMENU_CharSelScrollbarCallback	Source/D2Launch/Src/CharSel	sourcemap	26	26	0	1.000	MATCH	8 refs unverified	99	0
-00439e60	00439e82	D2Launch::CharSel::CHARSEL_ScrollCharList	Source/D2Launch/Src/CharSel	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	34	0
-00439e90	0043a0c8	D2Launch::CharSel::CHARSEL_HandleKeyNavExpansion	Source/D2Launch/Src/CharSel	sourcemap	155	155	0	1.000	MATCH	25 refs unverified	544	0
-0043a0d0	0043a1ec	D2Launch::CharSel::CHARSEL_HandleKeyNavClassic	Source/D2Launch/Src/CharSel	sourcemap	71	71	0	1.000	MATCH	15 refs unverified	257	0
-0043a1f0	0043a26f	D2Launch::CharSel::CHARSEL_SetStatusMessage	Source/D2Launch/Src/CharSel	sourcemap	33	33	0	1.000	MATCH	7 refs unverified	127	0
-0043a270	0043a2ac	D2Launch::CharSel::CHARSEL_ShowWaitTimeout	Source/D2Launch/Src/CharSel	sourcemap	15	15	0	1.000	MATCH	3 refs unverified	60	0
-0043a2b0	0043a451	D2Launch::CharSel::CHARSEL_InitRealmSelection	Source/D2Launch/Src/CharSel	sourcemap	106	106	0	0.991	MATCH	15 refs unverified	417	0
-0043a460	0043a5ce	D2Launch::CharSel::CHARSEL_CreateCharEntry	Source/D2Launch/Src/CharSel	sourcemap	91	91	0	1.000	MATCH	3 refs unverified	366	0
-0043a5d0	0043a60e	D2Launch::CharSel::CHARSEL_AddCreateNewEntry	Source/D2Launch/Src/CharSel	sourcemap	18	18	0	1.000	MATCH	3 refs unverified	62	0
-0043a610	0043a642	D2Launch::CharSel::CHARSEL_AddRetrievingEntry	Source/D2Launch/Src/CharSel	sourcemap	17	17	0	1.000	MATCH	2 refs unverified	50	0
-0043a650	0043a72f	D2Launch::CharSel::CHARSEL_ClearCharDetailUI	Source/D2Launch/Src/CharSel	sourcemap	50	50	0	1.000	MATCH	15 refs unverified	223	0
-0043a730	0043a7de	D2Launch::CharSel::CHARSEL_ResetCharListUI	Source/D2Launch/Src/CharSel	sourcemap	37	37	0	1.000	MATCH	13 refs unverified	174	0
-0043a7e0	0043a7fe	D2Launch::CharSel::Unreferenced_0043a7e0	Source/D2Launch/Src/CharSel	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	30	0
-0043a800	0043a94b	D2Launch::CharSel::UIMENU_ChangeHavingMultipleRealmsAsia123	Source/D2Launch/Src/CharSel	sourcemap	90	90	0	1.000	MATCH	14 refs unverified	331	0
+00439af0	00439b73	D2Launch::CharSel::UIMenuCallbackSetDificultySingleplayerTcpIp	Source/D2Launch/Src/CharSel	sourcemap	41	41	0	1.000	MATCH	3 refs unverified	131	0
+00439b80	00439b96	D2Launch::CharSel::UIMenuCallbackNormalButtonSingleplayerTcpIp	Source/D2Launch/Src/CharSel	sourcemap	8	8	0	1.000	MATCH		22	0
+00439ba0	00439bb9	D2Launch::CharSel::UIMenuCallbackNightmareButtonSingleplayerTcpIp	Source/D2Launch/Src/CharSel	sourcemap	8	8	0	1.000	MATCH		25	0
+00439bc0	00439bd9	D2Launch::CharSel::UIMenuCallbackHellButtonSingleplayerTcpIp	Source/D2Launch/Src/CharSel	sourcemap	8	8	0	1.000	MATCH		25	0
+00439be0	00439c9b	D2Launch::CharSel::MainMenuOnPressShowExpansionCreditsPage	Source/D2Launch/Src/CharSel	sourcemap	57	57	0	1.000	MATCH		187	0
+00439ca0	00439cb6	D2Launch::CharSel::MainMenuOnPressDestroyFormListIfExpansion	Source/D2Launch/Src/CharSel	sourcemap	6	6	0	1.000	MATCH		22	0
+00439cc0	00439d35	D2Launch::CharSel::UIMenuAreYouSureWouWantToDeleteThisCharacter	Source/D2Launch/Src/CharSel	sourcemap	37	37	0	1.000	MATCH		117	0
+00439d40	00439d4d	D2Launch::CharSel::OnPressDestroyFormList	Source/D2Launch/Src/CharSel	sourcemap	3	3	0	1.000	MATCH		13	0
+00439d50	00439d5d	D2Launch::CharSel::OnPressConfirmDeleteCharacter	Source/D2Launch/Src/CharSel	sourcemap	3	3	0	1.000	MATCH		13	0
+00439d60	00439d92	D2Launch::CharSel::OnPressScrollCharListUp	Source/D2Launch/Src/CharSel	sourcemap	10	10	0	1.000	MATCH	4 refs unverified	50	0
+00439da0	00439de2	D2Launch::CharSel::OnPressScrollCharListDown	Source/D2Launch/Src/CharSel	sourcemap	15	15	0	1.000	MATCH	6 refs unverified	66	0
+00439df0	00439e53	D2Launch::CharSel::MainMenuCharSelScrollbarCallback	Source/D2Launch/Src/CharSel	sourcemap	26	26	0	1.000	MATCH	8 refs unverified	99	0
+00439e60	00439e82	D2Launch::CharSel::ScrollCharList	Source/D2Launch/Src/CharSel	sourcemap	10	10	0	1.000	MATCH	2 refs unverified	34	0
+00439e90	0043a0c8	D2Launch::CharSel::HandleKeyNavExpansion	Source/D2Launch/Src/CharSel	sourcemap	155	155	0	1.000	MATCH	25 refs unverified	544	0
+0043a0d0	0043a1ec	D2Launch::CharSel::HandleKeyNavClassic	Source/D2Launch/Src/CharSel	sourcemap	71	71	0	1.000	MATCH	15 refs unverified	257	0
+0043a1f0	0043a26f	D2Launch::CharSel::sSetStatusMessage	Source/D2Launch/Src/CharSel	sourcemap	33	33	0	1.000	MATCH	7 refs unverified	127	0
+0043a270	0043a2ac	D2Launch::CharSel::ShowWaitTimeout	Source/D2Launch/Src/CharSel	sourcemap	15	15	0	1.000	MATCH	3 refs unverified	60	0
+0043a2b0	0043a451	D2Launch::CharSel::InitRealmSelection	Source/D2Launch/Src/CharSel	sourcemap	106	106	0	0.991	MATCH	15 refs unverified	417	0
+0043a460	0043a5ce	D2Launch::CharSel::CreateCharEntry	Source/D2Launch/Src/CharSel	sourcemap	91	91	0	1.000	MATCH	3 refs unverified	366	0
+0043a5d0	0043a60e	D2Launch::CharSel::AddCreateNewEntry	Source/D2Launch/Src/CharSel	sourcemap	18	18	0	1.000	MATCH	3 refs unverified	62	0
+0043a610	0043a642	D2Launch::CharSel::AddRetrievingEntry	Source/D2Launch/Src/CharSel	sourcemap	17	17	0	1.000	MATCH	2 refs unverified	50	0
+0043a650	0043a72f	D2Launch::CharSel::ClearCharDetailUI	Source/D2Launch/Src/CharSel	sourcemap	50	50	0	1.000	MATCH	15 refs unverified	223	0
+0043a730	0043a7de	D2Launch::CharSel::ResetCharListUI	Source/D2Launch/Src/CharSel	sourcemap	37	37	0	1.000	MATCH	13 refs unverified	174	0
+0043a7e0	0043a7fe	D2Launch::CharSel::ResetCharSelection	Source/D2Launch/Src/CharSel	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	30	0
+0043a800	0043a94b	D2Launch::CharSel::UIMenuChangeHavingMultipleRealmsAsia123	Source/D2Launch/Src/CharSel	sourcemap	90	90	0	1.000	MATCH	14 refs unverified	331	0
 0043a950	0043a99f	D2Launch::CharSel::ChangeClosedRealmChoice	Source/D2Launch/Src/CharSel	sourcemap	16	16	0	1.000	MATCH	5 refs unverified	79	0
-0043a9a0	0043a9c1	D2Launch::CharSel::CHARSEL_OpenRealmChangeDialog	Source/D2Launch/Src/CharSel	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	33	0
-0043a9d0	0043aaa1	D2Launch::CharSel::CHARSEL_HandleCharListClick	Source/D2Launch/Src/CharSel	sourcemap	66	66	0	1.000	MATCH	13 refs unverified	209	0
-0043aab0	0043abf8	D2Launch::CharSel::CHARSEL_ParseRealmCharList	Source/D2Launch/Src/CharSel	sourcemap	112	112	0	1.000	MATCH	6 refs unverified	328	0
-0043ac00	0043ad01	D2Launch::CharSel::CHARSEL_OnPressPumpRealmCharListLoad	Source/D2Launch/Src/CharSel	sourcemap	64	64	0	1.000	MATCH	12 refs unverified	257	0
-0043ad10	0043adab	D2Launch::CharSel::CHARSEL_RequestRealmCharList	Source/D2Launch/Src/CharSel	sourcemap	48	48	0	0.979	MATCH	7 refs unverified	155	0
-0043adb0	0043ae22	D2Launch::CharSel::CHARSEL_LoadCharList	Source/D2Launch/Src/CharSel	sourcemap	31	31	0	1.000	MATCH	4 refs unverified	114	0
-0043ae30	0043b07a	D2Launch::CharSel::CHARSEL_InitCharSelScreen	Source/D2Launch/Src/CharSel	sourcemap	137	137	0	1.000	MATCH	42 refs unverified	583	0
-0043b080	0043b48f	D2Launch::CharSel::UIMENU_CharacterSelectAllGameTypes	Source/D2Launch/Src/CharSel	sourcemap	245	245	0	0.992	MATCH	62 refs unverified	1033	0
-0043b490	0043b4bf	D2Launch::Launcher::CHARSEL_OnPressLoadCharListForPreferredRealm	Source/D2Launch/Src/CharSel	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	47	0
-0043b4c0	0043b512	D2Launch::Launcher::CHARSEL_HandleRealmChange	Source/D2Launch/Src/CharSel	sourcemap	26	26	0	1.000	MATCH	3 refs unverified	82	0
+0043a9a0	0043a9c1	D2Launch::CharSel::OpenRealmChangeDialog	Source/D2Launch/Src/CharSel	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	33	0
+0043a9d0	0043aaa1	D2Launch::CharSel::HandleCharListClick	Source/D2Launch/Src/CharSel	sourcemap	66	66	0	1.000	MATCH	13 refs unverified	209	0
+0043aab0	0043abf8	D2Launch::CharSel::ParseRealmCharList	Source/D2Launch/Src/CharSel	sourcemap	112	112	0	1.000	MATCH	6 refs unverified	328	0
+0043ac00	0043ad01	D2Launch::CharSel::OnPressPumpRealmCharListLoad	Source/D2Launch/Src/CharSel	sourcemap	64	64	0	1.000	MATCH	12 refs unverified	257	0
+0043ad10	0043adab	D2Launch::CharSel::sRequestRealmCharList	Source/D2Launch/Src/CharSel	sourcemap	48	48	0	0.979	MATCH	7 refs unverified	155	0
+0043adb0	0043ae22	D2Launch::CharSel::LoadCharList	Source/D2Launch/Src/CharSel	sourcemap	31	31	0	1.000	MATCH	4 refs unverified	114	0
+0043ae30	0043b07a	D2Launch::CharSel::InitCharSelScreen	Source/D2Launch/Src/CharSel	sourcemap	137	137	0	1.000	MATCH	42 refs unverified	583	0
+0043b080	0043b48f	D2Launch::CharSel::UIMenuCharacterSelectAllGameTypes	Source/D2Launch/Src/CharSel	sourcemap	245	245	0	0.992	MATCH	62 refs unverified	1033	0
+0043b490	0043b4bf	D2Launch::Launcher::CharSelOnPressLoadCharListForPreferredRealm	Source/D2Launch/Src/CharSel	sourcemap	9	9	0	1.000	MATCH	3 refs unverified	47	0
+0043b4c0	0043b512	D2Launch::Launcher::CharSelHandleRealmChange	Source/D2Launch/Src/CharSel	sourcemap	26	26	0	1.000	MATCH	3 refs unverified	82	0
 0043b520	0043b6ae	D2Launch::Launcher::HandleUpdateToExpansion	Source/D2Launch/Src/CharSel	sourcemap	101	101	0	1.000	MATCH	4 refs unverified	398	0
-0043b6b0	0043b795	D2Launch::Launcher::LAUNCHER_StartGameWithSelectedCharacter	Source/D2Launch/Src/CharSel	sourcemap	62	62	0	0.984	MATCH	8 refs unverified	229	0
-0043b7a0	0043b7f1	D2Launch::Launcher::LAUNCHER_InitNetworkLobbyQueue	Source/D2Launch/Launcher	sourcemap	24	24	0	0.958	MATCH	3 refs unverified	81	0
-0043b800	0043b80f	D2Launch::Launcher::LAUNCHER_ClearBNetCallbacksAndShutdown	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	15	0
-0043b810	0043b81b	D2Launch::Launcher::LAUNCHER_SetBusyFlag	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-0043b820	0043b82b	D2Launch::Launcher::LAUNCHER_ClearBusyFlag	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
-0043b830	0043b836	D2Launch::Launcher::LAUNCHER_GetBusyFlag	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0043b840	0043b846	D2Launch::Launcher::LAUNCHER_IsBnetConnectInProgress	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0043b850	0043b882	D2Launch::Launcher::LAUNCHER_CheckRevisionAndShowDialog	Source/D2Launch/Launcher	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	50	0
-0043b890	0043b8d1	D2Launch::MainMenus::LAUNCHER_PollBNConnectionPump	Source/D2Launch/Src/MainMenus	sourcemap	19	19	0	1.000	MATCH	3 refs unverified	65	0
-0043b8e0	0043b935	D2Launch::Launcher::LAUNCHER_HandleBnetConnect_1	Source/D2Launch/Launcher	sourcemap	28	28	0	1.000	MATCH	4 refs unverified	85	0
-0043b940	0043b998	D2Launch::Launcher::LAUNCHER_PumpChangePasswordResponse	Source/D2Launch/Launcher	sourcemap	28	28	0	1.000	MATCH	4 refs unverified	88	0
-0043b9a0	0043b9e7	D2Launch::Launcher::LAUNCHER_DisconnectFromBnet	Source/D2Launch/Launcher	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	71	0
+0043b6b0	0043b795	D2Launch::Launcher::StartGameWithSelectedCharacter	Source/D2Launch/Src/CharSel	sourcemap	62	62	0	0.984	MATCH	8 refs unverified	229	0
+0043b7a0	0043b7f1	D2Launch::Launcher::InitNetworkLobbyQueue	Source/D2Launch/Launcher	sourcemap	24	24	0	0.958	MATCH	3 refs unverified	81	0
+0043b800	0043b80f	D2Launch::Launcher::ClearBNetCallbacksAndShutdown	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	15	0
+0043b810	0043b81b	D2Launch::Launcher::SetBusyFlag	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+0043b820	0043b82b	D2Launch::Launcher::ClearBusyFlag	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	11	0
+0043b830	0043b836	D2Launch::Launcher::GetBusyFlag	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0043b840	0043b846	D2Launch::Launcher::IsBnetConnectInProgress	Source/D2Launch/Launcher	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0043b850	0043b882	D2Launch::Launcher::CheckRevisionAndShowDialog	Source/D2Launch/Launcher	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	50	0
+0043b890	0043b8d1	D2Launch::MainMenus::PollBNConnectionPump	Source/D2Launch/Src/MainMenus	sourcemap	19	19	0	1.000	MATCH	3 refs unverified	65	0
+0043b8e0	0043b935	D2Launch::Launcher::HandleBnetConnect1	Source/D2Launch/Launcher	sourcemap	28	28	0	1.000	MATCH	4 refs unverified	85	0
+0043b940	0043b998	D2Launch::Launcher::PumpChangePasswordResponse	Source/D2Launch/Launcher	sourcemap	28	28	0	1.000	MATCH	4 refs unverified	88	0
+0043b9a0	0043b9e7	D2Launch::Launcher::DisconnectFromBnet	Source/D2Launch/Launcher	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	71	0
 0043b9f0	0043bf3c	D2Launch::Launcher::ShowOogErrorDialog	Source/D2Launch/Launcher	sourcemap	302	302	0	0.950	MATCH	23 refs unverified	1247	0
-0043bf40	0043bf58	D2Launch::Launcher::LAUNCHER_ShowOogErrorDialog_ForEnterEmail	Source/D2Launch/Launcher	sourcemap	10	10	0	1.000	MATCH		24	0
-0043bf60	0043c17b	D2Launch::Launcher::CLIENT_ConnectToBattleNet	Source/D2Launch/Launcher	sourcemap	157	157	0	0.987	MATCH	26 refs unverified	539	0
+0043bf40	0043bf58	D2Launch::Launcher::ShowOogErrorDialogForEnterEmail	Source/D2Launch/Launcher	sourcemap	10	10	0	1.000	MATCH		24	0
+0043bf60	0043c17b	D2Launch::Launcher::ConnectToBattleNet	Source/D2Launch/Launcher	sourcemap	157	157	0	0.987	MATCH	26 refs unverified	539	0
 0043c180	0043c4e8	D2Launch::Launcher::EnterEmailMessagePumper	Source/D2Launch/Launcher	sourcemap	269	269	0	0.989	MATCH	24 refs unverified	841	0
-0043c4f0	0043c529	D2Launch::Launcher::UIMENU_MainMenuWithoutMenuButWithDiabloLogo	Source/D2Launch/Launcher	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	57	0
-0043c530	0043c53a	D2Launch::Launcher::LAUNCHER_GetTime32	Source/D2Launch/Launcher	sourcemap	4	4	0	1.000	MATCH		10	0
-0043c540	0043c694	D2Launch::Launcher::LAUNCHER_InitNewCharacterSaveFile	Source/D2Launch/Launcher	sourcemap	90	90	0	1.000	MATCH	27 refs unverified	340	0
-0043c6a0	0043c6ac	D2Launch::Launcher::LAUNCHER_MarkCharacterHardcore	Source/D2Launch/Launcher	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
-0043c6b0	0043c74c	D2Launch::Launcher::LAUNCHER_WriteSaveFileToD2s	Source/D2Launch/Launcher	sourcemap	49	49	0	1.000	MATCH	3 refs unverified	156	0
-0043c750	0043c892	D2Launch::Launcher::LAUNCHER_DeleteCharacterFiles	Source/D2Launch/Launcher	sourcemap	100	100	0	0.990	MATCH	1 refs unverified	322	0
-0043c8a0	0043ca91	D2Launch::Launcher::LAUNCHER_LoadCharacterAppearanceFromD2s	Source/D2Launch/Launcher	sourcemap	148	148	0	0.993	MATCH	2 refs unverified	491	0
+0043c4f0	0043c529	D2Launch::Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo	Source/D2Launch/Launcher	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	57	0
+0043c530	0043c53a	D2Launch::Launcher::GetTime32	Source/D2Launch/Launcher	sourcemap	4	4	0	1.000	MATCH		10	0
+0043c540	0043c694	D2Launch::Launcher::InitNewCharacterSaveFile	Source/D2Launch/Launcher	sourcemap	90	90	0	1.000	MATCH	27 refs unverified	340	0
+0043c6a0	0043c6ac	D2Launch::Launcher::MarkCharacterHardcore	Source/D2Launch/Launcher	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	12	0
+0043c6b0	0043c74c	D2Launch::Launcher::WriteSaveFileToD2s	Source/D2Launch/Launcher	sourcemap	49	49	0	1.000	MATCH	3 refs unverified	156	0
+0043c750	0043c892	D2Launch::Launcher::DeleteCharacterFiles	Source/D2Launch/Launcher	sourcemap	100	100	0	0.990	MATCH	1 refs unverified	322	0
+0043c8a0	0043ca91	D2Launch::Launcher::LoadCharacterAppearanceFromD2s	Source/D2Launch/Launcher	sourcemap	148	148	0	0.993	MATCH	2 refs unverified	491	0
 0043caa0	0043cbd4	D2Launch::Launcher::UpdateSaveFileToExpansion	Source/D2Launch/Launcher	sourcemap	101	101	0	1.000	MATCH		308	0
 0043cbe0	0043cbec	D2Multi::ChatDlg::AppModeMultiplayerInit	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	0.667	MATCH	2 refs unverified	12	0
 0043cbf0	0043cbf1	D2Multi::ChatDlg::AppModeMultiplayerShutdown	Source/D2Multi/Src/ChatDlg	sourcemap	1	1	0	1.000	MATCH		1	0
-0043cc00	0043cc1d	D2Multi::ChatDlg::LAUNCHER_StringManipUtility	Source/D2Multi/Src/ChatDlg	sourcemap	12	12	0	1.000	MATCH		29	0
-0043cc20	0043cc26	D2Multi::ChatDlg::Unreferenced_0043cc20	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		6	0
-0043cc30	0043d50f	D2Multi::ChatDlg::IMAGE_LoadPredefinedImagesExEx	Source/D2Multi/Src/ChatDlg	sourcemap	543	543	0	1.000	MATCH	54 refs unverified	2271	0
-0043d510	0043d983	D2Multi::ChatDlg::LAUNCHER_FreeLauncherImages	Source/D2Multi/Src/ChatDlg	sourcemap	274	274	0	1.000	MATCH	108 refs unverified	1139	0
-0043d990	0043d9a0	D2Multi::ChatDlg::LAUNCHER_RestoreFocusToControl	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	16	0
-0043d9a0	0043d9ad	D2Multi::OOG::OOGUTIL_PrintCallback_SetFlag	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
-0043d9b0	0043d9df	D2Multi::ChatDlg::LAUNCHER_GenerateJoinGameRequestId	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	47	0
-0043d9e0	0043d9f2	D2Multi::ChatDlg::CHATDLG_OnPressUserListPrevPage	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
-0043da00	0043da12	D2Multi::ChatDlg::CHATDLG_OnPressUserListNextPage	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
-0043da20	0043da30	D2Multi::ChatDlg::CHATDLG_OnPressUserListPrevLine	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		16	0
-0043da30	0043da42	D2Multi::ChatDlg::CHATDLG_OnPressUserListNextLine	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
-0043da50	0043dac2	D2Multi::OOGUtilities::LAUNCHER_ReadRegistryValue	Source/D2Multi/Src/ChatDlg	sourcemap	44	44	0	1.000	MATCH		114	0
-0043dad0	0043dae3	D2Multi::ChatDlg::LAUNCHER_SetGameListCacheActive	Source/D2Multi/Src/ChatDlg	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	19	0
-0043daf0	0043db08	D2Multi::OOGUtilities::OOG_DisableControlCallback	Source/D2Multi/Src/ChatDlg	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	24	0
-0043db10	0043db16	D2Multi::ChatDlg::CHATDLG_IsLobbyInitialized	Source/D2Multi/Src/ChatDlg	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
-0043db20	0043db8b	D2Multi::ChatDlg::LAUNCHER_DestroyLauncherForms	Source/D2Multi/Src/ChatDlg	sourcemap	25	25	0	1.000	MATCH	10 refs unverified	107	0
-0043db90	0043db9d	D2Multi::ComCallback::EDITBOX_Cb_COMCALLBACK_ClearChannelUserList	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
-0043dba0	0043dbb6	D2Multi::OOGUtilities::EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine	Source/D2Multi/Src/ChatDlg	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	22	0
-0043dbc0	0043dbe8	D2Multi::OOGUtilities::OOG_WaitMCPThreadDonePump	Source/D2Multi/Src/ChatDlg	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	40	0
-0043dbf0	0043dc24	D2Multi::OOGUtilities::OOG_PollMCPCharLogonPump	Source/D2Multi/Src/ChatDlg	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
-0043dc30	0043dc4e	D2Multi::ChatDlg::isServerDown	Source/D2Multi/Src/ChatDlg	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	30	0
-0043dc50	0043dcd7	D2Multi::ChatDlg::LAUNCHER_AllocCharSelectComponent	Source/D2Multi/Src/ChatDlg	sourcemap	41	41	0	1.000	MATCH	4 refs unverified	135	0
-0043dce0	0043dcfc	D2Multi::ChatDlg::Unreferenced_0043dce0	Source/D2Multi/Src/ChatDlg	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	28	0
-0043dd00	0043ddc4	D2Multi::ChatDlg::LAUNCHER_GetDifficultyNameStringId	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH		168	0
-0043ddd0	0043e124	D2Multi::ChatDlg::UIMENU_CantTestItBeacuseItCrash	Source/D2Multi/Src/ChatDlg	sourcemap	238	238	0	0.996	MATCH	49 refs unverified	852	0
-0043e130	0043e171	D2Multi::ChatDlg::CHATDLG_DestroyLobbyChatForms	Source/D2Multi/Src/ChatDlg	sourcemap	17	17	0	1.000	MATCH	5 refs unverified	65	0
+0043cc00	0043cc1d	D2Multi::ChatDlg::LauncherStringManipUtility	Source/D2Multi/Src/ChatDlg	sourcemap	12	12	0	1.000	MATCH		29	0
+0043cc20	0043cc26	D2Multi::ChatDlg::Unknown1	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		6	0
+0043cc30	0043d50f	D2Multi::ChatDlg::ImageLoadPredefinedImagesExEx	Source/D2Multi/Src/ChatDlg	sourcemap	543	543	0	1.000	MATCH	54 refs unverified	2271	0
+0043d510	0043d983	D2Multi::ChatDlg::LauncherFreeLauncherImages	Source/D2Multi/Src/ChatDlg	sourcemap	274	274	0	1.000	MATCH	108 refs unverified	1139	0
+0043d990	0043d9a0	D2Multi::ChatDlg::LauncherRestoreFocusToControl	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	16	0
+0043d9a0	0043d9ad	D2Multi::OOG::PrintCallbackSetFlag	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
+0043d9b0	0043d9df	D2Multi::ChatDlg::LauncherGenerateJoinGameRequestId	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	47	0
+0043d9e0	0043d9f2	D2Multi::ChatDlg::OnPressUserListPrevPage	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
+0043da00	0043da12	D2Multi::ChatDlg::OnPressUserListNextPage	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
+0043da20	0043da30	D2Multi::ChatDlg::OnPressUserListPrevLine	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		16	0
+0043da30	0043da42	D2Multi::ChatDlg::OnPressUserListNextLine	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
+0043da50	0043dac2	D2Multi::OOGUtilities::sLauncherReadRegistryValue	Source/D2Multi/Src/ChatDlg	sourcemap	44	44	0	1.000	MATCH		114	0
+0043dad0	0043dae3	D2Multi::ChatDlg::LauncherSetGameListCacheActive	Source/D2Multi/Src/ChatDlg	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	19	0
+0043daf0	0043db08	D2Multi::OOGUtilities::DisableControlCallback	Source/D2Multi/Src/ChatDlg	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	24	0
+0043db10	0043db16	D2Multi::ChatDlg::IsLobbyInitialized	Source/D2Multi/Src/ChatDlg	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+0043db20	0043db8b	D2Multi::ChatDlg::LauncherFreeLauncherForms	Source/D2Multi/Src/ChatDlg	sourcemap	25	25	0	1.000	MATCH	10 refs unverified	107	0
+0043db90	0043db9d	D2Multi::ComCallback::EditboxCallbackCOMCallbackClearChannelUserList	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
+0043dba0	0043dbb6	D2Multi::OOGUtilities::EditboxCallbackD2WinTextBoxSetSelectedLine	Source/D2Multi/Src/ChatDlg	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	22	0
+0043dbc0	0043dbe8	D2Multi::OOGUtilities::WaitMCPThreadDonePump	Source/D2Multi/Src/ChatDlg	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	40	0
+0043dbf0	0043dc24	D2Multi::OOGUtilities::PollMCPCharLogonPump	Source/D2Multi/Src/ChatDlg	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	52	0
+0043dc30	0043dc4e	D2Multi::ChatDlg::IsServerDown	Source/D2Multi/Src/ChatDlg	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	30	0
+0043dc50	0043dcd7	D2Multi::ChatDlg::sLauncherAllocCharSelectComponent	Source/D2Multi/Src/ChatDlg	sourcemap	41	41	0	1.000	MATCH	4 refs unverified	135	0
+0043dce0	0043dcfc	D2Multi::ChatDlg::FreeCharSelCompositeUnit	Source/D2Multi/Src/ChatDlg	sourcemap	8	8	0	1.000	MATCH	2 refs unverified	28	0
+0043dd00	0043ddc4	D2Multi::ChatDlg::sLauncherGetDifficultyNameStringId	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH		168	0
+0043ddd0	0043e124	D2Multi::ChatDlg::UIMenuCantTestItBeacuseItCrash	Source/D2Multi/Src/ChatDlg	sourcemap	238	238	0	0.996	MATCH	49 refs unverified	852	0
+0043e130	0043e171	D2Multi::ChatDlg::FreeLobbyChatForms	Source/D2Multi/Src/ChatDlg	sourcemap	17	17	0	1.000	MATCH	5 refs unverified	65	0
 0043e180	0043e19e	D2Multi::ChatDlg::CHATDLG_UnixTimeToFileTime	Source/D2Multi/Src/ChatDlg	exact	11	11	0	1.000	MATCH		30	0
-0043e1a0	0043e22c	D2Multi::ChatDlg::CHATDLG_AddMultiLineText	Source/D2Multi/Src/ChatDlg	sourcemap	56	56	0	0.964	MATCH	2 refs unverified	140	0
-0043e230	0043e23c	D2Multi::ChatDlg::CHATDLG_InitializeCriticalSection	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
-0043e240	0043e24c	D2Multi::ChatDlg::CHATDLG_DeleteCriticalSection	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
-0043e250	0043e2d5	D2Multi::ChatDlg::StoreChatMsg	Source/D2Multi/Src/ChatDlg	sourcemap	49	49	0	1.000	MATCH		133	0
-0043e2e0	0043e30f	D2Multi::ChatDlg::CHATDLG_FreeChatMsgNode	Source/D2Multi/Src/ChatDlg	sourcemap	15	15	0	1.000	MATCH		47	0
-0043e310	0043e367	D2Multi::ChatDlg::StoreData	Source/D2Multi/Src/ChatDlg	sourcemap	24	24	0	1.000	MATCH	8 refs unverified	87	0
-0043e370	0043e3a0	D2Multi::ChatDlg::Unreferenced_0043e370	Source/D2Multi/Src/ChatDlg	sourcemap	15	15	0	1.000	MATCH	4 refs unverified	48	0
-0043e3a0	0043e443	D2Multi::ChatDlg::CHATDLG_ProcessPendingMessages	Source/D2Multi/Src/ChatDlg	sourcemap	50	50	0	1.000	MATCH	7 refs unverified	163	0
-0043e450	0043e4bf	D2Multi::ChatDlg::CHATDLG_FormatFileTimeToDate	Source/D2Multi/Src/ChatDlg	sourcemap	38	38	0	1.000	MATCH		111	0
-0043e4c0	0043e563	D2Multi::ChatDlg::CHATDLG_DisplayTimestampedMessage	Source/D2Multi/Src/ChatDlg	sourcemap	58	58	0	0.966	MATCH	2 refs unverified	163	0
-0043e570	0043e5e2	D2Multi::ChatDlg::CHATDLG_EnqueueClearMessage	Source/D2Multi/Src/ChatDlg	sourcemap	31	31	0	1.000	MATCH	6 refs unverified	114	0
-0043e5f0	0043e60e	D2Multi::ChatDlg::CHATDLG_AppendTextToTextBox	Source/D2Multi/Src/ChatDlg	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	30	0
-0043e610	0043e62e	D2Multi::ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback	Source/D2Multi/Src/ChatDlg	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	30	0
-0043e630	0043e65c	D2Multi::ChatDlg::FORMS_DisplayBattleNetNews	Source/D2Multi/Src/ChatDlg	sourcemap	15	15	0	1.000	MATCH	2 refs unverified	44	0
-0043e660	0043e6b7	D2Multi::ChatDlg::CHATDLG_UpdateChannelOkButtonState	Source/D2Multi/Src/ChatDlg	sourcemap	31	31	0	1.000	MATCH	2 refs unverified	87	0
-0043e6c0	0043e6d7	D2Multi::OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
-0043e6e0	0043e777	D2Multi::ChatDlg::someStrCompare	Source/D2Multi/Src/ChatDlg	sourcemap	69	69	0	1.000	MATCH		151	0
-0043e780	0043e859	D2Multi::ChatDlg::CHATDLG_HandleNotifyCommand	Source/D2Multi/Src/ChatDlg	sourcemap	73	73	0	1.000	MATCH	3 refs unverified	217	0
-0043e860	0043e8fb	D2Multi::ChatDlg::CHATDLG_FindSubstringMatch	Source/D2Multi/Src/ChatDlg	sourcemap	64	64	0	1.000	MATCH		155	0
-0043e900	0043e9c9	D2Multi::ChatDlg::CHATDLG_DetectCDKeyInString	Source/D2Multi/Src/ChatDlg	sourcemap	78	78	0	1.000	MATCH		201	0
-0043e9d0	0043ea20	D2Multi::ChatDlg::FORMS_CreateAnyFormFromListEx	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	0.950	MATCH	6 refs unverified	80	0
-0043ea20	0043ea67	D2Multi::ChatDlg::FORMS_DestroyListEx	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	1.000	MATCH	6 refs unverified	71	0
-0043ea70	0043eaf4	D2Multi::ChatDlg::UIMENU_DrawTitleAndSubtitleOnCenterScreen	Source/D2Multi/Src/ChatDlg	sourcemap	48	48	0	1.000	MATCH		132	0
-0043eb00	0043eb0d	D2Multi::ChatDlg::CHATDLG_DestroyListCallback	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
-0043eb10	0043eb2b	D2Multi::ChatDlg::CHATDLG_InvokeCallbackIfSet	Source/D2Multi/Src/ChatDlg	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	27	0
-0043eb30	0043eb94	D2Multi::ChatDlg::CHATDLG_OpenLadderTypeMenu	Source/D2Multi/Src/ChatDlg	sourcemap	25	25	0	1.000	MATCH		100	0
-0043eba0	0043ec50	D2Multi::ChatDlg::CHATDLG_UpdateButtonVisibility	Source/D2Multi/Src/ChatDlg	sourcemap	41	41	0	1.000	MATCH	12 refs unverified	176	0
-0043ec50	0043ec5d	D2Multi::ChatDlg::CHATDLG_SetLadderFilterAndRank	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	13	0
-0043ec60	0043ecd8	D2Multi::ChatDlg::CHATDLG_RequestLadderRank	Source/D2Multi/Src/ChatDlg	sourcemap	39	39	0	1.000	MATCH	7 refs unverified	120	0
-0043ece0	0043ed10	D2Multi::ChatDlg::CHATDLG_OnPressLadderPageUp	Source/D2Multi/Src/ChatDlg	sourcemap	12	12	0	1.000	MATCH	5 refs unverified	48	0
-0043ed10	0043ed44	D2Multi::ChatDlg::CHATDLG_OnPressLadderPageDown	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	6 refs unverified	52	0
-0043ed50	0043ed51	D2Multi::OOG::ChatDlg::CHATDLG_GameListCallback_Noop	Source/D2Multi/Src/ChatDlg	sourcemap	1	1	0	1.000	MATCH		1	0
-0043ed60	0043f053	D2Multi::ChatDlg::UIMENU_LadderBoard_PrintClassButtonLabels	Source/D2Multi/Src/ChatDlg	sourcemap	186	186	0	1.000	MATCH	9 refs unverified	755	0
-0043f060	0043f0d2	D2Multi::ChatDlg::CHATDLG_DisableAllLadderButtons	Source/D2Multi/Src/ChatDlg	sourcemap	27	27	0	1.000	MATCH	9 refs unverified	114	0
-0043f0e0	0043f14f	D2Multi::ChatDlg::CHATDLG_ClearLadderBoard	Source/D2Multi/Src/ChatDlg	sourcemap	30	30	0	1.000	MATCH	5 refs unverified	111	0
-0043f150	0043f1c5	D2Multi::ChatDlg::CHATDLG_GetLadderFilterForTab	Source/D2Multi/Src/ChatDlg	sourcemap	42	42	0	0.976	MATCH	1 refs unverified	117	0
-0043f1d0	0043f230	D2Multi::ChatDlg::CHATDLG_OnPressLadderOverall	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
-0043f230	0043f290	D2Multi::ChatDlg::CHATDLG_OnPressLadderAmazon	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
-0043f290	0043f2f0	D2Multi::ChatDlg::CHATDLG_OnPressLadderSorceress	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
-0043f2f0	0043f350	D2Multi::ChatDlg::CHATDLG_OnPressLadderNecromancer	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
-0043f350	0043f3b0	D2Multi::ChatDlg::CHATDLG_OnPressLadderPaladin	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
-0043f3b0	0043f410	D2Multi::ChatDlg::CHATDLG_OnPressLadderBarbarian	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
-0043f410	0043f470	D2Multi::ChatDlg::CHATDLG_OnPressLadderDruid	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
-0043f470	0043f4d0	D2Multi::ChatDlg::CHATDLG_OnPressLadderAssassin	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
-0043f4d0	0043f504	D2Multi::ChatDlg::CHATDLG_ClearChatHistory	Source/D2Multi/Src/ChatDlg	sourcemap	9	9	0	1.000	MATCH	4 refs unverified	43	0
-0043f510	0043f559	D2Multi::ChatDlg::CHATDLG_AppendChatToHistory	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	1.000	MATCH	7 refs unverified	73	0
-0043f560	0043f579	D2Multi::ChatDlg::CHATDLG_SetControlParent	Source/D2Multi/Src/ChatDlg	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	25	0
-0043f580	0043f58d	D2Multi::OOG::ChatDlg::CHATDLG_PrintCallback_SetFlag	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
-0043f590	0043f5e2	D2Multi::ChatDlg::CHATDLG_PollUserProfileReply	Source/D2Multi/Src/ChatDlg	sourcemap	23	23	0	1.000	MATCH	3 refs unverified	82	0
-0043f5f0	0043f623	D2Multi::ChatDlg::CHATDLG_SendProfileData	Source/D2Multi/Src/ChatDlg	sourcemap	18	18	0	1.000	MATCH	2 refs unverified	51	0
-0043f630	0043f71e	D2Multi::ChatDlg::CHATDLG_ToggleLadderNews	Source/D2Multi/Src/ChatDlg	sourcemap	70	70	0	1.000	MATCH	6 refs unverified	238	0
-0043f720	0043f72d	D2Multi::ChatDlg::CHATDLG_OnPressChatCommandsOK	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
-0043f730	0043f7f4	D2Multi::ChatDlg::CHATDLG_RefreshGameNameDisplay	Source/D2Multi/Src/ChatDlg	sourcemap	58	58	0	1.000	MATCH	4 refs unverified	196	0
-0043f800	0043f839	D2Multi::ChatDlg::CHATDLG_FreePlayerNameList	Source/D2Multi/Src/ChatDlg	sourcemap	16	16	0	1.000	MATCH	2 refs unverified	54	0
+0043e1a0	0043e22c	D2Multi::ChatDlg::sAddMultiLineText	Source/D2Multi/Src/ChatDlg	sourcemap	56	56	0	0.964	MATCH	2 refs unverified	140	0
+0043e230	0043e23c	D2Multi::ChatDlg::ChatDlgInitializeCriticalSection	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
+0043e240	0043e24c	D2Multi::ChatDlg::ChatDlgDeleteCriticalSection	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	12	0
+0043e250	0043e2d5	D2Multi::ChatDlg::sStoreChatMsg	Source/D2Multi/Src/ChatDlg	sourcemap	49	49	0	1.000	MATCH		133	0
+0043e2e0	0043e30f	D2Multi::ChatDlg::sFreeChatMsgNode	Source/D2Multi/Src/ChatDlg	sourcemap	15	15	0	1.000	MATCH		47	0
+0043e310	0043e367	D2Multi::ChatDlg::sStoreData	Source/D2Multi/Src/ChatDlg	sourcemap	24	24	0	1.000	MATCH	8 refs unverified	87	0
+0043e370	0043e3a0	D2Multi::ChatDlg::PopChatMessage	Source/D2Multi/Src/ChatDlg	sourcemap	15	15	0	1.000	MATCH	4 refs unverified	48	0
+0043e3a0	0043e443	D2Multi::ChatDlg::ProcessPendingMessages	Source/D2Multi/Src/ChatDlg	sourcemap	50	50	0	1.000	MATCH	7 refs unverified	163	0
+0043e450	0043e4bf	D2Multi::ChatDlg::sFormatFileTimeToDate	Source/D2Multi/Src/ChatDlg	sourcemap	38	38	0	1.000	MATCH		111	0
+0043e4c0	0043e563	D2Multi::ChatDlg::DisplayTimestampedMessage	Source/D2Multi/Src/ChatDlg	sourcemap	58	58	0	0.966	MATCH	2 refs unverified	163	0
+0043e570	0043e5e2	D2Multi::ChatDlg::EnqueueClearMessage	Source/D2Multi/Src/ChatDlg	sourcemap	31	31	0	1.000	MATCH	6 refs unverified	114	0
+0043e5f0	0043e60e	D2Multi::ChatDlg::AppendTextToTextBox	Source/D2Multi/Src/ChatDlg	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	30	0
+0043e610	0043e62e	D2Multi::ChatDlg::AppendTextToTextBoxForComCallback	Source/D2Multi/Src/ChatDlg	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	30	0
+0043e630	0043e65c	D2Multi::ChatDlg::FormsDisplayBattleNetNews	Source/D2Multi/Src/ChatDlg	sourcemap	15	15	0	1.000	MATCH	2 refs unverified	44	0
+0043e660	0043e6b7	D2Multi::ChatDlg::UpdateChannelOkButtonState	Source/D2Multi/Src/ChatDlg	sourcemap	31	31	0	1.000	MATCH	2 refs unverified	87	0
+0043e6c0	0043e6d7	D2Multi::OOG::DrawCallbackSetModeAndClearMsgLoop	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH	1 refs unverified	23	0
+0043e6e0	0043e777	D2Multi::ChatDlg::sSomeStrCompare	Source/D2Multi/Src/ChatDlg	sourcemap	69	69	0	1.000	MATCH		151	0
+0043e780	0043e859	D2Multi::ChatDlg::sHandleNotifyCommand	Source/D2Multi/Src/ChatDlg	sourcemap	73	73	0	1.000	MATCH	3 refs unverified	217	0
+0043e860	0043e8fb	D2Multi::ChatDlg::sFindSubstringMatch	Source/D2Multi/Src/ChatDlg	sourcemap	64	64	0	1.000	MATCH		155	0
+0043e900	0043e9c9	D2Multi::ChatDlg::DetectCDKeyInString	Source/D2Multi/Src/ChatDlg	sourcemap	78	78	0	1.000	MATCH		201	0
+0043e9d0	0043ea20	D2Multi::ChatDlg::sFormsCreateAnyFormFromListEx	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	0.950	MATCH	6 refs unverified	80	0
+0043ea20	0043ea67	D2Multi::ChatDlg::FormsFreeListEx	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	1.000	MATCH	6 refs unverified	71	0
+0043ea70	0043eaf4	D2Multi::ChatDlg::UIMenuDrawTitleAndSubtitleOnCenterScreen	Source/D2Multi/Src/ChatDlg	sourcemap	48	48	0	1.000	MATCH		132	0
+0043eb00	0043eb0d	D2Multi::ChatDlg::FreeListCallback	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
+0043eb10	0043eb2b	D2Multi::ChatDlg::InvokeCallbackIfSet	Source/D2Multi/Src/ChatDlg	sourcemap	11	11	0	1.000	MATCH	1 refs unverified	27	0
+0043eb30	0043eb94	D2Multi::ChatDlg::OpenLadderTypeMenu	Source/D2Multi/Src/ChatDlg	sourcemap	25	25	0	1.000	MATCH		100	0
+0043eba0	0043ec50	D2Multi::ChatDlg::UpdateButtonVisibility	Source/D2Multi/Src/ChatDlg	sourcemap	41	41	0	1.000	MATCH	12 refs unverified	176	0
+0043ec50	0043ec5d	D2Multi::ChatDlg::SetLadderFilterAndRank	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	13	0
+0043ec60	0043ecd8	D2Multi::ChatDlg::RequestLadderRank	Source/D2Multi/Src/ChatDlg	sourcemap	39	39	0	1.000	MATCH	7 refs unverified	120	0
+0043ece0	0043ed10	D2Multi::ChatDlg::OnPressLadderPageUp	Source/D2Multi/Src/ChatDlg	sourcemap	12	12	0	1.000	MATCH	5 refs unverified	48	0
+0043ed10	0043ed44	D2Multi::ChatDlg::OnPressLadderPageDown	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	6 refs unverified	52	0
+0043ed50	0043ed51	D2Multi::OOG::ChatDlg::GameListCallbackNoop	Source/D2Multi/Src/ChatDlg	sourcemap	1	1	0	1.000	MATCH		1	0
+0043ed60	0043f053	D2Multi::ChatDlg::UIMenuLadderBoardPrintClassButtonLabels	Source/D2Multi/Src/ChatDlg	sourcemap	186	186	0	1.000	MATCH	9 refs unverified	755	0
+0043f060	0043f0d2	D2Multi::ChatDlg::DisableAllLadderButtons	Source/D2Multi/Src/ChatDlg	sourcemap	27	27	0	1.000	MATCH	9 refs unverified	114	0
+0043f0e0	0043f14f	D2Multi::ChatDlg::ClearLadderBoard	Source/D2Multi/Src/ChatDlg	sourcemap	30	30	0	1.000	MATCH	5 refs unverified	111	0
+0043f150	0043f1c5	D2Multi::ChatDlg::sGetLadderFilterForTab	Source/D2Multi/Src/ChatDlg	sourcemap	42	42	0	0.976	MATCH	1 refs unverified	117	0
+0043f1d0	0043f230	D2Multi::ChatDlg::OnPressLadderOverall	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
+0043f230	0043f290	D2Multi::ChatDlg::OnPressLadderAmazon	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
+0043f290	0043f2f0	D2Multi::ChatDlg::OnPressLadderSorceress	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
+0043f2f0	0043f350	D2Multi::ChatDlg::OnPressLadderNecromancer	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
+0043f350	0043f3b0	D2Multi::ChatDlg::OnPressLadderPaladin	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
+0043f3b0	0043f410	D2Multi::ChatDlg::OnPressLadderBarbarian	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
+0043f410	0043f470	D2Multi::ChatDlg::OnPressLadderDruid	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
+0043f470	0043f4d0	D2Multi::ChatDlg::OnPressLadderAssassin	Source/D2Multi/Src/ChatDlg	sourcemap	19	19	0	1.000	MATCH	7 refs unverified	96	0
+0043f4d0	0043f504	D2Multi::ChatDlg::ClearChatHistory	Source/D2Multi/Src/ChatDlg	sourcemap	9	9	0	1.000	MATCH	4 refs unverified	43	0
+0043f510	0043f559	D2Multi::ChatDlg::sAppendChatToHistory	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	1.000	MATCH	7 refs unverified	73	0
+0043f560	0043f579	D2Multi::ChatDlg::SetControlParent	Source/D2Multi/Src/ChatDlg	sourcemap	10	10	0	1.000	MATCH	1 refs unverified	25	0
+0043f580	0043f58d	D2Multi::OOG::ChatDlg::PrintCallbackSetFlag	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
+0043f590	0043f5e2	D2Multi::ChatDlg::PollUserProfileReply	Source/D2Multi/Src/ChatDlg	sourcemap	23	23	0	1.000	MATCH	3 refs unverified	82	0
+0043f5f0	0043f623	D2Multi::ChatDlg::SendProfileData	Source/D2Multi/Src/ChatDlg	sourcemap	18	18	0	1.000	MATCH	2 refs unverified	51	0
+0043f630	0043f71e	D2Multi::ChatDlg::ToggleLadderNews	Source/D2Multi/Src/ChatDlg	sourcemap	70	70	0	1.000	MATCH	6 refs unverified	238	0
+0043f720	0043f72d	D2Multi::ChatDlg::OnPressChatCommandsOK	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
+0043f730	0043f7f4	D2Multi::ChatDlg::RefreshGameNameDisplay	Source/D2Multi/Src/ChatDlg	sourcemap	58	58	0	1.000	MATCH	4 refs unverified	196	0
+0043f800	0043f839	D2Multi::ChatDlg::FreePlayerNameList	Source/D2Multi/Src/ChatDlg	sourcemap	16	16	0	1.000	MATCH	2 refs unverified	54	0
 0043f840	0043f846	D2MCPClient::McpConnect::IncomingReturn	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH		6	0
-0043f850	0043f862	D2Multi::ChatDlg::CHATDLG_CancelGameCreate	Source/D2Multi/Src/ChatDlg	sourcemap	5	5	0	1.000	MATCH		18	0
-0043f870	0043f898	D2Multi::ChatDlg::CHATDLG_ParseCommandArgument	Source/D2Multi/Src/ChatDlg	sourcemap	18	18	0	1.000	MATCH		40	0
+0043f850	0043f862	D2Multi::ChatDlg::CancelGameCreate	Source/D2Multi/Src/ChatDlg	sourcemap	5	5	0	1.000	MATCH		18	0
+0043f870	0043f898	D2Multi::ChatDlg::sParseCommandArgument	Source/D2Multi/Src/ChatDlg	sourcemap	18	18	0	1.000	MATCH		40	0
 0043f8a0	0043f8b3	D2Multi::ChatDlg::SafeDefaultChannel	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH		19	0
-0043f8c0	0043f92d	D2Multi::ChatDlg::CHATDLG_DestroyAllForms	Source/D2Multi/Src/ChatDlg	sourcemap	22	22	0	1.000	MATCH	7 refs unverified	109	0
-0043f930	0043f96f	D2Multi::ChatDlg::CHATDLG_SetDestroyCallback	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	0.950	MATCH	2 refs unverified	63	0
-0043f970	0043f9a9	D2Multi::CHATDLG_DestroyFormsAndShowLadder	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
-0043f9b0	0043fb45	D2Multi::ChatDlg::CHATDLG_HandleTabCompletion	Source/D2Multi/Src/ChatDlg	sourcemap	113	113	0	1.000	MATCH	9 refs unverified	402	0
-0043fb50	0043fbc6	D2Multi::ChatDlg::UIMENU_DrawSpecificJoinGameError	Source/D2Multi/Src/ChatDlg	sourcemap	33	33	0	1.000	MATCH	8 refs unverified	118	0
-0043fbd0	0043fc14	D2Multi::ChatDlg::CHATDLG_ResetButtonsAndForms	Source/D2Multi/Src/ChatDlg	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	68	0
-0043fc20	0043fe39	D2Multi::ChatDlg::CHATDLG_CreateAllForms	Source/D2Multi/Src/ChatDlg	sourcemap	132	132	0	0.992	MATCH	43 refs unverified	537	0
-0043fe40	0043ff9d	D2Multi::ChatDlg::OOGMENU_CreateGame	Source/D2Multi/Src/ChatDlg	sourcemap	96	96	0	0.990	MATCH	16 refs unverified	349	0
-0043ffa0	00440107	D2Multi::ChatDlg::OOGMENU_JoinGame	Source/D2Multi/Src/ChatDlg	sourcemap	99	99	0	0.990	MATCH	16 refs unverified	359	0
-00440110	0044011d	D2Multi::ChatDlg::EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
-00440120	0044013a	D2Multi::ChatDlg::CHATDLG_OnPressChatWarningCancel	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	26	0
-00440140	004401b5	D2Multi::ChatDlg::UIMENU_DrawTitleOnCenterSmaller	Source/D2Multi/Src/ChatDlg	sourcemap	40	40	0	1.000	MATCH	2 refs unverified	117	0
-004401c0	00440240	D2Multi::ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen	Source/D2Multi/Src/ChatDlg	sourcemap	42	42	0	1.000	MATCH	3 refs unverified	128	0
-00440240	00440252	D2Multi::ChatDlg::CHATDLG_OnPressCloseDialog	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
-00440260	00440299	D2Multi::ChatDlg::CHATDLG_OnPressCloseLadderBoard	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
-004402a0	0044034c	D2Multi::ChatDlg::CHATDLG_UpdateChatRoomList	Source/D2Multi/Src/ChatDlg	sourcemap	59	59	0	1.000	MATCH	6 refs unverified	169	0
-00440350	004403d7	D2Multi::ChatDlg::CHATDLG_OnTimerRequestLadderData	Source/D2Multi/Src/ChatDlg	sourcemap	32	32	0	1.000	MATCH	15 refs unverified	135	0
-004403e0	004403ed	D2Multi::CHATDLG_OnPressDestroyAllForms	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
-004403f0	004406ee	D2Multi::ChatDlg::CHATDLG_HandleChatListClick	Source/D2Multi/Src/ChatDlg	sourcemap	237	237	0	0.996	MATCH	16 refs unverified	765	0
-004406f0	004408a5	D2Multi::ChatDlg::UIMENU_LadderBoard_PrintClassesAndTableHeaders	Source/D2Multi/Src/ChatDlg	sourcemap	106	106	0	1.000	MATCH	12 refs unverified	437	0
-004408b0	0044097c	D2Multi::ChatDlg::CHATDLG_OpenLadderClassicSoftcore	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH	16 refs unverified	204	0
-00440980	00440a4c	D2Multi::ChatDlg::CHATDLG_OpenLadderClassicHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH	16 refs unverified	204	0
-00440a50	00440b21	D2Multi::ChatDlg::CHATDLG_OpenLadderExpansionSoftcore	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH	16 refs unverified	209	0
-00440b30	00440c01	D2Multi::ChatDlg::CHATDLG_OpenLadderExpansionHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH	16 refs unverified	209	0
-00440c10	00440c33	D2Multi::ChatDlg::CHATDLG_OnPressLadderClassicSoftcore	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	35	0
-00440c40	00440c63	D2Multi::ChatDlg::CHATDLG_OnPressLadderExpansionSoftcore	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	35	0
-00440c70	00440c93	D2Multi::ChatDlg::CHATDLG_OnPressLadderExpansionHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	35	0
-00440ca0	00440d0e	D2Multi::ChatDlg::CHATDLG_ReadUserProfile	Source/D2Multi/Src/ChatDlg	sourcemap	27	27	0	1.000	MATCH	7 refs unverified	110	0
-00440d10	00440da8	D2Multi::ChatDlg::CHATDLG_StorePlayerName	Source/D2Multi/Src/ChatDlg	sourcemap	45	45	0	1.000	MATCH	3 refs unverified	152	0
-00440db0	00440dda	D2Multi::CHATDLG_ShowGatewaySelectTitle	Source/D2Multi/Src/ChatDlg	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	42	0
-00440de0	00440fb5	D2Multi::OOGUtilities::OOGUTIL_OpenBrowserWithURL	Source/D2Multi/Src/ChatDlg	sourcemap	141	141	0	1.000	MATCH	4 refs unverified	469	0
-00440fc0	004411dc	D2Multi::OOGUtilities::OOGUTIL_OpenChannelDialog	Source/D2Multi/Src/ChatDlg	sourcemap	144	144	0	1.000	MATCH	33 refs unverified	540	0
-004411e0	00441232	D2Multi::OOGUtilities::OOGUTIL_JoinChannelAndDestroyForms	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	1.000	MATCH	6 refs unverified	82	0
-00441240	00441295	D2Multi::OOGUtilities::OOGUTIL_JoinChannelFromInput	Source/D2Multi/Src/ChatDlg	sourcemap	24	24	0	1.000	MATCH	2 refs unverified	85	0
-004412a0	00441320	D2Multi::OOGUtilities::OOGUTIL_JoinDefaultChannel	Source/D2Multi/Src/ChatDlg	sourcemap	38	38	0	0.974	MATCH	3 refs unverified	128	0
-00441320	004413d2	D2Multi::OOGUtilities::OOGUTIL_HandleChannelListDoubleClick	Source/D2Multi/Src/ChatDlg	sourcemap	50	50	0	1.000	MATCH	8 refs unverified	178	0
+0043f8c0	0043f92d	D2Multi::ChatDlg::FreeAllForms	Source/D2Multi/Src/ChatDlg	sourcemap	22	22	0	1.000	MATCH	7 refs unverified	109	0
+0043f930	0043f96f	D2Multi::ChatDlg::SetDestroyCallback	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	0.950	MATCH	2 refs unverified	63	0
+0043f970	0043f9a9	D2Multi::ChatDlgFreeFormsAndShowLadder	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
+0043f9b0	0043fb45	D2Multi::ChatDlg::HandleTabCompletion	Source/D2Multi/Src/ChatDlg	sourcemap	113	113	0	1.000	MATCH	9 refs unverified	402	0
+0043fb50	0043fbc6	D2Multi::ChatDlg::UIMenuDrawSpecificJoinGameError	Source/D2Multi/Src/ChatDlg	sourcemap	33	33	0	1.000	MATCH	8 refs unverified	118	0
+0043fbd0	0043fc14	D2Multi::ChatDlg::ResetButtonsAndForms	Source/D2Multi/Src/ChatDlg	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	68	0
+0043fc20	0043fe39	D2Multi::ChatDlg::CreateAllForms	Source/D2Multi/Src/ChatDlg	sourcemap	132	132	0	0.992	MATCH	43 refs unverified	537	0
+0043fe40	0043ff9d	D2Multi::ChatDlg::OOGMenuCreateGame	Source/D2Multi/Src/ChatDlg	sourcemap	96	96	0	0.990	MATCH	16 refs unverified	349	0
+0043ffa0	00440107	D2Multi::ChatDlg::OOGMenuJoinGame	Source/D2Multi/Src/ChatDlg	sourcemap	99	99	0	0.990	MATCH	16 refs unverified	359	0
+00440110	0044011d	D2Multi::ChatDlg::EditboxCallbackChatDlgUpdateChannelOkButtonState	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
+00440120	0044013a	D2Multi::ChatDlg::OnPressChatWarningCancel	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	26	0
+00440140	004401b5	D2Multi::ChatDlg::UIMenuDrawTitleOnCenterSmaller	Source/D2Multi/Src/ChatDlg	sourcemap	40	40	0	1.000	MATCH	2 refs unverified	117	0
+004401c0	00440240	D2Multi::ChatDlg::UIMenuPrintSmallTitleOnCenterScreen	Source/D2Multi/Src/ChatDlg	sourcemap	42	42	0	1.000	MATCH	3 refs unverified	128	0
+00440240	00440252	D2Multi::ChatDlg::OnPressCloseDialog	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
+00440260	00440299	D2Multi::ChatDlg::OnPressCloseLadderBoard	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
+004402a0	0044034c	D2Multi::ChatDlg::UpdateChatRoomList	Source/D2Multi/Src/ChatDlg	sourcemap	59	59	0	1.000	MATCH	6 refs unverified	169	0
+00440350	004403d7	D2Multi::ChatDlg::OnTimerRequestLadderData	Source/D2Multi/Src/ChatDlg	sourcemap	32	32	0	1.000	MATCH	15 refs unverified	135	0
+004403e0	004403ed	D2Multi::ChatDlgOnPressDestroyAllForms	Source/D2Multi/Src/ChatDlg	sourcemap	3	3	0	1.000	MATCH		13	0
+004403f0	004406ee	D2Multi::ChatDlg::HandleChatListClick	Source/D2Multi/Src/ChatDlg	sourcemap	237	237	0	0.996	MATCH	16 refs unverified	765	0
+004406f0	004408a5	D2Multi::ChatDlg::UIMenuLadderBoardPrintClassesAndTableHeaders	Source/D2Multi/Src/ChatDlg	sourcemap	106	106	0	1.000	MATCH	12 refs unverified	437	0
+004408b0	0044097c	D2Multi::ChatDlg::OpenLadderClassicSoftcore	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH	16 refs unverified	204	0
+00440980	00440a4c	D2Multi::ChatDlg::OpenLadderClassicHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH	16 refs unverified	204	0
+00440a50	00440b21	D2Multi::ChatDlg::OpenLadderExpansionSoftcore	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH	16 refs unverified	209	0
+00440b30	00440c01	D2Multi::ChatDlg::OpenLadderExpansionHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	43	43	0	1.000	MATCH	16 refs unverified	209	0
+00440c10	00440c33	D2Multi::ChatDlg::OnPressLadderClassicSoftcore	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	35	0
+00440c40	00440c63	D2Multi::ChatDlg::OnPressLadderExpansionSoftcore	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	35	0
+00440c70	00440c93	D2Multi::ChatDlg::OnPressLadderExpansionHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	2 refs unverified	35	0
+00440ca0	00440d0e	D2Multi::ChatDlg::ReadUserProfile	Source/D2Multi/Src/ChatDlg	sourcemap	27	27	0	1.000	MATCH	7 refs unverified	110	0
+00440d10	00440da8	D2Multi::ChatDlg::StorePlayerName	Source/D2Multi/Src/ChatDlg	sourcemap	45	45	0	1.000	MATCH	3 refs unverified	152	0
+00440db0	00440dda	D2Multi::ChatDlgShowGatewaySelectTitle	Source/D2Multi/Src/ChatDlg	sourcemap	9	9	0	1.000	MATCH	1 refs unverified	42	0
+00440de0	00440fb5	D2Multi::OOGUtilities::OpenBrowserWithURL	Source/D2Multi/Src/ChatDlg	sourcemap	141	141	0	1.000	MATCH	4 refs unverified	469	0
+00440fc0	004411dc	D2Multi::OOGUtilities::OpenChannelDialog	Source/D2Multi/Src/ChatDlg	sourcemap	144	144	0	1.000	MATCH	33 refs unverified	540	0
+004411e0	00441232	D2Multi::OOGUtilities::JoinChannelAndFreeForms	Source/D2Multi/Src/ChatDlg	sourcemap	20	20	0	1.000	MATCH	6 refs unverified	82	0
+00441240	00441295	D2Multi::OOGUtilities::JoinChannelFromInput	Source/D2Multi/Src/ChatDlg	sourcemap	24	24	0	1.000	MATCH	2 refs unverified	85	0
+004412a0	00441320	D2Multi::OOGUtilities::JoinDefaultChannel	Source/D2Multi/Src/ChatDlg	sourcemap	38	38	0	0.974	MATCH	3 refs unverified	128	0
+00441320	004413d2	D2Multi::OOGUtilities::HandleChannelListDoubleClick	Source/D2Multi/Src/ChatDlg	sourcemap	50	50	0	1.000	MATCH	8 refs unverified	178	0
 004413e0	004414be	D2Multi::OOGUtilities::AbleToJoinGameOrBanned	Source/D2Multi/Src/ChatDlg	sourcemap	56	56	0	1.000	MATCH	10 refs unverified	222	0
-004414c0	004414f7	D2Multi::OOGUtilities::Unreferenced_004414c0	Source/D2Multi/Src/ChatDlg	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	55	0
+004414c0	004414f7	D2Multi::OOGUtilities::JoinGameIfAllowed	Source/D2Multi/Src/ChatDlg	sourcemap	18	18	0	1.000	MATCH	1 refs unverified	55	0
 00441500	00441a81	D2Multi::OOGUtilities::JoinOrCreateGame	Source/D2Multi/Src/ChatDlg	sourcemap	291	291	0	0.997	MATCH	44 refs unverified	1178	0
-00441a90	00441b6f	D2Multi::OOGUtilities::OOGMENU_RestoreMCPConnection	Source/D2Multi/Src/ChatDlg	sourcemap	60	60	0	1.000	MATCH	7 refs unverified	223	0
-00441b70	00442141	D2Multi::ChatDlg::CHATDLG_RunChatLobbyScreen	Source/D2Multi/Src/ChatDlg	sourcemap	376	376	0	0.995	MATCH	89 refs unverified	1486	0
-00442150	00442178	D2Multi::OOGUtilities::fAPPMODE_multiplayer_ReturnAppMode_Caller	Source/D2Multi/Src/ChatDlg	sourcemap	12	12	0	1.000	MATCH	2 refs unverified	40	0
-00442180	00442346	D2Multi::ChatDlg::OOGUTIL_HandleReplyCommand	Source/D2Multi/Src/ChatDlg	sourcemap	150	150	0	1.000	MATCH	5 refs unverified	451	0
-00442350	0044236e	D2Multi::ChatDlg::CHATDLG_OnPressLadderClassicHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	30	0
-00442370	004423a9	D2Multi::CHATDLG_DestroyFormsAndOpenChannelDialog	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
-004423b0	0044280e	D2Multi::ChatDlg::OOGUTIL_HandleChatCommands	Source/D2Multi/Src/ChatDlg	sourcemap	373	373	0	1.000	MATCH	3 refs unverified	1118	0
-00442810	004428a9	D2Multi::OOGUtilities::CHAT_SendOutOfGameMessage	Source/D2Multi/Src/ChatDlg	sourcemap	41	41	0	1.000	MATCH	10 refs unverified	153	0
-004428b0	004428c2	D2Multi::OOGUtilities::OOGUTIL_OnPressChatWarningOk	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
-004428d0	0044299f	D2Multi::ChatDlg::OOGUTIL_SendChatMessage	Source/D2Multi/Src/ChatDlg	sourcemap	70	70	0	1.000	MATCH	6 refs unverified	207	0
-004429a0	00442a6d	D2Multi::OOGUtilities::OOGUTIL_SendChatMessageWide	Source/D2Multi/OOGUtilities	sourcemap	59	59	0	0.983	MATCH	4 refs unverified	205	0
-00442a70	00442a7f	D2Multi::OOGUtilities::Unreferenced_00442a70	Source/D2Multi/OOGUtilities	sourcemap	6	6	0	1.000	MATCH		15	0
+00441a90	00441b6f	D2Multi::OOGUtilities::OOGMenuRestoreMCPConnection	Source/D2Multi/Src/ChatDlg	sourcemap	60	60	0	1.000	MATCH	7 refs unverified	223	0
+00441b70	00442141	D2Multi::ChatDlg::RunChatLobbyScreen	Source/D2Multi/Src/ChatDlg	sourcemap	376	376	0	0.995	MATCH	89 refs unverified	1486	0
+00442150	00442178	D2Multi::OOGUtilities::AppModeMultiplayerReturnAppModeCaller	Source/D2Multi/Src/ChatDlg	sourcemap	12	12	0	1.000	MATCH	2 refs unverified	40	0
+00442180	00442346	D2Multi::ChatDlg::sOOGUtilHandleReplyCommand	Source/D2Multi/Src/ChatDlg	sourcemap	150	150	0	1.000	MATCH	5 refs unverified	451	0
+00442350	0044236e	D2Multi::ChatDlg::OnPressLadderClassicHardcore	Source/D2Multi/Src/ChatDlg	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	30	0
+00442370	004423a9	D2Multi::ChatDlgFreeFormsAndOpenChannelDialog	Source/D2Multi/Src/ChatDlg	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
+004423b0	0044280e	D2Multi::ChatDlg::OOGUtilHandleChatCommands	Source/D2Multi/Src/ChatDlg	sourcemap	373	373	0	1.000	MATCH	3 refs unverified	1118	0
+00442810	004428a9	D2Multi::OOGUtilities::ChatSendOutOfGameMessage	Source/D2Multi/Src/ChatDlg	sourcemap	41	41	0	1.000	MATCH	10 refs unverified	153	0
+004428b0	004428c2	D2Multi::OOGUtilities::OnPressChatWarningOk	Source/D2Multi/Src/ChatDlg	sourcemap	4	4	0	1.000	MATCH		18	0
+004428d0	0044299f	D2Multi::ChatDlg::OOGUtilSendChatMessage	Source/D2Multi/Src/ChatDlg	sourcemap	70	70	0	1.000	MATCH	6 refs unverified	207	0
+004429a0	00442a6d	D2Multi::OOGUtilities::SendChatMessageWide	Source/D2Multi/OOGUtilities	sourcemap	59	59	0	0.983	MATCH	4 refs unverified	205	0
+00442a70	00442a7f	D2Multi::OOGUtilities::Unknown1	Source/D2Multi/OOGUtilities	sourcemap	6	6	0	1.000	MATCH		15	0
 00442a80	00442aa9	D2Multi::OOGUtilities::OOGUTIL_CanJoinNightmare	Source/D2Multi/OOGUtilities	exact	12	12	0	1.000	MATCH		41	0
 00442ab0	00442ad9	D2Multi::OOGUtilities::OOGUTIL_CanJoinHell	Source/D2Multi/OOGUtilities	exact	12	12	0	1.000	MATCH		41	0
-00442ae0	00442b14	D2Multi::OOGUtilities::OOGUTIL_GetStringEnd	Source/D2Multi/OOGUtilities	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	52	0
-00442b20	00442b8c	D2Multi::OOGUtilities::OOGUTIL_CheckCharacterLevel	Source/D2Multi/OOGUtilities	sourcemap	44	44	0	1.000	MATCH	1 refs unverified	108	0
-00442b90	00442c18	D2Multi::OOGUtilities::OOGMENU_AddGameToCache	Source/D2Multi/OOGUtilities	sourcemap	45	45	0	1.000	MATCH	8 refs unverified	136	0
-00442c20	00442dc6	D2Multi::OOGUtilities::OOGMENU_RefreshGameListDisplay	Source/D2Multi/OOGUtilities	sourcemap	134	134	0	1.000	MATCH	21 refs unverified	419	0
-00442dd0	00442df1	D2Multi::OOGUtilities::OOGUTIL_SetPendingJoinGame	Source/D2Multi/OOGUtilities	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	33	0
-00442e00	00442e2c	D2Multi::OOGUtilities::OOGMENU_RequestGameInfo	Source/D2Multi/OOGUtilities	sourcemap	9	9	0	1.000	MATCH	5 refs unverified	44	0
-00442e30	00442eab	D2Multi::OOGUtilities::OOGUTIL_ShowGameListEntryDetails	Source/D2Multi/OOGUtilities	sourcemap	41	41	0	0.976	MATCH	7 refs unverified	123	0
-00442eb0	0044312c	D2Multi::OOGUtilities::OOGMENU_DisplayGameDetails	Source/D2Multi/OOGUtilities	sourcemap	182	182	0	0.989	MATCH	12 refs unverified	608	0
-00443130	004431aa	D2Multi::OOGUtilities::UIMENU_DestroyLobbyAndJoinGameForms	Source/D2Multi/OOGUtilities	sourcemap	26	26	0	1.000	MATCH	12 refs unverified	122	0
-004431b0	00443220	D2Multi::OOGUtilities::OOGUTIL_LoadMaxPlayersSetting	Source/D2Multi/OOGUtilities	sourcemap	36	36	0	1.000	MATCH	1 refs unverified	112	0
-00443220	0044335c	D2Multi::OOGUtilities::OOGUTIL_UpdateGameListFilter	Source/D2Multi/OOGUtilities	sourcemap	64	64	0	1.000	MATCH	31 refs unverified	316	0
-00443360	0044338d	D2Multi::OOGUtilities::OOGUTIL_ParseMaxPlayersEditBox	Source/D2Multi/OOGUtilities	sourcemap	16	16	0	1.000	MATCH	2 refs unverified	45	0
-00443390	004433bd	D2Multi::OOGUtilities::OOGUTIL_Unused4	Source/D2Multi/OOGUtilities	sourcemap	16	16	0	1.000	MATCH	2 refs unverified	45	0
-004433c0	0044341f	D2Multi::OOGUtilities::OOGUTIL_OnPressMaxPlayersUp	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	0.929	MATCH	5 refs unverified	95	0
-00443420	0044347f	D2Multi::OOGUtilities::OOGUTIL_OnPressMaxPlayersDown	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	0.929	MATCH	5 refs unverified	95	0
-00443480	004434df	D2Multi::OOGUtilities::OOGUTIL_OnPressLevelRestrictionUp	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	0.929	MATCH	5 refs unverified	95	0
-004434e0	0044353e	D2Multi::OOGUtilities::OOGUTIL_OnPressLevelRestrictionDown	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	0.929	MATCH	5 refs unverified	94	0
-00443540	004435d0	D2Multi::OOGUtilities::OOGUTIL_SendPasswordPacket	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	1.000	MATCH		72	0
-004435d0	004435f6	D2Multi::OOGUtilities::OOGUTIL_IsFirstCharPrintableAscii	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH		38	0
-00443600	00443626	D2Multi::OOGUtilities::OOGUTIL_FilterPrintableAsciiChar	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH		38	0
-00443630	004437d4	D2Multi::OOGUtilities::OOGUTIL_RefreshGameList	Source/D2Multi/OOGUtilities	sourcemap	129	129	0	1.000	MATCH	9 refs unverified	420	0
-004437e0	0044383d	D2Multi::OOGUtilities::OOGUTIL_SetJoinGameError	Source/D2Multi/OOGUtilities	sourcemap	30	30	0	1.000	MATCH	2 refs unverified	93	0
-00443840	00443868	D2Multi::OOGUtilities::OOGUTIL_EnterChatPumpCallback	Source/D2Multi/OOGUtilities	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	40	0
-00443870	0044387d	D2Multi::OOGUtilities::UIMENU_TitleClickCallback	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
-00443880	004438b5	D2Multi::OOGUtilities::OOG_PollMCPJoinD2GSPump	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	53	0
-004438c0	004438d7	D2Multi::OOGUtilities::OOGUTIL_OnPressWaitInLineCancel	Source/D2Multi/OOGUtilities	sourcemap	5	5	0	1.000	MATCH		23	0
-004438e0	004439e6	D2Multi::OOGUtilities::OOGUTIL_HandleGameListEntry	Source/D2Multi/OOGUtilities	sourcemap	99	99	0	1.000	MATCH	2 refs unverified	262	0
-004439f0	00443c09	D2Multi::OOGUtilities::OOGUTIL_ProcessGameListEntry	Source/D2Multi/OOGUtilities	sourcemap	170	170	0	1.000	MATCH	7 refs unverified	537	0
-00443c10	00443c18	D2Multi::OOGUtilities::OOGUTIL_OnPressNoAction	Source/D2Multi/OOGUtilities	sourcemap	2	2	0	1.000	MATCH		8	0
-00443c20	00443c65	D2Multi::OOGUtilities::OOGUTIL_OnPressDifficultyNormal	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	69	0
-00443c70	00443cb8	D2Multi::OOGUtilities::OOGUTIL_OnPressDifficultyNightmare	Source/D2Multi/OOGUtilities	sourcemap	14	14	0	1.000	MATCH	5 refs unverified	72	0
-00443cc0	00443d08	D2Multi::OOGUtilities::OOGUTIL_OnPressDifficultyHell	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	72	0
-00443d10	00443d41	D2Multi::OOGUtilities::OOGUTIL_SetProfileUser	Source/D2Multi/OOGUtilities	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	49	0
-00443d50	00443e0e	D2Multi::OOGUtilities::UIMENU_PlayerProfileLabels	Source/D2Multi/OOGUtilities	sourcemap	40	40	0	1.000	MATCH	15 refs unverified	190	0
-00443e10	00443eed	D2Multi::OOGUtilities::OOGUTIL_CloseProfileDialog	Source/D2Multi/OOGUtilities	sourcemap	46	46	0	1.000	MATCH	21 refs unverified	221	0
-00443ef0	00443f48	D2Multi::OOGUtilities::OOGUTIL_OnPressProfileLadder	Source/D2Multi/OOGUtilities	sourcemap	21	21	0	1.000	MATCH	6 refs unverified	88	0
-00443f50	00443f61	D2Multi::OOGUtilities::OOGUTIL_GetProfileCharacterName	Source/D2Multi/OOGUtilities	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	17	0
-00443f70	00443f7d	D2Multi::OOGUtilities::OOGUTIL_OnPressProfileClose	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
-00443f80	00444020	D2Multi::OOGUtilities::OOGUTIL_OnPressProfileOK	Source/D2Multi/OOGUtilities	sourcemap	49	49	0	1.000	MATCH	5 refs unverified	160	0
-00444020	00444e1b	D2Multi::OOGUtilities::UIMENU_DialogWindowChatCommands	Source/D2Multi/OOGUtilities	sourcemap	788	788	0	1.000	MATCH	173 refs unverified	3579	0
-00444e20	00444e63	D2Multi::OOGUtilities::OOGUTIL_DestroyChatCommandsDialog	Source/D2Multi/OOGUtilities	sourcemap	14	14	0	1.000	MATCH	6 refs unverified	67	0
-00444e70	00445015	D2Multi::OOGUtilities::OOGUTIL_RequestGameListFromServer	Source/D2Multi/OOGUtilities	sourcemap	146	146	0	0.993	MATCH	8 refs unverified	421	0
-00445020	0044509e	D2Multi::OOGUtilities::OOGMENU_RequestGameList	Source/D2Multi/OOGUtilities	sourcemap	34	34	0	1.000	MATCH	7 refs unverified	126	0
-004450a0	004450b7	D2Multi::OOGUtilities::OOGUTIL_SendGamePassword	Source/D2Multi/OOGUtilities	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	23	0
-004450c0	004450cd	D2Multi::OOGUtilities::EDITBOX_Cb_OOGUTIL_SetJoinGameError	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
-004450d0	004451b8	D2Multi::OOGUtilities::OOGUTIL_HandleGameCreation	Source/D2Multi/OOGUtilities	sourcemap	65	65	0	1.000	MATCH	10 refs unverified	232	0
-004451c0	004452fc	D2Multi::OOGUtilities::OOGUTIL_UpdateLevelRestrictionControls	Source/D2Multi/OOGUtilities	sourcemap	74	74	0	1.000	MATCH	17 refs unverified	316	0
-00445300	004453a5	D2Multi::OOGUtilities::OOGUTIL_LoadLevelRestrictionSetting	Source/D2Multi/OOGUtilities	sourcemap	50	50	0	1.000	MATCH	3 refs unverified	165	0
-004453b0	0044552b	D2Multi::OOGUtilities::UIMENU_WaitInLine	Source/D2Multi/OOGUtilities	sourcemap	91	91	0	1.000	MATCH	14 refs unverified	379	0
-00445530	00445542	D2Multi::OOGUtilities::OOGUTIL_OnTimerRefreshWaitInLine	Source/D2Multi/OOGUtilities	sourcemap	4	4	0	1.000	MATCH		18	0
-00445550	00445694	D2Multi::OOGUtilities::OOGUTIL_OnPressLevelRestrictionCheckbox	Source/D2Multi/OOGUtilities	sourcemap	76	76	0	1.000	MATCH	17 refs unverified	324	0
-004456a0	004456ad	D2Multi::OOGUtilities::EDITBOX_Cb_OOGUTIL_RefreshGameList	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
-004456b0	004456bd	D2Multi::OOGUtilities::OOGUTILITIES_EditBoxInput_RefreshGameList_ForMaxPlayers	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
-004456c0	004456cd	D2Multi::OOGUtilities::OOGUTILITIES_EditBoxInput_RefreshGameList_ForLevelRestriction	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
-004456d0	00445a71	D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket	Source/D2Multi/OOGUtilities	sourcemap	270	270	0	1.000	MATCH	24 refs unverified	929	0
-00445a80	00445c63	D2Multi::OOGUtilities::OOGUTIL_CreateEditProfileDialog	Source/D2Multi/OOGUtilities	sourcemap	118	118	0	1.000	MATCH	35 refs unverified	483	0
-00445c70	00445ded	D2Multi::OOGUtilities::OOGUTIL_CreateViewProfileDialog	Source/D2Multi/OOGUtilities	sourcemap	101	101	0	0.990	MATCH	22 refs unverified	373	0
-00445df0	00445fe6	D2Multi::OOGUtilities::UIMENU_JoinGame	Source/D2Multi/OOGUtilities	sourcemap	107	107	0	1.000	MATCH	40 refs unverified	502	0
-00445ff0	0044677e	D2Multi::OOGUtilities::OOGUTIL_OpenCreateGameDialog	Source/D2Multi/OOGUtilities	sourcemap	451	451	0	0.987	MATCH	141 refs unverified	1934	0
-00446780	004467c3	D2Multi::CHATDLG_DestroyFormsAndJoinGame	Source/D2Multi/D2MultiRoot	sourcemap	14	14	0	1.000	MATCH	4 refs unverified	67	0
-004467d0	00446809	D2Multi::CHATDLG_DestroyFormsAndOpenCreateGameDialog	Source/D2Multi/D2MultiRoot	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
-00446810	00446819	D2Multi::OOGUtilities::OOGUTIL_StrChr	Source/D2Multi/OOGUtilities	sourcemap	4	4	0	1.000	MATCH		9	0
-00446820	0044683b	D2Multi::OOGUtilities::OOGUTIL_GetAccountName	Source/D2Multi/OOGUtilities	sourcemap	13	13	0	1.000	MATCH		27	0
-00446840	0044687e	D2Multi::OOGUtilities::OOGUTIL_CopyChannelName	Source/D2Multi/OOGUtilities	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	62	0
+00442ae0	00442b14	D2Multi::OOGUtilities::GetStringEnd	Source/D2Multi/OOGUtilities	sourcemap	17	17	0	0.941	MATCH	1 refs unverified	52	0
+00442b20	00442b8c	D2Multi::OOGUtilities::CheckCharacterLevel	Source/D2Multi/OOGUtilities	sourcemap	44	44	0	1.000	MATCH	1 refs unverified	108	0
+00442b90	00442c18	D2Multi::OOGUtilities::OOGMenuAddGameToCache	Source/D2Multi/OOGUtilities	sourcemap	45	45	0	1.000	MATCH	8 refs unverified	136	0
+00442c20	00442dc6	D2Multi::OOGUtilities::OOGMenuRefreshGameListDisplay	Source/D2Multi/OOGUtilities	sourcemap	134	134	0	1.000	MATCH	21 refs unverified	419	0
+00442dd0	00442df1	D2Multi::OOGUtilities::SetPendingJoinGame	Source/D2Multi/OOGUtilities	sourcemap	11	11	0	1.000	MATCH	2 refs unverified	33	0
+00442e00	00442e2c	D2Multi::OOGUtilities::OOGMenuRequestGameInfo	Source/D2Multi/OOGUtilities	sourcemap	9	9	0	1.000	MATCH	5 refs unverified	44	0
+00442e30	00442eab	D2Multi::OOGUtilities::sShowGameListEntryDetails	Source/D2Multi/OOGUtilities	sourcemap	41	41	0	0.976	MATCH	7 refs unverified	123	0
+00442eb0	0044312c	D2Multi::OOGUtilities::OOGMenuDisplayGameDetails	Source/D2Multi/OOGUtilities	sourcemap	182	182	0	0.989	MATCH	12 refs unverified	608	0
+00443130	004431aa	D2Multi::OOGUtilities::UIMenuDestroyLobbyAndJoinGameForms	Source/D2Multi/OOGUtilities	sourcemap	26	26	0	1.000	MATCH	12 refs unverified	122	0
+004431b0	00443220	D2Multi::OOGUtilities::LoadMaxPlayersSetting	Source/D2Multi/OOGUtilities	sourcemap	36	36	0	1.000	MATCH	1 refs unverified	112	0
+00443220	0044335c	D2Multi::OOGUtilities::UpdateGameListFilter	Source/D2Multi/OOGUtilities	sourcemap	64	64	0	1.000	MATCH	31 refs unverified	316	0
+00443360	0044338d	D2Multi::OOGUtilities::ParseMaxPlayersEditBox	Source/D2Multi/OOGUtilities	sourcemap	16	16	0	1.000	MATCH	2 refs unverified	45	0
+00443390	004433bd	D2Multi::OOGUtilities::OOGUtil	Source/D2Multi/OOGUtilities	sourcemap	16	16	0	1.000	MATCH	2 refs unverified	45	0
+004433c0	0044341f	D2Multi::OOGUtilities::OnPressMaxPlayersUp	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	0.929	MATCH	5 refs unverified	95	0
+00443420	0044347f	D2Multi::OOGUtilities::OnPressMaxPlayersDown	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	0.929	MATCH	5 refs unverified	95	0
+00443480	004434df	D2Multi::OOGUtilities::OnPressLevelRestrictionUp	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	0.929	MATCH	5 refs unverified	95	0
+004434e0	0044353e	D2Multi::OOGUtilities::OnPressLevelRestrictionDown	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	0.929	MATCH	5 refs unverified	94	0
+00443540	004435d0	D2Multi::OOGUtilities::SendPasswordPacket	Source/D2Multi/OOGUtilities	sourcemap	28	28	0	1.000	MATCH		72	0
+004435d0	004435f6	D2Multi::OOGUtilities::IsFirstCharPrintableAscii	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH		38	0
+00443600	00443626	D2Multi::OOGUtilities::FilterPrintableAsciiChar	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH		38	0
+00443630	004437d4	D2Multi::OOGUtilities::RefreshGameList	Source/D2Multi/OOGUtilities	sourcemap	129	129	0	1.000	MATCH	9 refs unverified	420	0
+004437e0	0044383d	D2Multi::OOGUtilities::SetJoinGameError	Source/D2Multi/OOGUtilities	sourcemap	30	30	0	1.000	MATCH	2 refs unverified	93	0
+00443840	00443868	D2Multi::OOGUtilities::EnterChatPumpCallback	Source/D2Multi/OOGUtilities	sourcemap	14	14	0	1.000	MATCH	1 refs unverified	40	0
+00443870	0044387d	D2Multi::OOGUtilities::UIMenuTitleClickCallback	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH	1 refs unverified	13	0
+00443880	004438b5	D2Multi::OOGUtilities::PollMCPJoinD2GSPump	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH	1 refs unverified	53	0
+004438c0	004438d7	D2Multi::OOGUtilities::OnPressWaitInLineCancel	Source/D2Multi/OOGUtilities	sourcemap	5	5	0	1.000	MATCH		23	0
+004438e0	004439e6	D2Multi::OOGUtilities::HandleGameListEntry	Source/D2Multi/OOGUtilities	sourcemap	99	99	0	1.000	MATCH	2 refs unverified	262	0
+004439f0	00443c09	D2Multi::OOGUtilities::ProcessGameListEntry	Source/D2Multi/OOGUtilities	sourcemap	170	170	0	1.000	MATCH	7 refs unverified	537	0
+00443c10	00443c18	D2Multi::OOGUtilities::OnPressNoAction	Source/D2Multi/OOGUtilities	sourcemap	2	2	0	1.000	MATCH		8	0
+00443c20	00443c65	D2Multi::OOGUtilities::OnPressDifficultyNormal	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	69	0
+00443c70	00443cb8	D2Multi::OOGUtilities::OnPressDifficultyNightmare	Source/D2Multi/OOGUtilities	sourcemap	14	14	0	1.000	MATCH	5 refs unverified	72	0
+00443cc0	00443d08	D2Multi::OOGUtilities::OnPressDifficultyHell	Source/D2Multi/OOGUtilities	sourcemap	15	15	0	1.000	MATCH	5 refs unverified	72	0
+00443d10	00443d41	D2Multi::OOGUtilities::sSetProfileUser	Source/D2Multi/OOGUtilities	sourcemap	16	16	0	1.000	MATCH	3 refs unverified	49	0
+00443d50	00443e0e	D2Multi::OOGUtilities::UIMenuPlayerProfileLabels	Source/D2Multi/OOGUtilities	sourcemap	40	40	0	1.000	MATCH	15 refs unverified	190	0
+00443e10	00443eed	D2Multi::OOGUtilities::CloseProfileDialog	Source/D2Multi/OOGUtilities	sourcemap	46	46	0	1.000	MATCH	21 refs unverified	221	0
+00443ef0	00443f48	D2Multi::OOGUtilities::OnPressProfileLadder	Source/D2Multi/OOGUtilities	sourcemap	21	21	0	1.000	MATCH	6 refs unverified	88	0
+00443f50	00443f61	D2Multi::OOGUtilities::GetProfileCharacterName	Source/D2Multi/OOGUtilities	sourcemap	5	5	0	1.000	MATCH	1 refs unverified	17	0
+00443f70	00443f7d	D2Multi::OOGUtilities::OnPressProfileClose	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
+00443f80	00444020	D2Multi::OOGUtilities::OnPressProfileOK	Source/D2Multi/OOGUtilities	sourcemap	49	49	0	1.000	MATCH	5 refs unverified	160	0
+00444020	00444e1b	D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands	Source/D2Multi/OOGUtilities	sourcemap	788	788	0	1.000	MATCH	173 refs unverified	3579	0
+00444e20	00444e63	D2Multi::OOGUtilities::FreeChatCommandsDialog	Source/D2Multi/OOGUtilities	sourcemap	14	14	0	1.000	MATCH	6 refs unverified	67	0
+00444e70	00445015	D2Multi::OOGUtilities::RequestGameListFromServer	Source/D2Multi/OOGUtilities	sourcemap	146	146	0	0.993	MATCH	8 refs unverified	421	0
+00445020	0044509e	D2Multi::OOGUtilities::OOGMenuRequestGameList	Source/D2Multi/OOGUtilities	sourcemap	34	34	0	1.000	MATCH	7 refs unverified	126	0
+004450a0	004450b7	D2Multi::OOGUtilities::SendGamePassword	Source/D2Multi/OOGUtilities	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	23	0
+004450c0	004450cd	D2Multi::OOGUtilities::EditboxCallbackOOGUtilSetJoinGameError	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
+004450d0	004451b8	D2Multi::OOGUtilities::HandleGameCreation	Source/D2Multi/OOGUtilities	sourcemap	65	65	0	1.000	MATCH	10 refs unverified	232	0
+004451c0	004452fc	D2Multi::OOGUtilities::UpdateLevelRestrictionControls	Source/D2Multi/OOGUtilities	sourcemap	74	74	0	1.000	MATCH	17 refs unverified	316	0
+00445300	004453a5	D2Multi::OOGUtilities::LoadLevelRestrictionSetting	Source/D2Multi/OOGUtilities	sourcemap	50	50	0	1.000	MATCH	3 refs unverified	165	0
+004453b0	0044552b	D2Multi::OOGUtilities::UIMenuWaitInLine	Source/D2Multi/OOGUtilities	sourcemap	91	91	0	1.000	MATCH	14 refs unverified	379	0
+00445530	00445542	D2Multi::OOGUtilities::OnTimerRefreshWaitInLine	Source/D2Multi/OOGUtilities	sourcemap	4	4	0	1.000	MATCH		18	0
+00445550	00445694	D2Multi::OOGUtilities::OnPressLevelRestrictionCheckbox	Source/D2Multi/OOGUtilities	sourcemap	76	76	0	1.000	MATCH	17 refs unverified	324	0
+004456a0	004456ad	D2Multi::OOGUtilities::EditboxCallbackOOGUtilRefreshGameList	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
+004456b0	004456bd	D2Multi::OOGUtilities::EditBoxInputRefreshGameListForMaxPlayers	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
+004456c0	004456cd	D2Multi::OOGUtilities::EditBoxInputRefreshGameListForLevelRestriction	Source/D2Multi/OOGUtilities	sourcemap	3	3	0	1.000	MATCH		13	0
+004456d0	00445a71	D2Multi::OOGUtilities::MCPPrepareGameCreatePacket	Source/D2Multi/OOGUtilities	sourcemap	270	270	0	1.000	MATCH	24 refs unverified	929	0
+00445a80	00445c63	D2Multi::OOGUtilities::CreateEditProfileDialog	Source/D2Multi/OOGUtilities	sourcemap	118	118	0	1.000	MATCH	35 refs unverified	483	0
+00445c70	00445ded	D2Multi::OOGUtilities::CreateViewProfileDialog	Source/D2Multi/OOGUtilities	sourcemap	101	101	0	0.990	MATCH	22 refs unverified	373	0
+00445df0	00445fe6	D2Multi::OOGUtilities::UIMenuJoinGame	Source/D2Multi/OOGUtilities	sourcemap	107	107	0	1.000	MATCH	40 refs unverified	502	0
+00445ff0	0044677e	D2Multi::OOGUtilities::OpenCreateGameDialog	Source/D2Multi/OOGUtilities	sourcemap	451	451	0	0.987	MATCH	141 refs unverified	1934	0
+00446780	004467c3	D2Multi::ChatDlgDestroyFormsAndJoinGame	Source/D2Multi/D2MultiRoot	sourcemap	14	14	0	1.000	MATCH	4 refs unverified	67	0
+004467d0	00446809	D2Multi::ChatDlgDestroyFormsAndOpenCreateGameDialog	Source/D2Multi/D2MultiRoot	sourcemap	13	13	0	1.000	MATCH	3 refs unverified	57	0
+00446810	00446819	D2Multi::OOGUtilities::OOGUtilitiesStrChr	Source/D2Multi/OOGUtilities	sourcemap	4	4	0	1.000	MATCH		9	0
+00446820	0044683b	D2Multi::OOGUtilities::GetAccountName	Source/D2Multi/OOGUtilities	sourcemap	13	13	0	1.000	MATCH		27	0
+00446840	0044687e	D2Multi::OOGUtilities::CopyChannelName	Source/D2Multi/OOGUtilities	sourcemap	31	31	0	1.000	MATCH	1 refs unverified	62	0
 00446880	00446885	D2Client::UI::Button::ButtonImplementation::OnMouseMove_Unref_00446880	Source/D2Client/UI/Button/ButtonImplementation	sourcemap	2	2	0	1.000	MATCH		5	0
-00446890	004468e8	D2Multi::OOGUtilities::OOGUTIL_ValidateUsername1	Source/D2Multi/OOGUtilities	sourcemap	29	29	0	1.000	MATCH	1 refs unverified	88	0
-004468f0	0044694b	D2Multi::OOGUtilities::OOGUTIL_ValidateUsername2	Source/D2Multi/OOGUtilities	sourcemap	29	29	0	1.000	MATCH	1 refs unverified	91	0
-00446950	00446962	D2Multi::CHATDLG_OpenChatCommandsDialogRestoreFocus	Source/D2Multi/D2MultiRoot	sourcemap	4	4	0	1.000	MATCH		18	0
-00446970	00446a00	D2Multi::OOGUtilities::OOGUTIL_ValidateUsername3	Source/D2Multi/OOGUtilities	sourcemap	40	40	0	1.000	MATCH	3 refs unverified	144	0
-00446a00	00446a8d	D2Multi::OOGUtilities::OOGUTIL_ValidateUsername4	Source/D2Multi/OOGUtilities	sourcemap	39	39	0	0.974	MATCH	6 refs unverified	141	0
-00446a90	00446b28	D2Multi::OOGUtilities::OOGUTIL_AppendChatText	Source/D2Multi/OOGUtilities	sourcemap	54	54	0	0.981	MATCH	2 refs unverified	152	0
-00446b30	00446b6e	D2Multi::OOGUtilities::OOGUTIL_ValidateStringFilter	Source/D2Multi/OOGUtilities	sourcemap	18	18	0	1.000	MATCH		62	0
-00446b70	00446c9c	D2Multi::ComCallback::COMCALLBACK_HandleBannerAdFile	Source/D2Multi/Src/ComCallback	sourcemap	85	85	0	1.000	MATCH	5 refs unverified	288	0
-00446ca0	00446cef	D2Multi::ComCallback::Unreferenced_00446ca0	Source/D2Multi/Src/ComCallback	sourcemap	23	23	0	1.000	MATCH	5 refs unverified	79	0
-00446cf0	00446cf6	D2Multi::ComCallback::COMCALLBACK_GetCurrentChannelName	Source/D2Multi/Src/ComCallback	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
+00446890	004468e8	D2Multi::OOGUtilities::CheckUsername1	Source/D2Multi/OOGUtilities	sourcemap	29	29	0	1.000	MATCH	1 refs unverified	88	0
+004468f0	0044694b	D2Multi::OOGUtilities::CheckUsername2	Source/D2Multi/OOGUtilities	sourcemap	29	29	0	1.000	MATCH	1 refs unverified	91	0
+00446950	00446962	D2Multi::ChatDlgOpenChatCommandsDialogRestoreFocus	Source/D2Multi/D2MultiRoot	sourcemap	4	4	0	1.000	MATCH		18	0
+00446970	00446a00	D2Multi::OOGUtilities::CheckUsername3	Source/D2Multi/OOGUtilities	sourcemap	40	40	0	1.000	MATCH	3 refs unverified	144	0
+00446a00	00446a8d	D2Multi::OOGUtilities::CheckUsername4	Source/D2Multi/OOGUtilities	sourcemap	39	39	0	0.974	MATCH	6 refs unverified	141	0
+00446a90	00446b28	D2Multi::OOGUtilities::AppendChatText	Source/D2Multi/OOGUtilities	sourcemap	54	54	0	0.981	MATCH	2 refs unverified	152	0
+00446b30	00446b6e	D2Multi::OOGUtilities::CheckStringFilter	Source/D2Multi/OOGUtilities	sourcemap	18	18	0	1.000	MATCH		62	0
+00446b70	00446c9c	D2Multi::ComCallback::sHandleBannerAdFile	Source/D2Multi/Src/ComCallback	sourcemap	85	85	0	1.000	MATCH	5 refs unverified	288	0
+00446ca0	00446cef	D2Multi::ComCallback::LoadBannerAdFile	Source/D2Multi/Src/ComCallback	sourcemap	23	23	0	1.000	MATCH	5 refs unverified	79	0
+00446cf0	00446cf6	D2Multi::ComCallback::GetCurrentChannelName	Source/D2Multi/Src/ComCallback	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00446d00	00446d13	D2Multi::ComCallback::COMCALLBACK_StoreBannerText	Source/D2Multi/Src/ComCallback	exact	6	6	0	1.000	MATCH	1 refs unverified	19	0
-00446d20	00446d28	D2Multi::ComCallback::COMCALLBACK_ReturnTrue	Source/D2Multi/Src/ComCallback	sourcemap	2	2	0	1.000	MATCH		8	0
+00446d20	00446d28	D2Multi::ComCallback::Unknown1	Source/D2Multi/Src/ComCallback	sourcemap	2	2	0	1.000	MATCH		8	0
 00446d30	00446d5e	D2Multi::ComCallback::COMCALLBACK_GetUserSortRank	Source/D2Multi/Src/ComCallback	sourcemap	17	17	0	1.000	MATCH		46	0
 00446d60	00446d8e	D2Multi::ComCallback::COMCALLBACK_IsMaleClass	Source/D2Multi/Src/ComCallback	exact	8	8	0	1.000	MATCH		28	0
-00446d90	004471a2	D2Multi::ComCallback::COMCALLBACK_CreateChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	319	319	0	0.997	MATCH	1 refs unverified	1021	0
-004471b0	0044738e	D2Multi::ComCallback::COMCALLBACK_FormatChannelUserData	Source/D2Multi/Src/ComCallback	sourcemap	149	149	0	1.000	MATCH	1 refs unverified	478	0
+00446d90	004471a2	D2Multi::ComCallback::sCreateChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	319	319	0	0.997	MATCH	1 refs unverified	1021	0
+004471b0	0044738e	D2Multi::ComCallback::sFormatChannelUserData	Source/D2Multi/Src/ComCallback	sourcemap	149	149	0	1.000	MATCH	1 refs unverified	478	0
 00447390	004473e9	D2Multi::ComCallback::COMCALLBACK_CompareAccountNames	Source/D2Multi/Src/ComCallback	exact	40	40	0	1.000	MATCH		89	0
 004473f0	004473f6	D2MCPClient::McpConnect::IncomingReturn2	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH		6	0
-00447400	00447556	D2Multi::ComCallback::COMCALLBACK_AddOrUpdateChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	125	125	0	1.000	MATCH	8 refs unverified	339	0
-00447560	004476eb	D2Multi::ComCallback::COMCALLBACK_FormatChatMessage	Source/D2Multi/Src/ComCallback	sourcemap	151	151	0	0.993	MATCH	5 refs unverified	395	0
+00447400	00447556	D2Multi::ComCallback::AddOrUpdateChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	125	125	0	1.000	MATCH	8 refs unverified	339	0
+00447560	004476eb	D2Multi::ComCallback::FormatChatMessage	Source/D2Multi/Src/ComCallback	sourcemap	151	151	0	0.993	MATCH	5 refs unverified	395	0
 004476f0	004476f6	D2MCPClient::McpConnect::IncomingReturn3	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH		6	0
-00447700	00447725	D2Multi::ComCallback::COMCALLBACK_HandleGameListError	Source/D2Multi/Src/ComCallback	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	37	0
-00447730	00447735	D2Multi::ComCallback::COMCALLBACK_ReturnFalse	Source/D2Multi/Src/ComCallback	sourcemap	2	2	0	1.000	MATCH		5	0
-00447740	00447796	D2Multi::ComCallback::COMCALLBACK_CheckUserListFlags	Source/D2Multi/Src/ComCallback	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	86	0
-004477a0	0044786f	D2Multi::ComCallback::COMCALLBACK_ClearChannelUserList	Source/D2Multi/Src/ComCallback	sourcemap	59	59	0	1.000	MATCH	12 refs unverified	207	0
-00447870	0044793a	D2Multi::ComCallback::COMCALLBACK_FormatWhisperFrom	Source/D2Multi/Src/ComCallback	sourcemap	65	65	0	0.985	MATCH	1 refs unverified	202	0
-00447940	00447a05	D2Multi::ComCallback::COMCALLBACK_FormatWhisperTo	Source/D2Multi/Src/ComCallback	sourcemap	60	60	0	0.983	MATCH	1 refs unverified	197	0
-00447a10	00447a8c	D2Multi::ComCallback::COMCALLBACK_ValidateGameJoinability	Source/D2Multi/Src/ComCallback	sourcemap	43	43	0	1.000	MATCH	2 refs unverified	124	0
-00447a90	00447aa2	D2Multi::ComCallback::CHATDLG_OpenChatCommandsDialogRestoreFocus2	Source/D2Multi/Src/ComCallback	sourcemap	4	4	0	1.000	MATCH		18	0
+00447700	00447725	D2Multi::ComCallback::HandleGameListError	Source/D2Multi/Src/ComCallback	sourcemap	12	12	0	1.000	MATCH	1 refs unverified	37	0
+00447730	00447735	D2Multi::ComCallback::IgnoreChatEvent	Source/D2Multi/Src/ComCallback	sourcemap	2	2	0	1.000	MATCH		5	0
+00447740	00447796	D2Multi::ComCallback::sCheckUserListFlags	Source/D2Multi/Src/ComCallback	sourcemap	38	38	0	0.974	MATCH	1 refs unverified	86	0
+004477a0	0044786f	D2Multi::ComCallback::ClearChannelUserList	Source/D2Multi/Src/ComCallback	sourcemap	59	59	0	1.000	MATCH	12 refs unverified	207	0
+00447870	0044793a	D2Multi::ComCallback::FormatWhisperFrom	Source/D2Multi/Src/ComCallback	sourcemap	65	65	0	0.985	MATCH	1 refs unverified	202	0
+00447940	00447a05	D2Multi::ComCallback::FormatWhisperTo	Source/D2Multi/Src/ComCallback	sourcemap	60	60	0	0.983	MATCH	1 refs unverified	197	0
+00447a10	00447a8c	D2Multi::ComCallback::CheckGameJoinability	Source/D2Multi/Src/ComCallback	sourcemap	43	43	0	1.000	MATCH	2 refs unverified	124	0
+00447a90	00447aa2	D2Multi::ComCallback::ChatDlgOpenChatCommandsDialogRestoreFocus2	Source/D2Multi/Src/ComCallback	sourcemap	4	4	0	1.000	MATCH		18	0
 00447ab0	00447aff	D2Multi::ComCallback::PrintChannelText	Source/D2Multi/Src/ComCallback	sourcemap	22	22	0	1.000	MATCH		79	0
-00447b00	00447ba1	D2Multi::ComCallback::COMCALLBACK_AppendChatWithUser	Source/D2Multi/Src/ComCallback	sourcemap	40	40	0	1.000	MATCH		161	0
-00447bb0	00447fca	D2Multi::ComCallback::COMCALLBACK_UpdateChannelUserList	Source/D2Multi/Src/ComCallback	sourcemap	308	308	0	0.987	MATCH	40 refs unverified	1050	0
-00447fd0	0044804a	D2Multi::ComCallback::COMCALLBACK_AddUserToChannelList	Source/D2Multi/Src/ComCallback	sourcemap	45	45	0	1.000	MATCH		122	0
-00448050	004480cb	D2Multi::ComCallback::COMCALLBACK_ClearChannelListView	Source/D2Multi/Src/ComCallback	sourcemap	30	30	0	0.967	MATCH	6 refs unverified	123	0
-004480d0	00448141	D2Multi::ComCallback::COMCALLBACK_HandleChannelJoin	Source/D2Multi/Src/ComCallback	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	110	0
-00448150	004481a1	D2Multi::ComCallback::COMCALLBACK_AppendServerMessage	Source/D2Multi/Src/ComCallback	sourcemap	23	23	0	1.000	MATCH		81	0
-004481b0	004481e7	D2Multi::ComCallback::COMCALLBACK_AppendChatWithColor	Source/D2Multi/Src/ComCallback	sourcemap	18	18	0	1.000	MATCH		55	0
-004481f0	00448369	D2Multi::ComCallback::COMCALLBACK_BroadcastChatMessage	Source/D2Multi/Src/ComCallback	sourcemap	126	126	0	1.000	MATCH	2 refs unverified	377	0
-00448370	004484df	D2Multi::ComCallback::COMCALLBACK_HandleWhisperMessage	Source/D2Multi/Src/ComCallback	sourcemap	127	127	0	1.000	MATCH	1 refs unverified	357	0
-004484e0	00448534	D2Multi::ComCallback::COMCALLBACK_AppendErrorMessage	Source/D2Multi/Src/ComCallback	sourcemap	23	23	0	1.000	MATCH		84	0
-00448540	00448594	D2Multi::ComCallback::COMCALLBACK_AppendInfoMessage	Source/D2Multi/Src/ComCallback	sourcemap	23	23	0	1.000	MATCH		84	0
-004485a0	0044860f	D2Multi::ComCallback::COMCALLBACK_HandleInfoRequest1	Source/D2Multi/Src/ComCallback	sourcemap	30	30	0	1.000	MATCH		111	0
-00448610	0044867f	D2Multi::ComCallback::COMCALLBACK_HandleInfoRequest2	Source/D2Multi/Src/ComCallback	sourcemap	30	30	0	1.000	MATCH		111	0
-00448680	004486e6	D2Multi::ComCallback::COMCALLBACK_ValidateWhisperTarget	Source/D2Multi/Src/ComCallback	sourcemap	29	29	0	1.000	MATCH		102	0
-004486f0	00448805	D2Multi::ComCallback::COMCALLBACK_ProcessWhisperCommand	Source/D2Multi/Src/ComCallback	sourcemap	89	89	0	1.000	MATCH		274	0
-00448810	00448916	D2Multi::ComCallback::COMCALLBACK_FormatWhisperReply	Source/D2Multi/Src/ComCallback	sourcemap	94	94	0	1.000	MATCH	1 refs unverified	262	0
-00448920	00448a51	D2Multi::ComCallback::COMCALLBACK_HandleWhisperReply	Source/D2Multi/Src/ComCallback	sourcemap	102	102	0	1.000	MATCH		291	0
-00448a60	00448ac6	D2Multi::ComCallback::COMCALLBACK_ValidateEmoteTarget	Source/D2Multi/Src/ComCallback	sourcemap	29	29	0	1.000	MATCH		102	0
-00448ad0	00448bcb	D2Multi::ComCallback::COMCALLBACK_ProcessEmoteCommand	Source/D2Multi/Src/ComCallback	sourcemap	77	77	0	1.000	MATCH		248	0
-00448bd0	00448c6d	D2Multi::ComCallback::COMCALLBACK_ScrollChannelUserList	Source/D2Multi/Src/ComCallback	sourcemap	53	53	0	1.000	MATCH	9 refs unverified	157	0
-00448c70	00448e2c	D2Multi::ComCallback::COMCALLBACK_HandleUserListClick	Source/D2Multi/Src/ComCallback	sourcemap	145	145	0	0.993	MATCH	12 refs unverified	441	0
-00448e30	00448f5b	D2Multi::ComCallback::COMCALLBACK_HandleGameListError1	Source/D2Multi/Src/ComCallback	sourcemap	87	87	0	0.989	MATCH	8 refs unverified	299	0
-00448f60	00449050	D2Multi::ComCallback::COMCALLBACK_HandleGameListError2	Source/D2Multi/Src/ComCallback	sourcemap	69	69	0	0.986	MATCH	7 refs unverified	240	0
-00449050	00449318	D2Multi::ComCallback::COMCALLBACK_CreateChannelUserEntry	Source/D2Multi/Src/ComCallback	sourcemap	221	221	0	0.995	MATCH	9 refs unverified	712	0
+00447b00	00447ba1	D2Multi::ComCallback::sAppendChatWithUser	Source/D2Multi/Src/ComCallback	sourcemap	40	40	0	1.000	MATCH		161	0
+00447bb0	00447fca	D2Multi::ComCallback::UpdateChannelUserList	Source/D2Multi/Src/ComCallback	sourcemap	308	308	0	0.987	MATCH	40 refs unverified	1050	0
+00447fd0	0044804a	D2Multi::ComCallback::sAddUserToChannelList	Source/D2Multi/Src/ComCallback	sourcemap	45	45	0	1.000	MATCH		122	0
+00448050	004480cb	D2Multi::ComCallback::ClearChannelListView	Source/D2Multi/Src/ComCallback	sourcemap	30	30	0	0.967	MATCH	6 refs unverified	123	0
+004480d0	00448141	D2Multi::ComCallback::HandleChannelJoin	Source/D2Multi/Src/ComCallback	sourcemap	50	50	0	1.000	MATCH	1 refs unverified	110	0
+00448150	004481a1	D2Multi::ComCallback::AppendServerMessage	Source/D2Multi/Src/ComCallback	sourcemap	23	23	0	1.000	MATCH		81	0
+004481b0	004481e7	D2Multi::ComCallback::sAppendChatWithColor	Source/D2Multi/Src/ComCallback	sourcemap	18	18	0	1.000	MATCH		55	0
+004481f0	00448369	D2Multi::ComCallback::BroadcastChatMessage	Source/D2Multi/Src/ComCallback	sourcemap	126	126	0	1.000	MATCH	2 refs unverified	377	0
+00448370	004484df	D2Multi::ComCallback::HandleWhisperMessage	Source/D2Multi/Src/ComCallback	sourcemap	127	127	0	1.000	MATCH	1 refs unverified	357	0
+004484e0	00448534	D2Multi::ComCallback::AppendErrorMessage	Source/D2Multi/Src/ComCallback	sourcemap	23	23	0	1.000	MATCH		84	0
+00448540	00448594	D2Multi::ComCallback::AppendInfoMessage	Source/D2Multi/Src/ComCallback	sourcemap	23	23	0	1.000	MATCH		84	0
+004485a0	0044860f	D2Multi::ComCallback::HandleInfoRequest1	Source/D2Multi/Src/ComCallback	sourcemap	30	30	0	1.000	MATCH		111	0
+00448610	0044867f	D2Multi::ComCallback::HandleInfoRequest2	Source/D2Multi/Src/ComCallback	sourcemap	30	30	0	1.000	MATCH		111	0
+00448680	004486e6	D2Multi::ComCallback::CheckWhisperTarget	Source/D2Multi/Src/ComCallback	sourcemap	29	29	0	1.000	MATCH		102	0
+004486f0	00448805	D2Multi::ComCallback::ProcessWhisperCommand	Source/D2Multi/Src/ComCallback	sourcemap	89	89	0	1.000	MATCH		274	0
+00448810	00448916	D2Multi::ComCallback::sFormatWhisperReply	Source/D2Multi/Src/ComCallback	sourcemap	94	94	0	1.000	MATCH	1 refs unverified	262	0
+00448920	00448a51	D2Multi::ComCallback::HandleWhisperReply	Source/D2Multi/Src/ComCallback	sourcemap	102	102	0	1.000	MATCH		291	0
+00448a60	00448ac6	D2Multi::ComCallback::CheckEmoteTarget	Source/D2Multi/Src/ComCallback	sourcemap	29	29	0	1.000	MATCH		102	0
+00448ad0	00448bcb	D2Multi::ComCallback::ProcessEmoteCommand	Source/D2Multi/Src/ComCallback	sourcemap	77	77	0	1.000	MATCH		248	0
+00448bd0	00448c6d	D2Multi::ComCallback::ScrollChannelUserList	Source/D2Multi/Src/ComCallback	sourcemap	53	53	0	1.000	MATCH	9 refs unverified	157	0
+00448c70	00448e2c	D2Multi::ComCallback::HandleUserListClick	Source/D2Multi/Src/ComCallback	sourcemap	145	145	0	0.993	MATCH	12 refs unverified	441	0
+00448e30	00448f5b	D2Multi::ComCallback::HandleGameListError1	Source/D2Multi/Src/ComCallback	sourcemap	87	87	0	0.989	MATCH	8 refs unverified	299	0
+00448f60	00449050	D2Multi::ComCallback::HandleGameListError2	Source/D2Multi/Src/ComCallback	sourcemap	69	69	0	0.986	MATCH	7 refs unverified	240	0
+00449050	00449318	D2Multi::ComCallback::CreateChannelUserEntry	Source/D2Multi/Src/ComCallback	sourcemap	221	221	0	0.995	MATCH	9 refs unverified	712	0
 00449320	00449329	D2Multi::ComCallback::COMCALLBACK_AddChannelUserEntry	Source/D2Multi/Src/ComCallback	sourcemap	5	5	0	1.000	MATCH		9	0
-00449330	0044934a	D2Multi::ComCallback::COMCALLBACK_AddChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	11	11	0	1.000	MATCH		26	0
-00449350	004493b6	D2Multi::ComCallback::COMCALLBACK_OnChannelUserJoined	Source/D2Multi/Src/ComCallback	sourcemap	37	37	0	1.000	MATCH	1 refs unverified	102	0
-004493c0	004493db	D2Multi::ComCallback::COMCALLBACK_OnChannelUserJoinedCallback	Source/D2Multi/Src/ComCallback	sourcemap	11	11	0	1.000	MATCH		27	0
-004493e0	0044959e	D2Multi::ComCallback::COMCALLBACK_RemoveChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	138	138	0	1.000	MATCH	7 refs unverified	446	0
-004495a0	0044968b	D2Multi::ComCallback::COMCALLBACK_ClearAllChannelUsers	Source/D2Multi/Src/ComCallback	sourcemap	67	67	0	1.000	MATCH	8 refs unverified	235	0
-00449690	004496a5	D2Multi::ComCallback::COMCALLBACK_HandleChannelUserLeave	Source/D2Multi/Src/ComCallback	sourcemap	8	8	0	1.000	MATCH		21	0
-004496b0	004497b6	D2Multi::ComCallback::COMCALLBACK_HandleJoinedChannel	Source/D2Multi/Src/ComCallback	sourcemap	74	74	0	1.000	MATCH	8 refs unverified	254	0
+00449330	0044934a	D2Multi::ComCallback::AddChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	11	11	0	1.000	MATCH		26	0
+00449350	004493b6	D2Multi::ComCallback::sOnChannelUserJoined	Source/D2Multi/Src/ComCallback	sourcemap	37	37	0	1.000	MATCH	1 refs unverified	102	0
+004493c0	004493db	D2Multi::ComCallback::OnChannelUserJoinedCallback	Source/D2Multi/Src/ComCallback	sourcemap	11	11	0	1.000	MATCH		27	0
+004493e0	0044959e	D2Multi::ComCallback::RemoveChannelUser	Source/D2Multi/Src/ComCallback	sourcemap	138	138	0	1.000	MATCH	7 refs unverified	446	0
+004495a0	0044968b	D2Multi::ComCallback::ClearAllChannelUsers	Source/D2Multi/Src/ComCallback	sourcemap	67	67	0	1.000	MATCH	8 refs unverified	235	0
+00449690	004496a5	D2Multi::ComCallback::HandleChannelUserLeave	Source/D2Multi/Src/ComCallback	sourcemap	8	8	0	1.000	MATCH		21	0
+004496b0	004497b6	D2Multi::ComCallback::HandleJoinedChannel	Source/D2Multi/Src/ComCallback	sourcemap	74	74	0	1.000	MATCH	8 refs unverified	254	0
 004497c0	004497cb	D2Multi::ComCallback::COMCALLBACK_LookupCDKeyChar	Source/D2Multi/Src/ComCallback	exact	3	3	0	1.000	MATCH	1 refs unverified	11	0
 004497d0	004497eb	D2Multi::ComCallback::COMCALLBACK_HexDigitValue	Source/D2Multi/Src/ComCallback	exact	11	11	0	1.000	MATCH		27	0
 004497f0	00449831	D2Client::ComCallback::COMCALLBACK_UpdateUserFlags	Source/D2Client/ComCallback	sourcemap	32	32	0	1.000	MATCH		65	0
 00449840	00449852	D2Multi::ComCallback::COMCALLBACK_ToHexDigit	Source/D2Multi/Src/ComCallback	sourcemap	8	8	0	1.000	MATCH		18	0
 00449860	0044988d	D2Multi::ComCallback::COMCALLBACK_IsCDKeyText	Source/D2Multi/Src/ComCallback	exact	16	16	0	1.000	MATCH	1 refs unverified	39	0
-00449890	00449911	D2Multi::ComCallback::COMCALLBACK_RemoveUserFromList	Source/D2Multi/Src/ComCallback	sourcemap	42	42	0	1.000	MATCH	2 refs unverified	119	0
-00449920	00449ab2	D2Multi::ComCallback::COMCALLBACK_DetectCDKeyInMessage	Source/D2Multi/Src/ComCallback	sourcemap	140	140	0	1.000	MATCH	1 refs unverified	379	0
+00449890	00449911	D2Multi::ComCallback::RemoveUserFromList	Source/D2Multi/Src/ComCallback	sourcemap	42	42	0	1.000	MATCH	2 refs unverified	119	0
+00449920	00449ab2	D2Multi::ComCallback::DetectCDKeyInMessage	Source/D2Multi/Src/ComCallback	sourcemap	140	140	0	1.000	MATCH	1 refs unverified	379	0
 00449ac0	00449ac6	D2MCPClient::McpConnect::GetMCPThread	Source/D2MCPClient/Src/McpConnect	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	6	0
 00449ad0	00449b2c	D2MCPClient::McpConnect::FreeMCP	Source/D2MCPClient/Src/McpConnect	sourcemap	26	26	0	1.000	MATCH	7 refs unverified	92	0
 00449b30	00449b62	D2MCPClient::McpConnect::HasPeerName	Source/D2MCPClient/Src/McpConnect	sourcemap	20	20	0	1.000	MATCH	1 refs unverified	50	0
@@ -2750,7 +2750,7 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 00460430	00460480	D2Client::Engine::LOADER_FreePopupImages	Source/D2Client/Engine	sourcemap	16	16	0	1.000	MATCH	6 refs unverified	80	0
 00460480	00460487	D2Client::Engine::LOADER_SetConnectionLostFlag	Source/D2Client/Engine	sourcemap	2	2	0	1.000	MATCH	1 refs unverified	7	0
 00460490	004604f1	D2Client::Engine::fpGameLoopFunction	Source/D2Client/Engine	sourcemap	28	28	0	1.000	MATCH	2 refs unverified	97	0
-00460500	00460597	D2Client::Engine::fpRequiredUserAction	Source/D2Client/Engine	sourcemap	36	36	0	1.000	MATCH	6 refs unverified	151	0
+00460500	00460597	D2Client::Engine::RequiredUserAction	Source/D2Client/Engine	sourcemap	36	36	0	1.000	MATCH	6 refs unverified	151	0
 004605a0	00460637	D2Client::Engine::LOADER_RunInsertDiscPopup	Source/D2Client/Engine	sourcemap	36	36	0	1.000	MATCH	6 refs unverified	151	0
 00460640	00460673	D2Client::Engine::LOADER_PopupGameLoopCallback	Source/D2Client/Engine	sourcemap	12	12	0	1.000	MATCH	2 refs unverified	51	0
 00460680	0046072e	D2Client::Engine::UI_ShowPopupDialog	Source/D2Client/Engine	sourcemap	43	43	0	1.000	MATCH	8 refs unverified	174	0
@@ -15596,9 +15596,9 @@ start	end	name	tu	method	ref_insns	our_insns	byte_diffs	similarity	status	notes	
 006ca8e0	006ca8f8	Storm::WindowHandle::StaticInitGWndTrackingList	Source/Storm/WindowHandle	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	24	0
 006ca900	006ca918	Storm::Source::SEVT::StaticInitGSevtBreakCmdList	Source/Storm/Source/SEVT	sourcemap	7	7	0	1.000	MATCH	2 refs unverified	24	0
 006ca920	006ca937	Storm::Source::SEVT::StaticInitSEvtCriticalSection	Source/Storm/Source/SEVT	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	23	0
-006ca940	006ca951	D2Launch::CharSel::StaticInit_pBetaRealmNames	Source/D2Launch/Src/CharSel	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
-006ca960	006ca974	D2Multi::ChatDlg::StaticInit_6ca960	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	20	0
-006ca980	006ca994	D2Multi::ChatDlg::StaticInit_gbChatLobbyInitialize	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	20	0
+006ca940	006ca951	D2Launch::CharSel::StaticInitBetaRealmNames	Source/D2Launch/Src/CharSel	sourcemap	7	7	0	1.000	MATCH	1 refs unverified	17	0
+006ca960	006ca974	D2Multi::ChatDlg::StaticInitChatMultiplayerUIActive	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	20	0
+006ca980	006ca994	D2Multi::ChatDlg::StaticInitGbChatLobbyInitialize	Source/D2Multi/Src/ChatDlg	sourcemap	6	6	0	1.000	MATCH	1 refs unverified	20	0
 006ca9a0	006ca9ab	D2Client::ClientModeInGame::StaticInit_gpszCmdLineCaptionStr	Source/D2Client/Core/WINMAIN	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
 006ca9b0	006ca9bb	D2Client::ClientModeInGame::StaticInit_gpszDiabloIICaptionCopy	Source/D2Client/ClientModeInGame	sourcemap	3	3	0	1.000	MATCH	2 refs unverified	11	0
 006ca9c0	006caa06	`dynamic initializer for 'gQServerGameState'`	Source/D2Client/ClientModeInGame	sourcemap	14	14	0	0.929	MATCH	7 refs unverified	70	0

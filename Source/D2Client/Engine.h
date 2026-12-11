@@ -30,7 +30,7 @@ namespace D2Client::Engine {
 // both references (00460568, 00460608) only register the address with MOV ECX,0x460490 / CALL
 // 00451bb0 - neither loads ESI. Here the funcdef was right and the implementation was the outlier.
 uint32_t __stdcall fpGameLoopFunction(uint32_t dwUnused);
-BOOL fpRequiredUserAction();
+BOOL RequiredUserAction();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Client)
 void __fastcall LOADER_SetScreenResolutionTableIndex(BOOL bConnectionLost);

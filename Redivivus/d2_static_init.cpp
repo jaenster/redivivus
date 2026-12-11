@@ -104,11 +104,11 @@ extern "C" __attribute__((constructor(200))) void D2RunCppStaticInitializers() {
     D2Trace("staticinit[15] 006ca920");
     Storm::Source::SEVT::StaticInitSEvtCriticalSection();
     D2Trace("staticinit[16] 006ca940");
-    D2Launch::CharSel::StaticInit_pBetaRealmNames();
+    D2Launch::CharSel::StaticInitBetaRealmNames();
     D2Trace("staticinit[17] 006ca960");
-    D2Multi::ChatDlg::StaticInit_6ca960();
+    D2Multi::ChatDlg::StaticInitChatMultiplayerUIActive();
     D2Trace("staticinit[18] 006ca980");
-    D2Multi::ChatDlg::StaticInit_gbChatLobbyInitialize();
+    D2Multi::ChatDlg::StaticInitGbChatLobbyInitialize();
     D2Trace("staticinit[19] 006ca9a0");
     D2Client::ClientModeInGame::StaticInit_gpszCmdLineCaptionStr();
     D2Trace("staticinit[20] 006ca9b0");

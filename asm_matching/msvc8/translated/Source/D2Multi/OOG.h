@@ -22,8 +22,8 @@ namespace D2Multi { namespace OOG {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Multi)
-int __stdcall OOGUTIL_PrintCallback_SetFlag(struct D2ControlMsg * pControlMsg);
-int __stdcall OOGUTIL_DrawCallback_SetModeAndClearMsgLoop(struct D2ControlMsg * pControlMsg);
+int __stdcall PrintCallbackSetFlag(struct D2ControlMsg * pControlMsg);
+int __stdcall DrawCallbackSetModeAndClearMsgLoop(struct D2ControlMsg * pControlMsg);
 #endif // D2_MODULE_D2Multi
 
 }} // namespace D2Multi::OOG

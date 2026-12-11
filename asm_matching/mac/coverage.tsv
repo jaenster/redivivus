@@ -1648,7 +1648,7 @@ addr	name	bytes	orig_file	file_evidence	redivivus	class	status	body_file	at_path
 002c1420	D2Launch::FUN_002c1420	39	?	unpaired	-	compiler	missing		-	006ca940		
 002c1461	D2Launch::FUN_002c1461	5	?	unpaired	-	compiler	missing		-			
 002c56cd	D2Launch::MainMenus::FUN_002c56cd	61	D2Launch/Src/MainMenus.cpp	file-map	Source/D2Launch/Src/MainMenus.cpp	shared-unpaired	missing		-	0042fde0		
-002c7efd	D2Launch::MainMenus::MAINMENU_ReturnTrue	10	D2Launch/Src/MainMenus.cpp	file-map	Source/D2Launch/Src/MainMenus.cpp	blizzard-mac	match	Source/D2Launch/Src/MainMenus.cpp	yes			
+002c7efd	D2Launch::MainMenus::MenuFrameCallback	10	D2Launch/Src/MainMenus.cpp	file-map	Source/D2Launch/Src/MainMenus.cpp	blizzard-mac	match	Source/D2Launch/Src/MainMenus.cpp	yes			
 002c9eb7	D2Launch::MainMenus::MAINMENU_RunInsertExpansionCdDialog	88	D2Launch/Src/MainMenus.cpp	file-map	Source/D2Launch/Src/MainMenus.cpp	blizzard-mac	nonmatch	Source/D2Launch/Src/MainMenus.cpp	yes		pic-ref	
 002c9f0f	D2Launch::MainMenus::MAINMENU_PollInsertCdDialog	155	D2Launch/Src/MainMenus.cpp	file-map	Source/D2Launch/Src/MainMenus.cpp	blizzard-mac	nonmatch	Source/D2Launch/Src/MainMenus.cpp	yes		unverified-ref	
 002cbd10	FUN_002cbd10	91	?	unpaired	-	compiler	missing		-	006ca980		

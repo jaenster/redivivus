@@ -43,7 +43,7 @@
       "dh": "401f7dfe"
     },
     {
-      "name": "LAUNCHER_StringManipUtility",
+      "name": "LauncherStringManipUtility",
       "address": "0043cc00",
       "lines": [
         {
@@ -53,7 +53,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "LAUNCHER_StringManipUtility",
+        "LauncherStringManipUtility",
         "SStrChrR",
         "SStrChr"
       ],
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0043cc20",
+      "name": "Unknown1",
       "address": "0043cc20",
       "lines": [
         {
@@ -87,7 +87,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "Unreferenced_0043cc20"
+        "Unknown1"
       ],
       "dh": "1ab6f0f6",
       "paramStorage": [
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "name": "IMAGE_LoadPredefinedImagesExEx",
+      "name": "ImageLoadPredefinedImagesExEx",
       "address": "0043cc30",
       "lines": [
         {
@@ -108,7 +108,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "IMAGE_LoadPredefinedImagesExEx",
+        "ImageLoadPredefinedImagesExEx",
         "sprintf",
         "ImageLoadDC6",
         "SetSelectionAndAuraImages"
@@ -116,7 +116,7 @@
       "dh": "5b16a0ed"
     },
     {
-      "name": "LAUNCHER_FreeLauncherImages",
+      "name": "LauncherFreeLauncherImages",
       "address": "0043d510",
       "lines": [
         {
@@ -126,13 +126,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "LAUNCHER_FreeLauncherImages",
+        "LauncherFreeLauncherImages",
         "ImageFreeImage"
       ],
       "dh": "5034dff8"
     },
     {
-      "name": "LAUNCHER_RestoreFocusToControl",
+      "name": "LauncherRestoreFocusToControl",
       "address": "0043d990",
       "lines": [
         {
@@ -142,13 +142,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "LAUNCHER_RestoreFocusToControl",
+        "LauncherRestoreFocusToControl",
         "SetFocusedControl"
       ],
       "dh": "2d01d2f3"
     },
     {
-      "name": "OOGUTIL_PrintCallback_SetFlag",
+      "name": "PrintCallbackSetFlag",
       "address": "0043d9a0",
       "lines": [
         {
@@ -158,7 +158,7 @@
       ],
       "namespace": "D2Multi::OOG",
       "calledFunctions": [
-        "OOGUTIL_PrintCallback_SetFlag"
+        "PrintCallbackSetFlag"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_GenerateJoinGameRequestId",
+      "name": "LauncherGenerateJoinGameRequestId",
       "address": "0043d9b0",
       "lines": [
         {
@@ -182,7 +182,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "LAUNCHER_GenerateJoinGameRequestId"
+        "LauncherGenerateJoinGameRequestId"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -197,7 +197,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressUserListPrevPage",
+      "name": "OnPressUserListPrevPage",
       "address": "0043d9e0",
       "lines": [
         {
@@ -207,8 +207,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "COMCALLBACK_ScrollChannelUserList",
-        "CHATDLG_OnPressUserListPrevPage"
+        "ScrollChannelUserList",
+        "OnPressUserListPrevPage"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressUserListNextPage",
+      "name": "OnPressUserListNextPage",
       "address": "0043da00",
       "lines": [
         {
@@ -232,8 +232,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "COMCALLBACK_ScrollChannelUserList",
-        "CHATDLG_OnPressUserListNextPage"
+        "ScrollChannelUserList",
+        "OnPressUserListNextPage"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -247,7 +247,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressUserListPrevLine",
+      "name": "OnPressUserListPrevLine",
       "address": "0043da20",
       "lines": [
         {
@@ -257,8 +257,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "COMCALLBACK_ScrollChannelUserList",
-        "CHATDLG_OnPressUserListPrevLine"
+        "ScrollChannelUserList",
+        "OnPressUserListPrevLine"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -272,7 +272,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressUserListNextLine",
+      "name": "OnPressUserListNextLine",
       "address": "0043da30",
       "lines": [
         {
@@ -282,8 +282,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "COMCALLBACK_ScrollChannelUserList",
-        "CHATDLG_OnPressUserListNextLine"
+        "ScrollChannelUserList",
+        "OnPressUserListNextLine"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -297,7 +297,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_ReadRegistryValue",
+      "name": "sLauncherReadRegistryValue",
       "address": "0043da50",
       "lines": [
         {
@@ -307,7 +307,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "LAUNCHER_ReadRegistryValue"
+        "sLauncherReadRegistryValue"
       ],
       "usedTypes": [
         "HKEY",
@@ -341,7 +341,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_SetGameListCacheActive",
+      "name": "LauncherSetGameListCacheActive",
       "address": "0043dad0",
       "lines": [
         {
@@ -351,7 +351,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "LAUNCHER_SetGameListCacheActive",
+        "LauncherSetGameListCacheActive",
         "SetControlActive"
       ],
       "dh": "7c9524de",
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "name": "OOG_DisableControlCallback",
+      "name": "DisableControlCallback",
       "address": "0043daf0",
       "lines": [
         {
@@ -373,7 +373,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOG_DisableControlCallback",
+        "DisableControlCallback",
         "SetControlActive"
       ],
       "usedTypes": [
@@ -388,7 +388,7 @@
       ]
     },
     {
-      "name": "CHATDLG_IsLobbyInitialized",
+      "name": "IsLobbyInitialized",
       "address": "0043db10",
       "lines": [
         {
@@ -398,12 +398,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_IsLobbyInitialized"
+        "IsLobbyInitialized"
       ],
       "dh": "49a159f8"
     },
     {
-      "name": "LAUNCHER_DestroyLauncherForms",
+      "name": "LauncherFreeLauncherForms",
       "address": "0043db20",
       "lines": [
         {
@@ -413,7 +413,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "LAUNCHER_DestroyLauncherForms",
+        "LauncherFreeLauncherForms",
         "FormsFreeAnyForm",
         "ControlSetEscapeButton",
         "SetFocusedControl"
@@ -421,7 +421,7 @@
       "dh": "76a08b14"
     },
     {
-      "name": "EDITBOX_Cb_COMCALLBACK_ClearChannelUserList",
+      "name": "EditboxCallbackCOMCallbackClearChannelUserList",
       "address": "0043db90",
       "lines": [
         {
@@ -431,8 +431,8 @@
       ],
       "namespace": "D2Multi::ComCallback",
       "calledFunctions": [
-        "EDITBOX_Cb_COMCALLBACK_ClearChannelUserList",
-        "COMCALLBACK_ClearChannelUserList"
+        "EditboxCallbackCOMCallbackClearChannelUserList",
+        "ClearChannelUserList"
       ],
       "dh": "17fdd0ab",
       "paramStorage": [
@@ -443,7 +443,7 @@
       ]
     },
     {
-      "name": "EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine",
+      "name": "EditboxCallbackD2WinTextBoxSetSelectedLine",
       "address": "0043dba0",
       "lines": [
         {
@@ -453,7 +453,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine",
+        "EditboxCallbackD2WinTextBoxSetSelectedLine",
         "SetSelectedLine"
       ],
       "usedTypes": [
@@ -476,7 +476,7 @@
       ]
     },
     {
-      "name": "OOG_WaitMCPThreadDonePump",
+      "name": "WaitMCPThreadDonePump",
       "address": "0043dbc0",
       "lines": [
         {
@@ -486,7 +486,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOG_WaitMCPThreadDonePump",
+        "WaitMCPThreadDonePump",
         "GetMCPThread",
         "ClearMessageLoopFlag"
       ],
@@ -499,7 +499,7 @@
       ]
     },
     {
-      "name": "OOG_PollMCPCharLogonPump",
+      "name": "PollMCPCharLogonPump",
       "address": "0043dbf0",
       "lines": [
         {
@@ -509,7 +509,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOG_PollMCPCharLogonPump",
+        "PollMCPCharLogonPump",
         "ReadAndParsePacket",
         "MCPStateGetCharLogonSuccess",
         "HasPeerName",
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "name": "isServerDown",
+      "name": "IsServerDown",
       "address": "0043dc30",
       "lines": [
         {
@@ -538,7 +538,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "isServerDown",
+        "IsServerDown",
         "HasPeerName"
       ],
       "usedTypes": [
@@ -547,7 +547,7 @@
       "dh": "a1be40f4"
     },
     {
-      "name": "LAUNCHER_AllocCharSelectComponent",
+      "name": "sLauncherAllocCharSelectComponent",
       "address": "0043dc50",
       "lines": [
         {
@@ -557,7 +557,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "LAUNCHER_AllocCharSelectComponent",
+        "sLauncherAllocCharSelectComponent",
         "D2CheckExpansionGame",
         "AllocCharSelectComponent",
         "SetScreenX",
@@ -578,7 +578,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0043dce0",
+      "name": "FreeCharSelCompositeUnit",
       "address": "0043dce0",
       "lines": [
         {
@@ -588,13 +588,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "Unreferenced_0043dce0",
+        "FreeCharSelCompositeUnit",
         "DestroyCompositeUnit"
       ],
       "dh": "f9c02700"
     },
     {
-      "name": "LAUNCHER_GetDifficultyNameStringId",
+      "name": "sLauncherGetDifficultyNameStringId",
       "address": "0043dd00",
       "lines": [
         {
@@ -604,7 +604,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "LAUNCHER_GetDifficultyNameStringId",
+        "sLauncherGetDifficultyNameStringId",
         "GetLocaleString",
         "strcpy"
       ],
@@ -625,7 +625,7 @@
       ]
     },
     {
-      "name": "UIMENU_CantTestItBeacuseItCrash",
+      "name": "UIMenuCantTestItBeacuseItCrash",
       "address": "0043ddd0",
       "lines": [
         {
@@ -635,12 +635,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "UIMENU_CantTestItBeacuseItCrash",
+        "UIMenuCantTestItBeacuseItCrash",
         "FormsCreateAnyForm",
         "SetControlVisible",
         "D2CompGetTitleFromProgress",
         "SetTextFromAnsi",
-        "LAUNCHER_GetDifficultyNameStringId",
+        "sLauncherGetDifficultyNameStringId",
         "sprintf",
         "win2Unicode",
         "GetLocaleString",
@@ -662,7 +662,7 @@
       "dh": "333ac441"
     },
     {
-      "name": "CHATDLG_DestroyLobbyChatForms",
+      "name": "FreeLobbyChatForms",
       "address": "0043e130",
       "lines": [
         {
@@ -672,7 +672,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_DestroyLobbyChatForms",
+        "FreeLobbyChatForms",
         "FormsFreeAnyForm"
       ],
       "usedTypes": [
@@ -681,7 +681,7 @@
       "dh": "12151e44"
     },
     {
-      "name": "CHATDLG_AddMultiLineText",
+      "name": "sAddMultiLineText",
       "address": "0043e1a0",
       "lines": [
         {
@@ -691,7 +691,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_AddMultiLineText",
+        "sAddMultiLineText",
         "SetTextFromAnsi"
       ],
       "usedTypes": [
@@ -719,7 +719,7 @@
       ]
     },
     {
-      "name": "CHATDLG_InitializeCriticalSection",
+      "name": "ChatDlgInitializeCriticalSection",
       "address": "0043e230",
       "lines": [
         {
@@ -729,12 +729,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_InitializeCriticalSection"
+        "ChatDlgInitializeCriticalSection"
       ],
       "dh": "a61c66ad"
     },
     {
-      "name": "CHATDLG_DeleteCriticalSection",
+      "name": "ChatDlgDeleteCriticalSection",
       "address": "0043e240",
       "lines": [
         {
@@ -744,12 +744,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_DeleteCriticalSection"
+        "ChatDlgDeleteCriticalSection"
       ],
       "dh": "b3a05220"
     },
     {
-      "name": "StoreChatMsg",
+      "name": "sStoreChatMsg",
       "address": "0043e250",
       "lines": [
         {
@@ -759,7 +759,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "StoreChatMsg",
+        "sStoreChatMsg",
         "AllocClientMemory",
         "SStrLen",
         "SStrCopy"
@@ -786,7 +786,7 @@
       ]
     },
     {
-      "name": "CHATDLG_FreeChatMsgNode",
+      "name": "sFreeChatMsgNode",
       "address": "0043e2e0",
       "lines": [
         {
@@ -796,7 +796,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_FreeChatMsgNode",
+        "sFreeChatMsgNode",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -811,7 +811,7 @@
       ]
     },
     {
-      "name": "StoreData",
+      "name": "sStoreData",
       "address": "0043e310",
       "lines": [
         {
@@ -821,8 +821,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "StoreData",
-        "StoreChatMsg"
+        "sStoreData",
+        "sStoreChatMsg"
       ],
       "usedTypes": [
         "D2ChatDlgUnknown_0x10",
@@ -845,7 +845,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0043e370",
+      "name": "PopChatMessage",
       "address": "0043e370",
       "lines": [
         {
@@ -855,7 +855,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "Unreferenced_0043e370"
+        "PopChatMessage"
       ],
       "usedTypes": [
         "D2ChatDlgUnknown_0x10"
@@ -863,7 +863,7 @@
       "dh": "f6b10deb"
     },
     {
-      "name": "CHATDLG_ProcessPendingMessages",
+      "name": "ProcessPendingMessages",
       "address": "0043e3a0",
       "lines": [
         {
@@ -873,9 +873,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_ProcessPendingMessages",
+        "ProcessPendingMessages",
         "ClearAllLines",
-        "CHATDLG_AddMultiLineText",
+        "sAddMultiLineText",
         "FreeClientMemory",
         "ScrollToLine"
       ],
@@ -885,7 +885,7 @@
       "dh": "df12eb49"
     },
     {
-      "name": "CHATDLG_FormatFileTimeToDate",
+      "name": "sFormatFileTimeToDate",
       "address": "0043e450",
       "lines": [
         {
@@ -895,7 +895,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_FormatFileTimeToDate",
+        "sFormatFileTimeToDate",
         "WideCharToUTF8"
       ],
       "usedTypes": [
@@ -921,7 +921,7 @@
       ]
     },
     {
-      "name": "CHATDLG_DisplayTimestampedMessage",
+      "name": "DisplayTimestampedMessage",
       "address": "0043e4c0",
       "lines": [
         {
@@ -931,13 +931,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_DisplayTimestampedMessage",
+        "DisplayTimestampedMessage",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "_allmul",
-        "CHATDLG_FormatFileTimeToDate",
-        "StoreData"
+        "sFormatFileTimeToDate",
+        "sStoreData"
       ],
       "usedTypes": [
         "FILETIME",
@@ -958,7 +958,7 @@
       ]
     },
     {
-      "name": "CHATDLG_EnqueueClearMessage",
+      "name": "EnqueueClearMessage",
       "address": "0043e570",
       "lines": [
         {
@@ -968,7 +968,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_EnqueueClearMessage",
+        "EnqueueClearMessage",
         "AllocClientMemory"
       ],
       "usedTypes": [
@@ -977,7 +977,7 @@
       "dh": "606d8ae6"
     },
     {
-      "name": "CHATDLG_AppendTextToTextBox",
+      "name": "AppendTextToTextBox",
       "address": "0043e5f0",
       "lines": [
         {
@@ -987,7 +987,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_AppendTextToTextBox",
+        "AppendTextToTextBox",
         "SetText"
       ],
       "usedTypes": [
@@ -1007,7 +1007,7 @@
       ]
     },
     {
-      "name": "CHATDLG_AppendTextToTextBox_ForComCallback",
+      "name": "AppendTextToTextBoxForComCallback",
       "address": "0043e610",
       "lines": [
         {
@@ -1017,7 +1017,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_AppendTextToTextBox_ForComCallback",
+        "AppendTextToTextBoxForComCallback",
         "SetText"
       ],
       "usedTypes": [
@@ -1037,7 +1037,7 @@
       ]
     },
     {
-      "name": "FORMS_DisplayBattleNetNews",
+      "name": "FormsDisplayBattleNetNews",
       "address": "0043e630",
       "lines": [
         {
@@ -1047,7 +1047,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "FORMS_DisplayBattleNetNews",
+        "FormsDisplayBattleNetNews",
         "ClearAllLines",
         "SetText"
       ],
@@ -1063,7 +1063,7 @@
       ]
     },
     {
-      "name": "CHATDLG_UpdateChannelOkButtonState",
+      "name": "UpdateChannelOkButtonState",
       "address": "0043e660",
       "lines": [
         {
@@ -1074,7 +1074,7 @@
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
         "SetControlVisible",
-        "CHATDLG_UpdateChannelOkButtonState",
+        "UpdateChannelOkButtonState",
         "FormsTextInputGetValue",
         "WideToMultiByte"
       ],
@@ -1084,7 +1084,7 @@
       "dh": "84ca946c"
     },
     {
-      "name": "OOGUTIL_DrawCallback_SetModeAndClearMsgLoop",
+      "name": "DrawCallbackSetModeAndClearMsgLoop",
       "address": "0043e6c0",
       "lines": [
         {
@@ -1094,7 +1094,7 @@
       ],
       "namespace": "D2Multi::OOG",
       "calledFunctions": [
-        "OOGUTIL_DrawCallback_SetModeAndClearMsgLoop",
+        "DrawCallbackSetModeAndClearMsgLoop",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -1109,7 +1109,7 @@
       ]
     },
     {
-      "name": "someStrCompare",
+      "name": "sSomeStrCompare",
       "address": "0043e6e0",
       "lines": [
         {
@@ -1119,7 +1119,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "someStrCompare",
+        "sSomeStrCompare",
         "toupper"
       ],
       "usedTypes": [
@@ -1138,7 +1138,7 @@
       ]
     },
     {
-      "name": "CHATDLG_HandleNotifyCommand",
+      "name": "sHandleNotifyCommand",
       "address": "0043e780",
       "lines": [
         {
@@ -1148,8 +1148,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_HandleNotifyCommand",
-        "someStrCompare",
+        "sHandleNotifyCommand",
+        "sSomeStrCompare",
         "toUnicode",
         "SetText"
       ],
@@ -1170,7 +1170,7 @@
       ]
     },
     {
-      "name": "CHATDLG_FindSubstringMatch",
+      "name": "sFindSubstringMatch",
       "address": "0043e860",
       "lines": [
         {
@@ -1180,7 +1180,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_FindSubstringMatch",
+        "sFindSubstringMatch",
         "SStrLen",
         "isalnum",
         "SStrHashHT"
@@ -1205,7 +1205,7 @@
       ]
     },
     {
-      "name": "CHATDLG_DetectCDKeyInString",
+      "name": "DetectCDKeyInString",
       "address": "0043e900",
       "lines": [
         {
@@ -1215,9 +1215,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_DetectCDKeyInString",
+        "DetectCDKeyInString",
         "SStrLen",
-        "COMCALLBACK_DetectCDKeyInMessage"
+        "DetectCDKeyInMessage"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1231,7 +1231,7 @@
       ]
     },
     {
-      "name": "FORMS_CreateAnyFormFromListEx",
+      "name": "sFormsCreateAnyFormFromListEx",
       "address": "0043e9d0",
       "lines": [
         {
@@ -1241,7 +1241,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "FORMS_CreateAnyFormFromListEx",
+        "sFormsCreateAnyFormFromListEx",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1260,7 +1260,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyListEx",
+      "name": "FormsFreeListEx",
       "address": "0043ea20",
       "lines": [
         {
@@ -1270,7 +1270,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "FORMS_DestroyListEx",
+        "FormsFreeListEx",
         "FormsFreeAnyForm",
         "ControlSetEscapeButton"
       ],
@@ -1280,7 +1280,7 @@
       "dh": "2f831a56"
     },
     {
-      "name": "UIMENU_DrawTitleAndSubtitleOnCenterScreen",
+      "name": "UIMenuDrawTitleAndSubtitleOnCenterScreen",
       "address": "0043ea70",
       "lines": [
         {
@@ -1290,9 +1290,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "UIMENU_DrawTitleAndSubtitleOnCenterScreen",
-        "FORMS_DestroyListEx",
-        "FORMS_CreateAnyFormFromListEx",
+        "UIMenuDrawTitleAndSubtitleOnCenterScreen",
+        "FormsFreeListEx",
+        "sFormsCreateAnyFormFromListEx",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "SetText"
@@ -1315,7 +1315,7 @@
       ]
     },
     {
-      "name": "CHATDLG_DestroyListCallback",
+      "name": "FreeListCallback",
       "address": "0043eb00",
       "lines": [
         {
@@ -1325,8 +1325,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_DestroyListCallback",
-        "FORMS_DestroyListEx"
+        "FreeListCallback",
+        "FormsFreeListEx"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1340,7 +1340,7 @@
       ]
     },
     {
-      "name": "CHATDLG_InvokeCallbackIfSet",
+      "name": "InvokeCallbackIfSet",
       "address": "0043eb10",
       "lines": [
         {
@@ -1350,7 +1350,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_InvokeCallbackIfSet"
+        "InvokeCallbackIfSet"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1364,7 +1364,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OpenLadderTypeMenu",
+      "name": "OpenLadderTypeMenu",
       "address": "0043eb30",
       "lines": [
         {
@@ -1374,9 +1374,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_DestroyFormsAndShowLadder",
-        "CHATDLG_OpenLadderTypeMenu",
-        "FORMS_CreateAnyFormFromListEx",
+        "ChatDlgFreeFormsAndShowLadder",
+        "OpenLadderTypeMenu",
+        "sFormsCreateAnyFormFromListEx",
         "GetLocaleString",
         "SetTextW",
         "ControlSetEscapeButton"
@@ -1389,7 +1389,7 @@
       "dh": "c31e097a"
     },
     {
-      "name": "CHATDLG_UpdateButtonVisibility",
+      "name": "UpdateButtonVisibility",
       "address": "0043eba0",
       "lines": [
         {
@@ -1399,7 +1399,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_UpdateButtonVisibility",
+        "UpdateButtonVisibility",
         "SetPressed",
         "SetControlVisible"
       ],
@@ -1409,7 +1409,7 @@
       "dh": "c1089a27"
     },
     {
-      "name": "CHATDLG_SetLadderFilterAndRank",
+      "name": "SetLadderFilterAndRank",
       "address": "0043ec50",
       "lines": [
         {
@@ -1419,7 +1419,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_SetLadderFilterAndRank"
+        "SetLadderFilterAndRank"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1437,7 +1437,7 @@
       ]
     },
     {
-      "name": "CHATDLG_RequestLadderRank",
+      "name": "RequestLadderRank",
       "address": "0043ec60",
       "lines": [
         {
@@ -1447,7 +1447,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_RequestLadderRank",
+        "RequestLadderRank",
         "SStrCopy",
         "SendCharRank",
         "GetTickCount"
@@ -1472,7 +1472,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderPageUp",
+      "name": "OnPressLadderPageUp",
       "address": "0043ece0",
       "lines": [
         {
@@ -1482,7 +1482,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OnPressLadderPageUp"
+        "OnPressLadderPageUp"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1496,7 +1496,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderPageDown",
+      "name": "OnPressLadderPageDown",
       "address": "0043ed10",
       "lines": [
         {
@@ -1506,7 +1506,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OnPressLadderPageDown"
+        "OnPressLadderPageDown"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1520,7 +1520,7 @@
       ]
     },
     {
-      "name": "CHATDLG_GameListCallback_Noop",
+      "name": "GameListCallbackNoop",
       "address": "0043ed50",
       "lines": [
         {
@@ -1530,12 +1530,12 @@
       ],
       "namespace": "D2Multi::OOG::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GameListCallback_Noop"
+        "GameListCallbackNoop"
       ],
       "dh": "87d93849"
     },
     {
-      "name": "UIMENU_LadderBoard_PrintClassButtonLabels",
+      "name": "UIMenuLadderBoardPrintClassButtonLabels",
       "address": "0043ed60",
       "lines": [
         {
@@ -1545,9 +1545,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
+        "UIMenuLadderBoardPrintClassButtonLabels",
         "win2Unicode",
-        "FORMS_CreateAnyFormFromListEx",
+        "sFormsCreateAnyFormFromListEx",
         "SetPressed",
         "GetLocaleString",
         "SetTextW"
@@ -1559,7 +1559,7 @@
       "dh": "bade3031"
     },
     {
-      "name": "CHATDLG_DisableAllLadderButtons",
+      "name": "DisableAllLadderButtons",
       "address": "0043f060",
       "lines": [
         {
@@ -1569,13 +1569,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_DisableAllLadderButtons",
+        "DisableAllLadderButtons",
         "SetPressed"
       ],
       "dh": "9c245c0b"
     },
     {
-      "name": "CHATDLG_ClearLadderBoard",
+      "name": "ClearLadderBoard",
       "address": "0043f0e0",
       "lines": [
         {
@@ -1585,7 +1585,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_ClearLadderBoard",
+        "ClearLadderBoard",
         "ClearAllLines",
         "sprintf",
         "win2Unicode",
@@ -1598,7 +1598,7 @@
       "dh": "4be5406a"
     },
     {
-      "name": "CHATDLG_GetLadderFilterForTab",
+      "name": "sGetLadderFilterForTab",
       "address": "0043f150",
       "lines": [
         {
@@ -1608,7 +1608,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GetLadderFilterForTab",
+        "sGetLadderFilterForTab",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1630,7 +1630,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderOverall",
+      "name": "OnPressLadderOverall",
       "address": "0043f1d0",
       "lines": [
         {
@@ -1640,12 +1640,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GetLadderFilterForTab",
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "CHATDLG_OnPressLadderOverall",
-        "CHATDLG_DisableAllLadderButtons",
+        "sGetLadderFilterForTab",
+        "UIMenuLadderBoardPrintClassButtonLabels",
+        "OnPressLadderOverall",
+        "DisableAllLadderButtons",
         "SetPressed",
-        "CHATDLG_ClearLadderBoard"
+        "ClearLadderBoard"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1660,7 +1660,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderAmazon",
+      "name": "OnPressLadderAmazon",
       "address": "0043f230",
       "lines": [
         {
@@ -1670,12 +1670,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GetLadderFilterForTab",
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "CHATDLG_OnPressLadderAmazon",
-        "CHATDLG_DisableAllLadderButtons",
+        "sGetLadderFilterForTab",
+        "UIMenuLadderBoardPrintClassButtonLabels",
+        "OnPressLadderAmazon",
+        "DisableAllLadderButtons",
         "SetPressed",
-        "CHATDLG_ClearLadderBoard"
+        "ClearLadderBoard"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1690,7 +1690,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderSorceress",
+      "name": "OnPressLadderSorceress",
       "address": "0043f290",
       "lines": [
         {
@@ -1700,12 +1700,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GetLadderFilterForTab",
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "CHATDLG_OnPressLadderSorceress",
-        "CHATDLG_DisableAllLadderButtons",
+        "sGetLadderFilterForTab",
+        "UIMenuLadderBoardPrintClassButtonLabels",
+        "OnPressLadderSorceress",
+        "DisableAllLadderButtons",
         "SetPressed",
-        "CHATDLG_ClearLadderBoard"
+        "ClearLadderBoard"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1720,7 +1720,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderNecromancer",
+      "name": "OnPressLadderNecromancer",
       "address": "0043f2f0",
       "lines": [
         {
@@ -1730,12 +1730,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GetLadderFilterForTab",
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "CHATDLG_OnPressLadderNecromancer",
-        "CHATDLG_DisableAllLadderButtons",
+        "sGetLadderFilterForTab",
+        "UIMenuLadderBoardPrintClassButtonLabels",
+        "OnPressLadderNecromancer",
+        "DisableAllLadderButtons",
         "SetPressed",
-        "CHATDLG_ClearLadderBoard"
+        "ClearLadderBoard"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1750,7 +1750,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderPaladin",
+      "name": "OnPressLadderPaladin",
       "address": "0043f350",
       "lines": [
         {
@@ -1760,12 +1760,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GetLadderFilterForTab",
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "CHATDLG_OnPressLadderPaladin",
-        "CHATDLG_DisableAllLadderButtons",
+        "sGetLadderFilterForTab",
+        "UIMenuLadderBoardPrintClassButtonLabels",
+        "OnPressLadderPaladin",
+        "DisableAllLadderButtons",
         "SetPressed",
-        "CHATDLG_ClearLadderBoard"
+        "ClearLadderBoard"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1780,7 +1780,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderBarbarian",
+      "name": "OnPressLadderBarbarian",
       "address": "0043f3b0",
       "lines": [
         {
@@ -1790,12 +1790,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GetLadderFilterForTab",
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "CHATDLG_OnPressLadderBarbarian",
-        "CHATDLG_DisableAllLadderButtons",
+        "sGetLadderFilterForTab",
+        "UIMenuLadderBoardPrintClassButtonLabels",
+        "OnPressLadderBarbarian",
+        "DisableAllLadderButtons",
         "SetPressed",
-        "CHATDLG_ClearLadderBoard"
+        "ClearLadderBoard"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1810,7 +1810,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderDruid",
+      "name": "OnPressLadderDruid",
       "address": "0043f410",
       "lines": [
         {
@@ -1820,12 +1820,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GetLadderFilterForTab",
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "CHATDLG_OnPressLadderDruid",
-        "CHATDLG_DisableAllLadderButtons",
+        "sGetLadderFilterForTab",
+        "UIMenuLadderBoardPrintClassButtonLabels",
+        "OnPressLadderDruid",
+        "DisableAllLadderButtons",
         "SetPressed",
-        "CHATDLG_ClearLadderBoard"
+        "ClearLadderBoard"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1840,7 +1840,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderAssassin",
+      "name": "OnPressLadderAssassin",
       "address": "0043f470",
       "lines": [
         {
@@ -1850,12 +1850,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_GetLadderFilterForTab",
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "CHATDLG_OnPressLadderAssassin",
-        "CHATDLG_DisableAllLadderButtons",
+        "sGetLadderFilterForTab",
+        "UIMenuLadderBoardPrintClassButtonLabels",
+        "OnPressLadderAssassin",
+        "DisableAllLadderButtons",
         "SetPressed",
-        "CHATDLG_ClearLadderBoard"
+        "ClearLadderBoard"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1870,7 +1870,7 @@
       ]
     },
     {
-      "name": "CHATDLG_ClearChatHistory",
+      "name": "ClearChatHistory",
       "address": "0043f4d0",
       "lines": [
         {
@@ -1880,7 +1880,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_ClearChatHistory"
+        "ClearChatHistory"
       ],
       "usedTypes": [
         "char[256]"
@@ -1888,7 +1888,7 @@
       "dh": "f94d4047"
     },
     {
-      "name": "CHATDLG_AppendChatToHistory",
+      "name": "sAppendChatToHistory",
       "address": "0043f510",
       "lines": [
         {
@@ -1898,7 +1898,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_AppendChatToHistory",
+        "sAppendChatToHistory",
         "memmove"
       ],
       "dh": "e3071a6c",
@@ -1910,7 +1910,7 @@
       ]
     },
     {
-      "name": "CHATDLG_SetControlParent",
+      "name": "SetControlParent",
       "address": "0043f560",
       "lines": [
         {
@@ -1920,7 +1920,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_SetControlParent",
+        "SetControlParent",
         "SetControlField4",
         "SetControlVisible"
       ],
@@ -1936,7 +1936,7 @@
       ]
     },
     {
-      "name": "CHATDLG_PrintCallback_SetFlag",
+      "name": "PrintCallbackSetFlag",
       "address": "0043f580",
       "lines": [
         {
@@ -1946,7 +1946,7 @@
       ],
       "namespace": "D2Multi::OOG::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_PrintCallback_SetFlag"
+        "PrintCallbackSetFlag"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1960,7 +1960,7 @@
       ]
     },
     {
-      "name": "CHATDLG_PollUserProfileReply",
+      "name": "PollUserProfileReply",
       "address": "0043f590",
       "lines": [
         {
@@ -1970,7 +1970,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_PollUserProfileReply",
+        "PollUserProfileReply",
         "ClearMessageLoopFlag"
       ],
       "dh": "b2a68788",
@@ -1982,7 +1982,7 @@
       ]
     },
     {
-      "name": "CHATDLG_SendProfileData",
+      "name": "SendProfileData",
       "address": "0043f5f0",
       "lines": [
         {
@@ -1992,7 +1992,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_SendProfileData"
+        "SendProfileData"
       ],
       "usedTypes": [
         "uint32_t"
@@ -2018,7 +2018,7 @@
       ]
     },
     {
-      "name": "CHATDLG_ToggleLadderNews",
+      "name": "ToggleLadderNews",
       "address": "0043f630",
       "lines": [
         {
@@ -2028,7 +2028,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_ToggleLadderNews",
+        "ToggleLadderNews",
         "SetImageIndex",
         "rand",
         "CONTAINER_InitializeBuffer",
@@ -2050,7 +2050,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressChatCommandsOK",
+      "name": "OnPressChatCommandsOK",
       "address": "0043f720",
       "lines": [
         {
@@ -2060,8 +2060,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OnPressChatCommandsOK",
-        "OOGUTIL_DestroyChatCommandsDialog"
+        "OnPressChatCommandsOK",
+        "FreeChatCommandsDialog"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2075,7 +2075,7 @@
       ]
     },
     {
-      "name": "CHATDLG_RefreshGameNameDisplay",
+      "name": "RefreshGameNameDisplay",
       "address": "0043f730",
       "lines": [
         {
@@ -2085,7 +2085,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_RefreshGameNameDisplay",
+        "RefreshGameNameDisplay",
         "strncat",
         "SetControlActive",
         "StringConvertCharToWchar",
@@ -2098,7 +2098,7 @@
       "dh": "d91f4071"
     },
     {
-      "name": "CHATDLG_FreePlayerNameList",
+      "name": "FreePlayerNameList",
       "address": "0043f800",
       "lines": [
         {
@@ -2108,7 +2108,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_FreePlayerNameList",
+        "FreePlayerNameList",
         "FreeClientMemory"
       ],
       "usedTypes": [
@@ -2117,7 +2117,7 @@
       "dh": "17b4b724"
     },
     {
-      "name": "CHATDLG_CancelGameCreate",
+      "name": "CancelGameCreate",
       "address": "0043f850",
       "lines": [
         {
@@ -2127,14 +2127,14 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_CancelGameCreate",
+        "CancelGameCreate",
         "SendCancelGameCreate",
         "SetIsMPCJoinSuccesfull"
       ],
       "dh": "be296c32"
     },
     {
-      "name": "CHATDLG_ParseCommandArgument",
+      "name": "sParseCommandArgument",
       "address": "0043f870",
       "lines": [
         {
@@ -2144,7 +2144,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_ParseCommandArgument",
+        "sParseCommandArgument",
         "SStrChr",
         "SStrCopy"
       ],
@@ -2190,7 +2190,7 @@
       ]
     },
     {
-      "name": "CHATDLG_DestroyAllForms",
+      "name": "FreeAllForms",
       "address": "0043f8c0",
       "lines": [
         {
@@ -2200,20 +2200,20 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_DestroyAllForms",
-        "OOGUTIL_UpdateGameListFilter",
-        "UIMENU_DestroyLobbyAndJoinGameForms",
-        "LAUNCHER_DestroyLauncherForms",
-        "FORMS_DestroyListEx",
-        "OOGUTIL_CloseProfileDialog",
+        "FreeAllForms",
+        "UpdateGameListFilter",
+        "UIMenuDestroyLobbyAndJoinGameForms",
+        "LauncherFreeLauncherForms",
+        "FormsFreeListEx",
+        "CloseProfileDialog",
         "FormsFreeAnyForm",
-        "OOGUTIL_DestroyChatCommandsDialog",
+        "FreeChatCommandsDialog",
         "SetControlActive"
       ],
       "dh": "bedbf62f"
     },
     {
-      "name": "CHATDLG_SetDestroyCallback",
+      "name": "SetDestroyCallback",
       "address": "0043f930",
       "lines": [
         {
@@ -2223,11 +2223,11 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_SetDestroyCallback",
+        "SetDestroyCallback",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CHATDLG_DestroyAllForms"
+        "FreeAllForms"
       ],
       "usedTypes": [
         "ChatDlgCallback",
@@ -2246,7 +2246,7 @@
       ]
     },
     {
-      "name": "CHATDLG_DestroyFormsAndShowLadder",
+      "name": "ChatDlgFreeFormsAndShowLadder",
       "address": "0043f970",
       "lines": [
         {
@@ -2256,10 +2256,10 @@
       ],
       "namespace": "D2Multi",
       "calledFunctions": [
-        "CHATDLG_DestroyFormsAndShowLadder",
+        "ChatDlgFreeFormsAndShowLadder",
         "SetPressed",
-        "CHATDLG_DestroyAllForms",
-        "CHATDLG_OpenLadderTypeMenu"
+        "FreeAllForms",
+        "OpenLadderTypeMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2273,7 +2273,7 @@
       ]
     },
     {
-      "name": "CHATDLG_HandleTabCompletion",
+      "name": "HandleTabCompletion",
       "address": "0043f9b0",
       "lines": [
         {
@@ -2283,9 +2283,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_HandleTabCompletion",
+        "HandleTabCompletion",
         "FormsTextInputGetValue",
-        "OOGUTIL_CopyChannelName",
+        "CopyChannelName",
         "CONTAINER_InitializeBuffer",
         "WideToMultiByte",
         "strncpy",
@@ -2314,7 +2314,7 @@
       ]
     },
     {
-      "name": "UIMENU_DrawSpecificJoinGameError",
+      "name": "UIMenuDrawSpecificJoinGameError",
       "address": "0043fb50",
       "lines": [
         {
@@ -2324,8 +2324,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "UIMENU_DrawSpecificJoinGameError",
-        "CHATDLG_DestroyAllForms",
+        "UIMenuDrawSpecificJoinGameError",
+        "FreeAllForms",
         "SetControlActive",
         "SetPressed",
         "FormsCreateAnyForm",
@@ -2348,7 +2348,7 @@
       ]
     },
     {
-      "name": "CHATDLG_ResetButtonsAndForms",
+      "name": "ResetButtonsAndForms",
       "address": "0043fbd0",
       "lines": [
         {
@@ -2358,14 +2358,14 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_ResetButtonsAndForms",
-        "CHATDLG_DestroyAllForms",
+        "ResetButtonsAndForms",
+        "FreeAllForms",
         "SetPressed"
       ],
       "dh": "194b275f"
     },
     {
-      "name": "CHATDLG_CreateAllForms",
+      "name": "CreateAllForms",
       "address": "0043fc20",
       "lines": [
         {
@@ -2375,9 +2375,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_CreateAllForms",
+        "CreateAllForms",
         "sprintf",
-        "CHATDLG_DestroyLobbyChatForms",
+        "FreeLobbyChatForms",
         "DestroyCompositeUnit",
         "SetBackgroundDC6",
         "FormsCreateAnyForm",
@@ -2386,7 +2386,7 @@
         "SetChangeCallback",
         "SetFocusedControl",
         "SetMaxLength",
-        "COMCALLBACK_ClearChannelUserList",
+        "ClearChannelUserList",
         "SetUnsetFlag0x08",
         "D2WinButton",
         "SetControlActive",
@@ -2399,7 +2399,7 @@
       "dh": "4cd63860"
     },
     {
-      "name": "OOGMENU_CreateGame",
+      "name": "OOGMenuCreateGame",
       "address": "0043fe40",
       "lines": [
         {
@@ -2409,16 +2409,16 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "OOGMENU_CreateGame",
+        "OOGMenuCreateGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CHATDLG_DestroyAllForms",
+        "FreeAllForms",
         "HasPeerName",
         "SetIsMPCJoinSuccesfull",
         "SendCreateGame",
         "GetLocaleString",
-        "UIMENU_DrawSpecificJoinGameError",
+        "UIMenuDrawSpecificJoinGameError",
         "SetCursorDC6",
         "ClearMessageLoopFlag"
       ],
@@ -2442,7 +2442,7 @@
       ]
     },
     {
-      "name": "OOGMENU_JoinGame",
+      "name": "OOGMenuJoinGame",
       "address": "0043ffa0",
       "lines": [
         {
@@ -2452,16 +2452,16 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "OOGMENU_JoinGame",
+        "OOGMenuJoinGame",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "CHATDLG_DestroyAllForms",
+        "FreeAllForms",
         "HasPeerName",
         "SendJoinGame",
         "SetControlActive",
         "GetLocaleString",
-        "UIMENU_DrawSpecificJoinGameError",
+        "UIMenuDrawSpecificJoinGameError",
         "SetCursorDC6",
         "ClearMessageLoopFlag"
       ],
@@ -2491,7 +2491,7 @@
       ]
     },
     {
-      "name": "EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState",
+      "name": "EditboxCallbackChatDlgUpdateChannelOkButtonState",
       "address": "00440110",
       "lines": [
         {
@@ -2501,8 +2501,8 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState",
-        "CHATDLG_UpdateChannelOkButtonState"
+        "EditboxCallbackChatDlgUpdateChannelOkButtonState",
+        "UpdateChannelOkButtonState"
       ],
       "dh": "de29a4d0",
       "paramStorage": [
@@ -2513,7 +2513,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressChatWarningCancel",
+      "name": "OnPressChatWarningCancel",
       "address": "00440120",
       "lines": [
         {
@@ -2523,9 +2523,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OnPressChatWarningCancel",
+        "OnPressChatWarningCancel",
         "SetTextWide",
-        "FORMS_DestroyListEx"
+        "FormsFreeListEx"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2539,7 +2539,7 @@
       ]
     },
     {
-      "name": "UIMENU_DrawTitleOnCenterSmaller",
+      "name": "UIMenuDrawTitleOnCenterSmaller",
       "address": "00440140",
       "lines": [
         {
@@ -2549,9 +2549,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "UIMENU_DrawTitleOnCenterSmaller",
-        "FORMS_DestroyListEx",
-        "FORMS_CreateAnyFormFromListEx",
+        "UIMenuDrawTitleOnCenterSmaller",
+        "FormsFreeListEx",
+        "sFormsCreateAnyFormFromListEx",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "SetText"
@@ -2575,7 +2575,7 @@
       ]
     },
     {
-      "name": "UIMENU_PrintSmallTitleOnCenterScreen",
+      "name": "UIMenuPrintSmallTitleOnCenterScreen",
       "address": "004401c0",
       "lines": [
         {
@@ -2585,9 +2585,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "UIMENU_PrintSmallTitleOnCenterScreen",
-        "FORMS_DestroyListEx",
-        "FORMS_CreateAnyFormFromListEx",
+        "UIMenuPrintSmallTitleOnCenterScreen",
+        "FormsFreeListEx",
+        "sFormsCreateAnyFormFromListEx",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "SetText",
@@ -2612,7 +2612,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressCloseDialog",
+      "name": "OnPressCloseDialog",
       "address": "00440240",
       "lines": [
         {
@@ -2622,10 +2622,10 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OpenLadderTypeMenu",
-        "CHATDLG_OnPressCloseDialog",
-        "CHATDLG_UpdateButtonVisibility",
-        "CHATDLG_DestroyAllForms"
+        "OpenLadderTypeMenu",
+        "OnPressCloseDialog",
+        "UpdateButtonVisibility",
+        "FreeAllForms"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2639,7 +2639,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressCloseLadderBoard",
+      "name": "OnPressCloseLadderBoard",
       "address": "00440260",
       "lines": [
         {
@@ -2649,11 +2649,11 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "FORMS_CreateAnyFormFromListEx",
-        "CHATDLG_OnPressCloseLadderBoard",
+        "sFormsCreateAnyFormFromListEx",
+        "OnPressCloseLadderBoard",
         "SetPressed",
-        "CHATDLG_DestroyAllForms",
-        "CHATDLG_OpenLadderTypeMenu"
+        "FreeAllForms",
+        "OpenLadderTypeMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2667,7 +2667,7 @@
       ]
     },
     {
-      "name": "CHATDLG_UpdateChatRoomList",
+      "name": "UpdateChatRoomList",
       "address": "004402a0",
       "lines": [
         {
@@ -2677,7 +2677,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_UpdateChatRoomList",
+        "UpdateChatRoomList",
         "GetScrollPosition",
         "GetVisibleLineCount",
         "GetLineCellValue",
@@ -2690,7 +2690,7 @@
       "dh": "3f8986d7"
     },
     {
-      "name": "CHATDLG_OnTimerRequestLadderData",
+      "name": "OnTimerRequestLadderData",
       "address": "00440350",
       "lines": [
         {
@@ -2700,9 +2700,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OnTimerRequestLadderData",
+        "OnTimerRequestLadderData",
         "GetTickCount",
-        "CHATDLG_UpdateChatRoomList",
+        "UpdateChatRoomList",
         "SendRequestLadderData"
       ],
       "usedTypes": [
@@ -2717,7 +2717,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressDestroyAllForms",
+      "name": "ChatDlgOnPressDestroyAllForms",
       "address": "004403e0",
       "lines": [
         {
@@ -2727,8 +2727,8 @@
       ],
       "namespace": "D2Multi",
       "calledFunctions": [
-        "CHATDLG_OnPressDestroyAllForms",
-        "CHATDLG_DestroyAllForms"
+        "ChatDlgOnPressDestroyAllForms",
+        "FreeAllForms"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2742,7 +2742,7 @@
       ]
     },
     {
-      "name": "CHATDLG_HandleChatListClick",
+      "name": "HandleChatListClick",
       "address": "004403f0",
       "lines": [
         {
@@ -2752,11 +2752,11 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_HandleChatListClick",
-        "OOGUTIL_GetProfileCharacterName",
+        "HandleChatListClick",
+        "GetProfileCharacterName",
         "win2Unicode",
         "sprintf",
-        "UIMENU_DrawSpecificJoinGameError",
+        "UIMenuDrawSpecificJoinGameError",
         "ScrollToLine",
         "ClearLineRow",
         "SetLineColor",
@@ -2798,7 +2798,7 @@
       ]
     },
     {
-      "name": "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
+      "name": "UIMenuLadderBoardPrintClassesAndTableHeaders",
       "address": "004406f0",
       "lines": [
         {
@@ -2808,9 +2808,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
-        "UIMENU_LadderBoard_PrintClassButtonLabels",
-        "FORMS_CreateAnyFormFromListEx",
+        "UIMenuLadderBoardPrintClassesAndTableHeaders",
+        "UIMenuLadderBoardPrintClassButtonLabels",
+        "sFormsCreateAnyFormFromListEx",
         "ControlSetEscapeButton",
         "GetLanguageCode",
         "GetLocaleString",
@@ -2820,7 +2820,7 @@
         "SetLinePadding",
         "SetColumnWidth",
         "SetColumnAlignment",
-        "CHATDLG_ClearLadderBoard",
+        "ClearLadderBoard",
         "DisableSpaceKey",
         "SetRepeating"
       ],
@@ -2835,7 +2835,7 @@
       "dh": "84966de9"
     },
     {
-      "name": "CHATDLG_OpenLadderClassicSoftcore",
+      "name": "OpenLadderClassicSoftcore",
       "address": "004408b0",
       "lines": [
         {
@@ -2845,13 +2845,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OpenLadderClassicSoftcore",
+        "OpenLadderClassicSoftcore",
         "HasPeerName",
         "GetLocaleString",
-        "UIMENU_DrawSpecificJoinGameError",
-        "FORMS_CreateAnyFormFromListEx",
+        "UIMenuDrawSpecificJoinGameError",
+        "sFormsCreateAnyFormFromListEx",
         "SetTextW",
-        "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
+        "UIMenuLadderBoardPrintClassesAndTableHeaders",
         "SetGameListCallbacks"
       ],
       "usedTypes": [
@@ -2862,7 +2862,7 @@
       "dh": "2ba0f354"
     },
     {
-      "name": "CHATDLG_OpenLadderClassicHardcore",
+      "name": "OpenLadderClassicHardcore",
       "address": "00440980",
       "lines": [
         {
@@ -2872,13 +2872,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OpenLadderClassicHardcore",
+        "OpenLadderClassicHardcore",
         "HasPeerName",
         "GetLocaleString",
-        "UIMENU_DrawSpecificJoinGameError",
-        "FORMS_CreateAnyFormFromListEx",
+        "UIMenuDrawSpecificJoinGameError",
+        "sFormsCreateAnyFormFromListEx",
         "SetTextW",
-        "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
+        "UIMenuLadderBoardPrintClassesAndTableHeaders",
         "SetGameListCallbacks"
       ],
       "usedTypes": [
@@ -2889,7 +2889,7 @@
       "dh": "f8667b80"
     },
     {
-      "name": "CHATDLG_OpenLadderExpansionSoftcore",
+      "name": "OpenLadderExpansionSoftcore",
       "address": "00440a50",
       "lines": [
         {
@@ -2899,13 +2899,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OpenLadderExpansionSoftcore",
+        "OpenLadderExpansionSoftcore",
         "HasPeerName",
         "GetLocaleString",
-        "UIMENU_DrawSpecificJoinGameError",
-        "FORMS_CreateAnyFormFromListEx",
+        "UIMenuDrawSpecificJoinGameError",
+        "sFormsCreateAnyFormFromListEx",
         "SetTextW",
-        "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
+        "UIMenuLadderBoardPrintClassesAndTableHeaders",
         "SetGameListCallbacks"
       ],
       "usedTypes": [
@@ -2916,7 +2916,7 @@
       "dh": "f9f1af8e"
     },
     {
-      "name": "CHATDLG_OpenLadderExpansionHardcore",
+      "name": "OpenLadderExpansionHardcore",
       "address": "00440b30",
       "lines": [
         {
@@ -2926,13 +2926,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OpenLadderExpansionHardcore",
+        "OpenLadderExpansionHardcore",
         "HasPeerName",
         "GetLocaleString",
-        "UIMENU_DrawSpecificJoinGameError",
-        "FORMS_CreateAnyFormFromListEx",
+        "UIMenuDrawSpecificJoinGameError",
+        "sFormsCreateAnyFormFromListEx",
         "SetTextW",
-        "UIMENU_LadderBoard_PrintClassesAndTableHeaders",
+        "UIMenuLadderBoardPrintClassesAndTableHeaders",
         "SetGameListCallbacks"
       ],
       "usedTypes": [
@@ -2943,7 +2943,7 @@
       "dh": "70b6d811"
     },
     {
-      "name": "CHATDLG_OnPressLadderClassicSoftcore",
+      "name": "OnPressLadderClassicSoftcore",
       "address": "00440c10",
       "lines": [
         {
@@ -2953,9 +2953,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OnPressLadderClassicSoftcore",
-        "CHATDLG_DestroyAllForms",
-        "CHATDLG_OpenLadderClassicSoftcore"
+        "OnPressLadderClassicSoftcore",
+        "FreeAllForms",
+        "OpenLadderClassicSoftcore"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2969,7 +2969,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderExpansionSoftcore",
+      "name": "OnPressLadderExpansionSoftcore",
       "address": "00440c40",
       "lines": [
         {
@@ -2979,9 +2979,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OnPressLadderExpansionSoftcore",
-        "CHATDLG_DestroyAllForms",
-        "CHATDLG_OpenLadderExpansionSoftcore"
+        "OnPressLadderExpansionSoftcore",
+        "FreeAllForms",
+        "OpenLadderExpansionSoftcore"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2995,7 +2995,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderExpansionHardcore",
+      "name": "OnPressLadderExpansionHardcore",
       "address": "00440c70",
       "lines": [
         {
@@ -3005,9 +3005,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OnPressLadderExpansionHardcore",
-        "CHATDLG_DestroyAllForms",
-        "CHATDLG_OpenLadderExpansionHardcore"
+        "OnPressLadderExpansionHardcore",
+        "FreeAllForms",
+        "OpenLadderExpansionHardcore"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -3021,7 +3021,7 @@
       ]
     },
     {
-      "name": "CHATDLG_ReadUserProfile",
+      "name": "ReadUserProfile",
       "address": "00440ca0",
       "lines": [
         {
@@ -3031,11 +3031,11 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_ReadUserProfile",
+        "ReadUserProfile",
         "GetLocaleString",
-        "UIMENU_PrintSmallTitleOnCenterScreen",
+        "UIMenuPrintSmallTitleOnCenterScreen",
         "MessagePump",
-        "FORMS_DestroyListEx"
+        "FormsFreeListEx"
       ],
       "usedTypes": [
         "WCHAR",
@@ -3062,7 +3062,7 @@
       ]
     },
     {
-      "name": "CHATDLG_StorePlayerName",
+      "name": "StorePlayerName",
       "address": "00440d10",
       "lines": [
         {
@@ -3072,10 +3072,10 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_StorePlayerName",
+        "StorePlayerName",
         "AllocClientMemory",
         "SStrCopy",
-        "CHATDLG_RefreshGameNameDisplay"
+        "RefreshGameNameDisplay"
       ],
       "usedTypes": [
         "D2ChatPlayerNameNodeStrc",
@@ -3098,7 +3098,7 @@
       ]
     },
     {
-      "name": "CHATDLG_ShowGatewaySelectTitle",
+      "name": "ChatDlgShowGatewaySelectTitle",
       "address": "00440db0",
       "lines": [
         {
@@ -3108,9 +3108,9 @@
       ],
       "namespace": "D2Multi",
       "calledFunctions": [
-        "CHATDLG_ShowGatewaySelectTitle",
+        "ChatDlgShowGatewaySelectTitle",
         "GetLocaleString",
-        "UIMENU_PrintSmallTitleOnCenterScreen",
+        "UIMenuPrintSmallTitleOnCenterScreen",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -3125,7 +3125,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OpenBrowserWithURL",
+      "name": "OpenBrowserWithURL",
       "address": "00440de0",
       "lines": [
         {
@@ -3135,13 +3135,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OpenBrowserWithURL",
+        "OpenBrowserWithURL",
         "memset",
         "sprintf",
-        "LAUNCHER_ReadRegistryValue",
+        "sLauncherReadRegistryValue",
         "SMemZero",
         "GetLocaleString",
-        "UIMENU_DrawTitleOnCenterSmaller"
+        "UIMenuDrawTitleOnCenterSmaller"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -3160,7 +3160,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OpenChannelDialog",
+      "name": "OpenChannelDialog",
       "address": "00440fc0",
       "lines": [
         {
@@ -3170,7 +3170,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OpenChannelDialog",
+        "OpenChannelDialog",
         "FormsCreateAnyForm",
         "GetLocaleString",
         "SetTextW",
@@ -3179,12 +3179,12 @@
         "SetFilterCallback",
         "SetChangeCallback",
         "SetTextFromAnsiSimple",
-        "COMCALLBACK_GetCurrentChannelName",
+        "GetCurrentChannelName",
         "SetTextFromAnsi",
         "SetFocusedControl",
         "SelectAll",
         "ScrollToLine",
-        "CHATDLG_UpdateChannelOkButtonState"
+        "UpdateChannelOkButtonState"
       ],
       "usedTypes": [
         "WCHAR",
@@ -3193,7 +3193,7 @@
       "dh": "2fcff98b"
     },
     {
-      "name": "OOGUTIL_JoinChannelAndDestroyForms",
+      "name": "JoinChannelAndFreeForms",
       "address": "004411e0",
       "lines": [
         {
@@ -3203,8 +3203,8 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_JoinChannelAndDestroyForms",
-        "CHATDLG_DestroyAllForms",
+        "JoinChannelAndFreeForms",
+        "FreeAllForms",
         "SetPressed"
       ],
       "dh": "3327698f",
@@ -3216,7 +3216,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_JoinChannelFromInput",
+      "name": "JoinChannelFromInput",
       "address": "00441240",
       "lines": [
         {
@@ -3226,11 +3226,11 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_JoinChannelFromInput",
+        "JoinChannelFromInput",
         "GetControlVisible",
         "FormsTextInputGetValue",
         "WideToMultiByte",
-        "OOGUTIL_JoinChannelAndDestroyForms"
+        "JoinChannelAndFreeForms"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -3245,7 +3245,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_JoinDefaultChannel",
+      "name": "JoinDefaultChannel",
       "address": "004412a0",
       "lines": [
         {
@@ -3255,13 +3255,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_JoinDefaultChannel",
+        "JoinDefaultChannel",
         "GetLocaleString",
-        "UIMENU_DrawTitleOnCenterSmaller",
-        "CHATDLG_EnqueueClearMessage",
-        "CHATDLG_CreateAllForms",
+        "UIMenuDrawTitleOnCenterSmaller",
+        "EnqueueClearMessage",
+        "CreateAllForms",
         "SRegLoadString",
-        "OOGUTIL_JoinChannelAndDestroyForms"
+        "JoinChannelAndFreeForms"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -3277,7 +3277,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_HandleChannelListDoubleClick",
+      "name": "HandleChannelListDoubleClick",
       "address": "00441320",
       "lines": [
         {
@@ -3287,12 +3287,12 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_HandleChannelListDoubleClick",
+        "HandleChannelListDoubleClick",
         "GetSelectedLine",
         "GetTickCount",
         "FormsTextInputGetValue",
         "WideToMultiByte",
-        "OOGUTIL_JoinChannelAndDestroyForms",
+        "JoinChannelAndFreeForms",
         "GetSelectedLineText",
         "SetTextWide",
         "SetFocusedControl"
@@ -3323,13 +3323,13 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "AbleToJoinGameOrBanned",
-        "CHATDLG_DestroyAllForms",
+        "FreeAllForms",
         "SetControlVisible",
         "SetControlActive",
         "HasPeerName",
         "GetLocaleString",
-        "UIMENU_DrawTitleOnCenterSmaller",
-        "UIMENU_DrawSpecificJoinGameError"
+        "UIMenuDrawTitleOnCenterSmaller",
+        "UIMenuDrawSpecificJoinGameError"
       ],
       "usedTypes": [
         "WCHAR",
@@ -3344,7 +3344,7 @@
       ]
     },
     {
-      "name": "Unreferenced_004414c0",
+      "name": "JoinGameIfAllowed",
       "address": "004414c0",
       "lines": [
         {
@@ -3354,7 +3354,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "Unreferenced_004414c0",
+        "JoinGameIfAllowed",
         "HasPeerName",
         "AbleToJoinGameOrBanned"
       ],
@@ -3376,8 +3376,8 @@
         "SetCursorDC6",
         "GetTickCount",
         "GetLocaleString",
-        "UIMENU_DrawSpecificJoinGameError",
-        "COMCALLBACK_ValidateGameJoinability",
+        "UIMenuDrawSpecificJoinGameError",
+        "CheckGameJoinability",
         "ReadAndParsePacket",
         "HasPeerName",
         "GetD2GSRequestId",
@@ -3388,15 +3388,15 @@
         "GetD2GSConnectIp",
         "ClearMessageLoopFlag",
         "GetCharSelectBuffer",
-        "OOGMENU_RefreshGameListDisplay",
+        "OOGMenuRefreshGameListDisplay",
         "ClearCharSelectBuffer",
-        "UIMENU_DestroyLobbyAndJoinGameForms",
+        "UIMenuDestroyLobbyAndJoinGameForms",
         "AbleToJoinGameOrBanned",
-        "OOGMENU_AddGameToCache",
-        "OOGMENU_DisplayGameDetails",
-        "OOGMENU_RequestGameList",
-        "OOGMENU_RequestGameInfo",
-        "CHATDLG_ProcessPendingMessages"
+        "OOGMenuAddGameToCache",
+        "OOGMenuDisplayGameDetails",
+        "OOGMenuRequestGameList",
+        "OOGMenuRequestGameInfo",
+        "ProcessPendingMessages"
       ],
       "usedTypes": [
         "D2McpGameInfoStrc",
@@ -3417,7 +3417,7 @@
       ]
     },
     {
-      "name": "OOGMENU_RestoreMCPConnection",
+      "name": "OOGMenuRestoreMCPConnection",
       "address": "00441a90",
       "lines": [
         {
@@ -3427,13 +3427,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMENU_RestoreMCPConnection",
+        "OOGMenuRestoreMCPConnection",
         "HasPeerName",
         "GetLocaleString",
-        "UIMENU_PrintSmallTitleOnCenterScreen",
+        "UIMenuPrintSmallTitleOnCenterScreen",
         "MCPConnectCreateThread",
         "MessagePump",
-        "FORMS_DestroyListEx",
+        "FormsFreeListEx",
         "GetD2GSJoinResult",
         "SendCharLogonThunk"
       ],
@@ -3445,7 +3445,7 @@
       "dh": "3dec97bb"
     },
     {
-      "name": "CHATDLG_RunChatLobbyScreen",
+      "name": "RunChatLobbyScreen",
       "address": "00441b70",
       "lines": [
         {
@@ -3455,7 +3455,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_RunChatLobbyScreen",
+        "RunChatLobbyScreen",
         "GetTickCount",
         "D2CheckExpansionGame",
         "GetMemoryPool",
@@ -3464,34 +3464,34 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "StringTableFreeStringTables",
-        "IMAGE_LoadPredefinedImagesExEx",
+        "ImageLoadPredefinedImagesExEx",
         "SetCursorDC6",
         "SetBackgroundDC6",
-        "UIMENU_CantTestItBeacuseItCrash",
-        "LAUNCHER_AllocCharSelectComponent",
+        "UIMenuCantTestItBeacuseItCrash",
+        "sLauncherAllocCharSelectComponent",
         "FormsCreateAnyForm",
         "SetFilterCallback",
         "SetChangeCallback",
         "SetFocusedControl",
         "SetMaxLength",
-        "COMCALLBACK_ClearChannelUserList",
+        "ClearChannelUserList",
         "SetUnsetFlag0x08",
         "D2WinButton",
         "SetControlActive",
         "SetImageIndex",
-        "CHATDLG_ClearChatHistory",
-        "CHATDLG_DestroyAllForms",
+        "ClearChatHistory",
+        "FreeAllForms",
         "SetPressed",
         "SetMessageCallback",
         "SendMotd",
-        "CHATDLG_RefreshGameNameDisplay",
+        "RefreshGameNameDisplay",
         "SetControlVisible",
         "ControlSetEscapeButton",
         "InitSoundEffectBuffers",
         "LoadWavFile",
         "GetOptionsMusic",
         "SetMusicEnabled",
-        "OOGMENU_RestoreMCPConnection",
+        "OOGMenuRestoreMCPConnection",
         "LOGFILE_WriteStringToFile",
         "sprintf",
         "SetIsMPCJoinSuccesfull",
@@ -3500,11 +3500,11 @@
         "SendCancelGameCreate",
         "FreeMCP",
         "FreeSoundEffectBuffers",
-        "COMCALLBACK_ClearAllChannelUsers",
+        "ClearAllChannelUsers",
         "FreeAllCompositeUnits",
-        "CHATDLG_FreePlayerNameList",
+        "FreePlayerNameList",
         "FormsFreeAnyForm",
-        "LAUNCHER_FreeLauncherImages"
+        "LauncherFreeLauncherImages"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -3527,7 +3527,7 @@
       ]
     },
     {
-      "name": "fAPPMODE_multiplayer_ReturnAppMode_Caller",
+      "name": "AppModeMultiplayerReturnAppModeCaller",
       "address": "00442150",
       "lines": [
         {
@@ -3537,10 +3537,10 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "fAPPMODE_multiplayer_ReturnAppMode_Caller",
+        "AppModeMultiplayerReturnAppModeCaller",
         "UIInit",
         "SetVideoMode",
-        "CHATDLG_RunChatLobbyScreen",
+        "RunChatLobbyScreen",
         "FreeInGameGFX"
       ],
       "usedTypes": [
@@ -3556,7 +3556,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_HandleReplyCommand",
+      "name": "sOOGUtilHandleReplyCommand",
       "address": "00442180",
       "lines": [
         {
@@ -3566,12 +3566,12 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "OOGUTIL_HandleReplyCommand",
-        "someStrCompare",
+        "sOOGUtilHandleReplyCommand",
+        "sSomeStrCompare",
         "sprintf",
         "strtok",
         "GetLocaleString",
-        "UIMENU_DrawTitleOnCenterSmaller",
+        "UIMenuDrawTitleOnCenterSmaller",
         "CONTAINER_InitializeBuffer",
         "toUnicode",
         "SetText"
@@ -3594,7 +3594,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OnPressLadderClassicHardcore",
+      "name": "OnPressLadderClassicHardcore",
       "address": "00442350",
       "lines": [
         {
@@ -3604,9 +3604,9 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "CHATDLG_OnPressLadderClassicHardcore",
-        "CHATDLG_DestroyAllForms",
-        "CHATDLG_OpenLadderClassicHardcore"
+        "OnPressLadderClassicHardcore",
+        "FreeAllForms",
+        "OpenLadderClassicHardcore"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -3620,7 +3620,7 @@
       ]
     },
     {
-      "name": "CHATDLG_DestroyFormsAndOpenChannelDialog",
+      "name": "ChatDlgFreeFormsAndOpenChannelDialog",
       "address": "00442370",
       "lines": [
         {
@@ -3630,10 +3630,10 @@
       ],
       "namespace": "D2Multi",
       "calledFunctions": [
-        "CHATDLG_DestroyFormsAndOpenChannelDialog",
+        "ChatDlgFreeFormsAndOpenChannelDialog",
         "SetPressed",
-        "CHATDLG_DestroyAllForms",
-        "OOGUTIL_OpenChannelDialog"
+        "FreeAllForms",
+        "OpenChannelDialog"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -3647,7 +3647,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_HandleChatCommands",
+      "name": "OOGUtilHandleChatCommands",
       "address": "004423b0",
       "lines": [
         {
@@ -3657,22 +3657,22 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "OOGUTIL_HandleChatCommands",
-        "CHATDLG_AppendChatToHistory",
-        "OOGUTIL_HandleReplyCommand",
-        "CHATDLG_HandleNotifyCommand",
-        "someStrCompare",
+        "OOGUtilHandleChatCommands",
+        "sAppendChatToHistory",
+        "sOOGUtilHandleReplyCommand",
+        "sHandleNotifyCommand",
+        "sSomeStrCompare",
         "MISC_GetIgnorelist",
         "GetLocaleString",
-        "CHATDLG_AppendTextToTextBox",
+        "AppendTextToTextBox",
         "CONTAINER_InitializeBuffer",
-        "CHATDLG_ParseCommandArgument",
+        "sParseCommandArgument",
         "SStrCmpI",
         "toUnicode",
         "SRegSaveString",
-        "UIMENU_DrawTitleOnCenterSmaller",
+        "UIMenuDrawTitleOnCenterSmaller",
         "SRegLoadString",
-        "OOGUTIL_JoinChannelAndDestroyForms",
+        "JoinChannelAndFreeForms",
         "sprintf",
         "toUnicode"
       ],
@@ -3693,7 +3693,7 @@
       ]
     },
     {
-      "name": "CHAT_SendOutOfGameMessage",
+      "name": "ChatSendOutOfGameMessage",
       "address": "00442810",
       "lines": [
         {
@@ -3703,11 +3703,11 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "CHAT_SendOutOfGameMessage",
-        "OOGUTIL_HandleChatCommands",
+        "ChatSendOutOfGameMessage",
+        "OOGUtilHandleChatCommands",
         "GetLocaleString",
-        "UIMENU_DrawTitleOnCenterSmaller",
-        "COMCALLBACK_BroadcastChatMessage",
+        "UIMenuDrawTitleOnCenterSmaller",
+        "BroadcastChatMessage",
         "SetTextWide",
         "GetVisibleLineCount",
         "GetLineCount",
@@ -3720,7 +3720,7 @@
       "dh": "118657d2"
     },
     {
-      "name": "OOGUTIL_OnPressChatWarningOk",
+      "name": "OnPressChatWarningOk",
       "address": "004428b0",
       "lines": [
         {
@@ -3730,9 +3730,9 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "CHAT_SendOutOfGameMessage",
-        "OOGUTIL_OnPressChatWarningOk",
-        "FORMS_DestroyListEx"
+        "ChatSendOutOfGameMessage",
+        "OnPressChatWarningOk",
+        "FormsFreeListEx"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -3746,7 +3746,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_SendChatMessage",
+      "name": "OOGUtilSendChatMessage",
       "address": "004428d0",
       "lines": [
         {
@@ -3756,15 +3756,15 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "OOGUTIL_SendChatMessage",
+        "OOGUtilSendChatMessage",
         "SMemZero",
-        "OOGUTIL_GetAccountName",
+        "GetAccountName",
         "sprintf",
-        "CHATDLG_FindSubstringMatch",
-        "CHATDLG_DetectCDKeyInString",
-        "CHAT_SendOutOfGameMessage",
+        "sFindSubstringMatch",
+        "DetectCDKeyInString",
+        "ChatSendOutOfGameMessage",
         "GetLocaleString",
-        "UIMENU_DrawTitleAndSubtitleOnCenterScreen"
+        "UIMenuDrawTitleAndSubtitleOnCenterScreen"
       ],
       "usedTypes": [
         "WCHAR",
@@ -3784,7 +3784,7 @@
       ]
     },
     {
-      "name": "StaticInit_6ca960",
+      "name": "StaticInitChatMultiplayerUIActive",
       "address": "006ca960",
       "lines": [
         {
@@ -3794,13 +3794,13 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "StaticInit_6ca960",
+        "StaticInitChatMultiplayerUIActive",
         "SStrHash"
       ],
       "dh": "a767c6a7"
     },
     {
-      "name": "StaticInit_gbChatLobbyInitialize",
+      "name": "StaticInitGbChatLobbyInitialize",
       "address": "006ca980",
       "lines": [
         {
@@ -3810,7 +3810,7 @@
       ],
       "namespace": "D2Multi::ChatDlg",
       "calledFunctions": [
-        "StaticInit_gbChatLobbyInitialize",
+        "StaticInitGbChatLobbyInitialize",
         "SStrHash"
       ],
       "dh": "49685c70"

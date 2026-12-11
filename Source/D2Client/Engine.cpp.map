@@ -650,7 +650,7 @@
       ]
     },
     {
-      "name": "fpRequiredUserAction",
+      "name": "RequiredUserAction",
       "address": "00460500",
       "lines": [
         {
@@ -660,7 +660,7 @@
       ],
       "namespace": "D2Client::Engine",
       "calledFunctions": [
-        "fpRequiredUserAction",
+        "RequiredUserAction",
         "SetPaletteIndex",
         "IMAGE_LoadDC6Ex",
         "LoadActPalette",

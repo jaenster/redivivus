@@ -71,58 +71,58 @@ namespace D2Multi { namespace ComCallback {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Multi)
-int __stdcall EDITBOX_Cb_COMCALLBACK_ClearChannelUserList(void * pUnused);
-int Unreferenced_00446ca0();
+int __stdcall EditboxCallbackCOMCallbackClearChannelUserList(void * pUnused);
+int LoadBannerAdFile();
 // Returns gszCurrentChannelName, the name of the chat channel last joined (copied there by the "You have joined channel: %s" handler COMCALLBACK_HandleChannelError).
 // Provenance: asm 00446cf0 (MOV EAX,0x798d30); its one caller prefills the Create/Join Channels name edit box with it.
-char * __stdcall COMCALLBACK_GetCurrentChannelName();
-BOOL __fastcall COMCALLBACK_ReturnTrue(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2);
+char * __stdcall GetCurrentChannelName();
+BOOL __fastcall Unknown1(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2);
 // Adds or updates a channel user in gpChannelUserLinkedListHead sorted list. Allocates 0x48-byte node, copies username and raw BNet data. Updates existing entry if username matches.
-void __fastcall COMCALLBACK_AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData);
-void __fastcall COMCALLBACK_FormatChatMessage(char * szText1, char * szText2, char * szFormattedOutput);
-BOOL __fastcall COMCALLBACK_HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szChannelName);
-BOOL __fastcall COMCALLBACK_ReturnFalse(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2);
-void __stdcall COMCALLBACK_ClearChannelUserList();
-void __fastcall COMCALLBACK_FormatWhisperFrom(uint16_t * wszText, int szSenderName);
-void __fastcall COMCALLBACK_FormatWhisperTo(uint16_t * wszText, int szTargetName);
-BOOL __stdcall COMCALLBACK_ValidateGameJoinability();
-BOOL __stdcall CHATDLG_OpenChatCommandsDialogRestoreFocus2(struct D2ControlMsg * pControlMsg);
-void __stdcall COMCALLBACK_UpdateChannelUserList();
-void __stdcall COMCALLBACK_ClearChannelListView();
+void __fastcall AddOrUpdateChannelUser(char * szUsername, uint8_t * pbRawData);
+void __fastcall FormatChatMessage(char * szText1, char * szText2, char * szFormattedOutput);
+BOOL __fastcall HandleGameListError(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szChannelName);
+BOOL __fastcall IgnoreChatEvent(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText1, char * szText2);
+void __stdcall ClearChannelUserList();
+void __fastcall FormatWhisperFrom(uint16_t * wszText, int szSenderName);
+void __fastcall FormatWhisperTo(uint16_t * wszText, int szTargetName);
+BOOL __stdcall CheckGameJoinability();
+BOOL __stdcall ChatDlgOpenChatCommandsDialogRestoreFocus2(struct D2ControlMsg * pControlMsg);
+void __stdcall UpdateChannelUserList();
+void __stdcall ClearChannelListView();
 // Handles BNet channel join event. Finds matching user in gpChannelUserListHead by username, then calls AddUserToChannelList to build the visual composite. Returns 1 on match, 0 if not found.
-BOOL __fastcall COMCALLBACK_HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbArg2, char * szUsername, uint8_t * pbRawData);
-BOOL __stdcall COMCALLBACK_AppendServerMessage(uint32_t dwParam, char * szText);
+BOOL __fastcall HandleChannelJoin(uint32_t dwUnused, uint32_t dwCbArg2, char * szUsername, uint8_t * pbRawData);
+BOOL __stdcall AppendServerMessage(uint32_t dwParam, char * szText);
 // Broadcasts chat message from local player to Battle.net channel. Retrieves current username from network interface, finds matching user in channel list to determine status flags (operator/speaker/moderator), formats message with username and clan tag prefix, then dispatches to chat system with appropriate color based on user status (0=operator red, 3=speaker/moderator yellow, 4=normal white).
-void __fastcall COMCALLBACK_BroadcastChatMessage(char * szMessageBody);
+void __fastcall BroadcastChatMessage(char * szMessageBody);
 // Handles incoming BNet whisper message. Checks ignore list, finds sender in channel user list for status flags, formats sender/message and appends to chat with appropriate color.
-BOOL __fastcall COMCALLBACK_HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szUsername, char * szText);
-BOOL __fastcall COMCALLBACK_AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText);
-BOOL __fastcall COMCALLBACK_AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText);
-BOOL __fastcall COMCALLBACK_HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szInfoArg);
-BOOL __fastcall COMCALLBACK_HandleInfoRequest2(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szInfoArg);
-BOOL __fastcall COMCALLBACK_ProcessWhisperCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szRawText, char * szWhisperText);
-BOOL __fastcall COMCALLBACK_HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szAccountName);
-BOOL __fastcall COMCALLBACK_ProcessEmoteCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szEmoteArg);
-// Scrolls the chat-lobby user list by nScrollDelta rows: clamps gnChannelUserListScrollOffset to 0..gnChannelUserCount-11 (0 when fewer than 12 users), rebuilds the list through COMCALLBACK_UpdateChannelUserList when the offset changed, and shows the back/forward scroll buttons only when there is something to scroll to.
+BOOL __fastcall HandleWhisperMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szUsername, char * szText);
+BOOL __fastcall AppendErrorMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText);
+BOOL __fastcall AppendInfoMessage(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam, char * szText);
+BOOL __fastcall HandleInfoRequest1(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwParam1, char * szInfoArg);
+BOOL __fastcall HandleInfoRequest2(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t szUnused, char * szInfoArg);
+BOOL __fastcall ProcessWhisperCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szRawText, char * szWhisperText);
+BOOL __fastcall HandleWhisperReply(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szAccountName);
+BOOL __fastcall ProcessEmoteCommand(uint32_t dwCbArg1, uint32_t dwCbArg2, char * szText, char * szEmoteArg);
+// Scrolls the chat-lobby user list by nScrollDelta rows: clamps gnChannelUserListScrollOffset to 0..gnChannelUserCount-11 (0 when fewer than 12 users), rebuilds the list through UpdateChannelUserList when the offset changed, and shows the back/forward scroll buttons only when there is something to scroll to.
 // Provenance: asm 00448bd0..00448c6c; the four user-list scroll buttons call it with -10, 10, -1 and 1.
-void __fastcall COMCALLBACK_ScrollChannelUserList(int32_t nScrollDelta);
-BOOL __stdcall COMCALLBACK_HandleUserListClick(struct D2ControlMsg * pnClickMsg);
+void __fastcall ScrollChannelUserList(int32_t nScrollDelta);
+BOOL __stdcall HandleUserListClick(struct D2ControlMsg * pnClickMsg);
 // Handles Battle.net game list errors by auto-squelching spamming users. When chat room context exists and throttle timer expires (1000ms cooldown), extracts username from context (strips clan tag *prefix), formats "/squelch *username" command, sends to network layer, clears channel view, and optionally adds user to ignore list if not self-squelching. Returns 1 on success, 0 if network send fails.
-BOOL __stdcall COMCALLBACK_HandleGameListError1(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall COMCALLBACK_HandleGameListError2(struct D2ControlMsg * pControlMsg);
-// Creates or updates Battle.net channel user entry. If user doesn't exist in list, allocates D2ChannelUserStrc (180 bytes), copies username and character data, creates character composite sprite with class/items/level, randomizes animation frame, formats display name, appends to linked list, increments channel user count, formats channel title "Channel Name (N)" as Unicode, displays in chat window, sorts list, and updates UI. If user exists, updates via COMCALLBACK_AddUserToChannelList instead.
-struct D2ChannelUserStrc * __stdcall COMCALLBACK_CreateChannelUserEntry(char * szUsername, uint32_t * pCharDataAndItems, uint32_t dwStatusFlags);
-BOOL __fastcall COMCALLBACK_AddChannelUser(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pszUsername, uint32_t * pCharData);
-BOOL __fastcall COMCALLBACK_OnChannelUserJoinedCallback(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pCharData, uint32_t * pszUsername);
+BOOL __stdcall HandleGameListError1(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall HandleGameListError2(struct D2ControlMsg * pControlMsg);
+// Creates or updates Battle.net channel user entry. If user doesn't exist in list, allocates D2ChannelUserStrc (180 bytes), copies username and character data, creates character composite sprite with class/items/level, randomizes animation frame, formats display name, appends to linked list, increments channel user count, formats channel title "Channel Name (N)" as Unicode, displays in chat window, sorts list, and updates UI. If user exists, updates via sAddUserToChannelList instead.
+struct D2ChannelUserStrc * __stdcall CreateChannelUserEntry(char * szUsername, uint32_t * pCharDataAndItems, uint32_t dwStatusFlags);
+BOOL __fastcall AddChannelUser(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pszUsername, uint32_t * pCharData);
+BOOL __fastcall OnChannelUserJoinedCallback(uint32_t dwStatusFlags, uint32_t dwCbArg2, uint32_t * pCharData, uint32_t * pszUsername);
 // Removes user from Battle.net channel list. Searches linked list for username match (strips clan tag *prefix for comparison), unlinks from list, displays "username has left the channel" message if gnNotifyEnabled flag set, clears channel view if was selected user, destroys character composite sprite, frees D2ChannelUserStrc memory, decrements global channel user count, formats updated channel title "Channel Name (N)" as Unicode, and refreshes UI. Returns after first match found.
-void __stdcall COMCALLBACK_RemoveChannelUser(char * szUsername);
-void __stdcall COMCALLBACK_ClearAllChannelUsers();
-BOOL __fastcall COMCALLBACK_HandleChannelUserLeave(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t * pUnused, uint32_t dwUnused);
+void __stdcall RemoveChannelUser(char * szUsername);
+void __stdcall ClearAllChannelUsers();
+BOOL __fastcall HandleChannelUserLeave(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t * pUnused, uint32_t dwUnused);
 // Chat event handler at gaComCallbackDispatch[7]: prints "You have joined channel: %s" to the chat box, copies szChannelName into gszCurrentChannelName and the multiplayer ini data (last channel, and the first-channel slot if empty), shows every gaChatUserListButtonArray button, deactivates gpCtlLobbyAccountList and clears the channel user list. Returns 1.
 // Provenance: asm 004496b0 (string "You have joined channel: %s"); dispatch slot 0070ec3c.
-BOOL __fastcall COMCALLBACK_HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwUnused, char * szChannelName);
-void __fastcall COMCALLBACK_RemoveUserFromList(char * nStrBase, uint32_t * pnCarryMask);
-BOOL __fastcall COMCALLBACK_DetectCDKeyInMessage(char * szChatText, uint32_t * pnKeyHi, uint32_t * pnKeyLo);
+BOOL __fastcall HandleJoinedChannel(uint32_t dwCbArg1, uint32_t dwCbArg2, uint32_t dwUnused, char * szChannelName);
+void __fastcall RemoveUserFromList(char * nStrBase, uint32_t * pnCarryMask);
+BOOL __fastcall DetectCDKeyInMessage(char * szChatText, uint32_t * pnKeyHi, uint32_t * pnKeyLo);
 #endif // D2_MODULE_D2Multi
 // 12 internal functions (defined in .cpp)
 

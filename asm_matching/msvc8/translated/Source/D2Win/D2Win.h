@@ -338,8 +338,8 @@ BOOL __stdcall UIInit();
 BOOL __stdcall ShutdownSpriteCacheAndWindow();
 // The whole body is two instructions - MOV dword ptr [gnResolutionMode],0x0 then
 // JMP 004f5d60 - i.e. it forces resolution mode 0 and tail-calls the dispatcher. It is the
-// entry point the cutscene players use (PlaysBlizzardNorthCutScene, UIMENU_PlayCutScene,
-// UIMENU_PlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
+// entry point the cutscene players use (PlaysBlizzardNorthCutScene, sUIMenuPlayCutScene,
+// UIMenuPlayIntroAndReturnToMainScreen, ExitGamePlayCutScene) and it mirrors
 // SetResolutionModeWithEndCutScene @004f9060, which takes the mode as a parameter.
 // 004f5d60 is the driver dispatch through RENDERER_CurrentRenderedFunctions->nfpBeginCutScene
 // (BeginCutScene).
@@ -389,7 +389,7 @@ BOOL __fastcall MPQLoadAllMediaMpqFiles(::fpRequiredUserAction fpInsertPlayCd, :
 }}} // namespace D2Win::Src::D2WinArchive
 namespace D2Win { namespace Src { namespace D2WinButton {
 // Returns TRUE when both bPressed and bPressedInside (+0x44/+0x48) are set: the toggle state of a toggle button (read only for the create-game level-restriction checkbox). Halts at line 0x65 if pButton is not FORM_Button.
-// Provenance: asm 00500960; 5 readers, all on gUIGameListLevelRestrictionCheckbox (00798c40): OOGUTIL_RefreshGameList 0044373c, OOGUTIL_RefreshGameListWithDelay 004451c6, NET_MCP_CLIENT_PrepareGameCreatePacket 00445771/0044599f, OOGUTIL_OnPressLevelRestrictionCheckbox 00445556.
+// Provenance: asm 00500960; 5 readers, all on gUIGameListLevelRestrictionCheckbox (00798c40): RefreshGameList 0044373c, OOGUTIL_RefreshGameListWithDelay 004451c6, MCPPrepareGameCreatePacket 00445771/0044599f, OnPressLevelRestrictionCheckbox 00445556.
 BOOL __fastcall IsPressed(::D2WinButton * pButton);
 // Sets the button's bPressed and bPressedInside (+0x44/+0x48) to bPressed; the ladder tabs and dialog buttons use it to show one button held down. Halts at line 0x72 if pButton is not FORM_Button.
 // Provenance: asm 005009a0..005009c7; callers pass 0/1 in EDX.
@@ -589,7 +589,7 @@ int __fastcall RefreshScrollbar(::D2WinTextBox * pTextBox);
 void __fastcall SetScrollbarPosition(::D2WinTextBox * pTextBox, int32_t nPosition);
 // MISNAMED: not a callback setter. Forwards its second argument verbatim to SetLinkedTextBox(D2WinScrollbar*, D2WinTextBox*), so it is a D2WinTextBox pointer, not an int.
 void __fastcall SetScrollbarLinkedTextBox(::D2WinTextBox * pTextBox, ::D2WinTextBox * pLinkedTextBox);
-// Forwards its second argument verbatim to SetChangeCallback(pScrollbar, fpD2WinScrollbarOnChange*), so it is a code pointer, not an int. Only caller CHARSEL_InitCharSelScreen @0043af40 passes MAINMENU_CharSelScrollbarCallback (0x439df0).
+// Forwards its second argument verbatim to SetChangeCallback(pScrollbar, fpD2WinScrollbarOnChange*), so it is a code pointer, not an int. Only caller InitCharSelScreen @0043af40 passes MainMenuCharSelScrollbarCallback (0x439df0).
 void __fastcall SetScrollbarCallbackB(::D2WinTextBox * pTextBox, fpD2WinScrollbarOnChange fpOnChange);
 void __fastcall SetScrollbarStyle(::D2WinTextBox * pTextBox, int32_t nStyle);
 // @sourcefile .\Src\D2WinTextBox.cpp

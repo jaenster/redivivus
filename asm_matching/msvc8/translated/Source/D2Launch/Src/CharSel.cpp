@@ -97,24 +97,24 @@ static uint16_t pBetaRealmNames[7][256] = {0}; D2_STATIC_GUARD(pBetaRealmNames, 
 
 namespace D2Launch { namespace CharSel {
 
-// Returns MAINMENU_GetRealmName(nIndex) when nIndex < MAINMENU_GetRealmCount(), else NULL.
-// Part of the CharSel unit: the Mac calls it (002c0e98) from CHARSEL_FindRealmByName, which 1.14d
+// Returns GetRealmName(nIndex) when nIndex < GetRealmCount(), else NULL.
+// Part of the CharSel unit: the Mac calls it (002c0e98) from sFindRealmByName, which 1.14d
 // expands it into; the out-of-line copy (00437a00) keeps nIndex in esi across the call to
-// MAINMENU_GetRealmCount, whose code this unit does not see.
+// GetRealmCount, whose code this unit does not see.
 // 1.14d mac: 002c0e98
-static inline char * __stdcall MAINMENU_GetRealmNameIfValid(int nIndex) {
-    int nRealmCount = MainMenus::MAINMENU_GetRealmCount();
+static inline char * __stdcall MainMenuGetRealmNameIfValid(int nIndex) {
+    int nRealmCount = MainMenus::GetRealmCount();
     if (nIndex < nRealmCount) {
-      return MainMenus::MAINMENU_GetRealmName(nIndex);
+      return MainMenus::GetRealmName(nIndex);
     }
 
     return nullptr;
 }
 
 // 1.14d mac: 002c0e4c
-static BOOL CHARSEL_FindRealmByName(char * szText) {
+static BOOL sFindRealmByName(char * szText) {
     for (int i = 0;; i++) {
-      char* szRealmName = MAINMENU_GetRealmNameIfValid(i);
+      char* szRealmName = MainMenuGetRealmNameIfValid(i);
       if (!szRealmName) {
         return 0;
       }
@@ -124,16 +124,16 @@ static BOOL CHARSEL_FindRealmByName(char * szText) {
     }
 }
 
-// Forwards to MAINMENU_FreeRealmList. 00437a60 is a lone jump to it with no callers; the Mac has
+// Forwards to FreeRealmList. 00437a60 is a lone jump to it with no callers; the Mac has
 // no counterpart.
 void Unreferenced_00437a60() {
-    MainMenus::MAINMENU_FreeRealmList();
+    MainMenus::FreeRealmList();
 }
 
-// Looks up SStrHash(szName, 0, 0) in the gpRealmCharListCache list (entry +0 hash, +4 value, +8 expiry tick, +0xc next) and returns the cached data copy (entry +4, as stored by CHARSEL_CacheRealmData) of the first entry whose hash matches and whose expiry tick is >= GetTickCount(); 0 if none.
+// Looks up SStrHash(szName, 0, 0) in the gpRealmCharListCache list (entry +0 hash, +4 value, +8 expiry tick, +0xc next) and returns the cached data copy (entry +4, as stored by CacheRealmData) of the first entry whose hash matches and whose expiry tick is >= GetTickCount(); 0 if none.
 // Provenance: asm 00437a70..00437aa8; unreferenced in 1.14d.
 // 1.14d mac: 002bc7d4
-void * __fastcall CHARSEL_GetCachedRealmData(char * szName) {
+void * __fastcall GetCachedRealmData(char * szName) {
     uint32_t nHash = Storm::Source::SSTR::SStrHash(szName, 0, 0);
     DWORD dwNowTick = GetTickCount();
     D2RealmCharListCacheEntryStrc* pEntry = gpRealmCharListCache;
@@ -153,7 +153,7 @@ void * __fastcall CHARSEL_GetCachedRealmData(char * szName) {
 
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002bc82c
-void __fastcall CHARSEL_CacheRealmData(char * szRealmName, void * pData, uint32_t nDataSize) {
+void __fastcall CacheRealmData(char * szRealmName, void * pData, uint32_t nDataSize) {
     void* pCopy;
     DWORD dwTick;
     uint32_t nHash = Storm::Source::SSTR::SStrHash(szRealmName, 0, 0);
@@ -183,7 +183,7 @@ void __fastcall CHARSEL_CacheRealmData(char * szRealmName, void * pData, uint32_
 
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002bc960
-void __stdcall CHARSEL_FreeCachedRealmData() {
+void __stdcall FreeCachedRealmData() {
     D2RealmCharListCacheEntryStrc* pObject = gpRealmCharListCache;
     while (pObject) {
       D2RealmCharListCacheEntryStrc* pNext;
@@ -194,22 +194,22 @@ void __stdcall CHARSEL_FreeCachedRealmData() {
     }
 
     gpRealmCharListCache = 0;
-    MainMenus::MAINMENU_FreeRealmList();
+    MainMenus::FreeRealmList();
 }
 
-void __stdcall UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide() {
-    gpCtlRealmSelectionPanel = MainMenus::FORMS_CreateAnyFormFromList(0x6d);
+void __stdcall UIMenuItsLikeRealmSelectionMenuButOffsetToRightSide() {
+    gpCtlRealmSelectionPanel = MainMenus::FormsCreateAnyFormFromList(0x6d);
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(gpCtlRealmSelectionPanel, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpCtlRealmSelectionPanel, 1);
-    gpCtlRealmSelectionLabel = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0x6e);
+    gpCtlRealmSelectionLabel = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0x6e);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)gpCtlRealmSelectionLabel, 1);
-    gpControlRealmSelect = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0x6f);
+    gpControlRealmSelect = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0x6f);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)gpControlRealmSelect, 1);
-    gpWinTextBoxRealmSelect = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0x70);
+    gpWinTextBoxRealmSelect = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0x70);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)gpWinTextBoxRealmSelect, 1);
-    gnRealmSelectionOffset = MainMenus::FORMS_CreateAnyFormFromList(0x71);
+    gnRealmSelectionOffset = MainMenus::FormsCreateAnyFormFromList(0x71);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gnRealmSelectionOffset, 1);
-    gnCharSelImageOffset = MainMenus::FORMS_CreateAnyFormFromList(0x72);
+    gnCharSelImageOffset = MainMenus::FormsCreateAnyFormFromList(0x72);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gnCharSelImageOffset, 1);
 }
 
@@ -221,7 +221,7 @@ static inline void CHARSEL_ResetRealmLineColors() {
     }
 }
 
-static void CHARSEL_SelectRealmInDropdown(char * szText) {
+static void sSelectRealmInDropdown(char * szText) {
     char* pszRealmName;
     int32_t nCmp;
     if (!gnCharSelSelectedIndex) {
@@ -231,8 +231,8 @@ static void CHARSEL_SelectRealmInDropdown(char * szText) {
     int nIndex = 0;
     while (true) {
       int nRealmCount;
-      nRealmCount = MainMenus::MAINMENU_GetRealmCount();
-      if ((nIndex < nRealmCount && (pszRealmName = MainMenus::MAINMENU_GetRealmName(nIndex) , pszRealmName != 0)) == 0) {
+      nRealmCount = MainMenus::GetRealmCount();
+      if ((nIndex < nRealmCount && (pszRealmName = MainMenus::GetRealmName(nIndex) , pszRealmName != 0)) == 0) {
         break;
       }
 
@@ -250,9 +250,9 @@ char * __stdcall GetPreferedRealm() {
     return PreferredClosedRealm;
 }
 
-static uint32_t CHARSEL_IsBetaRealm(uint16_t * wszText) {
+static uint32_t sIsBetaRealm(uint16_t * wszText) {
     // Static local variables (originally global data)
-    static uint8_t gbBetaRealmNamesInitialized; D2_STATIC_GUARD_BSS(gbBetaRealmNamesInitialized, "D2Launch::CharSel::CHARSEL_IsBetaRealm::gbBetaRealmNamesInitialized");
+    static uint8_t gbBetaRealmNamesInitialized; D2_STATIC_GUARD_BSS(gbBetaRealmNamesInitialized, "D2Launch::CharSel::sIsBetaRealm::gbBetaRealmNamesInitialized");
 
     char szName[256];
     if (gbBetaRealmNamesInitialized == '\0') {
@@ -287,7 +287,7 @@ static uint32_t CHARSEL_IsBetaRealm(uint16_t * wszText) {
     return 0;
 }
 
-void __fastcall Unreferenced_00437f30(char * pszFilename) {
+void __fastcall CopySaveFileBaseName(char * pszFilename) {
     char* pcVar2 = gszLocalSaveFilenameBuffer;
     char cVar1 = *pszFilename;
     while (cVar1 != '\0' && cVar1 != '.') {
@@ -301,7 +301,7 @@ void __fastcall Unreferenced_00437f30(char * pszFilename) {
 }
 
 // 1.14d mac: 002c137d
-static void CHARSEL_GetClassNameString(int nClassId, uint16_t * wszText) {
+static void sGetClassNameString(int nClassId, uint16_t * wszText) {
     uint16_t* pwszName;
     switch (nClassId) {
       case 0:
@@ -339,7 +339,7 @@ static void CHARSEL_GetClassNameString(int nClassId, uint16_t * wszText) {
     }
 }
 
-static inline BOOL __stdcall CHARSEL_ClassHasAlternateDeath(int nPlayerClass) {
+static inline BOOL __stdcall sClassHasAlternateDeath(int nPlayerClass) {
     switch (nPlayerClass) {
       case 0:
 
@@ -356,7 +356,7 @@ static inline BOOL __stdcall CHARSEL_ClassHasAlternateDeath(int nPlayerClass) {
 
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002bd155
-void __stdcall CHARSEL_DestroySelectedChar() {
+void __stdcall FreeSelectedChar() {
     if (!gpCharSelPendingEntry) {
       return;
     }
@@ -368,7 +368,7 @@ void __stdcall CHARSEL_DestroySelectedChar() {
     gpCharSelPendingEntry = 0;
 }
 
-static uint32_t CHARSEL_GetDaysUntilExpiry(uint32_t nExpiryTime) {
+static uint32_t sGetDaysUntilExpiry(uint32_t nExpiryTime) {
     __time32_t nTimeBuf;
     uint32_t uVar1 = _time32(&nTimeBuf);
     if (nExpiryTime <= uVar1) {
@@ -379,7 +379,7 @@ static uint32_t CHARSEL_GetDaysUntilExpiry(uint32_t nExpiryTime) {
 }
 
 // Draws local character slots in selection screen. Iterates gaCharSelScreenSlotControls[0-7] to render each slot's character name, level, class, and hardcore/expansion flags. Highlights selected slot, draws character preview sprite, and handles expired characters.
-void __stdcall DRAW_LocalCharsInSelectionScreen() {
+void __stdcall DrawLocalCharsInSelectionScreen() {
     D2CharSelStrc* pCharSel = D2CharSelStrcFirst;
     int nSlotBoxY = gnCharSlotYPositions[0] - 0xd;
     int nSlotBoxX = 0x25;
@@ -453,7 +453,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen() {
           }
 
           D2Win::Src::D2WinTextBox::SetTextFromAnsi(gaCharSelScreenSlotControls[nRow], szNameBuf, bHardcore ? 1 : 4);
-          CHARSEL_GetClassNameString(pCharSel->ePlayerClassID, wszClassName);
+          sGetClassNameString(pCharSel->ePlayerClassID, wszClassName);
           uint16_t wszLineBuf[100];
           for (int j = 0; j < 100; j++) {
             wszLineBuf[j] = 0;
@@ -484,9 +484,9 @@ void __stdcall DRAW_LocalCharsInSelectionScreen() {
             D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2aaf), 4, false, 0);
           }
 
-          // CHARSEL_GetDaysUntilExpiry's body in place: 1.14d expands it here (the expiry is read
+          // sGetDaysUntilExpiry's body in place: 1.14d expands it here (the expiry is read
           // before the clock, as an argument is) and calls 004380b0 from
-          // DRAW_LocalCharsInSelectionScreen0.
+          // DrawLocalCharsInSelectionScreen0.
           const uint32_t nExpiryTime = pCharSel->dwRealmParam;
           __time32_t nTimeBuf;
           const uint32_t nNow = _time32(&nTimeBuf);
@@ -529,9 +529,9 @@ void __stdcall DRAW_LocalCharsInSelectionScreen() {
     }
 }
 
-void __stdcall DRAW_LocalCharsInSelectionScreen0() {
+void __stdcall DrawLocalCharsInSelectionScreen0() {
     if (Fog::D2CheckExpansionGame()) {
-      DRAW_LocalCharsInSelectionScreen();
+      DrawLocalCharsInSelectionScreen();
       return;
     }
 
@@ -609,7 +609,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
               sprintf(szText + strlen(szText), " {%s}", pCharEntry->szGuildTag);
             }
             D2Win::Src::D2WinTextBox::SetTextFromAnsi(gaCharSelScreenSlotControls[nRow], szText, bHardcore ? 1 : 4);
-            CHARSEL_GetClassNameString((uint32_t)pCharEntry->ePlayerClassID, wszClassName);
+            sGetClassNameString((uint32_t)pCharEntry->ePlayerClassID, wszClassName);
             uint16_t wszLineBuf[100];
             for (int i = 0; i < 100; i++) {
               wszLineBuf[i] = 0;
@@ -638,7 +638,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
               D2Win::Src::D2WinTextBox::SetText(gaCharSelScreenSlotControls[nRow], D2Lang::StrTable::strtable::GetLocaleString(0x2aaf), 4, false, 0);
             }
 
-            uint32_t nDaysLeft = CHARSEL_GetDaysUntilExpiry(pCharEntry->dwRealmParam);
+            uint32_t nDaysLeft = sGetDaysUntilExpiry(pCharEntry->dwRealmParam);
             if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET && nDaysLeft <= 60) {
               int nColor = 1;
               uint16_t wExpireStrIndex;
@@ -666,7 +666,7 @@ void __stdcall DRAW_LocalCharsInSelectionScreen0() {
 
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002bd359
-static BOOL __stdcall SAVEFILE_ParseSaveData(char * szRealmName, char * szCharacterName, char * aSaveData, uint32_t dwRealmParam, FILETIME ftLastWriteTime) {
+static BOOL __stdcall sSaveFileParseSaveData(char * szRealmName, char * szCharacterName, char * aSaveData, uint32_t dwRealmParam, FILETIME ftLastWriteTime) {
     D2CharSelStrc* pNewCharSel = D2_NEW_AT(D2CharSelStrc, ".\\Src\\CharSel.cpp", 0x414);
     pNewCharSel->ftLastWriteTimeLow = ftLastWriteTime.dwLowDateTime;
     pNewCharSel->ftLastWriteTimeHigh = ftLastWriteTime.dwHighDateTime;
@@ -683,10 +683,10 @@ static BOOL __stdcall SAVEFILE_ParseSaveData(char * szRealmName, char * szCharac
     uint8_t* pbData = (uint8_t*)aSaveData;
     pNewCharSel->nRealmCharCount = (uint16_t)Fog::Save::ReadEncodedInt14Bit(pbData);
     pbData += 2;
-    if (CHARSEL_IsBetaRealm(pwszRealmName)) {
+    if (sIsBetaRealm(pwszRealmName)) {
       char szRealmNameAnsi[256];
       D2Lang::Unicode::UNISYS::WideToMultiByte(szRealmNameAnsi, pwszRealmName, 0xff);
-      Launcher::LAUNCHER_DeleteCharacterFiles(pNewCharSel, szRealmNameAnsi);
+      Launcher::DeleteCharacterFiles(pNewCharSel, szRealmNameAnsi);
       return FALSE;
     }
 
@@ -725,7 +725,7 @@ static BOOL __stdcall SAVEFILE_ParseSaveData(char * szRealmName, char * szCharac
     int32_t nMode = 5;
     if (pNewCharSel->nCharacterFlags & 4) {
       if (pNewCharSel->nCharacterFlags & 8) {
-        nClass = CHARSEL_ClassHasAlternateDeath(nClass) ? 9 : 8;
+        nClass = sClassHasAlternateDeath(nClass) ? 9 : 8;
       } else if (Fog::D2CheckExpansionGame() || pNewCharSel->ePlayerClassID < CLASS_DRUID) {
         nMode = 1;
       }
@@ -780,14 +780,14 @@ static BOOL __stdcall SAVEFILE_ParseSaveData(char * szRealmName, char * szCharac
     }
 
     TotalCurrentChars++;
-    DRAW_LocalCharsInSelectionScreen0();
+    DrawLocalCharsInSelectionScreen0();
     nCharacterSelectionIndex = 1;
     return TRUE;
 }
 
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002bd0c7
-void __stdcall CHARSEL_DestroyAllCharEntries() {
+void __stdcall FreeAllCharEntries() {
     D2CharSelStrc* pMemoryToFree = D2CharSelStrcFirst;
     while (pMemoryToFree) {
       D2CharSelStrc* pDVar1;
@@ -813,7 +813,7 @@ void __stdcall CHARSEL_DestroyAllCharEntries() {
 }
 
 // 1.14d mac: 002bd1c3
-int __fastcall Unreferenced_00438f40(char * szName) {
+int __fastcall IsValidCharName(char * szName) {
     int nLen = (int)strlen(szName);
     if (nLen >= 2 && nLen <= 15 && szName[nLen - 1] != '-' && *szName != '_') {
       return 1;
@@ -822,9 +822,9 @@ int __fastcall Unreferenced_00438f40(char * szName) {
     return 0;
 }
 
-BOOL __stdcall CHARSEL_EnumerateLocalSaves() {
+BOOL __stdcall EnumLocalSaves() {
     // Static local variables (originally global data)
-    static int gnLocalSaveFileCount; D2_STATIC_GUARD_BSS(gnLocalSaveFileCount, "D2Launch::CharSel::CHARSEL_EnumerateLocalSaves::gnLocalSaveFileCount");
+    static int gnLocalSaveFileCount; D2_STATIC_GUARD_BSS(gnLocalSaveFileCount, "D2Launch::CharSel::EnumLocalSaves::gnLocalSaveFileCount");
 
     FILETIME ftLastWriteTime;
     char* pszNameSrc;
@@ -854,8 +854,8 @@ BOOL __stdcall CHARSEL_EnumerateLocalSaves() {
       *pDst = '\0';
       uint32_t nLen = (uint32_t)strlen(gszLocalSaveFilenameBuffer);
       if (nLen - 2 <= 0xd && gszLocalSaveFilenameBuffer[nLen - 1] != '-' && gszLocalSaveFilenameBuffer[0] != '_') {
-        if (Launcher::LAUNCHER_LoadCharacterAppearanceFromD2s(gszLocalSaveFilenameBuffer, abSaveData)) {
-          SAVEFILE_ParseSaveData(nullptr, gszLocalSaveFilenameBuffer, (char*)abSaveData, 0, findData.ftLastWriteTime);
+        if (Launcher::LoadCharacterAppearanceFromD2s(gszLocalSaveFilenameBuffer, abSaveData)) {
+          sSaveFileParseSaveData(nullptr, gszLocalSaveFilenameBuffer, (char*)abSaveData, 0, findData.ftLastWriteTime);
           gnLocalSaveFileCount++;
         }
       }
@@ -867,7 +867,7 @@ BOOL __stdcall CHARSEL_EnumerateLocalSaves() {
     return 1;
 }
 
-int __stdcall CHARSEL_UpdateSelectionExpansion() {
+int __stdcall UpdateSelectionExpansion() {
     BOOL bDisabled;
     D2CharSelStrc* pCharSel = D2CharSelStrcFirst;
     int nWalkIndex = 0;
@@ -917,9 +917,9 @@ int __stdcall CHARSEL_UpdateSelectionExpansion() {
 
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002bdd54
-BOOL __stdcall CHARSEL_UpdateSelectedCharDisplay() {
+BOOL __stdcall UpdateSelectedCharDisplay() {
     if (Fog::D2CheckExpansionGame()) {
-      CHARSEL_UpdateSelectionExpansion();
+      UpdateSelectionExpansion();
       return 1;
     }
     if (!TotalCurrentChars) {
@@ -993,7 +993,7 @@ BOOL __stdcall CHARSEL_UpdateSelectedCharDisplay() {
       int32_t nMode = 5;
       if (gpCharSelPendingEntry->nCharacterFlags & 4) {
         if (gpCharSelPendingEntry->nCharacterFlags & 8) {
-          ePlayerClass = (eD2PlayerClassID)(8 + (CHARSEL_ClassHasAlternateDeath((uint32_t)ePlayerClass) != 0));
+          ePlayerClass = (eD2PlayerClassID)(8 + (sClassHasAlternateDeath((uint32_t)ePlayerClass) != 0));
         } else if (Fog::D2CheckExpansionGame() || gpCharSelPendingEntry->ePlayerClassID < CLASS_DRUID) {
           nMode = 1;
         }
@@ -1047,7 +1047,7 @@ BOOL __stdcall CHARSEL_UpdateSelectedCharDisplay() {
         D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpaCharSelectDisplay, gpCharSelPendingEntry->szCharname, 0);
       }
       D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelDeleteButton);
-      CHARSEL_GetClassNameString((uint32_t)gpCharSelPendingEntry->ePlayerClassID, wszClassName);
+      sGetClassNameString((uint32_t)gpCharSelPendingEntry->ePlayerClassID, wszClassName);
       uint16_t wszLineBuf[100];
       Fog::File::CONTAINER_InitializeBuffer(wszLineBuf, 2, 100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       uint16_t wszLevelStr[10];
@@ -1077,26 +1077,26 @@ BOOL __stdcall CHARSEL_UpdateSelectedCharDisplay() {
 }
 
 // 1.14d mac: 002be786
-void __fastcall UIMENU_SelectDifficultySinglePlayerOrTcpip(int32_t nCharLevel, int32_t bExpansion) {
-    MainMenus::FORMS_DestroyList();
-    D2ControlStrc* pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xac);
+void __fastcall UIMenuSelectDifficultySinglePlayerOrTcpip(int32_t nCharLevel, int32_t bExpansion) {
+    MainMenus::FormsFreeList();
+    D2ControlStrc* pFormControl = MainMenus::FormsCreateAnyFormFromList(0xac);
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pFormControl, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-    ::D2WinTextBox* pDVar2 = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0xab);
+    ::D2WinTextBox* pDVar2 = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xab);
     D2Win::Src::D2WinTextBox::SetText(pDVar2, D2Lang::StrTable::strtable::GetLocaleString(0x2723), 7, (bool)0, 0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pDVar2, 1);
-    pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xa8);
+    pFormControl = MainMenus::FormsCreateAnyFormFromList(0xa8);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-    pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xa9);
+    pFormControl = MainMenus::FormsCreateAnyFormFromList(0xa9);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-    pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xaa);
+    pFormControl = MainMenus::FormsCreateAnyFormFromList(0xaa);
     D2Win::Src::D2WinMain::SetControlVisible(pFormControl, 0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
     if (!bExpansion && nCharLevel >= 8 || nCharLevel >= 10) {
       D2Win::Src::D2WinMain::SetControlVisible(pFormControl, 1);
     }
 
-    MainMenus::FORMS_CreateAnyFormFromList(0xad);
+    MainMenus::FormsCreateAnyFormFromList(0xad);
 }
 
 // 1.14d mac: 002bda5d
@@ -1109,7 +1109,7 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
     MainMenus::D2IniData_launcher->nDifficulty = 0;
     if (nSelectedCharIndex == gnCharSelLoadMoreEntryIndex) {
       if (MainMenus::OogCurrentCharSelectionMode != CHAR_SELECTION_BNET || !gnCharSelLoadedCharCount) {
-        MainMenus::thunk_UIMENU_CreateHeroSinglePlayer(pControlMsg);
+        MainMenus::UIMenuCreateHeroSinglePlayerThunk(pControlMsg);
         gnCharSelCreateNewButtonClickCount--;
         if ((int32_t)gnCharSelCreateNewButtonClickCount <= 0) {
           gnCharSelLoadedCharCount = 1;
@@ -1148,14 +1148,14 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
       }
 
       if (pSelectedChar->nCharacterFlags & 4 && pSelectedChar->nCharacterFlags & 8 && (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_SP || MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP)) {
-        MainMenus::MAINMENU_ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(0x14b8), MainMenus::FORMS_DestroyList);
+        MainMenus::ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(0x14b8), MainMenus::FormsFreeList);
         return 1;
       }
 
       if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_SP || (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP && MainMenus::D2IniData_launcher->nGAMETYPE == GAMETYPE_LAN_HOST)) {
         int nDifficultyUnlocked = pSelectedChar->nCharacterFlags >> 8 & 0x1f;
         if ((!(pSelectedChar->nCharacterFlags & 0x20) && nDifficultyUnlocked >= 4) || nDifficultyUnlocked >= 5) {
-          UIMENU_SelectDifficultySinglePlayerOrTcpip(nDifficultyUnlocked, pSelectedChar->nCharacterFlags & 0x20);
+          UIMenuSelectDifficultySinglePlayerOrTcpip(nDifficultyUnlocked, pSelectedChar->nCharacterFlags & 0x20);
           return 1;
         }
       }
@@ -1168,7 +1168,7 @@ BOOL __stdcall SelectCharHandler(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 002be8ab
-void __fastcall UIMENU_CALLBACK_SetDificultySingleplayerTcpIp(D2ControlMsg * pControlMsg, int byDifficulty) {
+void __fastcall UIMenuCallbackSetDificultySingleplayerTcpIp(D2ControlMsg * pControlMsg, int byDifficulty) {
     char szRealmName[256];
     if (nSelectedCharIndex == -1) {
       return;
@@ -1190,44 +1190,44 @@ void __fastcall UIMENU_CALLBACK_SetDificultySingleplayerTcpIp(D2ControlMsg * pCo
     }
 
     MainMenus::D2IniData_launcher->nDifficulty = (uint8_t)byDifficulty;
-    MainMenus::FORMS_DestroyList();
+    MainMenus::FormsFreeList();
     D2Lang::Unicode::UNISYS::WideToMultiByte(szRealmName, (uint16_t*)pSelectedChar->szCommandStringTable, 0xff);
     MainMenus::SelectedCharBnetSingleTcpIp(pSelectedChar, pSelectedChar->nCharacterFlags, pSelectedChar->ePlayerClassID, szRealmName);
 }
 
 // 1.14d mac: 002be97a
-BOOL __stdcall UIMENU_Callback_NormalButtonSingleplayerTcpIp(D2ControlMsg * pControlMsg) {
-    UIMENU_CALLBACK_SetDificultySingleplayerTcpIp(pControlMsg, 0);
+BOOL __stdcall UIMenuCallbackNormalButtonSingleplayerTcpIp(D2ControlMsg * pControlMsg) {
+    UIMenuCallbackSetDificultySingleplayerTcpIp(pControlMsg, 0);
     return 1;
 }
 
 // 1.14d mac: 002be997
-BOOL __stdcall UIMENU_Callback_NightmareButtonSingleplayerTcpIp(D2ControlMsg * pControlMsg) {
-    UIMENU_CALLBACK_SetDificultySingleplayerTcpIp(pControlMsg, 1);
+BOOL __stdcall UIMenuCallbackNightmareButtonSingleplayerTcpIp(D2ControlMsg * pControlMsg) {
+    UIMenuCallbackSetDificultySingleplayerTcpIp(pControlMsg, 1);
     return 1;
 }
 
 // 1.14d mac: 002be9b4
-BOOL __stdcall UIMENU_Callback_HellButtonSingleplayerTcpIp(D2ControlMsg * pControlMsg) {
-    UIMENU_CALLBACK_SetDificultySingleplayerTcpIp(pControlMsg, 2);
+BOOL __stdcall UIMenuCallbackHellButtonSingleplayerTcpIp(D2ControlMsg * pControlMsg) {
+    UIMenuCallbackSetDificultySingleplayerTcpIp(pControlMsg, 2);
     return 1;
 }
 
 // 1.14d mac: 002be9d1
-BOOL __stdcall MAINMENU_OnPressShowExpansionCreditsPage(D2ControlMsg * pControlMsg) {
+BOOL __stdcall MainMenuOnPressShowExpansionCreditsPage(D2ControlMsg * pControlMsg) {
     ::D2WinTextBox* pTextBox;
     BOOL bIsExpansionGame = Fog::D2CheckExpansionGame();
     if (bIsExpansionGame) {
       D2ControlStrc* pFormControl;
-      MainMenus::FORMS_DestroyList();
-      pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xda);
+      MainMenus::FormsFreeList();
+      pFormControl = MainMenus::FormsCreateAnyFormFromList(0xda);
       D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pFormControl, 1);
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-      pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xdb);
+      pFormControl = MainMenus::FormsCreateAnyFormFromList(0xdb);
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-      pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xdc);
+      pFormControl = MainMenus::FormsCreateAnyFormFromList(0xdc);
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-      pTextBox = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0xdd);
+      pTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xdd);
       D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
       D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x58ce), 0, false, 0);
       D2Win::Src::D2WinTextBox::SetText(pTextBox, D2Lang::StrTable::strtable::GetLocaleString(0x58cf), 0, false, 0);
@@ -1238,43 +1238,43 @@ BOOL __stdcall MAINMENU_OnPressShowExpansionCreditsPage(D2ControlMsg * pControlM
 }
 
 // 1.14d mac: 002beb09
-BOOL __stdcall MAINMENU_OnPressDestroyFormListIfExpansion(D2ControlMsg * pControlMsg) {
+BOOL __stdcall MainMenuOnPressDestroyFormListIfExpansion(D2ControlMsg * pControlMsg) {
     BOOL BVar1 = Fog::D2CheckExpansionGame();
     if (BVar1) {
-      MainMenus::FORMS_DestroyList();
+      MainMenus::FormsFreeList();
     }
 
     return 1;
 }
 
-void __stdcall UIMENU_AreYouSureWouWantToDeleteThisCharacter() {
-    MainMenus::FORMS_DestroyList();
-    D2ControlStrc* pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xd6);
+void __stdcall UIMenuAreYouSureWouWantToDeleteThisCharacter() {
+    MainMenus::FormsFreeList();
+    D2ControlStrc* pFormControl = MainMenus::FormsCreateAnyFormFromList(0xd6);
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pFormControl, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-    pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xd7);
+    pFormControl = MainMenus::FormsCreateAnyFormFromList(0xd7);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-    pFormControl = MainMenus::FORMS_CreateAnyFormFromList(0xd8);
+    pFormControl = MainMenus::FormsCreateAnyFormFromList(0xd8);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pFormControl, 1);
-    ::D2WinTextBox* pDVar2 = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0xd9);
+    ::D2WinTextBox* pDVar2 = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xd9);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pDVar2, 1);
     D2Win::Src::D2WinTextBox::SetText(pDVar2, D2Lang::StrTable::strtable::GetLocaleString(0x142b), 0, (bool)0, 0);
 }
 
 // 1.14d mac: 002c01a9
-BOOL __stdcall CHARSEL_OnPressDestroyFormList(D2ControlMsg * pControlMsg) {
-    MainMenus::FORMS_DestroyList();
+BOOL __stdcall OnPressDestroyFormList(D2ControlMsg * pControlMsg) {
+    MainMenus::FormsFreeList();
     return 1;
 }
 
 // 1.14d mac: 002c01be
-BOOL __stdcall CHARSEL_OnPressConfirmDeleteCharacter(D2ControlMsg * pControlMsg) {
-    UIMENU_AreYouSureWouWantToDeleteThisCharacter();
+BOOL __stdcall OnPressConfirmDeleteCharacter(D2ControlMsg * pControlMsg) {
+    UIMenuAreYouSureWouWantToDeleteThisCharacter();
     return 1;
 }
 
 // 1.14d mac: 002c03a1
-BOOL __stdcall CHARSEL_OnPressScrollCharListUp(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressScrollCharListUp(D2ControlMsg * pControlMsg) {
     if (g_nCharSelNavigationIndex > 0) {
       g_nCharSelNavigationIndex--;
     }
@@ -1282,28 +1282,28 @@ BOOL __stdcall CHARSEL_OnPressScrollCharListUp(D2ControlMsg * pControlMsg) {
       nSelectedCharIndex--;
     }
 
-    DRAW_LocalCharsInSelectionScreen0();
-    CHARSEL_UpdateSelectedCharDisplay();
+    DrawLocalCharsInSelectionScreen0();
+    UpdateSelectedCharDisplay();
     return 1;
 }
 
 // 1.14d mac: 002c03e3
-BOOL __stdcall CHARSEL_OnPressScrollCharListDown(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressScrollCharListDown(D2ControlMsg * pControlMsg) {
     if (g_nCharSelNavigationIndex + gnCharSelScreenSlotCount < TotalCurrentChars) {
       if (nSelectedCharIndex < TotalCurrentChars - 1) {
         nSelectedCharIndex++;
       }
 
       g_nCharSelNavigationIndex++;
-      DRAW_LocalCharsInSelectionScreen0();
-      CHARSEL_UpdateSelectedCharDisplay();
+      DrawLocalCharsInSelectionScreen0();
+      UpdateSelectedCharDisplay();
     }
 
     return 1;
 }
 
 // 1.14d mac: 002c0434
-BOOL __stdcall MAINMENU_CharSelScrollbarCallback(D2ControlStrc * pControl) {
+BOOL __stdcall MainMenuCharSelScrollbarCallback(D2ControlStrc * pControl) {
     int nScrollPos = D2Win::Src::D2WinTextBox::RefreshScrollbar(gpCtlCharSelScrollbar);
     if (gpCharSelScrollbar == nScrollPos) {
       return 0;
@@ -1318,17 +1318,17 @@ BOOL __stdcall MAINMENU_CharSelScrollbarCallback(D2ControlStrc * pControl) {
     }
 
     gpCharSelScrollbar = nScrollPos;
-    DRAW_LocalCharsInSelectionScreen0();
-    CHARSEL_UpdateSelectedCharDisplay();
+    DrawLocalCharsInSelectionScreen0();
+    UpdateSelectedCharDisplay();
     return 1;
 }
 
-void __stdcall CHARSEL_ScrollCharList(int32_t nScrollDelta) {
+void __stdcall ScrollCharList(int32_t nScrollDelta) {
     D2Win::Src::D2WinTextBox::SetScrollbarPosition(gpCtlCharSelScrollbar, D2Win::Src::D2WinTextBox::RefreshScrollbar(gpCtlCharSelScrollbar) + nScrollDelta);
 }
 
 // 1.14d mac: 002c049e
-BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
+BOOL __stdcall HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
     if (pKeyMsg->uMsg != 0x102) {
       switch (pKeyMsg->wParam) {
         case 0x28:  // VK_DOWN
@@ -1344,7 +1344,7 @@ BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
               } else {
                 g_nCharSelNavigationIndex = nSelectedCharIndex - gnCharSelScreenSlotCount + 1;
               }
-              CHARSEL_ScrollCharList(1);
+              ScrollCharList(1);
             }
           }
           break;
@@ -1360,7 +1360,7 @@ BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
               } else {
                 g_nCharSelNavigationIndex = nSelectedCharIndex;
               }
-              CHARSEL_ScrollCharList(-1);
+              ScrollCharList(-1);
             } else if (nSelectedCharIndex > g_nCharSelNavigationIndex + gnCharSelScreenSlotCount - 1) {
               g_nCharSelNavigationIndex = nSelectedCharIndex - gnCharSelScreenSlotCount + 2;
             }
@@ -1402,8 +1402,8 @@ BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
           break;
       }
 
-      DRAW_LocalCharsInSelectionScreen0();
-      CHARSEL_UpdateSelectedCharDisplay();
+      DrawLocalCharsInSelectionScreen0();
+      UpdateSelectedCharDisplay();
       return 1;
     }
 
@@ -1411,9 +1411,9 @@ BOOL __stdcall CHARSEL_HandleKeyNavExpansion(D2ControlMsg * pKeyMsg) {
 }
 
 // 1.14d mac: 002c06a4
-BOOL __stdcall CHARSEL_HandleKeyNavClassic(D2ControlMsg * pKeyMsg) {
+BOOL __stdcall HandleKeyNavClassic(D2ControlMsg * pKeyMsg) {
     if (Fog::D2CheckExpansionGame()) {
-      return CHARSEL_HandleKeyNavExpansion(pKeyMsg);
+      return HandleKeyNavExpansion(pKeyMsg);
     }
     if (pKeyMsg->uMsg != 0x102) {
       switch (pKeyMsg->wParam) {
@@ -1449,8 +1449,8 @@ BOOL __stdcall CHARSEL_HandleKeyNavClassic(D2ControlMsg * pKeyMsg) {
           break;
       }
 
-      DRAW_LocalCharsInSelectionScreen0();
-      CHARSEL_UpdateSelectedCharDisplay();
+      DrawLocalCharsInSelectionScreen0();
+      UpdateSelectedCharDisplay();
       return 1;
     }
 
@@ -1458,7 +1458,7 @@ BOOL __stdcall CHARSEL_HandleKeyNavClassic(D2ControlMsg * pKeyMsg) {
 }
 
 // 1.14d mac: 002c09ca
-static void CHARSEL_SetStatusMessage(int32_t nStatusCode) {
+static void sSetStatusMessage(int32_t nStatusCode) {
     uint16_t wLocaleStrId;
     switch (nStatusCode) {
       case 0x7e:
@@ -1486,7 +1486,7 @@ static void CHARSEL_SetStatusMessage(int32_t nStatusCode) {
 }
 
 // 1.14d mac: 002c0961
-void __stdcall CHARSEL_ShowWaitTimeout() {
+void __stdcall ShowWaitTimeout() {
     D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelStatusTextBox);
     DWORD dwCurrentTick = GetTickCount();
     if (!(dwCurrentTick - gbCharSelScreenWaitTimeout > 1000)) {
@@ -1497,41 +1497,41 @@ void __stdcall CHARSEL_ShowWaitTimeout() {
 }
 
 // 1.14d mac: 002c0c44
-BOOL __stdcall CHARSEL_InitRealmSelection() {
+BOOL __stdcall InitRealmSelection() {
     uint16_t wErrorStrId;
     gnCharSelBNetLoadState = 0;
     if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
-      MainMenus::MAINMENU_QueryAndBuildRealmList();
-      int nRealmCount = MainMenus::MAINMENU_GetRealmCount();
+      MainMenus::QueryAndBuildRealmList();
+      int nRealmCount = MainMenus::GetRealmCount();
       if (nRealmCount != -1) {
         if (nRealmCount != 0) {
-          ::D2WinTimer* pTimerForm = (::D2WinTimer*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x7a);
+          ::D2WinTimer* pTimerForm = (::D2WinTimer*)MainMenus::FormsCreateAnyFormFromListExEx(0x7a);
           D2Win::Src::D2WinTimer::DisableSpaceKey(pTimerForm);
           D2Win::Src::D2WinTimer::SetRepeating(pTimerForm);
-          gpCharSelStatusTextBox = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x94);
-          gnCharSelScrollOffset = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x95);
-          MainMenus::FORMS_CreateAnyFormFromListExEx(0x69);
-          gpControlRealmSelectDropdown = MainMenus::FORMS_CreateAnyFormFromListExEx(0x6b);
-          gpControlCharSelList = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x6c);
-          D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x6a), D2Lang::StrTable::strtable::GetLocaleString(0x2b32), 4, false, 0);
-          if (!Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, 0x100) || !CHARSEL_FindRealmByName(PreferredClosedRealm)) {
+          gpCharSelStatusTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x94);
+          gnCharSelScrollOffset = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x95);
+          MainMenus::FormsCreateAnyFormFromListExEx(0x69);
+          gpControlRealmSelectDropdown = MainMenus::FormsCreateAnyFormFromListExEx(0x6b);
+          gpControlCharSelList = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6c);
+          D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x6a), D2Lang::StrTable::strtable::GetLocaleString(0x2b32), 4, false, 0);
+          if (!Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, 0x100) || !sFindRealmByName(PreferredClosedRealm)) {
             D2BNetGatewayAccessStr* pBNetGateway = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
             const int nGatewayIdx = pBNetGateway->nCurGatewayIdx;
             Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, Bnclient::BNGatewayAccess::Realm(pBNetGateway, nGatewayIdx), 0x7fffffff);
             Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
-            if (!CHARSEL_FindRealmByName(PreferredClosedRealm)) {
-              char* pszRealmName = MainMenus::MAINMENU_GetRealmCount() > 0 ? MainMenus::MAINMENU_GetRealmName(0) : 0;
+            if (!sFindRealmByName(PreferredClosedRealm)) {
+              char* pszRealmName = MainMenus::GetRealmCount() > 0 ? MainMenus::GetRealmName(0) : 0;
               Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, pszRealmName, 0x7fffffff);
               Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
             }
           }
         } else {
-          Launcher::LAUNCHER_DisconnectFromBnet();
+          Launcher::DisconnectFromBnet();
           wErrorStrId = 0x14aa;
           goto fail;
         }
       } else {
-        Launcher::LAUNCHER_DisconnectFromBnet();
+        Launcher::DisconnectFromBnet();
         wErrorStrId = 0x14e3;
         goto fail;
       }
@@ -1540,13 +1540,13 @@ BOOL __stdcall CHARSEL_InitRealmSelection() {
     return 1;
 
 fail:
-    MainMenus::MAINMENU_ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(wErrorStrId), MainMenus::UIMENU_MainMenu);
+    MainMenus::ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(wErrorStrId), MainMenus::UIMenuMainMenu);
     return 0;
 }
 
 // @sourcefile .\Src\CharSel.cpp
 // 1.14d mac: 002c11e5
-int __stdcall CHARSEL_CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandString, int32_t nEntryType, uint8_t ePlayerClass) {
+int __stdcall CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandString, int32_t nEntryType, uint8_t ePlayerClass) {
     D2CharSelStrc* pCharSel = D2_NEW_AT(D2CharSelStrc, ".\\Src\\CharSel.cpp", 0xbaf);
     D2Lang::WideCharToUTF8(pCharSel->szCharname, (const UnicodeChar*)wszCharName, 0x100);
     D2Lang::Unicode::UNISYS::strcpy((uint16_t*)pCharSel->szCommandStringTable, wszCommandString);
@@ -1586,12 +1586,12 @@ int __stdcall CHARSEL_CreateCharEntry(uint16_t * wszCharName, uint16_t * wszComm
     }
 
     TotalCurrentChars++;
-    DRAW_LocalCharsInSelectionScreen0();
+    DrawLocalCharsInSelectionScreen0();
     return 1;
 }
 
 // 1.14d mac: 002c0bdd
-D2_INLINE void __stdcall CHARSEL_AddCreateNewEntry() {
+D2_INLINE void __stdcall AddCreateNewEntry() {
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x1419);
     uint16_t wCommandStrId = 0x141b;
     if (MainMenus::OogCurrentCharSelectionMode != CHAR_SELECTION_BNET) {
@@ -1600,19 +1600,19 @@ D2_INLINE void __stdcall CHARSEL_AddCreateNewEntry() {
 
     uint16_t* pwszCommandString = D2Lang::StrTable::strtable::GetLocaleString(wCommandStrId);
     gnCharSelLoadMoreEntryIndex = TotalCurrentChars;
-    CHARSEL_CreateCharEntry(pwszTitle, pwszCommandString, 1, '\f');
+    CreateCharEntry(pwszTitle, pwszCommandString, 1, '\f');
 }
 
-D2_INLINE void __stdcall CHARSEL_AddRetrievingEntry() {
+D2_INLINE void __stdcall AddRetrievingEntry() {
     uint16_t wszEmptyCommand[2];
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x2b3b);
     wszEmptyCommand[0] = 0;
     gnCharSelLoadingEntryIndex = TotalCurrentChars;
-    CHARSEL_CreateCharEntry(pwszTitle, wszEmptyCommand, 2, '\x12');
+    CreateCharEntry(pwszTitle, wszEmptyCommand, 2, '\x12');
 }
 
 // @sourcefile .\Src\CharSel.cpp
-void __stdcall CHARSEL_ClearCharDetailUI() {
+void __stdcall ClearCharDetailUI() {
     if (gpCharSelPendingEntry) {
       if (!gpCharSelPendingEntry->nEntryType) {
         D2Win::Src::D2Comp::DestroyCompositeUnit(gpCharSelPendingEntry->pCharSelCompStrc, 1);
@@ -1642,7 +1642,7 @@ void __stdcall CHARSEL_ClearCharDetailUI() {
 }
 
 // 1.14d mac: 002bca45
-void __stdcall CHARSEL_ResetCharListUI() {
+void __stdcall ResetCharListUI() {
     BOOL bDownArrowVisible = TotalCurrentChars <= 0 || nSelectedCharIndex <= gnCharSelLoadMoreEntryIndex ? 0 : 1;
     D2Win::Src::D2WinMain::SetControlVisible(&gpCtlCharSelDownArrow->sControl, bDownArrowVisible);
     D2Win::Src::D2WinMain::SetControlVisible(gpCtlCharSelDeleteButton, (uint32_t)(TotalCurrentChars > 0));
@@ -1656,42 +1656,42 @@ void __stdcall CHARSEL_ResetCharListUI() {
     }
 
     nSelectedCharIndex = 0;
-    CHARSEL_UpdateSelectedCharDisplay();
+    UpdateSelectedCharDisplay();
 }
 
-void Unreferenced_0043a7e0() {
+void ResetCharSelection() {
     if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
-      MainMenus::FORMS_DestroyList();
-      CHARSEL_ResetCharListUI();
+      MainMenus::FormsFreeList();
+      ResetCharListUI();
     }
 
     gnCharSelSelectedIndex = 0;
 }
 
-void __stdcall UIMENU_ChangeHavingMultipleRealmsAsia123() {
+void __stdcall UIMenuChangeHavingMultipleRealmsAsia123() {
     if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
       if (Fog::D2CheckExpansionGame()) {
-        UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide();
+        UIMenuItsLikeRealmSelectionMenuButOffsetToRightSide();
       } else {
-        gpCtlRealmSelectionPanel = MainMenus::FORMS_CreateAnyFormFromList(0x73);
+        gpCtlRealmSelectionPanel = MainMenus::FormsCreateAnyFormFromList(0x73);
         D2Win::Src::D2WinMain::FormsSetGlobalFormImage(gpCtlRealmSelectionPanel, 1);
         D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpCtlRealmSelectionPanel, 1);
-        gpCtlRealmSelectionLabel = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0x74);
+        gpCtlRealmSelectionLabel = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0x74);
         D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)gpCtlRealmSelectionLabel, 1);
-        gpControlRealmSelect = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0x75);
+        gpControlRealmSelect = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0x75);
         D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)gpControlRealmSelect, 1);
-        gpWinTextBoxRealmSelect = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0x76);
+        gpWinTextBoxRealmSelect = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0x76);
         D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)gpWinTextBoxRealmSelect, 1);
-        gnRealmSelectionOffset = MainMenus::FORMS_CreateAnyFormFromList(0x77);
+        gnRealmSelectionOffset = MainMenus::FormsCreateAnyFormFromList(0x77);
         D2Win::Src::D2WinMain::SetUnsetFlag0x08(gnRealmSelectionOffset, 1);
-        gnCharSelImageOffset = MainMenus::FORMS_CreateAnyFormFromList(0x78);
+        gnCharSelImageOffset = MainMenus::FormsCreateAnyFormFromList(0x78);
         D2Win::Src::D2WinMain::SetUnsetFlag0x08(gnCharSelImageOffset, 1);
       }
 
       D2Win::Src::D2WinTextBox::SetText(gpCtlRealmSelectionLabel, D2Lang::StrTable::strtable::GetLocaleString(0x2b31), 0, false, 0);
       D2Win::Src::D2WinTextBox::SetLinePadding(gpControlRealmSelect, -6, 0);
       for (int i = 0;; i++) {
-        char* szRealmName = i < MainMenus::MAINMENU_GetRealmCount() ? MainMenus::MAINMENU_GetRealmName(i) : nullptr;
+        char* szRealmName = i < MainMenus::GetRealmCount() ? MainMenus::GetRealmName(i) : nullptr;
         if (!szRealmName) {
           break;
         }
@@ -1702,7 +1702,7 @@ void __stdcall UIMENU_ChangeHavingMultipleRealmsAsia123() {
         }
       }
 
-      CHARSEL_ClearCharDetailUI();
+      ClearCharDetailUI();
     }
 
     gnCharSelSelectedIndex = 1;
@@ -1713,8 +1713,8 @@ BOOL __stdcall ChangeClosedRealmChoice(D2ControlMsg * pControlMsg) {
     Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, PreferedClosedRealm2, 0x7fffffff);
     Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
     if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
-      MainMenus::FORMS_DestroyList();
-      CHARSEL_ResetCharListUI();
+      MainMenus::FormsFreeList();
+      ResetCharListUI();
     }
 
     gnCharSelSelectedIndex = 0;
@@ -1722,15 +1722,15 @@ BOOL __stdcall ChangeClosedRealmChoice(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 002bcdf8
-BOOL __stdcall CHARSEL_OpenRealmChangeDialog(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OpenRealmChangeDialog(D2ControlMsg * pControlMsg) {
     Storm::Source::SSTR::SStrCopy(PreferedClosedRealm2, PreferredClosedRealm, 0x7fffffff);
-    UIMENU_ChangeHavingMultipleRealmsAsia123();
+    UIMenuChangeHavingMultipleRealmsAsia123();
     return 1;
 }
 
-BOOL __stdcall CHARSEL_HandleCharListClick(D2ControlMsg * pControlMsg) {
+BOOL __stdcall HandleCharListClick(D2ControlMsg * pControlMsg) {
     // Static local variables (originally global data)
-    static unsigned int gdwLastCharListClickTick; D2_STATIC_GUARD_BSS(gdwLastCharListClickTick, "D2Launch::CharSel::CHARSEL_HandleCharListClick::gdwLastCharListClickTick");
+    static unsigned int gdwLastCharListClickTick; D2_STATIC_GUARD_BSS(gdwLastCharListClickTick, "D2Launch::CharSel::HandleCharListClick::gdwLastCharListClickTick");
 
     if (!gnCharSelSelectedIndex) {
       int nPrevSelectedIndex = nSelectedCharIndex;
@@ -1760,19 +1760,19 @@ BOOL __stdcall CHARSEL_HandleCharListClick(D2ControlMsg * pControlMsg) {
         gdwLastCharListClickTick = dwTickNow;
       }
 
-      return CHARSEL_UpdateSelectedCharDisplay();
+      return UpdateSelectedCharDisplay();
     }
 
     return 1;
 }
 
 // 1.14d mac: 002c0a8a
-void __stdcall CHARSEL_ParseRealmCharList(char * szRealmName, char * szText, int32_t bShouldCache) {
+void __stdcall ParseRealmCharList(char * szRealmName, char * szText, int32_t bShouldCache) {
     char byRecordType = *szText;
     char* pCursor = szText + 9;
     uint32_t nCharCount = *(uint16_t*)(szText + 7);
     if (!Fog::D2CheckExpansionGame()) {
-      CHARSEL_AddCreateNewEntry();
+      AddCreateNewEntry();
     }
 
     uint32_t nEntryCount = *(uint16_t*)(szText + 3);
@@ -1794,15 +1794,15 @@ void __stdcall CHARSEL_ParseRealmCharList(char * szRealmName, char * szText, int
       FILETIME ftLastWriteTime;
       ftLastWriteTime.dwLowDateTime = 0;
       ftLastWriteTime.dwHighDateTime = 0;
-      if (!SAVEFILE_ParseSaveData(szRealmName, szCharacterName, aSaveData, dwCharFlags, ftLastWriteTime)) {
+      if (!sSaveFileParseSaveData(szRealmName, szCharacterName, aSaveData, dwCharFlags, ftLastWriteTime)) {
         nCharCount--;
-        CHARSEL_FreeCachedRealmData();
+        FreeCachedRealmData();
         bShouldCache = 0;
       }
     }
 
     if (bShouldCache) {
-      CHARSEL_CacheRealmData(szRealmName, szText, (uint32_t)(pCursor - szText));
+      CacheRealmData(szRealmName, szText, (uint32_t)(pCursor - szText));
     }
 
     if (nCharCount >= *(uint16_t*)(szText + 1)) {
@@ -1810,48 +1810,48 @@ void __stdcall CHARSEL_ParseRealmCharList(char * szRealmName, char * szText, int
     }
 
     if (*(uint16_t*)(szText + 3) > *(uint16_t*)(szText + 7)) {
-      CHARSEL_AddRetrievingEntry();
+      AddRetrievingEntry();
     }
 
-    CHARSEL_UpdateSelectedCharDisplay();
+    UpdateSelectedCharDisplay();
 }
 
 // 1.14d mac: 002c07c4
-BOOL __stdcall CHARSEL_OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) {
     char* szText;
     switch (gnCharSelBNetLoadState) {
       case 1:
         CHARSEL_ResetRealmLineColors();
 
-        CHARSEL_SelectRealmInDropdown(gszPendingRealmName);
-        MainMenus::MAINMENU_ConnectToRealm((uint8_t*)gszPendingRealmName, 1);
+        sSelectRealmInDropdown(gszPendingRealmName);
+        MainMenus::ConnectToRealm((uint8_t*)gszPendingRealmName, 1);
         gnCharSelBNetLoadState = 2;
         gbCharSelScreenWaitTimeout = GetTickCount();
         break;
       case 2:
-        CHARSEL_ShowWaitTimeout();
-        switch (MainMenus::MAINMENU_PollMCPThreadStatus()) {
+        ShowWaitTimeout();
+        switch (MainMenus::PollMCPThreadStatus()) {
           case 0:
             D2MCPClient::McpConnect::CopyCharListToGlobal(nullptr, 0);
             gnCharSelBNetLoadState = 3;
             if (!D2MCPClient::McpConnect::SendCharList2()) {
-              CHARSEL_SetStatusMessage(D2MCPClient::McpConnect::GetD2GSJoinResult());
+              sSetStatusMessage(D2MCPClient::McpConnect::GetD2GSJoinResult());
             }
             break;
           case 2:
-            CHARSEL_SetStatusMessage(D2MCPClient::McpConnect::GetD2GSJoinResult());
+            sSetStatusMessage(D2MCPClient::McpConnect::GetD2GSJoinResult());
             break;
         }
         break;
       case 3:
-        CHARSEL_ShowWaitTimeout();
+        ShowWaitTimeout();
         D2MCPClient::McpConnect::ReadAndParsePacket();
         szText = (char*)D2MCPClient::McpConnect::GetCharListPacket();
         if (szText) {
           gnCharSelBNetLoadState = 0;
           CHARSEL_ResetRealmLineColors();
 
-          CHARSEL_ParseRealmCharList(gszPendingRealmName, szText, 1);
+          ParseRealmCharList(gszPendingRealmName, szText, 1);
         }
         break;
     }
@@ -1859,8 +1859,8 @@ BOOL __stdcall CHARSEL_OnPressPumpRealmCharListLoad(D2ControlMsg * pControlMsg) 
     return 1;
 }
 
-static void CHARSEL_RequestRealmCharList(char * szRealmName) {
-    CHARSEL_DestroyAllCharEntries();
+static void sRequestRealmCharList(char * szRealmName) {
+    FreeAllCharEntries();
     gbCharSelArrowsHidden = 0;
     D2Win::Src::D2WinMain::SetControlVisible(gpControlCharSelArrows, 1);
     uint32_t dwRealmHash = Storm::Source::SSTR::SStrHash(szRealmName, 0, 0);
@@ -1874,7 +1874,7 @@ static void CHARSEL_RequestRealmCharList(char * szRealmName) {
         if (!pCacheEntry->pData) {
           break;
         } else {
-          CHARSEL_ParseRealmCharList(szRealmName, (char*)pCacheEntry->pData, 0);
+          ParseRealmCharList(szRealmName, (char*)pCacheEntry->pData, 0);
           return;
         }
       }
@@ -1886,7 +1886,7 @@ static void CHARSEL_RequestRealmCharList(char * szRealmName) {
     if (!bIsConnected) {
       uint16_t* pwszErrorMsg;
       pwszErrorMsg = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
-      MainMenus::MAINMENU_ShowPopupWithCancel(pwszErrorMsg, MainMenus::UIMENU_MainMenu);
+      MainMenus::ShowPopupWithCancel(pwszErrorMsg, MainMenus::UIMenuMainMenu);
       return;
     }
 
@@ -1895,35 +1895,35 @@ static void CHARSEL_RequestRealmCharList(char * szRealmName) {
 }
 
 // 1.14d mac: 002bcb7c
-void __fastcall CHARSEL_LoadCharList(char * szText) {
+void __fastcall LoadCharList(char * szText) {
     gnCharSelLoadedCharCount = 0;
     if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
       D2Win::Src::D2WinTextBox::ClearAllLines(gpControlCharSelList);
       D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpControlCharSelList, szText, 0);
-      CHARSEL_RequestRealmCharList(szText);
+      sRequestRealmCharList(szText);
     } else {
       if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_SP || MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure || MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_TCP_IP) {
         BOOL bIsExpansion;
-        CHARSEL_DestroyAllCharEntries();
+        FreeAllCharEntries();
         bIsExpansion = Fog::D2CheckExpansionGame();
         if (!bIsExpansion) {
-          CHARSEL_AddCreateNewEntry();
+          AddCreateNewEntry();
         }
 
-        CHARSEL_EnumerateLocalSaves();
+        EnumLocalSaves();
       }
     }
 
-    CHARSEL_UpdateSelectedCharDisplay();
-    DRAW_LocalCharsInSelectionScreen0();
+    UpdateSelectedCharDisplay();
+    DrawLocalCharsInSelectionScreen0();
 }
 
 // Initializes character selection screen. Creates 8 D2WinTextBox controls stored in gaCharSelScreenSlotControls[0-7] for character name display slots. Sets up UI callbacks, loads DC6 assets, initializes character list data structures.
-void __stdcall CHARSEL_InitCharSelScreen() {
+void __stdcall InitCharSelScreen() {
     BOOL bIsExpansion;
     ::D2WinTextBox* pExpansionIcon;
-    MainMenus::FORMS_DestroyLists();
-    MainMenus::D2GFX_SetPaletteForDraw(gaFrontEndPaletteFiles[2], gaFrontEndPaletteFiles[3]);
+    MainMenus::FormsFreeLists();
+    MainMenus::SetPaletteForDraw(gaFrontEndPaletteFiles[2], gaFrontEndPaletteFiles[3]);
     nCharacterSelectionIndex = 1;
     TotalCurrentChars = 0;
     g_nCharSelNavigationIndex = 0;
@@ -1933,46 +1933,46 @@ void __stdcall CHARSEL_InitCharSelScreen() {
     gpCharSelStatusTextBox = 0;
     gpCharSelScrollbar = 0;
     MainMenus::D2IniData_launcher->nDifficulty = 0;
-    MainMenus::FORMS_CreateAnyFormFromListExEx(0xa1);
-    gpCtlCharSelDeleteButton = MainMenus::FORMS_CreateAnyFormFromListExEx(0xa2);
-    gpCharSelExitButton = MainMenus::FORMS_CreateAnyFormFromListExEx(0xa3);
-    gpControlCharSelArrows = MainMenus::FORMS_CreateAnyFormFromListExEx(0xa4);
-    gpCharSelScreenControl = (::D2WinButton*)MainMenus::FORMS_CreateAnyFormFromListExEx(0xa5);
-    gpCtlCharSelDownArrow = (::D2WinButton*)MainMenus::FORMS_CreateAnyFormFromListExEx(0xa6);
-    gpaCharSelectDisplay = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x9c);
+    MainMenus::FormsCreateAnyFormFromListExEx(0xa1);
+    gpCtlCharSelDeleteButton = MainMenus::FormsCreateAnyFormFromListExEx(0xa2);
+    gpCharSelExitButton = MainMenus::FormsCreateAnyFormFromListExEx(0xa3);
+    gpControlCharSelArrows = MainMenus::FormsCreateAnyFormFromListExEx(0xa4);
+    gpCharSelScreenControl = (::D2WinButton*)MainMenus::FormsCreateAnyFormFromListExEx(0xa5);
+    gpCtlCharSelDownArrow = (::D2WinButton*)MainMenus::FormsCreateAnyFormFromListExEx(0xa6);
+    gpaCharSelectDisplay = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x9c);
     D2Win::Src::D2WinButton::SetCustomData((::D2WinButton*)gpControlCharSelArrows, 0x5524);
     D2Win::Src::D2WinButton::SetCustomData(gpCharSelScreenControl, 0x58ca);
     D2Win::Src::D2WinButton::SetCustomData(gpCtlCharSelDownArrow, 0x5524);
-    gpCtlCharSelScrollbar = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0xa7);
+    gpCtlCharSelScrollbar = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0xa7);
     D2Win::Src::D2WinTextBox::SetScrollbarLinkedTextBox(gpCtlCharSelScrollbar, nullptr);
-    D2Win::Src::D2WinTextBox::SetScrollbarCallbackB(gpCtlCharSelScrollbar, (fpD2WinScrollbarOnChange)MAINMENU_CharSelScrollbarCallback);
+    D2Win::Src::D2WinTextBox::SetScrollbarCallbackB(gpCtlCharSelScrollbar, (fpD2WinScrollbarOnChange)MainMenuCharSelScrollbarCallback);
     memset(gaCharSelScreenSlotControls, 0, sizeof(gaCharSelScreenSlotControls));
     gnCharSelScreenSlotCount = 8;
     int nSlotIndex = 0;
     do {
       bIsExpansion = Fog::D2CheckExpansionGame();
       if (bIsExpansion) {
-        pExpansionIcon = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(nSlotIndex + 0x8c);
+        pExpansionIcon = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(nSlotIndex + 0x8c);
         gaCharSelExpansionIconControls[nSlotIndex] = (D2ControlStrc*)pExpansionIcon;
         D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(pExpansionIcon, " ");
       }
 
       D2Win::Src::D2WinPalette::SetCompactLineSpacing(1);
-      pExpansionIcon = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(nSlotIndex + 0x84);
+      pExpansionIcon = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(nSlotIndex + 0x84);
       gaCharSelScreenSlotControls[nSlotIndex] = pExpansionIcon;
       D2Win::Src::D2WinPalette::SetCompactLineSpacing(0);
       gnCharSlotYPositions[nSlotIndex] = nSlotIndex / 2 * 0x5d + 0xb2;
       nSlotIndex++;
     } while (nSlotIndex < gnCharSelScreenSlotCount);
 
-    gpaCharSelCharacterList = (::D2WinImage*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x96);
-    bIsExpansion = CHARSEL_InitRealmSelection();
+    gpaCharSelCharacterList = (::D2WinImage*)MainMenus::FormsCreateAnyFormFromListExEx(0x96);
+    bIsExpansion = InitRealmSelection();
     if (!bIsExpansion) {
       return;
     }
 
     D2Win::Src::D2WinMain::SetControlVisible(gpCharSelExitButton, 0);
-    CHARSEL_LoadCharList(PreferredClosedRealm);
+    LoadCharList(PreferredClosedRealm);
     uint32_t nExtraChars = TotalCurrentChars - gnCharSelScreenSlotCount;
     if ((int)nExtraChars > 0) {
       uint32_t nOddRemainder;
@@ -1988,7 +1988,7 @@ void __stdcall CHARSEL_InitCharSelScreen() {
     D2Win::Src::D2WinMain::SetControlVisible(gpCharSelExitButton, 1);
 }
 
-void __stdcall UIMENU_CharacterSelectAllGameTypes() {
+void __stdcall UIMenuCharacterSelectAllGameTypes() {
     int nSlotIndex;
     uint16_t* pwszLabel;
     ::D2WinTextBox* pSlotControl;
@@ -1998,29 +1998,29 @@ void __stdcall UIMENU_CharacterSelectAllGameTypes() {
     BOOL bIsExpansion;
     bIsExpansion = Fog::D2CheckExpansionGame();
     if (bIsExpansion) {
-      CHARSEL_InitCharSelScreen();
+      InitCharSelScreen();
       return;
     }
 
-    MainMenus::FORMS_DestroyLists();
+    MainMenus::FormsFreeLists();
     D2Win::Src::D2WinMain::SetBackgroundDC6(DC6_CharSelect_charselectbckg);
-    MainMenus::D2GFX_SetPaletteForDraw(gaFrontEndPaletteFiles[2], gaFrontEndPaletteFiles[3]);
+    MainMenus::SetPaletteForDraw(gaFrontEndPaletteFiles[2], gaFrontEndPaletteFiles[3]);
     if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
-      MainMenus::MAINMENU_QueryAndBuildRealmList();
-      nSlotIndex = MainMenus::MAINMENU_GetRealmCount();
+      MainMenus::QueryAndBuildRealmList();
+      nSlotIndex = MainMenus::GetRealmCount();
       switch (nSlotIndex) {
         case -1:
           {
-            Launcher::LAUNCHER_DisconnectFromBnet();
+            Launcher::DisconnectFromBnet();
             pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
-            MainMenus::MAINMENU_ShowPopupWithCancel(pwszLabel, MainMenus::UIMENU_MainMenu);
+            MainMenus::ShowPopupWithCancel(pwszLabel, MainMenus::UIMenuMainMenu);
             return;
           }
         case 0:
           {
-            Launcher::LAUNCHER_DisconnectFromBnet();
+            Launcher::DisconnectFromBnet();
             pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14aa);
-            MainMenus::MAINMENU_ShowPopupWithCancel(pwszLabel, MainMenus::UIMENU_MainMenu);
+            MainMenus::ShowPopupWithCancel(pwszLabel, MainMenus::UIMenuMainMenu);
             return;
           }
       }
@@ -2035,22 +2035,22 @@ void __stdcall UIMENU_CharacterSelectAllGameTypes() {
     gpCharSelStatusTextBox = 0;
     gnCharSelBNetLoadState = 0;
     ::D2WinTimer* pTimerControl;
-    pTimerControl = (::D2WinTimer*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x7a);
+    pTimerControl = (::D2WinTimer*)MainMenus::FormsCreateAnyFormFromListExEx(0x7a);
     D2Win::Src::D2WinTimer::DisableSpaceKey(pTimerControl);
     D2Win::Src::D2WinTimer::SetRepeating(pTimerControl);
     MainMenus::D2IniData_launcher->nDifficulty = 0;
-    gpCharSelExitButton = MainMenus::FORMS_CreateAnyFormFromListExEx(0x7c);
-    gpCtlCharSelDownArrow = (::D2WinButton*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x7d);
+    gpCharSelExitButton = MainMenus::FormsCreateAnyFormFromListExEx(0x7c);
+    gpCtlCharSelDownArrow = (::D2WinButton*)MainMenus::FormsCreateAnyFormFromListExEx(0x7d);
     D2Win::Src::D2WinMain::SetControlVisible((D2ControlStrc*)gpCtlCharSelDownArrow, 0);
-    gpCtlCharSelDeleteButton = MainMenus::FORMS_CreateAnyFormFromListExEx(0x7e);
-    gpCtlCharSelOKButton = (::D2WinButton*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x99);
-    gpCtlCharSelectGameTypeBtn = MainMenus::FORMS_CreateAnyFormFromListExEx(0x9a);
+    gpCtlCharSelDeleteButton = MainMenus::FormsCreateAnyFormFromListExEx(0x7e);
+    gpCtlCharSelOKButton = (::D2WinButton*)MainMenus::FormsCreateAnyFormFromListExEx(0x99);
+    gpCtlCharSelectGameTypeBtn = MainMenus::FormsCreateAnyFormFromListExEx(0x9a);
     D2Win::Src::D2WinMain::SetControlActive(&gpCtlCharSelOKButton->sControl, 0);
     D2Win::Src::D2WinMain::SetControlActive(gpCtlCharSelectGameTypeBtn, 0);
-    gpaCharSelectDisplay = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x9b);
-    gpCharSelDeleteButton = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x9d);
-    gpCharSelExpansionToggle = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x9e);
-    gpControlCharSelArrows = MainMenus::FORMS_CreateAnyFormFromListExEx(0x9f);
+    gpaCharSelectDisplay = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x9b);
+    gpCharSelDeleteButton = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x9d);
+    gpCharSelExpansionToggle = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x9e);
+    gpControlCharSelArrows = MainMenus::FormsCreateAnyFormFromListExEx(0x9f);
     nSlotIndex = 0;
     memset(gaCharSelScreenSlotControls, 0, sizeof(gaCharSelScreenSlotControls));
     if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
@@ -2058,7 +2058,7 @@ void __stdcall UIMENU_CharacterSelectAllGameTypes() {
       nSlotY = 0xf6;
       do {
         D2Win::Src::D2WinPalette::SetCompactLineSpacing(1);
-        pSlotControl = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(nSlotIndex + 0x80);
+        pSlotControl = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(nSlotIndex + 0x80);
         gaCharSelScreenSlotControls[nSlotIndex] = pSlotControl;
         D2Win::Src::D2WinPalette::SetCompactLineSpacing(0);
         gnCharSlotYPositions[nSlotIndex] = nSlotY;
@@ -2066,28 +2066,28 @@ void __stdcall UIMENU_CharacterSelectAllGameTypes() {
         nSlotY += 0x5d;
       } while (nSlotIndex < gnCharSelScreenSlotCount);
 
-      gpCharSelStatusTextBox = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x98);
-      gnCharSelScrollOffset = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x79);
+      gpCharSelStatusTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x98);
+      gnCharSelScrollOffset = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x79);
       D2Win::Src::D2WinButton::SetBounds(gpCtlCharSelOKButton, 0x27a, 0x8f, 0x1d, 0x14);
-      MainMenus::FORMS_CreateAnyFormFromListExEx(0x65);
-      gpControlRealmSelectDropdown = MainMenus::FORMS_CreateAnyFormFromListExEx(0x67);
-      gpControlCharSelList = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x68);
-      D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x66), D2Lang::StrTable::strtable::GetLocaleString(0x2b32) /* Current Realm */, 4, false, 0);
+      MainMenus::FormsCreateAnyFormFromListExEx(0x65);
+      gpControlRealmSelectDropdown = MainMenus::FormsCreateAnyFormFromListExEx(0x67);
+      gpControlCharSelList = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x68);
+      D2Win::Src::D2WinTextBox::SetText((::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(0x66), D2Lang::StrTable::strtable::GetLocaleString(0x2b32) /* Current Realm */, 4, false, 0);
       bIsExpansion = 0;
       if (Storm::Source::SReg::SRegLoadString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm, 0x100)) {
-        bIsExpansion = CHARSEL_FindRealmByName(PreferredClosedRealm);
+        bIsExpansion = sFindRealmByName(PreferredClosedRealm);
       }
 
       if (bIsExpansion == 0) {
         pGatewayAccess = (D2BNetGatewayAccessStr*)Launcher::gpBNetCallbacks->pfnBnetLoadAndReturn();
         Storm::Source::SSTR::SStrCopy(PreferredClosedRealm, Bnclient::BNGatewayAccess::Realm(pGatewayAccess, pGatewayAccess->nCurGatewayIdx), 0x7fffffff);
         Storm::Source::SReg::SRegSaveString("Diablo II", "Preferred Realm", 0, PreferredClosedRealm);
-        bIsExpansion = CHARSEL_FindRealmByName(PreferredClosedRealm);
+        bIsExpansion = sFindRealmByName(PreferredClosedRealm);
       }
 
       if (bIsExpansion == 0) {
-        if (MainMenus::MAINMENU_GetRealmCount() > 0) {
-          szRealmName = MainMenus::MAINMENU_GetRealmName(0);
+        if (MainMenus::GetRealmCount() > 0) {
+          szRealmName = MainMenus::GetRealmName(0);
         } else {
           szRealmName = 0;
         }
@@ -2100,7 +2100,7 @@ void __stdcall UIMENU_CharacterSelectAllGameTypes() {
       nSlotY = 0x99;
       do {
         D2Win::Src::D2WinPalette::SetCompactLineSpacing(1);
-        pSlotControl = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromListExEx(nSlotIndex + 0x7f);
+        pSlotControl = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromListExEx(nSlotIndex + 0x7f);
         gaCharSelScreenSlotControls[nSlotIndex] = pSlotControl;
         D2Win::Src::D2WinPalette::SetCompactLineSpacing(0);
         gnCharSlotYPositions[nSlotIndex] = nSlotY;
@@ -2111,11 +2111,11 @@ void __stdcall UIMENU_CharacterSelectAllGameTypes() {
       D2Win::Src::D2WinButton::SetBounds(gpCtlCharSelOKButton, 0x27a, 0x32, 0x1d, 0x14);
     }
 
-    gpaCharSelCharacterList = (::D2WinImage*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x96);
-    gpControlCharSelImage = (::D2WinImage*)MainMenus::FORMS_CreateAnyFormFromListExEx(0x97);
+    gpaCharSelCharacterList = (::D2WinImage*)MainMenus::FormsCreateAnyFormFromListExEx(0x96);
+    gpControlCharSelImage = (::D2WinImage*)MainMenus::FormsCreateAnyFormFromListExEx(0x97);
     D2Win::Src::D2WinMain::SetControlActive((D2ControlStrc*)gpControlCharSelImage, 0);
     D2Win::Src::D2WinMain::SetControlVisible(gpCharSelExitButton, 0);
-    CHARSEL_LoadCharList(PreferredClosedRealm);
+    LoadCharList(PreferredClosedRealm);
     nSlotIndex = D2Sound::Src::D2SoundFast::GetOptionsMusic();
     if (nSlotIndex) {
       D2Sound::Src::D2SoundFast::SetMusicEnabled(1);
@@ -2124,7 +2124,7 @@ void __stdcall UIMENU_CharacterSelectAllGameTypes() {
     D2Win::Src::D2WinMain::SetControlVisible(gpCharSelExitButton, 1);
 }
 
-void StaticInit_pBetaRealmNames() {
+void StaticInitBetaRealmNames() {
     uint32_t* pdwCursor = (uint32_t*)pBetaRealmNames;
     for (int nCount = 0x380; nCount; nCount--) {
       *pdwCursor++ = 0;
@@ -2135,11 +2135,11 @@ void StaticInit_pBetaRealmNames() {
 
 namespace D2Launch { namespace Launcher {
 
-BOOL __stdcall CHARSEL_OnPressLoadCharListForPreferredRealm(D2ControlMsg * pControlMsg) {
-    CharSel::CHARSEL_LoadCharList(PreferredClosedRealm);
+BOOL __stdcall CharSelOnPressLoadCharListForPreferredRealm(D2ControlMsg * pControlMsg) {
+    CharSel::LoadCharList(PreferredClosedRealm);
     if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET) {
-      MainMenus::FORMS_DestroyList();
-      CharSel::CHARSEL_ResetCharListUI();
+      MainMenus::FormsFreeList();
+      CharSel::ResetCharListUI();
     }
 
     gnCharSelSelectedIndex = 0;
@@ -2147,12 +2147,12 @@ BOOL __stdcall CHARSEL_OnPressLoadCharListForPreferredRealm(D2ControlMsg * pCont
 }
 
 // 1.14d mac: 002bcc84
-BOOL __stdcall CHARSEL_HandleRealmChange(D2ControlMsg * pMsg) {
+BOOL __stdcall CharSelHandleRealmChange(D2ControlMsg * pMsg) {
     uint16_t* pwszSelectedRealm = D2Win::Src::D2WinTextBox::GetSelectedLineText(CharSel::gpWinTextBoxRealmSelect);
     D2Lang::WideCharToUTF8(PreferedClosedRealm2, (const UnicodeChar*)pwszSelectedRealm, 0x100);
-    CharSel::CHARSEL_LoadCharList(PreferedClosedRealm2);
-    CharSel::CHARSEL_ClearCharDetailUI();
-    uint32_t bIsDoubleClick = MainMenus::MAINMENU_DetectDoubleClick(pMsg);
+    CharSel::LoadCharList(PreferedClosedRealm2);
+    CharSel::ClearCharDetailUI();
+    uint32_t bIsDoubleClick = MainMenus::DetectDoubleClick(pMsg);
     if (bIsDoubleClick) {
       BOOL nResult;
       nResult = CharSel::ChangeClosedRealmChoice(pMsg);
@@ -2184,24 +2184,24 @@ BOOL __stdcall HandleUpdateToExpansion(D2ControlMsg * pControlMsg) {
           if (!pwszCommandString || !*(short int*)pwszCommandString) {
             if (UpdateSaveFileToExpansion(pSelectedCharacter->szCharname)) {
               pSelectedCharacter->nCharacterFlags |= 0x20;
-              CharSel::DRAW_LocalCharsInSelectionScreen0();
-              MainMenus::FORMS_DestroyList();
+              CharSel::DrawLocalCharsInSelectionScreen0();
+              MainMenus::FormsFreeList();
             } else {
-              MainMenus::UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection(D2Lang::StrTable::strtable::GetLocaleString(0x5570), CharSel::UIMENU_CharacterSelectAllGameTypes, 1);
+              MainMenus::UIMenuAnotherSmallPopupWithContentAndSomeKindofTypeSelection(D2Lang::StrTable::strtable::GetLocaleString(0x5570), CharSel::UIMenuCharacterSelectAllGameTypes, 1);
             }
             break;
           }
 
           D2Lang::Unicode::UNISYS::WideToMultiByte((char*)aszCommandAnsi, (uint16_t*)pwszCommandString, 0xff);
-          if (!MainMenus::MAINMENU_UpgradeCharacterToExpansion(pSelectedCharacter, aszCommandAnsi)) {
+          if (!MainMenus::UpgradeCharacterToExpansion(pSelectedCharacter, aszCommandAnsi)) {
             if (D2MCPClient::McpConnect::GetD2GSJoinResult() != 0x7b) {
-              MainMenus::MAINMENU_ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(0x145b), CharSel::UIMENU_CharacterSelectAllGameTypes);
+              MainMenus::ShowPopupWithCancel(D2Lang::StrTable::strtable::GetLocaleString(0x145b), CharSel::UIMenuCharacterSelectAllGameTypes);
             } else {
               Fog::File::CONTAINER_InitializeBuffer(awszFormattedMsg, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               Fog::File::CONTAINER_InitializeBuffer(awszCharName, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
               D2Lang::Unicode::UNISYS::win2Unicode(awszCharName, pSelectedCharacter->szCharname, 0x100);
               D2Lang::Unicode::UNISYS::sprintf(0x100, awszFormattedMsg, D2Lang::StrTable::strtable::GetLocaleString(0x2b89), awszCharName);
-              MainMenus::MAINMENU_ShowPopupWithCancel(awszFormattedMsg, CharSel::UIMENU_CharacterSelectAllGameTypes);
+              MainMenus::ShowPopupWithCancel(awszFormattedMsg, CharSel::UIMenuCharacterSelectAllGameTypes);
             }
 
             gbCharSelectInProgress = 0;
@@ -2209,8 +2209,8 @@ BOOL __stdcall HandleUpdateToExpansion(D2ControlMsg * pControlMsg) {
           }
 
           pSelectedCharacter->nCharacterFlags |= 0x20;
-          CharSel::DRAW_LocalCharsInSelectionScreen0();
-          MainMenus::FORMS_DestroyList();
+          CharSel::DrawLocalCharsInSelectionScreen0();
+          MainMenus::FormsFreeList();
           break;
         }
 
@@ -2224,7 +2224,7 @@ BOOL __stdcall HandleUpdateToExpansion(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 002c0289
-BOOL __stdcall LAUNCHER_StartGameWithSelectedCharacter(D2ControlMsg * pControlMsg) {
+BOOL __stdcall StartGameWithSelectedCharacter(D2ControlMsg * pControlMsg) {
     uint16_t* pwszErrorMsg;
     uint8_t aszCommandAnsi[256];
     int nCharIndex = 0;
@@ -2249,21 +2249,21 @@ BOOL __stdcall LAUNCHER_StartGameWithSelectedCharacter(D2ControlMsg * pControlMs
       } else {
         BOOL BVar1;
         D2Lang::Unicode::UNISYS::WideToMultiByte((char*)aszCommandAnsi, (uint16_t*)pbCommandAnsi, 0xff);
-        BVar1 = MainMenus::MAINMENU_DeleteCharacterOnRealm(pCharSel, aszCommandAnsi);
+        BVar1 = MainMenus::DeleteCharacterOnRealm(pCharSel, aszCommandAnsi);
         if (BVar1) {
           gnCharSelCreateNewButtonClickCount++;
           gnCharSelLoadedCharCount = 0;
           pbCommandAnsi = (char*)aszCommandAnsi;
         } else {
           pwszErrorMsg = D2Lang::StrTable::strtable::GetLocaleString(0x145b);
-          MainMenus::MAINMENU_ShowPopupWithCancel(pwszErrorMsg, CharSel::UIMENU_CharacterSelectAllGameTypes);
+          MainMenus::ShowPopupWithCancel(pwszErrorMsg, CharSel::UIMenuCharacterSelectAllGameTypes);
           gbCharSelectInProgress = 0;
           return 1;
         }
       }
 
-      LAUNCHER_DeleteCharacterFiles(pCharSel, pbCommandAnsi);
-      CharSel::UIMENU_CharacterSelectAllGameTypes();
+      DeleteCharacterFiles(pCharSel, pbCommandAnsi);
+      CharSel::UIMenuCharacterSelectAllGameTypes();
       gbCharSelectInProgress = 0;
       return 1;
     } else {
@@ -2286,14 +2286,14 @@ D2CharSelStrc * D2CharSelStrcFirst = 0; D2_GLOBAL_GUARD(D2CharSelStrcFirst, "D2L
 #if !defined(_WIN32) && D2_OS_MAC
 // 1.14d mac: 002bcb53
 BOOL __stdcall CHARSEL_ReloadCharListForPreferredRealm() {
-    CHARSEL_LoadCharList(PreferredClosedRealm);
-    CHARSEL_ResetCharListUI();
+    LoadCharList(PreferredClosedRealm);
+    ResetCharListUI();
     return 1;
 }
 
 // 1.14d mac: 002bcce5
 void __stdcall CHARSEL_ClearSelectionScreen() {
-    CHARSEL_DestroySelectedChar();
+    FreeSelectedChar();
     D2Win::Src::D2WinTextBox::ClearAllLines(gpaCharSelectDisplay);
     D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelDeleteButton);
     D2Win::Src::D2WinTextBox::ClearAllLines(gpCharSelExpansionToggle);
@@ -2312,7 +2312,7 @@ void __stdcall CHARSEL_ClearSelectionScreen() {
 }
 #endif
 
-static void * keep_00437a00 = (0 ? (MAINMENU_GetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
+static void * keep_00437a00 = (0 ? (MainMenuGetRealmNameIfValid(*(int *)0), (void *)0) : (void *)0);
 static void * keep_00437c90 = (0 ? (CHARSEL_ResetRealmLineColors(), (void *)0) : (void *)0);
 
 }} // namespace D2Launch::CharSel

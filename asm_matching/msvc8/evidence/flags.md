@@ -175,8 +175,8 @@ total                         12075     3231     3291       3      63
 D2Win and D2Gdi, and raises similarity without a MATCH change in D2DDraw,
 D2Direct3D, D2Glide, D2Sound and D2gfx, whose originals have no cookie
 either: adopted for all eleven (`flags.tsv`). The one function D2Multi loses,
-fAPPMODE_multiplayer_ReturnAppMode_Caller (00442150), calls
-CHATDLG_RunChatLobbyScreen, which a static promotion had made static; without
+AppModeMultiplayerReturnAppModeCaller (00442150), calls
+RunChatLobbyScreen, which a static promotion had made static; without
 a cookie VC8 gives it a register convention of its own (EAX), where the
 original passes ECX - the promotion is undone, not the flag. The single
 cookie the original has in these modules, D2INIT_CheckCommandLineOrLoadItFromRegistry

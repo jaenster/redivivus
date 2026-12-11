@@ -15,22 +15,22 @@
 namespace D2Multi {
 
 // 1.14d mac: 002daa52
-BOOL __stdcall CHATDLG_DestroyFormsAndJoinGame(D2ControlMsg * pControlMsg) {
-    ChatDlg::CHATDLG_DestroyAllForms();
+BOOL __stdcall ChatDlgDestroyFormsAndJoinGame(D2ControlMsg * pControlMsg) {
+    ChatDlg::FreeAllForms();
     OOGUtilities::gpChatFormList = 0x3;
-    OOGUtilities::UIMENU_JoinGame();
+    OOGUtilities::UIMenuJoinGame();
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
     return 1;
 }
 
-// OnPress of the chat-lobby CREATE button gpCtlLobbyCreateButton (gaPredefinedForms_b[6], string 0x14c0): destroys the lobby side forms, opens the create-game dialog (OOGUTIL_OpenCreateGameDialog) and releases the CHANNEL, JOIN and LADDER buttons; returns 1.
+// OnPress of the chat-lobby CREATE button gpCtlLobbyCreateButton (gaPredefinedForms_b[6], string 0x14c0): destroys the lobby side forms, opens the create-game dialog (OpenCreateGameDialog) and releases the CHANNEL, JOIN and LADDER buttons; returns 1.
 // Provenance: asm 004467d0; fpOnPressCallback of record 0070cf70.
 // 1.14d mac: 002daabf
-BOOL __stdcall CHATDLG_DestroyFormsAndOpenCreateGameDialog(D2ControlMsg * pControlMsg) {
-    ChatDlg::CHATDLG_DestroyAllForms();
-    OOGUtilities::OOGUTIL_OpenCreateGameDialog();
+BOOL __stdcall ChatDlgDestroyFormsAndOpenCreateGameDialog(D2ControlMsg * pControlMsg) {
+    ChatDlg::FreeAllForms();
+    OOGUtilities::OpenCreateGameDialog();
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
@@ -38,9 +38,9 @@ BOOL __stdcall CHATDLG_DestroyFormsAndOpenCreateGameDialog(D2ControlMsg * pContr
 }
 
 // 1.14d mac: 002d5394
-BOOL __stdcall CHATDLG_OpenChatCommandsDialogRestoreFocus(D2ControlMsg * pControlMsg) {
-    OOGUtilities::UIMENU_DialogWindowChatCommands();
-    ChatDlg::LAUNCHER_RestoreFocusToControl();
+BOOL __stdcall ChatDlgOpenChatCommandsDialogRestoreFocus(D2ControlMsg * pControlMsg) {
+    OOGUtilities::UIMenuDialogWindowChatCommands();
+    ChatDlg::LauncherRestoreFocusToControl();
     return 1;
 }
 

@@ -129,8 +129,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) FORMS_PredefinedFormStrc {
     /* 0x18 */ int nLabelAsLocaleStringId;
     /* 0x1C */ struct DC6 * * pDC6;
     /* 0x20 */ BOOL (__stdcall *fpOnPressCallback)(struct D2ControlMsg *);
-    /* 0x24 */ void * pTypeArg1; // Constructor argument whose meaning depends on neD2FormType (FormsCreateAnyForm): EditBox = fpD2WinEditBoxSubmit* submit callback (e.g. OOGUTIL_SendChatMessageWide); Image = struct D2WinImageHitArea*; AnimImage = FORMS_AnimFrameStrc[5] state table, D2WinAnimImage pAnimFrames (e.g. gaCharSelectAnimFramesAmazon); TextBox = int[3] scrollbar geometry x,y,height (gaMultiTextBoxScrollbarGeom*); Button = initial image index 0/2/4/6 (D2WinButton nCurrentImageIndex); List = item array. Unused (0) for the other types.
-    /* 0x28 */ void * pTypeArg2; // Constructor argument whose meaning depends on neD2FormType (FormsCreateAnyForm): EditBox = font id pair (gaMenuFormFontParams*); Image = Key* handler; AnimImage = fpD2WinAnimImageNotify* (e.g. MAINMENU_SetAmazonDescription); TextBox = font params (gaMenuFormFontParams*/gaMultiFormFontParams*); Button = Mouse* hover callback (e.g. MAINMENU_DisableControlIfDataNonZero); List = font id pointer; AccountList = font data. Unused (0) for the other types.
+    /* 0x24 */ void * pTypeArg1; // Constructor argument whose meaning depends on neD2FormType (FormsCreateAnyForm): EditBox = fpD2WinEditBoxSubmit* submit callback (e.g. SendChatMessageWide); Image = struct D2WinImageHitArea*; AnimImage = FORMS_AnimFrameStrc[5] state table, D2WinAnimImage pAnimFrames (e.g. gaCharSelectAnimFramesAmazon); TextBox = int[3] scrollbar geometry x,y,height (gaMultiTextBoxScrollbarGeom*); Button = initial image index 0/2/4/6 (D2WinButton nCurrentImageIndex); List = item array. Unused (0) for the other types.
+    /* 0x28 */ void * pTypeArg2; // Constructor argument whose meaning depends on neD2FormType (FormsCreateAnyForm): EditBox = font id pair (gaMenuFormFontParams*); Image = Key* handler; AnimImage = fpD2WinAnimImageNotify* (e.g. SetAmazonDescription); TextBox = font params (gaMenuFormFontParams*/gaMultiFormFontParams*); Button = Mouse* hover callback (e.g. DisableControlIfDataNonZero); List = font id pointer; AccountList = font data. Unused (0) for the other types.
     /* 0x2C */ uint32_t nFlagsOrType; // Button = nButtonFlags (D2WinButton +0x40 bit flags: 0, 1, 2, 4, 6, 8, 0x10, 0x20, 0x40 occur); uint32 flags/count for TextBox/EditBox/AccountList
 }; D2_PACKED_END
 
@@ -144,161 +144,161 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2WinSmack {
 namespace D2Multi::ChatDlg {
 
 // Function declarations
-// App mode multiplayer init: stash module handle and return pointer to fAPPMODE_multiplayer_ReturnAppMode_Caller.
+// App mode multiplayer init: stash module handle and return pointer to AppModeMultiplayerReturnAppModeCaller.
 fnAppModeRun * (__fastcall AppModeMultiplayerInit)(HMODULE hModule);
 // Multiplayer app mode shutdown (no-op).
 void __stdcall AppModeMultiplayerShutdown();
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
-BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp);
+BOOL __fastcall OOGMenuJoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp);
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Multi)
-void __fastcall LAUNCHER_StringManipUtility(char * szText, char cSeparator, int32_t bFindLast);
-int __fastcall Unreferenced_0043cc20(int param_1);
+void __fastcall LauncherStringManipUtility(char * szText, char cSeparator, int32_t bFindLast);
+int __fastcall Unknown1(int param_1);
 // Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
-void __stdcall IMAGE_LoadPredefinedImagesExEx();
-void __stdcall LAUNCHER_FreeLauncherImages();
-void __stdcall LAUNCHER_RestoreFocusToControl();
-BOOL __stdcall LAUNCHER_GenerateJoinGameRequestId(struct D2ControlMsg * pControlMsg);
-// OnPress of the chat-lobby user-list page-back button gpCtlLobbyUserListPrevPageButton: COMCALLBACK_ScrollChannelUserList(-10); returns 1.
-// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (FORM_Button), created in CHATDLG_CreateAllForms at 0043fce8.
-BOOL __stdcall CHATDLG_OnPressUserListPrevPage(struct D2ControlMsg * pControlMsg);
-// OnPress of the chat-lobby user-list page-forward button gpCtlLobbyUserListNextPageButton: COMCALLBACK_ScrollChannelUserList(10); returns 1.
-// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (FORM_Button), created in CHATDLG_CreateAllForms at 0043fcf7.
-BOOL __stdcall CHATDLG_OnPressUserListNextPage(struct D2ControlMsg * pControlMsg);
-// OnPress of the chat-lobby user-list line-back button gpCtlLobbyUserListPrevLineButton: COMCALLBACK_ScrollChannelUserList(-1); returns 1.
-// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (FORM_Button), created in CHATDLG_CreateAllForms at 0043fd06.
-BOOL __stdcall CHATDLG_OnPressUserListPrevLine(struct D2ControlMsg * pControlMsg);
-// OnPress of the chat-lobby user-list line-forward button gpCtlLobbyUserListNextLineButton: COMCALLBACK_ScrollChannelUserList(1); returns 1.
-// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (FORM_Button), created in CHATDLG_CreateAllForms at 0043fd15.
-BOOL __stdcall CHATDLG_OnPressUserListNextLine(struct D2ControlMsg * pControlMsg);
+void __stdcall ImageLoadPredefinedImagesExEx();
+void __stdcall LauncherFreeLauncherImages();
+void __stdcall LauncherRestoreFocusToControl();
+BOOL __stdcall LauncherGenerateJoinGameRequestId(struct D2ControlMsg * pControlMsg);
+// OnPress of the chat-lobby user-list page-back button gpCtlLobbyUserListPrevPageButton: ScrollChannelUserList(-10); returns 1.
+// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (FORM_Button), created in CreateAllForms at 0043fce8.
+BOOL __stdcall OnPressUserListPrevPage(struct D2ControlMsg * pControlMsg);
+// OnPress of the chat-lobby user-list page-forward button gpCtlLobbyUserListNextPageButton: ScrollChannelUserList(10); returns 1.
+// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (FORM_Button), created in CreateAllForms at 0043fcf7.
+BOOL __stdcall OnPressUserListNextPage(struct D2ControlMsg * pControlMsg);
+// OnPress of the chat-lobby user-list line-back button gpCtlLobbyUserListPrevLineButton: ScrollChannelUserList(-1); returns 1.
+// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (FORM_Button), created in CreateAllForms at 0043fd06.
+BOOL __stdcall OnPressUserListPrevLine(struct D2ControlMsg * pControlMsg);
+// OnPress of the chat-lobby user-list line-forward button gpCtlLobbyUserListNextLineButton: ScrollChannelUserList(1); returns 1.
+// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (FORM_Button), created in CreateAllForms at 0043fd15.
+BOOL __stdcall OnPressUserListNextLine(struct D2ControlMsg * pControlMsg);
 // Sets the active state of the game-list cache control pGameListCache via SetControlActive. Returns TRUE (MOV EAX,1 at 0043dadd); the caller ignores it.
-// Provenance: asm 0043dad0; one caller, UIMENU_WaitInLine.
-BOOL __fastcall LAUNCHER_SetGameListCacheActive(BOOL bActive);
-BOOL __stdcall CHATDLG_IsLobbyInitialized();
-void __stdcall LAUNCHER_DestroyLauncherForms();
-int __stdcall isServerDown();
-void Unreferenced_0043dce0();
-void __stdcall UIMENU_CantTestItBeacuseItCrash();
-void __stdcall CHATDLG_DestroyLobbyChatForms();
-void __stdcall CHATDLG_InitializeCriticalSection();
-void __stdcall CHATDLG_DeleteCriticalSection();
-struct D2ChatDlgUnknown_0x10 * Unreferenced_0043e370();
+// Provenance: asm 0043dad0; one caller, UIMenuWaitInLine.
+BOOL __fastcall LauncherSetGameListCacheActive(BOOL bActive);
+BOOL __stdcall IsLobbyInitialized();
+void __stdcall LauncherFreeLauncherForms();
+int __stdcall IsServerDown();
+void FreeCharSelCompositeUnit();
+void __stdcall UIMenuCantTestItBeacuseItCrash();
+void __stdcall FreeLobbyChatForms();
+void __stdcall ChatDlgInitializeCriticalSection();
+void __stdcall ChatDlgDeleteCriticalSection();
+struct D2ChatDlgUnknown_0x10 * PopChatMessage();
 // @sourcefile .\Src\ChatDlg.cpp
-void __stdcall CHATDLG_ProcessPendingMessages();
-int __fastcall CHATDLG_DisplayTimestampedMessage(uint32_t nUnixTime, char * pszMessage);
+void __stdcall ProcessPendingMessages();
+int __fastcall DisplayTimestampedMessage(uint32_t nUnixTime, char * pszMessage);
 // @sourcefile .\Src\ChatDlg.cpp
-int __stdcall CHATDLG_EnqueueClearMessage();
-int __fastcall CHATDLG_AppendTextToTextBox(uint16_t * wszText, int32_t nLineStyle);
-BOOL __fastcall CHATDLG_AppendTextToTextBox_ForComCallback(uint16_t * wszText, int32_t nLineStyle);
-int __fastcall FORMS_DisplayBattleNetNews(uint16_t * wszText);
-// Shows gpCtlChannelOkButton only while gpCtlChannelNameEditBox holds a non-empty name: SetControlVisible(gpCtlChannelOkButton, name non-empty). Run by that edit box's change callback and once at the end of OOGUTIL_OpenChannelDialog.
+int __stdcall EnqueueClearMessage();
+int __fastcall AppendTextToTextBox(uint16_t * wszText, int32_t nLineStyle);
+BOOL __fastcall AppendTextToTextBoxForComCallback(uint16_t * wszText, int32_t nLineStyle);
+int __fastcall FormsDisplayBattleNetNews(uint16_t * wszText);
+// Shows gpCtlChannelOkButton only while gpCtlChannelNameEditBox holds a non-empty name: SetControlVisible(gpCtlChannelOkButton, name non-empty). Run by that edit box's change callback and once at the end of OpenChannelDialog.
 // Provenance: asm 0043e660..0043e6b6; change callback installed at 00441097, tail jump at 004411d7.
-void __stdcall CHATDLG_UpdateChannelOkButtonState();
-BOOL __stdcall CHATDLG_DetectCDKeyInString(char * szText);
-void __stdcall FORMS_DestroyListEx();
-void __fastcall UIMENU_DrawTitleAndSubtitleOnCenterScreen(uint16_t * wszTitle, uint16_t * wszSubTitle);
-int __stdcall CHATDLG_DestroyListCallback(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHATDLG_InvokeCallbackIfSet(struct D2ControlMsg * pControlMsg);
-// Opens the ladder type menu: background form 0x5d (gpDC6LadderChoiceEXP), title text box 0x5e (string 0x14c5), buttons 0x5f HARDCORE LADDER, 0x61 STANDARD LADDER, 0x62/0x63 expansion hardcore/standard ladder and 0x64 CANCEL (CHATDLG_OnPressCloseDialog); 0x60 is never created.
-// Provenance: asm 0043eb30..0043eb93; called by CHATDLG_DestroyFormsAndShowLadder (lobby LADDER button) and CHATDLG_OnPressCloseDialogRedrawLadder.
-void __stdcall CHATDLG_OpenLadderTypeMenu();
-int __stdcall CHATDLG_UpdateButtonVisibility();
+void __stdcall UpdateChannelOkButtonState();
+BOOL __stdcall DetectCDKeyInString(char * szText);
+void __stdcall FormsFreeListEx();
+void __fastcall UIMenuDrawTitleAndSubtitleOnCenterScreen(uint16_t * wszTitle, uint16_t * wszSubTitle);
+int __stdcall FreeListCallback(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall InvokeCallbackIfSet(struct D2ControlMsg * pControlMsg);
+// Opens the ladder type menu: background form 0x5d (gpDC6LadderChoiceEXP), title text box 0x5e (string 0x14c5), buttons 0x5f HARDCORE LADDER, 0x61 STANDARD LADDER, 0x62/0x63 expansion hardcore/standard ladder and 0x64 CANCEL (OnPressCloseDialog); 0x60 is never created.
+// Provenance: asm 0043eb30..0043eb93; called by ChatDlgFreeFormsAndShowLadder (lobby LADDER button) and CHATDLG_OnPressCloseDialogRedrawLadder.
+void __stdcall OpenLadderTypeMenu();
+int __stdcall UpdateButtonVisibility();
 // Stores the ladder filter byte (0070cd62) = nFilterMode and the selected rank (0070cd7c) = nRank.
 // Provenance: asm 0043ec50..0043ec5c; unreferenced in 1.14d.
-void __fastcall CHATDLG_SetLadderFilterAndRank(uint8_t nFilterMode, int nRank);
-void __fastcall CHATDLG_RequestLadderRank(char * szText, int32_t bHardcore, int32_t nLadderRequestMode);
+void __fastcall SetLadderFilterAndRank(uint8_t nFilterMode, int nRank);
+void __fastcall RequestLadderRank(char * szText, int32_t bHardcore, int32_t nLadderRequestMode);
 // Scrolls the ladder board up one page: selected rank (0070cd7c) -= gnLadderScrollPageSize, clamped at 0; restores the filter byte 0070cd62 from 0070cd63; returns 1.
 // Provenance: asm 0043ece0 (RET 4); only pointer is the OnPress field of form 0070e610.
-BOOL __stdcall CHATDLG_OnPressLadderPageUp(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall OnPressLadderPageUp(struct D2ControlMsg * pControlMsg);
 // Scrolls the ladder board down one page: selected rank (0070cd7c) += gnLadderScrollPageSize, clamped to [0077ad70] - page size; restores the filter byte 0070cd62 from 0070cd63; returns 1.
 // Provenance: asm 0043ed10 (RET 4); only pointer is the OnPress field of form 0070e640.
-BOOL __stdcall CHATDLG_OnPressLadderPageDown(struct D2ControlMsg * pControlMsg);
-void __stdcall UIMENU_LadderBoard_PrintClassButtonLabels();
-void __stdcall CHATDLG_DisableAllLadderButtons();
-void __stdcall CHATDLG_ClearLadderBoard();
-// OnPress handler of the ladder board's overall (all classes) tab: disables the ladder buttons, highlights gpCtlLadderBtnOverall, and unless the filter byte 0070cd62 already shows tab 0 (value 0 or 9), sets gnLadderListRowCount to 1000 (0x3e8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(0, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f1d0 (RET 4), OnPress field of form record #110 (0070e310); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x6e string 0x14ce.
-BOOL __stdcall CHATDLG_OnPressLadderOverall(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the ladder board's Amazon tab (class id 0 + 1): disables the ladder buttons, highlights gpCtlLadderBtnAmazon, and unless the filter byte 0070cd62 already shows tab 1 (value 1 or 10), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(1, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f230 (RET 4), OnPress field of form record #111 (0070e340); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x6f "AMA".
-BOOL __stdcall CHATDLG_OnPressLadderAmazon(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the ladder board's Sorceress tab (class id 1 + 1): disables the ladder buttons, highlights gpCtlLadderBtnSorceress, and unless the filter byte 0070cd62 already shows tab 2 (value 2 or 11), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(2, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f290 (RET 4), OnPress field of form record #112 (0070e370); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x70 "SOR".
-BOOL __stdcall CHATDLG_OnPressLadderSorceress(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the ladder board's Necromancer tab (class id 2 + 1): disables the ladder buttons, highlights gpCtlLadderBtnNecromancer, and unless the filter byte 0070cd62 already shows tab 3 (value 3 or 12), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(3, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f2f0 (RET 4), OnPress field of form record #113 (0070e3a0); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x71 "NEC".
-BOOL __stdcall CHATDLG_OnPressLadderNecromancer(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the ladder board's Paladin tab (class id 3 + 1): disables the ladder buttons, highlights gpCtlLadderBtnPaladin, and unless the filter byte 0070cd62 already shows tab 4 (value 4 or 13), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(4, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f350 (RET 4), OnPress field of form record #114 (0070e3d0); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x72 "PAL".
-BOOL __stdcall CHATDLG_OnPressLadderPaladin(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the ladder board's Barbarian tab (class id 4 + 1): disables the ladder buttons, highlights gpCtlLadderBtnBarbarian, and unless the filter byte 0070cd62 already shows tab 5 (value 5 or 14), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(5, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f3b0 (RET 4), OnPress field of form record #115 (0070e400); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x73 "BAR".
-BOOL __stdcall CHATDLG_OnPressLadderBarbarian(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the ladder board's Druid tab (class id 5 + 1): disables the ladder buttons, highlights gpCtlLadderBtnDruid, and unless the filter byte 0070cd62 already shows tab 6 (value 6 or 15), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(6, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1. The button exists only when gbLadderExpansionEnabled (0070cd70) is set.
-// Provenance: asm 0043f410 (RET 4), OnPress field of form record #116 (0070e430); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x74 "DRU".
-BOOL __stdcall CHATDLG_OnPressLadderDruid(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the ladder board's Assassin tab (class id 6 + 1): disables the ladder buttons, highlights gpCtlLadderBtnAssassin, and unless the filter byte 0070cd62 already shows tab 7 (value 7 or 16), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(7, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1. The button exists only when gbLadderExpansionEnabled (0070cd70) is set.
-// Provenance: asm 0043f470 (RET 4), OnPress field of form record #117 (0070e460); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x75 "ASN".
-BOOL __stdcall CHATDLG_OnPressLadderAssassin(struct D2ControlMsg * pControlMsg);
-void __stdcall CHATDLG_ClearChatHistory();
-void __fastcall CHATDLG_SetControlParent(struct D2ControlStrc * pControl);
-// Message-pump callback for CHATDLG_ReadUserProfile: asks pfnGetStoredReadUserData for the 3 profile keys of 1 account into gapszProfileReadBuffers with buffer sizes {8, 40, 200}, and ends the message loop once the reply is stored or the wait was cancelled. Always returns 1.
+BOOL __stdcall OnPressLadderPageDown(struct D2ControlMsg * pControlMsg);
+void __stdcall UIMenuLadderBoardPrintClassButtonLabels();
+void __stdcall DisableAllLadderButtons();
+void __stdcall ClearLadderBoard();
+// OnPress handler of the ladder board's overall (all classes) tab: disables the ladder buttons, highlights gpCtlLadderBtnOverall, and unless the filter byte 0070cd62 already shows tab 0 (value 0 or 9), sets gnLadderListRowCount to 1000 (0x3e8), clears the board, recomputes the filter via sGetLadderFilterForTab(0, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f1d0 (RET 4), OnPress field of form record #110 (0070e310); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x6e string 0x14ce.
+BOOL __stdcall OnPressLadderOverall(struct D2ControlMsg * pControlMsg);
+// OnPress handler of the ladder board's Amazon tab (class id 0 + 1): disables the ladder buttons, highlights gpCtlLadderBtnAmazon, and unless the filter byte 0070cd62 already shows tab 1 (value 1 or 10), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(1, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f230 (RET 4), OnPress field of form record #111 (0070e340); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x6f "AMA".
+BOOL __stdcall OnPressLadderAmazon(struct D2ControlMsg * pControlMsg);
+// OnPress handler of the ladder board's Sorceress tab (class id 1 + 1): disables the ladder buttons, highlights gpCtlLadderBtnSorceress, and unless the filter byte 0070cd62 already shows tab 2 (value 2 or 11), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(2, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f290 (RET 4), OnPress field of form record #112 (0070e370); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x70 "SOR".
+BOOL __stdcall OnPressLadderSorceress(struct D2ControlMsg * pControlMsg);
+// OnPress handler of the ladder board's Necromancer tab (class id 2 + 1): disables the ladder buttons, highlights gpCtlLadderBtnNecromancer, and unless the filter byte 0070cd62 already shows tab 3 (value 3 or 12), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(3, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f2f0 (RET 4), OnPress field of form record #113 (0070e3a0); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x71 "NEC".
+BOOL __stdcall OnPressLadderNecromancer(struct D2ControlMsg * pControlMsg);
+// OnPress handler of the ladder board's Paladin tab (class id 3 + 1): disables the ladder buttons, highlights gpCtlLadderBtnPaladin, and unless the filter byte 0070cd62 already shows tab 4 (value 4 or 13), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(4, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f350 (RET 4), OnPress field of form record #114 (0070e3d0); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x72 "PAL".
+BOOL __stdcall OnPressLadderPaladin(struct D2ControlMsg * pControlMsg);
+// OnPress handler of the ladder board's Barbarian tab (class id 4 + 1): disables the ladder buttons, highlights gpCtlLadderBtnBarbarian, and unless the filter byte 0070cd62 already shows tab 5 (value 5 or 14), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(5, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f3b0 (RET 4), OnPress field of form record #115 (0070e400); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x73 "BAR".
+BOOL __stdcall OnPressLadderBarbarian(struct D2ControlMsg * pControlMsg);
+// OnPress handler of the ladder board's Druid tab (class id 5 + 1): disables the ladder buttons, highlights gpCtlLadderBtnDruid, and unless the filter byte 0070cd62 already shows tab 6 (value 6 or 15), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(6, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1. The button exists only when gbLadderExpansionEnabled (0070cd70) is set.
+// Provenance: asm 0043f410 (RET 4), OnPress field of form record #116 (0070e430); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x74 "DRU".
+BOOL __stdcall OnPressLadderDruid(struct D2ControlMsg * pControlMsg);
+// OnPress handler of the ladder board's Assassin tab (class id 6 + 1): disables the ladder buttons, highlights gpCtlLadderBtnAssassin, and unless the filter byte 0070cd62 already shows tab 7 (value 7 or 16), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(7, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1. The button exists only when gbLadderExpansionEnabled (0070cd70) is set.
+// Provenance: asm 0043f470 (RET 4), OnPress field of form record #117 (0070e460); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x75 "ASN".
+BOOL __stdcall OnPressLadderAssassin(struct D2ControlMsg * pControlMsg);
+void __stdcall ClearChatHistory();
+void __fastcall SetControlParent(struct D2ControlStrc * pControl);
+// Message-pump callback for ReadUserProfile: asks pfnGetStoredReadUserData for the 3 profile keys of 1 account into gapszProfileReadBuffers with buffer sizes {8, 40, 200}, and ends the message loop once the reply is stored or the wait was cancelled. Always returns 1.
 // Provenance: asm 0043f5a4..0043f5d7.
-int __stdcall CHATDLG_PollUserProfileReply(int nFrameIndex);
-uint32_t __fastcall CHATDLG_SendProfileData(char * szAccount, char * szSex, char * szLocation, char * szDescription);
-BOOL __stdcall CHATDLG_ToggleLadderNews(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the chat-commands dialog button (form record 0070ea70, FORM_Button, string 0x13ee, created by UIMENU_DialogWindowChatCommands): calls OOGUTIL_DestroyChatCommandsDialog; returns 1.
+int __stdcall PollUserProfileReply(int nFrameIndex);
+uint32_t __fastcall SendProfileData(char * szAccount, char * szSex, char * szLocation, char * szDescription);
+BOOL __stdcall ToggleLadderNews(struct D2ControlMsg * pControlMsg);
+// OnPress handler of the chat-commands dialog button (form record 0070ea70, FORM_Button, string 0x13ee, created by UIMenuDialogWindowChatCommands): calls FreeChatCommandsDialog; returns 1.
 // Provenance: 1.14d asm 0043f720 CALL 00444e20; MOV EAX,1; RET 4.
-BOOL __stdcall CHATDLG_OnPressChatCommandsOK(struct D2ControlMsg * pControlMsg);
-void __stdcall CHATDLG_RefreshGameNameDisplay();
+BOOL __stdcall OnPressChatCommandsOK(struct D2ControlMsg * pControlMsg);
+void __stdcall RefreshGameNameDisplay();
 // @sourcefile .\Src\ChatDlg.cpp
-void __stdcall CHATDLG_FreePlayerNameList();
-int __stdcall CHATDLG_CancelGameCreate();
-void __stdcall CHATDLG_DestroyAllForms();
-BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback);
-int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, char * szText);
-int __fastcall UIMENU_DrawSpecificJoinGameError(uint16_t * wszText, ChatDlgCallback pfnCallback);
-void __stdcall CHATDLG_ResetButtonsAndForms();
-void __stdcall CHATDLG_CreateAllForms();
+void __stdcall FreePlayerNameList();
+int __stdcall CancelGameCreate();
+void __stdcall FreeAllForms();
+BOOL __stdcall SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback);
+int __stdcall HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, char * szText);
+int __fastcall UIMenuDrawSpecificJoinGameError(uint16_t * wszText, ChatDlgCallback pfnCallback);
+void __stdcall ResetButtonsAndForms();
+void __stdcall CreateAllForms();
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
-uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp);
-// Change callback of gpCtlChannelNameEditBox: calls CHATDLG_UpdateChannelOkButtonState and returns 1.
-// Provenance: asm 00440110..0044011a (RET 4); installed at 00441097 in OOGUTIL_OpenChannelDialog.
-int __stdcall EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState(void * pUnknown);
-// OnPress of the CANCEL button (form 0x26, record 0070d570, string 0x13ef) of the chat password/CD-key warning popup: clears gpChatDlgInputEditBox and closes the popup (FORMS_DestroyListEx); returns 1. The popup builder UIMENU_DrawTitleAndSubtitleOnCenterScreen creates forms 0x25/0x27/0x28/0x29 but never 0x26, so this button is never shown in 1.14d.
-// Provenance: asm 00440120..00440137 (RET 4); FORMS_CreateAnyFormFromListEx ids from its callers.
-BOOL __stdcall CHATDLG_OnPressChatWarningCancel(struct D2ControlMsg * pControlMsg);
-void __fastcall UIMENU_DrawTitleOnCenterSmaller(uint16_t * wszTitle, ChatDlgCallback pCallback);
-void __fastcall UIMENU_PrintSmallTitleOnCenterScreen(uint16_t * wszText, ChatDlgCallback pCallback);
-// OnPress handler: CHATDLG_UpdateButtonVisibility, then CHATDLG_DestroyAllForms; returns 1.
-// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (FORM_Button, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OOGUTIL_OpenCreateGameDialog, OOGUTIL_OpenChannelDialog, UIMENU_JoinGame and CHATDLG_OpenLadderTypeMenu (form 0x64).
-BOOL __stdcall CHATDLG_OnPressCloseDialog(struct D2ControlMsg * pControlMsg);
-// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, FORM_Button, string 0x13ef), created by UIMENU_LadderBoard_PrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (CHATDLG_DestroyAllForms) and reopens the ladder type menu (CHATDLG_OpenLadderTypeMenu); returns 1.
-// Provenance: asm 00440260 (RET 4); FORMS_CreateAnyFormFromListEx(0x6d) at 004406fb.
-BOOL __stdcall CHATDLG_OnPressCloseLadderBoard(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHATDLG_UpdateChatRoomList();
-// Callback of the FORM_Timer record gaPredefinedForms_b[0x80] (0070e650), created by UIMENU_LadderBoard_PrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (CHATDLG_UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
+uint32_t __fastcall OOGMenuCreateGame(mcp0x03data * pMcpData, char * szServerIp);
+// Change callback of gpCtlChannelNameEditBox: calls UpdateChannelOkButtonState and returns 1.
+// Provenance: asm 00440110..0044011a (RET 4); installed at 00441097 in OpenChannelDialog.
+int __stdcall EditboxCallbackChatDlgUpdateChannelOkButtonState(void * pUnknown);
+// OnPress of the CANCEL button (form 0x26, record 0070d570, string 0x13ef) of the chat password/CD-key warning popup: clears gpChatDlgInputEditBox and closes the popup (FormsFreeListEx); returns 1. The popup builder UIMenuDrawTitleAndSubtitleOnCenterScreen creates forms 0x25/0x27/0x28/0x29 but never 0x26, so this button is never shown in 1.14d.
+// Provenance: asm 00440120..00440137 (RET 4); sFormsCreateAnyFormFromListEx ids from its callers.
+BOOL __stdcall OnPressChatWarningCancel(struct D2ControlMsg * pControlMsg);
+void __fastcall UIMenuDrawTitleOnCenterSmaller(uint16_t * wszTitle, ChatDlgCallback pCallback);
+void __fastcall UIMenuPrintSmallTitleOnCenterScreen(uint16_t * wszText, ChatDlgCallback pCallback);
+// OnPress handler: UpdateButtonVisibility, then FreeAllForms; returns 1.
+// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (FORM_Button, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OpenCreateGameDialog, OpenChannelDialog, UIMenuJoinGame and OpenLadderTypeMenu (form 0x64).
+BOOL __stdcall OnPressCloseDialog(struct D2ControlMsg * pControlMsg);
+// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, FORM_Button, string 0x13ef), created by UIMenuLadderBoardPrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (FreeAllForms) and reopens the ladder type menu (OpenLadderTypeMenu); returns 1.
+// Provenance: asm 00440260 (RET 4); sFormsCreateAnyFormFromListEx(0x6d) at 004406fb.
+BOOL __stdcall OnPressCloseLadderBoard(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall UpdateChatRoomList();
+// Callback of the FORM_Timer record gaPredefinedForms_b[0x80] (0070e650), created by UIMenuLadderBoardPrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
 // Provenance: 1.14d asm 00440350, called as fpOnPress by D2WinTimer DrawEx 004fd8d2.
-BOOL __stdcall CHATDLG_OnTimerRequestLadderData(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall OnTimerRequestLadderData(struct D2ControlMsg * pControlMsg);
 // Updates ladder board display after player click - renders rank cells with class colors and experience
-void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCount, int32_t nEntryIndex, char nFilterMode, uint8_t * nLadderData);
-void __stdcall UIMENU_LadderBoard_PrintClassesAndTableHeaders();
-void __stdcall CHATDLG_OpenLadderClassicSoftcore();
-void __stdcall CHATDLG_OpenLadderClassicHardcore();
-void __stdcall CHATDLG_OpenLadderExpansionSoftcore();
-void __stdcall CHATDLG_OpenLadderExpansionHardcore();
-// OnPress handler of a ladder-board button: destroys the chat forms (CHATDLG_DestroyAllForms), opens the ladder with CHATDLG_OpenLadderClassicSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 9 and gnLadderBoardSelectedRank = 0; returns 1.
+void __fastcall HandleChatListClick(int32_t nStartRank, int32_t nRankCount, int32_t nEntryIndex, char nFilterMode, uint8_t * nLadderData);
+void __stdcall UIMenuLadderBoardPrintClassesAndTableHeaders();
+void __stdcall OpenLadderClassicSoftcore();
+void __stdcall OpenLadderClassicHardcore();
+void __stdcall OpenLadderExpansionSoftcore();
+void __stdcall OpenLadderExpansionHardcore();
+// OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderClassicSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 9 and gnLadderBoardSelectedRank = 0; returns 1.
 // Unreferenced by code; its address is the OnPress field (+0x20) of the button form at 0070e080 (string 0x14c5) in the FORMS_PredefinedFormStrc table.
-BOOL __stdcall CHATDLG_OnPressLadderClassicSoftcore(struct D2ControlMsg * pControlMsg);
-// OnPress handler of a ladder-board button: destroys the chat forms (CHATDLG_DestroyAllForms), opens the ladder with CHATDLG_OpenLadderExpansionSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0x1b and gnLadderBoardSelectedRank = 0; returns 1.
+BOOL __stdcall OnPressLadderClassicSoftcore(struct D2ControlMsg * pControlMsg);
+// OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderExpansionSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0x1b and gnLadderBoardSelectedRank = 0; returns 1.
 // Unreferenced by code; its address is the OnPress field (+0x20) of the button form at 0070e0e0 (string 0x276a) in the FORMS_PredefinedFormStrc table.
-BOOL __stdcall CHATDLG_OnPressLadderExpansionSoftcore(struct D2ControlMsg * pControlMsg);
-// OnPress handler of a ladder-board button: destroys the chat forms (CHATDLG_DestroyAllForms), opens the ladder with CHATDLG_OpenLadderExpansionHardcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0x13 and gnLadderBoardSelectedRank = 0; returns 1.
+BOOL __stdcall OnPressLadderExpansionSoftcore(struct D2ControlMsg * pControlMsg);
+// OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderExpansionHardcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0x13 and gnLadderBoardSelectedRank = 0; returns 1.
 // Unreferenced by code; its address is the OnPress field (+0x20) of the button form at 0070e0b0 (string 0x276b) in the FORMS_PredefinedFormStrc table.
-BOOL __stdcall CHATDLG_OnPressLadderExpansionHardcore(struct D2ControlMsg * pControlMsg);
-// Reads szAccount's profile\sex, profile\location and profile\description keys (gaszChatDlgProfileKeys) through pfnSendReadUserData into szSex, szLocation and szDescription (destinations kept in gapszProfileReadBuffers), shows a wait title and pumps messages with CHATDLG_PollUserProfileReply until the reply is stored or the title is cancelled. Returns TRUE when the read completed, FALSE when cancelled (gbChatOptionButtonState set by CHATDLG_PrintCallback_SetFlag).
+BOOL __stdcall OnPressLadderExpansionHardcore(struct D2ControlMsg * pControlMsg);
+// Reads szAccount's profile\sex, profile\location and profile\description keys (gaszChatDlgProfileKeys) through pfnSendReadUserData into szSex, szLocation and szDescription (destinations kept in gapszProfileReadBuffers), shows a wait title and pumps messages with PollUserProfileReply until the reply is stored or the title is cancelled. Returns TRUE when the read completed, FALSE when cancelled (gbChatOptionButtonState set by PrintCallbackSetFlag).
 // Provenance: asm 00440ca0..00440d01; key strings at 006d4ee0, 006d4ecc, 006d4eb8.
-uint32_t __fastcall CHATDLG_ReadUserProfile(char * szAccount, char * szSex, char * szLocation, char * szDescription);
+uint32_t __fastcall ReadUserProfile(char * szAccount, char * szSex, char * szLocation, char * szDescription);
 // Registered through SetMessageCallback, so its ABI is fixed by the dispatch at
 // 0044b13d: 'call eax' with exactly ONE push (0044b139), ECX = byte [pBytes+1] and
 // EDX = nSize-2. That is __fastcall(ECX, EDX, one stack dword), which this function's own
@@ -307,15 +307,15 @@ uint32_t __fastcall CHATDLG_ReadUserProfile(char * szAccount, char * szSex, char
 // Open: the ECX name. At the dispatch it is the message id; the body reads it as a player id.
 // The two readings are not reconciled.
 // @sourcefile .\Src\ChatDlg.cpp
-void __fastcall CHATDLG_StorePlayerName(uint32_t nPlayerId, uint32_t nDataLength, void * pMessageData);
-int __fastcall CHATDLG_RunChatLobbyScreen(struct D2IniConfigStrc * pD2IniConfig);
-// OnPress handler of a ladder-board button: destroys the chat forms (CHATDLG_DestroyAllForms), opens the ladder with CHATDLG_OpenLadderClassicHardcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0 and gnLadderBoardSelectedRank = 0; returns 1.
+void __fastcall StorePlayerName(uint32_t nPlayerId, uint32_t nDataLength, void * pMessageData);
+int __fastcall RunChatLobbyScreen(struct D2IniConfigStrc * pD2IniConfig);
+// OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderClassicHardcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0 and gnLadderBoardSelectedRank = 0; returns 1.
 // Unreferenced by code; its address is the OnPress field (+0x20) of the button form at 0070e020 (string 0x14c6) in the FORMS_PredefinedFormStrc table.
-BOOL __stdcall CHATDLG_OnPressLadderClassicHardcore(struct D2ControlMsg * pControlMsg);
-void __fastcall OOGUTIL_HandleChatCommands(char * szText);
-int __fastcall OOGUTIL_SendChatMessage(char * szText, int32_t bUseChannelPrefix);
-void StaticInit_6ca960();
-void StaticInit_gbChatLobbyInitialize();
+BOOL __stdcall OnPressLadderClassicHardcore(struct D2ControlMsg * pControlMsg);
+void __fastcall OOGUtilHandleChatCommands(char * szText);
+int __fastcall OOGUtilSendChatMessage(char * szText, int32_t bUseChannelPrefix);
+void StaticInitChatMultiplayerUIActive();
+void StaticInitGbChatLobbyInitialize();
 #endif // D2_MODULE_D2Multi
 // 16 internal functions (defined in .cpp)
 

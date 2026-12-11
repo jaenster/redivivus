@@ -1078,7 +1078,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
     }
 
     Engine::LOADER_SetConnectionLostFlag(bExpansion);
-    if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(bExpansion ? (::fpRequiredUserAction)Engine::fpRequiredUserAction : (::fpRequiredUserAction)(void*)Engine::UI_ShowPopupDialog, 0, bExpansion)) {
+    if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles(bExpansion ? (::fpRequiredUserAction)Engine::RequiredUserAction : (::fpRequiredUserAction)(void*)Engine::UI_ShowPopupDialog, 0, bExpansion)) {
       bVideoLoaded = 1;
       if (gdwSoundHeaderCacheIndex[nCutsceneId].bHasAltSoundPath) {
         SOUND_LocalizeSoundPath(szSoundPath, "%s\\video\\%s\\%s", szVideoPath);
@@ -1114,7 +1114,7 @@ void __fastcall ExitGamePlayCutScene(int32_t nCutsceneId) {
       }
 
       Engine::LOADER_SetConnectionLostFlag(1);
-      if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles((::fpRequiredUserAction)Engine::fpRequiredUserAction, 0, 1)) {
+      if (D2Win::Src::D2WinArchive::MPQLoadVideoMpqFiles((::fpRequiredUserAction)Engine::RequiredUserAction, 0, 1)) {
         nCutsceneId = 6;
         if (gbLoggerStateInactive) {
           sprintf(szVideoPath, gdwSoundHeaderCacheIndex[nCutsceneId].pszVideoPath, "640x292");
@@ -1156,7 +1156,7 @@ expansion_missing:
     }
 
     D2Win::Src::D2WinArchive::MPQUnloadAllMediaMpqFiles();
-    D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)Engine::fpRequiredUserAction, (::fpRequiredUserAction)Engine::LOADER_RunInsertDiscPopup, 0, ClientModeInGame::D2IniData_client);
+    D2Win::Src::D2WinArchive::MPQLoadAllMediaMpqFiles((::fpRequiredUserAction)Engine::RequiredUserAction, (::fpRequiredUserAction)Engine::LOADER_RunInsertDiscPopup, 0, ClientModeInGame::D2IniData_client);
     gbItemDescDirtyFlag = 0;
 }
 

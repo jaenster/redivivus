@@ -26,19 +26,19 @@ typedef int32_t (__fastcall *fnAppModeRun)(struct D2IniConfigStrc * pD2IniConfig
 namespace D2Launch {
 
 // Function declarations
-// App mode launcher init: stash module handle and return pointer to fAPPMODE_launcher_ReturnAppMode_Caller.
+// App mode launcher init: stash module handle and return pointer to AppModeLauncherReturnAppModeCaller.
 fnAppModeRun * (__fastcall AppModeLauncherInit)(HMODULE hModule);
 // Launcher app mode shutdown (no-op).
 void __stdcall AppModeLauncherShutdown();
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Launch)
-void thunk__strstr(char * szText1, char * szText2);
+void StrstrThunk(char * szText1, char * szText2);
 uint32_t MAINMENU_ShowBnetConnectionError();
-BOOL __stdcall UIMENU_ToggleHardcoreMode(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall UIMENU_DisconnectAndReturnToMainMenu(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall MAINMENU_ConnectViaTCPIPAndSelectChar(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall MAINMENU_OnPressSkipEmailAddress(struct D2ControlStrc * pControl);
-BOOL __stdcall thunk_UIMENU_MainMenuAgain(struct D2ControlStrc * pControl);
+BOOL __stdcall UIMenuToggleHardcoreMode(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall UIMenuDisconnectAndReturnToMainMenu(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall MainMenuConnectViaTCPIPAndSelectChar(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall MainMenuOnPressSkipEmailAddress(struct D2ControlStrc * pControl);
+BOOL __stdcall UIMenuMainMenuAgainThunk(struct D2ControlStrc * pControl);
 #endif // D2_MODULE_D2Launch
 
 } // namespace D2Launch

@@ -86,7 +86,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2CharSelStrc {
     /* 0x33C */ uint8_t pad_0x33c[4];
     /* 0x340 */ uint32_t ftLastWriteTimeLow; // FILETIME.dwLowDateTime of .d2s (sort key)
     /* 0x344 */ uint32_t ftLastWriteTimeHigh; // FILETIME.dwHighDateTime of .d2s (sort key)
-    /* 0x348 */ uint32_t dwRealmParam; // Realm-specific parameter from CHARSEL_ParseRealmCharList
+    /* 0x348 */ uint32_t dwRealmParam; // Realm-specific parameter from ParseRealmCharList
     /* 0x34C */ struct D2CharSelStrc * pNext; // Next entry in char select linked list (sorted by recency)
 }; D2_PACKED_END
 
@@ -117,66 +117,66 @@ namespace D2Launch::CharSel {
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Launch)
 void Unreferenced_00437a60();
-// Looks up SStrHash(szName, 0, 0) in the gpRealmCharListCache list (entry +0 hash, +4 value, +8 expiry tick, +0xc next) and returns the cached data copy (entry +4, as stored by CHARSEL_CacheRealmData) of the first entry whose hash matches and whose expiry tick is >= GetTickCount(); 0 if none.
+// Looks up SStrHash(szName, 0, 0) in the gpRealmCharListCache list (entry +0 hash, +4 value, +8 expiry tick, +0xc next) and returns the cached data copy (entry +4, as stored by CacheRealmData) of the first entry whose hash matches and whose expiry tick is >= GetTickCount(); 0 if none.
 // Provenance: asm 00437a70..00437aa8; unreferenced in 1.14d.
-void * __fastcall CHARSEL_GetCachedRealmData(char * szName);
+void * __fastcall GetCachedRealmData(char * szName);
 // @sourcefile .\Src\CharSel.cpp
-void __fastcall CHARSEL_CacheRealmData(char * szRealmName, void * pData, uint32_t nDataSize);
+void __fastcall CacheRealmData(char * szRealmName, void * pData, uint32_t nDataSize);
 // @sourcefile .\Src\CharSel.cpp
-void __stdcall CHARSEL_FreeCachedRealmData();
-void __stdcall UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide();
+void __stdcall FreeCachedRealmData();
+void __stdcall UIMenuItsLikeRealmSelectionMenuButOffsetToRightSide();
 char * __stdcall GetPreferedRealm();
-void __fastcall Unreferenced_00437f30(char * pszFilename);
+void __fastcall CopySaveFileBaseName(char * pszFilename);
 // @sourcefile .\Src\CharSel.cpp
-void __stdcall CHARSEL_DestroySelectedChar();
+void __stdcall FreeSelectedChar();
 // Draws local character slots in selection screen. Iterates gaCharSelScreenSlotControls[0-7] to render each slot's character name, level, class, and hardcore/expansion flags. Highlights selected slot, draws character preview sprite, and handles expired characters.
-void __stdcall DRAW_LocalCharsInSelectionScreen();
-void __stdcall DRAW_LocalCharsInSelectionScreen0();
+void __stdcall DrawLocalCharsInSelectionScreen();
+void __stdcall DrawLocalCharsInSelectionScreen0();
 // @sourcefile .\Src\CharSel.cpp
-void __stdcall CHARSEL_DestroyAllCharEntries();
-int __fastcall Unreferenced_00438f40(char * szName);
-BOOL __stdcall CHARSEL_EnumerateLocalSaves();
-int __stdcall CHARSEL_UpdateSelectionExpansion();
+void __stdcall FreeAllCharEntries();
+int __fastcall IsValidCharName(char * szName);
+BOOL __stdcall EnumLocalSaves();
+int __stdcall UpdateSelectionExpansion();
 // @sourcefile .\Src\CharSel.cpp
-BOOL __stdcall CHARSEL_UpdateSelectedCharDisplay();
-void __fastcall UIMENU_SelectDifficultySinglePlayerOrTcpip(int32_t nCharLevel, int32_t bExpansion);
+BOOL __stdcall UpdateSelectedCharDisplay();
+void __fastcall UIMenuSelectDifficultySinglePlayerOrTcpip(int32_t nCharLevel, int32_t bExpansion);
 BOOL __stdcall SelectCharHandler(struct D2ControlMsg * pControlMsg);
-void __fastcall UIMENU_CALLBACK_SetDificultySingleplayerTcpIp(struct D2ControlMsg * pControlMsg, int byDifficulty);
-BOOL __stdcall UIMENU_Callback_NormalButtonSingleplayerTcpIp(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall UIMENU_Callback_NightmareButtonSingleplayerTcpIp(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall UIMENU_Callback_HellButtonSingleplayerTcpIp(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall MAINMENU_OnPressShowExpansionCreditsPage(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall MAINMENU_OnPressDestroyFormListIfExpansion(struct D2ControlMsg * pControlMsg);
-void __stdcall UIMENU_AreYouSureWouWantToDeleteThisCharacter();
-BOOL __stdcall CHARSEL_OnPressDestroyFormList(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHARSEL_OnPressConfirmDeleteCharacter(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHARSEL_OnPressScrollCharListUp(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHARSEL_OnPressScrollCharListDown(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall MAINMENU_CharSelScrollbarCallback(struct D2ControlStrc * pControl);
-void __stdcall CHARSEL_ScrollCharList(int32_t nScrollDelta);
-BOOL __stdcall CHARSEL_HandleKeyNavExpansion(struct D2ControlMsg * pKeyMsg);
-BOOL __stdcall CHARSEL_HandleKeyNavClassic(struct D2ControlMsg * pKeyMsg);
-void __stdcall CHARSEL_ShowWaitTimeout();
-BOOL __stdcall CHARSEL_InitRealmSelection();
+void __fastcall UIMenuCallbackSetDificultySingleplayerTcpIp(struct D2ControlMsg * pControlMsg, int byDifficulty);
+BOOL __stdcall UIMenuCallbackNormalButtonSingleplayerTcpIp(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall UIMenuCallbackNightmareButtonSingleplayerTcpIp(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall UIMenuCallbackHellButtonSingleplayerTcpIp(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall MainMenuOnPressShowExpansionCreditsPage(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall MainMenuOnPressDestroyFormListIfExpansion(struct D2ControlMsg * pControlMsg);
+void __stdcall UIMenuAreYouSureWouWantToDeleteThisCharacter();
+BOOL __stdcall OnPressDestroyFormList(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall OnPressConfirmDeleteCharacter(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall OnPressScrollCharListUp(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall OnPressScrollCharListDown(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall MainMenuCharSelScrollbarCallback(struct D2ControlStrc * pControl);
+void __stdcall ScrollCharList(int32_t nScrollDelta);
+BOOL __stdcall HandleKeyNavExpansion(struct D2ControlMsg * pKeyMsg);
+BOOL __stdcall HandleKeyNavClassic(struct D2ControlMsg * pKeyMsg);
+void __stdcall ShowWaitTimeout();
+BOOL __stdcall InitRealmSelection();
 // @sourcefile .\Src\CharSel.cpp
-int __stdcall CHARSEL_CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandString, int32_t nEntryType, uint8_t ePlayerClass);
-void __stdcall CHARSEL_AddCreateNewEntry();
-void __stdcall CHARSEL_AddRetrievingEntry();
+int __stdcall CreateCharEntry(uint16_t * wszCharName, uint16_t * wszCommandString, int32_t nEntryType, uint8_t ePlayerClass);
+void __stdcall AddCreateNewEntry();
+void __stdcall AddRetrievingEntry();
 // @sourcefile .\Src\CharSel.cpp
-void __stdcall CHARSEL_ClearCharDetailUI();
-void __stdcall CHARSEL_ResetCharListUI();
-void Unreferenced_0043a7e0();
-void __stdcall UIMENU_ChangeHavingMultipleRealmsAsia123();
+void __stdcall ClearCharDetailUI();
+void __stdcall ResetCharListUI();
+void ResetCharSelection();
+void __stdcall UIMenuChangeHavingMultipleRealmsAsia123();
 BOOL __stdcall ChangeClosedRealmChoice(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHARSEL_OpenRealmChangeDialog(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHARSEL_HandleCharListClick(struct D2ControlMsg * pControlMsg);
-void __stdcall CHARSEL_ParseRealmCharList(char * szRealmName, char * szText, int32_t bShouldCache);
-BOOL __stdcall CHARSEL_OnPressPumpRealmCharListLoad(struct D2ControlMsg * pControlMsg);
-void __fastcall CHARSEL_LoadCharList(char * szText);
+BOOL __stdcall OpenRealmChangeDialog(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall HandleCharListClick(struct D2ControlMsg * pControlMsg);
+void __stdcall ParseRealmCharList(char * szRealmName, char * szText, int32_t bShouldCache);
+BOOL __stdcall OnPressPumpRealmCharListLoad(struct D2ControlMsg * pControlMsg);
+void __fastcall LoadCharList(char * szText);
 // Initializes character selection screen. Creates 8 D2WinTextBox controls stored in gaCharSelScreenSlotControls[0-7] for character name display slots. Sets up UI callbacks, loads DC6 assets, initializes character list data structures.
-void __stdcall CHARSEL_InitCharSelScreen();
-void __stdcall UIMENU_CharacterSelectAllGameTypes();
-void StaticInit_pBetaRealmNames();
+void __stdcall InitCharSelScreen();
+void __stdcall UIMenuCharacterSelectAllGameTypes();
+void StaticInitBetaRealmNames();
 #endif // D2_MODULE_D2Launch
 // 9 internal functions (defined in .cpp)
 

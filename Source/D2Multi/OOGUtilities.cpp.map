@@ -4,7 +4,7 @@
   "file": "Source/D2Multi/OOGUtilities.cpp",
   "functions": [
     {
-      "name": "OOGUTIL_SendChatMessageWide",
+      "name": "SendChatMessageWide",
       "address": "004429a0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_SendChatMessageWide",
+        "SendChatMessageWide",
         "strlen",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -22,7 +22,7 @@
         "WideToMultiByte",
         "strtok",
         "SetTextWide",
-        "OOGUTIL_SendChatMessage"
+        "OOGUtilSendChatMessage"
       ],
       "usedTypes": [
         "WCHAR",
@@ -37,7 +37,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00442a70",
+      "name": "Unknown1",
       "address": "00442a70",
       "lines": [
         {
@@ -47,7 +47,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "Unreferenced_00442a70"
+        "Unknown1"
       ],
       "usedTypes": [
         "uint32_t"
@@ -65,7 +65,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_GetStringEnd",
+      "name": "GetStringEnd",
       "address": "00442ae0",
       "lines": [
         {
@@ -75,7 +75,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_GetStringEnd",
+        "GetStringEnd",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -92,7 +92,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_CheckCharacterLevel",
+      "name": "CheckCharacterLevel",
       "address": "00442b20",
       "lines": [
         {
@@ -102,7 +102,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_CheckCharacterLevel"
+        "CheckCharacterLevel"
       ],
       "usedTypes": [
         "uint32_t",
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "name": "OOGMENU_AddGameToCache",
+      "name": "OOGMenuAddGameToCache",
       "address": "00442b90",
       "lines": [
         {
@@ -127,7 +127,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMENU_AddGameToCache"
+        "OOGMenuAddGameToCache"
       ],
       "usedTypes": [
         "D2McpGameInfoStrc",
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "name": "OOGMENU_RefreshGameListDisplay",
+      "name": "OOGMenuRefreshGameListDisplay",
       "address": "00442c20",
       "lines": [
         {
@@ -152,7 +152,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMENU_RefreshGameListDisplay",
+        "OOGMenuRefreshGameListDisplay",
         "GetSelectedLineText",
         "WideToMultiByte",
         "GetScrollPosition",
@@ -176,7 +176,7 @@
       "dh": "bd23af23"
     },
     {
-      "name": "OOGUTIL_SetPendingJoinGame",
+      "name": "SetPendingJoinGame",
       "address": "00442dd0",
       "lines": [
         {
@@ -186,7 +186,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_SetPendingJoinGame",
+        "SetPendingJoinGame",
         "strncpy"
       ],
       "usedTypes": [
@@ -205,7 +205,7 @@
       ]
     },
     {
-      "name": "OOGMENU_RequestGameInfo",
+      "name": "OOGMenuRequestGameInfo",
       "address": "00442e00",
       "lines": [
         {
@@ -215,13 +215,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMENU_RequestGameInfo",
+        "OOGMenuRequestGameInfo",
         "SendGameInfo"
       ],
       "dh": "5963d1d7"
     },
     {
-      "name": "OOGUTIL_ShowGameListEntryDetails",
+      "name": "sShowGameListEntryDetails",
       "address": "00442e30",
       "lines": [
         {
@@ -231,7 +231,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_ShowGameListEntryDetails",
+        "sShowGameListEntryDetails",
         "ClearAllLines",
         "SetTextFromAnsiSimple",
         "ScrollToLine",
@@ -250,7 +250,7 @@
       ]
     },
     {
-      "name": "OOGMENU_DisplayGameDetails",
+      "name": "OOGMenuDisplayGameDetails",
       "address": "00442eb0",
       "lines": [
         {
@@ -260,7 +260,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGMENU_DisplayGameDetails",
+        "OOGMenuDisplayGameDetails",
         "ClearAllLines",
         "SetTextFromAnsiSimple",
         "sprintf",
@@ -282,7 +282,7 @@
       ]
     },
     {
-      "name": "UIMENU_DestroyLobbyAndJoinGameForms",
+      "name": "UIMenuDestroyLobbyAndJoinGameForms",
       "address": "00443130",
       "lines": [
         {
@@ -292,14 +292,14 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "UIMENU_DestroyLobbyAndJoinGameForms",
+        "UIMenuDestroyLobbyAndJoinGameForms",
         "FormsFreeAnyForm",
         "ControlSetEscapeButton"
       ],
       "dh": "9ef47463"
     },
     {
-      "name": "OOGUTIL_LoadMaxPlayersSetting",
+      "name": "LoadMaxPlayersSetting",
       "address": "004431b0",
       "lines": [
         {
@@ -309,7 +309,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_LoadMaxPlayersSetting",
+        "LoadMaxPlayersSetting",
         "SRegLoadValue",
         "SRegSaveValue",
         "sprintf",
@@ -321,7 +321,7 @@
       "dh": "cb131868"
     },
     {
-      "name": "OOGUTIL_UpdateGameListFilter",
+      "name": "UpdateGameListFilter",
       "address": "00443220",
       "lines": [
         {
@@ -331,15 +331,15 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_UpdateGameListFilter",
+        "UpdateGameListFilter",
         "FormsFreeAnyForm",
         "ControlSetEscapeButton",
-        "LAUNCHER_RestoreFocusToControl"
+        "LauncherRestoreFocusToControl"
       ],
       "dh": "5c77938d"
     },
     {
-      "name": "OOGUTIL_ParseMaxPlayersEditBox",
+      "name": "ParseMaxPlayersEditBox",
       "address": "00443360",
       "lines": [
         {
@@ -349,7 +349,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_ParseMaxPlayersEditBox",
+        "ParseMaxPlayersEditBox",
         "FormsTextInputGetValue",
         "WideCharToUTF8"
       ],
@@ -359,7 +359,7 @@
       "dh": "bc2d646c"
     },
     {
-      "name": "OOGUTIL_Unused4",
+      "name": "OOGUtil",
       "address": "00443390",
       "lines": [
         {
@@ -369,7 +369,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_Unused4",
+        "OOGUtil",
         "FormsTextInputGetValue",
         "WideCharToUTF8"
       ],
@@ -379,7 +379,7 @@
       "dh": "ac8d7171"
     },
     {
-      "name": "OOGUTIL_OnPressMaxPlayersUp",
+      "name": "OnPressMaxPlayersUp",
       "address": "004433c0",
       "lines": [
         {
@@ -389,7 +389,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressMaxPlayersUp",
+        "OnPressMaxPlayersUp",
         "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
@@ -408,7 +408,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressMaxPlayersDown",
+      "name": "OnPressMaxPlayersDown",
       "address": "00443420",
       "lines": [
         {
@@ -418,7 +418,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressMaxPlayersDown",
+        "OnPressMaxPlayersDown",
         "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
@@ -437,7 +437,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressLevelRestrictionUp",
+      "name": "OnPressLevelRestrictionUp",
       "address": "00443480",
       "lines": [
         {
@@ -447,7 +447,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressLevelRestrictionUp",
+        "OnPressLevelRestrictionUp",
         "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
@@ -466,7 +466,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressLevelRestrictionDown",
+      "name": "OnPressLevelRestrictionDown",
       "address": "004434e0",
       "lines": [
         {
@@ -476,7 +476,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressLevelRestrictionDown",
+        "OnPressLevelRestrictionDown",
         "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
@@ -495,7 +495,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_SendPasswordPacket",
+      "name": "SendPasswordPacket",
       "address": "00443540",
       "lines": [
         {
@@ -505,7 +505,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_SendPasswordPacket"
+        "SendPasswordPacket"
       ],
       "dh": "26b50993",
       "paramStorage": [
@@ -524,7 +524,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_IsFirstCharPrintableAscii",
+      "name": "IsFirstCharPrintableAscii",
       "address": "004435d0",
       "lines": [
         {
@@ -534,7 +534,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_IsFirstCharPrintableAscii"
+        "IsFirstCharPrintableAscii"
       ],
       "dh": "a7ed68db",
       "paramStorage": [
@@ -553,7 +553,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_FilterPrintableAsciiChar",
+      "name": "FilterPrintableAsciiChar",
       "address": "00443600",
       "lines": [
         {
@@ -563,7 +563,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_FilterPrintableAsciiChar"
+        "FilterPrintableAsciiChar"
       ],
       "dh": "ddff253d",
       "paramStorage": [
@@ -582,7 +582,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_RefreshGameList",
+      "name": "RefreshGameList",
       "address": "00443630",
       "lines": [
         {
@@ -592,7 +592,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_RefreshGameList",
+        "RefreshGameList",
         "FormsTextInputGetValue",
         "WideToMultiByte",
         "HasPeerName",
@@ -608,7 +608,7 @@
       "dh": "8271c2ba"
     },
     {
-      "name": "OOGUTIL_SetJoinGameError",
+      "name": "SetJoinGameError",
       "address": "004437e0",
       "lines": [
         {
@@ -618,7 +618,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_SetJoinGameError",
+        "SetJoinGameError",
         "FormsTextInputGetValue",
         "WideToMultiByte",
         "SetControlVisible"
@@ -629,7 +629,7 @@
       "dh": "c17e2daa"
     },
     {
-      "name": "OOGUTIL_EnterChatPumpCallback",
+      "name": "EnterChatPumpCallback",
       "address": "00443840",
       "lines": [
         {
@@ -639,7 +639,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_EnterChatPumpCallback",
+        "EnterChatPumpCallback",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -654,7 +654,7 @@
       ]
     },
     {
-      "name": "UIMENU_TitleClickCallback",
+      "name": "UIMenuTitleClickCallback",
       "address": "00443870",
       "lines": [
         {
@@ -664,7 +664,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "UIMENU_TitleClickCallback"
+        "UIMenuTitleClickCallback"
       ],
       "dh": "3af643e6",
       "paramStorage": [
@@ -675,7 +675,7 @@
       ]
     },
     {
-      "name": "OOG_PollMCPJoinD2GSPump",
+      "name": "PollMCPJoinD2GSPump",
       "address": "00443880",
       "lines": [
         {
@@ -685,7 +685,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOG_PollMCPJoinD2GSPump",
+        "PollMCPJoinD2GSPump",
         "ReadAndParsePacket",
         "GetIsMPCJoinSuccesfull",
         "GetD2GSGameToken",
@@ -704,7 +704,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressWaitInLineCancel",
+      "name": "OnPressWaitInLineCancel",
       "address": "004438c0",
       "lines": [
         {
@@ -714,10 +714,10 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressWaitInLineCancel",
-        "CHATDLG_UpdateButtonVisibility",
-        "CHATDLG_CancelGameCreate",
-        "OOGUTIL_UpdateGameListFilter"
+        "OnPressWaitInLineCancel",
+        "UpdateButtonVisibility",
+        "CancelGameCreate",
+        "UpdateGameListFilter"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -731,7 +731,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_HandleGameListEntry",
+      "name": "HandleGameListEntry",
       "address": "004438e0",
       "lines": [
         {
@@ -741,9 +741,9 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_HandleGameListEntry",
-        "OOGUTIL_GetStringEnd",
-        "OOGUTIL_CheckCharacterLevel"
+        "HandleGameListEntry",
+        "GetStringEnd",
+        "CheckCharacterLevel"
       ],
       "usedTypes": [
         "D2LanGameEntryStrc",
@@ -769,7 +769,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_ProcessGameListEntry",
+      "name": "ProcessGameListEntry",
       "address": "004439f0",
       "lines": [
         {
@@ -779,19 +779,19 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_ProcessGameListEntry",
+        "ProcessGameListEntry",
         "GetControlVisible",
         "FormsTextInputGetValue",
         "WideToMultiByte",
         "SMemTitleCaseString",
         "HasPeerName",
-        "OOGMENU_JoinGame",
-        "UIMENU_DestroyLobbyAndJoinGameForms",
+        "OOGMenuJoinGame",
+        "UIMenuDestroyLobbyAndJoinGameForms",
         "GetLocaleString",
-        "UIMENU_PrintSmallTitleOnCenterScreen",
+        "UIMenuPrintSmallTitleOnCenterScreen",
         "MakeIPV4AddressHumanFriendly",
-        "OOGUTIL_HandleGameListEntry",
-        "UIMENU_DrawTitleOnCenterSmaller"
+        "HandleGameListEntry",
+        "UIMenuDrawTitleOnCenterSmaller"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -809,7 +809,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressNoAction",
+      "name": "OnPressNoAction",
       "address": "00443c10",
       "lines": [
         {
@@ -819,7 +819,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressNoAction"
+        "OnPressNoAction"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -833,7 +833,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressDifficultyNormal",
+      "name": "OnPressDifficultyNormal",
       "address": "00443c20",
       "lines": [
         {
@@ -843,7 +843,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressDifficultyNormal",
+        "OnPressDifficultyNormal",
         "SetPressed"
       ],
       "usedTypes": [
@@ -858,7 +858,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressDifficultyNightmare",
+      "name": "OnPressDifficultyNightmare",
       "address": "00443c70",
       "lines": [
         {
@@ -868,7 +868,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressDifficultyNightmare",
+        "OnPressDifficultyNightmare",
         "SetPressed"
       ],
       "usedTypes": [
@@ -883,7 +883,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressDifficultyHell",
+      "name": "OnPressDifficultyHell",
       "address": "00443cc0",
       "lines": [
         {
@@ -893,7 +893,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressDifficultyHell",
+        "OnPressDifficultyHell",
         "SetPressed"
       ],
       "usedTypes": [
@@ -908,7 +908,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_SetProfileUser",
+      "name": "sSetProfileUser",
       "address": "00443d10",
       "lines": [
         {
@@ -918,8 +918,8 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressProfileLadder",
-        "OOGUTIL_SetProfileUser"
+        "OnPressProfileLadder",
+        "sSetProfileUser"
       ],
       "dh": "11f48e0f",
       "paramStorage": [
@@ -938,7 +938,7 @@
       ]
     },
     {
-      "name": "UIMENU_PlayerProfileLabels",
+      "name": "UIMenuPlayerProfileLabels",
       "address": "00443d50",
       "lines": [
         {
@@ -948,7 +948,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "UIMENU_PlayerProfileLabels",
+        "UIMenuPlayerProfileLabels",
         "FormsCreateAnyForm",
         "GetLocaleString",
         "SetTextW"
@@ -959,7 +959,7 @@
       "dh": "0b2ec8cc"
     },
     {
-      "name": "OOGUTIL_CloseProfileDialog",
+      "name": "CloseProfileDialog",
       "address": "00443e10",
       "lines": [
         {
@@ -969,10 +969,10 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_CloseProfileDialog",
+        "CloseProfileDialog",
         "FormsFreeAnyForm",
         "ControlSetEscapeButton",
-        "LAUNCHER_RestoreFocusToControl"
+        "LauncherRestoreFocusToControl"
       ],
       "usedTypes": [
         "D2WinTextBox *"
@@ -980,7 +980,7 @@
       "dh": "4e18c636"
     },
     {
-      "name": "OOGUTIL_OnPressProfileLadder",
+      "name": "OnPressProfileLadder",
       "address": "00443ef0",
       "lines": [
         {
@@ -990,13 +990,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "CHATDLG_RequestLadderRank",
-        "OOGUTIL_OnPressProfileLadder",
-        "OOGUTIL_CloseProfileDialog",
-        "CHATDLG_OpenLadderClassicSoftcore",
-        "CHATDLG_OpenLadderClassicHardcore",
-        "CHATDLG_OpenLadderExpansionSoftcore",
-        "CHATDLG_OpenLadderExpansionHardcore"
+        "RequestLadderRank",
+        "OnPressProfileLadder",
+        "CloseProfileDialog",
+        "OpenLadderClassicSoftcore",
+        "OpenLadderClassicHardcore",
+        "OpenLadderExpansionSoftcore",
+        "OpenLadderExpansionHardcore"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1010,7 +1010,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_GetProfileCharacterName",
+      "name": "GetProfileCharacterName",
       "address": "00443f50",
       "lines": [
         {
@@ -1020,7 +1020,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_GetProfileCharacterName",
+        "GetProfileCharacterName",
         "SStrCopy"
       ],
       "dh": "e8a4e376",
@@ -1032,7 +1032,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressProfileClose",
+      "name": "OnPressProfileClose",
       "address": "00443f70",
       "lines": [
         {
@@ -1042,8 +1042,8 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressProfileClose",
-        "OOGUTIL_CloseProfileDialog"
+        "OnPressProfileClose",
+        "CloseProfileDialog"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1057,7 +1057,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressProfileOK",
+      "name": "OnPressProfileOK",
       "address": "00443f80",
       "lines": [
         {
@@ -1067,11 +1067,11 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressProfileOK",
+        "OnPressProfileOK",
         "FormsTextInputGetValue",
         "WideToMultiByte",
-        "CHATDLG_SendProfileData",
-        "OOGUTIL_CloseProfileDialog"
+        "SendProfileData",
+        "CloseProfileDialog"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1087,7 +1087,7 @@
       ]
     },
     {
-      "name": "UIMENU_DialogWindowChatCommands",
+      "name": "UIMenuDialogWindowChatCommands",
       "address": "00444020",
       "lines": [
         {
@@ -1097,9 +1097,9 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "UIMENU_DialogWindowChatCommands",
-        "CHATDLG_DestroyAllForms",
-        "CHATDLG_IsLobbyInitialized",
+        "UIMenuDialogWindowChatCommands",
+        "FreeAllForms",
+        "IsLobbyInitialized",
         "SetPressed",
         "FormsCreateAnyForm",
         "GetLocaleString",
@@ -1114,7 +1114,7 @@
       "dh": "cbc1854d"
     },
     {
-      "name": "OOGUTIL_DestroyChatCommandsDialog",
+      "name": "FreeChatCommandsDialog",
       "address": "00444e20",
       "lines": [
         {
@@ -1124,15 +1124,15 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "UIMENU_DialogWindowChatCommands",
-        "OOGUTIL_DestroyChatCommandsDialog",
+        "UIMenuDialogWindowChatCommands",
+        "FreeChatCommandsDialog",
         "FormsFreeAnyForm",
         "ControlSetEscapeButton"
       ],
       "dh": "690d2bea"
     },
     {
-      "name": "OOGUTIL_RequestGameListFromServer",
+      "name": "RequestGameListFromServer",
       "address": "00444e70",
       "lines": [
         {
@@ -1142,13 +1142,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_RequestGameListFromServer",
+        "RequestGameListFromServer",
         "SetTextFromAnsiSimple",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "OOGUTIL_CheckCharacterLevel",
-        "OOGMENU_RefreshGameListDisplay"
+        "CheckCharacterLevel",
+        "OOGMenuRefreshGameListDisplay"
       ],
       "usedTypes": [
         "eD2PlayerStatus",
@@ -1159,7 +1159,7 @@
       "dh": "3a2a0cd9"
     },
     {
-      "name": "OOGMENU_RequestGameList",
+      "name": "OOGMenuRequestGameList",
       "address": "00445020",
       "lines": [
         {
@@ -1169,8 +1169,8 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_RequestGameListFromServer",
-        "OOGMENU_RequestGameList",
+        "RequestGameListFromServer",
+        "OOGMenuRequestGameList",
         "SendGameList"
       ],
       "usedTypes": [
@@ -1179,7 +1179,7 @@
       "dh": "d3628f6a"
     },
     {
-      "name": "OOGUTIL_SendGamePassword",
+      "name": "SendGamePassword",
       "address": "004450a0",
       "lines": [
         {
@@ -1189,9 +1189,9 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_SendGamePassword",
+        "SendGamePassword",
         "SetSelectedLine",
-        "OOGUTIL_SendPasswordPacket"
+        "SendPasswordPacket"
       ],
       "dh": "34f001a4",
       "paramStorage": [
@@ -1210,7 +1210,7 @@
       ]
     },
     {
-      "name": "EDITBOX_Cb_OOGUTIL_SetJoinGameError",
+      "name": "EditboxCallbackOOGUtilSetJoinGameError",
       "address": "004450c0",
       "lines": [
         {
@@ -1220,8 +1220,8 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "EDITBOX_Cb_OOGUTIL_SetJoinGameError",
-        "OOGUTIL_SetJoinGameError"
+        "EditboxCallbackOOGUtilSetJoinGameError",
+        "SetJoinGameError"
       ],
       "dh": "3e514bba",
       "paramStorage": [
@@ -1232,7 +1232,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_HandleGameCreation",
+      "name": "HandleGameCreation",
       "address": "004450d0",
       "lines": [
         {
@@ -1242,16 +1242,16 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_HandleGameCreation",
+        "HandleGameCreation",
         "GetSelectedLine",
         "ClearAllLines",
         "GetTickCount",
-        "OOGUTIL_ProcessGameListEntry",
+        "ProcessGameListEntry",
         "HasPeerName",
-        "OOGUTIL_ShowGameListEntryDetails",
+        "sShowGameListEntryDetails",
         "GetSelectedLineText",
         "WideToMultiByte",
-        "OOGUTIL_SetPendingJoinGame",
+        "SetPendingJoinGame",
         "SetTextWide",
         "SetFocusedControl"
       ],
@@ -1270,7 +1270,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_UpdateLevelRestrictionControls",
+      "name": "UpdateLevelRestrictionControls",
       "address": "004451c0",
       "lines": [
         {
@@ -1280,13 +1280,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_UpdateLevelRestrictionControls",
+        "UpdateLevelRestrictionControls",
         "IsPressed",
         "SetControlActive",
         "SetControlVisible",
         "GetLocaleString",
         "SetText",
-        "OOGUTIL_RefreshGameList"
+        "RefreshGameList"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1296,7 +1296,7 @@
       "dh": "eb5a4c3c"
     },
     {
-      "name": "OOGUTIL_LoadLevelRestrictionSetting",
+      "name": "LoadLevelRestrictionSetting",
       "address": "00445300",
       "lines": [
         {
@@ -1306,18 +1306,18 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_LoadLevelRestrictionSetting",
+        "LoadLevelRestrictionSetting",
         "SRegLoadValue",
         "SRegSaveValue",
         "SetPressed",
-        "OOGUTIL_UpdateLevelRestrictionControls",
+        "UpdateLevelRestrictionControls",
         "SStrPrintf",
         "SetTextFromAnsi"
       ],
       "dh": "6cfb4ad1"
     },
     {
-      "name": "UIMENU_WaitInLine",
+      "name": "UIMenuWaitInLine",
       "address": "004453b0",
       "lines": [
         {
@@ -1327,7 +1327,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "UIMENU_WaitInLine",
+        "UIMenuWaitInLine",
         "FormsCreateAnyForm",
         "GetLocaleString",
         "SetTextW",
@@ -1339,7 +1339,7 @@
         "toUnicode",
         "win2Unicode",
         "ControlSetEscapeButton",
-        "LAUNCHER_SetGameListCacheActive"
+        "LauncherSetGameListCacheActive"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1348,7 +1348,7 @@
       "dh": "adea0cac"
     },
     {
-      "name": "OOGUTIL_OnTimerRefreshWaitInLine",
+      "name": "OnTimerRefreshWaitInLine",
       "address": "00445530",
       "lines": [
         {
@@ -1358,9 +1358,9 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnTimerRefreshWaitInLine",
-        "CHATDLG_DestroyAllForms",
-        "UIMENU_WaitInLine"
+        "OnTimerRefreshWaitInLine",
+        "FreeAllForms",
+        "UIMenuWaitInLine"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1374,7 +1374,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_OnPressLevelRestrictionCheckbox",
+      "name": "OnPressLevelRestrictionCheckbox",
       "address": "00445550",
       "lines": [
         {
@@ -1384,13 +1384,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_OnPressLevelRestrictionCheckbox",
+        "OnPressLevelRestrictionCheckbox",
         "IsPressed",
         "SetControlActive",
         "SetControlVisible",
         "GetLocaleString",
         "SetText",
-        "OOGUTIL_RefreshGameList"
+        "RefreshGameList"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1407,7 +1407,7 @@
       ]
     },
     {
-      "name": "EDITBOX_Cb_OOGUTIL_RefreshGameList",
+      "name": "EditboxCallbackOOGUtilRefreshGameList",
       "address": "004456a0",
       "lines": [
         {
@@ -1417,8 +1417,8 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "EDITBOX_Cb_OOGUTIL_RefreshGameList",
-        "OOGUTIL_RefreshGameList"
+        "EditboxCallbackOOGUtilRefreshGameList",
+        "RefreshGameList"
       ],
       "dh": "e71d24b6",
       "paramStorage": [
@@ -1429,7 +1429,7 @@
       ]
     },
     {
-      "name": "OOGUTILITIES_EditBoxInput_RefreshGameList_ForMaxPlayers",
+      "name": "EditBoxInputRefreshGameListForMaxPlayers",
       "address": "004456b0",
       "lines": [
         {
@@ -1439,8 +1439,8 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTILITIES_EditBoxInput_RefreshGameList_ForMaxPlayers",
-        "OOGUTIL_RefreshGameList"
+        "EditBoxInputRefreshGameListForMaxPlayers",
+        "RefreshGameList"
       ],
       "dh": "b6f04b29",
       "paramStorage": [
@@ -1451,7 +1451,7 @@
       ]
     },
     {
-      "name": "OOGUTILITIES_EditBoxInput_RefreshGameList_ForLevelRestriction",
+      "name": "EditBoxInputRefreshGameListForLevelRestriction",
       "address": "004456c0",
       "lines": [
         {
@@ -1461,8 +1461,8 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTILITIES_EditBoxInput_RefreshGameList_ForLevelRestriction",
-        "OOGUTIL_RefreshGameList"
+        "EditBoxInputRefreshGameListForLevelRestriction",
+        "RefreshGameList"
       ],
       "dh": "7ea1b11c",
       "paramStorage": [
@@ -1473,7 +1473,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_PrepareGameCreatePacket",
+      "name": "MCPPrepareGameCreatePacket",
       "address": "004456d0",
       "lines": [
         {
@@ -1483,7 +1483,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "NET_MCP_CLIENT_PrepareGameCreatePacket",
+        "MCPPrepareGameCreatePacket",
         "GetControlVisible",
         "FormsTextInputGetValue",
         "WideToMultiByte",
@@ -1492,17 +1492,17 @@
         "SMemTitleCaseString",
         "SStrCopy",
         "GetLocaleString",
-        "UIMENU_PrintSmallTitleOnCenterScreen",
+        "UIMenuPrintSmallTitleOnCenterScreen",
         "MessagePump",
-        "FORMS_DestroyListEx",
+        "FormsFreeListEx",
         "WideCharToUTF8",
         "SRegSaveValue",
         "GetLocalIp",
-        "OOGMENU_CreateGame",
-        "OOGUTIL_UpdateGameListFilter",
-        "CHATDLG_CancelGameCreate",
+        "OOGMenuCreateGame",
+        "UpdateGameListFilter",
+        "CancelGameCreate",
         "GetIsMPCJoinSuccesfull",
-        "UIMENU_WaitInLine"
+        "UIMenuWaitInLine"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -1520,7 +1520,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_CreateEditProfileDialog",
+      "name": "CreateEditProfileDialog",
       "address": "00445a80",
       "lines": [
         {
@@ -1530,21 +1530,21 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "COMCALLBACK_HandleUserListClick",
-        "OOGUTIL_CreateEditProfileDialog",
+        "HandleUserListClick",
+        "CreateEditProfileDialog",
         "SetPressed",
-        "CHATDLG_ReadUserProfile",
-        "CHATDLG_DestroyAllForms",
+        "ReadUserProfile",
+        "FreeAllForms",
         "FormsCreateAnyForm",
         "SetTextFromAnsiSimple",
         "SetTextFromAnsi",
         "SetMaxLength",
         "ControlSetEscapeButton",
-        "UIMENU_PlayerProfileLabels",
+        "UIMenuPlayerProfileLabels",
         "LinkTabOrder",
         "SetFocusedControl",
         "SelectAll",
-        "OOGUTIL_SetProfileUser"
+        "sSetProfileUser"
       ],
       "usedTypes": [
         "uint32_t"
@@ -1566,7 +1566,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_CreateViewProfileDialog",
+      "name": "CreateViewProfileDialog",
       "address": "00445c70",
       "lines": [
         {
@@ -1576,19 +1576,19 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "COMCALLBACK_HandleUserListClick",
-        "OOGUTIL_CreateViewProfileDialog",
-        "OOGUTIL_GetAccountName",
+        "HandleUserListClick",
+        "CreateViewProfileDialog",
+        "GetAccountName",
         "SetPressed",
-        "CHATDLG_ReadUserProfile",
-        "CHATDLG_DestroyAllForms",
+        "ReadUserProfile",
+        "FreeAllForms",
         "FormsCreateAnyForm",
         "SetTextFromAnsiSimple",
         "strtok",
         "ControlSetEscapeButton",
-        "UIMENU_PlayerProfileLabels",
-        "LAUNCHER_RestoreFocusToControl",
-        "OOGUTIL_SetProfileUser"
+        "UIMenuPlayerProfileLabels",
+        "LauncherRestoreFocusToControl",
+        "sSetProfileUser"
       ],
       "usedTypes": [
         "uint16_t",
@@ -1616,7 +1616,7 @@
       ]
     },
     {
-      "name": "UIMENU_JoinGame",
+      "name": "UIMenuJoinGame",
       "address": "00445df0",
       "lines": [
         {
@@ -1626,10 +1626,10 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "UIMENU_JoinGame",
-        "isServerDown",
+        "UIMenuJoinGame",
+        "IsServerDown",
         "GetLocaleString",
-        "UIMENU_DrawSpecificJoinGameError",
+        "UIMenuDrawSpecificJoinGameError",
         "FormsCreateAnyForm",
         "SetTextW",
         "ControlSetEscapeButton",
@@ -1641,9 +1641,9 @@
         "SetColumnCount",
         "SetColumnWidth",
         "GetTickCount",
-        "OOGMENU_RequestGameList",
+        "OOGMenuRequestGameList",
         "SetFocusedControl",
-        "OOGUTIL_SetJoinGameError"
+        "SetJoinGameError"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1652,7 +1652,7 @@
       "dh": "970c826b"
     },
     {
-      "name": "OOGUTIL_OpenCreateGameDialog",
+      "name": "OpenCreateGameDialog",
       "address": "00445ff0",
       "lines": [
         {
@@ -1662,13 +1662,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "isServerDown",
+        "IsServerDown",
         "HasPeerName",
-        "OOGUTIL_OpenCreateGameDialog",
+        "OpenCreateGameDialog",
         "GetLocaleString",
-        "UIMENU_DrawSpecificJoinGameError",
+        "UIMenuDrawSpecificJoinGameError",
         "GetIsMPCJoinSuccesfull",
-        "UIMENU_WaitInLine",
+        "UIMenuWaitInLine",
         "FormsCreateAnyForm",
         "SetTextW",
         "ControlSetEscapeButton",
@@ -1683,13 +1683,13 @@
         "SetTextFromAnsi",
         "SetPressed",
         "SetImageIndex",
-        "OOGUTIL_LoadLevelRestrictionSetting",
-        "OOGUTIL_LoadMaxPlayersSetting",
+        "LoadLevelRestrictionSetting",
+        "LoadMaxPlayersSetting",
         "SRegLoadValue",
         "SRegSaveValue",
-        "CHATDLG_SetControlParent",
+        "SetControlParent",
         "SetFocusedControl",
-        "OOGUTIL_OnPressLevelRestrictionCheckbox"
+        "OnPressLevelRestrictionCheckbox"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1700,7 +1700,7 @@
       "dh": "afb26c1f"
     },
     {
-      "name": "OOGUTIL_StrChr",
+      "name": "OOGUtilitiesStrChr",
       "address": "00446810",
       "lines": [
         {
@@ -1710,7 +1710,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_StrChr",
+        "OOGUtilitiesStrChr",
         "strchr"
       ],
       "usedTypes": [
@@ -1729,7 +1729,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_GetAccountName",
+      "name": "GetAccountName",
       "address": "00446820",
       "lines": [
         {
@@ -1740,7 +1740,7 @@
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
         "SStrChr",
-        "OOGUTIL_GetAccountName"
+        "GetAccountName"
       ],
       "dh": "a7f44f9b",
       "paramStorage": [
@@ -1751,7 +1751,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_CopyChannelName",
+      "name": "CopyChannelName",
       "address": "00446840",
       "lines": [
         {
@@ -1761,7 +1761,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_CopyChannelName",
+        "CopyChannelName",
         "SStrChr",
         "memcpy",
         "SStrCopy"
@@ -1779,7 +1779,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_ValidateUsername1",
+      "name": "CheckUsername1",
       "address": "00446890",
       "lines": [
         {
@@ -1789,11 +1789,11 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_ValidateUsername1",
+        "CheckUsername1",
         "FormsTextInputGetValue",
         "strlen",
         "WideToMultiByte",
-        "OOGUTIL_SendChatMessage"
+        "OOGUtilSendChatMessage"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1809,7 +1809,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_ValidateUsername2",
+      "name": "CheckUsername2",
       "address": "004468f0",
       "lines": [
         {
@@ -1819,11 +1819,11 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_ValidateUsername2",
+        "CheckUsername2",
         "FormsTextInputGetValue",
         "strlen",
         "WideToMultiByte",
-        "OOGUTIL_SendChatMessage"
+        "OOGUtilSendChatMessage"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1839,7 +1839,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_ValidateUsername3",
+      "name": "CheckUsername3",
       "address": "00446970",
       "lines": [
         {
@@ -1849,13 +1849,13 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_ValidateUsername3",
+        "CheckUsername3",
         "FormsTextInputGetValue",
         "strlen",
         "WideToMultiByte",
         "GetTickCount",
         "sprintf",
-        "OOGUTIL_SendChatMessage"
+        "OOGUtilSendChatMessage"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1871,7 +1871,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_ValidateUsername4",
+      "name": "CheckUsername4",
       "address": "00446a00",
       "lines": [
         {
@@ -1881,11 +1881,11 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_ValidateUsername4",
+        "CheckUsername4",
         "GetTickCount",
         "sprintf",
         "GetLocaleString",
-        "UIMENU_DrawTitleOnCenterSmaller",
+        "UIMenuDrawTitleOnCenterSmaller",
         "SetTextWide"
       ],
       "usedTypes": [
@@ -1901,7 +1901,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_AppendChatText",
+      "name": "AppendChatText",
       "address": "00446a90",
       "lines": [
         {
@@ -1911,7 +1911,7 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_AppendChatText",
+        "AppendChatText",
         "strlen",
         "GetLocaleString",
         "strstr",
@@ -1933,7 +1933,7 @@
       ]
     },
     {
-      "name": "OOGUTIL_ValidateStringFilter",
+      "name": "CheckStringFilter",
       "address": "00446b30",
       "lines": [
         {
@@ -1943,9 +1943,9 @@
       ],
       "namespace": "D2Multi::OOGUtilities",
       "calledFunctions": [
-        "OOGUTIL_ValidateStringFilter",
+        "CheckStringFilter",
         "win2Unicode",
-        "FORMS_DisplayBattleNetNews"
+        "FormsDisplayBattleNetNews"
       ],
       "usedTypes": [
         "WCHAR"

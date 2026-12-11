@@ -1040,7 +1040,7 @@ void __fastcall SetScrollbarLinkedTextBox(::D2WinTextBox * pTextBox, ::D2WinText
     }
 }
 
-// Forwards its second argument verbatim to SetChangeCallback(pScrollbar, fpD2WinScrollbarOnChange*), so it is a code pointer, not an int. Only caller CHARSEL_InitCharSelScreen @0043af40 passes MAINMENU_CharSelScrollbarCallback (0x439df0).
+// Forwards its second argument verbatim to SetChangeCallback(pScrollbar, fpD2WinScrollbarOnChange*), so it is a code pointer, not an int. Only caller InitCharSelScreen @0043af40 passes MainMenuCharSelScrollbarCallback (0x439df0).
 void __fastcall SetScrollbarCallbackB(::D2WinTextBox * pTextBox, fpD2WinScrollbarOnChange fpOnChange) {
     if (!pTextBox) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x5aa);

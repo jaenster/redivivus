@@ -147,7 +147,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14b9,
         /* .pDC6 = */ &gpDC6ChatLeftButtons1,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OOGUTIL_ValidateUsername1,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::CheckUsername1,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -158,7 +158,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14ba,
         /* .pDC6 = */ &gpDC6ChatLeftButtons1,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OOGUTIL_ValidateUsername2,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::CheckUsername2,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -169,7 +169,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bc,
         /* .pDC6 = */ &gpDC6ChatLeftButtons1,
-        /* .fpOnPressCallback = */ &D2Multi::CHATDLG_OpenChatCommandsDialogRestoreFocus,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlgOpenChatCommandsDialogRestoreFocus,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -180,7 +180,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bb,
         /* .pDC6 = */ &gpDC6ChatLeftButtons2,
-        /* .fpOnPressCallback = */ &D2Multi::ComCallback::COMCALLBACK_HandleGameListError1,
+        /* .fpOnPressCallback = */ &D2Multi::ComCallback::HandleGameListError1,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -191,7 +191,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14be,
         /* .pDC6 = */ &gpDC6ChatLeftButtons3,
-        /* .fpOnPressCallback = */ &D2Multi::ComCallback::COMCALLBACK_HandleGameListError2,
+        /* .fpOnPressCallback = */ &D2Multi::ComCallback::HandleGameListError2,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -202,7 +202,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bd,
         /* .pDC6 = */ &gpDC6ChatLeftButtons2,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OOGUTIL_ValidateUsername3,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::CheckUsername3,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -213,7 +213,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c0,
         /* .pDC6 = */ &gpDC6ChatRightTopButtons,
-        /* .fpOnPressCallback = */ &D2Multi::CHATDLG_DestroyFormsAndOpenCreateGameDialog,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlgDestroyFormsAndOpenCreateGameDialog,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x1
@@ -224,7 +224,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c2,
         /* .pDC6 = */ &gpDC6ChatRightTopButtonsAlt,
-        /* .fpOnPressCallback = */ &D2Multi::CHATDLG_DestroyFormsAndOpenChannelDialog,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlgFreeFormsAndOpenChannelDialog,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x1
@@ -235,7 +235,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c1,
         /* .pDC6 = */ &gpDC6ChatRightTopButtons,
-        /* .fpOnPressCallback = */ &D2Multi::CHATDLG_DestroyFormsAndJoinGame,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlgDestroyFormsAndJoinGame,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x1
@@ -246,7 +246,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c3,
         /* .pDC6 = */ &gpDC6ChatRightTopButtonsAlt,
-        /* .fpOnPressCallback = */ &D2Multi::CHATDLG_DestroyFormsAndShowLadder,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlgFreeFormsAndShowLadder,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x1
@@ -257,7 +257,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c4,
         /* .pDC6 = */ &gpDC6ChatRightTopButtonsAlt,
-        /* .fpOnPressCallback = */ &D2Multi::CHATDLG_ShowGatewaySelectTitle,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlgShowGatewaySelectTitle,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -268,7 +268,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6ChatArrows,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressUserListPrevPage,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressUserListPrevPage,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -279,7 +279,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6ChatArrows,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressUserListNextPage,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressUserListNextPage,
         /* .pTypeArg1 = */ (void *)0x00000002,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -290,7 +290,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6ChatArrows,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressUserListPrevLine,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressUserListPrevLine,
         /* .pTypeArg1 = */ (void *)0x00000004,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -301,7 +301,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6ChatArrows,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressUserListNextLine,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressUserListNextLine,
         /* .pTypeArg1 = */ (void *)0x00000006,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -323,7 +323,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OOGUTIL_OpenBrowserWithURL,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OpenBrowserWithURL,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -334,7 +334,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x2b76,
         /* .pDC6 = */ &gpDC6ChatRightTopButtons,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OOGUTIL_JoinDefaultChannel,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::JoinDefaultChannel,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -345,7 +345,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14bc,
         /* .pDC6 = */ &gpDC6ChatRightTopButtons,
-        /* .fpOnPressCallback = */ &D2Multi::ComCallback::CHATDLG_OpenChatCommandsDialogRestoreFocus2,
+        /* .fpOnPressCallback = */ &D2Multi::ComCallback::ChatDlgOpenChatCommandsDialogRestoreFocus2,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -390,7 +390,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::OOGUTIL_SendChatMessageWide,
+        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::SendChatMessageWide,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x16
     },
@@ -455,7 +455,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6GemButton,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_ToggleLadderNews,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::ToggleLadderNews,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x4
@@ -521,7 +521,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &gpDC6CancelButtonBlankAlt,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_InvokeCallbackIfSet,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::InvokeCallbackIfSet,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -532,7 +532,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &gpDC6CancelButtonBlankAlt,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_InvokeCallbackIfSet,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::InvokeCallbackIfSet,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -565,7 +565,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &gpDC6MediumButtonBlank2,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressChatWarningCancel,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressChatWarningCancel,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -576,7 +576,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &gpDC6MediumButtonBlank2,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressChatWarningOk,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressChatWarningOk,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -665,7 +665,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::OOGUTIL_ProcessGameListEntry,
+        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::ProcessGameListEntry,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x0
     },
@@ -676,7 +676,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::OOGUTIL_ProcessGameListEntry,
+        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::ProcessGameListEntry,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x1
     },
@@ -686,7 +686,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6JoinGameScrollbar,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OOGUTIL_HandleGameCreation,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::HandleGameCreation,
         /* .pTypeArg1 = */ (void*)&D2Multi::ChatDlg::gaMultiTextBoxScrollbarGeom1,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x5
@@ -697,7 +697,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x141f,
         /* .pDC6 = */ &gpDC6GameButtonBlank,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OOGUTIL_ProcessGameListEntry,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::ProcessGameListEntry,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -708,7 +708,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6JoinGameClickBox,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressNoAction,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressNoAction,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -719,7 +719,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6JoinGameClickBox,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressNoAction,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressNoAction,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -730,7 +730,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6JoinGameClickBox,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressNoAction,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressNoAction,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -741,7 +741,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6JoinGameClickBox,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressNoAction,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressNoAction,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -808,7 +808,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::OOGUTIL_JoinChannelFromInput,
+        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::JoinChannelFromInput,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x0
     },
@@ -829,7 +829,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6JoinGameScrollbar,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OOGUTIL_HandleChannelListDoubleClick,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::HandleChannelListDoubleClick,
         /* .pTypeArg1 = */ (void*)&D2Multi::ChatDlg::gaMultiTextBoxScrollbarGeom3,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x5
@@ -840,7 +840,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x13ee,
         /* .pDC6 = */ &gpLauncherImageResource2,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::OOGUTIL_JoinChannelFromInput,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::JoinChannelFromInput,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -940,7 +940,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket,
+        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::MCPPrepareGameCreatePacket,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x0
     },
@@ -951,7 +951,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket,
+        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::MCPPrepareGameCreatePacket,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x1
     },
@@ -962,7 +962,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket,
+        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::MCPPrepareGameCreatePacket,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x0
     },
@@ -973,7 +973,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket,
+        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::MCPPrepareGameCreatePacket,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x0
     },
@@ -984,7 +984,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
         /* .fpOnPressCallback = */ nullptr,
-        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket,
+        /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::MCPPrepareGameCreatePacket,
         /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
         /* .nFlagsOrType = */ 0x0
     },
@@ -994,7 +994,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0xd,
         /* .nLabelAsLocaleStringId = */ 0x141e,
         /* .pDC6 = */ &gpDC6GameButtonBlank,
-        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket,
+        /* .fpOnPressCallback = */ (OnPress)&D2Multi::OOGUtilities::MCPPrepareGameCreatePacket,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1005,7 +1005,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6JoinGameClickBox,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressLevelRestrictionCheckbox,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressLevelRestrictionCheckbox,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1027,7 +1027,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6RadioButton,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressDifficultyNormal,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressDifficultyNormal,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1038,7 +1038,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6RadioButton,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressDifficultyNightmare,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressDifficultyNightmare,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1049,7 +1049,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6RadioButton,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressDifficultyHell,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressDifficultyHell,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1093,7 +1093,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6NumberArrows3,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressMaxPlayersUp,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressMaxPlayersUp,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1104,7 +1104,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6NumberArrows4,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressMaxPlayersDown,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressMaxPlayersDown,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1115,7 +1115,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6NumberArrows1,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressLevelRestrictionUp,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressLevelRestrictionUp,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1126,7 +1126,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6NumberArrows2,
-        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressLevelRestrictionDown,
+        /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressLevelRestrictionDown,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1192,7 +1192,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c6,
         /* .pDC6 = */ &gpDC6WideButtonBlank,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderClassicHardcore,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderClassicHardcore,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1203,7 +1203,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x678,
         /* .pDC6 = */ &gpDC6WideButtonBlank,
-        /* .fpOnPressCallback = */ &D2Multi::CHATDLG_OnPressDestroyAllForms,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlgOnPressDestroyAllForms,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1214,7 +1214,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x14c5,
         /* .pDC6 = */ &gpDC6WideButtonBlank,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderClassicSoftcore,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderClassicSoftcore,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1225,7 +1225,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x276b,
         /* .pDC6 = */ &gpDC6WideButtonBlank,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderExpansionHardcore,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderExpansionHardcore,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1236,7 +1236,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x276a,
         /* .pDC6 = */ &gpDC6WideButtonBlank,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderExpansionSoftcore,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderExpansionSoftcore,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1247,7 +1247,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &gpLauncherImageResource2,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressCloseDialog,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressCloseDialog,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1346,7 +1346,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13ef,
         /* .pDC6 = */ &gpLauncherImageResource2,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressCloseLadderBoard,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressCloseLadderBoard,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1357,7 +1357,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6OverallTab,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderOverall,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderOverall,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1368,7 +1368,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6AmazonTab,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderAmazon,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderAmazon,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1379,7 +1379,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6SorceressTab,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderSorceress,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderSorceress,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1390,7 +1390,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6NecromancerTab,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderNecromancer,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderNecromancer,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1401,7 +1401,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6PaladinTab,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderPaladin,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderPaladin,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1412,7 +1412,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6BarbarianTab,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderBarbarian,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderBarbarian,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1423,7 +1423,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6DruidTab,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderDruid,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderDruid,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1434,7 +1434,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6AssassinTab,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderAssassin,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderAssassin,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x2
@@ -1533,7 +1533,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6YesNoButtonBlank,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderPageUp,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderPageUp,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1544,7 +1544,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ &gpDC6YesNoButtonBlank,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressLadderPageDown,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressLadderPageDown,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1555,7 +1555,7 @@ FORMS_PredefinedFormStrc gaPredefinedForms_b[129] = {
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
         /* .pDC6 = */ nullptr,
-        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnTimerRequestLadderData,
+        /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnTimerRequestLadderData,
         /* .pTypeArg1 = */ nullptr,
         /* .pTypeArg2 = */ nullptr,
         /* .nFlagsOrType = */ 0x0
@@ -1697,10 +1697,10 @@ static D2ChatPlayerNameNodeStrc * gpChatPlayerNameListHead = 0; D2_STATIC_GUARD(
 
 namespace D2Multi::ChatDlg {
 
-// App mode multiplayer init: stash module handle and return pointer to fAPPMODE_multiplayer_ReturnAppMode_Caller.
+// App mode multiplayer init: stash module handle and return pointer to AppModeMultiplayerReturnAppModeCaller.
 fnAppModeRun * (__fastcall AppModeMultiplayerInit)(HMODULE hModule) {
     // Static local variables (originally global data)
-    static fnAppModeRun gpfnMultiplayerAppModeRun = &D2Multi::OOGUtilities::fAPPMODE_multiplayer_ReturnAppMode_Caller; D2_STATIC_GUARD(gpfnMultiplayerAppModeRun, "D2Multi::ChatDlg::AppModeMultiplayerInit::gpfnMultiplayerAppModeRun");
+    static fnAppModeRun gpfnMultiplayerAppModeRun = &D2Multi::OOGUtilities::AppModeMultiplayerReturnAppModeCaller; D2_STATIC_GUARD(gpfnMultiplayerAppModeRun, "D2Multi::ChatDlg::AppModeMultiplayerInit::gpfnMultiplayerAppModeRun");
     static HMODULE gbChatRoomListUIActive; D2_STATIC_GUARD_BSS(gbChatRoomListUIActive, "D2Multi::ChatDlg::AppModeMultiplayerInit::gbChatRoomListUIActive");
 
     gbChatRoomListUIActive = hModule;
@@ -1712,7 +1712,7 @@ void __stdcall AppModeMultiplayerShutdown() {
 
 }
 
-void __fastcall LAUNCHER_StringManipUtility(char * szText, char cSeparator, int32_t bFindLast) {
+void __fastcall LauncherStringManipUtility(char * szText, char cSeparator, int32_t bFindLast) {
     if (bFindLast) {
       Storm::Source::SSTR::SStrChrR(szText, cSeparator);
       return;
@@ -1721,13 +1721,13 @@ void __fastcall LAUNCHER_StringManipUtility(char * szText, char cSeparator, int3
     Storm::Source::SSTR::SStrChr(szText, cSeparator);
 }
 
-int __fastcall Unreferenced_0043cc20(int param_1) {
+int __fastcall Unknown1(int param_1) {
     return param_1 & 4;
 }
 
 // Loads all predefined DC6 image resources for the Battle.net launcher UI. Constructs resource paths using sprintf into a reusable buffer, then loads each DC6 file via ImageLoadDC6 and stores the pointers in global variables (PTR_0077bc*). Resources include popup backgrounds, buttons, tabs for each character class, scrollbars, and selection/squelch auras.
 // 1.14d mac: 002ceb18
-void __stdcall IMAGE_LoadPredefinedImagesExEx() {
+void __stdcall ImageLoadPredefinedImagesExEx() {
     char szPathBuffer[260];
     sprintf(szPathBuffer, "%s\\UI\\FrontEnd\\PopUpLargest2", "DATA\\GLOBAL");
     gpDC6PopUpLargest2 = D2Win::Src::D2WinArchive::ImageLoadDC6(szPathBuffer, 0);
@@ -1839,9 +1839,9 @@ void __stdcall IMAGE_LoadPredefinedImagesExEx() {
 }
 
 // 1.14d mac: 002cf49c
-void __stdcall LAUNCHER_FreeLauncherImages() {
+void __stdcall LauncherFreeLauncherImages() {
     // Static local variables (originally global data)
-    static DC6 * gpDC6Unidentified_0077bc24; D2_STATIC_GUARD_BSS(gpDC6Unidentified_0077bc24, "D2Multi::ChatDlg::LAUNCHER_FreeLauncherImages::gpDC6Unidentified_0077bc24");
+    static DC6 * gpDC6Unidentified_0077bc24; D2_STATIC_GUARD_BSS(gpDC6Unidentified_0077bc24, "D2Multi::ChatDlg::LauncherFreeLauncherImages::gpDC6Unidentified_0077bc24");
 
     if (gpDC6PopUpLargest2) {
       D2Win::Src::D2WinArchive::ImageFreeImage(gpDC6PopUpLargest2);
@@ -2064,7 +2064,7 @@ void __stdcall LAUNCHER_FreeLauncherImages() {
 }
 
 // 1.14d mac: 002cfa95
-void __stdcall LAUNCHER_RestoreFocusToControl() {
+void __stdcall LauncherRestoreFocusToControl() {
     if (!gpChatDlgInputEditBox) {
       return;
     }
@@ -2076,7 +2076,7 @@ void __stdcall LAUNCHER_RestoreFocusToControl() {
 
 namespace D2Multi::OOG {
 
-int __stdcall OOGUTIL_PrintCallback_SetFlag(D2ControlMsg * pControlMsg) {
+int __stdcall PrintCallbackSetFlag(D2ControlMsg * pControlMsg) {
     gnMCPConnectionRestoreResult = 1;
     return 1;
 }
@@ -2085,7 +2085,7 @@ int __stdcall OOGUTIL_PrintCallback_SetFlag(D2ControlMsg * pControlMsg) {
 
 namespace D2Multi::ChatDlg {
 
-BOOL __stdcall LAUNCHER_GenerateJoinGameRequestId(D2ControlMsg * pControlMsg) {
+BOOL __stdcall LauncherGenerateJoinGameRequestId(D2ControlMsg * pControlMsg) {
     do {
       CreateJoinGameRequestId++;
     } while (!CreateJoinGameRequestId);
@@ -2094,35 +2094,35 @@ BOOL __stdcall LAUNCHER_GenerateJoinGameRequestId(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress of the chat-lobby user-list page-back button gpCtlLobbyUserListPrevPageButton: COMCALLBACK_ScrollChannelUserList(-10); returns 1.
-// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (FORM_Button), created in CHATDLG_CreateAllForms at 0043fce8.
+// OnPress of the chat-lobby user-list page-back button gpCtlLobbyUserListPrevPageButton: ScrollChannelUserList(-10); returns 1.
+// Provenance: asm 0043d9e0 (RET 4); fpOnPressCallback of form record 0070d060 (FORM_Button), created in CreateAllForms at 0043fce8.
 // 1.14d mac: 002cdcf3
-BOOL __stdcall CHATDLG_OnPressUserListPrevPage(D2ControlMsg * pControlMsg) {
-    ComCallback::COMCALLBACK_ScrollChannelUserList(-10);
+BOOL __stdcall OnPressUserListPrevPage(D2ControlMsg * pControlMsg) {
+    ComCallback::ScrollChannelUserList(-10);
     return 1;
 }
 
-// OnPress of the chat-lobby user-list page-forward button gpCtlLobbyUserListNextPageButton: COMCALLBACK_ScrollChannelUserList(10); returns 1.
-// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (FORM_Button), created in CHATDLG_CreateAllForms at 0043fcf7.
+// OnPress of the chat-lobby user-list page-forward button gpCtlLobbyUserListNextPageButton: ScrollChannelUserList(10); returns 1.
+// Provenance: asm 0043da00 (RET 4); fpOnPressCallback of form record 0070d090 (FORM_Button), created in CreateAllForms at 0043fcf7.
 // 1.14d mac: 002cdd0f
-BOOL __stdcall CHATDLG_OnPressUserListNextPage(D2ControlMsg * pControlMsg) {
-    ComCallback::COMCALLBACK_ScrollChannelUserList(10);
+BOOL __stdcall OnPressUserListNextPage(D2ControlMsg * pControlMsg) {
+    ComCallback::ScrollChannelUserList(10);
     return 1;
 }
 
-// OnPress of the chat-lobby user-list line-back button gpCtlLobbyUserListPrevLineButton: COMCALLBACK_ScrollChannelUserList(-1); returns 1.
-// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (FORM_Button), created in CHATDLG_CreateAllForms at 0043fd06.
+// OnPress of the chat-lobby user-list line-back button gpCtlLobbyUserListPrevLineButton: ScrollChannelUserList(-1); returns 1.
+// Provenance: asm 0043da20 (RET 4); fpOnPressCallback of form record 0070d0c0 (FORM_Button), created in CreateAllForms at 0043fd06.
 // 1.14d mac: 002cdd2b
-BOOL __stdcall CHATDLG_OnPressUserListPrevLine(D2ControlMsg * pControlMsg) {
-    ComCallback::COMCALLBACK_ScrollChannelUserList(-1);
+BOOL __stdcall OnPressUserListPrevLine(D2ControlMsg * pControlMsg) {
+    ComCallback::ScrollChannelUserList(-1);
     return 1;
 }
 
-// OnPress of the chat-lobby user-list line-forward button gpCtlLobbyUserListNextLineButton: COMCALLBACK_ScrollChannelUserList(1); returns 1.
-// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (FORM_Button), created in CHATDLG_CreateAllForms at 0043fd15.
+// OnPress of the chat-lobby user-list line-forward button gpCtlLobbyUserListNextLineButton: ScrollChannelUserList(1); returns 1.
+// Provenance: asm 0043da30 (RET 4); fpOnPressCallback of form record 0070d0f0 (FORM_Button), created in CreateAllForms at 0043fd15.
 // 1.14d mac: 002cdd47
-BOOL __stdcall CHATDLG_OnPressUserListNextLine(D2ControlMsg * pControlMsg) {
-    ComCallback::COMCALLBACK_ScrollChannelUserList(1);
+BOOL __stdcall OnPressUserListNextLine(D2ControlMsg * pControlMsg) {
+    ComCallback::ScrollChannelUserList(1);
     return 1;
 }
 
@@ -2132,7 +2132,7 @@ namespace D2Multi::OOGUtilities {
 
 // Not in the 1.14d Mac binary: it has no registry.
 #if defined(_WIN32)
-static uint32_t __stdcall LAUNCHER_ReadRegistryValue(LPCSTR szSubKey, LPCSTR szValueName, LPBYTE pbData, DWORD dwDataSize, LPDWORD pdwDataSize) {
+static uint32_t __stdcall sLauncherReadRegistryValue(LPCSTR szSubKey, LPCSTR szValueName, LPBYTE pbData, DWORD dwDataSize, LPDWORD pdwDataSize) {
     DWORD dwValueType;
     HKEY hKey;
     /* PHKEY phkResult for RegOpenKeyExA */ /* REGSAM samDesired for RegOpenKeyExA */ /* DWORD ulOptions for RegOpenKeyExA */ /* LPCSTR lpSubKey for RegOpenKeyExA */ /* HKEY hKey for RegOpenKeyExA */ *pdwDataSize = 0;
@@ -2158,9 +2158,9 @@ static uint32_t __stdcall LAUNCHER_ReadRegistryValue(LPCSTR szSubKey, LPCSTR szV
 namespace D2Multi::ChatDlg {
 
 // Sets the active state of the game-list cache control pGameListCache via SetControlActive. Returns TRUE (MOV EAX,1 at 0043dadd); the caller ignores it.
-// Provenance: asm 0043dad0; one caller, UIMENU_WaitInLine.
+// Provenance: asm 0043dad0; one caller, UIMenuWaitInLine.
 // 1.14d mac: 002cfab8
-BOOL __fastcall LAUNCHER_SetGameListCacheActive(BOOL bActive) {
+BOOL __fastcall LauncherSetGameListCacheActive(BOOL bActive) {
     D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, bActive);
     return 1;
 }
@@ -2169,7 +2169,7 @@ BOOL __fastcall LAUNCHER_SetGameListCacheActive(BOOL bActive) {
 
 namespace D2Multi::OOGUtilities {
 
-int __stdcall OOG_DisableControlCallback(D2ControlMsg * pControlMsg) {
+int __stdcall DisableControlCallback(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 1);
     return 1;
 }
@@ -2179,11 +2179,11 @@ int __stdcall OOG_DisableControlCallback(D2ControlMsg * pControlMsg) {
 namespace D2Multi::ChatDlg {
 
 // 1.14d mac: 002cfae3
-BOOL __stdcall CHATDLG_IsLobbyInitialized() {
+BOOL __stdcall IsLobbyInitialized() {
     return gbLobbyInitialized;
 }
 
-void __stdcall LAUNCHER_DestroyLauncherForms() {
+void __stdcall LauncherFreeLauncherForms() {
     D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpCtlChannelDlgBackground);
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlChannelDlgTitle);
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlChannelNameLabel);
@@ -2205,8 +2205,8 @@ void __stdcall LAUNCHER_DestroyLauncherForms() {
 namespace D2Multi::ComCallback {
 
 // 1.14d mac: 002d0e2d
-int __stdcall EDITBOX_Cb_COMCALLBACK_ClearChannelUserList(void * pUnused) {
-    COMCALLBACK_ClearChannelUserList();
+int __stdcall EditboxCallbackCOMCallbackClearChannelUserList(void * pUnused) {
+    ClearChannelUserList();
     return 1;
 }
 
@@ -2220,12 +2220,12 @@ namespace D2Multi::OOGUtilities {
 
 // Edit-box key filter installed via SetMaxLength @004fdad0 (set site 00441087) into D2WinEditBox+0x268 (fpFilterCallback). Clears the TCP/IP game-list selection then returns 1. Signature proven by RET 0xc (3 stack args, callee cleans).
 // 1.14d mac: 002d471f
-int __stdcall EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
+int __stdcall EditboxCallbackD2WinTextBoxSetSelectedLine(::D2WinEditBox * pEditBox, int nTextLen, char * pKeyChar) {
     D2Win::Src::D2WinTextBox::SetSelectedLine(gpCtlChannelList, -1);
     return 1;
 }
 
-int __stdcall OOG_WaitMCPThreadDonePump(int nFrameIndex) {
+int __stdcall WaitMCPThreadDonePump(int nFrameIndex) {
     DWORD DVar1 = 0;
     DVar1 = WaitForSingleObject(D2MCPClient::McpConnect::GetMCPThread(), DVar1);
     if (!DVar1 || gnMCPConnectionRestoreResult) {
@@ -2236,7 +2236,7 @@ int __stdcall OOG_WaitMCPThreadDonePump(int nFrameIndex) {
 }
 
 // 1.14d mac: 002d098a
-int __stdcall OOG_PollMCPCharLogonPump(int nFrameIndex) {
+int __stdcall PollMCPCharLogonPump(int nFrameIndex) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
     BOOL bCharLogonSuccess = D2MCPClient::McpConnect::MCPStateGetCharLogonSuccess();
 #if !defined(_WIN32) && D2_OS_MAC
@@ -2264,7 +2264,7 @@ int __stdcall OOG_PollMCPCharLogonPump(int nFrameIndex) {
 namespace D2Multi::ChatDlg {
 
 // 1.14d mac: 002d0bc6
-int __stdcall isServerDown() {
+int __stdcall IsServerDown() {
     if (OOGUtilities::D2IniData_multiplayer->szCharacterRealm[0] != '\0') {
       int32_t bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
       if (!bHasPeerName) {
@@ -2275,7 +2275,7 @@ int __stdcall isServerDown() {
     return 0;
 }
 
-static void LAUNCHER_AllocCharSelectComponent(D2IniConfigStrc * pCharInfo) {
+static void sLauncherAllocCharSelectComponent(D2IniConfigStrc * pCharInfo) {
     int32_t nComponentMode = 5;
     if (pCharInfo->neD2PlayerStatus & PLAYERSTATUS_Hardcore && !(pCharInfo->neD2PlayerStatus & PLAYERSTATUS_Died)) {
       BOOL bIsExpansion;
@@ -2296,7 +2296,7 @@ static void LAUNCHER_AllocCharSelectComponent(D2IniConfigStrc * pCharInfo) {
     D2Win::Src::D2Comp::SetCurrentFrame(gpChatDlgCharSelCompositeUnit, 0);
 }
 
-void Unreferenced_0043dce0() {
+void FreeCharSelCompositeUnit() {
     if (gpChatDlgCharSelCompositeUnit) {
       D2Win::Src::D2Comp::DestroyCompositeUnit(gpChatDlgCharSelCompositeUnit, 1);
     }
@@ -2304,7 +2304,7 @@ void Unreferenced_0043dce0() {
     gpChatDlgCharSelCompositeUnit = 0;
 }
 
-static void LAUNCHER_GetDifficultyNameStringId(int32_t nDifficulty, uint16_t * wszText) {
+static void sLauncherGetDifficultyNameStringId(int32_t nDifficulty, uint16_t * wszText) {
     uint16_t* pwszLocaleStr;
     switch (nDifficulty) {
       case 0:
@@ -2348,7 +2348,7 @@ struct ChatDlgWideChar {
     ChatDlgWideChar() : wChar(0) {}
 };
 
-void __stdcall UIMENU_CantTestItBeacuseItCrash() {
+void __stdcall UIMenuCantTestItBeacuseItCrash() {
     // codegen-chosen: the seventeen control slots cleared as one dword array, as the original loops over them
     void** apLobbySlots = (void**)&gpLobbyForm0;
     for (int i = 0; i < 17; i++) {
@@ -2387,7 +2387,7 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
 
     strcat(szText, OOGUtilities::D2IniData_multiplayer->szNAME);
     D2Win::Src::D2WinTextBox::SetTextFromAnsi(gpCtlConfirmDialog, szText, OOGUtilities::D2IniData_multiplayer->neD2PlayerStatus >> 2 & 1);
-    LAUNCHER_GetDifficultyNameStringId(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, wszClassName);
+    sLauncherGetDifficultyNameStringId(OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerClassID, wszClassName);
     ChatDlgWideChar aLevelLine[100];
     uint16_t* wszLevelLine = &aLevelLine[0].wChar;
     ChatDlgWideChar aLevel[10];
@@ -2423,7 +2423,7 @@ void __stdcall UIMENU_CantTestItBeacuseItCrash() {
 }
 
 // 1.14d mac: 002d0bf4
-void __stdcall CHATDLG_DestroyLobbyChatForms() {
+void __stdcall FreeLobbyChatForms() {
     D2ControlStrc** pForm = gpCtlLobbyChat;
     do {
       if (*pForm) {
@@ -2443,12 +2443,12 @@ void __stdcall CHATDLG_DestroyLobbyChatForms() {
 }
 
 // Converts a Unix time (seconds since 1970) to a FILETIME (100 ns ticks since 1601). 0043e180 is
-// the out-of-line copy, with no callers; CHATDLG_DisplayTimestampedMessage expands it.
+// the out-of-line copy, with no callers; DisplayTimestampedMessage expands it.
 static inline void CHATDLG_UnixTimeToFileTime(uint32_t nUnixTime, FILETIME * pFileTime) {
     *pFileTime = d2_bits_as<FILETIME>(((uint64_t)nUnixTime + 11644473600ULL) * 10000000);
 }
 
-static void __stdcall CHATDLG_AddMultiLineText(::D2WinTextBox * pTextBox, int32_t bAddBlankLine, char * szText, int32_t nColor) {
+static void __stdcall sAddMultiLineText(::D2WinTextBox * pTextBox, int32_t bAddBlankLine, char * szText, int32_t nColor) {
     char* pcNewlinePos;
     char* pcLine;
     if ((int)strlen(szText) > 0) {
@@ -2476,16 +2476,16 @@ static void __stdcall CHATDLG_AddMultiLineText(::D2WinTextBox * pTextBox, int32_
     }
 }
 
-void __stdcall CHATDLG_InitializeCriticalSection() {
+void __stdcall ChatDlgInitializeCriticalSection() {
     InitializeCriticalSection(&lpCriticalSection_0077ae28);
 }
 
-void __stdcall CHATDLG_DeleteCriticalSection() {
+void __stdcall ChatDlgDeleteCriticalSection() {
     DeleteCriticalSection(&lpCriticalSection_0077ae28);
 }
 
 // @sourcefile .\Src\ChatDlg.cpp
-static D2ChatDlgUnknown_0x10 * __stdcall StoreChatMsg(int32_t nColor, int32_t nLength, char * pString) {
+static D2ChatDlgUnknown_0x10 * __stdcall sStoreChatMsg(int32_t nColor, int32_t nLength, char * pString) {
     D2ChatDlgUnknown_0x10* pNode = D2_NEW_AT(D2ChatDlgUnknown_0x10, ".\\Src\\ChatDlg.cpp", 0xc1d);
     memset(pNode, 0, sizeof(*pNode));
     if (pNode) {
@@ -2508,7 +2508,7 @@ static D2ChatDlgUnknown_0x10 * __stdcall StoreChatMsg(int32_t nColor, int32_t nL
 }
 
 // @sourcefile .\Src\ChatDlg.cpp
-static void CHATDLG_FreeChatMsgNode(void * * pChatNode) {
+static void sFreeChatMsgNode(void * * pChatNode) {
     if (!pChatNode) {
       return;
     }
@@ -2520,8 +2520,8 @@ static void CHATDLG_FreeChatMsgNode(void * * pChatNode) {
 }
 
 // 1.14d mac: 002d4627
-static void StoreData(char * szText, int32_t nColor, int32_t nLength) {
-    D2ChatDlgUnknown_0x10* pChatNode = StoreChatMsg(nColor, nLength, szText);
+static void sStoreData(char * szText, int32_t nColor, int32_t nLength) {
+    D2ChatDlgUnknown_0x10* pChatNode = sStoreChatMsg(nColor, nLength, szText);
     if (!pChatNode) {
       return;
     }
@@ -2537,7 +2537,7 @@ static void StoreData(char * szText, int32_t nColor, int32_t nLength) {
     LeaveCriticalSection(&lpCriticalSection_0077ae28);
 }
 
-D2ChatDlgUnknown_0x10 * Unreferenced_0043e370() {
+D2ChatDlgUnknown_0x10 * PopChatMessage() {
     D2ChatDlgUnknown_0x10* pDVar1 = 0;
     EnterCriticalSection(&lpCriticalSection_0077ae28);
     if (gpChatMessageQueueHead) {
@@ -2550,7 +2550,7 @@ D2ChatDlgUnknown_0x10 * Unreferenced_0043e370() {
 }
 
 // @sourcefile .\Src\ChatDlg.cpp
-void __stdcall CHATDLG_ProcessPendingMessages() {
+void __stdcall ProcessPendingMessages() {
     while (true) {
       D2ChatDlgUnknown_0x10* pMemoryToFree;
       pMemoryToFree = 0;
@@ -2568,7 +2568,7 @@ void __stdcall CHATDLG_ProcessPendingMessages() {
         D2Win::Src::D2WinTextBox::ClearAllLines(gpChatMessagesTextBox);
       }
       if (pMemoryToFree->pszText) {
-        CHATDLG_AddMultiLineText(gpChatMessagesTextBox, 0, pMemoryToFree->pszText, pMemoryToFree->nColor);
+        sAddMultiLineText(gpChatMessagesTextBox, 0, pMemoryToFree->pszText, pMemoryToFree->nColor);
         if (pMemoryToFree->pszText) {
           D2_FREE_AT(pMemoryToFree->pszText, ".\\Src\\ChatDlg.cpp", 0xc38);
         }
@@ -2580,8 +2580,8 @@ void __stdcall CHATDLG_ProcessPendingMessages() {
 }
 
 #if D2_MAC_CARBON
-// 1.14d mac: 002d1dc6 (inline in CHATDLG_DisplayTimestampedMessage; no standalone function)
-static void __stdcall CHATDLG_FormatFileTimeToDate(char * szText, int32_t nBufSize, FILETIME * pFileTime) {
+// 1.14d mac: 002d1dc6 (inline in DisplayTimestampedMessage; no standalone function)
+static void __stdcall sFormatFileTimeToDate(char * szText, int32_t nBufSize, FILETIME * pFileTime) {
     uint16_t wszWideBuf[256];
     SYSTEMTIME systemTime;
     memset(wszWideBuf, 0, sizeof(wszWideBuf));
@@ -2592,7 +2592,7 @@ static void __stdcall CHATDLG_FormatFileTimeToDate(char * szText, int32_t nBufSi
     D2Lang::WideCharToUTF8(szText, (const UnicodeChar*)wszWideBuf, nBufSize);
 }
 #else
-static void __stdcall CHATDLG_FormatFileTimeToDate(char * szText, int32_t nBufSize, FILETIME * pFileTime) {
+static void __stdcall sFormatFileTimeToDate(char * szText, int32_t nBufSize, FILETIME * pFileTime) {
     int nZeroCount;
     uint16_t wszWideBuf[256];
     _SYSTEMTIME systemTime;
@@ -2612,7 +2612,7 @@ static void __stdcall CHATDLG_FormatFileTimeToDate(char * szText, int32_t nBufSi
 }
 #endif
 
-int __fastcall CHATDLG_DisplayTimestampedMessage(uint32_t nUnixTime, char * pszMessage) {
+int __fastcall DisplayTimestampedMessage(uint32_t nUnixTime, char * pszMessage) {
     char szDateStr[64];
     FILETIME localFileTime;
     FILETIME utcFileTime;
@@ -2623,10 +2623,10 @@ int __fastcall CHATDLG_DisplayTimestampedMessage(uint32_t nUnixTime, char * pszM
     if (nUnixTime) {
       CHATDLG_UnixTimeToFileTime(nUnixTime, &utcFileTime);
       FileTimeToLocalFileTime(&utcFileTime, &localFileTime);
-      CHATDLG_FormatFileTimeToDate(szDateStr, 0x40, &localFileTime);
-      StoreData(szDateStr, 0, 0);
-      StoreData(pszMessage, 4, 0);
-      StoreData("", 0, 0);
+      sFormatFileTimeToDate(szDateStr, 0x40, &localFileTime);
+      sStoreData(szDateStr, 0, 0);
+      sStoreData(pszMessage, 4, 0);
+      sStoreData("", 0, 0);
     }
 
     return 1;
@@ -2634,7 +2634,7 @@ int __fastcall CHATDLG_DisplayTimestampedMessage(uint32_t nUnixTime, char * pszM
 
 // @sourcefile .\Src\ChatDlg.cpp
 // 1.14d mac: 002cfbd1
-int __stdcall CHATDLG_EnqueueClearMessage() {
+int __stdcall EnqueueClearMessage() {
     D2ChatDlgUnknown_0x10* pNode = D2_NEW_AT(D2ChatDlgUnknown_0x10, ".\\Src\\ChatDlg.cpp", 0xc1d);
     memset(pNode, 0, sizeof(*pNode));
     if (pNode) {
@@ -2655,7 +2655,7 @@ int __stdcall CHATDLG_EnqueueClearMessage() {
     return 1;
 }
 
-int __fastcall CHATDLG_AppendTextToTextBox(uint16_t * wszText, int32_t nLineStyle) {
+int __fastcall AppendTextToTextBox(uint16_t * wszText, int32_t nLineStyle) {
     if (gpChatMessagesTextBox) {
       D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszText, nLineStyle, false, 1);
     }
@@ -2664,7 +2664,7 @@ int __fastcall CHATDLG_AppendTextToTextBox(uint16_t * wszText, int32_t nLineStyl
 }
 
 // 1.14d mac: 002d2242
-BOOL __fastcall CHATDLG_AppendTextToTextBox_ForComCallback(uint16_t * wszText, int32_t nLineStyle) {
+BOOL __fastcall AppendTextToTextBoxForComCallback(uint16_t * wszText, int32_t nLineStyle) {
     if (gpChatMessagesTextBox) {
       D2Win::Src::D2WinTextBox::SetText(gpChatMessagesTextBox, wszText, nLineStyle, false, 1);
     }
@@ -2673,7 +2673,7 @@ BOOL __fastcall CHATDLG_AppendTextToTextBox_ForComCallback(uint16_t * wszText, i
 }
 
 // 1.14d mac: 002d2288
-int __fastcall FORMS_DisplayBattleNetNews(uint16_t * wszText) {
+int __fastcall FormsDisplayBattleNetNews(uint16_t * wszText) {
     if (BattleNetNews) {
       D2Win::Src::D2WinTextBox::ClearAllLines(BattleNetNews);
       D2Win::Src::D2WinTextBox::SetText(BattleNetNews, wszText, 3, false, 0);
@@ -2682,10 +2682,10 @@ int __fastcall FORMS_DisplayBattleNetNews(uint16_t * wszText) {
     return 1;
 }
 
-// Shows gpCtlChannelOkButton only while gpCtlChannelNameEditBox holds a non-empty name: SetControlVisible(gpCtlChannelOkButton, name non-empty). Run by that edit box's change callback and once at the end of OOGUTIL_OpenChannelDialog.
+// Shows gpCtlChannelOkButton only while gpCtlChannelNameEditBox holds a non-empty name: SetControlVisible(gpCtlChannelOkButton, name non-empty). Run by that edit box's change callback and once at the end of OpenChannelDialog.
 // Provenance: asm 0043e660..0043e6b6; change callback installed at 00441097, tail jump at 004411d7.
 // 1.14d mac: 002d4760
-void __stdcall CHATDLG_UpdateChannelOkButtonState() {
+void __stdcall UpdateChannelOkButtonState() {
     char szText[32];
     char cCur;
     uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpCtlChannelNameEditBox->sControl);
@@ -2706,7 +2706,7 @@ void __stdcall CHATDLG_UpdateChannelOkButtonState() {
 namespace D2Multi::OOG {
 
 // 1.14d mac: 002cfbac
-int __stdcall OOGUTIL_DrawCallback_SetModeAndClearMsgLoop(D2ControlMsg * pControlMsg) {
+int __stdcall DrawCallbackSetModeAndClearMsgLoop(D2ControlMsg * pControlMsg) {
     gnOpenBNetMode = 4;
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
@@ -2717,7 +2717,7 @@ int __stdcall OOGUTIL_DrawCallback_SetModeAndClearMsgLoop(D2ControlMsg * pContro
 namespace D2Multi::ChatDlg {
 
 // 1.14d mac: 002d4558
-static int32_t __stdcall someStrCompare(char * szText1, char * szText2) {
+static int32_t __stdcall sSomeStrCompare(char * szText1, char * szText2) {
     int nUpper1;
     int nUpper2;
     char cCur;
@@ -2750,7 +2750,7 @@ static int32_t __stdcall someStrCompare(char * szText1, char * szText2) {
     return (uint32_t)(nComparison > 0) * 2 - 1;
 }
 
-static BOOL CHATDLG_HandleNotifyCommand(char * szInput, char * szCommand) {
+static BOOL sHandleNotifyCommand(char * szInput, char * szCommand) {
     uint16_t* pwszZeroFill;
     char* pszMsgDst;
     uint16_t wszMessage[256];
@@ -2759,10 +2759,10 @@ static BOOL CHATDLG_HandleNotifyCommand(char * szInput, char * szCommand) {
     char* pcCmdEnd;
     int nStrLen;
     nStrLen = (int)strlen(szCommand);
-    int32_t nCmpResult = someStrCompare(szInput, szCommand);
+    int32_t nCmpResult = sSomeStrCompare(szInput, szCommand);
     if (!nCmpResult && (szInput[(int)nStrLen] == ' ' || szInput[(int)nStrLen] == '\0')) {
       int i;
-      nCmpResult = someStrCompare(szInput, szCommand);
+      nCmpResult = sSomeStrCompare(szInput, szCommand);
       if (nCmpResult) {
         return 1;
       }
@@ -2789,7 +2789,7 @@ static BOOL CHATDLG_HandleNotifyCommand(char * szInput, char * szCommand) {
     return 0;
 }
 
-static BOOL __stdcall CHATDLG_FindSubstringMatch(char * szText, int32_t nTargetHash, int32_t nWordLen) {
+static BOOL __stdcall sFindSubstringMatch(char * szText, int32_t nTargetHash, int32_t nWordLen) {
     if (!nWordLen) {
       return 0;
     }
@@ -2815,7 +2815,7 @@ static BOOL __stdcall CHATDLG_FindSubstringMatch(char * szText, int32_t nTargetH
     return 0;
 }
 
-BOOL __stdcall CHATDLG_DetectCDKeyInString(char * szText) {
+BOOL __stdcall DetectCDKeyInString(char * szText) {
     char szKeyBuf[1024];
     uint32_t dwKeyOut2;
     uint32_t dwKeyType;
@@ -2837,7 +2837,7 @@ BOOL __stdcall CHATDLG_DetectCDKeyInString(char * szText) {
 
       if (nCharsCollected == 0x10) {
         szKeyBuf[0x10] = '\0';
-        if (ComCallback::COMCALLBACK_DetectCDKeyInMessage(szKeyBuf, &dwKeyType, &dwKeyOut2) && (dwKeyType == 6 || dwKeyType == 7 || dwKeyType == 10 || dwKeyType == 0xc)) {
+        if (ComCallback::DetectCDKeyInMessage(szKeyBuf, &dwKeyType, &dwKeyOut2) && (dwKeyType == 6 || dwKeyType == 7 || dwKeyType == 10 || dwKeyType == 0xc)) {
           return 1;
         }
 
@@ -2849,7 +2849,7 @@ BOOL __stdcall CHATDLG_DetectCDKeyInString(char * szText) {
 }
 
 // 1.14d mac: 002d2da5
-static D2ControlStrc * FORMS_CreateAnyFormFromListEx(int32_t nFormIndex) {
+static D2ControlStrc * sFormsCreateAnyFormFromListEx(int32_t nFormIndex) {
     if (FORMS_nListExCount >= 0x20) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x1475);
       exit(-1);
@@ -2862,7 +2862,7 @@ static D2ControlStrc * FORMS_CreateAnyFormFromListEx(int32_t nFormIndex) {
 }
 
 // 1.14d mac: 002ceab7
-void __stdcall FORMS_DestroyListEx() {
+void __stdcall FormsFreeListEx() {
     int nIndex = 0;
     if (FORMS_nListExCount > 0) {
       D2ControlStrc** pForm;
@@ -2880,29 +2880,29 @@ void __stdcall FORMS_DestroyListEx() {
 }
 
 // 1.14d mac: 002d25bd
-void __fastcall UIMENU_DrawTitleAndSubtitleOnCenterScreen(uint16_t * wszTitle, uint16_t * wszSubTitle) {
-    FORMS_DestroyListEx();
-    D2ControlStrc* pForm = FORMS_CreateAnyFormFromListEx(0x25);
+void __fastcall UIMenuDrawTitleAndSubtitleOnCenterScreen(uint16_t * wszTitle, uint16_t * wszSubTitle) {
+    FormsFreeListEx();
+    D2ControlStrc* pForm = sFormsCreateAnyFormFromListEx(0x25);
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pForm, 0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
-    pForm = FORMS_CreateAnyFormFromListEx(0x27);
+    pForm = sFormsCreateAnyFormFromListEx(0x27);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
-    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x28);
+    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x28);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
     D2Win::Src::D2WinTextBox::SetText(pTextBox, wszTitle, 0, false, 0);
-    pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x29);
+    pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x29);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
     D2Win::Src::D2WinTextBox::SetText(pTextBox, wszSubTitle, 0, false, 0);
 }
 
 // 1.14d mac: 002d2e0d
-int __stdcall CHATDLG_DestroyListCallback(D2ControlMsg * pControlMsg) {
-    FORMS_DestroyListEx();
+int __stdcall FreeListCallback(D2ControlMsg * pControlMsg) {
+    FormsFreeListEx();
     return 1;
 }
 
 // 1.14d mac: 002ce161
-BOOL __stdcall CHATDLG_InvokeCallbackIfSet(D2ControlMsg * pControlMsg) {
+BOOL __stdcall InvokeCallbackIfSet(D2ControlMsg * pControlMsg) {
     if (gpfnChatDlgCallback) {
       (*gpfnChatDlgCallback)(pControlMsg);
     }
@@ -2910,24 +2910,24 @@ BOOL __stdcall CHATDLG_InvokeCallbackIfSet(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// Opens the ladder type menu: background form 0x5d (gpDC6LadderChoiceEXP), title text box 0x5e (string 0x14c5), buttons 0x5f HARDCORE LADDER, 0x61 STANDARD LADDER, 0x62/0x63 expansion hardcore/standard ladder and 0x64 CANCEL (CHATDLG_OnPressCloseDialog); 0x60 is never created.
-// Provenance: asm 0043eb30..0043eb93; called by CHATDLG_DestroyFormsAndShowLadder (lobby LADDER button) and CHATDLG_OnPressCloseDialogRedrawLadder.
+// Opens the ladder type menu: background form 0x5d (gpDC6LadderChoiceEXP), title text box 0x5e (string 0x14c5), buttons 0x5f HARDCORE LADDER, 0x61 STANDARD LADDER, 0x62/0x63 expansion hardcore/standard ladder and 0x64 CANCEL (OnPressCloseDialog); 0x60 is never created.
+// Provenance: asm 0043eb30..0043eb93; called by ChatDlgFreeFormsAndShowLadder (lobby LADDER button) and CHATDLG_OnPressCloseDialogRedrawLadder.
 // 1.14d mac: 002d425a
-void __stdcall CHATDLG_OpenLadderTypeMenu() {
-    FORMS_CreateAnyFormFromListEx(0x5d);
-    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x5e);
+void __stdcall OpenLadderTypeMenu() {
+    sFormsCreateAnyFormFromListEx(0x5d);
+    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x5e);
     uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c5);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszLabel);
-    FORMS_CreateAnyFormFromListEx(0x5f);
-    FORMS_CreateAnyFormFromListEx(0x61);
-    FORMS_CreateAnyFormFromListEx(0x62);
-    FORMS_CreateAnyFormFromListEx(99);
-    D2ControlStrc* pControl = FORMS_CreateAnyFormFromListEx(100);
+    sFormsCreateAnyFormFromListEx(0x5f);
+    sFormsCreateAnyFormFromListEx(0x61);
+    sFormsCreateAnyFormFromListEx(0x62);
+    sFormsCreateAnyFormFromListEx(99);
+    D2ControlStrc* pControl = sFormsCreateAnyFormFromListEx(100);
     D2Win::Src::D2WinMain::ControlSetEscapeButton(pControl);
 }
 
 // 1.14d mac: 002d2e22
-int __stdcall CHATDLG_UpdateButtonVisibility() {
+int __stdcall UpdateButtonVisibility() {
     uint32_t bConfirmJoinVisible;
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
@@ -2951,13 +2951,13 @@ int __stdcall CHATDLG_UpdateButtonVisibility() {
 
 // Stores the ladder filter byte (0070cd62) = nFilterMode and the selected rank (0070cd7c) = nRank.
 // Provenance: asm 0043ec50..0043ec5c; unreferenced in 1.14d.
-void __fastcall CHATDLG_SetLadderFilterAndRank(uint8_t nFilterMode, int nRank) {
+void __fastcall SetLadderFilterAndRank(uint8_t nFilterMode, int nRank) {
     g_nLadderFilterMode = nFilterMode;
     gnLadderBoardSelectedRank = nRank;
 }
 
 // 1.14d mac: 002d3030
-void __fastcall CHATDLG_RequestLadderRank(char * szText, int32_t bHardcore, int32_t nLadderRequestMode) {
+void __fastcall RequestLadderRank(char * szText, int32_t bHardcore, int32_t nLadderRequestMode) {
     if (!g_pLadderBoardTextBox) {
       return;
     }
@@ -2980,7 +2980,7 @@ void __fastcall CHATDLG_RequestLadderRank(char * szText, int32_t bHardcore, int3
 // Scrolls the ladder board up one page: selected rank (0070cd7c) -= gnLadderScrollPageSize, clamped at 0; restores the filter byte 0070cd62 from 0070cd63; returns 1.
 // Provenance: asm 0043ece0 (RET 4); only pointer is the OnPress field of form 0070e610.
 // 1.14d mac: 002ce85b
-BOOL __stdcall CHATDLG_OnPressLadderPageUp(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressLadderPageUp(D2ControlMsg * pControlMsg) {
     int nRank = gnLadderBoardSelectedRank - gnLadderScrollPageSize <= 0 ? 0 : gnLadderBoardSelectedRank - gnLadderScrollPageSize;
     g_nLadderFilterMode = gnLadderCurrentFilterMode;
     gnLadderBoardSelectedRank = nRank;
@@ -2990,7 +2990,7 @@ BOOL __stdcall CHATDLG_OnPressLadderPageUp(D2ControlMsg * pControlMsg) {
 // Scrolls the ladder board down one page: selected rank (0070cd7c) += gnLadderScrollPageSize, clamped to [0077ad70] - page size; restores the filter byte 0070cd62 from 0070cd63; returns 1.
 // Provenance: asm 0043ed10 (RET 4); only pointer is the OnPress field of form 0070e640.
 // 1.14d mac: 002ce898
-BOOL __stdcall CHATDLG_OnPressLadderPageDown(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressLadderPageDown(D2ControlMsg * pControlMsg) {
     int nRank = gnLadderEntryTotal - gnLadderScrollPageSize;
     if (gnLadderScrollPageSize + gnLadderBoardSelectedRank < gnLadderEntryTotal - gnLadderScrollPageSize) {
       nRank = gnLadderScrollPageSize + gnLadderBoardSelectedRank;
@@ -3006,7 +3006,7 @@ BOOL __stdcall CHATDLG_OnPressLadderPageDown(D2ControlMsg * pControlMsg) {
 namespace D2Multi::OOG::ChatDlg {
 
 // 1.14d mac: 002d3b58
-void __stdcall CHATDLG_GameListCallback_Noop() {
+void __stdcall GameListCallbackNoop() {
 
 }
 
@@ -3014,7 +3014,7 @@ void __stdcall CHATDLG_GameListCallback_Noop() {
 
 namespace D2Multi::ChatDlg {
 
-void __stdcall UIMENU_LadderBoard_PrintClassButtonLabels() {
+void __stdcall UIMenuLadderBoardPrintClassButtonLabels() {
     uint16_t awszCharNames[112];
     memset(awszCharNames + 80, 0, 16 * sizeof(awszCharNames[0]));
     memset(awszCharNames + 16, 0, 16 * sizeof(awszCharNames[0]));
@@ -3030,47 +3030,47 @@ void __stdcall UIMENU_LadderBoard_PrintClassButtonLabels() {
     D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames + 0x40, "BAR", 0x10);
     D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames + 0x20, "DRU", 0x10);
     D2Lang::Unicode::UNISYS::win2Unicode(awszCharNames, "ASN", 0x10);
-    gpCtlLadderBtnOverall = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x6e);
+    gpCtlLadderBtnOverall = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x6e);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnOverall, 1);
-    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x76);
+    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x76);
     uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14ce);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, pwszLabel);
-    gpCtlLadderBtnAmazon = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x6f);
+    gpCtlLadderBtnAmazon = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x6f);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAmazon, 0);
-    pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x77);
+    pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x77);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x50);
-    gpCtlLadderBtnSorceress = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x70);
+    gpCtlLadderBtnSorceress = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x70);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnSorceress, 0);
-    pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x78);
+    pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x78);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x10);
-    gpCtlLadderBtnNecromancer = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x71);
+    gpCtlLadderBtnNecromancer = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x71);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnNecromancer, 0);
-    pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x79);
+    pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x79);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x30);
-    gpCtlLadderBtnPaladin = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x72);
+    gpCtlLadderBtnPaladin = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x72);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnPaladin, 0);
-    pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x7a);
+    pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x7a);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x60);
-    gpCtlLadderBtnBarbarian = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x73);
+    gpCtlLadderBtnBarbarian = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x73);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnBarbarian, 0);
-    pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x7b);
+    pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x7b);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x40);
     if (!gbLadderExpansionEnabled) {
       return;
     }
 
-    gpCtlLadderBtnDruid = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x74);
+    gpCtlLadderBtnDruid = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x74);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnDruid, 0);
-    pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x7c);
+    pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x7c);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames + 0x20);
-    gpCtlLadderBtnAssassin = (::D2WinButton*)FORMS_CreateAnyFormFromListEx(0x75);
+    gpCtlLadderBtnAssassin = (::D2WinButton*)sFormsCreateAnyFormFromListEx(0x75);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAssassin, 0);
-    pTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x7d);
+    pTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x7d);
     D2Win::Src::D2WinImage::SetTextW(pTextBox, awszCharNames);
 }
 
 // 1.14d mac: 002d4091
-void __stdcall CHATDLG_DisableAllLadderButtons() {
+void __stdcall DisableAllLadderButtons() {
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnOverall, 0);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAmazon, 0);
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnSorceress, 0);
@@ -3086,7 +3086,7 @@ void __stdcall CHATDLG_DisableAllLadderButtons() {
 }
 
 // 1.14d mac: 002d415e
-void __stdcall CHATDLG_ClearLadderBoard() {
+void __stdcall ClearLadderBoard() {
     uint16_t awszDash[2];
     char szDash[2];
     D2Win::Src::D2WinTextBox::ClearAllLines(g_pLadderBoardTextBox);
@@ -3102,7 +3102,7 @@ void __stdcall CHATDLG_ClearLadderBoard() {
 // Returns the ladder filter id for class tab nLadderTab (0 Overall .. 7 Assassin) in the same group as nCurrentFilterMode: groups start at 0, 9, 0x13 and 0x1b and hold 8 ids each; any other nCurrentFilterMode halts at line 0x1a23. The eight CHATDLG_OnPressLadder* tab handlers pass their tab and g_nLadderFilterMode and store the result back into it.
 // Provenance: asm 0043f150..0043f1c3 (tab on the stack, filter in EAX).
 // 1.14d mac: 002d41f4
-static int32_t __stdcall CHATDLG_GetLadderFilterForTab(int32_t nLadderTab, uint32_t nCurrentFilterMode) {
+static int32_t __stdcall sGetLadderFilterForTab(int32_t nLadderTab, uint32_t nCurrentFilterMode) {
     int32_t nBase;
     if (nCurrentFilterMode >= 0x9 && nCurrentFilterMode <= 0x10) {
       nBase = 9;
@@ -3120,18 +3120,18 @@ static int32_t __stdcall CHATDLG_GetLadderFilterForTab(int32_t nLadderTab, uint3
     return nBase + nLadderTab;
 }
 
-// OnPress handler of the ladder board's overall (all classes) tab: disables the ladder buttons, highlights gpCtlLadderBtnOverall, and unless the filter byte 0070cd62 already shows tab 0 (value 0 or 9), sets gnLadderListRowCount to 1000 (0x3e8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(0, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f1d0 (RET 4), OnPress field of form record #110 (0070e310); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x6e string 0x14ce.
+// OnPress handler of the ladder board's overall (all classes) tab: disables the ladder buttons, highlights gpCtlLadderBtnOverall, and unless the filter byte 0070cd62 already shows tab 0 (value 0 or 9), sets gnLadderListRowCount to 1000 (0x3e8), clears the board, recomputes the filter via sGetLadderFilterForTab(0, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f1d0 (RET 4), OnPress field of form record #110 (0070e310); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x6e string 0x14ce.
 // 1.14d mac: 002ce4d6
-BOOL __stdcall CHATDLG_OnPressLadderOverall(D2ControlMsg * pControlMsg) {
-    CHATDLG_DisableAllLadderButtons();
+BOOL __stdcall OnPressLadderOverall(D2ControlMsg * pControlMsg) {
+    DisableAllLadderButtons();
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnOverall, 1);
     if (g_nLadderFilterMode != 9 && g_nLadderFilterMode) {
       int32_t nFilterMode;
       gnLadderListRowCount = 1000;
-      CHATDLG_ClearLadderBoard();
+      ClearLadderBoard();
       gbLadderFilterPending = 1;
-      nFilterMode = CHATDLG_GetLadderFilterForTab(0, (uint32_t)g_nLadderFilterMode);
+      nFilterMode = sGetLadderFilterForTab(0, (uint32_t)g_nLadderFilterMode);
       g_nLadderFilterMode = (uint8_t)nFilterMode;
       gnLadderBoardSelectedRank = 0;
     }
@@ -3139,18 +3139,18 @@ BOOL __stdcall CHATDLG_OnPressLadderOverall(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the ladder board's Amazon tab (class id 0 + 1): disables the ladder buttons, highlights gpCtlLadderBtnAmazon, and unless the filter byte 0070cd62 already shows tab 1 (value 1 or 10), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(1, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f230 (RET 4), OnPress field of form record #111 (0070e340); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x6f "AMA".
+// OnPress handler of the ladder board's Amazon tab (class id 0 + 1): disables the ladder buttons, highlights gpCtlLadderBtnAmazon, and unless the filter byte 0070cd62 already shows tab 1 (value 1 or 10), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(1, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f230 (RET 4), OnPress field of form record #111 (0070e340); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x6f "AMA".
 // 1.14d mac: 002ce544
-BOOL __stdcall CHATDLG_OnPressLadderAmazon(D2ControlMsg * pControlMsg) {
-    CHATDLG_DisableAllLadderButtons();
+BOOL __stdcall OnPressLadderAmazon(D2ControlMsg * pControlMsg) {
+    DisableAllLadderButtons();
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAmazon, 1);
     if (g_nLadderFilterMode != 10 && g_nLadderFilterMode != 1) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
-      CHATDLG_ClearLadderBoard();
+      ClearLadderBoard();
       gbLadderFilterPending = 1;
-      nFilterMode = CHATDLG_GetLadderFilterForTab(1, (uint32_t)g_nLadderFilterMode);
+      nFilterMode = sGetLadderFilterForTab(1, (uint32_t)g_nLadderFilterMode);
       g_nLadderFilterMode = (uint8_t)nFilterMode;
       gnLadderBoardSelectedRank = 0;
     }
@@ -3158,18 +3158,18 @@ BOOL __stdcall CHATDLG_OnPressLadderAmazon(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the ladder board's Sorceress tab (class id 1 + 1): disables the ladder buttons, highlights gpCtlLadderBtnSorceress, and unless the filter byte 0070cd62 already shows tab 2 (value 2 or 11), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(2, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f290 (RET 4), OnPress field of form record #112 (0070e370); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x70 "SOR".
+// OnPress handler of the ladder board's Sorceress tab (class id 1 + 1): disables the ladder buttons, highlights gpCtlLadderBtnSorceress, and unless the filter byte 0070cd62 already shows tab 2 (value 2 or 11), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(2, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f290 (RET 4), OnPress field of form record #112 (0070e370); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x70 "SOR".
 // 1.14d mac: 002ce5b5
-BOOL __stdcall CHATDLG_OnPressLadderSorceress(D2ControlMsg * pControlMsg) {
-    CHATDLG_DisableAllLadderButtons();
+BOOL __stdcall OnPressLadderSorceress(D2ControlMsg * pControlMsg) {
+    DisableAllLadderButtons();
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnSorceress, 1);
     if (g_nLadderFilterMode != 0xb && g_nLadderFilterMode != 2) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
-      CHATDLG_ClearLadderBoard();
+      ClearLadderBoard();
       gbLadderFilterPending = 1;
-      nFilterMode = CHATDLG_GetLadderFilterForTab(2, (uint32_t)g_nLadderFilterMode);
+      nFilterMode = sGetLadderFilterForTab(2, (uint32_t)g_nLadderFilterMode);
       g_nLadderFilterMode = (uint8_t)nFilterMode;
       gnLadderBoardSelectedRank = 0;
     }
@@ -3177,18 +3177,18 @@ BOOL __stdcall CHATDLG_OnPressLadderSorceress(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the ladder board's Necromancer tab (class id 2 + 1): disables the ladder buttons, highlights gpCtlLadderBtnNecromancer, and unless the filter byte 0070cd62 already shows tab 3 (value 3 or 12), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(3, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f2f0 (RET 4), OnPress field of form record #113 (0070e3a0); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x71 "NEC".
+// OnPress handler of the ladder board's Necromancer tab (class id 2 + 1): disables the ladder buttons, highlights gpCtlLadderBtnNecromancer, and unless the filter byte 0070cd62 already shows tab 3 (value 3 or 12), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(3, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f2f0 (RET 4), OnPress field of form record #113 (0070e3a0); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x71 "NEC".
 // 1.14d mac: 002ce626
-BOOL __stdcall CHATDLG_OnPressLadderNecromancer(D2ControlMsg * pControlMsg) {
-    CHATDLG_DisableAllLadderButtons();
+BOOL __stdcall OnPressLadderNecromancer(D2ControlMsg * pControlMsg) {
+    DisableAllLadderButtons();
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnNecromancer, 1);
     if (g_nLadderFilterMode != 0xc && g_nLadderFilterMode != 3) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
-      CHATDLG_ClearLadderBoard();
+      ClearLadderBoard();
       gbLadderFilterPending = 1;
-      nFilterMode = CHATDLG_GetLadderFilterForTab(3, (uint32_t)g_nLadderFilterMode);
+      nFilterMode = sGetLadderFilterForTab(3, (uint32_t)g_nLadderFilterMode);
       g_nLadderFilterMode = (uint8_t)nFilterMode;
       gnLadderBoardSelectedRank = 0;
     }
@@ -3196,18 +3196,18 @@ BOOL __stdcall CHATDLG_OnPressLadderNecromancer(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the ladder board's Paladin tab (class id 3 + 1): disables the ladder buttons, highlights gpCtlLadderBtnPaladin, and unless the filter byte 0070cd62 already shows tab 4 (value 4 or 13), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(4, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f350 (RET 4), OnPress field of form record #114 (0070e3d0); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x72 "PAL".
+// OnPress handler of the ladder board's Paladin tab (class id 3 + 1): disables the ladder buttons, highlights gpCtlLadderBtnPaladin, and unless the filter byte 0070cd62 already shows tab 4 (value 4 or 13), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(4, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f350 (RET 4), OnPress field of form record #114 (0070e3d0); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x72 "PAL".
 // 1.14d mac: 002ce697
-BOOL __stdcall CHATDLG_OnPressLadderPaladin(D2ControlMsg * pControlMsg) {
-    CHATDLG_DisableAllLadderButtons();
+BOOL __stdcall OnPressLadderPaladin(D2ControlMsg * pControlMsg) {
+    DisableAllLadderButtons();
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnPaladin, 1);
     if (g_nLadderFilterMode != 0xd && g_nLadderFilterMode != 4) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
-      CHATDLG_ClearLadderBoard();
+      ClearLadderBoard();
       gbLadderFilterPending = 1;
-      nFilterMode = CHATDLG_GetLadderFilterForTab(4, (uint32_t)g_nLadderFilterMode);
+      nFilterMode = sGetLadderFilterForTab(4, (uint32_t)g_nLadderFilterMode);
       g_nLadderFilterMode = (uint8_t)nFilterMode;
       gnLadderBoardSelectedRank = 0;
     }
@@ -3215,18 +3215,18 @@ BOOL __stdcall CHATDLG_OnPressLadderPaladin(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the ladder board's Barbarian tab (class id 4 + 1): disables the ladder buttons, highlights gpCtlLadderBtnBarbarian, and unless the filter byte 0070cd62 already shows tab 5 (value 5 or 14), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(5, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
-// Provenance: asm 0043f3b0 (RET 4), OnPress field of form record #115 (0070e400); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x73 "BAR".
+// OnPress handler of the ladder board's Barbarian tab (class id 4 + 1): disables the ladder buttons, highlights gpCtlLadderBtnBarbarian, and unless the filter byte 0070cd62 already shows tab 5 (value 5 or 14), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(5, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1.
+// Provenance: asm 0043f3b0 (RET 4), OnPress field of form record #115 (0070e400); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x73 "BAR".
 // 1.14d mac: 002ce708
-BOOL __stdcall CHATDLG_OnPressLadderBarbarian(D2ControlMsg * pControlMsg) {
-    CHATDLG_DisableAllLadderButtons();
+BOOL __stdcall OnPressLadderBarbarian(D2ControlMsg * pControlMsg) {
+    DisableAllLadderButtons();
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnBarbarian, 1);
     if (g_nLadderFilterMode != 0xe && g_nLadderFilterMode != 5) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
-      CHATDLG_ClearLadderBoard();
+      ClearLadderBoard();
       gbLadderFilterPending = 1;
-      nFilterMode = CHATDLG_GetLadderFilterForTab(5, (uint32_t)g_nLadderFilterMode);
+      nFilterMode = sGetLadderFilterForTab(5, (uint32_t)g_nLadderFilterMode);
       g_nLadderFilterMode = (uint8_t)nFilterMode;
       gnLadderBoardSelectedRank = 0;
     }
@@ -3234,18 +3234,18 @@ BOOL __stdcall CHATDLG_OnPressLadderBarbarian(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the ladder board's Druid tab (class id 5 + 1): disables the ladder buttons, highlights gpCtlLadderBtnDruid, and unless the filter byte 0070cd62 already shows tab 6 (value 6 or 15), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(6, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1. The button exists only when gbLadderExpansionEnabled (0070cd70) is set.
-// Provenance: asm 0043f410 (RET 4), OnPress field of form record #116 (0070e430); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x74 "DRU".
+// OnPress handler of the ladder board's Druid tab (class id 5 + 1): disables the ladder buttons, highlights gpCtlLadderBtnDruid, and unless the filter byte 0070cd62 already shows tab 6 (value 6 or 15), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(6, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1. The button exists only when gbLadderExpansionEnabled (0070cd70) is set.
+// Provenance: asm 0043f410 (RET 4), OnPress field of form record #116 (0070e430); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x74 "DRU".
 // 1.14d mac: 002ce779
-BOOL __stdcall CHATDLG_OnPressLadderDruid(D2ControlMsg * pControlMsg) {
-    CHATDLG_DisableAllLadderButtons();
+BOOL __stdcall OnPressLadderDruid(D2ControlMsg * pControlMsg) {
+    DisableAllLadderButtons();
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnDruid, 1);
     if (g_nLadderFilterMode != 0xf && g_nLadderFilterMode != 6) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
-      CHATDLG_ClearLadderBoard();
+      ClearLadderBoard();
       gbLadderFilterPending = 1;
-      nFilterMode = CHATDLG_GetLadderFilterForTab(6, (uint32_t)g_nLadderFilterMode);
+      nFilterMode = sGetLadderFilterForTab(6, (uint32_t)g_nLadderFilterMode);
       g_nLadderFilterMode = (uint8_t)nFilterMode;
       gnLadderBoardSelectedRank = 0;
     }
@@ -3253,18 +3253,18 @@ BOOL __stdcall CHATDLG_OnPressLadderDruid(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the ladder board's Assassin tab (class id 6 + 1): disables the ladder buttons, highlights gpCtlLadderBtnAssassin, and unless the filter byte 0070cd62 already shows tab 7 (value 7 or 16), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via CHATDLG_GetLadderFilterForTab(7, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1. The button exists only when gbLadderExpansionEnabled (0070cd70) is set.
-// Provenance: asm 0043f470 (RET 4), OnPress field of form record #117 (0070e460); UIMENU_LadderBoard_PrintClassButtonLabels (0043ed60) labels button form 0x75 "ASN".
+// OnPress handler of the ladder board's Assassin tab (class id 6 + 1): disables the ladder buttons, highlights gpCtlLadderBtnAssassin, and unless the filter byte 0070cd62 already shows tab 7 (value 7 or 16), sets gnLadderListRowCount to 200 (0xc8), clears the board, recomputes the filter via sGetLadderFilterForTab(7, g_nLadderFilterMode), resets the selected rank (0070cd7c) and flags a reload; returns 1. The button exists only when gbLadderExpansionEnabled (0070cd70) is set.
+// Provenance: asm 0043f470 (RET 4), OnPress field of form record #117 (0070e460); UIMenuLadderBoardPrintClassButtonLabels (0043ed60) labels button form 0x75 "ASN".
 // 1.14d mac: 002ce7ea
-BOOL __stdcall CHATDLG_OnPressLadderAssassin(D2ControlMsg * pControlMsg) {
-    CHATDLG_DisableAllLadderButtons();
+BOOL __stdcall OnPressLadderAssassin(D2ControlMsg * pControlMsg) {
+    DisableAllLadderButtons();
     D2Win::Src::D2WinButton::SetPressed(gpCtlLadderBtnAssassin, 1);
     if (g_nLadderFilterMode != 0x10 && g_nLadderFilterMode != 7) {
       int32_t nFilterMode;
       gnLadderListRowCount = 200;
-      CHATDLG_ClearLadderBoard();
+      ClearLadderBoard();
       gbLadderFilterPending = 1;
-      nFilterMode = CHATDLG_GetLadderFilterForTab(7, (uint32_t)g_nLadderFilterMode);
+      nFilterMode = sGetLadderFilterForTab(7, (uint32_t)g_nLadderFilterMode);
       g_nLadderFilterMode = (uint8_t)nFilterMode;
       gnLadderBoardSelectedRank = 0;
     }
@@ -3272,7 +3272,7 @@ BOOL __stdcall CHATDLG_OnPressLadderAssassin(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-void __stdcall CHATDLG_ClearChatHistory() {
+void __stdcall ClearChatHistory() {
     char (*pbyHistorySlot)[256] = gaChatDlgHistoryBuffer;
     do {
       (*pbyHistorySlot)[0] = '\0';
@@ -3283,7 +3283,7 @@ void __stdcall CHATDLG_ClearChatHistory() {
     gnChatHistoryEntryCount = 0;
 }
 
-static void CHATDLG_AppendChatToHistory(char * szText) {
+static void sAppendChatToHistory(char * szText) {
     char cCurrent;
     memmove(gaChatDlgHistoryBuffer + 1, gaChatDlgHistoryBuffer, sizeof(gaChatDlgHistoryBuffer) - sizeof(gaChatDlgHistoryBuffer[0]));
     strcpy((char*)gaChatDlgHistoryBuffer, szText);
@@ -3295,7 +3295,7 @@ static void CHATDLG_AppendChatToHistory(char * szText) {
     gnChatHistoryEntryCount = 10;
 }
 
-void __fastcall CHATDLG_SetControlParent(D2ControlStrc * pControl) {
+void __fastcall SetControlParent(D2ControlStrc * pControl) {
     D2Win::Src::D2WinMain::SetControlField4(pControl, gpDC6RadioButtonGrey);
     D2Win::Src::D2WinMain::SetControlVisible(pControl, 0);
 }
@@ -3305,7 +3305,7 @@ void __fastcall CHATDLG_SetControlParent(D2ControlStrc * pControl) {
 namespace D2Multi::OOG::ChatDlg {
 
 // 1.14d mac: 002d4013
-int __stdcall CHATDLG_PrintCallback_SetFlag(uint32_t dwParam) {
+int __stdcall PrintCallbackSetFlag(uint32_t dwParam) {
     gbChatOptionButtonState = 1;
     return 1;
 }
@@ -3314,10 +3314,10 @@ int __stdcall CHATDLG_PrintCallback_SetFlag(uint32_t dwParam) {
 
 namespace D2Multi::ChatDlg {
 
-// Message-pump callback for CHATDLG_ReadUserProfile: asks pfnGetStoredReadUserData for the 3 profile keys of 1 account into gapszProfileReadBuffers with buffer sizes {8, 40, 200}, and ends the message loop once the reply is stored or the wait was cancelled. Always returns 1.
+// Message-pump callback for ReadUserProfile: asks pfnGetStoredReadUserData for the 3 profile keys of 1 account into gapszProfileReadBuffers with buffer sizes {8, 40, 200}, and ends the message loop once the reply is stored or the wait was cancelled. Always returns 1.
 // Provenance: asm 0043f5a4..0043f5d7.
 // 1.14d mac: 002d3ef5
-int __stdcall CHATDLG_PollUserProfileReply(int nFrameIndex) {
+int __stdcall PollUserProfileReply(int nFrameIndex) {
     int anBufferSizes[3];
     anBufferSizes[0] = 8;
     anBufferSizes[1] = 0x28;
@@ -3330,7 +3330,7 @@ int __stdcall CHATDLG_PollUserProfileReply(int nFrameIndex) {
     return 1;
 }
 
-uint32_t __fastcall CHATDLG_SendProfileData(char * szAccount, char * szSex, char * szLocation, char * szDescription) {
+uint32_t __fastcall SendProfileData(char * szAccount, char * szSex, char * szLocation, char * szDescription) {
     char* aszProfileValues[3];
     aszProfileValues[1] = szLocation;
     aszProfileValues[0] = szSex;
@@ -3347,7 +3347,7 @@ static inline void CHATDLG_PrintChatText(uint16_t* pwszText, int nColor) {
 }
 
 // 1.14d mac: 002cdfdf
-BOOL __stdcall CHATDLG_ToggleLadderNews(D2ControlMsg * pControlMsg) {
+BOOL __stdcall ToggleLadderNews(D2ControlMsg * pControlMsg) {
     if (gbLadderNewsExpanded) {
       D2Win::Src::D2WinButton::SetImageIndex(gpCtlLobbyLadderNewsToggle, 0);
       gbLadderNewsExpanded = 0;
@@ -3370,15 +3370,15 @@ BOOL __stdcall CHATDLG_ToggleLadderNews(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-// OnPress handler of the chat-commands dialog button (form record 0070ea70, FORM_Button, string 0x13ee, created by UIMENU_DialogWindowChatCommands): calls OOGUTIL_DestroyChatCommandsDialog; returns 1.
+// OnPress handler of the chat-commands dialog button (form record 0070ea70, FORM_Button, string 0x13ee, created by UIMenuDialogWindowChatCommands): calls FreeChatCommandsDialog; returns 1.
 // Provenance: 1.14d asm 0043f720 CALL 00444e20; MOV EAX,1; RET 4.
 // 1.14d mac: 002ce985
-BOOL __stdcall CHATDLG_OnPressChatCommandsOK(D2ControlMsg * pControlMsg) {
-    OOGUtilities::OOGUTIL_DestroyChatCommandsDialog();
+BOOL __stdcall OnPressChatCommandsOK(D2ControlMsg * pControlMsg) {
+    OOGUtilities::FreeChatCommandsDialog();
     return 1;
 }
 
-void __stdcall CHATDLG_RefreshGameNameDisplay() {
+void __stdcall RefreshGameNameDisplay() {
     int nClearCount;
     BOOL bActive;
     uint16_t* pwszClearCursor;
@@ -3420,7 +3420,7 @@ void __stdcall CHATDLG_RefreshGameNameDisplay() {
 }
 
 // @sourcefile .\Src\ChatDlg.cpp
-void __stdcall CHATDLG_FreePlayerNameList() {
+void __stdcall FreePlayerNameList() {
     D2ChatPlayerNameNodeStrc* pMemoryToFree = gpChatPlayerNameListHead;
     while (pMemoryToFree) {
       D2ChatPlayerNameNodeStrc* pNext;
@@ -3433,14 +3433,14 @@ void __stdcall CHATDLG_FreePlayerNameList() {
 }
 
 // 1.14d mac: 002d1f3f
-int __stdcall CHATDLG_CancelGameCreate() {
+int __stdcall CancelGameCreate() {
     D2MCPClient::McpConnect::SendCancelGameCreate();
     D2MCPClient::McpConnect::SetIsMPCJoinSuccesfull(0);
     return 1;
 }
 
 // 1.14d mac: 002d45de
-static void __stdcall CHATDLG_ParseCommandArgument(int32_t nMaxLen, char * szSource, char * szDest) {
+static void __stdcall sParseCommandArgument(int32_t nMaxLen, char * szSource, char * szDest) {
     char* pszSpace = Storm::Source::SSTR::SStrChr(szSource, ' ');
     if (pszSpace) {
       Storm::Source::SSTR::SStrCopy(szDest, pszSpace + 1, nMaxLen);
@@ -3455,20 +3455,20 @@ static void __stdcall SafeDefaultChannel(char * pszChannel) {
 }
 
 // 1.14d mac: 002ce99a
-void __stdcall CHATDLG_DestroyAllForms() {
+void __stdcall FreeAllForms() {
     // Static local variables (originally global data)
-    static D2ControlStrc * gpChatDlgMainControl; D2_STATIC_GUARD_BSS(gpChatDlgMainControl, "D2Multi::ChatDlg::CHATDLG_DestroyAllForms::gpChatDlgMainControl");
+    static D2ControlStrc * gpChatDlgMainControl; D2_STATIC_GUARD_BSS(gpChatDlgMainControl, "D2Multi::ChatDlg::FreeAllForms::gpChatDlgMainControl");
 
-    OOGUtilities::OOGUTIL_UpdateGameListFilter();
-    OOGUtilities::UIMENU_DestroyLobbyAndJoinGameForms();
-    LAUNCHER_DestroyLauncherForms();
-    FORMS_DestroyListEx();
-    OOGUtilities::OOGUTIL_CloseProfileDialog();
+    OOGUtilities::UpdateGameListFilter();
+    OOGUtilities::UIMenuDestroyLobbyAndJoinGameForms();
+    LauncherFreeLauncherForms();
+    FormsFreeListEx();
+    OOGUtilities::CloseProfileDialog();
     g_pLadderBoardTextBox = 0;
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpControlJoinGameError);
     D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpChatDlgMainControl);
     if (OOGUtilities::gnGameListFilterState == 1) {
-      OOGUtilities::OOGUTIL_DestroyChatCommandsDialog();
+      OOGUtilities::FreeChatCommandsDialog();
     }
     if (OOGUtilities::gpChatFormList == 0x3) {
       OOGUtilities::gpChatFormList = 0;
@@ -3480,13 +3480,13 @@ void __stdcall CHATDLG_DestroyAllForms() {
     D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 1);
 }
 
-D2_INLINE BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
+D2_INLINE BOOL __stdcall SetDestroyCallback(uint32_t dwUnused, ChatDlgCallback pfnCallback) {
     if (!pfnCallback) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
       exit(-1);
     }
 
-    CHATDLG_DestroyAllForms();
+    FreeAllForms();
     gpfnChatDlgCallback = pfnCallback;
     return 1;
 }
@@ -3496,12 +3496,12 @@ D2_INLINE BOOL __stdcall CHATDLG_SetDestroyCallback(uint32_t dwUnused, ChatDlgCa
 namespace D2Multi {
 
 // 1.14d mac: 002cdc4c
-BOOL __stdcall CHATDLG_DestroyFormsAndShowLadder(D2ControlMsg * pControlMsg) {
+BOOL __stdcall ChatDlgFreeFormsAndShowLadder(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    ChatDlg::CHATDLG_DestroyAllForms();
-    ChatDlg::CHATDLG_OpenLadderTypeMenu();
+    ChatDlg::FreeAllForms();
+    ChatDlg::OpenLadderTypeMenu();
     return 1;
 }
 
@@ -3510,7 +3510,7 @@ BOOL __stdcall CHATDLG_DestroyFormsAndShowLadder(D2ControlMsg * pControlMsg) {
 namespace D2Multi::ChatDlg {
 
 // 1.14d mac: 002d0c53
-int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, char * szText) {
+int __stdcall HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, char * szText) {
     if (*szText == '\x0e') {
       char szInputText[256];
       char szChannelName[256];
@@ -3518,7 +3518,7 @@ int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, 
       char szArgRemainder[256];
       uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpChatDlgInputEditBox->sControl);
       if (pwszInput && gpCurrentChatRoomContext) {
-        OOGUtilities::OOGUTIL_CopyChannelName(gpCurrentChatRoomContext->szUsername, szChannelName);
+        OOGUtilities::CopyChannelName(gpCurrentChatRoomContext->szUsername, szChannelName);
         uint16_t wszResult[256];
         Fog::File::CONTAINER_InitializeBuffer(wszResult, 2, 0x100, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
         D2Lang::Unicode::UNISYS::WideToMultiByte(szInputText, pwszInput, 0x100);
@@ -3553,8 +3553,8 @@ int __stdcall CHATDLG_HandleTabCompletion(::D2WinEditBox * pEditBox, int nSize, 
 }
 
 // 1.14d mac: 002cff1d
-int __fastcall UIMENU_DrawSpecificJoinGameError(uint16_t * wszText, ChatDlgCallback pfnCallback) {
-    CHATDLG_DestroyAllForms();
+int __fastcall UIMenuDrawSpecificJoinGameError(uint16_t * wszText, ChatDlgCallback pfnCallback) {
+    FreeAllForms();
     if (pGameListCache) {
       D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 0);
     }
@@ -3569,8 +3569,8 @@ int __fastcall UIMENU_DrawSpecificJoinGameError(uint16_t * wszText, ChatDlgCallb
     return 1;
 }
 
-void __stdcall CHATDLG_ResetButtonsAndForms() {
-    CHATDLG_DestroyAllForms();
+void __stdcall ResetButtonsAndForms() {
+    FreeAllForms();
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
@@ -3579,7 +3579,7 @@ void __stdcall CHATDLG_ResetButtonsAndForms() {
 }
 
 // 1.14d mac: 002cfbf1
-void __stdcall CHATDLG_CreateAllForms() {
+void __stdcall CreateAllForms() {
     char szRealmCharName[256];
     if (!gbLobbyInitialized) {
       return;
@@ -3587,7 +3587,7 @@ void __stdcall CHATDLG_CreateAllForms() {
 
     gbLobbyInitialized = 0;
     sprintf(szRealmCharName, "%s,%s", OOGUtilities::D2IniData_multiplayer->szCharacterRealm, OOGUtilities::D2IniData_multiplayer->szNAME);
-    CHATDLG_DestroyLobbyChatForms();
+    FreeLobbyChatForms();
     if (gpChatDlgCharSelCompositeUnit) {
       D2Win::Src::D2Comp::DestroyCompositeUnit(gpChatDlgCharSelCompositeUnit, 1);
     }
@@ -3606,11 +3606,11 @@ void __stdcall CHATDLG_CreateAllForms() {
     gpLobbyForm0.pCtlLobbyUserListNextLineButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0xe);
     D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyChannelButton->sControl, 1);
     gpChatDlgInputEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x16);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gpChatDlgInputEditBox, (fpD2WinEditBoxFilter)CHATDLG_HandleTabCompletion);
-    D2Win::Src::D2WinEditBox::SetChangeCallback(gpChatDlgInputEditBox, ComCallback::EDITBOX_Cb_COMCALLBACK_ClearChannelUserList);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpChatDlgInputEditBox, (fpD2WinEditBoxFilter)HandleTabCompletion);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpChatDlgInputEditBox, ComCallback::EditboxCallbackCOMCallbackClearChannelUserList);
     D2Win::Src::D2WinMain::SetFocusedControl(&gpChatDlgInputEditBox->sControl);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpChatDlgInputEditBox, 200);
-    ComCallback::COMCALLBACK_ClearChannelUserList();
+    ComCallback::ClearChannelUserList();
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListPrevPageButton, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListNextPageButton, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListPrevLineButton, 1);
@@ -3619,7 +3619,7 @@ void __stdcall CHATDLG_CreateAllForms() {
     int nYPos = 0x28;
     do {
       ::D2WinButton* pButton;
-      pButton = D2Win::Src::D2WinButton::D2WinButton(nYPos, 0x24f, 0x3c, 100, nullptr, ComCallback::COMCALLBACK_HandleUserListClick, 0, 0, 4, 0, nullptr);
+      pButton = D2Win::Src::D2WinButton::D2WinButton(nYPos, 0x24f, 0x3c, 100, nullptr, ComCallback::HandleUserListClick, 0, 0, 4, 0, nullptr);
       *ppButtonSlot = pButton;
       nYPos += 0x3c;
       ppButtonSlot++;
@@ -3636,17 +3636,17 @@ void __stdcall CHATDLG_CreateAllForms() {
 }
 
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
-uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp) {
+uint32_t __fastcall OOGMenuCreateGame(mcp0x03data * pMcpData, char * szServerIp) {
     void* nAddress;
     int32_t nHasPeer;
     uint16_t* pwszError;
-    if (!OOGUtilities::OOG_DisableControlCallback) {
+    if (!OOGUtilities::DisableControlCallback) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0x559);
       exit(-1);
     }
 
-    CHATDLG_DestroyAllForms();
-    gpfnChatDlgCallback = OOGUtilities::OOG_DisableControlCallback;
+    FreeAllForms();
+    gpfnChatDlgCallback = OOGUtilities::DisableControlCallback;
     strcpy(OOGUtilities::D2IniData_multiplayer->szGAMENAME, pMcpData->szGameName);
     strcpy(OOGUtilities::D2IniData_multiplayer->szGamePassword, pMcpData->szGamePassword);
     strcpy(OOGUtilities::D2IniData_multiplayer->szGameDescription, pMcpData->szGameDescription);
@@ -3666,7 +3666,7 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
 
       OOGUtilities::gpChatFormList = 0;
       /* No new games can be created right now, Please Join a game or try later. */ pwszError = D2Lang::StrTable::strtable::GetLocaleString(0x2b0c);
-      UIMENU_DrawSpecificJoinGameError(pwszError, OOGUtilities::OOG_DisableControlCallback);
+      UIMenuDrawSpecificJoinGameError(pwszError, OOGUtilities::DisableControlCallback);
       return 0;
     }
 
@@ -3680,9 +3680,9 @@ uint32_t __fastcall OOGMENU_CreateGame(mcp0x03data * pMcpData, char * szServerIp
 
 // Battle.net game creation and joining functions - handle both realm and open bnet modes
 // 1.14d mac: 002d20b0
-BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp) {
+BOOL __fastcall OOGMenuJoinGame(int16_t nJoinId, char * szGameName, char * szPassword, char * szServerIp) {
     OOGUtilities::gpChatFormList = 0x2;
-    CHATDLG_SetDestroyCallback(0, OOGUtilities::OOG_DisableControlCallback);
+    SetDestroyCallback(0, OOGUtilities::DisableControlCallback);
     OOGUtilities::D2IniData_multiplayer->nJOINID = nJoinId;
     strcpy(OOGUtilities::D2IniData_multiplayer->szGAMENAME, szGameName);
     strcpy(OOGUtilities::D2IniData_multiplayer->szGamePassword, szPassword);
@@ -3700,7 +3700,7 @@ BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
       }
 
       OOGUtilities::gpChatFormList = 0;
-      UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), OOGUtilities::OOG_DisableControlCallback);
+      UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), OOGUtilities::DisableControlCallback);
       return FALSE;
     }
 
@@ -3712,75 +3712,75 @@ BOOL __fastcall OOGMENU_JoinGame(int16_t nJoinId, char * szGameName, char * szPa
     return TRUE;
 }
 
-// Change callback of gpCtlChannelNameEditBox: calls CHATDLG_UpdateChannelOkButtonState and returns 1.
-// Provenance: asm 00440110..0044011a (RET 4); installed at 00441097 in OOGUTIL_OpenChannelDialog.
+// Change callback of gpCtlChannelNameEditBox: calls UpdateChannelOkButtonState and returns 1.
+// Provenance: asm 00440110..0044011a (RET 4); installed at 00441097 in OpenChannelDialog.
 // 1.14d mac: 002d474b
-int __stdcall EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState(void * pUnknown) {
-    CHATDLG_UpdateChannelOkButtonState();
+int __stdcall EditboxCallbackChatDlgUpdateChannelOkButtonState(void * pUnknown) {
+    UpdateChannelOkButtonState();
     return 1;
 }
 
-// OnPress of the CANCEL button (form 0x26, record 0070d570, string 0x13ef) of the chat password/CD-key warning popup: clears gpChatDlgInputEditBox and closes the popup (FORMS_DestroyListEx); returns 1. The popup builder UIMENU_DrawTitleAndSubtitleOnCenterScreen creates forms 0x25/0x27/0x28/0x29 but never 0x26, so this button is never shown in 1.14d.
-// Provenance: asm 00440120..00440137 (RET 4); FORMS_CreateAnyFormFromListEx ids from its callers.
+// OnPress of the CANCEL button (form 0x26, record 0070d570, string 0x13ef) of the chat password/CD-key warning popup: clears gpChatDlgInputEditBox and closes the popup (FormsFreeListEx); returns 1. The popup builder UIMenuDrawTitleAndSubtitleOnCenterScreen creates forms 0x25/0x27/0x28/0x29 but never 0x26, so this button is never shown in 1.14d.
+// Provenance: asm 00440120..00440137 (RET 4); sFormsCreateAnyFormFromListEx ids from its callers.
 // 1.14d mac: 002ce189
-BOOL __stdcall CHATDLG_OnPressChatWarningCancel(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressChatWarningCancel(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
-    FORMS_DestroyListEx();
+    FormsFreeListEx();
     return 1;
 }
 
 // 1.14d mac: 002cfaf5
-void __fastcall UIMENU_DrawTitleOnCenterSmaller(uint16_t * wszTitle, ChatDlgCallback pCallback) {
-    FORMS_DestroyListEx();
-    D2ControlStrc* pForm = FORMS_CreateAnyFormFromListEx(0x21);
+void __fastcall UIMenuDrawTitleOnCenterSmaller(uint16_t * wszTitle, ChatDlgCallback pCallback) {
+    FormsFreeListEx();
+    D2ControlStrc* pForm = sFormsCreateAnyFormFromListEx(0x21);
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pForm, 0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
-    pForm = FORMS_CreateAnyFormFromListEx(0x22);
+    pForm = sFormsCreateAnyFormFromListEx(0x22);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
-    ::D2WinTextBox* pTitleTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x24);
+    ::D2WinTextBox* pTitleTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x24);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTitleTextBox, 1);
     D2Win::Src::D2WinTextBox::SetText(pTitleTextBox, wszTitle, 0, false, 0);
-    gpfnChatDlgCallback = pCallback ? pCallback : CHATDLG_DestroyListCallback;
+    gpfnChatDlgCallback = pCallback ? pCallback : FreeListCallback;
 }
 
 // 1.14d mac: 002d0aed
-void __fastcall UIMENU_PrintSmallTitleOnCenterScreen(uint16_t * wszText, ChatDlgCallback pCallback) {
-    FORMS_DestroyListEx();
-    D2ControlStrc* pForm = FORMS_CreateAnyFormFromListEx(0x21);
+void __fastcall UIMenuPrintSmallTitleOnCenterScreen(uint16_t * wszText, ChatDlgCallback pCallback) {
+    FormsFreeListEx();
+    D2ControlStrc* pForm = sFormsCreateAnyFormFromListEx(0x21);
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pForm, 0);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
-    pForm = FORMS_CreateAnyFormFromListEx(0x23);
+    pForm = sFormsCreateAnyFormFromListEx(0x23);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pForm, 1);
-    ::D2WinTextBox* pDVar2 = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x24);
+    ::D2WinTextBox* pDVar2 = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x24);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pDVar2, 1);
     D2Win::Src::D2WinTextBox::SetText(pDVar2, wszText, 0, false, 0);
-    gpfnChatDlgCallback = pCallback ? pCallback : CHATDLG_DestroyListCallback;
+    gpfnChatDlgCallback = pCallback ? pCallback : FreeListCallback;
 
     gdwGameJoinRequestTick = GetTickCount();
 }
 
-// OnPress handler: CHATDLG_UpdateButtonVisibility, then CHATDLG_DestroyAllForms; returns 1.
-// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (FORM_Button, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OOGUTIL_OpenCreateGameDialog, OOGUTIL_OpenChannelDialog, UIMENU_JoinGame and CHATDLG_OpenLadderTypeMenu (form 0x64).
+// OnPress handler: UpdateButtonVisibility, then FreeAllForms; returns 1.
+// Provenance: asm 00440240 (RET 4); fpOnPressCallback of form record 0070e110 (FORM_Button, string 0x13ef), gaPredefinedForms_b[100], the CANCEL shared by OpenCreateGameDialog, OpenChannelDialog, UIMenuJoinGame and OpenLadderTypeMenu (form 0x64).
 // 1.14d mac: 002ce458
-BOOL __stdcall CHATDLG_OnPressCloseDialog(D2ControlMsg * pControlMsg) {
-    CHATDLG_UpdateButtonVisibility();
-    CHATDLG_DestroyAllForms();
+BOOL __stdcall OnPressCloseDialog(D2ControlMsg * pControlMsg) {
+    UpdateButtonVisibility();
+    FreeAllForms();
     return 1;
 }
 
-// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, FORM_Button, string 0x13ef), created by UIMENU_LadderBoard_PrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (CHATDLG_DestroyAllForms) and reopens the ladder type menu (CHATDLG_OpenLadderTypeMenu); returns 1.
-// Provenance: asm 00440260 (RET 4); FORMS_CreateAnyFormFromListEx(0x6d) at 004406fb.
+// OnPress handler of the ladder-board button gaPredefinedForms_b[0x6d] (0070e2c0, FORM_Button, string 0x13ef), created by UIMenuLadderBoardPrintClassesAndTableHeaders: releases gpCtlLobbyChannelButton, gpCtlLobbyCreateButton and gpCtlLobbyJoinButton, destroys the chat forms (FreeAllForms) and reopens the ladder type menu (OpenLadderTypeMenu); returns 1.
+// Provenance: asm 00440260 (RET 4); sFormsCreateAnyFormFromListEx(0x6d) at 004406fb.
 // 1.14d mac: 002ce472
-BOOL __stdcall CHATDLG_OnPressCloseLadderBoard(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressCloseLadderBoard(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
-    CHATDLG_DestroyAllForms();
-    CHATDLG_OpenLadderTypeMenu();
+    FreeAllForms();
+    OpenLadderTypeMenu();
     return 1;
 }
 
-BOOL __stdcall CHATDLG_UpdateChatRoomList() {
+BOOL __stdcall UpdateChatRoomList() {
     bool bMatch;
     char szCell[256];
     int32_t nScrollPos = D2Win::Src::D2WinTextBox::GetScrollPosition(g_pLadderBoardTextBox);
@@ -3803,17 +3803,17 @@ BOOL __stdcall CHATDLG_UpdateChatRoomList() {
     return 0;
 }
 
-// Callback of the FORM_Timer record gaPredefinedForms_b[0x80] (0070e650), created by UIMENU_LadderBoard_PrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (CHATDLG_UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
+// Callback of the FORM_Timer record gaPredefinedForms_b[0x80] (0070e650), created by UIMenuLadderBoardPrintClassesAndTableHeaders: once gdwLadderRankRequestTimeout has passed and the ladder board text box exists, if the chat-room list changed (UpdateChatRoomList) or a filter change is pending and the selection moved, sends MCP 0x11 RequestLadderData for the selected rank and throttles the next request by 1000 ms; returns 1.
 // Provenance: 1.14d asm 00440350, called as fpOnPress by D2WinTimer DrawEx 004fd8d2.
 // 1.14d mac: 002ce8eb
-BOOL __stdcall CHATDLG_OnTimerRequestLadderData(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnTimerRequestLadderData(D2ControlMsg * pControlMsg) {
     // Static local variables (originally global data)
-    static uint32_t gnChatRoomListPrevSelectedBase = -0x1; D2_STATIC_GUARD(gnChatRoomListPrevSelectedBase, "D2Multi::ChatDlg::CHATDLG_OnTimerRequestLadderData::gnChatRoomListPrevSelectedBase");
+    static uint32_t gnChatRoomListPrevSelectedBase = -0x1; D2_STATIC_GUARD(gnChatRoomListPrevSelectedBase, "D2Multi::ChatDlg::OnTimerRequestLadderData::gnChatRoomListPrevSelectedBase");
 
     DWORD DVar1 = GetTickCount();
     if (DVar1 > gdwLadderRankRequestTimeout && g_pLadderBoardTextBox) {
       BOOL BVar2;
-      BVar2 = CHATDLG_UpdateChatRoomList();
+      BVar2 = UpdateChatRoomList();
       if ((BVar2 || gbLadderFilterPending) && (gnLadderScrollPos != gnLadderBoardSelectedRank || gnChatRoomListSelectedBase != gnChatRoomListPrevSelectedBase)) {
         gnLadderCurrentFilterMode = g_nLadderFilterMode;
         gnLadderRequestedCharIndex = gnLadderBoardSelectedRank;
@@ -3833,8 +3833,8 @@ BOOL __stdcall CHATDLG_OnTimerRequestLadderData(D2ControlMsg * pControlMsg) {
 namespace D2Multi {
 
 // 1.14d mac: 002ce3b0
-BOOL __stdcall CHATDLG_OnPressDestroyAllForms(D2ControlMsg * pControlMsg) {
-    ChatDlg::CHATDLG_DestroyAllForms();
+BOOL __stdcall ChatDlgOnPressDestroyAllForms(D2ControlMsg * pControlMsg) {
+    ChatDlg::FreeAllForms();
     return 1;
 }
 
@@ -3843,9 +3843,9 @@ BOOL __stdcall CHATDLG_OnPressDestroyAllForms(D2ControlMsg * pControlMsg) {
 namespace D2Multi::ChatDlg {
 
 // Updates ladder board display after player click - renders rank cells with class colors and experience
-void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCount, int32_t nEntryIndex, char nFilterMode, uint8_t * nLadderData) {
+void __fastcall HandleChatListClick(int32_t nStartRank, int32_t nRankCount, int32_t nEntryIndex, char nFilterMode, uint8_t * nLadderData) {
     // Static local variables (originally global data)
-    static char * gaszPlayerClassTokens[7] = { (char*)"ama", (char*)"sor", (char*)"nec", (char*)"pal", (char*)"bar", (char*)"dru", (char*)"asn" }; D2_STATIC_GUARD(gaszPlayerClassTokens, "D2Multi::ChatDlg::CHATDLG_HandleChatListClick::gaszPlayerClassTokens");
+    static char * gaszPlayerClassTokens[7] = { (char*)"ama", (char*)"sor", (char*)"nec", (char*)"pal", (char*)"bar", (char*)"dru", (char*)"asn" }; D2_STATIC_GUARD(gaszPlayerClassTokens, "D2Multi::ChatDlg::HandleChatListClick::gaszPlayerClassTokens");
 
     int nCmp;
     char* pbCopySrc;
@@ -3872,11 +3872,11 @@ void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCou
         wszEmptyMsg[nCmp] = L'\0';
       }
 
-      OOGUtilities::OOGUTIL_GetProfileCharacterName(sScratch);
+      OOGUtilities::GetProfileCharacterName(sScratch);
       D2Lang::Unicode::UNISYS::win2Unicode(wszNamePart, "Player \'%s\' is not on the ladder.", 0x100);
       D2Lang::Unicode::UNISYS::win2Unicode(wszEmptyMsg, sScratch, 0x100);
       D2Lang::Unicode::UNISYS::sprintf(0x100, sRowBuf.wszCell, wszNamePart, wszEmptyMsg);
-      UIMENU_DrawSpecificJoinGameError(sRowBuf.wszCell, nullptr);
+      UIMenuDrawSpecificJoinGameError(sRowBuf.wszCell, nullptr);
       return;
     }
     if ((uint8_t)nFilterMode != g_nLadderFilterMode) {
@@ -3936,11 +3936,11 @@ void __fastcall CHATDLG_HandleChatListClick(int32_t nStartRank, int32_t nRankCou
 }
 
 // 1.14d mac: 002d31f0
-void __stdcall UIMENU_LadderBoard_PrintClassesAndTableHeaders() {
-    UIMENU_LadderBoard_PrintClassButtonLabels();
-    D2ControlStrc* pForm = FORMS_CreateAnyFormFromListEx(0x6d);
+void __stdcall UIMenuLadderBoardPrintClassesAndTableHeaders() {
+    UIMenuLadderBoardPrintClassButtonLabels();
+    D2ControlStrc* pForm = sFormsCreateAnyFormFromListEx(0x6d);
     D2Win::Src::D2WinMain::ControlSetEscapeButton(pForm);
-    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x67);
+    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x67);
     uint16_t* pwszLabel;
     if (D2Lang::StrTable::strtable::GetLanguageCode() == 3) {
       pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x2b54);
@@ -3948,19 +3948,19 @@ void __stdcall UIMENU_LadderBoard_PrintClassesAndTableHeaders() {
       pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c8);
     }
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
-    pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x68);
+    pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x68);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c9);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
-    pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x69);
+    pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x69);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14ca);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
-    pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x6b);
+    pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x6b);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14cc);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
-    pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x6a);
+    pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x6a);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0xfd9);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
-    g_pLadderBoardTextBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x6c);
+    g_pLadderBoardTextBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x6c);
     D2Win::Src::D2WinTextBox::SetScrollbarStyle(g_pLadderBoardTextBox, 0x10);
     D2Win::Src::D2WinTextBox::SetColumnCount(g_pLadderBoardTextBox, 5);
     D2Win::Src::D2WinTextBox::SetLinePadding(g_pLadderBoardTextBox, 0, -6);
@@ -3972,15 +3972,15 @@ void __stdcall UIMENU_LadderBoard_PrintClassesAndTableHeaders() {
     D2Win::Src::D2WinTextBox::SetColumnAlignment(g_pLadderBoardTextBox, 3, 0x10);
     D2Win::Src::D2WinTextBox::SetColumnWidth(g_pLadderBoardTextBox, 4, 0xdc);
     D2Win::Src::D2WinTextBox::SetColumnAlignment(g_pLadderBoardTextBox, 4, 0x10);
-    CHATDLG_ClearLadderBoard();
-    ::D2WinTimer* pTimer = (::D2WinTimer*)FORMS_CreateAnyFormFromListEx(0x80);
+    ClearLadderBoard();
+    ::D2WinTimer* pTimer = (::D2WinTimer*)sFormsCreateAnyFormFromListEx(0x80);
     D2Win::Src::D2WinTimer::DisableSpaceKey(pTimer);
     D2Win::Src::D2WinTimer::SetRepeating(pTimer);
     gszLadderCharNameFilter[0] = '\0';
 }
 
 // 1.14d mac: 002d30d0
-void __stdcall CHATDLG_OpenLadderClassicSoftcore() {
+void __stdcall OpenLadderClassicSoftcore() {
     uint16_t* pwszLabel;
     gbLadderExpansionEnabled = 0;
     gpCtlLadderBtnOverall = 0;
@@ -3998,25 +3998,25 @@ void __stdcall CHATDLG_OpenLadderClassicSoftcore() {
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
         pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
-        UIMENU_DrawSpecificJoinGameError(pwszLabel, nullptr);
+        UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
     }
 
-    FORMS_CreateAnyFormFromListEx(0x65);
-    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x66);
+    sFormsCreateAnyFormFromListEx(0x65);
+    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c5);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
-    UIMENU_LadderBoard_PrintClassesAndTableHeaders();
+    UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallbackNoop);
 }
 
 // 1.14d mac: 002d3b5d
-void __stdcall CHATDLG_OpenLadderClassicHardcore() {
+void __stdcall OpenLadderClassicHardcore() {
     uint16_t* pwszLabel;
     gbLadderExpansionEnabled = 0;
     gpCtlLadderBtnOverall = 0;
@@ -4034,25 +4034,25 @@ void __stdcall CHATDLG_OpenLadderClassicHardcore() {
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
         pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
-        UIMENU_DrawSpecificJoinGameError(pwszLabel, nullptr);
+        UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
     }
 
-    FORMS_CreateAnyFormFromListEx(0x65);
-    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x66);
+    sFormsCreateAnyFormFromListEx(0x65);
+    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x14c6);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
-    UIMENU_LadderBoard_PrintClassesAndTableHeaders();
+    UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallbackNoop);
 }
 
 // 1.14d mac: 002d3c7d
-void __stdcall CHATDLG_OpenLadderExpansionSoftcore() {
+void __stdcall OpenLadderExpansionSoftcore() {
     uint16_t* pwszLabel;
     gbLadderExpansionEnabled = 1;
     gpCtlLadderBtnOverall = 0;
@@ -4070,25 +4070,25 @@ void __stdcall CHATDLG_OpenLadderExpansionSoftcore() {
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
         pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
-        UIMENU_DrawSpecificJoinGameError(pwszLabel, nullptr);
+        UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
     }
 
-    FORMS_CreateAnyFormFromListEx(0x65);
-    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x66);
+    sFormsCreateAnyFormFromListEx(0x65);
+    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x276a);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
-    UIMENU_LadderBoard_PrintClassesAndTableHeaders();
+    UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallbackNoop);
 }
 
 // 1.14d mac: 002d3d9d
-void __stdcall CHATDLG_OpenLadderExpansionHardcore() {
+void __stdcall OpenLadderExpansionHardcore() {
     uint16_t* pwszLabel;
     gbLadderExpansionEnabled = 1;
     gpCtlLadderBtnOverall = 0;
@@ -4106,69 +4106,69 @@ void __stdcall CHATDLG_OpenLadderExpansionHardcore() {
       nHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!nHasPeer) {
         pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
-        UIMENU_DrawSpecificJoinGameError(pwszLabel, nullptr);
+        UIMenuDrawSpecificJoinGameError(pwszLabel, nullptr);
         return;
       }
     }
 
-    FORMS_CreateAnyFormFromListEx(0x65);
-    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)FORMS_CreateAnyFormFromListEx(0x66);
+    sFormsCreateAnyFormFromListEx(0x65);
+    ::D2WinTextBox* pHeaderBox = (::D2WinTextBox*)sFormsCreateAnyFormFromListEx(0x66);
     pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x276b);
     D2Win::Src::D2WinImage::SetTextW(pHeaderBox, pwszLabel);
-    UIMENU_LadderBoard_PrintClassesAndTableHeaders();
+    UIMenuLadderBoardPrintClassesAndTableHeaders();
     gnLadderScrollPos = -2;
     gnLadderCurrentFilterMode = 0x23;
     gnLadderScrollPageSize = 0x10;
     gnLadderEntryTotal = 1000;
-    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)CHATDLG_HandleChatListClick, OOG::ChatDlg::CHATDLG_GameListCallback_Noop);
+    D2MCPClient::McpConnect::SetGameListCallbacks((pfnMCPGameListEntry)HandleChatListClick, OOG::ChatDlg::GameListCallbackNoop);
 }
 
-// OnPress handler of a ladder-board button: destroys the chat forms (CHATDLG_DestroyAllForms), opens the ladder with CHATDLG_OpenLadderClassicSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 9 and gnLadderBoardSelectedRank = 0; returns 1.
+// OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderClassicSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 9 and gnLadderBoardSelectedRank = 0; returns 1.
 // Unreferenced by code; its address is the OnPress field (+0x20) of the button form at 0070e080 (string 0x14c5) in the FORMS_PredefinedFormStrc table.
 // 1.14d mac: 002ce3c5
-BOOL __stdcall CHATDLG_OnPressLadderClassicSoftcore(D2ControlMsg * pControlMsg) {
-    CHATDLG_DestroyAllForms();
-    CHATDLG_OpenLadderClassicSoftcore();
+BOOL __stdcall OnPressLadderClassicSoftcore(D2ControlMsg * pControlMsg) {
+    FreeAllForms();
+    OpenLadderClassicSoftcore();
     g_nLadderFilterMode = 9;
     gnLadderBoardSelectedRank = 0;
     return 1;
 }
 
-// OnPress handler of a ladder-board button: destroys the chat forms (CHATDLG_DestroyAllForms), opens the ladder with CHATDLG_OpenLadderExpansionSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0x1b and gnLadderBoardSelectedRank = 0; returns 1.
+// OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderExpansionSoftcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0x1b and gnLadderBoardSelectedRank = 0; returns 1.
 // Unreferenced by code; its address is the OnPress field (+0x20) of the button form at 0070e0e0 (string 0x276a) in the FORMS_PredefinedFormStrc table.
 // 1.14d mac: 002ce427
-BOOL __stdcall CHATDLG_OnPressLadderExpansionSoftcore(D2ControlMsg * pControlMsg) {
-    CHATDLG_DestroyAllForms();
-    CHATDLG_OpenLadderExpansionSoftcore();
+BOOL __stdcall OnPressLadderExpansionSoftcore(D2ControlMsg * pControlMsg) {
+    FreeAllForms();
+    OpenLadderExpansionSoftcore();
     g_nLadderFilterMode = 0x1b;
     gnLadderBoardSelectedRank = 0;
     return 1;
 }
 
-// OnPress handler of a ladder-board button: destroys the chat forms (CHATDLG_DestroyAllForms), opens the ladder with CHATDLG_OpenLadderExpansionHardcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0x13 and gnLadderBoardSelectedRank = 0; returns 1.
+// OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderExpansionHardcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0x13 and gnLadderBoardSelectedRank = 0; returns 1.
 // Unreferenced by code; its address is the OnPress field (+0x20) of the button form at 0070e0b0 (string 0x276b) in the FORMS_PredefinedFormStrc table.
 // 1.14d mac: 002ce3f6
-BOOL __stdcall CHATDLG_OnPressLadderExpansionHardcore(D2ControlMsg * pControlMsg) {
-    CHATDLG_DestroyAllForms();
-    CHATDLG_OpenLadderExpansionHardcore();
+BOOL __stdcall OnPressLadderExpansionHardcore(D2ControlMsg * pControlMsg) {
+    FreeAllForms();
+    OpenLadderExpansionHardcore();
     g_nLadderFilterMode = 0x13;
     gnLadderBoardSelectedRank = 0;
     return 1;
 }
 
-// Reads szAccount's profile\sex, profile\location and profile\description keys (gaszChatDlgProfileKeys) through pfnSendReadUserData into szSex, szLocation and szDescription (destinations kept in gapszProfileReadBuffers), shows a wait title and pumps messages with CHATDLG_PollUserProfileReply until the reply is stored or the title is cancelled. Returns TRUE when the read completed, FALSE when cancelled (gbChatOptionButtonState set by CHATDLG_PrintCallback_SetFlag).
+// Reads szAccount's profile\sex, profile\location and profile\description keys (gaszChatDlgProfileKeys) through pfnSendReadUserData into szSex, szLocation and szDescription (destinations kept in gapszProfileReadBuffers), shows a wait title and pumps messages with PollUserProfileReply until the reply is stored or the title is cancelled. Returns TRUE when the read completed, FALSE when cancelled (gbChatOptionButtonState set by PrintCallbackSetFlag).
 // Provenance: asm 00440ca0..00440d01; key strings at 006d4ee0, 006d4ecc, 006d4eb8.
 // 1.14d mac: 002d3f71
-uint32_t __fastcall CHATDLG_ReadUserProfile(char * szAccount, char * szSex, char * szLocation, char * szDescription) {
+uint32_t __fastcall ReadUserProfile(char * szAccount, char * szSex, char * szLocation, char * szDescription) {
     gapszProfileReadBuffers[1] = szLocation;
     gapszProfileReadBuffers[0] = szSex;
     gapszProfileReadBuffers[2] = szDescription;
     pNetworkUnknown->pfnSendReadUserData(szAccount, 3, 1, gaszChatDlgProfileKeys);
     gbChatOptionButtonState = 0;
     uint16_t* pwszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-    UIMENU_PrintSmallTitleOnCenterScreen(pwszTitle, (ChatDlgCallback)OOG::ChatDlg::CHATDLG_PrintCallback_SetFlag);
-    D2Win::Src::D2WinMain::MessagePump(CHATDLG_PollUserProfileReply);
-    FORMS_DestroyListEx();
+    UIMenuPrintSmallTitleOnCenterScreen(pwszTitle, (ChatDlgCallback)OOG::ChatDlg::PrintCallbackSetFlag);
+    D2Win::Src::D2WinMain::MessagePump(PollUserProfileReply);
+    FormsFreeListEx();
     return (uint32_t)!gbChatOptionButtonState;
 }
 
@@ -4181,7 +4181,7 @@ uint32_t __fastcall CHATDLG_ReadUserProfile(char * szAccount, char * szSex, char
 // The two readings are not reconciled.
 // @sourcefile .\Src\ChatDlg.cpp
 // 1.14d mac: 002d1bcc
-void __fastcall CHATDLG_StorePlayerName(uint32_t nPlayerId, uint32_t nDataLength, void * pMessageData) {
+void __fastcall StorePlayerName(uint32_t nPlayerId, uint32_t nDataLength, void * pMessageData) {
     D2ChatPlayerNameNodeStrc* pNode;
     D2ChatPlayerNameNodeStrc* pCur;
     for (pNode = gpChatPlayerNameListHead; pNode; pNode = pNode->pNext) {
@@ -4213,7 +4213,7 @@ void __fastcall CHATDLG_StorePlayerName(uint32_t nPlayerId, uint32_t nDataLength
 
     store_name:
     Storm::Source::SSTR::SStrCopy(pNode->szName, (char*)pMessageData, 0x200);
-    CHATDLG_RefreshGameNameDisplay();
+    RefreshGameNameDisplay();
 }
 
 } // namespace D2Multi::ChatDlg
@@ -4221,9 +4221,9 @@ void __fastcall CHATDLG_StorePlayerName(uint32_t nPlayerId, uint32_t nDataLength
 namespace D2Multi {
 
 // 1.14d mac: 002cdcb0
-BOOL __stdcall CHATDLG_ShowGatewaySelectTitle(D2ControlMsg * pControlMsg) {
+BOOL __stdcall ChatDlgShowGatewaySelectTitle(D2ControlMsg * pControlMsg) {
     uint16_t* wszText = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-    ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(wszText, nullptr);
+    ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(wszText, nullptr);
     gnOpenBNetMode = 4;
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
@@ -4240,7 +4240,7 @@ namespace D2Multi::OOGUtilities {
 // Opens a URL in the default system browser by querying registry for .html file association. Reads "SOFTWARE\\Classes\\.html" to get file type, then reads "SOFTWARE\\Classes\\{type}\\shell\\open\\command" to get the command line. Appends the URL to the command string, creates a process via CreateProcessA with NORMAL_PRIORITY_CLASS flag, and closes process handles. Shows error dialog (locale 5340) if registry lookup fails. Uses 1024-byte buffers for registry paths and 1025-byte buffer for final command line construction.
 #if !defined(_WIN32)  // STORM_LaunchURL: Win32MacUser.h or Win32PosixShell.h
 // 1.14d mac: 002cdd63
-int __stdcall OOGUTIL_OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
+int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     char* pszUrl;
     pszUrl = pNetworkUnknown->pfnSendQueryAdURL(ghBannerAdProcess);
     if (!pszUrl || !*pszUrl) {
@@ -4249,7 +4249,7 @@ int __stdcall OOGUTIL_OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
 
     if (::STORM_LaunchURL(pszUrl)) {
       pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, 1);
-      ChatDlg::UIMENU_DrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
       return 0;
     }
 
@@ -4257,7 +4257,7 @@ int __stdcall OOGUTIL_OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     return 1;
 }
 #else
-int __stdcall OOGUTIL_OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
+int __stdcall OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     char szFileType[2048];
     char szRegistryCommandPath[1024];
     char szRegistryKeyPath[1024];
@@ -4277,11 +4277,11 @@ int __stdcall OOGUTIL_OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     bLaunched = 0;
     SetForegroundWindow(GetDesktopWindow());
     sprintf(szRegistryKeyPath, "%s\\.html", "SOFTWARE\\Classes");
-    if (LAUNCHER_ReadRegistryValue(szRegistryKeyPath, (LPCSTR)0x0, (LPBYTE)szFileType, 0x400, &dwBytesRead)) {
+    if (sLauncherReadRegistryValue(szRegistryKeyPath, (LPCSTR)0x0, (LPBYTE)szFileType, 0x400, &dwBytesRead)) {
       sprintf(szRegistryCommandPath, "%s\\%s\\shell\\open\\command", "SOFTWARE\\Classes", szFileType);
       szCommandLine[0] = '\0';
       memset(szCommandLine + 1, 0, sizeof(szCommandLine) - 1);
-      if (LAUNCHER_ReadRegistryValue(szRegistryCommandPath, (LPCSTR)0x0, (LPBYTE)szCommandLine, 0x400, &dwBytesRead)) {
+      if (sLauncherReadRegistryValue(szRegistryCommandPath, (LPCSTR)0x0, (LPBYTE)szCommandLine, 0x400, &dwBytesRead)) {
         strcat(szCommandLine, " ");
         strcat(szCommandLine, pszUrl);
         Storm::Source::SMem::SMemZero(&sStartupInfo, sizeof(_STARTUPINFOA));
@@ -4295,16 +4295,16 @@ int __stdcall OOGUTIL_OpenBrowserWithURL(D2ControlMsg * pControlMsg) {
     }
 
     if (!bLaunched) {
-      ChatDlg::UIMENU_DrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14dc), nullptr);
     }
     pNetworkUnknown->pfnSendClickAd(ghBannerAdProcess, (uint32_t)!bLaunched);
     return 1;
 }
 #endif
 
-// Opens the Create/Join Channels dialog: title 0x148d "Create/Join Channels", labels 0x148e "Channel Name" and 0x148f "Channels", the channel-name edit box gpCtlChannelNameEditBox (submit OOGUTIL_JoinChannelFromInput) prefilled with gszCurrentChannelName, the OK button gpCtlChannelOkButton and the channel list gpCtlChannelList filled with the two channel names saved in the multiplayer ini data, then the names returned by pfnSendGetChannelList.
-// Provenance: asm 00440fc0; forms gaPredefinedForms_b[0x38..0x3f]; called from CHATDLG_DestroyFormsAndOpenChannelDialog, the OnPress of the lobby CHANNEL button.
-void __stdcall OOGUTIL_OpenChannelDialog() {
+// Opens the Create/Join Channels dialog: title 0x148d "Create/Join Channels", labels 0x148e "Channel Name" and 0x148f "Channels", the channel-name edit box gpCtlChannelNameEditBox (submit JoinChannelFromInput) prefilled with gszCurrentChannelName, the OK button gpCtlChannelOkButton and the channel list gpCtlChannelList filled with the two channel names saved in the multiplayer ini data, then the names returned by pfnSendGetChannelList.
+// Provenance: asm 00440fc0; forms gaPredefinedForms_b[0x38..0x3f]; called from ChatDlgFreeFormsAndOpenChannelDialog, the OnPress of the lobby CHANNEL button.
+void __stdcall OpenChannelDialog() {
     int nCmpResult;
     char* szChannelName;
     uint8_t* pbCmpB;
@@ -4323,8 +4323,8 @@ void __stdcall OOGUTIL_OpenChannelDialog() {
     D2Win::Src::D2WinMain::ControlSetEscapeButton(gpCtlChannelDlgCancelButton);
     gpCtlChannelNameEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3c);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpCtlChannelNameEditBox, 0x20);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gpCtlChannelNameEditBox, EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine);
-    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlChannelNameEditBox, ChatDlg::EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpCtlChannelNameEditBox, EditboxCallbackD2WinTextBoxSetSelectedLine);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpCtlChannelNameEditBox, ChatDlg::EditboxCallbackChatDlgUpdateChannelOkButtonState);
     gpCtlChannelList = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x3e);
     uint8_t* pbChannelList = (uint8_t*)pNetworkUnknown->pfnSendGetChannelList((uint8_t)(char)D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & 0x20);
     if (D2IniData_multiplayer->szFirstChannel[0]) {
@@ -4341,12 +4341,12 @@ void __stdcall OOGUTIL_OpenChannelDialog() {
     do {
       uint8_t* pbCmpA;
       if (!byCur) {
-        szChannelName = ComCallback::COMCALLBACK_GetCurrentChannelName();
+        szChannelName = ComCallback::GetCurrentChannelName();
         D2Win::Src::D2WinEditBox::SetTextFromAnsi(gpCtlChannelNameEditBox, szChannelName);
         D2Win::Src::D2WinMain::SetFocusedControl(&gpCtlChannelNameEditBox->sControl);
         D2Win::Src::D2WinEditBox::SelectAll(gpCtlChannelNameEditBox);
         D2Win::Src::D2WinTextBox::ScrollToLine(gpCtlChannelList, 0);
-        ChatDlg::CHATDLG_UpdateChannelOkButtonState();
+        ChatDlg::UpdateChannelOkButtonState();
         return;
       }
 
@@ -4368,9 +4368,9 @@ void __stdcall OOGUTIL_OpenChannelDialog() {
 }
 
 // 1.14d mac: 002cffdc
-void __fastcall OOGUTIL_JoinChannelAndDestroyForms(char * szChannelName) {
+void __fastcall JoinChannelAndFreeForms(char * szChannelName) {
     pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
-    ChatDlg::CHATDLG_DestroyAllForms();
+    ChatDlg::FreeAllForms();
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
@@ -4379,7 +4379,7 @@ void __fastcall OOGUTIL_JoinChannelAndDestroyForms(char * szChannelName) {
 }
 
 // 1.14d mac: 002ce1d4
-int __stdcall OOGUTIL_JoinChannelFromInput(D2ControlStrc * dwUnused) {
+int __stdcall JoinChannelFromInput(D2ControlStrc * dwUnused) {
     BOOL bVisible = D2Win::Src::D2WinMain::GetControlVisible(gpCtlChannelOkButton);
     if (!bVisible) {
       return 0;
@@ -4389,24 +4389,24 @@ int __stdcall OOGUTIL_JoinChannelFromInput(D2ControlStrc * dwUnused) {
     if (pwszInput) {
       char szChannel[256];
       D2Lang::Unicode::UNISYS::WideToMultiByte(szChannel, (uint16_t*)pwszInput, 0x100);
-      OOGUTIL_JoinChannelAndDestroyForms(szChannel);
+      JoinChannelAndFreeForms(szChannel);
     }
 
     return 1;
 }
 
 // 1.14d mac: 002cddf2
-int __stdcall OOGUTIL_JoinDefaultChannel(D2ControlMsg * pControlMsg) {
+int __stdcall JoinDefaultChannel(D2ControlMsg * pControlMsg) {
     char szDefaultChannel[32];
     BOOL nIsConnected = pNetworkUnknown->pfnIsSocketConnected();
     if (!nIsConnected) {
       uint16_t* wszTitle;
       wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
-      ChatDlg::UIMENU_DrawTitleOnCenterSmaller(wszTitle, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
     } else {
       pNetworkUnknown->pfnNewsShutdown();
-      ChatDlg::CHATDLG_EnqueueClearMessage();
-      ChatDlg::CHATDLG_CreateAllForms();
+      ChatDlg::EnqueueClearMessage();
+      ChatDlg::CreateAllForms();
       int32_t bRegLoaded = Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szDefaultChannel, 0x20);
       char* szChannelName;
       if (bRegLoaded) {
@@ -4415,7 +4415,7 @@ int __stdcall OOGUTIL_JoinDefaultChannel(D2ControlMsg * pControlMsg) {
         szChannelName = "";
       }
 
-      OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
+      JoinChannelAndFreeForms(szChannelName);
     }
 
     return 1;
@@ -4438,7 +4438,7 @@ static inline BOOL OOGUTIL_IsChannelListDoubleClick(int32_t nSelectedLine) {
 }
 
 // 1.14d mac: 002ce27c
-int __stdcall OOGUTIL_HandleChannelListDoubleClick(D2ControlMsg * pControlMsg) {
+int __stdcall HandleChannelListDoubleClick(D2ControlMsg * pControlMsg) {
     int32_t nSelectedLine = D2Win::Src::D2WinTextBox::GetSelectedLine(gpCtlChannelList);
     if (nSelectedLine == -1) {
       return 0;
@@ -4449,7 +4449,7 @@ int __stdcall OOGUTIL_HandleChannelListDoubleClick(D2ControlMsg * pControlMsg) {
       if (pwszChannelName) {
         char szChannelName[256];
         D2Lang::Unicode::UNISYS::WideToMultiByte(szChannelName, pwszChannelName, sizeof(szChannelName));
-        OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
+        JoinChannelAndFreeForms(szChannelName);
       }
 
       return 0;
@@ -4472,20 +4472,20 @@ void __stdcall AbleToJoinGameOrBanned(int32_t bBanned) {
       bHasPeer = D2MCPClient::McpConnect::HasPeerName();
       if (!bHasPeer) {
         /*  Lost Connection to battle.net. */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
-        ChatDlg::UIMENU_DrawTitleOnCenterSmaller(pwszMessage, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+        ChatDlg::UIMenuDrawTitleOnCenterSmaller(pwszMessage, OOG::DrawCallbackSetModeAndClearMsgLoop);
         return;
       }
 
       gpChatFormList = 0;
       /* No new games can be created right now, Please Join a game or try later. */ pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x2b0c);
-      ChatDlg::UIMENU_DrawSpecificJoinGameError(pwszMessage, OOG_DisableControlCallback);
+      ChatDlg::UIMenuDrawSpecificJoinGameError(pwszMessage, DisableControlCallback);
       if (pGameListCache) {
         D2Win::Src::D2WinMain::SetControlActive(&pGameListCache->sControl, 0);
         return;
       }
     } else {
       if (!gpChatFormList && gpControlJoinGameError) {
-        ChatDlg::CHATDLG_DestroyAllForms();
+        ChatDlg::FreeAllForms();
       }
       if (!(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died) || !(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore)) {
         D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 1);
@@ -4499,7 +4499,7 @@ void __stdcall AbleToJoinGameOrBanned(int32_t bBanned) {
     }
 }
 
-void Unreferenced_004414c0() {
+void JoinGameIfAllowed() {
     if (!(!(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died) || !(D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore))) {
       return;
     }
@@ -4535,14 +4535,14 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
       if (GetTickCount() - gdwGameJoinRequestTick > 30000) {
         gpChatFormList = 0;
         /* Join Failed */
-        ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), nullptr);
+        ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), nullptr);
         gdwGameJoinRequestTick = 0;
       }
     }
 
     uint32_t nLoopActivity;
     do {
-      nLoopActivity = ComCallback::COMCALLBACK_ValidateGameJoinability() | D2MCPClient::McpConnect::ReadAndParsePacket();
+      nLoopActivity = ComCallback::CheckGameJoinability() | D2MCPClient::McpConnect::ReadAndParsePacket();
 
       switch (gpChatFormList) {
         case 3:
@@ -4553,22 +4553,22 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
               if (nGSRequestId == LastGameRequestId) {
                 const int32_t nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
                 if (nResult == 0x33) {
-                  OOGMENU_RefreshGameListDisplay();
+                  OOGMenuRefreshGameListDisplay();
                   D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 } else if (nResult == 0x32) {
-                  UIMENU_DestroyLobbyAndJoinGameForms();
+                  UIMenuDestroyLobbyAndJoinGameForms();
                   AbleToJoinGameOrBanned(1);
                   D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 } else if (pMcpCharBuf->nHasMoreData) {
-                  OOGMENU_RefreshGameListDisplay();
+                  OOGMenuRefreshGameListDisplay();
                   D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 } else {
-                  OOGMENU_AddGameToCache(pMcpCharBuf);
+                  OOGMenuAddGameToCache(pMcpCharBuf);
                   D2MCPClient::McpConnect::ClearCharSelectBuffer();
                 }
               } else {
                 if (nGSRequestId == gwLastGameInfoRequestId) {
-                  OOGMENU_DisplayGameDetails(pMcpCharBuf);
+                  OOGMenuDisplayGameDetails(pMcpCharBuf);
                 }
                 D2MCPClient::McpConnect::ClearCharSelectBuffer();
               }
@@ -4604,72 +4604,72 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                 case 0x2a:
                   gpChatFormList = 0;
                   /* Game does not exist. */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1427), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1427), DisableControlCallback);
                   break;
                 case 0x29:
                   gpChatFormList = 0;
                   /* Game name and password don't match. */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1428), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1428), DisableControlCallback);
                   break;
                 case 0x2b:
                   gpChatFormList = 0;
                   /* Game is Full. */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1429), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1429), DisableControlCallback);
                   break;
                 case 0x2c:
                   gpChatFormList = 0;
                   /* You do not meet the level restrictions for this game. */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x142a), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x142a), DisableControlCallback);
                   break;
                 case 0x73:
                   gpChatFormList = 0;
                   if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
                     /* Your character must kill Baal to play in a Nightmare game. */
-                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5522), OOG_DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5522), DisableControlCallback);
                   } else {
                     /* Your character must kill Diablo to play in a Nightmare game. */
-                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f4), OOG_DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f4), DisableControlCallback);
                   }
                   break;
                 case 0x74:
                   gpChatFormList = 0;
                   if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
                     /* Your character must kill Baal in Nightmare difficulty to play in a Hell game. */
-                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5521), OOG_DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x5521), DisableControlCallback);
                   } else {
                     /* Your character must kill Diablo in Nightmare difficulty to play in a Hell game. */
-                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f3), OOG_DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x14f3), DisableControlCallback);
                   }
                   break;
                 case 0x7d:
                   gpChatFormList = 0;
                   if (D2IniData_multiplayer->isLadder) {
                     /* A Non-Ladder character cannot join a game created by a Ladder character. */
-                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab1), OOG_DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab1), DisableControlCallback);
                   } else {
                     /* A Ladder character cannot join a game created by a Non-Ladder character. */
-                    ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab2), OOG_DisableControlCallback);
+                    ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2ab2), DisableControlCallback);
                   }
                   break;
                 case 0x71:
                   gpChatFormList = 0;
                   /* Hardcore and Normal Characters may not be in the same game. */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1426), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1426), DisableControlCallback);
                   break;
                 case 0x78:
                   gpChatFormList = 0;
                   /* A Diablo II character cannot join a game created by a Diablo II Expansion character. */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2775), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2775), DisableControlCallback);
                   break;
                 case 0x79:
                   gpChatFormList = 0;
                   /* A Diablo II Expansion character cannot join a game created by a Diablo II character. */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2776), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x2776), DisableControlCallback);
                   break;
                 default:
                   gpChatFormList = 0;
                   /* Join Failed */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1415), DisableControlCallback);
                   break;
               }
             }
@@ -4694,22 +4694,22 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
                 case 0x1e:
                   gpChatFormList = 0;
                   /* Invalid Game Name */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1411), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1411), DisableControlCallback);
                   break;
                 case 0x1f:
                   gpChatFormList = 0;
                   /* A Game Already Exists With That Name */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1412), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1412), DisableControlCallback);
                   break;
                 case 0x20:
                   gpChatFormList = 0;
                   /* Server Down */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1413), DisableControlCallback);
                   break;
                 default:
                   gpChatFormList = 0;
                   /* Error Creating Game */
-                  ChatDlg::UIMENU_DrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1414), OOG_DisableControlCallback);
+                  ChatDlg::UIMenuDrawSpecificJoinGameError(D2Lang::StrTable::strtable::GetLocaleString(0x1414), DisableControlCallback);
                   break;
               }
             }
@@ -4737,17 +4737,17 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
         if (dwElapsed >= 15000) {
           gdwOOGLobbyGameListRefreshTick += dwElapsed;
           bPolled = 1;
-          OOGMENU_RequestGameList();
+          OOGMenuRequestGameList();
         }
       }
       dwElapsed = GetTickCount() - gdwLastGameInfoPollTick;
       if (dwElapsed >= 1000) {
         gdwLastGameInfoPollTick += dwElapsed;
         bPolled = 1;
-        OOGMENU_RequestGameInfo();
+        OOGMenuRequestGameInfo();
       }
 
-      ChatDlg::CHATDLG_ProcessPendingMessages();
+      ChatDlg::ProcessPendingMessages();
       if (!bPolled) {
         return 0;
       }
@@ -4757,7 +4757,7 @@ int __stdcall JoinOrCreateGame(DWORD dwUnused) {
 
 // Attempts to restore MCP connection: displays connection message, creates thread if peer data exists, sends CharLogon packet. Returns 1 on success, 0 on failure.
 // 1.14d mac: 002d09d1
-uint32_t __stdcall OOGMENU_RestoreMCPConnection() {
+uint32_t __stdcall OOGMenuRestoreMCPConnection() {
     if (D2IniData_multiplayer->szCharacterRealm[0] == '\0') {
       return 1;
     }
@@ -4777,30 +4777,30 @@ uint32_t __stdcall OOGMENU_RestoreMCPConnection() {
 
     gnMCPConnectionRestoreResult = nResult;
     uint16_t* pwszMessage = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-    ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(pwszMessage, OOG::OOGUTIL_PrintCallback_SetFlag);
+    ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszMessage, OOG::PrintCallbackSetFlag);
     uint32_t* pPeerData = (uint32_t*)pNetworkUnknown->pfnSendLogonRealmEx(D2IniData_multiplayer->szCharacterRealm, "password");
     if (!(pPeerData && *pPeerData > 8)) {
       return 0;
     }
 
     D2MCPClient::McpConnect::MCPConnectCreateThread(pPeerData + 1);
-    D2Win::Src::D2WinMain::MessagePump(OOG_WaitMCPThreadDonePump);
-    ChatDlg::FORMS_DestroyListEx();
+    D2Win::Src::D2WinMain::MessagePump(WaitMCPThreadDonePump);
+    ChatDlg::FormsFreeListEx();
     if (!gnMCPConnectionRestoreResult) {
       nResult = D2MCPClient::McpConnect::HasPeerName();
       if (nResult) {
         nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
         if (!nResult) {
           D2MCPClient::McpConnect::SendCharLogonThunk(D2IniData_multiplayer->szNAME);
-          D2Win::Src::D2WinMain::MessagePump(OOG_PollMCPCharLogonPump);
-          ChatDlg::FORMS_DestroyListEx();
+          D2Win::Src::D2WinMain::MessagePump(PollMCPCharLogonPump);
+          ChatDlg::FormsFreeListEx();
           nResult = D2MCPClient::McpConnect::GetD2GSJoinResult();
           return (uint32_t)!nResult;
         }
       }
     }
 
-    ChatDlg::FORMS_DestroyListEx();
+    ChatDlg::FormsFreeListEx();
     return 0;
 }
 
@@ -4809,10 +4809,10 @@ uint32_t __stdcall OOGMENU_RestoreMCPConnection() {
 namespace D2Multi::ChatDlg {
 
 // 1.14d mac: 002d0e42
-int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
+int __fastcall RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     // Static local variables (originally global data)
-    static uint8_t gnOogReplyCommandIndex; D2_STATIC_GUARD_BSS(gnOogReplyCommandIndex, "D2Multi::ChatDlg::CHATDLG_RunChatLobbyScreen::gnOogReplyCommandIndex");
-    static uint8_t gnLobbyTabCompletionIndex; D2_STATIC_GUARD_BSS(gnLobbyTabCompletionIndex, "D2Multi::ChatDlg::CHATDLG_RunChatLobbyScreen::gnLobbyTabCompletionIndex");
+    static uint8_t gnOogReplyCommandIndex; D2_STATIC_GUARD_BSS(gnOogReplyCommandIndex, "D2Multi::ChatDlg::RunChatLobbyScreen::gnOogReplyCommandIndex");
+    static uint8_t gnLobbyTabCompletionIndex; D2_STATIC_GUARD_BSS(gnLobbyTabCompletionIndex, "D2Multi::ChatDlg::RunChatLobbyScreen::gnLobbyTabCompletionIndex");
 
     D2ControlStrc* pCreatedForm;
     ::D2WinButton* pUserListButton;
@@ -4839,7 +4839,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     if (!pNetworkUnknown->pfnIsSocketConnected()) {
       gnOpenBNetMode = 4;
     } else {
-    IMAGE_LoadPredefinedImagesExEx();
+    ImageLoadPredefinedImagesExEx();
     D2Win::Src::D2WinMain::SetCursorDC6(gpDC6CursorOpenHand);
     gpChatMessagesTextBox = 0;
     if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
@@ -4859,18 +4859,18 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
 
       BattleNetNews = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x17);
     } else {
-      UIMENU_CantTestItBeacuseItCrash();
-      LAUNCHER_AllocCharSelectComponent(pD2IniConfig);
+      UIMenuCantTestItBeacuseItCrash();
+      sLauncherAllocCharSelectComponent(pD2IniConfig);
     }
 
     gpChatMessagesTextBox = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x15);
     if (OOGUtilities::D2IniData_multiplayer->szChannel[0]) {
       gpChatDlgInputEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x16);
-      D2Win::Src::D2WinEditBox::SetFilterCallback(gpChatDlgInputEditBox, (fpD2WinEditBoxFilter)CHATDLG_HandleTabCompletion);
-      D2Win::Src::D2WinEditBox::SetChangeCallback(gpChatDlgInputEditBox, ComCallback::EDITBOX_Cb_COMCALLBACK_ClearChannelUserList);
+      D2Win::Src::D2WinEditBox::SetFilterCallback(gpChatDlgInputEditBox, (fpD2WinEditBoxFilter)HandleTabCompletion);
+      D2Win::Src::D2WinEditBox::SetChangeCallback(gpChatDlgInputEditBox, ComCallback::EditboxCallbackCOMCallbackClearChannelUserList);
       D2Win::Src::D2WinMain::SetFocusedControl(&gpChatDlgInputEditBox->sControl);
       D2Win::Src::D2WinEditBox::SetMaxLength(gpChatDlgInputEditBox, 200);
-      ComCallback::COMCALLBACK_ClearChannelUserList();
+      ComCallback::ClearChannelUserList();
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListPrevPageButton, 1);
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListNextPageButton, 1);
       D2Win::Src::D2WinMain::SetUnsetFlag0x08(gpLobbyForm0.pCtlLobbyUserListPrevLineButton, 1);
@@ -4878,7 +4878,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       ppUserListBtn = gaChatUserListButtonArray;
       int nX = 0x28;
       do {
-        pUserListButton = D2Win::Src::D2WinButton::D2WinButton(nX, 0x24f, 0x3c, 100, nullptr, ComCallback::COMCALLBACK_HandleUserListClick, 0, 0, 4, 0, nullptr);
+        pUserListButton = D2Win::Src::D2WinButton::D2WinButton(nX, 0x24f, 0x3c, 100, nullptr, ComCallback::HandleUserListClick, 0, 0, 4, 0, nullptr);
         *ppUserListBtn = pUserListButton;
         nX += 0x3c;
         ppUserListBtn++;
@@ -4892,8 +4892,8 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
       }
     }
 
-    CHATDLG_ClearChatHistory();
-    CHATDLG_DestroyAllForms();
+    ClearChatHistory();
+    FreeAllForms();
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
@@ -4902,9 +4902,9 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
     D2ControlStrc* pGameListForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x18);
     ghWndGameNameEditBox = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x19);
     pGameListCache = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1a);
-    D2MCPClient::McpConnect::SetMessageCallback(CHATDLG_StorePlayerName);
+    D2MCPClient::McpConnect::SetMessageCallback(StorePlayerName);
     D2MCPClient::McpConnect::SendMotd();
-    CHATDLG_RefreshGameNameDisplay();
+    RefreshGameNameDisplay();
     D2ControlStrc* pGameInfoForm = D2Win::Src::D2WinMain::FormsCreateAnyForm(OOGUtilities::gaPredefinedForms_b + 0x1b);
     if (OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Died && OOGUtilities::D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
       D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyCreateButton->sControl, 0);
@@ -4922,7 +4922,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
 
     gbIsChannelScreen = (uint32_t)(OOGUtilities::D2IniData_multiplayer->nScreenToShow == 4);
     D2Win::Src::D2WinMain::SetControlVisible(&gpLobbyForm0.pCtlLobbyLadderButton->sControl, (uint32_t)!gbIsChannelScreen);
-    if (OOGUtilities::OOGMENU_RestoreMCPConnection()) {
+    if (OOGUtilities::OOGMenuRestoreMCPConnection()) {
       sprintf(szRealmAndName, "%s,%s", pD2IniConfig->szCharacterRealm, pD2IniConfig->szNAME);
       dwFlags = 0;
       if (pD2IniConfig->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Expansion) {
@@ -4945,7 +4945,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
         // Both callbacks return int here; the news sender takes void-returning ones and ignores the result.
         typedef void (__fastcall *fnNewsEntryCallback)(uint32_t, char *);
         typedef void (__stdcall *fnNewsDoneCallback)();
-        pNetworkUnknown->pfnSendNewsInfo((fnNewsEntryCallback)CHATDLG_DisplayTimestampedMessage, (fnNewsDoneCallback)CHATDLG_EnqueueClearMessage);
+        pNetworkUnknown->pfnSendNewsInfo((fnNewsEntryCallback)DisplayTimestampedMessage, (fnNewsDoneCallback)EnqueueClearMessage);
       }
 
       /* Wait until game is either created or failed */ D2Win::Src::D2WinMain::MessagePump((pfnFramePump)OOGUtilities::JoinOrCreateGame);
@@ -4968,10 +4968,10 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
 
     GetTickCount();
     D2Sound::Src::D2SoundFast::FreeSoundEffectBuffers();
-    ComCallback::COMCALLBACK_ClearAllChannelUsers();
+    ComCallback::ClearAllChannelUsers();
     D2Win::Src::D2Comp::FreeAllCompositeUnits();
-    CHATDLG_DestroyAllForms();
-    CHATDLG_FreePlayerNameList();
+    FreeAllForms();
+    FreePlayerNameList();
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpChatMessagesTextBox);
     if (BattleNetNews) {
       D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&BattleNetNews);
@@ -5028,7 +5028,7 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
 
     D2Win::Src::D2WinMain::SetBackgroundDC6(nullptr);
     D2Win::Src::D2WinMain::SetCursorDC6(nullptr);
-    LAUNCHER_FreeLauncherImages();
+    LauncherFreeLauncherImages();
     }
     D2Lang::StrTable::strtable::StringTableFreeStringTables();
     return 1;
@@ -5039,11 +5039,11 @@ int __fastcall CHATDLG_RunChatLobbyScreen(D2IniConfigStrc * pD2IniConfig) {
 namespace D2Multi::OOGUtilities {
 
 // 1.14d mac: 002d21fe
-int32_t __fastcall fAPPMODE_multiplayer_ReturnAppMode_Caller(D2IniConfigStrc * pD2IniConfig) {
+int32_t __fastcall AppModeMultiplayerReturnAppModeCaller(D2IniConfigStrc * pD2IniConfig) {
     D2IniData_multiplayer = pD2IniConfig;
     D2Win::D2GFX::UIInit();
     D2Win::D2GFX::SetVideoMode(1);
-    ChatDlg::CHATDLG_RunChatLobbyScreen(pD2IniConfig);
+    ChatDlg::RunChatLobbyScreen(pD2IniConfig);
     D2Win::Src::D2WinMain::FreeInGameGFX();
     return gnOpenBNetMode;
 }
@@ -5075,9 +5075,9 @@ static __forceinline int OOGUTIL_FindReplyMessage(char * szText, char * szCopy, 
 }
 
 // codegen-chosen: the typed line first and the command second, the original's register order
-static uint32_t OOGUTIL_HandleReplyCommand(char * szText, char * szCommand) {
+static uint32_t sOOGUtilHandleReplyCommand(char * szText, char * szCommand) {
     const size_t nCommandLen = strlen(szCommand);
-    if (!someStrCompare(szText, szCommand)) {
+    if (!sSomeStrCompare(szText, szCommand)) {
       if (szText[nCommandLen] == ' ' || !szText[nCommandLen]) {
         char szMessageBuffer[260];
         if (!strlen(gszOogReplyCommandBuffer)) {
@@ -5109,7 +5109,7 @@ static uint32_t OOGUTIL_HandleReplyCommand(char * szText, char * szCommand) {
           return 1;
         }
         if (!pNetworkUnknown->pfnIsSocketConnected()) {
-          UIMENU_DrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+          UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
           return 1;
         }
 
@@ -5122,12 +5122,12 @@ static uint32_t OOGUTIL_HandleReplyCommand(char * szText, char * szCommand) {
     return 0;
 }
 
-// OnPress handler of a ladder-board button: destroys the chat forms (CHATDLG_DestroyAllForms), opens the ladder with CHATDLG_OpenLadderClassicHardcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0 and gnLadderBoardSelectedRank = 0; returns 1.
+// OnPress handler of a ladder-board button: destroys the chat forms (FreeAllForms), opens the ladder with OpenLadderClassicHardcore, sets the ladder type byte g_nLadderFilterMode (0070cd62) = 0 and gnLadderBoardSelectedRank = 0; returns 1.
 // Unreferenced by code; its address is the OnPress field (+0x20) of the button form at 0070e020 (string 0x14c6) in the FORMS_PredefinedFormStrc table.
 // 1.14d mac: 002ce37f
-BOOL __stdcall CHATDLG_OnPressLadderClassicHardcore(D2ControlMsg * pControlMsg) {
-    CHATDLG_DestroyAllForms();
-    CHATDLG_OpenLadderClassicHardcore();
+BOOL __stdcall OnPressLadderClassicHardcore(D2ControlMsg * pControlMsg) {
+    FreeAllForms();
+    OpenLadderClassicHardcore();
     g_nLadderFilterMode = 0;
     gnLadderBoardSelectedRank = 0;
     return 1;
@@ -5137,15 +5137,15 @@ BOOL __stdcall CHATDLG_OnPressLadderClassicHardcore(D2ControlMsg * pControlMsg) 
 
 namespace D2Multi {
 
-// OnPress of the chat-lobby CHANNEL button gpCtlLobbyChannelButton (gaPredefinedForms_b[7], string 0x14c2): releases the JOIN, LADDER and CREATE buttons, destroys the lobby side forms and opens the Create/Join Channels dialog (OOGUTIL_OpenChannelDialog); returns 1.
+// OnPress of the chat-lobby CHANNEL button gpCtlLobbyChannelButton (gaPredefinedForms_b[7], string 0x14c2): releases the JOIN, LADDER and CREATE buttons, destroys the lobby side forms and opens the Create/Join Channels dialog (OpenChannelDialog); returns 1.
 // Provenance: asm 00442370; fpOnPressCallback of record 0070cfa0.
 // 1.14d mac: 002cd9a0
-BOOL __stdcall CHATDLG_DestroyFormsAndOpenChannelDialog(D2ControlMsg * pControlMsg) {
+BOOL __stdcall ChatDlgFreeFormsAndOpenChannelDialog(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
-    ChatDlg::CHATDLG_DestroyAllForms();
-    OOGUtilities::OOGUTIL_OpenChannelDialog();
+    ChatDlg::FreeAllForms();
+    OOGUtilities::OpenChannelDialog();
     return 1;
 }
 
@@ -5153,33 +5153,33 @@ BOOL __stdcall CHATDLG_DestroyFormsAndOpenChannelDialog(D2ControlMsg * pControlM
 
 namespace D2Multi::ChatDlg {
 
-// The Mac build inlines this into CHAT_SendOutOfGameMessage (1.14d mac: 002d269b).
-void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
-    CHATDLG_AppendChatToHistory(szText);
-    if (OOGUTIL_HandleReplyCommand(szText, "/r")) {
+// The Mac build inlines this into ChatSendOutOfGameMessage (1.14d mac: 002d269b).
+void __fastcall OOGUtilHandleChatCommands(char * szText) {
+    sAppendChatToHistory(szText);
+    if (sOOGUtilHandleReplyCommand(szText, "/r")) {
       return;
     }
 
-    if (OOGUTIL_HandleReplyCommand(szText, "/reply")) {
+    if (sOOGUtilHandleReplyCommand(szText, "/reply")) {
       return;
     }
 
-    if (CHATDLG_HandleNotifyCommand(szText, "/d2notify")) {
+    if (sHandleNotifyCommand(szText, "/d2notify")) {
       return;
     }
 
     // codegen-chosen: one statement per command arm with its own buffers, the original's straight if-chain
-    if (!someStrCompare(szText, "/ignorepersist")) {
+    if (!sSomeStrCompare(szText, "/ignorepersist")) {
       D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->SavePersistentSetting(!D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->GetPersistentSetting());
       if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->GetPersistentSetting()) {
-        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba1), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba1), 3);
       } else {
-        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba2), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba2), 3);
       }
       return;
     }
 
-    if (!someStrCompare(szText, "/ignore ") || !someStrCompare(szText, "/squelch ")) {
+    if (!sSomeStrCompare(szText, "/ignore ") || !sSomeStrCompare(szText, "/squelch ")) {
       uint16_t wszFormatBuffer[0x208];
       uint16_t wszOutputBuffer[0x208];
       uint16_t wszNameWide[0x22];
@@ -5187,7 +5187,7 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
       Fog::File::CONTAINER_InitializeBuffer(wszFormatBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      CHATDLG_ParseCommandArgument(0x11, szText, szName);
+      sParseCommandArgument(0x11, szText, szName);
       if (!Storm::Source::SSTR::SStrCmpI(&szName[1], OOGUtilities::D2IniData_multiplayer->szLastBnetAccount, 0x7fffffff)) {
         return;
       }
@@ -5199,11 +5199,11 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
         D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba4), wszNameWide);
       }
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszFormatBuffer);
-      CHATDLG_AppendTextToTextBox(wszOutputBuffer, 3);
+      AppendTextToTextBox(wszOutputBuffer, 3);
       return;
     }
 
-    if (!someStrCompare(szText, "/unignore ") || !someStrCompare(szText, "/unsquelch ")) {
+    if (!sSomeStrCompare(szText, "/unignore ") || !sSomeStrCompare(szText, "/unsquelch ")) {
       uint16_t wszFormatBuffer[0x208];
       uint16_t wszOutputBuffer[0x208];
       uint16_t wszNameWide[0x22];
@@ -5211,7 +5211,7 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
       Fog::File::CONTAINER_InitializeBuffer(wszFormatBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       Fog::File::CONTAINER_InitializeBuffer(wszOutputBuffer, 2, 0x208, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
       Fog::File::CONTAINER_InitializeBuffer(wszNameWide, 2, 0x22, D2Lang::Unicode::UNISYS::StringZeroOneWCHAR);
-      CHATDLG_ParseCommandArgument(0x11, szText, szName);
+      sParseCommandArgument(0x11, szText, szName);
       D2Lang::toUnicode(wszNameWide, szName, 0x22);
       if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->RemoveByPattern(szName)) {
         D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba5), wszNameWide);
@@ -5219,52 +5219,52 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
         D2Lang::Unicode::UNISYS::sprintf(0x208, wszFormatBuffer, D2Lang::StrTable::strtable::GetLocaleString(0x2ba6), wszNameWide);
       }
       D2Lang::Unicode::UNISYS::toUnicode(wszOutputBuffer, wszFormatBuffer);
-      CHATDLG_AppendTextToTextBox(wszOutputBuffer, 3);
+      AppendTextToTextBox(wszOutputBuffer, 3);
       return;
     }
 
-    if (!someStrCompare(szText, "/filtermsg ")) {
+    if (!sSomeStrCompare(szText, "/filtermsg ")) {
       char szFilter[0x104];
-      CHATDLG_ParseCommandArgument(0x104, szText, szFilter);
+      sParseCommandArgument(0x104, szText, szFilter);
       if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->AddByAccountName(szFilter)) {
-        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba7), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba7), 3);
       } else {
-        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba8), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba8), 3);
       }
       return;
     }
 
-    if (!someStrCompare(szText, "/unfiltermsg ")) {
+    if (!sSomeStrCompare(szText, "/unfiltermsg ")) {
       char szFilter[0x104];
-      CHATDLG_ParseCommandArgument(0x104, szText, szFilter);
+      sParseCommandArgument(0x104, szText, szFilter);
       if (D2Common::Chat::Ignorelist::MISC_GetIgnorelist()->RemoveByAccountName(szFilter)) {
-        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba9), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2ba9), 3);
       } else {
-        CHATDLG_AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2baa), 3);
+        AppendTextToTextBox(D2Lang::StrTable::strtable::GetLocaleString(0x2baa), 3);
       }
       return;
     }
 
-    if (!someStrCompare(szText, "/homechannel ") || !someStrCompare(szText, "/defaultchannel ") || !someStrCompare(szText, "/home ")) {
+    if (!sSomeStrCompare(szText, "/homechannel ") || !sSomeStrCompare(szText, "/defaultchannel ") || !sSomeStrCompare(szText, "/home ")) {
       char szChannelName[0x20];
-      CHATDLG_ParseCommandArgument(0x20, szText, szChannelName);
+      sParseCommandArgument(0x20, szText, szChannelName);
       Storm::Source::SReg::SRegSaveString("Diablo II", "Default Channel", 0, szChannelName);
       return;
     }
 
-    if (!someStrCompare(szText, "/home")) {
+    if (!sSomeStrCompare(szText, "/home")) {
       char szChannelName[0x20];
       if (Storm::Source::SReg::SRegLoadString("Diablo II", "Default Channel", 0, szChannelName, 0x20)) {
 #if !defined(_WIN32) && D2_OS_MAC
         pNetworkUnknown->pfnSendJoinChannel(szChannelName, 0, 0);
 #endif
-        OOGUtilities::OOGUTIL_JoinChannelAndDestroyForms(szChannelName);
+        OOGUtilities::JoinChannelAndFreeForms(szChannelName);
       }
       return;
     }
 
     if (!pNetworkUnknown->pfnIsSocketConnected()) {
-      UIMENU_DrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+      UIMenuDrawTitleOnCenterSmaller(D2Lang::StrTable::strtable::GetLocaleString(0x14e7), OOG::DrawCallbackSetModeAndClearMsgLoop);
       return;
     }
 
@@ -5276,21 +5276,21 @@ void __fastcall OOGUTIL_HandleChatCommands(char * szText) {
 namespace D2Multi::OOGUtilities {
 
 // 1.14d mac: 002d269b
-int __stdcall CHAT_SendOutOfGameMessage() {
+int __stdcall ChatSendOutOfGameMessage() {
     uint16_t* wszTitle;
     if (gszOogChatInputBuffer[0] == '/') {
-      ChatDlg::OOGUTIL_HandleChatCommands(gszOogChatInputBuffer);
+      ChatDlg::OOGUtilHandleChatCommands(gszOogChatInputBuffer);
     } else {
       BOOL bConnected;
       bConnected = pNetworkUnknown->pfnIsSocketConnected();
       if (!bConnected) {
         wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
-        ChatDlg::UIMENU_DrawTitleOnCenterSmaller(wszTitle, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+        ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
         return 1;
       }
 
       pNetworkUnknown->pfnSendChatCommand((uint8_t*)gszOogChatInputBuffer);
-      ComCallback::COMCALLBACK_BroadcastChatMessage(gszOogChatInputBuffer);
+      ComCallback::BroadcastChatMessage(gszOogChatInputBuffer);
     }
 
     D2Win::Src::D2WinEditBox::SetTextWide(gpChatDlgInputEditBox, nullptr);
@@ -5303,12 +5303,12 @@ int __stdcall CHAT_SendOutOfGameMessage() {
     return 1;
 }
 
-// OnPress of the OK button (form 0x27, record 0070d5a0, string 0x13ee) of the chat password/CD-key warning popup that OOGUTIL_SendChatMessage opens: calls CHAT_SendOutOfGameMessage (the caller already emptied gszOogChatInputBuffer) and closes the popup (FORMS_DestroyListEx); returns 1.
-// Provenance: asm 004428b0..004428bf (RET 4); popup built by UIMENU_DrawTitleAndSubtitleOnCenterScreen, called only from OOGUTIL_SendChatMessage.
+// OnPress of the OK button (form 0x27, record 0070d5a0, string 0x13ee) of the chat password/CD-key warning popup that OOGUtilSendChatMessage opens: calls ChatSendOutOfGameMessage (the caller already emptied gszOogChatInputBuffer) and closes the popup (FormsFreeListEx); returns 1.
+// Provenance: asm 004428b0..004428bf (RET 4); popup built by UIMenuDrawTitleAndSubtitleOnCenterScreen, called only from OOGUtilSendChatMessage.
 // 1.14d mac: 002ce1ba
-BOOL __stdcall OOGUTIL_OnPressChatWarningOk(D2ControlMsg * pControlMsg) {
-    CHAT_SendOutOfGameMessage();
-    ChatDlg::FORMS_DestroyListEx();
+BOOL __stdcall OnPressChatWarningOk(D2ControlMsg * pControlMsg) {
+    ChatSendOutOfGameMessage();
+    ChatDlg::FormsFreeListEx();
     return 1;
 }
 
@@ -5317,46 +5317,46 @@ BOOL __stdcall OOGUTIL_OnPressChatWarningOk(D2ControlMsg * pControlMsg) {
 namespace D2Multi::ChatDlg {
 
 // 1.14d mac: 002d22e1
-int __fastcall OOGUTIL_SendChatMessage(char * szText, int32_t bUseChannelPrefix) {
+int __fastcall OOGUtilSendChatMessage(char * szText, int32_t bUseChannelPrefix) {
     BOOL bIsCommand = *szText == '/';
     Storm::Source::SMem::SMemZero(OOGUtilities::gszOogChatInputBuffer, sizeof(OOGUtilities::gszOogChatInputBuffer));
     if (bUseChannelPrefix && !bIsCommand && gpCurrentChatRoomContext) {
-      sprintf(OOGUtilities::gszOogChatInputBuffer, "/whisper *%s %s", OOGUtilities::OOGUTIL_GetAccountName(gpCurrentChatRoomContext->szUsername), szText);
+      sprintf(OOGUtilities::gszOogChatInputBuffer, "/whisper *%s %s", OOGUtilities::GetAccountName(gpCurrentChatRoomContext->szUsername), szText);
     } else {
       strcpy(OOGUtilities::gszOogChatInputBuffer, szText);
     }
 
-    if (CHATDLG_FindSubstringMatch(szText, *(int32_t*)OOGUtilities::D2IniData_multiplayer->padding_0x3C3, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->padding_0x3C3 + 4))) {
-      UIMENU_DrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b37), D2Lang::StrTable::strtable::GetLocaleString(0x2b38));
+    if (sFindSubstringMatch(szText, *(int32_t*)OOGUtilities::D2IniData_multiplayer->padding_0x3C3, *(int32_t*)(OOGUtilities::D2IniData_multiplayer->padding_0x3C3 + 4))) {
+      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b37), D2Lang::StrTable::strtable::GetLocaleString(0x2b38));
       OOGUtilities::gszOogChatInputBuffer[0] = '\0';
       return 0;
     }
 
-    if (CHATDLG_DetectCDKeyInString(szText)) {
-      UIMENU_DrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b7a), D2Lang::StrTable::strtable::GetLocaleString(0x2b7b));
+    if (DetectCDKeyInString(szText)) {
+      UIMenuDrawTitleAndSubtitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x2b7a), D2Lang::StrTable::strtable::GetLocaleString(0x2b7b));
       OOGUtilities::gszOogChatInputBuffer[0] = '\0';
       return 0;
     }
 
-    return OOGUtilities::CHAT_SendOutOfGameMessage();
+    return OOGUtilities::ChatSendOutOfGameMessage();
 }
 
-void StaticInit_6ca960() {
+void StaticInitChatMultiplayerUIActive() {
     // Static local variables (originally global data)
-    static unsigned int gbChatMultiplayerUIActive; D2_STATIC_GUARD_BSS(gbChatMultiplayerUIActive, "D2Multi::ChatDlg::StaticInit_6ca960::gbChatMultiplayerUIActive");
+    static unsigned int gbChatMultiplayerUIActive; D2_STATIC_GUARD_BSS(gbChatMultiplayerUIActive, "D2Multi::ChatDlg::StaticInitChatMultiplayerUIActive::gbChatMultiplayerUIActive");
 
     gbChatMultiplayerUIActive = Storm::Source::SSTR::SStrHash("Header", 0, 0);
 }
 
-void StaticInit_gbChatLobbyInitialize() {
+void StaticInitGbChatLobbyInitialize() {
     // Static local variables (originally global data)
-    static unsigned int gbChatLobbyInitialize; D2_STATIC_GUARD_BSS(gbChatLobbyInitialize, "D2Multi::ChatDlg::StaticInit_gbChatLobbyInitialize::gbChatLobbyInitialize");
+    static unsigned int gbChatLobbyInitialize; D2_STATIC_GUARD_BSS(gbChatLobbyInitialize, "D2Multi::ChatDlg::StaticInitGbChatLobbyInitialize::gbChatLobbyInitialize");
 
     gbChatLobbyInitialize = Storm::Source::SSTR::SStrHash("Game Time", 0, 0);
 }
 
 static void * keep_0043e180 = (0 ? (CHATDLG_UnixTimeToFileTime(*(uint32_t *)0, *(FILETIME * *)0), (void *)0) : (void *)0);
-static void * keep_0043e2e0 = (0 ? (CHATDLG_FreeChatMsgNode(*(void * * *)0), (void *)0) : (void *)0);
+static void * keep_0043e2e0 = (0 ? (sFreeChatMsgNode(*(void * * *)0), (void *)0) : (void *)0);
 static void * keep_0043f8a0 = (0 ? (SafeDefaultChannel(*(char * *)0), (void *)0) : (void *)0);
 
 } // namespace D2Multi::ChatDlg

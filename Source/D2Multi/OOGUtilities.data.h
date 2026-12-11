@@ -58,7 +58,7 @@ extern ::D2WinEditBox * gpOogGameNameEditControl;
 extern ::D2WinEditBox * gUIGameListGameNameEditBox;
 extern ::D2WinEditBox * gUIGameListGamePasswordEditBox;
 extern ::D2WinEditBox * gUIGameListMaxPlayersEditBox;
-// Edit box control handle for level restriction field in Create Game dialog (TCP/IP mode only). Populated in OOGUTIL_OpenCreateGameDialog, read by NET_MCP_CLIENT_PrepareGameCreatePacket. Part of Create Game UI state cluster at 0x00798c28-0x00798c64.
+// Edit box control handle for level restriction field in Create Game dialog (TCP/IP mode only). Populated in OpenCreateGameDialog, read by MCPPrepareGameCreatePacket. Part of Create Game UI state cluster at 0x00798c28-0x00798c64.
 extern ::D2WinEditBox * gUILevelRestrictionEditBox;
 extern ::D2WinButton * gUIGameListLevelRestrictionCheckbox;
 extern D2ControlStrc * gUIGameListLevelRestrictionInactiveImage;

@@ -4,7 +4,7 @@
   "file": "Source/D2Launch/Src/CharSel.cpp",
   "functions": [
     {
-      "name": "MAINMENU_GetRealmNameIfValid",
+      "name": "MainMenuGetRealmNameIfValid",
       "address": "00437a00",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "MAINMENU_GetRealmName",
-        "MAINMENU_GetRealmCount",
-        "MAINMENU_GetRealmNameIfValid"
+        "GetRealmName",
+        "GetRealmCount",
+        "MainMenuGetRealmNameIfValid"
       ],
       "dh": "570311ab",
       "paramStorage": [
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "name": "CHARSEL_FindRealmByName",
+      "name": "sFindRealmByName",
       "address": "00437a20",
       "lines": [
         {
@@ -37,9 +37,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_FindRealmByName",
-        "MAINMENU_GetRealmCount",
-        "MAINMENU_GetRealmName",
+        "sFindRealmByName",
+        "GetRealmCount",
+        "GetRealmName",
         "SStrCmpI"
       ],
       "usedTypes": [
@@ -69,7 +69,7 @@
       "paramStorage": []
     },
     {
-      "name": "CHARSEL_GetCachedRealmData",
+      "name": "GetCachedRealmData",
       "address": "00437a70",
       "lines": [
         {
@@ -81,7 +81,7 @@
       "calledFunctions": [
         "SStrHash",
         "GetTickCount",
-        "CHARSEL_GetCachedRealmData"
+        "GetCachedRealmData"
       ],
       "usedTypes": [
         "D2RealmCharListCacheEntryStrc",
@@ -96,7 +96,7 @@
       ]
     },
     {
-      "name": "CHARSEL_CacheRealmData",
+      "name": "CacheRealmData",
       "address": "00437ab0",
       "lines": [
         {
@@ -106,7 +106,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_CacheRealmData",
+        "CacheRealmData",
         "SStrHash",
         "SMemAlloc",
         "memcpy",
@@ -134,7 +134,7 @@
       ]
     },
     {
-      "name": "CHARSEL_FreeCachedRealmData",
+      "name": "FreeCachedRealmData",
       "address": "00437b90",
       "lines": [
         {
@@ -144,9 +144,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_FreeCachedRealmData",
+        "FreeCachedRealmData",
         "SMemFree",
-        "MAINMENU_FreeRealmList"
+        "FreeRealmList"
       ],
       "usedTypes": [
         "D2RealmCharListCacheEntryStrc"
@@ -154,7 +154,7 @@
       "dh": "122e4823"
     },
     {
-      "name": "UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide",
+      "name": "UIMenuItsLikeRealmSelectionMenuButOffsetToRightSide",
       "address": "00437bf0",
       "lines": [
         {
@@ -164,8 +164,8 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuItsLikeRealmSelectionMenuButOffsetToRightSide",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08"
       ],
@@ -187,7 +187,7 @@
       ]
     },
     {
-      "name": "CHARSEL_SelectRealmInDropdown",
+      "name": "sSelectRealmInDropdown",
       "address": "00437cb0",
       "lines": [
         {
@@ -197,9 +197,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_SelectRealmInDropdown",
-        "MAINMENU_GetRealmCount",
-        "MAINMENU_GetRealmName",
+        "sSelectRealmInDropdown",
+        "GetRealmCount",
+        "GetRealmName",
         "SStrCmpI",
         "SetLineColor"
       ],
@@ -230,7 +230,7 @@
       "dh": "1793748c"
     },
     {
-      "name": "CHARSEL_IsBetaRealm",
+      "name": "sIsBetaRealm",
       "address": "00437d20",
       "lines": [
         {
@@ -240,7 +240,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_IsBetaRealm",
+        "sIsBetaRealm",
         "win2Unicode",
         "StringCompareWideStrings"
       ],
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00437f30",
+      "name": "CopySaveFileBaseName",
       "address": "00437f30",
       "lines": [
         {
@@ -269,7 +269,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "Unreferenced_00437f30"
+        "CopySaveFileBaseName"
       ],
       "dh": "a0eb5ed7",
       "paramStorage": [
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "name": "CHARSEL_GetClassNameString",
+      "name": "sGetClassNameString",
       "address": "00437f60",
       "lines": [
         {
@@ -290,7 +290,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_GetClassNameString",
+        "sGetClassNameString",
         "GetLocaleString",
         "strcpy"
       ],
@@ -310,7 +310,7 @@
       ]
     },
     {
-      "name": "CHARSEL_ClassHasAlternateDeath",
+      "name": "sClassHasAlternateDeath",
       "address": "00438030",
       "lines": [
         {
@@ -320,7 +320,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_ClassHasAlternateDeath"
+        "sClassHasAlternateDeath"
       ],
       "dh": "76b0f73b",
       "paramStorage": [
@@ -331,7 +331,7 @@
       ]
     },
     {
-      "name": "CHARSEL_DestroySelectedChar",
+      "name": "FreeSelectedChar",
       "address": "00438060",
       "lines": [
         {
@@ -341,14 +341,14 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_DestroySelectedChar",
+        "FreeSelectedChar",
         "DestroyCompositeUnit",
         "FreeClientMemory"
       ],
       "dh": "2cffc8d5"
     },
     {
-      "name": "CHARSEL_GetDaysUntilExpiry",
+      "name": "sGetDaysUntilExpiry",
       "address": "004380b0",
       "lines": [
         {
@@ -358,7 +358,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_GetDaysUntilExpiry",
+        "sGetDaysUntilExpiry",
         "_time32"
       ],
       "usedTypes": [
@@ -374,7 +374,7 @@
       ]
     },
     {
-      "name": "DRAW_LocalCharsInSelectionScreen",
+      "name": "DrawLocalCharsInSelectionScreen",
       "address": "004380f0",
       "lines": [
         {
@@ -384,7 +384,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "DRAW_LocalCharsInSelectionScreen",
+        "DrawLocalCharsInSelectionScreen",
         "ClearAllLines",
         "GetLanguageCode",
         "SetLinePadding",
@@ -396,7 +396,7 @@
         "D2CompGetTitleFromProgress",
         "SetTextFromAnsi",
         "sprintf",
-        "CHARSEL_GetClassNameString",
+        "sGetClassNameString",
         "win2Unicode",
         "strcpy",
         "toUnicode",
@@ -416,7 +416,7 @@
       "dh": "194fa714"
     },
     {
-      "name": "DRAW_LocalCharsInSelectionScreen0",
+      "name": "DrawLocalCharsInSelectionScreen0",
       "address": "00438560",
       "lines": [
         {
@@ -426,9 +426,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "DRAW_LocalCharsInSelectionScreen0",
+        "DrawLocalCharsInSelectionScreen0",
         "D2CheckExpansionGame",
-        "DRAW_LocalCharsInSelectionScreen",
+        "DrawLocalCharsInSelectionScreen",
         "GetLocaleString",
         "WideCharToUTF8",
         "SetControlActive",
@@ -446,11 +446,11 @@
         "D2CompGetTitleFromProgress",
         "sprintf",
         "SetTextFromAnsi",
-        "CHARSEL_GetClassNameString",
+        "sGetClassNameString",
         "win2Unicode",
         "strcpy",
         "toUnicode",
-        "CHARSEL_GetDaysUntilExpiry",
+        "sGetDaysUntilExpiry",
         "sprintf"
       ],
       "usedTypes": [
@@ -466,7 +466,7 @@
       "dh": "cef6182c"
     },
     {
-      "name": "SAVEFILE_ParseSaveData",
+      "name": "sSaveFileParseSaveData",
       "address": "00438ad0",
       "lines": [
         {
@@ -476,14 +476,14 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "SAVEFILE_ParseSaveData",
+        "sSaveFileParseSaveData",
         "AllocClientMemory",
         "SStrCopy",
         "win2Unicode",
         "ReadEncodedInt14Bit",
-        "CHARSEL_IsBetaRealm",
+        "sIsBetaRealm",
         "WideToMultiByte",
-        "LAUNCHER_DeleteCharacterFiles",
+        "DeleteCharacterFiles",
         "memset",
         "strncpy",
         "D2CheckExpansionGame",
@@ -494,7 +494,7 @@
         "SetAnimationSpeed",
         "SetCurrentFrame",
         "SetAnimationMode",
-        "DRAW_LocalCharsInSelectionScreen0"
+        "DrawLocalCharsInSelectionScreen0"
       ],
       "usedTypes": [
         "D2CharSelCompStrc",
@@ -529,7 +529,7 @@
       ]
     },
     {
-      "name": "CHARSEL_DestroyAllCharEntries",
+      "name": "FreeAllCharEntries",
       "address": "00438ea0",
       "lines": [
         {
@@ -539,7 +539,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_DestroyAllCharEntries",
+        "FreeAllCharEntries",
         "DestroyCompositeUnit",
         "FreeClientMemory"
       ],
@@ -549,7 +549,7 @@
       "dh": "c0453f04"
     },
     {
-      "name": "Unreferenced_00438f40",
+      "name": "IsValidCharName",
       "address": "00438f40",
       "lines": [
         {
@@ -559,7 +559,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "Unreferenced_00438f40"
+        "IsValidCharName"
       ],
       "dh": "a41c9402",
       "paramStorage": [
@@ -570,7 +570,7 @@
       ]
     },
     {
-      "name": "CHARSEL_EnumerateLocalSaves",
+      "name": "EnumLocalSaves",
       "address": "00438f70",
       "lines": [
         {
@@ -580,11 +580,11 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_EnumerateLocalSaves",
+        "EnumLocalSaves",
         "GetAndCreateSavePath",
         "sprintf",
-        "LAUNCHER_LoadCharacterAppearanceFromD2s",
-        "SAVEFILE_ParseSaveData"
+        "LoadCharacterAppearanceFromD2s",
+        "sSaveFileParseSaveData"
       ],
       "usedTypes": [
         "_WIN32_FIND_DATAA",
@@ -594,7 +594,7 @@
       "dh": "2af58d20"
     },
     {
-      "name": "CHARSEL_UpdateSelectionExpansion",
+      "name": "UpdateSelectionExpansion",
       "address": "004390a0",
       "lines": [
         {
@@ -604,7 +604,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_UpdateSelectionExpansion",
+        "UpdateSelectionExpansion",
         "SetPosition",
         "SetControlActive",
         "SetControlVisible",
@@ -618,7 +618,7 @@
       "dh": "28bec30c"
     },
     {
-      "name": "CHARSEL_UpdateSelectedCharDisplay",
+      "name": "UpdateSelectedCharDisplay",
       "address": "00439210",
       "lines": [
         {
@@ -628,9 +628,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_UpdateSelectedCharDisplay",
+        "UpdateSelectedCharDisplay",
         "D2CheckExpansionGame",
-        "CHARSEL_UpdateSelectionExpansion",
+        "UpdateSelectionExpansion",
         "SetControlVisible",
         "SetPosition",
         "SetControlActive",
@@ -639,7 +639,7 @@
         "AllocClientMemory",
         "SMemCopy",
         "ClearAllLines",
-        "CHARSEL_ClassHasAlternateDeath",
+        "sClassHasAlternateDeath",
         "AllocCharSelectComponent",
         "SetAnimationSpeed",
         "SetCurrentFrame",
@@ -650,7 +650,7 @@
         "CONTAINER_InitializeBuffer",
         "sprintf",
         "SetTextFromAnsi",
-        "CHARSEL_GetClassNameString",
+        "sGetClassNameString",
         "win2Unicode",
         "GetLocaleString",
         "strcpy",
@@ -674,7 +674,7 @@
       "dh": "7ae61e45"
     },
     {
-      "name": "UIMENU_SelectDifficultySinglePlayerOrTcpip",
+      "name": "UIMenuSelectDifficultySinglePlayerOrTcpip",
       "address": "00439780",
       "lines": [
         {
@@ -684,9 +684,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "UIMENU_SelectDifficultySinglePlayerOrTcpip",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuSelectDifficultySinglePlayerOrTcpip",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
@@ -724,13 +724,13 @@
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
         "SelectCharHandler",
-        "thunk_UIMENU_CreateHeroSinglePlayer",
+        "UIMenuCreateHeroSinglePlayerThunk",
         "ClearAllLines",
         "GetLocaleString",
         "SetText",
         "D2CheckExpansionGame",
-        "MAINMENU_ShowPopupWithCancel",
-        "UIMENU_SelectDifficultySinglePlayerOrTcpip",
+        "ShowPopupWithCancel",
+        "UIMenuSelectDifficultySinglePlayerOrTcpip",
         "WideToMultiByte",
         "SelectedCharBnetSingleTcpIp"
       ],
@@ -753,7 +753,7 @@
       ]
     },
     {
-      "name": "UIMENU_CALLBACK_SetDificultySingleplayerTcpIp",
+      "name": "UIMenuCallbackSetDificultySingleplayerTcpIp",
       "address": "00439af0",
       "lines": [
         {
@@ -763,8 +763,8 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "UIMENU_CALLBACK_SetDificultySingleplayerTcpIp",
-        "FORMS_DestroyList",
+        "UIMenuCallbackSetDificultySingleplayerTcpIp",
+        "FormsFreeList",
         "WideToMultiByte",
         "SelectedCharBnetSingleTcpIp"
       ],
@@ -785,7 +785,7 @@
       ]
     },
     {
-      "name": "UIMENU_Callback_NormalButtonSingleplayerTcpIp",
+      "name": "UIMenuCallbackNormalButtonSingleplayerTcpIp",
       "address": "00439b80",
       "lines": [
         {
@@ -795,8 +795,8 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "UIMENU_Callback_NormalButtonSingleplayerTcpIp",
-        "UIMENU_CALLBACK_SetDificultySingleplayerTcpIp"
+        "UIMenuCallbackNormalButtonSingleplayerTcpIp",
+        "UIMenuCallbackSetDificultySingleplayerTcpIp"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -810,7 +810,7 @@
       ]
     },
     {
-      "name": "UIMENU_Callback_NightmareButtonSingleplayerTcpIp",
+      "name": "UIMenuCallbackNightmareButtonSingleplayerTcpIp",
       "address": "00439ba0",
       "lines": [
         {
@@ -820,8 +820,8 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "UIMENU_Callback_NightmareButtonSingleplayerTcpIp",
-        "UIMENU_CALLBACK_SetDificultySingleplayerTcpIp"
+        "UIMenuCallbackNightmareButtonSingleplayerTcpIp",
+        "UIMenuCallbackSetDificultySingleplayerTcpIp"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -835,7 +835,7 @@
       ]
     },
     {
-      "name": "UIMENU_Callback_HellButtonSingleplayerTcpIp",
+      "name": "UIMenuCallbackHellButtonSingleplayerTcpIp",
       "address": "00439bc0",
       "lines": [
         {
@@ -845,8 +845,8 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "UIMENU_Callback_HellButtonSingleplayerTcpIp",
-        "UIMENU_CALLBACK_SetDificultySingleplayerTcpIp"
+        "UIMenuCallbackHellButtonSingleplayerTcpIp",
+        "UIMenuCallbackSetDificultySingleplayerTcpIp"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -860,7 +860,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressShowExpansionCreditsPage",
+      "name": "MainMenuOnPressShowExpansionCreditsPage",
       "address": "00439be0",
       "lines": [
         {
@@ -870,10 +870,10 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "MAINMENU_OnPressShowExpansionCreditsPage",
+        "MainMenuOnPressShowExpansionCreditsPage",
         "D2CheckExpansionGame",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
@@ -894,7 +894,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressDestroyFormListIfExpansion",
+      "name": "MainMenuOnPressDestroyFormListIfExpansion",
       "address": "00439ca0",
       "lines": [
         {
@@ -904,9 +904,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "MAINMENU_OnPressDestroyFormListIfExpansion",
+        "MainMenuOnPressDestroyFormListIfExpansion",
         "D2CheckExpansionGame",
-        "FORMS_DestroyList"
+        "FormsFreeList"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -920,7 +920,7 @@
       ]
     },
     {
-      "name": "UIMENU_AreYouSureWouWantToDeleteThisCharacter",
+      "name": "UIMenuAreYouSureWouWantToDeleteThisCharacter",
       "address": "00439cc0",
       "lines": [
         {
@@ -930,9 +930,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "UIMENU_AreYouSureWouWantToDeleteThisCharacter",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuAreYouSureWouWantToDeleteThisCharacter",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
@@ -948,7 +948,7 @@
       "dh": "2745b2b2"
     },
     {
-      "name": "CHARSEL_OnPressDestroyFormList",
+      "name": "OnPressDestroyFormList",
       "address": "00439d40",
       "lines": [
         {
@@ -958,8 +958,8 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_OnPressDestroyFormList",
-        "FORMS_DestroyList"
+        "OnPressDestroyFormList",
+        "FormsFreeList"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -973,7 +973,7 @@
       ]
     },
     {
-      "name": "CHARSEL_OnPressConfirmDeleteCharacter",
+      "name": "OnPressConfirmDeleteCharacter",
       "address": "00439d50",
       "lines": [
         {
@@ -983,8 +983,8 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_OnPressConfirmDeleteCharacter",
-        "UIMENU_AreYouSureWouWantToDeleteThisCharacter"
+        "OnPressConfirmDeleteCharacter",
+        "UIMenuAreYouSureWouWantToDeleteThisCharacter"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -998,7 +998,7 @@
       ]
     },
     {
-      "name": "CHARSEL_OnPressScrollCharListUp",
+      "name": "OnPressScrollCharListUp",
       "address": "00439d60",
       "lines": [
         {
@@ -1008,9 +1008,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_OnPressScrollCharListUp",
-        "DRAW_LocalCharsInSelectionScreen0",
-        "CHARSEL_UpdateSelectedCharDisplay"
+        "OnPressScrollCharListUp",
+        "DrawLocalCharsInSelectionScreen0",
+        "UpdateSelectedCharDisplay"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1024,7 +1024,7 @@
       ]
     },
     {
-      "name": "CHARSEL_OnPressScrollCharListDown",
+      "name": "OnPressScrollCharListDown",
       "address": "00439da0",
       "lines": [
         {
@@ -1034,9 +1034,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_OnPressScrollCharListDown",
-        "DRAW_LocalCharsInSelectionScreen0",
-        "CHARSEL_UpdateSelectedCharDisplay"
+        "OnPressScrollCharListDown",
+        "DrawLocalCharsInSelectionScreen0",
+        "UpdateSelectedCharDisplay"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1050,7 +1050,7 @@
       ]
     },
     {
-      "name": "MAINMENU_CharSelScrollbarCallback",
+      "name": "MainMenuCharSelScrollbarCallback",
       "address": "00439df0",
       "lines": [
         {
@@ -1060,10 +1060,10 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "MAINMENU_CharSelScrollbarCallback",
+        "MainMenuCharSelScrollbarCallback",
         "RefreshScrollbar",
-        "DRAW_LocalCharsInSelectionScreen0",
-        "CHARSEL_UpdateSelectedCharDisplay"
+        "DrawLocalCharsInSelectionScreen0",
+        "UpdateSelectedCharDisplay"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -1077,7 +1077,7 @@
       ]
     },
     {
-      "name": "CHARSEL_ScrollCharList",
+      "name": "ScrollCharList",
       "address": "00439e60",
       "lines": [
         {
@@ -1087,7 +1087,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_ScrollCharList",
+        "ScrollCharList",
         "RefreshScrollbar",
         "SetScrollbarPosition"
       ],
@@ -1103,7 +1103,7 @@
       ]
     },
     {
-      "name": "CHARSEL_HandleKeyNavExpansion",
+      "name": "HandleKeyNavExpansion",
       "address": "00439e90",
       "lines": [
         {
@@ -1113,10 +1113,10 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_HandleKeyNavExpansion",
-        "CHARSEL_ScrollCharList",
-        "DRAW_LocalCharsInSelectionScreen0",
-        "CHARSEL_UpdateSelectedCharDisplay"
+        "HandleKeyNavExpansion",
+        "ScrollCharList",
+        "DrawLocalCharsInSelectionScreen0",
+        "UpdateSelectedCharDisplay"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1131,7 +1131,7 @@
       ]
     },
     {
-      "name": "CHARSEL_HandleKeyNavClassic",
+      "name": "HandleKeyNavClassic",
       "address": "0043a0d0",
       "lines": [
         {
@@ -1141,11 +1141,11 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_HandleKeyNavClassic",
+        "HandleKeyNavClassic",
         "D2CheckExpansionGame",
-        "CHARSEL_HandleKeyNavExpansion",
-        "DRAW_LocalCharsInSelectionScreen0",
-        "CHARSEL_UpdateSelectedCharDisplay"
+        "HandleKeyNavExpansion",
+        "DrawLocalCharsInSelectionScreen0",
+        "UpdateSelectedCharDisplay"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1159,7 +1159,7 @@
       ]
     },
     {
-      "name": "CHARSEL_SetStatusMessage",
+      "name": "sSetStatusMessage",
       "address": "0043a1f0",
       "lines": [
         {
@@ -1169,7 +1169,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_SetStatusMessage",
+        "sSetStatusMessage",
         "ClearAllLines",
         "GetLocaleString",
         "SetText",
@@ -1190,7 +1190,7 @@
       ]
     },
     {
-      "name": "CHARSEL_ShowWaitTimeout",
+      "name": "ShowWaitTimeout",
       "address": "0043a270",
       "lines": [
         {
@@ -1200,7 +1200,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_ShowWaitTimeout",
+        "ShowWaitTimeout",
         "ClearAllLines",
         "GetTickCount",
         "GetLocaleString",
@@ -1213,7 +1213,7 @@
       "dh": "671c4d3d"
     },
     {
-      "name": "CHARSEL_InitRealmSelection",
+      "name": "InitRealmSelection",
       "address": "0043a2b0",
       "lines": [
         {
@@ -1223,22 +1223,22 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_InitRealmSelection",
-        "MAINMENU_QueryAndBuildRealmList",
-        "MAINMENU_GetRealmCount",
-        "LAUNCHER_DisconnectFromBnet",
-        "FORMS_CreateAnyFormFromListExEx",
+        "InitRealmSelection",
+        "QueryAndBuildRealmList",
+        "GetRealmCount",
+        "DisconnectFromBnet",
+        "FormsCreateAnyFormFromListExEx",
         "DisableSpaceKey",
         "SetRepeating",
         "GetLocaleString",
         "SetText",
         "SRegLoadString",
-        "CHARSEL_FindRealmByName",
+        "sFindRealmByName",
         "Realm",
         "SStrCopy",
         "SRegSaveString",
-        "MAINMENU_GetRealmName",
-        "MAINMENU_ShowPopupWithCancel"
+        "GetRealmName",
+        "ShowPopupWithCancel"
       ],
       "usedTypes": [
         "D2BNetGatewayAccessStr",
@@ -1251,7 +1251,7 @@
       "dh": "b99437d3"
     },
     {
-      "name": "CHARSEL_CreateCharEntry",
+      "name": "CreateCharEntry",
       "address": "0043a460",
       "lines": [
         {
@@ -1261,7 +1261,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_CreateCharEntry",
+        "CreateCharEntry",
         "AllocClientMemory",
         "WideCharToUTF8",
         "strcpy",
@@ -1269,7 +1269,7 @@
         "SetAnimationSpeed",
         "SetCurrentFrame",
         "SetAnimationMode",
-        "DRAW_LocalCharsInSelectionScreen0"
+        "DrawLocalCharsInSelectionScreen0"
       ],
       "usedTypes": [
         "D2CharSelCompStrc",
@@ -1300,7 +1300,7 @@
       ]
     },
     {
-      "name": "CHARSEL_AddCreateNewEntry",
+      "name": "AddCreateNewEntry",
       "address": "0043a5d0",
       "lines": [
         {
@@ -1310,9 +1310,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_AddCreateNewEntry",
+        "AddCreateNewEntry",
         "GetLocaleString",
-        "CHARSEL_CreateCharEntry"
+        "CreateCharEntry"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1321,7 +1321,7 @@
       "dh": "f35fd8c6"
     },
     {
-      "name": "CHARSEL_AddRetrievingEntry",
+      "name": "AddRetrievingEntry",
       "address": "0043a610",
       "lines": [
         {
@@ -1331,9 +1331,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_AddRetrievingEntry",
+        "AddRetrievingEntry",
         "GetLocaleString",
-        "CHARSEL_CreateCharEntry"
+        "CreateCharEntry"
       ],
       "usedTypes": [
         "WCHAR"
@@ -1341,7 +1341,7 @@
       "dh": "f51a91da"
     },
     {
-      "name": "CHARSEL_ClearCharDetailUI",
+      "name": "ClearCharDetailUI",
       "address": "0043a650",
       "lines": [
         {
@@ -1351,7 +1351,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_ClearCharDetailUI",
+        "ClearCharDetailUI",
         "DestroyCompositeUnit",
         "FreeClientMemory",
         "ClearAllLines",
@@ -1362,7 +1362,7 @@
       "dh": "a164862d"
     },
     {
-      "name": "CHARSEL_ResetCharListUI",
+      "name": "ResetCharListUI",
       "address": "0043a730",
       "lines": [
         {
@@ -1372,15 +1372,15 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_ResetCharListUI",
+        "ResetCharListUI",
         "SetControlVisible",
         "D2CheckExpansionGame",
-        "CHARSEL_UpdateSelectedCharDisplay"
+        "UpdateSelectedCharDisplay"
       ],
       "dh": "1d246ce4"
     },
     {
-      "name": "Unreferenced_0043a7e0",
+      "name": "ResetCharSelection",
       "address": "0043a7e0",
       "lines": [
         {
@@ -1390,14 +1390,14 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "Unreferenced_0043a7e0",
-        "FORMS_DestroyList",
-        "CHARSEL_ResetCharListUI"
+        "ResetCharSelection",
+        "FormsFreeList",
+        "ResetCharListUI"
       ],
       "dh": "2cdaa17c"
     },
     {
-      "name": "UIMENU_ChangeHavingMultipleRealmsAsia123",
+      "name": "UIMenuChangeHavingMultipleRealmsAsia123",
       "address": "0043a800",
       "lines": [
         {
@@ -1407,21 +1407,21 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "UIMENU_ChangeHavingMultipleRealmsAsia123",
+        "UIMenuChangeHavingMultipleRealmsAsia123",
         "D2CheckExpansionGame",
-        "FORMS_CreateAnyFormFromList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "UIMENU_ItsLikeRealmSelectionMenuButOffsetToRightSide",
+        "UIMenuItsLikeRealmSelectionMenuButOffsetToRightSide",
         "GetLocaleString",
         "SetText",
         "SetLinePadding",
-        "MAINMENU_GetRealmCount",
-        "MAINMENU_GetRealmName",
+        "GetRealmCount",
+        "GetRealmName",
         "SetTextFromAnsiSimple",
         "SStrCmpI",
         "SetSelectedLine",
-        "CHARSEL_ClearCharDetailUI"
+        "ClearCharDetailUI"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1443,8 +1443,8 @@
         "ChangeClosedRealmChoice",
         "SStrCopy",
         "SRegSaveString",
-        "FORMS_DestroyList",
-        "CHARSEL_ResetCharListUI"
+        "FormsFreeList",
+        "ResetCharListUI"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1458,7 +1458,7 @@
       ]
     },
     {
-      "name": "CHARSEL_OpenRealmChangeDialog",
+      "name": "OpenRealmChangeDialog",
       "address": "0043a9a0",
       "lines": [
         {
@@ -1468,9 +1468,9 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_OpenRealmChangeDialog",
+        "OpenRealmChangeDialog",
         "SStrCopy",
-        "UIMENU_ChangeHavingMultipleRealmsAsia123"
+        "UIMenuChangeHavingMultipleRealmsAsia123"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1484,7 +1484,7 @@
       ]
     },
     {
-      "name": "CHARSEL_HandleCharListClick",
+      "name": "HandleCharListClick",
       "address": "0043a9d0",
       "lines": [
         {
@@ -1494,11 +1494,11 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_HandleCharListClick",
+        "HandleCharListClick",
         "D2CheckExpansionGame",
         "GetTickCount",
         "SelectCharHandler",
-        "CHARSEL_UpdateSelectedCharDisplay"
+        "UpdateSelectedCharDisplay"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1514,7 +1514,7 @@
       ]
     },
     {
-      "name": "CHARSEL_ParseRealmCharList",
+      "name": "ParseRealmCharList",
       "address": "0043aab0",
       "lines": [
         {
@@ -1524,14 +1524,14 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_ParseRealmCharList",
+        "ParseRealmCharList",
         "D2CheckExpansionGame",
         "GetLocaleString",
-        "CHARSEL_CreateCharEntry",
-        "SAVEFILE_ParseSaveData",
-        "CHARSEL_FreeCachedRealmData",
-        "CHARSEL_CacheRealmData",
-        "CHARSEL_UpdateSelectedCharDisplay"
+        "CreateCharEntry",
+        "sSaveFileParseSaveData",
+        "FreeCachedRealmData",
+        "CacheRealmData",
+        "UpdateSelectedCharDisplay"
       ],
       "usedTypes": [
         "WCHAR",
@@ -1556,7 +1556,7 @@
       ]
     },
     {
-      "name": "CHARSEL_OnPressPumpRealmCharListLoad",
+      "name": "OnPressPumpRealmCharListLoad",
       "address": "0043ac00",
       "lines": [
         {
@@ -1566,20 +1566,20 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_OnPressPumpRealmCharListLoad",
+        "OnPressPumpRealmCharListLoad",
         "SetLineColor",
-        "CHARSEL_SelectRealmInDropdown",
-        "MAINMENU_ConnectToRealm",
+        "sSelectRealmInDropdown",
+        "ConnectToRealm",
         "GetTickCount",
-        "CHARSEL_ShowWaitTimeout",
-        "MAINMENU_PollMCPThreadStatus",
+        "ShowWaitTimeout",
+        "PollMCPThreadStatus",
         "CopyCharListToGlobal",
         "SendCharList2",
         "GetD2GSJoinResult",
-        "CHARSEL_SetStatusMessage",
+        "sSetStatusMessage",
         "ReadAndParsePacket",
         "GetCharListPacket",
-        "CHARSEL_ParseRealmCharList"
+        "ParseRealmCharList"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -1594,7 +1594,7 @@
       ]
     },
     {
-      "name": "CHARSEL_RequestRealmCharList",
+      "name": "sRequestRealmCharList",
       "address": "0043ad10",
       "lines": [
         {
@@ -1604,14 +1604,14 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_RequestRealmCharList",
-        "CHARSEL_DestroyAllCharEntries",
+        "sRequestRealmCharList",
+        "FreeAllCharEntries",
         "SetControlVisible",
         "SStrHash",
         "GetTickCount",
         "GetLocaleString",
-        "MAINMENU_ShowPopupWithCancel",
-        "CHARSEL_ParseRealmCharList"
+        "ShowPopupWithCancel",
+        "ParseRealmCharList"
       ],
       "usedTypes": [
         "D2RealmCharListCacheEntryStrc",
@@ -1627,7 +1627,7 @@
       ]
     },
     {
-      "name": "CHARSEL_LoadCharList",
+      "name": "LoadCharList",
       "address": "0043adb0",
       "lines": [
         {
@@ -1637,16 +1637,16 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_LoadCharList",
+        "LoadCharList",
         "ClearAllLines",
         "SetTextFromAnsi",
-        "CHARSEL_RequestRealmCharList",
-        "CHARSEL_UpdateSelectedCharDisplay",
-        "DRAW_LocalCharsInSelectionScreen0",
-        "CHARSEL_DestroyAllCharEntries",
+        "sRequestRealmCharList",
+        "UpdateSelectedCharDisplay",
+        "DrawLocalCharsInSelectionScreen0",
+        "FreeAllCharEntries",
         "D2CheckExpansionGame",
-        "CHARSEL_AddCreateNewEntry",
-        "CHARSEL_EnumerateLocalSaves"
+        "AddCreateNewEntry",
+        "EnumLocalSaves"
       ],
       "dh": "472aa5b1",
       "paramStorage": [
@@ -1657,7 +1657,7 @@
       ]
     },
     {
-      "name": "CHARSEL_InitCharSelScreen",
+      "name": "InitCharSelScreen",
       "address": "0043ae30",
       "lines": [
         {
@@ -1667,19 +1667,19 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "CHARSEL_InitCharSelScreen",
-        "FORMS_DestroyLists",
-        "D2GFX_SetPaletteForDraw",
-        "FORMS_CreateAnyFormFromListExEx",
+        "InitCharSelScreen",
+        "FormsFreeLists",
+        "SetPaletteForDraw",
+        "FormsCreateAnyFormFromListExEx",
         "SetCustomData",
         "SetScrollbarLinkedTextBox",
         "SetScrollbarCallbackB",
         "D2CheckExpansionGame",
         "SetTextFromAnsiSimple",
         "SetCompactLineSpacing",
-        "CHARSEL_InitRealmSelection",
+        "InitRealmSelection",
         "SetControlVisible",
-        "CHARSEL_LoadCharList",
+        "LoadCharList",
         "SetScrollbarMaxRange",
         "GetOptionsMusic",
         "SetMusicEnabled"
@@ -1691,7 +1691,7 @@
       "dh": "7844f2cb"
     },
     {
-      "name": "UIMENU_CharacterSelectAllGameTypes",
+      "name": "UIMenuCharacterSelectAllGameTypes",
       "address": "0043b080",
       "lines": [
         {
@@ -1701,18 +1701,18 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "UIMENU_CharacterSelectAllGameTypes",
+        "UIMenuCharacterSelectAllGameTypes",
         "D2CheckExpansionGame",
-        "CHARSEL_InitCharSelScreen",
-        "FORMS_DestroyLists",
+        "InitCharSelScreen",
+        "FormsFreeLists",
         "SetBackgroundDC6",
-        "D2GFX_SetPaletteForDraw",
-        "MAINMENU_QueryAndBuildRealmList",
-        "MAINMENU_GetRealmCount",
-        "LAUNCHER_DisconnectFromBnet",
+        "SetPaletteForDraw",
+        "QueryAndBuildRealmList",
+        "GetRealmCount",
+        "DisconnectFromBnet",
         "GetLocaleString",
-        "MAINMENU_ShowPopupWithCancel",
-        "FORMS_CreateAnyFormFromListExEx",
+        "ShowPopupWithCancel",
+        "FormsCreateAnyFormFromListExEx",
         "DisableSpaceKey",
         "SetRepeating",
         "SetControlVisible",
@@ -1721,12 +1721,12 @@
         "SetBounds",
         "SetText",
         "SRegLoadString",
-        "CHARSEL_FindRealmByName",
+        "sFindRealmByName",
         "Realm",
         "SStrCopy",
         "SRegSaveString",
-        "MAINMENU_GetRealmName",
-        "CHARSEL_LoadCharList",
+        "GetRealmName",
+        "LoadCharList",
         "GetOptionsMusic",
         "SetMusicEnabled"
       ],
@@ -1740,7 +1740,7 @@
       "dh": "ce848aa4"
     },
     {
-      "name": "StaticInit_pBetaRealmNames",
+      "name": "StaticInitBetaRealmNames",
       "address": "006ca940",
       "lines": [
         {
@@ -1750,7 +1750,7 @@
       ],
       "namespace": "D2Launch::CharSel",
       "calledFunctions": [
-        "StaticInit_pBetaRealmNames"
+        "StaticInitBetaRealmNames"
       ],
       "usedTypes": [
         "WCHAR"
@@ -1758,7 +1758,7 @@
       "dh": "64b219b0"
     },
     {
-      "name": "CHARSEL_OnPressLoadCharListForPreferredRealm",
+      "name": "CharSelOnPressLoadCharListForPreferredRealm",
       "address": "0043b490",
       "lines": [
         {
@@ -1768,10 +1768,10 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "CHARSEL_OnPressLoadCharListForPreferredRealm",
-        "CHARSEL_LoadCharList",
-        "FORMS_DestroyList",
-        "CHARSEL_ResetCharListUI"
+        "CharSelOnPressLoadCharListForPreferredRealm",
+        "LoadCharList",
+        "FormsFreeList",
+        "ResetCharListUI"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1785,7 +1785,7 @@
       ]
     },
     {
-      "name": "CHARSEL_HandleRealmChange",
+      "name": "CharSelHandleRealmChange",
       "address": "0043b4c0",
       "lines": [
         {
@@ -1795,12 +1795,12 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "CHARSEL_HandleRealmChange",
+        "CharSelHandleRealmChange",
         "GetSelectedLineText",
         "WideCharToUTF8",
-        "CHARSEL_LoadCharList",
-        "CHARSEL_ClearCharDetailUI",
-        "MAINMENU_DetectDoubleClick",
+        "LoadCharList",
+        "ClearCharDetailUI",
+        "DetectDoubleClick",
         "ChangeClosedRealmChoice"
       ],
       "usedTypes": [
@@ -1831,16 +1831,16 @@
         "D2CheckExpansionGame",
         "UpdateSaveFileToExpansion",
         "GetLocaleString",
-        "UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection",
+        "UIMenuAnotherSmallPopupWithContentAndSomeKindofTypeSelection",
         "WideToMultiByte",
-        "MAINMENU_UpgradeCharacterToExpansion",
+        "UpgradeCharacterToExpansion",
         "GetD2GSJoinResult",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
         "sprintf",
-        "MAINMENU_ShowPopupWithCancel",
-        "DRAW_LocalCharsInSelectionScreen0",
-        "FORMS_DestroyList",
+        "ShowPopupWithCancel",
+        "DrawLocalCharsInSelectionScreen0",
+        "FormsFreeList",
         "SetControlVisible"
       ],
       "usedTypes": [
@@ -1860,7 +1860,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_StartGameWithSelectedCharacter",
+      "name": "StartGameWithSelectedCharacter",
       "address": "0043b6b0",
       "lines": [
         {
@@ -1870,13 +1870,13 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_StartGameWithSelectedCharacter",
+        "StartGameWithSelectedCharacter",
         "WideToMultiByte",
-        "MAINMENU_DeleteCharacterOnRealm",
+        "DeleteCharacterOnRealm",
         "GetLocaleString",
-        "MAINMENU_ShowPopupWithCancel",
-        "LAUNCHER_DeleteCharacterFiles",
-        "UIMENU_CharacterSelectAllGameTypes"
+        "ShowPopupWithCancel",
+        "DeleteCharacterFiles",
+        "UIMenuCharacterSelectAllGameTypes"
       ],
       "usedTypes": [
         "D2ControlMsg",

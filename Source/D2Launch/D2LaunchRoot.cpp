@@ -21,10 +21,10 @@ typedef int32_t (__fastcall *fnAppModeRun)(D2IniConfigStrc * pD2IniConfig);
 
 namespace D2Launch {
 
-// App mode launcher init: stash module handle and return pointer to fAPPMODE_launcher_ReturnAppMode_Caller.
+// App mode launcher init: stash module handle and return pointer to AppModeLauncherReturnAppModeCaller.
 fnAppModeRun * (__fastcall AppModeLauncherInit)(HMODULE hModule) {
     // Static local variables (originally global data)
-    static fnAppModeRun gpfnLauncherAppModeRun = &D2Launch::MainMenus::fAPPMODE_launcher_ReturnAppMode_Caller; D2_STATIC_GUARD(gpfnLauncherAppModeRun, "D2Launch::AppModeLauncherInit::gpfnLauncherAppModeRun");
+    static fnAppModeRun gpfnLauncherAppModeRun = &D2Launch::MainMenus::AppModeLauncherReturnAppModeCaller; D2_STATIC_GUARD(gpfnLauncherAppModeRun, "D2Launch::AppModeLauncherInit::gpfnLauncherAppModeRun");
     static HMODULE GameModuleOffset; D2_STATIC_GUARD_BSS(GameModuleOffset, "D2Launch::AppModeLauncherInit::GameModuleOffset");
 
     GameModuleOffset = hModule;
@@ -36,37 +36,37 @@ void __stdcall AppModeLauncherShutdown() {
 
 }
 
-void thunk__strstr(char * szText1, char * szText2) {
+void StrstrThunk(char * szText1, char * szText2) {
     strstr(szText1, szText2);
 }
 
 uint32_t MAINMENU_ShowBnetConnectionError() {
-    D2ControlStrc* pDVar1 = MainMenus::FORMS_CreateAnyFormFromList(0xde);
+    D2ControlStrc* pDVar1 = MainMenus::FormsCreateAnyFormFromList(0xde);
     D2Win::Src::D2WinMain::FormsSetGlobalFormImage(pDVar1, 1);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pDVar1, 1);
-    pDVar1 = MainMenus::FORMS_CreateAnyFormFromList(0xfd);
+    pDVar1 = MainMenus::FormsCreateAnyFormFromList(0xfd);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08(pDVar1, 1);
-    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)MainMenus::FORMS_CreateAnyFormFromList(0xfe);
+    ::D2WinTextBox* pTextBox = (::D2WinTextBox*)MainMenus::FormsCreateAnyFormFromList(0xfe);
     D2Win::Src::D2WinMain::SetUnsetFlag0x08((D2ControlStrc*)pTextBox, 1);
     D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(pTextBox, "Can\'t connect to Battle.Net. Try again later.");
     return 1;
 }
 
 // 1.14d mac: 002c374a
-BOOL __stdcall UIMENU_ToggleHardcoreMode(D2ControlMsg * pControlMsg) {
+BOOL __stdcall UIMenuToggleHardcoreMode(D2ControlMsg * pControlMsg) {
     MainMenus::D2IniData_launcher->eCTEMP_eD2PlayerStatus ^= PLAYERSTATUS_Hardcore;
     return 1;
 }
 
 // 1.14d mac: 002c2aa8
-BOOL __stdcall UIMENU_DisconnectAndReturnToMainMenu(D2ControlMsg * pControlMsg) {
-    Launcher::LAUNCHER_DisconnectFromBnet();
-    MainMenus::UIMENU_MainMenu();
+BOOL __stdcall UIMenuDisconnectAndReturnToMainMenu(D2ControlMsg * pControlMsg) {
+    Launcher::DisconnectFromBnet();
+    MainMenus::UIMenuMainMenu();
     return 1;
 }
 
 // 1.14d mac: 002c3bf2
-BOOL __stdcall MAINMENU_ConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg) {
+BOOL __stdcall MainMenuConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg) {
     char cCurChar;
     MainMenus::D2IniData_launcher->nGAMETYPE = GAMETYPE_LAN_HOST;
     char* pszLocalIp = Fog::Src::Safesock::GetLocalIp();
@@ -80,26 +80,26 @@ BOOL __stdcall MAINMENU_ConnectViaTCPIPAndSelectChar(D2ControlMsg * pControlMsg)
 
     MainMenus::OogCurrentCharSelectionMode = CHAR_SELECTION_TCP_IP;
     MainMenus::D2IniData_launcher->eArenaFlags = ARENAFLAG_ClientUpdate;
-    BOOL bHasSaveFiles = MainMenus::SAVEFILE_FindAllSaveFiles();
+    BOOL bHasSaveFiles = MainMenus::SaveFileFindAllSaveFiles();
     if (!bHasSaveFiles) {
-      MainMenus::UIMENU_CreateHeroSinglePlayer();
+      MainMenus::UIMenuCreateHeroSinglePlayer();
     } else {
       D2Sound::Src::D2SoundFast::FadeOutAllSoundEffects();
-      MainMenus::FORMS_DestroyLists();
-      CharSel::UIMENU_CharacterSelectAllGameTypes();
+      MainMenus::FormsFreeLists();
+      CharSel::UIMenuCharacterSelectAllGameTypes();
     }
 
     return 1;
 }
 
-BOOL __stdcall MAINMENU_OnPressSkipEmailAddress(D2ControlStrc * pControl) {
+BOOL __stdcall MainMenuOnPressSkipEmailAddress(D2ControlStrc * pControl) {
     Launcher::gpBNetCallbacks->pfnSendSetEmail("");
     D2Win::Src::D2WinMain::ClearMessageLoopFlag();
     return 1;
 }
 
-BOOL __stdcall thunk_UIMENU_MainMenuAgain(D2ControlStrc * pControl) {
-    MainMenus::UIMENU_MainMenuAgain();
+BOOL __stdcall UIMenuMainMenuAgainThunk(D2ControlStrc * pControl) {
+    MainMenus::UIMenuMainMenuAgain();
     return 1;
 }
 

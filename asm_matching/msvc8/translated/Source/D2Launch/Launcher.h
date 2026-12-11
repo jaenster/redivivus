@@ -40,33 +40,33 @@ namespace D2Launch { namespace Launcher {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Launch)
-BOOL __stdcall CHARSEL_OnPressLoadCharListForPreferredRealm(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHARSEL_HandleRealmChange(struct D2ControlMsg * pMsg);
+BOOL __stdcall CharSelOnPressLoadCharListForPreferredRealm(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall CharSelHandleRealmChange(struct D2ControlMsg * pMsg);
 BOOL __stdcall HandleUpdateToExpansion(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall LAUNCHER_StartGameWithSelectedCharacter(struct D2ControlMsg * pControlMsg);
-int __fastcall LAUNCHER_InitNetworkLobbyQueue(struct D2IniConfigStrc * pIniConfig);
-void __stdcall LAUNCHER_ClearBNetCallbacksAndShutdown();
-void __stdcall LAUNCHER_SetBusyFlag();
-void __stdcall LAUNCHER_ClearBusyFlag();
-BOOL __stdcall LAUNCHER_GetBusyFlag();
-BOOL __stdcall LAUNCHER_IsBnetConnectInProgress();
-int __stdcall LAUNCHER_CheckRevisionAndShowDialog(int nFrameIndex);
-int __stdcall LAUNCHER_HandleBnetConnect_1(int nFrameIndex);
-int __stdcall LAUNCHER_PumpChangePasswordResponse(int nFrameIndex);
-void __stdcall LAUNCHER_DisconnectFromBnet();
+BOOL __stdcall StartGameWithSelectedCharacter(struct D2ControlMsg * pControlMsg);
+int __fastcall InitNetworkLobbyQueue(struct D2IniConfigStrc * pIniConfig);
+void __stdcall ClearBNetCallbacksAndShutdown();
+void __stdcall SetBusyFlag();
+void __stdcall ClearBusyFlag();
+BOOL __stdcall GetBusyFlag();
+BOOL __stdcall IsBnetConnectInProgress();
+int __stdcall CheckRevisionAndShowDialog(int nFrameIndex);
+int __stdcall HandleBnetConnect1(int nFrameIndex);
+int __stdcall PumpChangePasswordResponse(int nFrameIndex);
+void __stdcall DisconnectFromBnet();
 // Displays out-of-game error/message dialogs. Error code determines which localized string to show. Custom data used for character names or custom messages.
 int __fastcall ShowOogErrorDialog(struct D2OogErrorDataStrc * pErrorData);
-uint32_t __stdcall CLIENT_ConnectToBattleNet();
+uint32_t __stdcall ConnectToBattleNet();
 int __fastcall EnterEmailMessagePumper(struct D2IniConfigStrc * pIniConfig, int32_t bCreateAccount, int32_t nResponseCode);
-void __stdcall UIMENU_MainMenuWithoutMenuButWithDiabloLogo();
-void __fastcall LAUNCHER_InitNewCharacterSaveFile(char * szCharacterName, BYTE nCharacterClass, uint8_t * pAppearanceBuffer, uint16_t wStatusFlags);
-void __fastcall LAUNCHER_MarkCharacterHardcore(int32_t bHardcore);
+void __stdcall UIMenuMainMenuWithoutMenuButWithDiabloLogo();
+void __fastcall InitNewCharacterSaveFile(char * szCharacterName, BYTE nCharacterClass, uint8_t * pAppearanceBuffer, uint16_t wStatusFlags);
+void __fastcall MarkCharacterHardcore(int32_t bHardcore);
 // Writes character save data to a .d2s file in the save directory. Retrieves the save path, constructs the full file path with character name, calculates checksum for the save file header, and writes the entire save structure (0x14f bytes) to disk. Returns 1 on success, 0 if file creation fails.
-uint32_t __fastcall LAUNCHER_WriteSaveFileToD2s(char * szCharacterName);
+uint32_t __fastcall WriteSaveFileToD2s(char * szCharacterName);
 // Deletes all files associated with a character in the save directory. Constructs a search pattern "savepath\character.*" and iterates through all matching files, skipping directories, deleting each file found. If a subdirectory is specified, creates and operates within that subdirectory. Halts with unrecoverable error if character name is empty.
-void __fastcall LAUNCHER_DeleteCharacterFiles(struct D2CharSelStrc * pCharSel, char * szSubdirectory);
+void __fastcall DeleteCharacterFiles(struct D2CharSelStrc * pCharSel, char * szSubdirectory);
 // Loads character appearance data from a .d2s save file for display in character selection. Reads up to 8KB from the save file, validates the magic number (0xaa55aa55), extracts equipment and visual data based on save file version (pre-0x5c vs 0x5c-0x60), and writes encoded appearance info to output buffer including class, level, and equipped items. Returns 1 on success, 0 on failure.
-uint32_t __fastcall LAUNCHER_LoadCharacterAppearanceFromD2s(char * szCharacterName, uint8_t * pOutputBuffer);
+uint32_t __fastcall LoadCharacterAppearanceFromD2s(char * szCharacterName, uint8_t * pOutputBuffer);
 BOOL __fastcall UpdateSaveFileToExpansion(char * szCharname);
 #endif // D2_MODULE_D2Launch
 // 2 internal functions (defined in .cpp)

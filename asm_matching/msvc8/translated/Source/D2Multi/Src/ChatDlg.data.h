@@ -118,7 +118,7 @@ extern int32_t gaMultiFormFontParamsFont1[2];
 extern int32_t gaMultiTextBoxScrollbarGeom6[3];
 // Form records read by FormsCreateAnyForm (48 bytes each). pTypeArg1/pTypeArg2 (+0x24/+0x28) are constructor arguments whose meaning depends on neD2FormType: code, data or a small integer (the Button initial image index 0/2/4/6, e.g. gaPredefinedForms_b[12..14]); the struct field comments list each case. Typed void* for that reason.
 // Provenance: FormsCreateAnyForm 004f93c0 and a census of every record.
-// Index 0x80 (0070e650, FORM_Timer -> CHATDLG_OnTimerRequestLadderData) is the last record: UIMENU_LadderBoard_PrintClassesAndTableHeaders 00440887 calls FORMS_CreateAnyFormFromListEx(0x80).
+// Index 0x80 (0070e650, FORM_Timer -> OnTimerRequestLadderData) is the last record: UIMenuLadderBoardPrintClassesAndTableHeaders 00440887 calls sFormsCreateAnyFormFromListEx(0x80).
 extern FORMS_PredefinedFormStrc gaPredefinedForms_b[129];
 }} // namespace D2Multi::OOGUtilities
 

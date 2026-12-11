@@ -757,7 +757,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 006d5504	16	16	.rdata	D2Multi	s_Default_Channel_006d5504			strlit	use	TerminatedCString	MATCH		-1	0	16	untyped string, 4 code and 0 data uses in the original; 4 of 4 uses agree
 006d5514	7	7	.rdata	D2Win	s__s_s_s_006d5514			strlit	use	TerminatedCString	MATCH		-1	0	7	untyped string, 5 code and 0 data uses in the original; 5 of 5 uses agree
 006d551c	6	6	.rdata	D2Multi	s__s__s_006d551c			strlit	use	TerminatedCString	MATCH		-1	0	6	untyped string, 2 code and 0 data uses in the original; 2 of 2 uses agree
-006d5524	28	28	.rdata	D2Multi	gaszPlayerClassTokens	?gaszPlayerClassTokens@?1??CHATDLG_HandleChatListClick@ChatDlg@D2Multi@@YIXHHHDPAE@Z@4PAPADA	Source/D2Multi/Src/ChatDlg	data	name	char *[7]	MATCH		-1	0	28	
+006d5524	28	28	.rdata	D2Multi	gaszPlayerClassTokens	?gaszPlayerClassTokens@?1??HandleChatListClick@ChatDlg@D2Multi@@YIXHHHDPAE@Z@4PAPADA	Source/D2Multi/Src/ChatDlg	data	name	char *[7]	MATCH		-1	0	28	
 006d5540	34	34	.rdata	D2Multi	s_Player___s__is_not_on_the_ladder__006d5540			strlit	use	TerminatedCString	MATCH		-1	0	34	untyped string, 1 code and 0 data uses in the original; 1 of 1 uses agree
 006d5564	4	4	.rdata	D2Multi	s_ama_006d5564			strlit	use	char[4]	MATCH		-1	0	4	typed string, 0 code and 1 data uses in the original; 1 of 1 uses agree
 006d5568	4	4	.rdata	D2Multi	s_sor_006d5568			strlit	use	char[4]	MATCH		-1	0	4	typed string, 0 code and 1 data uses in the original; 1 of 1 uses agree
@@ -6377,7 +6377,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0070cd60	2	2	.data	D2Multi	CreateJoinGameRequestId	?CreateJoinGameRequestId@@3GA	Source/D2Multi/Src/ChatDlg	data	name	ushort	MATCH		-1	0	2	
 0070cd62	1	1	.data	D2Multi	g_nLadderFilterMode	_g_nLadderFilterMode	Source/D2Multi/Src/ChatDlg	data	name	byte	MATCH		-1	0	1	
 0070cd63	1	1	.data	D2Multi	gnLadderCurrentFilterMode	_gnLadderCurrentFilterMode	Source/D2Multi/Src/ChatDlg	data	name	byte	MATCH		-1	0	1	
-0070cd64	4	4	.data	D2Multi	gnChatRoomListPrevSelectedBase	?gnChatRoomListPrevSelectedBase@?1??CHATDLG_OnTimerRequestLadderData@ChatDlg@D2Multi@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
+0070cd64	4	4	.data	D2Multi	gnChatRoomListPrevSelectedBase	?gnChatRoomListPrevSelectedBase@?1??OnTimerRequestLadderData@ChatDlg@D2Multi@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
 0070cd68	4	4	.data	D2Multi	gnChatRoomListSelectedBase	_gnChatRoomListSelectedBase	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
 0070cd6c	4	4	.data	D2Multi	gbLadderFilterPending	_gbLadderFilterPending	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
 0070cd70	4	4	.data	D2Multi	gbLadderExpansionEnabled	_gbLadderExpansionEnabled	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
@@ -6398,37 +6398,37 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0070cdf4	12	16	.data	D2Multi	gaMultiTextBoxScrollbarGeom6	?gaMultiTextBoxScrollbarGeom6@OOGUtilities@D2Multi@@3PAHA	Source/D2Multi/Src/ChatDlg	data	name	int32_t[3]	MATCH		-1	0	12	
 0070ce00	80	80	.data	D2Multi	gaMultiLogoAnimFrames	?gaMultiLogoAnimFrames@ChatDlg@D2Multi@@3PAUFORMS_AnimFrameStrc@@A	Source/D2Multi/Src/ChatDlg	data	name	FORMS_AnimFrameStrc[5]	MATCH		-1	0	80	
 0070ce50	6192	6192	.data	D2Multi	gaPredefinedForms_b	?gaPredefinedForms_b@OOGUtilities@D2Multi@@3PAUFORMS_PredefinedFormStrc@@A	Source/D2Multi/Src/ChatDlg	data	name	FORMS_PredefinedFormStrc[129]	MATCH		-1	0	6192	
-0070e680	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e680	?FORMS_PredefinedFormStrc_0070e680@?1??OOGUTIL_CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e6b0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e6b0	?FORMS_PredefinedFormStrc_0070e6b0@?1??OOGUTIL_CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e6e0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e6e0	?FORMS_PredefinedFormStrc_0070e6e0@?1??OOGUTIL_CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e710	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e710	?FORMS_PredefinedFormStrc_0070e710@?1??OOGUTIL_CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e740	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e740	?FORMS_PredefinedFormStrc_0070e740@?1??OOGUTIL_CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e770	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e770	?FORMS_PredefinedFormStrc_0070e770@?1??OOGUTIL_CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e7a0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e7a0	?FORMS_PredefinedFormStrc_0070e7a0@?1??OOGUTIL_CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e7d0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e7d0	?FORMS_PredefinedFormStrc_0070e7d0@?1??OOGUTIL_CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e800	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e800	?FORMS_PredefinedFormStrc_0070e800@?1??OOGUTIL_CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e830	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e830	?FORMS_PredefinedFormStrc_0070e830@?1??OOGUTIL_CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e860	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e860	?FORMS_PredefinedFormStrc_0070e860@?1??UIMENU_PlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e890	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e890	?FORMS_PredefinedFormStrc_0070e890@?1??UIMENU_PlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e8c0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e8c0	?FORMS_PredefinedFormStrc_0070e8c0@?1??UIMENU_PlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e8f0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e8f0	?FORMS_PredefinedFormStrc_0070e8f0@?1??UIMENU_PlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e680	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e680	?FORMS_PredefinedFormStrc_0070e680@?1??CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e6b0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e6b0	?FORMS_PredefinedFormStrc_0070e6b0@?1??CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e6e0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e6e0	?FORMS_PredefinedFormStrc_0070e6e0@?1??CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e710	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e710	?FORMS_PredefinedFormStrc_0070e710@?1??CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e740	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e740	?FORMS_PredefinedFormStrc_0070e740@?1??CreateEditProfileDialog@OOGUtilities@D2Multi@@YIXPADHH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e770	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e770	?FORMS_PredefinedFormStrc_0070e770@?1??CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e7a0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e7a0	?FORMS_PredefinedFormStrc_0070e7a0@?1??CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e7d0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e7d0	?FORMS_PredefinedFormStrc_0070e7d0@?1??CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e800	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e800	?FORMS_PredefinedFormStrc_0070e800@?1??CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e830	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e830	?FORMS_PredefinedFormStrc_0070e830@?1??CreateViewProfileDialog@OOGUtilities@D2Multi@@YIXPAD0HH@Z@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e860	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e860	?FORMS_PredefinedFormStrc_0070e860@?1??UIMenuPlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e890	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e890	?FORMS_PredefinedFormStrc_0070e890@?1??UIMenuPlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e8c0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e8c0	?FORMS_PredefinedFormStrc_0070e8c0@?1??UIMenuPlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e8f0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e8f0	?FORMS_PredefinedFormStrc_0070e8f0@?1??UIMenuPlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
 0070e920	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e920	_FORMS_PredefinedFormStrc_0070e920	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
 0070e950	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e950	_FORMS_PredefinedFormStrc_0070e950	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
 0070e980	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e980	_FORMS_PredefinedFormStrc_0070e980	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e9b0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e9b0	?FORMS_PredefinedFormStrc_0070e9b0@?1??UIMENU_PlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070e9e0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e9e0	?FORMS_PredefinedFormStrc_0070e9e0@?1??UIMENU_DialogWindowChatCommands@OOGUtilities@D2Multi@@YGHXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070ea10	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070ea10	?FORMS_PredefinedFormStrc_0070ea10@?1??UIMENU_DialogWindowChatCommands@OOGUtilities@D2Multi@@YGHXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070ea40	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070ea40	?FORMS_PredefinedFormStrc_0070ea40@?1??UIMENU_DialogWindowChatCommands@OOGUtilities@D2Multi@@YGHXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070ea70	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070ea70	?FORMS_PredefinedFormStrc_0070ea70@?1??UIMENU_DialogWindowChatCommands@OOGUtilities@D2Multi@@YGHXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070eaa0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070eaa0	?FORMS_PredefinedFormStrc_0070eaa0@?1??UIMENU_WaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070ead0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070ead0	?FORMS_PredefinedFormStrc_0070ead0@?1??UIMENU_WaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070eb30	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070eb30	?FORMS_PredefinedFormStrc_0070eb30@?1??UIMENU_WaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070eb60	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070eb60	?FORMS_PredefinedFormStrc_0070eb60@?1??UIMENU_WaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
-0070eb90	4	4	.data	D2Multi	gaOOGUtilChannelListLangNames	?gaOOGUtilChannelListLangNames@?1??OOGUTIL_HandleChannelListDoubleClick@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4HA	Source/D2Multi/Src/ChatDlg	data	name	int32_t	MATCH		-1	0	4	
+0070e9b0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e9b0	?FORMS_PredefinedFormStrc_0070e9b0@?1??UIMenuPlayerProfileLabels@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070e9e0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070e9e0	?FORMS_PredefinedFormStrc_0070e9e0@?1??UIMenuDialogWindowChatCommands@OOGUtilities@D2Multi@@YGHXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070ea10	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070ea10	?FORMS_PredefinedFormStrc_0070ea10@?1??UIMenuDialogWindowChatCommands@OOGUtilities@D2Multi@@YGHXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070ea40	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070ea40	?FORMS_PredefinedFormStrc_0070ea40@?1??UIMenuDialogWindowChatCommands@OOGUtilities@D2Multi@@YGHXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070ea70	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070ea70	?FORMS_PredefinedFormStrc_0070ea70@?1??UIMenuDialogWindowChatCommands@OOGUtilities@D2Multi@@YGHXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070eaa0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070eaa0	?FORMS_PredefinedFormStrc_0070eaa0@?1??UIMenuWaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070ead0	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070ead0	?FORMS_PredefinedFormStrc_0070ead0@?1??UIMenuWaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070eb30	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070eb30	?FORMS_PredefinedFormStrc_0070eb30@?1??UIMenuWaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070eb60	48	48	.data	D2Multi	FORMS_PredefinedFormStrc_0070eb60	?FORMS_PredefinedFormStrc_0070eb60@?1??UIMenuWaitInLine@OOGUtilities@D2Multi@@YGXXZ@4UFORMS_PredefinedFormStrc@@A	Source/D2Multi/OOGUtilities	data	name	FORMS_PredefinedFormStrc	MATCH		-1	0	48	
+0070eb90	4	4	.data	D2Multi	gaOOGUtilChannelListLangNames	?gaOOGUtilChannelListLangNames@?1??HandleChannelListDoubleClick@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4HA	Source/D2Multi/Src/ChatDlg	data	name	int32_t	MATCH		-1	0	4	
 0070ebd0	4	4	.data	D2Multi	gszOogLevelRestrictionText	_gszOogLevelRestrictionText	Source/D2Multi/OOGUtilities	data	name	char[4]	MATCH		-1	0	4	
 0070ebd4	4	4	.data	D2Multi	gszOogMaxPlayersText	_gszOogMaxPlayersText	Source/D2Multi/OOGUtilities	data	name	char[4]	MATCH		-1	0	4	
 0070ebd8	4	4	.data	D2Multi	gnPendingGameInfoCharIndex	_gnPendingGameInfoCharIndex	Source/D2Multi/OOGUtilities	data	name	int32_t	MATCH		-1	0	4	
-0070ebdc	4	4	.data	D2Multi	gaOOGUtilGameCreationLangNames	?gaOOGUtilGameCreationLangNames@?1??OOGUTIL_HandleGameCreation@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4HA	Source/D2Multi/OOGUtilities	data	name	int32_t	MATCH		-1	0	4	
+0070ebdc	4	4	.data	D2Multi	gaOOGUtilGameCreationLangNames	?gaOOGUtilGameCreationLangNames@?1??HandleGameCreation@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4HA	Source/D2Multi/OOGUtilities	data	name	int32_t	MATCH		-1	0	4	
 0070ec1c	4	8	.data	D2Multi	gnCurrentChannelContextId	_gnCurrentChannelContextId	Source/D2Multi/Src/ComCallback	data	name	undefined4	MATCH		-1	0	4	
 0070ec20	96	96	.data	D2Multi	gaComCallbackDispatch	_gaComCallbackDispatch	Source/D2Multi/Src/ComCallback	data	name	pfnComCallback *[24]	MATCH		-1	0	96	
 0070ed00	104	104	.data	D2MCPClient	INCOMING	?INCOMING@?1??HandleIncomingPacket@McpConnect@D2MCPClient@@YIHPADI@Z@4PAP6IH0I@ZA	Source/D2MCPClient/Src/McpConnect	data	name	D2NET_CLIENT_MCPtoCLT *[26]	MATCH		-1	0	104	
@@ -7627,7 +7627,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007795b4	4	4	.bss	D2Launch	gpCtlCreateCharExpansionCheckboxImage	_gpCtlCreateCharExpansionCheckboxImage	Source/D2Launch/Src/MainMenus	data	name	D2ControlStrc *	MATCH		-1	0	4	
 007795b8	4	4	.bss	D2Launch	gpCtlCreateCharLadderLabel	_gpCtlCreateCharLadderLabel	Source/D2Launch/Src/MainMenus	data	name	D2WinTextBox *	MATCH		-1	0	4	
 007795bc	4	4	.bss	D2Launch	gpCurrentUIMenuInstance	_gpCurrentUIMenuInstance	Source/D2Launch/Src/MainMenus	data	name	pfnUIMenuInstance *	MATCH		-1	0	4	
-007795c0	4	4	.bss	D2Launch	gpRealmQueryResultBuffer	?gpRealmQueryResultBuffer@?1??MAINMENU_QueryAndBuildRealmList@MainMenus@D2Launch@@YGXXZ@4PAEA	Source/D2Launch/Src/MainMenus	data	name	uint8_t *	MATCH		-1	0	4	
+007795c0	4	4	.bss	D2Launch	gpRealmQueryResultBuffer	?gpRealmQueryResultBuffer@?1??QueryAndBuildRealmList@MainMenus@D2Launch@@YGXXZ@4PAEA	Source/D2Launch/Src/MainMenus	data	name	uint8_t *	MATCH		-1	0	4	
 007795c4	4	4	.bss	D2Launch	gpCtlCreateCharHardcoreCheckbox	_gpCtlCreateCharHardcoreCheckbox	Source/D2Launch/Src/MainMenus	data	name	D2ControlStrc *	MATCH		-1	0	4	
 007795c8	4	4	.bss	D2Launch	gpCtlCreateCharExpansionCheckbox	_gpCtlCreateCharExpansionCheckbox	Source/D2Launch/Src/MainMenus	data	name	D2WinButton *	MATCH		-1	0	4	
 007795cc	4	4	.bss	D2Launch	gpCtlCreateCharOKButton	_gpCtlCreateCharOKButton	Source/D2Launch/Src/MainMenus	data	name	D2WinTextBox *	MATCH		-1	0	4	
@@ -7643,7 +7643,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007795f8	256	256	.bss	D2Launch	gszLastTcpIpAddress	_gszLastTcpIpAddress	Source/D2Launch/Src/MainMenus	data	name	char[256]	MATCH		-1	0	256	
 007796f8	4	4	.bss	D2Launch	DC6_FrontEnd_blizno	?DC6_FrontEnd_blizno@@3PAUDC6@@A	Source/D2Launch/Src/MainMenus	data	name	DC6 *	MATCH		-1	0	4	
 007796fc	4	4	.bss	D2Launch	DC6_FrontEnd_trademark	?DC6_FrontEnd_trademark@@3PAUDC6@@A	Source/D2Launch/Src/MainMenus	data	name	DC6 *	MATCH		-1	0	4	
-00779700	4	4	.bss	D2Launch	gpDC6FrontEndTitle	?gpDC6FrontEndTitle@?1??IMAGE_FreePredefinedImages@MainMenus@D2Launch@@YGXXZ@4PAUDC6@@A	Source/D2Launch/Src/MainMenus	data	name	DC6 *	MATCH		-1	0	4	
+00779700	4	4	.bss	D2Launch	gpDC6FrontEndTitle	?gpDC6FrontEndTitle@?1??ImageFreePredefinedImages@MainMenus@D2Launch@@YGXXZ@4PAUDC6@@A	Source/D2Launch/Src/MainMenus	data	name	DC6 *	MATCH		-1	0	4	
 00779704	4	4	.bss	D2Launch	DC6_FrontEnd_Diablo2	?DC6_FrontEnd_Diablo2@@3PAUDC6@@A	Source/D2Launch/Src/MainMenus	data	name	DC6 *	MATCH		-1	0	4	
 00779708	4	4	.bss	D2Launch	DC6_FrontEnd_D2logoBlackLeft	?DC6_FrontEnd_D2logoBlackLeft@@3PAUDC6@@A	Source/D2Launch/Src/MainMenus	data	name	DC6 *	MATCH		-1	0	4	
 0077970c	4	4	.bss	D2Launch	DC6_FrontEnd_D2logoFireLeft	?DC6_FrontEnd_D2logoFireLeft@@3PAUDC6@@A	Source/D2Launch/Src/MainMenus	data	name	DC6 *	MATCH		-1	0	4	
@@ -7711,19 +7711,19 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 007798c4	4	4	.bss	D2Launch	DC6_FrontEnd_paladin_pafws	?DC6_FrontEnd_paladin_pafws@@3PAUDC6@@A	Source/D2Launch/Src/MainMenus	data	name	DC6 *	MATCH		-1	0	4	
 007798d0	4	4	.bss	D2Launch	gbCinematicsMenuShown	?gbCinematicsMenuShown@@3IA	Source/D2Launch/Src/MainMenus	data	name	undefined4	MATCH		-1	0	4	
 007798d4	4	4	.bss	D2Launch	fpInsertPlayCd	?fpInsertPlayCd@@3IA	Source/D2Launch/Src/MainMenus	data	name	undefined4	MATCH		-1	0	4	
-007798d8	4	4	.bss	D2Launch	fpLoadVideoMpqCallback	?fpLoadVideoMpqCallback@?1??fpRequiredUserAction@MainMenus@D2Launch@@YAHXZ@4P6IHP6AHXZHH@ZA	Source/D2Launch/Src/MainMenus	data	name	fpLoadVideoMpqFiles *	MATCH		-1	0	4	
+007798d8	4	4	.bss	D2Launch	fpLoadVideoMpqCallback	?fpLoadVideoMpqCallback@?1??RequiredUserAction@MainMenus@D2Launch@@YAHXZ@4P6IHP6AHXZHH@ZA	Source/D2Launch/Src/MainMenus	data	name	fpLoadVideoMpqFiles *	MATCH		-1	0	4	
 007798dc	4	4	.bss	D2Launch	fpLoadAllMediaMpqCallback	_fpLoadAllMediaMpqCallback	Source/D2Launch/Src/MainMenus	data	name	fpLoadAllMediaMpqFiles *	MATCH		-1	0	4	
 007798e0	100	100	.bss	D2Launch	gbCdCheckPassed	?gbCdCheckPassed@@3PAIA	Source/D2Launch/Src/MainMenus	data	name	uint[25]	MATCH		-1	0	100	
 00779944	4	4	.bss	D2Launch	FORMS_nListExExCount	_FORMS_nListExExCount	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
 00779948	4	4	.bss	D2Launch	FORMS_nListCount	_FORMS_nListCount	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
-0077994c	4	4	.bss	D2Launch	gbMainMenuStateTransition	?gbMainMenuStateTransition@?1??FORMS_DestroyLists@MainMenus@D2Launch@@YGXXZ@4HA	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
-00779950	4	4	.bss	D2Launch	gbMainMenuFormsDestroyInProgress	?gbMainMenuFormsDestroyInProgress@?1??FORMS_DestroyLists@MainMenus@D2Launch@@YGXXZ@4HA	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
+0077994c	4	4	.bss	D2Launch	gbMainMenuStateTransition	?gbMainMenuStateTransition@?1??FormsFreeLists@MainMenus@D2Launch@@YGXXZ@4HA	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
+00779950	4	4	.bss	D2Launch	gbMainMenuFormsDestroyInProgress	?gbMainMenuFormsDestroyInProgress@?1??FormsFreeLists@MainMenus@D2Launch@@YGXXZ@4HA	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
 00779954	4	4	.bss	D2Launch	gbMainMenuUIActive	_gbMainMenuUIActive	Source/D2Launch/Src/MainMenus	data	name	undefined4	MATCH		-1	0	4	
 00779958	4	4	.bss	D2Launch	gpMainMenuFormPtrs	_gpMainMenuFormPtrs	Source/D2Launch/Src/MainMenus	data	name	D2WinEditBox *	MATCH		-1	0	4	
 0077995c	4	4	.bss	D2Launch	gpMainMenuCreditsPairLeftTextBox	_gpMainMenuCreditsPairLeftTextBox	Source/D2Launch/Src/MainMenus	data	name	D2WinTextBox *	MATCH		-1	0	4	
 00779960	4	4	.bss	D2Launch	gpMainMenuCreditsPairRightTextBox	_gpMainMenuCreditsPairRightTextBox	Source/D2Launch/Src/MainMenus	data	name	D2WinTextBox *	MATCH		-1	0	4	
 00779964	4	4	.bss	D2Launch	gpMainMenuCreditsLineTextBox	_gpMainMenuCreditsLineTextBox	Source/D2Launch/Src/MainMenus	data	name	D2WinTextBox *	MATCH		-1	0	4	
-00779968	4	4	.bss	D2Launch	gpMainMenuCreditTimerControl	?gpMainMenuCreditTimerControl@?1??MAINMENU_InitCreditsScreen@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z@4PAUD2ControlStrc@@A	Source/D2Launch/Src/MainMenus	data	name	D2ControlStrc *	MATCH		-1	0	4	
+00779968	4	4	.bss	D2Launch	gpMainMenuCreditTimerControl	?gpMainMenuCreditTimerControl@?1??InitCreditsScreen@MainMenus@D2Launch@@YGHPAUD2ControlMsg@@@Z@4PAUD2ControlStrc@@A	Source/D2Launch/Src/MainMenus	data	name	D2ControlStrc *	MATCH		-1	0	4	
 0077996c	4	4	.bss	D2Launch	gnMainMenuCreditsFrameIndex	_gnMainMenuCreditsFrameIndex	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
 00779970	4	4	.bss	D2Launch	gnPaletteLoadedFlag	_gnPaletteLoadedFlag	Source/D2Launch/Src/MainMenus	data	name	undefined4	MATCH		-1	0	4	
 00779974	4	4	.bss	D2Launch	gnMainMenuConnectFlag	_gnMainMenuConnectFlag	Source/D2Launch/Src/MainMenus	data	name	undefined4	MATCH		-1	0	4	
@@ -7735,9 +7735,9 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0077998c	4	4	.bss	D2Launch	gnRealmListCount	_gnRealmListCount	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
 00779990	4	4	.bss	D2Launch	gnBnetConnectionSuccessFlag	_gnBnetConnectionSuccessFlag	Source/D2Launch/Src/MainMenus	data	name	undefined4	MATCH		-1	0	4	
 00779994	4	4	.bss	D2Launch	gnMCPConnectThreadHandle	_gnMCPConnectThreadHandle	Source/D2Launch/Src/MainMenus	data	name	undefined4	MATCH		-1	0	4	
-00779998	4	4	.bss	D2Launch	gnDoubleClickLastX	?gnDoubleClickLastX@?1??MAINMENU_DetectDoubleClick@MainMenus@D2Launch@@YIIPAUD2ControlMsg@@@Z@4HA	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
-0077999c	4	4	.bss	D2Launch	gnDoubleClickLastY	?gnDoubleClickLastY@?1??MAINMENU_DetectDoubleClick@MainMenus@D2Launch@@YIIPAUD2ControlMsg@@@Z@4HA	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
-007799a0	4	4	.bss	D2Launch	gdwDoubleClickLastTickCount	?gdwDoubleClickLastTickCount@?1??MAINMENU_DetectDoubleClick@MainMenus@D2Launch@@YIIPAUD2ControlMsg@@@Z@4IA	Source/D2Launch/Src/MainMenus	data	name	uint	MATCH		-1	0	4	
+00779998	4	4	.bss	D2Launch	gnDoubleClickLastX	?gnDoubleClickLastX@?1??DetectDoubleClick@MainMenus@D2Launch@@YIIPAUD2ControlMsg@@@Z@4HA	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
+0077999c	4	4	.bss	D2Launch	gnDoubleClickLastY	?gnDoubleClickLastY@?1??DetectDoubleClick@MainMenus@D2Launch@@YIIPAUD2ControlMsg@@@Z@4HA	Source/D2Launch/Src/MainMenus	data	name	int	MATCH		-1	0	4	
+007799a0	4	4	.bss	D2Launch	gdwDoubleClickLastTickCount	?gdwDoubleClickLastTickCount@?1??DetectDoubleClick@MainMenus@D2Launch@@YIIPAUD2ControlMsg@@@Z@4IA	Source/D2Launch/Src/MainMenus	data	name	uint	MATCH		-1	0	4	
 007799a4	4	4	.bss	D2Launch	gpCtlBnetProgressBar2	_gpCtlBnetProgressBar2	Source/D2Launch/Src/MainMenus	data	name	D2ControlStrc *	MATCH		-1	0	4	
 007799a8	4	4	.bss	D2Launch	gpCtlBnetProgressBar	_gpCtlBnetProgressBar	Source/D2Launch/Src/MainMenus	data	name	D2WinTextBox *	MATCH		-1	0	4	
 007799ac	4	4	.bss	D2Launch	gbBnetConnectionTimerActive	_gpCtlBnetProgressText	Source/D2Launch/Src/MainMenus	data	datamap	D2WinTextBox *	MATCH		-1	0	4	
@@ -7785,7 +7785,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00779d9c	4	4	.bss	D2Launch	gpControlRealmSelect	_gpControlRealmSelect	Source/D2Launch/Src/CharSel	data	name	D2WinTextBox *	MATCH		-1	0	4	
 00779da0	4	4	.bss	D2Launch	gbCharSelectInProgress	?gbCharSelectInProgress@@3IA	Source/D2Launch/Src/CharSel	data	name	undefined4	MATCH		-1	0	4	
 00779da4	4	4	.bss	D2Launch	nCharacterSelectionIndex	?nCharacterSelectionIndex@@3HA	Source/D2Launch/Src/CharSel	data	name	int	MATCH		-1	0	4	
-00779da8	1	1	.bss	D2Launch	gbBetaRealmNamesInitialized	?gbBetaRealmNamesInitialized@?1??CHARSEL_IsBetaRealm@CharSel@D2Launch@@YAIPAG@Z@4EA	Source/D2Launch/Src/CharSel	data	name	undefined1	MATCH		-1	0	1	
+00779da8	1	1	.bss	D2Launch	gbBetaRealmNamesInitialized	?gbBetaRealmNamesInitialized@?1??sIsBetaRealm@CharSel@D2Launch@@YAIPAG@Z@4EA	Source/D2Launch/Src/CharSel	data	name	undefined1	MATCH		-1	0	1	
 00779dac	4	4	.bss	D2Launch	gnCharSelBNetLoadState	_gnCharSelBNetLoadState	Source/D2Launch/Src/CharSel	data	name	undefined4	MATCH		-1	0	4	
 00779db0	4	4	.bss	D2Launch	gszPendingRealmName	_gszPendingRealmName	Source/D2Launch/Src/CharSel	data	name	char *	MATCH		-1	0	4	
 00779db4	4	4	.bss	D2Launch	gbCharSelScreenWaitTimeout	_gbCharSelScreenWaitTimeout	Source/D2Launch/Src/CharSel	data	name	uint32_t	MATCH		-1	0	4	
@@ -7799,18 +7799,18 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00779dd4	4	4	.bss	D2Launch	gnCharSelScrollOffset	_gnCharSelScrollOffset	Source/D2Launch/Src/CharSel	data	name	D2WinTextBox *	MATCH		-1	0	4	
 00779dd8	4	4	.bss	D2Launch	gnCharSelLoadedCharCount	?gnCharSelLoadedCharCount@@3IA	Source/D2Launch/Src/CharSel	data	name	undefined4	MATCH		-1	0	4	
 00779ddc	4	4	.bss	D2Launch	gnCharSelCreateNewButtonClickCount	?gnCharSelCreateNewButtonClickCount@@3IA	Source/D2Launch/Src/CharSel	data	name	undefined4	MATCH		-1	0	4	
-00779de0	4	4	.bss	D2Launch	gnLocalSaveFileCount	?gnLocalSaveFileCount@?1??CHARSEL_EnumerateLocalSaves@CharSel@D2Launch@@YGHXZ@4HA	Source/D2Launch/Src/CharSel	data	name	int	MATCH		-1	0	4	
+00779de0	4	4	.bss	D2Launch	gnLocalSaveFileCount	?gnLocalSaveFileCount@?1??EnumLocalSaves@CharSel@D2Launch@@YGHXZ@4HA	Source/D2Launch/Src/CharSel	data	name	int	MATCH		-1	0	4	
 00779de8	4	4	.bss	D2Launch	gpRealmCharListCache	?gpRealmCharListCache@@3PAUD2RealmCharListCacheEntryStrc@@A	Source/D2Launch/Src/CharSel	data	name	D2RealmCharListCacheEntryStrc *	MATCH		-1	0	4	
-00779dec	4	4	.bss	D2Launch	gdwLastCharListClickTick	?gdwLastCharListClickTick@?1??CHARSEL_HandleCharListClick@CharSel@D2Launch@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Launch/Src/CharSel	data	name	uint	MATCH		-1	0	4	
+00779dec	4	4	.bss	D2Launch	gdwLastCharListClickTick	?gdwLastCharListClickTick@?1??HandleCharListClick@CharSel@D2Launch@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Launch/Src/CharSel	data	name	uint	MATCH		-1	0	4	
 00779df0	3584	3584	.bss	D2Launch	pBetaRealmNames	_pBetaRealmNames	Source/D2Launch/Src/CharSel	data	name	WCHAR[7][256]	MATCH		-1	0	3584	
 0077abf0	4	4	.bss	D2Launch	gpBNetCallbacks	?gpBNetCallbacks@Launcher@D2Launch@@3PAUD2BNetClientCallbacksStrc@@A	Source/globals/D2Launch	data	name	D2BNetClientCallbacksStrc *	MATCH		-1	0	4	
 0077abf4	16	16	.bss	D2Launch	gszOogLastIniStringCache	?gszOogLastIniStringCache@?1??ShowOogErrorDialog@Launcher@D2Launch@@YIHPAUD2OogErrorDataStrc@@@Z@4PADA	Source/D2Launch/Launcher	data	name	char[16]	MATCH		-1	0	16	
 0077ac04	4	4	.bss	D2Launch	gnBusyFlag	?gnBusyFlag@@3IA	Source/D2Launch/Launcher	data	name	undefined4	MATCH		-1	0	4	
 0077ac08	4	4	.bss	D2Launch	gbLauncherBnetConnectInProgress	_gbLauncherBnetConnectInProgress	Source/D2Launch/Launcher	data	name	undefined4	MATCH		-1	0	4	
-0077ac0c	4	4	.bss	D2Launch	gnBNetConnectInProgress	?gnBNetConnectInProgress@?1??CLIENT_ConnectToBattleNet@Launcher@D2Launch@@YGIXZ@4IA	Source/D2Launch/Launcher	data	name	undefined4	MATCH		-1	0	4	
+0077ac0c	4	4	.bss	D2Launch	gnBNetConnectInProgress	?gnBNetConnectInProgress@?1??ConnectToBattleNet@Launcher@D2Launch@@YGIXZ@4IA	Source/D2Launch/Launcher	data	name	undefined4	MATCH		-1	0	4	
 0077ac10	335	336	.bss	D2Launch	SAVEFILE	_SAVEFILE	Source/D2Launch/Launcher	data	name	D2SaveFileHeaderStrc	MATCH		-1	0	335	
-0077ad60	4	4	.bss	D2Multi	gbChatLobbyInitialize	?gbChatLobbyInitialize@?1??StaticInit_gbChatLobbyInitialize@ChatDlg@D2Multi@@YAXXZ@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
-0077ad64	4	4	.bss	D2Multi	gbChatMultiplayerUIActive	?gbChatMultiplayerUIActive@?1??StaticInit_6ca960@ChatDlg@D2Multi@@YAXXZ@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
+0077ad60	4	4	.bss	D2Multi	gbChatLobbyInitialize	?gbChatLobbyInitialize@?1??StaticInitGbChatLobbyInitialize@ChatDlg@D2Multi@@YAXXZ@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
+0077ad64	4	4	.bss	D2Multi	gbChatMultiplayerUIActive	?gbChatMultiplayerUIActive@?1??StaticInitChatMultiplayerUIActive@ChatDlg@D2Multi@@YAXXZ@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
 0077ad68	4	4	.bss	D2Multi	gbChatRoomListUIActive	?gbChatRoomListUIActive@?1??AppModeMultiplayerInit@ChatDlg@D2Multi@@YIPAP6IHPAUD2IniConfigStrc@@@ZPAUHINSTANCE__@@@Z@4PAU5@A	Source/D2Multi/Src/ChatDlg	data	name	HMODULE	MATCH		-1	0	4	
 0077ad70	4	4	.bss	D2Multi	gnLadderEntryTotal	_gnLadderEntryTotal	Source/D2Multi/Src/ChatDlg	data	name	int32_t	MATCH		-1	0	4	
 0077ad74	4	4	.bss	D2Multi	gnLadderListRowCount	_gnLadderListRowCount	Source/D2Multi/Src/ChatDlg	data	name	int32_t	MATCH		-1	0	4	
@@ -7826,9 +7826,9 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0077b0a0	4	4	.bss	D2Multi	gnLadderScrollPageSize	_gnLadderScrollPageSize	Source/D2Multi/Src/ChatDlg	data	name	int	MATCH		-1	0	4	
 0077b0a4	4	4	.bss	D2Multi	ghBannerAdProcess	?ghBannerAdProcess@@3IA	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
 0077b0a8	12	12	.bss	D2Multi	gapszProfileReadBuffers	_gapszProfileReadBuffers	Source/D2Multi/Src/ChatDlg	data	name	char *[3]	MATCH		-1	0	12	
-0077b0b4	1	1	.bss	D2Multi	gnOogReplyCommandIndex	?gnOogReplyCommandIndex@?1??CHATDLG_RunChatLobbyScreen@ChatDlg@D2Multi@@YIHPAUD2IniConfigStrc@@@Z@4EA	Source/D2Multi/Src/ChatDlg	data	name	byte	MATCH		-1	0	1	
+0077b0b4	1	1	.bss	D2Multi	gnOogReplyCommandIndex	?gnOogReplyCommandIndex@?1??RunChatLobbyScreen@ChatDlg@D2Multi@@YIHPAUD2IniConfigStrc@@@Z@4EA	Source/D2Multi/Src/ChatDlg	data	name	byte	MATCH		-1	0	1	
 0077b0d0	256	256	.bss	D2Multi	gszOogReplyCommandBuffer	?gszOogReplyCommandBuffer@@3PADA	Source/D2Multi/Src/ChatDlg	data	name	char[256]	MATCH		-1	0	256	
-0077b1d0	1	1	.bss	D2Multi	gnLobbyTabCompletionIndex	?gnLobbyTabCompletionIndex@?1??CHATDLG_RunChatLobbyScreen@ChatDlg@D2Multi@@YIHPAUD2IniConfigStrc@@@Z@4EA	Source/D2Multi/Src/ChatDlg	data	name	uint8_t	MATCH		-1	0	1	
+0077b1d0	1	1	.bss	D2Multi	gnLobbyTabCompletionIndex	?gnLobbyTabCompletionIndex@?1??RunChatLobbyScreen@ChatDlg@D2Multi@@YIHPAUD2IniConfigStrc@@@Z@4EA	Source/D2Multi/Src/ChatDlg	data	name	uint8_t	MATCH		-1	0	1	
 0077b1d8	2560	2560	.bss	D2Multi	gaChatDlgHistoryBuffer	_gaChatDlgHistoryBuffer	Source/D2Multi/Src/ChatDlg	data	name	char[10][256]	MATCH		-1	0	2560	
 0077b2d8	2304	2560	.bss	D2Multi	gaChatDlgHistoryBuffer_1__0_	_gaChatDlgHistoryBuffer_1__0_	Source/D2Multi/Src/ChatDlg	interior	name	char[10][256]	SPLIT	SPLIT	-1	0	0	interior label of gaChatDlgHistoryBuffer +256, emitted as an object of its own; nothing of ours references it
 0077bbd8	4	4	.bss	D2Multi	D2IniData_multiplayer	?D2IniData_multiplayer@OOGUtilities@D2Multi@@3PAUD2IniConfigStrc@@A	Source/globals/D2Multi	data	name	D2IniConfigStrc *	MATCH		-1	0	4	
@@ -7849,7 +7849,7 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0077bc18	4	4	.bss	D2Multi	gpDC6CursorLRotate	?gpDC6CursorLRotate@@3PAUDC6@@A	Source/D2Multi/Src/ChatDlg	data	name	DC6 *	MATCH		-1	0	4	
 0077bc1c	4	4	.bss	D2Multi	gpDC6ChatScrollbar	?gpDC6ChatScrollbar@@3PAUDC6@@A	Source/D2Multi/Src/ChatDlg	data	name	DC6 *	MATCH		-1	0	4	
 0077bc20	4	4	.bss	D2Multi	gpDC6JoinGameScrollbar	?gpDC6JoinGameScrollbar@@3PAUDC6@@A	Source/D2Multi/Src/ChatDlg	data	name	DC6 *	MATCH		-1	0	4	
-0077bc24	4	4	.bss	D2Multi	gpDC6Unidentified_0077bc24	?gpDC6Unidentified_0077bc24@?1??LAUNCHER_FreeLauncherImages@ChatDlg@D2Multi@@YGXXZ@4PAUDC6@@A	Source/D2Multi/Src/ChatDlg	data	name	DC6 *	MATCH		-1	0	4	
+0077bc24	4	4	.bss	D2Multi	gpDC6Unidentified_0077bc24	?gpDC6Unidentified_0077bc24@?1??LauncherFreeLauncherImages@ChatDlg@D2Multi@@YGXXZ@4PAUDC6@@A	Source/D2Multi/Src/ChatDlg	data	name	DC6 *	MATCH		-1	0	4	
 0077bc28	4	4	.bss	D2Multi	gpDC6ChatLeftButtons1	?gpDC6ChatLeftButtons1@@3PAUDC6@@A	Source/D2Multi/Src/ChatDlg	data	name	DC6 *	MATCH		-1	0	4	
 0077bc2c	4	4	.bss	D2Multi	gpDC6ChatLeftButtons2	?gpDC6ChatLeftButtons2@@3PAUDC6@@A	Source/D2Multi/Src/ChatDlg	data	name	DC6 *	MATCH		-1	0	4	
 0077bc30	4	4	.bss	D2Multi	gpDC6ChatLeftButtons3	?gpDC6ChatLeftButtons3@@3PAUDC6@@A	Source/D2Multi/Src/ChatDlg	data	name	DC6 *	MATCH		-1	0	4	
@@ -7926,13 +7926,13 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 0077bd74	16	16	.bss	D2Multi	gaFormList32InitialItems	?gaFormList32InitialItems@@3PAHA	Source/D2Multi/Src/ChatDlg	data	name	int[4]	MATCH		-1	0	16	
 0077bd84	8	8	.bss	D2Multi	gaChatTextBoxFontParams	?gaChatTextBoxFontParams@@3PAHA	Source/D2Multi/Src/ChatDlg	data	name	int32_t[2]	MATCH		-1	0	8	
 0077bd8c	4	4	.bss	D2Multi	gpChatMessagesTextBox	?gpChatMessagesTextBox@@3PAUD2WinTextBox@@A	Source/D2Multi/Src/ChatDlg	data	name	D2WinTextBox *	MATCH		-1	0	4	
-0077bd90	4	4	.bss	D2Multi	gpChatDlgMainControl	?gpChatDlgMainControl@?1??CHATDLG_DestroyAllForms@ChatDlg@D2Multi@@YGXXZ@4PAUD2ControlStrc@@A	Source/D2Multi/Src/ChatDlg	data	name	D2ControlStrc *	MATCH		-1	0	4	
+0077bd90	4	4	.bss	D2Multi	gpChatDlgMainControl	?gpChatDlgMainControl@?1??FreeAllForms@ChatDlg@D2Multi@@YGXXZ@4PAUD2ControlStrc@@A	Source/D2Multi/Src/ChatDlg	data	name	D2ControlStrc *	MATCH		-1	0	4	
 0077bd94	4	4	.bss	D2Multi	gpChatDlgInputEditBox	?gpChatDlgInputEditBox@@3PAUD2WinEditBox@@A	Source/D2Multi/Src/ChatDlg	data	name	D2WinEditBox *	MATCH		-1	0	4	
 0077bd98	4	4	.bss	D2Multi	BattleNetNews	_BattleNetNews	Source/D2Multi/Src/ChatDlg	data	name	D2WinTextBox *	MATCH		-1	0	4	
 0077bd9c	4	4	.bss	D2Multi	gpControlJoinGameError	?gpControlJoinGameError@@3PAUD2WinTextBox@@A	Source/D2Multi/Src/ChatDlg	data	name	D2WinTextBox *	MATCH		-1	0	4	
 0077bda0	4	4	.bss	D2Multi	gnOpenBNetMode	_gnOpenBNetMode	Source/D2Multi/Src/ChatDlg	data	name	undefined4	MATCH		-1	0	4	
 0077bda4	4	4	.bss	D2Multi	gpfnChatDlgCallback	_gpfnChatDlgCallback	Source/D2Multi/Src/ChatDlg	data	name	ChatDlgCallback *	MATCH		-1	0	4	
-0077bda8	4	4	.bss	D2Multi	gdwLastChannelListClickTick	?gdwLastChannelListClickTick@?1??OOGUTIL_HandleChannelListDoubleClick@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
+0077bda8	4	4	.bss	D2Multi	gdwLastChannelListClickTick	?gdwLastChannelListClickTick@?1??HandleChannelListDoubleClick@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Multi/Src/ChatDlg	data	name	uint	MATCH		-1	0	4	
 0077bdac	4	4	.bss	D2Multi	gpChatMessageQueueHead	?gpChatMessageQueueHead@@3PAUD2ChatDlgUnknown_0x10@@A	Source/D2Multi/Src/ChatDlg	data	name	D2ChatDlgUnknown_0x10 *	MATCH		-1	0	4	
 0077bdb0	4	4	.bss	D2Multi	gpChatMessageQueueTail	_gpChatMessageQueueTail	Source/D2Multi/Src/ChatDlg	data	name	D2ChatDlgUnknown_0x10 *	MATCH		-1	0	4	
 0077bdb4	4	4	.bss	D2Multi	gpChatPlayerNameListHead	_gpChatPlayerNameListHead	Source/D2Multi/Src/ChatDlg	data	name	D2ChatPlayerNameNodeStrc *	MATCH		-1	0	4	
@@ -8014,9 +8014,9 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00798cd4	16	16	.bss	D2Multi	gszProfileCharacterName	?gszProfileCharacterName@OOGUtilities@D2Multi@@3PADA	Source/D2Multi/OOGUtilities	data	name	char[16]	MATCH		-1	0	16	
 00798ce4	4	4	.bss	D2Multi	gnProfileUserHardcoreFlag	?gnProfileUserHardcoreFlag@OOGUtilities@D2Multi@@3HA	Source/D2Multi/OOGUtilities	data	name	int	MATCH		-1	0	4	
 00798ce8	4	4	.bss	D2Multi	gnProfileUserExpansionFlag	?gnProfileUserExpansionFlag@OOGUtilities@D2Multi@@3HA	Source/D2Multi/OOGUtilities	data	name	int	MATCH		-1	0	4	
-00798cec	4	4	.bss	D2Multi	gdwLastGameListClickTick	?gdwLastGameListClickTick@?1??OOGUTIL_HandleGameCreation@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Multi/OOGUtilities	data	name	uint	MATCH		-1	0	4	
-00798cf0	4	4	.bss	D2Multi	gdwJoinGameListRefreshTick	?gdwJoinGameListRefreshTick@?1??UIMENU_JoinGame@OOGUtilities@D2Multi@@YGXXZ@4IA	Source/D2Multi/OOGUtilities	data	name	uint32_t	MATCH		-1	0	4	
-00798cf8	50	50	.bss	D2Multi	gbChannelUserCountFormatPadding	?gbChannelUserCountFormatPadding@?1??COMCALLBACK_ValidateGameJoinability@ComCallback@D2Multi@@YGHXZ@4PADA	Source/D2Multi/Src/ComCallback	data	name	char[50]	MATCH		-1	0	50	
+00798cec	4	4	.bss	D2Multi	gdwLastGameListClickTick	?gdwLastGameListClickTick@?1??HandleGameCreation@OOGUtilities@D2Multi@@YGHPAUD2ControlMsg@@@Z@4IA	Source/D2Multi/OOGUtilities	data	name	uint	MATCH		-1	0	4	
+00798cf0	4	4	.bss	D2Multi	gdwJoinGameListRefreshTick	?gdwJoinGameListRefreshTick@?1??UIMenuJoinGame@OOGUtilities@D2Multi@@YGXXZ@4IA	Source/D2Multi/OOGUtilities	data	name	uint32_t	MATCH		-1	0	4	
+00798cf8	50	50	.bss	D2Multi	gbChannelUserCountFormatPadding	?gbChannelUserCountFormatPadding@?1??CheckGameJoinability@ComCallback@D2Multi@@YGHXZ@4PADA	Source/D2Multi/Src/ComCallback	data	name	char[50]	MATCH		-1	0	50	
 00798d30	256	256	.bss	D2Multi	gszCurrentChannelName	?gszCurrentChannelName@@3PADA	Source/D2Multi/Src/ComCallback	data	name	char[256]	MATCH		-1	0	256	
 00798e30	260	260	.bss	D2Multi	lpFileName_00798e30	_lpFileName_00798e30	Source/D2Multi/Src/ComCallback	data	name	char[260]	MATCH		-1	0	260	
 00798f34	4	4	.bss	D2Multi	gpChannelUserListHead	_gpChannelUserListHead	Source/D2Multi/Src/ComCallback	data	name	D2ChannelUserStrc *	MATCH		-1	0	4	
@@ -8025,9 +8025,9 @@ address	size	ours_size	section	module	name	symbol	tu	kind	method	type	status	fla
 00798f40	4	4	.bss	D2Multi	gnChannelUserCount	_gnChannelUserCount	Source/D2Multi/Src/ComCallback	data	name	int	MATCH		-1	0	4	
 00798f44	4	4	.bss	D2Multi	gnChannelUserListScrollOffset	_gnChannelUserListScrollOffset	Source/D2Multi/Src/ComCallback	data	name	int	MATCH		-1	0	4	
 00798f48	4	4	.bss	D2Multi	gpCurrentChatRoomContext	?gpCurrentChatRoomContext@@3PAUD2ChannelUserStrc@@A	Source/D2Multi/Src/ComCallback	data	name	D2ChannelUserStrc *	MATCH		-1	0	4	
-00798f4c	4	4	.bss	D2Multi	gbLastChatSendTickPadding	?gbLastChatSendTickPadding@?1??COMCALLBACK_HandleUserListClick@ComCallback@D2Multi@@YGHPAUD2ControlMsg@@@Z@4HA	Source/D2Multi/Src/ComCallback	data	name	int	MATCH		-1	0	4	
+00798f4c	4	4	.bss	D2Multi	gbLastChatSendTickPadding	?gbLastChatSendTickPadding@?1??HandleUserListClick@ComCallback@D2Multi@@YGHPAUD2ControlMsg@@@Z@4HA	Source/D2Multi/Src/ComCallback	data	name	int	MATCH		-1	0	4	
 00798f50	4	4	.bss	D2Multi	gdwLastChatSendTick	?gdwLastChatSendTick@@3IA	Source/D2Multi/Src/ComCallback	data	name	undefined4	MATCH		-1	0	4	
-00798f54	4	4	.bss	D2Multi	gbChannelUserSeedInitialized	?gbChannelUserSeedInitialized@?1??COMCALLBACK_CreateChannelUserEntry@ComCallback@D2Multi@@YGPAUD2ChannelUserStrc@@PADPAII@Z@4IA	Source/D2Multi/Src/ComCallback	data	name	undefined4	MATCH		-1	0	4	
+00798f54	4	4	.bss	D2Multi	gbChannelUserSeedInitialized	?gbChannelUserSeedInitialized@?1??CreateChannelUserEntry@ComCallback@D2Multi@@YGPAUD2ChannelUserStrc@@PADPAII@Z@4IA	Source/D2Multi/Src/ComCallback	data	name	undefined4	MATCH		-1	0	4	
 00798f58	4	4	.bss	D2MCPClient	g_nMCPGameDifficulty	_g_nMCPGameDifficulty	Source/D2MCPClient/Src/McpConnect	data	name	undefined4	MATCH		-1	0	4	
 00798f5c	4	4	.bss	D2MCPClient	g_bMCPCharCreateSuccess	_g_bMCPCharCreateSuccess	Source/D2MCPClient/Src/McpConnect	data	name	undefined4	MATCH		-1	0	4	
 00798f60	28	28	.bss	D2MCPClient	g_szMCPGamePassword	_g_szMCPGamePassword	Source/D2MCPClient/Src/McpConnect	data	name	char[28]	MATCH		-1	0	28	

@@ -193,11 +193,11 @@ Source/D2Launch/Src/MainMenus.cpp	8121	CARBON	Mac: GetDiskFreeSpaceEx uint64 var
 Source/D2Launch/Src/MainMenus.cpp	8647	CARBON	Win: UpdateWindowSize (D2GFX.cpp: not on Mac, window moved by the Win32Mac window layer)
 Source/D2Launch/Src/MainMenus.cpp	8656	CARBON	Win: UpdateWindowSize (D2GFX.cpp: not on Mac, window moved by the Win32Mac window layer)
 Source/D2Launch/Src/MainMenus.cpp	9141	CARBON	Mac: GetDiskFreeSpaceEx uint64 variant (Win32MacKernel.h); Win: GetDiskFreeSpaceA
-Source/D2Launch/Src/MainMenus.cpp	9791	MAC	Mac: MAINMENU_ReturnTrue
+Source/D2Launch/Src/MainMenus.cpp	9791	MAC	Mac: MenuFrameCallback
 Source/D2Launch/Src/MainMenus.cpp	9798	CARBON	Mac: insert-CD dialog MAINMENU_PollInsertCdDialog calls ARCHIVE_UnmountCdVolumes (MacShell)
 Source/D2Launch/Src/MainMenus.data.h	114	MAC	Mac: extern uint8_t gbCinematicsMenuShown/fpInsertPlayCd/gbCdCheckPassed vs uint32_t
 Source/D2MCPClient/Src/McpConnect.cpp	492	CARBON	Mac: CreateThread 7-arg Win32MacKernel.h signature (thread name); Win: standard CreateThread
-Source/D2Multi/OOGUtilities.cpp	207	NOTWIN	Win: LAUNCHER_ReadRegistryValue RegOpenKeyExA/RegQueryValueExA/RegCloseKey
+Source/D2Multi/OOGUtilities.cpp	207	NOTWIN	Win: sLauncherReadRegistryValue RegOpenKeyExA/RegQueryValueExA/RegCloseKey
 Source/D2Multi/OOGUtilities.cpp	255	MAC	Mac: tests only bit 0 of gnMCPConnectionRestoreResult; HasPeerName both sides; no Carbon
 Source/D2Multi/OOGUtilities.cpp	276	NOTWIN	Mac: STORM_LaunchURL (Win32MacUser.h, Win32PosixShell.h); Win: registry .html lookup + CreateProcessA. Guard now !defined(_WIN32) (was D2_MAC_CARBON in the code)
 Source/D2Multi/OOGUtilities.cpp	3378	MAC	Mac: EDITBOX_Cb_OOGUTIL_FilterGameNameChar, SetSelectedLine

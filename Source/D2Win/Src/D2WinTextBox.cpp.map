@@ -989,7 +989,7 @@
       "namespace": "D2Win::Src::D2WinTextBox",
       "calledFunctions": [
         "SetChangeCallback",
-        "MAINMENU_CharSelScrollbarCallback",
+        "MainMenuCharSelScrollbarCallback",
         "SetScrollbarCallbackB",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",

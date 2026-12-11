@@ -51,7 +51,7 @@ static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e920 = {
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x13ef,
     /* .pDC6 = */ &gpLauncherImageResource2,
-    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressProfileClose,
+    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressProfileClose,
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ nullptr,
     /* .nFlagsOrType = */ 0x0
@@ -62,7 +62,7 @@ static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e950 = {
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x13ee,
     /* .pDC6 = */ &gpLauncherImageResource2,
-    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressProfileOK,
+    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressProfileOK,
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ nullptr,
     /* .nFlagsOrType = */ 0x0
@@ -73,7 +73,7 @@ static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e980 = {
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x14c3,
     /* .pDC6 = */ &gpLauncherImageResource2,
-    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressProfileLadder,
+    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressProfileLadder,
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ nullptr,
     /* .nFlagsOrType = */ 0x0
@@ -204,7 +204,7 @@ int gnProfileUserExpansionFlag = 0; D2_GLOBAL_GUARD(gnProfileUserExpansionFlag, 
 namespace D2Multi { namespace OOGUtilities {
 
 // 1.14d mac: 002cded4
-int __stdcall OOGUTIL_SendChatMessageWide(uint16_t * wszText) {
+int __stdcall SendChatMessageWide(uint16_t * wszText) {
     char szTokenCopy[256];
     char szMultiByte[256];
     gnChatTabCompletionIndex = -1;
@@ -225,17 +225,17 @@ int __stdcall OOGUTIL_SendChatMessageWide(uint16_t * wszText) {
       return 1;
     }
 
-    return ChatDlg::OOGUTIL_SendChatMessage(szMultiByte, 0);
+    return ChatDlg::OOGUtilSendChatMessage(szMultiByte, 0);
 }
 
-int __fastcall Unreferenced_00442a70(uint32_t * pFlags, int nValue) {
+int __fastcall Unknown1(uint32_t * pFlags, int nValue) {
     uint32_t uVar1 = *pFlags & -28673 | nValue << 0xc;
     *pFlags = uVar1;
     return uVar1;
 }
 
 // 1.14d mac: 002d7894
-D2_INLINE char * __fastcall OOGUTIL_GetStringEnd(char * szText) {
+D2_INLINE char * __fastcall GetStringEnd(char * szText) {
     if (!szText) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xad);
       exit(-1);
@@ -248,7 +248,7 @@ D2_INLINE char * __fastcall OOGUTIL_GetStringEnd(char * szText) {
 }
 
 // 1.14d mac: 002d78d7
-uint32_t __fastcall OOGUTIL_CheckCharacterLevel(uint8_t * pszLevelChars) {
+uint32_t __fastcall CheckCharacterLevel(uint8_t * pszLevelChars) {
     uint8_t byLevelDigit = *pszLevelChars;
     int nMaxLevelDiff = (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus >> 8 & 0x1f) / 5 + 1;
     if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
@@ -262,12 +262,12 @@ uint32_t __fastcall OOGUTIL_CheckCharacterLevel(uint8_t * pszLevelChars) {
     return (uint32_t)((int)(byLevelDigit - 0x30) > nMaxLevelDiff);
 }
 
-// OOGMENU_AddGameToCache(pGameInfo = g_CharSelectBuffer): append one realm game to the JOIN-screen
+// OOGMenuAddGameToCache(pGameInfo = g_CharSelectBuffer): append one realm game to the JOIN-screen
 // display cache (stride 0x3b per entry, count=nGameListDifficultyFilter). Dedups on (u16)pGameInfo[+8]=gameid.
 // Copies: +8 gameid -> gwGameListCacheEntryPort; +0x14 -> gwOOGLobbyScreenState; +0x1c -> gszLanGameListEntryName;
 // +0x2c -> gszLanGameListEntryDescription. Called once per incoming MCP 0x05 game packet from JoinOrCreateGame.
 // 1.14d mac: 002d7ca6
-void __fastcall OOGMENU_AddGameToCache(D2McpGameInfoStrc * pGameInfo) {
+void __fastcall OOGMenuAddGameToCache(D2McpGameInfoStrc * pGameInfo) {
     int nCount = nGameListDifficultyFilter;
     for (int nIndex = 0; nIndex < nCount; nIndex++) {
       if (gbLanGameListEntryNamePadding2[nIndex].nJoinId == (uint16_t)pGameInfo->dwGameId) {
@@ -284,7 +284,7 @@ void __fastcall OOGMENU_AddGameToCache(D2McpGameInfoStrc * pGameInfo) {
 }
 
 // 1.14d mac: 002d7a8f
-void __stdcall OOGMENU_RefreshGameListDisplay() {
+void __stdcall OOGMenuRefreshGameListDisplay() {
     char szSelectedName[256];
     char szPortText[16];
     if (!gpOOGGameListTextBox) {
@@ -330,13 +330,13 @@ void __stdcall OOGMENU_RefreshGameListDisplay() {
     }
 }
 
-void __fastcall OOGUTIL_SetPendingJoinGame(char * szText, uint16_t wRequestId) {
+void __fastcall SetPendingJoinGame(char * szText, uint16_t wRequestId) {
     strncpy(gszOOGRequestedGameName, szText, 0x100);
     gnPendingGameInfoCharIndex = (uint32_t)wRequestId;
 }
 
 // 1.14d mac: 002d81ce
-void __stdcall OOGMENU_RequestGameInfo() {
+void __stdcall OOGMenuRequestGameInfo() {
     if (gnPendingGameInfoCharIndex == -1) {
       return;
     }
@@ -346,7 +346,7 @@ void __stdcall OOGMENU_RequestGameInfo() {
     gnPendingGameInfoCharIndex = -1;
 }
 
-static void OOGUTIL_ShowGameListEntryDetails(int32_t nEntryIndex) {
+static void sShowGameListEntryDetails(int32_t nEntryIndex) {
     if (!gpOogGameListDetailsPanelControl) {
       return;
     }
@@ -369,7 +369,7 @@ static void OOGUTIL_ShowGameListEntryDetails(int32_t nEntryIndex) {
 
 // Displays game details in the lobby textbox. Shows game description, elapsed time (HH:MM:SS), level restrictions (single level or range), max players, and iterates through all players to display their names and levels with class-specific formatting (Amazon/Sorceress/Necromancer/Paladin/Barbarian/Druid/Assassin). All formatted strings are written to a 256-byte buffer before being added to the display.
 // 1.14d mac: 002d85e8
-void __fastcall OOGMENU_DisplayGameDetails(D2McpGameInfoStrc * pGameInfo) {
+void __fastcall OOGMenuDisplayGameDetails(D2McpGameInfoStrc * pGameInfo) {
     char szLine[256];
     if (!gpOogGameListDetailsPanelControl) {
       return;
@@ -457,7 +457,7 @@ void __fastcall OOGMENU_DisplayGameDetails(D2McpGameInfoStrc * pGameInfo) {
 }
 
 // 1.14d mac: 002d8998
-void __stdcall UIMENU_DestroyLobbyAndJoinGameForms() {
+void __stdcall UIMenuDestroyLobbyAndJoinGameForms() {
     D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpOOGJoinGameButton);
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpOogGamePasswordEditControl);
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlGameListTop);
@@ -473,8 +473,8 @@ void __stdcall UIMENU_DestroyLobbyAndJoinGameForms() {
 }
 
 // Loads the MAX_PLAYER registry value (key "Diablo II", default 4) into gUIGameListMaxPlayersEditBox. If the value is missing it saves the default. Only a value in 1..8 is printed into the edit box.
-// Provenance: asm 004431b0..0044321f; called at 0044642b right after OOGUTIL_LoadLevelRestrictionSetting.
-void __stdcall OOGUTIL_LoadMaxPlayersSetting() {
+// Provenance: asm 004431b0..0044321f; called at 0044642b right after LoadLevelRestrictionSetting.
+void __stdcall LoadMaxPlayersSetting() {
     int32_t nMaxPlayers = 4;
     if (!Storm::Source::SReg::SRegLoadValue("Diablo II", "MAX_PLAYER", 0, &nMaxPlayers)) {
       Storm::Source::SReg::SRegSaveValue("Diablo II", "MAX_PLAYER", 0, nMaxPlayers);
@@ -489,7 +489,7 @@ void __stdcall OOGUTIL_LoadMaxPlayersSetting() {
 }
 
 // 1.14d mac: 002da003
-void __stdcall OOGUTIL_UpdateGameListFilter() {
+void __stdcall UpdateGameListFilter() {
     D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpCtlCreateGameDlgBackground);
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlCreateGameDlgTitle);
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpCtlGameNameLabelOrQueueStatus);
@@ -521,11 +521,11 @@ void __stdcall OOGUTIL_UpdateGameListFilter() {
     D2Win::Src::D2WinMain::FormsFreeAnyForm(&gUIGameListMaxPlayersInactiveImage);
     D2Win::Src::D2WinMain::FormsFreeAnyForm(&gUIGameListMaxPlayersInactiveArrowButton);
     D2Win::Src::D2WinMain::ControlSetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
-    ChatDlg::LAUNCHER_RestoreFocusToControl();
+    ChatDlg::LauncherRestoreFocusToControl();
 }
 
 // 1.14d mac: 002da225
-void __stdcall OOGUTIL_ParseMaxPlayersEditBox() {
+void __stdcall ParseMaxPlayersEditBox() {
     char szAscii[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUIGameListMaxPlayersEditBox->sControl);
     D2Lang::WideCharToUTF8(szAscii, (const UnicodeChar*)pwszValue, 5);
@@ -533,7 +533,7 @@ void __stdcall OOGUTIL_ParseMaxPlayersEditBox() {
 }
 
 // 1.14d mac: 002da315
-void __stdcall OOGUTIL_Unused4() {
+void __stdcall OOGUtil() {
     char szAscii[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUILevelRestrictionEditBox->sControl);
     D2Lang::WideCharToUTF8(szAscii, (const UnicodeChar*)pwszValue, 5);
@@ -543,7 +543,7 @@ void __stdcall OOGUTIL_Unused4() {
 // OnPress of the create-game max-players up button gUIGameListMaxPlayersUpButton: reads gUIGameListMaxPlayersEditBox, adds 1 while below 8 and writes it back through gszOogMaxPlayersText; returns 1.
 // Provenance: asm 004433c0 (RET 4); fpOnPressCallback of form record 0070de70.
 // 1.14d mac: 002da1cd
-BOOL __stdcall OOGUTIL_OnPressMaxPlayersUp(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressMaxPlayersUp(D2ControlMsg * pControlMsg) {
     char szValue[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUIGameListMaxPlayersEditBox->sControl);
     D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
@@ -560,7 +560,7 @@ BOOL __stdcall OOGUTIL_OnPressMaxPlayersUp(D2ControlMsg * pControlMsg) {
 // OnPress of the create-game max-players down button gUIGameListMaxPlayersDownButton: reads gUIGameListMaxPlayersEditBox, subtracts 1 while above 1 and writes it back through gszOogMaxPlayersText; returns 1.
 // Provenance: asm 00443420 (RET 4); fpOnPressCallback of form record 0070dea0.
 // 1.14d mac: 002da265
-BOOL __stdcall OOGUTIL_OnPressMaxPlayersDown(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressMaxPlayersDown(D2ControlMsg * pControlMsg) {
     char szValue[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUIGameListMaxPlayersEditBox->sControl);
     D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
@@ -577,7 +577,7 @@ BOOL __stdcall OOGUTIL_OnPressMaxPlayersDown(D2ControlMsg * pControlMsg) {
 // OnPress of the create-game level-restriction up button gUIGameListLevelRestrictionUpButton: reads gUILevelRestrictionEditBox, adds 1 while below 99 and writes it back through gszOogLevelRestrictionText; returns 1.
 // Provenance: asm 00443480 (RET 4); fpOnPressCallback of form record 0070ded0.
 // 1.14d mac: 002da2bd
-BOOL __stdcall OOGUTIL_OnPressLevelRestrictionUp(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressLevelRestrictionUp(D2ControlMsg * pControlMsg) {
     char szValue[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUILevelRestrictionEditBox->sControl);
     D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
@@ -594,7 +594,7 @@ BOOL __stdcall OOGUTIL_OnPressLevelRestrictionUp(D2ControlMsg * pControlMsg) {
 // OnPress of the create-game level-restriction down button gUIGameListLevelRestrictionDownButton: reads gUILevelRestrictionEditBox, subtracts 1 while above 0 and writes it back through gszOogLevelRestrictionText; returns 1.
 // Provenance: asm 004434e0 (RET 4); fpOnPressCallback of form record 0070df00.
 // 1.14d mac: 002da355
-BOOL __stdcall OOGUTIL_OnPressLevelRestrictionDown(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressLevelRestrictionDown(D2ControlMsg * pControlMsg) {
     char szValue[8];
     uint16_t* pwszValue = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gUILevelRestrictionEditBox->sControl);
     D2Lang::WideCharToUTF8(szValue, (const UnicodeChar*)pwszValue, 5);
@@ -609,7 +609,7 @@ BOOL __stdcall OOGUTIL_OnPressLevelRestrictionDown(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 002d9d29
-BOOL __stdcall OOGUTIL_SendPasswordPacket(DWORD dwParam1, DWORD dwParam2, char * szText) {
+BOOL __stdcall SendPasswordPacket(DWORD dwParam1, DWORD dwParam2, char * szText) {
     switch (*szText) {
       case ' ':
 
@@ -635,7 +635,7 @@ BOOL __stdcall OOGUTIL_SendPasswordPacket(DWORD dwParam1, DWORD dwParam2, char *
 }
 
 // 1.14d mac: 002d9d8d
-BOOL __stdcall OOGUTIL_IsFirstCharPrintableAscii(DWORD dwParam1, DWORD dwParam2, char * szText) {
+BOOL __stdcall IsFirstCharPrintableAscii(DWORD dwParam1, DWORD dwParam2, char * szText) {
     if (*szText >= ' ' && *szText < 0x80) {
       return 1;
     }
@@ -644,7 +644,7 @@ BOOL __stdcall OOGUTIL_IsFirstCharPrintableAscii(DWORD dwParam1, DWORD dwParam2,
 }
 
 // 1.14d mac: 002d8084
-BOOL __stdcall OOGUTIL_FilterPrintableAsciiChar(DWORD dwParam1, DWORD dwParam2, char * szText) {
+BOOL __stdcall FilterPrintableAsciiChar(DWORD dwParam1, DWORD dwParam2, char * szText) {
     if (*szText >= ' ' && *szText < 0x80) {
       return 1;
     }
@@ -653,7 +653,7 @@ BOOL __stdcall OOGUTIL_FilterPrintableAsciiChar(DWORD dwParam1, DWORD dwParam2, 
 }
 
 // 1.14d mac: 002d8c89
-void __stdcall OOGUTIL_RefreshGameList() {
+void __stdcall RefreshGameList() {
     char szValue[256];
     BOOL bNameValid;
     bNameValid = 0;
@@ -708,7 +708,7 @@ void __stdcall OOGUTIL_RefreshGameList() {
 }
 
 // 1.14d mac: 002d814d
-void __stdcall OOGUTIL_SetJoinGameError() {
+void __stdcall SetJoinGameError() {
     char szPassword[256];
     char cChar;
     uint16_t* pwszPassword = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpOogGamePasswordEditControl->sControl);
@@ -725,7 +725,7 @@ void __stdcall OOGUTIL_SetJoinGameError() {
 }
 
 // 1.14d mac: 002da3ac
-int __stdcall OOGUTIL_EnterChatPumpCallback(int nFrameIndex) {
+int __stdcall EnterChatPumpCallback(int nFrameIndex) {
     uint32_t bTmp;
     BOOL nResult = pNetworkUnknown->pfnGetEnterChatResponseFlags(&bTmp);
     if (nResult) {
@@ -736,13 +736,13 @@ int __stdcall OOGUTIL_EnterChatPumpCallback(int nFrameIndex) {
 }
 
 // 1.14d mac: 002da932
-int __stdcall UIMENU_TitleClickCallback(void * pUnused) {
+int __stdcall UIMenuTitleClickCallback(void * pUnused) {
     gnMCPCreateGamePendingFlag = 1;
     return 1;
 }
 
 // 1.14d mac: 002da3df
-int __stdcall OOG_PollMCPJoinD2GSPump(int nFrameIndex) {
+int __stdcall PollMCPJoinD2GSPump(int nFrameIndex) {
     D2MCPClient::McpConnect::ReadAndParsePacket();
     BOOL bMPCJoinSuccessful = D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull();
     if (!bMPCJoinSuccessful) {
@@ -760,13 +760,13 @@ int __stdcall OOG_PollMCPJoinD2GSPump(int nFrameIndex) {
     return 1;
 }
 
-// OnPress handler of the wait-in-line dialog button (form record 0070eb30, FORM_Button, string 0x13ef, created by UIMENU_WaitInLine): restores the lobby buttons (CHATDLG_UpdateButtonVisibility), sends MCP 0x13 CancelGameCreate (CHATDLG_CancelGameCreate) and destroys the create-game/wait forms (OOGUTIL_UpdateGameListFilter); returns 1.
+// OnPress handler of the wait-in-line dialog button (form record 0070eb30, FORM_Button, string 0x13ef, created by UIMenuWaitInLine): restores the lobby buttons (UpdateButtonVisibility), sends MCP 0x13 CancelGameCreate (CancelGameCreate) and destroys the create-game/wait forms (UpdateGameListFilter); returns 1.
 // Provenance: 1.14d asm 004438c0..004438d4, RET 4.
 // 1.14d mac: 002da41e
-BOOL __stdcall OOGUTIL_OnPressWaitInLineCancel(D2ControlMsg * pControlMsg) {
-    ChatDlg::CHATDLG_UpdateButtonVisibility();
-    ChatDlg::CHATDLG_CancelGameCreate();
-    OOGUTIL_UpdateGameListFilter();
+BOOL __stdcall OnPressWaitInLineCancel(D2ControlMsg * pControlMsg) {
+    ChatDlg::UpdateButtonVisibility();
+    ChatDlg::CancelGameCreate();
+    UpdateGameListFilter();
     return 1;
 }
 
@@ -790,7 +790,7 @@ D2_INLINE BOOL __fastcall OOGUTIL_CanJoinHell(eD2PlayerStatus wPlayerStatus) {
 }
 
 // 1.14d mac: 002da94c
-int32_t __fastcall OOGUTIL_HandleGameListEntry(char * szText1, char * szText2, D2LanGameEntryStrc * pEntry) {
+int32_t __fastcall HandleGameListEntry(char * szText1, char * szText2, D2LanGameEntryStrc * pEntry) {
     uint32_t dwFilterMin = 0;
     uint32_t dwFilterMax = 0;
     if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
@@ -818,11 +818,11 @@ int32_t __fastcall OOGUTIL_HandleGameListEntry(char * szText1, char * szText2, D
         pEntry->dwIpAddress = *(uint32_t*)pQueryResult;
         pQueryResult += 0x14;
         strcpy(pEntry->szGameName, pQueryResult);
-        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
-        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
-        if (!OOGUTIL_CheckCharacterLevel((uint8_t*)pQueryResult)) {
+        pQueryResult = GetStringEnd(pQueryResult);
+        pQueryResult = GetStringEnd(pQueryResult);
+        if (!CheckCharacterLevel((uint8_t*)pQueryResult)) {
           strcpy(pEntry->szGameDesc, pQueryResult);
-          OOGUTIL_GetStringEnd(pQueryResult);
+          GetStringEnd(pQueryResult);
           return nGameCount;
         }
       }
@@ -832,7 +832,7 @@ int32_t __fastcall OOGUTIL_HandleGameListEntry(char * szText1, char * szText2, D
 }
 
 // 1.14d mac: 002d83ea
-int __stdcall OOGUTIL_ProcessGameListEntry(D2ControlStrc * pControl) {
+int __stdcall ProcessGameListEntry(D2ControlStrc * pControl) {
     char* pbEntryName;
     char aGameName[256];
     uint8_t aPassword[256];
@@ -851,10 +851,10 @@ int __stdcall OOGUTIL_ProcessGameListEntry(D2ControlStrc * pControl) {
       Fog::Src::String::FogString::SMemTitleCaseString(aGameName);
       int32_t bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
       if (bHasPeerName) {
-        ChatDlg::OOGMENU_JoinGame(0, (char*)aPassword, aGameName, nullptr);
-        UIMENU_DestroyLobbyAndJoinGameForms();
+        ChatDlg::OOGMenuJoinGame(0, (char*)aPassword, aGameName, nullptr);
+        UIMenuDestroyLobbyAndJoinGameForms();
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-        ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
+        ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
         return 1;
       }
 
@@ -865,10 +865,10 @@ int __stdcall OOGUTIL_ProcessGameListEntry(D2ControlStrc * pControl) {
           nCmp = strcmp(gbLanGameListEntryNamePadding[nEntryIdx].szName, (char*)aPassword);
           if (!nCmp) {
             pbEntryName = Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(gbLanGameListEntryNamePadding[nEntryIdx].dwIpAddr);
-            ChatDlg::OOGMENU_JoinGame(gbLanGameListEntryNamePadding[nEntryIdx].nJoinId, (char*)aPassword, aGameName, pbEntryName);
-            UIMENU_DestroyLobbyAndJoinGameForms();
+            ChatDlg::OOGMenuJoinGame(gbLanGameListEntryNamePadding[nEntryIdx].nJoinId, (char*)aPassword, aGameName, pbEntryName);
+            UIMenuDestroyLobbyAndJoinGameForms();
             pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-            ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
+            ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
             return 1;
           }
 
@@ -876,20 +876,20 @@ int __stdcall OOGUTIL_ProcessGameListEntry(D2ControlStrc * pControl) {
         } while (nEntryIdx < nGameListDifficultyFilter);
       }
 
-      bHasPeerName = OOGUTIL_HandleGameListEntry((char*)aPassword, aGameName, &sGameEntry);
+      bHasPeerName = HandleGameListEntry((char*)aPassword, aGameName, &sGameEntry);
       if (bHasPeerName) {
         nEntryIdx = strcmp(sGameEntry.szGameName, (char*)aPassword);
         if (!nEntryIdx) {
           pbEntryName = Fog::Src::Safesock::MakeIPV4AddressHumanFriendly(sGameEntry.dwIpAddress);
-          ChatDlg::OOGMENU_JoinGame(sGameEntry.nPort, (char*)aPassword, aGameName, pbEntryName);
-          UIMENU_DestroyLobbyAndJoinGameForms();
+          ChatDlg::OOGMenuJoinGame(sGameEntry.nPort, (char*)aPassword, aGameName, pbEntryName);
+          UIMenuDestroyLobbyAndJoinGameForms();
           pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x147b);
-          ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
+          ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(pwszLocaleStr, nullptr);
           return 1;
         }
       } else {
         pwszLocaleStr = D2Lang::StrTable::strtable::GetLocaleString(0x1411);
-        ChatDlg::UIMENU_DrawTitleOnCenterSmaller(pwszLocaleStr, nullptr);
+        ChatDlg::UIMenuDrawTitleOnCenterSmaller(pwszLocaleStr, nullptr);
       }
     }
 
@@ -899,14 +899,14 @@ int __stdcall OOGUTIL_ProcessGameListEntry(D2ControlStrc * pControl) {
 // OnPress handler that does nothing and returns 1.
 // Provenance: asm 00443c10 (MOV EAX,1; RET 4); fpOnPressCallback of the four 15x16 FORM_Button records 0070d7e0, 0070d810, 0070d840, 0070d870 (gaPredefinedForms_b).
 // 1.14d mac: 002dab20
-BOOL __stdcall OOGUTIL_OnPressNoAction(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressNoAction(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
 // OnPress handler of the create-game Normal difficulty button gUIGameListDifficultyNormalButton (FORM_Button, toggle flag 0x2): presses it and releases the Nightmare and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 0; returns 1.
 // Provenance: asm 00443c20..00443c62 (RET 4); fpOnPressCallback of form record 0070dd50, which had no function.
 // 1.14d mac: 002dab2a
-BOOL __stdcall OOGUTIL_OnPressDifficultyNormal(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressDifficultyNormal(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyNormalButton, 1);
     D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyNightmareButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyHellButton, 0);
@@ -918,7 +918,7 @@ BOOL __stdcall OOGUTIL_OnPressDifficultyNormal(D2ControlMsg * pControlMsg) {
 // OnPress handler of the create-game Nightmare difficulty button gUIGameListDifficultyNightmareButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Hell buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 1; returns 1.
 // Provenance: asm 00443c70..00443cb5 (RET 4); fpOnPressCallback of form record 0070dd80, which had no function.
 // 1.14d mac: 002dab9d
-BOOL __stdcall OOGUTIL_OnPressDifficultyNightmare(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressDifficultyNightmare(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyNormalButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyNightmareButton, 1);
     D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyHellButton, 0);
@@ -930,7 +930,7 @@ BOOL __stdcall OOGUTIL_OnPressDifficultyNightmare(D2ControlMsg * pControlMsg) {
 // OnPress handler of the create-game Hell difficulty button gUIGameListDifficultyHellButton (FORM_Button, toggle flag 0x2): presses it and releases the Normal and Nightmare buttons with SetPressed, then sets CreateGameDifflevel and D2IniData_multiplayer->nDifficulty (+0x210) to 2; returns 1.
 // Provenance: asm 00443cc0..00443d05 (RET 4); fpOnPressCallback of form record 0070ddb0, which had no function.
 // 1.14d mac: 002dac10
-BOOL __stdcall OOGUTIL_OnPressDifficultyHell(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressDifficultyHell(D2ControlMsg * pControlMsg) {
     D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyNormalButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyNightmareButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gUIGameListDifficultyHellButton, 1);
@@ -940,9 +940,9 @@ BOOL __stdcall OOGUTIL_OnPressDifficultyHell(D2ControlMsg * pControlMsg) {
 }
 
 // Copies szCharacterName (the clicked chat user's character name) into gszProfileCharacterName and stores nHardcoreFlag / nExpansionFlag (the clicked
-// D2ChannelUserStrc nHardcoreFlag +0xa0 / nExpansionFlag +0xa8, via COMCALLBACK_HandleUserListClick) into
-// gnProfileUserHardcoreFlag / gnProfileUserExpansionFlag, which OOGUTIL_OnPressProfileLadder (00443ef0) reads to open the matching ladder and request that character's rank.
-static void __stdcall OOGUTIL_SetProfileUser(int nHardcoreFlag, int nExpansionFlag, char * szCharacterName) {
+// D2ChannelUserStrc nHardcoreFlag +0xa0 / nExpansionFlag +0xa8, via HandleUserListClick) into
+// gnProfileUserHardcoreFlag / gnProfileUserExpansionFlag, which OnPressProfileLadder (00443ef0) reads to open the matching ladder and request that character's rank.
+static void __stdcall sSetProfileUser(int nHardcoreFlag, int nExpansionFlag, char * szCharacterName) {
     char cChar;
     strcpy((char*)gszProfileCharacterName, szCharacterName);
     gnProfileUserHardcoreFlag = nHardcoreFlag;
@@ -950,7 +950,7 @@ static void __stdcall OOGUTIL_SetProfileUser(int nHardcoreFlag, int nExpansionFl
 }
 
 // 1.14d mac: 002daf4a
-void __stdcall UIMENU_PlayerProfileLabels() {
+void __stdcall UIMenuPlayerProfileLabels() {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e860 = {
     /* .neD2FormType = */ FORM_TextBox,
@@ -962,7 +962,7 @@ void __stdcall UIMENU_PlayerProfileLabels() {
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e860, "D2Multi::OOGUtilities::UIMENU_PlayerProfileLabels::FORMS_PredefinedFormStrc_0070e860");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e860, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e860");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e890 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x2bc, 0x81, 0xd9, 0xc },
@@ -973,7 +973,7 @@ void __stdcall UIMENU_PlayerProfileLabels() {
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e890, "D2Multi::OOGUtilities::UIMENU_PlayerProfileLabels::FORMS_PredefinedFormStrc_0070e890");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e890, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e890");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e8c0 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x1a9, 0xb4, 0xd9, 0xc },
@@ -984,7 +984,7 @@ void __stdcall UIMENU_PlayerProfileLabels() {
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e8c0, "D2Multi::OOGUtilities::UIMENU_PlayerProfileLabels::FORMS_PredefinedFormStrc_0070e8c0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e8c0, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e8c0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e8f0 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x1a9, 0xe6, 0xd9, 0xc },
@@ -995,7 +995,7 @@ void __stdcall UIMENU_PlayerProfileLabels() {
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e8f0, "D2Multi::OOGUtilities::UIMENU_PlayerProfileLabels::FORMS_PredefinedFormStrc_0070e8f0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e8f0, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e8f0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e9b0 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x190, 0x70, 0x190, 0x16 },
@@ -1006,7 +1006,7 @@ void __stdcall UIMENU_PlayerProfileLabels() {
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont2,
     /* .nFlagsOrType = */ 0x2
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e9b0, "D2Multi::OOGUtilities::UIMENU_PlayerProfileLabels::FORMS_PredefinedFormStrc_0070e9b0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e9b0, "D2Multi::OOGUtilities::UIMenuPlayerProfileLabels::FORMS_PredefinedFormStrc_0070e9b0");
 
     gUIPlayerProfileCharacterNameLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e860);
     uint16_t* pwszLabel = D2Lang::StrTable::strtable::GetLocaleString(0x1493);
@@ -1026,9 +1026,9 @@ void __stdcall UIMENU_PlayerProfileLabels() {
 }
 
 // Destroys the profile dialog: the view forms (gnProfileDialogMode 1) or the edit forms (mode 2), then the shared labels and the OK and ladder buttons; resets the mode to 0 and restores the lobby panel and focus. Does nothing but the restore when no dialog is open.
-// Provenance: asm 00443e10..00443ea0; the forms are the ones OOGUTIL_CreateViewProfileDialog / OOGUTIL_CreateEditProfileDialog create.
+// Provenance: asm 00443e10..00443ea0; the forms are the ones CreateViewProfileDialog / CreateEditProfileDialog create.
 // 1.14d mac: 002db278
-void __stdcall OOGUTIL_CloseProfileDialog() {
+void __stdcall CloseProfileDialog() {
     if (gnProfileDialogMode) {
       if (gnProfileDialogMode == 1) {
         D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpProfileViewBackground);
@@ -1056,46 +1056,46 @@ void __stdcall OOGUTIL_CloseProfileDialog() {
     }
 
     D2Win::Src::D2WinMain::ControlSetEscapeButton(gpLobbyForm0.pCtlLobbyGameModePanel);
-    ChatDlg::LAUNCHER_RestoreFocusToControl();
+    ChatDlg::LauncherRestoreFocusToControl();
 }
 
 // OnPress callback of the profile dialog's ladder button (FORMS_PredefinedFormStrc_0070e980, label string 0x14c3).
 // Closes the profile forms (OOGUTIL_ClearGameList), opens the ladder board that matches gnProfileUserExpansionFlag /
-// gnProfileUserHardcoreFlag (CHATDLG_OpenLadder{Classic,Expansion}{Softcore,Hardcore}), then CHATDLG_RequestLadderRank(gszProfileCharacterName, hardcore, expansion).
+// gnProfileUserHardcoreFlag (CHATDLG_OpenLadder{Classic,Expansion}{Softcore,Hardcore}), then RequestLadderRank(gszProfileCharacterName, hardcore, expansion).
 // Returns 1. Entry proven by the fpOnPressCallback pointer at 0070e9a0 (RET 0x4).
-BOOL __stdcall OOGUTIL_OnPressProfileLadder(D2ControlMsg * pControlMsg) {
-    OOGUTIL_CloseProfileDialog();
+BOOL __stdcall OnPressProfileLadder(D2ControlMsg * pControlMsg) {
+    CloseProfileDialog();
     if (gnProfileUserExpansionFlag) {
       if (gnProfileUserHardcoreFlag) {
-        ChatDlg::CHATDLG_OpenLadderExpansionHardcore();
+        ChatDlg::OpenLadderExpansionHardcore();
       } else {
-        ChatDlg::CHATDLG_OpenLadderExpansionSoftcore();
+        ChatDlg::OpenLadderExpansionSoftcore();
       }
     } else {
       if (gnProfileUserHardcoreFlag) {
-        ChatDlg::CHATDLG_OpenLadderClassicHardcore();
+        ChatDlg::OpenLadderClassicHardcore();
       } else {
-        ChatDlg::CHATDLG_OpenLadderClassicSoftcore();
+        ChatDlg::OpenLadderClassicSoftcore();
       }
     }
 
-    ChatDlg::CHATDLG_RequestLadderRank(gszProfileCharacterName, gnProfileUserHardcoreFlag, gnProfileUserExpansionFlag);
+    ChatDlg::RequestLadderRank(gszProfileCharacterName, gnProfileUserHardcoreFlag, gnProfileUserExpansionFlag);
     return 1;
 }
 
-void __fastcall OOGUTIL_GetProfileCharacterName(char * szDest) {
+void __fastcall GetProfileCharacterName(char * szDest) {
     Storm::Source::SSTR::SStrCopy(szDest, gszProfileCharacterName, 0x7fffffff);
 }
 
 // OnPress callback of the profile dialog's close button (FORMS_PredefinedFormStrc_0070e920, label string 0x13ef).
 // Closes the profile forms (OOGUTIL_ClearGameList) and returns 1. Entry proven by the fpOnPressCallback pointer at 0070e940 (RET 0x4).
 // 1.14d mac: 002db452
-BOOL __stdcall OOGUTIL_OnPressProfileClose(D2ControlMsg * pControlMsg) {
-    OOGUTIL_CloseProfileDialog();
+BOOL __stdcall OnPressProfileClose(D2ControlMsg * pControlMsg) {
+    CloseProfileDialog();
     return 1;
 }
 
-BOOL __stdcall OOGUTIL_OnPressProfileOK(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressProfileOK(D2ControlMsg * pControlMsg) {
     uint16_t* pwszLocation;
     uint16_t* pwszDescription;
     uint32_t nSendResult;
@@ -1112,18 +1112,18 @@ BOOL __stdcall OOGUTIL_OnPressProfileOK(D2ControlMsg * pControlMsg) {
       D2Lang::Unicode::UNISYS::WideToMultiByte(szSex, (uint16_t*)pwszSex, 8);
       D2Lang::Unicode::UNISYS::WideToMultiByte(szLocation, (uint16_t*)pwszLocation, 0x28);
       D2Lang::Unicode::UNISYS::WideToMultiByte(szDescription, (uint16_t*)pwszDescription, 200);
-      nSendResult = ChatDlg::CHATDLG_SendProfileData(pszLastAccount, szSex, szLocation, szDescription);
+      nSendResult = ChatDlg::SendProfileData(pszLastAccount, szSex, szLocation, szDescription);
       if (!nSendResult) {
         return 1;
       }
     }
 
-    OOGUTIL_CloseProfileDialog();
+    CloseProfileDialog();
     return 1;
 }
 
 // 1.14d mac: 002db56c
-int __stdcall UIMENU_DialogWindowChatCommands() {
+int __stdcall UIMenuDialogWindowChatCommands() {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e9e0 = {
     /* .neD2FormType = */ FORM_Image,
@@ -1135,7 +1135,7 @@ int __stdcall UIMENU_DialogWindowChatCommands() {
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ nullptr,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e9e0, "D2Multi::OOGUtilities::UIMENU_DialogWindowChatCommands::FORMS_PredefinedFormStrc_0070e9e0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e9e0, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070e9e0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ea10 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x190, 0x70, 0x190, 0x16 },
@@ -1146,7 +1146,7 @@ int __stdcall UIMENU_DialogWindowChatCommands() {
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont2,
     /* .nFlagsOrType = */ 0x2
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea10, "D2Multi::OOGUtilities::UIMENU_DialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea10");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea10, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea10");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ea40 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x1bf, 0x18e, 0x122, 0x10d },
@@ -1157,21 +1157,21 @@ int __stdcall UIMENU_DialogWindowChatCommands() {
     /* .pTypeArg1 = */ (void*)&D2Multi::OOGUtilities::gaMultiTextBoxScrollbarGeom6,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x4
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea40, "D2Multi::OOGUtilities::UIMENU_DialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea40");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea40, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea40");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ea70 = {
     /* .neD2FormType = */ FORM_Button,
     /* .aParams = */ { 0x29f, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0xd,
     /* .nLabelAsLocaleStringId = */ 0x13ee,
     /* .pDC6 = */ &gpLauncherImageResource2,
-    /* .fpOnPressCallback = */ &D2Multi::ChatDlg::CHATDLG_OnPressChatCommandsOK,
+    /* .fpOnPressCallback = */ &D2Multi::ChatDlg::OnPressChatCommandsOK,
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ nullptr,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea70, "D2Multi::OOGUtilities::UIMENU_DialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea70");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ea70, "D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands::FORMS_PredefinedFormStrc_0070ea70");
 
-    ChatDlg::CHATDLG_DestroyAllForms();
-    BOOL bIsExpansion = ChatDlg::CHATDLG_IsLobbyInitialized();
+    ChatDlg::FreeAllForms();
+    BOOL bIsExpansion = ChatDlg::IsLobbyInitialized();
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
@@ -1458,10 +1458,10 @@ int __stdcall UIMENU_DialogWindowChatCommands() {
     return 1;
 }
 
-// Destroys the four chat-commands dialog forms created by UIMENU_DialogWindowChatCommands (background, title, text box, OK button), clears gnGameListFilterState and makes gpCtlLobbyGameModePanel the fourth form again (D2WINMAIN_SetFormFourth); returns 1.
-// Provenance: 1.14d asm 00444e20; callers CHATDLG_OnPressChatCommandsOK and CHATDLG_DestroyAllForms.
+// Destroys the four chat-commands dialog forms created by UIMenuDialogWindowChatCommands (background, title, text box, OK button), clears gnGameListFilterState and makes gpCtlLobbyGameModePanel the fourth form again (D2WINMAIN_SetFormFourth); returns 1.
+// Provenance: 1.14d asm 00444e20; callers OnPressChatCommandsOK and FreeAllForms.
 // 1.14d mac: 002dc863
-int __stdcall OOGUTIL_DestroyChatCommandsDialog() {
+int __stdcall FreeChatCommandsDialog() {
     D2Win::Src::D2WinMain::FormsFreeAnyForm(&gpChatCommandsBackground);
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpChatCommandsTitle);
     D2Win::Src::D2WinMain::FormsFreeAnyForm((D2ControlStrc**)&gpChatCommandsTextBox);
@@ -1472,7 +1472,7 @@ int __stdcall OOGUTIL_DestroyChatCommandsDialog() {
 }
 
 // 1.14d mac: 002d7931
-void __stdcall OOGUTIL_RequestGameListFromServer() {
+void __stdcall RequestGameListFromServer() {
     uint32_t dwFilterMin = 0;
     uint32_t dwFilterMax = 0;
     if (D2IniData_multiplayer->eCTEMP_eD2PlayerStatus & PLAYERSTATUS_Hardcore) {
@@ -1505,27 +1505,27 @@ void __stdcall OOGUTIL_RequestGameListFromServer() {
         if (gpOOGGameListTextBox) {
           D2Win::Src::D2WinTextBox::SetTextFromAnsiSimple(gpOOGGameListTextBox, pQueryResult);
         }
-        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
-        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
-        if (OOGUTIL_CheckCharacterLevel((uint8_t*)pQueryResult)) {
+        pQueryResult = GetStringEnd(pQueryResult);
+        pQueryResult = GetStringEnd(pQueryResult);
+        if (CheckCharacterLevel((uint8_t*)pQueryResult)) {
           --nGameListDifficultyFilter;
         } else {
           strcpy(gbLanGameListEntryNamePadding2[i].szDescription, pQueryResult + 1);
           ++i;
         }
-        pQueryResult = OOGUTIL_GetStringEnd(pQueryResult);
+        pQueryResult = GetStringEnd(pQueryResult);
       }
     }
 
-    OOGMENU_RefreshGameListDisplay();
+    OOGMenuRefreshGameListDisplay();
 }
 
-// OOGMENU_RequestGameList: realm JOIN-screen list refresh (polled every 15s by JoinOrCreateGame).
-// If nScreenToShow != 2 (TCP/IP/LAN): reads local provider cache via OOGUTIL_RequestGameListFromServer
+// OOGMenuRequestGameList: realm JOIN-screen list refresh (polled every 15s by JoinOrCreateGame).
+// If nScreenToShow != 2 (TCP/IP/LAN): reads local provider cache via RequestGameListFromServer
 // (BNCS SID_GETADVLISTEX / g_pBNetGameListData, 32-byte-header format).
 // If nScreenToShow == 2 (REALM/Battle.net): sends MCP 0x05 GAMELIST request (reqid=CreateJoinGameRequestId)
 // over d2cs; server replies with one 0x05 packet per game + a token=-2 terminator (see ReceiveGameList).
-void __stdcall OOGMENU_RequestGameList() {
+void __stdcall OOGMenuRequestGameList() {
     uint32_t aRequestBuf[6];
     gpChatFormList = 0x3;
     nGameListDifficultyFilter = 0;
@@ -1544,18 +1544,18 @@ void __stdcall OOGMENU_RequestGameList() {
       return;
     }
 
-    OOGUTIL_RequestGameListFromServer();
+    RequestGameListFromServer();
 }
 
-BOOL __stdcall OOGUTIL_SendGamePassword(DWORD dwParam1, DWORD dwParam2, char * szText) {
+BOOL __stdcall SendGamePassword(DWORD dwParam1, DWORD dwParam2, char * szText) {
     D2Win::Src::D2WinTextBox::SetSelectedLine(gpOOGGameListTextBox, -1);
-    BOOL BVar1 = OOGUTIL_SendPasswordPacket(dwParam1, dwParam2, szText);
+    BOOL BVar1 = SendPasswordPacket(dwParam1, dwParam2, szText);
     return BVar1;
 }
 
 // 1.14d mac: 002d806f
-int __stdcall EDITBOX_Cb_OOGUTIL_SetJoinGameError(void * pUnknown) {
-    OOGUTIL_SetJoinGameError();
+int __stdcall EditboxCallbackOOGUtilSetJoinGameError(void * pUnknown) {
+    SetJoinGameError();
     return 1;
 }
 
@@ -1576,12 +1576,12 @@ static inline BOOL OOGUTIL_IsGameListDoubleClick(int32_t nSelectedLine) {
 }
 
 // 1.14d mac: 002d821b
-int __stdcall OOGUTIL_HandleGameCreation(D2ControlMsg * pControlMsg) {
+int __stdcall HandleGameCreation(D2ControlMsg * pControlMsg) {
     int32_t nSelectedLine = D2Win::Src::D2WinTextBox::GetSelectedLine(gpOOGGameListTextBox);
     D2Win::Src::D2WinTextBox::ClearAllLines(gpOogGameListDetailsPanelControl);
     if (nSelectedLine != -1) {
       if (pControlMsg->uMsg == 0x201 && OOGUTIL_IsGameListDoubleClick(nSelectedLine)) {
-        OOGUTIL_ProcessGameListEntry(nullptr);
+        ProcessGameListEntry(nullptr);
         return 0;
       }
 
@@ -1592,22 +1592,22 @@ int __stdcall OOGUTIL_HandleGameCreation(D2ControlMsg * pControlMsg) {
           D2Lang::Unicode::UNISYS::WideToMultiByte(szLineText, pwszLineText, sizeof(szLineText));
           while (++CreateJoinGameRequestId == 0) {
           }
-          OOGUTIL_SetPendingJoinGame(szLineText, CreateJoinGameRequestId);
+          SetPendingJoinGame(szLineText, CreateJoinGameRequestId);
           D2Win::Src::D2WinEditBox::SetTextWide(gpOogGamePasswordEditControl, pwszLineText);
           D2Win::Src::D2WinMain::SetFocusedControl(nullptr);
         }
       } else {
-        OOGUTIL_ShowGameListEntryDetails(nSelectedLine);
+        sShowGameListEntryDetails(nSelectedLine);
       }
     }
 
     return 0;
 }
 
-// Applies the state of gUIGameListLevelRestrictionCheckbox to the create-game dialog: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls OOGUTIL_RefreshGameList.
-// Provenance: asm 004451c0..004452fb; the argument-less twin of OOGUTIL_OnPressLevelRestrictionCheckbox, called twice from OOGUTIL_LoadLevelRestrictionSetting.
+// Applies the state of gUIGameListLevelRestrictionCheckbox to the create-game dialog: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls RefreshGameList.
+// Provenance: asm 004451c0..004452fb; the argument-less twin of OnPressLevelRestrictionCheckbox, called twice from LoadLevelRestrictionSetting.
 // 1.14d mac: 002d8a54
-void __stdcall OOGUTIL_UpdateLevelRestrictionControls() {
+void __stdcall UpdateLevelRestrictionControls() {
     int32_t nTextAlign;
     BOOL bLevelRestrictionChecked = D2Win::Src::D2WinButton::IsPressed(gUIGameListLevelRestrictionCheckbox);
     if (bLevelRestrictionChecked) {
@@ -1634,12 +1634,12 @@ void __stdcall OOGUTIL_UpdateLevelRestrictionControls() {
       D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148c), 5, false, 0);
     }
 
-    OOGUTIL_RefreshGameList();
+    RefreshGameList();
 }
 
-// Loads the LVL_REST registry value (key "Diablo II", default 4) into the create-game level-restriction controls. If the value is missing it saves the default and returns. 0x29a means off: releases gUIGameListLevelRestrictionCheckbox; otherwise prints the value into gUILevelRestrictionEditBox and presses the checkbox. Both paths end in OOGUTIL_UpdateLevelRestrictionControls.
-// Provenance: asm 00445300..004453a4; NET_MCP_CLIENT_PrepareGameCreatePacket saves 0x29a to LVL_REST when the checkbox is released.
-void __stdcall OOGUTIL_LoadLevelRestrictionSetting() {
+// Loads the LVL_REST registry value (key "Diablo II", default 4) into the create-game level-restriction controls. If the value is missing it saves the default and returns. 0x29a means off: releases gUIGameListLevelRestrictionCheckbox; otherwise prints the value into gUILevelRestrictionEditBox and presses the checkbox. Both paths end in UpdateLevelRestrictionControls.
+// Provenance: asm 00445300..004453a4; MCPPrepareGameCreatePacket saves 0x29a to LVL_REST when the checkbox is released.
+void __stdcall LoadLevelRestrictionSetting() {
     int nLevelRestriction = 4;
     int bRegReadOk = Storm::Source::SReg::SRegLoadValue("Diablo II", "LVL_REST", 0, &nLevelRestriction);
     if (!bRegReadOk) {
@@ -1656,11 +1656,11 @@ void __stdcall OOGUTIL_LoadLevelRestrictionSetting() {
       D2Win::Src::D2WinButton::SetPressed(gUIGameListLevelRestrictionCheckbox, 1);
     }
 
-    OOGUTIL_UpdateLevelRestrictionControls();
+    UpdateLevelRestrictionControls();
 }
 
 // Creates the "waiting in queue" dialog when creating a game on Battle.net. Retrieves the user's queue position from the MCP join timestamp, formats a localized message showing their position in line (locale 11026 "Your position in line is:"), and displays it in a textbox. Uses a 400-byte wide-char buffer to construct the final message by concatenating locale strings and the numeric position.
-void __stdcall UIMENU_WaitInLine() {
+void __stdcall UIMenuWaitInLine() {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070eaa0 = {
     /* .neD2FormType = */ FORM_TextBox,
@@ -1672,7 +1672,7 @@ void __stdcall UIMENU_WaitInLine() {
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont2,
     /* .nFlagsOrType = */ 0x2
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eaa0, "D2Multi::OOGUtilities::UIMENU_WaitInLine::FORMS_PredefinedFormStrc_0070eaa0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eaa0, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070eaa0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070ead0 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x1ab, 0xea, 0x12c, 0x64 },
@@ -1683,29 +1683,29 @@ void __stdcall UIMENU_WaitInLine() {
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont1,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ead0, "D2Multi::OOGUtilities::UIMENU_WaitInLine::FORMS_PredefinedFormStrc_0070ead0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070ead0, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070ead0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070eb30 = {
     /* .neD2FormType = */ FORM_Button,
     /* .aParams = */ { 0x1b1, 0x1b1, 0x60, 0x20 },
     /* .nExtraParam = */ 0xd,
     /* .nLabelAsLocaleStringId = */ 0x13ef,
     /* .pDC6 = */ &gpLauncherImageResource2,
-    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnPressWaitInLineCancel,
+    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnPressWaitInLineCancel,
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ nullptr,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eb30, "D2Multi::OOGUtilities::UIMENU_WaitInLine::FORMS_PredefinedFormStrc_0070eb30");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eb30, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070eb30");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070eb60 = {
     /* .neD2FormType = */ FORM_Timer,
     /* .aParams = */ { 0x2, 0x0, 0x0, 0x0 },
     /* .nExtraParam = */ 0x0,
     /* .nLabelAsLocaleStringId = */ 0x0,
     /* .pDC6 = */ nullptr,
-    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OOGUTIL_OnTimerRefreshWaitInLine,
+    /* .fpOnPressCallback = */ &D2Multi::OOGUtilities::OnTimerRefreshWaitInLine,
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ nullptr,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eb60, "D2Multi::OOGUtilities::UIMENU_WaitInLine::FORMS_PredefinedFormStrc_0070eb60");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070eb60, "D2Multi::OOGUtilities::UIMenuWaitInLine::FORMS_PredefinedFormStrc_0070eb60");
 
     int nClearIter;
     uint16_t wszMessageBuffer[200];
@@ -1749,21 +1749,21 @@ void __stdcall UIMENU_WaitInLine() {
     gpCtlCreateGameDlgCancelButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070eb30);
     D2Win::Src::D2WinMain::ControlSetEscapeButton(gpCtlCreateGameDlgCancelButton);
     gUIGameListCreateButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070eb60);
-    ChatDlg::LAUNCHER_SetGameListCacheActive(0);
+    ChatDlg::LauncherSetGameListCacheActive(0);
 }
 
-// Callback of the FORM_Timer record 0070eb60 (created by UIMENU_WaitInLine): destroys all chat forms (CHATDLG_DestroyAllForms) and rebuilds the wait-in-line dialog (UIMENU_WaitInLine), refreshing the queue position; returns 1.
+// Callback of the FORM_Timer record 0070eb60 (created by UIMenuWaitInLine): destroys all chat forms (FreeAllForms) and rebuilds the wait-in-line dialog (UIMenuWaitInLine), refreshing the queue position; returns 1.
 // Provenance: 1.14d asm 00445530..0044553f, RET 4.
-BOOL __stdcall OOGUTIL_OnTimerRefreshWaitInLine(D2ControlMsg * pControlMsg) {
-    ChatDlg::CHATDLG_DestroyAllForms();
-    UIMENU_WaitInLine();
+BOOL __stdcall OnTimerRefreshWaitInLine(D2ControlMsg * pControlMsg) {
+    ChatDlg::FreeAllForms();
+    UIMenuWaitInLine();
     return 1;
 }
 
-// OnPress handler of the create-game level-restriction checkbox gUIGameListLevelRestrictionCheckbox (FORM_Button, toggle flag 0x2). Same body as OOGUTIL_UpdateLevelRestrictionControls: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls OOGUTIL_RefreshGameList; returns 1.
+// OnPress handler of the create-game level-restriction checkbox gUIGameListLevelRestrictionCheckbox (FORM_Button, toggle flag 0x2). Same body as UpdateLevelRestrictionControls: checked makes gUILevelRestrictionEditBox and gUIGameListLevelRestrictionUp/DownButton visible and active and gUIGameListLevelRestrictionInactiveImage/InactiveArrowButton inactive, unchecked the reverse; re-sets string 0x148b on gUIGameListLevelRestrictionLabel and 0x148c ("Levels") on gUIGameListLevelRestrictionLevelsLabel (alignment 4 checked, 5 unchecked), then calls RefreshGameList; returns 1.
 // Provenance: asm 00445550..00445691 (RET 4); fpOnPressCallback of form record 0070dcf0, created at 00446240 and stored in 00798c40.
 // 1.14d mac: 002d9dc8
-BOOL __stdcall OOGUTIL_OnPressLevelRestrictionCheckbox(D2ControlMsg * pControlMsg) {
+BOOL __stdcall OnPressLevelRestrictionCheckbox(D2ControlMsg * pControlMsg) {
     int32_t nTextAlign;
     BOOL bLevelRestrictionChecked = D2Win::Src::D2WinButton::IsPressed(gUIGameListLevelRestrictionCheckbox);
     if (bLevelRestrictionChecked) {
@@ -1790,30 +1790,30 @@ BOOL __stdcall OOGUTIL_OnPressLevelRestrictionCheckbox(D2ControlMsg * pControlMs
       D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLevelsLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148c), 5, false, 0);
     }
 
-    OOGUTIL_RefreshGameList();
+    RefreshGameList();
     return 1;
 }
 
 // 1.14d mac: 002d9d78
-int __stdcall EDITBOX_Cb_OOGUTIL_RefreshGameList(void * pUnknown) {
-    OOGUTIL_RefreshGameList();
+int __stdcall EditboxCallbackOOGUtilRefreshGameList(void * pUnknown) {
+    RefreshGameList();
     return 1;
 }
 
 // 1.14d mac: 002d9d9e
-int __stdcall OOGUTILITIES_EditBoxInput_RefreshGameList_ForMaxPlayers(void * pUnknown) {
-    OOGUTIL_RefreshGameList();
+int __stdcall EditBoxInputRefreshGameListForMaxPlayers(void * pUnknown) {
+    RefreshGameList();
     return 1;
 }
 
 // 1.14d mac: 002d9db3
-int __stdcall OOGUTILITIES_EditBoxInput_RefreshGameList_ForLevelRestriction(void * pUnknown) {
-    OOGUTIL_RefreshGameList();
+int __stdcall EditBoxInputRefreshGameListForLevelRestriction(void * pUnknown) {
+    RefreshGameList();
     return 1;
 }
 
-// Prepares and sends MCP game creation packet (0x02). Validates game name input, reads difficulty/max players/level restrictions from UI controls, converts wide strings to multibyte, applies title casing, and constructs the 71-byte mcp0x03data packet. For Battle.net connections, saves registry settings and displays "Please Wait" message. For TCP/IP, creates the game directly via OOGMENU_CreateGame with local IP.
-BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) {
+// Prepares and sends MCP game creation packet (0x02). Validates game name input, reads difficulty/max players/level restrictions from UI controls, converts wide strings to multibyte, applies title casing, and constructs the 71-byte mcp0x03data packet. For Battle.net connections, saves registry settings and displays "Please Wait" message. For TCP/IP, creates the game directly via OOGMenuCreateGame with local IP.
+BOOL __stdcall MCPPrepareGameCreatePacket(D2ControlStrc * pControl) {
     char szGameName[256];
     mcp0x03data sGameCreatePacket;
     char szNumberBuffer[8];
@@ -1884,13 +1884,13 @@ BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) 
         }
 
         pNetworkUnknown->pfnSendStartAdvEx3(sGameCreatePacket.szGameName, sGameCreatePacket.szGamePassword, szDifficultyAndDescription, nFlags);
-        /* Please Wait */ ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
-        D2Win::Src::D2WinMain::MessagePump(OOGUTIL_EnterChatPumpCallback);
-        ChatDlg::FORMS_DestroyListEx();
+        /* Please Wait */ ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
+        D2Win::Src::D2WinMain::MessagePump(EnterChatPumpCallback);
+        ChatDlg::FormsFreeListEx();
         uint32_t dwResponseFlags;
         pNetworkUnknown->pfnGetEnterChatResponseFlags(&dwResponseFlags);
         if (!dwResponseFlags) {
-          /* A Game Already Exists With That Name */ ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x1412), nullptr);
+          /* A Game Already Exists With That Name */ ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x1412), nullptr);
           return 1;
         }
       } else {
@@ -1908,33 +1908,33 @@ BOOL __stdcall NET_MCP_CLIENT_PrepareGameCreatePacket(D2ControlStrc * pControl) 
         }
       }
 
-      ChatDlg::OOGMENU_CreateGame(&sGameCreatePacket, Fog::Src::Safesock::GetLocalIp());
+      ChatDlg::OOGMenuCreateGame(&sGameCreatePacket, Fog::Src::Safesock::GetLocalIp());
       if (!D2MCPClient::McpConnect::HasPeerName()) {
-        ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
-        OOGUTIL_UpdateGameListFilter();
+        ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), nullptr);
+        UpdateGameListFilter();
         return 1;
       }
 
       gnMCPCreateGamePendingFlag = 0;
-      ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), (ChatDlgCallback)UIMENU_TitleClickCallback);
-      D2Win::Src::D2WinMain::MessagePump(OOG_PollMCPJoinD2GSPump);
-      ChatDlg::FORMS_DestroyListEx();
+      ChatDlg::UIMenuPrintSmallTitleOnCenterScreen(D2Lang::StrTable::strtable::GetLocaleString(0x147b), (ChatDlgCallback)UIMenuTitleClickCallback);
+      D2Win::Src::D2WinMain::MessagePump(PollMCPJoinD2GSPump);
+      ChatDlg::FormsFreeListEx();
       if (gnMCPCreateGamePendingFlag) {
-        ChatDlg::CHATDLG_CancelGameCreate();
+        ChatDlg::CancelGameCreate();
       }
-      OOGUTIL_UpdateGameListFilter();
+      UpdateGameListFilter();
       if (D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull()) {
-        UIMENU_WaitInLine();
+        UIMenuWaitInLine();
       }
     }
 
     return 1;
 }
 
-// Opens the editable profile dialog for the logged-in account (D2IniData_multiplayer->szLastBnetAccount). CHATDLG_ReadUserProfile reads the current sex, location and description; on success the edit forms are created (gnProfileDialogMode = 2) with edit limits 8, 40 and 200, focus goes to the sex box (all empty) or the description box, and OOGUTIL_SetProfileUser records szCharacterName and the hardcore/expansion flags. OOGUTIL_OnPressProfileOK writes the edits back.
-// Provenance: asm 00445a80..; called from COMCALLBACK_HandleUserListClick (00448d3d) when the clicked account is the logged-in one.
+// Opens the editable profile dialog for the logged-in account (D2IniData_multiplayer->szLastBnetAccount). ReadUserProfile reads the current sex, location and description; on success the edit forms are created (gnProfileDialogMode = 2) with edit limits 8, 40 and 200, focus goes to the sex box (all empty) or the description box, and sSetProfileUser records szCharacterName and the hardcore/expansion flags. OnPressProfileOK writes the edits back.
+// Provenance: asm 00445a80..; called from HandleUserListClick (00448d3d) when the clicked account is the logged-in one.
 // 1.14d mac: 002dac83
-void __fastcall OOGUTIL_CreateEditProfileDialog(char * szCharacterName, int nHardcoreFlag, int nExpansionFlag) {
+void __fastcall CreateEditProfileDialog(char * szCharacterName, int nHardcoreFlag, int nExpansionFlag) {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e680 = {
     /* .neD2FormType = */ FORM_Image,
@@ -1946,7 +1946,7 @@ void __fastcall OOGUTIL_CreateEditProfileDialog(char * szCharacterName, int nHar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ nullptr,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e680, "D2Multi::OOGUtilities::OOGUTIL_CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e680");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e680, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e680");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e6b0 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x1b0, 0x93, 0x9b, 0xc },
@@ -1957,7 +1957,7 @@ void __fastcall OOGUTIL_CreateEditProfileDialog(char * szCharacterName, int nHar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e6b0, "D2Multi::OOGUtilities::OOGUTIL_CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e6b0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e6b0, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e6b0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e6e0 = {
     /* .neD2FormType = */ FORM_EditBox,
     /* .aParams = */ { 0x2c3, 0x9b, 0x37, 0x14 },
@@ -1968,7 +1968,7 @@ void __fastcall OOGUTIL_CreateEditProfileDialog(char * szCharacterName, int nHar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e6e0, "D2Multi::OOGUtilities::OOGUTIL_CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e6e0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e6e0, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e6e0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e710 = {
     /* .neD2FormType = */ FORM_EditBox,
     /* .aParams = */ { 0x1b0, 0xcf, 0x103, 0x14 },
@@ -1979,7 +1979,7 @@ void __fastcall OOGUTIL_CreateEditProfileDialog(char * szCharacterName, int nHar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e710, "D2Multi::OOGUtilities::OOGUTIL_CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e710");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e710, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e710");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e740 = {
     /* .neD2FormType = */ FORM_EditBox,
     /* .aParams = */ { 0x1b0, 0x183, 0x147, 0x96 },
@@ -1990,7 +1990,7 @@ void __fastcall OOGUTIL_CreateEditProfileDialog(char * szCharacterName, int nHar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x8
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e740, "D2Multi::OOGUtilities::OOGUTIL_CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e740");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e740, "D2Multi::OOGUtilities::CreateEditProfileDialog::FORMS_PredefinedFormStrc_0070e740");
 
     char szDescription[204];
     char szLocation[44];
@@ -2000,12 +2000,12 @@ void __fastcall OOGUTIL_CreateEditProfileDialog(char * szCharacterName, int nHar
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
-    uint32_t bProfileRead = ChatDlg::CHATDLG_ReadUserProfile(pszLastAccount, szSex, szLocation, szDescription);
+    uint32_t bProfileRead = ChatDlg::ReadUserProfile(pszLastAccount, szSex, szLocation, szDescription);
     if (!bProfileRead) {
       return;
     }
 
-    ChatDlg::CHATDLG_DestroyAllForms();
+    ChatDlg::FreeAllForms();
     gnProfileDialogMode = 2;
     gpProfileEditBackground = D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e680);
     gpProfileEditAccountName = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e6b0);
@@ -2026,7 +2026,7 @@ void __fastcall OOGUTIL_CreateEditProfileDialog(char * szCharacterName, int nHar
       gpProfileLadderButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e980);
     }
 
-    UIMENU_PlayerProfileLabels();
+    UIMenuPlayerProfileLabels();
     D2Win::Src::D2WinEditBox::LinkTabOrder(gpProfileEditDescription, gpProfileEditSex);
     D2Win::Src::D2WinEditBox::LinkTabOrder(gpProfileEditSex, gpProfileEditLocation);
     D2Win::Src::D2WinEditBox::LinkTabOrder(gpProfileEditLocation, gpProfileEditDescription);
@@ -2037,13 +2037,13 @@ void __fastcall OOGUTIL_CreateEditProfileDialog(char * szCharacterName, int nHar
       D2Win::Src::D2WinEditBox::SelectAll(gpProfileEditDescription);
     }
 
-    OOGUTIL_SetProfileUser(nHardcoreFlag, nExpansionFlag, szCharacterName);
+    sSetProfileUser(nHardcoreFlag, nExpansionFlag, szCharacterName);
 }
 
-// Opens the read-only profile dialog for another chat user. szUserName is the clicked "Character*Account" string; OOGUTIL_GetAccountName takes the account, CHATDLG_ReadUserProfile reads its sex, location and description, and on success the view forms are created (gnProfileDialogMode = 1), the description is shown one CR LF line at a time, and OOGUTIL_SetProfileUser records szCharacterName and the hardcore/expansion flags for the ladder button.
-// Provenance: asm 00445c70..; called from COMCALLBACK_HandleUserListClick (00448d60) when the clicked account is not the logged-in one.
+// Opens the read-only profile dialog for another chat user. szUserName is the clicked "Character*Account" string; GetAccountName takes the account, ReadUserProfile reads its sex, location and description, and on success the view forms are created (gnProfileDialogMode = 1), the description is shown one CR LF line at a time, and sSetProfileUser records szCharacterName and the hardcore/expansion flags for the ladder button.
+// Provenance: asm 00445c70..; called from HandleUserListClick (00448d60) when the clicked account is not the logged-in one.
 // 1.14d mac: 002db04d
-void __fastcall OOGUTIL_CreateViewProfileDialog(char * szUserName, char * szCharacterName, int nHardcoreFlag, int nExpansionFlag) {
+void __fastcall CreateViewProfileDialog(char * szUserName, char * szCharacterName, int nHardcoreFlag, int nExpansionFlag) {
     // Static local variables (originally global data)
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e770 = {
     /* .neD2FormType = */ FORM_Image,
@@ -2055,7 +2055,7 @@ void __fastcall OOGUTIL_CreateViewProfileDialog(char * szUserName, char * szChar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ nullptr,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e770, "D2Multi::OOGUtilities::OOGUTIL_CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e770");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e770, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e770");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e7a0 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x1b0, 0x93, 0x9b, 0xc },
@@ -2066,7 +2066,7 @@ void __fastcall OOGUTIL_CreateViewProfileDialog(char * szUserName, char * szChar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e7a0, "D2Multi::OOGUtilities::OOGUTIL_CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e7a0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e7a0, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e7a0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e7d0 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x2c3, 0x93, 0x37, 0xc },
@@ -2077,7 +2077,7 @@ void __fastcall OOGUTIL_CreateViewProfileDialog(char * szUserName, char * szChar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x22
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e7d0, "D2Multi::OOGUtilities::OOGUTIL_CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e7d0");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e7d0, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e7d0");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e800 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x1b0, 0xc7, 0x103, 0xc },
@@ -2088,7 +2088,7 @@ void __fastcall OOGUTIL_CreateViewProfileDialog(char * szUserName, char * szChar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x20
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e800, "D2Multi::OOGUtilities::OOGUTIL_CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e800");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e800, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e800");
     static FORMS_PredefinedFormStrc FORMS_PredefinedFormStrc_0070e830 = {
     /* .neD2FormType = */ FORM_TextBox,
     /* .aParams = */ { 0x1b0, 0x183, 0x147, 0x96 },
@@ -2099,22 +2099,22 @@ void __fastcall OOGUTIL_CreateViewProfileDialog(char * szUserName, char * szChar
     /* .pTypeArg1 = */ nullptr,
     /* .pTypeArg2 = */ (void*)&D2Multi::OOGUtilities::gaMultiFormFontParamsFont4,
     /* .nFlagsOrType = */ 0x0
-}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e830, "D2Multi::OOGUtilities::OOGUTIL_CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e830");
+}; D2_STATIC_GUARD(FORMS_PredefinedFormStrc_0070e830, "D2Multi::OOGUtilities::CreateViewProfileDialog::FORMS_PredefinedFormStrc_0070e830");
 
     char szDescription[204];
     char szLocation[44];
     char szSex[12];
-    char* pszAccountName = OOGUTIL_GetAccountName(szUserName);
+    char* pszAccountName = GetAccountName(szUserName);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyChannelButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyCreateButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyJoinButton, 0);
     D2Win::Src::D2WinButton::SetPressed(gpLobbyForm0.pCtlLobbyLadderButton, 0);
-    uint32_t bProfileRead = ChatDlg::CHATDLG_ReadUserProfile(pszAccountName, szSex, szLocation, szDescription);
+    uint32_t bProfileRead = ChatDlg::ReadUserProfile(pszAccountName, szSex, szLocation, szDescription);
     if (!bProfileRead) {
       return;
     }
 
-    ChatDlg::CHATDLG_DestroyAllForms();
+    ChatDlg::FreeAllForms();
     gnProfileDialogMode = 1;
     gpProfileViewBackground = D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e770);
     gpProfileViewAccountName = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e7a0);
@@ -2137,21 +2137,21 @@ void __fastcall OOGUTIL_CreateViewProfileDialog(char * szUserName, char * szChar
       gpProfileLadderButton = D2Win::Src::D2WinMain::FormsCreateAnyForm(&FORMS_PredefinedFormStrc_0070e980);
     }
 
-    UIMENU_PlayerProfileLabels();
-    ChatDlg::LAUNCHER_RestoreFocusToControl();
-    OOGUTIL_SetProfileUser(nHardcoreFlag, nExpansionFlag, szCharacterName);
+    UIMenuPlayerProfileLabels();
+    ChatDlg::LauncherRestoreFocusToControl();
+    sSetProfileUser(nHardcoreFlag, nExpansionFlag, szCharacterName);
 }
 
 // 1.14d mac: 002d7d45
-void __stdcall UIMENU_JoinGame() {
+void __stdcall UIMenuJoinGame() {
     // Static local variables (originally global data)
-    static uint32_t gdwJoinGameListRefreshTick; D2_STATIC_GUARD_BSS(gdwJoinGameListRefreshTick, "D2Multi::OOGUtilities::UIMENU_JoinGame::gdwJoinGameListRefreshTick");
+    static uint32_t gdwJoinGameListRefreshTick; D2_STATIC_GUARD_BSS(gdwJoinGameListRefreshTick, "D2Multi::OOGUtilities::UIMenuJoinGame::gdwJoinGameListRefreshTick");
 
     uint16_t* pwszLocale;
-    int nServerDownState = ChatDlg::isServerDown();
+    int nServerDownState = ChatDlg::IsServerDown();
     if (nServerDownState == -1) {
       pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
-      ChatDlg::UIMENU_DrawSpecificJoinGameError(pwszLocale, nullptr);
+      ChatDlg::UIMenuDrawSpecificJoinGameError(pwszLocale, nullptr);
       return;
     }
 
@@ -2173,11 +2173,11 @@ void __stdcall UIMENU_JoinGame() {
     D2Win::Src::D2WinMain::ControlSetEscapeButton(gpOOGLobbyControl2);
     gpOogGamePasswordEditControl = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x2f);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpOogGamePasswordEditControl, 0x10);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gpOogGamePasswordEditControl, (fpD2WinEditBoxFilter)OOGUTIL_SendGamePassword);
-    D2Win::Src::D2WinEditBox::SetChangeCallback(gpOogGamePasswordEditControl, EDITBOX_Cb_OOGUTIL_SetJoinGameError);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpOogGamePasswordEditControl, (fpD2WinEditBoxFilter)SendGamePassword);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpOogGamePasswordEditControl, EditboxCallbackOOGUtilSetJoinGameError);
     gpCtlGameListTop = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x30);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpCtlGameListTop, 0x10);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gpCtlGameListTop, (fpD2WinEditBoxFilter)OOGUTIL_FilterPrintableAsciiChar);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpCtlGameListTop, (fpD2WinEditBoxFilter)FilterPrintableAsciiChar);
     D2Win::Src::D2WinEditBox::LinkTabOrder(gpOogGamePasswordEditControl, gpCtlGameListTop);
     D2Win::Src::D2WinEditBox::LinkTabOrder(gpCtlGameListTop, gpOogGamePasswordEditControl);
     gpOOGGameListTextBox = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x31);
@@ -2191,30 +2191,30 @@ void __stdcall UIMENU_JoinGame() {
     DWORD dwElapsed = GetTickCount() - gdwJoinGameListRefreshTick;
     if (dwElapsed >= 5000) {
       gdwJoinGameListRefreshTick += dwElapsed;
-      OOGMENU_RequestGameList();
+      OOGMenuRequestGameList();
     }
 
     D2Win::Src::D2WinMain::SetFocusedControl(&gpOogGamePasswordEditControl->sControl);
     gnFilteredGameListCount = 0;
     nGameListDifficultyFilter = 0;
-    OOGUTIL_SetJoinGameError();
+    SetJoinGameError();
 }
 
-// Opens the Battle.net CREATE GAME dialog (title string 0x141e): if isServerDown() returns -1 shows "Server Down" (0x1413) instead; if an MCP join is in progress runs UIMENU_WaitInLine instead. Otherwise creates the dialog forms (game name edit box, max players when HasPeerName(), level restriction, difficulty) and loads LVL_REST and MAX_PLAYER via OOGUTIL_LoadLevelRestrictionSetting and OOGUTIL_LoadMaxPlayersSetting.
-// Provenance: asm 00445ff0; called from CHATDLG_DestroyFormsAndOpenCreateGameDialog, the OnPress of the lobby CREATE button (gaPredefinedForms_b[6], string 0x14c0).
+// Opens the Battle.net CREATE GAME dialog (title string 0x141e): if isServerDown() returns -1 shows "Server Down" (0x1413) instead; if an MCP join is in progress runs UIMenuWaitInLine instead. Otherwise creates the dialog forms (game name edit box, max players when HasPeerName(), level restriction, difficulty) and loads LVL_REST and MAX_PLAYER via LoadLevelRestrictionSetting and LoadMaxPlayersSetting.
+// Provenance: asm 00445ff0; called from ChatDlgDestroyFormsAndOpenCreateGameDialog, the OnPress of the lobby CREATE button (gaPredefinedForms_b[6], string 0x14c0).
 // 1.14d mac: 002d9107
-void __stdcall OOGUTIL_OpenCreateGameDialog() {
+void __stdcall OpenCreateGameDialog() {
     uint16_t* pwszLocale;
-    int bRegReadOk = ChatDlg::isServerDown();
+    int bRegReadOk = ChatDlg::IsServerDown();
     if (bRegReadOk == -1) {
       pwszLocale = D2Lang::StrTable::strtable::GetLocaleString(0x1413);
-      ChatDlg::UIMENU_DrawSpecificJoinGameError(pwszLocale, nullptr);
+      ChatDlg::UIMenuDrawSpecificJoinGameError(pwszLocale, nullptr);
       return;
     }
 
     BOOL BVar1 = D2MCPClient::McpConnect::GetIsMPCJoinSuccesfull();
     if (BVar1) {
-      UIMENU_WaitInLine();
+      UIMenuWaitInLine();
       return;
     }
 
@@ -2244,14 +2244,14 @@ void __stdcall OOGUTIL_OpenCreateGameDialog() {
     D2Win::Src::D2WinMain::ControlSetEscapeButton(gpCtlCreateGameDlgCancelButton);
     gpOogGameNameEditControl = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x48);
     D2Win::Src::D2WinEditBox::SetMaxLength(gpOogGameNameEditControl, 0x10);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gpOogGameNameEditControl, (fpD2WinEditBoxFilter)OOGUTIL_SendPasswordPacket);
-    D2Win::Src::D2WinEditBox::SetChangeCallback(gpOogGameNameEditControl, EDITBOX_Cb_OOGUTIL_RefreshGameList);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gpOogGameNameEditControl, (fpD2WinEditBoxFilter)SendPasswordPacket);
+    D2Win::Src::D2WinEditBox::SetChangeCallback(gpOogGameNameEditControl, EditboxCallbackOOGUtilRefreshGameList);
     gUIGameListGameNameEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x49);
     D2Win::Src::D2WinEditBox::SetMaxLength(gUIGameListGameNameEditBox, 0x10);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gUIGameListGameNameEditBox, (fpD2WinEditBoxFilter)OOGUTIL_FilterPrintableAsciiChar);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gUIGameListGameNameEditBox, (fpD2WinEditBoxFilter)FilterPrintableAsciiChar);
     gUIGameListGamePasswordEditBox = (::D2WinEditBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x4a);
     D2Win::Src::D2WinEditBox::SetMaxLength(gUIGameListGamePasswordEditBox, 0x20);
-    D2Win::Src::D2WinEditBox::SetFilterCallback(gUIGameListGamePasswordEditBox, (fpD2WinEditBoxFilter)OOGUTIL_IsFirstCharPrintableAscii);
+    D2Win::Src::D2WinEditBox::SetFilterCallback(gUIGameListGamePasswordEditBox, (fpD2WinEditBoxFilter)IsFirstCharPrintableAscii);
     sprintf(gszOogLevelRestrictionText, "%d", 4);
     sprintf(gszOogMaxPlayersText, "%d", 4);
     bHasPeerName = D2MCPClient::McpConnect::HasPeerName();
@@ -2260,7 +2260,7 @@ void __stdcall OOGUTIL_OpenCreateGameDialog() {
       D2Win::Src::D2WinEditBox::SetTextFromAnsi(gUIGameListMaxPlayersEditBox, gszOogMaxPlayersText);
       D2Win::Src::D2WinEditBox::SetMaxLength(gUIGameListMaxPlayersEditBox, 3);
       D2Win::Src::D2WinEditBox::SetFilterCallback(gUIGameListMaxPlayersEditBox, (fpD2WinEditBoxFilter)D2Win::Src::D2WinEditBox::FilterDigitChar);
-      D2Win::Src::D2WinEditBox::SetChangeCallback(gUIGameListMaxPlayersEditBox, OOGUTILITIES_EditBoxInput_RefreshGameList_ForMaxPlayers);
+      D2Win::Src::D2WinEditBox::SetChangeCallback(gUIGameListMaxPlayersEditBox, EditBoxInputRefreshGameListForMaxPlayers);
       gUIGameListLevelRestrictionCheckbox = (::D2WinButton*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x4e);
       D2Win::Src::D2WinButton::SetPressed(gUIGameListLevelRestrictionCheckbox, 1);
       gUIGameListLevelRestrictionInactiveImage = D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x4f);
@@ -2268,7 +2268,7 @@ void __stdcall OOGUTIL_OpenCreateGameDialog() {
       D2Win::Src::D2WinEditBox::SetTextFromAnsi(gUILevelRestrictionEditBox, gszOogLevelRestrictionText);
       D2Win::Src::D2WinEditBox::SetMaxLength(gUILevelRestrictionEditBox, 3);
       D2Win::Src::D2WinEditBox::SetFilterCallback(gUILevelRestrictionEditBox, (fpD2WinEditBoxFilter)D2Win::Src::D2WinEditBox::FilterDigitChar);
-      D2Win::Src::D2WinEditBox::SetChangeCallback(gUILevelRestrictionEditBox, OOGUTILITIES_EditBoxInput_RefreshGameList_ForLevelRestriction);
+      D2Win::Src::D2WinEditBox::SetChangeCallback(gUILevelRestrictionEditBox, EditBoxInputRefreshGameListForLevelRestriction);
       D2Win::Src::D2WinMain::SetControlVisible(&gUILevelRestrictionEditBox->sControl, 0);
       gUIGameListLevelRestrictionLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x46);
       D2Win::Src::D2WinTextBox::SetText(gUIGameListLevelRestrictionLabel, D2Lang::StrTable::strtable::GetLocaleString(0x148b), 5, (bool)0, 0);
@@ -2292,8 +2292,8 @@ void __stdcall OOGUTIL_OpenCreateGameDialog() {
       D2Win::Src::D2WinEditBox::LinkTabOrder(gUIGameListGamePasswordEditBox, gUIGameListMaxPlayersEditBox);
       D2Win::Src::D2WinEditBox::LinkTabOrder(gUIGameListMaxPlayersEditBox, gUILevelRestrictionEditBox);
       D2Win::Src::D2WinEditBox::LinkTabOrder(gUILevelRestrictionEditBox, gpOogGameNameEditControl);
-      OOGUTIL_LoadLevelRestrictionSetting();
-      OOGUTIL_LoadMaxPlayersSetting();
+      LoadLevelRestrictionSetting();
+      LoadMaxPlayersSetting();
     } else {
       D2Win::Src::D2WinEditBox::LinkTabOrder(gpOogGameNameEditControl, gUIGameListGameNameEditBox);
       D2Win::Src::D2WinEditBox::LinkTabOrder(gUIGameListGameNameEditBox, gUIGameListGamePasswordEditBox);
@@ -2339,7 +2339,7 @@ void __stdcall OOGUTIL_OpenCreateGameDialog() {
       }
     } else {
       D2Win::Src::D2WinTextBox::SetText(gUIGameListActLabel, D2Lang::StrTable::strtable::GetLocaleString(0x2720), 5, false, 0);
-      ChatDlg::CHATDLG_SetControlParent(&gUIGameListDifficultyHellButton->sControl);
+      ChatDlg::SetControlParent(&gUIGameListDifficultyHellButton->sControl);
     }
 
     if (!nExpansion && nActLevel >= 4 || nActLevel >= 5) {
@@ -2352,7 +2352,7 @@ void __stdcall OOGUTIL_OpenCreateGameDialog() {
       }
     } else {
       D2Win::Src::D2WinTextBox::SetText(gUIGameListPlayerListText, D2Lang::StrTable::strtable::GetLocaleString(0x2721), 5, false, 0);
-      ChatDlg::CHATDLG_SetControlParent(&gUIGameListDifficultyNightmareButton->sControl);
+      ChatDlg::SetControlParent(&gUIGameListDifficultyNightmareButton->sControl);
     }
 
     gUIGameListStatusLabel = (::D2WinTextBox*)D2Win::Src::D2WinMain::FormsCreateAnyForm(gaPredefinedForms_b + 0x53);
@@ -2369,18 +2369,18 @@ void __stdcall OOGUTIL_OpenCreateGameDialog() {
       return;
     }
 
-    OOGUTIL_OnPressLevelRestrictionCheckbox(nullptr);
+    OnPressLevelRestrictionCheckbox(nullptr);
 }
 
-char * OOGUTIL_StrChr(uint32_t * szString, int nChar) {
+char * OOGUtilitiesStrChr(uint32_t * szString, int nChar) {
     char* pszFound = strchr((char*)szString, nChar);
     return pszFound;
 }
 
 // Returns the account part of a Battle.net user string "Character*Account": the text after '*', or szUserName itself when there is no '*' or nothing follows it.
-// Provenance: SStrChr(szUserName,'*') at 00446820; OOGUTIL_SendChatMessage whispers "/whisper *%s" with its result (00442905).
+// Provenance: SStrChr(szUserName,'*') at 00446820; OOGUtilSendChatMessage whispers "/whisper *%s" with its result (00442905).
 // 1.14d mac: 002d47d3
-char * __fastcall OOGUTIL_GetAccountName(char * szUserName) {
+char * __fastcall GetAccountName(char * szUserName) {
     char* pszAccountName;
     char* pszSep = Storm::Source::SSTR::SStrChr(szUserName, '*');
     if (!(!pszSep || (pszAccountName = pszSep + 1 , pszSep[1] == '\0'))) {
@@ -2392,7 +2392,7 @@ char * __fastcall OOGUTIL_GetAccountName(char * szUserName) {
 }
 
 // 1.14d mac: 002d4802
-void __fastcall OOGUTIL_CopyChannelName(char * szText1, char * szText2) {
+void __fastcall CopyChannelName(char * szText1, char * szText2) {
     if (*szText1 != '*') {
       char* pszChannel;
       pszChannel = Storm::Source::SSTR::SStrChr(szText1, '*');
@@ -2407,7 +2407,7 @@ void __fastcall OOGUTIL_CopyChannelName(char * szText1, char * szText2) {
 }
 
 // 1.14d mac: 002d53ae
-int __stdcall OOGUTIL_ValidateUsername1(D2ControlMsg * pControlMsg) {
+int __stdcall CheckUsername1(D2ControlMsg * pControlMsg) {
     char szMessage[256];
     uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpChatDlgInputEditBox->sControl);
     if (!pwszInput) {
@@ -2418,7 +2418,7 @@ int __stdcall OOGUTIL_ValidateUsername1(D2ControlMsg * pControlMsg) {
     if (nLength) {
       int nSendResult;
       D2Lang::Unicode::UNISYS::WideToMultiByte(szMessage, (uint16_t*)pwszInput, 0x100);
-      nSendResult = ChatDlg::OOGUTIL_SendChatMessage(szMessage, 0);
+      nSendResult = ChatDlg::OOGUtilSendChatMessage(szMessage, 0);
       return nSendResult;
     }
 
@@ -2426,7 +2426,7 @@ int __stdcall OOGUTIL_ValidateUsername1(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 002d5437
-int __stdcall OOGUTIL_ValidateUsername2(D2ControlMsg * pControlMsg) {
+int __stdcall CheckUsername2(D2ControlMsg * pControlMsg) {
     char szMessage[256];
     uint16_t* pwszInput = D2Win::Src::D2WinEditBox::FormsTextInputGetValue(&gpChatDlgInputEditBox->sControl);
     if (!pwszInput) {
@@ -2437,7 +2437,7 @@ int __stdcall OOGUTIL_ValidateUsername2(D2ControlMsg * pControlMsg) {
     if (nLength) {
       int nSendResult;
       D2Lang::Unicode::UNISYS::WideToMultiByte(szMessage, (uint16_t*)pwszInput, 0x100);
-      nSendResult = ChatDlg::OOGUTIL_SendChatMessage(szMessage, 1);
+      nSendResult = ChatDlg::OOGUtilSendChatMessage(szMessage, 1);
       return nSendResult;
     }
 
@@ -2445,7 +2445,7 @@ int __stdcall OOGUTIL_ValidateUsername2(D2ControlMsg * pControlMsg) {
 }
 
 // 1.14d mac: 002d577e
-int __stdcall OOGUTIL_ValidateUsername3(D2ControlMsg * pControlMsg) {
+int __stdcall CheckUsername3(D2ControlMsg * pControlMsg) {
     DWORD dwTickNow;
     char szFormattedMsg[300];
     char szMessage[300];
@@ -2460,7 +2460,7 @@ int __stdcall OOGUTIL_ValidateUsername3(D2ControlMsg * pControlMsg) {
           if (dwTickNow >= gdwLastChatSendTick + 1000) {
             gdwLastChatSendTick = dwTickNow;
             sprintf(szFormattedMsg, "/me %s", szMessage);
-            ChatDlg::OOGUTIL_SendChatMessage(szFormattedMsg, 0);
+            ChatDlg::OOGUtilSendChatMessage(szFormattedMsg, 0);
           }
         }
       }
@@ -2469,7 +2469,7 @@ int __stdcall OOGUTIL_ValidateUsername3(D2ControlMsg * pControlMsg) {
     return 1;
 }
 
-int __stdcall OOGUTIL_ValidateUsername4(DWORD dwParam) {
+int __stdcall CheckUsername4(DWORD dwParam) {
     uint8_t szMessage[256];
     DWORD dwTickNow = GetTickCount();
     if (!(dwTickNow >= gdwLastChatSendTick + 1000)) {
@@ -2482,7 +2482,7 @@ int __stdcall OOGUTIL_ValidateUsername4(DWORD dwParam) {
     if (!bNetReady) {
       uint16_t* wszTitle;
       wszTitle = D2Lang::StrTable::strtable::GetLocaleString(0x14e7);
-      ChatDlg::UIMENU_DrawTitleOnCenterSmaller(wszTitle, OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop);
+      ChatDlg::UIMenuDrawTitleOnCenterSmaller(wszTitle, OOG::DrawCallbackSetModeAndClearMsgLoop);
       return 0;
     }
 
@@ -2492,7 +2492,7 @@ int __stdcall OOGUTIL_ValidateUsername4(DWORD dwParam) {
 }
 
 // 1.14d mac: 002d6dc3
-void __stdcall OOGUTIL_AppendChatText(uint16_t * wszText) {
+void __stdcall AppendChatText(uint16_t * wszText) {
     uint16_t* pwszMatch;
     int32_t nTotalLen;
     int32_t nLength = D2Lang::Unicode::UNISYS::strlen(wszText);
@@ -2516,7 +2516,7 @@ void __stdcall OOGUTIL_AppendChatText(uint16_t * wszText) {
     }
 }
 
-int __fastcall OOGUTIL_ValidateStringFilter(DWORD dwUnused, char * szText) {
+int __fastcall CheckStringFilter(DWORD dwUnused, char * szText) {
     int nClearCount;
     uint16_t* pwszClear;
     uint16_t wszNewsText[576];
@@ -2525,7 +2525,7 @@ int __fastcall OOGUTIL_ValidateStringFilter(DWORD dwUnused, char * szText) {
     }
 
     D2Lang::Unicode::UNISYS::win2Unicode(wszNewsText, szText, 0x240);
-    ChatDlg::FORMS_DisplayBattleNetNews(wszNewsText);
+    ChatDlg::FormsDisplayBattleNetNews(wszNewsText);
     return 1;
 }
 

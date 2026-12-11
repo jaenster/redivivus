@@ -95,8 +95,8 @@ extern DC6 * DC6_FrontEnd_IPAddressBox;
 extern DC6 * DC6_FrontEnd_downloadpatchbckg;
 extern DC6 * DC6_FrontEnd_downloadpatchball2;
 // Character-create class preview DC6s. Seven contiguous 5-element runs follow, one per class, in
-// element order [0]=nu1 [1]=nu2 [2]=fw [3]=nu3 [4]=bw (see the load sequence in IMAGE_LoadPredefinedImagesEx).
-// Each run is freed by a strided loop bounded at head+20 in IMAGE_FreePredefinedImages, so each run is
+// element order [0]=nu1 [1]=nu2 [2]=fw [3]=nu3 [4]=bw (see the load sequence in ImageLoadPredefinedImagesEx).
+// Each run is freed by a strided loop bounded at head+20 in ImageFreePredefinedImages, so each run is
 // one array, not five independent globals. Three of the old element labels named the wrong class
 // (gpImageSorceressWeapon was barbarian\banu2, gpImagePaladinWeapon was sorceress\sonu2,
 // gpImageNecromancerWeapon was paladin\panu2).

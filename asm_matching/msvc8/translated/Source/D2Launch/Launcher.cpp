@@ -52,7 +52,7 @@ static D2SaveFileHeaderStrc SAVEFILE = {0}; D2_STATIC_GUARD(SAVEFILE, "SAVEFILE"
 namespace D2Launch { namespace Launcher {
 
 // 1.14d mac: 002ba4fc
-int __fastcall LAUNCHER_InitNetworkLobbyQueue(D2IniConfigStrc * pIniConfig) {
+int __fastcall InitNetworkLobbyQueue(D2IniConfigStrc * pIniConfig) {
     if (!pIniConfig->pBNetClientCallbacks) {
       gpBNetCallbacks = Bnclient::GetCallbacks();
       if (!gpBNetCallbacks) {
@@ -67,38 +67,38 @@ int __fastcall LAUNCHER_InitNetworkLobbyQueue(D2IniConfigStrc * pIniConfig) {
     return 1;
 }
 
-void __stdcall LAUNCHER_ClearBNetCallbacksAndShutdown() {
+void __stdcall ClearBNetCallbacksAndShutdown() {
     gpBNetCallbacks = 0;
     Bnclient::BNMessQueueShutdownThunk();
 }
 
 // 1.14d mac: 002ba568
-void __stdcall LAUNCHER_SetBusyFlag() {
+void __stdcall SetBusyFlag() {
     gnBusyFlag = 1;
 }
 
-void __stdcall LAUNCHER_ClearBusyFlag() {
+void __stdcall ClearBusyFlag() {
     gnBusyFlag = 0;
 }
 
 // 1.14d mac: 002ba58c
-BOOL __stdcall LAUNCHER_GetBusyFlag() {
+BOOL __stdcall GetBusyFlag() {
     return gnBusyFlag;
 }
 
 // 1.14d mac: 002ba59e
-BOOL __stdcall LAUNCHER_IsBnetConnectInProgress() {
+BOOL __stdcall IsBnetConnectInProgress() {
     return gbLauncherBnetConnectInProgress;
 }
 
 // 1.14d mac: 002ba5b0
-int __stdcall LAUNCHER_CheckRevisionAndShowDialog(int nFrameIndex) {
+int __stdcall CheckRevisionAndShowDialog(int nFrameIndex) {
     int nDownloadProgress = gpBNetCallbacks->pfnGetDownloadProgress();
     if (nDownloadProgress != 0x65) {
       BOOL bPatchDownload;
-      bPatchDownload = MainMenus::LAUNCHER_GetPatchDownloadFlag();
+      bPatchDownload = MainMenus::GetPatchDownloadFlag();
       if (!bPatchDownload) {
-        MainMenus::MAINMENU_UpdateProgressBar();
+        MainMenus::UpdateProgressBar();
         return 1;
       }
     }
@@ -108,7 +108,7 @@ int __stdcall LAUNCHER_CheckRevisionAndShowDialog(int nFrameIndex) {
 }
 
 // 1.14d mac: 002ba636
-int __stdcall LAUNCHER_HandleBnetConnect_1(int nFrameIndex) {
+int __stdcall HandleBnetConnect1(int nFrameIndex) {
     uint32_t dwResponseCtx;
     BOOL bIsConnected = gpBNetCallbacks->pfnWaitForCreateAccountResponse(&dwResponseCtx);
     if (bIsConnected) {
@@ -117,7 +117,7 @@ int __stdcall LAUNCHER_HandleBnetConnect_1(int nFrameIndex) {
     if (!gnBusyFlag) {
       bIsConnected = gpBNetCallbacks->pfnIsSocketConnected();
       if (bIsConnected) {
-        bIsConnected = MainMenus::MAINMENU_GetGlobalValue2();
+        bIsConnected = MainMenus::GetGlobalValue2();
         if (!bIsConnected) {
           return 1;
         }
@@ -130,7 +130,7 @@ int __stdcall LAUNCHER_HandleBnetConnect_1(int nFrameIndex) {
 }
 
 // 1.14d mac: 002ba694
-int __stdcall LAUNCHER_PumpChangePasswordResponse(int nFrameIndex) {
+int __stdcall PumpChangePasswordResponse(int nFrameIndex) {
     uint32_t dwResponseCtx;
     BOOL bIsConnected = gpBNetCallbacks->pfnWaitForChangePasswordResponse(&dwResponseCtx);
     if (bIsConnected) {
@@ -139,7 +139,7 @@ int __stdcall LAUNCHER_PumpChangePasswordResponse(int nFrameIndex) {
     if (!gnBusyFlag) {
       bIsConnected = gpBNetCallbacks->pfnIsSocketConnected();
       if (bIsConnected) {
-        bIsConnected = MainMenus::MAINMENU_GetGlobalValue2();
+        bIsConnected = MainMenus::GetGlobalValue2();
         if (!bIsConnected) {
           return 1;
         }
@@ -152,7 +152,7 @@ int __stdcall LAUNCHER_PumpChangePasswordResponse(int nFrameIndex) {
 }
 
 // 1.14d mac: 002bb2dd
-void __stdcall LAUNCHER_DisconnectFromBnet() {
+void __stdcall DisconnectFromBnet() {
     if (!gpBNetCallbacks) {
       return;
     }
@@ -194,7 +194,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
     }
 
     int bDisconnectOnClose = 1;
-    pfnUIMenuInstance pfnOnClose = MainMenus::UIMENU_MainMenu;
+    pfnUIMenuInstance pfnOnClose = MainMenus::UIMenuMainMenu;
     int nFooterStrId = -1;
     awszTitle[0] = L'\0';
     awszFooter[0] = L'\0';
@@ -245,7 +245,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147f), 0x200);
       D2Lang::Unicode::UNISYS::strncpy(awszBody, D2Lang::StrTable::strtable::GetLocaleString(pErrorData->eErrorCode != OOG_ERROR_CHAR_NAME_DIALOG ? 0x2aa2 : 0x1450), 0x200);
       D2Lang::Unicode::UNISYS::strncpy(awszFooter, D2Lang::StrTable::strtable::GetLocaleString(0x1451), 0x200);
-      MainMenus::UIMENU_CrashingCantTestIt(awszTitle, awszBody, awszCharName, awszFooter, MainMenus::UIMENU_MainMenu);
+      MainMenus::UIMenuCrashingCantTestIt(awszTitle, awszBody, awszCharName, awszFooter, MainMenus::UIMenuMainMenu);
       return 0;
       case OOG_ERROR_11:
         nTitleStrId = 0x147f;
@@ -262,56 +262,56 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
         nTitleStrId = 0x1481;
       nBodyStrId = 0x146f;
       nPopupType = 1;
-      pfnOnClose = MainMenus::UIMENU_CreateBattleNetAccount;
+      pfnOnClose = MainMenus::UIMenuCreateBattleNetAccount;
       bDisconnectOnClose = 0;
       break;
       case OOG_ERROR_CREATE_ACCOUNT_2:
         nTitleStrId = 0x1481;
       nBodyStrId = 0x1470;
       nPopupType = 1;
-      pfnOnClose = MainMenus::UIMENU_CreateBattleNetAccount;
+      pfnOnClose = MainMenus::UIMenuCreateBattleNetAccount;
       bDisconnectOnClose = 0;
       break;
       case OOG_ERROR_CREATE_ACCOUNT_3:
         nTitleStrId = 0x1481;
       nBodyStrId = 0x1471;
       nPopupType = 1;
-      pfnOnClose = MainMenus::UIMENU_CreateBattleNetAccount;
+      pfnOnClose = MainMenus::UIMenuCreateBattleNetAccount;
       bDisconnectOnClose = 0;
       break;
       case OOG_ERROR_CREATE_ACCOUNT_4:
         nTitleStrId = 0x1481;
       nBodyStrId = 0x1477;
       nPopupType = 1;
-      pfnOnClose = MainMenus::UIMENU_CreateBattleNetAccount;
+      pfnOnClose = MainMenus::UIMenuCreateBattleNetAccount;
       bDisconnectOnClose = 0;
       break;
       case OOG_ERROR_CREATE_ACCOUNT_5:
         nTitleStrId = 0x1481;
       nBodyStrId = 0x1472;
       nPopupType = 1;
-      pfnOnClose = MainMenus::UIMENU_CreateBattleNetAccount;
+      pfnOnClose = MainMenus::UIMenuCreateBattleNetAccount;
       bDisconnectOnClose = 0;
       break;
       case OOG_ERROR_CREATE_ACCOUNT_6:
         nTitleStrId = 0x1481;
       nBodyStrId = 0x1473;
       nPopupType = 1;
-      pfnOnClose = MainMenus::UIMENU_CreateBattleNetAccount;
+      pfnOnClose = MainMenus::UIMenuCreateBattleNetAccount;
       bDisconnectOnClose = 0;
       break;
       case OOG_ERROR_CREATE_ACCOUNT_7:
         nTitleStrId = 0x1481;
       nBodyStrId = 0x1474;
       nPopupType = 1;
-      pfnOnClose = MainMenus::UIMENU_CreateBattleNetAccount;
+      pfnOnClose = MainMenus::UIMenuCreateBattleNetAccount;
       bDisconnectOnClose = 0;
       break;
       case OOG_ERROR_CREATE_ACCOUNT_8:
         nTitleStrId = 0x1481;
       nBodyStrId = 0x1475;
       nPopupType = 1;
-      pfnOnClose = MainMenus::UIMENU_CreateBattleNetAccount;
+      pfnOnClose = MainMenus::UIMenuCreateBattleNetAccount;
       bDisconnectOnClose = 0;
       break;
       case OOG_ERROR_MAIN_MENU:
@@ -319,7 +319,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       nBodyStrId = 0x1458;
       nPopupType = 1;
       bDisconnectOnClose = 0;
-      pfnOnClose = MainMenus::UIMENU_MainMenuAgain;
+      pfnOnClose = MainMenus::UIMenuMainMenuAgain;
       break;
       case OOG_ERROR_BNET_ACCOUNT_CHECK:
         nErrorAddress = Storm::Source::SSTR::SStrCmp(gszOogLastIniStringCache, MainMenus::D2IniData_launcher->szLastBnetAccount, 0x7fffffff);
@@ -333,10 +333,10 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       nTitleStrId = 0x147c;
       nPopupType = 1;
       bDisconnectOnClose = 0;
-      pfnOnClose = MainMenus::UIMENU_MainMenuAgain;
+      pfnOnClose = MainMenus::UIMenuMainMenuAgain;
       if (gnBnetAccountLoginFailCount >= 2) {
         nBodyStrId = 0x2b63;
-        MainMenus::MAINMENU_SetGlobalValue3(1);
+        MainMenus::SetGlobalValue3(1);
       } else {
         nBodyStrId = 0x1457;
       }
@@ -347,7 +347,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       nBodyStrId = 0x1459;
       nPopupType = 1;
       bDisconnectOnClose = 0;
-      pfnOnClose = MainMenus::UIMENU_MainMenuAgain;
+      pfnOnClose = MainMenus::UIMenuMainMenuAgain;
       break;
       case OOG_ERROR_CONNECT_16:
         nTitleStrId = 0x1480;
@@ -367,7 +367,7 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       case OOG_ERROR_CUSTOM_MESSAGE:
         D2Lang::Unicode::UNISYS::StringConvertCharToWchar(awszBody, (char*)pErrorData->pCustomData, 0x200);
       D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString(0x147c), 0x200);
-      MainMenus::UIMENU_CreatePopupWithContent(awszTitle, awszBody, MainMenus::UIMENU_MainMenuAgain);
+      MainMenus::UIMenuCreatePopupWithContent(awszTitle, awszBody, MainMenus::UIMenuMainMenuAgain);
       return 0;
       default:
         nTitleStrId = 0x1480;
@@ -384,11 +384,11 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
       D2Lang::Unicode::UNISYS::strncpy(awszTitle, D2Lang::StrTable::strtable::GetLocaleString((uint16_t)nTitleStrId), 0x200);
     }
     if (!nPopupType) {
-      MainMenus::MAINMENU_ShowPopupWithCancel(awszBody, pfnOnClose);
+      MainMenus::ShowPopupWithCancel(awszBody, pfnOnClose);
     } else if (nPopupType == 1) {
-      MainMenus::UIMENU_CreatePopupWithContent(awszTitle, awszBody, pfnOnClose);
+      MainMenus::UIMenuCreatePopupWithContent(awszTitle, awszBody, pfnOnClose);
     } else {
-      MainMenus::UIMENU_CreatePopupWithContentAndFooter(awszTitle, awszBody, awszFooter, pfnOnClose);
+      MainMenus::UIMenuCreatePopupWithContentAndFooter(awszTitle, awszBody, awszFooter, pfnOnClose);
     }
     if (bDisconnectOnClose) {
       D2MCPClient::McpConnect::FreeMCP();
@@ -398,16 +398,16 @@ int __fastcall ShowOogErrorDialog(D2OogErrorDataStrc * pErrorData) {
     return 0;
 }
 
-static void __fastcall LAUNCHER_ShowOogErrorDialog_ForEnterEmail(eOogErrorCode eErrorCode, void * pCustomData) {
+static void __fastcall ShowOogErrorDialogForEnterEmail(eOogErrorCode eErrorCode, void * pCustomData) {
     D2OogErrorDataStrc sErrorData;
     sErrorData.eErrorCode = eErrorCode;
     sErrorData.pCustomData = pCustomData;
     ShowOogErrorDialog(&sErrorData);
 }
 
-uint32_t __stdcall CLIENT_ConnectToBattleNet() {
+uint32_t __stdcall ConnectToBattleNet() {
     // Static local variables (originally global data)
-    static uint32_t gnBNetConnectInProgress; D2_STATIC_GUARD_BSS(gnBNetConnectInProgress, "D2Launch::Launcher::CLIENT_ConnectToBattleNet::gnBNetConnectInProgress");
+    static uint32_t gnBNetConnectInProgress; D2_STATIC_GUARD_BSS(gnBNetConnectInProgress, "D2Launch::Launcher::ConnectToBattleNet::gnBNetConnectInProgress");
 
     uint32_t nErrorResult;
     int nResult;
@@ -426,7 +426,7 @@ uint32_t __stdcall CLIENT_ConnectToBattleNet() {
 
     gnBNetConnectInProgress = 1;
     nCharacterSelectionIndex = 1;
-    MainMenus::LAUNCHER_ClearPatchDownloadFlag();
+    MainMenus::ClearPatchDownloadFlag();
     /* LPCSTR lpOutputString for OutputDebugStringA */ OutputDebugStringA("------------------\nConnect to Battle.net\n------------------\n");
     D2MCPClient::McpConnect::FreeMCP();
     BOOL bDisconnected = gpBNetCallbacks->pfnDisconnect();
@@ -439,11 +439,11 @@ uint32_t __stdcall CLIENT_ConnectToBattleNet() {
     }
 
     gbLauncherBnetConnectInProgress = 0;
-    MainMenus::UIMENU_ConnectinToBattleNetWitProgressDots();
-    D2Win::Src::D2WinMain::MessagePump(MainMenus::LAUNCHER_BnetConnectionPollCallback);
+    MainMenus::UIMenuConnectinToBattleNetWitProgressDots();
+    D2Win::Src::D2WinMain::MessagePump(MainMenus::BnetConnectionPollCallback);
     if (gnBusyFlag) {
       gnBNetBusyFlag = 1;
-      MainMenus::FORMS_DestroyListJmp();
+      MainMenus::FormsFreeListJmp();
       gpBNetCallbacks->pfnDisconnect();
       gnBNetConnectInProgress = 0;
       return 0;
@@ -451,13 +451,13 @@ uint32_t __stdcall CLIENT_ConnectToBattleNet() {
 
     nResult = gpBNetCallbacks->pfnGetDownloadProgress();
     if (nResult != 0x66) {
-      MainMenus::UIMENU_DownloadingPatch();
-      D2Win::Src::D2WinMain::MessagePump(LAUNCHER_CheckRevisionAndShowDialog);
-      bDisconnected = MainMenus::LAUNCHER_GetPatchDownloadFlag();
+      MainMenus::UIMenuDownloadingPatch();
+      D2Win::Src::D2WinMain::MessagePump(CheckRevisionAndShowDialog);
+      bDisconnected = MainMenus::GetPatchDownloadFlag();
       if (bDisconnected || (nResult = gpBNetCallbacks->pfnGetDownloadProgress() , nResult != 0x65)) {
         gpBNetCallbacks->pfnDisconnect();
         gnBNetConnectInProgress = 0;
-        MainMenus::UIMENU_MainMenu();
+        MainMenus::UIMenuMainMenu();
         return 0;
       }
 
@@ -497,7 +497,7 @@ uint32_t __stdcall CLIENT_ConnectToBattleNet() {
       }
     }
 
-    MainMenus::FORMS_DestroyListJmp();
+    MainMenus::FormsFreeListJmp();
     gpBNetCallbacks->pfnGetStateAndClear((intptr_t*)&sBNetConnectState);
     gnBNetConnectInProgress = 0;
     if (sBNetConnectState.eErrorCode) {
@@ -519,20 +519,20 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
     if (!bSocketConnected) {
       pwszPopupText = D2Lang::StrTable::strtable::GetLocaleString(0x14e3);
-      MainMenus::MAINMENU_ShowPopupWithCancel(pwszPopupText, MainMenus::UIMENU_MainMenu);
+      MainMenus::ShowPopupWithCancel(pwszPopupText, MainMenus::UIMenuMainMenu);
       return 0;
     }
     if (gbLauncherBnetConnectInProgress) {
       return 1;
     }
 
-    MainMenus::UIMENU_PleaseWaitWithCancelButton();
+    MainMenus::UIMenuPleaseWaitWithCancelButton();
     gpBNetCallbacks->pfnGetStateAndClear((intptr_t*)&sBnetErrorState);
     if (bCreateAccount && !sBnetErrorState.eErrorCode) {
       gpBNetCallbacks->pfnSendCreateAccountRequest(pIniConfig->szLastBnetAccount, pIniConfig->szLastKnownIpTcpIp);
-      D2Win::Src::D2WinMain::MessagePump(LAUNCHER_HandleBnetConnect_1);
+      D2Win::Src::D2WinMain::MessagePump(HandleBnetConnect1);
       if (gnBusyFlag) {
-        MainMenus::FORMS_DestroyListJmp();
+        MainMenus::FormsFreeListJmp();
         return 0;
       }
 
@@ -542,28 +542,28 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
         if (bSocketConnected) {
           switch (nResponseCode) {
             case 2:
-              LAUNCHER_ShowOogErrorDialog_ForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_2, nullptr);
+              ShowOogErrorDialogForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_2, nullptr);
             break;
             case 3:
-              LAUNCHER_ShowOogErrorDialog_ForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_3, nullptr);
+              ShowOogErrorDialogForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_3, nullptr);
             break;
             case 4:
-              LAUNCHER_ShowOogErrorDialog_ForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_4, nullptr);
+              ShowOogErrorDialogForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_4, nullptr);
             break;
             case 5:
-              LAUNCHER_ShowOogErrorDialog_ForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_5, nullptr);
+              ShowOogErrorDialogForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_5, nullptr);
             break;
             case 6:
-              LAUNCHER_ShowOogErrorDialog_ForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_6, nullptr);
+              ShowOogErrorDialogForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_6, nullptr);
             break;
             case 7:
-              LAUNCHER_ShowOogErrorDialog_ForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_7, nullptr);
+              ShowOogErrorDialogForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_7, nullptr);
             break;
             case 8:
-              LAUNCHER_ShowOogErrorDialog_ForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_8, nullptr);
+              ShowOogErrorDialogForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_8, nullptr);
             break;
             default:
-              LAUNCHER_ShowOogErrorDialog_ForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_1, nullptr);
+              ShowOogErrorDialogForEnterEmail(OOG_ERROR_CREATE_ACCOUNT_1, nullptr);
             break;
           }
           return 0;
@@ -572,9 +572,9 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     } else {
       if (nResponseCode && !sBnetErrorState.eErrorCode) {
         gpBNetCallbacks->pfnSendChangePasswordRequest(pIniConfig->szLastBnetAccount, gszPasswordChangeNewPasswordMB, pIniConfig->szLastKnownIpTcpIp);
-        D2Win::Src::D2WinMain::MessagePump(LAUNCHER_PumpChangePasswordResponse);
+        D2Win::Src::D2WinMain::MessagePump(PumpChangePasswordResponse);
         if (gnBusyFlag) {
-          MainMenus::FORMS_DestroyListJmp();
+          MainMenus::FormsFreeListJmp();
         return 0;
         }
 
@@ -582,7 +582,7 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
         if (nResponseCode != 1) {
           bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
           if (bSocketConnected) {
-            LAUNCHER_ShowOogErrorDialog_ForEnterEmail(OOG_ERROR_BNET_ACCOUNT_CHECK, nullptr);
+            ShowOogErrorDialogForEnterEmail(OOG_ERROR_BNET_ACCOUNT_CHECK, nullptr);
             return 0;
           }
         }
@@ -595,15 +595,15 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
       szPass = pIniConfig->szLastKnownIpTcpIp;
       gpBNetCallbacks->pfnSendLogonRequest(pIniConfig->szLastBnetAccount, szPass);
       memset(szPass, 0, sizeof(pIniConfig->szLastKnownIpTcpIp));
-      D2Win::Src::D2WinMain::MessagePump(MainMenus::LAUNCHER_PollBNConnectionPump);
-      if (gnBusyFlag || (bSocketConnected = MainMenus::MAINMENU_GetGlobalValue2() , bSocketConnected != 0)) {
-        MainMenus::FORMS_DestroyListJmp();
+      D2Win::Src::D2WinMain::MessagePump(MainMenus::PollBNConnectionPump);
+      if (gnBusyFlag || (bSocketConnected = MainMenus::GetGlobalValue2() , bSocketConnected != 0)) {
+        MainMenus::FormsFreeListJmp();
         return 0;
       }
     }
 
     gpBNetCallbacks->pfnGetStateAndClear((intptr_t*)&sBnetErrorState);
-    MainMenus::FORMS_DestroyListJmp();
+    MainMenus::FormsFreeListJmp();
     if (sBnetErrorState.eErrorCode) {
       nResult = ShowOogErrorDialog(&sBnetErrorState);
       return nResult;
@@ -614,21 +614,21 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     if (bSocketConnected) {
       bNeedsEmail = gpBNetCallbacks->pfnIsEmailRequested();
       if (bNeedsEmail) {
-        MainMenus::UIMENU_EnterEmailAddress();
-        D2Win::Src::D2WinMain::MessagePump(MainMenus::MAINMENU_ReturnOnePump);
-        MainMenus::FORMS_DestroyListJmp();
-        bSocketConnected = MainMenus::MAINMENU_EnterEmailCallback();
+        MainMenus::UIMenuEnterEmailAddress();
+        D2Win::Src::D2WinMain::MessagePump(MainMenus::ReturnOnePump);
+        MainMenus::FormsFreeListJmp();
+        bSocketConnected = MainMenus::EnterEmailCallback();
         if (bSocketConnected) {
           D2MCPClient::McpConnect::FreeMCP();
           gpBNetCallbacks->pfnDisconnect();
-          MainMenus::UIMENU_MainMenu();
+          MainMenus::UIMenuMainMenu();
           return 0;
         }
 
         bSocketConnected = gpBNetCallbacks->pfnIsSocketConnected();
       }
       if (bSocketConnected) {
-        MainMenus::MAINMENU_SetGlobalValue3(0);
+        MainMenus::SetGlobalValue3(0);
         return 1;
       }
     }
@@ -639,24 +639,24 @@ int __fastcall EnterEmailMessagePumper(D2IniConfigStrc * pIniConfig, int32_t bCr
     return 0;
 }
 
-void __stdcall UIMENU_MainMenuWithoutMenuButWithDiabloLogo() {
-    MainMenus::FORMS_DestroyLists();
-    MainMenus::FORMS_CreateAnyFormFromListExEx(8);
-    MainMenus::FORMS_CreateAnyFormFromListExEx(6);
-    MainMenus::FORMS_CreateAnyFormFromListExEx(7);
-    MainMenus::D2GFX_SetPaletteForDraw(CharSel::gaFrontEndPaletteFiles[2], CharSel::gaFrontEndPaletteFiles[3]);
-    MainMenus::MAINMENU_AdjustFormsForKorean();
+void __stdcall UIMenuMainMenuWithoutMenuButWithDiabloLogo() {
+    MainMenus::FormsFreeLists();
+    MainMenus::FormsCreateAnyFormFromListExEx(8);
+    MainMenus::FormsCreateAnyFormFromListExEx(6);
+    MainMenus::FormsCreateAnyFormFromListExEx(7);
+    MainMenus::SetPaletteForDraw(CharSel::gaFrontEndPaletteFiles[2], CharSel::gaFrontEndPaletteFiles[3]);
+    MainMenus::AdjustFormsForKorean();
 }
 
 // Returns _time32(pTime) with pTime passed in EAX (CRT inline time() copy).
 // Provenance: asm 0043c530..0043c539; unreferenced in 1.14d.
-static __time32_t __stdcall LAUNCHER_GetTime32(__time32_t * pTime) {
+static __time32_t __stdcall GetTime32(__time32_t * pTime) {
     __time32_t _Var1 = _time32(pTime);
     return _Var1;
 }
 
 // 1.14d mac: 002cb3dd
-void __fastcall LAUNCHER_InitNewCharacterSaveFile(char * szCharacterName, BYTE nCharacterClass, uint8_t * pAppearanceBuffer, uint16_t wStatusFlags) {
+void __fastcall InitNewCharacterSaveFile(char * szCharacterName, BYTE nCharacterClass, uint8_t * pAppearanceBuffer, uint16_t wStatusFlags) {
     memset(&SAVEFILE, 0, sizeof(SAVEFILE));
     SAVEFILE.dwHeader = 0xaa55aa55;
     SAVEFILE.dwFileVersion = 0x60;
@@ -696,7 +696,7 @@ void __fastcall LAUNCHER_InitNewCharacterSaveFile(char * szCharacterName, BYTE n
 }
 
 // 1.14d mac: 002cb562
-void __fastcall LAUNCHER_MarkCharacterHardcore(int32_t bHardcore) {
+void __fastcall MarkCharacterHardcore(int32_t bHardcore) {
     if (!bHardcore) {
       return;
     }
@@ -706,7 +706,7 @@ void __fastcall LAUNCHER_MarkCharacterHardcore(int32_t bHardcore) {
 
 // Writes character save data to a .d2s file in the save directory. Retrieves the save path, constructs the full file path with character name, calculates checksum for the save file header, and writes the entire save structure (0x14f bytes) to disk. Returns 1 on success, 0 if file creation fails.
 // 1.14d mac: 002cb57a
-uint32_t __fastcall LAUNCHER_WriteSaveFileToD2s(char * szCharacterName) {
+uint32_t __fastcall WriteSaveFileToD2s(char * szCharacterName) {
     char szSavePathBuffer[1024];
     char szFullFilePath[500];
     uint32_t dwBytesWritten;
@@ -725,7 +725,7 @@ uint32_t __fastcall LAUNCHER_WriteSaveFileToD2s(char * szCharacterName) {
 
 // Deletes all files associated with a character in the save directory. Constructs a search pattern "savepath\character.*" and iterates through all matching files, skipping directories, deleting each file found. If a subdirectory is specified, creates and operates within that subdirectory. Halts with unrecoverable error if character name is empty.
 // 1.14d mac: 002cb6f2
-void __fastcall LAUNCHER_DeleteCharacterFiles(D2CharSelStrc * pCharSel, char * szSubdirectory) {
+void __fastcall DeleteCharacterFiles(D2CharSelStrc * pCharSel, char * szSubdirectory) {
     char szSearchPattern[500];
     char szFullFilePath[500];
     char szSubdirPath[260];
@@ -786,7 +786,7 @@ struct D2SaveFileHeaderV47Strc {
 static_assert(offsetof(D2SaveFileHeaderV47Strc, abAppearance2) == 0x36, "the 0x47 .d2s header layout");
 
 // Loads character appearance data from a .d2s save file for display in character selection. Reads up to 8KB from the save file, validates the magic number (0xaa55aa55), extracts equipment and visual data based on save file version (pre-0x5c vs 0x5c-0x60), and writes encoded appearance info to output buffer including class, level, and equipped items. Returns 1 on success, 0 on failure.
-uint32_t __fastcall LAUNCHER_LoadCharacterAppearanceFromD2s(char * szCharacterName, uint8_t * pOutputBuffer) {
+uint32_t __fastcall LoadCharacterAppearanceFromD2s(char * szCharacterName, uint8_t * pOutputBuffer) {
     uint32_t nResult = 0;
     if (!*szCharacterName) {
       Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", (void*)Fog::Src::ErrorManager::GetInstructionPointer(), 0xe9);
@@ -914,6 +914,6 @@ BOOL __fastcall UpdateSaveFileToExpansion(char * szCharname) {
     return bWriteSuccess;
 }
 
-static void * keep_0043c530 = (0 ? (LAUNCHER_GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
+static void * keep_0043c530 = (0 ? (GetTime32(*(__time32_t * *)0), (void *)0) : (void *)0);
 
 }} // namespace D2Launch::Launcher

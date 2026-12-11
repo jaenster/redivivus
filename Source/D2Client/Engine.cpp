@@ -487,7 +487,7 @@ uint32_t __stdcall fpGameLoopFunction(uint32_t dwUnused) {
 }
 #endif
 
-BOOL fpRequiredUserAction() {
+BOOL RequiredUserAction() {
     uint32_t dwActPalIdx;
     gbCharScreenOkPressed = 0;
     D2Win::Src::D2WinPalette::SetPaletteIndex(0);

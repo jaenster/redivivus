@@ -29,8 +29,8 @@ start	name	tu	kind	live_in	foreign_callers	sourcefile	caller_sourcefiles
 00421ba0	Storm::Source::SBig::TSGrowableArrayUiAssign	Storm/Source/SBig	convention	ecx			
 00421f10	Storm::Source::SBig::TSGrowableArrayUiSetCount	Storm/Source/SBig	convention	ecx			
 0042cc40	Storm::_3rdparty::zlib::trees::copy_block	Storm/3rdparty/zlib/trees	convention	ecx+edx			
-00447fd0	D2Multi::ComCallback::COMCALLBACK_AddUserToChannelList	D2Multi/ComCallback	convention	ecx+edx			
-004481f0	D2Multi::ComCallback::COMCALLBACK_BroadcastChatMessage	D2Multi/ComCallback	convention	ecx	D2Multi/OOGUtilities:1		
+00447fd0	D2Multi::ComCallback::sAddUserToChannelList	D2Multi/ComCallback	convention	ecx+edx			
+004481f0	D2Multi::ComCallback::BroadcastChatMessage	D2Multi/ComCallback	convention	ecx	D2Multi/OOGUtilities:1		
 0044f820	TSHashObject<>::Destructor	D2Client/GAME/stpl_SGAMEDATA	convention	ecx	D2Client/GAME/Game/stpl_SGAMEDATA:2, D2Game/GAME/stpl_SGAMEDATA:1		
 0044f890	UnlinkNode_Unreferenced	D2Client/GAME/stpl_SGAMEDATA	convention	ecx			
 0044f930	USGAMEDATA::TSExplicitList<>::UnlinkAll	D2Client/GAME/stpl_SGAMEDATA	convention	ecx	D2Client/GAME/Game/stpl_SGAMEDATA:1		

@@ -92,9 +92,9 @@ namespace D2Common::Drlg::Preset { D2DrlgFileCacheNodeStrc * DRLGPRESET_GetFileC
 // out-of-game entry points instead, which is what the Aether tool does against the
 // original 1.14d, and what makes a run repeatable:
 //
-//   UIMENU_MainMenu()                    dismiss the splash
+//   UIMenuMainMenu()                    dismiss the splash
 //   OogCurrentCharSelectionMode = 0      single player
-//   MAINMENU_CloseAndLaunchCharSelect()  build the list, enumerate the saves
+//   CloseAndLaunchCharSelect()  build the list, enumerate the saves
 //   SelectedCharBnetSingleTcpIp(...)     enter as that character, difficulty dialog
 //                                        included - it sets the state the dialog would
 //
@@ -2275,7 +2275,7 @@ static void D2CONTROL_StepEnter(void) {
 
     switch (step) {
     case 0:
-        D2Launch::MainMenus::UIMENU_MainMenu();
+        D2Launch::MainMenus::UIMenuMainMenu();
         g_enterWait = 10;
         InterlockedExchange(&g_enterStep, 1);
         return;
@@ -2283,7 +2283,7 @@ static void D2CONTROL_StepEnter(void) {
     case 1:
         if (--g_enterWait > 0) return;
         D2Launch::MainMenus::OogCurrentCharSelectionMode = 0;                       // single player
-        D2Launch::MainMenus::MAINMENU_CloseAndLaunchCharSelect();
+        D2Launch::MainMenus::CloseAndLaunchCharSelect();
         g_enterWait = 300;
         InterlockedExchange(&g_enterStep, 2);
         return;

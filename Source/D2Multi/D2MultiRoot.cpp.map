@@ -4,7 +4,7 @@
   "file": "Source/D2Multi/D2MultiRoot.cpp",
   "functions": [
     {
-      "name": "CHATDLG_DestroyFormsAndJoinGame",
+      "name": "ChatDlgDestroyFormsAndJoinGame",
       "address": "00446780",
       "lines": [
         {
@@ -14,9 +14,9 @@
       ],
       "namespace": "D2Multi",
       "calledFunctions": [
-        "CHATDLG_DestroyFormsAndJoinGame",
-        "CHATDLG_DestroyAllForms",
-        "UIMENU_JoinGame",
+        "ChatDlgDestroyFormsAndJoinGame",
+        "FreeAllForms",
+        "UIMenuJoinGame",
         "SetPressed"
       ],
       "usedTypes": [
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "name": "CHATDLG_DestroyFormsAndOpenCreateGameDialog",
+      "name": "ChatDlgDestroyFormsAndOpenCreateGameDialog",
       "address": "004467d0",
       "lines": [
         {
@@ -41,9 +41,9 @@
       ],
       "namespace": "D2Multi",
       "calledFunctions": [
-        "CHATDLG_DestroyFormsAndOpenCreateGameDialog",
-        "CHATDLG_DestroyAllForms",
-        "OOGUTIL_OpenCreateGameDialog",
+        "ChatDlgDestroyFormsAndOpenCreateGameDialog",
+        "FreeAllForms",
+        "OpenCreateGameDialog",
         "SetPressed"
       ],
       "usedTypes": [
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "name": "CHATDLG_OpenChatCommandsDialogRestoreFocus",
+      "name": "ChatDlgOpenChatCommandsDialogRestoreFocus",
       "address": "00446950",
       "lines": [
         {
@@ -68,9 +68,9 @@
       ],
       "namespace": "D2Multi",
       "calledFunctions": [
-        "CHATDLG_OpenChatCommandsDialogRestoreFocus",
-        "UIMENU_DialogWindowChatCommands",
-        "LAUNCHER_RestoreFocusToControl"
+        "ChatDlgOpenChatCommandsDialogRestoreFocus",
+        "UIMenuDialogWindowChatCommands",
+        "LauncherRestoreFocusToControl"
       ],
       "usedTypes": [
         "D2ControlMsg"

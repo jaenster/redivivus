@@ -4,7 +4,7 @@
   "file": "Source/D2Launch/Launcher.cpp",
   "functions": [
     {
-      "name": "LAUNCHER_InitNetworkLobbyQueue",
+      "name": "InitNetworkLobbyQueue",
       "address": "0043b7a0",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_InitNetworkLobbyQueue",
+        "InitNetworkLobbyQueue",
         "GetCallbacks",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_ClearBNetCallbacksAndShutdown",
+      "name": "ClearBNetCallbacksAndShutdown",
       "address": "0043b800",
       "lines": [
         {
@@ -43,13 +43,13 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_ClearBNetCallbacksAndShutdown",
+        "ClearBNetCallbacksAndShutdown",
         "BNMessQueueShutdownThunk"
       ],
       "dh": "bc57ddfc"
     },
     {
-      "name": "LAUNCHER_SetBusyFlag",
+      "name": "SetBusyFlag",
       "address": "0043b810",
       "lines": [
         {
@@ -59,12 +59,12 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_SetBusyFlag"
+        "SetBusyFlag"
       ],
       "dh": "53ae2d30"
     },
     {
-      "name": "LAUNCHER_ClearBusyFlag",
+      "name": "ClearBusyFlag",
       "address": "0043b820",
       "lines": [
         {
@@ -74,12 +74,12 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_ClearBusyFlag"
+        "ClearBusyFlag"
       ],
       "dh": "ab254fe1"
     },
     {
-      "name": "LAUNCHER_GetBusyFlag",
+      "name": "GetBusyFlag",
       "address": "0043b830",
       "lines": [
         {
@@ -89,12 +89,12 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_GetBusyFlag"
+        "GetBusyFlag"
       ],
       "dh": "c62ce7fd"
     },
     {
-      "name": "LAUNCHER_IsBnetConnectInProgress",
+      "name": "IsBnetConnectInProgress",
       "address": "0043b840",
       "lines": [
         {
@@ -104,12 +104,12 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_IsBnetConnectInProgress"
+        "IsBnetConnectInProgress"
       ],
       "dh": "f160a1c0"
     },
     {
-      "name": "LAUNCHER_CheckRevisionAndShowDialog",
+      "name": "CheckRevisionAndShowDialog",
       "address": "0043b850",
       "lines": [
         {
@@ -119,9 +119,9 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_CheckRevisionAndShowDialog",
-        "LAUNCHER_GetPatchDownloadFlag",
-        "MAINMENU_UpdateProgressBar",
+        "CheckRevisionAndShowDialog",
+        "GetPatchDownloadFlag",
+        "UpdateProgressBar",
         "ClearMessageLoopFlag"
       ],
       "dh": "1a6e1bde",
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_HandleBnetConnect_1",
+      "name": "HandleBnetConnect1",
       "address": "0043b8e0",
       "lines": [
         {
@@ -143,9 +143,9 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_HandleBnetConnect_1",
+        "HandleBnetConnect1",
         "ClearMessageLoopFlag",
-        "MAINMENU_GetGlobalValue2"
+        "GetGlobalValue2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_PumpChangePasswordResponse",
+      "name": "PumpChangePasswordResponse",
       "address": "0043b940",
       "lines": [
         {
@@ -169,9 +169,9 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_PumpChangePasswordResponse",
+        "PumpChangePasswordResponse",
         "ClearMessageLoopFlag",
-        "MAINMENU_GetGlobalValue2"
+        "GetGlobalValue2"
       ],
       "usedTypes": [
         "uint32_t"
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_DisconnectFromBnet",
+      "name": "DisconnectFromBnet",
       "address": "0043b9a0",
       "lines": [
         {
@@ -195,7 +195,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_DisconnectFromBnet",
+        "DisconnectFromBnet",
         "FreeMCP"
       ],
       "dh": "8a77ed38"
@@ -216,17 +216,17 @@
         "win2Unicode",
         "GetLocaleString",
         "strncpy",
-        "UIMENU_CrashingCantTestIt",
+        "UIMenuCrashingCantTestIt",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SStrCmp",
         "SStrCopy",
-        "MAINMENU_SetGlobalValue3",
+        "SetGlobalValue3",
         "StringConvertCharToWchar",
-        "UIMENU_CreatePopupWithContent",
-        "MAINMENU_ShowPopupWithCancel",
-        "UIMENU_CreatePopupWithContentAndFooter",
+        "UIMenuCreatePopupWithContent",
+        "ShowPopupWithCancel",
+        "UIMenuCreatePopupWithContentAndFooter",
         "FreeMCP"
       ],
       "usedTypes": [
@@ -246,7 +246,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_ShowOogErrorDialog_ForEnterEmail",
+      "name": "ShowOogErrorDialogForEnterEmail",
       "address": "0043bf40",
       "lines": [
         {
@@ -256,7 +256,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_ShowOogErrorDialog_ForEnterEmail",
+        "ShowOogErrorDialogForEnterEmail",
         "ShowOogErrorDialog"
       ],
       "usedTypes": [
@@ -276,7 +276,7 @@
       ]
     },
     {
-      "name": "CLIENT_ConnectToBattleNet",
+      "name": "ConnectToBattleNet",
       "address": "0043bf60",
       "lines": [
         {
@@ -286,22 +286,22 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "CLIENT_ConnectToBattleNet",
+        "ConnectToBattleNet",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "LAUNCHER_ClearPatchDownloadFlag",
+        "ClearPatchDownloadFlag",
         "FreeMCP",
         "ShowOogErrorDialog",
-        "UIMENU_ConnectinToBattleNetWitProgressDots",
+        "UIMenuConnectinToBattleNetWitProgressDots",
         "MessagePump",
-        "UIMENU_DownloadingPatch",
-        "LAUNCHER_GetPatchDownloadFlag",
-        "UIMENU_MainMenu",
+        "UIMenuDownloadingPatch",
+        "GetPatchDownloadFlag",
+        "UIMenuMainMenu",
         "SRegSaveValue",
         "ShutdownSpriteCacheAndWindow",
         "SaveAndUnload",
-        "FORMS_DestroyListJmp"
+        "FormsFreeListJmp"
       ],
       "usedTypes": [
         "D2OogErrorDataStrc",
@@ -323,18 +323,18 @@
       "calledFunctions": [
         "EnterEmailMessagePumper",
         "GetLocaleString",
-        "MAINMENU_ShowPopupWithCancel",
-        "UIMENU_PleaseWaitWithCancelButton",
+        "ShowPopupWithCancel",
+        "UIMenuPleaseWaitWithCancelButton",
         "MessagePump",
-        "LAUNCHER_ShowOogErrorDialog_ForEnterEmail",
-        "MAINMENU_GetGlobalValue2",
-        "FORMS_DestroyListJmp",
+        "ShowOogErrorDialogForEnterEmail",
+        "GetGlobalValue2",
+        "FormsFreeListJmp",
         "ShowOogErrorDialog",
-        "UIMENU_EnterEmailAddress",
-        "MAINMENU_EnterEmailCallback",
+        "UIMenuEnterEmailAddress",
+        "EnterEmailCallback",
         "FreeMCP",
-        "UIMENU_MainMenu",
-        "MAINMENU_SetGlobalValue3"
+        "UIMenuMainMenu",
+        "SetGlobalValue3"
       ],
       "usedTypes": [
         "D2IniConfigStrc",
@@ -359,7 +359,7 @@
       ]
     },
     {
-      "name": "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
+      "name": "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
       "address": "0043c4f0",
       "lines": [
         {
@@ -369,16 +369,16 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_DestroyLists",
-        "FORMS_CreateAnyFormFromListExEx",
-        "D2GFX_SetPaletteForDraw",
-        "MAINMENU_AdjustFormsForKorean"
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsFreeLists",
+        "FormsCreateAnyFormFromListExEx",
+        "SetPaletteForDraw",
+        "AdjustFormsForKorean"
       ],
       "dh": "24772fa7"
     },
     {
-      "name": "LAUNCHER_GetTime32",
+      "name": "GetTime32",
       "address": "0043c530",
       "lines": [
         {
@@ -389,7 +389,7 @@
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
         "_time32",
-        "LAUNCHER_GetTime32"
+        "GetTime32"
       ],
       "usedTypes": [
         "__time32_t"
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_InitNewCharacterSaveFile",
+      "name": "InitNewCharacterSaveFile",
       "address": "0043c540",
       "lines": [
         {
@@ -413,7 +413,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_InitNewCharacterSaveFile",
+        "InitNewCharacterSaveFile",
         "memset",
         "SStrCopy",
         "_time32",
@@ -445,7 +445,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_MarkCharacterHardcore",
+      "name": "MarkCharacterHardcore",
       "address": "0043c6a0",
       "lines": [
         {
@@ -455,7 +455,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_MarkCharacterHardcore"
+        "MarkCharacterHardcore"
       ],
       "usedTypes": [
         "int32_t"
@@ -469,7 +469,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_WriteSaveFileToD2s",
+      "name": "WriteSaveFileToD2s",
       "address": "0043c6b0",
       "lines": [
         {
@@ -479,7 +479,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_WriteSaveFileToD2s",
+        "WriteSaveFileToD2s",
         "GetAndCreateSavePath",
         "sprintf",
         "CreateFileAThunk",
@@ -499,7 +499,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_DeleteCharacterFiles",
+      "name": "DeleteCharacterFiles",
       "address": "0043c750",
       "lines": [
         {
@@ -509,7 +509,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_DeleteCharacterFiles",
+        "DeleteCharacterFiles",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -537,7 +537,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_LoadCharacterAppearanceFromD2s",
+      "name": "LoadCharacterAppearanceFromD2s",
       "address": "0043c8a0",
       "lines": [
         {
@@ -547,7 +547,7 @@
       ],
       "namespace": "D2Launch::Launcher",
       "calledFunctions": [
-        "LAUNCHER_LoadCharacterAppearanceFromD2s",
+        "LoadCharacterAppearanceFromD2s",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",

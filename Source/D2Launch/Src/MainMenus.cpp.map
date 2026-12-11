@@ -4,7 +4,7 @@
   "file": "Source/D2Launch/Src/MainMenus.cpp",
   "functions": [
     {
-      "name": "FORMS_DestroyEncoderContext_Thunk_Unref_0041f930",
+      "name": "FormsFreeEncoderContextThunk",
       "address": "0041f930",
       "lines": [
         {
@@ -14,7 +14,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "FORMS_DestroyEncoderContext_Thunk_Unref_0041f930",
+        "FormsFreeEncoderContextThunk",
         "CompressDestroyEncoderContext"
       ],
       "usedTypes": [
@@ -29,7 +29,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyEncoderContext_Thunk_Unref_0041f940",
+      "name": "FormsFreeEncoderContextThunk2",
       "address": "0041f940",
       "lines": [
         {
@@ -39,7 +39,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "FORMS_DestroyEncoderContext_Thunk_Unref_0041f940",
+        "FormsFreeEncoderContextThunk2",
         "CompressDestroyEncoderContext"
       ],
       "usedTypes": [
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0042e5c0",
+      "name": "ByteSwap16",
       "address": "0042e5c0",
       "lines": [
         {
@@ -64,7 +64,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_0042e5c0"
+        "ByteSwap16"
       ],
       "usedTypes": [
         "uint16_t"
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "name": "CRYPTO_ByteSwap16Array",
+      "name": "CryptoByteSwap16Array",
       "address": "0042e5d0",
       "lines": [
         {
@@ -88,7 +88,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "CRYPTO_ByteSwap16Array"
+        "CryptoByteSwap16Array"
       ],
       "usedTypes": [
         "WCHAR",
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "name": "CRYPTO_ByteSwap32Array",
+      "name": "CryptoByteSwap32Array",
       "address": "0042e600",
       "lines": [
         {
@@ -117,7 +117,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "CRYPTO_ByteSwap32Array"
+        "CryptoByteSwap32Array"
       ],
       "usedTypes": [
         "uint16_t"
@@ -135,7 +135,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0042e610",
+      "name": "GetWideChar",
       "address": "0042e610",
       "lines": [
         {
@@ -145,7 +145,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_0042e610"
+        "GetWideChar"
       ],
       "usedTypes": [
         "uint16_t"
@@ -159,7 +159,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0042e620",
+      "name": "IsNewline",
       "address": "0042e620",
       "lines": [
         {
@@ -169,7 +169,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_0042e620"
+        "IsNewline"
       ],
       "usedTypes": [
         "uint16_t"
@@ -183,7 +183,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0042e630",
+      "name": "IsAsciiAlpha",
       "address": "0042e630",
       "lines": [
         {
@@ -193,7 +193,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_0042e630",
+        "IsAsciiAlpha",
         "isalpha"
       ],
       "usedTypes": [
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "name": "CRYPTO_ByteSwap64Array",
+      "name": "CryptoByteSwap64Array",
       "address": "0042e650",
       "lines": [
         {
@@ -218,7 +218,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "CRYPTO_ByteSwap64Array"
+        "CryptoByteSwap64Array"
       ],
       "usedTypes": [
         "uint16_t"
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetGlobalValue1",
+      "name": "SetGlobalValue1",
       "address": "0042e6a0",
       "lines": [
         {
@@ -246,7 +246,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetGlobalValue1"
+        "SetGlobalValue1"
       ],
       "usedTypes": [
         "pfnUIMenuInstance"
@@ -260,7 +260,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetGlobalFlag",
+      "name": "SetGlobalFlag",
       "address": "0042e6b0",
       "lines": [
         {
@@ -270,7 +270,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetGlobalFlag"
+        "SetGlobalFlag"
       ],
       "usedTypes": [
         "int32_t"
@@ -284,7 +284,7 @@
       ]
     },
     {
-      "name": "MAINMENU_GetMainMenuUIActive",
+      "name": "GetMainMenuUIActive",
       "address": "0042e6c0",
       "lines": [
         {
@@ -294,12 +294,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_GetMainMenuUIActive"
+        "GetMainMenuUIActive"
       ],
       "dh": "17d648c3"
     },
     {
-      "name": "IMAGE_LoadPredefinedImages",
+      "name": "ImageLoadPredefinedImages",
       "address": "0042e6d0",
       "lines": [
         {
@@ -309,7 +309,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "IMAGE_LoadPredefinedImages",
+        "ImageLoadPredefinedImages",
         "ImageLoadDC6",
         "D2CheckExpansionGame",
         "sprintf"
@@ -317,7 +317,7 @@
       "dh": "77db4bf0"
     },
     {
-      "name": "IMAGE_FreePredefinedImages",
+      "name": "ImageFreePredefinedImages",
       "address": "0042ef50",
       "lines": [
         {
@@ -327,7 +327,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "IMAGE_FreePredefinedImages",
+        "ImageFreePredefinedImages",
         "ImageFreeImage",
         "D2CheckExpansionGame"
       ],
@@ -337,7 +337,7 @@
       "dh": "c9ef0276"
     },
     {
-      "name": "D2GFX_SetPaletteForDraw",
+      "name": "SetPaletteForDraw",
       "address": "0042f2e0",
       "lines": [
         {
@@ -347,7 +347,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "D2GFX_SetPaletteForDraw",
+        "SetPaletteForDraw",
         "LoadPalette"
       ],
       "dh": "7f7bd708",
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "name": "Unreferenced_0042f370",
+      "name": "ResetFecharPalette",
       "address": "0042f370",
       "lines": [
         {
@@ -373,13 +373,13 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_0042f370",
-        "D2GFX_SetPaletteForDraw"
+        "ResetFecharPalette",
+        "SetPaletteForDraw"
       ],
       "dh": "78cef0dd"
     },
     {
-      "name": "FORMS_CreateAnyFormFromList",
+      "name": "FormsCreateAnyFormFromList",
       "address": "0042f3a0",
       "lines": [
         {
@@ -389,7 +389,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "FORMS_CreateAnyFormFromList",
+        "FormsCreateAnyFormFromList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -408,7 +408,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyList",
+      "name": "FormsFreeList",
       "address": "0042f3f0",
       "lines": [
         {
@@ -418,7 +418,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "FORMS_DestroyList",
+        "FormsFreeList",
         "FormsFreeAnyForm"
       ],
       "usedTypes": [
@@ -427,7 +427,7 @@
       "dh": "2a2535f2"
     },
     {
-      "name": "FORMS_CreateAnyFormFromListExEx",
+      "name": "FormsCreateAnyFormFromListExEx",
       "address": "0042f430",
       "lines": [
         {
@@ -437,7 +437,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "FORMS_CreateAnyFormFromListExEx",
+        "FormsCreateAnyFormFromListExEx",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -456,7 +456,7 @@
       ]
     },
     {
-      "name": "FORMS_DestroyLists",
+      "name": "FormsFreeLists",
       "address": "0042f480",
       "lines": [
         {
@@ -466,12 +466,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "FORMS_DestroyLists",
+        "FormsFreeLists",
         "FormsFreeAnyForm",
         "SetBackgroundDC6",
-        "D2GFX_SetPaletteForDraw",
-        "CHARSEL_DestroyAllCharEntries",
-        "CHARSEL_FreeCachedRealmData",
+        "SetPaletteForDraw",
+        "FreeAllCharEntries",
+        "FreeCachedRealmData",
         "SetCursorVisible"
       ],
       "usedTypes": [
@@ -480,7 +480,7 @@
       "dh": "29f81a89"
     },
     {
-      "name": "MAINMENU_CreateMessageBox",
+      "name": "CreateMessageBox",
       "address": "0042f540",
       "lines": [
         {
@@ -490,12 +490,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_CreateMessageBox",
+        "CreateMessageBox",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "SetTextW"
@@ -544,7 +544,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetConnectFlag",
+      "name": "SetConnectFlag",
       "address": "0042f6c0",
       "lines": [
         {
@@ -554,12 +554,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetConnectFlag"
+        "SetConnectFlag"
       ],
       "dh": "2fb5cedb"
     },
     {
-      "name": "MAINMENU_GetGlobalValue2",
+      "name": "GetGlobalValue2",
       "address": "0042f6d0",
       "lines": [
         {
@@ -569,12 +569,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_GetGlobalValue2"
+        "GetGlobalValue2"
       ],
       "dh": "2de675ba"
     },
     {
-      "name": "UIMENU_PleaseWaitWithCancelButton",
+      "name": "UIMenuPleaseWaitWithCancelButton",
       "address": "0042f6e0",
       "lines": [
         {
@@ -584,9 +584,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_PleaseWaitWithCancelButton",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuPleaseWaitWithCancelButton",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
@@ -601,7 +601,7 @@
       "dh": "3a18760e"
     },
     {
-      "name": "MAINMENU_OnPressShowBnetConnectFailedPopup",
+      "name": "OnPressShowBnetConnectFailedPopup",
       "address": "0042f790",
       "lines": [
         {
@@ -611,9 +611,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressShowBnetConnectFailedPopup",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "OnPressShowBnetConnectFailedPopup",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "SetTextFromAnsiSimple"
@@ -630,7 +630,7 @@
       ]
     },
     {
-      "name": "UIMENU_PleaseWaitWithWorkingCancelButton",
+      "name": "UIMenuPleaseWaitWithWorkingCancelButton",
       "address": "0042f800",
       "lines": [
         {
@@ -640,9 +640,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_PleaseWaitWithWorkingCancelButton",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuPleaseWaitWithWorkingCancelButton",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
@@ -656,16 +656,16 @@
       "dh": "6263cc54"
     },
     {
-      "name": "FORMS_DestroyListJmp",
+      "name": "FormsFreeListJmp",
       "address": "0042f880",
       "lines": [],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "FORMS_DestroyList"
+        "FormsFreeList"
       ]
     },
     {
-      "name": "UIMENU_DownloadingPatch",
+      "name": "UIMenuDownloadingPatch",
       "address": "0042f890",
       "lines": [
         {
@@ -675,9 +675,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_DownloadingPatch",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuDownloadingPatch",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
         "SetDrawModeSolid",
         "GetLocaleString",
         "SetText",
@@ -694,7 +694,7 @@
       "dh": "8475b759"
     },
     {
-      "name": "MAINMENU_UpdateProgressBar",
+      "name": "UpdateProgressBar",
       "address": "0042f990",
       "lines": [
         {
@@ -704,7 +704,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_UpdateProgressBar",
+        "UpdateProgressBar",
         "ClearAllLines",
         "GetFrameCount",
         "SetFrame",
@@ -714,7 +714,7 @@
       "dh": "233c0fbe"
     },
     {
-      "name": "LAUNCHER_ClearPatchDownloadFlag",
+      "name": "ClearPatchDownloadFlag",
       "address": "0042fa20",
       "lines": [
         {
@@ -724,12 +724,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "LAUNCHER_ClearPatchDownloadFlag"
+        "ClearPatchDownloadFlag"
       ],
       "dh": "7d6ce8e2"
     },
     {
-      "name": "LAUNCHER_GetPatchDownloadFlag",
+      "name": "GetPatchDownloadFlag",
       "address": "0042fa30",
       "lines": [
         {
@@ -739,12 +739,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "LAUNCHER_GetPatchDownloadFlag"
+        "GetPatchDownloadFlag"
       ],
       "dh": "fe9d7161"
     },
     {
-      "name": "MAINMENU_ReadBattleNetRegistry",
+      "name": "ReadBattleNetRegistry",
       "address": "0042fa40",
       "lines": [
         {
@@ -754,7 +754,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ReadBattleNetRegistry",
+        "ReadBattleNetRegistry",
         "SRegLoadString",
         "sprintf",
         "SRegSaveString"
@@ -765,7 +765,7 @@
       "dh": "b750042e"
     },
     {
-      "name": "MAINMENU_CheckBattleNetIPFlag",
+      "name": "CheckBattleNetIPFlag",
       "address": "0042fab0",
       "lines": [
         {
@@ -775,7 +775,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_CheckBattleNetIPFlag",
+        "CheckBattleNetIPFlag",
         "SRegLoadString",
         "sscanf"
       ],
@@ -786,7 +786,7 @@
       "dh": "e955cb9e"
     },
     {
-      "name": "UIMENU_MainScreenBeforeMenu",
+      "name": "UIMenuMainScreenBeforeMenu",
       "address": "0042fb20",
       "lines": [
         {
@@ -796,10 +796,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_MainScreenBeforeMenu",
-        "FORMS_DestroyLists",
-        "FORMS_CreateAnyFormFromListExEx",
-        "D2GFX_SetPaletteForDraw",
+        "UIMenuMainScreenBeforeMenu",
+        "FormsFreeLists",
+        "FormsCreateAnyFormFromListExEx",
+        "SetPaletteForDraw",
         "memset",
         "D2CheckExpansionGame",
         "GetLocaleString",
@@ -823,7 +823,7 @@
       "dh": "2b3049f7"
     },
     {
-      "name": "MAINMENU_CheckFileExists",
+      "name": "CheckFileExists",
       "address": "0042fce0",
       "lines": [
         {
@@ -833,7 +833,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_CheckFileExists",
+        "CheckFileExists",
         "SFileOpenFileEx",
         "SFileCloseFile"
       ],
@@ -849,7 +849,7 @@
       ]
     },
     {
-      "name": "MAINMENU_GetLocalizedFilePath",
+      "name": "sGetLocalizedFilePath",
       "address": "0042fd10",
       "lines": [
         {
@@ -859,7 +859,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_GetLocalizedFilePath",
+        "sGetLocalizedFilePath",
         "TablesGetLangAbbreviation",
         "sprintf",
         "SFileOpenFileEx",
@@ -887,7 +887,7 @@
       ]
     },
     {
-      "name": "MAINMENU_CloseAndLaunchCharSelect",
+      "name": "CloseAndLaunchCharSelect",
       "address": "0042fdd0",
       "lines": [
         {
@@ -897,15 +897,15 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_CloseAndLaunchCharSelect",
+        "CloseAndLaunchCharSelect",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes"
       ],
       "dh": "17be6fc7"
     },
     {
-      "name": "MAINMENU_ValidateCharNameChar",
+      "name": "CheckCharNameChar",
       "address": "0042fde0",
       "lines": [
         {
@@ -915,7 +915,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ValidateCharNameChar"
+        "CheckCharNameChar"
       ],
       "usedTypes": [
         "D2WinEditBox"
@@ -937,7 +937,7 @@
       ]
     },
     {
-      "name": "MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain",
+      "name": "EditBoxFilterReturnTrueForMainMenuAgain",
       "address": "0042fe60",
       "lines": [
         {
@@ -947,7 +947,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain"
+        "EditBoxFilterReturnTrueForMainMenuAgain"
       ],
       "usedTypes": [
         "D2WinEditBox"
@@ -969,7 +969,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ValidateGameNameChar",
+      "name": "CheckGameNameChar",
       "address": "0042fe70",
       "lines": [
         {
@@ -979,7 +979,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ValidateGameNameChar"
+        "CheckGameNameChar"
       ],
       "usedTypes": [
         "D2WinEditBox"
@@ -1001,7 +1001,7 @@
       ]
     },
     {
-      "name": "MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect",
+      "name": "EditBoxFilterCheckCharNameForBnetDisconnect",
       "address": "0042fef0",
       "lines": [
         {
@@ -1011,8 +1011,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENUS_EditBoxFilter_ValidateCharName_ForBnetDisconnect",
-        "MAINMENU_ValidateCharNameChar"
+        "EditBoxFilterCheckCharNameForBnetDisconnect",
+        "CheckCharNameChar"
       ],
       "usedTypes": [
         "D2WinEditBox"
@@ -1034,7 +1034,7 @@
       ]
     },
     {
-      "name": "MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms",
+      "name": "EditBoxFilterReturnTrueForBnetAccountForms",
       "address": "0042ff00",
       "lines": [
         {
@@ -1044,7 +1044,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms"
+        "EditBoxFilterReturnTrueForBnetAccountForms"
       ],
       "usedTypes": [
         "D2WinEditBox"
@@ -1066,7 +1066,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetGlobalValue3",
+      "name": "SetGlobalValue3",
       "address": "0042ff10",
       "lines": [
         {
@@ -1076,7 +1076,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetGlobalValue3"
+        "SetGlobalValue3"
       ],
       "dh": "1a1f7674",
       "paramStorage": [
@@ -1087,7 +1087,7 @@
       ]
     },
     {
-      "name": "MAINMENU_UpdateIPAddressDisplay",
+      "name": "UpdateIPAddressDisplay",
       "address": "0042ff20",
       "lines": [
         {
@@ -1097,7 +1097,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_UpdateIPAddressDisplay",
+        "UpdateIPAddressDisplay",
         "GetLocalIp",
         "ClearAllLines",
         "GetLocaleString",
@@ -1111,7 +1111,7 @@
       "dh": "2f2bc940"
     },
     {
-      "name": "MAINMENU_OnPressUpdateIpAddressDisplay",
+      "name": "OnPressUpdateIpAddressDisplay",
       "address": "0042ffd0",
       "lines": [
         {
@@ -1121,8 +1121,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressUpdateIpAddressDisplay",
-        "MAINMENU_UpdateIPAddressDisplay"
+        "OnPressUpdateIpAddressDisplay",
+        "UpdateIPAddressDisplay"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1136,7 +1136,7 @@
       ]
     },
     {
-      "name": "UIMENU_TCPIPOptions",
+      "name": "UIMenuTCPIPOptions",
       "address": "0042ffe0",
       "lines": [
         {
@@ -1146,18 +1146,18 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_TCPIPOptions",
-        "LAUNCHER_DisconnectFromBnet",
-        "FORMS_DestroyLists",
-        "D2GFX_SetPaletteForDraw",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuTCPIPOptions",
+        "DisconnectFromBnet",
+        "FormsFreeLists",
+        "SetPaletteForDraw",
+        "FormsCreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetTextW",
         "SetControlActive",
         "ControlSetEscapeButton",
         "DisableSpaceKey",
         "SetRepeating",
-        "MAINMENU_UpdateIPAddressDisplay"
+        "UpdateIPAddressDisplay"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -1167,7 +1167,7 @@
       "dh": "0f27f9f3"
     },
     {
-      "name": "MAINMENU_DisableControlIfDataNonZero",
+      "name": "DisableControlIfDataNonZero",
       "address": "00430120",
       "lines": [
         {
@@ -1177,7 +1177,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_DisableControlIfDataNonZero",
+        "DisableControlIfDataNonZero",
         "SetControlActive"
       ],
       "usedTypes": [
@@ -1192,7 +1192,7 @@
       ]
     },
     {
-      "name": "MAINMENU_DisableControlIfDataNonZero2",
+      "name": "DisableControlIfDataNonZero2",
       "address": "00430160",
       "lines": [
         {
@@ -1202,7 +1202,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_DisableControlIfDataNonZero2",
+        "DisableControlIfDataNonZero2",
         "SetControlActive"
       ],
       "usedTypes": [
@@ -1217,7 +1217,7 @@
       ]
     },
     {
-      "name": "UIMENU_CreateBattleNetAccount",
+      "name": "UIMenuCreateBattleNetAccount",
       "address": "004301a0",
       "lines": [
         {
@@ -1227,9 +1227,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_CreateBattleNetAccount",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuCreateBattleNetAccount",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetTextW",
         "D2CheckExpansionGame",
@@ -1249,7 +1249,7 @@
       "dh": "e262c0f9"
     },
     {
-      "name": "UIMENU_BackgroundAndExpansionText",
+      "name": "UIMenuBackgroundAndExpansionText",
       "address": "00430390",
       "lines": [
         {
@@ -1259,11 +1259,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_BackgroundAndExpansionText",
-        "FORMS_DestroyLists",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuBackgroundAndExpansionText",
+        "FormsFreeLists",
+        "FormsCreateAnyFormFromListExEx",
         "SetAnimate",
-        "D2GFX_SetPaletteForDraw"
+        "SetPaletteForDraw"
       ],
       "usedTypes": [
         "D2WinAnimImage"
@@ -1271,7 +1271,7 @@
       "dh": "3c58bacf"
     },
     {
-      "name": "MAINMENU_FilterNewlineKey",
+      "name": "FilterNewlineKey",
       "address": "004303e0",
       "lines": [
         {
@@ -1281,7 +1281,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_FilterNewlineKey"
+        "FilterNewlineKey"
       ],
       "usedTypes": [
         "int16_t",
@@ -1296,7 +1296,7 @@
       ]
     },
     {
-      "name": "MAINMENU_PollRevisionCheckPump",
+      "name": "PollRevisionCheckPump",
       "address": "00430400",
       "lines": [
         {
@@ -1306,7 +1306,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PollRevisionCheckPump",
+        "PollRevisionCheckPump",
         "ClearMessageLoopFlag"
       ],
       "dh": "2a6fec4b",
@@ -1318,7 +1318,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressCreateBattleNetAccount",
+      "name": "OnPressCreateBattleNetAccount",
       "address": "00430430",
       "lines": [
         {
@@ -1328,8 +1328,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressCreateBattleNetAccount",
-        "UIMENU_CreateBattleNetAccount"
+        "OnPressCreateBattleNetAccount",
+        "UIMenuCreateBattleNetAccount"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1343,7 +1343,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ScrollListExUp",
+      "name": "ScrollListExUp",
       "address": "00430440",
       "lines": [
         {
@@ -1353,7 +1353,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ScrollListExUp",
+        "ScrollListExUp",
         "ControlGetType",
         "GetScrollPosition",
         "ScrollToLine",
@@ -1376,7 +1376,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ScrollListExDown",
+      "name": "ScrollListExDown",
       "address": "004304b0",
       "lines": [
         {
@@ -1386,7 +1386,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ScrollListExDown",
+        "ScrollListExDown",
         "ControlGetType",
         "GetScrollPosition",
         "ScrollToLine",
@@ -1409,7 +1409,7 @@
       ]
     },
     {
-      "name": "UIMENU_AreYouSureToCreateHardcoreCharacter",
+      "name": "UIMenuAreYouSureToCreateHardcoreCharacter",
       "address": "00430520",
       "lines": [
         {
@@ -1419,8 +1419,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_AreYouSureToCreateHardcoreCharacter",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuAreYouSureToCreateHardcoreCharacter",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
@@ -1435,7 +1435,7 @@
       "dh": "37a0edf1"
     },
     {
-      "name": "MAINMENU_ValidateCharacterName",
+      "name": "CheckCharacterName",
       "address": "00430590",
       "lines": [
         {
@@ -1445,7 +1445,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ValidateCharacterName",
+        "CheckCharacterName",
         "FormsTextInputGetValue",
         "WideCharToUTF8"
       ],
@@ -1495,7 +1495,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ValidateCharacterNameCallback",
+      "name": "CheckCharacterNameCallback",
       "address": "00430620",
       "lines": [
         {
@@ -1505,7 +1505,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ValidateCharacterNameCallback",
+        "CheckCharacterNameCallback",
         "FormsTextInputGetValue",
         "strlen",
         "WideCharToUTF8",
@@ -1518,7 +1518,7 @@
       "dh": "67df2a25"
     },
     {
-      "name": "MAINMENU_ValidatePasswordChangeForm",
+      "name": "ValidatePasswordChangeForm",
       "address": "004306c0",
       "lines": [
         {
@@ -1528,7 +1528,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ValidatePasswordChangeForm",
+        "ValidatePasswordChangeForm",
         "FormsTextInputGetValue",
         "strlen",
         "SetControlVisible"
@@ -1540,7 +1540,7 @@
       "dh": "fcf67a07"
     },
     {
-      "name": "MAINMENU_OnPressToggleLadderFlag",
+      "name": "OnPressToggleLadderFlag",
       "address": "00430750",
       "lines": [
         {
@@ -1550,7 +1550,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressToggleLadderFlag"
+        "OnPressToggleLadderFlag"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -1564,7 +1564,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressToggleExpansionFlag",
+      "name": "OnPressToggleExpansionFlag",
       "address": "00430770",
       "lines": [
         {
@@ -1574,7 +1574,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressToggleExpansionFlag",
+        "OnPressToggleExpansionFlag",
         "D2CheckExpansionGame"
       ],
       "usedTypes": [
@@ -1589,7 +1589,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetClassDescriptionTooltip",
+      "name": "SetClassDescriptionTooltip",
       "address": "004307a0",
       "lines": [
         {
@@ -1599,7 +1599,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetClassDescriptionTooltip",
+        "SetClassDescriptionTooltip",
         "ClearAllLines",
         "GetLocaleString",
         "SetText"
@@ -1630,7 +1630,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetSorceressDescription",
+      "name": "SetSorceressDescription",
       "address": "00430840",
       "lines": [
         {
@@ -1640,8 +1640,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetClassDescriptionTooltip",
-        "MAINMENU_SetSorceressDescription"
+        "SetClassDescriptionTooltip",
+        "SetSorceressDescription"
       ],
       "usedTypes": [
         "D2WinAnimImageNotifyStrc"
@@ -1655,7 +1655,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetAmazonDescription",
+      "name": "SetAmazonDescription",
       "address": "00430870",
       "lines": [
         {
@@ -1665,8 +1665,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetClassDescriptionTooltip",
-        "MAINMENU_SetAmazonDescription"
+        "SetClassDescriptionTooltip",
+        "SetAmazonDescription"
       ],
       "usedTypes": [
         "D2WinAnimImageNotifyStrc"
@@ -1680,7 +1680,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetAssassinDescription",
+      "name": "SetAssassinDescription",
       "address": "004308a0",
       "lines": [
         {
@@ -1690,8 +1690,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetClassDescriptionTooltip",
-        "MAINMENU_SetAssassinDescription",
+        "SetClassDescriptionTooltip",
+        "SetAssassinDescription",
         "D2CheckExpansionGame"
       ],
       "usedTypes": [
@@ -1706,7 +1706,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetDruidDescription",
+      "name": "SetDruidDescription",
       "address": "004308e0",
       "lines": [
         {
@@ -1716,8 +1716,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetClassDescriptionTooltip",
-        "MAINMENU_SetDruidDescription",
+        "SetClassDescriptionTooltip",
+        "SetDruidDescription",
         "D2CheckExpansionGame"
       ],
       "usedTypes": [
@@ -1732,7 +1732,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetNecromancerDescription",
+      "name": "SetNecromancerDescription",
       "address": "00430920",
       "lines": [
         {
@@ -1742,8 +1742,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetClassDescriptionTooltip",
-        "MAINMENU_SetNecromancerDescription"
+        "SetClassDescriptionTooltip",
+        "SetNecromancerDescription"
       ],
       "usedTypes": [
         "D2WinAnimImageNotifyStrc"
@@ -1757,7 +1757,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetBarbarianDescription",
+      "name": "SetBarbarianDescription",
       "address": "00430950",
       "lines": [
         {
@@ -1767,8 +1767,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetClassDescriptionTooltip",
-        "MAINMENU_SetBarbarianDescription"
+        "SetClassDescriptionTooltip",
+        "SetBarbarianDescription"
       ],
       "usedTypes": [
         "D2WinAnimImageNotifyStrc"
@@ -1782,7 +1782,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetPaladinDescription",
+      "name": "SetPaladinDescription",
       "address": "00430980",
       "lines": [
         {
@@ -1792,8 +1792,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetClassDescriptionTooltip",
-        "MAINMENU_SetPaladinDescription"
+        "SetClassDescriptionTooltip",
+        "SetPaladinDescription"
       ],
       "usedTypes": [
         "D2WinAnimImageNotifyStrc"
@@ -1807,7 +1807,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_SetExitAppModeResult",
+      "name": "SetExitAppModeResult",
       "address": "004309b0",
       "lines": [
         {
@@ -1817,12 +1817,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "LAUNCHER_SetExitAppModeResult"
+        "SetExitAppModeResult"
       ],
       "dh": "72665d7f"
     },
     {
-      "name": "MAINMENU_AddRealmToList",
+      "name": "AddRealmToList",
       "address": "004309c0",
       "lines": [
         {
@@ -1832,7 +1832,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_AddRealmToList",
+        "AddRealmToList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1850,7 +1850,7 @@
       ]
     },
     {
-      "name": "MAINMENU_FreeRealmList",
+      "name": "FreeRealmList",
       "address": "00430a20",
       "lines": [
         {
@@ -1860,7 +1860,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_FreeRealmList",
+        "FreeRealmList",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
@@ -1873,7 +1873,7 @@
       "dh": "1846b06c"
     },
     {
-      "name": "MAINMENU_CompareRealmNames",
+      "name": "CompareRealmNames",
       "address": "00430b00",
       "lines": [
         {
@@ -1883,7 +1883,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_CompareRealmNames"
+        "CompareRealmNames"
       ],
       "usedTypes": [
         "uint8_t"
@@ -1901,7 +1901,7 @@
       ]
     },
     {
-      "name": "MAINMENU_GetRealmCount",
+      "name": "GetRealmCount",
       "address": "00430b40",
       "lines": [
         {
@@ -1911,12 +1911,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_GetRealmCount"
+        "GetRealmCount"
       ],
       "dh": "d01ec45a"
     },
     {
-      "name": "MAINMENU_GetRealmName",
+      "name": "GetRealmName",
       "address": "00430b50",
       "lines": [
         {
@@ -1926,7 +1926,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_GetRealmName",
+        "GetRealmName",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1943,7 +1943,7 @@
       ]
     },
     {
-      "name": "MAINMENU_GetRealmDescription",
+      "name": "GetRealmDescription",
       "address": "00430b80",
       "lines": [
         {
@@ -1953,7 +1953,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_GetRealmDescription",
+        "GetRealmDescription",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -1967,7 +1967,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ReturnTrue",
+      "name": "MenuFrameCallback",
       "address": "00430bb0",
       "lines": [
         {
@@ -1977,7 +1977,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ReturnTrue"
+        "MenuFrameCallback"
       ],
       "dh": "107e278a",
       "paramStorage": [
@@ -1988,7 +1988,7 @@
       ]
     },
     {
-      "name": "SAVEFILE_FindAllSaveFiles",
+      "name": "SaveFileFindAllSaveFiles",
       "address": "00430bc0",
       "lines": [
         {
@@ -1998,7 +1998,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "SAVEFILE_FindAllSaveFiles",
+        "SaveFileFindAllSaveFiles",
         "GetAndCreateSavePath",
         "sprintf"
       ],
@@ -2008,7 +2008,7 @@
       "dh": "612d61a9"
     },
     {
-      "name": "MAINMENU_OnPressGotoCharacterSelect",
+      "name": "OnPressGotoCharacterSelect",
       "address": "00430c30",
       "lines": [
         {
@@ -2018,10 +2018,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressGotoCharacterSelect",
+        "OnPressGotoCharacterSelect",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2046,8 +2046,8 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "Test",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx"
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2061,7 +2061,7 @@
       ]
     },
     {
-      "name": "MAINMENU_AppendCreditsEnd",
+      "name": "AppendCreditsEnd",
       "address": "00430c80",
       "lines": [
         {
@@ -2071,14 +2071,14 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_AppendCreditsEnd",
+        "AppendCreditsEnd",
         "SetTextFromAnsiSimple",
         "GetScrollPosition"
       ],
       "dh": "e4726b4b"
     },
     {
-      "name": "MAINMENU_LoadCreditsFile",
+      "name": "LoadCreditsFile",
       "address": "00430cd0",
       "lines": [
         {
@@ -2088,7 +2088,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_LoadCreditsFile",
+        "LoadCreditsFile",
         "TablesGetLangAbbreviation",
         "D2CheckExpansionGame",
         "SStrPrintf",
@@ -2099,7 +2099,7 @@
         "ErrorManagerFReadFile",
         "ErrorManagerFCloseFile",
         "memcpy",
-        "CRYPTO_ByteSwap16Array",
+        "CryptoByteSwap16Array",
         "win2Unicode",
         "FreeClientMemory",
         "GetInstructionPointer",
@@ -2121,7 +2121,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SyncCreditsColumns",
+      "name": "SyncCreditsColumns",
       "address": "00430ef0",
       "lines": [
         {
@@ -2131,14 +2131,14 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SyncCreditsColumns",
+        "SyncCreditsColumns",
         "GetScrollPosition",
         "SetTextFromAnsiSimple"
       ],
       "dh": "79cd36ff"
     },
     {
-      "name": "Unreferenced_00431020",
+      "name": "ClearCreditsPairText",
       "address": "00431020",
       "lines": [
         {
@@ -2148,13 +2148,13 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_00431020",
+        "ClearCreditsPairText",
         "SetTextFromAnsiSimple"
       ],
       "dh": "233e16b5"
     },
     {
-      "name": "Unreferenced_00431040",
+      "name": "ClearCreditsLineText",
       "address": "00431040",
       "lines": [
         {
@@ -2164,13 +2164,13 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_00431040",
+        "ClearCreditsLineText",
         "SetTextFromAnsiSimple"
       ],
       "dh": "d0c51312"
     },
     {
-      "name": "MAINMENU_DisplayCredits",
+      "name": "DisplayCredits",
       "address": "00431050",
       "lines": [
         {
@@ -2180,20 +2180,20 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_DisplayCredits",
-        "MAINMENU_LoadCreditsFile",
+        "DisplayCredits",
+        "LoadCreditsFile",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetTextFromAnsiSimple",
-        "MAINMENU_AppendCreditsEnd",
+        "AppendCreditsEnd",
         "FreeClientMemory",
         "strcpy",
         "SetText",
         "strlen",
         "isalpha",
         "SetTextW",
-        "MAINMENU_SyncCreditsColumns"
+        "SyncCreditsColumns"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -2210,7 +2210,7 @@
       ]
     },
     {
-      "name": "MAINMENU_InitCreditsScreen",
+      "name": "InitCreditsScreen",
       "address": "004312c0",
       "lines": [
         {
@@ -2220,14 +2220,14 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_InitCreditsScreen",
-        "FORMS_DestroyLists",
-        "D2GFX_SetPaletteForDraw",
-        "FORMS_CreateAnyFormFromListExEx",
+        "InitCreditsScreen",
+        "FormsFreeLists",
+        "SetPaletteForDraw",
+        "FormsCreateAnyFormFromListExEx",
         "D2CheckExpansionGame",
         "DisableSpaceKey",
         "SetRepeating",
-        "MAINMENU_DisplayCredits",
+        "DisplayCredits",
         "ScrollToLine"
       ],
       "usedTypes": [
@@ -2263,7 +2263,7 @@
       ]
     },
     {
-      "name": "UIMENU_SelectCinematics",
+      "name": "UIMenuSelectCinematics",
       "address": "004313d0",
       "lines": [
         {
@@ -2273,11 +2273,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_SelectCinematics",
-        "FORMS_DestroyLists",
-        "FORMS_DestroyList",
-        "D2GFX_SetPaletteForDraw",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuSelectCinematics",
+        "FormsFreeLists",
+        "FormsFreeList",
+        "SetPaletteForDraw",
+        "FormsCreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetTextW",
         "SetControlVisible",
@@ -2298,7 +2298,7 @@
       ]
     },
     {
-      "name": "UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton",
+      "name": "UIMenuPleaseInsertExpansionCdWithNotWorkingCancelButton",
       "address": "00431570",
       "lines": [
         {
@@ -2308,9 +2308,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuPleaseInsertExpansionCdWithNotWorkingCancelButton",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
@@ -2333,7 +2333,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ShowCinematicsMenu",
+      "name": "ShowCinematicsMenu",
       "address": "00431600",
       "lines": [
         {
@@ -2343,21 +2343,21 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ShowCinematicsMenu",
+        "ShowCinematicsMenu",
         "FreeSoundBuffer",
         "SOUND_StopMusic",
         "SetGlobalVolume",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
         "SRegLoadString",
         "sprintf",
         "SRegSaveString",
         "sscanf",
         "D2CheckExpansionGame",
-        "FORMS_CreateAnyFormFromListExEx",
+        "FormsCreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetTextW",
         "SetControlVisible",
-        "UIMENU_SelectCinematics"
+        "UIMenuSelectCinematics"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -2394,7 +2394,7 @@
       "dh": "341d10c1"
     },
     {
-      "name": "UIMENU_PlayCutScene",
+      "name": "sUIMenuPlayCutScene",
       "address": "00431870",
       "lines": [
         {
@@ -2404,16 +2404,16 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_PlayCutScene",
-        "FORMS_DestroyLists",
-        "FORMS_DestroyList",
+        "sUIMenuPlayCutScene",
+        "FormsFreeLists",
+        "FormsFreeList",
         "GetAndDispatchAllPossible",
         "BeginCutSceneAtResolutionMode0",
         "GetLoggerStateStub",
-        "MAINMENU_GetLocalizedFilePath",
+        "sGetLocalizedFilePath",
         "PlayCutScene",
         "SetResolutionModeWithEndCutScene",
-        "MAINMENU_ShowCinematicsMenu"
+        "ShowCinematicsMenu"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -2432,7 +2432,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressSetInsertPlayCd",
+      "name": "OnPressSetInsertPlayCd",
       "address": "00431910",
       "lines": [
         {
@@ -2442,7 +2442,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressSetInsertPlayCd"
+        "OnPressSetInsertPlayCd"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2456,7 +2456,7 @@
       ]
     },
     {
-      "name": "MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc",
+      "name": "OnPressSetInsertPlayCdForCinematicDisc",
       "address": "00431920",
       "lines": [
         {
@@ -2466,7 +2466,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc"
+        "OnPressSetInsertPlayCdForCinematicDisc"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2480,7 +2480,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ShowCinematicsMenuAndSetFlag",
+      "name": "ShowCinematicsMenuAndSetFlag",
       "address": "00431930",
       "lines": [
         {
@@ -2490,8 +2490,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ShowCinematicsMenuAndSetFlag",
-        "MAINMENU_ShowCinematicsMenu"
+        "ShowCinematicsMenuAndSetFlag",
+        "ShowCinematicsMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2505,7 +2505,7 @@
       ]
     },
     {
-      "name": "MAINMENU_PollDisconnectFlagPump",
+      "name": "PollDisconnectFlagPump",
       "address": "00431950",
       "lines": [
         {
@@ -2515,7 +2515,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PollDisconnectFlagPump",
+        "PollDisconnectFlagPump",
         "ClearMessageLoopFlag"
       ],
       "dh": "23b49a28",
@@ -2527,7 +2527,7 @@
       ]
     },
     {
-      "name": "UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons",
+      "name": "UIMenuPleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons",
       "address": "00431970",
       "lines": [
         {
@@ -2537,9 +2537,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuPleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
@@ -2555,7 +2555,7 @@
       "dh": "0c24eece"
     },
     {
-      "name": "fpRequiredUserAction",
+      "name": "RequiredUserAction",
       "address": "00431a00",
       "lines": [
         {
@@ -2565,15 +2565,15 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "fpRequiredUserAction",
-        "UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons",
+        "RequiredUserAction",
+        "UIMenuPleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons",
         "MessagePump",
-        "FORMS_DestroyList"
+        "FormsFreeList"
       ],
       "dh": "66d0aa13"
     },
     {
-      "name": "MAINMENU_OnPressTcpIpOptions",
+      "name": "OnPressTcpIpOptions",
       "address": "00431a40",
       "lines": [
         {
@@ -2583,8 +2583,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressTcpIpOptions",
-        "UIMENU_TCPIPOptions"
+        "OnPressTcpIpOptions",
+        "UIMenuTCPIPOptions"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2598,7 +2598,7 @@
       ]
     },
     {
-      "name": "MAINMENU_DetectDoubleClick",
+      "name": "DetectDoubleClick",
       "address": "00431a60",
       "lines": [
         {
@@ -2608,7 +2608,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_DetectDoubleClick",
+        "DetectDoubleClick",
         "GetTickCount"
       ],
       "usedTypes": [
@@ -2625,7 +2625,7 @@
       ]
     },
     {
-      "name": "UIMENU_ShowRealmNameOnButton",
+      "name": "UIMenuShowRealmNameOnButton",
       "address": "00431af0",
       "lines": [
         {
@@ -2635,7 +2635,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_ShowRealmNameOnButton",
+        "UIMenuShowRealmNameOnButton",
         "Name",
         "SStrCopy",
         "toUnicode",
@@ -2654,7 +2654,7 @@
       "dh": "d99d6880"
     },
     {
-      "name": "MAINMENU_CleanupSoundAndClearMessageLoop",
+      "name": "FreeSoundAndClearMessageLoop",
       "address": "00431c30",
       "lines": [
         {
@@ -2664,7 +2664,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_CleanupSoundAndClearMessageLoop",
+        "FreeSoundAndClearMessageLoop",
         "FreeSoundBuffer",
         "ClearMessageLoopFlag"
       ],
@@ -2680,7 +2680,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00431c60",
+      "name": "ReceiveConnectionStatus",
       "address": "00431c60",
       "lines": [
         {
@@ -2690,7 +2690,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_00431c60"
+        "ReceiveConnectionStatus"
       ],
       "usedTypes": [
         "uint8_t"
@@ -2708,7 +2708,7 @@
       ]
     },
     {
-      "name": "MAINMENU_HandleNetworkPacket",
+      "name": "HandleNetworkPacket",
       "address": "00431c90",
       "lines": [
         {
@@ -2718,7 +2718,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_HandleNetworkPacket",
+        "HandleNetworkPacket",
         "ExtractPacketSizeFrom0xAE",
         "ClearMessageLoopFlag"
       ],
@@ -2731,7 +2731,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ClearLoopFlagPump",
+      "name": "ClearLoopFlagPump",
       "address": "00431d10",
       "lines": [
         {
@@ -2741,7 +2741,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ClearLoopFlagPump",
+        "ClearLoopFlagPump",
         "ClearMessageLoopFlag"
       ],
       "dh": "d2f37588",
@@ -2753,7 +2753,7 @@
       ]
     },
     {
-      "name": "UIMENU_TCPIPAddressInput",
+      "name": "UIMenuTCPIPAddressInput",
       "address": "00431d20",
       "lines": [
         {
@@ -2763,10 +2763,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_TCPIPAddressInput",
-        "D2GFX_SetPaletteForDraw",
+        "UIMenuTCPIPAddressInput",
+        "SetPaletteForDraw",
         "FormsFreeAnyForm",
-        "FORMS_CreateAnyFormFromList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "GetLocaleString",
         "SetTextW",
@@ -2788,7 +2788,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressStartTcpIpTimer",
+      "name": "OnPressStartTcpIpTimer",
       "address": "00431e00",
       "lines": [
         {
@@ -2798,9 +2798,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressStartTcpIpTimer",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromListExEx",
+        "OnPressStartTcpIpTimer",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromListExEx",
         "DisableSpaceKey",
         "SetRepeating"
       ],
@@ -2816,7 +2816,7 @@
       ]
     },
     {
-      "name": "MAINMENU_CreateGameServerThreadPump",
+      "name": "CreateGameServerThreadPump",
       "address": "00431e30",
       "lines": [
         {
@@ -2826,7 +2826,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_CreateGameServerThreadPump",
+        "CreateGameServerThreadPump",
         "CreateThreadClientSocketOrSingleplayer",
         "ClearMessageLoopFlag"
       ],
@@ -2839,7 +2839,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetSelectedClassInINI",
+      "name": "sSetSelectedClassInINI",
       "address": "00431e70",
       "lines": [
         {
@@ -2849,7 +2849,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetSelectedClassInINI"
+        "sSetSelectedClassInINI"
       ],
       "usedTypes": [
         "eD2PlayerClassID"
@@ -2863,7 +2863,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50",
+      "name": "OnPressGotoCharacterSelect2",
       "address": "00431f50",
       "lines": [
         {
@@ -2873,10 +2873,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressGotoCharacterSelect_Unref_00431f50",
+        "OnPressGotoCharacterSelect2",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2890,7 +2890,7 @@
       ]
     },
     {
-      "name": "MAINMENU_CheckCharacterSaveFileExists",
+      "name": "CheckCharacterSaveFileExists",
       "address": "00431f70",
       "lines": [
         {
@@ -2900,7 +2900,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_CheckCharacterSaveFileExists",
+        "CheckCharacterSaveFileExists",
         "GetAndCreateSavePath",
         "FormsTextInputGetValue",
         "WideCharToUTF8",
@@ -2914,7 +2914,7 @@
       "dh": "345de20b"
     },
     {
-      "name": "MAINMENU_OnPressGotoCharacterSelect_Unref_00432020",
+      "name": "OnPressGotoCharacterSelect3",
       "address": "00432020",
       "lines": [
         {
@@ -2924,10 +2924,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressGotoCharacterSelect_Unref_00432020",
+        "OnPressGotoCharacterSelect3",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2941,7 +2941,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressGotoCharacterSelect_Unref_00432040",
+      "name": "OnPressGotoCharacterSelect4",
       "address": "00432040",
       "lines": [
         {
@@ -2951,10 +2951,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressGotoCharacterSelect_Unref_00432040",
+        "OnPressGotoCharacterSelect4",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2968,7 +2968,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressInvokeCurrentMenuInstance",
+      "name": "OnPressInvokeCurrentMenuInstance",
       "address": "00432060",
       "lines": [
         {
@@ -2978,7 +2978,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressInvokeCurrentMenuInstance"
+        "OnPressInvokeCurrentMenuInstance"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -2992,7 +2992,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SaveAccountAndPasswordToINI",
+      "name": "sSaveAccountAndPasswordToINI",
       "address": "00432080",
       "lines": [
         {
@@ -3002,7 +3002,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SaveAccountAndPasswordToINI",
+        "sSaveAccountAndPasswordToINI",
         "FormsTextInputGetValue",
         "WideToMultiByte",
         "SStrHashHT",
@@ -3026,7 +3026,7 @@
       ]
     },
     {
-      "name": "UIMENU_ChangePassword",
+      "name": "UIMenuChangePassword",
       "address": "00432100",
       "lines": [
         {
@@ -3036,9 +3036,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_ChangePassword",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuChangePassword",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetTextW",
         "D2CheckExpansionGame",
@@ -3058,7 +3058,7 @@
       "dh": "54e2bb1b"
     },
     {
-      "name": "MAINMENU_OnPressChangePassword_Unref_00432300",
+      "name": "OnPressChangePassword",
       "address": "00432300",
       "lines": [
         {
@@ -3068,8 +3068,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressChangePassword_Unref_00432300",
-        "UIMENU_ChangePassword"
+        "OnPressChangePassword",
+        "UIMenuChangePassword"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -3083,7 +3083,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressSaveAccountNameAndShowDisconnected",
+      "name": "OnPressSaveAccountNameAndShowDisconnected",
       "address": "00432310",
       "lines": [
         {
@@ -3093,10 +3093,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressSaveAccountNameAndShowDisconnected",
+        "OnPressSaveAccountNameAndShowDisconnected",
         "FormsTextInputGetValue",
         "WideToMultiByte",
-        "UIMENU_YouWereDisconnectedFromBattleNet2"
+        "UIMenuYouWereDisconnectedFromBattleNet2"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -3110,7 +3110,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressShowDisconnectedFromBattleNet2",
+      "name": "OnPressShowDisconnectedFromBattleNet2",
       "address": "00432340",
       "lines": [
         {
@@ -3120,8 +3120,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressShowDisconnectedFromBattleNet2",
-        "UIMENU_YouWereDisconnectedFromBattleNet2"
+        "OnPressShowDisconnectedFromBattleNet2",
+        "UIMenuYouWereDisconnectedFromBattleNet2"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -3135,7 +3135,7 @@
       ]
     },
     {
-      "name": "MAINMENU_IsD2GSJoinErrorRecoverable",
+      "name": "sIsD2GSJoinErrorRecoverable",
       "address": "00432350",
       "lines": [
         {
@@ -3145,7 +3145,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_IsD2GSJoinErrorRecoverable"
+        "sIsD2GSJoinErrorRecoverable"
       ],
       "usedTypes": [
         "int32_t"
@@ -3159,7 +3159,7 @@
       ]
     },
     {
-      "name": "MAINMENU_PollMCPThreadStatus",
+      "name": "PollMCPThreadStatus",
       "address": "00432400",
       "lines": [
         {
@@ -3169,10 +3169,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PollMCPThreadStatus",
+        "PollMCPThreadStatus",
         "GetMCPThread",
         "GetD2GSJoinResult",
-        "MAINMENU_IsD2GSJoinErrorRecoverable"
+        "sIsD2GSJoinErrorRecoverable"
       ],
       "usedTypes": [
         "int32_t",
@@ -3181,7 +3181,7 @@
       "dh": "917915f8"
     },
     {
-      "name": "MAINMENU_PollMCPThreadStatusPump",
+      "name": "PollMCPThreadStatusPump",
       "address": "00432450",
       "lines": [
         {
@@ -3191,8 +3191,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PollMCPThreadStatusPump",
-        "MAINMENU_PollMCPThreadStatus",
+        "PollMCPThreadStatusPump",
+        "PollMCPThreadStatus",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -3207,7 +3207,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ConnectToRealm",
+      "name": "ConnectToRealm",
       "address": "00432480",
       "lines": [
         {
@@ -3217,15 +3217,15 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ConnectToRealm",
+        "ConnectToRealm",
         "HasPeerName",
-        "UIMENU_PleaseWaitWithCancelButton",
+        "UIMenuPleaseWaitWithCancelButton",
         "FreeMCP",
-        "FORMS_DestroyList",
+        "FormsFreeList",
         "SStrCopy",
         "MCPConnectCreateThread",
         "MessagePump",
-        "MAINMENU_PollMCPThreadStatus"
+        "PollMCPThreadStatus"
       ],
       "usedTypes": [
         "int32_t",
@@ -3245,7 +3245,7 @@
       ]
     },
     {
-      "name": "UIMENU_PleaseReadAfterCreatingAccount",
+      "name": "UIMenuPleaseReadAfterCreatingAccount",
       "address": "004325b0",
       "lines": [
         {
@@ -3255,12 +3255,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_PleaseReadAfterCreatingAccount",
-        "FORMS_DestroyLists",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuPleaseReadAfterCreatingAccount",
+        "FormsFreeLists",
+        "FormsCreateAnyFormFromListExEx",
         "SetAnimate",
-        "D2GFX_SetPaletteForDraw",
-        "FORMS_CreateAnyFormFromList",
+        "SetPaletteForDraw",
+        "FormsCreateAnyFormFromList",
         "GetLocaleString",
         "SetText",
         "SetAndReturnLastFont",
@@ -3277,7 +3277,7 @@
       "dh": "d0385ccc"
     },
     {
-      "name": "IMAGE_LoadPredefinedImagesEx",
+      "name": "ImageLoadPredefinedImagesEx",
       "address": "004326f0",
       "lines": [
         {
@@ -3287,14 +3287,14 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "IMAGE_LoadPredefinedImagesEx",
+        "ImageLoadPredefinedImagesEx",
         "ImageLoadDC6",
         "D2CheckExpansionGame"
       ],
       "dh": "d4b0a89c"
     },
     {
-      "name": "MAINMENU_OnPressDestroyFormList",
+      "name": "OnPressDestroyFormList",
       "address": "00432ee0",
       "lines": [
         {
@@ -3304,8 +3304,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressDestroyFormList",
-        "FORMS_DestroyList"
+        "OnPressDestroyFormList",
+        "FormsFreeList"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -3319,7 +3319,7 @@
       ]
     },
     {
-      "name": "MAINMENU_AdjustFormsForKorean",
+      "name": "AdjustFormsForKorean",
       "address": "00432ef0",
       "lines": [
         {
@@ -3329,7 +3329,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_AdjustFormsForKorean",
+        "AdjustFormsForKorean",
         "GetLanguageCode"
       ],
       "usedTypes": [
@@ -3338,7 +3338,7 @@
       "dh": "02237f81"
     },
     {
-      "name": "MAINMENU_PollMCPConnectionPump",
+      "name": "PollMCPConnectionPump",
       "address": "00432fa0",
       "lines": [
         {
@@ -3348,7 +3348,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PollMCPConnectionPump",
+        "PollMCPConnectionPump",
         "ReadAndParsePacket",
         "MCPStateGetConnectionEstablished",
         "HasPeerName",
@@ -3367,7 +3367,7 @@
       ]
     },
     {
-      "name": "MAINMENU_PollMCPCharLogonPump",
+      "name": "PollMCPCharLogonPump",
       "address": "00432fe0",
       "lines": [
         {
@@ -3377,7 +3377,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PollMCPCharLogonPump",
+        "PollMCPCharLogonPump",
         "ReadAndParsePacket",
         "MCPStateGetCharLogonSuccess",
         "HasPeerName",
@@ -3396,7 +3396,7 @@
       ]
     },
     {
-      "name": "MAINMENU_PollMCPJoinGamePump",
+      "name": "PollMCPJoinGamePump",
       "address": "00433020",
       "lines": [
         {
@@ -3406,7 +3406,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PollMCPJoinGamePump",
+        "PollMCPJoinGamePump",
         "ReadAndParsePacket",
         "MCPStateGetJoinGameSuccess",
         "HasPeerName",
@@ -3425,7 +3425,7 @@
       ]
     },
     {
-      "name": "MAINMENU_PollMCPCreateGamePump",
+      "name": "PollMCPCreateGamePump",
       "address": "00433060",
       "lines": [
         {
@@ -3435,7 +3435,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PollMCPCreateGamePump",
+        "PollMCPCreateGamePump",
         "ReadAndParsePacket",
         "MCPStateGetCreateGameSuccess",
         "HasPeerName",
@@ -3454,7 +3454,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetMultilineText",
+      "name": "sSetMultilineText",
       "address": "004330a0",
       "lines": [
         {
@@ -3464,7 +3464,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetMultilineText",
+        "sSetMultilineText",
         "strncpy",
         "SetText"
       ],
@@ -3495,7 +3495,7 @@
       ]
     },
     {
-      "name": "UIMENU_CreatePopupWithContent",
+      "name": "UIMenuCreatePopupWithContent",
       "address": "00433130",
       "lines": [
         {
@@ -3505,12 +3505,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_CreatePopupWithContent",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuCreatePopupWithContent",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "MAINMENU_SetMultilineText"
+        "sSetMultilineText"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -3535,7 +3535,7 @@
       ]
     },
     {
-      "name": "UIMENU_CreatePopupWithContentAndFooter",
+      "name": "UIMenuCreatePopupWithContentAndFooter",
       "address": "004331c0",
       "lines": [
         {
@@ -3545,12 +3545,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_CreatePopupWithContentAndFooter",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuCreatePopupWithContentAndFooter",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "MAINMENU_SetMultilineText"
+        "sSetMultilineText"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -3579,7 +3579,7 @@
       ]
     },
     {
-      "name": "UIMENU_CrashingCantTestIt",
+      "name": "UIMenuCrashingCantTestIt",
       "address": "004332b0",
       "lines": [
         {
@@ -3589,12 +3589,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_CrashingCantTestIt",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuCrashingCantTestIt",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "MAINMENU_SetMultilineText"
+        "sSetMultilineText"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -3627,7 +3627,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ShowPopupDialog",
+      "name": "ShowPopupDialog",
       "address": "00433380",
       "lines": [
         {
@@ -3637,12 +3637,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ShowPopupDialog",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "ShowPopupDialog",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "MAINMENU_SetMultilineText"
+        "sSetMultilineText"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -3668,7 +3668,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00433440",
+      "name": "ShowPopupNoCancel",
       "address": "00433440",
       "lines": [
         {
@@ -3678,8 +3678,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_00433440",
-        "MAINMENU_ShowPopupDialog"
+        "ShowPopupNoCancel",
+        "ShowPopupDialog"
       ],
       "usedTypes": [
         "WCHAR",
@@ -3698,7 +3698,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ShowPopupWithCancel",
+      "name": "ShowPopupWithCancel",
       "address": "00433450",
       "lines": [
         {
@@ -3708,8 +3708,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ShowPopupWithCancel",
-        "MAINMENU_ShowPopupDialog"
+        "ShowPopupWithCancel",
+        "ShowPopupDialog"
       ],
       "usedTypes": [
         "WCHAR",
@@ -3728,7 +3728,7 @@
       ]
     },
     {
-      "name": "UIMENU_CreateSmallPopup",
+      "name": "UIMenuCreateSmallPopup",
       "address": "00433460",
       "lines": [
         {
@@ -3738,12 +3738,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_CreateSmallPopup",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuCreateSmallPopup",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "MAINMENU_SetMultilineText"
+        "sSetMultilineText"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -3764,7 +3764,7 @@
       ]
     },
     {
-      "name": "MAINMENU_DismissPopup",
+      "name": "DismissPopup",
       "address": "004334d0",
       "lines": [
         {
@@ -3774,8 +3774,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_DismissPopup",
-        "FORMS_DestroyList"
+        "DismissPopup",
+        "FormsFreeList"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -3789,7 +3789,7 @@
       ]
     },
     {
-      "name": "MAINMENU_PlayExpansionIntro",
+      "name": "PlayExpansionIntro",
       "address": "004334e0",
       "lines": [
         {
@@ -3799,7 +3799,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PlayExpansionIntro",
+        "PlayExpansionIntro",
         "GetAndDispatchAllPossible",
         "GetLoggerStateStub",
         "TablesGetLangAbbreviation",
@@ -3819,7 +3819,7 @@
       "dh": "1ce5899f"
     },
     {
-      "name": "MAINMENU_PlayD2Intro",
+      "name": "PlayD2Intro",
       "address": "00433640",
       "lines": [
         {
@@ -3829,12 +3829,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_PlayD2Intro",
+        "PlayD2Intro",
         "GetAndDispatchAllPossible",
         "GetLoggerStateStub",
-        "MAINMENU_GetLocalizedFilePath",
+        "sGetLocalizedFilePath",
         "PlayCutScene",
-        "UIMENU_MainScreenBeforeMenu"
+        "UIMenuMainScreenBeforeMenu"
       ],
       "usedTypes": [
         "int32_t"
@@ -3842,7 +3842,7 @@
       "dh": "185d25ea"
     },
     {
-      "name": "UIMENU_MainMenu",
+      "name": "UIMenuMainMenu",
       "address": "004336c0",
       "lines": [
         {
@@ -3852,12 +3852,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_MainMenu",
-        "LAUNCHER_DisconnectFromBnet",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
+        "UIMenuMainMenu",
+        "DisconnectFromBnet",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
         "D2CheckExpansionGame",
-        "FORMS_CreateAnyFormFromListExEx",
-        "UIMENU_ShowRealmNameOnButton",
+        "FormsCreateAnyFormFromListExEx",
+        "UIMenuShowRealmNameOnButton",
         "GetArchiveHandle",
         "SetControlVisible",
         "SStrPrintf",
@@ -3873,7 +3873,7 @@
       "dh": "786fb2b5"
     },
     {
-      "name": "UIMENU_ShowTermsOfService",
+      "name": "UIMenuShowTermsOfService",
       "address": "00433810",
       "lines": [
         {
@@ -3883,23 +3883,23 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_ShowTermsOfService",
-        "UIMENU_PleaseWaitWithWorkingCancelButton",
+        "UIMenuShowTermsOfService",
+        "UIMenuPleaseWaitWithWorkingCancelButton",
         "TablesGetLangAbbreviation",
         "SStrCopy",
         "SStrPack",
         "MessagePump",
-        "FORMS_DestroyList",
+        "FormsFreeList",
         "GetLocaleString",
-        "MAINMENU_ShowPopupDialog",
-        "UIMENU_BackgroundAndExpansionText",
-        "FORMS_CreateAnyFormFromListExEx",
+        "ShowPopupDialog",
+        "UIMenuBackgroundAndExpansionText",
+        "FormsCreateAnyFormFromListExEx",
         "CreateFileAThunk",
         "AllocClientMemory",
         "ReadFileThunk",
         "Win32CloseHandle",
         "DeleteFileAThunk",
-        "CRYPTO_ByteSwap16Array",
+        "CryptoByteSwap16Array",
         "win2Unicode",
         "FreeClientMemory",
         "ScrollToLine",
@@ -3917,7 +3917,7 @@
       "dh": "e89ed135"
     },
     {
-      "name": "EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback",
+      "name": "EditboxCallbackMainMenuCheckCharacterNameCallback",
       "address": "00433bd0",
       "lines": [
         {
@@ -3927,8 +3927,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback",
-        "MAINMENU_ValidateCharacterNameCallback"
+        "EditboxCallbackMainMenuCheckCharacterNameCallback",
+        "CheckCharacterNameCallback"
       ],
       "dh": "ab89c79f",
       "paramStorage": [
@@ -3939,7 +3939,7 @@
       ]
     },
     {
-      "name": "EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm",
+      "name": "EditboxCallbackMainMenuValidatePasswordChangeForm",
       "address": "00433be0",
       "lines": [
         {
@@ -3949,8 +3949,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm",
-        "MAINMENU_ValidatePasswordChangeForm"
+        "EditboxCallbackMainMenuValidatePasswordChangeForm",
+        "ValidatePasswordChangeForm"
       ],
       "dh": "e89505d2",
       "paramStorage": [
@@ -3977,10 +3977,10 @@
         "TryAdvanceToPlaying",
         "FadeOutAllSoundEffects",
         "PlaySoundEffect",
-        "MAINMENU_SetClassDescriptionTooltip",
-        "MAINMENU_SetDruidDescription",
-        "MAINMENU_SetAssassinDescription",
-        "MAINMENU_SetSelectedClassInINI",
+        "SetClassDescriptionTooltip",
+        "SetDruidDescription",
+        "SetAssassinDescription",
+        "sSetSelectedClassInINI",
         "SetControlActive",
         "SetFocusedControl",
         "SetPressed"
@@ -4001,7 +4001,7 @@
       ]
     },
     {
-      "name": "MAINMENU_QueryAndBuildRealmList",
+      "name": "QueryAndBuildRealmList",
       "address": "00434060",
       "lines": [
         {
@@ -4011,15 +4011,15 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_QueryAndBuildRealmList",
-        "UIMENU_PleaseWaitWithCancelButton",
+        "QueryAndBuildRealmList",
+        "UIMenuPleaseWaitWithCancelButton",
         "MessagePump",
-        "FORMS_DestroyList",
-        "MAINMENU_FreeRealmList",
+        "FormsFreeList",
+        "FreeRealmList",
         "AllocClientMemory",
         "memset",
         "SStrCopy",
-        "MAINMENU_AddRealmToList",
+        "AddRealmToList",
         "qsort",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
@@ -4034,7 +4034,7 @@
       "dh": "560f413b"
     },
     {
-      "name": "MAINMENU_OnPressCreditsEndCheck",
+      "name": "OnPressCreditsEndCheck",
       "address": "004341f0",
       "lines": [
         {
@@ -4044,9 +4044,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressCreditsEndCheck",
+        "OnPressCreditsEndCheck",
         "GetScrollPosition",
-        "UIMENU_MainMenu"
+        "UIMenuMainMenu"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -4061,7 +4061,7 @@
       ]
     },
     {
-      "name": "fpInsertPlayCd",
+      "name": "InsertPlayCd",
       "address": "00434220",
       "lines": [
         {
@@ -4071,9 +4071,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "fpInsertPlayCd",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "InsertPlayCd",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
@@ -4090,7 +4090,7 @@
       "dh": "32341162"
     },
     {
-      "name": "fpInsertExpansionCd",
+      "name": "InsertExpansionCd",
       "address": "004342e0",
       "lines": [
         {
@@ -4100,15 +4100,15 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "fpInsertExpansionCd",
-        "UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton",
+        "InsertExpansionCd",
+        "UIMenuPleaseInsertExpansionCdWithNotWorkingCancelButton",
         "MessagePump",
-        "FORMS_DestroyList"
+        "FormsFreeList"
       ],
       "dh": "d343c4d9"
     },
     {
-      "name": "MAINMENU_OnPressPlayIntroCinematic",
+      "name": "OnPressPlayIntroCinematic",
       "address": "00434320",
       "lines": [
         {
@@ -4118,11 +4118,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressPlayIntroCinematic",
+        "OnPressPlayIntroCinematic",
         "MPQUnloadAllMediaMpqFiles",
         "MPQLoadVideoMpqFiles",
         "MPQLoadAllMediaMpqFiles",
-        "UIMENU_PlayCutScene"
+        "sUIMenuPlayCutScene"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4136,7 +4136,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressPlayAct2StartCinematic",
+      "name": "OnPressPlayAct2StartCinematic",
       "address": "00434380",
       "lines": [
         {
@@ -4146,11 +4146,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressPlayAct2StartCinematic",
+        "OnPressPlayAct2StartCinematic",
         "MPQUnloadAllMediaMpqFiles",
         "MPQLoadVideoMpqFiles",
         "MPQLoadAllMediaMpqFiles",
-        "UIMENU_PlayCutScene"
+        "sUIMenuPlayCutScene"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4164,7 +4164,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressPlayAct3StartCinematic",
+      "name": "OnPressPlayAct3StartCinematic",
       "address": "004343e0",
       "lines": [
         {
@@ -4174,11 +4174,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressPlayAct3StartCinematic",
+        "OnPressPlayAct3StartCinematic",
         "MPQUnloadAllMediaMpqFiles",
         "MPQLoadVideoMpqFiles",
         "MPQLoadAllMediaMpqFiles",
-        "UIMENU_PlayCutScene"
+        "sUIMenuPlayCutScene"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4192,7 +4192,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressPlayAct4StartCinematic",
+      "name": "OnPressPlayAct4StartCinematic",
       "address": "00434440",
       "lines": [
         {
@@ -4202,11 +4202,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressPlayAct4StartCinematic",
+        "OnPressPlayAct4StartCinematic",
         "MPQUnloadAllMediaMpqFiles",
         "MPQLoadVideoMpqFiles",
         "MPQLoadAllMediaMpqFiles",
-        "UIMENU_PlayCutScene"
+        "sUIMenuPlayCutScene"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4220,7 +4220,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressPlayAct4EndCinematic",
+      "name": "OnPressPlayAct4EndCinematic",
       "address": "004344a0",
       "lines": [
         {
@@ -4230,11 +4230,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressPlayAct4EndCinematic",
+        "OnPressPlayAct4EndCinematic",
         "MPQUnloadAllMediaMpqFiles",
         "MPQLoadVideoMpqFiles",
         "MPQLoadAllMediaMpqFiles",
-        "UIMENU_PlayCutScene"
+        "sUIMenuPlayCutScene"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4248,7 +4248,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressPlayExpansionIntroCinematic",
+      "name": "OnPressPlayExpansionIntroCinematic",
       "address": "00434500",
       "lines": [
         {
@@ -4258,10 +4258,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressPlayExpansionIntroCinematic",
+        "OnPressPlayExpansionIntroCinematic",
         "MPQUnloadAllMediaMpqFiles",
         "MPQLoadAllMediaMpqFiles",
-        "UIMENU_PlayCutScene"
+        "sUIMenuPlayCutScene"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4275,7 +4275,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressPlayExpansionOutroCinematic",
+      "name": "OnPressPlayExpansionOutroCinematic",
       "address": "00434560",
       "lines": [
         {
@@ -4285,10 +4285,10 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressPlayExpansionOutroCinematic",
+        "OnPressPlayExpansionOutroCinematic",
         "MPQUnloadAllMediaMpqFiles",
         "MPQLoadAllMediaMpqFiles",
-        "UIMENU_PlayCutScene"
+        "sUIMenuPlayCutScene"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4302,7 +4302,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu",
+      "name": "OnPressReloadMediaMpqAndReturnToMainMenu",
       "address": "004345c0",
       "lines": [
         {
@@ -4312,12 +4312,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu",
+        "OnPressReloadMediaMpqAndReturnToMainMenu",
         "MPQUnloadAllMediaMpqFiles",
         "MPQLoadAllMediaMpqFiles",
         "GetOptionsMusic",
         "SetMusicEnabled",
-        "UIMENU_MainMenu"
+        "UIMenuMainMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4331,7 +4331,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressShowGatewaySelect",
+      "name": "OnPressShowGatewaySelect",
       "address": "00434600",
       "lines": [
         {
@@ -4341,9 +4341,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressShowGatewaySelect",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx",
+        "OnPressShowGatewaySelect",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetTextW",
         "Name",
@@ -4352,7 +4352,7 @@
         "GetVisibleLineCount",
         "ScrollToLine",
         "SetSelectedLine",
-        "UIMENU_ShowRealmNameOnButton"
+        "UIMenuShowRealmNameOnButton"
       ],
       "usedTypes": [
         "D2BNetGatewayAccessStr",
@@ -4385,8 +4385,8 @@
         "SetCurGateway",
         "Realm",
         "SRegSaveString",
-        "FORMS_DestroyLists",
-        "UIMENU_MainMenu"
+        "FormsFreeLists",
+        "UIMenuMainMenu"
       ],
       "usedTypes": [
         "D2BNetGatewayAccessStr",
@@ -4402,7 +4402,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressDestroyListsAndReturnToMainMenu",
+      "name": "OnPressDestroyListsAndReturnToMainMenu",
       "address": "00434760",
       "lines": [
         {
@@ -4412,11 +4412,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressDestroyListsAndReturnToMainMenu",
-        "FORMS_DestroyLists",
+        "OnPressDestroyListsAndReturnToMainMenu",
+        "FormsFreeLists",
         "GetOptionsMusic",
         "SetMusicEnabled",
-        "UIMENU_MainMenu"
+        "UIMenuMainMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4430,7 +4430,7 @@
       ]
     },
     {
-      "name": "UIMENU_ConnectToServerCallback",
+      "name": "UIMenuConnectToServerCallback",
       "address": "00434790",
       "lines": [
         {
@@ -4440,7 +4440,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_ConnectToServerCallback",
+        "UIMenuConnectToServerCallback",
         "FormsTextInputGetValue",
         "WideCharToUTF8",
         "strncpy",
@@ -4448,16 +4448,16 @@
         "sscanf",
         "InetNameToIp",
         "SetTextFromAnsi",
-        "UIMENU_PleaseWaitWithCancelButton",
+        "UIMenuPleaseWaitWithCancelButton",
         "MessagePump",
         "ConnectToServer",
         "ShutdownConnection",
-        "FORMS_DestroyList",
+        "FormsFreeList",
         "GetLocaleString",
-        "MAINMENU_ShowPopupDialog",
+        "ShowPopupDialog",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -4472,7 +4472,7 @@
       ]
     },
     {
-      "name": "MAINMENU_DeleteCharacterOnRealm",
+      "name": "DeleteCharacterOnRealm",
       "address": "00434960",
       "lines": [
         {
@@ -4482,11 +4482,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_DeleteCharacterOnRealm",
+        "DeleteCharacterOnRealm",
         "HasPeerName",
-        "MAINMENU_ConnectToRealm",
+        "ConnectToRealm",
         "FreeMCP",
-        "UIMENU_PleaseWaitWithCancelButton",
+        "UIMenuPleaseWaitWithCancelButton",
         "SendCharDelete",
         "MessagePump"
       ],
@@ -4509,7 +4509,7 @@
       ]
     },
     {
-      "name": "MAINMENU_UpgradeCharacterToExpansion",
+      "name": "UpgradeCharacterToExpansion",
       "address": "004349b0",
       "lines": [
         {
@@ -4519,11 +4519,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_UpgradeCharacterToExpansion",
+        "UpgradeCharacterToExpansion",
         "HasPeerName",
-        "MAINMENU_ConnectToRealm",
+        "ConnectToRealm",
         "FreeMCP",
-        "UIMENU_PleaseWaitWithCancelButton",
+        "UIMenuPleaseWaitWithCancelButton",
         "SendCharUpgrade",
         "MessagePump",
         "GetD2GSJoinResult"
@@ -4558,19 +4558,19 @@
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
         "SelectedCharBnetSingleTcpIp",
-        "MAINMENU_SetSelectedClassInINI",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "CLIENT_ConnectToBattleNet",
+        "sSetSelectedClassInINI",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "ConnectToBattleNet",
         "EnterEmailMessagePumper",
-        "MAINMENU_ConnectToRealm",
+        "ConnectToRealm",
         "GetD2GSJoinResult",
         "SendCharLogonThunk",
-        "UIMENU_PleaseWaitWithCancelButton",
+        "UIMenuPleaseWaitWithCancelButton",
         "MessagePump",
         "HasPeerName",
-        "FORMS_DestroyList",
+        "FormsFreeList",
         "GetLocaleString",
-        "MAINMENU_ShowPopupDialog",
+        "ShowPopupDialog",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
         "FreeMCP",
@@ -4607,7 +4607,7 @@
       ]
     },
     {
-      "name": "UIMENU_PlayIntroAndReturnToMainScreen",
+      "name": "UIMenuPlayIntroAndReturnToMainScreen",
       "address": "00434d90",
       "lines": [
         {
@@ -4617,11 +4617,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_PlayIntroAndReturnToMainScreen",
+        "UIMenuPlayIntroAndReturnToMainScreen",
         "BeginCutSceneAtResolutionMode0",
-        "MAINMENU_PlayD2Intro",
+        "PlayD2Intro",
         "SetResolutionModeWithEndCutScene",
-        "UIMENU_MainScreenBeforeMenu"
+        "UIMenuMainScreenBeforeMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4635,7 +4635,7 @@
       ]
     },
     {
-      "name": "thunk_UIMENU_MainMenu",
+      "name": "UIMenuMainMenuThunk",
       "address": "00434dc0",
       "lines": [
         {
@@ -4645,8 +4645,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "thunk_UIMENU_MainMenu",
-        "UIMENU_MainMenu"
+        "UIMenuMainMenuThunk",
+        "UIMenuMainMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4660,7 +4660,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressReturnToMainMenu",
+      "name": "OnPressReturnToMainMenu",
       "address": "00434df0",
       "lines": [
         {
@@ -4670,8 +4670,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressReturnToMainMenu",
-        "UIMENU_MainMenu"
+        "OnPressReturnToMainMenu",
+        "UIMenuMainMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4685,7 +4685,7 @@
       ]
     },
     {
-      "name": "UIMENU_AndOneMorePleaseWait",
+      "name": "UIMenuAndOneMorePleaseWait",
       "address": "00434e00",
       "lines": [
         {
@@ -4695,16 +4695,16 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_AndOneMorePleaseWait",
-        "MAINMENU_SaveAccountAndPasswordToINI",
+        "UIMenuAndOneMorePleaseWait",
+        "sSaveAccountAndPasswordToINI",
         "GetAndCreateSavePath",
-        "UIMENU_ShowTermsOfService",
+        "UIMenuShowTermsOfService",
         "GetLocaleString",
         "FormsFreeAnyForm",
         "FormsCreateAnyForm",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "MAINMENU_SetMultilineText",
+        "sSetMultilineText",
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit"
@@ -4728,7 +4728,7 @@
       ]
     },
     {
-      "name": "MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain",
+      "name": "OnPressReturnToMainMenuForCreditsAndMainMenuAgain",
       "address": "00435020",
       "lines": [
         {
@@ -4738,8 +4738,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain",
-        "UIMENU_MainMenu"
+        "OnPressReturnToMainMenuForCreditsAndMainMenuAgain",
+        "UIMenuMainMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4753,7 +4753,7 @@
       ]
     },
     {
-      "name": "MAINMENU_HandlePasswordChange",
+      "name": "HandlePasswordChange",
       "address": "00435030",
       "lines": [
         {
@@ -4763,20 +4763,20 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_HandlePasswordChange",
-        "UIMENU_YouWereDisconnectedFromBattleNet2",
-        "MAINMENU_SaveAccountAndPasswordToINI",
+        "HandlePasswordChange",
+        "UIMenuYouWereDisconnectedFromBattleNet2",
+        "sSaveAccountAndPasswordToINI",
         "FormsTextInputGetValue",
         "WideToMultiByte",
         "strlen",
         "CompareWideStringsNoCase",
         "EnterEmailMessagePumper",
-        "UIMENU_ChangePassword",
+        "UIMenuChangePassword",
         "SRegSaveString",
-        "FORMS_DestroyList",
-        "MAINMENU_CloseAndLaunchCharSelect",
+        "FormsFreeList",
+        "CloseAndLaunchCharSelect",
         "GetLocaleString",
-        "MAINMENU_ShowPopupDialog"
+        "ShowPopupDialog"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -4793,7 +4793,7 @@
       ]
     },
     {
-      "name": "UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection",
+      "name": "UIMenuAnotherSmallPopupWithContentAndSomeKindofTypeSelection",
       "address": "00435180",
       "lines": [
         {
@@ -4803,12 +4803,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection",
-        "FORMS_DestroyList",
-        "FORMS_CreateAnyFormFromList",
+        "UIMenuAnotherSmallPopupWithContentAndSomeKindofTypeSelection",
+        "FormsFreeList",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
-        "MAINMENU_SetMultilineText"
+        "sSetMultilineText"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -4834,7 +4834,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressCancelTermsOfServiceDownload",
+      "name": "OnPressCancelTermsOfServiceDownload",
       "address": "00435200",
       "lines": [
         {
@@ -4844,8 +4844,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressCancelTermsOfServiceDownload",
-        "UIMENU_MainMenu"
+        "OnPressCancelTermsOfServiceDownload",
+        "UIMenuMainMenu"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -4874,20 +4874,20 @@
         "UnrecoverableInternalErrorHalt",
         "exit",
         "SetCursorVisible",
-        "FORMS_DestroyLists",
+        "FormsFreeLists",
         "GetAndDispatchAllPossible",
         "BeginCutSceneAtResolutionMode0",
         "GetLoggerStateStub",
         "PlayCutScene",
-        "MAINMENU_ReadBattleNetRegistry",
+        "ReadBattleNetRegistry",
         "SFileOpenArchive",
-        "MAINMENU_PlayD2Intro",
+        "PlayD2Intro",
         "SFileCloseArchive",
         "SetResolutionModeWithEndCutScene",
-        "UIMENU_MainScreenBeforeMenu",
+        "UIMenuMainScreenBeforeMenu",
         "D2CheckExpansionGame",
-        "MAINMENU_CheckBattleNetIPFlag",
-        "MAINMENU_PlayExpansionIntro"
+        "CheckBattleNetIPFlag",
+        "PlayExpansionIntro"
       ],
       "usedTypes": [
         "D2ArchiveStrc",
@@ -4897,7 +4897,7 @@
       "dh": "a79a45a1"
     },
     {
-      "name": "UIMENU_MainMenuAgain",
+      "name": "UIMenuMainMenuAgain",
       "address": "00435330",
       "lines": [
         {
@@ -4907,13 +4907,13 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_MainMenuAgain",
-        "LAUNCHER_IsBnetConnectInProgress",
-        "LAUNCHER_DisconnectFromBnet",
-        "UIMENU_MainMenu",
-        "CLIENT_ConnectToBattleNet",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuMainMenuAgain",
+        "IsBnetConnectInProgress",
+        "DisconnectFromBnet",
+        "UIMenuMainMenu",
+        "ConnectToBattleNet",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetTextW",
         "D2CheckExpansionGame",
@@ -4925,7 +4925,7 @@
         "SetTextFromAnsi",
         "SetFocusedControl",
         "LinkTabOrder",
-        "MAINMENU_ValidatePasswordChangeForm",
+        "ValidatePasswordChangeForm",
         "GetOptionsMusic",
         "SetMusicEnabled"
       ],
@@ -4939,7 +4939,7 @@
       "dh": "99b6659b"
     },
     {
-      "name": "UIMENU_CreateHeroSinglePlayer",
+      "name": "UIMenuCreateHeroSinglePlayer",
       "address": "00435580",
       "lines": [
         {
@@ -4949,11 +4949,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_CreateHeroSinglePlayer",
-        "IMAGE_LoadPredefinedImagesEx",
-        "FORMS_DestroyLists",
-        "D2GFX_SetPaletteForDraw",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuCreateHeroSinglePlayer",
+        "ImageLoadPredefinedImagesEx",
+        "FormsFreeLists",
+        "SetPaletteForDraw",
+        "FormsCreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetText",
         "SetLinePadding",
@@ -4964,7 +4964,7 @@
         "D2CheckExpansionGame",
         "SetControlActive",
         "SetControlVisible",
-        "MAINMENU_ValidateCharacterNameCallback"
+        "CheckCharacterNameCallback"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -4975,7 +4975,7 @@
       "dh": "7f05ef6a"
     },
     {
-      "name": "fAPPMODE_launcher_ReturnAppMode_Caller",
+      "name": "AppModeLauncherReturnAppModeCaller",
       "address": "004359d0",
       "lines": [
         {
@@ -4985,7 +4985,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "fAPPMODE_launcher_ReturnAppMode_Caller",
+        "AppModeLauncherReturnAppModeCaller",
         "UIInit",
         "D2CheckExpansionGame",
         "GetMemoryPool",
@@ -4993,26 +4993,26 @@
         "GetInstructionPointer",
         "UnrecoverableInternalErrorHalt",
         "exit",
-        "IMAGE_LoadPredefinedImages",
+        "ImageLoadPredefinedImages",
         "SetCursorDC6",
         "InitSoundEffectBuffers",
         "LoadWavFile",
         "SetVideoMode",
-        "UIMENU_CharacterSelectAllGameTypes",
-        "LAUNCHER_InitNetworkLobbyQueue",
-        "UIMENU_TCPIPOptions",
+        "UIMenuCharacterSelectAllGameTypes",
+        "InitNetworkLobbyQueue",
+        "UIMenuTCPIPOptions",
         "UpdateWindowSize",
         "PlaysBlizzardNorthCutScene",
-        "UIMENU_MainMenu",
+        "UIMenuMainMenu",
         "SRegLoadValue",
-        "UIMENU_MainMenuAgain",
+        "UIMenuMainMenuAgain",
         "SetExitCallback",
         "MessagePump",
         "FadeOutAllSoundEffects",
         "IsAnySoundEffectPlaying",
         "FreeSoundEffectBuffers",
-        "FORMS_DestroyLists",
-        "IMAGE_FreePredefinedImages",
+        "FormsFreeLists",
+        "ImageFreePredefinedImages",
         "StringTableFreeStringTables",
         "FreeInGameGFX"
       ],
@@ -5031,7 +5031,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressSinglePlayer",
+      "name": "OnPressSinglePlayer",
       "address": "00435cd0",
       "lines": [
         {
@@ -5041,12 +5041,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressSinglePlayer",
-        "SAVEFILE_FindAllSaveFiles",
+        "OnPressSinglePlayer",
+        "SaveFileFindAllSaveFiles",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes",
-        "UIMENU_CreateHeroSinglePlayer"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes",
+        "UIMenuCreateHeroSinglePlayer"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5060,7 +5060,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressSelectOpenBattleNet",
+      "name": "OnPressSelectOpenBattleNet",
       "address": "00435d10",
       "lines": [
         {
@@ -5070,8 +5070,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressSelectOpenBattleNet",
-        "UIMENU_MainMenuAgain"
+        "OnPressSelectOpenBattleNet",
+        "UIMenuMainMenuAgain"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5085,7 +5085,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressSelectBattleNet",
+      "name": "OnPressSelectBattleNet",
       "address": "00435d30",
       "lines": [
         {
@@ -5095,8 +5095,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressSelectBattleNet",
-        "UIMENU_MainMenuAgain"
+        "OnPressSelectBattleNet",
+        "UIMenuMainMenuAgain"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5110,7 +5110,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressRealmList",
+      "name": "OnPressRealmList",
       "address": "00435d50",
       "lines": [
         {
@@ -5120,8 +5120,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressRealmList",
-        "MAINMENU_DetectDoubleClick",
+        "OnPressRealmList",
+        "DetectDoubleClick",
         "StorePreferedRealmAgain"
       ],
       "usedTypes": [
@@ -5137,7 +5137,7 @@
       ]
     },
     {
-      "name": "thunk_UIMENU_CreateHeroSinglePlayer",
+      "name": "UIMenuCreateHeroSinglePlayerThunk",
       "address": "00435e00",
       "lines": [
         {
@@ -5147,8 +5147,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "thunk_UIMENU_CreateHeroSinglePlayer",
-        "UIMENU_CreateHeroSinglePlayer"
+        "UIMenuCreateHeroSinglePlayerThunk",
+        "UIMenuCreateHeroSinglePlayer"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5162,7 +5162,7 @@
       ]
     },
     {
-      "name": "NET_MCP_CLIENT_HandleCharCreation",
+      "name": "MCPHandleCharCreation",
       "address": "00435e10",
       "lines": [
         {
@@ -5172,30 +5172,30 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "NET_MCP_CLIENT_HandleCharCreation",
+        "MCPHandleCharCreation",
         "GetPreferedRealm",
-        "MAINMENU_ConnectToRealm",
-        "UIMENU_CreateHeroSinglePlayer",
+        "ConnectToRealm",
+        "UIMenuCreateHeroSinglePlayer",
         "GetD2GSJoinResult",
         "HasPeerName",
         "SMemCopy",
         "SMemZero",
         "SendCharCreate",
-        "UIMENU_PleaseWaitWithCancelButton",
+        "UIMenuPleaseWaitWithCancelButton",
         "MessagePump",
-        "FORMS_DestroyList",
+        "FormsFreeList",
         "FreeMCP",
         "CONTAINER_InitializeBuffer",
         "win2Unicode",
         "GetLocaleString",
         "sprintf",
-        "MAINMENU_ShowPopupDialog",
+        "ShowPopupDialog",
         "LOGFILE_WriteStringToFile",
         "strcpy",
         "sprintf",
         "toUnicode",
         "toUnicode",
-        "LAUNCHER_MarkCharacterHardcore",
+        "MarkCharacterHardcore",
         "SStrCopy",
         "ClearMessageLoopFlag"
       ],
@@ -5209,7 +5209,7 @@
       "dh": "0b1b89aa"
     },
     {
-      "name": "MAINMENU_OnPressLogIn",
+      "name": "OnPressLogIn",
       "address": "004361b0",
       "lines": [
         {
@@ -5219,18 +5219,18 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressLogIn",
-        "UIMENU_MainMenu",
+        "OnPressLogIn",
+        "UIMenuMainMenu",
         "GetControlVisible",
-        "MAINMENU_SaveAccountAndPasswordToINI",
+        "sSaveAccountAndPasswordToINI",
         "EnterEmailMessagePumper",
         "SRegSaveString",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes",
-        "SAVEFILE_FindAllSaveFiles",
-        "MAINMENU_CloseAndLaunchCharSelect",
-        "UIMENU_CreateHeroSinglePlayer"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes",
+        "SaveFileFindAllSaveFiles",
+        "CloseAndLaunchCharSelect",
+        "UIMenuCreateHeroSinglePlayer"
       ],
       "usedTypes": [
         "D2ControlStrc"
@@ -5244,7 +5244,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressReturnToMainMenuAgain",
+      "name": "OnPressReturnToMainMenuAgain",
       "address": "00436270",
       "lines": [
         {
@@ -5254,8 +5254,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressReturnToMainMenuAgain",
-        "UIMENU_MainMenuAgain"
+        "OnPressReturnToMainMenuAgain",
+        "UIMenuMainMenuAgain"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5269,7 +5269,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressNewAccountNoticeOk",
+      "name": "OnPressNewAccountNoticeOk",
       "address": "00436280",
       "lines": [
         {
@@ -5279,15 +5279,15 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressNewAccountNoticeOk",
+        "OnPressNewAccountNoticeOk",
         "EnterEmailMessagePumper",
-        "UIMENU_MainMenuAgain",
+        "UIMenuMainMenuAgain",
         "SRegSaveString",
-        "SAVEFILE_FindAllSaveFiles",
+        "SaveFileFindAllSaveFiles",
         "FadeOutAllSoundEffects",
-        "FORMS_DestroyLists",
-        "UIMENU_CharacterSelectAllGameTypes",
-        "UIMENU_CreateHeroSinglePlayer"
+        "FormsFreeLists",
+        "UIMenuCharacterSelectAllGameTypes",
+        "UIMenuCreateHeroSinglePlayer"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5301,7 +5301,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain",
+      "name": "OnPressDestroyListAndReturnToMainMenuAgain",
       "address": "00436300",
       "lines": [
         {
@@ -5311,9 +5311,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain",
-        "FORMS_DestroyList",
-        "UIMENU_MainMenuAgain"
+        "OnPressDestroyListAndReturnToMainMenuAgain",
+        "FormsFreeList",
+        "UIMenuMainMenuAgain"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5327,7 +5327,7 @@
       ]
     },
     {
-      "name": "MAINMENU_SetUIActiveAndMainMenuAgain",
+      "name": "SetUIActiveAndMainMenuAgain",
       "address": "00436320",
       "lines": [
         {
@@ -5337,8 +5337,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_SetUIActiveAndMainMenuAgain",
-        "UIMENU_MainMenuAgain"
+        "SetUIActiveAndMainMenuAgain",
+        "UIMenuMainMenuAgain"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5352,7 +5352,7 @@
       ]
     },
     {
-      "name": "Unreferenced_00436340",
+      "name": "OnPressBackToMainMenu",
       "address": "00436340",
       "lines": [
         {
@@ -5362,9 +5362,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "Unreferenced_00436340",
-        "FORMS_DestroyList",
-        "UIMENU_MainMenuAgain"
+        "OnPressBackToMainMenu",
+        "FormsFreeList",
+        "UIMenuMainMenuAgain"
       ],
       "dh": "8146ecf4",
       "paramStorage": [
@@ -5375,7 +5375,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressCommitNewCharacterAndStartGame",
+      "name": "OnPressCommitNewCharacterAndStartGame",
       "address": "00436360",
       "lines": [
         {
@@ -5385,13 +5385,13 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressCommitNewCharacterAndStartGame",
+        "OnPressCommitNewCharacterAndStartGame",
         "FreeMCP",
-        "LAUNCHER_MarkCharacterHardcore",
-        "LAUNCHER_InitNewCharacterSaveFile",
-        "LAUNCHER_WriteSaveFileToD2s",
+        "MarkCharacterHardcore",
+        "InitNewCharacterSaveFile",
+        "WriteSaveFileToD2s",
         "ClearMessageLoopFlag",
-        "NET_MCP_CLIENT_HandleCharCreation"
+        "MCPHandleCharCreation"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5405,7 +5405,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressCreateHeroSinglePlayer",
+      "name": "OnPressCreateHeroSinglePlayer",
       "address": "00436590",
       "lines": [
         {
@@ -5415,9 +5415,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressCreateHeroSinglePlayer",
-        "FORMS_DestroyList",
-        "UIMENU_CreateHeroSinglePlayer"
+        "OnPressCreateHeroSinglePlayer",
+        "FormsFreeList",
+        "UIMenuCreateHeroSinglePlayer"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5431,7 +5431,7 @@
       ]
     },
     {
-      "name": "UIMENU_ConfirmCreateCharacter",
+      "name": "UIMenuConfirmCreateCharacter",
       "address": "004365b0",
       "lines": [
         {
@@ -5441,23 +5441,23 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_ConfirmCreateCharacter",
-        "MAINMENU_CheckCharacterSaveFileExists",
+        "UIMenuConfirmCreateCharacter",
+        "CheckCharacterSaveFileExists",
         "GetLocaleString",
-        "UIMENU_CreateSmallPopup",
+        "UIMenuCreateSmallPopup",
         "FormsTextInputGetValue",
         "WideCharToUTF8",
         "sprintf",
-        "UIMENU_AreYouSureToCreateHardcoreCharacter",
-        "FORMS_DestroyLists",
-        "LAUNCHER_InitNewCharacterSaveFile",
-        "LAUNCHER_WriteSaveFileToD2s",
+        "UIMenuAreYouSureToCreateHardcoreCharacter",
+        "FormsFreeLists",
+        "InitNewCharacterSaveFile",
+        "WriteSaveFileToD2s",
         "ClearMessageLoopFlag",
-        "LAUNCHER_MarkCharacterHardcore",
+        "MarkCharacterHardcore",
         "FreeMCP",
         "SMemCopy",
         "SMemZero",
-        "NET_MCP_CLIENT_HandleCharCreation"
+        "MCPHandleCharCreation"
       ],
       "usedTypes": [
         "WCHAR"
@@ -5465,7 +5465,7 @@
       "dh": "76dbbcce"
     },
     {
-      "name": "MAINMENU_OnSubmitCreateBattleNetAccount",
+      "name": "OnSubmitCreateBattleNetAccount",
       "address": "00436910",
       "lines": [
         {
@@ -5475,15 +5475,15 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnSubmitCreateBattleNetAccount",
-        "UIMENU_MainMenuAgain",
-        "MAINMENU_SaveAccountAndPasswordToINI",
+        "OnSubmitCreateBattleNetAccount",
+        "UIMenuMainMenuAgain",
+        "sSaveAccountAndPasswordToINI",
         "FormsTextInputGetValue",
         "strlen",
         "CompareWideStringsNoCase",
-        "UIMENU_PleaseReadAfterCreatingAccount",
+        "UIMenuPleaseReadAfterCreatingAccount",
         "GetLocaleString",
-        "MAINMENU_ShowPopupDialog"
+        "ShowPopupDialog"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -5500,7 +5500,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressCreateCharacterOk",
+      "name": "OnPressCreateCharacterOk",
       "address": "004369f0",
       "lines": [
         {
@@ -5510,13 +5510,13 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressCreateCharacterOk",
+        "OnPressCreateCharacterOk",
         "GetControlVisible",
         "GetAndCreateSavePath",
         "GetLocaleString",
-        "UIMENU_CreateSmallPopup",
+        "UIMenuCreateSmallPopup",
         "SetControlVisible",
-        "UIMENU_ConfirmCreateCharacter"
+        "UIMenuConfirmCreateCharacter"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -5532,7 +5532,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ClearBnetProgressBarAndTimer",
+      "name": "ClearBnetProgressBarAndTimer",
       "address": "00436ac0",
       "lines": [
         {
@@ -5542,12 +5542,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ClearBnetProgressBarAndTimer"
+        "ClearBnetProgressBarAndTimer"
       ],
       "dh": "619712a7"
     },
     {
-      "name": "MAINMENU_BnetConnectionProgress",
+      "name": "BnetConnectionProgress",
       "address": "00436ad0",
       "lines": [
         {
@@ -5557,7 +5557,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_BnetConnectionProgress",
+        "BnetConnectionProgress",
         "ClearAllLines",
         "GetLocaleString",
         "SetText",
@@ -5572,7 +5572,7 @@
       "dh": "271b4ef2"
     },
     {
-      "name": "MAINMENU_IsValidEmailAddress",
+      "name": "sIsValidEmailAddress",
       "address": "00436c10",
       "lines": [
         {
@@ -5582,7 +5582,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_IsValidEmailAddress",
+        "sIsValidEmailAddress",
         "SStrChr",
         "SStrLen"
       ],
@@ -5598,7 +5598,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressConfirmSkipEmailPopup",
+      "name": "OnPressConfirmSkipEmailPopup",
       "address": "00436c90",
       "lines": [
         {
@@ -5608,9 +5608,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressConfirmSkipEmailPopup",
+        "OnPressConfirmSkipEmailPopup",
         "GetLocaleString",
-        "MAINMENU_CreateMessageBox"
+        "CreateMessageBox"
       ],
       "usedTypes": [
         "D2ControlMsg",
@@ -5625,7 +5625,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressAcceptEmailAddress",
+      "name": "OnPressAcceptEmailAddress",
       "address": "00436cd0",
       "lines": [
         {
@@ -5635,7 +5635,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressAcceptEmailAddress",
+        "OnPressAcceptEmailAddress",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -5650,7 +5650,7 @@
       ]
     },
     {
-      "name": "MAINMENU_EnterEmailCleanup",
+      "name": "EnterEmailCleanup",
       "address": "00436cf0",
       "lines": [
         {
@@ -5660,7 +5660,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_EnterEmailCleanup",
+        "EnterEmailCleanup",
         "FormsTextInputGetValue",
         "strlen",
         "SetControlVisible"
@@ -5672,7 +5672,7 @@
       "dh": "b17fc060"
     },
     {
-      "name": "EDITBOX_Cb_MAINMENU_EnterEmailCleanup",
+      "name": "EditboxCallbackMainMenuEnterEmailCleanup",
       "address": "00436d40",
       "lines": [
         {
@@ -5682,8 +5682,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "EDITBOX_Cb_MAINMENU_EnterEmailCleanup",
-        "MAINMENU_EnterEmailCleanup"
+        "EditboxCallbackMainMenuEnterEmailCleanup",
+        "EnterEmailCleanup"
       ],
       "dh": "36a09190",
       "paramStorage": [
@@ -5694,7 +5694,7 @@
       ]
     },
     {
-      "name": "UIMENU_EnterEmailAddress",
+      "name": "UIMenuEnterEmailAddress",
       "address": "00436d50",
       "lines": [
         {
@@ -5704,16 +5704,16 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_EnterEmailAddress",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx",
+        "UIMenuEnterEmailAddress",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
         "GetLocaleString",
         "SetText",
         "SetTextW",
         "SetChangeCallback",
         "SetFocusedControl",
         "LinkTabOrder",
-        "MAINMENU_EnterEmailCleanup"
+        "EnterEmailCleanup"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -5723,7 +5723,7 @@
       "dh": "74b03213"
     },
     {
-      "name": "MAINMENU_ReturnOnePump",
+      "name": "ReturnOnePump",
       "address": "00436e90",
       "lines": [
         {
@@ -5733,7 +5733,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ReturnOnePump"
+        "ReturnOnePump"
       ],
       "dh": "8d7ae51d",
       "paramStorage": [
@@ -5744,7 +5744,7 @@
       ]
     },
     {
-      "name": "MAINMENU_EnterEmailCallback",
+      "name": "EnterEmailCallback",
       "address": "00436ea0",
       "lines": [
         {
@@ -5754,12 +5754,12 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_EnterEmailCallback"
+        "EnterEmailCallback"
       ],
       "dh": "013f03cf"
     },
     {
-      "name": "MAINMENU_ShowDisconnectMessage",
+      "name": "ShowDisconnectMessage",
       "address": "00436eb0",
       "lines": [
         {
@@ -5769,11 +5769,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ShowDisconnectMessage",
+        "ShowDisconnectMessage",
         "FormsTextInputGetValue",
         "strlen",
         "WideCharToUTF8",
-        "MAINMENU_IsValidEmailAddress",
+        "sIsValidEmailAddress",
         "SetControlVisible"
       ],
       "usedTypes": [
@@ -5783,7 +5783,7 @@
       "dh": "3b4863a9"
     },
     {
-      "name": "EDITBOX_Cb_MAINMENU_ShowDisconnectMessage",
+      "name": "EditboxCallbackMainMenuShowDisconnectMessage",
       "address": "00436f20",
       "lines": [
         {
@@ -5793,8 +5793,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "EDITBOX_Cb_MAINMENU_ShowDisconnectMessage",
-        "MAINMENU_ShowDisconnectMessage"
+        "EditboxCallbackMainMenuShowDisconnectMessage",
+        "ShowDisconnectMessage"
       ],
       "dh": "f861fbec",
       "paramStorage": [
@@ -5805,7 +5805,7 @@
       ]
     },
     {
-      "name": "UIMENU_YouWereDisconnectedFromBattleNet",
+      "name": "UIMenuYouWereDisconnectedFromBattleNet",
       "address": "00436f30",
       "lines": [
         {
@@ -5815,11 +5815,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_YouWereDisconnectedFromBattleNet",
+        "UIMenuYouWereDisconnectedFromBattleNet",
         "GetLocaleString",
-        "MAINMENU_ShowPopupWithCancel",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx",
+        "ShowPopupWithCancel",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
         "SetText",
         "SetTextW",
         "SetMaxLength",
@@ -5828,7 +5828,7 @@
         "SetTextFromAnsi",
         "SetFocusedControl",
         "LinkTabOrder",
-        "MAINMENU_ShowDisconnectMessage"
+        "ShowDisconnectMessage"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -5838,7 +5838,7 @@
       "dh": "f850afa7"
     },
     {
-      "name": "UIMENU_YouWereDisconnectedFromBattleNet2",
+      "name": "UIMenuYouWereDisconnectedFromBattleNet2",
       "address": "004370c0",
       "lines": [
         {
@@ -5848,11 +5848,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_YouWereDisconnectedFromBattleNet2",
+        "UIMenuYouWereDisconnectedFromBattleNet2",
         "GetLocaleString",
-        "MAINMENU_ShowPopupWithCancel",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx",
+        "ShowPopupWithCancel",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
         "SetText"
       ],
       "usedTypes": [
@@ -5863,7 +5863,7 @@
       "dh": "deeb5512"
     },
     {
-      "name": "MAINMENU_OnPressChangePassword",
+      "name": "OnPressChangePassword2",
       "address": "004371b0",
       "lines": [
         {
@@ -5873,8 +5873,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressChangePassword",
-        "UIMENU_ChangePassword"
+        "OnPressChangePassword2",
+        "UIMenuChangePassword"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5888,7 +5888,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressShowDisconnectedFromBattleNet",
+      "name": "OnPressShowDisconnectedFromBattleNet",
       "address": "004371c0",
       "lines": [
         {
@@ -5898,8 +5898,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressShowDisconnectedFromBattleNet",
-        "UIMENU_YouWereDisconnectedFromBattleNet"
+        "OnPressShowDisconnectedFromBattleNet",
+        "UIMenuYouWereDisconnectedFromBattleNet"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5913,7 +5913,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2",
+      "name": "OnPressReturnToMainMenuAgainForBnetDisconnected2",
       "address": "004371d0",
       "lines": [
         {
@@ -5923,8 +5923,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2",
-        "UIMENU_MainMenuAgain"
+        "OnPressReturnToMainMenuAgainForBnetDisconnected2",
+        "UIMenuMainMenuAgain"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -5938,7 +5938,7 @@
       ]
     },
     {
-      "name": "MAINMENU_ShowDisconnectMessage2",
+      "name": "ShowDisconnectMessage2",
       "address": "004371e0",
       "lines": [
         {
@@ -5948,11 +5948,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_ShowDisconnectMessage2",
+        "ShowDisconnectMessage2",
         "FormsTextInputGetValue",
         "strlen",
         "WideCharToUTF8",
-        "MAINMENU_IsValidEmailAddress",
+        "sIsValidEmailAddress",
         "SetControlVisible"
       ],
       "usedTypes": [
@@ -5962,7 +5962,7 @@
       "dh": "b3936786"
     },
     {
-      "name": "EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2",
+      "name": "EditboxCallbackMainMenuShowDisconnectMessage2",
       "address": "004372a0",
       "lines": [
         {
@@ -5972,8 +5972,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2",
-        "MAINMENU_ShowDisconnectMessage2"
+        "EditboxCallbackMainMenuShowDisconnectMessage2",
+        "ShowDisconnectMessage2"
       ],
       "dh": "d80d26e8",
       "paramStorage": [
@@ -5984,7 +5984,7 @@
       ]
     },
     {
-      "name": "UIMENU_YouWereDisconnectedFromBattleNet3",
+      "name": "UIMenuYouWereDisconnectedFromBattleNet3",
       "address": "004372b0",
       "lines": [
         {
@@ -5994,11 +5994,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_YouWereDisconnectedFromBattleNet3",
+        "UIMenuYouWereDisconnectedFromBattleNet3",
         "GetLocaleString",
-        "MAINMENU_ShowPopupWithCancel",
-        "UIMENU_MainMenuWithoutMenuButWithDiabloLogo",
-        "FORMS_CreateAnyFormFromListExEx",
+        "ShowPopupWithCancel",
+        "UIMenuMainMenuWithoutMenuButWithDiabloLogo",
+        "FormsCreateAnyFormFromListExEx",
         "SetText",
         "SetTextW",
         "SetTextFromAnsi",
@@ -6007,7 +6007,7 @@
         "SetChangeCallback",
         "SetFocusedControl",
         "LinkTabOrder",
-        "MAINMENU_ShowDisconnectMessage2"
+        "ShowDisconnectMessage2"
       ],
       "usedTypes": [
         "D2WinTextBox",
@@ -6017,7 +6017,7 @@
       "dh": "0e49e1d2"
     },
     {
-      "name": "MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3",
+      "name": "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3",
       "address": "004374e0",
       "lines": [
         {
@@ -6027,8 +6027,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3",
-        "UIMENU_YouWereDisconnectedFromBattleNet2"
+        "OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3",
+        "UIMenuYouWereDisconnectedFromBattleNet2"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -6042,7 +6042,7 @@
       ]
     },
     {
-      "name": "LAUNCHER_BnetConnectionPollCallback",
+      "name": "BnetConnectionPollCallback",
       "address": "004374f0",
       "lines": [
         {
@@ -6052,11 +6052,11 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "LAUNCHER_BnetConnectionPollCallback",
-        "MAINMENU_BnetConnectionProgress",
-        "LAUNCHER_ClearBusyFlag",
+        "BnetConnectionPollCallback",
+        "BnetConnectionProgress",
+        "ClearBusyFlag",
         "ClearMessageLoopFlag",
-        "LAUNCHER_GetBusyFlag"
+        "GetBusyFlag"
       ],
       "dh": "48ee70a5",
       "paramStorage": [
@@ -6067,7 +6067,7 @@
       ]
     },
     {
-      "name": "UIMENU_ConnectinToBattleNetWitProgressDots",
+      "name": "UIMenuConnectinToBattleNetWitProgressDots",
       "address": "00437550",
       "lines": [
         {
@@ -6077,17 +6077,17 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "UIMENU_ConnectinToBattleNetWitProgressDots",
+        "UIMenuConnectinToBattleNetWitProgressDots",
         "GetTickCount",
-        "FORMS_DestroyList",
-        "MAINMENU_SetGlobalFlag",
-        "FORMS_CreateAnyFormFromList",
+        "FormsFreeList",
+        "SetGlobalFlag",
+        "FormsCreateAnyFormFromList",
         "FormsSetGlobalFormImage",
         "SetUnsetFlag0x08",
         "GetLocaleString",
         "SetText",
-        "MAINMENU_SetGlobalValue1",
-        "MAINMENU_BnetConnectionProgress"
+        "SetGlobalValue1",
+        "BnetConnectionProgress"
       ],
       "usedTypes": [
         "D2ControlStrc",
@@ -6098,7 +6098,7 @@
       "dh": "4b5e5d76"
     },
     {
-      "name": "MAINMENU_OnPressSubmitEmailAddress",
+      "name": "OnPressSubmitEmailAddress",
       "address": "00437620",
       "lines": [
         {
@@ -6108,13 +6108,13 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressSubmitEmailAddress",
+        "OnPressSubmitEmailAddress",
         "FormsTextInputGetValue",
         "StringCompareWideStrings",
         "GetLocaleString",
-        "MAINMENU_CreateMessageBox",
+        "CreateMessageBox",
         "WideCharToUTF8",
-        "MAINMENU_IsValidEmailAddress",
+        "sIsValidEmailAddress",
         "ClearMessageLoopFlag"
       ],
       "usedTypes": [
@@ -6132,7 +6132,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2",
+      "name": "OnPressShowDisconnectedFromBattleNet2Alt2",
       "address": "00437710",
       "lines": [
         {
@@ -6142,8 +6142,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2",
-        "UIMENU_YouWereDisconnectedFromBattleNet2"
+        "OnPressShowDisconnectedFromBattleNet2Alt2",
+        "UIMenuYouWereDisconnectedFromBattleNet2"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -6157,7 +6157,7 @@
       ]
     },
     {
-      "name": "thunk_UIMENU_YouWereDisconnectedFromBattleNet3",
+      "name": "UIMenuYouWereDisconnectedFromBattleNet3Thunk",
       "address": "00437720",
       "lines": [
         {
@@ -6167,8 +6167,8 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "thunk_UIMENU_YouWereDisconnectedFromBattleNet3",
-        "UIMENU_YouWereDisconnectedFromBattleNet3"
+        "UIMenuYouWereDisconnectedFromBattleNet3Thunk",
+        "UIMenuYouWereDisconnectedFromBattleNet3"
       ],
       "usedTypes": [
         "D2ControlMsg"
@@ -6182,7 +6182,7 @@
       ]
     },
     {
-      "name": "MAINMENU_HandleEmailChange",
+      "name": "HandleEmailChange",
       "address": "00437730",
       "lines": [
         {
@@ -6192,17 +6192,17 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_HandleEmailChange",
-        "UIMENU_YouWereDisconnectedFromBattleNet2",
+        "HandleEmailChange",
+        "UIMenuYouWereDisconnectedFromBattleNet2",
         "GetControlVisible",
         "FormsTextInputGetValue",
         "StringCompareWideStrings",
         "WideCharToUTF8",
-        "UIMENU_MainMenuAgain",
+        "UIMenuMainMenuAgain",
         "GetLocaleString",
-        "MAINMENU_ShowPopupWithCancel",
+        "ShowPopupWithCancel",
         "CONTAINER_InitializeBuffer",
-        "MAINMENU_CreateMessageBox"
+        "CreateMessageBox"
       ],
       "usedTypes": [
         "OnPress",
@@ -6219,7 +6219,7 @@
       ]
     },
     {
-      "name": "MAINMENU_OnSubmitResetPassword",
+      "name": "OnSubmitResetPassword",
       "address": "004378d0",
       "lines": [
         {
@@ -6229,14 +6229,14 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_OnSubmitResetPassword",
-        "UIMENU_YouWereDisconnectedFromBattleNet2",
+        "OnSubmitResetPassword",
+        "UIMenuYouWereDisconnectedFromBattleNet2",
         "GetControlVisible",
         "FormsTextInputGetValue",
         "WideCharToUTF8",
         "GetLocaleString",
-        "MAINMENU_CreateMessageBox",
-        "MAINMENU_ShowPopupWithCancel"
+        "CreateMessageBox",
+        "ShowPopupWithCancel"
       ],
       "usedTypes": [
         "OnPress",
@@ -6252,7 +6252,7 @@
       ]
     },
     {
-      "name": "MAINMENU_GetTime32",
+      "name": "GetTime32",
       "address": "004379c0",
       "lines": [
         {
@@ -6262,7 +6262,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_GetTime32",
+        "GetTime32",
         "_time32"
       ],
       "usedTypes": [
@@ -6277,7 +6277,7 @@
       ]
     },
     {
-      "name": "MAINMENU_TestFlag0x20",
+      "name": "TestFlag0x20",
       "address": "004379d0",
       "lines": [
         {
@@ -6287,7 +6287,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_TestFlag0x20"
+        "TestFlag0x20"
       ],
       "usedTypes": [
         "uint32_t"
@@ -6301,7 +6301,7 @@
       ]
     },
     {
-      "name": "MAINMENU_GetFlagBits8To12",
+      "name": "GetFlagBits8To12",
       "address": "004379e0",
       "lines": [
         {
@@ -6311,7 +6311,7 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "MAINMENU_GetFlagBits8To12"
+        "GetFlagBits8To12"
       ],
       "usedTypes": [
         "uint32_t"
@@ -6336,7 +6336,7 @@
       "namespace": "D2Launch::MainMenus"
     },
     {
-      "name": "LAUNCHER_PollBNConnectionPump",
+      "name": "PollBNConnectionPump",
       "address": "0043b890",
       "lines": [
         {
@@ -6346,9 +6346,9 @@
       ],
       "namespace": "D2Launch::MainMenus",
       "calledFunctions": [
-        "LAUNCHER_PollBNConnectionPump",
+        "PollBNConnectionPump",
         "ClearMessageLoopFlag",
-        "MAINMENU_GetGlobalValue2"
+        "GetGlobalValue2"
       ],
       "dh": "9e5137b8",
       "paramStorage": [

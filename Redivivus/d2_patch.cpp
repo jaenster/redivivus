@@ -427,7 +427,7 @@ void D2PATCH_InstallAll(void) {
     // 1.14d, not a fidelity fix, which is why it lives here and not in Ghidra: the
     // database has to keep describing the binary Blizzard shipped or the assert oracle
     // and the byte-matching targets stop meaning anything.
-    // Two sites: UIMENU_MainMenu (splash) and AUTOMAP_DrawVersion. Both still pass
+    // Two sites: UIMenuMainMenu (splash) and AUTOMAP_DrawVersion. Both still pass
     // (1, 0xe, 'd'); a format without conversions ignores them.
     // The needle "v %d.%d%c" is assembled at RUNTIME: a literal of it here would put a
     // third copy in .rdata, referenced from this very function, and the scan would

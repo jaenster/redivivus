@@ -22,17 +22,17 @@ namespace D2Multi {
 // Function declarations
 // Module-private: no other module references these
 #if !defined(D2_MODULE_LIBRARIES) || defined(D2_MODULE_D2Multi)
-BOOL __stdcall CHATDLG_DestroyFormsAndShowLadder(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHATDLG_OnPressDestroyAllForms(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHATDLG_ShowGatewaySelectTitle(struct D2ControlMsg * pControlMsg);
-// OnPress of the chat-lobby CHANNEL button gpCtlLobbyChannelButton (gaPredefinedForms_b[7], string 0x14c2): releases the JOIN, LADDER and CREATE buttons, destroys the lobby side forms and opens the Create/Join Channels dialog (OOGUTIL_OpenChannelDialog); returns 1.
+BOOL __stdcall ChatDlgFreeFormsAndShowLadder(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall ChatDlgOnPressDestroyAllForms(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall ChatDlgShowGatewaySelectTitle(struct D2ControlMsg * pControlMsg);
+// OnPress of the chat-lobby CHANNEL button gpCtlLobbyChannelButton (gaPredefinedForms_b[7], string 0x14c2): releases the JOIN, LADDER and CREATE buttons, destroys the lobby side forms and opens the Create/Join Channels dialog (OpenChannelDialog); returns 1.
 // Provenance: asm 00442370; fpOnPressCallback of record 0070cfa0.
-BOOL __stdcall CHATDLG_DestroyFormsAndOpenChannelDialog(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHATDLG_DestroyFormsAndJoinGame(struct D2ControlMsg * pControlMsg);
-// OnPress of the chat-lobby CREATE button gpCtlLobbyCreateButton (gaPredefinedForms_b[6], string 0x14c0): destroys the lobby side forms, opens the create-game dialog (OOGUTIL_OpenCreateGameDialog) and releases the CHANNEL, JOIN and LADDER buttons; returns 1.
+BOOL __stdcall ChatDlgFreeFormsAndOpenChannelDialog(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall ChatDlgDestroyFormsAndJoinGame(struct D2ControlMsg * pControlMsg);
+// OnPress of the chat-lobby CREATE button gpCtlLobbyCreateButton (gaPredefinedForms_b[6], string 0x14c0): destroys the lobby side forms, opens the create-game dialog (OpenCreateGameDialog) and releases the CHANNEL, JOIN and LADDER buttons; returns 1.
 // Provenance: asm 004467d0; fpOnPressCallback of record 0070cf70.
-BOOL __stdcall CHATDLG_DestroyFormsAndOpenCreateGameDialog(struct D2ControlMsg * pControlMsg);
-BOOL __stdcall CHATDLG_OpenChatCommandsDialogRestoreFocus(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall ChatDlgDestroyFormsAndOpenCreateGameDialog(struct D2ControlMsg * pControlMsg);
+BOOL __stdcall ChatDlgOpenChatCommandsDialogRestoreFocus(struct D2ControlMsg * pControlMsg);
 #endif // D2_MODULE_D2Multi
 
 } // namespace D2Multi

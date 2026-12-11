@@ -10196,270 +10196,270 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002ba130	002ba151	33	D2Lang::Unicode::UNISYS::strlen		00526800		
 002ba152	002ba1dc	138	D2Lang::Unicode::UNISYS::strstr		00526940		
 002ba1dc	002ba4fa	798	D2Lang::Unicode::UNISYS::sprintf		005269d0		
-002ba4fc	002ba567	107	LAUNCHER_InitNetworkLobbyQueue		0043b7a0		
-002ba568	002ba57a	18	D2Launch::Launcher::LAUNCHER_SetBusyFlag		0043b810		
-002ba57a	002ba58c	18	D2Launch::Launcher::LAUNCHER_ClearBusyFlag		0043b820		
-002ba58c	002ba59e	18	D2Launch::Launcher::LAUNCHER_GetBusyFlag		0043b830		
-002ba59e	002ba5b0	18	D2Launch::Launcher::LAUNCHER_IsBnetConnectInProgress		0043b840		
-002ba5b0	002ba5e9	57	D2Launch::Launcher::LAUNCHER_CheckRevisionAndShowDialog		0043b850		
-002ba5e9	002ba636	77	D2Launch::MainMenus::LAUNCHER_PollBNConnectionPump		0043b890		
-002ba636	002ba694	94	D2Launch::Launcher::LAUNCHER_HandleBnetConnect_1		0043b8e0		
-002ba694	002ba6f5	97	D2Launch::Launcher::LAUNCHER_PumpChangePasswordResponse		0043b940		
-002ba6f5	002ba973	638	D2Launch::Launcher::CLIENT_ConnectToBattleNet		0043bf60		
+002ba4fc	002ba567	107	InitNetworkLobbyQueue		0043b7a0		
+002ba568	002ba57a	18	D2Launch::Launcher::SetBusyFlag		0043b810		
+002ba57a	002ba58c	18	D2Launch::Launcher::ClearBusyFlag		0043b820		
+002ba58c	002ba59e	18	D2Launch::Launcher::GetBusyFlag		0043b830		
+002ba59e	002ba5b0	18	D2Launch::Launcher::IsBnetConnectInProgress		0043b840		
+002ba5b0	002ba5e9	57	D2Launch::Launcher::CheckRevisionAndShowDialog		0043b850		
+002ba5e9	002ba636	77	D2Launch::MainMenus::PollBNConnectionPump		0043b890		
+002ba636	002ba694	94	D2Launch::Launcher::HandleBnetConnect1		0043b8e0		
+002ba694	002ba6f5	97	D2Launch::Launcher::PumpChangePasswordResponse		0043b940		
+002ba6f5	002ba973	638	D2Launch::Launcher::ConnectToBattleNet		0043bf60		
 002ba973	002bafc3	1616	D2Launch::Launcher::ShowOogErrorDialog		0043b9f0		
 002bb030	002bb2dd	685	D2Launch::Launcher::EnterEmailMessagePumper		0043c180		
-002bb2dd	002bb341	100	D2Launch::Launcher::LAUNCHER_DisconnectFromBnet		0043b9a0		
-002bb344	002bb3b7	115	D2Launch::MainMenus::LAUNCHER_BnetConnectionPollCallback		004374f0		
-002bb3b7	002bb560	425	D2Launch::MainMenus::MAINMENU_BnetConnectionProgress		00436ad0		
-002bb57f	002bb6b2	307	D2Launch::MainMenus::UIMENU_ConnectinToBattleNetWitProgressDots		00437550		
+002bb2dd	002bb341	100	D2Launch::Launcher::DisconnectFromBnet		0043b9a0		
+002bb344	002bb3b7	115	D2Launch::MainMenus::BnetConnectionPollCallback		004374f0		
+002bb3b7	002bb560	425	D2Launch::MainMenus::BnetConnectionProgress		00436ad0		
+002bb57f	002bb6b2	307	D2Launch::MainMenus::UIMenuConnectinToBattleNetWitProgressDots		00437550		
 002bb6b2	002bb7fc	330	D2Launch::MainMenus::MAINMENU_Unused19		00437620		
 002bb7fc	002bb861	101	D2Launch::MainMenus::MAINMENU_Unused17		00436c10		
-002bb861	002bb8c9	104	D2Launch::MainMenus::MAINMENU_OnPressConfirmSkipEmailPopup		00436c90		
+002bb861	002bb8c9	104	D2Launch::MainMenus::OnPressConfirmSkipEmailPopup		00436c90		
 002bb8c9	002bb8fb	50	D2Launch::MAINMENU_Unused18		00436c70		
-002bb8fb	002bb91d	34	D2Launch::MainMenus::MAINMENU_OnPressAcceptEmailAddress		00436cd0		
-002bb91d	002bbace	433	D2Launch::MainMenus::UIMENU_EnterEmailAddress		00436d50		
-002bbace	002bbae3	21	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_EnterEmailCleanup		00436d40		
-002bbae3	002bbb4d	106	D2Launch::MainMenus::MAINMENU_EnterEmailCleanup		00436cf0		
-002bbb4d	002bbb57	10	D2Launch::MainMenus::MAINMENU_ReturnOnePump		00436e90		
-002bbb57	002bbb69	18	D2Launch::MainMenus::MAINMENU_EnterEmailCallback		00436ea0		
-002bbb69	002bbd8d	548	D2Launch::MainMenus::UIMENU_YouWereDisconnectedFromBattleNet		00436f30		
-002bbd8d	002bbda2	21	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_ShowDisconnectMessage		00436f20		
-002bbda2	002bbe39	151	D2Launch::MainMenus::MAINMENU_ShowDisconnectMessage		00436eb0		
+002bb8fb	002bb91d	34	D2Launch::MainMenus::OnPressAcceptEmailAddress		00436cd0		
+002bb91d	002bbace	433	D2Launch::MainMenus::UIMenuEnterEmailAddress		00436d50		
+002bbace	002bbae3	21	D2Launch::MainMenus::EditboxCallbackMainMenuEnterEmailCleanup		00436d40		
+002bbae3	002bbb4d	106	D2Launch::MainMenus::EnterEmailCleanup		00436cf0		
+002bbb4d	002bbb57	10	D2Launch::MainMenus::ReturnOnePump		00436e90		
+002bbb57	002bbb69	18	D2Launch::MainMenus::EnterEmailCallback		00436ea0		
+002bbb69	002bbd8d	548	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet		00436f30		
+002bbd8d	002bbda2	21	D2Launch::MainMenus::EditboxCallbackMainMenuShowDisconnectMessage		00436f20		
+002bbda2	002bbe39	151	D2Launch::MainMenus::ShowDisconnectMessage		00436eb0		
 002bbe39	002bbf9d	356	D2Launch::MainMenus::MAINMENU_Unused21		004378d0		
-002bbf9d	002bbfb2	21	D2Launch::MainMenus::MAINMENU_OnPressShowDisconnectedFromBattleNet2Alt2		00437710		
+002bbf9d	002bbfb2	21	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2Alt2		00437710		
 002bbfb2	002bbfc7	21	FUN_002bbfb2		004370b0		
-002bbfc7	002bc13a	371	D2Launch::MainMenus::UIMENU_YouWereDisconnectedFromBattleNet2		004370c0		
-002bc13a	002bc14f	21	D2Launch::MainMenus::MAINMENU_OnPressChangePassword		004371b0		
-002bc14f	002bc164	21	D2Launch::MainMenus::MAINMENU_OnPressShowDisconnectedFromBattleNet		004371c0		
-002bc164	002bc179	21	D2Launch::MainMenus::thunk_UIMENU_YouWereDisconnectedFromBattleNet3		00437720		
-002bc179	002bc46e	757	D2Launch::MainMenus::UIMENU_YouWereDisconnectedFromBattleNet3		004372b0		
-002bc46e	002bc483	21	D2Launch::MainMenus::MAINMENU_OnPressReturnToMainMenuAgain_ForBnetDisconnected2		004371d0		
-002bc483	002bc498	21	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_ShowDisconnectMessage2		004372a0		
-002bc498	002bc5a9	273	D2Launch::MainMenus::MAINMENU_ShowDisconnectMessage2		004371e0		
+002bbfc7	002bc13a	371	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet2		004370c0		
+002bc13a	002bc14f	21	D2Launch::MainMenus::OnPressChangePassword2		004371b0		
+002bc14f	002bc164	21	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet		004371c0		
+002bc164	002bc179	21	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet3Thunk		00437720		
+002bc179	002bc46e	757	D2Launch::MainMenus::UIMenuYouWereDisconnectedFromBattleNet3		004372b0		
+002bc46e	002bc483	21	D2Launch::MainMenus::OnPressReturnToMainMenuAgainForBnetDisconnected2		004371d0		
+002bc483	002bc498	21	D2Launch::MainMenus::EditboxCallbackMainMenuShowDisconnectMessage2		004372a0		
+002bc498	002bc5a9	273	D2Launch::MainMenus::ShowDisconnectMessage2		004371e0		
 002bc5a9	002bc7be	533	D2Launch::MainMenus::MAINMENU_Unused20		00437730		
-002bc7be	002bc7d3	21	D2Launch::MainMenus::MAINMENU_OnPressShowDisconnectedFromBattleNet2_ForBnetDisconnected3		004374e0		
+002bc7be	002bc7d3	21	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2ForBnetDisconnected3		004374e0		
 002bc7d4	002bc82c	88	D2Launch::CharSel::CHARSEL_FindCachedRealmCharList		00437a70		
-002bc82c	002bc960	308	D2Launch::CharSel::CHARSEL_CacheRealmData	D2Launch/Src/CharSel.cpp	00437ab0		D2Launch/Src/CharSel.cpp
-002bc960	002bc9e2	130	D2Launch::CharSel::CHARSEL_FreeCachedRealmData	D2Launch/Src/CharSel.cpp	00437b90		D2Launch/Src/CharSel.cpp
+002bc82c	002bc960	308	D2Launch::CharSel::CacheRealmData	D2Launch/Src/CharSel.cpp	00437ab0		D2Launch/Src/CharSel.cpp
+002bc960	002bc9e2	130	D2Launch::CharSel::FreeCachedRealmData	D2Launch/Src/CharSel.cpp	00437b90		D2Launch/Src/CharSel.cpp
 002bc9e2	002bca45	99	D2Launch::Launcher::ChangeClosedRealmChoice		0043a950		D2Launch/Src/CharSel.cpp
-002bca45	002bcb53	270	D2Launch::Launcher::CHARSEL_ResetCharListUI		0043a730		D2Launch/Src/CharSel.cpp
+002bca45	002bcb53	270	D2Launch::Launcher::ResetCharListUI		0043a730		D2Launch/Src/CharSel.cpp
 002bcb53	002bcb7c	41	D2Launch::CharSel::CHARSEL_ReloadCharListForPreferredRealm			1	D2Launch/Src/CharSel.cpp
 002bcb7c	002bcc84	264	D2Launch::CharSel::CHARSEL_PopulateCharList		0043adb0		D2Launch/Src/CharSel.cpp
-002bcc84	002bcce5	97	D2Launch::Launcher::CHARSEL_HandleRealmChange		0043b4c0		D2Launch/Src/CharSel.cpp
+002bcc84	002bcce5	97	D2Launch::Launcher::CharSelHandleRealmChange		0043b4c0		D2Launch/Src/CharSel.cpp
 002bcce5	002bcdf8	275	D2Launch::CharSel::CHARSEL_ClearSelectionScreen			0	D2Launch/Src/CharSel.cpp
-002bcdf8	002bd0b6	702	D2Launch::Launcher::CHARSEL_OpenRealmChangeDialog		0043a9a0		D2Launch/Src/CharSel.cpp
+002bcdf8	002bd0b6	702	D2Launch::Launcher::OpenRealmChangeDialog		0043a9a0		D2Launch/Src/CharSel.cpp
 002bd0b6	002bd0c7	17	D2Launch::CharSel::GetPreferedRealm		00437d00		D2Launch/Src/CharSel.cpp
-002bd0c7	002bd155	142	D2Launch::CharSel::CHARSEL_DestroyAllCharEntries	D2Launch/Src/CharSel.cpp	00438ea0		D2Launch/Src/CharSel.cpp
-002bd155	002bd1c3	110	D2Launch::CharSel::CHARSEL_DestroySelectedChar	D2Launch/Src/CharSel.cpp	00438060		D2Launch/Src/CharSel.cpp
+002bd0c7	002bd155	142	D2Launch::CharSel::FreeAllCharEntries	D2Launch/Src/CharSel.cpp	00438ea0		D2Launch/Src/CharSel.cpp
+002bd155	002bd1c3	110	D2Launch::CharSel::FreeSelectedChar	D2Launch/Src/CharSel.cpp	00438060		D2Launch/Src/CharSel.cpp
 002bd1c3	002bd1f4	49	D2Launch::CharSel::CHARSEL_IsValidSaveName		00438f40		D2Launch/Src/CharSel.cpp
-002bd1f4	002bd359	357	D2Launch::CharSel::CHARSEL_EnumerateLocalSaves		00438f70		D2Launch/Src/CharSel.cpp
-002bd359	002bd958	1535	D2Launch::CharSel::SAVEFILE_ParseSaveData	D2Launch/Src/CharSel.cpp	00438ad0		D2Launch/Src/CharSel.cpp
-002bd958	002bda5d	261	D2Launch::Launcher::CHARSEL_HandleCharListClick		0043a9d0		D2Launch/Src/CharSel.cpp
+002bd1f4	002bd359	357	D2Launch::CharSel::EnumLocalSaves		00438f70		D2Launch/Src/CharSel.cpp
+002bd359	002bd958	1535	D2Launch::CharSel::sSaveFileParseSaveData	D2Launch/Src/CharSel.cpp	00438ad0		D2Launch/Src/CharSel.cpp
+002bd958	002bda5d	261	D2Launch::Launcher::HandleCharListClick		0043a9d0		D2Launch/Src/CharSel.cpp
 002bda5d	002bdd54	759	D2Launch::CharSel::SelectCharHandler		00439840		D2Launch/Src/CharSel.cpp
-002bdd54	002be786	2610	D2Launch::CharSel::CHARSEL_UpdateSelectedCharDisplay	D2Launch/Src/CharSel.cpp	00439210		D2Launch/Src/CharSel.cpp
-002be786	002be8ab	293	D2Launch::CharSel::UIMENU_SelectDifficultySinglePlayerOrTcpip		00439780		D2Launch/Src/CharSel.cpp
-002be8ab	002be97a	207	D2Launch::CharSel::UIMENU_CALLBACK_SetDificultySingleplayerTcpIp		00439af0		D2Launch/Src/CharSel.cpp
-002be97a	002be997	29	D2Launch::CharSel::UIMENU_Callback_NormalButtonSingleplayerTcpIp		00439b80		D2Launch/Src/CharSel.cpp
-002be997	002be9b4	29	D2Launch::CharSel::UIMENU_Callback_NightmareButtonSingleplayerTcpIp		00439ba0		D2Launch/Src/CharSel.cpp
-002be9b4	002be9d1	29	D2Launch::CharSel::UIMENU_Callback_HellButtonSingleplayerTcpIp		00439bc0		D2Launch/Src/CharSel.cpp
-002be9d1	002beb09	312	D2Launch::MainMenus::MAINMENU_OnPressShowExpansionCreditsPage		00439be0		D2Launch/Src/CharSel.cpp
-002beb09	002beb27	30	D2Launch::MainMenus::MAINMENU_OnPressDestroyFormListIfExpansion		00439ca0		D2Launch/Src/CharSel.cpp
+002bdd54	002be786	2610	D2Launch::CharSel::UpdateSelectedCharDisplay	D2Launch/Src/CharSel.cpp	00439210		D2Launch/Src/CharSel.cpp
+002be786	002be8ab	293	D2Launch::CharSel::UIMenuSelectDifficultySinglePlayerOrTcpip		00439780		D2Launch/Src/CharSel.cpp
+002be8ab	002be97a	207	D2Launch::CharSel::UIMenuCallbackSetDificultySingleplayerTcpIp		00439af0		D2Launch/Src/CharSel.cpp
+002be97a	002be997	29	D2Launch::CharSel::UIMenuCallbackNormalButtonSingleplayerTcpIp		00439b80		D2Launch/Src/CharSel.cpp
+002be997	002be9b4	29	D2Launch::CharSel::UIMenuCallbackNightmareButtonSingleplayerTcpIp		00439ba0		D2Launch/Src/CharSel.cpp
+002be9b4	002be9d1	29	D2Launch::CharSel::UIMenuCallbackHellButtonSingleplayerTcpIp		00439bc0		D2Launch/Src/CharSel.cpp
+002be9d1	002beb09	312	D2Launch::MainMenus::MainMenuOnPressShowExpansionCreditsPage		00439be0		D2Launch/Src/CharSel.cpp
+002beb09	002beb27	30	D2Launch::MainMenus::MainMenuOnPressDestroyFormListIfExpansion		00439ca0		D2Launch/Src/CharSel.cpp
 002beb27	002bed2f	520	D2Launch::Launcher::HandleUpdateToExpansion		0043b520		D2Launch/Src/CharSel.cpp
-002bed2f	002bfbfd	3790	D2Launch::CharSel::DRAW_LocalCharsInSelectionScreen0		00438560		D2Launch/Src/CharSel.cpp
-002bfc14	002c01a9	1429	D2Launch::Launcher::UIMENU_CharacterSelectAllGameTypes		0043b080		
-002c01a9	002c01be	21	D2Launch::CharSel::CHARSEL_OnPressDestroyFormList		00439d40		D2Launch/Src/CharSel.cpp
-002c01be	002c0289	203	D2Launch::CharSel::CHARSEL_OnPressConfirmDeleteCharacter		00439d50		D2Launch/Src/CharSel.cpp
-002c0289	002c03a1	280	D2Launch::Launcher::LAUNCHER_StartGameWithSelectedCharacter		0043b6b0		D2Launch/Src/CharSel.cpp
-002c03a1	002c03e3	66	D2Launch::CharSel::CHARSEL_OnPressScrollCharListUp		00439d60		D2Launch/Src/CharSel.cpp
-002c03e3	002c0434	81	D2Launch::CharSel::CHARSEL_OnPressScrollCharListDown		00439da0		D2Launch/Src/CharSel.cpp
-002c0434	002c049e	106	D2Launch::MainMenus::MAINMENU_CharSelScrollbarCallback		00439df0		D2Launch/Src/CharSel.cpp
+002bed2f	002bfbfd	3790	D2Launch::CharSel::DrawLocalCharsInSelectionScreen0		00438560		D2Launch/Src/CharSel.cpp
+002bfc14	002c01a9	1429	D2Launch::Launcher::UIMenuCharacterSelectAllGameTypes		0043b080		
+002c01a9	002c01be	21	D2Launch::CharSel::OnPressDestroyFormList		00439d40		D2Launch/Src/CharSel.cpp
+002c01be	002c0289	203	D2Launch::CharSel::OnPressConfirmDeleteCharacter		00439d50		D2Launch/Src/CharSel.cpp
+002c0289	002c03a1	280	D2Launch::Launcher::StartGameWithSelectedCharacter		0043b6b0		D2Launch/Src/CharSel.cpp
+002c03a1	002c03e3	66	D2Launch::CharSel::OnPressScrollCharListUp		00439d60		D2Launch/Src/CharSel.cpp
+002c03e3	002c0434	81	D2Launch::CharSel::OnPressScrollCharListDown		00439da0		D2Launch/Src/CharSel.cpp
+002c0434	002c049e	106	D2Launch::MainMenus::MainMenuCharSelScrollbarCallback		00439df0		D2Launch/Src/CharSel.cpp
 002c049e	002c0689	491	D2Launch::CharSel::CHARSEL_HandleGridKeyNav		00439e90		D2Launch/Src/CharSel.cpp
-002c06a4	002c07ab	263	D2Launch::CharSel::CHARSEL_HandleKeyNavClassic		0043a0d0		D2Launch/Src/CharSel.cpp
-002c07c4	002c0961	413	D2Launch::Launcher::CHARSEL_OnPressPumpRealmCharListLoad		0043ac00		D2Launch/Src/CharSel.cpp
-002c0961	002c09ca	105	D2Launch::CharSel::CHARSEL_ShowWaitTimeout		0043a270		D2Launch/Src/CharSel.cpp
-002c09ca	002c0a8a	192	D2Launch::CharSel::CHARSEL_SetStatusMessage		0043a1f0		D2Launch/Src/CharSel.cpp
-002c0a8a	002c0bdd	339	D2Launch::Launcher::CHARSEL_ParseRealmCharList		0043aab0		D2Launch/Src/CharSel.cpp
-002c0bdd	002c0c44	103	D2Launch::CharSel::CHARSEL_AddCreateNewEntry		0043a5d0		D2Launch/Src/CharSel.cpp
-002c0c44	002c0e4c	520	D2Launch::CharSel::CHARSEL_InitRealmSelection		0043a2b0		D2Launch/Src/CharSel.cpp
+002c06a4	002c07ab	263	D2Launch::CharSel::HandleKeyNavClassic		0043a0d0		D2Launch/Src/CharSel.cpp
+002c07c4	002c0961	413	D2Launch::Launcher::OnPressPumpRealmCharListLoad		0043ac00		D2Launch/Src/CharSel.cpp
+002c0961	002c09ca	105	D2Launch::CharSel::ShowWaitTimeout		0043a270		D2Launch/Src/CharSel.cpp
+002c09ca	002c0a8a	192	D2Launch::CharSel::sSetStatusMessage		0043a1f0		D2Launch/Src/CharSel.cpp
+002c0a8a	002c0bdd	339	D2Launch::Launcher::ParseRealmCharList		0043aab0		D2Launch/Src/CharSel.cpp
+002c0bdd	002c0c44	103	D2Launch::CharSel::AddCreateNewEntry		0043a5d0		D2Launch/Src/CharSel.cpp
+002c0c44	002c0e4c	520	D2Launch::CharSel::InitRealmSelection		0043a2b0		D2Launch/Src/CharSel.cpp
 002c0e4c	002c0e98	76	D2Launch::CharSel::CHARSEL_IsRealmNameInRealmList		00437a20		D2Launch/Src/CharSel.cpp
 002c0e98	002c0eba	34	D2Launch::CharSel::CHARSEL_GetRealmNameChecked			0	D2Launch/Src/CharSel.cpp
-002c0eba	002c11e5	811	D2Launch::Launcher::CHARSEL_InitCharSelScreen		0043ae30		D2Launch/Src/CharSel.cpp
-002c11e5	002c137d	408	D2Launch::CharSel::CHARSEL_CreateCharEntry	D2Launch/Src/CharSel.cpp	0043a460		D2Launch/Src/CharSel.cpp
-002c137d	002c13f7	122	D2Launch::CharSel::CHARSEL_GetClassNameString		00437f60		D2Launch/Src/CharSel.cpp
+002c0eba	002c11e5	811	D2Launch::Launcher::InitCharSelScreen		0043ae30		D2Launch/Src/CharSel.cpp
+002c11e5	002c137d	408	D2Launch::CharSel::CreateCharEntry	D2Launch/Src/CharSel.cpp	0043a460		D2Launch/Src/CharSel.cpp
+002c137d	002c13f7	122	D2Launch::CharSel::sGetClassNameString		00437f60		D2Launch/Src/CharSel.cpp
 002c1420	002c1447	39	D2Launch::FUN_002c1420				
 002c1447	002c1461	26	D2Launch::FUN_002c1447		0042e590		
 002c1461	002c1466	5	D2Launch::FUN_002c1461				
-002c1468	002c1497	47	D2Launch::MainMenus::UIMENU_PlayIntroAndReturnToMainScreen		00434d90		
-002c1497	002c14ac	21	D2Launch::MainMenus::thunk_UIMENU_MainMenu		00434dc0		
+002c1468	002c1497	47	D2Launch::MainMenus::UIMenuPlayIntroAndReturnToMainScreen		00434d90		
+002c1497	002c14ac	21	D2Launch::MainMenus::UIMenuMainMenuThunk		00434dc0		
 002c14ac	002c14ec	64	D2Launch::MainMenus::MAINMENU_Unused9		00435cd0		D2Launch/Src/MainMenus.cpp
 002c14ec	002c1511	37	D2Launch::MainMenus::MAINMENU_Unused11		00435d30		D2Launch/Src/MainMenus.cpp
 002c1511	002c166d	348	D2Launch::MainMenus::MAINMENU_Unused8		00434600		
 002c166d	002c16a6	57	D2Launch::MainMenus::Test		00430c50		D2Launch/Src/MainMenus.cpp
-002c16a6	002c17ce	296	D2Launch::MainMenus::MAINMENU_InitCreditsScreen		004312c0		D2Launch/Src/MainMenus.cpp
-002c17ce	002c1c9c	1230	D2Launch::MainMenus::MAINMENU_ShowCinematicsMenu		00431600		D2Launch/Src/MainMenus.cpp
-002c1ccc	002c1cfd	49	D2Launch::MainMenus::MAINMENU_CleanupSoundAndClearMessageLoop		00431c30		D2Launch/Src/MainMenus.cpp
-002c1cfd	002c1dd4	215	D2Launch::MainMenus::MAINMENU_OnPressLogIn		004361b0		D2Launch/Src/MainMenus.cpp
-002c1dd4	002c1ee2	270	D2Launch::MainMenus::UIMENU_AndOneMorePleaseWait		00434e00		D2Launch/Src/MainMenus.cpp
-002c1ee2	002c1f2d	75	D2Launch::MainMenus::MAINMENU_OnPressSaveAccountNameAndShowDisconnected		00432310		D2Launch/Src/MainMenus.cpp
-002c1f2d	002c1f42	21	D2Launch::MainMenus::MAINMENUS_OnPressReturnToMainMenu_ForCreditsAndMainMenuAgain		00435020		
-002c1f42	002c1f76	52	D2Launch::MainMenus::MAINMENU_OnPressCreditsEndCheck		004341f0		
+002c16a6	002c17ce	296	D2Launch::MainMenus::InitCreditsScreen		004312c0		D2Launch/Src/MainMenus.cpp
+002c17ce	002c1c9c	1230	D2Launch::MainMenus::ShowCinematicsMenu		00431600		D2Launch/Src/MainMenus.cpp
+002c1ccc	002c1cfd	49	D2Launch::MainMenus::FreeSoundAndClearMessageLoop		00431c30		D2Launch/Src/MainMenus.cpp
+002c1cfd	002c1dd4	215	D2Launch::MainMenus::OnPressLogIn		004361b0		D2Launch/Src/MainMenus.cpp
+002c1dd4	002c1ee2	270	D2Launch::MainMenus::UIMenuAndOneMorePleaseWait		00434e00		D2Launch/Src/MainMenus.cpp
+002c1ee2	002c1f2d	75	D2Launch::MainMenus::OnPressSaveAccountNameAndShowDisconnected		00432310		D2Launch/Src/MainMenus.cpp
+002c1f2d	002c1f42	21	D2Launch::MainMenus::OnPressReturnToMainMenuForCreditsAndMainMenuAgain		00435020		
+002c1f42	002c1f76	52	D2Launch::MainMenus::OnPressCreditsEndCheck		004341f0		
 002c1f76	002c1ff6	128	D2Launch::MainMenus::MAINMENU_Unused1		00434320		
 002c1ff6	002c2076	128	D2Launch::MainMenus::MAINMENU_Unused2		00434380		
 002c2076	002c20f6	128	D2Launch::MainMenus::MAINMENU_Unused3		004343e0		
 002c20f6	002c2176	128	D2Launch::MainMenus::MAINMENU_Unused4		00434440		
 002c2176	002c21f6	128	D2Launch::MainMenus::MAINMENU_Unused5		004344a0		
-002c21f6	002c2257	97	D2Launch::MainMenus::MAINMENU_OnPressReloadMediaMpqAndReturnToMainMenu		004345c0		
-002c2257	002c2279	34	D2Launch::MainMenus::MAINMENU_ShowCinematicsMenuAndSetFlag		00431930		D2Launch/Src/MainMenus.cpp
-002c2279	002c2290	23	D2Launch::MainMenus::MAINMENUS_OnPressSetInsertPlayCd_ForCinematicDisc		00431920		D2Launch/Src/MainMenus.cpp
-002c2290	002c22a7	23	D2Launch::MainMenus::MAINMENU_OnPressSetInsertPlayCd		00431910		D2Launch/Src/MainMenus.cpp
+002c21f6	002c2257	97	D2Launch::MainMenus::OnPressReloadMediaMpqAndReturnToMainMenu		004345c0		
+002c2257	002c2279	34	D2Launch::MainMenus::ShowCinematicsMenuAndSetFlag		00431930		D2Launch/Src/MainMenus.cpp
+002c2279	002c2290	23	D2Launch::MainMenus::OnPressSetInsertPlayCdForCinematicDisc		00431920		D2Launch/Src/MainMenus.cpp
+002c2290	002c22a7	23	D2Launch::MainMenus::OnPressSetInsertPlayCd		00431910		D2Launch/Src/MainMenus.cpp
 002c22a7	002c2322	123	D2Launch::MainMenus::MAINMENU_Unused6		00434500		
 002c2322	002c239d	123	D2Launch::MainMenus::MAINMENU_Unused7		00434560		
-002c239d	002c23c1	36	D2Launch::MainMenus::MAINMENU_OnPressRealmList		00435d50		D2Launch/Src/MainMenus.cpp
+002c239d	002c23c1	36	D2Launch::MainMenus::OnPressRealmList		00435d50		D2Launch/Src/MainMenus.cpp
 002c23c1	002c2449	136	D2Launch::MainMenus::StorePreferedRealmAgain		00434700		
-002c2449	002c2478	47	D2Launch::MainMenus::MAINMENU_OnPressDestroyListsAndReturnToMainMenu		00434760		
-002c2478	002c248d	21	D2Launch::MainMenus::MAINMENU_OnPressCreateBattleNetAccount		00430430		
-002c248d	002c24a2	21	D2Launch::MainMenus::MAINMENU_OnPressReturnToMainMenuAgain		00436270		D2Launch/Src/MainMenus.cpp
-002c24a2	002c2528	134	D2Launch::MainMenus::MAINMENU_ScrollListExUp		00430440		
-002c2528	002c25aa	130	D2Launch::MainMenus::MAINMENU_ScrollListExDown		004304b0		
+002c2449	002c2478	47	D2Launch::MainMenus::OnPressDestroyListsAndReturnToMainMenu		00434760		
+002c2478	002c248d	21	D2Launch::MainMenus::OnPressCreateBattleNetAccount		00430430		
+002c248d	002c24a2	21	D2Launch::MainMenus::OnPressReturnToMainMenuAgain		00436270		D2Launch/Src/MainMenus.cpp
+002c24a2	002c2528	134	D2Launch::MainMenus::ScrollListExUp		00430440		
+002c2528	002c25aa	130	D2Launch::MainMenus::ScrollListExDown		004304b0		
 002c25aa	002c2816	620	D2Launch::MainMenus::MAINMENU_Unused15		00436910		D2Launch/Src/MainMenus.cpp
-002c2816	002c29bf	425	D2Launch::MainMenus::MAINMENU_HandlePasswordChange		00435030		D2Launch/Src/MainMenus.cpp
-002c29bf	002c29d4	21	D2Launch::MainMenus::MAINMENU_OnPressShowDisconnectedFromBattleNet2		00432340		D2Launch/Src/MainMenus.cpp
-002c29d4	002c2a79	165	D2Launch::MainMenus::MAINMENU_OnPressNewAccountNoticeOk		00436280		D2Launch/Src/MainMenus.cpp
-002c2a79	002c2a93	26	D2Launch::MainMenus::MAINMENU_OnPressDestroyListAndReturnToMainMenuAgain		00436300		D2Launch/Src/MainMenus.cpp
-002c2a93	002c2aa8	21	D2Launch::MainMenus::thunk_UIMENU_CreateHeroSinglePlayer		00435e00		D2Launch/Src/MainMenus.cpp
-002c2aa8	002c2ac2	26	D2Launch::UIMENU_DisconnectAndReturnToMainMenu		00434dd0		
-002c2ac2	002c2ad7	21	D2Launch::MainMenus::MAINMENU_OnPressDestroyFormList		00432ee0		D2Launch/Src/MainMenus.cpp
-002c2ad7	002c2af6	31	D2Launch::MainMenus::MAINMENU_OnPressGotoCharacterSelect		00430c30		D2Launch/Src/MainMenus.cpp
+002c2816	002c29bf	425	D2Launch::MainMenus::HandlePasswordChange		00435030		D2Launch/Src/MainMenus.cpp
+002c29bf	002c29d4	21	D2Launch::MainMenus::OnPressShowDisconnectedFromBattleNet2		00432340		D2Launch/Src/MainMenus.cpp
+002c29d4	002c2a79	165	D2Launch::MainMenus::OnPressNewAccountNoticeOk		00436280		D2Launch/Src/MainMenus.cpp
+002c2a79	002c2a93	26	D2Launch::MainMenus::OnPressDestroyListAndReturnToMainMenuAgain		00436300		D2Launch/Src/MainMenus.cpp
+002c2a93	002c2aa8	21	D2Launch::MainMenus::UIMenuCreateHeroSinglePlayerThunk		00435e00		D2Launch/Src/MainMenus.cpp
+002c2aa8	002c2ac2	26	D2Launch::UIMenuDisconnectAndReturnToMainMenu		00434dd0		
+002c2ac2	002c2ad7	21	D2Launch::MainMenus::OnPressDestroyFormList		00432ee0		D2Launch/Src/MainMenus.cpp
+002c2ad7	002c2af6	31	D2Launch::MainMenus::OnPressGotoCharacterSelect		00430c30		D2Launch/Src/MainMenus.cpp
 002c2af6	002c3001	1291	D2Launch::MainMenus::MAINMENU_Unused16		004369f0		D2Launch/Src/MainMenus.cpp
 002c3014	002c3601	1517	D2Launch::MainMenus::ClickOnClassCreate		00433bf0		D2Launch/Src/MainMenus.cpp
-002c363c	002c3672	54	D2Launch::MainMenus::MAINMENU_SetAmazonDescription		00430870		
-002c3672	002c36a8	54	D2Launch::MainMenus::MAINMENU_SetNecromancerDescription		00430920		
-002c36a8	002c36de	54	D2Launch::MainMenus::MAINMENU_SetBarbarianDescription		00430950		
-002c36de	002c3714	54	D2Launch::MainMenus::MAINMENU_SetSorceressDescription		00430840		
-002c3714	002c374a	54	D2Launch::MainMenus::MAINMENU_SetPaladinDescription		00430980		
-002c374a	002c3768	30	D2Launch::UIMENU_ToggleHardcoreMode		00430730		
+002c363c	002c3672	54	D2Launch::MainMenus::SetAmazonDescription		00430870		
+002c3672	002c36a8	54	D2Launch::MainMenus::SetNecromancerDescription		00430920		
+002c36a8	002c36de	54	D2Launch::MainMenus::SetBarbarianDescription		00430950		
+002c36de	002c3714	54	D2Launch::MainMenus::SetSorceressDescription		00430840		
+002c3714	002c374a	54	D2Launch::MainMenus::SetPaladinDescription		00430980		
+002c374a	002c3768	30	D2Launch::UIMenuToggleHardcoreMode		00430730		
 002c3768	002c3786	30	D2Launch::UIMENU_ToggleExpansionMode		00430750		
-002c3786	002c37a0	26	D2Launch::MainMenus::MAINMENU_OnPressCreateHeroSinglePlayer		00436590		D2Launch/Src/MainMenus.cpp
-002c37a0	002c39d7	567	D2Launch::MainMenus::MAINMENU_OnPressCommitNewCharacterAndStartGame		00436360		D2Launch/Src/MainMenus.cpp
-002c39e8	002c3a2b	67	D2Launch::MainMenus::MAINMENU_SetAssassinDescription		004308a0		
-002c3a2b	002c3a6e	67	D2Launch::MainMenus::MAINMENU_SetDruidDescription		004308e0		
-002c3a6e	002c3a9f	49	D2Launch::MainMenus::MAINMENU_OnPressToggleExpansionFlag		00430770		
-002c3a9f	002c3ac1	34	D2Launch::MainMenus::MAINMENU_OnPressInvokeCurrentMenuInstance		00432060		D2Launch/Src/MainMenus.cpp
+002c3786	002c37a0	26	D2Launch::MainMenus::OnPressCreateHeroSinglePlayer		00436590		D2Launch/Src/MainMenus.cpp
+002c37a0	002c39d7	567	D2Launch::MainMenus::OnPressCommitNewCharacterAndStartGame		00436360		D2Launch/Src/MainMenus.cpp
+002c39e8	002c3a2b	67	D2Launch::MainMenus::SetAssassinDescription		004308a0		
+002c3a2b	002c3a6e	67	D2Launch::MainMenus::SetDruidDescription		004308e0		
+002c3a6e	002c3a9f	49	D2Launch::MainMenus::OnPressToggleExpansionFlag		00430770		
+002c3a9f	002c3ac1	34	D2Launch::MainMenus::OnPressInvokeCurrentMenuInstance		00432060		D2Launch/Src/MainMenus.cpp
 002c3ac1	002c3b66	165	D2Launch::MAINMENU_ShowBnetConnectionError		0042f790		
-002c3b66	002c3b93	45	D2Launch::MainMenus::MAINMENU_OnPressCancelTermsOfServiceDownload		00435200		
-002c3b93	002c3bb8	37	D2Launch::MainMenus::MAINMENU_OnPressSelectOpenBattleNet		00435d10		D2Launch/Src/MainMenus.cpp
-002c3bb8	002c3bdd	37	D2Launch::MainMenus::MAINMENU_OnPressTcpIpOptions		00431a40		D2Launch/Src/MainMenus.cpp
-002c3bdd	002c3bf2	21	D2Launch::MainMenus::MAINMENU_OnPressReturnToMainMenu		00434df0		
-002c3bf2	002c3c66	116	D2Launch::MAINMENU_ConnectViaTCPIPAndSelectChar		00435d80		D2Launch/Src/MainMenus.cpp
-002c3c66	002c3ca8	66	D2Launch::MainMenus::MAINMENU_DisableControlIfDataNonZero		00430120		
-002c3ca8	002c3dd7	303	D2Launch::UIMENU_TCPIPAddressInput		00431d20		D2Launch/Src/MainMenus.cpp
-002c3dd7	002c3e19	66	D2Launch::MainMenus::MAINMENU_DisableControlIfDataNonZero2		00430160		
-002c3e19	002c3e2e	21	D2Launch::MainMenus::MAINMENU_OnPressUpdateIpAddressDisplay		0042ffd0		
-002c3e2e	002c4043	533	D2Launch::MainMenus::UIMENU_ConnectToServerCallback		00434790		
-002c4043	002c4086	67	D2Launch::MainMenus::MAINMENU_OnPressStartTcpIpTimer		00431e00		D2Launch/Src/MainMenus.cpp
-002c4086	002c409a	20	D2Launch::MainMenus::MAINMENU_SetGlobalValue1		0042e6a0		D2Launch/Src/MainMenus.cpp
-002c409a	002c40ac	18	D2Launch::MainMenus::MAINMENU_SetGlobalFlag		0042e6b0		D2Launch/Src/MainMenus.cpp
-002c40ae	002c40f5	71	D2Launch::MainMenus::MAINMENU_PollMCPConnectionPump		00432fa0		D2Launch/Src/MainMenus.cpp
-002c40f5	002c4107	18	D2Launch::MainMenus::MAINMENU_GetGlobalValue2		0042f6d0		
-002c4107	002c414e	71	D2Launch::MainMenus::MAINMENU_PollMCPCharLogonPump		00432fe0		D2Launch/Src/MainMenus.cpp
-002c414e	002c4195	71	D2Launch::MainMenus::MAINMENU_PollMCPJoinGamePump		00433020		D2Launch/Src/MainMenus.cpp
-002c4195	002c41dc	71	D2Launch::MainMenus::MAINMENU_PollMCPCreateGamePump		00433060		D2Launch/Src/MainMenus.cpp
-002c41dc	002c42a3	199	D2Launch::MainMenus::D2GFX_SetPaletteForDraw		0042f2e0		
-002c42a3	002c430c	105	D2Launch::MainMenus::FORMS_CreateAnyFormFromList		0042f3a0		
-002c430c	002c4355	73	D2Launch::MainMenus::FORMS_DestroyList		0042f3f0		
-002c4355	002c43be	105	D2Launch::MainMenus::FORMS_CreateAnyFormFromListExEx		0042f430		
-002c43be	002c4456	152	D2Launch::MainMenus::FORMS_DestroyLists		0042f480		
-002c4458	002c4783	811	D2Launch::MainMenus::UIMENU_MainMenuAgain		00435330		
-002c4783	002c484e	203	D2Launch::MainMenus::UIMENU_CreatePopupWithContent		00433130		D2Launch/Src/MainMenus.cpp
-002c484e	002c4929	219	D2Launch::MainMenus::MAINMENU_SetMultilineText		004330a0		D2Launch/Src/MainMenus.cpp
-002c4929	002c4a64	315	D2Launch::MainMenus::UIMENU_CreatePopupWithContentAndFooter		004331c0		D2Launch/Src/MainMenus.cpp
-002c4a64	002c4b8d	297	D2Launch::MainMenus::UIMENU_CrashingCantTestIt		004332b0		D2Launch/Src/MainMenus.cpp
-002c4b8d	002c4c8c	255	D2Launch::MainMenus::MAINMENU_ShowPopupDialog		00433380		D2Launch/Src/MainMenus.cpp
-002c4c8d	002c4cb2	37	D2Launch::MainMenus::MAINMENU_ShowPopupWithCancel		00433450		D2Launch/Src/MainMenus.cpp
-002c4cb2	002c4d4e	156	D2Launch::MainMenus::UIMENU_CreateSmallPopup		00433460		D2Launch/Src/MainMenus.cpp
-002c4d4e	002c4f1b	461	D2Launch::MainMenus::MAINMENU_CreateMessageBox		0042f540		
-002c4f1b	002c4f30	21	D2Launch::MainMenus::MAINMENU_DismissPopup		004334d0		D2Launch/Src/MainMenus.cpp
-002c4f30	002c4f39	9	D2Launch::MainMenus::FORMS_DestroyListJmp		0042f880		
-002c4f39	002c4f4b	18	D2Launch::MainMenus::MAINMENU_SetConnectFlag		0042f6c0		
-002c4f4b	002c504a	255	D2Launch::MainMenus::UIMENU_PleaseWaitWithCancelButton		0042f6e0		
-002c504a	002c50fc	178	D2Launch::MainMenus::UIMENU_PleaseWaitWithWorkingCancelButton		0042f800		
-002c50fc	002c5282	390	D2Launch::MainMenus::UIMENU_DownloadingPatch		0042f890		
-002c5282	002c5347	197	D2Launch::MainMenus::MAINMENU_UpdateProgressBar		0042f990		
-002c5347	002c5359	18	D2Launch::MainMenus::LAUNCHER_ClearPatchDownloadFlag		0042fa20		D2Launch/Src/MainMenus.cpp
-002c5359	002c536b	18	D2Launch::MainMenus::LAUNCHER_GetPatchDownloadFlag		0042fa30		
-002c536b	002c5543	472	D2Launch::MainMenus::UIMENU_MainMenu		004336c0		D2Launch/Src/MainMenus.cpp
-002c5543	002c56b4	369	D2Launch::MainMenus::UIMENU_ShowRealmNameOnButton		00431af0		D2Launch/Src/MainMenus.cpp
-002c56b4	002c56cd	25	D2Launch::MainMenus::MAINMENU_CloseAndLaunchCharSelect		0042fdd0		D2Launch/Src/MainMenus.cpp
+002c3b66	002c3b93	45	D2Launch::MainMenus::OnPressCancelTermsOfServiceDownload		00435200		
+002c3b93	002c3bb8	37	D2Launch::MainMenus::OnPressSelectOpenBattleNet		00435d10		D2Launch/Src/MainMenus.cpp
+002c3bb8	002c3bdd	37	D2Launch::MainMenus::OnPressTcpIpOptions		00431a40		D2Launch/Src/MainMenus.cpp
+002c3bdd	002c3bf2	21	D2Launch::MainMenus::OnPressReturnToMainMenu		00434df0		
+002c3bf2	002c3c66	116	D2Launch::MainMenuConnectViaTCPIPAndSelectChar		00435d80		D2Launch/Src/MainMenus.cpp
+002c3c66	002c3ca8	66	D2Launch::MainMenus::DisableControlIfDataNonZero		00430120		
+002c3ca8	002c3dd7	303	D2Launch::UIMenuTCPIPAddressInput		00431d20		D2Launch/Src/MainMenus.cpp
+002c3dd7	002c3e19	66	D2Launch::MainMenus::DisableControlIfDataNonZero2		00430160		
+002c3e19	002c3e2e	21	D2Launch::MainMenus::OnPressUpdateIpAddressDisplay		0042ffd0		
+002c3e2e	002c4043	533	D2Launch::MainMenus::UIMenuConnectToServerCallback		00434790		
+002c4043	002c4086	67	D2Launch::MainMenus::OnPressStartTcpIpTimer		00431e00		D2Launch/Src/MainMenus.cpp
+002c4086	002c409a	20	D2Launch::MainMenus::SetGlobalValue1		0042e6a0		D2Launch/Src/MainMenus.cpp
+002c409a	002c40ac	18	D2Launch::MainMenus::SetGlobalFlag		0042e6b0		D2Launch/Src/MainMenus.cpp
+002c40ae	002c40f5	71	D2Launch::MainMenus::PollMCPConnectionPump		00432fa0		D2Launch/Src/MainMenus.cpp
+002c40f5	002c4107	18	D2Launch::MainMenus::GetGlobalValue2		0042f6d0		
+002c4107	002c414e	71	D2Launch::MainMenus::PollMCPCharLogonPump		00432fe0		D2Launch/Src/MainMenus.cpp
+002c414e	002c4195	71	D2Launch::MainMenus::PollMCPJoinGamePump		00433020		D2Launch/Src/MainMenus.cpp
+002c4195	002c41dc	71	D2Launch::MainMenus::PollMCPCreateGamePump		00433060		D2Launch/Src/MainMenus.cpp
+002c41dc	002c42a3	199	D2Launch::MainMenus::SetPaletteForDraw		0042f2e0		
+002c42a3	002c430c	105	D2Launch::MainMenus::FormsCreateAnyFormFromList		0042f3a0		
+002c430c	002c4355	73	D2Launch::MainMenus::FormsFreeList		0042f3f0		
+002c4355	002c43be	105	D2Launch::MainMenus::FormsCreateAnyFormFromListExEx		0042f430		
+002c43be	002c4456	152	D2Launch::MainMenus::FormsFreeLists		0042f480		
+002c4458	002c4783	811	D2Launch::MainMenus::UIMenuMainMenuAgain		00435330		
+002c4783	002c484e	203	D2Launch::MainMenus::UIMenuCreatePopupWithContent		00433130		D2Launch/Src/MainMenus.cpp
+002c484e	002c4929	219	D2Launch::MainMenus::sSetMultilineText		004330a0		D2Launch/Src/MainMenus.cpp
+002c4929	002c4a64	315	D2Launch::MainMenus::UIMenuCreatePopupWithContentAndFooter		004331c0		D2Launch/Src/MainMenus.cpp
+002c4a64	002c4b8d	297	D2Launch::MainMenus::UIMenuCrashingCantTestIt		004332b0		D2Launch/Src/MainMenus.cpp
+002c4b8d	002c4c8c	255	D2Launch::MainMenus::ShowPopupDialog		00433380		D2Launch/Src/MainMenus.cpp
+002c4c8d	002c4cb2	37	D2Launch::MainMenus::ShowPopupWithCancel		00433450		D2Launch/Src/MainMenus.cpp
+002c4cb2	002c4d4e	156	D2Launch::MainMenus::UIMenuCreateSmallPopup		00433460		D2Launch/Src/MainMenus.cpp
+002c4d4e	002c4f1b	461	D2Launch::MainMenus::CreateMessageBox		0042f540		
+002c4f1b	002c4f30	21	D2Launch::MainMenus::DismissPopup		004334d0		D2Launch/Src/MainMenus.cpp
+002c4f30	002c4f39	9	D2Launch::MainMenus::FormsFreeListJmp		0042f880		
+002c4f39	002c4f4b	18	D2Launch::MainMenus::SetConnectFlag		0042f6c0		
+002c4f4b	002c504a	255	D2Launch::MainMenus::UIMenuPleaseWaitWithCancelButton		0042f6e0		
+002c504a	002c50fc	178	D2Launch::MainMenus::UIMenuPleaseWaitWithWorkingCancelButton		0042f800		
+002c50fc	002c5282	390	D2Launch::MainMenus::UIMenuDownloadingPatch		0042f890		
+002c5282	002c5347	197	D2Launch::MainMenus::UpdateProgressBar		0042f990		
+002c5347	002c5359	18	D2Launch::MainMenus::ClearPatchDownloadFlag		0042fa20		D2Launch/Src/MainMenus.cpp
+002c5359	002c536b	18	D2Launch::MainMenus::GetPatchDownloadFlag		0042fa30		
+002c536b	002c5543	472	D2Launch::MainMenus::UIMenuMainMenu		004336c0		D2Launch/Src/MainMenus.cpp
+002c5543	002c56b4	369	D2Launch::MainMenus::UIMenuShowRealmNameOnButton		00431af0		D2Launch/Src/MainMenus.cpp
+002c56b4	002c56cd	25	D2Launch::MainMenus::CloseAndLaunchCharSelect		0042fdd0		D2Launch/Src/MainMenus.cpp
 002c56cd	002c570a	61	D2Launch::MainMenus::FUN_002c56cd				D2Launch/Src/MainMenus.cpp
-002c570a	002c5747	61	D2Launch::MainMenus::MAINMENU_ValidateCharNameChar		0042fde0		
-002c5747	002c575c	21	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_ValidatePasswordChangeForm		00433be0		D2Launch/Src/MainMenus.cpp
-002c575c	002c5766	10	D2Launch::MainMenus::MAINMENUS_EditBoxFilter_ReturnTrue_ForMainMenuAgain		0042fe60		
-002c5766	002c57e4	126	D2Launch::MainMenus::MAINMENU_ValidatePasswordChangeForm		004306c0		
-002c57e4	002c57f8	20	D2Launch::MainMenus::MAINMENU_SetGlobalValue3		0042ff10		D2Launch/Src/MainMenus.cpp
-002c57f8	002c58e5	237	D2Launch::MainMenus::MAINMENU_UpdateIPAddressDisplay		0042ff20		
-002c58e5	002c5a7b	406	D2Launch::MainMenus::UIMENU_TCPIPOptions		0042ffe0		
-002c5a7b	002c5d16	667	D2Launch::MainMenus::UIMENU_CreateBattleNetAccount		004301a0		
-002c5d16	002c5d53	61	D2Launch::MainMenus::MAINMENU_ValidateGameNameChar		0042fe70		
-002c5d53	002c5d5d	10	D2Launch::MainMenus::MAINMENUS_EditBoxFilter_ReturnTrue_ForBnetAccountForms		0042ff00		
-002c5d5d	002c6282	1317	D2Launch::MainMenus::UIMENU_ShowTermsOfService	D2Launch/Src/MainMenus.cpp	00433810		D2Launch/Src/MainMenus.cpp
-002c6282	002c62b6	52	D2Launch::MainMenus::MAINMENU_PollRevisionCheckPump		00430400		D2Launch/Src/MainMenus.cpp
-002c62b6	002c632a	116	D2Launch::MainMenus::UIMENU_BackgroundAndExpansionText		00430390		D2Launch/Src/MainMenus.cpp
-002c632a	002c63eb	193	D2Launch::MainMenus::UIMENU_AreYouSureToCreateHardcoreCharacter		00430520		D2Launch/Src/MainMenus.cpp
-002c63eb	002c67ee	1027	D2Launch::MainMenus::NET_MCP_CLIENT_HandleCharCreation		00435e10		D2Launch/Src/MainMenus.cpp
-002c67ee	002c6e35	1607	D2Launch::MainMenus::UIMENU_CreateHeroSinglePlayer		00435580		D2Launch/Src/MainMenus.cpp
-002c6e35	002c771f	2282	D2Launch::MainMenus::IMAGE_LoadPredefinedImagesEx		004326f0		D2Launch/Src/MainMenus.cpp
-002c771f	002c77b3	148	D2Launch::MainMenus::MAINMENU_ValidateCharacterName		00430590		D2Launch/Src/MainMenus.cpp
-002c77b3	002c77c8	21	D2Launch::MainMenus::EDITBOX_Cb_MAINMENU_ValidateCharacterNameCallback		00433bd0		D2Launch/Src/MainMenus.cpp
-002c77c8	002c7896	206	D2Launch::MainMenus::MAINMENU_ValidateCharacterNameCallback		00430620		D2Launch/Src/MainMenus.cpp
-002c7896	002c797f	130	D2Launch::MainMenus::MAINMENU_SetSelectedClassInINI		00431e70		D2Launch/Src/MainMenus.cpp
-002c799c	002c7a8e	242	D2Launch::MainMenus::MAINMENU_SetClassDescriptionTooltip		004307a0		D2Launch/Src/MainMenus.cpp
+002c570a	002c5747	61	D2Launch::MainMenus::CheckCharNameChar		0042fde0		
+002c5747	002c575c	21	D2Launch::MainMenus::EditboxCallbackMainMenuValidatePasswordChangeForm		00433be0		D2Launch/Src/MainMenus.cpp
+002c575c	002c5766	10	D2Launch::MainMenus::EditBoxFilterReturnTrueForMainMenuAgain		0042fe60		
+002c5766	002c57e4	126	D2Launch::MainMenus::ValidatePasswordChangeForm		004306c0		
+002c57e4	002c57f8	20	D2Launch::MainMenus::SetGlobalValue3		0042ff10		D2Launch/Src/MainMenus.cpp
+002c57f8	002c58e5	237	D2Launch::MainMenus::UpdateIPAddressDisplay		0042ff20		
+002c58e5	002c5a7b	406	D2Launch::MainMenus::UIMenuTCPIPOptions		0042ffe0		
+002c5a7b	002c5d16	667	D2Launch::MainMenus::UIMenuCreateBattleNetAccount		004301a0		
+002c5d16	002c5d53	61	D2Launch::MainMenus::CheckGameNameChar		0042fe70		
+002c5d53	002c5d5d	10	D2Launch::MainMenus::EditBoxFilterReturnTrueForBnetAccountForms		0042ff00		
+002c5d5d	002c6282	1317	D2Launch::MainMenus::UIMenuShowTermsOfService	D2Launch/Src/MainMenus.cpp	00433810		D2Launch/Src/MainMenus.cpp
+002c6282	002c62b6	52	D2Launch::MainMenus::PollRevisionCheckPump		00430400		D2Launch/Src/MainMenus.cpp
+002c62b6	002c632a	116	D2Launch::MainMenus::UIMenuBackgroundAndExpansionText		00430390		D2Launch/Src/MainMenus.cpp
+002c632a	002c63eb	193	D2Launch::MainMenus::UIMenuAreYouSureToCreateHardcoreCharacter		00430520		D2Launch/Src/MainMenus.cpp
+002c63eb	002c67ee	1027	D2Launch::MainMenus::MCPHandleCharCreation		00435e10		D2Launch/Src/MainMenus.cpp
+002c67ee	002c6e35	1607	D2Launch::MainMenus::UIMenuCreateHeroSinglePlayer		00435580		D2Launch/Src/MainMenus.cpp
+002c6e35	002c771f	2282	D2Launch::MainMenus::ImageLoadPredefinedImagesEx		004326f0		D2Launch/Src/MainMenus.cpp
+002c771f	002c77b3	148	D2Launch::MainMenus::CheckCharacterName		00430590		D2Launch/Src/MainMenus.cpp
+002c77b3	002c77c8	21	D2Launch::MainMenus::EditboxCallbackMainMenuCheckCharacterNameCallback		00433bd0		D2Launch/Src/MainMenus.cpp
+002c77c8	002c7896	206	D2Launch::MainMenus::CheckCharacterNameCallback		00430620		D2Launch/Src/MainMenus.cpp
+002c7896	002c797f	130	D2Launch::MainMenus::sSetSelectedClassInINI		00431e70		D2Launch/Src/MainMenus.cpp
+002c799c	002c7a8e	242	D2Launch::MainMenus::SetClassDescriptionTooltip		004307a0		D2Launch/Src/MainMenus.cpp
 002c7a8e	002c7aa3	21	D2Launch::MainMenus::MAINMENU_ResetSelectedCharGameState		004309b0		D2Launch/Src/MainMenus.cpp
-002c7aa3	002c7bf7	340	D2Launch::MainMenus::MAINMENU_FreeRealmList	D2Launch/Src/MainMenus.cpp	00430a20		D2Launch/Src/MainMenus.cpp
-002c7bf7	002c7c1c	37	D2Launch::MainMenus::MAINMENU_CompareRealmNames		00430b00		D2Launch/Src/MainMenus.cpp
-002c7c1c	002c7c2d	17	D2Launch::MainMenus::MAINMENU_GetRealmCount		00430b40		D2Launch/Src/MainMenus.cpp
-002c7c2d	002c7c7c	79	D2Launch::MainMenus::MAINMENU_GetRealmName		00430b50		D2Launch/Src/MainMenus.cpp
-002c7c7c	002c7ee8	620	D2Launch::MainMenus::MAINMENU_QueryAndBuildRealmList	D2Launch/Src/MainMenus.cpp	00434060		D2Launch/Src/MainMenus.cpp
-002c7ee8	002c7efd	21	D2Launch::MainMenus::MAINMENU_ClearLoopFlagPump		00431d10		D2Launch/Src/MainMenus.cpp
-002c7efd	002c7f07	10	D2Launch::MainMenus::MAINMENU_ReturnTrue				D2Launch/Src/MainMenus.cpp
+002c7aa3	002c7bf7	340	D2Launch::MainMenus::FreeRealmList	D2Launch/Src/MainMenus.cpp	00430a20		D2Launch/Src/MainMenus.cpp
+002c7bf7	002c7c1c	37	D2Launch::MainMenus::CompareRealmNames		00430b00		D2Launch/Src/MainMenus.cpp
+002c7c1c	002c7c2d	17	D2Launch::MainMenus::GetRealmCount		00430b40		D2Launch/Src/MainMenus.cpp
+002c7c2d	002c7c7c	79	D2Launch::MainMenus::GetRealmName		00430b50		D2Launch/Src/MainMenus.cpp
+002c7c7c	002c7ee8	620	D2Launch::MainMenus::QueryAndBuildRealmList	D2Launch/Src/MainMenus.cpp	00434060		D2Launch/Src/MainMenus.cpp
+002c7ee8	002c7efd	21	D2Launch::MainMenus::ClearLoopFlagPump		00431d10		D2Launch/Src/MainMenus.cpp
+002c7efd	002c7f07	10	D2Launch::MainMenus::MenuFrameCallback				D2Launch/Src/MainMenus.cpp
 002c7f07	002c94ad	5542	D2Launch::MainMenus::MAINMENU_RunFrontEnd		004359d0		D2Launch/Src/MainMenus.cpp
-002c94ad	002c953a	141	D2Launch::MainMenus::SAVEFILE_FindAllSaveFiles		00430bc0		D2Launch/Src/MainMenus.cpp
-002c953a	002c959d	99	D2Launch::MainMenus::MAINMENU_AppendCreditsEnd		00430c80		D2Launch/Src/MainMenus.cpp
-002c959d	002c96e5	328	D2Launch::MainMenus::MAINMENU_SyncCreditsColumns		00430ef0		D2Launch/Src/MainMenus.cpp
+002c94ad	002c953a	141	D2Launch::MainMenus::SaveFileFindAllSaveFiles		00430bc0		D2Launch/Src/MainMenus.cpp
+002c953a	002c959d	99	D2Launch::MainMenus::AppendCreditsEnd		00430c80		D2Launch/Src/MainMenus.cpp
+002c959d	002c96e5	328	D2Launch::MainMenus::SyncCreditsColumns		00430ef0		D2Launch/Src/MainMenus.cpp
 002c96e5	002c9dce	1769	D2Launch::MainMenus::MAINMENU_LoadCreditsText	D2Launch/Src/MainMenus.cpp	00431050		D2Launch/Src/MainMenus.cpp
-002c9dce	002c9eb7	233	D2Launch::MainMenus::UIMENU_PleaseInsertExpansionCdWithNotWorkingCancelButton		00431570		D2Launch/Src/MainMenus.cpp
+002c9dce	002c9eb7	233	D2Launch::MainMenus::UIMenuPleaseInsertExpansionCdWithNotWorkingCancelButton		00431570		D2Launch/Src/MainMenus.cpp
 002c9eb7	002c9f0f	88	D2Launch::MainMenus::MAINMENU_RunInsertExpansionCdDialog			0	D2Launch/Src/MainMenus.cpp
 002c9f0f	002c9faa	155	D2Launch::MainMenus::MAINMENU_PollInsertCdDialog			0	D2Launch/Src/MainMenus.cpp
-002c9faa	002ca002	88	D2Launch::MainMenus::fpInsertExpansionCd		004342e0		D2Launch/Src/MainMenus.cpp
-002ca002	002ca053	81	D2Launch::MainMenus::fpRequiredUserAction		00431a00		D2Launch/Src/MainMenus.cpp
-002ca053	002ca117	196	D2Launch::MainMenus::UIMENU_PlayCutScene		00431870		D2Launch/Src/MainMenus.cpp
-002ca117	002ca20d	246	D2Launch::MainMenus::UIMENU_PleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons		00431970		D2Launch/Src/MainMenus.cpp
-002ca20d	002ca29a	141	D2Launch::MainMenus::MAINMENU_DetectDoubleClick		00431a60		D2Launch/Src/MainMenus.cpp
-002ca29b	002ca334	153	D2Launch::MainMenus::MAINMENU_HandleNetworkPacket		00431c90		D2Launch/Src/MainMenus.cpp
-002ca334	002ca36d	57	D2Launch::MainMenus::MAINMENU_CreateGameServerThreadPump		00431e30		D2Launch/Src/MainMenus.cpp
-002ca36d	002ca3d8	107	D2Launch::MainMenus::MAINMENU_DeleteCharacterOnRealm		00434960		
-002ca3d8	002ca516	318	D2Launch::MainMenus::MAINMENU_ConnectToRealm		00432480		D2Launch/Src/MainMenus.cpp
-002ca516	002ca581	107	D2Launch::MainMenus::MAINMENU_UpgradeCharacterToExpansion		004349b0		
+002c9faa	002ca002	88	D2Launch::MainMenus::InsertExpansionCd		004342e0		D2Launch/Src/MainMenus.cpp
+002ca002	002ca053	81	D2Launch::MainMenus::RequiredUserAction		00431a00		D2Launch/Src/MainMenus.cpp
+002ca053	002ca117	196	D2Launch::MainMenus::sUIMenuPlayCutScene		00431870		D2Launch/Src/MainMenus.cpp
+002ca117	002ca20d	246	D2Launch::MainMenus::UIMenuPleaseInsertCinematicDiscWithCancelAndNotWorkingOkButtons		00431970		D2Launch/Src/MainMenus.cpp
+002ca20d	002ca29a	141	D2Launch::MainMenus::DetectDoubleClick		00431a60		D2Launch/Src/MainMenus.cpp
+002ca29b	002ca334	153	D2Launch::MainMenus::HandleNetworkPacket		00431c90		D2Launch/Src/MainMenus.cpp
+002ca334	002ca36d	57	D2Launch::MainMenus::CreateGameServerThreadPump		00431e30		D2Launch/Src/MainMenus.cpp
+002ca36d	002ca3d8	107	D2Launch::MainMenus::DeleteCharacterOnRealm		00434960		
+002ca3d8	002ca516	318	D2Launch::MainMenus::ConnectToRealm		00432480		D2Launch/Src/MainMenus.cpp
+002ca516	002ca581	107	D2Launch::MainMenus::UpgradeCharacterToExpansion		004349b0		
 002ca581	002ca98a	1033	D2Launch::MainMenus::SelectedCharBnetSingleTcpIp		00434a00		
-002ca98a	002caa2c	162	D2Launch::MainMenus::MAINMENU_PlayD2Intro		00433640		D2Launch/Src/MainMenus.cpp
-002caa2c	002cac7f	595	D2Launch::MainMenus::UIMENU_MainScreenBeforeMenu		0042fb20		
-002cac80	002cad28	168	D2Launch::MainMenus::MAINMENU_SaveAccountAndPasswordToINI		00432080		D2Launch/Src/MainMenus.cpp
-002cad28	002cafcc	676	D2Launch::MainMenus::UIMENU_ChangePassword		00432100		D2Launch/Src/MainMenus.cpp
-002cafcd	002cb04b	126	D2Launch::MainMenus::MAINMENU_PollMCPThreadStatus		00432400		D2Launch/Src/MainMenus.cpp
-002cb04b	002cb080	53	D2Launch::MainMenus::MAINMENU_PollMCPThreadStatusPump		00432450		D2Launch/Src/MainMenus.cpp
-002cb080	002cb133	179	D2Launch::MainMenus::UIMENU_AnotherSmallPopupWithContentAndSomeKindofTypeSelection		00435180		
-002cb133	002cb1f2	191	D2Launch::MainMenus::MAINMENU_AdjustFormsForKorean		00432ef0		D2Launch/Src/MainMenus.cpp
+002ca98a	002caa2c	162	D2Launch::MainMenus::PlayD2Intro		00433640		D2Launch/Src/MainMenus.cpp
+002caa2c	002cac7f	595	D2Launch::MainMenus::UIMenuMainScreenBeforeMenu		0042fb20		
+002cac80	002cad28	168	D2Launch::MainMenus::sSaveAccountAndPasswordToINI		00432080		D2Launch/Src/MainMenus.cpp
+002cad28	002cafcc	676	D2Launch::MainMenus::UIMenuChangePassword		00432100		D2Launch/Src/MainMenus.cpp
+002cafcd	002cb04b	126	D2Launch::MainMenus::PollMCPThreadStatus		00432400		D2Launch/Src/MainMenus.cpp
+002cb04b	002cb080	53	D2Launch::MainMenus::PollMCPThreadStatusPump		00432450		D2Launch/Src/MainMenus.cpp
+002cb080	002cb133	179	D2Launch::MainMenus::UIMenuAnotherSmallPopupWithContentAndSomeKindofTypeSelection		00435180		
+002cb133	002cb1f2	191	D2Launch::MainMenus::AdjustFormsForKorean		00432ef0		D2Launch/Src/MainMenus.cpp
 002cb1f2	002cb2a6	180	D2Launch::MainMenus::GetAndDispatchAllPossible		004317d0		D2Launch/Src/MainMenus.cpp
-002cb2a6	002cb34c	166	D2Launch::MainMenus::MAINMENU_GetLocalizedFilePath		0042fd10		
+002cb2a6	002cb34c	166	D2Launch::MainMenus::sGetLocalizedFilePath		0042fd10		
 002cb34c	002cb38e	66	D2Launch::MainMenus::MAINMENU_DoesArchiveFileExist		0042fce0		
 002cb38e	002cb3dd	79	MAINMENU_IsAsciiAlphabeticChar		0042e630		
-002cb3dd	002cb562	389	D2Launch::Launcher::LAUNCHER_InitNewCharacterSaveFile		0043c540		
-002cb562	002cb57a	24	D2Launch::Launcher::LAUNCHER_MarkCharacterHardcore		0043c6a0		
-002cb57a	002cb6f2	340	D2Launch::Launcher::LAUNCHER_WriteSaveFileToD2s		0043c6b0		
-002cb6f2	002cb882	400	D2Launch::Launcher::LAUNCHER_DeleteCharacterFiles		0043c750		
-002cb882	002cbafd	635	D2Launch::Launcher::LAUNCHER_LoadCharacterAppearanceFromD2s		0043c8a0		
+002cb3dd	002cb562	389	D2Launch::Launcher::InitNewCharacterSaveFile		0043c540		
+002cb562	002cb57a	24	D2Launch::Launcher::MarkCharacterHardcore		0043c6a0		
+002cb57a	002cb6f2	340	D2Launch::Launcher::WriteSaveFileToD2s		0043c6b0		
+002cb6f2	002cb882	400	D2Launch::Launcher::DeleteCharacterFiles		0043c750		
+002cb882	002cbafd	635	D2Launch::Launcher::LoadCharacterAppearanceFromD2s		0043c8a0		
 002cbafd	002cbd0d	528	D2Launch::Launcher::UpdateSaveFileToExpansion		0043caa0		
 002cbd10	002cbd6b	91	FUN_002cbd10			13	
-002cbd6b	002cbdc7	92	D2Launch::Launcher::UIMENU_MainMenuWithoutMenuButWithDiabloLogo		0043c4f0		
+002cbd6b	002cbdc7	92	D2Launch::Launcher::UIMenuMainMenuWithoutMenuButWithDiabloLogo		0043c4f0		
 002cbdc7	002cbdd1	10	D2MCPClient::McpConnect::IncomingReturn4		0044ab70		
 002cbdd1	002cbdfb	42	D2MCPClient::McpConnect::ReceiveCharCreate		0044aba0		
 002cbdfb	002cbe25	42	D2MCPClient::McpConnect::ReceiveCharLogon		0044abc0		
@@ -10538,210 +10538,210 @@ addr	end	bytes	name	file_literal	win_twin	win_candidates	file_map
 002cd885	002cd8ce	73	D2MCPClient::McpConnect::SendCharList2		0044aab0		
 002cd8ce	002cd99f	209	D2MCPClient::McpConnect::SendCharRank		0044aae0		
 002cd9a0	002cdc4c	684	D2Multi::CHATDLG_DestroyFormsAndCreateTcpIpGameList		00442370		
-002cdc4c	002cdcb0	100	D2Multi::CHATDLG_DestroyFormsAndShowLadder		0043f970		
-002cdcb0	002cdcf3	67	D2Multi::CHATDLG_ShowGatewaySelectTitle		00440db0		
-002cdcf3	002cdd0f	28	CHATDLG_OnPressUserListPrevPage		0043d9e0		
-002cdd0f	002cdd2b	28	CHATDLG_OnPressUserListNextPage		0043da00		
-002cdd2b	002cdd47	28	CHATDLG_OnPressUserListPrevLine		0043da20		
-002cdd47	002cdd63	28	CHATDLG_OnPressUserListNextLine		0043da30		
-002cdd63	002cddf2	143	D2Multi::OOGUtilities::OOGUTIL_OpenBrowserWithURL		00440de0		
-002cddf2	002cded4	226	D2Multi::OOGUtilities::OOGUTIL_JoinDefaultChannel		004412a0		
-002cded4	002cdfdf	267	D2Multi::OOGUtilities::OOGUTIL_SendChatMessageWide		004429a0		D2Multi/Src/ChatDlg.cpp
-002cdfdf	002ce161	386	D2Multi::ChatDlg::CHATDLG_ToggleLadderNews		0043f630		D2Multi/Src/ChatDlg.cpp
-002ce161	002ce189	40	D2Multi::ChatDlg::CHATDLG_InvokeCallbackIfSet		0043eb10		D2Multi/Src/ChatDlg.cpp
-002ce189	002ce1ba	49	D2Multi::ChatDlg::CHATDLG_OnPressChatWarningCancel		00440120		D2Multi/Src/ChatDlg.cpp
-002ce1ba	002ce1d4	26	D2Multi::OOGUtilities::OOGUTIL_OnPressChatWarningOk		004428b0		D2Multi/Src/ChatDlg.cpp
-002ce1d4	002ce27c	168	D2Multi::OOGUtilities::OOGUTIL_JoinChannelFromInput		00441240		
-002ce27c	002ce37f	259	D2Multi::OOGUtilities::OOGUTIL_HandleChannelListDoubleClick		00441320		D2Multi/Src/ChatDlg.cpp
-002ce37f	002ce3b0	49	D2Multi::ChatDlg::CHATDLG_OnPressLadderClassicHardcore		00442350		D2Multi/Src/ChatDlg.cpp
-002ce3b0	002ce3c5	21	D2Multi::CHATDLG_OnPressDestroyAllForms		004403e0		D2Multi/Src/ChatDlg.cpp
-002ce3c5	002ce3f6	49	D2Multi::ChatDlg::CHATDLG_OnPressLadderClassicSoftcore		00440c10		D2Multi/Src/ChatDlg.cpp
-002ce3f6	002ce427	49	D2Multi::ChatDlg::CHATDLG_OnPressLadderExpansionHardcore		00440c70		D2Multi/Src/ChatDlg.cpp
-002ce427	002ce458	49	D2Multi::ChatDlg::CHATDLG_OnPressLadderExpansionSoftcore		00440c40		D2Multi/Src/ChatDlg.cpp
-002ce458	002ce472	26	D2Multi::ChatDlg::CHATDLG_OnPressCloseDialog		00440240		D2Multi/Src/ChatDlg.cpp
-002ce472	002ce4d6	100	D2Multi::ChatDlg::CHATDLG_OnPressCloseLadderBoard		00440260		D2Multi/Src/ChatDlg.cpp
-002ce4d6	002ce544	110	D2Multi::ChatDlg::CHATDLG_OnPressLadderOverall		0043f1d0		D2Multi/Src/ChatDlg.cpp
-002ce544	002ce5b5	113	D2Multi::ChatDlg::CHATDLG_OnPressLadderAmazon		0043f230		D2Multi/Src/ChatDlg.cpp
-002ce5b5	002ce626	113	D2Multi::ChatDlg::CHATDLG_OnPressLadderSorceress		0043f290		D2Multi/Src/ChatDlg.cpp
-002ce626	002ce697	113	D2Multi::ChatDlg::CHATDLG_OnPressLadderNecromancer		0043f2f0		D2Multi/Src/ChatDlg.cpp
-002ce697	002ce708	113	D2Multi::ChatDlg::CHATDLG_OnPressLadderPaladin		0043f350		D2Multi/Src/ChatDlg.cpp
+002cdc4c	002cdcb0	100	D2Multi::ChatDlgFreeFormsAndShowLadder		0043f970		
+002cdcb0	002cdcf3	67	D2Multi::ChatDlgShowGatewaySelectTitle		00440db0		
+002cdcf3	002cdd0f	28	OnPressUserListPrevPage		0043d9e0		
+002cdd0f	002cdd2b	28	OnPressUserListNextPage		0043da00		
+002cdd2b	002cdd47	28	OnPressUserListPrevLine		0043da20		
+002cdd47	002cdd63	28	OnPressUserListNextLine		0043da30		
+002cdd63	002cddf2	143	D2Multi::OOGUtilities::OpenBrowserWithURL		00440de0		
+002cddf2	002cded4	226	D2Multi::OOGUtilities::JoinDefaultChannel		004412a0		
+002cded4	002cdfdf	267	D2Multi::OOGUtilities::SendChatMessageWide		004429a0		D2Multi/Src/ChatDlg.cpp
+002cdfdf	002ce161	386	D2Multi::ChatDlg::ToggleLadderNews		0043f630		D2Multi/Src/ChatDlg.cpp
+002ce161	002ce189	40	D2Multi::ChatDlg::InvokeCallbackIfSet		0043eb10		D2Multi/Src/ChatDlg.cpp
+002ce189	002ce1ba	49	D2Multi::ChatDlg::OnPressChatWarningCancel		00440120		D2Multi/Src/ChatDlg.cpp
+002ce1ba	002ce1d4	26	D2Multi::OOGUtilities::OnPressChatWarningOk		004428b0		D2Multi/Src/ChatDlg.cpp
+002ce1d4	002ce27c	168	D2Multi::OOGUtilities::JoinChannelFromInput		00441240		
+002ce27c	002ce37f	259	D2Multi::OOGUtilities::HandleChannelListDoubleClick		00441320		D2Multi/Src/ChatDlg.cpp
+002ce37f	002ce3b0	49	D2Multi::ChatDlg::OnPressLadderClassicHardcore		00442350		D2Multi/Src/ChatDlg.cpp
+002ce3b0	002ce3c5	21	D2Multi::ChatDlgOnPressDestroyAllForms		004403e0		D2Multi/Src/ChatDlg.cpp
+002ce3c5	002ce3f6	49	D2Multi::ChatDlg::OnPressLadderClassicSoftcore		00440c10		D2Multi/Src/ChatDlg.cpp
+002ce3f6	002ce427	49	D2Multi::ChatDlg::OnPressLadderExpansionHardcore		00440c70		D2Multi/Src/ChatDlg.cpp
+002ce427	002ce458	49	D2Multi::ChatDlg::OnPressLadderExpansionSoftcore		00440c40		D2Multi/Src/ChatDlg.cpp
+002ce458	002ce472	26	D2Multi::ChatDlg::OnPressCloseDialog		00440240		D2Multi/Src/ChatDlg.cpp
+002ce472	002ce4d6	100	D2Multi::ChatDlg::OnPressCloseLadderBoard		00440260		D2Multi/Src/ChatDlg.cpp
+002ce4d6	002ce544	110	D2Multi::ChatDlg::OnPressLadderOverall		0043f1d0		D2Multi/Src/ChatDlg.cpp
+002ce544	002ce5b5	113	D2Multi::ChatDlg::OnPressLadderAmazon		0043f230		D2Multi/Src/ChatDlg.cpp
+002ce5b5	002ce626	113	D2Multi::ChatDlg::OnPressLadderSorceress		0043f290		D2Multi/Src/ChatDlg.cpp
+002ce626	002ce697	113	D2Multi::ChatDlg::OnPressLadderNecromancer		0043f2f0		D2Multi/Src/ChatDlg.cpp
+002ce697	002ce708	113	D2Multi::ChatDlg::OnPressLadderPaladin		0043f350		D2Multi/Src/ChatDlg.cpp
 002ce708	002ce779	113	D2Multi::ChatDlg::CHATDLG_ChangeLadderFilter		0043f3b0		D2Multi/Src/ChatDlg.cpp
-002ce779	002ce7ea	113	D2Multi::ChatDlg::CHATDLG_OnPressLadderDruid		0043f410		D2Multi/Src/ChatDlg.cpp
-002ce7ea	002ce85b	113	D2Multi::ChatDlg::CHATDLG_OnPressLadderAssassin		0043f470		D2Multi/Src/ChatDlg.cpp
+002ce779	002ce7ea	113	D2Multi::ChatDlg::OnPressLadderDruid		0043f410		D2Multi/Src/ChatDlg.cpp
+002ce7ea	002ce85b	113	D2Multi::ChatDlg::OnPressLadderAssassin		0043f470		D2Multi/Src/ChatDlg.cpp
 002ce85b	002ce898	61	D2Multi::ChatDlg::CHATDLG_LadderPageUp		0043ece0		D2Multi/Src/ChatDlg.cpp
 002ce898	002ce8eb	83	D2Multi::ChatDlg::CHATDLG_LadderPageDown		0043ed10		D2Multi/Src/ChatDlg.cpp
 002ce8eb	002ce985	154	D2Multi::CHATDLG_Unused1		00440350		D2Multi/Src/ChatDlg.cpp
-002ce985	002ce99a	21	D2Multi::ChatDlg::CHATDLG_OnPressChatCommandsOK		0043f720		D2Multi/Src/ChatDlg.cpp
+002ce985	002ce99a	21	D2Multi::ChatDlg::OnPressChatCommandsOK		0043f720		D2Multi/Src/ChatDlg.cpp
 002ce99a	002ceab7	285	D2Multi::ChatDlg::CHATDLG_DestroyChatControls		0043f8c0		D2Multi/Src/ChatDlg.cpp
-002ceab7	002ceb18	97	D2Multi::ChatDlg::FORMS_DestroyListEx		0043ea20		D2Multi/Src/ChatDlg.cpp
-002ceb18	002cf49c	2436	D2Multi::Launcher::IMAGE_LoadPredefinedImagesExEx		0043cc30		D2Multi/Src/ChatDlg.cpp
-002cf49c	002cfa95	1529	D2Multi::Launcher::LAUNCHER_FreeLauncherImages		0043d510		D2Multi/Src/ChatDlg.cpp
-002cfa95	002cfab8	35	D2Multi::Launcher::LAUNCHER_RestoreFocusToControl		0043d990		D2Multi/Src/ChatDlg.cpp
+002ceab7	002ceb18	97	D2Multi::ChatDlg::FormsFreeListEx		0043ea20		D2Multi/Src/ChatDlg.cpp
+002ceb18	002cf49c	2436	D2Multi::Launcher::ImageLoadPredefinedImagesExEx		0043cc30		D2Multi/Src/ChatDlg.cpp
+002cf49c	002cfa95	1529	D2Multi::Launcher::LauncherFreeLauncherImages		0043d510		D2Multi/Src/ChatDlg.cpp
+002cfa95	002cfab8	35	D2Multi::Launcher::LauncherRestoreFocusToControl		0043d990		D2Multi/Src/ChatDlg.cpp
 002cfab8	002cfae3	43	D2Multi::Launcher::LAUNCHER_SetControlDisabledState		0043dad0		
-002cfae3	002cfaf5	18	D2Multi::Launcher::CHATDLG_IsLobbyInitialized		0043db10		
-002cfaf5	002cfbac	183	D2Multi::ChatDlg::UIMENU_DrawTitleOnCenterSmaller		00440140		D2Multi/Src/ChatDlg.cpp
-002cfbac	002cfbd1	37	D2Multi::OOG::OOGUTIL_DrawCallback_SetModeAndClearMsgLoop		0043e6c0		D2Multi/Src/ChatDlg.cpp
-002cfbd1	002cfbf1	32	D2Multi::ChatDlg::CHATDLG_EnqueueClearMessage		0043e570		D2Multi/Src/ChatDlg.cpp
-002cfbf1	002cff1d	812	D2Multi::ChatDlg::CHATDLG_CreateAllForms		0043fc20		D2Multi/Src/ChatDlg.cpp
-002cff1d	002cffdc	191	D2Multi::ChatDlg::UIMENU_DrawSpecificJoinGameError		0043fb50		D2Multi/Src/ChatDlg.cpp
-002cffdc	002d0056	122	D2Multi::OOGUtilities::OOGUTIL_JoinChannelAndDestroyForms		004411e0		
+002cfae3	002cfaf5	18	D2Multi::Launcher::IsLobbyInitialized		0043db10		
+002cfaf5	002cfbac	183	D2Multi::ChatDlg::UIMenuDrawTitleOnCenterSmaller		00440140		D2Multi/Src/ChatDlg.cpp
+002cfbac	002cfbd1	37	D2Multi::OOG::DrawCallbackSetModeAndClearMsgLoop		0043e6c0		D2Multi/Src/ChatDlg.cpp
+002cfbd1	002cfbf1	32	D2Multi::ChatDlg::EnqueueClearMessage		0043e570		D2Multi/Src/ChatDlg.cpp
+002cfbf1	002cff1d	812	D2Multi::ChatDlg::CreateAllForms		0043fc20		D2Multi/Src/ChatDlg.cpp
+002cff1d	002cffdc	191	D2Multi::ChatDlg::UIMenuDrawSpecificJoinGameError		0043fb50		D2Multi/Src/ChatDlg.cpp
+002cffdc	002d0056	122	D2Multi::OOGUtilities::JoinChannelAndFreeForms		004411e0		
 002d0056	002d07b7	1889	D2Multi::OOGUtilities::JoinOrCreateGame	D2Multi/Src/ChatDlg.cpp	00441500		D2Multi/Src/ChatDlg.cpp
-002d07fc	002d0828	44	D2Multi::OOGUtilities::OOG_DisableControlCallback		0043daf0		D2Multi/Src/ChatDlg.cpp
+002d07fc	002d0828	44	D2Multi::OOGUtilities::DisableControlCallback		0043daf0		D2Multi/Src/ChatDlg.cpp
 002d0828	002d094b	291	D2Multi::OOGUtilities::AbleToJoinGameOrBanned		004413e0		D2Multi/Src/ChatDlg.cpp
-002d094b	002d098a	63	D2Multi::OOGUtilities::OOG_WaitMCPThreadDonePump		0043dbc0		D2Multi/Src/ChatDlg.cpp
+002d094b	002d098a	63	D2Multi::OOGUtilities::WaitMCPThreadDonePump		0043dbc0		D2Multi/Src/ChatDlg.cpp
 002d098a	002d09d1	71	D2Multi::ChatDlg::CHATDLG_PollMCPCharLogonPump		0043dbf0		D2Multi/Src/ChatDlg.cpp
-002d09d1	002d0aed	284	D2Multi::OOGUtilities::OOGMENU_RestoreMCPConnection		00441a90		D2Multi/Src/ChatDlg.cpp
-002d0aed	002d0baf	194	D2Multi::ChatDlg::UIMENU_PrintSmallTitleOnCenterScreen		004401c0		D2Multi/Src/ChatDlg.cpp
-002d0baf	002d0bc6	23	D2Multi::OOG::OOGUTIL_PrintCallback_SetFlag		0043d9a0		D2Multi/Src/ChatDlg.cpp
+002d09d1	002d0aed	284	D2Multi::OOGUtilities::OOGMenuRestoreMCPConnection		00441a90		D2Multi/Src/ChatDlg.cpp
+002d0aed	002d0baf	194	D2Multi::ChatDlg::UIMenuPrintSmallTitleOnCenterScreen		004401c0		D2Multi/Src/ChatDlg.cpp
+002d0baf	002d0bc6	23	D2Multi::OOG::PrintCallbackSetFlag		0043d9a0		D2Multi/Src/ChatDlg.cpp
 002d0bc6	002d0bf4	46	D2Multi::Launcher::isServerDown		0043dc30		D2Multi/Src/ChatDlg.cpp
-002d0bf4	002d0c53	95	D2Multi::Launcher::CHATDLG_DestroyAllForms		0043e130		D2Multi/Src/ChatDlg.cpp
-002d0c53	002d0e2d	474	D2Multi::ChatDlg::CHATDLG_HandleTabCompletion		0043f9b0		D2Multi/Src/ChatDlg.cpp
-002d0e2d	002d0e42	21	D2Multi::ComCallback::EDITBOX_Cb_COMCALLBACK_ClearChannelUserList		0043db90		D2Multi/Src/ChatDlg.cpp
-002d0e42	002d1bb0	3438	D2Multi::ChatDlg::CHATDLG_RunChatLobbyScreen	D2Multi/Src/ChatDlg.cpp	00441b70		D2Multi/Src/ChatDlg.cpp
-002d1bcc	002d1c9b	207	D2Multi::ChatDlg::CHATDLG_StorePlayerName	D2Multi/Src/ChatDlg.cpp	00440d10		D2Multi/Src/ChatDlg.cpp
-002d1c9b	002d1dc6	299	D2Multi::ChatDlg::CHATDLG_RefreshGameNameDisplay		0043f730		D2Multi/Src/ChatDlg.cpp
-002d1dc6	002d1f3f	377	D2Multi::ChatDlg::CHATDLG_DisplayTimestampedMessage		0043e4c0		D2Multi/Src/ChatDlg.cpp
-002d1f3f	002d1f60	33	D2Multi::ChatDlg::CHATDLG_CancelGameCreate		0043f850		D2Multi/Src/ChatDlg.cpp
-002d1f60	002d20b0	336	D2Multi::ChatDlg::OOGMENU_CreateGame		0043fe40		D2Multi/Src/ChatDlg.cpp
-002d20b0	002d21fe	334	D2Multi::ChatDlg::OOGMENU_JoinGame		0043ffa0		D2Multi/Src/ChatDlg.cpp
-002d21fe	002d2240	66	D2Multi::OOGUtilities::fAPPMODE_multiplayer_ReturnAppMode_Caller		00442150		D2Multi/Src/ChatDlg.cpp
-002d2242	002d2288	70	D2Multi::ChatDlg::CHATDLG_AppendTextToTextBox_ForComCallback		0043e610		D2Multi/Src/ChatDlg.cpp
-002d2288	002d22e1	89	D2Multi::ChatDlg::FORMS_DisplayBattleNetNews		0043e630		D2Multi/Src/ChatDlg.cpp
-002d22e1	002d25bd	732	D2Multi::OOGUtilities::OOGUTIL_SendChatMessage		004428d0		D2Multi/Src/ChatDlg.cpp
-002d25bd	002d269b	222	D2Multi::ChatDlg::UIMENU_DrawTitleAndSubtitleOnCenterScreen		0043ea70		D2Multi/Src/ChatDlg.cpp
+002d0bf4	002d0c53	95	D2Multi::Launcher::FreeAllForms		0043e130		D2Multi/Src/ChatDlg.cpp
+002d0c53	002d0e2d	474	D2Multi::ChatDlg::HandleTabCompletion		0043f9b0		D2Multi/Src/ChatDlg.cpp
+002d0e2d	002d0e42	21	D2Multi::ComCallback::EditboxCallbackCOMCallbackClearChannelUserList		0043db90		D2Multi/Src/ChatDlg.cpp
+002d0e42	002d1bb0	3438	D2Multi::ChatDlg::RunChatLobbyScreen	D2Multi/Src/ChatDlg.cpp	00441b70		D2Multi/Src/ChatDlg.cpp
+002d1bcc	002d1c9b	207	D2Multi::ChatDlg::StorePlayerName	D2Multi/Src/ChatDlg.cpp	00440d10		D2Multi/Src/ChatDlg.cpp
+002d1c9b	002d1dc6	299	D2Multi::ChatDlg::RefreshGameNameDisplay		0043f730		D2Multi/Src/ChatDlg.cpp
+002d1dc6	002d1f3f	377	D2Multi::ChatDlg::DisplayTimestampedMessage		0043e4c0		D2Multi/Src/ChatDlg.cpp
+002d1f3f	002d1f60	33	D2Multi::ChatDlg::CancelGameCreate		0043f850		D2Multi/Src/ChatDlg.cpp
+002d1f60	002d20b0	336	D2Multi::ChatDlg::OOGMenuCreateGame		0043fe40		D2Multi/Src/ChatDlg.cpp
+002d20b0	002d21fe	334	D2Multi::ChatDlg::OOGMenuJoinGame		0043ffa0		D2Multi/Src/ChatDlg.cpp
+002d21fe	002d2240	66	D2Multi::OOGUtilities::AppModeMultiplayerReturnAppModeCaller		00442150		D2Multi/Src/ChatDlg.cpp
+002d2242	002d2288	70	D2Multi::ChatDlg::AppendTextToTextBoxForComCallback		0043e610		D2Multi/Src/ChatDlg.cpp
+002d2288	002d22e1	89	D2Multi::ChatDlg::FormsDisplayBattleNetNews		0043e630		D2Multi/Src/ChatDlg.cpp
+002d22e1	002d25bd	732	D2Multi::OOGUtilities::OOGUtilSendChatMessage		004428d0		D2Multi/Src/ChatDlg.cpp
+002d25bd	002d269b	222	D2Multi::ChatDlg::UIMenuDrawTitleAndSubtitleOnCenterScreen		0043ea70		D2Multi/Src/ChatDlg.cpp
 002d269b	002d2da5	1802	D2Multi::ChatDlg::CHATDLG_ProcessChatInput		00442810		D2Multi/Src/ChatDlg.cpp
-002d2da5	002d2e0d	104	D2Multi::ChatDlg::FORMS_CreateAnyFormFromListEx		0043e9d0		D2Multi/Src/ChatDlg.cpp
-002d2e0d	002d2e22	21	D2Multi::ChatDlg::CHATDLG_DestroyListCallback		0043eb00		D2Multi/Src/ChatDlg.cpp
-002d2e22	002d2f2e	268	D2Multi::ChatDlg::CHATDLG_UpdateButtonVisibility		0043eba0		D2Multi/Src/ChatDlg.cpp
-002d2f2e	002d302f	257	D2Multi::ChatDlg::CHATDLG_UpdateChatRoomList		004402a0		D2Multi/Src/ChatDlg.cpp
-002d3030	002d30d0	160	D2Multi::ChatDlg::CHATDLG_RequestLadderRank		0043ec60		D2Multi/Src/ChatDlg.cpp
+002d2da5	002d2e0d	104	D2Multi::ChatDlg::sFormsCreateAnyFormFromListEx		0043e9d0		D2Multi/Src/ChatDlg.cpp
+002d2e0d	002d2e22	21	D2Multi::ChatDlg::FreeListCallback		0043eb00		D2Multi/Src/ChatDlg.cpp
+002d2e22	002d2f2e	268	D2Multi::ChatDlg::UpdateButtonVisibility		0043eba0		D2Multi/Src/ChatDlg.cpp
+002d2f2e	002d302f	257	D2Multi::ChatDlg::UpdateChatRoomList		004402a0		D2Multi/Src/ChatDlg.cpp
+002d3030	002d30d0	160	D2Multi::ChatDlg::RequestLadderRank		0043ec60		D2Multi/Src/ChatDlg.cpp
 002d30d0	002d31f0	288	D2Multi::ChatDlg::CHATDLG_Unused3		004408b0		D2Multi/Src/ChatDlg.cpp
-002d31f0	002d377c	1420	D2Multi::ChatDlg::UIMENU_LadderBoard_PrintClassesAndTableHeaders		004406f0		D2Multi/Src/ChatDlg.cpp
-002d377c	002d3b58	988	D2Multi::ChatDlg::CHATDLG_HandleChatListClick		004403f0		D2Multi/Src/ChatDlg.cpp
-002d3b58	002d3b5d	5	D2Multi::OOG::ChatDlg::CHATDLG_GameListCallback_Noop		0043ed50		D2Multi/Src/ChatDlg.cpp
+002d31f0	002d377c	1420	D2Multi::ChatDlg::UIMenuLadderBoardPrintClassesAndTableHeaders		004406f0		D2Multi/Src/ChatDlg.cpp
+002d377c	002d3b58	988	D2Multi::ChatDlg::HandleChatListClick		004403f0		D2Multi/Src/ChatDlg.cpp
+002d3b58	002d3b5d	5	D2Multi::OOG::ChatDlg::GameListCallbackNoop		0043ed50		D2Multi/Src/ChatDlg.cpp
 002d3b5d	002d3c7d	288	D2Multi::ChatDlg::CHATDLG_Unused4		00440980		D2Multi/Src/ChatDlg.cpp
 002d3c7d	002d3d9d	288	D2Multi::ChatDlg::CHATDLG_Unused5		00440a50		D2Multi/Src/ChatDlg.cpp
 002d3d9d	002d3ebd	288	D2Multi::ChatDlg::CHATDLG_Unused6		00440b30		D2Multi/Src/ChatDlg.cpp
-002d3ebd	002d3ef5	56	D2Multi::ChatDlg::CHATDLG_SetControlParent		0043f560		D2Multi/Src/ChatDlg.cpp
+002d3ebd	002d3ef5	56	D2Multi::ChatDlg::SetControlParent		0043f560		D2Multi/Src/ChatDlg.cpp
 002d3ef5	002d3f71	124	D2Multi::ChatDlg::CHATDLG_SendNetworkBuffer		0043f590		D2Multi/Src/ChatDlg.cpp
 002d3f71	002d4013	162	D2Multi::ChatDlg::CHATDLG_CreateOptionButton		00440ca0		D2Multi/Src/ChatDlg.cpp
-002d4013	002d402d	26	D2Multi::OOG::ChatDlg::CHATDLG_PrintCallback_SetFlag		0043f580		D2Multi/Src/ChatDlg.cpp
-002d402d	002d4091	100	D2Multi::ChatDlg::CHATDLG_SendProfileData		0043f5f0		D2Multi/Src/ChatDlg.cpp
-002d4091	002d415e	205	D2Multi::ChatDlg::CHATDLG_DisableAllLadderButtons		0043f060		D2Multi/Src/ChatDlg.cpp
-002d415e	002d41f4	150	D2Multi::ChatDlg::CHATDLG_ClearLadderBoard		0043f0e0		D2Multi/Src/ChatDlg.cpp
+002d4013	002d402d	26	D2Multi::OOG::ChatDlg::PrintCallbackSetFlag		0043f580		D2Multi/Src/ChatDlg.cpp
+002d402d	002d4091	100	D2Multi::ChatDlg::SendProfileData		0043f5f0		D2Multi/Src/ChatDlg.cpp
+002d4091	002d415e	205	D2Multi::ChatDlg::DisableAllLadderButtons		0043f060		D2Multi/Src/ChatDlg.cpp
+002d415e	002d41f4	150	D2Multi::ChatDlg::ClearLadderBoard		0043f0e0		D2Multi/Src/ChatDlg.cpp
 002d41f4	002d425a	102	D2Multi::ChatDlg::CHATDLG_GetLadderStringOffset		0043f150		D2Multi/Src/ChatDlg.cpp
 002d425a	002d42cf	117	D2Multi::ChatDlg::UIMENU_DrawLadderTextOnTopRight		0043eb30		D2Multi/Src/ChatDlg.cpp
 002d42cf	002d4558	649	D2Multi::ChatDlg::CHATDLG_HandleReplyCommand		00442180		D2Multi/Src/ChatDlg.cpp
 002d4558	002d45de	134	D2Multi::ChatDlg::CHATDLG_CompareInputPrefix		0043e6e0		D2Multi/Src/ChatDlg.cpp
 002d45de	002d4627	73	D2Multi::ChatDlg::CHATDLG_GetInputArgument		0043f870		D2Multi/Src/ChatDlg.cpp
-002d4627	002d471f	248	D2Multi::ChatDlg::StoreData	D2Multi/Src/ChatDlg.cpp	0043e310		D2Multi/Src/ChatDlg.cpp
-002d471f	002d474b	44	D2Multi::OOGUtilities::EDITBOX_Cb_D2WINTEXTBOX_SetSelectedLine		0043dba0		D2Multi/Src/ChatDlg.cpp
-002d474b	002d4760	21	D2Multi::ChatDlg::EDITBOX_Cb_CHATDLG_UpdateChannelOkButtonState		00440110		D2Multi/Src/ChatDlg.cpp
+002d4627	002d471f	248	D2Multi::ChatDlg::sStoreData	D2Multi/Src/ChatDlg.cpp	0043e310		D2Multi/Src/ChatDlg.cpp
+002d471f	002d474b	44	D2Multi::OOGUtilities::EditboxCallbackD2WinTextBoxSetSelectedLine		0043dba0		D2Multi/Src/ChatDlg.cpp
+002d474b	002d4760	21	D2Multi::ChatDlg::EditboxCallbackChatDlgUpdateChannelOkButtonState		00440110		D2Multi/Src/ChatDlg.cpp
 002d4760	002d47d3	115	D2Multi::ChatDlg::CHATDLG_UpdateSendButtonState		0043e660		D2Multi/Src/ChatDlg.cpp
 002d47d3	002d4802	47	D2Multi::OOGUtilities::OOGUTIL_GetChannelName		00446820		
-002d4802	002d4861	95	D2Multi::OOGUtilities::OOGUTIL_CopyChannelName		00446840		
-002d4861	002d4b01	672	D2Multi::ComCallback::COMCALLBACK_ValidateGameJoinability	D2Multi/Src/ComCallback.cpp	00447a10		
+002d4802	002d4861	95	D2Multi::OOGUtilities::CopyChannelName		00446840		
+002d4861	002d4b01	672	D2Multi::ComCallback::CheckGameJoinability	D2Multi/Src/ComCallback.cpp	00447a10		
 002d4b01	002d4bac	171	D2Multi::ComCallback::COMCALLBACK_SortChannelUserList		00448bd0		D2Multi/Src/ComCallback.cpp
-002d4bac	002d4ff8	1100	D2Multi::ComCallback::COMCALLBACK_UpdateChannelUserList		00447bb0		D2Multi/Src/ComCallback.cpp
-002d4ff8	002d51d3	475	D2Multi::ComCallback::COMCALLBACK_HandleUserListClick		00448c70		D2Multi/Src/ComCallback.cpp
-002d51d3	002d5272	159	D2Multi::ComCallback::COMCALLBACK_ClearChannelListView		00448050		D2Multi/Src/ComCallback.cpp
-002d5272	002d537a	264	D2Multi::ComCallback::COMCALLBACK_ClearChannelUserList		004477a0		D2Multi/Src/ComCallback.cpp
-002d537a	002d5394	26	D2Multi::CHATDLG_OpenChatCommandsDialogRestoreFocus2		00447a90		D2Multi/Src/ComCallback.cpp
-002d5394	002d53ae	26	D2Multi::CHATDLG_OpenChatCommandsDialogRestoreFocus		00446950		D2Multi/Src/ComCallback.cpp
-002d53ae	002d5437	137	D2Multi::OOGUtilities::OOGUTIL_ValidateUsername1		00446890		D2Multi/Src/ComCallback.cpp
-002d5437	002d54c0	137	D2Multi::OOGUtilities::OOGUTIL_ValidateUsername2		004468f0		D2Multi/Src/ComCallback.cpp
-002d54c0	002d5649	393	D2Multi::ComCallback::COMCALLBACK_HandleGameListError1		00448e30		D2Multi/Src/ComCallback.cpp
-002d5649	002d577e	309	D2Multi::ComCallback::COMCALLBACK_HandleGameListError2		00448f60		D2Multi/Src/ComCallback.cpp
-002d577e	002d5842	196	D2Multi::OOGUtilities::OOGUTIL_ValidateUsername3		00446970		
+002d4bac	002d4ff8	1100	D2Multi::ComCallback::UpdateChannelUserList		00447bb0		D2Multi/Src/ComCallback.cpp
+002d4ff8	002d51d3	475	D2Multi::ComCallback::HandleUserListClick		00448c70		D2Multi/Src/ComCallback.cpp
+002d51d3	002d5272	159	D2Multi::ComCallback::ClearChannelListView		00448050		D2Multi/Src/ComCallback.cpp
+002d5272	002d537a	264	D2Multi::ComCallback::ClearChannelUserList		004477a0		D2Multi/Src/ComCallback.cpp
+002d537a	002d5394	26	D2Multi::ChatDlgOpenChatCommandsDialogRestoreFocus2		00447a90		D2Multi/Src/ComCallback.cpp
+002d5394	002d53ae	26	D2Multi::ChatDlgOpenChatCommandsDialogRestoreFocus		00446950		D2Multi/Src/ComCallback.cpp
+002d53ae	002d5437	137	D2Multi::OOGUtilities::CheckUsername1		00446890		D2Multi/Src/ComCallback.cpp
+002d5437	002d54c0	137	D2Multi::OOGUtilities::CheckUsername2		004468f0		D2Multi/Src/ComCallback.cpp
+002d54c0	002d5649	393	D2Multi::ComCallback::HandleGameListError1		00448e30		D2Multi/Src/ComCallback.cpp
+002d5649	002d577e	309	D2Multi::ComCallback::HandleGameListError2		00448f60		D2Multi/Src/ComCallback.cpp
+002d577e	002d5842	196	D2Multi::OOGUtilities::CheckUsername3		00446970		
 002d5842	002d5853	17	D2Multi::ComCallback::COMCALLBACK_GetChannelName		00446cf0		D2Multi/Src/ComCallback.cpp
-002d5853	002d585d	10	D2Multi::ComCallback::COMCALLBACK_ReturnTrue		00446d20		D2Multi/Src/ComCallback.cpp
+002d5853	002d585d	10	D2Multi::ComCallback::Unknown1		00446d20		D2Multi/Src/ComCallback.cpp
 002d585d	002d587e	33	D2Multi::ComCallback::COMCALLBACK_Unused1		00449330		D2Multi/Src/ComCallback.cpp
-002d587e	002d5914	150	D2Multi::ComCallback::COMCALLBACK_OnChannelUserJoinedCallback		004493c0		D2Multi/Src/ComCallback.cpp
-002d5914	002d5a7a	358	D2Multi::ComCallback::COMCALLBACK_ClearAllChannelUsers	D2Multi/Src/ComCallback.cpp	004495a0		D2Multi/Src/ComCallback.cpp
+002d587e	002d5914	150	D2Multi::ComCallback::OnChannelUserJoinedCallback		004493c0		D2Multi/Src/ComCallback.cpp
+002d5914	002d5a7a	358	D2Multi::ComCallback::ClearAllChannelUsers	D2Multi/Src/ComCallback.cpp	004495a0		D2Multi/Src/ComCallback.cpp
 002d5a7a	002d5c32	440	D2Multi::ComCallback::COMCALLBACK_RemoveUserFromChannelList	D2Multi/Src/ComCallback.cpp	004493e0		D2Multi/Src/ComCallback.cpp
 002d5c32	002d5d27	245	D2Multi::ComCallback::COMCALLBACK_HandleChannelError		004496b0		D2Multi/Src/ComCallback.cpp
 002d5d27	002d5da6	127	D2Multi::ComCallback::COMCALLBACK_AppendChatText		00447ab0		D2Multi/Src/ComCallback.cpp
-002d5da6	002d5e02	92	D2Multi::ComCallback::COMCALLBACK_HandleChannelJoin		004480d0		D2Multi/Src/ComCallback.cpp
-002d5e02	002d5eaa	168	D2Multi::ComCallback::COMCALLBACK_AddUserToChannelList		00447fd0		D2Multi/Src/ComCallback.cpp
-002d5eaa	002d6066	444	D2Multi::ComCallback::COMCALLBACK_BroadcastChatMessage		004481f0		D2Multi/Src/ComCallback.cpp
-002d6066	002d61ff	409	D2Multi::ComCallback::COMCALLBACK_FormatChatMessage		00447560		D2Multi/Src/ComCallback.cpp
-002d61ff	002d62e5	230	D2Multi::ComCallback::COMCALLBACK_AppendChatWithUser		00447b00		D2Multi/Src/ComCallback.cpp
-002d62e5	002d6438	339	D2Multi::ComCallback::COMCALLBACK_AddOrUpdateChannelUser	D2Multi/Src/ComCallback.cpp	00447400		D2Multi/Src/ComCallback.cpp
-002d6438	002d65dc	420	D2Multi::ComCallback::COMCALLBACK_HandleWhisperMessage		00448370		D2Multi/Src/ComCallback.cpp
-002d65dc	002d65f9	29	D2Multi::ComCallback::COMCALLBACK_AppendErrorMessage		004484e0		D2Multi/Src/ComCallback.cpp
-002d65f9	002d6616	29	D2Multi::ComCallback::COMCALLBACK_AppendInfoMessage		00448540		D2Multi/Src/ComCallback.cpp
-002d6616	002d6678	98	D2Multi::ComCallback::COMCALLBACK_HandleInfoRequest1		004485a0		D2Multi/Src/ComCallback.cpp
-002d6678	002d66da	98	D2Multi::ComCallback::COMCALLBACK_HandleInfoRequest2		00448610		D2Multi/Src/ComCallback.cpp
-002d66da	002d6716	60	D2Multi::ComCallback::COMCALLBACK_HandleGameListError		00447700		D2Multi/Src/ComCallback.cpp
-002d6716	002d6837	289	D2Multi::ComCallback::COMCALLBACK_ProcessWhisperCommand		004486f0		D2Multi/Src/ComCallback.cpp
-002d6837	002d697d	326	D2Multi::ComCallback::COMCALLBACK_HandleWhisperReply		00448920		D2Multi/Src/ComCallback.cpp
-002d697d	002d6a83	262	D2Multi::ComCallback::COMCALLBACK_FormatWhisperReply		00448810		D2Multi/Src/ComCallback.cpp
-002d6a83	002d6b90	269	D2Multi::ComCallback::COMCALLBACK_ProcessEmoteCommand		00448ad0		D2Multi/Src/ComCallback.cpp
-002d6b90	002d6b97	7	D2Multi::ComCallback::COMCALLBACK_ReturnFalse		00447730		D2Multi/Src/ComCallback.cpp
-002d6b97	002d6cae	279	D2Multi::ComCallback::COMCALLBACK_FormatWhisperFrom		00447870		D2Multi/Src/ComCallback.cpp
-002d6cae	002d6dc3	277	D2Multi::ComCallback::COMCALLBACK_FormatWhisperTo		00447940		D2Multi/Src/ComCallback.cpp
-002d6dc3	002d6e7c	185	D2Multi::OOGUtilities::OOGUTIL_AppendChatText		00446a90		D2Multi/Src/ComCallback.cpp
-002d6e7c	002d729b	1055	D2Multi::ComCallback::COMCALLBACK_CreateChannelUser		00446d90		D2Multi/Src/ComCallback.cpp
-002d729b	002d7520	645	D2Multi::ComCallback::COMCALLBACK_FormatChannelUserData		004471b0		D2Multi/Src/ComCallback.cpp
+002d5da6	002d5e02	92	D2Multi::ComCallback::HandleChannelJoin		004480d0		D2Multi/Src/ComCallback.cpp
+002d5e02	002d5eaa	168	D2Multi::ComCallback::sAddUserToChannelList		00447fd0		D2Multi/Src/ComCallback.cpp
+002d5eaa	002d6066	444	D2Multi::ComCallback::BroadcastChatMessage		004481f0		D2Multi/Src/ComCallback.cpp
+002d6066	002d61ff	409	D2Multi::ComCallback::FormatChatMessage		00447560		D2Multi/Src/ComCallback.cpp
+002d61ff	002d62e5	230	D2Multi::ComCallback::sAppendChatWithUser		00447b00		D2Multi/Src/ComCallback.cpp
+002d62e5	002d6438	339	D2Multi::ComCallback::AddOrUpdateChannelUser	D2Multi/Src/ComCallback.cpp	00447400		D2Multi/Src/ComCallback.cpp
+002d6438	002d65dc	420	D2Multi::ComCallback::HandleWhisperMessage		00448370		D2Multi/Src/ComCallback.cpp
+002d65dc	002d65f9	29	D2Multi::ComCallback::AppendErrorMessage		004484e0		D2Multi/Src/ComCallback.cpp
+002d65f9	002d6616	29	D2Multi::ComCallback::AppendInfoMessage		00448540		D2Multi/Src/ComCallback.cpp
+002d6616	002d6678	98	D2Multi::ComCallback::HandleInfoRequest1		004485a0		D2Multi/Src/ComCallback.cpp
+002d6678	002d66da	98	D2Multi::ComCallback::HandleInfoRequest2		00448610		D2Multi/Src/ComCallback.cpp
+002d66da	002d6716	60	D2Multi::ComCallback::HandleGameListError		00447700		D2Multi/Src/ComCallback.cpp
+002d6716	002d6837	289	D2Multi::ComCallback::ProcessWhisperCommand		004486f0		D2Multi/Src/ComCallback.cpp
+002d6837	002d697d	326	D2Multi::ComCallback::HandleWhisperReply		00448920		D2Multi/Src/ComCallback.cpp
+002d697d	002d6a83	262	D2Multi::ComCallback::sFormatWhisperReply		00448810		D2Multi/Src/ComCallback.cpp
+002d6a83	002d6b90	269	D2Multi::ComCallback::ProcessEmoteCommand		00448ad0		D2Multi/Src/ComCallback.cpp
+002d6b90	002d6b97	7	D2Multi::ComCallback::IgnoreChatEvent		00447730		D2Multi/Src/ComCallback.cpp
+002d6b97	002d6cae	279	D2Multi::ComCallback::FormatWhisperFrom		00447870		D2Multi/Src/ComCallback.cpp
+002d6cae	002d6dc3	277	D2Multi::ComCallback::FormatWhisperTo		00447940		D2Multi/Src/ComCallback.cpp
+002d6dc3	002d6e7c	185	D2Multi::OOGUtilities::AppendChatText		00446a90		D2Multi/Src/ComCallback.cpp
+002d6e7c	002d729b	1055	D2Multi::ComCallback::sCreateChannelUser		00446d90		D2Multi/Src/ComCallback.cpp
+002d729b	002d7520	645	D2Multi::ComCallback::sFormatChannelUserData		004471b0		D2Multi/Src/ComCallback.cpp
 002d7520	002d7573	83	D2Multi::ComCallback::COMCALLBACK_CompareUserNames			4	D2Multi/Src/ComCallback.cpp
-002d7573	002d7874	769	D2Multi::ComCallback::COMCALLBACK_CreateChannelUserEntry	D2Multi/Src/ComCallback.cpp	00449050		D2Multi/Src/ComCallback.cpp
+002d7573	002d7874	769	D2Multi::ComCallback::CreateChannelUserEntry	D2Multi/Src/ComCallback.cpp	00449050		D2Multi/Src/ComCallback.cpp
 002d7874	002d788e	26	FUN_002d7874		0043cbe0		
 002d788e	002d7893	5	FUN_002d788e				
-002d7894	002d78d7	67	D2Multi::OOGUtilities::OOGUTIL_GetStringEnd		00442ae0		
-002d78d7	002d7931	90	D2Multi::OOGUtilities::OOGUTIL_CheckCharacterLevel		00442b20		
-002d7931	002d7a8f	350	D2Multi::OOGUtilities::OOGUTIL_RequestGameListFromServer		00444e70		
-002d7a8f	002d7ca6	535	D2Multi::OOGUtilities::OOGMENU_RefreshGameListDisplay		00442c20		
-002d7ca6	002d7d45	159	D2Multi::OOGUtilities::OOGMENU_AddGameToCache		00442b90		
-002d7d45	002d7ffc	695	D2Multi::OOGUtilities::UIMENU_JoinGame		00445df0		
+002d7894	002d78d7	67	D2Multi::OOGUtilities::GetStringEnd		00442ae0		
+002d78d7	002d7931	90	D2Multi::OOGUtilities::CheckCharacterLevel		00442b20		
+002d7931	002d7a8f	350	D2Multi::OOGUtilities::RequestGameListFromServer		00444e70		
+002d7a8f	002d7ca6	535	D2Multi::OOGUtilities::OOGMenuRefreshGameListDisplay		00442c20		
+002d7ca6	002d7d45	159	D2Multi::OOGUtilities::OOGMenuAddGameToCache		00442b90		
+002d7d45	002d7ffc	695	D2Multi::OOGUtilities::UIMenuJoinGame		00445df0		
 002d7ffc	002d806f	115	D2Multi::OOGUtilities::EDITBOX_Cb_OOGUTIL_FilterGameNameChar			3	
-002d806f	002d8084	21	D2Multi::OOGUtilities::EDITBOX_Cb_OOGUTIL_SetJoinGameError		004450c0		
-002d8084	002d8095	17	D2Multi::OOGUtilities::OOGUTIL_FilterPrintableAsciiChar		00443600		
-002d8095	002d814d	184	D2Multi::OOGUtilities::OOGMENU_RequestGameList		00445020		
-002d814d	002d81cc	127	D2Multi::OOGUtilities::OOGUTIL_SetJoinGameError		004437e0		
-002d81ce	002d821b	77	D2Multi::OOGUtilities::OOGMENU_RequestGameInfo		00442e00		
-002d821b	002d83ea	463	D2Multi::OOGUtilities::OOGUTIL_HandleGameCreation		004450d0		
-002d83ea	002d85e8	510	D2Multi::OOGUtilities::OOGUTIL_ProcessGameListEntry		004439f0		
-002d85e8	002d8979	913	D2Multi::OOGUtilities::OOGMENU_DisplayGameDetails		00442eb0		
-002d8998	002d8a54	188	D2Multi::OOGUtilities::UIMENU_DestroyLobbyAndJoinGameForms		00443130		
+002d806f	002d8084	21	D2Multi::OOGUtilities::EditboxCallbackOOGUtilSetJoinGameError		004450c0		
+002d8084	002d8095	17	D2Multi::OOGUtilities::FilterPrintableAsciiChar		00443600		
+002d8095	002d814d	184	D2Multi::OOGUtilities::OOGMenuRequestGameList		00445020		
+002d814d	002d81cc	127	D2Multi::OOGUtilities::SetJoinGameError		004437e0		
+002d81ce	002d821b	77	D2Multi::OOGUtilities::OOGMenuRequestGameInfo		00442e00		
+002d821b	002d83ea	463	D2Multi::OOGUtilities::HandleGameCreation		004450d0		
+002d83ea	002d85e8	510	D2Multi::OOGUtilities::ProcessGameListEntry		004439f0		
+002d85e8	002d8979	913	D2Multi::OOGUtilities::OOGMenuDisplayGameDetails		00442eb0		
+002d8998	002d8a54	188	D2Multi::OOGUtilities::UIMenuDestroyLobbyAndJoinGameForms		00443130		
 002d8a54	002d8c89	565	D2Multi::OOGUtilities::OOGUTIL_RefreshGameListWithDelay		004451c0		
-002d8c89	002d8e66	477	D2Multi::OOGUtilities::OOGUTIL_RefreshGameList		00443630		
-002d8e66	002d90ed	647	D2Multi::OOGUtilities::UIMENU_WaitInLine		004453b0		
+002d8c89	002d8e66	477	D2Multi::OOGUtilities::RefreshGameList		00443630		
+002d8e66	002d90ed	647	D2Multi::OOGUtilities::UIMenuWaitInLine		004453b0		
 002d90ed	002d9107	26	FUN_002d90ed		00445530		
 002d9107	002d9d29	3106	D2Multi::OOGUtilities::UIMENU_ServerDown		00445ff0		
-002d9d29	002d9d78	79	D2Multi::OOGUtilities::OOGUTIL_SendPasswordPacket		00443540		
-002d9d78	002d9d8d	21	D2Multi::OOGUtilities::EDITBOX_Cb_OOGUTIL_RefreshGameList		004456a0		
-002d9d8d	002d9d9e	17	D2Multi::OOGUtilities::OOGUTIL_IsFirstCharPrintableAscii		004435d0		
-002d9d9e	002d9db3	21	D2Multi::OOGUtilities::OOGUTILITIES_EditBoxInput_RefreshGameList_ForMaxPlayers		004456b0		
-002d9db3	002d9dc8	21	D2Multi::OOGUtilities::OOGUTILITIES_EditBoxInput_RefreshGameList_ForLevelRestriction		004456c0		
+002d9d29	002d9d78	79	D2Multi::OOGUtilities::SendPasswordPacket		00443540		
+002d9d78	002d9d8d	21	D2Multi::OOGUtilities::EditboxCallbackOOGUtilRefreshGameList		004456a0		
+002d9d8d	002d9d9e	17	D2Multi::OOGUtilities::IsFirstCharPrintableAscii		004435d0		
+002d9d9e	002d9db3	21	D2Multi::OOGUtilities::EditBoxInputRefreshGameListForMaxPlayers		004456b0		
+002d9db3	002d9dc8	21	D2Multi::OOGUtilities::EditBoxInputRefreshGameListForLevelRestriction		004456c0		
 002d9dc8	002da003	571	D2Multi::OOGUtilities::OOGUTIL_HandleJoinGameError		00445550		
-002da003	002da1cd	458	D2Multi::OOGUtilities::OOGUTIL_UpdateGameListFilter		00443220		
+002da003	002da1cd	458	D2Multi::OOGUtilities::UpdateGameListFilter		00443220		
 002da1cd	002da225	88	D2Multi::OOGUtilities::OOGUTIL_Unused5		004433c0		
-002da225	002da265	64	D2Multi::OOGUtilities::OOGUTIL_ParseMaxPlayersEditBox		00443360		
+002da225	002da265	64	D2Multi::OOGUtilities::ParseMaxPlayersEditBox		00443360		
 002da265	002da2bd	88	D2Multi::OOGUtilities::OOGUTIL_Unused6		00443420		
 002da2bd	002da315	88	D2Multi::OOGUtilities::OOGUTIL_Unused7		00443480		
 002da315	002da355	64	OOGUTIL_GetLevelRestrictionValue		00443390		
 002da355	002da3ac	87	D2Multi::OOGUtilities::OOGUTIL_Unused8		004434e0		
-002da3ac	002da3df	51	D2Multi::OOGUtilities::OOGUTIL_EnterChatPumpCallback		00443840		
-002da3df	002da41e	63	D2Multi::OOGUtilities::OOG_PollMCPJoinD2GSPump		00443880		
-002da41e	002da43d	31	D2Multi::OOGUtilities::OOGUTIL_OnPressWaitInLineCancel		004438c0		
-002da43d	002da932	1269	D2Multi::OOGUtilities::NET_MCP_CLIENT_PrepareGameCreatePacket		004456d0		
-002da932	002da94c	26	D2Multi::OOGUtilities::UIMENU_TitleClickCallback		00443870		
-002da94c	002daa52	262	D2Multi::OOGUtilities::OOGUTIL_HandleGameListEntry		004438e0		
-002daa52	002daabf	109	D2Multi::CHATDLG_DestroyFormsAndJoinGame		00446780		
+002da3ac	002da3df	51	D2Multi::OOGUtilities::EnterChatPumpCallback		00443840		
+002da3df	002da41e	63	D2Multi::OOGUtilities::PollMCPJoinD2GSPump		00443880		
+002da41e	002da43d	31	D2Multi::OOGUtilities::OnPressWaitInLineCancel		004438c0		
+002da43d	002da932	1269	D2Multi::OOGUtilities::MCPPrepareGameCreatePacket		004456d0		
+002da932	002da94c	26	D2Multi::OOGUtilities::UIMenuTitleClickCallback		00443870		
+002da94c	002daa52	262	D2Multi::OOGUtilities::HandleGameListEntry		004438e0		
+002daa52	002daabf	109	D2Multi::ChatDlgDestroyFormsAndJoinGame		00446780		
 002daabf	002dab20	97	D2Multi::CHATDLG_DestroyFormsAndGoServerDown		004467d0		
-002dab20	002dab2a	10	D2Multi::OOGUtilities::OOGUTIL_OnPressNoAction		00443c10		
-002dab2a	002dab9d	115	D2Multi::OOGUtilities::OOGUTIL_OnPressDifficultyNormal		00443c20		
-002dab9d	002dac10	115	D2Multi::OOGUtilities::OOGUTIL_OnPressDifficultyNightmare		00443c70		
-002dac10	002dac83	115	D2Multi::OOGUtilities::OOGUTIL_OnPressDifficultyHell		00443cc0		
+002dab20	002dab2a	10	D2Multi::OOGUtilities::OnPressNoAction		00443c10		
+002dab2a	002dab9d	115	D2Multi::OOGUtilities::OnPressDifficultyNormal		00443c20		
+002dab9d	002dac10	115	D2Multi::OOGUtilities::OnPressDifficultyNightmare		00443c70		
+002dac10	002dac83	115	D2Multi::OOGUtilities::OnPressDifficultyHell		00443cc0		
 002dac83	002daf4a	711	D2Multi::OOGUtilities::UIMENU_CreateBnetLoginForm		00445a80		
-002daf4a	002db04d	259	D2Multi::OOGUtilities::UIMENU_PlayerProfileLabels		00443d50		
+002daf4a	002db04d	259	D2Multi::OOGUtilities::UIMenuPlayerProfileLabels		00443d50		
 002db04d	002db278	555	D2Multi::OOGUtilities::OOGUTIL_CreatePasswordDialog		00445c70		
-002db278	002db3b1	313	D2Multi::OOGUtilities::OOGUTIL_CloseProfileDialog		00443e10		
+002db278	002db3b1	313	D2Multi::OOGUtilities::CloseProfileDialog		00443e10		
 002db3b1	002db424	115	FUN_002db3b1		00443ef0		
 002db424	002db452	46	D2Multi::OOGUtilities::OOGUTIL_CopyJoinGamePassword		00443f50		
-002db452	002db467	21	D2Multi::OOGUtilities::OOGUTIL_OnPressProfileClose		00443f70		
+002db452	002db467	21	D2Multi::OOGUtilities::OnPressProfileClose		00443f70		
 002db467	002db56c	261	D2Multi::OOGUtilities::OOGUTIL_HandleGameListClick		00443f80		
-002db56c	002dc863	4855	D2Multi::OOGUtilities::UIMENU_DialogWindowChatCommands		00444020		
+002db56c	002dc863	4855	D2Multi::OOGUtilities::UIMenuDialogWindowChatCommands		00444020		
 002dc863	002dc8cc	105	D2Multi::OOGUtilities::OOGUTIL_CheckGameListState		00444e20		
 002dc8cc	002dca5f	403	CDKEY_Decode16		00449920		
 002dca5f	002dcaeb	140	CDKEY_Decode16Pairs		00449890		

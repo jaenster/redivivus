@@ -796,7 +796,7 @@ void __stdcall SanitizeWideString(uint16_t * wszText) {
 
 // MCP 0x05 reply handler = REALM GAMELIST entry (one game per packet) AND join-info.
 // Stores into g_CharSelectBuffer struct (base 0x799108); JoinOrCreateGame polls it and
-// calls OOGMENU_AddGameToCache per game, refreshing the JOIN-screen list.
+// calls OOGMenuAddGameToCache per game, refreshing the JOIN-screen list.
 // Wire payload (pBytes[0]=type 0x05):
 //   +0   u8   0x05 type
 //   +1   u16  reqid  (must == nMcpPacketSequence @0x798f8c, the request seq)
@@ -810,7 +810,7 @@ void __stdcall SanitizeWideString(uint16_t * wszText) {
 // JoinOrCreateGame adds the game only when that flag==0 (i.e. exactly one game per packet).
 // => realm game list = N per-game 0x05 packets + a final 0x05 packet with token=-2.
 // This is NOT one concatenated packet, and NOT BNCS SID_GETADVLISTEX (that path is TCP/IP
-// only, via OOGUTIL_RequestGameListFromServer / g_pBNetGameListData).
+// only, via RequestGameListFromServer / g_pBNetGameListData).
 // 1.14d mac: 002cbf10
 BOOL __fastcall ReceiveGameList(char * pBytes, uint32_t nSize) {
     char szServerName[1024];
