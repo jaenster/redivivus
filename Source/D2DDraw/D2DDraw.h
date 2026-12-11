@@ -42,7 +42,7 @@ typedef ULONG (__stdcall *Release)(struct IDirectDraw * This);
 #ifndef D2_DEFINED_D2ddDebugFont
 #define D2_DEFINED_D2ddDebugFont
 struct D2ddDebugFont {
-    /* 0x0000 */ uint8_t field_0x0;
+    /* 0x0000 */ uint8_t byGlyphPixels;
     /* 0x0001 */ uint8_t _pad_0x0001[12287];
 };
 #endif // D2_DEFINED_D2ddDebugFont

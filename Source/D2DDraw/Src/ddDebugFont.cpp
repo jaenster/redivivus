@@ -129,7 +129,7 @@ static int32_t __stdcall sDrawDebugFontChar(int32_t nX, char cCharacter, int32_t
     uint8_t nCharOffset = cCharacter - 0x20;
     if (nCharOffset <= 0x5f) {
       uint8_t* pPixel;
-      pFontData = &gpD2ddDebugFont->field_0x0 + gaD2ddDebugFontCharOffsets[(char)nCharOffset];
+      pFontData = &gpD2ddDebugFont->byGlyphPixels + gaD2ddDebugFontCharOffsets[(char)nCharOffset];
       pPixel = gpRenderBackBufferBits + nX + RENDERER_nWindowWidth * nY;
       nRowCount = 0x10;
       do {
