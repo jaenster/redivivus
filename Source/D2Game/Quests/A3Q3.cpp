@@ -833,7 +833,7 @@ uint8_t __fastcall GetBladeHasBeenGiven(::SGAMEDATA * pGame) {
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q3.cpp
 // 1.14d mac: 00234a59
 void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
-    D2QuestDataStrc* pQuestDataArg;
+    int32_t nDropItemLevel;
     DebugPrint(pQuestData->pGame, "killed boss for quest", "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a3q3.cpp", 0x3df);
     D2QuestDataA3Q3Strc* pA3Q3Data = pQuestData->pQuestSpecificData.pA3Q3;
     if (!(pA3Q3Data->bCanDropBlade && pQuestData->bIsNotIntroduction != '\0')) {
@@ -849,7 +849,7 @@ void __fastcall MonsterKilledCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
     }
 
     pQuestArgs->pTarget->dwDropItemCode = 0x20333367;
-    D2UnitStrc* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, (int32_t*)&pQuestDataArg, nullptr, -1, 0);
+    D2UnitStrc* pDroppedItem = ITEMS::Items::Drop::RewardItemToDrop(pQuestData->pGame, pQuestArgs->pTarget, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
     if (pDroppedItem) {
       pA3Q3Data->bSerpentItemDropped = '\x01';
       UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)PlayerUpdateBladeState);

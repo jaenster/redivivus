@@ -414,7 +414,7 @@ void __fastcall CallbackUnknown1(D2QuestDataStrc * pQuestData, D2QuestArgStrc * 
 // 1.14d mac: 00219094
 BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
     eD2ObjectAnimMode ePlayerAnimMode;
-    D2ObjectOperateFnArg* pOperationLocal;
+    int32_t nDropItemLevel;
     D2QuestDataA1Q3Strc* pA1Q3Data;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_ToolsOfTheTrade);
     if (!pQuestData) {
@@ -454,7 +454,7 @@ BOOL __fastcall OperateFuncUseMalus(D2ObjectOperateFnArg * pOperation) {
       }
 
       pOperation->sArg.pVictim->dwDropItemCode = 0x206d6468;
-      pDVar1 = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, (int32_t*)&pOperationLocal, nullptr, -1, 0);
+      pDVar1 = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
       if (pDVar1) {
         int32_t nUnitGUID;
         D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);

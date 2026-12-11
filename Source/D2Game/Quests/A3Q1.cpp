@@ -562,7 +562,7 @@ void __fastcall ItemDroppedCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
 // @sourcefile d:\diablo2\Diablo2\Source\D2Game/Quests/a3q1.cpp
 // 1.14d mac: 0022c369
 BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperation) {
-    D2ObjectOperateFnArg* pDropCountOut;
+    int32_t nDropItemLevel;
     D2QuestDataA3Q1Strc* pA1Q3Data;
     uint8_t nPrevStateFlag;
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pOperation->sArg.pGame, QUESTINT_LamEsensTome);
@@ -581,7 +581,7 @@ BOOL __fastcall OperateFuncActivateLamEsensTome(D2ObjectOperateFnArg * pOperatio
       }
 
       pOperation->sArg.pVictim->dwDropItemCode = 0x20626262;
-      pVictim = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, (int32_t*)&pDropCountOut, nullptr, -1, 0);
+      pVictim = ITEMS::Items::Drop::RewardItemToDrop(pOperation->sArg.pGame, pOperation->sArg.pVictim, QUALITY_NORMAL, &nDropItemLevel, nullptr, -1, 0);
       if (pVictim) {
         int32_t nVictimGUID;
         D2Common::Units::ChangeAnimMode(pOperation->sArg.pVictim, 2);
