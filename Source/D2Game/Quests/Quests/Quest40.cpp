@@ -181,8 +181,8 @@ void __fastcall InitFuncDrehyaStartInTown(D2ObjectInitFnArg * pInitArg) {
 
       pQuestSpecificA1Q4->nPresetObjectGUID = nObjectGUID;
       pQuestSpecificA1Q4->bObjectPresetLoaded = 1;
-      pQuestSpecificA1Q4->field_0xE8 = pInitArg->nX;
-      pQuestSpecificA1Q4->field_0xEC = pInitArg->nY;
+      pQuestSpecificA1Q4->nPresetObjectX = pInitArg->nX;
+      pQuestSpecificA1Q4->nPresetObjectY = pInitArg->nY;
       switch (pQuestSpecificA1Q4->nAnyaState) {
         case 2:
           {

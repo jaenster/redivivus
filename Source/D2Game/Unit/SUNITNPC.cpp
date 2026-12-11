@@ -865,7 +865,7 @@ void __fastcall GiveGoldOrDrop(::SGAMEDATA * pGame, D2UnitStrc * pUnit, int32_t 
 void __fastcall RemovePurchasedItemFromStore(::SGAMEDATA * pGame, D2UnitStrc * pNpc, D2UnitStrc * pItem, D2UnitStrc * pPlayer, int32_t nTransactionType) {
     int nNpcIndex;
     D2GameNpcStrc* pGameNpc = sunitproxy::GetGameNpcByUnit(pGame, pNpc, &nNpcIndex);
-    if (pGameNpc->flags0x0C && nTransactionType == 2) {
+    if (pGameNpc->bGambler && nTransactionType == 2) {
       D2NpcProxyInventoryStrc* pProxyInventory = pGameNpc->pProxyInventories;
       const int nPlayerGUID = !pPlayer ? -1 : UnitGetId(pPlayer);
       while (pProxyInventory) {
@@ -1806,7 +1806,7 @@ void __fastcall ProcessNpcAction(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Unit
       return;
     }
     if (nMode) {
-      if (pNpcData->flags0x0C) {
+      if (pNpcData->bGambler) {
         D2NpcPlayerInteractionStrc* pInteraction = sunitproxy::AddPlayerInteraction(pGame, pNpcData, pUnit);
         *(uint8_t*)&pInteraction->bGambling = 1;
         CheckNpcInteraction(pGame, pNpc, pUnit, pNpcData);

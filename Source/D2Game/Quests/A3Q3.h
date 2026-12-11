@@ -48,14 +48,14 @@ BOOL __fastcall PlayerNotifyCompleted(::SGAMEDATA * pGame, struct D2UnitStrc * p
 // target classId 0xfd (council/boss path): if pending flag set, broadcasts quest state 2 (a log
 // step) via PlayerNotifyCompleted, clears the pending flag, and refreshes every player's log
 // (PlayerUpdateBladeState).
-// target 0xff (Khalim/orb NPC path): consumes the field_0x07 trigger, sets field_0x06 (orb ready).
+// target 0xff (Khalim/orb NPC path): consumes the bGidbinnBroughtToOrmus trigger, sets bAltarCanBeActivated (orb ready).
 void __fastcall NpcDeactivateCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A3Q3 "Khalim's Will" — status filter: maps quest bitbuffer -> quest-log display code (*nUnknown).
 // Gate: if prereq QUEST_AbleGoToAct3 not complete -> code 0 (hidden).
 // If Khalim's Will Completed -> 0x0b, +2 (=0x0d) if JustCompleted (fresh completion glow).
 // Else: holds quest item(0x20333367) -> 0x04 (have the Will/parts).
-// field_0x03 GUID flag set -> 0x07 (+1 in SP -> 0x08).
-// Step0x06 not set branch (still gathering): Step0x04->2(+field_0x00), Step0x03->2, Step0x02->1.
+// bQuestItemLost GUID flag set -> 0x07 (+1 in SP -> 0x08).
+// Step0x06 not set branch (still gathering): Step0x04->2(+bSerpentItemDropped), Step0x03->2, Step0x02->1.
 // Step0x06 set branch (Will assembled, smashing orb): not Step0x08 ->6, not Step0x07 ->5.
 // The Step0x07/0x08 pair tracks the two outcomes after smashing the Compelling Orb.
 bool __fastcall StatusFilter(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit, struct D2BitBufferStrc * pBitBuffer, struct D2BitBufferStrc * pBitBufferEx, BYTE * pbyStatusCode);
@@ -114,7 +114,7 @@ bool __fastcall SequenceFilter(struct D2QuestDataStrc * pQuestData);
 // gating, no quest-state writes.
 void __fastcall PlayerJoinedGameCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
 // A3Q3 "Khalim's Will" — callback #9: fires when the quest item (0x20333367) is destroyed/removed.
-// Decrements the outstanding-item counter (aPlayerGUID[2]); when it hits 0 and field_0x00 is set
+// Decrements the outstanding-item counter (aPlayerGUID[2]); when it hits 0 and bSerpentItemDropped is set
 // during real play with nStateFlag<5, raises the aPlayerGUID[3] flag (signals the orb/serpent object
 // should re-trigger). No quest-state bit writes.
 void __fastcall PlayerDroppedWithQuestItemCallback(struct D2QuestDataStrc * pQuestData, struct D2QuestArgStrc * pQuestArgs);
@@ -152,8 +152,8 @@ BOOL __fastcall OperateFuncActivateGidbinn(struct D2ObjectOperateFnArg * pOperat
 // (and true) when the quest is in real play and the relevant flag is set; else false. Read-only.
 bool __fastcall GetSerpentKillerGUID(::SGAMEDATA * pGame, int * pnPlayerGUID);
 void __fastcall Unknown1(struct D2QuestDataStrc * pQuestData, struct D2UnitStrc * pUnit);
-// A3Q3 "Khalim's Will" — accessor: when the serpent/orb-object "pending" flag (field_0x06) is set,
-// returns its location (field_0x10) and GUID into pdwParam[0..1] and 1; else 0. Read-only.
+// A3Q3 "Khalim's Will" — accessor: when the serpent/orb-object "pending" flag (bAltarCanBeActivated) is set,
+// returns its location (nAltarX) and GUID into pdwParam[0..1] and 1; else 0. Read-only.
 BOOL __fastcall GetSerpentLocation(::SGAMEDATA * pGame, uint32_t * pdwOut);
 // A3Q3 "Khalim's Will" — activates the serpent/orb object: clears its pending flag, finds the stored
 // object unit, flags it for update and schedules its open event, then marks it activated (state 2).

@@ -60,10 +60,10 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectControlSub0x1110 {
 D2_PACKED_BEGIN struct __attribute__((packed)) D2ObjectRngStrc {
     /* 0x00 */ uint8_t nAct; // Act number from LevelsTxt
     /* 0x01 */ uint8_t pad_0x1[3];
-    /* 0x04 */ int pad_0x4;
+    /* 0x04 */ int nRoomsProcessed;
     /* 0x08 */ int nLevelRooms; // Init to 0x7FFFFFFF
     /* 0x0C */ int pad_0xC;
-    /* 0x10 */ int pad_0x10;
+    /* 0x10 */ int nHealthShrines;
     /* 0x14 */ int nPointsSize1; // Number of points1 entries, max 10
     /* 0x18 */ int nPointsSize2; // Number of points2 entries, max 4
     /* 0x1C */ int nMonClassId; // Cached monster class for object animations, init -1

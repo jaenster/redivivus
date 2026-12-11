@@ -57,8 +57,8 @@ struct D2QuestDataA1Q4SubStrc {
     /* 0x49 */ uint8_t bPortalArmed;
     /* 0x4A */ bool bStonesRolled;
     /* 0x4B */ uint8_t bRewardReady;
-    /* 0x4C */ uint8_t field_0x4C;
-    /* 0x4D */ uint8_t field_0x4D;
+    /* 0x4C */ uint8_t bScrollDecipheredTalkPending;
+    /* 0x4D */ uint8_t bForceStartDone;
     /* 0x4E */ bool bPortalSpawned;
     /* 0x4F */ uint8_t bAllStonesActivated;
     /* 0x50 */ int nCainMonsterGUID;
@@ -77,14 +77,14 @@ struct D2QuestDataA1Q4SubStrc {
     /* 0x69 */ uint8_t field_0x69;
     /* 0x6A */ uint8_t field_0x6A;
     /* 0x6B */ uint8_t field_0x6B;
-    /* 0x6C */ int field_0x6C;
-    /* 0x70 */ int field_0x70;
+    /* 0x6C */ int nCainStartX;
+    /* 0x70 */ int nCainStartY;
     /* 0x74 */ int32_t nShieldsRemaining; // 10-20 shields to drop from Griswold
     /* 0x78 */ bool bShieldDropActive; // Shield reward drops have started
-    /* 0x79 */ uint8_t bTristramInitialized;
-    /* 0x7A */ uint8_t field_0x7A;
-    /* 0x7B */ uint8_t field_0x7B;
-    /* 0x7C */ int32_t field_0x7C;
+    /* 0x79 */ uint8_t bCainTristramPortalClosing;
+    /* 0x7A */ uint8_t bCainTownPortalClosing;
+    /* 0x7B */ uint8_t bTristramCainDeactivated;
+    /* 0x7C */ int32_t dwCainPortalSpawnFlags;
 };
 
 #endif // D2_DEFINED_D2QuestDataA1Q4SubStrc

@@ -506,7 +506,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
       pNpc->pInventory = D2Common::INVENTORY::Inventory::CreatePlayerInventory(pGame->pMemoryPool, nullptr);
       pNpc->pPlayerInteractions = 0;
       pNpc->pProxyInventories = 0;
-      pNpc->flags0x0C = 0;
+      pNpc->bGambler = 0;
       if (nNpcCount >= 0x40) {
         Fog::Src::ErrorManager::UnrecoverableInternalErrorHalt("", Fog::Src::ErrorManager::GetInstructionPointer(), 0xe6);
         exit(-1);
@@ -540,7 +540,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
               break;
             case 0xfe:
               sInitNpcTradeItems(7, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-              pNpc->flags0x0C = 1;
+              pNpc->bGambler = 1;
               break;
             case 0x9a:
               sInitNpcTradeItems(2, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
@@ -579,7 +579,7 @@ void __fastcall AllocNpcControl(::SGAMEDATA * pGame) {
               goto init_trade_with_all_flags;
             case 199:
               sInitNpcTradeItems(9, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-              pNpc->flags0x0C = 1;
+              pNpc->bGambler = 1;
               break;
             case 0x195:
               nTradeItemIdx = 0xd;
@@ -587,7 +587,7 @@ init_trade_with_all_flags:
               sInitNpcTradeItems(nTradeItemIdx, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
-              pNpc->flags0x0C = 1;
+              pNpc->bGambler = 1;
               break;
             case 0x1ff:
               sInitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
@@ -596,13 +596,13 @@ init_trade_with_all_flags:
               break;
             case 0x202:
               sInitNpcTradeItems(0xf, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
-              pNpc->flags0x0C = 1;
+              pNpc->bGambler = 1;
               break;
             case 0x200:
               sInitNpcTradeItems(0x10, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
               pNpc->sTrade.unk0x04 = 1;
               pNpc->sTrade.unk0x05 = 1;
-              pNpc->flags0x0C = 1;
+              pNpc->bGambler = 1;
               break;
             case 0x201:
               sInitNpcTradeItems(0xe, pGame, (D2NpcItemTablesStrc*)&pNpc->sTrade.pTradeList1);
@@ -644,13 +644,13 @@ static void __stdcall sFreeInventoryItems(::SGAMEDATA * pGame, D2InventoryStrc *
     }
 }
 
-// Frees all server-side proxy data for a single NPC entry (pNpcEntry) within pGame. Walks and frees the trade inventory linked list (unk0x08), calling sFreeInventoryItems + FreeInventory on each node, then frees the NPC's own inventory. Also walks a second linked list (unk0x14) deleting any owned items via DeleteItemAndFreeUnit. All nodes freed from pGame->pMemoryPool.
+// Frees all server-side proxy data for a single NPC entry (pNpcEntry) within pGame. Walks and frees the trade inventory linked list (pProxyInventories), calling sFreeInventoryItems + FreeInventory on each node, then frees the NPC's own inventory. Also walks a second linked list (pProxyQueue) deleting any owned items via DeleteItemAndFreeUnit. All nodes freed from pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028c250
 static void __stdcall sFreeNpcProxyData(::SGAMEDATA * pGame, D2GameNpcStrc * pNpcEntry) {
     D2NpcProxyInventoryStrc* pMemoryToFree;
     D2NpcProxyInventoryStrc* pNextTradeEntry;
-    if (pNpcEntry->flags0x0C) {
+    if (pNpcEntry->bGambler) {
       pMemoryToFree = pNpcEntry->pProxyInventories;
       while (pMemoryToFree) {
         pNextTradeEntry = pMemoryToFree->pNext;
@@ -946,7 +946,7 @@ void __fastcall RemovePlayerFromNpc(::SGAMEDATA * pGame, D2UnitStrc * pPlayer, D
     } else {
       nNpcUnit = UnitGetId(pPlayer);
     }
-    if (pNpc->flags0x0C) {
+    if (pNpc->bGambler) {
       pNextProxyEntry = pNpc->pProxyInventories;
       pProxyEntryIter = 0;
       while (pProxyEntry = pNextProxyEntry) {
@@ -1009,7 +1009,7 @@ D2InventoryStrc * __fastcall GetPlayerProxyInventory(::SGAMEDATA * pGame, D2Unit
     }
 
     D2GameNpcStrc* pNpc = GetGameNpcbyClassId(pGame, nNpcClassId, (int*)&pNpcUnit);
-    if (!(pNpc && pNpc->flags0x0C)) {
+    if (!(pNpc && pNpc->bGambler)) {
       return nullptr;
     }
     if (!pPlayer) {
@@ -1197,7 +1197,7 @@ void __stdcall FreeAllNpcItemTables() {
     }
 }
 
-// Removes a specific player's proxy trade inventory from an NPC's trade list. Looks up the NPC by pProxyUnit->nClassId, then searches the trade-node linked list (unk0x08) for the node matching pPlayerUnit->nUnitGUID. If found, unlinks the node, frees its inventory via sFreeInventoryItems + FreeInventory, and returns the memory to pGame->pMemoryPool.
+// Removes a specific player's proxy trade inventory from an NPC's trade list. Looks up the NPC by pProxyUnit->nClassId, then searches the trade-node linked list (pProxyInventories) for the node matching pPlayerUnit->nUnitGUID. If found, unlinks the node, frees its inventory via sFreeInventoryItems + FreeInventory, and returns the memory to pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 // 1.14d mac: 0028d036
 void __fastcall RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pProxyUnit, D2UnitStrc * pPlayerUnit) {
@@ -1215,7 +1215,7 @@ void __fastcall RemovePlayerProxyInventory(::SGAMEDATA * pGame, D2UnitStrc * pPr
     } else {
       nPlayerUnitId = UnitGetId(pPlayerUnit);
     }
-    if (!(pNpc && pNpc->flags0x0C)) {
+    if (!(pNpc && pNpc->bGambler)) {
       return;
     }
 

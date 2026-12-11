@@ -1951,12 +1951,12 @@ static int32_t __stdcall sRollAndDispatchPopulateFunc(::SGAMEDATA * pGame, D2Roo
       uint32_t newSeed = D2_SeedRoll(pCtrlSeed);
       nEnabledPopTypes[7] = newSeed % 100;
       int nDensityPct = 0;
-      if (pObjRng->pad_0x4 > pObjRng->nLevelRooms / 2) {
+      if (pObjRng->nRoomsProcessed > pObjRng->nLevelRooms / 2) {
         nDensityPct = 5;
       }
 
       int nRoomArea;
-      if (pObjRng->pad_0x4 > pObjRng->nLevelRooms - pObjRng->nLevelRooms / 4) {
+      if (pObjRng->nRoomsProcessed > pObjRng->nLevelRooms - pObjRng->nLevelRooms / 4) {
         nDensityPct += 5;
       }
       if (!(nEnabledPopTypes[7] < nDensityPct + 0xc)) {
@@ -1994,7 +1994,7 @@ static int32_t __stdcall sRollAndDispatchPopulateFunc(::SGAMEDATA * pGame, D2Roo
     return 0;
 }
 
-// Populates special objects for one room during level generation. Skips rooms that already have a waypoint, are outdoors-bordered, or are in town. Lazily initialises the per-level object RNG's room count on first call. Increments the room counter (pad_0x4) and, if the room's populate-fn pointer is set, calls sRollAndDispatchPopulateFunc; returns 1 on success, 0 otherwise.
+// Populates special objects for one room during level generation. Skips rooms that already have a waypoint, are outdoors-bordered, or are in town. Lazily initialises the per-level object RNG's room count on first call. Increments the room counter (nRoomsProcessed) and, if the room's populate-fn pointer is set, calls sRollAndDispatchPopulateFunc; returns 1 on success, 0 otherwise.
 static BOOL __stdcall sPopulateRoomSpecialObjects(::SGAMEDATA * pGame, D2LevelsTxt * pLevelsTxt, D2RoomStrc * pRoom) {
     if (D2Common::DUNGEON::Dungeon::HasWaypoint(pRoom)) {
       return 0;
@@ -2022,7 +2022,7 @@ static BOOL __stdcall sPopulateRoomSpecialObjects(::SGAMEDATA * pGame, D2LevelsT
       pObjRng->nLevelRooms = D2Common::DUNGEON::Dungeon::GetNumberOfPopulatedRoomsInLevel(pGame->pAct[pObjRng->nAct], eLevelId);
     }
 
-    pObjRng->pad_0x4 += 1;
+    pObjRng->nRoomsProcessed += 1;
 
     if (pLevelsTxt->Themes) {
       if (sRollAndDispatchPopulateFunc(pGame, pRoom, pLevelsTxt->Themes, pObjRng) == 1) {
@@ -2055,7 +2055,7 @@ void __fastcall PopulateRoomObjects(::SGAMEDATA * pGame, D2RoomStrc * pRoom) {
       int nProbability = D2_SeedRoll(pRoomSeed) % 100;
 
       D2ObjectRngStrc* pObjRng = ObjectsRgn::GetObjectLevelRng(pGame, D2Common::DUNGEON::Dungeon::GetLevelIdFromPopulatedRoom(pRoom));
-      if (pObjRng->nLevelRooms > 0 && (pObjRng->pad_0x4 << 7) / pObjRng->nLevelRooms > 0x60 && !pObjRng->pad_0x10
+      if (pObjRng->nLevelRooms > 0 && (pObjRng->nRoomsProcessed << 7) / pObjRng->nLevelRooms > 0x60 && !pObjRng->nHealthShrines
           && D2Common::DATATBLS::ObjectTbls::ObjectsGetLine(nObjGrpId)->SubClass) {
         nProbability = 100;
       }

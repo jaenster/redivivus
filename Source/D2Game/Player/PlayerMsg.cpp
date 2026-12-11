@@ -3208,7 +3208,7 @@ eD2ServerIncomingStatus __fastcall ReceiveSwapBeltItem(::SGAMEDATA * pGame, D2Un
 }
 
 // C->S 0x26 Use Item at Player Coords (13 bytes)
-// [op:1][itemGUID:u32][arg:u32][unk0x09:u32]
+// [op:1][itemGUID:u32][arg:u32][dwUnused:u32]
 // Uses item at player's current X/Y (range check 50). arg forwarded to UseItemAtCoords.
 // 1.14d mac: 00201d42
 eD2ServerIncomingStatus __fastcall ReceiveUseItemAtPlayerCoords(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdUseItemStrc * pPacket, uint32_t nSize) {
@@ -3398,7 +3398,7 @@ eD2ServerIncomingStatus __fastcall ReceiveReturnOk(::SGAMEDATA * pGame, D2UnitSt
 }
 
 // C->S 0x2F NPC Repair/Interact (9 bytes)
-// [op:1][unk0x01:u32][npcGUID:u32]
+// [op:1][dwUnused:u32][npcGUID:u32]
 // Validates NPC target, range <=10, triggers NPC AI state change.
 // 1.14d mac: 002021c9
 eD2ServerIncomingStatus __fastcall ReceiveNpcInteract(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2CCmdGetQuestDialogStrc * pPacket, uint32_t nSize) {

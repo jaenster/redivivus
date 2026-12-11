@@ -152,7 +152,7 @@
 
 // codegen-chosen: MakeSaveFile seen as noalias, so SaveToFile keeps the size it wrote back in a register
 namespace D2Game::PLAYER::PlayerSave2 {
-D2_VC8_NOALIAS int __fastcall CreateSaveFile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pSaveBuffer, int * nStartOffset, int32_t nBufferSize, int32_t bUnk1, int32_t bUnk2);
+D2_VC8_NOALIAS int __fastcall CreateSaveFile(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, uint8_t * pSaveBuffer, int * nStartOffset, int32_t nBufferSize, int32_t bUseTradeCopy, int32_t bCheckCanSave);
 }
 
 namespace D2Game::PLAYER::PlayerSave {

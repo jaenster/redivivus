@@ -32,8 +32,8 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GSMsg67GameLogonSPStrc {
     /* 0x15 */ char szCharName[16];
     /* 0x25 */ uint16_t nArena;
     /* 0x27 */ eD2ArenaFlags eArenaFlags;
-    /* 0x2B */ uint8_t field_0x2b;
-    /* 0x2C */ uint8_t field_0x2c;
+    /* 0x2B */ uint8_t nArenaReserved1;
+    /* 0x2C */ uint8_t nArenaReserved2;
     /* 0x2D */ uint8_t nLanguageCode; // SetupGameChecks requires < 0xF
 }; D2_PACKED_END
 

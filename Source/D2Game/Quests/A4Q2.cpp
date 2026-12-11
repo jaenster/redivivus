@@ -65,7 +65,7 @@ void __fastcall CheckIzualProximity(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2Q
       return;
     }
 
-    *(uint8_t*)&pQuestSpecificData->field_0x18 = 1;
+    *(uint8_t*)&pQuestSpecificData->bCloseToIzual = 1;
 }
 
 // [A4Q1 Izual helper] Returns true if NO player is near Izual: looks up The Fallen Angel quest data, then iterates all units via CheckIzualProximity to test proximity.
@@ -76,10 +76,10 @@ BOOL __fastcall CheckIzualNearPlayer(::SGAMEDATA * pGame, D2UnitStrc * pIzual) {
       D2QuestDataA4Q1Strc* pQuestSpecificData;
       pQuestSpecificData = pQuestData->pQuestSpecificData.pA4Q1;
       if (pQuestSpecificData->bTalkedToIzualNpc != '\0') {
-        *(uint8_t*)&pQuestSpecificData->field_0x18 = 0;
+        *(uint8_t*)&pQuestSpecificData->bCloseToIzual = 0;
         pQuestSpecificData->pIzualUnit = pIzual;
         UNIT::SUnit::IterateAllUnits(pGame, (fpSUnitIterateCallback)CheckIzualProximity, pQuestSpecificData);
-        return (uint32_t)!*(uint8_t*)&pQuestSpecificData->field_0x18;
+        return (uint32_t)!*(uint8_t*)&pQuestSpecificData->bCloseToIzual;
       }
     }
 
@@ -776,7 +776,7 @@ BOOL __fastcall PlayerCheckNearDiablo(::SGAMEDATA * pGame, D2UnitStrc * pUnit, v
     return 0;
 }
 
-// [A4Q3 Terror's End] Getter: returns the "all five Chaos Sanctuary seals activated" flag (field_0x13) from the A4Q2 quest-specific struct.
+// [A4Q3 Terror's End] Getter: returns the "all five Chaos Sanctuary seals activated" flag (bAllSealsActivated) from the A4Q2 quest-specific struct.
 // 1.14d mac: 00236592
 BOOL __fastcall GetAllSealsActivated(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
@@ -1042,7 +1042,7 @@ BOOL __fastcall OperateFuncDiabloSealActivateKillChaos(D2ObjectOperateFnArg * pO
     return 0;
 }
 
-// [A4Q3 Terror's End] Getter: returns the "Diablo currently spawned" flag (field_0x14) from the A4Q2 quest-specific struct.
+// [A4Q3 Terror's End] Getter: returns the "Diablo currently spawned" flag (bDiabloKilledBroadcast) from the A4Q2 quest-specific struct.
 uint8_t __fastcall IsDiabloSpawned(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TerrorsEnd);
     if (pQuestData) {
@@ -1098,7 +1098,7 @@ void __fastcall SpawnSealBoss(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 }
 
-// A4Q3 Hell's Forge — IsClassicGameCompleted: returns 1 only in a CLASSIC (non-expansion) game once Terror's End (Diablo killed) is done, i.e. the game's victory condition for classic D2. Reads TerrorsEnd quest data field_0x14 (Diablo-killed flag). No quest-state writes; pure predicate.
+// A4Q3 Hell's Forge — IsClassicGameCompleted: returns 1 only in a CLASSIC (non-expansion) game once Terror's End (Diablo killed) is done, i.e. the game's victory condition for classic D2. Reads TerrorsEnd quest data bDiabloKilledBroadcast (Diablo-killed flag). No quest-state writes; pure predicate.
 // 1.14d mac: 00237a05
 BOOL __fastcall IsClassicGameCompleted(::SGAMEDATA * pGame) {
     if (pGame->bExpansion) {

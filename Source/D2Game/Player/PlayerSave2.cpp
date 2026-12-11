@@ -485,14 +485,14 @@ int __fastcall SaveCorpseItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t 
 }
 
 // 1.14d mac: 0020ba74
-int __fastcall SaveMercItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * ppWritePos, uint8_t * nEndOffset, int32_t bUnk1, int32_t bUnk2) {
+int __fastcall SaveMercItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * * ppWritePos, uint8_t * nEndOffset, int32_t bCheckCanSave, int32_t bSizingPass) {
     uint8_t* pWritePtr = *ppWritePos;
     if (pGame->bExpansion) {
       *(uint16_t*)pWritePtr = 0x666a;
       pWritePtr += 2;
       D2UnitStrc* pMerc = PlayerPets::GetUnitPetByTypeId(pGame, pUnit, PETTYPE_hireable, 1);
       if (pMerc) {
-        int32_t nCopied = PlayerSave::GetCopyInventory(pGame, pMerc, (uint16_t*)pWritePtr, (int32_t)((intptr_t)nEndOffset - (intptr_t)pWritePtr), 0, bUnk1, bUnk2);
+        int32_t nCopied = PlayerSave::GetCopyInventory(pGame, pMerc, (uint16_t*)pWritePtr, (int32_t)((intptr_t)nEndOffset - (intptr_t)pWritePtr), 0, bCheckCanSave, bSizingPass);
         if (nCopied >= 0) {
           pWritePtr += nCopied;
         } else {
@@ -545,7 +545,7 @@ BOOL __fastcall SaveGolemItems(::SGAMEDATA * pGame, D2UnitStrc * pUnit, char * *
 
 // Explicit GuardStack(0) tail on success, GuardStack(nItemsSpaceAvail) on failure - an int error code propagated from whichever Save* sub-step failed.
 // 1.14d mac: 0020bbf9
-int __fastcall CreateSaveFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pSaveBuffer, int * nStartOffset, int32_t nBufferSize, int32_t bUnk1, int32_t bUnk2) {
+int __fastcall CreateSaveFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t * pSaveBuffer, int * nStartOffset, int32_t nBufferSize, int32_t bUseTradeCopy, int32_t bCheckCanSave) {
     uint8_t aBuffer[0x8000];
     uint8_t* pEnd = pSaveBuffer + nBufferSize;
     uint8_t* pSection = pSaveBuffer;
@@ -561,19 +561,19 @@ int __fastcall CreateSaveFile(::SGAMEDATA * pGame, D2UnitStrc * pUnit, uint8_t *
         && !(nResult = SaveStats(pGame, pUnit, &pSection, pEnd))
         && !(nResult = SaveSkills(pGame, pUnit, &pSection, pEnd))) {
       int nRemaining = pEnd - pSection;
-      if (!(nResult = SaveItems(pGame, pUnit, &pBuffer, &aBuffer[sizeof(aBuffer)], bUnk1, bUnk2, 1))) {
+      if (!(nResult = SaveItems(pGame, pUnit, &pBuffer, &aBuffer[sizeof(aBuffer)], bUseTradeCopy, bCheckCanSave, 1))) {
         int nItemsSize = pBuffer - aBuffer;
-        if (!(nResult = SaveCorpseItems(pGame, pUnit, &pBuffer, &aBuffer[sizeof(aBuffer)], bUnk2, 1))
+        if (!(nResult = SaveCorpseItems(pGame, pUnit, &pBuffer, &aBuffer[sizeof(aBuffer)], bCheckCanSave, 1))
             && (!pGame->bExpansion
-                || !(nResult = SaveMercItems(pGame, pUnit, &pBuffer, &aBuffer[sizeof(aBuffer)], bUnk2, 1))
-                && !(nResult = SaveGolemItems(pGame, pUnit, (char**)&pBuffer, &aBuffer[sizeof(aBuffer)], bUnk2, 1)))) {
+                || !(nResult = SaveMercItems(pGame, pUnit, &pBuffer, &aBuffer[sizeof(aBuffer)], bCheckCanSave, 1))
+                && !(nResult = SaveGolemItems(pGame, pUnit, (char**)&pBuffer, &aBuffer[sizeof(aBuffer)], bCheckCanSave, 1)))) {
           int nBufferUsed = pBuffer - aBuffer;
           uint8_t* pItemsEnd = nBufferUsed <= nRemaining ? pEnd : pSection + (nItemsSize - nBufferUsed + nRemaining);
-          if (!(nResult = SaveItems(pGame, pUnit, &pSection, pItemsEnd, bUnk1, bUnk2, 0))
-              && !(nResult = SaveCorpseItems(pGame, pUnit, &pSection, pEnd, bUnk2, 0))
+          if (!(nResult = SaveItems(pGame, pUnit, &pSection, pItemsEnd, bUseTradeCopy, bCheckCanSave, 0))
+              && !(nResult = SaveCorpseItems(pGame, pUnit, &pSection, pEnd, bCheckCanSave, 0))
               && (!pGame->bExpansion
-                  || !(nResult = SaveMercItems(pGame, pUnit, &pSection, pEnd, bUnk2, 0))
-                  && !(nResult = SaveGolemItems(pGame, pUnit, (char**)&pSection, pEnd, bUnk2, 0)))) {
+                  || !(nResult = SaveMercItems(pGame, pUnit, &pSection, pEnd, bCheckCanSave, 0))
+                  && !(nResult = SaveGolemItems(pGame, pUnit, (char**)&pSection, pEnd, bCheckCanSave, 0)))) {
             uint32_t nSize = pSection - pSaveBuffer;
             *nStartOffset = nSize;
             ((D2SaveFileHeaderStrc*)pSaveBuffer)->nFileSize = nSize;

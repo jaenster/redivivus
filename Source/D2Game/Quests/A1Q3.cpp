@@ -515,7 +515,7 @@ bool __fastcall ActiveFilter(D2QuestDataStrc * pQuestData, int32_t nTargetClassI
     return false;
 }
 
-// CheckPlayerHasMalus (A1Q3) — party-iteration callback. If this player carries the Horadric Malus ('hdm '), set the shared A1Q3 flag field_0xA0=1 (used by sCheckPartyHasMalus to test whether anyone in the party holds the Malus). No quest-record writes.
+// CheckPlayerHasMalus (A1Q3) — party-iteration callback. If this player carries the Horadric Malus ('hdm '), set the shared A1Q3 flag bPartyHasMalus=1 (used by sCheckPartyHasMalus to test whether anyone in the party holds the Malus). No quest-record writes.
 // 1.14d mac: 002194a0
 void __fastcall CheckPlayerHasMalus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2UnitStrc* pMalusItem = ITEMS::Items::Drop::HasQuestItem(pGame, pUnit, 0x206d6468);
@@ -531,7 +531,7 @@ void __fastcall CheckPlayerHasMalus(::SGAMEDATA * pGame, D2UnitStrc * pUnit, voi
     pQuestData->pQuestSpecificData.pA1Q3->bPartyHasMalus = true;
 }
 
-// sCheckPartyHasMalus (A1Q3) — returns whether the player (or anyone in their party) holds the Horadric Malus. Fast path: true if the player carries it. Else if not partied, false. Otherwise clears field_0xA0 and runs CheckPlayerHasMalus over all party members, returning field_0xA0. Read-only on record.
+// sCheckPartyHasMalus (A1Q3) — returns whether the player (or anyone in their party) holds the Horadric Malus. Fast path: true if the player carries it. Else if not partied, false. Otherwise clears bPartyHasMalus and runs CheckPlayerHasMalus over all party members, returning bPartyHasMalus. Read-only on record.
 static BOOL sCheckPartyHasMalus(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnitStrc) {
     D2UnitStrc* pMalusItem = ITEMS::Items::Drop::HasQuestItem(UNIT::SUnit::GetGamePointer(pUnitStrc), pUnitStrc, 0x206d6468);
     if (pMalusItem) {

@@ -516,7 +516,7 @@ void __fastcall ChangedLevelCallback(D2QuestDataStrc * pQuestData, D2QuestArgStr
     SetStateAndBroadcast(pQuestData, 1, nullptr, (::fpExecuteOnUnitFunction)PlayerNotifyCompleted, 0);
 }
 
-// Q26_Callback_02 — Jerhyn first-talk handler (handler[2]). When target is Jerhyn (0x16f) and the pending-intro flag (field_0x11) is set, broadcast stateflag 1 (quest introduced/log entry), clear the flag, and detach handler[2] so this fires once. Kicks off the quest after the player first speaks to Jerhyn.
+// Q26_Callback_02 — Jerhyn first-talk handler (handler[2]). When target is Jerhyn (0x16f) and the pending-intro flag (bTalkedToTyrael) is set, broadcast stateflag 1 (quest introduced/log entry), clear the flag, and detach handler[2] so this fires once. Kicks off the quest after the player first speaks to Jerhyn.
 // 1.14d mac: 00235ae8
 void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
     if (!(pQuestArgs->pTarget && (short int)UnitGetClass(pQuestArgs->pTarget) == 0x16f)) {

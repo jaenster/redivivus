@@ -82,7 +82,7 @@ struct D2SUnitMsgA1Strc {
 #ifndef D2_DEFINED_D2SUnitMsgA3Strc
 #define D2_DEFINED_D2SUnitMsgA3Strc
 D2_PACKED_BEGIN struct __attribute__((packed)) D2SUnitMsgA3Strc {
-    /* 0x00 */ uint8_t field_0x0;
+    /* 0x00 */ uint8_t nProgressParam;
     /* 0x01 */ uint8_t field_0x1;
     /* 0x02 */ uint16_t nSkillId;
     /* 0x04 */ uint16_t nSkillLevel;

@@ -143,15 +143,15 @@ void __fastcall NpcDeactivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
         pA5Q3Data->sSub.bNpcDialogState2 = 0;
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestStepToPlayer);
       }
-      if (pA5Q3Data->sSub.field_0x4C == 1) {
+      if (pA5Q3Data->sSub.bScrollDecipheredTalkPending == 1) {
         pQuestData->nQuestPacketFlags = '\0';
         SetStateAndBroadcast(pQuestData, 3, pQuestArgs->pPlayer, (::fpExecuteOnUnitFunction)NotifyQuestStateToPlayer, 1);
         UNIT::SUnit::IteratePlayerOrMonsterUnits(pQuestData->pGame, 0, nullptr, (::fpExecuteOnUnitFunction)SyncQuestStepToPlayer);
-        pA5Q3Data->sSub.field_0x4C = 0;
+        pA5Q3Data->sSub.bScrollDecipheredTalkPending = 0;
         return;
       }
     } else if ((short int)nTargetClassId == 0x92) {
-      pA5Q3Data->sSub.field_0x7B = 1;
+      pA5Q3Data->sSub.bTristramCainDeactivated = 1;
     }
 }
 
@@ -187,7 +187,7 @@ void __fastcall ScrollMessageCallback(D2QuestDataStrc * pQuestData, D2QuestArgSt
           RemoveQuestItemFromPlayer(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20736b62);
           D2UnitStrc* pScroll = ItemRewardItemInInventory(pQuestArgs->pGame, pQuestArgs->pPlayer, 0x20646b62, 0, QUALITY_NORMAL, 1);
           if (pScroll) {
-            pA1Q4Data->sSub.field_0x4C = 1;
+            pA1Q4Data->sSub.bScrollDecipheredTalkPending = 1;
             pA1Q4Data->sSub.bScrollItemGUIDSet = 1;
             pA1Q4Data->sSub.bScrollDeciphered = 1;
             pA1Q4Data->sSub.nScrollItemGUID = D2Common::Units::GetGUIDInline(pScroll);
@@ -1615,8 +1615,8 @@ void __fastcall InitFuncCainStartPosition(D2ObjectInitFnArg * pInitArg) {
 
     pQuestData->sSub.nCainSpawnObjectGUID = nObjectGUID;
     pQuestData->sSub.bCairnObjectSaved = 1;
-    pQuestData->sSub.field_0x6C = pInitArg->nX;
-    pQuestData->sSub.field_0x70 = pInitArg->nY;
+    pQuestData->sSub.nCainStartX = pInitArg->nX;
+    pQuestData->sSub.nCainStartY = pInitArg->nY;
     if (!(pQuestData->sSub.bPendingCairnActivation == '\x01' && pQuestData->sSub.bCairnMonsterSaved == '\0')) {
       return;
     }
@@ -1757,7 +1757,7 @@ BOOL __fastcall GetCainPortalCoordinates(::SGAMEDATA * pGame, D2UnitStrc * pUnit
     if (pQuestData && pQuestData->bIsNotIntroduction != '\0') {
       D2QuestDataA1Q4Strc* pQuestSpecific;
       pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q4;
-      if (*(char*)((intptr_t)&pQuestSpecific->sSub.field_0x7C + 2) != '\0' && !pQuestSpecific->sSub.field_0x7A) {
+      if (*(char*)((intptr_t)&pQuestSpecific->sSub.dwCainPortalSpawnFlags + 2) != '\0' && !pQuestSpecific->sSub.bCainTownPortalClosing) {
         *pOutCoords = pQuestSpecific->nPortalX;
         pOutCoords[1] = pQuestSpecific->nPortalY;
         return 1;
@@ -1780,7 +1780,7 @@ BOOL __fastcall SpawnCainCage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     D2QuestDataA1Q4Strc* pDVar2 = pQuestData->pQuestSpecificData.pA1Q4;
-    if (*(char*)((intptr_t)&pDVar2->sSub.field_0x7C + 1) != '\0') {
+    if (*(char*)((intptr_t)&pDVar2->sSub.dwCainPortalSpawnFlags + 1) != '\0') {
       return 1;
     }
 
@@ -1793,7 +1793,7 @@ BOOL __fastcall SpawnCainCage(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 
     D2UnitStrc* pCageUnit = UNIT::SUnit::CreateUnit(UNIT_OBJECT, 0xbd, pDVar2->ptCainPos.x, pDVar2->ptCainPos.y, pGame, pSpawnRoom, 1, 1, 0);
     if (pCageUnit) {
-      *(uint8_t*)((intptr_t)&pDVar2->sSub.field_0x7C + 1) = 1;
+      *(uint8_t*)((intptr_t)&pDVar2->sSub.dwCainPortalSpawnFlags + 1) = 1;
       pDVar2->nCainPortalGUID = UnitGetId(pCageUnit);
     }
 
@@ -1810,7 +1810,7 @@ BOOL __fastcall GetCainPosition(::SGAMEDATA * pGame, D2UnitStrc * pUnit, POINT *
     }
 
     D2QuestDataA1Q4Strc* pQuestSpecific = pQuestData->pQuestSpecificData.pA1Q4;
-    if (*(char*)((intptr_t)&pQuestSpecific->sSub.field_0x7C + 1) == '\0') {
+    if (*(char*)((intptr_t)&pQuestSpecific->sSub.dwCainPortalSpawnFlags + 1) == '\0') {
       D2Common::Units::GetCoords(pUnit, pPoint);
     } else {
       pPoint->x = pQuestSpecific->ptCainPos.x;
@@ -1853,7 +1853,7 @@ void __fastcall InitTristramObjects(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     }
 
     D2QuestDataA1Q4Strc* pDVar1 = pQuestData->pQuestSpecificData.pA1Q4;
-    pDVar1->sSub.bTristramInitialized = 1;
+    pDVar1->sSub.bCainTristramPortalClosing = 1;
     pDVar1->sSub.bPendingCairnActivation = '\x01';
     if (pDVar1->sSub.bCairnObjectSaved != 1) {
       return;
@@ -1891,12 +1891,12 @@ void __fastcall InitTristramObjects(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    *(uint8_t*)((intptr_t)&pDVar1->sSub.field_0x7C + 2) = 1;
-    pDVar1->nCageObjectGUID = UnitGetId(pFoundUnit);
+    *(uint8_t*)((intptr_t)&pDVar1->sSub.dwCainPortalSpawnFlags + 2) = 1;
+    pDVar1->nCainTownPortalGUID = UnitGetId(pFoundUnit);
 }
 
 // A1Q4 — SetTristramActiveFlag: sets the quest sub-struct "Tristram active"
-// byte (field_0x92) to 1. Setter only.
+// byte (bCainTownPortalClosing) to 1. Setter only.
 // 1.14d mac: 0021dd53
 void __fastcall SetTristramActiveFlag(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_TheSearchForCain);
@@ -1904,7 +1904,7 @@ void __fastcall SetTristramActiveFlag(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
       return;
     }
 
-    pQuestData->pQuestSpecificData.pA1Q4->sSub.field_0x7A = 1;
+    pQuestData->pQuestSpecificData.pA1Q4->sSub.bCainTownPortalClosing = 1;
 }
 
 // A1Q4 — IsTristramActive: returns the quest sub-struct bAnyaMonsterAlive/Tristram
@@ -1916,7 +1916,7 @@ uint32_t __fastcall IsTristramActive(::SGAMEDATA * pGame) {
       return 0;
     }
 
-    return (uint32_t)(pQuestData->pQuestSpecificData.pA1Q4->sSub.field_0x7B != 0);
+    return (uint32_t)(pQuestData->pQuestSpecificData.pA1Q4->sSub.bTristramCainDeactivated != 0);
 }
 
 // A1Q4 — DropShieldRewards: drops the wirt's-leg/quest shield reward items.
@@ -1954,7 +1954,7 @@ void __fastcall DropShieldRewards(D2QuestDataStrc * pQuestData, D2UnitStrc * pUn
 }
 
 // A1Q4 — SetCainUnitGUID: stores Cain's unit GUID into the quest sub-struct
-// (field_0xB0). Setter only.
+// (nCainUnitGUID). Setter only.
 void __thiscall SetCainUnitGUID(::SGAMEDATA * pThis, int32_t nCainGUID) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pThis, QUESTINT_TheSearchForCain);
     if (!pQuestData) {
@@ -2028,13 +2028,13 @@ void __fastcall ForceStartQuestProgression(::SGAMEDATA * pGame) {
     if (pQuestData) {
       D2QuestDataA1Q4Strc* pDVar1;
       pDVar1 = pQuestData->pQuestSpecificData.pA1Q4;
-      if (pDVar1->sSub.field_0x4D) {
+      if (pDVar1->sSub.bForceStartDone) {
         return;
       }
 
       sActivateCairnStonesAndTree('\x01', '\0', pQuestData);
       SetStateFlag(pQuestData, 6, "d:\\diablo2\\Diablo2\\Source\\D2Game/Quests/a1q4.cpp", 0x351);
-      pDVar1->sSub.field_0x4D = 1;
+      pDVar1->sSub.bForceStartDone = 1;
       return;
     }
 
@@ -2283,7 +2283,7 @@ void __fastcall InitData(D2QuestDataStrc * pQuestData) {
     pQuestSpecificData->sSub.bPortalArmed = '\0';
     pQuestSpecificData->sSub.bStonesRolled = false;
     pQuestSpecificData->sSub.bNpcDialogState2 = 0;
-    pQuestSpecificData->sSub.field_0x4C = 0;
+    pQuestSpecificData->sSub.bScrollDecipheredTalkPending = 0;
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID1);
     SetPlayerCountToZero(&pQuestSpecificData->sQuestGUID2);
 }

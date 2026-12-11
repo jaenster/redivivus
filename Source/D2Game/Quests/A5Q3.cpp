@@ -179,7 +179,7 @@ using ::D2Common::Units::GetTypeInline;
 
 // OnFrozenAnyaKilled (PrisonOfIce): iterator callback over the frozen-Anya monster placeholder (classId 0x20f).
 // If it still has an AI sub, clears it (SendQuestStatePacket cb). Otherwise forces Dead skill + lifecycle transition
-// (kills it) and marks pA5Q3->field_0xE3=1. Used when reward is granted to despawn the captive Anya monster.
+// (kills it) and marks pA5Q3->bFrozenAnyaDespawned=1. Used when reward is granted to despawn the captive Anya monster.
 // 1.14d mac: 00244e9f
 BOOL __fastcall OnFrozenAnyaKilled(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
     D2MonsterAiStrc* pMonsterAi;
@@ -1006,7 +1006,7 @@ void __fastcall CalcBonusResistances(::SGAMEDATA * pGame, D2UnitStrc * pUnit) {
 }
 
 // Q33_Callback_13 (PrisonOfIce, state-0xd / load handler): seeds in-memory stateFlag from QuestRecord on game load.
-// If Completed/FinishedInPreviousGame -> mark done (field_0x84=2, field_0x88=1). Else from Step0x03/Step0x02 bits derive
+// If Completed/FinishedInPreviousGame -> mark done (nAnyaState=2, nAnyaStateExtra=1). Else from Step0x03/Step0x02 bits derive
 // stateFlag 2/3 and prev; if the player holds the scroll, jump to stateFlag 3 / prev 4.
 // 1.14d mac: 0023e1f0
 void __fastcall PlayerStartedGameCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc * pQuestArgs) {
@@ -1083,7 +1083,7 @@ void __fastcall PlayerJoinedGameCallback(D2QuestDataStrc * pQuestData, D2QuestAr
 }
 
 // CheckPlayerHasScrollOfResistance (PrisonOfIce): party-iterator cb. If the player holds the "ice " scroll quest item,
-// sets the shared flag pA5Q3->field_0xE2=1 (note: reads the quest data via QUESTINT_ToolsOfTheTrade internal-no which the
+// sets the shared flag pA5Q3->bScrollOfResistanceFound=1 (note: reads the quest data via QUESTINT_ToolsOfTheTrade internal-no which the
 // union aliases here). Used to test whether anyone in the party still carries the Scroll of Resistance.
 // 1.14d mac: 0023d1d0
 void __fastcall CheckPlayerHasScrollOfResistance(::SGAMEDATA * pGame, D2UnitStrc * pUnit, void * pArg) {
@@ -1103,7 +1103,7 @@ void __fastcall CheckPlayerHasScrollOfResistance(::SGAMEDATA * pGame, D2UnitStrc
 }
 
 // sCheckPartyHasScrollOfResistance (PrisonOfIce): returns 1 if this player holds the "ice " scroll, else scans the
-// whole party via CheckPlayerHasScrollOfResistance and returns whether anyone holds it (field_0xE2).
+// whole party via CheckPlayerHasScrollOfResistance and returns whether anyone holds it (bScrollOfResistanceFound).
 static uint32_t sCheckPartyHasScrollOfResistance(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit) {
     D2UnitStrc* pScrollItem = ITEMS::Items::Drop::HasQuestItem(pQuestData->pGame, pUnit, 0x20656369);
     if (pScrollItem) {
@@ -1498,7 +1498,7 @@ void __fastcall SetAnyaCanRun(::SGAMEDATA * pGame) {
     pQuestData->pQuestSpecificData.pA5Q3->bAnyaCanRun = 1;
 }
 
-// IsAnyaInTown (PrisonOfIce): returns pA5Q3->field_0xAF — whether the rescued Anya has reached Harrogath/town.
+// IsAnyaInTown (PrisonOfIce): returns pA5Q3->bAnyaInTown — whether the rescued Anya has reached Harrogath/town.
 BOOL __fastcall IsAnyaInTown(::SGAMEDATA * pGame) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);
     if (!pQuestData) {
@@ -1703,7 +1703,7 @@ void __fastcall OnPresetObjectLoad1(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2M
     pQuestSpecificData->bDrlgMapTaken = 1;
 }
 
-// OnPresetObjectLoad2 (PrisonOfIce): same as Load1 but for the rescued-Anya monster (field_0x108 map) — copies the
+// OnPresetObjectLoad2 (PrisonOfIce): same as Load1 but for the rescued-Anya monster (pAnyaRescuedDrlgMap map) — copies the
 // preset list and transfers the DRLG map file to the Anya monster's AI once it is alive. Restores rescued-Anya on reload.
 void __fastcall OnPresetObjectLoad2(::SGAMEDATA * pGame, D2UnitStrc * pUnit, D2MapAIStrc * pMapAI) {
     D2QuestDataStrc* pQuestData = GetQuestDataByQuestNoInternal(pGame, QUESTINT_PrisonOfIce);

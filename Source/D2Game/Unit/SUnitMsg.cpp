@@ -764,7 +764,7 @@ void __fastcall SendUnitMessagePacket(D2UnitStrc * pUnit, D2UnitStrc * pTarget, 
     memset(pMsg, 0, sizeof(*pMsg));
     pMsg->pNext = nullptr;
     pMsg->nOpcode = 0xa3;
-    pMsg->uArgs.sA3.field_0x0 = byParam;
+    pMsg->uArgs.sA3.nProgressParam = byParam;
     pMsg->uArgs.sA3.nSkillId = wArg1;
     pMsg->uArgs.sA3.nSkillLevel = wArg2;
     pMsg->uArgs.sA3.eUnitType = D2Common::Units::GetTypeInline(pUnit);
@@ -880,7 +880,7 @@ void __fastcall UnitQueuePacketSend(D2UnitStrc * pUnit, D2ClientStrc * pClient) 
           GAME::SCmd::SendPreloadMonster(pClient, pMsg->uArgs.sA4.nClassId);
         break;
         case 0xa3:
-          GAME::SCmd::SendProgressiveSkill(pClient, pMsg->uArgs.sA3.field_0x0, pMsg->uArgs.sA3.nSkillId, pMsg->uArgs.sA3.nSkillLevel, pMsg->uArgs.sA3.eUnitType, pMsg->uArgs.sA3.nUnitGUID, pMsg->uArgs.sA3.eTargetType, pMsg->uArgs.sA3.nTargetGUID, pMsg->uArgs.sA3.dwParam1, pMsg->uArgs.sA3.dwParam2);
+          GAME::SCmd::SendProgressiveSkill(pClient, pMsg->uArgs.sA3.nProgressParam, pMsg->uArgs.sA3.nSkillId, pMsg->uArgs.sA3.nSkillLevel, pMsg->uArgs.sA3.eUnitType, pMsg->uArgs.sA3.nUnitGUID, pMsg->uArgs.sA3.eTargetType, pMsg->uArgs.sA3.nTargetGUID, pMsg->uArgs.sA3.dwParam1, pMsg->uArgs.sA3.dwParam2);
         break;
         case 0xab:
           dwTmp = D2Common::Units::CheckFlags(pUnit, UNITFLAG_UPGRLIFENHITCLASS);

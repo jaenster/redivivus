@@ -725,7 +725,7 @@ void __fastcall NpcActivateCallback(D2QuestDataStrc * pQuestData, D2QuestArgStrc
         D2QuestDataStrc* pBlackenedTempleQuest = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheBlackenedTemple);
         bool bTempleNotDone = true;
         if (pBlackenedTempleQuest) {
-          bTempleNotDone = !pBlackenedTempleQuest->pQuestSpecificData.pA3Q5->bJerhynAiActive;
+          bTempleNotDone = !pBlackenedTempleQuest->pQuestSpecificData.pA3Q5->bOrbSmashed;
         }
         if (bTempleNotDone) {
           AddGossipMessageOnMonster(pQuestData, pQuestArgs->sQuestArgs.sNpcActivate.pTextControl, 0xf5, 5);
@@ -815,7 +815,7 @@ bool __fastcall StatusFilter(D2QuestDataStrc * pQuestData, D2UnitStrc * pUnit, D
       D2QuestDataStrc* pBlackenedTempleQuest = GetQuestDataByQuestNoInternal(pQuestData->pGame, QUESTINT_TheBlackenedTemple);
       bool bTempleNotDone = true;
       if (pBlackenedTempleQuest) {
-        bTempleNotDone = !pBlackenedTempleQuest->pQuestSpecificData.pA3Q5->bJerhynAiActive;
+        bTempleNotDone = !pBlackenedTempleQuest->pQuestSpecificData.pA3Q5->bOrbSmashed;
       }
       if (bTempleNotDone) {
         *pbyStatusCode = '\x06';

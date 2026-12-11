@@ -123,7 +123,7 @@ D2_PACKED_BEGIN struct __attribute__((packed)) D2GameNpcStrc {
     /* 0x00 */ int nMonStatsId;
     /* 0x04 */ struct D2InventoryStrc * pInventory;
     /* 0x08 */ struct D2NpcProxyInventoryStrc * pProxyInventories; // head of D2NpcProxyInventoryStrc nodes (GetPlayerProxyInventory walks it, RemovePlayerProxyInventory unlinks)
-    /* 0x0C */ int flags0x0C;
+    /* 0x0C */ int bGambler;
     /* 0x10 */ struct D2MercForHire * pHirelingSlots;
     /* 0x14 */ struct D2SUnitProxyStrc_Line0x85 * pProxyQueue; // head of D2SUnitProxyStrc_Line0x85 entries: pushed by AddItemToNpcProxy/AddTradeQueueEntry, drained by ProcessNpcItemQueue, freed by FreeNpcProxyData
     /* 0x18 */ struct D2NpcPlayerInteractionStrc * pPlayerInteractions; // head of D2NpcPlayerInteractionStrc nodes (AddPlayerInteraction pushes, RemovePlayerFromNpc unlinks)
@@ -181,7 +181,7 @@ void __stdcall BuildNpcItemTables(int32_t nNpcIndex);
 void __stdcall InitAllNpcItemTables();
 // @sourcefile .\UNIT\sunitproxy.cpp
 void __stdcall FreeAllNpcItemTables();
-// Removes a specific player's proxy trade inventory from an NPC's trade list. Looks up the NPC by pProxyUnit->nClassId, then searches the trade-node linked list (unk0x08) for the node matching pPlayerUnit->nUnitGUID. If found, unlinks the node, frees its inventory via sFreeInventoryItems + FreeInventory, and returns the memory to pGame->pMemoryPool.
+// Removes a specific player's proxy trade inventory from an NPC's trade list. Looks up the NPC by pProxyUnit->nClassId, then searches the trade-node linked list (pProxyInventories) for the node matching pPlayerUnit->nUnitGUID. If found, unlinks the node, frees its inventory via sFreeInventoryItems + FreeInventory, and returns the memory to pGame->pMemoryPool.
 // @sourcefile .\UNIT\sunitproxy.cpp
 void __fastcall RemovePlayerProxyInventory(::SGAMEDATA * pGame, struct D2UnitStrc * pProxyUnit, struct D2UnitStrc * pPlayerUnit);
 // Refreshes all NPC proxies that belong to act nAct. When bResult==0 and 240 s have elapsed since last update, marks the proxy dirty. When bResult!=0, verifies the backing live monster still exists with the correct class; if not, resets the proxy inventory; if yes and no AI-counted monsters remain, resets via ResetNpcProxy; otherwise marks proxy dirty. Iterates pGame->pNpcControl->pNpc using GetTickCount for time checks.
